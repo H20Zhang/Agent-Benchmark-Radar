@@ -1,13 +1,15 @@
 # AMA-Bench: trajectory QA, tool retrieval and bounded execution tests
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2026-02 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2026-02 · paper v1` · [Original source](https://arxiv.org/html/2602.22769v1)<br>
 > **AMA-Agent — Average accuracy: 57.22%**<br>
-> Best AMA-Agent average accuracy reported in the v1 abstract under the memory-QA protocol, not downstream action success. [Original source](https://arxiv.org/html/2602.22769v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Best AMA-Agent average accuracy reported in the v1 abstract under the memory-QA protocol, not downstream action success. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](ama-bench.md) | **English**
+<!-- NOTE-NAV:START -->
+[中文](ama-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/ama-bench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

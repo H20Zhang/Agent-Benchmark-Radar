@@ -1,13 +1,15 @@
 # SearchAuditBench: separating failure diagnosis from repair-guided recovery
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2026-08 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2026-08 · paper v1` · [Original source](https://arxiv.org/html/2608.05212v1)<br>
 > **SearchAuditor / GPT-5.5 — Full Pass Score (FPS): 32.26%**; **SearchAuditor / GPT-5.5 — CS-Strict: 44.89%**<br>
-> Best trajectory-auditing configuration in Table 2; FPS grades a complete audit and CS-Strict the critical step, not search-answer success. [Original source](https://arxiv.org/html/2608.05212v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Best trajectory-auditing configuration in Table 2; FPS grades a complete audit and CS-Strict the critical step, not search-answer success. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](searchauditbench.md) | **English** · [Home](../README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](searchauditbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/searchauditbench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

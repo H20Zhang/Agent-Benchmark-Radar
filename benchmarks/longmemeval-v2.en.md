@@ -1,12 +1,13 @@
 # LongMemEval-V2: workflows and file tools for action-history retrieval
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (not yet verified)** · Benchmark recorded date: 2026-05<br>
-> A best result tied to a model, metric, and protocol in the initial release has not yet been verified. [Original source](https://arxiv.org/abs/2605.12493)<br>
-> No substitution from a live board, a single baseline, or a later paper; unknown is neither zero nor a claim that the authors reported no results.
+> **Best at release (not yet verified)** · `Benchmark recorded date: 2026-05` · [Original source](https://arxiv.org/abs/2605.12493)<br>
+> <sub>A best result tied to a model, metric, and protocol in the initial release has not yet been verified. No substitution from a live board, a single baseline, or a later paper; unknown is neither zero nor a claim that the authors reported no results.</sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](longmemeval-v2.md) | **English**
+<!-- NOTE-NAV:START -->
+[中文](longmemeval-v2.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/longmemeval-v2.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

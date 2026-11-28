@@ -1,13 +1,15 @@
 # DataSciBench: component checks and overall success in multi-step data science
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2025-02 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2025-02 · paper v1` · [Original source](https://arxiv.org/html/2502.13897v1)<br>
 > **GPT-4o-2024-05-13 — Table 2 overall Score: 64.51**; **GPT-4o-2024-05-13 — Collected-prompts success: 19.82%**<br>
-> Best overall Score in Table 2 and best success on collected prompts in Table 5; the latter is not whole-mixture accuracy. [Original source](https://arxiv.org/html/2502.13897v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Best overall Score in Table 2 and best success on collected prompts in Table 5; the latter is not whole-mixture accuracy. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](datascibench.md) | **English** · [Home](../README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](datascibench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/datascibench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

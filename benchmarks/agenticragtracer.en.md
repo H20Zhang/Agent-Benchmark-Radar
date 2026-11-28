@@ -1,12 +1,13 @@
 # AgenticRAGTracer: locating failure along the retrieval-reasoning chain
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (not yet verified)** · Benchmark recorded date: 2026-02<br>
-> A best result tied to a model, metric, and protocol in the initial release has not yet been verified. [Original source](https://arxiv.org/abs/2602.19127)<br>
-> No substitution from a live board, a single baseline, or a later paper; unknown is neither zero nor a claim that the authors reported no results.
+> **Best at release (not yet verified)** · `Benchmark recorded date: 2026-02` · [Original source](https://arxiv.org/abs/2602.19127)<br>
+> <sub>A best result tied to a model, metric, and protocol in the initial release has not yet been verified. No substitution from a live board, a single baseline, or a later paper; unknown is neither zero nor a claim that the authors reported no results.</sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](agenticragtracer.md) | **English** · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](agenticragtracer.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

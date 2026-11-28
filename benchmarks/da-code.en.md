@@ -1,13 +1,15 @@
 # DA-Code: interactive data science, execution feedback and artifact scoring
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2024-10-09 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2024-10-09 · paper v1` · [Original source](https://arxiv.org/html/2410.07331v1)<br>
 > **DA-Agent / GPT-4 — Total score: 30.5**<br>
-> Best total score in v1 Table 3; distinct from 76.8% executable code and 99.4% within-budget completion. [Original source](https://arxiv.org/html/2410.07331v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Best total score in v1 Table 3; distinct from 76.8% executable code and 99.4% within-budget completion. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](da-code.md) | **English** · [Home](../README.en.md) · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](da-code.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/da-code.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

@@ -1,8 +1,12 @@
+<a id="top"></a>
 # Result source index
 
-[Back to the main README](../README.en.md#result-snapshots) · [中文](results.md)
+[Back to main README](../README.en.md#result-snapshots) · [中文](results.md) · [Evaluation recipes](evaluation-recipes.en.md) · [Facet index](by-facet.en.md) · [Opportunities & genealogy](../docs/opportunities.en.md)
 
-51 benchmarks have structured results. Open each note for scores, conditions, and limitations; JSON preserves the source and recorded conditions for each track. Verification dates are not live refresh times, and one recorded result is not a current best.
+> [!NOTE]
+> 51 benchmarks have structured results. Open each note for scores, conditions, and limitations; JSON preserves the source and recorded conditions for each track. Verification dates are not live refresh times, and one recorded result is not a current best.
+
+**Paper snapshot**: 31 · **Source snapshot**: 12 · **Leaderboard snapshot**: 8
 
 | Benchmark | Source type | Tracks | Result verified | Raw record |
 |---|---|---:|---|---|
@@ -57,3 +61,5 @@
 | [HotpotQA](../benchmarks/hotpotqa.en.md) <!-- benchmark-id:hotpotqa --> | Source snapshot | 2 | 2026-09-02 | [JSON](../data/results/hotpotqa.json) |
 | [Spider](../benchmarks/spider.en.md) <!-- benchmark-id:spider --> | Source snapshot | 2 | 2026-09-03 | [JSON](../data/results/spider.json) |
 | [WikiSQL](../benchmarks/wikisql.en.md) <!-- benchmark-id:wikisql --> | Source snapshot | 2 | 2026-09-03 | [JSON](../data/results/wikisql.json) |
+
+[Back to top](#top)

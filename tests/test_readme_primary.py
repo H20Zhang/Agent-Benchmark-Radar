@@ -1,40 +1,175 @@
-from copy import deepcopy
 from pathlib import Path
-import json, re, subprocess, sys, unittest
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'scripts'))
-from readme_contract import validate, table_block, ID
+import json
+import os
+import re
+import subprocess
+import sys
+import unittest
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from readme_contract import ID, table_block, validate
+
+LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+ANCHOR_RE = re.compile(r'<a\s+id="([^"]+)"></a>')
+
+
 class ReadmePrimary(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.zh=(ROOT/'README.md').read_text();cls.en=(ROOT/'README.en.md').read_text()
-        cls.records=json.loads((ROOT/'data/benchmarks.json').read_text())
+        cls.zh = (ROOT / "README.md").read_text(encoding="utf-8")
+        cls.en = (ROOT / "README.en.md").read_text(encoding="utf-8")
+        cls.records = json.loads((ROOT / "data/benchmarks.json").read_text(encoding="utf-8"))
+
     def test_publication_is_deterministic_and_current(self):
-        p=subprocess.run(['node',str(ROOT/'scripts/render-readme.mjs'),'--check'],capture_output=True,text=True)
-        self.assertEqual(0,p.returncode,p.stdout+p.stderr)
+        env = {**os.environ, "PYTHON": sys.executable}
+        p = subprocess.run(
+            ["node", str(ROOT / "scripts/render-readme.mjs"), "--check"],
+            capture_output=True,
+            text=True,
+            env=env,
+        )
+        self.assertEqual(0, p.returncode, p.stdout + p.stderr)
+
     def test_missing_or_duplicate_rows_are_rejected(self):
-        line=next(x for x in table_block(self.zh,'TABLE-FIRST:AREA:agent-memory').splitlines() if ID.search(x))
-        self.assertTrue(validate(self.zh.replace(line,'',1),self.en,self.records))
-        self.assertTrue(validate(self.zh.replace(line,line+'\n'+line,1),self.en,self.records))
+        line = next(
+            x
+            for x in table_block(self.zh, "TABLE-FIRST:AREA:agent-memory").splitlines()
+            if ID.search(x)
+        )
+        self.assertTrue(validate(self.zh.replace(line, "", 1), self.en, self.records))
+        self.assertTrue(
+            validate(self.zh.replace(line, line + "\n" + line, 1), self.en, self.records)
+        )
+
     def test_date_uncertainty_cannot_be_erased(self):
-        self.assertTrue(validate(self.zh.replace('2026-09-01†','2026-09-01',1),self.en,self.records))
+        self.assertTrue(
+            validate(self.zh.replace("2026-09-01†", "2026-09-01", 1), self.en, self.records)
+        )
+
     def test_wrong_summary_is_rejected(self):
-        self.assertTrue(validate(self.zh.replace('测持久记忆中的虚假权限形成','这是错误描述',1),self.en,self.records))
+        self.assertTrue(
+            validate(
+                self.zh.replace("测持久记忆中的虚假权限形成", "这是错误描述", 1),
+                self.en,
+                self.records,
+            )
+        )
+
     def test_wrong_language_note_is_rejected(self):
-        self.assertTrue(validate(self.zh,self.en.replace('benchmarks/eal-bench.en.md','benchmarks/eal-bench.md',1),self.records))
+        self.assertTrue(
+            validate(
+                self.zh,
+                self.en.replace("benchmarks/eal-bench.en.md", "benchmarks/eal-bench.md", 1),
+                self.records,
+            )
+        )
+
     def test_direct_code_resource_cannot_be_removed(self):
-        self.assertTrue(validate(self.zh.replace('https://github.com/snap-research/locomo','https://example.invalid',1),self.en,self.records))
+        self.assertTrue(
+            validate(
+                self.zh.replace(
+                    "https://github.com/snap-research/locomo", "https://example.invalid", 1
+                ),
+                self.en,
+                self.records,
+            )
+        )
+
     def test_citations_do_not_confuse_zero_and_unknown(self):
-        self.assertTrue(validate(self.zh.replace('[794]','[0]',1),self.en,self.records))
+        sample = next(
+            (
+                r["citations"]
+                for r in self.records
+                if r.get("citations", {}).get("status") == "ok"
+                and (r["citations"].get("count") or 0) > 0
+            ),
+            None,
+        )
+        self.assertIsNotNone(sample, "Expected at least one non-zero verified citation")
+        token = f"[{sample['count']:,}]"
+        self.assertIn(token, self.zh)
+        self.assertTrue(validate(self.zh.replace(token, "[0]", 1), self.en, self.records))
+
     def test_root_has_no_score_ranking_or_hidden_rows(self):
-        for text in (self.zh,self.en):
-            self.assertNotIn('<details',text)
-            self.assertNotIn('```mermaid',text)
-            self.assertNotIn('RESULT-SNAPSHOTS:START',text)
-            self.assertNotIn('h20zhang.github.io/Agent-Benchmark-Radar',text)
+        for text in (self.zh, self.en):
+            self.assertNotIn("<details", text)
+            self.assertNotIn("```mermaid", text)
+            self.assertNotIn("RESULT-SNAPSHOTS:START", text)
+            self.assertNotIn("h20zhang.github.io/Agent-Benchmark-Radar", text)
+
     def test_both_languages_keep_the_same_month_jumps(self):
-        z=re.findall(r'id="month-([0-9-]+)"',self.zh);e=re.findall(r'id="month-([0-9-]+)"',self.en)
-        self.assertTrue(z);self.assertEqual(z,e)
+        z = re.findall(r'id="month-([0-9-]+)"', self.zh)
+        e = re.findall(r'id="month-([0-9-]+)"', self.en)
+        self.assertTrue(z)
+        self.assertEqual(z, e)
+
     def test_repo_is_not_mislabeled_as_paper(self):
-        self.assertNotRegex(self.zh,r'\[论文\]\(https://github.com/[^)]+(?<!\.pdf)\)')
-if __name__=='__main__':unittest.main()
+        self.assertNotRegex(self.zh, r"\[论文\]\(https://github.com/[^)]+(?<!\.pdf)\)")
+
+    def test_dual_theme_bilingual_svg_assets_exist_and_are_valid(self):
+        expected = [
+            f"assets/{kind}-{lang}-{theme}.svg"
+            for kind in ("hero", "overview")
+            for lang in ("zh", "en")
+            for theme in ("light", "dark")
+        ]
+        for rel in expected:
+            path = ROOT / rel
+            with self.subTest(asset=rel):
+                self.assertTrue(path.is_file(), f"Missing SVG asset: {rel}")
+                raw = path.read_bytes()
+                self.assertNotIn(b"\r\n", raw, f"CRLF detected in {rel}")
+                text = raw.decode("utf-8")
+                self.assertNotIn("<filter", text)
+                ET.fromstring(text)
+        for kind in ("hero", "overview"):
+            for theme in ("light", "dark"):
+                self.assertIn(f"assets/{kind}-zh-{theme}.svg", self.zh)
+                self.assertIn(f"assets/{kind}-en-{theme}.svg", self.en)
+
+    def test_facet_and_opportunity_pages_exist_and_stay_in_sync(self):
+        taxonomy = json.loads((ROOT / "data/taxonomy.json").read_text(encoding="utf-8"))
+        opportunities = json.loads((ROOT / "data/opportunities.json").read_text(encoding="utf-8"))
+        shifts = json.loads((ROOT / "data/frontier_shifts.json").read_text(encoding="utf-8"))
+        genealogy = json.loads((ROOT / "data/genealogy.json").read_text(encoding="utf-8"))
+
+        for lang, suffix in (("zh", ""), ("en", ".en")):
+            facet_path = ROOT / f"library/by-facet{suffix}.md"
+            opp_path = ROOT / f"docs/opportunities{suffix}.md"
+            for page in (facet_path, opp_path):
+                with self.subTest(page=str(page.relative_to(ROOT))):
+                    self.assertTrue(page.is_file())
+                    raw = page.read_bytes()
+                    self.assertNotIn(b"\r\n", raw)
+                    text = raw.decode("utf-8")
+                    anchors = set(ANCHOR_RE.findall(text))
+                    for target in LINK_RE.findall(text):
+                        if target.startswith(("http://", "https://")):
+                            continue
+                        if target.startswith("#"):
+                            self.assertIn(target[1:], anchors, f"Broken anchor {target}")
+                            continue
+                        file_part = target.split("#", 1)[0]
+                        if file_part:
+                            resolved = (page.parent / file_part).resolve()
+                            self.assertTrue(resolved.exists(), f"Broken local link {target}")
+
+            facet_text = facet_path.read_text(encoding="utf-8")
+            for facet in taxonomy["facets"]:
+                self.assertIn(f'<a id="facet-{facet["id"]}"></a>', facet_text)
+                self.assertIn(facet["label"][lang], facet_text)
+
+            opp_text = opp_path.read_text(encoding="utf-8")
+            for shift in shifts:
+                self.assertIn(shift["title"][lang], opp_text)
+            for opp in opportunities:
+                self.assertIn(f'<a id="opp-{opp["id"]}"></a>', opp_text)
+                self.assertIn(opp["title"][lang], opp_text)
+            for area in genealogy["areas"]:
+                self.assertIn(area["thesis"][lang], opp_text)
+
+
+if __name__ == "__main__":
+    unittest.main()

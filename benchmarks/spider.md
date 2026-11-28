@@ -1,13 +1,15 @@
 # Spider：让 text-to-SQL 真正泛化到 unseen database schema
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2018-09-24 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2018-09-24 · 论文 v1` · [原始来源](https://arxiv.org/abs/1809.08887v1)<br>
 > **SQLNet — Database-split dev exact match: 14.3%**；**SQLNet — Database-split test exact match: 14.7%**<br>
-> v1 表 2 的数据库切分结果：开发集 14.3%、测试集 14.7%，均为该表相应切分最佳；摘要只写 14.3%，未说明是开发集。后续版本分开比较。 [原始来源](https://arxiv.org/abs/1809.08887v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>v1 表 2 的数据库切分结果：开发集 14.3%、测试集 14.7%，均为该表相应切分最佳；摘要只写 14.3%，未说明是开发集。后续版本分开比较。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](spider.en.md) · [首页](../README.md) · [基准库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](spider.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/spider.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

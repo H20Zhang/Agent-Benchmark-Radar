@@ -1,13 +1,15 @@
 # AutoResearchBench: literature search needs both target finding and unknown-size set discovery
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2026-04 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2026-04 · paper v1` · [Original source](https://arxiv.org/html/2604.25256v1)<br>
 > **Claude-Opus-4.6 / ReAct — Deep Research accuracy: 9.39%**; **Gemini-3.1-Pro-Preview / ReAct — Wide Research IoU: 9.31%**<br>
-> Subtask bests within the controlled ReAct comparison of Table 2; excludes 50-question end-to-end-system tests and distinguishes IoU from accuracy. [Original source](https://arxiv.org/html/2604.25256v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Subtask bests within the controlled ReAct comparison of Table 2; excludes 50-question end-to-end-system tests and distinguishes IoU from accuracy. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](autoresearchbench.md) | **English** · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](autoresearchbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/autoresearchbench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

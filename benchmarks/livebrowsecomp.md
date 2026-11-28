@@ -1,13 +1,15 @@
 # LiveBrowseComp：近期长尾事实与搜索依赖诊断
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2026-05 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2026-05 · 论文 v1` · [原始来源](https://arxiv.org/html/2605.28721v1)<br>
 > **GPT-5.4 / search-augmented agent — LiveBrowseComp avg@4: 43.2%**<br>
-> 表 3/5 的 LiveBrowseComp 平均正确率最佳；avg@4 不是四次中任选一次成功的 pass@4。 [原始来源](https://arxiv.org/html/2605.28721v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>表 3/5 的 LiveBrowseComp 平均正确率最佳；avg@4 不是四次中任选一次成功的 pass@4。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](livebrowsecomp.en.md) · [主入口](../README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](livebrowsecomp.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/livebrowsecomp.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

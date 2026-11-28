@@ -1,13 +1,15 @@
 # BrowseComp-Plus_CM: projecting agentic search onto an independent large corpus
 
 <!-- RELEASE-REFERENCE:START -->
-> **Release result (historical reference; not a best claim)** · 2026-08-18 · paper v1 snapshot<br>
+> [!NOTE]
+> **Release result (historical reference; not a best claim)** · `2026-08-18 · paper v1 snapshot` · [Original source](https://arxiv.org/abs/2608.20317)<br>
 > **Independent 553M-document corpus / GPT-5.6 Sol — Answer accuracy: 80.7%** (Cross-corpus answer accuracy)<br>
-> Selected original-track results; metrics, subsets, and systems are not pooled into one winner. [Original source](https://arxiv.org/abs/2608.20317)<br>
-> From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.
+> <sub>Selected original-track results; metrics, subsets, and systems are not pooled into one winner. <em>From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](browsecomp-plus-cm.md) | **English** · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](browsecomp-plus-cm.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/browsecomp-plus-cm.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

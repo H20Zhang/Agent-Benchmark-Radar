@@ -1,13 +1,15 @@
 # BIRD: text-to-SQL grounded in large, dirty database contents
 
 <!-- RELEASE-REFERENCE:START -->
-> **Historical paper result (not the initial version)** · 2023-11-15 · paper v3<br>
+> [!NOTE]
+> **Historical paper result (not the initial version)** · `2023-11-15 · paper v3` · [Original source](https://arxiv.org/html/2305.03111v3)<br>
 > **ChatGPT + CoT — Test execution accuracy with evidence: 40.08%**<br>
-> V3 Table 2: ChatGPT + CoT with supplied knowledge evidence on the 1,789-question test split. This is neither plain ChatGPT nor the abstract’s GPT-4 54.89%; it is a selected later-version baseline, not an initial-release best claim. [Original source](https://arxiv.org/html/2305.03111v3)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>V3 Table 2: ChatGPT + CoT with supplied knowledge evidence on the 1,789-question test split. This is neither plain ChatGPT nor the abstract’s GPT-4 54.89%; it is a selected later-version baseline, not an initial-release best claim. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](bird.md) | **English** · [Home](../README.en.md) · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](bird.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/bird.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

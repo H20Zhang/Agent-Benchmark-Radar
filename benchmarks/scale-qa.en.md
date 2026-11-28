@@ -1,13 +1,15 @@
 # SCALE-QA: Reconstructing the operative episode in interleaved dialogue
 
 <!-- RELEASE-REFERENCE:START -->
-> **Release result (historical reference; not a best claim)** · 2026-08-26 · paper v1 snapshot<br>
+> [!NOTE]
+> **Release result (historical reference; not a best claim)** · `2026-08-26 · paper v1 snapshot` · [Original source](https://arxiv.org/abs/2608.25655)<br>
 > **Full Context / GPT-4o-mini — Accuracy: 29.8%** (128K Full Context accuracy)<br>
-> Original full-context baseline, not a launch winner inferred from one recorded score. [Original source](https://arxiv.org/abs/2608.25655)<br>
-> From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.
+> <sub>Original full-context baseline, not a launch winner inferred from one recorded score. <em>From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](scale-qa.md) | **English** · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](scale-qa.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/scale-qa.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

@@ -1,13 +1,15 @@
 # The Compaction Cliff: preservation scores, behavior and budget boundaries
 
 <!-- RELEASE-REFERENCE:START -->
-> **Release diagnostic (historical reference)** · 2026-08-24 · paper v1 snapshot<br>
+> [!NOTE]
+> **Release diagnostic (historical reference)** · `2026-08-24 · paper v1 snapshot` · [Original source](https://arxiv.org/html/2608.22752v1)<br>
 > **TypeCompact — Constraint recall after five compaction rounds: 96%** (Constraint recall after five compaction rounds)<br>
-> Five-round constraint-retention diagnostic for the deterministic TypeCompact operator. Claude Sonnet is a separate comparator, not its answer model. The public artifact covers 20 configurations and five nominal 50%-target rounds; 96% is the rounded paper value. [Original source](https://arxiv.org/html/2608.22752v1)<br>
-> The released implementation carries untruncated typed state but truncated LLM text. This diagnostic does not establish equal-feasible-budget superiority or a general safety guarantee. Experiments were not rerun.
+> <sub>Five-round constraint-retention diagnostic for the deterministic TypeCompact operator. Claude Sonnet is a separate comparator, not its answer model. The public artifact covers 20 configurations and five nominal 50%-target rounds; 96% is the rounded paper value. <em>The released implementation carries untruncated typed state but truncated LLM text. This diagnostic does not establish equal-feasible-budget superiority or a general safety guarantee. Experiments were not rerun.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](compaction-cliff.md) | **English**
+<!-- NOTE-NAV:START -->
+[中文](compaction-cliff.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/compaction-cliff.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

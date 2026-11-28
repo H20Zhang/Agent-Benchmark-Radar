@@ -1,13 +1,15 @@
 # SciValidityBench: 记忆使用的科学约束
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时诊断结果（历史参考）** · 首版：2026-10-26<br>
+> [!NOTE]
+> **发布时诊断结果（历史参考）** · `首版：2026-10-26` · [原始来源](https://arxiv.org/html/2610.34767v1)<br>
 > **Qwen3-14B / Flat SSG — Scientific-use-valid decision rate: 0.991**；**Qwen3-14B / SVL — Scientific-use-valid decision rate: 0.981**<br>
-> 表3，Qwen3-14B，温度0；64个TaskSpec各10个seed的科学有效决策率，按TaskSpec等权。非跨系统最佳声明。 [原始来源](https://arxiv.org/html/2610.34767v1)<br>
-> 短合成历史与确定性编译状态；不能推导图序列化普遍更优或真实科学长程记忆能力。
+> <sub>表3，Qwen3-14B，温度0；64个TaskSpec各10个seed的科学有效决策率，按TaskSpec等权。非跨系统最佳声明。<em>短合成历史与确定性编译状态；不能推导图序列化普遍更优或真实科学长程记忆能力。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** · [English](scivaliditybench.en.md) · [Library](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](scivaliditybench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围

@@ -1,13 +1,15 @@
 # MLE-bench：竞赛预测交付与历史奖牌阈值
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2024-10-09 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2024-10-09 · 论文 v1` · [原始来源](https://arxiv.org/abs/2410.07095v1)<br>
 > **o1-preview + AIDE — Competitions with at least bronze: 16.9%**<br>
-> 首版 75 场 Kaggle 竞赛的最佳主实验配置；不是单题准确率或后续延长预算的榜单结果。 [原始来源](https://arxiv.org/abs/2410.07095v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>首版 75 场 Kaggle 竞赛的最佳主实验配置；不是单题准确率或后续延长预算的榜单结果。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](mle-bench.en.md) · [首页](../README.md) · [基准库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](mle-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/mle-bench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

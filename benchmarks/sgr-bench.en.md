@@ -1,13 +1,15 @@
 # SGR-Bench: retrieval state and structured answers on specialist portals
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2026-05 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2026-05 · paper v1` · [Original source](https://arxiv.org/html/2605.22219v1)<br>
 > **GPT-5.5 / CLI agent — Overall Item-F1: 66.18%**; **GPT-5.5 / CLI agent — Overall Row-F1: 43.37%**<br>
-> Best configuration in Tables 2–3 on 100 tasks; item and full-row F1 remain separate metrics. [Original source](https://arxiv.org/html/2605.22219v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Best configuration in Tables 2–3 on 100 tasks; item and full-row F1 remain separate metrics. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](sgr-bench.md) | **English** · [Home](../README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](sgr-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/sgr-bench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

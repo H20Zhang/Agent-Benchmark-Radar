@@ -32,6 +32,7 @@ jobs:
         run: python scripts/refresh_citations_safe.py
         env:
           S2_API_KEY: ${{ secrets.S2_API_KEY }}
+          OPENALEX_MAILTO: ${{ vars.OPENALEX_MAILTO }}
       - name: Validate canonical data and generated README
         run: |
           python -m unittest discover -s tests -v
@@ -41,7 +42,26 @@ jobs:
       - name: Commit verified data and all reader projections together
         shell: bash
         run: |
-          git add data/benchmarks.json README.md README.en.md library/evaluation-recipes.md library/evaluation-recipes.en.md library/results.md library/results.en.md
+          shopt -s nullglob
+          paths=(
+            data/benchmarks.json
+            README.md
+            README.en.md
+            assets/
+            library/
+            docs/opportunities*.md
+            exports/
+            llms.txt
+          )
+          existing=()
+          for path in "${paths[@]}"; do
+            if [ -e "$path" ]; then
+              existing+=("$path")
+            fi
+          done
+          if [ "${#existing[@]}" -gt 0 ]; then
+            git add "${existing[@]}"
+          fi
           if git diff --cached --quiet; then
             exit 0
           fi

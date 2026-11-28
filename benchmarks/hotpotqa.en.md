@@ -1,12 +1,13 @@
 # HotpotQA: making multi-hop evidence composition an explicit evaluation target
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (not yet verified)** · Benchmark recorded date: 2018-10<br>
-> A best result tied to a model, metric, and protocol in the initial release has not yet been verified. [Original source](https://aclanthology.org/D18-1259/)<br>
-> No substitution from a live board, a single baseline, or a later paper; unknown is neither zero nor a claim that the authors reported no results.
+> **Best at release (not yet verified)** · `Benchmark recorded date: 2018-10` · [Original source](https://aclanthology.org/D18-1259/)<br>
+> <sub>A best result tied to a model, metric, and protocol in the initial release has not yet been verified. No substitution from a live board, a single baseline, or a later paper; unknown is neither zero nor a claim that the authors reported no results.</sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](hotpotqa.md) | **English** · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](hotpotqa.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/hotpotqa.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

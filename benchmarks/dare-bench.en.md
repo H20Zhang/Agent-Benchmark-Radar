@@ -1,12 +1,13 @@
 # DARE-bench: separating instruction fidelity from predictive quality
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (not yet verified)** · Benchmark recorded date: 2026-02-27<br>
-> A best result tied to a model, metric, and protocol in the initial release has not yet been verified. [Original source](https://arxiv.org/abs/2602.24288)<br>
-> No substitution from a live board, a single baseline, or a later paper; unknown is neither zero nor a claim that the authors reported no results.
+> **Best at release (not yet verified)** · `Benchmark recorded date: 2026-02-27` · [Original source](https://arxiv.org/abs/2602.24288)<br>
+> <sub>A best result tied to a model, metric, and protocol in the initial release has not yet been verified. No substitution from a live board, a single baseline, or a later paper; unknown is neither zero nor a claim that the authors reported no results.</sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](dare-bench.md) | **English** · [Home](../README.en.md) · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](dare-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

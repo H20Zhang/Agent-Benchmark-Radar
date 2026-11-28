@@ -1,13 +1,15 @@
 # SCALE-QA：从混杂长对话中还原决定当前答案的完整情节
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时结果（历史参考，非最佳声明）** · 2026-08-26 · 论文 v1 快照<br>
+> [!NOTE]
+> **发布时结果（历史参考，非最佳声明）** · `2026-08-26 · 论文 v1 快照` · [原始来源](https://arxiv.org/abs/2608.25655)<br>
 > **Full Context / GPT-4o-mini — Accuracy: 29.8%** (128K Full Context 准确率)<br>
-> 原文全上下文基线；不把单条已记录成绩当成首发榜首。 [原始来源](https://arxiv.org/abs/2608.25655)<br>
-> 来自此前保存的原论文结果记录，仅作历史参考；本次未重跑实验，也不声明当前最佳。
+> <sub>原文全上下文基线；不把单条已记录成绩当成首发榜首。<em>来自此前保存的原论文结果记录，仅作历史参考；本次未重跑实验，也不声明当前最佳。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](scale-qa.en.md) · [基准库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](scale-qa.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/scale-qa.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

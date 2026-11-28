@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
-import subprocess
 import argparse
 import html
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from datetime import date
@@ -18,13 +18,17 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "data" / "benchmarks.json"
-README_ZH = ROOT / "README.md"
-README_EN = ROOT / "README.en.md"
+
 S2_BATCH = "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,citationCount,url,externalIds"
 S2_MATCH = "https://api.semanticscholar.org/graph/v1/paper/search/match"
 S2_SEARCH = "https://api.semanticscholar.org/graph/v1/paper/search"
-AREA_LABELS = ("agent-memory", "rag", "data-agent")
-BENCHMARK_ID_RE = re.compile(r"<!--\s*benchmark-id:([a-z0-9-]+)\s*-->")
+S2_BATCH_SIZE = 100
+
+OPENALEX_WORKS = "https://api.openalex.org/works"
+OPENALEX_BATCH_SIZE = 40
+DEFAULT_OPENALEX_MAILTO = "agent-benchmark-radar@users.noreply.github.com"
+
+TRANSIENT_HTTP_STATUS = {429, 500, 502, 503, 504}
 
 
 def _s2_external_id(record: dict[str, object]) -> str | None:
@@ -56,17 +60,70 @@ def _s2_external_id(record: dict[str, object]) -> str | None:
     return None
 
 
+def _normalize_doi(doi: str) -> str:
+    value = doi.strip()
+    lower = value.casefold()
+    for prefix in ("https://doi.org/", "http://doi.org/", "https://dx.doi.org/", "http://dx.doi.org/", "doi:"):
+        if lower.startswith(prefix):
+            value = value[len(prefix) :]
+            break
+    return value.strip().casefold()
+
+
+def _url_to_doi(url: str) -> str | None:
+    cleaned = url.strip()
+    if not cleaned:
+        return None
+    parsed = urlsplit(cleaned)
+    host = parsed.netloc.lower()
+    path = parsed.path.strip("/")
+
+    if host.endswith("arxiv.org"):
+        match = re.search(r"(?:^|/)(?:abs|pdf)/([^/?#]+)", parsed.path)
+        if match:
+            arxiv_id = match.group(1).removesuffix(".pdf")
+            arxiv_id = re.sub(r"v\d+$", "", arxiv_id)
+            return f"10.48550/arxiv.{arxiv_id.lower()}"
+    if host.endswith("aclanthology.org") and path:
+        anthology_id = path.split("/")[0].removesuffix(".pdf")
+        if anthology_id:
+            return f"10.18653/v1/{anthology_id}"
+    if host.endswith("doi.org") and path:
+        return path
+    return None
+
+
+def _openalex_doi(record: dict[str, object]) -> str | None:
+    artifacts = record.get("artifacts")
+    if not isinstance(artifacts, dict):
+        return None
+    for key in ("preprint", "paper"):
+        candidate = artifacts.get(key)
+        if isinstance(candidate, str) and candidate.strip():
+            doi = _url_to_doi(candidate)
+            if doi:
+                return doi
+    return None
+
+
+def _openalex_mailto() -> str:
+    return os.environ.get("OPENALEX_MAILTO", "").strip() or DEFAULT_OPENALEX_MAILTO
+
+
 def _request_json(url: str, *, payload: dict[str, object] | None = None) -> object:
     body = None if payload is None else json.dumps(payload).encode("utf-8")
+    host = urlsplit(url).netloc.lower()
+    mailto = _openalex_mailto()
     headers = {
         "Accept": "application/json",
-        "User-Agent": "Agent-Benchmark-Radar/1.0 (+https://github.com/H20Zhang/Agent-Benchmark-Radar)",
+        "User-Agent": f"Agent-Benchmark-Radar/1.0 (+https://github.com/H20Zhang/Agent-Benchmark-Radar; mailto:{mailto})",
     }
     if body is not None:
         headers["Content-Type"] = "application/json"
-    api_key = os.environ.get("S2_API_KEY")
-    if api_key:
-        headers["x-api-key"] = api_key
+    if host.endswith("semanticscholar.org"):
+        api_key = os.environ.get("S2_API_KEY")
+        if api_key:
+            headers["x-api-key"] = api_key
     request = Request(url, data=body, headers=headers, method="POST" if body is not None else "GET")
 
     delay = 2.0
@@ -77,7 +134,7 @@ def _request_json(url: str, *, payload: dict[str, object] | None = None) -> obje
                 return json.loads(response.read().decode("utf-8"))
         except HTTPError as exc:
             last_error = exc
-            if exc.code not in {429, 500, 502, 503, 504} or attempt == 3:
+            if exc.code not in TRANSIENT_HTTP_STATUS or attempt == 3:
                 raise
         except URLError as exc:
             last_error = exc
@@ -117,7 +174,7 @@ def _request_text(url: str) -> str:
                 return response.read().decode("utf-8", errors="replace")
         except HTTPError as exc:
             last_error = exc
-            if exc.code not in {429, 500, 502, 503, 504} or attempt == 3:
+            if exc.code not in TRANSIENT_HTTP_STATUS or attempt == 3:
                 raise
         except URLError as exc:
             last_error = exc
@@ -214,6 +271,7 @@ def _valid_cached_citation(value: object) -> bool:
         isinstance(value, dict)
         and value.get("status") == "ok"
         and isinstance(value.get("count"), int)
+        and not isinstance(value.get("count"), bool)
         and value.get("count") >= 0
         and isinstance(value.get("paper_id"), str)
         and bool(value.get("paper_id"))
@@ -222,242 +280,304 @@ def _valid_cached_citation(value: object) -> bool:
     )
 
 
-def _refresh_citations(records: list[dict[str, object]], today: str) -> bool:
-    indexed: list[tuple[dict[str, object], str]] = []
-    changed = False
-    for record in records:
-        external_id = _s2_external_id(record)
-        if external_id is None:
-            artifacts = record.get("artifacts")
-            has_paper = isinstance(artifacts, dict) and bool(artifacts.get("paper"))
-            if has_paper and _valid_cached_citation(record.get("citations")):
+def _s2_citation(paper: object, today: str) -> dict[str, object] | None:
+    if not isinstance(paper, dict):
+        return None
+    count = paper.get("citationCount")
+    paper_id = paper.get("paperId")
+    paper_url = paper.get("url")
+    if (
+        not isinstance(count, int)
+        or isinstance(count, bool)
+        or count < 0
+        or not isinstance(paper_id, str)
+        or not paper_id.strip()
+    ):
+        return None
+    clean_id = paper_id.strip()
+    return {
+        "count": count,
+        "source": "semantic-scholar",
+        "updated_at": today,
+        "status": "ok",
+        "paper_id": clean_id,
+        "url": paper_url if isinstance(paper_url, str) and paper_url.strip() else f"https://www.semanticscholar.org/paper/{clean_id}",
+    }
+
+
+def _openalex_citation(work: object, today: str) -> dict[str, object] | None:
+    if not isinstance(work, dict):
+        return None
+    count = work.get("cited_by_count")
+    work_id = work.get("id")
+    if (
+        not isinstance(count, int)
+        or isinstance(count, bool)
+        or count < 0
+        or not isinstance(work_id, str)
+        or not work_id.strip()
+    ):
+        return None
+    clean_url = work_id.strip()
+    paper_id = clean_url.rstrip("/").rsplit("/", 1)[-1]
+    if not paper_id:
+        return None
+    return {
+        "count": count,
+        "source": "openalex",
+        "updated_at": today,
+        "status": "ok",
+        "paper_id": paper_id,
+        "url": clean_url,
+    }
+
+
+def _unmatched_citation(source: str, today: str, *, status: str = "unmatched") -> dict[str, object]:
+    return {
+        "count": None,
+        "source": source,
+        "updated_at": today,
+        "status": status,
+        "paper_id": None,
+        "url": None,
+    }
+
+
+def _s2_batch_lookup(indexed: list[tuple[dict[str, object], str]]) -> list[object]:
+    results: list[object] = []
+    for start in range(0, len(indexed), S2_BATCH_SIZE):
+        chunk = indexed[start : start + S2_BATCH_SIZE]
+        response = _request_json(S2_BATCH, payload={"ids": [external_id for _, external_id in chunk]})
+        if not isinstance(response, list) or len(response) != len(chunk):
+            raise RuntimeError("Semantic Scholar batch response shape drift")
+        results.extend(response)
+    return results
+
+
+def _openalex_batch_lookup(
+    records_with_ids: list[tuple[dict[str, object], str]],
+    *,
+    strict: bool = True,
+) -> dict[str, dict[str, object]]:
+    unique_dois: list[str] = []
+    seen: set[str] = set()
+    for _record, doi in records_with_ids:
+        norm = _normalize_doi(doi)
+        if norm and norm not in seen:
+            seen.add(norm)
+            unique_dois.append(norm)
+
+    works_by_doi: dict[str, dict[str, object]] = {}
+    mailto = _openalex_mailto()
+    for chunk_index, start in enumerate(range(0, len(unique_dois), OPENALEX_BATCH_SIZE)):
+        chunk = unique_dois[start : start + OPENALEX_BATCH_SIZE]
+        filter_value = "|".join(f"https://doi.org/{doi}" for doi in chunk)
+        query = urlencode(
+            {
+                "filter": f"doi:{filter_value}",
+                "per-page": "50",
+                "select": "id,doi,cited_by_count,title",
+                "mailto": mailto,
+            },
+            safe=":|/,",
+        )
+        url = f"{OPENALEX_WORKS}?{query}"
+        if chunk_index > 0:
+            time.sleep(0.2)
+        try:
+            response = _request_json(url)
+        except (HTTPError, URLError, TimeoutError):
+            if strict:
+                raise
+            break
+
+        if not isinstance(response, dict) or not isinstance(response.get("results"), list):
+            if strict:
+                raise RuntimeError("OpenAlex response shape drift")
+            continue
+
+        for work in response["results"]:
+            if not isinstance(work, dict):
                 continue
-            desired = {
-                "count": None,
-                "source": "semantic-scholar",
-                "updated_at": today,
-                "status": "unmatched" if has_paper else "no-paper",
-                "paper_id": None,
-                "url": None,
-            }
-            if record.get("citations") != desired:
-                record["citations"] = desired
-                changed = True
-        else:
-            indexed.append((record, external_id))
-
-    if not indexed:
-        return changed
-
-    response = _request_json(S2_BATCH, payload={"ids": [external_id for _, external_id in indexed]})
-    if not isinstance(response, list) or len(response) != len(indexed):
-        raise RuntimeError("Semantic Scholar batch response shape drift")
-
-    for (record, _external_id), paper in zip(indexed, response):
-        if not isinstance(paper, dict):
-            paper = _s2_title_fallback(record)
-        if not isinstance(paper, dict):
-            if _valid_cached_citation(record.get("citations")):
+            raw_doi = work.get("doi")
+            if not isinstance(raw_doi, str) or not raw_doi.strip():
                 continue
-            desired = {
-                "count": None,
-                "source": "semantic-scholar",
-                "updated_at": today,
-                "status": "unmatched",
-                "paper_id": None,
-                "url": None,
-            }
-        else:
-            count = paper.get("citationCount")
-            paper_id = paper.get("paperId")
-            paper_url = paper.get("url")
-            if not isinstance(count, int) or count < 0 or not isinstance(paper_id, str):
-                if _valid_cached_citation(record.get("citations")):
-                    continue
-                desired = {
-                    "count": None,
-                    "source": "semantic-scholar",
-                    "updated_at": today,
-                    "status": "unmatched",
-                    "paper_id": None,
-                    "url": None,
-                }
-            else:
-                desired = {
-                    "count": count,
-                    "source": "semantic-scholar",
-                    "updated_at": today,
-                    "status": "ok",
-                    "paper_id": paper_id,
-                    "url": paper_url if isinstance(paper_url, str) else f"https://www.semanticscholar.org/paper/{paper_id}",
-                }
-        if record.get("citations") != desired:
-            record["citations"] = desired
-            changed = True
-    return changed
+            norm_doi = _normalize_doi(raw_doi)
+            if norm_doi:
+                works_by_doi[norm_doi] = work
+    return works_by_doi
 
 
-def _citation_cell(record: dict[str, object]) -> str:
-    citation = record.get("citations")
-    if not isinstance(citation, dict) or citation.get("status") != "ok":
-        return "—"
-    count = citation.get("count")
-    if not isinstance(count, int):
-        return "—"
-    display = f"{count:,}"
-    target = citation.get("url")
-    return f"[{display}]({target})" if isinstance(target, str) and target else display
+def _has_paper_artifact(record: dict[str, object]) -> bool:
+    artifacts = record.get("artifacts")
+    return isinstance(artifacts, dict) and bool(artifacts.get("paper") or artifacts.get("preprint"))
 
 
-def _patch_area_block(block: str, records_by_id: dict[str, dict[str, object]], language: str) -> str:
-    out: list[str] = []
-    header_done = False
-    separator_done = False
-    for line in block.splitlines(keepends=True):
-        newline = "\n" if line.endswith("\n") else ""
-        raw = line[:-1] if newline else line
-        visible = raw.strip()
-        if visible.startswith("|") and visible.endswith("|"):
-            cells = [cell.strip() for cell in visible.split("|")[1:-1]]
-            if not header_done:
-                expected_header = "引用数 (S2)" if language == "zh" else "Citations (S2)"
-                if len(cells) == 4:
-                    cells.insert(2, expected_header)
-                elif len(cells) == 5:
-                    cells[2] = expected_header
-                raw = "| " + " | ".join(cells) + " |"
-                header_done = True
-                out.append(raw + newline)
-                continue
-            if not separator_done and all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells):
-                if len(cells) == 4:
-                    cells.insert(2, "---:")
-                elif len(cells) == 5:
-                    cells[2] = "---:"
-                raw = "|" + "|".join(cells) + "|"
-                separator_done = True
-                out.append(raw + newline)
-                continue
-            identities = BENCHMARK_ID_RE.findall(raw)
-            if len(identities) == 1:
-                record = records_by_id.get(identities[0])
-                if record is None:
-                    raise RuntimeError(f"README row has unknown benchmark id {identities[0]}")
-                if len(cells) == 4:
-                    cells.insert(2, _citation_cell(record))
-                elif len(cells) == 5:
-                    cells[2] = _citation_cell(record)
-                else:
-                    raise RuntimeError(f"unexpected area-table column count {len(cells)} for {identities[0]}")
-                raw = "| " + " | ".join(cells) + " |"
-        out.append(raw + newline)
-    return "".join(out)
-
-
-def _citation_note(language: str, today: str) -> str:
-    if language == "zh":
-        body = f"引用数来自 Semantic Scholar，最后刷新 **{today}**；`—` 标记以代码或数据为主要入口、论文匹配仍在核验的记录。引用数呈现影响力背景，阶段由测量演进判断。"
-    else:
-        body = f"Citation counts are from Semantic Scholar, last refreshed **{today}**; `—` marks records led by a code or data entry while paper matching remains under verification. Counts provide adoption context; measurement evolution determines stage labels."
-    return f"<!-- CITATION-META:START -->\n{body}\n<!-- CITATION-META:END -->"
-
-
-def _patch_readme(path: Path, records: list[dict[str, object]], language: str, today: str) -> bool:
-    original = path.read_text(encoding="utf-8")
-    text = original
-    records_by_id = {str(record.get("id")): record for record in records}
-    for area in AREA_LABELS:
-        label = f"TABLE-FIRST:AREA:{area}"
-        start_marker = f"<!-- {label}:START -->"
-        end_marker = f"<!-- {label}:END -->"
-        if text.count(start_marker) != 1 or text.count(end_marker) != 1:
-            raise RuntimeError(f"{path.name}: malformed {label} block")
-        prefix, rest = text.split(start_marker, 1)
-        block, suffix = rest.split(end_marker, 1)
-        text = prefix + start_marker + _patch_area_block(block, records_by_id, language) + end_marker + suffix
-
-    note = _citation_note(language, today)
-    note_re = re.compile(r"<!-- CITATION-META:START -->.*?<!-- CITATION-META:END -->", re.S)
-    if note_re.search(text):
-        text = note_re.sub(note, text, count=1)
-    else:
-        first_area = "### Agent Memory"
-        if first_area not in text:
-            raise RuntimeError(f"{path.name}: cannot locate first complete-area heading")
-        text = text.replace(first_area, note + "\n\n" + first_area, 1)
-
-    if text != original:
-        path.write_text(text, encoding="utf-8")
+def _apply_citation(record: dict[str, object], desired: dict[str, object]) -> bool:
+    if record.get("citations") != desired:
+        record["citations"] = desired
         return True
     return False
 
 
-def _migrate_contract() -> bool:
+def _apply_non_indexed(records: list[dict[str, object]], source: str, today: str) -> bool:
     changed = False
-
-    validator = ROOT / "scripts" / "validate_reading.py"
-    text = validator.read_text(encoding="utf-8")
-    old = '''            for line in block.splitlines():\n                visible = strip_html_comments(line).strip()\n                if visible.startswith("|") and visible.endswith("|"):\n                    cells = visible.split("|")[1:-1]\n                    if len(cells) != 4:\n                        errors.append(f"{language}: {label} must have exactly four visible columns")\n                        break\n'''
-    new = '''            expected_columns = 4 if label == "TABLE-FIRST:RECENT" else 5\n            for line in block.splitlines():\n                visible = strip_html_comments(line).strip()\n                if visible.startswith("|") and visible.endswith("|"):\n                    cells = visible.split("|")[1:-1]\n                    if len(cells) != expected_columns:\n                        errors.append(\n                            f"{language}: {label} must have exactly {expected_columns} visible columns"\n                        )\n                        break\n'''
-    if old in text:
-        validator.write_text(text.replace(old, new, 1), encoding="utf-8")
-        changed = True
-    elif new not in text:
-        raise RuntimeError("validate_reading.py table-column contract changed unexpectedly")
-
-    test_path = ROOT / "tests" / "test_table_first_readme.py"
-    text = test_path.read_text(encoding="utf-8")
-    old = '''                    for line in block.splitlines():\n                        visible = line.split("<!--", 1)[0].strip()\n                        if visible.startswith("|") and visible.endswith("|"):\n                            self.assertEqual(4, len(visible.split("|")[1:-1]), (language, label, line))\n'''
-    new = '''                    expected_columns = 4 if label == "TABLE-FIRST:RECENT" else 5\n                    for line in block.splitlines():\n                        visible = line.split("<!--", 1)[0].strip()\n                        if visible.startswith("|") and visible.endswith("|"):\n                            self.assertEqual(\n                                expected_columns,\n                                len(visible.split("|")[1:-1]),\n                                (language, label, line),\n                            )\n'''
-    if old in text:
-        test_path.write_text(text.replace(old, new, 1), encoding="utf-8")
-        changed = True
-    elif new not in text:
-        raise RuntimeError("test_table_first_readme.py table-column contract changed unexpectedly")
-
-    schema = ROOT / "SCHEMA.md"
-    text = schema.read_text(encoding="utf-8")
-    marker = "## Citation metadata"
-    if marker not in text:
-        insertion = '''\n## Citation metadata\n\nEvery registry record carries a `citations` object so the complete area tables can expose a consistent, auditable influence signal without turning citation count into a quality ranking:\n\n- `count`: Semantic Scholar citation count, or `null` when no paper can be matched;\n- `source`: currently `semantic-scholar`;\n- `updated_at`: `YYYY-MM-DD` refresh date;\n- `status`: `ok`, `no-paper`, or `unmatched`;\n- `paper_id` and `url`: the resolved Semantic Scholar paper identity when `status=ok`.\n\nA real zero must remain `0`; unknown is `null`. Citation count is age- and source-dependent context only. It must not determine `importance`, `evolution_role`, genealogy, or frontier status.\n'''
-        text = text.replace("\n## Evolution role\n", insertion + "\n## Evolution role\n", 1)
-        schema.write_text(text, encoding="utf-8")
-        changed = True
-
-    workflow = ROOT / "docs" / "DAILY_WORKFLOW.md"
-    text = workflow.read_text(encoding="utf-8")
-    needle = "1. Update `data/benchmarks.json` first, preserving canonical identity, aliases/version lineage, source release precision, area, role, capabilities, environment, protocol, scale, measurement strength, coverage gap, confounders, artifacts, verification time, and v2 provenance."
-    replacement = "1. Update `data/benchmarks.json` first, preserving canonical identity, aliases/version lineage, source release precision, area, role, capabilities, environment, protocol, scale, measurement strength, coverage gap, confounders, artifacts, citation metadata, verification time, and v2 provenance. Citation counts use Semantic Scholar and may be refreshed mechanically without changing editorial role/importance."
-    if needle in text:
-        text = text.replace(needle, replacement, 1)
-        changed = True
-    elif replacement not in text:
-        raise RuntimeError("DAILY_WORKFLOW canonical-location text changed unexpectedly")
-    needle = "3. **Complete area tables in README** — every canonical Agent Memory, RAG / Agentic Retrieval, and Data Agent record remains directly scannable in the main page. Each row has one concise `What it tests / 考察内容` description rather than a second change/explanation column. Do not replace these tables with links to the Library."
-    replacement = "3. **Complete area tables in README** — every canonical Agent Memory, RAG / Agentic Retrieval, and Data Agent record remains directly scannable in the main page. Each row has stage, benchmark, Semantic Scholar citation count, release time, and one concise `What it tests / 考察内容` description. Citation count is context only and must not drive stage ordering. Do not replace these tables with links to the Library."
-    if needle in text:
-        text = text.replace(needle, replacement, 1)
-        changed = True
-    elif replacement not in text:
-        raise RuntimeError("DAILY_WORKFLOW reader-projection text changed unexpectedly")
-    workflow.write_text(text, encoding="utf-8")
+    for record in records:
+        has_paper = _has_paper_artifact(record)
+        if has_paper and _valid_cached_citation(record.get("citations")):
+            continue
+        desired = _unmatched_citation(source, today, status="unmatched" if has_paper else "no-paper")
+        changed |= _apply_citation(record, desired)
     return changed
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--migrate", action="store_true", help="update the reader/validator contract once")
+def _apply_openalex_targets(
+    oa_targets: list[tuple[dict[str, object], str]],
+    works_by_doi: dict[str, dict[str, object]],
+    today: str,
+) -> bool:
+    changed = False
+    for record, doi in oa_targets:
+        citation = _openalex_citation(works_by_doi.get(_normalize_doi(doi)), today)
+        if citation is not None:
+            changed |= _apply_citation(record, citation)
+        elif not _valid_cached_citation(record.get("citations")):
+            changed |= _apply_citation(record, _unmatched_citation("openalex", today))
+    return changed
+
+
+def _refresh_citations(records: list[dict[str, object]], today: str, *, source: str = "auto") -> bool:
+    if source not in {"auto", "s2", "openalex"}:
+        raise ValueError(f"unsupported citation source: {source}")
+
+    changed = False
+    if source == "openalex":
+        oa_targets: list[tuple[dict[str, object], str]] = []
+        non_indexed: list[dict[str, object]] = []
+        for record in records:
+            doi = _openalex_doi(record)
+            if doi is None:
+                non_indexed.append(record)
+            else:
+                oa_targets.append((record, doi))
+
+        works_by_doi = _openalex_batch_lookup(oa_targets, strict=True) if oa_targets else {}
+        changed |= _apply_non_indexed(non_indexed, "openalex", today)
+        changed |= _apply_openalex_targets(oa_targets, works_by_doi, today)
+        return changed
+
+    indexed: list[tuple[dict[str, object], str]] = []
+    non_indexed: list[dict[str, object]] = []
+    for record in records:
+        external_id = _s2_external_id(record)
+        if external_id is None:
+            non_indexed.append(record)
+        else:
+            indexed.append((record, external_id))
+
+    s2_response: list[object] | None = None
+    s2_error: Exception | None = None
+    if indexed:
+        try:
+            s2_response = _s2_batch_lookup(indexed)
+        except HTTPError as exc:
+            if source != "auto" or exc.code not in TRANSIENT_HTTP_STATUS:
+                raise
+            s2_error = exc
+        except (URLError, TimeoutError) as exc:
+            if source != "auto":
+                raise
+            s2_error = exc
+
+    if s2_error is not None:
+        oa_targets: list[tuple[dict[str, object], str]] = []
+        oa_unmappable: list[dict[str, object]] = []
+        for record, _external_id in indexed:
+            doi = _openalex_doi(record)
+            if doi is not None:
+                oa_targets.append((record, doi))
+            else:
+                oa_unmappable.append(record)
+        if not oa_targets:
+            raise s2_error
+
+        print(
+            f"Semantic Scholar unavailable ({s2_error}); falling back to OpenAlex for {len(oa_targets)} records.",
+            file=sys.stderr,
+        )
+        works_by_doi = _openalex_batch_lookup(oa_targets, strict=True)
+        changed |= _apply_non_indexed(non_indexed, "openalex", today)
+        changed |= _apply_openalex_targets(oa_targets, works_by_doi, today)
+        for record in oa_unmappable:
+            if not _valid_cached_citation(record.get("citations")) and not isinstance(record.get("citations"), dict):
+                changed |= _apply_citation(record, _unmatched_citation("openalex", today))
+        return changed
+
+    changed |= _apply_non_indexed(non_indexed, "semantic-scholar", today)
+    if not indexed or s2_response is None:
+        return changed
+
+    s2_unmatched: list[dict[str, object]] = []
+    for (record, _external_id), paper in zip(indexed, s2_response):
+        if not isinstance(paper, dict):
+            paper = _s2_title_fallback(record)
+        citation = _s2_citation(paper, today)
+        if citation is not None:
+            changed |= _apply_citation(record, citation)
+        else:
+            s2_unmatched.append(record)
+
+    if s2_unmatched:
+        works_by_doi: dict[str, dict[str, object]] = {}
+        if source == "auto":
+            oa_fallback_targets = [
+                (record, doi)
+                for record in s2_unmatched
+                if (doi := _openalex_doi(record)) is not None
+            ]
+            if oa_fallback_targets:
+                works_by_doi = _openalex_batch_lookup(oa_fallback_targets, strict=False)
+
+        for record in s2_unmatched:
+            oa_citation: dict[str, object] | None = None
+            if source == "auto":
+                doi = _openalex_doi(record)
+                if doi is not None:
+                    oa_citation = _openalex_citation(works_by_doi.get(_normalize_doi(doi)), today)
+            if oa_citation is not None:
+                changed |= _apply_citation(record, oa_citation)
+            elif not _valid_cached_citation(record.get("citations")):
+                changed |= _apply_citation(record, _unmatched_citation("semantic-scholar", today))
+
+    return changed
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Refresh benchmark citation metadata.")
+    parser.add_argument("--migrate", action="store_true", help="retired compatibility flag (no-op)")
     parser.add_argument("--date", default=date.today().isoformat(), help="citation refresh date (YYYY-MM-DD)")
-    args = parser.parse_args()
+    parser.add_argument(
+        "--source",
+        choices=("auto", "s2", "openalex"),
+        default="auto",
+        help="citation provider strategy: auto (S2 primary with OpenAlex fallback), s2, or openalex",
+    )
+    parser.add_argument(
+        "--no-render",
+        action="store_true",
+        help="skip running scripts/render-readme.mjs after updating data/benchmarks.json",
+    )
+    args = parser.parse_args(argv)
 
     records = json.loads(REGISTRY.read_text(encoding="utf-8"))
     if not isinstance(records, list):
         raise RuntimeError("benchmark registry must be a JSON array")
 
-    changed = _refresh_citations(records, args.date)
+    changed = _refresh_citations(records, args.date, source=args.source)
     if changed:
-        REGISTRY.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    subprocess.run(["node", str(ROOT / "scripts/render-readme.mjs")], check=True)
+        REGISTRY.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    if not args.no_render:
+        subprocess.run(["node", str(ROOT / "scripts/render-readme.mjs")], check=True)
     if args.migrate:
         print("Legacy --migrate is retired; README-first generation is already active.")
 

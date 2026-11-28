@@ -1,13 +1,15 @@
 # SearchAuditBench：失败轨迹诊断与修复续跑的分开评测
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2026-08 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2026-08 · 论文 v1` · [原始来源](https://arxiv.org/html/2608.05212v1)<br>
 > **SearchAuditor / GPT-5.5 — Full Pass Score (FPS): 32.26%**；**SearchAuditor / GPT-5.5 — CS-Strict: 44.89%**<br>
-> 表 2 的轨迹审计配置最佳；FPS 判完整审计、CS-Strict 判关键错误步骤，不是搜索任务最终答案成功率。 [原始来源](https://arxiv.org/html/2608.05212v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>表 2 的轨迹审计配置最佳；FPS 判完整审计、CS-Strict 判关键错误步骤，不是搜索任务最终答案成功率。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](searchauditbench.en.md) · [主入口](../README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](searchauditbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/searchauditbench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

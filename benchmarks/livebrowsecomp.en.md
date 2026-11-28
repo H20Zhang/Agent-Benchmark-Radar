@@ -1,13 +1,15 @@
 # LiveBrowseComp: recent long-tail facts and search-dependence diagnostics
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2026-05 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2026-05 · paper v1` · [Original source](https://arxiv.org/html/2605.28721v1)<br>
 > **GPT-5.4 / search-augmented agent — LiveBrowseComp avg@4: 43.2%**<br>
-> Best LiveBrowseComp average accuracy in Tables 3 and 5; avg@4 is not success on any of four attempts (pass@4). [Original source](https://arxiv.org/html/2605.28721v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Best LiveBrowseComp average accuracy in Tables 3 and 5; avg@4 is not success on any of four attempts (pass@4). <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](livebrowsecomp.md) | **English** · [Home](../README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](livebrowsecomp.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/livebrowsecomp.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

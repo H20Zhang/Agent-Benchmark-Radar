@@ -1,7 +1,10 @@
 from contextlib import redirect_stderr
 import io
+import json
+import os
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
@@ -41,6 +44,86 @@ class ScheduledCitationRefreshTests(unittest.TestCase):
         with patch.object(scheduled.updater, "main", return_value=0) as refresh:
             self.assertEqual(0, scheduled.run())
             refresh.assert_called_once()
+
+    def test_staleness_warning_emitted_and_written_to_step_summary(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            registry = Path(tmpdir) / "benchmarks.json"
+            summary = Path(tmpdir) / "step_summary.md"
+            registry.write_text(
+                json.dumps(
+                    [
+                        {
+                            "id": "old-ok",
+                            "citations": {
+                                "count": 10,
+                                "source": "semantic-scholar",
+                                "updated_at": "2026-09-01",
+                                "status": "ok",
+                                "paper_id": "p1",
+                                "url": "https://www.semanticscholar.org/paper/p1",
+                            },
+                        },
+                        {
+                            "id": "newer-unmatched",
+                            "citations": {
+                                "count": None,
+                                "source": "semantic-scholar",
+                                "updated_at": "2026-09-30",
+                                "status": "unmatched",
+                                "paper_id": None,
+                                "url": None,
+                            },
+                        },
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            output = io.StringIO()
+            with patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(summary)}), redirect_stderr(output):
+                report = scheduled.check_citation_staleness(registry, today="2026-10-01", max_age_days=21)
+
+            self.assertTrue(report["stale"])
+            self.assertEqual("2026-09-01", report["latest_updated_at"])
+            self.assertEqual(30, report["age_days"])
+            self.assertEqual(1, report["ok_count"])
+            self.assertIn("::warning::Citation metadata is stale:", output.getvalue())
+            self.assertTrue(summary.exists())
+            summary_text = summary.read_text(encoding="utf-8")
+            self.assertIn("Citation Refresh Staleness Warning", summary_text)
+            self.assertIn("2026-09-01", summary_text)
+            self.assertIn("30 days old", summary_text)
+
+    def test_fresh_citations_emit_no_staleness_warning(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            registry = Path(tmpdir) / "benchmarks.json"
+            summary = Path(tmpdir) / "step_summary.md"
+            registry.write_text(
+                json.dumps(
+                    [
+                        {
+                            "id": "fresh-ok",
+                            "citations": {
+                                "count": 5,
+                                "source": "openalex",
+                                "updated_at": "2026-09-25",
+                                "status": "ok",
+                                "paper_id": "W123",
+                                "url": "https://openalex.org/W123",
+                            },
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            output = io.StringIO()
+            with patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(summary)}), redirect_stderr(output):
+                report = scheduled.check_citation_staleness(registry, today="2026-10-01", max_age_days=21)
+
+            self.assertFalse(report["stale"])
+            self.assertEqual("2026-09-25", report["latest_updated_at"])
+            self.assertEqual(6, report["age_days"])
+            self.assertEqual("", output.getvalue())
+            self.assertFalse(summary.exists())
 
 
 if __name__ == "__main__":

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="hero-en-dark-title hero-en-dark-desc">
+  <title id="hero-en-dark-title">Agent Benchmark Radar — Bilingual Evidence-First Benchmark Registry</title>
+  <desc id="hero-en-dark-desc">153 benchmarks across Agent Memory, RAG / Retrieval, and Data Agents, 306 bilingual notes, discovery scan 2026-11-17.</desc>
+  <defs>
+    <clipPath id="hero-en-dark-clip">
+      <rect x="0.5" y="0.5" width="1199" height="259" rx="14"/>
+    </clipPath>
+    <linearGradient id="hero-en-dark-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="58%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="hero-en-dark-wash-a" cx="84%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#1E1B4B" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hero-en-dark-wash-b" cx="94%" cy="88%" r="42%">
+      <stop offset="0%" stop-color="#042F2E" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#042F2E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hero-en-dark-sweep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.01"/>
+    </linearGradient>
+    <pattern id="hero-en-dark-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#475569" fill-opacity="0.22"/>
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#hero-en-dark-clip)">
+    <rect x="0" y="0" width="1200" height="260" fill="url(#hero-en-dark-bg)"/>
+    <rect x="0" y="0" width="1200" height="260" fill="url(#hero-en-dark-wash-a)"/>
+    <rect x="0" y="0" width="1200" height="260" fill="url(#hero-en-dark-wash-b)"/>
+    <rect x="850" y="0" width="350" height="260" fill="url(#hero-en-dark-dots)"/>
+
+    <!-- Radar geometry -->
+    <g transform="translate(1022, 132)">
+      <path d="M 0 0 L 0 -168 A 168 168 0 0 1 145.5 -84 Z" fill="url(#hero-en-dark-sweep)"/>
+      <circle cx="0" cy="0" r="42" fill="none" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1" />
+      <circle cx="0" cy="0" r="84" fill="none" stroke="#38BDF8" stroke-opacity="0.215" stroke-width="1" stroke-dasharray="4 4"/>
+      <circle cx="0" cy="0" r="126" fill="none" stroke="#38BDF8" stroke-opacity="0.19" stroke-width="1" />
+      <circle cx="0" cy="0" r="168" fill="none" stroke="#38BDF8" stroke-opacity="0.16499999999999998" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="-180" y1="0" x2="180" y2="0" stroke="#475569" stroke-opacity="0.22" stroke-width="1"/>
+      <line x1="0" y1="-180" x2="0" y2="180" stroke="#475569" stroke-opacity="0.22" stroke-width="1"/>
+      <line x1="-120" y1="-120" x2="120" y2="120" stroke="#475569" stroke-opacity="0.12" stroke-width="1"/>
+      <line x1="120" y1="-120" x2="-120" y2="120" stroke="#475569" stroke-opacity="0.12" stroke-width="1"/>
+
+      <!-- Coordinate ticks -->
+      <line x1="0" y1="-172" x2="0" y2="-164" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
+      <line x1="164" y1="0" x2="172" y2="0" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
+      <line x1="-172" y1="0" x2="-164" y2="0" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
+
+      <!-- Domain signal blips -->
+      <circle cx="-54" cy="-64" r="10" fill="#818CF8" fill-opacity="0.16"/>
+      <circle cx="-54" cy="-64" r="4.5" fill="#818CF8"/>
+      <circle cx="72" cy="-38" r="10" fill="#2DD4BF" fill-opacity="0.16"/>
+      <circle cx="72" cy="-38" r="4.5" fill="#2DD4BF"/>
+      <circle cx="28" cy="68" r="10" fill="#FBBF24" fill-opacity="0.16"/>
+      <circle cx="28" cy="68" r="4.5" fill="#FBBF24"/>
+      <circle cx="-88" cy="36" r="3" fill="#38BDF8" fill-opacity="0.75"/>
+      <circle cx="104" cy="42" r="2.5" fill="#2DD4BF" fill-opacity="0.65"/>
+      <circle cx="0" cy="0" r="4" fill="#38BDF8"/>
+
+      <!-- Subtle axis labels -->
+      <text x="-76" y="-82" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" text-anchor="middle">MEM · 57</text>
+      <text x="94" y="-56" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" text-anchor="middle">RAG · 56</text>
+      <text x="58" y="88" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" text-anchor="middle">DATA · 40</text>
+    </g>
+
+    <!-- Eyebrow pill -->
+    <g transform="translate(44, 34)">
+      <rect x="0" y="0" width="268" height="26" rx="13" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+      <circle cx="14" cy="13" r="3.5" fill="#818CF8"/>
+      <text x="26" y="17" fill="#7DD3FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">AGENT EVALUATION RADAR · BILINGUAL</text>
+    </g>
+
+    <!-- Main wordmark -->
+    <text x="44" y="108" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8">Agent Benchmark <tspan fill="#818CF8">Radar</tspan></text>
+
+    <!-- Subtitle -->
+    <text x="44" y="142" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="400">Evidence-first registry of Agent Memory, RAG / Retrieval, and Data Agent benchmarks — papers, code &amp; notes.</text>
+
+    <!-- Live Metric Chips -->
+    
+    <g transform="translate(44, 174)">
+      <rect x="0" y="0" width="176" height="54" rx="10" fill="#161B22" fill-opacity="0.9" stroke="#30363D" stroke-width="1"/>
+      <rect x="1" y="11" width="3.5" height="32" rx="1.75" fill="#818CF8"/>
+      <text x="16" y="26" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">153</text>
+      <text x="16" y="44" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500">Benchmarks</text>
+    </g>
+    <g transform="translate(232, 174)">
+      <rect x="0" y="0" width="222" height="54" rx="10" fill="#161B22" fill-opacity="0.9" stroke="#30363D" stroke-width="1"/>
+      <rect x="1" y="11" width="3.5" height="32" rx="1.75" fill="#2DD4BF"/>
+      <text x="16" y="26" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">3</text>
+      <text x="16" y="44" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500">Domains · Memory / RAG / Data</text>
+    </g>
+    <g transform="translate(466, 174)">
+      <rect x="0" y="0" width="184" height="54" rx="10" fill="#161B22" fill-opacity="0.9" stroke="#30363D" stroke-width="1"/>
+      <rect x="1" y="11" width="3.5" height="32" rx="1.75" fill="#FBBF24"/>
+      <text x="16" y="26" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">306</text>
+      <text x="16" y="44" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500">Bilingual Notes</text>
+    </g>
+    <g transform="translate(662, 174)">
+      <rect x="0" y="0" width="196" height="54" rx="10" fill="#161B22" fill-opacity="0.9" stroke="#30363D" stroke-width="1"/>
+      <rect x="1" y="11" width="3.5" height="32" rx="1.75" fill="#38BDF8"/>
+      <text x="16" y="26" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">2026-11-17</text>
+      <text x="16" y="44" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500">Discovery Scan</text>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="259" rx="14" fill="none" stroke="#30363D" stroke-width="1"/>
+</svg>

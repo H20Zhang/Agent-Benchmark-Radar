@@ -1,13 +1,15 @@
 # MemBench: memory accuracy, latency and history-length stress tests
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2025-06 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2025-06 · paper v1` · [Original source](https://arxiv.org/html/2506.21605v1)<br>
 > **RetrievalMemory / Qwen2.5-7B — Factual participation @100K accuracy: 83.3%**; **RetrievalMemory / Qwen2.5-7B — Factual observation @100K accuracy: 93.3%**<br>
-> Separate best 100K factual-memory settings in Table 3 with Qwen2.5-7B fixed; no synthetic overall score including reflective memory. [Original source](https://arxiv.org/html/2506.21605v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Separate best 100K factual-memory settings in Table 3 with Qwen2.5-7B fixed; no synthetic overall score including reflective memory. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](membench.md) | **English** · [Home](../README.en.md) · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](membench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

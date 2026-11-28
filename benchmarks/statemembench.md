@@ -1,13 +1,15 @@
 # StateMemBench：从找回旧事实到维护当前有效状态
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时诊断结果（历史参考）** · 2026-08-20 · 论文 v1 快照<br>
+> [!NOTE]
+> **发布时诊断结果（历史参考）** · `2026-08-20 · 论文 v1 快照` · [原始来源](https://arxiv.org/abs/2608.19652)<br>
 > **StateMem / DeepSeek — State score: 36.3%** (DeepSeek 同底座状态维护得分)<br>
-> 指定模型下的状态记忆配置；不声明跨模型或跨协议的完整榜首。 [原始来源](https://arxiv.org/abs/2608.19652)<br>
-> 来自此前保存的原论文结果记录，仅作历史参考；本次未重跑实验，也不声明当前最佳。
+> <sub>指定模型下的状态记忆配置；不声明跨模型或跨协议的完整榜首。<em>来自此前保存的原论文结果记录，仅作历史参考；本次未重跑实验，也不声明当前最佳。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](statemembench.en.md) · [基准库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](statemembench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/statemembench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

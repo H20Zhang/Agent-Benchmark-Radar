@@ -1,12 +1,13 @@
 # T²-RAGBench：检索文本表格后回答数值问题
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（待核验）** · 基准记录日期：2025-05-14<br>
-> 尚未核验原始发布版本中可定位到模型、指标和协议的最佳成绩。 [原始来源](https://aclanthology.org/2026.eacl-long.8/)<br>
-> 不以最新榜单、单条基线或后续论文成绩代替；未知不代表零分或原作者未报告。
+> **发布时最佳结果（待核验）** · `基准记录日期：2025-05-14` · [原始来源](https://aclanthology.org/2026.eacl-long.8/)<br>
+> <sub>尚未核验原始发布版本中可定位到模型、指标和协议的最佳成绩。不以最新榜单、单条基线或后续论文成绩代替；未知不代表零分或原作者未报告。</sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](t2-ragbench.en.md) · [主入口](../README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](t2-ragbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/t2-ragbench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

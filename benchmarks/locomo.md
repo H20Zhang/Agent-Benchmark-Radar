@@ -1,13 +1,15 @@
 # LoCoMo：长对话中的问答、事件摘要与记忆表示
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2024-02-27 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2024-02-27 · 论文 v1` · [原始来源](https://arxiv.org/html/2402.17753v1)<br>
 > **GPT-3.5-turbo-16K + observation RAG (top-5) — QA overall F1: 41.4**；**GPT-3.5-turbo — Event-summary FactScore F1: 45.9**<br>
-> 分别为表 2–3 的自动 QA 最佳与表 4 的事件总结 F1 最佳；不含人类对照。 [原始来源](https://arxiv.org/html/2402.17753v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>分别为表 2–3 的自动 QA 最佳与表 4 的事件总结 F1 最佳；不含人类对照。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](locomo.en.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](locomo.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/locomo.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

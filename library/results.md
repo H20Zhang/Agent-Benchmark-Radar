@@ -1,8 +1,12 @@
+<a id="top"></a>
 # 结果来源索引
 
-[返回主入口](../README.md#result-snapshots) · [English](results.en.md)
+[返回主入口](../README.md#result-snapshots) · [English](results.en.md) · [评测组合](evaluation-recipes.md) · [多维标签索引](by-facet.md) · [研究空缺与谱系](../docs/opportunities.md)
 
-51 个基准已有结构化结果。点击基准名称阅读分数、适用条件及局限；JSON 保留各轨道的原始来源与已记录条件。核验日期不等于榜单实时更新，单条结果不代表当前最佳。
+> [!NOTE]
+> 51 个基准已有结构化结果。点击基准名称阅读分数、适用条件及局限；JSON 保留各轨道的原始来源与已记录条件。核验日期不等于榜单实时更新，单条结果不代表当前最佳。
+
+**论文快照**: 31 · **来源快照**: 12 · **榜单快照**: 8
 
 | Benchmark | 来源类型 | 轨道数 | 结果核验 | 原始记录 |
 |---|---|---:|---|---|
@@ -57,3 +61,5 @@
 | [HotpotQA](../benchmarks/hotpotqa.md) <!-- benchmark-id:hotpotqa --> | 来源快照 | 2 | 2026-09-02 | [JSON](../data/results/hotpotqa.json) |
 | [Spider](../benchmarks/spider.md) <!-- benchmark-id:spider --> | 来源快照 | 2 | 2026-09-03 | [JSON](../data/results/spider.json) |
 | [WikiSQL](../benchmarks/wikisql.md) <!-- benchmark-id:wikisql --> | 来源快照 | 2 | 2026-09-03 | [JSON](../data/results/wikisql.json) |
+
+[回到顶部](#top)

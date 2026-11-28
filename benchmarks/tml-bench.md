@@ -1,12 +1,13 @@
 # TML-Bench：短时预算下的自动建模与预测交付
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（待核验）** · 基准记录日期：2026-03-05<br>
-> 尚未核验原始发布版本中可定位到模型、指标和协议的最佳成绩。 [原始来源](https://arxiv.org/abs/2603.05764)<br>
-> 不以最新榜单、单条基线或后续论文成绩代替；未知不代表零分或原作者未报告。
+> **发布时最佳结果（待核验）** · `基准记录日期：2026-03-05` · [原始来源](https://arxiv.org/abs/2603.05764)<br>
+> <sub>尚未核验原始发布版本中可定位到模型、指标和协议的最佳成绩。不以最新榜单、单条基线或后续论文成绩代替；未知不代表零分或原作者未报告。</sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](tml-bench.en.md) · [首页](../README.md) · [基准库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](tml-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

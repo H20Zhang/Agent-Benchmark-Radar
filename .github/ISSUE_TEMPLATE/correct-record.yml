@@ -1,0 +1,70 @@
+name: Correct a Record · 纠错与元数据更正
+description: Report an incorrect date, broken link, citation mismatch, experimental score condition, or factual error in a benchmark record or note.
+title: "[Correction]: "
+labels: ["correction", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help us keep the registry accurate and auditable! Please include a verifiable primary HTTPS source supporting the correction.
+        Corrections preserve original provenance where applicable (see [SCHEMA.md](https://github.com/H20Zhang/Agent-Benchmark-Radar/blob/main/SCHEMA.md)).
+
+        欢迎帮助我们修正错误！请附上可核验的一手 HTTPS 来源链接，便于按 [SCHEMA.md](https://github.com/H20Zhang/Agent-Benchmark-Radar/blob/main/SCHEMA.md) 保留溯源并完成更正。
+
+  - type: input
+    id: benchmark_id
+    attributes:
+      label: Benchmark ID · 基准 ID
+      description: Exact `id` from `data/benchmarks.json` (or `multiple` if affecting several records).
+      placeholder: "e.g., locomo, spider-2, synthcorp"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: correction_type
+    attributes:
+      label: Correction Type · 更正类型
+      options:
+        - Release / publication date (发布或发表日期)
+        - Citation metadata (引用数或 Semantic Scholar 匹配)
+        - Broken or updated artifact URL (失效或更新的论文/代码/数据链接)
+        - Score / experimental condition (结果数值、划分、指标或实验条件)
+        - Bilingual note / factual error (双语解读笔记中的事实或语义偏差)
+        - Other (其他)
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_value
+    attributes:
+      label: Current Recorded Value · 当前记录内容
+      description: Quote the current field, table row, or passage that needs correction.
+      placeholder: "Currently shows..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_value
+    attributes:
+      label: Proposed Correction · 建议更正内容
+      description: Provide the exact corrected date, URL, score + condition, or phrasing.
+      placeholder: "Should be updated to..."
+    validations:
+      required: true
+
+  - type: input
+    id: evidence_url
+    attributes:
+      label: Primary Evidence URL · 一手证据链接 (HTTPS)
+      description: Direct link to the arXiv v1 page, ACL Anthology record, official GitHub commit/release, or paper section supporting this correction.
+      placeholder: "https://arxiv.org/abs/..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra_context
+    attributes:
+      label: Additional Context · 补充说明（选填）
+      description: Mention paper version (e.g., v1 vs v2), dataset split, metric unit, budget/harness differences, or anything else reviewers should verify.
+    validations:
+      required: false

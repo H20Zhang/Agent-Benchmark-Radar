@@ -1,13 +1,15 @@
 # Bright-Pro: retrieval should cover complementary reasoning aspects, not just relevant passages
 
 <!-- RELEASE-REFERENCE:START -->
-> **Historical paper reference (initial version unverified)** · 2026-05-05 · historical paper snapshot<br>
+> [!NOTE]
+> **Historical paper reference (initial version unverified)** · `2026-05-05 · historical paper snapshot` · [Original source](https://arxiv.org/abs/2605.04018)<br>
 > **BGE-Reasoner-8B — α-nDCG@25: 68%** (Static retrieval · Overall α-nDCG@25)<br>
-> Selected original-track results; metrics, subsets, and systems are not pooled into one winner. [Original source](https://arxiv.org/abs/2605.04018)<br>
-> From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.
+> <sub>Selected original-track results; metrics, subsets, and systems are not pooled into one winner. <em>From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](bright-pro.md) | **English** · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](bright-pro.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/bright-pro.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

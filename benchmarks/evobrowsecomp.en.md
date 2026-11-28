@@ -1,13 +1,15 @@
 # EvoBrowseComp: regenerable bilingual web-search questions and version boundaries
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2026-06 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2026-06 · paper v1` · [Original source](https://arxiv.org/html/2606.13120v1)<br>
 > **Claude-Opus-4.6 + tools — English accuracy: 44.8%**; **Claude-Opus-4.6 + tools — Chinese accuracy: 36.8%**<br>
-> Best tool-enabled entries in Table 2, compared separately by language under the original search budget. [Original source](https://arxiv.org/html/2606.13120v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Best tool-enabled entries in Table 2, compared separately by language under the original search budget. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](evobrowsecomp.md) | **English** · [Home](../README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](evobrowsecomp.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/evobrowsecomp.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

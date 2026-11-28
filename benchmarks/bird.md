@@ -1,13 +1,15 @@
 # BIRD：让 text-to-SQL 真正面对大型、脏的 database content
 
 <!-- RELEASE-REFERENCE:START -->
-> **历史论文结果（非首版参考）** · 2023-11-15 · 论文 v3<br>
+> [!NOTE]
+> **历史论文结果（非首版参考）** · `2023-11-15 · 论文 v3` · [原始来源](https://arxiv.org/html/2305.03111v3)<br>
 > **ChatGPT + CoT — Test execution accuracy with evidence: 40.08%**<br>
-> v3 表 2 的 ChatGPT + CoT、给定知识证据、1,789 题测试集结果；不是普通 ChatGPT，也不是摘要中的 GPT-4 54.89%。这是后续版本的选定历史基线，不声称首版最佳。 [原始来源](https://arxiv.org/html/2305.03111v3)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>v3 表 2 的 ChatGPT + CoT、给定知识证据、1,789 题测试集结果；不是普通 ChatGPT，也不是摘要中的 GPT-4 54.89%。这是后续版本的选定历史基线，不声称首版最佳。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](bird.en.md) · [首页](../README.md) · [基准库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](bird.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/bird.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

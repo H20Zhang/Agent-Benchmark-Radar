@@ -1,13 +1,15 @@
 # MemBench：记忆准确率、延迟与历史长度压力测试
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2025-06 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2025-06 · 论文 v1` · [原始来源](https://arxiv.org/html/2506.21605v1)<br>
 > **RetrievalMemory / Qwen2.5-7B — Factual participation @100K accuracy: 83.3%**；**RetrievalMemory / Qwen2.5-7B — Factual observation @100K accuracy: 93.3%**<br>
-> 表 3、固定 Qwen2.5-7B 的两个 100K factual-memory 设置分别比较；不合成反思记忆总分。 [原始来源](https://arxiv.org/html/2506.21605v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>表 3、固定 Qwen2.5-7B 的两个 100K factual-memory 设置分别比较；不合成反思记忆总分。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](membench.en.md) · [首页](../README.md) · [基准库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](membench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

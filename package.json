@@ -1,0 +1,12 @@
+{
+  "name": "agent-benchmark-radar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node scripts/render-readme.mjs",
+    "check": "node scripts/render-readme.mjs --check",
+    "export": "python scripts/export_artifacts.py",
+    "validate": "python scripts/validate_reading.py && python scripts/validate_detail_pages.py && python scripts/audit_detail_pages.py",
+    "test": "python -m unittest discover -s tests -v"
+  }
+}

@@ -1,13 +1,15 @@
 # EvoBrowseComp：可再生成的双语网页搜索题与版本边界
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2026-06 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2026-06 · 论文 v1` · [原始来源](https://arxiv.org/html/2606.13120v1)<br>
 > **Claude-Opus-4.6 + tools — English accuracy: 44.8%**；**Claude-Opus-4.6 + tools — Chinese accuracy: 36.8%**<br>
-> 表 2 的有工具设置，按语言分别比较；保留原版搜索预算，不与无工具或当前榜单混比。 [原始来源](https://arxiv.org/html/2606.13120v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>表 2 的有工具设置，按语言分别比较；保留原版搜索预算，不与无工具或当前榜单混比。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](evobrowsecomp.en.md) · [主入口](../README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](evobrowsecomp.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/evobrowsecomp.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

@@ -1,13 +1,15 @@
 # CRAG: RAG under freshness, long-tail knowledge, and abstention pressure
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2024-06 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2024-06 · paper v1` · [Original source](https://arxiv.org/html/2406.04744v1)<br>
 > **Copilot Pro — Human-eval Score_h (equal-weighted): 50.6**; **GPT-4 Turbo + Task-3 RAG — Auto-eval accuracy: 43.6%**<br>
-> Best industry-system human score in Table 6 and best Task-3 baseline accuracy in Table 5; these scoring protocols and challenge scores differ. [Original source](https://arxiv.org/html/2406.04744v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Best industry-system human score in Table 6 and best Task-3 baseline accuracy in Table 5; these scoring protocols and challenge scores differ. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](crag.md) | **English** · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](crag.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/crag.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

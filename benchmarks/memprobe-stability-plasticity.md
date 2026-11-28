@@ -1,13 +1,15 @@
 # MemProbe：有效更新、抗干扰保留和来源追溯要分开测
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时结果（历史参考，非最佳声明）** · 2026-09-24 · 论文首版<br>
+> [!NOTE]
+> **发布时结果（历史参考，非最佳声明）** · `2026-09-24 · 论文首版` · [原始来源](https://arxiv.org/abs/2609.30558v1)<br>
 > **A-MEM (Gemini-3-Flash-preview reader) — Overall probe accuracy: 88.4%**<br>
-> 主套件 56 情节、224 探针；A-MEM 适配配置，Gemini-3-Flash-preview 最终阅读器。选录历史结果，不声明跨系统最佳。 [原始来源](https://arxiv.org/abs/2609.30558v1)<br>
-> 不同适配器的检索预算、摄入失败和元数据访问并未统一；此结果不证明架构的因果优势，也不代表当前排行榜。
+> <sub>主套件 56 情节、224 探针；A-MEM 适配配置，Gemini-3-Flash-preview 最终阅读器。选录历史结果，不声明跨系统最佳。<em>不同适配器的检索预算、摄入失败和元数据访问并未统一；此结果不证明架构的因果优势，也不代表当前排行榜。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](memprobe-stability-plasticity.en.md) · [主入口](../README.md) · [基准资料库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](memprobe-stability-plasticity.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/memprobe-stability-plasticity.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与来源

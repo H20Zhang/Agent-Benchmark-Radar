@@ -1,13 +1,15 @@
 # BEAM: memory evaluation across long synthetic conversations
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2025-10 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2025-10 · paper v1` · [Original source](https://arxiv.org/html/2510.27246v1)<br>
 > **LIGHT / Llama-4-Maverick — Average @500K: 0.359**; **LIGHT / Llama-4-Maverick — Average @10M: 0.266**<br>
-> Best ten-ability averages at the selected lengths in Table 1; 500K and 10M are different settings. [Original source](https://arxiv.org/html/2510.27246v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Best ten-ability averages at the selected lengths in Table 1; 500K and 10M are different settings. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](beam.md) | **English** · [Home](../README.en.md) · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](beam.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

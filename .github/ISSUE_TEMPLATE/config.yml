@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Curation Policy · 收录政策 (CURATION.md)
+    url: https://github.com/H20Zhang/Agent-Benchmark-Radar/blob/main/CURATION.md
+    about: Inclusion criteria, evolution roles, and the five-question review gate.
+  - name: Benchmark Schema · 数据规范 (SCHEMA.md)
+    url: https://github.com/H20Zhang/Agent-Benchmark-Radar/blob/main/SCHEMA.md
+    about: Canonical JSON schema, typed date provenance, and fair comparison rules.
+  - name: Evaluation Recipes · 评测配方 (library/evaluation-recipes.md)
+    url: https://github.com/H20Zhang/Agent-Benchmark-Radar/blob/main/library/evaluation-recipes.md
+    about: 15 claim-bounded benchmark recipes across Agent Memory, RAG, and Data Agents.
+  - name: Contributing Guide · 贡献指南 (CONTRIBUTING.md)
+    url: https://github.com/H20Zhang/Agent-Benchmark-Radar/blob/main/CONTRIBUTING.md
+    about: How to use scripts/intake.py, verify dates, and run local validators.

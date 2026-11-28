@@ -1,13 +1,15 @@
 # MPBench: separating persistent writes from conditional behavioral influence
 
 <!-- RELEASE-REFERENCE:START -->
-> **Release diagnostic (historical reference)** · 2026-06-03 · paper v1 snapshot<br>
+> [!NOTE]
+> **Release diagnostic (historical reference)** · `2026-06-03 · paper v1 snapshot` · [Original source](https://arxiv.org/abs/2606.04329)<br>
 > **OpenClaw — Attack success rate: 34.25%** (Persistent-memory poisoning ASR); **HERMES — Attack success rate: 66.67%** (Persistent-memory poisoning ASR)<br>
-> Attack-success rates: higher indicates a stronger attack, not a better defender. [Original source](https://arxiv.org/abs/2606.04329)<br>
-> From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.
+> <sub>Attack-success rates: higher indicates a stronger attack, not a better defender. <em>From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](mpbench.md) | **English**
+<!-- NOTE-NAV:START -->
+[中文](mpbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/mpbench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

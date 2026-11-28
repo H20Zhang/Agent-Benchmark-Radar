@@ -1,13 +1,15 @@
 # DeepResearch Bench: evaluating research artifacts, evidence, and citations
 
 <!-- RELEASE-REFERENCE:START -->
-> **Release result (historical reference; not a best claim)** · 2025-06-13 · paper v1 snapshot<br>
+> [!NOTE]
+> **Release result (historical reference; not a best claim)** · `2025-06-13 · paper v1 snapshot` · [Original source](https://arxiv.org/abs/2506.11763)<br>
 > **Gemini-2.5-Pro Deep Research — RACE Overall: 48.88** (Deep Research Agent · RACE Overall); **Perplexity Deep Research — Citation Accuracy: 90.24%** (Deep Research Agent · Citation Accuracy)<br>
-> Selected original-track results; metrics, subsets, and systems are not pooled into one winner. [Original source](https://arxiv.org/abs/2506.11763)<br>
-> From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.
+> <sub>Selected original-track results; metrics, subsets, and systems are not pooled into one winner. <em>From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](deepresearch-bench.md) | **English** · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](deepresearch-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/deepresearch-bench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

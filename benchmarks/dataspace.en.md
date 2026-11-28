@@ -1,13 +1,15 @@
 # DataSpace: verifiable analysis in heterogeneous workspaces
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2026-08 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2026-08 · paper v1` · [Original source](https://arxiv.org/html/2608.03451v1)<br>
 > **Grok 4.5 / DataSpace-Agent — Task accuracy (272/410): 66.34%**<br>
-> Best of six backbones with DataSpace-Agent fixed in Table 3, on 410 tasks; not a maximum over arbitrary model/harness combinations. [Original source](https://arxiv.org/html/2608.03451v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Best of six backbones with DataSpace-Agent fixed in Table 3, on 410 tasks; not a maximum over arbitrary model/harness combinations. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](dataspace.md) | **English** · [Home](../README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](dataspace.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/dataspace.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

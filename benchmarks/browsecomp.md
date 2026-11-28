@@ -1,13 +1,15 @@
 # BrowseComp：持续搜索难以定位的事实
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2025-04-10 · 官方首发<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2025-04-10 · 官方首发` · [原始来源](https://openai.com/index/browsecomp/)<br>
 > **OpenAI deep research — Accuracy: 51.5%**<br>
-> 首发官方文章的最佳模型成绩；原始 1,266 题。作者说明 deep research 的训练专门覆盖此类任务。 [原始来源](https://openai.com/index/browsecomp/)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>首发官方文章的最佳模型成绩；原始 1,266 题。作者说明 deep research 的训练专门覆盖此类任务。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](browsecomp.en.md) · [基准库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](browsecomp.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/browsecomp.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

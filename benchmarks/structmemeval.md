@@ -1,12 +1,13 @@
 # StructMemEval：维护信息结构能解决哪些问题，哪些仍为零
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（待核验）** · 基准记录日期：2026-02<br>
-> 尚未核验原始发布版本中可定位到模型、指标和协议的最佳成绩。 [原始来源](https://arxiv.org/abs/2602.11243)<br>
-> 不以最新榜单、单条基线或后续论文成绩代替；未知不代表零分或原作者未报告。
+> **发布时最佳结果（待核验）** · `基准记录日期：2026-02` · [原始来源](https://arxiv.org/abs/2602.11243)<br>
+> <sub>尚未核验原始发布版本中可定位到模型、指标和协议的最佳成绩。不以最新榜单、单条基线或后续论文成绩代替；未知不代表零分或原作者未报告。</sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](structmemeval.en.md) · [主入口](../README.md) · [基准资料库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](structmemeval.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/structmemeval.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

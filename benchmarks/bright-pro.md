@@ -1,13 +1,15 @@
 # Bright-Pro：从文档相关性走向推理要点覆盖
 
 <!-- RELEASE-REFERENCE:START -->
-> **历史论文结果（首版归属待核验）** · 2026-05-05 · 历史论文快照<br>
+> [!NOTE]
+> **历史论文结果（首版归属待核验）** · `2026-05-05 · 历史论文快照` · [原始来源](https://arxiv.org/abs/2605.04018)<br>
 > **BGE-Reasoner-8B — α-nDCG@25: 68%** (静态检索 · Overall α-nDCG@25)<br>
-> 保留原始轨道中的指定结果，不把不同指标、子集或系统拼成一个榜首。 [原始来源](https://arxiv.org/abs/2605.04018)<br>
-> 来自此前保存的原论文结果记录，仅作历史参考；本次未重跑实验，也不声明当前最佳。
+> <sub>保留原始轨道中的指定结果，不把不同指标、子集或系统拼成一个榜首。<em>来自此前保存的原论文结果记录，仅作历史参考；本次未重跑实验，也不声明当前最佳。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](bright-pro.en.md) · [基准库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](bright-pro.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/bright-pro.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

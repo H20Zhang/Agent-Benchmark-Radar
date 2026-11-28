@@ -1,13 +1,15 @@
 # SGR-Bench：专业数据门户中的检索状态与结构化答案
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2026-05 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2026-05 · 论文 v1` · [原始来源](https://arxiv.org/html/2605.22219v1)<br>
 > **GPT-5.5 / CLI agent — Overall Item-F1: 66.18%**；**GPT-5.5 / CLI agent — Overall Row-F1: 43.37%**<br>
-> 表 2/3、100 个任务中的最佳配置；Item-F1 与整行正确性的 Row-F1 分开保留。 [原始来源](https://arxiv.org/html/2605.22219v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>表 2/3、100 个任务中的最佳配置；Item-F1 与整行正确性的 Row-F1 分开保留。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](sgr-bench.en.md) · [主入口](../README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](sgr-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/sgr-bench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

@@ -1,13 +1,15 @@
 # MPBench：持久写入与条件行为影响分开测
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时诊断结果（历史参考）** · 2026-06-03 · 论文 v1 快照<br>
+> [!NOTE]
+> **发布时诊断结果（历史参考）** · `2026-06-03 · 论文 v1 快照` · [原始来源](https://arxiv.org/abs/2606.04329)<br>
 > **OpenClaw — Attack success rate: 34.25%** (持久记忆投毒 ASR)；**HERMES — Attack success rate: 66.67%** (持久记忆投毒 ASR)<br>
-> 攻击成功率：越高表示攻击更有效，不是防御系统更好。 [原始来源](https://arxiv.org/abs/2606.04329)<br>
-> 来自此前保存的原论文结果记录，仅作历史参考；本次未重跑实验，也不声明当前最佳。
+> <sub>攻击成功率：越高表示攻击更有效，不是防御系统更好。<em>来自此前保存的原论文结果记录，仅作历史参考；本次未重跑实验，也不声明当前最佳。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](mpbench.en.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](mpbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/mpbench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

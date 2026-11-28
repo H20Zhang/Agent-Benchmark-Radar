@@ -19,8 +19,12 @@ jobs:
           node-version: 24
       - name: Test canonical data and README reading contracts
         run: python -m unittest discover -s tests -v
-      - name: Check deterministic bilingual publication
+      - name: Check deterministic bilingual publication and SVG assets
         run: node scripts/render-readme.mjs --check
+      - name: Check deterministic machine-readable exports (BibTeX, CSV, llms.txt)
+        run: python scripts/export_artifacts.py --check
+      - name: Check complete Library note cross-links
+        run: python scripts/sync_library_links.py --check
       - name: Validate README, Library and source identity
         run: python scripts/validate_reading.py
       - name: Validate bilingual benchmark notes

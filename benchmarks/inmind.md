@@ -1,13 +1,15 @@
 # InMind：直接记得，不代表间接问题会用上
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时诊断结果（历史参考）** · 2026-07 · 论文 v1<br>
+> [!NOTE]
+> **发布时诊断结果（历史参考）** · `2026-07 · 论文 v1` · [原始来源](https://arxiv.org/html/2607.24368v1)<br>
 > **Naive RAG / text-embedding-3-large / GPT-5-mini — Indirect application, Table 1: 16.0%**；**Always-in-state / GPT-5-mini — Indirect application, Table 2: 68.8%**<br>
-> 125 题；分别保留表 1 检索配置最佳和表 2 常驻状态诊断。84.0% 的 oracle 不当成正常检索成绩。 [原始来源](https://arxiv.org/html/2607.24368v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>125 题；分别保留表 1 检索配置最佳和表 2 常驻状态诊断。84.0% 的 oracle 不当成正常检索成绩。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](inmind.en.md) · [主入口](../README.md) · [基准资料库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](inmind.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

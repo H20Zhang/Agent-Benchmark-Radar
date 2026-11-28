@@ -19,7 +19,7 @@ class CitationProjectionTest(unittest.TestCase):
             with self.subTest(benchmark=record["id"]):
                 citation = record.get("citations")
                 self.assertIsInstance(citation, dict)
-                self.assertEqual("semantic-scholar", citation.get("source"))
+                self.assertIn(citation.get("source"), {"semantic-scholar", "openalex"})
                 self.assertRegex(citation.get("updated_at", ""), r"^\d{4}-\d{2}-\d{2}$")
                 self.assertIn(citation.get("status"), {"ok", "no-paper", "unmatched"})
                 if citation.get("status") == "ok":

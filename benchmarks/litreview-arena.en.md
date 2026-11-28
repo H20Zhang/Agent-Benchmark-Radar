@@ -1,13 +1,15 @@
 # LitReview Arena / LitReviewBench / LitJudge
 
 <!-- RELEASE-REFERENCE:START -->
-> **Release diagnostic (historical reference)** · 2026-07-01 · paper v1 snapshot<br>
+> [!NOTE]
+> **Release diagnostic (historical reference)** · `2026-07-01 · paper v1 snapshot` · [Original source](https://arxiv.org/abs/2608.21374)<br>
 > **LitJudge — Spearman ρ: 0.792** (Correlation with expert utility judgments)<br>
-> Evaluator correlation with human judgment, not a research-agent task score. [Original source](https://arxiv.org/abs/2608.21374)<br>
-> From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.
+> <sub>Evaluator correlation with human judgment, not a research-agent task score. <em>From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](litreview-arena.md) | **English** · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](litreview-arena.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/litreview-arena.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

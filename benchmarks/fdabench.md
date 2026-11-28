@@ -1,12 +1,13 @@
 # FDABench：异构证据上的分析流程与工具调用评估
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（待核验）** · 基准记录日期：2025-09<br>
-> 尚未核验原始发布版本中可定位到模型、指标和协议的最佳成绩。 [原始来源](https://arxiv.org/abs/2509.02473)<br>
-> 不以最新榜单、单条基线或后续论文成绩代替；未知不代表零分或原作者未报告。
+> **发布时最佳结果（待核验）** · `基准记录日期：2025-09` · [原始来源](https://arxiv.org/abs/2509.02473)<br>
+> <sub>尚未核验原始发布版本中可定位到模型、指标和协议的最佳成绩。不以最新榜单、单条基线或后续论文成绩代替；未知不代表零分或原作者未报告。</sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](fdabench.en.md) · [主入口](../README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](fdabench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

@@ -1,13 +1,15 @@
 # The Compaction Cliff：保留指标、行为效果与预算边界
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时诊断结果（历史参考）** · 2026-08-24 · 论文 v1 快照<br>
+> [!NOTE]
+> **发布时诊断结果（历史参考）** · `2026-08-24 · 论文 v1 快照` · [原始来源](https://arxiv.org/html/2608.22752v1)<br>
 > **TypeCompact — Constraint recall after five compaction rounds: 96%** (五轮压缩后的约束保留率)<br>
-> TypeCompact 确定性算子的五轮约束保留诊断；Claude Sonnet 是独立对照，不是该算子的回答模型。公开工件为 20 个配置、五次名义 50% 压缩目标，约数 96%。 [原始来源](https://arxiv.org/html/2608.22752v1)<br>
-> 公开实现传递未截断的类型化状态，而 LLM 传递截断文本；此诊断不证明同等可行预算下的优势或通用安全保证。未重跑实验。
+> <sub>TypeCompact 确定性算子的五轮约束保留诊断；Claude Sonnet 是独立对照，不是该算子的回答模型。公开工件为 20 个配置、五次名义 50% 压缩目标，约数 96%。<em>公开实现传递未截断的类型化状态，而 LLM 传递截断文本；此诊断不证明同等可行预算下的优势或通用安全保证。未重跑实验。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](compaction-cliff.en.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](compaction-cliff.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/compaction-cliff.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

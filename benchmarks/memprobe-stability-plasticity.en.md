@@ -1,13 +1,15 @@
 # MemProbe: measure valid updating, preservation and provenance separately
 
 <!-- RELEASE-REFERENCE:START -->
-> **Release result (historical reference; not a best claim)** · 2026-09-24 · paper v1<br>
+> [!NOTE]
+> **Release result (historical reference; not a best claim)** · `2026-09-24 · paper v1` · [Original source](https://arxiv.org/abs/2609.30558v1)<br>
 > **A-MEM (Gemini-3-Flash-preview reader) — Overall probe accuracy: 88.4%**<br>
-> Main suite, 56 episodes and 224 probes; A-MEM adapter with Gemini-3-Flash-preview final reader. Selected historical result, not a cross-system best claim. [Original source](https://arxiv.org/abs/2609.30558v1)<br>
-> Retrieval budgets, ingestion failures and metadata access differ across adapters; this result establishes neither a causal architecture advantage nor a current leaderboard.
+> <sub>Main suite, 56 episodes and 224 probes; A-MEM adapter with Gemini-3-Flash-preview final reader. Selected historical result, not a cross-system best claim. <em>Retrieval budgets, ingestion failures and metadata access differ across adapters; this result establishes neither a causal architecture advantage nor a current leaderboard.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](memprobe-stability-plasticity.md) | **English** · [Home](../README.en.md) · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](memprobe-stability-plasticity.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/memprobe-stability-plasticity.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and sources

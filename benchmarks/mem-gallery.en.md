@@ -1,12 +1,13 @@
 # Mem-Gallery: organization and updating of multi-session visual-text memory
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (not yet verified)** · Benchmark recorded date: 2026-01-07<br>
-> A best result tied to a model, metric, and protocol in the initial release has not yet been verified. [Original source](https://aclanthology.org/2026.acl-long.1892/)<br>
-> No substitution from a live board, a single baseline, or a later paper; unknown is neither zero nor a claim that the authors reported no results.
+> **Best at release (not yet verified)** · `Benchmark recorded date: 2026-01-07` · [Original source](https://aclanthology.org/2026.acl-long.1892/)<br>
+> <sub>A best result tied to a model, metric, and protocol in the initial release has not yet been verified. No substitution from a live board, a single baseline, or a later paper; unknown is neither zero nor a claim that the authors reported no results.</sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](mem-gallery.md) | **English** · [Home](../README.en.md) · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](mem-gallery.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

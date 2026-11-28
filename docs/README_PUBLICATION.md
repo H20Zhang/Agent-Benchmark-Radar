@@ -1,9 +1,11 @@
 # README-first publication
 
 The Chinese and English README files are the primary user reading surfaces. The
-standalone website is retired. `web/` is retained as dormant source; Pages serves
-only a retirement handoff to GitHub, never the Astro app. Ordinary README/data
-updates do not redeploy Pages. Do not re-enable the website without a new decision.
+standalone website is retired and the legacy `web/` directory has been removed;
+standalone renderer helper modules live in `scripts/lib/` and historical website
+specs are archived in `docs/archive/`. Pages serves only a retirement handoff to
+GitHub, never an Astro app. Ordinary README/data updates do not redeploy Pages.
+Do not re-enable the website without a new decision.
 
 ## Reader path
 
@@ -31,19 +33,21 @@ notes remain available; there is no fixed inclusion limit.
 4. Commit the inputs and every generated projection together. No Astro install,
    build or deployment is required for normal content maintenance.
 
-The compatibility command `node web/scripts/sync-publication.mjs` delegates to
-the same renderer. Citation refresh regenerates the same projections; it must not
-reinstate old table layouts. Discovery scan, citation refresh and result
-verification dates remain independent. An editorial rewrite does not advance any
-of those factual timestamps.
+The standalone renderer (`node scripts/render-readme.mjs`, backed by
+`scripts/lib/`) is the sole publication generator; the retired
+`web/scripts/sync-publication.mjs` wrapper was removed with `web/`. Citation
+refresh regenerates the same projections; it must not reinstate old table
+layouts. Discovery scan, citation refresh and result verification dates remain
+independent. An editorial rewrite does not advance any of those factual
+timestamps.
 
 ## Acceptance
 
 The reader contract checks the exact canonical membership and chronology of every
 table, direct note and source links, one-sentence summary parity, truthful date
 labels, citation values and bilingual ID/order equivalence. Source integrity tests
-and the complete legacy Library validation remain. The retired website can still
-be checked explicitly, but its visual assumptions do not govern the README.
+and the complete legacy Library validation remain. Visual assumptions from the
+retired website do not govern the README.
 
 ## Historical result headers
 

@@ -1,13 +1,15 @@
 # InMind: direct recall does not guarantee indirect use
 
 <!-- RELEASE-REFERENCE:START -->
-> **Release diagnostic (historical reference)** · 2026-07 · paper v1<br>
+> [!NOTE]
+> **Release diagnostic (historical reference)** · `2026-07 · paper v1` · [Original source](https://arxiv.org/html/2607.24368v1)<br>
 > **Naive RAG / text-embedding-3-large / GPT-5-mini — Indirect application, Table 1: 16.0%**; **Always-in-state / GPT-5-mini — Indirect application, Table 2: 68.8%**<br>
-> 125 tasks: best retrieval configuration in Table 1 and always-visible-state diagnostic in Table 2. The 84.0% oracle is not a normal retrieval score. [Original source](https://arxiv.org/html/2607.24368v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>125 tasks: best retrieval configuration in Table 1 and always-visible-state diagnostic in Table 2. The 84.0% oracle is not a normal retrieval score. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](inmind.md) | **English** · [Home](../README.en.md) · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](inmind.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

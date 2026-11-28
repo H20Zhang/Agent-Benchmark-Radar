@@ -1,13 +1,15 @@
 # AMA-Bench：轨迹问答、工具检索与有限执行验证
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2026-02 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2026-02 · 论文 v1` · [原始来源](https://arxiv.org/html/2602.22769v1)<br>
 > **AMA-Agent — Average accuracy: 57.22%**<br>
-> 首版摘要报告的 AMA-Agent 平均准确率最佳；属于记忆问答协议，不是环境行动成功率。 [原始来源](https://arxiv.org/html/2602.22769v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>首版摘要报告的 AMA-Agent 平均准确率最佳；属于记忆问答协议，不是环境行动成功率。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](ama-bench.en.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](ama-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/ama-bench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

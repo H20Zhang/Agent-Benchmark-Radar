@@ -1,13 +1,15 @@
 # LongMemEval: retrieval keys, temporal filters and answer evidence
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2024-10-14 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2024-10-14 · paper v1` · [Original source](https://arxiv.org/html/2410.10813v1)<br>
 > **GPT-4o + round values / fact-expanded keys (top-10) — LongMemEval-M QA accuracy: 72.0%**<br>
-> Best end-to-end QA in the indexing-design experiment of Table 2; not LongMemEval-S, oracle retrieval, or a maximum across all budgets. [Original source](https://arxiv.org/html/2410.10813v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Best end-to-end QA in the indexing-design experiment of Table 2; not LongMemEval-S, oracle retrieval, or a maximum across all budgets. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](longmemeval.md) | **English**
+<!-- NOTE-NAV:START -->
+[中文](longmemeval.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/longmemeval.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

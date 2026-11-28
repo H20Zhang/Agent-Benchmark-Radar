@@ -1,13 +1,15 @@
 # LiveDRBench: separating broad claim discovery from report writing
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2025-08-06 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2025-08-06 · paper v1` · [Original source](https://arxiv.org/abs/2508.04183v1)<br>
 > **OpenAI deep research — Overall F1: 0.55**<br>
-> Best deep-research system in the initial experiment, scoring structured claim discovery across 100 tasks, not report style. [Original source](https://arxiv.org/abs/2508.04183v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Best deep-research system in the initial experiment, scoring structured claim discovery across 100 tasks, not report style. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](livedrbench.md) | **English** · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](livedrbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

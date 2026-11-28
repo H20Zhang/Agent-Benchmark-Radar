@@ -1,8 +1,12 @@
+<a id="top"></a>
 # 按研究问题选评测
 
-[返回主入口](../README.md#evaluation-recipes) · [English](evaluation-recipes.en.md)
+[返回主入口](../README.md#evaluation-recipes) · [English](evaluation-recipes.en.md) · [多维标签索引](by-facet.md) · [研究空缺与谱系](../docs/opportunities.md) · [结果来源索引](results.md)
 
-这些组合是编辑建议，不自动证明某个研究主张。Core 是核心评测，Complement 是补充评测；更换组合或协议后需重新核验支持范围。
+[Agent Memory (5)](#recipe-memory) · [RAG / Agentic Retrieval (5)](#recipe-rag) · [Data Agents (5)](#recipe-data)
+
+> [!NOTE]
+> 这些组合是编辑建议，不自动证明某个研究主张。Core 是核心评测，Complement 是补充评测；更换组合或协议后需重新核验支持范围。
 
 <!-- EVALUATION-RECIPES:START -->
 
@@ -40,3 +44,5 @@
 | **长时程 ML Engineering / Research Improvement** | [MLE-bench](../benchmarks/mle-bench.md) | [DeltaML-Bench](../benchmarks/deltaml-bench.md) · [AI4AI-Bench](../benchmarks/ai4ai-bench.md) | 支持真实训练仓库中的长时程实验、修复与可核验改进判断。<br>下一步：结合 BI、warehouse semantics 与一般数据分析能力评测。 |
 
 <!-- EVALUATION-RECIPES:END -->
+
+[回到顶部](#top)

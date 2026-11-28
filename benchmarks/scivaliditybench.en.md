@@ -1,13 +1,15 @@
 # SciValidityBench: scientific constraints on memory use
 
 <!-- RELEASE-REFERENCE:START -->
-> **Release diagnostic (historical reference)** · Initial release: 2026-10-26<br>
+> [!NOTE]
+> **Release diagnostic (historical reference)** · `Initial release: 2026-10-26` · [Original source](https://arxiv.org/html/2610.34767v1)<br>
 > **Qwen3-14B / Flat SSG — Scientific-use-valid decision rate: 0.991**; **Qwen3-14B / SVL — Scientific-use-valid decision rate: 0.981**<br>
-> Table 3, Qwen3-14B, temperature 0; scientific-use-valid decision rate on 64 TaskSpecs × 10 seeds, TaskSpec-weighted. Not a cross-system best claim. [Original source](https://arxiv.org/html/2610.34767v1)<br>
-> Short synthetic histories and deterministically compiled state; no universal graph-serialization or real-world long-term scientific-memory claim.
+> <sub>Table 3, Qwen3-14B, temperature 0; scientific-use-valid decision rate on 64 TaskSpecs × 10 seeds, TaskSpec-weighted. Not a cross-system best claim. <em>Short synthetic histories and deterministically compiled state; no universal graph-serialization or real-world long-term scientific-memory claim.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](scivaliditybench.md) · **English** · [Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](scivaliditybench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope

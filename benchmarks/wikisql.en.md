@@ -1,13 +1,15 @@
 # WikiSQL: single-table SQL generation on held-out tables
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2017-08-31 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2017-08-31 · paper v1` · [Original source](https://arxiv.org/abs/1709.00103v1)<br>
 > **Seq2SQL — Execution accuracy: 60.3%**; **Seq2SQL — Logical-form accuracy: 49.2%**<br>
-> Initial-version Seq2SQL execution and logical-form accuracy, with 87,726 examples in v1. The later v7 values 59.4% / 48.3% and 80,654 examples are separate revision evidence. [Original source](https://arxiv.org/abs/1709.00103v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Initial-version Seq2SQL execution and logical-form accuracy, with 87,726 examples in v1. The later v7 values 59.4% / 48.3% and 80,654 examples are separate revision evidence. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](wikisql.md) | **English** · [Home](../README.en.md) · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](wikisql.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/wikisql.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

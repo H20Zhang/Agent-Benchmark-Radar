@@ -1,13 +1,15 @@
 # Data Agent Benchmark (DAB): enterprise questions across heterogeneous databases
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2026-03-21 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2026-03-21 · paper v1` · [Original source](https://arxiv.org/html/2603.20576v1)<br>
 > **Gemini-3-Pro / paper ReAct agent — Pass@1: 38%**<br>
-> Best of five generic-model baselines in Table 3: 50 trials per query and a 12-dataset average. Excludes the PromptQL case study and later rescored boards. [Original source](https://arxiv.org/html/2603.20576v1)<br>
-> Original-paper history only; later validators, hints, and task-specific prompts change comparability.
+> <sub>Best of five generic-model baselines in Table 3: 50 trials per query and a 12-dataset average. Excludes the PromptQL case study and later rescored boards. <em>Original-paper history only; later validators, hints, and task-specific prompts change comparability.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](data-agent-benchmark.md) | **English** · [Home](../README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](data-agent-benchmark.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/data-agent-benchmark.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

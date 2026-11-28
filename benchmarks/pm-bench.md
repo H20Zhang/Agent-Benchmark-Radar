@@ -1,13 +1,15 @@
 # PM-Bench：记住延迟意图，也要在正确时刻行动
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2026-07-14 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2026-07-14 · 论文 v1` · [原始来源](https://arxiv.org/html/2607.12385v1)<br>
 > **GPT-5.4 + optional heartbeat — Per-model Set-F1: 79.1%**；**Optional heartbeat (8-model aggregate) — Macro Set-F1: 65.1%**<br>
-> 按表 3 记录单模型最佳、按表 2 记录跨模型最佳策略均值；二者分母不同。 [原始来源](https://arxiv.org/html/2607.12385v1)<br>
-> 摘要将 65.1% 关联到 GPT-5.4，与表格不一致；此处保留表 2/3 的明确口径，不代表当前最佳。
+> <sub>按表 3 记录单模型最佳、按表 2 记录跨模型最佳策略均值；二者分母不同。<em>摘要将 65.1% 关联到 GPT-5.4，与表格不一致；此处保留表 2/3 的明确口径，不代表当前最佳。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](pm-bench.en.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](pm-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

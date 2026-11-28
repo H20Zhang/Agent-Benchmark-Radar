@@ -1,13 +1,15 @@
 # LiveDRBench：把证据发现与主张提取同报告写作分开
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2025-08-06 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2025-08-06 · 论文 v1` · [原始来源](https://arxiv.org/abs/2508.04183v1)<br>
 > **OpenAI deep research — Overall F1: 0.55**<br>
-> 初始实验中最佳的深度研究系统；在 100 个任务的结构化主张发现上计分，不是报告文风评分。 [原始来源](https://arxiv.org/abs/2508.04183v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>初始实验中最佳的深度研究系统；在 100 个任务的结构化主张发现上计分，不是报告文风评分。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](livedrbench.en.md) · [基准库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](livedrbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

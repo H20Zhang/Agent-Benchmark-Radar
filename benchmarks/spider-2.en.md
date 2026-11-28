@@ -1,13 +1,15 @@
 # Spider 2.0: interactive enterprise-database workflows
 
 <!-- RELEASE-REFERENCE:START -->
-> **Release result (historical reference; not a best claim)** · 2024-11-12 · paper v1<br>
+> [!NOTE]
+> **Release result (historical reference; not a best claim)** · `2024-11-12 · paper v1` · [Original source](https://arxiv.org/abs/2411.07763v1)<br>
 > **o1-preview + paper code-agent framework — Task success: 17.0%**<br>
-> Code-agent result in the initial abstract on the original task collection; not later Lite, Snow, or revised sets. [Original source](https://arxiv.org/abs/2411.07763v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Code-agent result in the initial abstract on the original task collection; not later Lite, Snow, or revised sets. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](spider-2.md) | **English** · [Home](../README.en.md) · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](spider-2.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/spider-2.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

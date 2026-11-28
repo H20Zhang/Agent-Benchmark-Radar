@@ -1,13 +1,15 @@
 # MLE-bench: competition submissions and historical medal thresholds
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2024-10-09 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2024-10-09 · paper v1` · [Original source](https://arxiv.org/abs/2410.07095v1)<br>
 > **o1-preview + AIDE — Competitions with at least bronze: 16.9%**<br>
-> Best main-experiment setup in the initial 75-competition benchmark; not per-question accuracy or a later extended-budget board. [Original source](https://arxiv.org/abs/2410.07095v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Best main-experiment setup in the initial 75-competition benchmark; not per-question accuracy or a later extended-budget board. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](mle-bench.md) | **English** · [Home](../README.en.md) · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](mle-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/mle-bench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

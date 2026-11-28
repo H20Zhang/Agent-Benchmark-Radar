@@ -1,13 +1,15 @@
 # Spider: generalizing text-to-SQL to unseen database schemas
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2018-09-24 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2018-09-24 · paper v1` · [Original source](https://arxiv.org/abs/1809.08887v1)<br>
 > **SQLNet — Database-split dev exact match: 14.3%**; **SQLNet — Database-split test exact match: 14.7%**<br>
-> V1 Table 2 database-split results: 14.3% on development and 14.7% on test, each leading its split in that table. The abstract gives 14.3% without naming development; later revisions remain separate. [Original source](https://arxiv.org/abs/1809.08887v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>V1 Table 2 database-split results: 14.3% on development and 14.7% on test, each leading its split in that table. The abstract gives 14.3% without naming development; later revisions remain separate. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](spider.md) | **English** · [Home](../README.en.md) · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](spider.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/spider.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

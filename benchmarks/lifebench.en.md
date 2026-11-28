@@ -1,13 +1,15 @@
 # LifeBench: long-term memory over simulated multi-source life records
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2026-03 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2026-03 · paper v1` · [Original source](https://arxiv.org/html/2603.03781v1)<br>
 > **MemOS / GPT-5.1-Mini — Overall accuracy: 55.22%**<br>
-> Best overall accuracy in v1 Section 4.3; GPT-5.1-Mini for memory, answers, and judging on the original 2,003 questions. [Original source](https://arxiv.org/html/2603.03781v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Best overall accuracy in v1 Section 4.3; GPT-5.1-Mini for memory, answers, and judging on the original 2,003 questions. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](lifebench.md) | **English** · [Home](../README.en.md) · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](lifebench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

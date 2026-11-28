@@ -1,13 +1,15 @@
 # DataSciBench：多步数据科学任务的分项检查与总体成功
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2025-02 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2025-02 · 论文 v1` · [原始来源](https://arxiv.org/html/2502.13897v1)<br>
 > **GPT-4o-2024-05-13 — Table 2 overall Score: 64.51**；**GPT-4o-2024-05-13 — Collected-prompts success: 19.82%**<br>
-> 分别是表 2 综合评分最佳与表 5 自采集问题成功率最佳；后者不是整个混合题集的准确率。 [原始来源](https://arxiv.org/html/2502.13897v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>分别是表 2 综合评分最佳与表 5 自采集问题成功率最佳；后者不是整个混合题集的准确率。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](datascibench.en.md) · [主入口](../README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](datascibench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/datascibench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

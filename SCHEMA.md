@@ -55,11 +55,11 @@ Native-v2 records used as rolling-period supports also declare `direction_keys`,
 
 Every registry record carries a `citations` object so the complete area tables can expose a consistent, auditable influence signal without turning citation count into a quality ranking:
 
-- `count`: Semantic Scholar citation count, or `null` when no paper can be matched;
-- `source`: currently `semantic-scholar`;
+- `count`: verified citation count from the resolved provider, or `null` when no paper can be matched;
+- `source`: `semantic-scholar` (primary) or `openalex` (fallback when Semantic Scholar is rate-limited or unmatched);
 - `updated_at`: `YYYY-MM-DD` refresh date;
 - `status`: `ok`, `no-paper`, or `unmatched`;
-- `paper_id` and `url`: the resolved Semantic Scholar paper identity when `status=ok`.
+- `paper_id` and `url`: the resolved provider paper identity (`paperId` and Semantic Scholar URL for `semantic-scholar`; Work ID such as `W...` and OpenAlex URL for `openalex`) when `status=ok`.
 
 A real zero must remain `0`; unknown is `null`. Citation count is age- and source-dependent context only. It must not determine `importance`, `evolution_role`, genealogy, or frontier status.
 

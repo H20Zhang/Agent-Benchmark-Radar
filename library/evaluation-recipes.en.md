@@ -1,8 +1,12 @@
+<a id="top"></a>
 # Choose evaluations by research question
 
-[Back to the main README](../README.en.md#evaluation-recipes) · [中文](evaluation-recipes.md)
+[Back to main README](../README.en.md#evaluation-recipes) · [中文](evaluation-recipes.md) · [Facet index](by-facet.en.md) · [Opportunities & genealogy](../docs/opportunities.en.md) · [Result sources](results.en.md)
 
-These suites are editorial suggestions, not automatic evidence for a claim. Core and Complement have different roles. Changing the selection or protocol requires revalidating the supported claim.
+[Agent Memory (5)](#recipe-memory) · [RAG / Agentic Retrieval (5)](#recipe-rag) · [Data Agents (5)](#recipe-data)
+
+> [!NOTE]
+> These suites are editorial suggestions, not automatic evidence for a claim. Core and Complement have different roles. Changing the selection or protocol requires revalidating the supported claim.
 
 <!-- EVALUATION-RECIPES:START -->
 
@@ -40,3 +44,5 @@ These suites are editorial suggestions, not automatic evidence for a claim. Core
 | **Long-horizon ML engineering / research improvement** | [MLE-bench](../benchmarks/mle-bench.en.md) | [DeltaML-Bench](../benchmarks/deltaml-bench.en.md) · [AI4AI-Bench](../benchmarks/ai4ai-bench.en.md) | Supports claims about long-horizon experimentation, repair, and verifiable improvement in real training repositories.<br>Next: Pair with BI, warehouse-semantics, and general analytics evaluation. |
 
 <!-- EVALUATION-RECIPES:END -->
+
+[Back to top](#top)

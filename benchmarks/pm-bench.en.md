@@ -1,13 +1,15 @@
 # PM-Bench: remembering intentions and acting at the right moment
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2026-07-14 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2026-07-14 · paper v1` · [Original source](https://arxiv.org/html/2607.12385v1)<br>
 > **GPT-5.4 + optional heartbeat — Per-model Set-F1: 79.1%**; **Optional heartbeat (8-model aggregate) — Macro Set-F1: 65.1%**<br>
-> Per-model best from Table 3 and best cross-model scaffold average from Table 2, with different denominators. [Original source](https://arxiv.org/html/2607.12385v1)<br>
-> The abstract associates 65.1% with GPT-5.4, unlike the tables. This reference follows the explicit Table 2/3 scopes, not current SOTA.
+> <sub>Per-model best from Table 3 and best cross-model scaffold average from Table 2, with different denominators. <em>The abstract associates 65.1% with GPT-5.4, unlike the tables. This reference follows the explicit Table 2/3 scopes, not current SOTA.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](pm-bench.md) | **English**
+<!-- NOTE-NAV:START -->
+[中文](pm-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

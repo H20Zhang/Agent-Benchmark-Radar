@@ -1,0 +1,84 @@
+name: Nominate a Benchmark · 提名新基准
+description: Suggest a reusable benchmark, environment, dataset, diagnostic, or evaluator for Agent Memory, RAG, or Data Agents.
+title: "[Nomination]: "
+labels: ["nomination", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for nominating a benchmark! Please review [CURATION.md](https://github.com/H20Zhang/Agent-Benchmark-Radar/blob/main/CURATION.md) before submitting.
+        We include works that introduce a **reusable evaluation object** (task, environment, dataset, protocol, diagnostic, or evaluator), not method papers that only report scores on existing benchmarks.
+
+        感谢提名！提交前请参考 [CURATION.md](https://github.com/H20Zhang/Agent-Benchmark-Radar/blob/main/CURATION.md)。本仓库收录**可复用的评测对象**，不收录仅在现有基准上汇报结果的方法论文。
+
+  - type: input
+    id: benchmark_name
+    attributes:
+      label: Benchmark Name · 基准名称
+      description: Official name of the benchmark or evaluation suite.
+      placeholder: "e.g., SynthCorp"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary Area · 所属领域
+      description: Choose one primary Radar domain.
+      options:
+        - agent-memory
+        - rag
+        - data-agent
+    validations:
+      required: true
+
+  - type: input
+    id: primary_url
+    attributes:
+      label: Primary Paper or Repository URL · 一手论文或官方仓库链接
+      description: Verified first-party HTTPS URL (arXiv, ACL Anthology, official GitHub repository, or official benchmark page).
+      placeholder: "https://arxiv.org/abs/2611.14765"
+    validations:
+      required: true
+
+  - type: textarea
+    id: artifact_urls
+    attributes:
+      label: Code / Dataset / Leaderboard URLs · 代码、数据集或榜单链接（选填）
+      description: List any additional verified official artifacts (one per line).
+      placeholder: |
+        Code: https://github.com/...
+        Data: https://huggingface.co/datasets/...
+        Leaderboard: https://...
+    validations:
+      required: false
+
+  - type: textarea
+    id: new_capability
+    attributes:
+      label: What new capability, environment, or protocol does it measure? · 新增了什么可测量的能力、环境或协议？
+      description: Explain what changes relative to the nearest existing benchmark in capability × environment × protocol.
+      placeholder: "Compared to <nearest benchmark>, this benchmark introduces..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: confounder_gap
+    attributes:
+      label: Strongest confounder & open coverage gap · 最强混淆变量与覆盖缺口
+      description: Identify the strongest variable that can invalidate naive score comparisons (e.g., judge bias, unequal tool/token budgets, synthetic data) and what remains unmeasured.
+      placeholder: |
+        Strongest confounder: ...
+        Open coverage gap: ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Inclusion Check · 收录核对
+      options:
+        - label: This work defines a reusable evaluation object (not merely experiments on existing benchmarks). / 该工作定义了可复用评测对象（而非仅在已有基准上做实验）。
+          required: true
+        - label: I checked that this benchmark is not already listed in data/benchmarks.json. / 我已确认该基准尚未收录在 data/benchmarks.json 中。
+          required: true

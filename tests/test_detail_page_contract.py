@@ -1,5 +1,7 @@
 from pathlib import Path
 import json
+import subprocess
+import tempfile
 import unittest
 
 
@@ -39,19 +41,44 @@ class DetailPageContractTest(unittest.TestCase):
                 self.assertTrue(counterpart.exists())
                 self.assertGreaterEqual(len(path.read_text(encoding="utf-8").strip()), 450)
 
-    def test_web_model_builds_benchmark_specific_fallback(self):
-        model = (ROOT / "web" / "src" / "lib" / "research-model.mjs").read_text(
-            encoding="utf-8"
-        )
-        detail = (
-            ROOT / "web" / "src" / "components" / "BenchmarkDetail.astro"
-        ).read_text(encoding="utf-8")
+    def test_standalone_renderer_lib_loads_benchmark_and_result_metadata(self):
+        registry_module = ROOT / "scripts" / "lib" / "registry.mjs"
+        results_module = ROOT / "scripts" / "lib" / "results.mjs"
 
-        self.assertIn("item.coverage_gap", model)
-        self.assertIn("item.confounders", model)
-        self.assertIn("evidence_brief", model)
-        self.assertIn("research.evidenceBrief", detail)
-        self.assertIn("resultSet", detail)
+        self.assertFalse((ROOT / "web").exists())
+        self.assertTrue(registry_module.is_file())
+        self.assertTrue(results_module.is_file())
+
+        probe = (
+            f"import {{ loadRegistry }} from {json.dumps(registry_module.as_uri())};"
+            f"import {{ loadAllResultSets, presentResult }} from {json.dumps(results_module.as_uri())};"
+            "const registry = loadRegistry();"
+            "const results = loadAllResultSets();"
+            "const sample = [...results.values()][0];"
+            "const presented = presentResult(sample, 'en');"
+            "console.log(JSON.stringify({"
+            "  registryIds: registry.map((item) => item.id).sort(),"
+            "  resultIds: [...results.keys()].sort(),"
+            "  samplePresented: presented ? { score: presented.score, label: presented.label, scope: presented.scope } : null"
+            "}));"
+        )
+        with tempfile.TemporaryDirectory() as unrelated_cwd:
+            completed = subprocess.run(
+                ["node", "--input-type=module", "-e", probe],
+                cwd=unrelated_cwd,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+        self.assertEqual(0, completed.returncode, completed.stderr)
+        payload = json.loads(completed.stdout)
+        expected_ids = sorted(item["id"] for item in self.records)
+        self.assertEqual(expected_ids, payload["registryIds"])
+        self.assertTrue(payload["resultIds"])
+        self.assertTrue(set(payload["resultIds"]).issubset(set(expected_ids)))
+        self.assertIsNotNone(payload["samplePresented"])
+        self.assertTrue(payload["samplePresented"]["label"])
+        self.assertTrue(payload["samplePresented"]["scope"])
 
     def test_detail_validator_is_part_of_ci(self):
         workflow = (ROOT / ".github" / "workflows" / "validate.yml").read_text(

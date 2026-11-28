@@ -1,13 +1,15 @@
 # WikiSQL：未见单表上的 SQL 生成
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2017-08-31 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2017-08-31 · 论文 v1` · [原始来源](https://arxiv.org/abs/1709.00103v1)<br>
 > **Seq2SQL — Execution accuracy: 60.3%**；**Seq2SQL — Logical-form accuracy: 49.2%**<br>
-> 首版 Seq2SQL 的执行准确率与逻辑形式准确率；v1 数据规模为 87,726 例。后续 v7 的 59.4%／48.3% 与 80,654 例另列，不能归到首版。 [原始来源](https://arxiv.org/abs/1709.00103v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>首版 Seq2SQL 的执行准确率与逻辑形式准确率；v1 数据规模为 87,726 例。后续 v7 的 59.4%／48.3% 与 80,654 例另列，不能归到首版。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](wikisql.en.md) · [首页](../README.md) · [基准库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](wikisql.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/wikisql.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

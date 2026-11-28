@@ -1,13 +1,15 @@
 # CRAG：检验时效性、长尾知识与拒答能力
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2024-06 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2024-06 · 论文 v1` · [原始来源](https://arxiv.org/html/2406.04744v1)<br>
 > **Copilot Pro — Human-eval Score_h (equal-weighted): 50.6**；**GPT-4 Turbo + Task-3 RAG — Auto-eval accuracy: 43.6%**<br>
-> 分别为表 6 商业系统人工评分最佳和表 5 Task-3 基线准确率最佳；两类评分及挑战赛分数不可互换。 [原始来源](https://arxiv.org/html/2406.04744v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>分别为表 6 商业系统人工评分最佳和表 5 Task-3 基线准确率最佳；两类评分及挑战赛分数不可互换。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](crag.en.md) · [基准库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](crag.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/crag.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

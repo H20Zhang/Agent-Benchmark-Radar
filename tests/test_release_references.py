@@ -91,13 +91,51 @@ class ReleaseReferenceRenderingTests(unittest.TestCase):
         with self.assertRaises(ValueError):renderer.strip_reference('# X\n'+renderer.START)
         block=renderer.render_block(example(),'en')
         with self.assertRaises(ValueError):renderer.strip_reference('# X\n'+block+'\n'+block)
+        with self.assertRaises(ValueError):renderer.strip_nav('# X\n'+renderer.NAV_START)
+        nav=renderer.render_nav({'id':'example','area':'rag'},'en')
+        with self.assertRaises(ValueError):renderer.strip_nav('# X\n'+nav+'\n'+nav)
+
+    def test_verified_uses_github_callout_and_unverified_stays_compact(self):
+        verified=renderer.render_block(example(),'en')
+        self.assertIn('> [!NOTE]',verified)
+        self.assertIn('[Original source](https://example.org/paper-v1)',verified)
+        missing=renderer.fallback({'id':'example','released':'2024-02','artifacts':{'paper':'https://example.org/paper'}})
+        compact=renderer.render_block(missing,'en')
+        self.assertNotIn('> [!NOTE]',compact)
+        self.assertEqual(len(compact.splitlines()),4)
+        self.assertIn('Best at release (not yet verified)',compact)
+        self.assertIn('[Original source](https://example.org/paper)',compact)
+
+    def test_nav_rendering_replaces_legacy_bar_without_eating_headings_or_prose(self):
+        item={'id':'demo','area':'agent-memory'}
+        nav_zh=renderer.render_nav(item,'zh',has_results=True)
+        self.assertIn('../README.md#registry-memory',nav_zh)
+        self.assertIn('../library/by-facet.md',nav_zh)
+        self.assertIn('../data/results/demo.json',nav_zh)
+        nav_en=renderer.render_nav({'id':'demo','area':'data-agent'},'en',has_results=False)
+        self.assertIn('../README.en.md#registry-data',nav_en)
+        self.assertIn('../library/by-facet.en.md',nav_en)
+        self.assertNotIn('data/results/demo.json',nav_en)
+
+        legacy='# Demo\n\n**中文** | [English](demo.en.md) · [基准库](../library/README.md)\n\n<!-- EVIDENCE:reading:START -->\n## 阅读范围\nBody.\n<!-- EVIDENCE:reading:END -->\n'
+        once=renderer.render_note(legacy,example(),'zh',nav=nav_zh)
+        twice=renderer.render_note(once,example(),'zh',nav=nav_zh)
+        self.assertEqual(once,twice)
+        self.assertEqual(once.count(renderer.NAV_START),1)
+        self.assertNotIn('**中文** | [English]',once)
+        self.assertIn('<!-- EVIDENCE:reading:START -->\n## 阅读范围\nBody.\n<!-- EVIDENCE:reading:END -->',once)
+
+        no_nav='# Demo\n\n## Existing Heading\n\nExisting prose.\n'
+        rendered=renderer.render_note(no_nav,example(),'en',nav=nav_en)
+        self.assertIn('## Existing Heading\n\nExisting prose.\n',rendered)
+        self.assertEqual(rendered,renderer.render_note(rendered,example(),'en',nav=nav_en))
 
 
 class RepositoryReleaseReferenceContract(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.items=json.loads((ROOT/'data/benchmarks.json').read_text())
-        cls.data=json.loads((ROOT/'data/release-references.json').read_text())
+        cls.items=json.loads((ROOT/'data/benchmarks.json').read_text(encoding='utf-8'))
+        cls.data=json.loads((ROOT/'data/release-references.json').read_text(encoding='utf-8'))
 
     def test_no_orphan_records_and_every_record_validates(self):
         self.assertEqual(self.data['schema_version'],1)
@@ -109,12 +147,17 @@ class RepositoryReleaseReferenceContract(unittest.TestCase):
     def test_all_bilingual_notes_have_the_exact_shared_reference(self):
         for r in self.items:
             record=self.data['benchmarks'].get(r['id'],renderer.fallback(r))
+            has_results=(ROOT/f'data/results/{r["id"]}.json').is_file()
             for lang,ext in [('zh',''),('en','.en')]:
-                text=(ROOT/f'benchmarks/{r["id"]}{ext}.md').read_text()
+                text=(ROOT/f'benchmarks/{r["id"]}{ext}.md').read_text(encoding='utf-8')
                 self.assertEqual(text.count(renderer.START),1,r['id'])
                 self.assertEqual(text.count(renderer.END),1,r['id'])
+                self.assertEqual(text.count(renderer.NAV_START),1,r['id'])
+                self.assertEqual(text.count(renderer.NAV_END),1,r['id'])
                 self.assertIn(renderer.render_block(record,lang),text,r['id'])
+                self.assertIn(renderer.render_nav(r,lang,has_results=has_results),text,r['id'])
                 self.assertTrue(text.startswith(text.split('\n',1)[0]+'\n\n'+renderer.START),r['id'])
+                self.assertLess(text.index(renderer.END),text.index(renderer.NAV_START),r['id'])
                 for row in record['results']:
                     self.assertIn(row['score'],renderer.render_block(record,lang),r['id'])
                     self.assertIn(row['system'],renderer.render_block(record,lang),r['id'])

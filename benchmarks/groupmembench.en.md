@@ -1,13 +1,15 @@
 # GroupMemBench: speaker-conditioned QA over synthetic workplace groups
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2026-05-14 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2026-05-14 · paper v1` · [Original source](https://arxiv.org/abs/2605.14498v1)<br>
 > **Hindsight / GPT-5 — Micro-average QA accuracy: 46.01%**<br>
-> Best among the compared systems in v1 Table 2. Appendix G defines a micro-average over the filtered union of Technology, Finance, Healthcare and Manufacturing, excluding unparseable judge outputs, not a six-category macro-average. Ingestion uses GPT-4o-mini; answering and judging use GPT-5. [Original source](https://arxiv.org/abs/2605.14498v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Best among the compared systems in v1 Table 2. Appendix G defines a micro-average over the filtered union of Technology, Finance, Healthcare and Manufacturing, excluding unparseable judge outputs, not a six-category macro-average. Ingestion uses GPT-4o-mini; answering and judging use GPT-5. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](groupmembench.md) | **English** · [Home](../README.en.md) · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](groupmembench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

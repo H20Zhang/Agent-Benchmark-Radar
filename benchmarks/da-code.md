@@ -1,13 +1,15 @@
 # DA-Code：交互式数据科学、反馈纠错与产物评分
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2024-10-09 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2024-10-09 · 论文 v1` · [原始来源](https://arxiv.org/html/2410.07331v1)<br>
 > **DA-Agent / GPT-4 — Total score: 30.5**<br>
-> 首版表 3 总分最佳；不是代码可执行率 76.8%，也不是预算内产出结果的完成率 99.4%。 [原始来源](https://arxiv.org/html/2410.07331v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>首版表 3 总分最佳；不是代码可执行率 76.8%，也不是预算内产出结果的完成率 99.4%。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](da-code.en.md) · [主入口](../README.md) · [基准资料库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](da-code.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/da-code.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

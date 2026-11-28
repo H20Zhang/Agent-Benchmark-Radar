@@ -1,15 +1,38 @@
 <!-- ONBOARDING:START -->
 
 <a id="top"></a>
-# Agent Benchmark Radar
 
-按时间与领域查找 Agent 评测基准，直接进入论文、代码与评测解读。
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-zh-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-zh-light.svg" />
+  <img alt="Agent Benchmark Radar 双语实证评测雷达（153 个基准，发现扫描 2026-11-17）" src="assets/hero-zh-light.svg" width="100%" />
+</picture>
+
+[![English](https://img.shields.io/badge/Language-English-0F172A?style=flat-square&labelColor=334155)](README.en.md)
+[![Benchmarks](https://img.shields.io/badge/Benchmarks-153-4F46E5?style=flat-square&labelColor=1E293B)](#all-benchmarks)
+[![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-2026--11--17-0D9488?style=flat-square&labelColor=1E293B)](#release-timeline)
+[![Validate](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml/badge.svg)](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml)
+[![Exports](https://img.shields.io/badge/Exports-BibTeX%20%7C%20CSV%20%7C%20llms.txt-D97706?style=flat-square&labelColor=1E293B)](exports/benchmarks.bib)
+[![Contributing](https://img.shields.io/badge/Contributing-PRs%20Welcome-0284C7?style=flat-square&labelColor=1E293B)](CONTRIBUTING.md)
+
+按时间与领域查找 Agent 评测基准，直接进入论文、代码与双语评测解读。
 
 **中文** · [English](README.en.md) · **153 个基准** · 发现扫描 **2026-11-17**
 
-[近期时间轴](#release-timeline) · [Agent Memory (57)](#registry-memory) · [RAG / Agentic Retrieval (56)](#registry-rag) · [Data Agents (40)](#registry-data)
+[近期时间轴](#release-timeline) · [Agent Memory (57)](#registry-memory) · [RAG / Agentic Retrieval (56)](#registry-rag) · [Data Agents (40)](#registry-data)<br />
+[多维标签索引](library/by-facet.md) · [评测组合](library/evaluation-recipes.md) · [研究空缺与谱系](docs/opportunities.md) · [周期摘要](digests/README.md)
 
-名称链接到解读；论文、代码和数据可直接访问。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/overview-zh-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/overview-zh-light.svg" />
+  <img alt="Agent Benchmark Radar 领域分布、年度月度发布节奏与证据覆盖概览" src="assets/overview-zh-light.svg" width="100%" />
+</picture>
+
+</div>
+
+名称链接到双语解读；论文、代码和数据可直接访问。
 
 <!-- ONBOARDING:END -->
 
@@ -21,7 +44,8 @@
 
 [2026-11](#month-2026-11) · [2026-10](#month-2026-10) · [2026-09](#month-2026-09) · [2026-08](#month-2026-08) · [2026-07](#month-2026-07) · [2026-06](#month-2026-06) · [2026-05](#month-2026-05)
 
-日期链接到来源。**†** 为首发时间待核验的历史记录；仅有月份时不补造日期。
+> [!NOTE]
+> 日期链接到来源。**†** 为首发时间待核验的历史记录；仅有月份时不补造日期。
 
 <!-- TABLE-FIRST:RECENT:START -->
 
@@ -158,7 +182,8 @@
 
 <!-- CITATION-META:START -->
 
-引用数来自 Semantic Scholar，已匹配记录的核验日期为 **2026-09-03**。`—` 是未知，`0` 是已核验零引用；引用数仅供背景参考。
+> [!NOTE]
+> 引用数来自 Semantic Scholar，已匹配记录的核验日期为 **2026-09-03**。`—` 是未知，`0` 是已核验零引用；引用数仅供背景参考。
 
 <!-- CITATION-META:END -->
 
@@ -354,23 +379,29 @@
 <a id="reading-paths"></a>
 ## 选评测与深入阅读
 
-以下是辅助阅读，不是基准质量排名；实验仍需核对任务、模型、工具、预算和判分协议。
+> [!NOTE]
+> 以下页面为辅助阅读与检索工具，不是基准质量排名；正式实验仍需核对任务、模型、工具、预算和判分协议。
 
-<a id="evaluation-recipes"></a>
-<a id="recipe-memory"></a><a id="recipe-rag"></a><a id="recipe-data"></a>
-**按研究问题选评测：** [15 个组合及适用边界](library/evaluation-recipes.md)
-
+<a id="evaluation-recipes"></a><a id="recipe-memory"></a><a id="recipe-rag"></a><a id="recipe-data"></a>
 <a id="frontier-signals"></a><a id="frontier"></a><a id="changes"></a><a id="evolution"></a><a id="evaluation-frontiers"></a>
-**研究观察与能力地图：** [编辑解读，单独阅读](docs/reading-guide.md)
-
 <a id="result-snapshots"></a>
-**结果资料：** [51 个基准的来源索引](library/results.md)。成绩与实验条件在各基准解读和原始来源中查看，不在首页混排。
-
 <a id="library"></a>
-**历史演进与专题方法：** [完整 Library](library/README.md) · [Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Retrieval](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data](https://github.com/H20Zhang/Data-Agent-Radar#field-map)
+
+| 阅读与导出入口 | 覆盖范围 | 说明 |
+|---|---|---|
+| [**按研究问题选评测**](library/evaluation-recipes.md) | 15 个评测组合 | 按研究主张给出 Core 与 Complement 组合、适用边界及下一步验证 |
+| [**多维标签与可执行索引**](library/by-facet.md) | 131 项已标注 · 24 项开源可执行 | 按验证方式、评测环境、评测目标与领域能力交叉检索 |
+| [**研究空缺、前沿迁移与谱系**](docs/opportunities.md) | 6 项空缺 · 3 项迁移 · 3 领域谱系 | 梳理尚未被充分评测的问题坐标、结构性变化与演进脉络 |
+| [**编辑阅读指南与能力地图**](docs/reading-guide.md) | 3 幅领域能力图 | 编辑观察与能力演进地图，与原始基准表分开阅读 |
+| [**结构化结果来源索引**](library/results.md) | 51 个基准 | 查看各基准结构化轨道、核验日期与原始 JSON，不在首页混排分数 |
+| [**周期研究摘要**](digests/README.md) | 周度与月度归档 | 按入库时间闭环的周期综合摘要，追踪评价对象变化 |
+| [**完整 Library**](library/README.md) | 全部 153 项 | 完整时间线与三领域演进归档索引 |
+| **机器可读导出** | [BibTeX](exports/benchmarks.bib) · [CSV](exports/benchmarks.csv) · [llms.txt](llms.txt) | 面向论文引用、表格分析与 LLM 检索的标准导出格式 |
+
+**Research Radar 姊妹库（专题方法）：** [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)
 
 ---
 
-README 现为主阅读入口；独立网站已停用。 [收录规则](CURATION.md) · [日期与证据规范](SCHEMA.md) · [维护说明](docs/README_PUBLICATION.md)
+README 现为主阅读入口；独立网站已停用。 [收录规则](CURATION.md) · [日期与证据规范](SCHEMA.md) · [贡献指南](CONTRIBUTING.md) · [维护说明](docs/README_PUBLICATION.md)
 
 [回到顶部](#top)

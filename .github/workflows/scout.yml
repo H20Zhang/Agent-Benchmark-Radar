@@ -1,0 +1,179 @@
+name: Weekly arXiv Benchmark Scout (Read-Only)
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Lookback window in days (UTC)'
+        required: false
+        default: '14'
+        type: string
+      max_per_query:
+        description: 'Max arXiv entries fetched per domain query'
+        required: false
+        default: '25'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scout recent arXiv benchmark candidates (read-only)
+        env:
+          SCOUT_DAYS: ${{ inputs.days || '14' }}
+          SCOUT_MAX_PER_QUERY: ${{ inputs.max_per_query || '25' }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import time
+          import xml.etree.ElementTree as ET
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import urlencode, urlsplit
+          from urllib.request import Request, urlopen
+
+          ATOM_NS = {"atom": "http://www.w3.org/2005/Atom"}
+          ARXIV_RE = re.compile(
+              r"(?:^|/)(?:abs|pdf|html)/([a-z-]+/\d{7}|\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?(?:$|/)",
+              re.IGNORECASE,
+          )
+          USER_AGENT = "Agent-Benchmark-Radar-Scout/1.0 (+https://github.com/H20Zhang/Agent-Benchmark-Radar)"
+
+          days = max(1, int(os.environ.get("SCOUT_DAYS", "14")))
+          max_per_query = max(5, min(50, int(os.environ.get("SCOUT_MAX_PER_QUERY", "25"))))
+          cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+
+          def extract_arxiv_id(url: str | None) -> str | None:
+              if not url:
+                  return None
+              parsed = urlsplit(url.strip())
+              if not parsed.netloc.lower().endswith("arxiv.org"):
+                  return None
+              m = ARXIV_RE.search(parsed.path)
+              return m.group(1) if m else None
+
+          def norm_title(text: str) -> str:
+              return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+          registry = json.loads(Path("data/benchmarks.json").read_text(encoding="utf-8"))
+          known_arxiv: set[str] = set()
+          known_names: set[str] = set()
+          for item in registry:
+              known_names.add(norm_title(item.get("name", "")))
+              artifacts = item.get("artifacts") or {}
+              for key in ("paper", "preprint"):
+                  aid = extract_arxiv_id(artifacts.get(key))
+                  if aid:
+                      known_arxiv.add(aid)
+
+          cat_filter = "(cat:cs.CL OR cat:cs.AI OR cat:cs.IR OR cat:cs.DB)"
+          queries = [
+              (
+                  "agent-memory",
+                  f'{cat_filter} AND (ti:benchmark OR ti:bench OR ti:eval OR ti:evaluation) AND (abs:"agent memory" OR abs:"long-term memory" OR abs:"conversational memory" OR abs:"persistent memory")',
+              ),
+              (
+                  "rag",
+                  f'{cat_filter} AND (ti:benchmark OR ti:bench OR ti:eval OR ti:evaluation) AND (abs:"retrieval-augmented" OR abs:"agentic retrieval" OR abs:"deep research" OR abs:"search agent")',
+              ),
+              (
+                  "data-agent",
+                  f'{cat_filter} AND (ti:benchmark OR ti:bench OR ti:eval OR ti:evaluation) AND (abs:"data agent" OR abs:"data science agent" OR abs:"text-to-sql" OR abs:"analytics agent" OR abs:"database agent")',
+              ),
+          ]
+
+          candidates: dict[str, dict] = {}
+          errors: list[str] = []
+
+          for idx, (area, search_query) in enumerate(queries):
+              params = urlencode(
+                  {
+                      "search_query": search_query,
+                      "sortBy": "submittedDate",
+                      "sortOrder": "descending",
+                      "start": 0,
+                      "max_results": max_per_query,
+                  }
+              )
+              url = f"https://export.arxiv.org/api/query?{params}"
+              req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/atom+xml"})
+              try:
+                  with urlopen(req, timeout=45) as resp:
+                      xml_text = resp.read().decode("utf-8")
+                  root = ET.fromstring(xml_text)
+                  for entry in root.findall("atom:entry", ATOM_NS):
+                      id_text = (entry.findtext("atom:id", "", ATOM_NS) or "").strip()
+                      pub_text = (entry.findtext("atom:published", "", ATOM_NS) or "").strip()
+                      title = re.sub(r"\s+", " ", entry.findtext("atom:title", "", ATOM_NS) or "").strip()
+                      aid = extract_arxiv_id(id_text)
+                      if not aid or not pub_text or not title:
+                          continue
+                      pub_dt = datetime.fromisoformat(pub_text.replace("Z", "+00:00")).astimezone(timezone.utc)
+                      if pub_dt < cutoff:
+                          continue
+                      if aid in known_arxiv or norm_title(title) in known_names:
+                          continue
+                      if aid not in candidates:
+                          candidates[aid] = {
+                              "arxiv_id": aid,
+                              "date": pub_dt.strftime("%Y-%m-%d"),
+                              "area": area,
+                              "title": title.replace("|", "/"),
+                          }
+              except (HTTPError, URLError, ET.ParseError) as exc:
+                  errors.append(f"{area}: {exc}")
+              if idx < len(queries) - 1:
+                  time.sleep(3.0)
+
+          ordered = sorted(candidates.values(), key=lambda c: (c["date"], c["arxiv_id"]), reverse=True)
+          lines = [
+              "## Weekly arXiv Benchmark Scout (Read-Only)",
+              "",
+              f"- **Scan UTC:** `{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}`",
+              f"- **Lookback window:** last **{days}** days (since `{cutoff.strftime('%Y-%m-%d')}`)",
+              f"- **Known registry records deduplicated:** `{len(registry)}` (`{len(known_arxiv)}` arXiv IDs)",
+              f"- **New candidate papers surfaced:** **{len(ordered)}**",
+              "",
+              "> Read-only discovery report. Candidates must pass the five-question review gate in `CURATION.md` and primary-source inspection before acceptance.",
+              "",
+          ]
+
+          if ordered:
+              lines.extend(
+                  [
+                      "| Published (UTC) | arXiv ID | Suggested Area | Title | Intake Scaffold Command |",
+                      "|---|---|---|---|---|",
+                  ]
+              )
+              for c in ordered:
+                  slug = re.sub(r"[^a-z0-9]+", "-", c["title"].split(":")[0].lower()).strip("-")[:32] or "candidate"
+                  lines.append(
+                      f"| {c['date']} | [{c['arxiv_id']}](https://arxiv.org/abs/{c['arxiv_id']}v1) | `{c['area']}` | {c['title']} | `python scripts/intake.py --arxiv {c['arxiv_id']} --area {c['area']} --id {slug}` |"
+                  )
+          else:
+              lines.append("_No unindexed arXiv benchmark candidates matched in this lookback window._")
+
+          if errors:
+              lines.extend(["", "### Fetch warnings", ""])
+              for err in errors:
+                  lines.append(f"- `{err}`")
+
+          report = "\n".join(lines) + "\n"
+          print(report)
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8", newline="\n") as fh:
+                  fh.write(report)
+          PY

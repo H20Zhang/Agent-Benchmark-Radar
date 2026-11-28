@@ -1,13 +1,15 @@
 # DABstep：多步金融数据分析与最终答案评分
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2025-06-30 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2025-06-30 · 论文 v1` · [原始来源](https://arxiv.org/html/2506.23719v1)<br>
 > **o4-mini — Hard accuracy: 14.55%**；**GPT-4.1 — Easy accuracy: 80.56%**<br>
-> 表 1 隐藏测试集；Hard 与 Easy 各自的最佳模型不同，不合成单一模型成绩。 [原始来源](https://arxiv.org/html/2506.23719v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>表 1 隐藏测试集；Hard 与 Easy 各自的最佳模型不同，不合成单一模型成绩。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](dabstep.en.md) · [主入口](../README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](dabstep.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/dabstep.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

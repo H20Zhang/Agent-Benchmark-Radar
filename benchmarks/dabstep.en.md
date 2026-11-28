@@ -1,13 +1,15 @@
 # DABstep: multi-step financial analysis and final-answer scoring
 
 <!-- RELEASE-REFERENCE:START -->
-> **Best at release (historical reference)** · 2025-06-30 · paper v1<br>
+> [!NOTE]
+> **Best at release (historical reference)** · `2025-06-30 · paper v1` · [Original source](https://arxiv.org/html/2506.23719v1)<br>
 > **o4-mini — Hard accuracy: 14.55%**; **GPT-4.1 — Easy accuracy: 80.56%**<br>
-> Hidden test set, Table 1. Hard and Easy have different best models; these are not one model’s combined result. [Original source](https://arxiv.org/html/2506.23719v1)<br>
-> Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.
+> <sub>Hidden test set, Table 1. Hard and Easy have different best models; these are not one model’s combined result. <em>Historical difficulty reference, not current SOTA; tasks, versions, and experimental conditions are not interchangeable.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](dabstep.md) | **English** · [Home](../README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](dabstep.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/dabstep.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

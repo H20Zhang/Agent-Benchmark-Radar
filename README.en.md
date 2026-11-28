@@ -1,15 +1,38 @@
 <!-- ONBOARDING:START -->
 
 <a id="top"></a>
-# Agent Benchmark Radar
 
-Find agent benchmarks by date and research area, with direct links to papers, code, and evaluation notes.
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-en-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-en-light.svg" />
+  <img alt="Agent Benchmark Radar bilingual evidence-first registry (153 benchmarks, discovery scan 2026-11-17)" src="assets/hero-en-light.svg" width="100%" />
+</picture>
+
+[![中文](https://img.shields.io/badge/Language-%E4%B8%AD%E6%96%87-0F172A?style=flat-square&labelColor=334155)](README.md)
+[![Benchmarks](https://img.shields.io/badge/Benchmarks-153-4F46E5?style=flat-square&labelColor=1E293B)](#all-benchmarks)
+[![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-2026--11--17-0D9488?style=flat-square&labelColor=1E293B)](#release-timeline)
+[![Validate](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml/badge.svg)](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml)
+[![Exports](https://img.shields.io/badge/Exports-BibTeX%20%7C%20CSV%20%7C%20llms.txt-D97706?style=flat-square&labelColor=1E293B)](exports/benchmarks.bib)
+[![Contributing](https://img.shields.io/badge/Contributing-PRs%20Welcome-0284C7?style=flat-square&labelColor=1E293B)](CONTRIBUTING.md)
+
+Find agent benchmarks by date and research area, with direct links to papers, code, and bilingual evaluation notes.
 
 [中文](README.md) · **English** · **153 benchmarks** · Discovery scan **2026-11-17**
 
-[Recent timeline](#release-timeline) · [Agent Memory (57)](#registry-memory) · [RAG / Agentic Retrieval (56)](#registry-rag) · [Data Agents (40)](#registry-data)
+[Recent timeline](#release-timeline) · [Agent Memory (57)](#registry-memory) · [RAG / Agentic Retrieval (56)](#registry-rag) · [Data Agents (40)](#registry-data)<br />
+[Facet index](library/by-facet.en.md) · [Eval recipes](library/evaluation-recipes.en.md) · [Opportunities & genealogy](docs/opportunities.en.md) · [Digests](digests/README.md)
 
-Names open reading notes; papers, code, and data are directly accessible.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/overview-en-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/overview-en-light.svg" />
+  <img alt="Agent Benchmark Radar domain balance, yearly release cadence, and evidence coverage overview" src="assets/overview-en-light.svg" width="100%" />
+</picture>
+
+</div>
+
+Names open bilingual reading notes; papers, code, and datasets are directly accessible.
 
 <!-- ONBOARDING:END -->
 
@@ -21,12 +44,13 @@ Names open reading notes; papers, code, and data are directly accessible.
 
 [2026-11](#month-2026-11) · [2026-10](#month-2026-10) · [2026-09](#month-2026-09) · [2026-08](#month-2026-08) · [2026-07](#month-2026-07) · [2026-06](#month-2026-06) · [2026-05](#month-2026-05)
 
-Dates link to sources. **†** marks a historical date, not a verified first release; month-only dates retain their precision.
+> [!NOTE]
+> Dates link to sources. **†** marks a historical date, not a verified first release; month-only dates retain their precision.
 
 <!-- TABLE-FIRST:RECENT:START -->
 
 <a id="month-2026-11"></a>
-### 2026-11 · 1 records
+### 2026-11 · 1 record
 
 | Time | Benchmark | What it measures | Sources |
 |---|---|---|---|
@@ -158,7 +182,8 @@ All 153 benchmarks remain on this page, newest first. Older benchmarks are retai
 
 <!-- CITATION-META:START -->
 
-Citations come from Semantic Scholar; matched records were checked **2026-09-03**. `—` means unknown; `0` is a verified zero. Counts are background context, not a ranking.
+> [!NOTE]
+> Citations come from Semantic Scholar; matched records were checked **2026-09-03**. `—` means unknown; `0` is a verified zero. Counts are background context, not a ranking.
 
 <!-- CITATION-META:END -->
 
@@ -354,23 +379,29 @@ Citations come from Semantic Scholar; matched records were checked **2026-09-03*
 <a id="reading-paths"></a>
 ## Selection and further reading
 
-These are reading aids, not benchmark quality rankings. Check tasks, models, tools, budgets, and scoring protocols before choosing an evaluation.
+> [!NOTE]
+> These surfaces are reading and navigation aids, not benchmark quality rankings. Verify tasks, models, tools, budgets, and scoring protocols before running an evaluation.
 
-<a id="evaluation-recipes"></a>
-<a id="recipe-memory"></a><a id="recipe-rag"></a><a id="recipe-data"></a>
-**Choose evaluations by research question:** [15 suites and their claim boundaries](library/evaluation-recipes.en.md)
-
+<a id="evaluation-recipes"></a><a id="recipe-memory"></a><a id="recipe-rag"></a><a id="recipe-data"></a>
 <a id="frontier-signals"></a><a id="frontier"></a><a id="changes"></a><a id="evolution"></a><a id="evaluation-frontiers"></a>
-**Research observations and capability maps:** [Editorial guide](docs/reading-guide.en.md)
-
 <a id="result-snapshots"></a>
-**Result sources:** [Source index for 51 benchmarks](library/results.en.md). Read scores with their experimental conditions in the notes and original sources; no cross-benchmark score table is shown here.
-
 <a id="library"></a>
-**Historical context and related methods:** [Full Library](library/README.en.md) · [Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Retrieval](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data](https://github.com/H20Zhang/Data-Agent-Radar#field-map)
+
+| Surface | Coverage | Purpose |
+|---|---|---|
+| [**Evaluation recipes**](library/evaluation-recipes.en.md) | 15 suites | Core and Complement suites by research claim, with claim boundaries and next validations |
+| [**Multi-dimension facet index**](library/by-facet.en.md) | 131 tagged · 24 open & executable | Cross-slice by evaluator type, environment, objective, and domain capabilities |
+| [**Opportunities, shifts & genealogy**](docs/opportunities.en.md) | 6 gaps · 3 shifts · 3-area atlas | Open evaluation coordinates, structural frontier shifts, and foundation-to-frontier lineage |
+| [**Editorial reading guide**](docs/reading-guide.en.md) | 3 capability maps | Editorial observations and capability maps, separated from raw benchmark tables |
+| [**Result source index**](library/results.en.md) | 51 benchmarks | Structured tracks, verification dates, and raw JSON sources; no cross-benchmark ranking on root |
+| [**Research compactions**](digests/README.md) | Weekly & monthly digests | Immutable closed-period syntheses tracking changes in evaluation objects |
+| [**Full Library**](library/README.en.md) | All 153 benchmarks | Complete chronological and three-area evolution archive |
+| **Machine-readable exports** | [BibTeX](exports/benchmarks.bib) · [CSV](exports/benchmarks.csv) · [llms.txt](llms.txt) | Standard exports for citation managers, spreadsheets, and LLM indexing |
+
+**Sibling Research Radars (methods):** [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)
 
 ---
 
-The README is the primary reading surface; the standalone website is retired. [Curation](CURATION.md) · [Schema](SCHEMA.md) · [Maintenance](docs/README_PUBLICATION.md)
+The README is the primary reading surface; the standalone website is retired. [Curation](CURATION.md) · [Schema](SCHEMA.md) · [Contributing](CONTRIBUTING.md) · [Maintenance](docs/README_PUBLICATION.md)
 
 [Back to top](#top)

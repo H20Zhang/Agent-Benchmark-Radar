@@ -1,13 +1,15 @@
 # GroupMemBench：合成工作群中的发言者条件问答
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2026-05-14 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2026-05-14 · 论文 v1` · [原始来源](https://arxiv.org/abs/2605.14498v1)<br>
 > **Hindsight / GPT-5 — Micro-average QA accuracy: 46.01%**<br>
-> v1 表 2 所比较系统中最佳；按附录 G，对技术、金融、医疗、制造四领域过滤后合集做微平均，排除无法解析的裁判输出，不是六类别宏平均。摄入使用 GPT-4o-mini，回答和判分使用 GPT-5。 [原始来源](https://arxiv.org/abs/2605.14498v1)<br>
-> 仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。
+> <sub>v1 表 2 所比较系统中最佳；按附录 G，对技术、金融、医疗、制造四领域过滤后合集做微平均，排除无法解析的裁判输出，不是六类别宏平均。摄入使用 GPT-4o-mini，回答和判分使用 GPT-5。<em>仅供了解当时难度，不代表当前最佳；不同任务、版本和实验条件不能直接混比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](groupmembench.en.md) · [首页](../README.md) · [基准库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](groupmembench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

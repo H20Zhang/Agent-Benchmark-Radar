@@ -39,7 +39,12 @@ class NoPublicRunLogContractTest(unittest.TestCase):
             public_path = Path(temporary_directory) / "daily"
             public_path.mkdir()
             forbidden = public_path / "latest.md"
-            forbidden.symlink_to(public_path / "missing.md")
+            try:
+                forbidden.symlink_to(public_path / "missing.md")
+            except OSError as exc:
+                if getattr(exc, "winerror", None) == 1314:
+                    self.skipTest("Windows non-elevated symlink creation unavailable")
+                raise
             errors = validate_reading.validate_no_public_run_files((public_path,))
         self.assertTrue(any(str(forbidden) in error for error in errors), errors)
 

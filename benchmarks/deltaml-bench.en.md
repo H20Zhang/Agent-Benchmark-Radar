@@ -1,13 +1,15 @@
 # DeltaML-Bench: machine-learning agents in real research repositories
 
 <!-- RELEASE-REFERENCE:START -->
-> **Release result (historical reference; not a best claim)** · 2026-08-20 · paper v1 snapshot<br>
+> [!NOTE]
+> **Release result (historical reference; not a best claim)** · `2026-08-20 · paper v1 snapshot` · [Original source](https://arxiv.org/abs/2608.19653)<br>
 > **ARG scaffold / GPT-5 — Per-run success: 33.9%** (4×6h per-run success); **ARG scaffold / GPT-5 — Per-run success: 49%** (2×12h per-run success)<br>
-> The 4×6h and 2×12h per-run success rates are separate budget conditions. [Original source](https://arxiv.org/abs/2608.19653)<br>
-> From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.
+> <sub>The 4×6h and 2×12h per-run success rates are separate budget conditions. <em>From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](deltaml-bench.md) | **English** · [Home](../README.en.md) · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](deltaml-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/deltaml-bench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

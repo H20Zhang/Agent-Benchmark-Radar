@@ -1,13 +1,15 @@
 # DeepResearch Bench：评估研究报告质量与引用支持
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时结果（历史参考，非最佳声明）** · 2025-06-13 · 论文 v1 快照<br>
+> [!NOTE]
+> **发布时结果（历史参考，非最佳声明）** · `2025-06-13 · 论文 v1 快照` · [原始来源](https://arxiv.org/abs/2506.11763)<br>
 > **Gemini-2.5-Pro Deep Research — RACE Overall: 48.88** (深度研究智能体 · RACE 总分)；**Perplexity Deep Research — Citation Accuracy: 90.24%** (深度研究智能体 · 引用准确率)<br>
-> 保留原始轨道中的指定结果，不把不同指标、子集或系统拼成一个榜首。 [原始来源](https://arxiv.org/abs/2506.11763)<br>
-> 来自此前保存的原论文结果记录，仅作历史参考；本次未重跑实验，也不声明当前最佳。
+> <sub>保留原始轨道中的指定结果，不把不同指标、子集或系统拼成一个榜首。<em>来自此前保存的原论文结果记录，仅作历史参考；本次未重跑实验，也不声明当前最佳。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](deepresearch-bench.en.md) · [基准库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](deepresearch-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/deepresearch-bench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

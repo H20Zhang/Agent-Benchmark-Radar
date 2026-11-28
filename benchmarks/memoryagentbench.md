@@ -1,13 +1,15 @@
 # MemoryAgentBench：不同记忆任务与预算要分开读
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2025-07 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2025-07 · 论文 v1` · [原始来源](https://arxiv.org/html/2507.05257v1)<br>
 > **NV-Embed-v2 RAG / GPT-4o-mini — RULER-QA: 83.0**；**Contriever RAG / GPT-4o-mini — FactCon-MH accuracy: 7.0%**<br>
-> 主表 2 中两个子任务的最佳配置；不把整套基准的不同能力合成一个总分。 [原始来源](https://arxiv.org/html/2507.05257v1)<br>
-> 仅指表 2 的比较范围，不含后续消融；多跳冲突按表中 7.0 记录，正文“至多 6”与表格不一致。
+> <sub>主表 2 中两个子任务的最佳配置；不把整套基准的不同能力合成一个总分。<em>仅指表 2 的比较范围，不含后续消融；多跳冲突按表中 7.0 记录，正文“至多 6”与表格不一致。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](memoryagentbench.en.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](memoryagentbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/memoryagentbench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

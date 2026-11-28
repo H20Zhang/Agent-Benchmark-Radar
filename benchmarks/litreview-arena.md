@@ -1,13 +1,15 @@
 # LitReview Arena：以专家偏好评估综述与自动裁判
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时诊断结果（历史参考）** · 2026-07-01 · 论文 v1 快照<br>
+> [!NOTE]
+> **发布时诊断结果（历史参考）** · `2026-07-01 · 论文 v1 快照` · [原始来源](https://arxiv.org/abs/2608.21374)<br>
 > **LitJudge — Spearman ρ: 0.792** (与专家 Utility 判断的相关性)<br>
-> 评分器与人工判断的相关性，不是研究智能体的任务得分。 [原始来源](https://arxiv.org/abs/2608.21374)<br>
-> 来自此前保存的原论文结果记录，仅作历史参考；本次未重跑实验，也不声明当前最佳。
+> <sub>评分器与人工判断的相关性，不是研究智能体的任务得分。<em>来自此前保存的原论文结果记录，仅作历史参考；本次未重跑实验，也不声明当前最佳。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](litreview-arena.en.md) · [基准库](../library/README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](litreview-arena.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/litreview-arena.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

@@ -1,13 +1,15 @@
 # StateMemBench: From recalling facts to maintaining operative state
 
 <!-- RELEASE-REFERENCE:START -->
-> **Release diagnostic (historical reference)** · 2026-08-20 · paper v1 snapshot<br>
+> [!NOTE]
+> **Release diagnostic (historical reference)** · `2026-08-20 · paper v1 snapshot` · [Original source](https://arxiv.org/abs/2608.19652)<br>
 > **StateMem / DeepSeek — State score: 36.3%** (Same-backbone DeepSeek state-maintenance score)<br>
-> A state-memory configuration under the specified model, not a full cross-model or cross-protocol winner. [Original source](https://arxiv.org/abs/2608.19652)<br>
-> From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.
+> <sub>A state-memory configuration under the specified model, not a full cross-model or cross-protocol winner. <em>From a previously curated original-paper record, for historical reference; not rerun in this update and not current SOTA.</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-[中文](statemembench.md) | **English** · [Benchmark Library](../library/README.en.md)
+<!-- NOTE-NAV:START -->
+[中文](statemembench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/statemembench.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

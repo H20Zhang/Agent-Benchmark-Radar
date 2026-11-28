@@ -1,13 +1,15 @@
 # Data Agent Benchmark（DAB）：异构数据库上的企业数据问答
 
 <!-- RELEASE-REFERENCE:START -->
-> **发布时最佳结果（历史参考）** · 2026-03-21 · 论文 v1<br>
+> [!NOTE]
+> **发布时最佳结果（历史参考）** · `2026-03-21 · 论文 v1` · [原始来源](https://arxiv.org/html/2603.20576v1)<br>
 > **Gemini-3-Pro / paper ReAct agent — Pass@1: 38%**<br>
-> 表 3 五个通用模型基线最佳，每题 50 次、跨 12 数据集平均；不含 PromptQL 个案或后续验证器重算榜单。 [原始来源](https://arxiv.org/html/2603.20576v1)<br>
-> 仅为原论文口径的历史参考。后续验证器、hints 和专用提示变化后的成绩不直接对比。
+> <sub>表 3 五个通用模型基线最佳，每题 50 次、跨 12 数据集平均；不含 PromptQL 个案或后续验证器重算榜单。<em>仅为原论文口径的历史参考。后续验证器、hints 和专用提示变化后的成绩不直接对比。</em></sub>
 <!-- RELEASE-REFERENCE:END -->
 
-**中文** | [English](data-agent-benchmark.en.md) · [主入口](../README.md)
+<!-- NOTE-NAV:START -->
+**中文** · [English](data-agent-benchmark.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/data-agent-benchmark.json)
+<!-- NOTE-NAV:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
