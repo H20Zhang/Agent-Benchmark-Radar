@@ -107,14 +107,17 @@ class ReadmePrimary(unittest.TestCase):
 
     def test_repo_is_not_mislabeled_as_paper(self):
         self.assertNotRegex(self.zh, r"\[论文\]\(https://github.com/[^)]+(?<!\.pdf)\)")
+        self.assertNotRegex(self.zh, r"\[📄 论(?:&#8288;)?文\]\(https://github.com/[^)]+(?<!\.pdf)\)")
 
     def test_dual_theme_bilingual_svg_assets_exist_and_are_valid(self):
+        suites = ("hero", "overview", "latest-radar", "landscape", "taxonomy-matrix")
         expected = [
             f"assets/{kind}-{lang}-{theme}.svg"
-            for kind in ("hero", "overview")
+            for kind in suites
             for lang in ("zh", "en")
             for theme in ("light", "dark")
         ]
+        self.assertEqual(20, len(expected))
         for rel in expected:
             path = ROOT / rel
             with self.subTest(asset=rel):
@@ -123,11 +126,45 @@ class ReadmePrimary(unittest.TestCase):
                 self.assertNotIn(b"\r\n", raw, f"CRLF detected in {rel}")
                 text = raw.decode("utf-8")
                 self.assertNotIn("<filter", text)
+                self.assertNotIn("NaN", text)
+                self.assertNotIn("undefined", text)
                 ET.fromstring(text)
-        for kind in ("hero", "overview"):
-            for theme in ("light", "dark"):
-                self.assertIn(f"assets/{kind}-zh-{theme}.svg", self.zh)
-                self.assertIn(f"assets/{kind}-en-{theme}.svg", self.en)
+
+        picture_re = re.compile(r"<picture>[\s\S]*?</picture>")
+
+        def assert_picture_embed(
+            page_text: str, page_name: str, kind: str, lang: str, prefix: str = ""
+        ):
+            blocks = picture_re.findall(page_text)
+            dark_ref = f"{prefix}assets/{kind}-{lang}-dark.svg"
+            light_ref = f"{prefix}assets/{kind}-{lang}-light.svg"
+            matched = [b for b in blocks if dark_ref in b and light_ref in b]
+            self.assertTrue(
+                matched,
+                f"Expected <picture> embedding {dark_ref} and {light_ref} in {page_name}",
+            )
+
+        for kind in suites:
+            assert_picture_embed(self.zh, "README.md", kind, "zh")
+            assert_picture_embed(self.en, "README.en.md", kind, "en")
+
+        for lang, suffix in (("zh", ""), ("en", ".en")):
+            facet_page = ROOT / f"library/by-facet{suffix}.md"
+            opp_page = ROOT / f"docs/opportunities{suffix}.md"
+            assert_picture_embed(
+                facet_page.read_text(encoding="utf-8"),
+                f"library/by-facet{suffix}.md",
+                "taxonomy-matrix",
+                lang,
+                "../",
+            )
+            assert_picture_embed(
+                opp_page.read_text(encoding="utf-8"),
+                f"docs/opportunities{suffix}.md",
+                "landscape",
+                lang,
+                "../",
+            )
 
     def test_facet_and_opportunity_pages_exist_and_stay_in_sync(self):
         taxonomy = json.loads((ROOT / "data/taxonomy.json").read_text(encoding="utf-8"))

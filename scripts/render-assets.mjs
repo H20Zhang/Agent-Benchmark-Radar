@@ -1,17 +1,27 @@
-/** Deterministic dual-theme bilingual SVG generator for README hero and overview strips. */
+/** Deterministic dual-theme bilingual SVG generator for all 20 README visualization assets. */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { publicationWindow } from "./lib/publication.mjs";
+import { loadChineseSummaries } from "./lib/readme-localization.mjs";
 import { loadRegistry } from "./lib/registry.mjs";
-import { releaseDate } from "./lib/release-time.mjs";
+import {
+  chronological,
+  inReleaseWindow,
+  isoDay,
+  releaseDate,
+} from "./lib/release-time.mjs";
 import { loadAllResultSets } from "./lib/results.mjs";
+
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const SANS =
   "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif";
 const MONO =
   "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace";
+
+const AREAS = ["agent-memory", "rag", "data-agent"];
 
 const THEMES = {
   light: {
@@ -46,6 +56,23 @@ const THEMES = {
     barFill: "#4F46E5",
     barPeak: "#0D9488",
     trackBg: "#F1F5F9",
+    memoryTint: "#EEF2FF",
+    memoryBorder: "#C7D2FE",
+    memoryText: "#3730A3",
+    ragTint: "#F0FDFA",
+    ragBorder: "#99F6E4",
+    ragText: "#115E59",
+    dataTint: "#FFFBEB",
+    dataBorder: "#FDE68A",
+    dataText: "#92400E",
+    badgeBg: "#F1F5F9",
+    badgeBorder: "#CBD5E1",
+    badgeInk: "#334155",
+    roles: {
+      foundation: { bg: "#EFF6FF", border: "#BFDBFE", ink: "#1D4ED8", bar: "#2563EB" },
+      transition: { bg: "#F5F3FF", border: "#DDD6FE", ink: "#6D28D9", bar: "#7C3AED" },
+      frontier: { bg: "#ECFDF5", border: "#A7F3D0", ink: "#047857", bar: "#059669" },
+    },
   },
   dark: {
     bgStart: "#0D1117",
@@ -79,6 +106,23 @@ const THEMES = {
     barFill: "#6366F1",
     barPeak: "#2DD4BF",
     trackBg: "#21262D",
+    memoryTint: "#1E1B4B",
+    memoryBorder: "#3730A3",
+    memoryText: "#C7D2FE",
+    ragTint: "#042F2E",
+    ragBorder: "#115E59",
+    ragText: "#99F6E4",
+    dataTint: "#451A03",
+    dataBorder: "#92400E",
+    dataText: "#FDE68A",
+    badgeBg: "#21262D",
+    badgeBorder: "#30363D",
+    badgeInk: "#C9D1D9",
+    roles: {
+      foundation: { bg: "#172554", border: "#1E40AF", ink: "#93C5FD", bar: "#60A5FA" },
+      transition: { bg: "#2E1065", border: "#5B21B6", ink: "#C4B5FD", bar: "#A78BFA" },
+      frontier: { bg: "#022C22", border: "#065F46", ink: "#6EE7B7", bar: "#34D399" },
+    },
   },
 };
 
@@ -89,6 +133,164 @@ function esc(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
+}
+
+function isWideChar(ch) {
+  const code = ch.codePointAt(0) ?? 0;
+  return (
+    (code >= 0x1100 && code <= 0x115f) ||
+    (code >= 0x2e80 && code <= 0x303e) ||
+    (code >= 0x3040 && code <= 0xa4cf) ||
+    (code >= 0xac00 && code <= 0xd7af) ||
+    (code >= 0xf900 && code <= 0xfaff) ||
+    (code >= 0xfe10 && code <= 0xfe6f) ||
+    (code >= 0xff00 && code <= 0xff60) ||
+    (code >= 0xffe0 && code <= 0xffe6)
+  );
+}
+
+function visualUnits(str) {
+  let total = 0;
+  for (const ch of String(str ?? "")) {
+    total += isWideChar(ch) ? 1.9 : 1.0;
+  }
+  return total;
+}
+
+function truncateVisual(str, maxUnits) {
+  const text = String(str ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (visualUnits(text) <= maxUnits) return text;
+  const budget = Math.max(2, maxUnits - 1.2);
+  let acc = 0;
+  let out = "";
+  let nextChar = "";
+  const chars = [...text];
+  for (let i = 0; i < chars.length; i += 1) {
+    const ch = chars[i];
+    const u = isWideChar(ch) ? 1.9 : 1.0;
+    if (acc + u > budget) {
+      nextChar = ch;
+      break;
+    }
+    out += ch;
+    acc += u;
+  }
+  // If we cut mid-ASCII-word, snap back to the last word boundary when it keeps >= 65% of budget
+  if (
+    /[A-Za-z0-9]/.test(nextChar) &&
+    /[A-Za-z0-9]$/.test(out)
+  ) {
+    const lastSpace = out.lastIndexOf(" ");
+    if (lastSpace > 0 && visualUnits(out.slice(0, lastSpace)) >= budget * 0.65) {
+      out = out.slice(0, lastSpace);
+    }
+  }
+  out = out.replace(/[\s,.;:、，；：/(-]+$/, "");
+  return `${out}…`;
+}
+
+function parseHex(hex) {
+  const clean = String(hex).replace("#", "");
+  return [
+    parseInt(clean.slice(0, 2), 16),
+    parseInt(clean.slice(2, 4), 16),
+    parseInt(clean.slice(4, 6), 16),
+  ];
+}
+
+function blendHex(fgHex, bgHex, alpha) {
+  const [fr, fg, fb] = parseHex(fgHex);
+  const [br, bg, bb] = parseHex(bgHex);
+  return [
+    Math.round(fr * alpha + br * (1 - alpha)),
+    Math.round(fg * alpha + bg * (1 - alpha)),
+    Math.round(fb * alpha + bb * (1 - alpha)),
+  ];
+}
+
+function relativeLuminance([r, g, b]) {
+  const toLin = (c) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+}
+
+function cellTextColors(domainHex, baseHex, alpha) {
+  const rgb = blendHex(domainHex, baseHex, alpha);
+  const lum = relativeLuminance(rgb);
+  const contrastWhite = 1.05 / (lum + 0.05);
+  const contrastDark = (lum + 0.05) / 0.06;
+  if (contrastWhite >= contrastDark) {
+    return { primary: "#FFFFFF", secondary: "#E2E8F0" };
+  }
+  return { primary: "#0F172A", secondary: "#334155" };
+}
+
+function domainPalette(t, area) {
+  if (area === "agent-memory") {
+    return {
+      color: t.memory,
+      tint: t.memoryTint,
+      border: t.memoryBorder,
+      text: t.memoryText,
+    };
+  }
+  if (area === "rag") {
+    return {
+      color: t.rag,
+      tint: t.ragTint,
+      border: t.ragBorder,
+      text: t.ragText,
+    };
+  }
+  return {
+    color: t.data,
+    tint: t.dataTint,
+    border: t.dataBorder,
+    text: t.dataText,
+  };
+}
+
+function domainLabel(area, lang, compact = false) {
+  const zh = lang === "zh";
+  if (compact) {
+    if (area === "agent-memory") return zh ? "记忆" : "MEM";
+    if (area === "rag") return zh ? "检索" : "RAG";
+    return zh ? "数据" : "DATA";
+  }
+  if (area === "agent-memory") return "Agent Memory";
+  if (area === "rag") return zh ? "RAG / Agentic 检索" : "RAG / Agentic Retrieval";
+  return "Data Agents";
+}
+
+function domainShortName(area, lang) {
+  const zh = lang === "zh";
+  if (area === "agent-memory") return "Agent Memory";
+  if (area === "rag") return zh ? "RAG / 检索" : "RAG / Retrieval";
+  return "Data Agents";
+}
+
+function loadJsonFallback(root, relPath) {
+  const primary = resolve(root, relPath);
+  if (existsSync(primary)) {
+    return JSON.parse(readFileSync(primary, "utf8"));
+  }
+  const fallback = resolve(REPO_ROOT, relPath);
+  if (existsSync(fallback)) {
+    return JSON.parse(readFileSync(fallback, "utf8"));
+  }
+  return null;
+}
+
+function safeChineseSummaries() {
+  try {
+    return loadChineseSummaries();
+  } catch {
+    return new Map();
+  }
 }
 
 function renderHeroSvg(lang, themeName, stats) {
@@ -199,7 +401,7 @@ function renderHeroSvg(lang, themeName, stats) {
       ${rings
         .map(
           (r, i) =>
-            `<circle cx="0" cy="0" r="${r}" fill="none" stroke="${t.radarRing}" stroke-opacity="${(themeName === "light" ? 0.16 : 0.24) - i * 0.025}" stroke-width="1" ${i % 2 === 1 ? 'stroke-dasharray="4 4"' : ""}/>`,
+            `<circle cx="0" cy="0" r="${r}" fill="none" stroke="${t.radarRing}" stroke-opacity="${((themeName === "light" ? 0.16 : 0.24) - i * 0.025).toFixed(3)}" stroke-width="1" ${i % 2 === 1 ? 'stroke-dasharray="4 4"' : ""}/>`,
         )
         .join("\n      ")}
       <line x1="-180" y1="0" x2="180" y2="0" stroke="${t.radarAxis}" stroke-opacity="0.22" stroke-width="1"/>
@@ -255,6 +457,7 @@ function renderOverviewSvg(lang, themeName, stats) {
   const t = THEMES[themeName];
   const zh = lang === "zh";
   const prefix = `overview-${lang}-${themeName}`;
+  const safeTotal = Math.max(1, stats.total);
   const title = zh
     ? "Agent Benchmark Radar 数据概览：领域分布、年度月度发布节奏与证据覆盖"
     : "Agent Benchmark Radar Overview: Domain Balance, Release Cadence, and Evidence Coverage";
@@ -290,7 +493,7 @@ function renderOverviewSvg(lang, themeName, stats) {
       const w =
         idx === domains.length - 1
           ? 22 + barTotalW - segX
-          : Math.round((d.count / stats.total) * barTotalW);
+          : Math.round((d.count / safeTotal) * barTotalW);
       const gap = idx < domains.length - 1 ? 2 : 0;
       const rect = `<rect x="${segX}" y="54" width="${Math.max(4, w - gap)}" height="12" rx="3" fill="${d.color}"/>`;
       segX += w;
@@ -301,8 +504,8 @@ function renderOverviewSvg(lang, themeName, stats) {
   const domainRows = domains
     .map((d, idx) => {
       const y = 92 + idx * 34;
-      const pct = Math.round((d.count / stats.total) * 100);
-      const miniW = Math.round((d.count / stats.total) * 108);
+      const pct = Math.round((d.count / safeTotal) * 100);
+      const miniW = Math.round((d.count / safeTotal) * 108);
       return `
       <g transform="translate(22, ${y})">
         <rect x="0" y="3" width="10" height="10" rx="2.5" fill="${d.color}"/>
@@ -343,7 +546,7 @@ function renderOverviewSvg(lang, themeName, stats) {
     .join("");
 
   // Card 3: Evidence & Artifact Coverage (x=824, w=376)
-  const pct = (n) => `${Math.round((n / stats.total) * 100)}%`;
+  const pct = (n) => `${Math.round((n / safeTotal) * 100)}%`;
   const covItems = [
     {
       col: 0,
@@ -430,14 +633,578 @@ function renderOverviewSvg(lang, themeName, stats) {
 `;
 }
 
-function computeStats(records, period, results) {
+function renderLatestRadarSvg(lang, themeName, stats) {
+  const t = THEMES[themeName];
+  const zh = lang === "zh";
+  const prefix = `latest-radar-${lang}-${themeName}`;
+  const months = stats.recentMonths;
+  const latestSix = stats.latestSix;
+  const maxMonthTotal = Math.max(1, ...months.map((m) => m.total));
+  const yStep = maxMonthTotal <= 10 ? 5 : 10;
+  const yMax = Math.max(yStep, Math.ceil(maxMonthTotal / yStep) * yStep);
+  const yMid = Math.round(yMax / 2);
+
+  const title = zh
+    ? "最新基准视觉雷达与近 6 个月领域动量"
+    : "Latest Benchmarks Visual Radar and 6-Month Domain Momentum";
+  const desc = zh
+    ? `近 6 个月共收录 ${stats.recentTotal} 项基准（Agent Memory ${stats.recentAreas["agent-memory"]}、RAG ${stats.recentAreas.rag}、Data Agents ${stats.recentAreas["data-agent"]}），并展示最新 6 项基准动态。`
+    : `${stats.recentTotal} benchmarks in the recent 6-month window (Agent Memory ${stats.recentAreas["agent-memory"]}, RAG ${stats.recentAreas.rag}, Data Agents ${stats.recentAreas["data-agent"]}), alongside the 6 newest benchmarks.`;
+
+  // Left Panel (x=0, w=540, h=322): 6-Month Stacked Domain Momentum Chart
+  const chartLeft = 44;
+  const chartRight = 516;
+  const chartW = chartRight - chartLeft;
+  const chartTop = 96;
+  const chartBottom = 266;
+  const chartH = chartBottom - chartTop;
+  const slotW = chartW / Math.max(1, months.length);
+  const barW = Math.min(36, Math.max(18, Math.floor(slotW * 0.56)));
+
+  const clipDefs = [];
+  const stackedBars = months
+    .map((m, idx) => {
+      const cx = chartLeft + idx * slotW + slotW / 2;
+      const bx = Number((cx - barW / 2).toFixed(1));
+      const totalH =
+        m.total > 0
+          ? Math.max(8, Math.round((m.total / yMax) * chartH))
+          : 2;
+      const topY = chartBottom - totalH;
+      const isPeak = m.total === maxMonthTotal && m.total > 0;
+      const labelShort = m.month.slice(2); // YY-MM
+
+      if (m.total === 0) {
+        return `
+      <g>
+        <rect x="${bx}" y="${chartBottom - 2}" width="${barW}" height="2" rx="1" fill="${t.trackBg}"/>
+        <text x="${cx.toFixed(1)}" y="${chartBottom - 8}" fill="${t.inkMuted}" font-family="${MONO}" font-size="10.5" font-weight="500" text-anchor="middle">0</text>
+        <text x="${cx.toFixed(1)}" y="${chartBottom + 18}" fill="${t.inkMuted}" font-family="${MONO}" font-size="10" text-anchor="middle">${esc(labelShort)}</text>
+      </g>`;
+      }
+
+      const clipId = `${prefix}-bar-${idx}`;
+      const r = Math.min(4.5, totalH / 2);
+      const rightX = Number((bx + barW).toFixed(1));
+      clipDefs.push(
+        `<clipPath id="${clipId}"><path d="M ${bx} ${chartBottom} L ${bx} ${(topY + r).toFixed(1)} Q ${bx} ${topY} ${(bx + r).toFixed(1)} ${topY} L ${(rightX - r).toFixed(1)} ${topY} Q ${rightX} ${topY} ${rightX} ${(topY + r).toFixed(1)} L ${rightX} ${chartBottom} Z"/></clipPath>`,
+      );
+
+      // Stack order bottom -> top: agent-memory, rag, data-agent
+      const stackOrder = [
+        { key: "agent-memory", color: t.memory, count: m["agent-memory"] },
+        { key: "rag", color: t.rag, count: m.rag },
+        { key: "data-agent", color: t.data, count: m["data-agent"] },
+      ].filter((s) => s.count > 0);
+
+      let cursorY = chartBottom;
+      const segRects = stackOrder
+        .map((seg, sIdx) => {
+          const isLast = sIdx === stackOrder.length - 1;
+          const segH = isLast
+            ? cursorY - topY
+            : Math.max(2, Math.round((seg.count / m.total) * totalH));
+          const y = cursorY - segH;
+          cursorY = y;
+          const sep =
+            sIdx > 0
+              ? `<line x1="${bx}" y1="${y + segH}" x2="${rightX}" y2="${y + segH}" stroke="${t.cardBg}" stroke-width="1"/>`
+              : "";
+          return `<rect x="${bx}" y="${y}" width="${barW}" height="${Math.max(1, segH)}" fill="${seg.color}" fill-opacity="0.93"/>${sep}`;
+        })
+        .join("\n          ");
+
+      return `
+      <g>
+        <g clip-path="url(#${clipId})">
+          ${segRects}
+        </g>
+        <text x="${cx.toFixed(1)}" y="${topY - 7}" fill="${isPeak ? t.ink : t.inkSub}" font-family="${MONO}" font-size="11" font-weight="${isPeak ? "700" : "600"}" text-anchor="middle">${m.total}</text>
+        <text x="${cx.toFixed(1)}" y="${chartBottom + 18}" fill="${isPeak ? t.ink : t.inkMuted}" font-family="${MONO}" font-size="10" font-weight="${isPeak ? "700" : "500"}" text-anchor="middle">${esc(labelShort)}</text>
+      </g>`;
+    })
+    .join("");
+
+  const peakMonth =
+    months.reduce(
+      (best, cur) => (cur.total > best.total ? cur : best),
+      months[0] || { month: stats.asOf.slice(0, 7), total: 0 },
+    );
+
+  const legendItems = [
+    {
+      x: 22,
+      color: t.memory,
+      label: `Agent Memory (${stats.recentAreas["agent-memory"]})`,
+    },
+    {
+      x: 184,
+      color: t.rag,
+      label: `${zh ? "RAG / 检索" : "RAG / Retrieval"} (${stats.recentAreas.rag})`,
+    },
+    {
+      x: 364,
+      color: t.data,
+      label: `Data Agents (${stats.recentAreas["data-agent"]})`,
+    },
+  ];
+  const legendMarkup = legendItems
+    .map(
+      (item) => `
+      <g transform="translate(${item.x}, 54)">
+        <rect x="0" y="1" width="9" height="9" rx="2.5" fill="${item.color}"/>
+        <text x="14" y="9.5" fill="${t.inkSub}" font-family="${SANS}" font-size="10.5" font-weight="600">${esc(item.label)}</text>
+      </g>`,
+    )
+    .join("");
+
+  const footerLeft = zh
+    ? `峰值：${peakMonth.month}（${peakMonth.total} 项） · 窗口：${stats.recentStart} 至 ${stats.asOf}`
+    : `Peak: ${peakMonth.month} (${peakMonth.total}) · Window: ${stats.recentStart} to ${stats.asOf}`;
+
+  // Right Panel (x=558, w=642, h=322): Latest 6 Benchmarks Spotlight Feed
+  const feedRows = latestSix
+    .map((item, idx) => {
+      const rowY = 48 + idx * 44;
+      const pal = domainPalette(t, item.area);
+      const pillLabel = domainLabel(item.area, lang, true);
+      const pillW = zh ? 34 : 38;
+      const nameX = 90 + pillW + 8;
+      const displayName = truncateVisual(item.name, 28);
+
+      // Artifact indicator badges (right-aligned from x=596)
+      const badges = [];
+      if (item.artifacts?.code) badges.push(zh ? "代码" : "Code");
+      if (item.artifacts?.data) badges.push(zh ? "数据" : "Data");
+      if (item.artifacts?.leaderboard) badges.push(zh ? "榜单" : "Board");
+      if (badges.length === 0) badges.push(zh ? "论文" : "Paper");
+
+      let badgeRight = 596;
+      const badgeMarkup = [...badges]
+        .reverse()
+        .map((label) => {
+          const bw = zh ? 32 : Math.max(36, Math.round(visualUnits(label) * 6.2 + 12));
+          const bx = badgeRight - bw;
+          badgeRight = bx - 4;
+          const isPaperOnly = label === "Paper" || label === "论文";
+          return `<rect x="${bx}" y="4.5" width="${bw}" height="15" rx="4" fill="${isPaperOnly ? t.cardBg : t.badgeBg}" stroke="${t.badgeBorder}" stroke-width="1"/><text x="${bx + bw / 2}" y="14.8" fill="${isPaperOnly ? t.inkMuted : t.badgeInk}" font-family="${SANS}" font-size="9.2" font-weight="600" text-anchor="middle">${esc(label)}</text>`;
+        })
+        .join("");
+
+      const rawSummary = zh ? item.zhSummary || item.summary : item.summary;
+      const clippedSummary = truncateVisual(rawSummary, 88);
+
+      return `
+      <g transform="translate(18, ${rowY})">
+        <rect x="0" y="0" width="606" height="39" rx="7" fill="${t.insetBg}" stroke="${t.insetBorder}" stroke-width="1"/>
+        <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="${pal.color}"/>
+        <text x="13" y="15.5" fill="${t.inkMuted}" font-family="${MONO}" font-size="10.5" font-weight="600">${esc(item.date)}</text>
+        <rect x="90" y="4.5" width="${pillW}" height="15" rx="4" fill="${pal.tint}" stroke="${pal.border}" stroke-width="1"/>
+        <text x="${90 + pillW / 2}" y="14.8" fill="${pal.text}" font-family="${SANS}" font-size="9.2" font-weight="700" text-anchor="middle">${esc(pillLabel)}</text>
+        <text x="${nameX}" y="16" fill="${t.ink}" font-family="${SANS}" font-size="12" font-weight="700">${esc(displayName)}</text>
+        ${badgeMarkup}
+        <text x="13" y="31.5" fill="${t.inkSub}" font-family="${SANS}" font-size="10.3" font-weight="400">${esc(clippedSummary)}</text>
+      </g>`;
+    })
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="${prefix}-title ${prefix}-desc">
+  <title id="${prefix}-title">${esc(title)}</title>
+  <desc id="${prefix}-desc">${esc(desc)}</desc>
+  <defs>
+    ${clipDefs.join("\n    ")}
+  </defs>
+
+  <!-- Left Panel: 6-Month Stacked Domain Momentum -->
+  <g transform="translate(0, 4)">
+    <rect x="0.5" y="0.5" width="539" height="321" rx="12" fill="${t.cardBg}" stroke="${t.cardBorder}" stroke-width="1"/>
+    <text x="22" y="28" fill="${t.ink}" font-family="${SANS}" font-size="13" font-weight="700" letter-spacing="0.3">${esc(zh ? "近 6 个月领域动量" : "6-MONTH DOMAIN MOMENTUM")}</text>
+    <text x="518" y="28" fill="${t.inkMuted}" font-family="${MONO}" font-size="11.5" font-weight="600" text-anchor="end">${stats.recentTotal} ${esc(zh ? "项基准" : "benchmarks")}</text>
+    <line x1="22" y1="40" x2="518" y2="40" stroke="${t.grid}" stroke-width="1"/>
+    ${legendMarkup}
+
+    <!-- Horizontal gridlines & Y ticks -->
+    <line x1="${chartLeft}" y1="${chartTop}" x2="${chartRight}" y2="${chartTop}" stroke="${t.grid}" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="${chartLeft - 8}" y="${chartTop + 3.5}" fill="${t.inkMuted}" font-family="${MONO}" font-size="9.5" text-anchor="end">${yMax}</text>
+    <line x1="${chartLeft}" y1="${chartTop + Math.round(chartH / 2)}" x2="${chartRight}" y2="${chartTop + Math.round(chartH / 2)}" stroke="${t.grid}" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="${chartLeft - 8}" y="${chartTop + Math.round(chartH / 2) + 3.5}" fill="${t.inkMuted}" font-family="${MONO}" font-size="9.5" text-anchor="end">${yMid}</text>
+    <line x1="${chartLeft}" y1="${chartBottom}" x2="${chartRight}" y2="${chartBottom}" stroke="${t.grid}" stroke-width="1"/>
+    <text x="${chartLeft - 8}" y="${chartBottom + 3.5}" fill="${t.inkMuted}" font-family="${MONO}" font-size="9.5" text-anchor="end">0</text>
+
+    <!-- Stacked monthly bars -->
+    ${stackedBars}
+
+    <!-- Footer caption -->
+    <text x="22" y="307" fill="${t.inkMuted}" font-family="${SANS}" font-size="10.2" font-weight="500">${esc(footerLeft)}</text>
+  </g>
+
+  <!-- Right Panel: Latest 6 Benchmarks Spotlight -->
+  <g transform="translate(558, 4)">
+    <rect x="0.5" y="0.5" width="641" height="321" rx="12" fill="${t.cardBg}" stroke="${t.cardBorder}" stroke-width="1"/>
+    <text x="20" y="28" fill="${t.ink}" font-family="${SANS}" font-size="13" font-weight="700" letter-spacing="0.3">${esc(zh ? "最新 6 项基准速览" : "LATEST 6 BENCHMARKS SPOTLIGHT")}</text>
+    <text x="622" y="28" fill="${t.inkMuted}" font-family="${MONO}" font-size="11" font-weight="600" text-anchor="end">${esc(zh ? `发现扫描 ${stats.asOf}` : `Scan ${stats.asOf}`)}</text>
+    <line x1="20" y1="40" x2="622" y2="40" stroke="${t.grid}" stroke-width="1"/>
+    ${feedRows}
+  </g>
+</svg>
+`;
+}
+
+function compactBenchChipName(name) {
+  const clean = String(name ?? "").trim();
+  const base = clean.includes(" / ") ? clean.split(" / ")[0].trim() : clean;
+  return truncateVisual(base, 19);
+}
+
+function renderLandscapeSvg(lang, themeName, stats) {
+  const t = THEMES[themeName];
+  const zh = lang === "zh";
+  const prefix = `landscape-${lang}-${themeName}`;
+  const title = zh
+    ? "三领域能力与演进全景图（基石 → 过渡 → 前沿）"
+    : "3-Domain Capability and Evolution Landscape Map (Foundation to Frontier)";
+  const desc = zh
+    ? `覆盖 Agent Memory（${stats.areas["agent-memory"]}）、RAG / Agentic 检索（${stats.areas.rag}）与 Data Agents（${stats.areas["data-agent"]}）三个领域的四阶段评测演进路径。`
+    : `Four-stage evaluation evolution across Agent Memory (${stats.areas["agent-memory"]}), RAG / Agentic Retrieval (${stats.areas.rag}), and Data Agents (${stats.areas["data-agent"]}).`;
+
+  const roleLabels = zh
+    ? { foundation: "基石", transition: "过渡", frontier: "前沿" }
+    : { foundation: "Foundation", transition: "Transition", frontier: "Frontier" };
+
+  const clipDefs = [];
+  const pillars = stats.genealogyAreas
+    .slice(0, 3)
+    .map((area, pIdx) => {
+      const px = pIdx * 406; // w=388, gap=18 -> 0, 406, 812
+      const pal = domainPalette(t, area.id);
+      const count = stats.areas[area.id] ?? 0;
+      const clipId = `${prefix}-pillar-${pIdx}`;
+      clipDefs.push(
+        `<clipPath id="${clipId}"><rect x="0.5" y="0.5" width="387" height="351" rx="12"/></clipPath>`,
+      );
+      const thesisText = truncateVisual(area.thesis?.[lang] || area.thesis?.en || "", 58);
+
+      const stagesMarkup = (area.stages || [])
+        .slice(0, 4)
+        .map((stage, sIdx) => {
+          const sy = 70 + sIdx * 72; // 4 cards * 56h + 3 gaps * 16 = 272 -> y=70..342
+          const role = stage.role || "frontier";
+          const roleStyle = t.roles[role] || t.roles.frontier;
+          const badgeText = roleLabels[role] || role;
+          const badgeW = zh ? 34 : role === "foundation" ? 64 : role === "transition" ? 60 : 50;
+          const labelX = 11 + badgeW + 8;
+          const availLabelUnits = Math.floor((348 - labelX) / 5.9);
+          const stageLabel = truncateVisual(
+            stage.label?.[lang] || stage.label?.en || stage.id,
+            availLabelUnits,
+          );
+
+          // Pack 2-3 benchmark chips cleanly on a single line inside x=11..345
+          const resolvedNames = (stage.benchmarks || []).map(
+            (id) => stats.nameById.get(id) || id,
+          );
+          const maxRight = 345;
+          const chipGap = 5;
+          const chosenChips = [];
+          let curX = 11;
+          for (let bIdx = 0; bIdx < resolvedNames.length; bIdx += 1) {
+            const label = compactBenchChipName(resolvedNames[bIdx]);
+            const w = Math.max(40, Math.round(visualUnits(label) * 5.8 + 14));
+            const remaining = resolvedNames.length - (bIdx + 1);
+            const reserveOverflow = remaining > 0 ? 30 : 0;
+            if (curX + w + reserveOverflow <= maxRight && chosenChips.length < 3) {
+              chosenChips.push({ x: curX, w, label });
+              curX += w + chipGap;
+            } else {
+              break;
+            }
+          }
+          const hiddenCount = resolvedNames.length - chosenChips.length;
+          if (hiddenCount > 0 && curX + 26 <= maxRight) {
+            chosenChips.push({
+              x: curX,
+              w: 26,
+              label: `+${hiddenCount}`,
+              isOverflow: true,
+            });
+          }
+
+          const chipsSvg = chosenChips
+            .map((chip) => {
+              const fill = chip.isOverflow ? pal.tint : t.chipBg;
+              const stroke = chip.isOverflow ? pal.border : t.chipBorder;
+              const textFill = chip.isOverflow ? pal.text : t.inkSub;
+              return `<rect x="${chip.x}" y="30" width="${chip.w}" height="19" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="1"/><text x="${chip.x + chip.w / 2}" y="42.5" fill="${textFill}" font-family="${SANS}" font-size="9.5" font-weight="600" text-anchor="middle">${esc(chip.label)}</text>`;
+            })
+            .join("");
+
+          const arrowSvg =
+            sIdx < 3
+              ? `
+      <g transform="translate(194, ${sy + 56})">
+        <line x1="0" y1="2" x2="0" y2="12" stroke="${t.inkMuted}" stroke-opacity="0.55" stroke-width="1.4"/>
+        <polyline points="-3.5,9 0,13 3.5,9" fill="none" stroke="${t.inkMuted}" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>`
+              : "";
+
+          return `
+      <g transform="translate(16, ${sy})">
+        <rect x="0" y="0" width="356" height="56" rx="8" fill="${t.insetBg}" stroke="${t.insetBorder}" stroke-width="1"/>
+        <rect x="0.5" y="10" width="3" height="36" rx="1.5" fill="${roleStyle.bar}"/>
+        <rect x="11" y="7" width="${badgeW}" height="16" rx="4" fill="${roleStyle.bg}" stroke="${roleStyle.border}" stroke-width="1"/>
+        <text x="${11 + badgeW / 2}" y="18" fill="${roleStyle.ink}" font-family="${SANS}" font-size="9.2" font-weight="700" text-anchor="middle">${esc(badgeText)}</text>
+        <text x="${labelX}" y="18.8" fill="${t.ink}" font-family="${SANS}" font-size="11.2" font-weight="600">${esc(stageLabel)}</text>
+        ${chipsSvg}
+      </g>${arrowSvg}`;
+        })
+        .join("");
+
+      return `
+  <!-- Pillar ${pIdx + 1}: ${esc(area.id)} -->
+  <g transform="translate(${px}, 4)">
+    <g clip-path="url(#${clipId})">
+      <rect x="0" y="0" width="388" height="352" fill="${t.cardBg}"/>
+      <rect x="0" y="0" width="388" height="4.5" fill="${pal.color}"/>
+    </g>
+    <rect x="0.5" y="0.5" width="387" height="351" rx="12" fill="none" stroke="${t.cardBorder}" stroke-width="1"/>
+    <text x="18" y="30" fill="${t.ink}" font-family="${SANS}" font-size="14" font-weight="700">${esc(domainLabel(area.id, lang, false))}</text>
+    <rect x="322" y="15" width="48" height="20" rx="10" fill="${pal.tint}" stroke="${pal.border}" stroke-width="1"/>
+    <text x="346" y="28.5" fill="${pal.text}" font-family="${MONO}" font-size="11" font-weight="700" text-anchor="middle">${count}</text>
+    <text x="18" y="49" fill="${t.inkMuted}" font-family="${SANS}" font-size="10.3" font-weight="400">${esc(thesisText)}</text>
+    <line x1="18" y1="60" x2="370" y2="60" stroke="${t.grid}" stroke-width="1"/>
+    ${stagesMarkup}
+  </g>`;
+    })
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="${prefix}-title ${prefix}-desc">
+  <title id="${prefix}-title">${esc(title)}</title>
+  <desc id="${prefix}-desc">${esc(desc)}</desc>
+  <defs>
+    ${clipDefs.join("\n    ")}
+  </defs>
+  ${pillars}
+</svg>
+`;
+}
+
+function renderTaxonomyMatrixSvg(lang, themeName, stats) {
+  const t = THEMES[themeName];
+  const zh = lang === "zh";
+  const prefix = `taxonomy-matrix-${lang}-${themeName}`;
+  const { evaluatorOptions, heatmapRows, maxHeatCell, evalTaggedTotal, envRows } =
+    stats.taxonomy;
+
+  const title = zh
+    ? "领域 × 验证方式热力矩阵与评测环境分布"
+    : "Domain by Evaluator Heatmap and Evaluation Environment Distribution";
+  const desc = zh
+    ? `基于 ${evalTaggedTotal} 项已标注验证方式的基准绘制三领域 × 四类验证方式热力矩阵，并展示 8 类评测环境分布。`
+    : `Domain by evaluator heatmap across ${evalTaggedTotal} tagged benchmarks, paired with the distribution across 8 evaluation environments.`;
+
+  const evalShortLabels = zh
+    ? {
+        deterministic: "确定性指标",
+        executable: "可执行验证",
+        "llm-judge": "LLM Judge",
+        human: "人工评估",
+      }
+    : {
+        deterministic: "Deterministic",
+        executable: "Executable",
+        "llm-judge": "LLM Judge",
+        human: "Human",
+      };
+
+  // Left Panel (x=0, w=630, h=287): Domain x Evaluator Heatmap
+  const colStart = 172;
+  const colW = 103;
+  const colGap = 8;
+
+  const colHeaders = evaluatorOptions
+    .map((opt, cIdx) => {
+      const cx = colStart + cIdx * (colW + colGap) + colW / 2;
+      const colTotal = heatmapRows.reduce((s, r) => s + (r.counts[opt.id] || 0), 0);
+      const label = evalShortLabels[opt.id] || opt.label?.[lang] || opt.id;
+      return `
+      <text x="${cx}" y="61" fill="${t.ink}" font-family="${SANS}" font-size="11.2" font-weight="700" text-anchor="middle">${esc(label)}</text>
+      <text x="${cx}" y="75" fill="${t.inkMuted}" font-family="${MONO}" font-size="9.5" font-weight="500" text-anchor="middle">n=${colTotal}</text>`;
+    })
+    .join("");
+
+  const heatRowsMarkup = heatmapRows
+    .map((row, rIdx) => {
+      const ry = 86 + rIdx * 59;
+      const pal = domainPalette(t, row.area);
+      const cells = evaluatorOptions
+        .map((opt, cIdx) => {
+          const cx = colStart + cIdx * (colW + colGap);
+          const count = row.counts[opt.id] || 0;
+          const pct =
+            row.tagged > 0 ? Math.round((count / row.tagged) * 100) : 0;
+          const ratio = maxHeatCell > 0 ? count / maxHeatCell : 0;
+          const alpha =
+            count === 0
+              ? 0.06
+              : Number((0.08 + ratio * 0.77).toFixed(2));
+          const textColors =
+            count === 0
+              ? { primary: t.inkMuted, secondary: t.inkMuted }
+              : cellTextColors(pal.color, t.insetBg, alpha);
+          const borderOpacity = count > 0 ? 0.35 : 0.14;
+          return `
+        <g transform="translate(${cx}, ${ry})">
+          <rect x="0" y="0" width="${colW}" height="49" rx="8" fill="${t.insetBg}"/>
+          <rect x="0" y="0" width="${colW}" height="49" rx="8" fill="${pal.color}" fill-opacity="${alpha}" stroke="${pal.color}" stroke-opacity="${borderOpacity}" stroke-width="1"/>
+          <text x="${colW / 2}" y="23" fill="${textColors.primary}" font-family="${MONO}" font-size="16" font-weight="700" text-anchor="middle">${count}</text>
+          <text x="${colW / 2}" y="39" fill="${textColors.secondary}" font-family="${MONO}" font-size="10.2" font-weight="600" text-anchor="middle">${pct}%</text>
+        </g>`;
+        })
+        .join("");
+
+      return `
+      <g>
+        <rect x="22" y="${ry + 9}" width="3.5" height="31" rx="1.75" fill="${pal.color}"/>
+        <text x="33" y="${ry + 22}" fill="${t.ink}" font-family="${SANS}" font-size="12" font-weight="700">${esc(domainShortName(row.area, lang))}</text>
+        <text x="33" y="${ry + 38}" fill="${t.inkMuted}" font-family="${MONO}" font-size="10" font-weight="500">${esc(zh ? `已标注 ${row.tagged} 项` : `${row.tagged} tagged`)}</text>
+        ${cells}
+      </g>`;
+    })
+    .join("");
+
+  // Compact intensity legend at bottom of left panel
+  const rampSteps = [0.1, 0.3, 0.55, 0.82];
+  const rampSwatches = rampSteps
+    .map(
+      (a, idx) =>
+        `<rect x="${22 + idx * 14}" y="266" width="11" height="9" rx="2" fill="${t.memory}" fill-opacity="${a}"/>`,
+    )
+    .join("");
+
+  // Right Panel (x=648, w=552, h=287): Evaluation Environments Distribution
+  const maxEnv = Math.max(1, ...envRows.map((e) => e.count));
+  const barX = 238;
+  const barMaxW = 252;
+  const envClipDefs = [];
+
+  const envBarsMarkup = envRows
+    .map((env, idx) => {
+      const y = 52 + idx * 28;
+      const rawLabel = env.label?.[lang] || env.label?.en || env.id;
+      const label = truncateVisual(rawLabel, 35);
+      const totalW =
+        env.count > 0
+          ? Math.max(6, Math.round((env.count / maxEnv) * barMaxW))
+          : 0;
+
+      const clipId = `${prefix}-env-${idx}`;
+      let barContent = "";
+      if (totalW > 0) {
+        envClipDefs.push(
+          `<clipPath id="${clipId}"><rect x="${barX}" y="${y + 4}" width="${totalW}" height="12" rx="4"/></clipPath>`,
+        );
+        const segs = [
+          { key: "agent-memory", color: t.memory, n: env.byArea["agent-memory"] },
+          { key: "rag", color: t.rag, n: env.byArea.rag },
+          { key: "data-agent", color: t.data, n: env.byArea["data-agent"] },
+        ].filter((s) => s.n > 0);
+        let curX = barX;
+        const rects = segs
+          .map((seg, sIdx) => {
+            const isLast = sIdx === segs.length - 1;
+            const sw = isLast
+              ? barX + totalW - curX
+              : Math.max(2, Math.round((seg.n / env.count) * totalW));
+            const x = curX;
+            curX += sw;
+            return `<rect x="${x}" y="${y + 4}" width="${Math.max(1, sw)}" height="12" fill="${seg.color}" fill-opacity="0.92"/>`;
+          })
+          .join("");
+        barContent = `<g clip-path="url(#${clipId})">${rects}</g>`;
+      }
+
+      return `
+      <g>
+        <text x="20" y="${y + 13.5}" fill="${t.ink}" font-family="${SANS}" font-size="11" font-weight="500">${esc(label)}</text>
+        <rect x="${barX}" y="${y + 4}" width="${barMaxW}" height="12" rx="4" fill="${t.trackBg}"/>
+        ${barContent}
+        <text x="532" y="${y + 14}" fill="${idx < 3 ? t.ink : t.inkSub}" font-family="${MONO}" font-size="11.5" font-weight="${idx < 3 ? "700" : "600"}" text-anchor="end">${env.count}</text>
+      </g>`;
+    })
+    .join("");
+
+  const rightLegend = [
+    { x: 372, color: t.memory, text: domainLabel("agent-memory", lang, true) },
+    { x: 426, color: t.rag, text: domainLabel("rag", lang, true) },
+    { x: 480, color: t.data, text: domainLabel("data-agent", lang, true) },
+  ]
+    .map(
+      (item) => `
+      <g transform="translate(${item.x}, 18)">
+        <rect x="0" y="1" width="8" height="8" rx="2" fill="${item.color}"/>
+        <text x="12" y="8.5" fill="${t.inkMuted}" font-family="${SANS}" font-size="9.8" font-weight="600">${esc(item.text)}</text>
+      </g>`,
+    )
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="295" viewBox="0 0 1200 295" role="img" aria-labelledby="${prefix}-title ${prefix}-desc">
+  <title id="${prefix}-title">${esc(title)}</title>
+  <desc id="${prefix}-desc">${esc(desc)}</desc>
+  <defs>
+    ${envClipDefs.join("\n    ")}
+  </defs>
+
+  <!-- Left Panel: Domain x Evaluator Heatmap -->
+  <g transform="translate(0, 4)">
+    <rect x="0.5" y="0.5" width="629" height="286" rx="12" fill="${t.cardBg}" stroke="${t.cardBorder}" stroke-width="1"/>
+    <text x="22" y="28" fill="${t.ink}" font-family="${SANS}" font-size="13" font-weight="700" letter-spacing="0.3">${esc(zh ? "领域 × 验证方式热力矩阵" : "DOMAIN × EVALUATOR MATRIX")}</text>
+    <text x="608" y="28" fill="${t.inkMuted}" font-family="${MONO}" font-size="11" font-weight="600" text-anchor="end">${evalTaggedTotal}/${stats.total} ${esc(zh ? "已标注" : "tagged")}</text>
+    <line x1="22" y1="40" x2="608" y2="40" stroke="${t.grid}" stroke-width="1"/>
+    ${colHeaders}
+    ${heatRowsMarkup}
+    ${rampSwatches}
+    <text x="84" y="274" fill="${t.inkMuted}" font-family="${SANS}" font-size="9.8" font-weight="500">${esc(zh ? "色阶按命中基准数映射 · 百分比为领域已标注占比（可多选）" : "Cell intensity scales with count · % of tagged benchmarks per domain (multi-label)")}</text>
+  </g>
+
+  <!-- Right Panel: Evaluation Environments Distribution -->
+  <g transform="translate(648, 4)">
+    <rect x="0.5" y="0.5" width="551" height="286" rx="12" fill="${t.cardBg}" stroke="${t.cardBorder}" stroke-width="1"/>
+    <text x="20" y="28" fill="${t.ink}" font-family="${SANS}" font-size="13" font-weight="700" letter-spacing="0.3">${esc(zh ? "评测环境分布" : "EVALUATION ENVIRONMENTS")}</text>
+    ${rightLegend}
+    <line x1="20" y1="40" x2="532" y2="40" stroke="${t.grid}" stroke-width="1"/>
+    ${envBarsMarkup}
+  </g>
+</svg>
+`;
+}
+
+function buildMonthRange(startYm, endYm) {
+  const [sy, sm] = startYm.split("-").map(Number);
+  const [ey, em] = endYm.split("-").map(Number);
+  const result = [];
+  let y = sy;
+  let m = sm;
+  while (y < ey || (y === ey && m <= em)) {
+    result.push(`${y}-${String(m).padStart(2, "0")}`);
+    m += 1;
+    if (m > 12) {
+      m = 1;
+      y += 1;
+    }
+  }
+  return result;
+}
+
+function computeStats(root, records, period, results) {
   const areas = { "agent-memory": 0, rag: 0, "data-agent": 0 };
   let codeCount = 0;
   let dataCount = 0;
   const cadenceYear = String(period.asOf).slice(0, 4);
   const monthCounts = new Map();
+  const nameById = new Map();
 
   for (const r of records) {
+    nameById.set(r.id, r.name);
     if (areas[r.area] !== undefined) areas[r.area] += 1;
     if (r.artifacts?.code) codeCount += 1;
     if (r.artifacts?.data) dataCount += 1;
@@ -461,31 +1228,154 @@ function computeStats(records, period, results) {
     cadenceMonths.push({ month: ym, count });
   }
 
+  // Recent 6-month stacked momentum
+  const recentRecords = chronological(records).filter((x) =>
+    inReleaseWindow(x, period.recent),
+  );
+  const recentStart = isoDay(period.recent.start);
+  const recentAreas = { "agent-memory": 0, rag: 0, "data-agent": 0 };
+  const recentByMonth = new Map();
+  for (const r of recentRecords) {
+    if (recentAreas[r.area] !== undefined) recentAreas[r.area] += 1;
+    const ym = releaseDate(r).date.slice(0, 7);
+    if (!recentByMonth.has(ym)) {
+      recentByMonth.set(ym, {
+        month: ym,
+        "agent-memory": 0,
+        rag: 0,
+        "data-agent": 0,
+        total: 0,
+      });
+    }
+    const bucket = recentByMonth.get(ym);
+    if (bucket[r.area] !== undefined) bucket[r.area] += 1;
+    bucket.total += 1;
+  }
+  const monthKeys = [...recentByMonth.keys()].sort();
+  const fullMonthSpan =
+    monthKeys.length > 0
+      ? buildMonthRange(monthKeys[0], monthKeys[monthKeys.length - 1])
+      : buildMonthRange(recentStart.slice(0, 7), String(period.asOf).slice(0, 7));
+  const recentMonths = fullMonthSpan.map(
+    (ym) =>
+      recentByMonth.get(ym) || {
+        month: ym,
+        "agent-memory": 0,
+        rag: 0,
+        "data-agent": 0,
+        total: 0,
+      },
+  );
+
+  // Latest 6 benchmarks spotlight
+  const zhSummaries = safeChineseSummaries();
+  const latestSix = chronological(records)
+    .slice(0, 6)
+    .map((r) => ({
+      id: r.id,
+      name: r.name,
+      area: r.area,
+      date: releaseDate(r).date,
+      artifacts: r.artifacts || {},
+      summary: r.summary,
+      zhSummary: zhSummaries.get(r.id) || r.summary,
+    }));
+
+  // Genealogy data
+  const genealogy = loadJsonFallback(root, "data/genealogy.json") || {
+    areas: [],
+  };
+  const genealogyAreas = genealogy.areas || [];
+
+  // Taxonomy matrix data
+  const taxonomyDoc = loadJsonFallback(root, "data/taxonomy.json") || {
+    facets: [],
+  };
+  const evalFacet = (taxonomyDoc.facets || []).find(
+    (f) => f.id === "evaluator",
+  ) || { options: [] };
+  const envFacet = (taxonomyDoc.facets || []).find(
+    (f) => f.id === "environment",
+  ) || { options: [] };
+
+  let maxHeatCell = 0;
+  let evalTaggedTotal = 0;
+  const heatmapRows = AREAS.map((area) => {
+    const pool = records.filter((r) => r.area === area);
+    const tagged = pool.filter(
+      (r) => (r.facet_assignments?.evaluator || []).length > 0,
+    ).length;
+    evalTaggedTotal += tagged;
+    const counts = {};
+    for (const opt of evalFacet.options) {
+      const n = pool.filter((r) =>
+        (r.facet_assignments?.evaluator || []).includes(opt.id),
+      ).length;
+      counts[opt.id] = n;
+      if (n > maxHeatCell) maxHeatCell = n;
+    }
+    return { area, total: pool.length, tagged, counts };
+  });
+
+  const envRows = envFacet.options
+    .map((opt, idx) => {
+      const matched = records.filter((r) =>
+        (r.facet_assignments?.environment || []).includes(opt.id),
+      );
+      return {
+        id: opt.id,
+        label: opt.label,
+        order: idx,
+        count: matched.length,
+        byArea: {
+          "agent-memory": matched.filter((r) => r.area === "agent-memory").length,
+          rag: matched.filter((r) => r.area === "rag").length,
+          "data-agent": matched.filter((r) => r.area === "data-agent").length,
+        },
+      };
+    })
+    .sort((a, b) => b.count - a.count || a.order - b.order);
+
   return {
     total: records.length,
     asOf: period.asOf,
     areas,
+    nameById,
     codeCount,
     dataCount,
     resultCount: results.size,
     cadenceYear,
     cadenceMonths,
     cadenceTotal,
+    recentStart,
+    recentTotal: recentRecords.length,
+    recentAreas,
+    recentMonths,
+    latestSix,
+    genealogyAreas,
+    taxonomy: {
+      evaluatorOptions: evalFacet.options,
+      heatmapRows,
+      maxHeatCell,
+      evalTaggedTotal,
+      envRows,
+    },
   };
 }
 
 /**
- * Deterministically generate or verify all 8 dual-theme bilingual SVG assets.
- * @returns {{ files: string[], stale: string[] }}
+ * Deterministically generate or verify all 20 dual-theme bilingual SVG assets.
+ * @returns {{ files: string[], stale: string[], count: number }}
  */
 export function generateAssets(
   root,
   records,
   period,
   results,
-  { check = false } = {},
+  options = {},
 ) {
-  const stats = computeStats(records, period, results);
+  const { check = false } = options;
+  const stats = computeStats(root, records, period, results);
   const outputs = new Map();
 
   for (const lang of ["zh", "en"]) {
@@ -497,6 +1387,18 @@ export function generateAssets(
       outputs.set(
         `assets/overview-${lang}-${theme}.svg`,
         renderOverviewSvg(lang, theme, stats),
+      );
+      outputs.set(
+        `assets/latest-radar-${lang}-${theme}.svg`,
+        renderLatestRadarSvg(lang, theme, stats),
+      );
+      outputs.set(
+        `assets/landscape-${lang}-${theme}.svg`,
+        renderLandscapeSvg(lang, theme, stats),
+      );
+      outputs.set(
+        `assets/taxonomy-matrix-${lang}-${theme}.svg`,
+        renderTaxonomyMatrixSvg(lang, theme, stats),
       );
     }
   }
@@ -516,7 +1418,7 @@ export function generateAssets(
     }
   }
 
-  return { files: [...outputs.keys()], stale };
+  return { files: [...outputs.keys()], stale, count: outputs.size };
 }
 
 const isMain =

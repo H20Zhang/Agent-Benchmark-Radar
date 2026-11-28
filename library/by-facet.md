@@ -3,10 +3,16 @@
 
 [返回主入口](../README.md#reading-paths) · [English](by-facet.en.md) · [评测组合](evaluation-recipes.md) · [研究空缺与谱系](../docs/opportunities.md) · [结果来源索引](results.md)
 
-[开源且可执行就绪 (24)](#open-executable-ready) · [验证方式](#facet-evaluator) · [评测环境](#facet-environment) · [评测目标](#facet-objective) · [Memory 能力](#facet-memory-capability) · [Retrieval 能力](#facet-rag-capability) · [Data Agent 能力](#facet-data-capability)
-
 > [!NOTE]
 > 当前已有 **131 / 153** 个基准完成多维标签标注（其余 22 项待补充标注，仍可在主 README 完整列表中浏览）。标签用于快速缩小候选集合，不替代对原始协议的核对。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/taxonomy-matrix-zh-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/taxonomy-matrix-zh-light.svg" />
+  <img alt="Agent Benchmark Radar 评测验证方式与评测环境多维覆盖矩阵" src="../assets/taxonomy-matrix-zh-light.svg" width="100%" />
+</picture>
+
+[开源且可执行就绪 (24)](#open-executable-ready) · [验证方式](#facet-evaluator) · [评测环境](#facet-environment) · [评测目标](#facet-objective) · [Memory 能力](#facet-memory-capability) · [Retrieval 能力](#facet-rag-capability) · [Data Agent 能力](#facet-data-capability)
 
 <a id="open-executable-ready"></a>
 ## 开源且可执行就绪 · 24
@@ -15,30 +21,30 @@
 
 | 时间 | Benchmark | 领域 | 验证方式 | 资料 |
 |---|---|---|---|---|
-| [2026-08-26](https://arxiv.org/abs/2608.25655) | [SCALE-QA](../benchmarks/scale-qa.md) | 记忆 | 确定性指标 | [论&#8288;文](https://arxiv.org/abs/2608.25655) · [代&#8288;码](https://github.com/LordTARN1SHED/SCALE-QA) |
-| [2026-08-24](https://arxiv.org/abs/2608.22752) | [The Compaction Cliff](../benchmarks/compaction-cliff.md) | 记忆 | 确定性指标 | [论&#8288;文](https://arxiv.org/abs/2608.22752) · [代&#8288;码](https://github.com/searchsim-org/cikm26-knowledge-triage) · [数&#8288;据](https://huggingface.co/datasets/searchsim/AgentArtifactCorpus) |
-| [2026-08-22](https://github.com/GiulioDER/agent-memory-bench) | [Agent Memory Bench (coding agents)](../benchmarks/agent-memory-bench-coding.md) | 记忆 | 可执行验证 | [仓&#8288;库](https://github.com/GiulioDER/agent-memory-bench) |
-| [2026-08-22](https://github.com/Ps23102004/membench) | [membench (staleness)](../benchmarks/membench-staleness.md) | 记忆 | 可执行验证 | [仓&#8288;库](https://github.com/Ps23102004/membench) |
-| [2026-08-21](https://github.com/JaysonRawlins/agent-memory-bakeoff) | [Agent Memory Bakeoff](../benchmarks/agent-memory-bakeoff.md) | 记忆 | 确定性指标 | [仓&#8288;库](https://github.com/JaysonRawlins/agent-memory-bakeoff) |
-| [2026-08-21](https://arxiv.org/abs/2608.20664) | [DreamBench-SWE](../benchmarks/dreambench-swe.md) | 记忆 | 可执行验证 | [论&#8288;文](https://arxiv.org/abs/2608.20664) · [代&#8288;码](https://github.com/iroiro147/dreambench-swe) · [数&#8288;据](https://github.com/iroiro147/dreambench-swe/releases/tag/v2.1.0) |
-| [2026-08-18](https://arxiv.org/abs/2608.20317) | [BrowseComp-Plus_CM](../benchmarks/browsecomp-plus-cm.md) | 检索 | 确定性指标, 人工评估 | [论&#8288;文](https://arxiv.org/abs/2608.20317) · [代&#8288;码](https://github.com/castorini/cmass) · [数&#8288;据](https://huggingface.co/datasets/castorini/cmass) |
-| [2026-08†](https://arxiv.org/abs/2608.12282) | [VAKRA](../benchmarks/vakra.md) | 检索 | 可执行验证 | [论&#8288;文](https://arxiv.org/abs/2608.12282) · [代&#8288;码](https://github.com/IBM/VAKRA) · [数&#8288;据](https://huggingface.co/datasets/ibm-research/VAKRA) |
-| [2026-05-28†](https://arxiv.org/abs/2605.29341) | [WorldMemArena](../benchmarks/worldmemarena.md) | 记忆 | 确定性指标 | [论&#8288;文](https://arxiv.org/abs/2605.29341) · [代&#8288;码](https://github.com/UCSB-AI/WorldMemArena) · [数&#8288;据](https://huggingface.co/datasets/LCZZZZ/WorldMemArena) |
-| [2026-05-04†](https://arxiv.org/abs/2605.02503) | [DataClawBench](../benchmarks/dataclawbench.md) | 数据 | 确定性指标 | [论&#8288;文](https://arxiv.org/abs/2605.02503) · [代&#8288;码](https://github.com/GTML-LAB-sysu/DataClaw) · [数&#8288;据](https://huggingface.co/datasets/GTML-LAB/DataClaw) |
-| [2026-04-30†](https://aclanthology.org/2026.acl-long.1705/) | [Bright-Pro](../benchmarks/bright-pro.md) | 检索 | 确定性指标, LLM Judge, 人工评估 | [论&#8288;文](https://aclanthology.org/2026.acl-long.1705/) · [代&#8288;码](https://github.com/yale-nlp/Bright-Pro) · [数&#8288;据](https://huggingface.co/datasets/yale-nlp/Bright-Pro) |
-| [2026-04-19†](https://arxiv.org/abs/2604.22239) | [MuDABench](../benchmarks/mudabench.md) | 检索 | 确定性指标 | [论&#8288;文](https://aclanthology.org/2026.findings-acl.341/) · [代&#8288;码](https://github.com/Zhanli-Li/MuDABench) · [数&#8288;据](https://huggingface.co/datasets/Zhanli-Li/MuDABench) |
-| [2026-04-14†](https://arxiv.org/abs/2605.05253) | [EnterpriseRAG-Bench](../benchmarks/enterpriserag-bench.md) | 检索 | 确定性指标, LLM Judge | [论&#8288;文](https://arxiv.org/abs/2605.05253) · [代&#8288;码](https://github.com/onyx-dot-app/EnterpriseRAG-Bench) · [数&#8288;据](https://huggingface.co/datasets/onyx-dot-app/EnterpriseRAG-Bench) |
-| [2026-04-09†](https://aclanthology.org/2026.acl-long.1301/) | [ImplicitMemBench](../benchmarks/implicitmembench.md) | 记忆 | 确定性指标 | [论&#8288;文](https://aclanthology.org/2026.acl-long.1301/) · [代&#8288;码](https://github.com/qinchonghanzuibang/ImplicitMemBench) · [数&#8288;据](https://huggingface.co/datasets/J017athan/ImplicitMemBench) |
-| [2026-04-01†](https://arxiv.org/abs/2604.25256) | [AutoResearchBench](../benchmarks/autoresearchbench.md) | 检索 | 确定性指标 | [论&#8288;文](https://arxiv.org/abs/2604.25256) · [代&#8288;码](https://github.com/CherYou/AutoResearchBench) · [数&#8288;据](https://huggingface.co/datasets/Lk123/AutoResearchBench) |
-| [2026-02-22†](https://arxiv.org/abs/2603.00873) | [MC-Search](../benchmarks/mc-search.md) | 检索 | 确定性指标, LLM Judge | [论&#8288;文](https://arxiv.org/abs/2603.00873) · [代&#8288;码](https://github.com/YennNing/MC-Search) · [数&#8288;据](https://huggingface.co/datasets/YennNing/MC-Search) |
-| [2026-02-06†](https://arxiv.org/abs/2602.08543) | [GISA](../benchmarks/gisa.md) | 检索 | 确定性指标, 人工评估 | [论&#8288;文](https://arxiv.org/abs/2602.08543) · [代&#8288;码](https://github.com/RUC-NLPIR/GISA) · [数&#8288;据](https://huggingface.co/datasets/RUC-NLPIR/GISA) |
-| [2026-02-03†](https://arxiv.org/abs/2602.06075) | [MemGUI-Bench](../benchmarks/memgui-bench.md) | 记忆 | 可执行验证 | [论&#8288;文](https://arxiv.org/abs/2602.06075) · [代&#8288;码](https://github.com/lgy0404/MemGUI-Bench) · [数&#8288;据](https://huggingface.co/datasets/lgy0404/MemGUI-Bench) |
-| [2026-01-22†](https://arxiv.org/abs/2601.16344) | [DSGym](../benchmarks/dsgym.md) | 数据 | 可执行验证 | [论&#8288;文](https://arxiv.org/abs/2601.16344) · [代&#8288;码](https://github.com/fannie1208/DSGym) · [数&#8288;据](https://huggingface.co/DSGym) |
-| [2025-11-30†](https://arxiv.org/abs/2602.02039) | [DDR-Bench](../benchmarks/ddr-bench.md) | 数据 | 确定性指标 | [论&#8288;文](https://arxiv.org/abs/2602.02039) · [代&#8288;码](https://github.com/thinkwee/DDR_Bench) · [数&#8288;据](https://huggingface.co/collections/thinkwee/ddrbench) |
-| [2025-10-22†](https://arxiv.org/abs/2603.06198) | [LIT-RAGBench](../benchmarks/lit-ragbench.md) | 检索 | 确定性指标, LLM Judge, 人工评估 | [论&#8288;文](https://arxiv.org/abs/2603.06198) · [代&#8288;码](https://github.com/Koki-Itai/LIT-RAGBench) · [数&#8288;据](https://huggingface.co/datasets/neoai-inc/LIT-RAGBench) |
-| [2025-06-06†](https://arxiv.org/abs/2506.06541) | [KramaBench](../benchmarks/kramabench.md) | 数据 | 可执行验证 | [论&#8288;文](https://arxiv.org/abs/2506.06541) · [代&#8288;码](https://github.com/mitdbg/Kramabench) · [数&#8288;据](https://huggingface.co/datasets/eugenie-y/KramaBench) · [项&#8288;目](https://kramabench.org/) |
-| [2025-05-14†](https://aclanthology.org/2026.eacl-long.8/) | [T²-RAGBench](../benchmarks/t2-ragbench.md) | 检索 | 可执行验证 | [论&#8288;文](https://aclanthology.org/2026.eacl-long.8/) · [代&#8288;码](https://github.com/uhh-hcds/g4kmu-paper) · [数&#8288;据](https://huggingface.co/datasets/G4KMU/t2-ragbench) |
-| [2025-05-12](https://arxiv.org/abs/2505.07782) | [MLE-Dojo](../benchmarks/mle-dojo.md) | 数据 | 可执行验证, 人工评估 | [论&#8288;文](https://arxiv.org/abs/2505.07782) · [代&#8288;码](https://github.com/MLE-Dojo/MLE-Dojo) |
+| [2026-08-26](https://arxiv.org/abs/2608.25655) | [SCALE-QA](../benchmarks/scale-qa.md) | 🟣 记忆 | 确定性指标 | [📄 论&#8288;文](https://arxiv.org/abs/2608.25655) · [💻 代&#8288;码](https://github.com/LordTARN1SHED/SCALE-QA) |
+| [2026-08-24](https://arxiv.org/abs/2608.22752) | [The Compaction Cliff](../benchmarks/compaction-cliff.md) | 🟣 记忆 | 确定性指标 | [📄 论&#8288;文](https://arxiv.org/abs/2608.22752) · [💻 代&#8288;码](https://github.com/searchsim-org/cikm26-knowledge-triage) · [📦 数&#8288;据](https://huggingface.co/datasets/searchsim/AgentArtifactCorpus) |
+| [2026-08-22](https://github.com/GiulioDER/agent-memory-bench) | [Agent Memory Bench (coding agents)](../benchmarks/agent-memory-bench-coding.md) | 🟣 记忆 | 可执行验证 | [📦 仓&#8288;库](https://github.com/GiulioDER/agent-memory-bench) |
+| [2026-08-22](https://github.com/Ps23102004/membench) | [membench (staleness)](../benchmarks/membench-staleness.md) | 🟣 记忆 | 可执行验证 | [📦 仓&#8288;库](https://github.com/Ps23102004/membench) |
+| [2026-08-21](https://github.com/JaysonRawlins/agent-memory-bakeoff) | [Agent Memory Bakeoff](../benchmarks/agent-memory-bakeoff.md) | 🟣 记忆 | 确定性指标 | [📦 仓&#8288;库](https://github.com/JaysonRawlins/agent-memory-bakeoff) |
+| [2026-08-21](https://arxiv.org/abs/2608.20664) | [DreamBench-SWE](../benchmarks/dreambench-swe.md) | 🟣 记忆 | 可执行验证 | [📄 论&#8288;文](https://arxiv.org/abs/2608.20664) · [💻 代&#8288;码](https://github.com/iroiro147/dreambench-swe) · [📦 数&#8288;据](https://github.com/iroiro147/dreambench-swe/releases/tag/v2.1.0) |
+| [2026-08-18](https://arxiv.org/abs/2608.20317) | [BrowseComp-Plus_CM](../benchmarks/browsecomp-plus-cm.md) | 🟢 检索 | 确定性指标, 人工评估 | [📄 论&#8288;文](https://arxiv.org/abs/2608.20317) · [💻 代&#8288;码](https://github.com/castorini/cmass) · [📦 数&#8288;据](https://huggingface.co/datasets/castorini/cmass) |
+| [2026-08†](https://arxiv.org/abs/2608.12282) | [VAKRA](../benchmarks/vakra.md) | 🟢 检索 | 可执行验证 | [📄 论&#8288;文](https://arxiv.org/abs/2608.12282) · [💻 代&#8288;码](https://github.com/IBM/VAKRA) · [📦 数&#8288;据](https://huggingface.co/datasets/ibm-research/VAKRA) |
+| [2026-05-28†](https://arxiv.org/abs/2605.29341) | [WorldMemArena](../benchmarks/worldmemarena.md) | 🟣 记忆 | 确定性指标 | [📄 论&#8288;文](https://arxiv.org/abs/2605.29341) · [💻 代&#8288;码](https://github.com/UCSB-AI/WorldMemArena) · [📦 数&#8288;据](https://huggingface.co/datasets/LCZZZZ/WorldMemArena) |
+| [2026-05-04†](https://arxiv.org/abs/2605.02503) | [DataClawBench](../benchmarks/dataclawbench.md) | 🟠 数据 | 确定性指标 | [📄 论&#8288;文](https://arxiv.org/abs/2605.02503) · [💻 代&#8288;码](https://github.com/GTML-LAB-sysu/DataClaw) · [📦 数&#8288;据](https://huggingface.co/datasets/GTML-LAB/DataClaw) |
+| [2026-04-30†](https://aclanthology.org/2026.acl-long.1705/) | [Bright-Pro](../benchmarks/bright-pro.md) | 🟢 检索 | 确定性指标, LLM Judge, 人工评估 | [📄 论&#8288;文](https://aclanthology.org/2026.acl-long.1705/) · [💻 代&#8288;码](https://github.com/yale-nlp/Bright-Pro) · [📦 数&#8288;据](https://huggingface.co/datasets/yale-nlp/Bright-Pro) |
+| [2026-04-19†](https://arxiv.org/abs/2604.22239) | [MuDABench](../benchmarks/mudabench.md) | 🟢 检索 | 确定性指标 | [📄 论&#8288;文](https://aclanthology.org/2026.findings-acl.341/) · [💻 代&#8288;码](https://github.com/Zhanli-Li/MuDABench) · [📦 数&#8288;据](https://huggingface.co/datasets/Zhanli-Li/MuDABench) |
+| [2026-04-14†](https://arxiv.org/abs/2605.05253) | [EnterpriseRAG-Bench](../benchmarks/enterpriserag-bench.md) | 🟢 检索 | 确定性指标, LLM Judge | [📄 论&#8288;文](https://arxiv.org/abs/2605.05253) · [💻 代&#8288;码](https://github.com/onyx-dot-app/EnterpriseRAG-Bench) · [📦 数&#8288;据](https://huggingface.co/datasets/onyx-dot-app/EnterpriseRAG-Bench) |
+| [2026-04-09†](https://aclanthology.org/2026.acl-long.1301/) | [ImplicitMemBench](../benchmarks/implicitmembench.md) | 🟣 记忆 | 确定性指标 | [📄 论&#8288;文](https://aclanthology.org/2026.acl-long.1301/) · [💻 代&#8288;码](https://github.com/qinchonghanzuibang/ImplicitMemBench) · [📦 数&#8288;据](https://huggingface.co/datasets/J017athan/ImplicitMemBench) |
+| [2026-04-01†](https://arxiv.org/abs/2604.25256) | [AutoResearchBench](../benchmarks/autoresearchbench.md) | 🟢 检索 | 确定性指标 | [📄 论&#8288;文](https://arxiv.org/abs/2604.25256) · [💻 代&#8288;码](https://github.com/CherYou/AutoResearchBench) · [📦 数&#8288;据](https://huggingface.co/datasets/Lk123/AutoResearchBench) |
+| [2026-02-22†](https://arxiv.org/abs/2603.00873) | [MC-Search](../benchmarks/mc-search.md) | 🟢 检索 | 确定性指标, LLM Judge | [📄 论&#8288;文](https://arxiv.org/abs/2603.00873) · [💻 代&#8288;码](https://github.com/YennNing/MC-Search) · [📦 数&#8288;据](https://huggingface.co/datasets/YennNing/MC-Search) |
+| [2026-02-06†](https://arxiv.org/abs/2602.08543) | [GISA](../benchmarks/gisa.md) | 🟢 检索 | 确定性指标, 人工评估 | [📄 论&#8288;文](https://arxiv.org/abs/2602.08543) · [💻 代&#8288;码](https://github.com/RUC-NLPIR/GISA) · [📦 数&#8288;据](https://huggingface.co/datasets/RUC-NLPIR/GISA) |
+| [2026-02-03†](https://arxiv.org/abs/2602.06075) | [MemGUI-Bench](../benchmarks/memgui-bench.md) | 🟣 记忆 | 可执行验证 | [📄 论&#8288;文](https://arxiv.org/abs/2602.06075) · [💻 代&#8288;码](https://github.com/lgy0404/MemGUI-Bench) · [📦 数&#8288;据](https://huggingface.co/datasets/lgy0404/MemGUI-Bench) |
+| [2026-01-22†](https://arxiv.org/abs/2601.16344) | [DSGym](../benchmarks/dsgym.md) | 🟠 数据 | 可执行验证 | [📄 论&#8288;文](https://arxiv.org/abs/2601.16344) · [💻 代&#8288;码](https://github.com/fannie1208/DSGym) · [📦 数&#8288;据](https://huggingface.co/DSGym) |
+| [2025-11-30†](https://arxiv.org/abs/2602.02039) | [DDR-Bench](../benchmarks/ddr-bench.md) | 🟠 数据 | 确定性指标 | [📄 论&#8288;文](https://arxiv.org/abs/2602.02039) · [💻 代&#8288;码](https://github.com/thinkwee/DDR_Bench) · [📦 数&#8288;据](https://huggingface.co/collections/thinkwee/ddrbench) |
+| [2025-10-22†](https://arxiv.org/abs/2603.06198) | [LIT-RAGBench](../benchmarks/lit-ragbench.md) | 🟢 检索 | 确定性指标, LLM Judge, 人工评估 | [📄 论&#8288;文](https://arxiv.org/abs/2603.06198) · [💻 代&#8288;码](https://github.com/Koki-Itai/LIT-RAGBench) · [📦 数&#8288;据](https://huggingface.co/datasets/neoai-inc/LIT-RAGBench) |
+| [2025-06-06†](https://arxiv.org/abs/2506.06541) | [KramaBench](../benchmarks/kramabench.md) | 🟠 数据 | 可执行验证 | [📄 论&#8288;文](https://arxiv.org/abs/2506.06541) · [💻 代&#8288;码](https://github.com/mitdbg/Kramabench) · [📦 数&#8288;据](https://huggingface.co/datasets/eugenie-y/KramaBench) · [🌐 项&#8288;目](https://kramabench.org/) |
+| [2025-05-14†](https://aclanthology.org/2026.eacl-long.8/) | [T²-RAGBench](../benchmarks/t2-ragbench.md) | 🟢 检索 | 可执行验证 | [📄 论&#8288;文](https://aclanthology.org/2026.eacl-long.8/) · [💻 代&#8288;码](https://github.com/uhh-hcds/g4kmu-paper) · [📦 数&#8288;据](https://huggingface.co/datasets/G4KMU/t2-ragbench) |
+| [2025-05-12](https://arxiv.org/abs/2505.07782) | [MLE-Dojo](../benchmarks/mle-dojo.md) | 🟠 数据 | 可执行验证, 人工评估 | [📄 论&#8288;文](https://arxiv.org/abs/2505.07782) · [💻 代&#8288;码](https://github.com/MLE-Dojo/MLE-Dojo) |
 
 [回到顶部](#top)
 

@@ -36,10 +36,10 @@
     <!-- Radar geometry -->
     <g transform="translate(1022, 132)">
       <path d="M 0 0 L 0 -168 A 168 168 0 0 1 145.5 -84 Z" fill="url(#hero-zh-dark-sweep)"/>
-      <circle cx="0" cy="0" r="42" fill="none" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1" />
+      <circle cx="0" cy="0" r="42" fill="none" stroke="#38BDF8" stroke-opacity="0.240" stroke-width="1" />
       <circle cx="0" cy="0" r="84" fill="none" stroke="#38BDF8" stroke-opacity="0.215" stroke-width="1" stroke-dasharray="4 4"/>
-      <circle cx="0" cy="0" r="126" fill="none" stroke="#38BDF8" stroke-opacity="0.19" stroke-width="1" />
-      <circle cx="0" cy="0" r="168" fill="none" stroke="#38BDF8" stroke-opacity="0.16499999999999998" stroke-width="1" stroke-dasharray="4 4"/>
+      <circle cx="0" cy="0" r="126" fill="none" stroke="#38BDF8" stroke-opacity="0.190" stroke-width="1" />
+      <circle cx="0" cy="0" r="168" fill="none" stroke="#38BDF8" stroke-opacity="0.165" stroke-width="1" stroke-dasharray="4 4"/>
       <line x1="-180" y1="0" x2="180" y2="0" stroke="#475569" stroke-opacity="0.22" stroke-width="1"/>
       <line x1="0" y1="-180" x2="0" y2="180" stroke="#475569" stroke-opacity="0.22" stroke-width="1"/>
       <line x1="-120" y1="-120" x2="120" y2="120" stroke="#475569" stroke-opacity="0.12" stroke-width="1"/>

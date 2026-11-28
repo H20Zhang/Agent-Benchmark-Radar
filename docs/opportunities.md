@@ -8,6 +8,12 @@
 > [!NOTE]
 > 本页基于结构化编辑数据（`data/frontier_shifts.json`、`data/opportunities.json`、`data/genealogy.json`）自动生成，旨在帮助研究者定位尚未被充分覆盖的评测坐标；各项均附核验日期与关联基准，不构成基准质量排名。
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/landscape-zh-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/landscape-zh-light.svg" />
+  <img alt="Agent Benchmark Radar 三领域演进全景（153 个基准，覆盖奠基、过渡与前沿阶段）" src="../assets/landscape-zh-light.svg" width="100%" />
+</picture>
+
 <a id="frontier-shifts"></a>
 ## 前沿结构迁移 · 3
 

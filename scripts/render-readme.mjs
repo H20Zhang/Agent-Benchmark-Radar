@@ -23,7 +23,8 @@ const genealogy=JSON.parse(read('data/genealogy.json'));
 const areas=['agent-memory','rag','data-agent'];
 const suffix={'agent-memory':'memory','rag':'rag','data-agent':'data'};
 const names={'agent-memory':'Agent Memory',rag:'RAG / Agentic Retrieval','data-agent':'Data Agents'};
-const short={zh:{'agent-memory':'记忆',rag:'检索','data-agent':'数据'},en:{'agent-memory':'Memory',rag:'Retrieval','data-agent':'Data'}};
+const dot={'agent-memory':'🟣',rag:'🟢','data-agent':'🟠'};
+const short={zh:{'agent-memory':'🟣 记忆',rag:'🟢 检索','data-agent':'🟠 数据'},en:{'agent-memory':'🟣 Memory',rag:'🟢 Retrieval','data-agent':'🟠 Data'}};
 const clean=s=>String(s??'').replaceAll('|','&#124;').replace(/\n+/g,' ');
 const primary=x=>x.artifacts.paper||x.artifacts.project||x.artifacts.code||x.artifacts.data;
 const note=(x,lang,prefix='')=>`${prefix}benchmarks/${x.id}${lang==='en'?'.en':''}.md`;
@@ -45,9 +46,17 @@ function dateCell(x,lang) {
   return `[${text}](${d.source||primary(x)})`;
 }
 function resources(x,lang) {
+  const icons={paper:'📄',code:'💻',data:'📦',project:'🌐',leaderboard:'🏆'};
   const labels=lang==='zh'?{paper:'论文',code:'代码',data:'数据',project:'项目',leaderboard:'榜单'}:{paper:'Paper',code:'Code',data:'Data',project:'Project',leaderboard:'Board'};
   const seen=new Set();
-  return Object.entries(labels).filter(([key])=>x.artifacts[key]&&!seen.has(x.artifacts[key])&&seen.add(x.artifacts[key])).map(([key,label])=>{const u=new URL(x.artifacts[key]); if(key==='paper'&&u.hostname==='github.com'&&!/\.pdf$/i.test(u.pathname))label=lang==='zh'?'仓库':'Repo'; else if(key==='paper'&&u.hostname==='huggingface.co')label=lang==='zh'?'数据':'Data'; return `[${lang==='zh'?label.split('').join('&#8288;'):label}](${x.artifacts[key]})`;}).join(' · ')||'—';
+  return Object.entries(labels).filter(([key])=>x.artifacts[key]&&!seen.has(x.artifacts[key])&&seen.add(x.artifacts[key])).map(([key,label])=>{
+    const u=new URL(x.artifacts[key]);
+    let icon=icons[key];
+    if(key==='paper'&&u.hostname==='github.com'&&!/\.pdf$/i.test(u.pathname)){icon='📦';label=lang==='zh'?'仓库':'Repo';}
+    else if(key==='paper'&&u.hostname==='huggingface.co'){icon='📦';label=lang==='zh'?'数据':'Data';}
+    const text=lang==='zh'?label.split('').join('&#8288;'):label;
+    return `[${icon} ${text}](${x.artifacts[key]})`;
+  }).join(' · ')||'—';
 }
 function identity(x,lang,prefix='') { return `[${clean(x.name)}](${note(x,lang,prefix)}) <!-- benchmark-id:${x.id} -->`; }
 function dateLegend(lang) {
@@ -55,8 +64,8 @@ function dateLegend(lang) {
     ? '> [!NOTE]\n> 日期链接到来源。**†** 为首发时间待核验的历史记录；仅有月份时不补造日期。'
     : '> [!NOTE]\n> Dates link to sources. **†** marks a historical date, not a verified first release; month-only dates retain their precision.';
 }
-function picture(name,lang,alt) {
-  return `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="assets/${name}-${lang}-dark.svg" />\n  <source media="(prefers-color-scheme: light)" srcset="assets/${name}-${lang}-light.svg" />\n  <img alt="${alt}" src="assets/${name}-${lang}-light.svg" width="100%" />\n</picture>`;
+function pictureWithPrefix(name,lang,alt,prefix='') {
+  return `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="${prefix}assets/${name}-${lang}-dark.svg" />\n  <source media="(prefers-color-scheme: light)" srcset="${prefix}assets/${name}-${lang}-light.svg" />\n  <img alt="${alt}" src="${prefix}assets/${name}-${lang}-light.svg" width="100%" />\n</picture>`;
 }
 function intro(lang) {
   const zh=lang==='zh', s=zh?'':'.en';
@@ -91,11 +100,25 @@ function intro(lang) {
     `[${zh?'周期摘要':'Digests'}](digests/README.md)`,
   ].join(' · ');
 
+  const quickExports=[
+    optLink('**BibTeX**','exports/benchmarks.bib'),
+    optLink('**CSV**','exports/benchmarks.csv'),
+    optLink('**llms.txt**','llms.txt'),
+  ].join(' · ');
+
+  const quickStart=zh
+    ? `| ⏱️ 找最新基准 | 🧭 按条件筛选 | 🔬 读深度评测 | 🤖 引用与集成 |
+|---|---|---|---|
+| 直看下方[**近六个月可视化时间轴**](#release-timeline)，一眼定位各领域最新动态 | 用[**多维标签索引**](library/by-facet.md)与[**${recipes.length} 个评测组合**](library/evaluation-recipes.md)快速缩小范围 | 点任意基准名进入 **${records.length*2} 篇双语笔记**（含速览卡、原文表与局限边界） | 一键获取 ${quickExports} |`
+    : `| ⏱️ Track Latest | 🧭 Filter by Need | 🔬 Read Evidence | 🤖 Cite & Integrate |
+|---|---|---|---|
+| Scan the [**6-month visual timeline**](#release-timeline) below to spot new releases by domain | Narrow choices via the [**facet matrix**](library/by-facet.en.md) and [**${recipes.length} eval recipes**](library/evaluation-recipes.en.md) | Click any name for **${records.length*2} bilingual notes** with spec cards, primary tables & caveats | Pull ${quickExports} directly |`;
+
   return `${anchor('top')}
 
 <div align="center">
 
-${picture('hero',lang,heroAlt)}
+${pictureWithPrefix('hero',lang,heroAlt)}
 
 ${langBadge}
 ${countBadge}
@@ -111,7 +134,13 @@ ${zh?'**中文** · [English](README.en.md)':'[中文](README.md) · **English**
 ${navPrimary}<br />
 ${navSecondary}
 
-${picture('overview',lang,overviewAlt)}
+</div>
+
+${quickStart}
+
+<div align="center">
+
+${pictureWithPrefix('overview',lang,overviewAlt)}
 
 </div>
 
@@ -120,11 +149,14 @@ ${zh?'名称链接到双语解读；论文、代码和数据可直接访问。':
 function recent(lang) {
   const zh=lang==='zh', items=chronological(records).filter(x=>inReleaseWindow(x,period.recent));
   const months=[...new Set(items.map(x=>releaseDate(x).date.slice(0,7)))];
+  const latestAlt=zh
+    ? `最近六个月发布雷达（${isoDay(period.recent.start)} — ${period.asOf}，共 ${items.length} 项）`
+    : `Last six months release radar (${isoDay(period.recent.start)} — ${period.asOf}, ${items.length} records)`;
   const table=months.map(month=>{
     const subset=items.filter(x=>releaseDate(x).date.startsWith(month));
     return `${anchor('month-'+month)}\n### ${month} · ${subset.length} ${zh?'项':subset.length===1?'record':'records'}\n\n| ${zh?'时间 | Benchmark | 考察内容 | 资&#8288;料':'Time | Benchmark | What it measures | Sources'} |\n|---|---|---|---|\n${subset.map(x=>`| ${dateCell(x,lang)} | ${identity(x,lang)}<br><sub>${short[lang][x.area]}</sub> | ${clean(summary(x,lang))} | ${resources(x,lang)} |`).join('\n')}`;
   }).join('\n\n');
-  return `${anchor('release-timeline')}\n${anchor('timeline')}${anchor('latest')}${anchor('periods')}\n## ${zh?'最近六个月':'Last six months'}\n\n**${isoDay(period.recent.start)} — ${period.asOf}** · ${items.length} ${zh?'项；月份精度的边界记录按区间重叠纳入。':'records; month-only boundary records are included by interval overlap.'}\n\n${months.map(m=>`[${m}](#month-${m})`).join(' · ')}\n\n${dateLegend(lang)}\n\n${block('TABLE-FIRST:RECENT',table)}\n\n${back(lang)}`;
+  return `${anchor('release-timeline')}\n${anchor('timeline')}${anchor('latest')}${anchor('periods')}\n## ${zh?'最近六个月':'Last six months'}\n\n**${isoDay(period.recent.start)} — ${period.asOf}** · ${items.length} ${zh?'项；月份精度的边界记录按区间重叠纳入。':'records; month-only boundary records are included by interval overlap.'}\n\n${pictureWithPrefix('latest-radar',lang,latestAlt)}\n\n${months.map(m=>`[${m}](#month-${m})`).join(' · ')}\n\n${dateLegend(lang)}\n\n${block('TABLE-FIRST:RECENT',table)}\n\n${back(lang)}`;
 }
 function fullTables(lang) {
   const zh=lang==='zh';
@@ -133,14 +165,17 @@ function fullTables(lang) {
   const stamp=dates[0]===dates.at(-1)?dates[0]:`${dates[0]} — ${dates.at(-1)}`;
   const sourceNames=[...new Set(matched.map(x=>x.citations.source))].sort().map(s=>s==='openalex'?'OpenAlex':'Semantic Scholar').join(' / ')||'Semantic Scholar';
   const colLabel=sourceNames==='Semantic Scholar'?(zh?'引用数 (S2)':'Citations (S2)'):(zh?'引用数':'Citations');
-  let text=`${anchor('field-map')}${anchor('all-benchmarks')}\n## ${zh?'按领域浏览全部基准':'All benchmarks by area'}\n\n${zh?`全部 ${records.length} 个基准均在本页，按日期倒序；旧基准不会因时间较早而被移除。`:`All ${records.length} benchmarks remain on this page, newest first. Older benchmarks are retained.`}\n\n${block('CITATION-META',zh?`> [!NOTE]\n> 引用数来自 ${sourceNames}，已匹配记录的核验日期为 **${stamp}**。\`—\` 是未知，\`0\` 是已核验零引用；引用数仅供背景参考。`:`> [!NOTE]\n> Citations come from ${sourceNames}; matched records were checked **${stamp}**. \`—\` means unknown; \`0\` is a verified zero. Counts are background context, not a ranking.`)}\n\n`;
+  const landscapeAlt=zh
+    ? `Agent Benchmark Radar 三领域演进全景（${records.length} 个基准，覆盖奠基、过渡与前沿阶段）`
+    : `Agent Benchmark Radar three-domain evolution landscape (${records.length} benchmarks across foundation, transition, and frontier stages)`;
+  let text=`${anchor('field-map')}${anchor('all-benchmarks')}\n## ${zh?'按领域浏览全部基准':'All benchmarks by area'}\n\n${zh?`全部 ${records.length} 个基准均在本页，按日期倒序；旧基准不会因时间较早而被移除。`:`All ${records.length} benchmarks remain on this page, newest first. Older benchmarks are retained.`}\n\n${pictureWithPrefix('landscape',lang,landscapeAlt)}\n\n${block('CITATION-META',zh?`> [!NOTE]\n> 引用数来自 ${sourceNames}，已匹配记录的核验日期为 **${stamp}**。\`—\` 是未知，\`0\` 是已核验零引用；引用数仅供背景参考。`:`> [!NOTE]\n> Citations come from ${sourceNames}; matched records were checked **${stamp}**. \`—\` means unknown; \`0\` is a verified zero. Counts are background context, not a ranking.`)}\n\n`;
   for(const a of areas){
     const subset=chronological(records.filter(x=>x.area===a));
     const rows=subset.map(x=>{
       const c=x.citations, cite=c?.status==='ok'?`[${c.count.toLocaleString('en-US')}](${c.url})`:'—';
       return `| ${dateCell(x,lang)} | ${identity(x,lang)} | ${clean(summary(x,lang))} | ${resources(x,lang)} | ${cite} |`;
     });
-    text+=`${anchor('benchmark-'+suffix[a])}${anchor('registry-'+suffix[a])}\n### ${names[a]} · ${subset.length}\n\n${block('TABLE-FIRST:AREA:'+a,`| ${zh?`时间 | Benchmark | 考察内容 | 资&#8288;料 | ${colLabel}`:`Time | Benchmark | What it measures | Sources | ${colLabel}`} |\n|---|---|---|---|---:|\n${rows.join('\n')}`)}\n\n${back(lang)}\n\n`;
+    text+=`${anchor('benchmark-'+suffix[a])}${anchor('registry-'+suffix[a])}\n### ${dot[a]} ${names[a]} · ${subset.length}\n\n${block('TABLE-FIRST:AREA:'+a,`| ${zh?`时间 | Benchmark | 考察内容 | 资&#8288;料 | ${colLabel}`:`Time | Benchmark | What it measures | Sources | ${colLabel}`} |\n|---|---|---|---|---:|\n${rows.join('\n')}`)}\n\n${back(lang)}\n\n`;
   }
   return text.trim();
 }
@@ -184,11 +219,17 @@ function further(lang) {
     ? '**Research Radar 姊妹库（专题方法）：** [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)'
     : '**Sibling Research Radars (methods):** [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)';
 
+  const matrixAlt=zh
+    ? 'Agent Benchmark Radar 评测验证方式与评测环境多维覆盖矩阵'
+    : 'Agent Benchmark Radar evaluator and environment taxonomy coverage matrix';
+
   return `${anchor('reading-paths')}
 ## ${zh?'选评测与深入阅读':'Selection and further reading'}
 
 > [!NOTE]
 > ${zh?'以下页面为辅助阅读与检索工具，不是基准质量排名；正式实验仍需核对任务、模型、工具、预算和判分协议。':'These surfaces are reading and navigation aids, not benchmark quality rankings. Verify tasks, models, tools, budgets, and scoring protocols before running an evaluation.'}
+
+${pictureWithPrefix('taxonomy-matrix',lang,matrixAlt)}
 
 ${anchor('evaluation-recipes')}${anchor('recipe-memory')}${anchor('recipe-rag')}${anchor('recipe-data')}
 ${anchor('frontier-signals')}${anchor('frontier')}${anchor('changes')}${anchor('evolution')}${anchor('evaluation-frontiers')}
@@ -320,15 +361,21 @@ ${rows.join('\n')}
 ${back(lang)}`;
   });
 
+  const matrixAlt=zh
+    ? 'Agent Benchmark Radar 评测验证方式与评测环境多维覆盖矩阵'
+    : 'Agent Benchmark Radar evaluator and environment taxonomy coverage matrix';
+
   return `${anchor('top')}
 # ${zh?'多维标签与可执行索引':'Multi-Dimension Facet & Executable Index'}
 
 ${nav}
 
-${toc}
-
 > [!NOTE]
 > ${coverageNote}
+
+${pictureWithPrefix('taxonomy-matrix',lang,matrixAlt,'../')}
+
+${toc}
 
 ${anchor('open-executable-ready')}
 ## ${zh?`开源且可执行就绪 · ${openExecutableRecords.length}`:`Open & Executable Ready · ${openExecutableRecords.length}`}
@@ -397,6 +444,10 @@ function opportunitiesPage(lang){
 ${rows.join('\n')}`;
   });
 
+  const landscapeAlt=zh
+    ? `Agent Benchmark Radar 三领域演进全景（${records.length} 个基准，覆盖奠基、过渡与前沿阶段）`
+    : `Agent Benchmark Radar three-domain evolution landscape (${records.length} benchmarks across foundation, transition, and frontier stages)`;
+
   return `${anchor('top')}
 # ${zh?'研究空缺、前沿迁移与评测谱系':'Research Opportunities, Frontier Shifts & Genealogy Atlas'}
 
@@ -406,6 +457,8 @@ ${toc}
 
 > [!NOTE]
 > ${zh?'本页基于结构化编辑数据（`data/frontier_shifts.json`、`data/opportunities.json`、`data/genealogy.json`）自动生成，旨在帮助研究者定位尚未被充分覆盖的评测坐标；各项均附核验日期与关联基准，不构成基准质量排名。':'Generated from structured editorial data (`data/frontier_shifts.json`, `data/opportunities.json`, `data/genealogy.json`) to help researchers locate under-covered evaluation coordinates. Each entry carries a verification date and linked benchmarks and is not a quality ranking.'}
+
+${pictureWithPrefix('landscape',lang,landscapeAlt,'../')}
 
 ${anchor('frontier-shifts')}
 ## ${zh?`前沿结构迁移 · ${frontierShifts.length}`:`Frontier Shifts · ${frontierShifts.length}`}
