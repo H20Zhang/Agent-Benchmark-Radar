@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](rgb.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/rgb.json)
+[中文](rgb.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/rgb.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->

@@ -70,9 +70,12 @@ function pictureWithPrefix(name,lang,alt,prefix='') {
 function intro(lang) {
   const zh=lang==='zh', s=zh?'':'.en';
   const scanBadge=period.asOf.replace(/-/g,'--');
+  const topLangBar=zh
+    ? '[English](README.md) · **简体中文**'
+    : '**English** · [简体中文](README.zh-CN.md)';
   const langBadge=zh
-    ? `[![English](https://img.shields.io/badge/Language-English-0F172A?style=flat-square&labelColor=334155)](README.en.md)`
-    : `[![中文](https://img.shields.io/badge/Language-%E4%B8%AD%E6%96%87-0F172A?style=flat-square&labelColor=334155)](README.md)`;
+    ? `[![English](https://img.shields.io/badge/Language-English-0F172A?style=flat-square&labelColor=334155)](README.md)`
+    : `[![简体中文](https://img.shields.io/badge/Language-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0F172A?style=flat-square&labelColor=334155)](README.zh-CN.md)`;
   const countBadge=`[![Benchmarks](https://img.shields.io/badge/Benchmarks-${records.length}-4F46E5?style=flat-square&labelColor=1E293B)](#all-benchmarks)`;
   const scanBadgeMd=`[![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-${scanBadge}-0D9488?style=flat-square&labelColor=1E293B)](#release-timeline)`;
   const ciBadge=`[![Validate](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml/badge.svg)](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml)`;
@@ -118,6 +121,8 @@ function intro(lang) {
 
 <div align="center">
 
+${topLangBar}
+
 ${pictureWithPrefix('hero',lang,heroAlt)}
 
 ${langBadge}
@@ -129,7 +134,7 @@ ${contribBadge}
 
 ${zh?'按时间与领域查找 Agent 评测基准，直接进入论文、代码与双语评测解读。':'Find agent benchmarks by date and research area, with direct links to papers, code, and bilingual evaluation notes.'}
 
-${zh?'**中文** · [English](README.en.md)':'[中文](README.md) · **English**'} · **${records.length} ${zh?'个基准':'benchmarks'}** · ${zh?'发现扫描':'Discovery scan'} **${period.asOf}**
+${zh?'[English](README.md) · **简体中文**':'**English** · [简体中文](README.zh-CN.md)'} · **${records.length} ${zh?'个基准':'benchmarks'}** · ${zh?'发现扫描':'Discovery scan'} **${period.asOf}**
 
 ${navPrimary}<br />
 ${navSecondary}
@@ -249,7 +254,7 @@ ${zh?'README 现为主阅读入口；独立网站已停用。':'The README is th
 ${back(lang)}`;
 }
 function recipePage(lang){
-  const zh=lang==='zh', s=zh?'':'.en', filename=zh?'README.md':'README.en.md';
+  const zh=lang==='zh', s=zh?'':'.en', filename=zh?'README.zh-CN.md':'README.md';
   const nav=[
     `[${zh?'返回主入口':'Back to main README'}](../${filename}#evaluation-recipes)`,
     zh?'[English](evaluation-recipes.en.md)':'[中文](evaluation-recipes.md)',
@@ -275,10 +280,10 @@ ${back(lang)}
 `;
 }
 function resultPage(lang){
-  const zh=lang==='zh', s=zh?'':'.en';
+  const zh=lang==='zh', s=zh?'':'.en', readmeName=zh?'README.zh-CN.md':'README.md';
   const labels=zh?{'paper-snapshot':'论文快照','verified-snapshot':'来源快照',live:'榜单快照'}:{'paper-snapshot':'Paper snapshot','verified-snapshot':'Source snapshot',live:'Leaderboard snapshot'};
   const nav=[
-    `[${zh?'返回主入口':'Back to main README'}](../README${s}.md#result-snapshots)`,
+    `[${zh?'返回主入口':'Back to main README'}](../${readmeName}#result-snapshots)`,
     zh?'[English](results.en.md)':'[中文](results.md)',
     `[${zh?'评测组合':'Evaluation recipes'}](evaluation-recipes${s}.md)`,
     `[${zh?'多维标签索引':'Facet index'}](by-facet${s}.md)`,
@@ -310,9 +315,9 @@ ${back(lang)}
 `;
 }
 function facetPage(lang){
-  const zh=lang==='zh', s=zh?'':'.en';
+  const zh=lang==='zh', s=zh?'':'.en', readmeName=zh?'README.zh-CN.md':'README.md';
   const nav=[
-    `[${zh?'返回主入口':'Back to main README'}](../README${s}.md#reading-paths)`,
+    `[${zh?'返回主入口':'Back to main README'}](../${readmeName}#reading-paths)`,
     zh?'[English](by-facet.en.md)':'[中文](by-facet.md)',
     `[${zh?'评测组合':'Evaluation recipes'}](evaluation-recipes${s}.md)`,
     `[${zh?'研究空缺与谱系':'Opportunities & genealogy'}](../docs/opportunities${s}.md)`,
@@ -392,9 +397,9 @@ ${facetSections.join('\n\n')}
 `;
 }
 function opportunitiesPage(lang){
-  const zh=lang==='zh', s=zh?'':'.en';
+  const zh=lang==='zh', s=zh?'':'.en', readmeName=zh?'README.zh-CN.md':'README.md';
   const nav=[
-    `[${zh?'返回主入口':'Back to main README'}](../README${s}.md#evaluation-frontiers)`,
+    `[${zh?'返回主入口':'Back to main README'}](../${readmeName}#evaluation-frontiers)`,
     zh?'[English](opportunities.en.md)':'[中文](opportunities.md)',
     `[${zh?'编辑阅读指南':'Reading guide'}](reading-guide${s}.md)`,
     `[${zh?'评测组合':'Evaluation recipes'}](../library/evaluation-recipes${s}.md)`,
@@ -508,7 +513,8 @@ const assetResult=generateAssets(root,records,period,results,{check:isCheck});
 const outputs=new Map();
 for(const lang of ['zh','en']){
   const s=lang==='en'?'.en':'';
-  outputs.set(`README${s}.md`,`${block('ONBOARDING',intro(lang))}\n\n${recent(lang)}\n\n${fullTables(lang)}\n\n${further(lang)}\n`);
+  const readmePath=lang==='zh'?'README.zh-CN.md':'README.md';
+  outputs.set(readmePath,`${block('ONBOARDING',intro(lang))}\n\n${recent(lang)}\n\n${fullTables(lang)}\n\n${further(lang)}\n`);
   outputs.set(`library/evaluation-recipes${s}.md`,recipePage(lang));
   outputs.set(`library/results${s}.md`,resultPage(lang));
   outputs.set(`library/by-facet${s}.md`,facetPage(lang));

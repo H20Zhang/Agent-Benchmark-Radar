@@ -35,8 +35,8 @@ class CanonicalTimeContractTest(unittest.TestCase):
 
 class PublicProjectionV3Test(unittest.TestCase):
     def setUp(self):
-        self.zh = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.en = (ROOT / "README.en.md").read_text(encoding="utf-8")
+        self.zh = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
+        self.en = (ROOT / "README.md").read_text(encoding="utf-8")
         self.records = json.loads((ROOT / "data" / "benchmarks.json").read_text(encoding="utf-8"))
 
     def test_repository_projection_is_compact_and_bilingual(self):

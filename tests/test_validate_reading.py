@@ -69,8 +69,8 @@ class EvaluationFrontierSurfaceTest(unittest.TestCase):
 
     def test_stable_frontier_anchor_is_required(self):
         anchor = '<a id="evaluation-frontiers"></a>'
-        zh = (ROOT / "README.md").read_text(encoding="utf-8")
-        en = (ROOT / "README.en.md").read_text(encoding="utf-8")
+        zh = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
+        en = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn(anchor, zh)
         self.assertIn(anchor, en)
 
@@ -88,8 +88,8 @@ class CapabilityMapSurfaceTest(unittest.TestCase):
         cls.records = json.loads(
             (ROOT / "data" / "benchmarks.json").read_text(encoding="utf-8")
         )
-        cls.zh = (ROOT / "README.md").read_text(encoding="utf-8")
-        cls.en = (ROOT / "README.en.md").read_text(encoding="utf-8")
+        cls.zh = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
+        cls.en = (ROOT / "README.md").read_text(encoding="utf-8")
 
     def test_repository_capability_maps_satisfy_public_contract(self):
         self.assertEqual(
@@ -105,8 +105,8 @@ class CapabilityMapSurfaceTest(unittest.TestCase):
 
 class AttentionNavigationTest(unittest.TestCase):
     def test_repository_exposes_the_same_attention_layers_in_both_languages(self):
-        zh = (ROOT / "README.md").read_text(encoding="utf-8")
-        en = (ROOT / "README.en.md").read_text(encoding="utf-8")
+        zh = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
+        en = (ROOT / "README.md").read_text(encoding="utf-8")
         for text in (zh, en):
             positions = [
                 text.index('<a id="release-timeline"></a>'),
@@ -133,8 +133,8 @@ class FamilyRouteTest(unittest.TestCase):
         self.assertEqual(
             [],
             validate_family_routes(
+                (ROOT / "README.zh-CN.md").read_text(encoding="utf-8"),
                 (ROOT / "README.md").read_text(encoding="utf-8"),
-                (ROOT / "README.en.md").read_text(encoding="utf-8"),
             ),
         )
 
@@ -184,8 +184,8 @@ class BenchmarkAliasTest(unittest.TestCase):
         self.assertEqual(
             [],
             validate_benchmark_aliases(
+                (ROOT / "README.zh-CN.md").read_text(encoding="utf-8"),
                 (ROOT / "README.md").read_text(encoding="utf-8"),
-                (ROOT / "README.en.md").read_text(encoding="utf-8"),
             ),
         )
 

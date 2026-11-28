@@ -35,8 +35,8 @@ class WebPublicationContractTest(unittest.TestCase):
         self.assertNotIn("smoke-live.py", text)
 
     def test_readmes_are_self_contained_primary_reading_surfaces(self):
-        for suffix in ("", ".en"):
-            text = (ROOT / f"README{suffix}.md").read_text(encoding="utf-8")
+        for readme_name, suffix in (("README.zh-CN.md", ""), ("README.md", ".en")):
+            text = (ROOT / readme_name).read_text(encoding="utf-8")
             self.assertNotIn(SITE_URL, text)
             for area in ("agent-memory", "rag", "data-agent"):
                 self.assertIn(f"TABLE-FIRST:AREA:{area}:START", text)

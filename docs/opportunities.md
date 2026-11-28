@@ -1,7 +1,7 @@
 <a id="top"></a>
 # 研究空缺、前沿迁移与评测谱系
 
-[返回主入口](../README.md#evaluation-frontiers) · [English](opportunities.en.md) · [编辑阅读指南](reading-guide.md) · [评测组合](../library/evaluation-recipes.md) · [多维标签索引](../library/by-facet.md)
+[返回主入口](../README.zh-CN.md#evaluation-frontiers) · [English](opportunities.en.md) · [编辑阅读指南](reading-guide.md) · [评测组合](../library/evaluation-recipes.md) · [多维标签索引](../library/by-facet.md)
 
 [前沿结构迁移 (3)](#frontier-shifts) · [开放研究空缺 (6)](#open-opportunities) · [三领域演进谱系 (3)](#genealogy-atlas)
 

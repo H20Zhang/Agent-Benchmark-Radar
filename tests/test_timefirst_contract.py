@@ -108,8 +108,8 @@ def make_pair(count: int) -> tuple[str, str]:
 class TimeFirstContractTest(unittest.TestCase):
     def test_repository_readmes_satisfy_contract(self):
         errors = validate_pair(
+            (ROOT / "README.zh-CN.md").read_text(encoding="utf-8"),
             (ROOT / "README.md").read_text(encoding="utf-8"),
-            (ROOT / "README.en.md").read_text(encoding="utf-8"),
         )
         self.assertEqual([], errors)
 

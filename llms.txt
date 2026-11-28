@@ -4,8 +4,8 @@
 
 ## Core Files & Guides
 
-- [README.en.md](README.en.md): Primary English reading surface (recent 6-month timeline + complete area tables)
-- [README.md](README.md): Primary Chinese reading surface (近六个月时间线 + 全量领域分表)
+- [README.md](README.md): Primary English reading surface (recent 6-month timeline + complete area tables)
+- [README.zh-CN.md](README.zh-CN.md): Primary Chinese reading surface (近六个月时间线 + 全量领域分表)
 - [library/README.en.md](library/README.en.md): Complete chronological and area library (EN)
 - [library/README.md](library/README.md): Complete chronological and area library (ZH)
 - [library/evaluation-recipes.en.md](library/evaluation-recipes.en.md): 15 claim-bounded evaluation recipes (EN)

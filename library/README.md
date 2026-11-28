@@ -1,6 +1,6 @@
 # Benchmark Library
 
-**中文** · [English](README.en.md) · [🏠 主页](../README.md) · [🧭 按维度速查](by-facet.md) · [🧪 评测组合](evaluation-recipes.md) · [📊 结果索引](results.md) · [📈 研究空白](../docs/opportunities.md)
+**中文** · [English](README.en.md) · [🏠 主页](../README.zh-CN.md) · [🧭 按维度速查](by-facet.md) · [🧪 评测组合](evaluation-recipes.md) · [📊 结果索引](results.md) · [📈 研究空白](../docs/opportunities.md)
 
 先按时间看领域最近把什么变成了可测对象，再按领域追完整演化。两个视图都覆盖当前 registry 的全部 benchmark。
 

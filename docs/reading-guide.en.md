@@ -1,6 +1,6 @@
 # Research observations and capability maps
 
-[Back to the main README](../README.en.md) · [中文](reading-guide.md)
+[Back to the main README](../README.md) · [中文](reading-guide.md)
 
 Editorial interpretations as of 2026-09-05, not a complete timeline or objective ranking. Use the main README to find benchmarks; a new entry does not by itself establish a paradigm shift.
 
@@ -17,7 +17,7 @@ Editorial interpretations as of 2026-09-05, not a complete timeline or objective
 
 Observations verified through：2026-09-05
 
-> Editorial observations, not a complete window listing; use the [timeline](../README.en.md#release-timeline) for the complete projection.
+> Editorial observations, not a complete window listing; use the [timeline](../README.md#release-timeline) for the complete projection.
 
 
 <a id="field-map"></a>
@@ -54,7 +54,7 @@ flowchart TB
 ```
 <!-- CAPABILITY-MAP:agent-memory:END -->
 
-**Full list:** [Agent Memory Benchmarks](../README.en.md#registry-memory)
+**Full list:** [Agent Memory Benchmarks](../README.md#registry-memory)
 
 <a id="benchmark-rag"></a>
 ### RAG / Agentic Retrieval
@@ -87,7 +87,7 @@ flowchart TB
 ```
 <!-- CAPABILITY-MAP:rag:END -->
 
-**Full list:** [RAG / Agentic Retrieval Benchmarks](../README.en.md#registry-rag)
+**Full list:** [RAG / Agentic Retrieval Benchmarks](../README.md#registry-rag)
 
 <a id="benchmark-data"></a>
 ### Data Agents
@@ -120,7 +120,7 @@ flowchart TB
 ```
 <!-- CAPABILITY-MAP:data-agent:END -->
 
-**Full list:** [Data Agent Benchmarks](../README.en.md#registry-data)
+**Full list:** [Data Agent Benchmarks](../README.md#registry-data)
 
 
 <a id="evaluation-frontiers"></a>

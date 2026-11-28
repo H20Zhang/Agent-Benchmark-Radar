@@ -13,8 +13,8 @@ from urllib.parse import unquote, urlsplit
 from timefirst_contract import strip_html_comments, validate_pair
 
 ROOT = Path(__file__).resolve().parents[1]
-ZH = ROOT / "README.md"
-EN = ROOT / "README.en.md"
+ZH = ROOT / "README.zh-CN.md"
+EN = ROOT / "README.md"
 LIB_ZH = ROOT / "library" / "README.md"
 LIB_EN = ROOT / "library" / "README.en.md"
 REGISTRY = ROOT / "data" / "benchmarks.json"
@@ -56,7 +56,7 @@ DIRECTION_HEADING_RE = re.compile(
 )
 PERIOD_SUPPORT_TARGET_RE = re.compile(r"^#entry-(?P<identity>.+)$", re.I)
 VISIBLE_DIRECTION_LABELS = {
-    "README.md": {
+    "README.zh-CN.md": {
         "state": DIRECTION_STATE_LABEL_RE,
         "supports": re.compile(r"支撑\s*："),
         "confidence": re.compile(r"置信度\s*："),
@@ -65,7 +65,7 @@ VISIBLE_DIRECTION_LABELS = {
         "implication": re.compile(r"研究设计含义\s*（"),
         "prior": re.compile(r"先验地图证据\s*："),
     },
-    "README.en.md": {
+    "README.md": {
         "state": DIRECTION_STATE_LABEL_RE,
         "supports": re.compile(r"\bSupports\s*:", re.I),
         "confidence": re.compile(r"\bconfidence\s*:", re.I),
@@ -76,7 +76,7 @@ VISIBLE_DIRECTION_LABELS = {
     },
 }
 VISIBLE_DIRECTION_VALUES = {
-    "README.md": {
+    "README.zh-CN.md": {
         "state": DIRECTION_STATE_VALUE_RE,
         "supports": re.compile(r"支撑\s*：\s*(?P<value>[^\n；]*?)；"),
         "confidence": re.compile(r"置信度\s*：\s*(?P<value>[a-z]+)"),
@@ -91,7 +91,7 @@ VISIBLE_DIRECTION_VALUES = {
         ),
         "prior": re.compile(r"先验地图证据\s*：\s*(?P<value>[^\n。；]+)[。；]"),
     },
-    "README.en.md": {
+    "README.md": {
         "state": DIRECTION_STATE_VALUE_RE,
         "supports": re.compile(r"\bSupports\s*:\s*(?P<value>[^\n;]*?);", re.I),
         "confidence": re.compile(r"\bconfidence\s*:\s*(?P<value>[a-z]+)", re.I),
@@ -192,7 +192,7 @@ def validate_benchmark_aliases(zh: str, en: str) -> list[str]:
     """Return Benchmark-only compatibility alias/cardinality violations."""
 
     errors: list[str] = []
-    for language, raw_text in (("README.md", zh), ("README.en.md", en)):
+    for language, raw_text in (("README.zh-CN.md", zh), ("README.md", en)):
         text = strip_html_comments(raw_text)
         positions: dict[str, int] = {}
         for alias in BENCHMARK_ALIASES:
@@ -226,7 +226,7 @@ def validate_benchmark_aliases(zh: str, en: str) -> list[str]:
 
 def validate_family_routes(zh: str, en: str) -> list[str]:
     errors: list[str] = []
-    for language, text in (("README.md", zh), ("README.en.md", en)):
+    for language, text in (("README.zh-CN.md", zh), ("README.md", en)):
         visible_text = strip_html_comments(text)
         targets = {raw.strip().strip("<>") for raw in LINK_RE.findall(visible_text)}
         for label, target in FAMILY_ROUTES.items():
@@ -756,7 +756,7 @@ def _validate_timeline_language(
                 f"{language}: Timeline identity {identity} does not link its canonical primary artifact"
             )
 
-        suffix = ".en.md" if language == "README.en.md" else ".md"
+        suffix = ".en.md" if language == "README.md" else ".md"
         local = ROOT / "benchmarks" / f"{identity}{suffix}"
         if local.exists():
             expected_target = f"benchmarks/{identity}{suffix}"
@@ -1357,7 +1357,7 @@ def validate_benchmark_projection(
         ],
     ] = {}
 
-    for language, text in (("README.md", zh), ("README.en.md", en)):
+    for language, text in (("README.zh-CN.md", zh), ("README.md", en)):
         language_windows: dict[str, tuple[date, date]] = {}
         language_directions: dict[
             str,
@@ -1397,8 +1397,8 @@ def validate_benchmark_projection(
         directions[language] = language_directions
 
     for anchor in ("last-7-days", "last-30-days"):
-        zh_window = observed_windows.get("README.md", {}).get(anchor)
-        en_window = observed_windows.get("README.en.md", {}).get(anchor)
+        zh_window = observed_windows.get("README.zh-CN.md", {}).get(anchor)
+        en_window = observed_windows.get("README.md", {}).get(anchor)
         if zh_window is not None and en_window is not None and zh_window != en_window:
             errors.append(f"Chinese/English {anchor} window drift")
 
@@ -1410,18 +1410,18 @@ def validate_benchmark_projection(
         records, EXPECTED_PERIOD_WINDOWS["last-30-days"], synthesis_cutoff
     )
     actual: dict[str, list[str]] = {}
-    for language, text in (("README.md", zh), ("README.en.md", en)):
+    for language, text in (("README.zh-CN.md", zh), ("README.md", en)):
         identities, language_errors = _validate_timeline_language(
             language, text, records, expected, synthesis_cutoff
         )
         actual[language] = identities
         errors.extend(language_errors)
-    if actual.get("README.md") != actual.get("README.en.md"):
+    if actual.get("README.zh-CN.md") != actual.get("README.md"):
         errors.append("Chinese/English Timeline identity or order drift")
 
     for anchor in ("last-7-days", "last-30-days"):
-        if directions.get("README.md", {}).get(anchor) != directions.get(
-            "README.en.md", {}
+        if directions.get("README.zh-CN.md", {}).get(anchor) != directions.get(
+            "README.md", {}
         ).get(anchor):
             errors.append(f"Chinese/English {anchor} direction parity drift")
     return errors
@@ -1480,7 +1480,7 @@ def main() -> int:
         )
     )
     errors.extend(validate_no_public_run_files(PUBLIC_OPERATIONAL_RUN_PATHS))
-    if "README.en.md" not in zh or "README.md" not in en:
+    if "README.md" not in zh or "README.zh-CN.md" not in en:
         errors.append("README language switch is incomplete")
     errors.extend(validate_family_routes(zh, en))
     errors.extend(validate_benchmark_aliases(zh, en))
@@ -1499,7 +1499,7 @@ def main() -> int:
     if errors:
         for e in errors: print("ERROR", e)
         return 1
-    print("Validated Chinese-first Benchmark Radar entry and family routing.")
+    print("Validated English-default bilingual Benchmark Radar entry and family routing.")
     return 0
 
 if __name__ == "__main__":

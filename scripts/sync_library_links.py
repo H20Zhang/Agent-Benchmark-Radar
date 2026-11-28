@@ -21,12 +21,12 @@ BLOCK_LABELS = (
 BENCHMARK_ID_RE = re.compile(r'<!--\s*benchmark-id:([a-z0-9-]+)\s*-->')
 NAV_BAR = {
     'zh': (
-        '**中文** · [English](README.en.md) · [🏠 主页](../README.md) · '
+        '**中文** · [English](README.en.md) · [🏠 主页](../README.zh-CN.md) · '
         '[🧭 按维度速查](by-facet.md) · [🧪 评测组合](evaluation-recipes.md) · '
         '[📊 结果索引](results.md) · [📈 研究空白](../docs/opportunities.md)'
     ),
     'en': (
-        '[中文](README.md) · **English** · [🏠 Home](../README.en.md) · '
+        '[中文](README.md) · **English** · [🏠 Home](../README.md) · '
         '[🧭 By Facet](by-facet.en.md) · [🧪 Recipes](evaluation-recipes.en.md) · '
         '[📊 Results](results.en.md) · [📈 Opportunities](../docs/opportunities.en.md)'
     ),

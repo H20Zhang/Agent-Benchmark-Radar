@@ -7,8 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class TableFirstReadmeContractTest(unittest.TestCase):
     def setUp(self):
         self.readmes = {
+            "README.zh-CN.md": (ROOT / "README.zh-CN.md").read_text(encoding="utf-8"),
             "README.md": (ROOT / "README.md").read_text(encoding="utf-8"),
-            "README.en.md": (ROOT / "README.en.md").read_text(encoding="utf-8"),
         }
 
     @staticmethod
@@ -62,7 +62,7 @@ class TableFirstReadmeContractTest(unittest.TestCase):
             ("data-agent", "benchmark-data", "evaluation-frontiers"),
         )
         for filename in self.readmes:
-            suffix = ".en" if filename == "README.en.md" else ""
+            suffix = ".en" if filename == "README.md" else ""
             text = (ROOT / f"docs/reading-guide{suffix}.md").read_text()
             for area, start_anchor, end_anchor in sections:
                 with self.subTest(filename=filename, area=area):

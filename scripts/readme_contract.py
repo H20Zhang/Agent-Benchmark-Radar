@@ -33,7 +33,7 @@ def validate(zh,en,records):
         hi=date(lo.year,lo.month,calendar.monthrange(lo.year,lo.month)[1]) if len(value)==7 else lo
         return lo<=end and hi>=start
     observations={}
-    for filename,text,lang in [('README.md',zh,'zh'),('README.en.md',en,'en')]:
+    for filename,text,lang in [('README.zh-CN.md',zh,'zh'),('README.md',en,'en')]:
         def fail(message):errors.append(f'{filename}: {message}')
         if 'h20zhang.github.io/Agent-Benchmark-Radar' in text:fail('retired website link returned')
         for word in ('## 最新条目深读','## Three Areas','## 三个方向的演化'):

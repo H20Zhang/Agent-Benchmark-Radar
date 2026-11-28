@@ -1,7 +1,7 @@
 <a id="top"></a>
 # 多维标签与可执行索引
 
-[返回主入口](../README.md#reading-paths) · [English](by-facet.en.md) · [评测组合](evaluation-recipes.md) · [研究空缺与谱系](../docs/opportunities.md) · [结果来源索引](results.md)
+[返回主入口](../README.zh-CN.md#reading-paths) · [English](by-facet.en.md) · [评测组合](evaluation-recipes.md) · [研究空缺与谱系](../docs/opportunities.md) · [结果来源索引](results.md)
 
 > [!NOTE]
 > 当前已有 **131 / 153** 个基准完成多维标签标注（其余 22 项待补充标注，仍可在主 README 完整列表中浏览）。标签用于快速缩小候选集合，不替代对原始协议的核对。

@@ -1,6 +1,6 @@
 # 研究观察与能力地图
 
-[返回主入口](../README.md) · [English](reading-guide.en.md)
+[返回主入口](../README.zh-CN.md) · [English](reading-guide.en.md)
 
 以下为截至 2026-09-05 的编辑解读，不是完整时间轴或客观排名。优先查找基准请返回 README；新增内容不自动代表研究范式发生变化。
 
@@ -17,7 +17,7 @@
 
 观察核验截至：2026-09-05
 
-> 编辑观察，不代表窗口内全部新基准；完整记录见[时间轴](../README.md#release-timeline)。
+> 编辑观察，不代表窗口内全部新基准；完整记录见[时间轴](../README.zh-CN.md#release-timeline)。
 
 
 <a id="field-map"></a>
@@ -54,7 +54,7 @@ flowchart TB
 ```
 <!-- CAPABILITY-MAP:agent-memory:END -->
 
-**查看完整列表：** [Agent Memory Benchmark](../README.md#registry-memory)
+**查看完整列表：** [Agent Memory Benchmark](../README.zh-CN.md#registry-memory)
 
 <a id="benchmark-rag"></a>
 ### RAG / Agentic Retrieval
@@ -87,7 +87,7 @@ flowchart TB
 ```
 <!-- CAPABILITY-MAP:rag:END -->
 
-**查看完整列表：** [RAG / Agentic Retrieval Benchmark](../README.md#registry-rag)
+**查看完整列表：** [RAG / Agentic Retrieval Benchmark](../README.zh-CN.md#registry-rag)
 
 <a id="benchmark-data"></a>
 ### Data Agents
@@ -120,7 +120,7 @@ flowchart TB
 ```
 <!-- CAPABILITY-MAP:data-agent:END -->
 
-**查看完整列表：** [Data Agents Benchmark](../README.md#registry-data)
+**查看完整列表：** [Data Agents Benchmark](../README.zh-CN.md#registry-data)
 
 
 <a id="evaluation-frontiers"></a>

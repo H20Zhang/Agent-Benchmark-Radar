@@ -20,7 +20,7 @@ Before nominating or opening a PR, please check our [Curation Policy](CURATION.m
 - **Primary sources only:** Every record must link to verified first-party sources (paper, official repository, official dataset, or official leaderboard).
 - **Evidence-first discipline:**
   - Never fabricate dates, day-level precision, scores, citations, or coverage claims.
-  - Keep Chinese (`README.md`, `benchmarks/<id>.md`, `data/locales/zh/benchmarks.json`) and English (`README.en.md`, `benchmarks/<id>.en.md`, `data/benchmarks.json`) in **exact semantic parity**.
+  - Keep English (`README.md`, `benchmarks/<id>.en.md`, `data/benchmarks.json`) and Chinese (`README.zh-CN.md`, `benchmarks/<id>.md`, `data/locales/zh/benchmarks.json`) in **exact semantic parity**.
   - Do not compare headline scores across unmatched models, tool interfaces, context budgets, judges, or retries.
 
 Every new benchmark must answer the five review questions from [CURATION.md](CURATION.md):
@@ -109,7 +109,7 @@ Passing structural validators ensures format and parity consistency; it does not
 - **仅限一手来源：** 每条记录必须关联可核验的一手链接（原始论文、官方代码库、官方数据集或官方榜单）。
 - **证据优先原则：**
   - 严禁编造日期、日级精度、分数、引用数或阅读覆盖状态。
-  - 保持中文（`README.md`、`benchmarks/<id>.md`、`data/locales/zh/benchmarks.json`）与英文（`README.en.md`、`benchmarks/<id>.en.md`、`data/benchmarks.json`）**严格语义对等**。
+  - 保持英文（`README.md`、`benchmarks/<id>.en.md`、`data/benchmarks.json`）与中文（`README.zh-CN.md`、`benchmarks/<id>.md`、`data/locales/zh/benchmarks.json`）**严格语义对等**。
   - 当模型版本、工具接口、上下文预算、评分器或重试次数未对齐时，不直接横向比较头部分数。
 
 每条新收录的基准都应回答 [CURATION.md](CURATION.md) 中的五个核心审查问题：

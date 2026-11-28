@@ -46,7 +46,7 @@ jobs:
           paths=(
             data/benchmarks.json
             README.md
-            README.en.md
+            README.zh-CN.md
             assets/
             library/
             docs/opportunities*.md

@@ -111,11 +111,11 @@ class ReleaseReferenceRenderingTests(unittest.TestCase):
     def test_nav_rendering_replaces_legacy_bar_without_eating_headings_or_prose(self):
         item={'id':'demo','area':'agent-memory'}
         nav_zh=renderer.render_nav(item,'zh',has_results=True)
-        self.assertIn('../README.md#registry-memory',nav_zh)
+        self.assertIn('../README.zh-CN.md#registry-memory',nav_zh)
         self.assertIn('../library/by-facet.md',nav_zh)
         self.assertIn('../data/results/demo.json',nav_zh)
         nav_en=renderer.render_nav({'id':'demo','area':'data-agent'},'en',has_results=False)
-        self.assertIn('../README.en.md#registry-data',nav_en)
+        self.assertIn('../README.md#registry-data',nav_en)
         self.assertIn('../library/by-facet.en.md',nav_en)
         self.assertNotIn('data/results/demo.json',nav_en)
 

@@ -18,8 +18,8 @@ ANCHOR_RE = re.compile(r'<a\s+id="([^"]+)"></a>')
 class ReadmePrimary(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.zh = (ROOT / "README.md").read_text(encoding="utf-8")
-        cls.en = (ROOT / "README.en.md").read_text(encoding="utf-8")
+        cls.zh = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
+        cls.en = (ROOT / "README.md").read_text(encoding="utf-8")
         cls.records = json.loads((ROOT / "data/benchmarks.json").read_text(encoding="utf-8"))
 
     def test_publication_is_deterministic_and_current(self):
@@ -145,8 +145,9 @@ class ReadmePrimary(unittest.TestCase):
             )
 
         for kind in suites:
-            assert_picture_embed(self.zh, "README.md", kind, "zh")
-            assert_picture_embed(self.en, "README.en.md", kind, "en")
+            assert_picture_embed(self.zh, "README.zh-CN.md", kind, "zh")
+            assert_picture_embed(self.en, "README.md", kind, "en")
+        self.assertFalse((ROOT / "README.en.md").exists(), "Legacy README.en.md should not remain when README.md is English")
 
         for lang, suffix in (("zh", ""), ("en", ".en")):
             facet_page = ROOT / f"library/by-facet{suffix}.md"

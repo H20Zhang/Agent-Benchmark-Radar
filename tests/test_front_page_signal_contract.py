@@ -7,9 +7,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class FrontPageSignalContractTest(unittest.TestCase):
     def test_editorial_guide_is_secondary_to_complete_benchmark_tables(self):
-        for suffix in ("", ".en"):
-            main = (ROOT / f"README{suffix}.md").read_text()
-            guide = (ROOT / f"docs/reading-guide{suffix}.md").read_text()
+        for readme_name, suffix in (("README.zh-CN.md", ""), ("README.md", ".en")):
+            main = (ROOT / readme_name).read_text(encoding="utf-8")
+            guide = (ROOT / f"docs/reading-guide{suffix}.md").read_text(encoding="utf-8")
             self.assertLess(main.index('TABLE-FIRST:AREA:data-agent:END'), main.index('<a id="frontier-signals"></a>'))
             self.assertNotIn('FRONTIER-SIGNALS:START', main)
             block = guide.split('<!-- FRONTIER-SIGNALS:START -->')[1].split('<!-- FRONTIER-SIGNALS:END -->')[0]
@@ -20,8 +20,8 @@ class FrontPageSignalContractTest(unittest.TestCase):
 
     def test_mechanical_intro_does_not_return(self):
         banned = {
-            "README.md": ("默认入口", "先从这里理解", "[30 秒：", "> **比较规则："),
-            "README.en.md": (
+            "README.zh-CN.md": ("默认入口", "先从这里理解", "[30 秒：", "> **比较规则："),
+            "README.md": (
                 "The entry point to the Research Radar family",
                 "Start here to see",
                 "[30 sec:",

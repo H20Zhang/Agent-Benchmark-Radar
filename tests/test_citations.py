@@ -31,7 +31,7 @@ class CitationProjectionTest(unittest.TestCase):
                     self.assertIsNone(citation.get("count"))
 
     def test_complete_area_tables_show_registry_counts(self):
-        for filename in ("README.md", "README.en.md"):
+        for filename in ("README.md", "README.zh-CN.md"):
             text = (ROOT / filename).read_text(encoding="utf-8")
             with self.subTest(filename=filename):
                 self.assertIn("CITATION-META:START", text)

@@ -203,7 +203,7 @@ def render_nav(item: dict, lang: str, *, has_results: bool = False) -> str:
     if lang == 'zh':
         line = (
             f'**中文** · [English]({ident}.en.md) &nbsp;|&nbsp; '
-            f'[🏠 主页](../README.md#registry-{suffix}) · '
+            f'[🏠 主页](../README.zh-CN.md#registry-{suffix}) · '
             f'[📚 完整库](../library/README.md) · '
             f'[🧭 维度速查](../library/by-facet.md)'
         )
@@ -212,7 +212,7 @@ def render_nav(item: dict, lang: str, *, has_results: bool = False) -> str:
     else:
         line = (
             f'[中文]({ident}.md) · **English** &nbsp;|&nbsp; '
-            f'[🏠 Home](../README.en.md#registry-{suffix}) · '
+            f'[🏠 Home](../README.md#registry-{suffix}) · '
             f'[📚 Library](../library/README.en.md) · '
             f'[🧭 By Facet](../library/by-facet.en.md)'
         )

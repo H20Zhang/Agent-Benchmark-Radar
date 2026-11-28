@@ -3,8 +3,8 @@ import json, re, unittest
 ROOT = Path(__file__).resolve().parents[1]
 class EvaluationRecipeRoutingTest(unittest.TestCase):
     def test_area_lists_precede_optional_recipe_guidance(self):
-        for suffix in ("", ".en"):
-            text=(ROOT/f"README{suffix}.md").read_text()
+        for readme_name, suffix in (("README.zh-CN.md", ""), ("README.md", ".en")):
+            text=(ROOT/readme_name).read_text(encoding="utf-8")
             for area in ("memory", "rag", "data"):
                 self.assertIn(f"#registry-{area}", text.split("ONBOARDING:END")[0])
             self.assertLess(text.index('TABLE-FIRST:AREA:data-agent:END'),text.index('<a id="evaluation-recipes"></a>'))
