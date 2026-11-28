@@ -19,6 +19,16 @@
 | **相关评测** | [MultiHop-RAG](multihop-rag.md) · [BEIR](beir.md) · [KILT](kilt.md) · [MC-Search](mc-search.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/hotpotqa-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/hotpotqa-light.svg" />
+  <img alt="HotpotQA 主轨道成绩对比图（Joint F1）" src="../assets/charts/hotpotqa-light.svg" width="100%" />
+</picture>
+
+<sub>Joint F1 (%) · 8 条已记录结果 · 已记录最佳：72%（AISO (single model)） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/hotpotqa.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

@@ -1,0 +1,210 @@
+{
+  "benchmark_id": "di-bench-data-intelligence",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "选取模型的全量准确率与调用量",
+        "en": "Selected full-set accuracy and call counts"
+      },
+      "task": "Tests analytical computation with retrieved business rules using executable ground truth and a graph-based benchmark-generation protocol.",
+      "split": "Table 3 and Section 4.1, p. 6",
+      "protocol_version": "arXiv 2609.05776v1 · 2026-09-04 · Table 3 and Section 4.1, p. 6",
+      "metric": {
+        "id": "overall-accuracy",
+        "family": "accuracy",
+        "label": "Overall accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "电商 449 题、银行 282 题、合计 731 题；四模型实验选取三行。相同工具协议，最多 20 轮、temperature=0、最大输出 4,096 token；调用量不是耗时或货币成本。",
+        "en": "449 e-commerce and 282 banking tasks, totaling 731; three selected rows from the four-model experiment. Shared tool protocol, at most twenty turns, temperature zero and 4,096 maximum output tokens; call count is not latency or monetary cost."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3 and Section 4.1, p. 6），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3 and Section 4.1, p. 6); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "claude-opus-4-6",
+          "method": "Claude Opus 4.6",
+          "score": 57.9,
+          "date": "2026-09-04",
+          "source": "https://arxiv.org/pdf/2609.05776v1",
+          "source_locator": "Table 3 and Section 4.1, p. 6",
+          "source_kind": "benchmark-paper",
+          "model": "Claude Opus 4.6",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "deepseek-v3-2",
+          "method": "DeepSeek V3.2",
+          "score": 50.9,
+          "date": "2026-09-04",
+          "source": "https://arxiv.org/pdf/2609.05776v1",
+          "source_locator": "Table 3 and Section 4.1, p. 6",
+          "source_kind": "benchmark-paper",
+          "model": "DeepSeek V3.2",
+          "model_id": "deepseek-v3-2",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-80b",
+          "method": "Qwen3-80B",
+          "score": 47.9,
+          "date": "2026-09-04",
+          "source": "https://arxiv.org/pdf/2609.05776v1",
+          "source_locator": "Table 3 and Section 4.1, p. 6",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-80B",
+          "model_id": "qwen3-next-80b-a3b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "匹配规则消融：直接提供规则与取消规则调整不同",
+        "en": "Matched rule ablation: supplying a rule versus removing its adjustment"
+      },
+      "task": "Tests analytical computation with retrieved business rules using executable ground truth and a graph-based benchmark-generation protocol.",
+      "split": "Table 5 and Section 5, p. 7",
+      "protocol_version": "arXiv 2609.05776v1 · 2026-09-04 · Table 5 and Section 5, p. 7",
+      "metric": {
+        "id": "retrieve-apply-rule",
+        "family": "other",
+        "label": "Retrieve/apply rule (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "相同 175 个规则任务的匹配变体，固定指标／切片／时间窗／分析类型／答案格式；汇总为四模型均值。取消规则条件使用相应标准指标及其参考答案，不能称为在同一目标答案上的检索消融。保留原文百分比，不倒推出正确题数。",
+        "en": "Matched variants of the same 175 rule tasks, fixing metric, slice, time window, analysis type and answer format; aggregate averages four models. The no-rule condition uses the corresponding standard metric and reference, not a retrieval ablation against an unchanged target answer. Percentages are retained without inferring integer correct-task counts."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 5 and Section 5, p. 7），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 5 and Section 5, p. 7); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "claude-opus-4-6",
+          "method": "Claude Opus 4.6",
+          "score": 35.0,
+          "date": "2026-09-04",
+          "source": "https://arxiv.org/pdf/2609.05776v1",
+          "source_locator": "Table 5 and Section 5, p. 7",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "deepseek-v3-2",
+          "method": "DeepSeek V3.2",
+          "score": 34.0,
+          "date": "2026-09-04",
+          "source": "https://arxiv.org/pdf/2609.05776v1",
+          "source_locator": "Table 5 and Section 5, p. 7",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3-2",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "four-model-average",
+          "method": "Four-model average",
+          "score": 32.5,
+          "date": "2026-09-04",
+          "source": "https://arxiv.org/pdf/2609.05776v1",
+          "source_locator": "Table 5 and Section 5, p. 7",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Four-model average"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "规则配对是否实际改变计算结果",
+        "en": "Whether a paired rule actually changes the computed answer"
+      },
+      "task": "Tests analytical computation with retrieved business rules using executable ground truth and a graph-based benchmark-generation protocol.",
+      "split": "Appendix C, Table 8, pp. 11–12; contrast Figure 3, p. 19",
+      "protocol_version": "arXiv 2609.05776v1 · 2026-09-04 · Appendix C, Table 8, pp. 11–12; contrast Figure 3, p. 19",
+      "metric": {
+        "id": "answer-changing-pairings",
+        "family": "other",
+        "label": "Answer-changing pairings (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "175 个规则任务，两域合并；保持题目骨架不变，改配规则并重新执行。Semantic 与 Random 从其他规则中选择；此指标测配对有效性，不是代理答题准确率。与图 3 严格筛选声明的差异仍未解释。",
+        "en": "175 rule tasks pooled across both domains; fixed task skeletons with rules re-paired and queries re-executed. Semantic and Random choose other rules. This measures pairing validity, not agent accuracy; the discrepancy with Figure 3’s strict retention claim remains unresolved."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Appendix C, Table 8, pp. 11–12; contrast Figure 3, p. 19），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix C, Table 8, pp. 11–12; contrast Figure 3, p. 19); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "graph",
+          "method": "Graph",
+          "score": 82,
+          "date": "2026-09-04",
+          "source": "https://arxiv.org/pdf/2609.05776v1",
+          "source_locator": "Appendix C, Table 8, pp. 11–12; contrast Figure 3, p. 19",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Graph"
+        },
+        {
+          "id": "semantic",
+          "method": "Semantic",
+          "score": 29,
+          "date": "2026-09-04",
+          "source": "https://arxiv.org/pdf/2609.05776v1",
+          "source_locator": "Appendix C, Table 8, pp. 11–12; contrast Figure 3, p. 19",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Semantic"
+        },
+        {
+          "id": "random",
+          "method": "Random",
+          "score": 22,
+          "date": "2026-09-04",
+          "source": "https://arxiv.org/pdf/2609.05776v1",
+          "source_locator": "Appendix C, Table 8, pp. 11–12; contrast Figure 3, p. 19",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Random"
+        }
+      ]
+    }
+  ]
+}

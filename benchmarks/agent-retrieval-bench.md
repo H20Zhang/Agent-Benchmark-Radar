@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](agent-retrieval-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](agent-retrieval-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/agent-retrieval-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-07-27†` |
 | **核心考察** | 在固定版本的真实代码仓库上，测编码智能体能否找到下一步真正需要的文件，或在缺少本地证据时正确弃答。 |
 | **评测维度** | `相关性与召回` · `迭代式搜索` · `可靠性与鲁棒性` · `文档与语料库` · `代码与研究仓库` · `回答质量` · `检索质量` · `效率与成本` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.24882) · [💻 代码](https://github.com/eyuansu62/agent-retrieval-bench) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.24882) · [💻 代码](https://github.com/eyuansu62/agent-retrieval-bench) · [📊 结构化结果 JSON](../data/results/agent-retrieval-bench.json) |
 | **相关评测** | [MERRIN](merrin.md) · [LeakDojo](leakdojo.md) · [MC-Search](mc-search.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agent-retrieval-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agent-retrieval-bench-light.svg" />
+  <img alt="Agent Retrieval Bench 主轨道成绩对比图（Repository macro Recall@20）" src="../assets/charts/agent-retrieval-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Repository macro Recall@20 · 10 条已记录结果 · 已记录最佳：0.6344 Recall@20（Qwen3-Embedding-4B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/agent-retrieval-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

@@ -1,0 +1,131 @@
+{
+  "benchmark_id": "inmind",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "同一题集里，直接回忆和间接应用分开看",
+        "en": "Separate direct recall from indirect application"
+      },
+      "task": "Tests whether an agent retrieves a personal fact when its relevance to a later query is mediated by world knowledge rather than semantic similarity.",
+      "split": "Table 1; §4.2–4.4",
+      "protocol_version": "arXiv:2607.24368v1 · Table 1; §4.2–4.4",
+      "metric": {
+        "id": "target-recall",
+        "family": "ranking",
+        "label": "Target recall (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "125题、GPT-5-mini回答与二元评判；目标召回不看生成答案。直接提供目标的骨干参考和各适配器证据访问不同。",
+        "en": "125 tasks with GPT-5-mini answering/binary judging; target recall is answer-blind. The supplied-target backbone and adapters have different evidence access."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1; §4.2–4.4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1; §4.2–4.4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "naive-rag-emb3-large",
+          "method": "Naive RAG (emb3-large)",
+          "score": 6.4,
+          "date": "2026-07-27",
+          "source": "https://arxiv.org/html/2607.24368v1",
+          "source_locator": "Table 1; §4.2–4.4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Naive RAG (emb3-large)"
+        },
+        {
+          "id": "memoryos-emb3-large",
+          "method": "MemoryOS (emb3-large)",
+          "score": 7.2,
+          "date": "2026-07-27",
+          "source": "https://arxiv.org/html/2607.24368v1",
+          "source_locator": "Table 1; §4.2–4.4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MemoryOS (emb3-large)"
+        },
+        {
+          "id": "a-mem-emb3-large",
+          "method": "A-Mem (emb3-large)",
+          "score": 12.0,
+          "date": "2026-07-27",
+          "source": "https://arxiv.org/html/2607.24368v1",
+          "source_locator": "Table 1; §4.2–4.4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "A-Mem (emb3-large)"
+        },
+        {
+          "id": "backbone-gpt-5-mini",
+          "method": "Backbone (GPT-5-mini)",
+          "score": 100.0,
+          "date": "2026-07-27",
+          "source": "https://arxiv.org/html/2607.24368v1",
+          "source_locator": "Table 1; §4.2–4.4",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-mini",
+          "method_name": "Backbone"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "始终可见状态是另一种干预",
+        "en": "Always-visible state is a different intervention"
+      },
+      "task": "Tests whether an agent retrieves a personal fact when its relevance to a later query is mediated by world knowledge rather than semantic similarity.",
+      "split": "Table 2; §5.2",
+      "protocol_version": "arXiv:2607.24368v1 · Table 2; §5.2",
+      "metric": {
+        "id": "direct-recall",
+        "family": "ranking",
+        "label": "Direct recall (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同一125题；Always-in-State使用GPT-5-mini更新器，200行／25,000字节状态预算，不是只切换检索开关。",
+        "en": "Same 125 tasks; Always-in-State uses a GPT-5-mini updater and 200-line/25,000-byte state budget, not a retrieval-only toggle."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2; §5.2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2; §5.2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "always-in-state",
+          "method": "Always-in-State",
+          "score": 98.4,
+          "date": "2026-07-27",
+          "source": "https://arxiv.org/html/2607.24368v1",
+          "source_locator": "Table 2; §5.2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Always-in-State"
+        }
+      ]
+    }
+  ]
+}

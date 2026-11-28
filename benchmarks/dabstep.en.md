@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [Spider 2.0](spider-2.en.md) · [DataSciBench](datascibench.en.md) · [KramaBench](kramabench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/dabstep-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/dabstep-light.svg" />
+  <img alt="DABstep primary-track score comparison chart (Hard accuracy)" src="../assets/charts/dabstep-light.svg" width="100%" />
+</picture>
+
+<sub>Hard accuracy (%) · 6 recorded entries · 3 backbone models · Best recorded: 14.55% (Reasoning baseline / o4-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dabstep.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

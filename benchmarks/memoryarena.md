@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](memoryarena.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](memoryarena.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/memoryarena.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-02-18†` |
 | **核心考察** | 在跨会话的智能体—环境循环中，用早期行动与反馈指导后续行动。 |
 | **评测维度** | `长期召回` · `记忆驱动行动` · `用户状态与个性化` · `对话与长期历史` · `网页与实时搜索` · `代码与研究仓库` · `多模态与 GUI` · `检索质量` · `执行成功` · `轨迹质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.16313) · [💻 代码](https://github.com/ZexueHe/MemoryArena) · [📚 引用 62](https://www.semanticscholar.org/paper/001da1314eb127dd40c6c7bf1f14081ec208978c) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.16313) · [💻 代码](https://github.com/ZexueHe/MemoryArena) · [📊 结构化结果 JSON](../data/results/memoryarena.json) · [📚 引用 62](https://www.semanticscholar.org/paper/001da1314eb127dd40c6c7bf1f14081ec208978c) |
 | **相关评测** | [Mem2ActBench](mem2actbench.md) · [PAST-Bench](past-bench.md) · [WorldMemArena](worldmemarena.md) · [DynamicMem](dynamicmem.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memoryarena-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memoryarena-light.svg" />
+  <img alt="MemoryArena 主轨道成绩对比图（Shopping SR）" src="../assets/charts/memoryarena-light.svg" width="100%" />
+</picture>
+
+<sub>Shopping SR · 6 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.13（Long context / Claude Sonnet 4.6） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memoryarena.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

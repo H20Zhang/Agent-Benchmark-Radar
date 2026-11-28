@@ -40,7 +40,10 @@
           "source_locator": "Section 4.3 / Figure 3; rounded paper diagnostic",
           "artifact_source": "https://github.com/searchsim-org/cikm26-knowledge-triage/blob/a6ceb01a3368cee25ef7ebcf05ebdab8c9be24a4/results/multiturn_stability.json",
           "date_basis": "Paper-v1 report date; experiment execution date not independently established",
-          "comparison_scope": "Single reported configuration only; cross-round state and effective budget accounting differ across implementations."
+          "comparison_scope": "Single reported configuration only; cross-round state and effective budget accounting differ across implementations.",
+          "model_id": null,
+          "method_name": "TypeCompact",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -82,7 +85,10 @@
           "source_locator": "Section 4.3 / Figure 3; rounded paper diagnostic",
           "artifact_source": "https://github.com/searchsim-org/cikm26-knowledge-triage/blob/a6ceb01a3368cee25ef7ebcf05ebdab8c9be24a4/results/multiturn_stability.json",
           "date_basis": "Paper-v1 report date; experiment execution date not independently established",
-          "comparison_scope": "Single reported configuration only; cross-round state and effective budget accounting differ across implementations."
+          "comparison_scope": "Single reported configuration only; cross-round state and effective budget accounting differ across implementations.",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Sonnet /compact",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

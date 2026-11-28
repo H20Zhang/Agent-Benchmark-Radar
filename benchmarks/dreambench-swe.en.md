@@ -19,6 +19,16 @@
 | **Related Benchmarks** | [MemGUI-Bench](memgui-bench.en.md) · [membench (staleness)](membench-staleness.en.md) · [Agent Memory Bench (coding agents)](agent-memory-bench-coding.en.md) · [EAL-Bench](eal-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/dreambench-swe-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/dreambench-swe-light.svg" />
+  <img alt="DreamBench-SWE primary-track score comparison chart (Success rate)" src="../assets/charts/dreambench-swe-light.svg" width="100%" />
+</picture>
+
+<sub>Success rate (%) · 4 recorded entries · Best recorded: 53.89% (Mem0 pinned literal storage / Paper system) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dreambench-swe.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 

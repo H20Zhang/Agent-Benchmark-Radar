@@ -1,0 +1,100 @@
+{
+  "benchmark_id": "realmem",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results",
+      "primary": true,
+      "label": {
+        "zh": "精选定量证据 · 原文 QA Score；规则 0–3 分，表格缩放未说明",
+        "en": "Selected quantitative evidence · Reported QA Score; rubric 0–3, table scaling unspecified"
+      },
+      "task": "Evaluates long-term memory over project-oriented cross-session interactions whose goals, artifacts, and relevant state evolve over time.",
+      "split": "RealMem; benchmark contains 1,415 evaluated query items",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.findings-acl.703 · Table 2, p.14355 (PDF p.7)",
+      "metric": {
+        "id": "reported-qa-score-rubric-03-table-scaling-unspecified",
+        "family": "quality",
+        "label": "Reported QA Score; rubric 0–3, table scaling unspecified",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "以下摘选表 2 事实。各行由 GPT-4o 作答和评判，但记忆与会话轨道提供的证据不同。由于论文未说明如何从 0–3 回答一致性规则映射为主表分数，本表保留原尺度。Oracle 为金标证据对照。",
+        "en": "Selected Table 2 facts. Every row uses GPT-4o as answerer and judge, but memory and session tracks expose different evidence. Values are retained on the paper’s reported scale because its mapping from the 0–3 response-consistency rubric is not stated. Oracle is a gold-evidence control."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.14355 (PDF p.7)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.14355 (PDF p.7)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "light-session",
+          "method": "LightMem / GPT-4o / session",
+          "score": 0.623,
+          "date": "2026-01-01",
+          "source": "https://aclanthology.org/2026.findings-acl.703.pdf",
+          "source_locator": "Table 2, p.14355 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-5 source sessions; GPT-4o judge",
+          "model_id": "gpt-4o",
+          "method_name": "LightMem · session"
+        },
+        {
+          "id": "mem0-session",
+          "method": "Mem0 / GPT-4o / session",
+          "score": 0.609,
+          "date": "2026-01-01",
+          "source": "https://aclanthology.org/2026.findings-acl.703.pdf",
+          "source_locator": "Table 2, p.14355 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-5 source sessions; GPT-4o judge",
+          "model_id": "gpt-4o",
+          "method_name": "Mem0 · session"
+        },
+        {
+          "id": "graph-session",
+          "method": "Graph Mem / GPT-4o / session",
+          "score": 0.567,
+          "date": "2026-01-01",
+          "source": "https://aclanthology.org/2026.findings-acl.703.pdf",
+          "source_locator": "Table 2, p.14355 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-5 source sessions; GPT-4o judge",
+          "model_id": "gpt-4o",
+          "method_name": "Graph Mem · session"
+        },
+        {
+          "id": "memoryos-memory",
+          "method": "MemoryOS / GPT-4o / memory",
+          "score": 0.567,
+          "date": "2026-01-01",
+          "source": "https://aclanthology.org/2026.findings-acl.703.pdf",
+          "source_locator": "Table 2, p.14355 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-20 memory entries; GPT-4o judge",
+          "model_id": "gpt-4o",
+          "method_name": "MemoryOS · memory"
+        },
+        {
+          "id": "oracle-memory",
+          "method": "Oracle / GPT-4o / memory",
+          "score": 0.804,
+          "date": "2026-01-01",
+          "source": "https://aclanthology.org/2026.findings-acl.703.pdf",
+          "source_locator": "Table 2, p.14355 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Gold relevant memory; not deployable retrieval; GPT-4o judge",
+          "model_id": "gpt-4o",
+          "method_name": "Oracle · memory"
+        }
+      ]
+    }
+  ]
+}

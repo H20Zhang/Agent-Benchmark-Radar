@@ -19,6 +19,16 @@
 | **相关评测** | [EnterpriseRAG-Bench](enterpriserag-bench.md) · [LeakDojo](leakdojo.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [MERRIN](merrin.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/t2-ragbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/t2-ragbench-light.svg" />
+  <img alt="T²-RAGBench 主轨道成绩对比图（Weighted average Number Match）" src="../assets/charts/t2-ragbench-light.svg" width="100%" />
+</picture>
+
+<sub>Weighted average Number Match (%) · 8 条已记录结果 · 3 个骨干模型 · 已记录最佳：73.7%（Metadata-aware BM25 / GPT-5.4） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/t2-ragbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

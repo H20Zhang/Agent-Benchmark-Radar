@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](memgui-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](memgui-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/memgui-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-02-03†` |
 | **Core Focus** | Evaluates short-term retention and cross-session experience reuse through executable mobile GUI tasks spanning steps, applications, and repeated attempts. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Conversation and long histories` · `Databases and tables` · `Multimodal and GUI` · `Execution success` · `Trajectory quality` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.06075) · [💻 Code](https://github.com/lgy0404/MemGUI-Bench) · [📦 Data](https://huggingface.co/datasets/lgy0404/MemGUI-Bench) · [📚 Citations: 15](https://www.semanticscholar.org/paper/5b037191c54cab52e9df3aadba62c140fdf4a51d) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.06075) · [💻 Code](https://github.com/lgy0404/MemGUI-Bench) · [📦 Data](https://huggingface.co/datasets/lgy0404/MemGUI-Bench) · [📊 Results JSON](../data/results/memgui-bench.json) · [📚 Citations: 15](https://www.semanticscholar.org/paper/5b037191c54cab52e9df3aadba62c140fdf4a51d) |
 | **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [Agent Memory Bench (coding agents)](agent-memory-bench-coding.en.md) · [MEMLENS](memlens.en.md) · [MemoryArena](memoryarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memgui-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memgui-bench-light.svg" />
+  <img alt="MemGUI-Bench primary-track score comparison chart (SR@1 (%))" src="../assets/charts/memgui-bench-light.svg" width="100%" />
+</picture>
+
+<sub>SR@1 (%) · 10 recorded entries · Best recorded: 32.8% (M3A) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memgui-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

@@ -1,0 +1,131 @@
+{
+  "benchmark_id": "recall-trap",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "同一装包开关的收益强度与证据边界",
+        "en": "Effect size and evidence boundaries for the same packing switch"
+      },
+      "task": "Validity audit showing that higher file recall can reduce downstream repair success under a fixed-slot code-retrieval protocol.",
+      "split": "Section 5.1 and Figure 2, PDF pp. 10–11",
+      "protocol_version": "arXiv 2608.14838v1 · 2026-08-14 · Section 5.1 and Figure 2, PDF pp. 10–11",
+      "metric": {
+        "id": "on-resolved",
+        "family": "task-success",
+        "label": "ON resolved (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "SWE-bench Verified、12 槽位、单轮无工具、官方执行测试，空补丁保留为失败；模型间绝对分数不作能力排名，DENSE-1 区间包含零。按模型配对 n 作分母，不是官方仅已提交补丁的分母。",
+        "en": "SWE-bench Verified, twelve slots, one tool-free completion, official executable tests; empty patches remain failures. Absolute cross-model scores are not a capability ranking. DENSE-1’s interval includes zero. Denominators are paired n, not submitted patches only."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Section 5.1 and Figure 2, PDF pp. 10–11），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Section 5.1 and Figure 2, PDF pp. 10–11); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-6-sol-fusion-0-8-13-1",
+          "method": "gpt-5.6-sol / fusion · [+0.8, +13.1]",
+          "score": 39.2,
+          "date": "2026-08-10",
+          "source": "https://arxiv.org/pdf/2608.14838v1",
+          "source_locator": "Section 5.1 and Figure 2, PDF pp. 10–11",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "fusion · [+0.8, +13.1]"
+        },
+        {
+          "id": "qwen3-6-27b-fusion-0-9-4-9",
+          "method": "Qwen3.6-27B / fusion · [+0.9, +4.9]",
+          "score": 9.2,
+          "date": "2026-08-10",
+          "source": "https://arxiv.org/pdf/2608.14838v1",
+          "source_locator": "Section 5.1 and Figure 2, PDF pp. 10–11",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-27b",
+          "method_name": "fusion · [+0.9, +4.9]"
+        },
+        {
+          "id": "gpt-5-6-sol-dense-1-0-9-8-6",
+          "method": "gpt-5.6-sol / DENSE-1 · [−0.9, +8.6]",
+          "score": 41.5,
+          "date": "2026-08-10",
+          "source": "https://arxiv.org/pdf/2608.14838v1",
+          "source_locator": "Section 5.1 and Figure 2, PDF pp. 10–11",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "DENSE-1 · [−0.9, +8.6]"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "检索与工具边界阻止普遍化",
+        "en": "Retriever and tool boundaries constrain generalization"
+      },
+      "task": "Validity audit showing that higher file recall can reduce downstream repair success under a fixed-slot code-retrieval protocol.",
+      "split": "Sections 5.3, 5.5 and 6.2, PDF pp. 12,14,18",
+      "protocol_version": "arXiv 2608.14838v1 · 2026-08-14 · Sections 5.3, 5.5 and 6.2, PDF pp. 12,14,18",
+      "metric": {
+        "id": "on-resolved",
+        "family": "task-success",
+        "label": "ON resolved (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "BM25 仍是 12 槽位单轮，聚类区间 [−5.8, −0.3]；Read 条件最多 10 轮，可继续读文件，McNemar p=0.45，80% 功效最小可检效应 4.5 个百分点。两行模型与执行器不同，不比较绝对通过率，也不把未显著当作精确零效应。",
+        "en": "BM25 remains twelve-slot single-shot, with clustered CI [−5.8, −0.3]. Read-enabled execution permits ten turns and further file reads; McNemar p=0.45, 80%-power MDE 4.5 pp. Models and harnesses differ, so absolute rates are not comparable and nonsignificance is not exact equivalence."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Sections 5.3, 5.5 and 6.2, PDF pp. 12,14,18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Sections 5.3, 5.5 and 6.2, PDF pp. 12,14,18); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-6-sol-bm25-single-shot",
+          "method": "gpt-5.6-sol / BM25 / single-shot",
+          "score": 37.2,
+          "date": "2026-08-10",
+          "source": "https://arxiv.org/pdf/2608.14838v1",
+          "source_locator": "Sections 5.3, 5.5 and 6.2, PDF pp. 12,14,18",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "BM25 · single-shot"
+        },
+        {
+          "id": "sonnet-5-fusion-read-enabled",
+          "method": "sonnet-5 / fusion / Read-enabled",
+          "score": 65.9,
+          "date": "2026-08-10",
+          "source": "https://arxiv.org/pdf/2608.14838v1",
+          "source_locator": "Sections 5.3, 5.5 and 6.2, PDF pp. 12,14,18",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "sonnet-5 / fusion / Read-enabled"
+        }
+      ]
+    }
+  ]
+}

@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [AgenticRAGTracer](agenticragtracer.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [VAKRA](vakra.en.md) · [GISA](gisa.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/searchauditbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/searchauditbench-light.svg" />
+  <img alt="SearchAuditBench primary-track score comparison chart (Fully-Passed Score (FPS))" src="../assets/charts/searchauditbench-light.svg" width="100%" />
+</picture>
+
+<sub>Fully-Passed Score (FPS) (%) · 20 recorded entries · 3 backbone models · Best recorded: 32.26% (SearchAuditor / GPT-5.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/searchauditbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

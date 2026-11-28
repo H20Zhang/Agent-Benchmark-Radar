@@ -1,0 +1,138 @@
+{
+  "benchmark_id": "q2d-web",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "深召回与浅排序的不同领先者",
+        "en": "Different leaders for deep recall and shallow ranking"
+      },
+      "task": "Tests document retrieval for agent-rewritten queries against a large production-derived corpus, with citation, production-ranking, and pooled relevance labels.",
+      "split": "Table 3, full corpus Combined columns",
+      "protocol_version": "arXiv v1, 2026-09-08 · Table 3, full corpus Combined columns",
+      "metric": {
+        "id": "ndcg-10",
+        "family": "ranking",
+        "label": "nDCG@10",
+        "unit": "nDCG@10",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "69721查询、约1.9亿文档，组合二元相关标签；所有指标×100，逐查询聚合。神经文档输入512token，模型指令按检查点；非最终生成答案成绩。",
+        "en": "69,721 queries and roughly 190 million documents with Combined binary qrels. All metrics×100 and aggregated by query. Neural document inputs cap at 512 tokens with checkpoint instructions; these are not generated-answer scores."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, full corpus Combined columns），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, full corpus Combined columns); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "pplx-embed-v1-4b",
+          "method": "pplx-embed-v1-4b",
+          "score": 45.84,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08887v1",
+          "source_locator": "Table 3, full corpus Combined columns",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "pplx-embed-v1-4b"
+        },
+        {
+          "id": "nemotron-3-embed-8b",
+          "method": "Nemotron-3-Embed-8B",
+          "score": 47.44,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08887v1",
+          "source_locator": "Table 3, full corpus Combined columns",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Nemotron-3-Embed-8B"
+        },
+        {
+          "id": "bm25-tantivy",
+          "method": "BM25-tantivy",
+          "score": 30.3,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08887v1",
+          "source_locator": "Table 3, full corpus Combined columns",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "BM25-tantivy"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "缩库保留排名但抬高绝对召回",
+        "en": "Subsampling preserves order while inflating recall"
+      },
+      "task": "Tests document retrieval for agent-rewritten queries against a large production-derived corpus, with citation, production-ranking, and pooled relevance labels.",
+      "split": "Table 3, Combined Recall@1000 full/sub columns; Section 4.2",
+      "protocol_version": "arXiv v1, 2026-09-08 · Table 3, Combined Recall@1000 full/sub columns; Section 4.2",
+      "metric": {
+        "id": "31-7-percent-subcorpus-recall-1000",
+        "family": "ranking",
+        "label": "31.7 percent subcorpus Recall@1000",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同69721查询与组合qrels，指标×100；RRF每题1000干扰、保留全部已知正例，旧模型构造池。此批13模型排名Kendall τb=1，不能保证新模型仍相同。",
+        "en": "Same 69,721 queries and Combined qrels, metrics×100. Old-model RRF supplies one thousand distractors per query while retaining all known positives. Kendall τb=1 applies to this thirteen-model panel, not guaranteed future models."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, Combined Recall@1000 full/sub columns; Section 4.2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, Combined Recall@1000 full/sub columns; Section 4.2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "pplx-embed-v1-4b",
+          "method": "pplx-embed-v1-4b",
+          "score": 74.07,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08887v1",
+          "source_locator": "Table 3, Combined Recall@1000 full/sub columns; Section 4.2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "pplx-embed-v1-4b"
+        },
+        {
+          "id": "nemotron-3-embed-8b",
+          "method": "Nemotron-3-Embed-8B",
+          "score": 72.79,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08887v1",
+          "source_locator": "Table 3, Combined Recall@1000 full/sub columns; Section 4.2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Nemotron-3-Embed-8B"
+        },
+        {
+          "id": "qwen3-embedding-8b",
+          "method": "Qwen3-Embedding-8B",
+          "score": 69.61,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08887v1",
+          "source_locator": "Table 3, Combined Recall@1000 full/sub columns; Section 4.2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Qwen3-Embedding-8B"
+        }
+      ]
+    }
+  ]
+}

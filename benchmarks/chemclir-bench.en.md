@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](chemclir-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](chemclir-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/chemclir-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-19` |
 | **Core Focus** | Tests chemical-patent retrieval across query and document languages, with language-pair, query-origin, ranking-depth, and recoverability diagnostics. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.23231) · [💻 Code](https://github.com/MohammadKhodadad/Multi-Lingual-QAC) · [📦 Data](https://huggingface.co/datasets/MehdiAstaraki/multilingual_GP) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.23231) · [💻 Code](https://github.com/MohammadKhodadad/Multi-Lingual-QAC) · [📦 Data](https://huggingface.co/datasets/MehdiAstaraki/multilingual_GP) · [📊 Results JSON](../data/results/chemclir-bench.json) |
 | **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/chemclir-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/chemclir-bench-light.svg" />
+  <img alt="ChemCLIR-Bench primary-track score comparison chart (Google same R@10)" src="../assets/charts/chemclir-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Google same R@10 · 3 recorded entries · Best recorded: 0.74 (embeddinggemma) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/chemclir-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

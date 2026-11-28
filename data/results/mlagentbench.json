@@ -1,0 +1,92 @@
+{
+  "benchmark_id": "mlagentbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results",
+      "primary": true,
+      "label": {
+        "zh": "精选定量证据 · 平均成功率（%）",
+        "en": "Selected quantitative evidence · Mean success (%)"
+      },
+      "task": "Benchmarks agents that iteratively design, execute, inspect, and improve machine-learning experiments rather than merely generating code once.",
+      "split": "13 tasks × 8 trials",
+      "protocol_version": "arXiv 2310.03302v2 · 2024-04-14 · Table 3, p7; Table 5, p15; Table 5, p15",
+      "metric": {
+        "id": "mean-success",
+        "family": "task-success",
+        "label": "Mean success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v2 表 3／5；成功率是达到任务提升阈值的试验占比，再对任务平均。下表固定模型比较框架，不是组件消融。",
+        "en": "V2 Tables 3/5; success is percent of trials meeting the task-specific improvement threshold, averaged over tasks. Matched backbone comparisons, not component ablations."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p7; Table 5, p15; Table 5, p15），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p7; Table 5, p15; Table 5, p15); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "opus-paper",
+          "method": "Claude v3 Opus + paper agent",
+          "score": 37.5,
+          "date": "2023-10-01",
+          "source": "https://arxiv.org/pdf/2310.03302v2",
+          "source_locator": "Table 3, p. 7; Table 5, p. 15",
+          "source_kind": "benchmark-paper",
+          "conditions": "opus-20240229; 50 actions; 5 h",
+          "model_id": "claude-3-opus",
+          "method_name": "paper agent"
+        },
+        {
+          "id": "opus-langchain",
+          "method": "Claude v3 Opus + LangChain",
+          "score": 33.7,
+          "date": "2023-10-01",
+          "source": "https://arxiv.org/pdf/2310.03302v2",
+          "source_locator": "Table 5, p. 15",
+          "source_kind": "benchmark-paper",
+          "conditions": "50 actions; 5 h; ReAct",
+          "model_id": "claude-3-opus",
+          "method_name": "LangChain"
+        },
+        {
+          "id": "gpt-paper",
+          "method": "GPT-4-turbo + paper agent",
+          "score": 26.0,
+          "date": "2023-10-01",
+          "source": "https://arxiv.org/pdf/2310.03302v2",
+          "source_locator": "Table 3, p. 7; Table 5, p. 15",
+          "source_kind": "benchmark-paper",
+          "conditions": "0125; 50 actions; 5 h",
+          "model_id": "gpt-4-turbo",
+          "method_name": "paper agent"
+        },
+        {
+          "id": "gpt-langchain",
+          "method": "GPT-4-turbo + LangChain",
+          "score": 1.0,
+          "date": "2023-10-01",
+          "source": "https://arxiv.org/pdf/2310.03302v2",
+          "source_locator": "Table 5, p. 15",
+          "source_kind": "benchmark-paper",
+          "conditions": "0125; 50 actions; 5 h; ReAct",
+          "model_id": "gpt-4-turbo",
+          "method_name": "LangChain"
+        }
+      ]
+    }
+  ]
+}

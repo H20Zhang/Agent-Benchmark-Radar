@@ -41,7 +41,10 @@
           "date": "2025-02-27",
           "date_basis": "arxiv-v4-publication; execution date unknown",
           "source": "https://arxiv.org/pdf/2407.06423v4",
-          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D"
+          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D",
+          "model_id": "gpt-4o",
+          "method_name": "AgentPoirot",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gpt-4-turbo",
@@ -53,7 +56,10 @@
           "date": "2025-02-27",
           "date_basis": "arxiv-v4-publication; execution date unknown",
           "source": "https://arxiv.org/pdf/2407.06423v4",
-          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D"
+          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D",
+          "model_id": "gpt-4-turbo",
+          "method_name": "AgentPoirot",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gpt-35-turbo",
@@ -65,7 +71,10 @@
           "date": "2025-02-27",
           "date_basis": "arxiv-v4-publication; execution date unknown",
           "source": "https://arxiv.org/pdf/2407.06423v4",
-          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D"
+          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "AgentPoirot",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "llama3-70b",
@@ -77,7 +86,10 @@
           "date": "2025-02-27",
           "date_basis": "arxiv-v4-publication; execution date unknown",
           "source": "https://arxiv.org/pdf/2407.06423v4",
-          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D"
+          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D",
+          "model_id": "llama-3-70b",
+          "method_name": "AgentPoirot",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -118,7 +130,10 @@
           "date": "2025-02-27",
           "date_basis": "arxiv-v4-publication; execution date unknown",
           "source": "https://arxiv.org/pdf/2407.06423v4",
-          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D"
+          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D",
+          "model_id": "gpt-4o",
+          "method_name": "AgentPoirot",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gpt-4-turbo",
@@ -130,7 +145,10 @@
           "date": "2025-02-27",
           "date_basis": "arxiv-v4-publication; execution date unknown",
           "source": "https://arxiv.org/pdf/2407.06423v4",
-          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D"
+          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D",
+          "model_id": "gpt-4-turbo",
+          "method_name": "AgentPoirot",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gpt-35-turbo",
@@ -142,7 +160,10 @@
           "date": "2025-02-27",
           "date_basis": "arxiv-v4-publication; execution date unknown",
           "source": "https://arxiv.org/pdf/2407.06423v4",
-          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D"
+          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "AgentPoirot",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "llama3-70b",
@@ -154,7 +175,10 @@
           "date": "2025-02-27",
           "date_basis": "arxiv-v4-publication; execution date unknown",
           "source": "https://arxiv.org/pdf/2407.06423v4",
-          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D"
+          "source_locator": "Table 1; Sections 2.2, 3.1-3.2; Appendix D",
+          "model_id": "llama-3-70b",
+          "method_name": "AgentPoirot",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

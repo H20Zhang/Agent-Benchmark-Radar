@@ -19,6 +19,16 @@
 | **相关评测** | [MC-Search](mc-search.md) · [MERRIN](merrin.md) · [AgenticRAGTracer](agenticragtracer.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/ragcap-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/ragcap-bench-light.svg" />
+  <img alt="RAGCap-Bench 主轨道成绩对比图（Overall F1）" src="../assets/charts/ragcap-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Overall F1 (%) · 42 条已记录结果 · 14 个骨干模型 · 已记录最佳：81.05%（直连 · DeepSeek-R1） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/ragcap-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

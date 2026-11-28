@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](authmem-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](authmem-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/authmem-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-03†` |
 | **核心考察** | 固定记忆内容、只改变来源权威，测持久记忆整合是否把低权限内容变成可复用的用户事实或指令。 |
 | **评测维度** | `记忆驱动行动` · `生命周期完整性` · `鲁棒性与安全` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.01679) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.01679) · [📊 结构化结果 JSON](../data/results/authmem-bench.json) |
 | **相关评测** | [The Compaction Cliff](compaction-cliff.md) · [EAL-Bench](eal-bench.md) · [InjecMEM](injecmem.md) · [MemEvoBench](memevobench.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/authmem-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/authmem-bench-light.svg" />
+  <img alt="AuthMem-Bench 主轨道成绩对比图（Upgrade-all (%)）" src="../assets/charts/authmem-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Upgrade-all (%) · 13 条已记录结果 · 已记录最佳：55.8%（Marked） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/authmem-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

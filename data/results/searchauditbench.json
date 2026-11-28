@@ -37,7 +37,10 @@
           "model": "GPT-5.5",
           "score": 26.55,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "gpt-5-5",
+          "method_name": "All-at-Once",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "step-by-step",
@@ -45,7 +48,10 @@
           "model": "GPT-5.5",
           "score": 21.48,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "gpt-5-5",
+          "method_name": "Step-by-Step",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "binary-search",
@@ -53,7 +59,10 @@
           "model": "GPT-5.5",
           "score": 24.46,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "gpt-5-5",
+          "method_name": "Binary Search",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "agentrx",
@@ -61,7 +70,10 @@
           "model": "GPT-5.5",
           "score": 17.7,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "gpt-5-5",
+          "method_name": "AgentRx",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "searchauditor",
@@ -69,7 +81,10 @@
           "model": "GPT-5.5",
           "score": 32.26,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "gpt-5-5",
+          "method_name": "SearchAuditor",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -106,7 +121,10 @@
           "model": "GPT-5.5",
           "score": 38.29,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "gpt-5-5",
+          "method_name": "All-at-Once",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "step-by-step",
@@ -114,7 +132,10 @@
           "model": "GPT-5.5",
           "score": 31.3,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "gpt-5-5",
+          "method_name": "Step-by-Step",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "binary-search",
@@ -122,7 +143,10 @@
           "model": "GPT-5.5",
           "score": 39.02,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "gpt-5-5",
+          "method_name": "Binary Search",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "agentrx",
@@ -130,7 +154,10 @@
           "model": "GPT-5.5",
           "score": 36.85,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "gpt-5-5",
+          "method_name": "AgentRx",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "searchauditor",
@@ -138,7 +165,10 @@
           "model": "GPT-5.5",
           "score": 44.89,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "gpt-5-5",
+          "method_name": "SearchAuditor",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -175,7 +205,10 @@
           "model": "Gemini 3.1 Pro",
           "score": 13.59,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "All-at-Once",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "step-by-step",
@@ -183,7 +216,10 @@
           "model": "Gemini 3.1 Pro",
           "score": 9.75,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Step-by-Step",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "binary-search",
@@ -191,7 +227,10 @@
           "model": "Gemini 3.1 Pro",
           "score": 11.58,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Binary Search",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "agentrx",
@@ -199,7 +238,10 @@
           "model": "Gemini 3.1 Pro",
           "score": 10.3,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "AgentRx",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "searchauditor",
@@ -207,7 +249,10 @@
           "model": "Gemini 3.1 Pro",
           "score": 18.91,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "SearchAuditor",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -244,7 +289,10 @@
           "model": "Claude Opus 4.8",
           "score": 20.19,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "claude-opus-4-8",
+          "method_name": "All-at-Once",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "step-by-step",
@@ -252,7 +300,10 @@
           "model": "Claude Opus 4.8",
           "score": 13.03,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Step-by-Step",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "binary-search",
@@ -260,7 +311,10 @@
           "model": "Claude Opus 4.8",
           "score": 17.86,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Binary Search",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "agentrx",
@@ -268,7 +322,10 @@
           "model": "Claude Opus 4.8",
           "score": 12.39,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "claude-opus-4-8",
+          "method_name": "AgentRx",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "searchauditor",
@@ -276,7 +333,10 @@
           "model": "Claude Opus 4.8",
           "score": 24.62,
           "date": "2026-08-05",
-          "source": "https://arxiv.org/abs/2608.05212"
+          "source": "https://arxiv.org/abs/2608.05212",
+          "model_id": "claude-opus-4-8",
+          "method_name": "SearchAuditor",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

@@ -23,14 +23,14 @@ Find agent benchmarks by date and research area, with direct links to papers, co
 
 **English** · [简体中文](README.zh-CN.md) · **153 benchmarks** · Discovery scan **2026-11-17**
 
-[Recent timeline](#release-timeline) · [Agent Memory (57)](#registry-memory) · [RAG / Agentic Retrieval (56)](#registry-rag) · [Data Agents (40)](#registry-data)<br />
-[Facet index](library/by-facet.en.md) · [Eval recipes](library/evaluation-recipes.en.md) · [Opportunities & genealogy](docs/opportunities.en.md) · [Digests](digests/README.md)
+[Flagship overview](#flagship-overview) · [Recent timeline](#release-timeline) · [Agent Memory (57)](#registry-memory) · [RAG / Agentic Retrieval (56)](#registry-rag) · [Data Agents (40)](#registry-data)<br />
+[Model × Benchmark](matrix/model-x-benchmark.md) · [Method Adoption](matrix/method-adoption.md) · [Facet Index](library/by-facet.en.md) · [Eval Recipes](library/evaluation-recipes.en.md) · [Opportunities](docs/opportunities.en.md) · [Interactive Explorer](explorer/README.md)
 
 </div>
 
-| ⏱️ Track Latest | 🧭 Filter by Need | 🔬 Read Evidence | 🤖 Cite & Integrate |
+| 🏆 Flagship & SOTA | 🧩 Model × Benchmark | 🔬 Methods & Progress | 🧭 Explorer & Exports |
 |---|---|---|---|
-| Scan the [**6-month visual timeline**](#release-timeline) below to spot new releases by domain | Narrow choices via the [**facet matrix**](library/by-facet.en.md) and [**15 eval recipes**](library/evaluation-recipes.en.md) | Click any name for **306 bilingual notes** with spec cards, primary tables & caveats | Pull [**BibTeX**](exports/benchmarks.bib) · [**CSV**](exports/benchmarks.csv) · [**llms.txt**](llms.txt) directly |
+| Scan the [**24 flagship benchmarks**](#flagship-overview) & SOTA heatmap below for scores and saturation | Open the [**Model × Benchmark Matrix**](matrix/model-x-benchmark.md) (80 benchmarks × 8 model families · 102 models) | Explore the [**Method Adoption Atlas**](matrix/method-adoption.md) (150 benchmarks · 1247 entries · 383 methods) | Launch the [**zero-build Explorer**](explorer/README.md), or pull [**BibTeX**](exports/benchmarks.bib) · [**CSV**](exports/benchmarks.csv) · [**llms.txt**](llms.txt) |
 
 <div align="center">
 
@@ -45,6 +45,48 @@ Find agent benchmarks by date and research area, with direct links to papers, co
 Names open bilingual reading notes; papers, code, and datasets are directly accessible.
 
 <!-- ONBOARDING:END -->
+
+<a id="flagship-overview"></a>
+## Flagship Overview & Model SOTA
+
+Curated **24 flagship benchmarks** (top 8 per domain) tracking primary-track recorded scores, evaluated breadth, and native-scale saturation (🏛️ Foundation · ↗ Transition · 🔭 Frontier).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/model-matrix-en-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/model-matrix-en-light.svg" />
+  <img alt="Agent Benchmark Radar model family by flagship benchmark SOTA heatmap" src="assets/model-matrix-en-light.svg" width="100%" />
+</picture>
+
+[Full Model × Benchmark Matrix →](matrix/model-x-benchmark.md) · [Method Adoption & Charts →](matrix/method-adoption.md) · [Launch Interactive Explorer →](explorer/README.md)
+
+| Benchmark | Stage & Eval | Artifacts | Evaluated | Recorded Best (Model / Method) | Saturation |
+|---|---|---|---|---|---|
+| [**LoCoMo**](benchmarks/locomo.en.md)<br><sub>🟣 Memory</sub> | 🏛️ Deterministic | [📄 Paper](https://aclanthology.org/2024.acl-long.747/) · [💻 Code](https://github.com/snap-research/locomo) | 8 entries / 3 models | 41.4% → **90%** ([Backboard](https://github.com/vectorize-io/hindsight-benchmarks/blob/55c51f1d6e2477ee69c0a730a80b96a1596ff475/README.md)) | `▓▓▓▓▓▓▓▓▓░` 90% |
+| [**LongMemEval**](benchmarks/longmemeval.en.md)<br><sub>🟣 Memory</sub> | 🏛️ Deterministic | [📄 Paper](https://arxiv.org/abs/2410.10813) · [💻 Code](https://github.com/xiaowu0162/LongMemEval) | 9 entries / 5 models | 72% → **91.4%** ([Hindsight · Gemini 3](https://github.com/vectorize-io/hindsight-benchmarks/blob/55c51f1d6e2477ee69c0a730a80b96a1596ff475/README.md)) | `▓▓▓▓▓▓▓▓▓░` 91% |
+| [**LongMemEval-V2**](benchmarks/longmemeval-v2.en.md)<br><sub>🟣 Memory</sub> | 🔭 Deterministic | [📄 Paper](https://arxiv.org/abs/2605.12493) · [💻 Code](https://github.com/xiaowu0162/LongMemEval-V2) | 24 entries | **74.9%** ([AgentRunbook-C](https://longmemeval.github.io/)) | `▓▓▓▓▓▓▓░░░` 75% |
+| [**MemoryAgentBench**](benchmarks/memoryagentbench.en.md)<br><sub>🟣 Memory</sub> | ↗ Transition | [📄 Paper](https://arxiv.org/abs/2507.05257) · [💻 Code](https://github.com/HUST-AI-HYZ/MemoryAgentBench) | 6 entries / 1 model | **0.92** ([MindMemOS-MindVan… · GPT-5-mini](https://github.com/mindscale-noah/MindMemOS)) | `▓▓▓▓▓▓▓▓▓░` 92% |
+| [**AMA-Bench**](benchmarks/ama-bench.en.md)<br><sub>🟣 Memory</sub> | 🔭 Deterministic | [📄 Paper](https://arxiv.org/abs/2602.22769) | 28 entries / 1 model | **57.22%** ([AMA-Agent · Qwen3-32B](https://arxiv.org/abs/2602.22769)) | `▓▓▓▓▓▓░░░░` 57% |
+| [**StructMemEval**](benchmarks/structmemeval.en.md)<br><sub>🟣 Memory</sub> | 🔭 Frontier | [📄 Paper](https://arxiv.org/abs/2602.11243) | 10 entries / 5 models | **66%** ([Mem-agent · Gemini 3.1 Pro](https://arxiv.org/abs/2602.11243v2)) | `▓▓▓▓▓▓▓░░░` 66% |
+| [**MemProbe (stability–plasticity)**](benchmarks/memprobe-stability-plasticity.en.md)<br><sub>🟣 Memory</sub> | 🔭 Frontier | [📄 Paper](https://arxiv.org/abs/2609.30558v1) · [💻 Code](https://github.com/jq-ding/MemProbe) · [📦 Data](https://github.com/jq-ding/MemProbe/tree/9068d8d9a2a47268fe6f7601b99a56a283c37be5/data/suite56) | 6 entries / 1 model | **88.4%** ([A-MEM · Gemini 3 Flash](https://arxiv.org/html/2609.30558v1)) | `▓▓▓▓▓▓▓▓▓░` 88% |
+| [**DolphinBench**](benchmarks/dolphinbench.en.md)<br><sub>🟣 Memory</sub> | 🔭 Frontier | [📄 Paper](https://arxiv.org/abs/2609.24971) · [💻 Code](https://github.com/mem0ai/dolphinbench) · [🌐 Project](https://dolphinbench.ai) | 6 entries | **70.67%** ([Mem0](https://arxiv.org/html/2609.24971v2)) | `▓▓▓▓▓▓▓░░░` 71% |
+| [**BEIR**](benchmarks/beir.en.md)<br><sub>🟢 Retrieval</sub> | 🏛️ Deterministic | [📄 Paper](https://arxiv.org/abs/2104.08663) · [💻 Code](https://github.com/beir-cellar/beir) | 4 entries | **0.656** ([BM25](https://arxiv.org/pdf/2104.08663v4)) | `▓▓▓▓▓▓▓░░░` 66% |
+| [**KILT**](benchmarks/kilt.en.md)<br><sub>🟢 Retrieval</sub> | 🏛️ Foundation | [📄 Paper](https://arxiv.org/abs/2009.02252) · [💻 Code](https://github.com/facebookresearch/KILT) | 25 entries | **40.44%** ([Re3val + context imputation · 5 c…](https://aclanthology.org/2024.findings-eacl.27/)) | `▓▓▓▓░░░░░░` 40% |
+| [**HotpotQA**](benchmarks/hotpotqa.en.md)<br><sub>🟢 Retrieval</sub> | 📜 Precursor | [📄 Paper](https://aclanthology.org/D18-1259/) | 8 entries | **72%** ([AISO (single model)](https://hotpotqa.github.io/)) | `▓▓▓▓▓▓▓░░░` 72% |
+| [**BRIGHT**](benchmarks/bright.en.md)<br><sub>🟢 Retrieval</sub> | ↗ Transition | [📄 Paper](https://arxiv.org/abs/2407.12883) | 5 entries | **66.9** ([Mira-Reasoning-Retrieval](https://brightbenchmark.github.io/)) | `▓▓▓▓▓▓▓░░░` 67% |
+| [**Bright-Pro**](benchmarks/bright-pro.en.md)<br><sub>🟢 Retrieval</sub> | 🔭 Deterministic | [📄 Paper](https://aclanthology.org/2026.acl-long.1705/) · [💻 Code](https://github.com/yale-nlp/Bright-Pro) · [📦 Data](https://huggingface.co/datasets/yale-nlp/Bright-Pro) | 43 entries / 2 models | **68%** ([BGE-Reasoner-8B](https://arxiv.org/abs/2605.04018)) | `▓▓▓▓▓▓▓░░░` 68% |
+| [**BrowseComp**](benchmarks/browsecomp.en.md)<br><sub>🟢 Retrieval</sub> | ↗ Transition | [📄 Paper](https://arxiv.org/abs/2504.12516) · [💻 Code](https://github.com/openai/simple-evals) | 5 entries / 3 models | **51.5%** ([Deep Research · OpenAI Deep Res…](https://openai.com/index/browsecomp/)) | `▓▓▓▓▓░░░░░` 52% |
+| [**BrowseComp-Plus**](benchmarks/browsecomp-plus.en.md)<br><sub>🟢 Retrieval</sub> | ↗ Deterministic | [📄 Paper](https://arxiv.org/abs/2508.06600) · [💻 Code](https://github.com/texttron/BrowseComp-Plus) | 3 entries / 1 model | **70.1%** ([Qwen3-Embedding-8… · GPT-5](https://aclanthology.org/2026.acl-long.1023/)) | `▓▓▓▓▓▓▓░░░` 70% |
+| [**EvoBrowseComp**](benchmarks/evobrowsecomp.en.md)<br><sub>🟢 Retrieval</sub> | 🔭 LLM Judge | [📄 Paper](https://arxiv.org/abs/2606.13120) · [📦 Data](https://huggingface.co/datasets/Krystalan/EvoBrowseComp) | 44 entries / 11 models | **44.8%** ([Claude Opus 4.6](https://arxiv.org/abs/2606.13120)) | `▓▓▓▓░░░░░░` 45% |
+| [**Spider**](benchmarks/spider.en.md)<br><sub>🟠 Data</sub> | 🏛️ Deterministic | [📄 Paper](https://aclanthology.org/D18-1425/) | 10 entries / 1 model | 14.3% → **91.2%** ([MiniSeek](https://yale-lily.github.io/spider)) | `▓▓▓▓▓▓▓▓▓░` 91% |
+| [**Spider 2.0**](benchmarks/spider-2.en.md)<br><sub>🟠 Data</sub> | ↗ Transition | [📄 Paper](https://arxiv.org/abs/2411.07763) | 6 entries / 2 models | 17% → **96.7%** ([Genloop's Sentinel Agent v2 Pro](https://spider2-sql.github.io/)) | `▓▓▓▓▓▓▓▓▓▓` 97% |
+| [**BIRD**](benchmarks/bird.en.md)<br><sub>🟠 Data</sub> | ↗ Deterministic | [📄 Paper](https://arxiv.org/abs/2305.03111) | 10 entries / 1 model | 40.08% → **81.95%** ([AskData · GPT-4o](https://bird-bench.github.io/)) | `▓▓▓▓▓▓▓▓░░` 82% |
+| [**DS-1000**](benchmarks/ds-1000.en.md)<br><sub>🟠 Data</sub> | 🏛️ Executable | [📄 Paper](https://arxiv.org/abs/2211.11501) | 5 entries / 5 models | 43.3% → **59.9%** ([GPT-4o](https://ds1000-code-gen.github.io/model_DS1000.html)) | `▓▓▓▓▓▓░░░░` 60% |
+| [**MLE-bench**](benchmarks/mle-bench.en.md)<br><sub>🟠 Data</sub> | 🏛️ Human | [📄 Paper](https://arxiv.org/abs/2410.07095) · [💻 Code](https://github.com/openai/mle-bench) | 5 entries / 2 models | 16.9% → **64.44%** ([Famou-Agent 2.0 · Gemini 3 Pro](https://github.com/openai/mle-bench)) | `▓▓▓▓▓▓░░░░` 64% |
+| [**DABstep**](benchmarks/dabstep.en.md)<br><sub>🟠 Data</sub> | ↗ Executable | [📄 Paper](https://arxiv.org/abs/2506.23719) · [📦 Data](https://huggingface.co/datasets/adyen/DABstep) · [🏆 Board](https://huggingface.co/spaces/adyen/DABstep) | 6 entries / 3 models | **14.55%** ([Reasoning baseline · o4-mini](https://arxiv.org/html/2506.23719v1)) | `▓░░░░░░░░░` 15% |
+| [**DA-Code**](benchmarks/da-code.en.md)<br><sub>🟠 Data</sub> | ↗ Deterministic | [📄 Paper](https://aclanthology.org/2024.emnlp-main.748/) · [💻 Code](https://github.com/yiyihum/dabench) | 7 entries / 7 models | **30.5 pts** ([DA-Agent · GPT-4](https://arxiv.org/html/2410.07331v1)) | `▓▓▓░░░░░░░` 31% |
+| [**DataSciBench**](benchmarks/datascibench.en.md)<br><sub>🟠 Data</sub> | ↗ Executable | [📄 Paper](https://arxiv.org/abs/2502.13897) · [💻 Code](https://github.com/THUDM/DataSciBench) | 10 entries / 6 models | **19.82%** ([GPT-4o](https://github.com/THUDM/DataSciBench/blob/84ef3d4d94d7362a5149cf14a73dc168fc4f2f33/evaluation_results/final_results.csv)) | `▓▓░░░░░░░░` 20% |
+
+[Back to top](#top)
 
 <a id="release-timeline"></a>
 <a id="timeline"></a><a id="latest"></a><a id="periods"></a>
@@ -402,7 +444,25 @@ All 153 benchmarks remain on this page, newest first. Older benchmarks are retai
 ## Selection and further reading
 
 > [!NOTE]
-> These surfaces are reading and navigation aids, not benchmark quality rankings. Verify tasks, models, tools, budgets, and scoring protocols before running an evaluation.
+> These surfaces and charts are reading and navigation aids, not benchmark quality rankings. Verify tasks, models, tools, budgets, and scoring protocols before running an evaluation.
+
+### Score Progress: Launch Baseline → Recorded Best
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/progress-dumbbell-en-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/progress-dumbbell-en-light.svg" />
+  <img alt="Agent Benchmark Radar flagship benchmark launch baseline to recorded best progress dumbbell chart" src="assets/progress-dumbbell-en-light.svg" width="100%" />
+</picture>
+
+### Cross-Benchmark Method & Framework Adoption
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/method-adoption-en-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/method-adoption-en-light.svg" />
+  <img alt="Agent Benchmark Radar cross-benchmark paper and method adoption chart" src="assets/method-adoption-en-light.svg" width="100%" />
+</picture>
+
+### Evaluator & Environment Taxonomy Coverage
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/taxonomy-matrix-en-dark.svg" />
@@ -417,11 +477,14 @@ All 153 benchmarks remain on this page, newest first. Older benchmarks are retai
 
 | Surface | Coverage | Purpose |
 |---|---|---|
+| [**Model × Benchmark SOTA Matrix**](matrix/model-x-benchmark.md) | 80 benchmarks × 8 model families · 102 models | Full three-domain model-family SOTA matrices and individual model coverage leaderboard with primary sources |
+| [**Paper / Method Adoption & Progress**](matrix/method-adoption.md) | 150 benchmarks · 1247 recorded results · 383 methods | Cross-benchmark method adoption atlas plus per-benchmark launch baselines, best scores, and charts |
+| [**Interactive Zero-Build Explorer**](explorer/README.md) | Local / GitHub Pages zero-dependency web app | Interactive search, multi-facet filters, clickable SOTA matrix, and per-benchmark score visualizer |
 | [**Evaluation recipes**](library/evaluation-recipes.en.md) | 15 suites | Core and Complement suites by research claim, with claim boundaries and next validations |
 | [**Multi-dimension facet index**](library/by-facet.en.md) | 131 tagged · 24 open & executable | Cross-slice by evaluator type, environment, objective, and domain capabilities |
 | [**Opportunities, shifts & genealogy**](docs/opportunities.en.md) | 6 gaps · 3 shifts · 3-area atlas | Open evaluation coordinates, structural frontier shifts, and foundation-to-frontier lineage |
 | [**Editorial reading guide**](docs/reading-guide.en.md) | 3 capability maps | Editorial observations and capability maps, separated from raw benchmark tables |
-| [**Result source index**](library/results.en.md) | 51 benchmarks | Structured tracks, verification dates, and raw JSON sources; no cross-benchmark ranking on root |
+| [**Result source index**](library/results.en.md) | 150 benchmarks | Structured tracks, verification dates, and raw JSON sources; no cross-benchmark ranking on root |
 | [**Research compactions**](digests/README.md) | Weekly & monthly digests | Immutable closed-period syntheses tracking changes in evaluation objects |
 | [**Full Library**](library/README.en.md) | All 153 benchmarks | Complete chronological and three-area evolution archive |
 | **Machine-readable exports** | [BibTeX](exports/benchmarks.bib) · [CSV](exports/benchmarks.csv) · [llms.txt](llms.txt) | Standard exports for citation managers, spreadsheets, and LLM indexing |

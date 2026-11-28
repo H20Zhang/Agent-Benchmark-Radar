@@ -19,6 +19,16 @@
 | **相关评测** | [MemGUI-Bench](memgui-bench.md) · [membench (staleness)](membench-staleness.md) · [Agent Memory Bench (coding agents)](agent-memory-bench-coding.md) · [EAL-Bench](eal-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/dreambench-swe-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/dreambench-swe-light.svg" />
+  <img alt="DreamBench-SWE 主轨道成绩对比图（Success rate）" src="../assets/charts/dreambench-swe-light.svg" width="100%" />
+</picture>
+
+<sub>Success rate (%) · 4 条已记录结果 · 已记录最佳：53.89%（Mem0 pinned literal storage / Paper system） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/dreambench-swe.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

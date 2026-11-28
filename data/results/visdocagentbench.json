@@ -1,0 +1,131 @@
+{
+  "benchmark_id": "visdocagentbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "直接匹配到双桥检索的差距",
+        "en": "From direct matching to two-bridge retrieval"
+      },
+      "task": "Visual-document retrieval benchmark that compares static rankers and iterative visual/OCR agents under one ranked-page contract.",
+      "split": "Tables 3 and 12, PDF pp. 9,23",
+      "protocol_version": "arXiv 2608.17889v1 · 2026-08-18 · Tables 3 and 12, PDF pp. 9,23",
+      "metric": {
+        "id": "overall-r-1",
+        "family": "other",
+        "label": "Overall R@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "全部分母 120；L1／L3 各 40。Nemotron 是一次静态 MaxSim 排名，另两者为相同视觉索引上的 12 步 agent；并非等计算量。agent 的第一名准确率更高，不表示其前十覆盖对每个静态检索器都更高。",
+        "en": "Overall n=120; L1/L3 each n=40. Nemotron uses one-shot static MaxSim; the other rows are twelve-step agents over a shared visual index, not compute-matched systems. Higher rank-one accuracy does not imply higher top-ten coverage than every static ranker."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 3 and 12, PDF pp. 9,23），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 3 and 12, PDF pp. 9,23); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "nemotron-colembed",
+          "method": "Nemotron ColEmbed",
+          "score": 40.0,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/pdf/2608.17889v1",
+          "source_locator": "Tables 3 and 12, PDF pp. 9,23",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Nemotron ColEmbed"
+        },
+        {
+          "id": "gpt-5-6-sol",
+          "method": "GPT-5.6-sol",
+          "score": 61.67,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/pdf/2608.17889v1",
+          "source_locator": "Tables 3 and 12, PDF pp. 9,23",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "claude-opus-5",
+          "method": "Claude Opus 5",
+          "score": 67.5,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/pdf/2608.17889v1",
+          "source_locator": "Tables 3 and 12, PDF pp. 9,23",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "支持页使目标更容易进入候选，但排序仍有损失",
+        "en": "Support pages improve coverage while ranking losses remain"
+      },
+      "task": "Visual-document retrieval benchmark that compares static rankers and iterative visual/OCR agents under one ranked-page contract.",
+      "split": "Table 5, PDF p. 11",
+      "protocol_version": "arXiv 2608.17889v1 · 2026-08-18 · Table 5, PDF p. 11",
+      "metric": {
+        "id": "mrr-10",
+        "family": "ranking",
+        "label": "MRR@10 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "相同 40 道 L3 查询、语料和 12 步工具预算；干预先加入无角色标签的金标准支持页。R@10 增加 22.50 个百分点，R@1 只增加 5.00，分别代表覆盖与最终排序，不能当成回答准确率。",
+        "en": "Same forty L3 queries, corpus and twelve-step tool budget; intervention prepends all gold support pages without role labels. R@10 rises 22.50 pp while R@1 rises 5.00 pp, separating coverage from final ranking rather than measuring answer accuracy."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 5, PDF p. 11），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 5, PDF p. 11); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "standard",
+          "method": "Standard",
+          "score": 43.36,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/pdf/2608.17889v1",
+          "source_locator": "Table 5, PDF p. 11",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Standard"
+        },
+        {
+          "id": "support-provided",
+          "method": "Support provided",
+          "score": 55.19,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/pdf/2608.17889v1",
+          "source_locator": "Table 5, PDF p. 11",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Support provided"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="210" viewBox="0 0 1200 210" role="img" aria-labelledby="overview-en-dark-title overview-en-dark-desc">
   <title id="overview-en-dark-title">Agent Benchmark Radar Overview: Domain Balance, Release Cadence, and Evidence Coverage</title>
-  <desc id="overview-en-dark-desc">Agent Memory 57, RAG 56, Data Agents 40; 108 open code, 61 public datasets, 51 structured results, 153 bilingual notes.</desc>
+  <desc id="overview-en-dark-desc">Agent Memory 57, RAG 56, Data Agents 40; 108 open code, 61 public datasets, 150 structured results, 153 bilingual notes.</desc>
 
   <!-- Card 1: Domain Balance -->
   <g transform="translate(0, 4)">
@@ -125,8 +125,8 @@
       <g transform="translate(20, 122)">
         <rect x="0" y="0" width="164" height="58" rx="8" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
         <circle cx="14" cy="18" r="3.5" fill="#FBBF24"/>
-        <text x="24" y="23" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">51</text>
-        <text x="152" y="22" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" text-anchor="end">33%</text>
+        <text x="24" y="23" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">150</text>
+        <text x="152" y="22" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" text-anchor="end">98%</text>
         <text x="14" y="44" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500">Structured Results</text>
       </g>
       <g transform="translate(192, 122)">

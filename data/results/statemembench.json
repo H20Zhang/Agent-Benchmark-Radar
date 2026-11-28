@@ -36,7 +36,10 @@
           "model": "DeepSeek",
           "score": 20.5,
           "date": "2026-08-20",
-          "source": "https://arxiv.org/abs/2608.19652"
+          "source": "https://arxiv.org/abs/2608.19652",
+          "model_id": "deepseek",
+          "method_name": "Baseline",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "deepseek-statemem",
@@ -44,7 +47,10 @@
           "model": "DeepSeek",
           "score": 36.3,
           "date": "2026-08-20",
-          "source": "https://arxiv.org/abs/2608.19652"
+          "source": "https://arxiv.org/abs/2608.19652",
+          "model_id": "deepseek",
+          "method_name": "StateMem",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

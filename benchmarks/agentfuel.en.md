@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](agentfuel.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](agentfuel.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/agentfuel.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-03-12†` |
 | **Core Focus** | Introduces customizable end-to-end functional evaluations for conversational time-series agents, emphasizing domain-specific, stateful, and incident-specific queries. |
 | **Evaluation Facets** | `End-to-end analytics` · `Conversation and long histories` · `Code and research workspaces` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.12483) · [📦 Data](https://huggingface.co/datasets/RockfishData/TimeSeriesAgentEvals) · [📚 Citations: 1](https://www.semanticscholar.org/paper/310cc57e018fec7b41ac9ffa95ef04fe7bea432b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.12483) · [📦 Data](https://huggingface.co/datasets/RockfishData/TimeSeriesAgentEvals) · [📊 Results JSON](../data/results/agentfuel.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/310cc57e018fec7b41ac9ffa95ef04fe7bea432b) |
 | **Related Benchmarks** | [DSAEval](dsaeval.en.md) · [Spider 2.0](spider-2.en.md) · [DAComp](dacomp.en.md) · [DataSpace](dataspace.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agentfuel-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agentfuel-light.svg" />
+  <img alt="AgentFuel primary-track score comparison chart (Accuracy (%))" src="../assets/charts/agentfuel-light.svg" width="100%" />
+</picture>
+
+<sub>Accuracy (%) · 3 recorded entries · Best recorded: 73% (Stateless) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agentfuel.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

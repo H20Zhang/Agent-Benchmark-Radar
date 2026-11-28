@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](membench-staleness.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](membench-staleness.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/membench-staleness.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-22` |
 | **核心考察** | 通过当前与过期信息的排序、弃答和泄露防护，诊断记忆存储的更新与冲突处理。 |
 | **评测维度** | `状态更新` · `对话与长期历史` · `数据库与表格` · `检索质量` · `执行成功` · `可执行验证` |
-| **原始资源** | [📦 仓库](https://github.com/Ps23102004/membench) |
+| **原始资源** | [📦 仓库](https://github.com/Ps23102004/membench) · [📊 结构化结果 JSON](../data/results/membench-staleness.json) |
 | **相关评测** | [LongMemEval](longmemeval.md) · [StateMemBench](statemembench.md) · [MemGUI-Bench](memgui-bench.md) · [DreamBench-SWE](dreambench-swe.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/membench-staleness-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/membench-staleness-light.svg" />
+  <img alt="membench (staleness) 主轨道成绩对比图（Leak@5）" src="../assets/charts/membench-staleness-light.svg" width="100%" />
+</picture>
+
+<sub>Leak@5 ↓ · 10 条已记录结果 · 已记录最佳：0.167（recency · 0.017–0.137） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/membench-staleness.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

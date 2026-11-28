@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](dataclawbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](dataclawbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/dataclawbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-05-04†` |
 | **核心考察** | 在极少先验引导下，自主探索陌生、含噪、跨域金融数据并形成可验证结论。 |
 | **评测维度** | `端到端分析` · `数据理解与探索` · `网页与实时搜索` · `多模态与 GUI` · `多源与异构数据` · `回答质量` · `效率与成本` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.02503) · [💻 代码](https://github.com/GTML-LAB-sysu/DataClaw) · [📦 数据](https://huggingface.co/datasets/GTML-LAB/DataClaw) · [📚 引用 0](https://www.semanticscholar.org/paper/52d44ba95a8044cfb8f1f798c63deabefef06855) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.02503) · [💻 代码](https://github.com/GTML-LAB-sysu/DataClaw) · [📦 数据](https://huggingface.co/datasets/GTML-LAB/DataClaw) · [📊 结构化结果 JSON](../data/results/dataclawbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/52d44ba95a8044cfb8f1f798c63deabefef06855) |
 | **相关评测** | [DataSpace](dataspace.md) · [DSAgentBench](dsagentbench.md) · [Data Exploration Benchmark](data-exploration-benchmark.md) · [AgenticDataBench](agenticdatabench.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/dataclawbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/dataclawbench-light.svg" />
+  <img alt="DataClawBench 主轨道成绩对比图（Acc (%)）" src="../assets/charts/dataclawbench-light.svg" width="100%" />
+</picture>
+
+<sub>Acc (%) · 3 条已记录结果 · 3 个骨干模型 · 已记录最佳：63.4%（直连 · Claude Opus 4.6） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/dataclawbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

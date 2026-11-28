@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](dsgym.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](dsgym.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/dsgym.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-01-22†` |
 | **核心考察** | 在统一、隔离、可执行环境中评测经捷径过滤的数据分析、预测与领域任务。 |
 | **评测维度** | `端到端分析` · `ML Engineering` · `业务语义与交付` · `数据库与表格` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `轨迹质量` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2601.16344) · [💻 代码](https://github.com/fannie1208/DSGym) · [📦 数据](https://huggingface.co/DSGym) · [📚 引用 12](https://www.semanticscholar.org/paper/0ec6429df3255e645bfadb7169a2a6baff6865df) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2601.16344) · [💻 代码](https://github.com/fannie1208/DSGym) · [📦 数据](https://huggingface.co/DSGym) · [📊 结构化结果 JSON](../data/results/dsgym.json) · [📚 引用 12](https://www.semanticscholar.org/paper/0ec6429df3255e645bfadb7169a2a6baff6865df) |
 | **相关评测** | [TML-Bench](tml-bench.md) · [DA-Code](da-code.md) · [Spider 2.0](spider-2.md) · [DeltaML-Bench](deltaml-bench.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/dsgym-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/dsgym-light.svg" />
+  <img alt="DSGym 主轨道成绩对比图（Accuracy (%)）" src="../assets/charts/dsgym-light.svg" width="100%" />
+</picture>
+
+<sub>Accuracy (%) · 4 条已记录结果 · 3 个骨干模型 · 已记录最佳：43.33%（DSBio / Kimi-K2） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/dsgym.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

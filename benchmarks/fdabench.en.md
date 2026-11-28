@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](fdabench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](fdabench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/fdabench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2025-09†` |
 | **Core Focus** | Evaluates data agents on analytical queries over heterogeneous structured, unstructured, web, and multimodal data. |
 | **Evaluation Facets** | `Text-to-SQL` · `End-to-end analytics` · `Documents and corpora` · `Web and live search` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Trajectory quality` · `Efficiency and cost` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2509.02473) · [💻 Code](https://github.com/fdabench/FDAbench) · [📚 Citations: 13](https://www.semanticscholar.org/paper/61f18d20ee4050500319ae16ca35257385195f08) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2509.02473) · [💻 Code](https://github.com/fdabench/FDAbench) · [📊 Results JSON](../data/results/fdabench.json) · [📚 Citations: 13](https://www.semanticscholar.org/paper/61f18d20ee4050500319ae16ca35257385195f08) |
 | **Related Benchmarks** | [DataSpace](dataspace.en.md) · [DA-Code](da-code.en.md) · [DSAEval](dsaeval.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/fdabench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/fdabench-light.svg" />
+  <img alt="FDABench primary-track score comparison chart (RS (0–1))" src="../assets/charts/fdabench-light.svg" width="100%" />
+</picture>
+
+<sub>RS (0–1) · 5 recorded entries · 1 backbone model · Best recorded: 0.45 (Tool-use / GPT-5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/fdabench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

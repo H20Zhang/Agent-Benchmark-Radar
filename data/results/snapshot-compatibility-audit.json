@@ -1,0 +1,138 @@
+{
+  "benchmark_id": "snapshot-compatibility-audit",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "扣除重复噪声后的额外变动",
+        "en": "Excess churn after repeat-noise subtraction"
+      },
+      "task": "Audits answer compatibility across nested corpus snapshots while subtracting within-snapshot stochastic disagreement.",
+      "split": "Table 2",
+      "protocol_version": "arXiv v1, 2026-08-24 · Table 2",
+      "metric": {
+        "id": "within-agreement-percent",
+        "family": "accuracy",
+        "label": "Within agreement percent",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "NQ400题、TriviaQA200题；deepseek-v4-flash，1→7分片、每状态两次独立生成，整题50000次bootstrap。前两列是一致比例，后两列是差值百分点；TriviaQA仅支持性，不与NQ合并。",
+        "en": "NQ has four hundred questions, TriviaQA two hundred; deepseek-v4-flash, one-to-seven shards, two independent generations per state and fifty thousand question-cluster bootstrap draws. Agreement columns are percentages; differences and intervals are percentage points. TriviaQA is supportive and unpooled."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "nq-exact",
+          "method": "NQ / exact · [4.188, 8.750]",
+          "score": 25.25,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/pdf/2608.22856v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "NQ / exact · [4.188, 8.750]"
+        },
+        {
+          "id": "nq-semantic",
+          "method": "NQ / semantic · [7.188, 13.438]",
+          "score": 89.125,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/pdf/2608.22856v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "NQ / semantic · [7.188, 13.438]"
+        },
+        {
+          "id": "triviaqa-semantic",
+          "method": "TriviaQA / semantic · [0.125, 4.500]",
+          "score": 96.75,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/pdf/2608.22856v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "TriviaQA / semantic · [0.125, 4.500]"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "相近平均效用掩盖不同答案",
+        "en": "Small utility changes can hide answer changes"
+      },
+      "task": "Audits answer compatibility across nested corpus snapshots while subtracting within-snapshot stochastic disagreement.",
+      "split": "Sections 5.2–5.4; Table 4",
+      "protocol_version": "arXiv v1, 2026-08-24 · Sections 5.2–5.4; Table 4",
+      "metric": {
+        "id": "em-change-pp",
+        "family": "accuracy",
+        "label": "EM change pp",
+        "unit": "EM",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "EM为两次回答上的标准化精确匹配，变化/额外变动单位百分点；严格翻转是题数比例且为事后诊断。V4-Pro为事后同族模型与服务配置共同替换，EM差95%区间[-2.00,8.50]，不是显著改善的证明。",
+        "en": "EM averages normalized exact matches over two answers; changes/churn are percentage points. Strict flips count questions and are post-hoc diagnostics. V4-Pro is a post-hoc joint same-family model/serving change; its EM-change interval [−2.00,8.50] does not establish significant improvement."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Sections 5.2–5.4; Table 4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Sections 5.2–5.4; Table 4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "nq-v4-flash",
+          "method": "NQ / V4-Flash · 40/400",
+          "score": -1.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/pdf/2608.22856v1",
+          "source_locator": "Sections 5.2–5.4; Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "NQ / V4-Flash · 40/400"
+        },
+        {
+          "id": "triviaqa-v4-flash",
+          "method": "TriviaQA / V4-Flash · 5/200",
+          "score": 1.25,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/pdf/2608.22856v1",
+          "source_locator": "Sections 5.2–5.4; Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "TriviaQA / V4-Flash · 5/200"
+        },
+        {
+          "id": "nq-subset-v4-pro",
+          "method": "NQ subset / V4-Pro · 6/100",
+          "score": 3.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/pdf/2608.22856v1",
+          "source_locator": "Sections 5.2–5.4; Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "NQ subset / V4-Pro · 6/100"
+        }
+      ]
+    }
+  ]
+}

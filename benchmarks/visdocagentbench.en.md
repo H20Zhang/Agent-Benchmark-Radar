@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](visdocagentbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](visdocagentbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/visdocagentbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-18` |
 | **Core Focus** | Visual-document retrieval benchmark that compares static rankers and iterative visual/OCR agents under one ranked-page contract. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Multimodal retrieval` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Retrieval quality` · `Efficiency and cost` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.17889) · [💻 Code](https://github.com/hulx2002/VisDocAgentBench) · [📦 Data](https://huggingface.co/datasets/hulx2002/VisDocAgentBench) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c82c8f676c2bfd0e1c39bfb7cc167a3c317b4a94) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.17889) · [💻 Code](https://github.com/hulx2002/VisDocAgentBench) · [📦 Data](https://huggingface.co/datasets/hulx2002/VisDocAgentBench) · [📊 Results JSON](../data/results/visdocagentbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c82c8f676c2bfd0e1c39bfb7cc167a3c317b4a94) |
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [Agent Retrieval Bench](agent-retrieval-bench.en.md) · [MAPLE](maple.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/visdocagentbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/visdocagentbench-light.svg" />
+  <img alt="VisDocAgentBench primary-track score comparison chart (Overall R@1 (%))" src="../assets/charts/visdocagentbench-light.svg" width="100%" />
+</picture>
+
+<sub>Overall R@1 (%) · 5 recorded entries · 2 backbone models · Best recorded: 67.5% (Direct · Claude Opus 5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/visdocagentbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

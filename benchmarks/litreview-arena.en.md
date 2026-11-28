@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [Bright-Pro](bright-pro.en.md) · [LoHoSearch](lohosearch.en.md) · [ClaimProbe](claimprobe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/litreview-arena-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/litreview-arena-light.svg" />
+  <img alt="LitReview Arena / LitReviewBench / LitJudge primary-track score comparison chart (Spearman ρ)" src="../assets/charts/litreview-arena-light.svg" width="100%" />
+</picture>
+
+<sub>Spearman ρ · 2 recorded entries · Best recorded: 0.792 (LitJudge) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/litreview-arena.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 

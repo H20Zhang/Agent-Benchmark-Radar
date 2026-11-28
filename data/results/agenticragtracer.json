@@ -1,0 +1,140 @@
+{
+  "benchmark_id": "agenticragtracer",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "答案成功率随类型和跳数变化",
+        "en": "Answer success by topology and depth"
+      },
+      "task": "Diagnoses multi-step agentic RAG by providing hop-aware intermediate validation rather than only final questions and answers.",
+      "split": "Table 1; Figure 2",
+      "protocol_version": "arXiv v1, 2026-02-22 · Table 1; Figure 2",
+      "metric": {
+        "id": "em-percent",
+        "family": "accuracy",
+        "label": "EM percent",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "各行EM分母为本行题数，单位百分数；同一Qwen-Agent框架，但top-k由模型决定，不保证等检索量。",
+        "en": "Each EM denominator is the row’s question count and the unit is percent. The Qwen-Agent framework is shared, but model-selected top-k does not guarantee equal retrieved volume."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1; Figure 2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1; Figure 2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "comparison-2-hop",
+          "method": "Comparison 2-hop",
+          "score": 76.2,
+          "date": "2026-02-01",
+          "source": "https://arxiv.org/pdf/2602.19127v1",
+          "source_locator": "Table 1; Figure 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Comparison 2-hop"
+        },
+        {
+          "id": "comparison-4-hop",
+          "method": "Comparison 4-hop",
+          "score": 26.6,
+          "date": "2026-02-01",
+          "source": "https://arxiv.org/pdf/2602.19127v1",
+          "source_locator": "Table 1; Figure 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Comparison 4-hop"
+        },
+        {
+          "id": "inference-2-hop",
+          "method": "Inference 2-hop",
+          "score": 48.4,
+          "date": "2026-02-01",
+          "source": "https://arxiv.org/pdf/2602.19127v1",
+          "source_locator": "Table 1; Figure 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Inference 2-hop"
+        },
+        {
+          "id": "inference-4-hop",
+          "method": "Inference 4-hop",
+          "score": 22.6,
+          "date": "2026-02-01",
+          "source": "https://arxiv.org/pdf/2602.19127v1",
+          "source_locator": "Table 1; Figure 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Inference 4-hop"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "失败既可能过长，也可能过短",
+        "en": "Failures can be too long or too short"
+      },
+      "task": "Diagnoses multi-step agentic RAG by providing hop-aware intermediate validation rather than only final questions and answers.",
+      "split": "Table 2, four-hop inference",
+      "protocol_version": "arXiv v1, 2026-02-22 · Table 2, four-hop inference",
+      "metric": {
+        "id": "correct-mean-steps",
+        "family": "other",
+        "label": "Correct mean steps",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "84道四跳推断题，按最终成功/失败分别求步骤数均值；两列条件分母不同，论文未同时给每个诊断分组的精确计数。",
+        "en": "Eighty-four four-hop inference questions, with mean steps conditioned separately on final success and failure. Column denominators differ, and exact diagnostic group counts are not supplied alongside the table."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, four-hop inference），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, four-hop inference); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-5",
+          "method": "GPT-5",
+          "score": 4.48,
+          "date": "2026-02-01",
+          "source": "https://arxiv.org/pdf/2602.19127v1",
+          "source_locator": "Table 2, four-hop inference",
+          "source_kind": "benchmark-paper",
+          "model": "GPT-5",
+          "model_id": "gpt-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "deepseek-r1",
+          "method": "DeepSeek-R1",
+          "score": 4.17,
+          "date": "2026-02-01",
+          "source": "https://arxiv.org/pdf/2602.19127v1",
+          "source_locator": "Table 2, four-hop inference",
+          "source_kind": "benchmark-paper",
+          "model": "DeepSeek-R1",
+          "model_id": "deepseek-r1",
+          "method_name": "Direct / Base"
+        }
+      ]
+    }
+  ]
+}

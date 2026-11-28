@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](ai4ai-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](ai4ai-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/ai4ai-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-08-20` |
 | **核心考察** | 在冻结的训练仓库中诊断并修改学习算法，通过代理探索、源码交付与从干净状态启动的正式运行隔离成绩。 |
 | **评测维度** | `端到端分析` · `数据理解与探索` · `ML Engineering` · `网页与实时搜索` · `代码与研究仓库` · `多源与异构数据` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.20318) · [💻 代码](https://github.com/Einsia/AI4AI-Bench) · [📦 数据](https://lab.einsia.ai/ai4ai/trajectories/) · [📚 引用 3](https://www.semanticscholar.org/paper/3a779ef95d25521f2859c5710184e96f473a3352) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.20318) · [💻 代码](https://github.com/Einsia/AI4AI-Bench) · [📦 数据](https://lab.einsia.ai/ai4ai/trajectories/) · [📊 结构化结果 JSON](../data/results/ai4ai-bench.json) · [📚 引用 3](https://www.semanticscholar.org/paper/3a779ef95d25521f2859c5710184e96f473a3352) |
 | **相关评测** | [DeltaML-Bench](deltaml-bench.md) · [MLE-bench](mle-bench.md) · [Spider 2.0](spider-2.md) · [DataSpace](dataspace.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/ai4ai-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/ai4ai-bench-light.svg" />
+  <img alt="AI4AI-Bench 主轨道成绩对比图（Mean σ (0–1)）" src="../assets/charts/ai4ai-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Mean σ (0–1) · 5 条已记录结果 · 2 个骨干模型 · 已记录最佳：0.288（Claude Code · medium / Claude Opus 5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/ai4ai-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

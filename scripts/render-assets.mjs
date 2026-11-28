@@ -1,4 +1,4 @@
-/** Deterministic dual-theme bilingual SVG generator for all 20 README visualization assets. */
+/** Deterministic dual-theme bilingual SVG generator for all 32 README visualization assets. */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -187,8 +187,126 @@ function truncateVisual(str, maxUnits) {
       out = out.slice(0, lastSpace);
     }
   }
-  out = out.replace(/[\s,.;:、，；：/(-]+$/, "");
+  out = out.replace(/[\s,.;:·、，；：/(-]+$/, "");
   return `${out}…`;
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function extractArxivId(url) {
+  const m = String(url ?? "").match(/arxiv\.org\/(?:abs|pdf|html)\/(\d{4}\.\d{4,5})/);
+  return m ? m[1] : null;
+}
+
+function samePaperSource(urlA, urlB) {
+  if (!urlA || !urlB) return false;
+  if (urlA === urlB) return true;
+  const idA = extractArxivId(urlA);
+  const idB = extractArxivId(urlB);
+  return Boolean(idA && idB && idA === idB);
+}
+
+function formatMatrixScore(score, primaryTrack) {
+  if (!Number.isFinite(score)) return "—";
+  const unit = String(primaryTrack?.unit ?? "");
+  const metricLabel = String(primaryTrack?.metric_label ?? "");
+  const range = primaryTrack?.range;
+  const isPct = unit === "%" || metricLabel.includes("%");
+  if (isPct) {
+    return Math.abs(score - 100) < 0.05 ? "100%" : `${score.toFixed(1)}%`;
+  }
+  const isUnitInterval =
+    Array.isArray(range) && range.length === 2 && range[0] >= -1 && range[1] <= 1;
+  if (isUnitInterval || (Math.abs(score) <= 1.0001 && unit !== "points")) {
+    if (Math.abs(score) > 0 && Math.abs(score) < 0.05) {
+      return score.toFixed(3);
+    }
+    return score.toFixed(2);
+  }
+  return score.toFixed(1);
+}
+
+function compactMetricTag(primaryTrack) {
+  if (!primaryTrack) return "";
+  const raw = String(primaryTrack.metric_label ?? "").trim();
+  const unit = String(primaryTrack.unit ?? "").trim();
+  const dir = primaryTrack.direction === "lower" ? " ↓" : "";
+  const lower = raw.toLowerCase();
+
+  let label;
+  if (/execution\s+accuracy/i.test(raw)) label = "Exec Acc %";
+  else if (/deep\s+research\s+accuracy/i.test(raw)) label = "DR Acc %";
+  else if (/equal-weighted\s+total\s+accuracy/i.test(raw)) label = "Total Acc %";
+  else if (/two-judge\s+accuracy/i.test(raw)) label = "Judge Acc %";
+  else if (/probe\s+accuracy/i.test(raw)) label = "Probe Acc %";
+  else if (/hard\s+accuracy/i.test(raw)) label = "Hard Acc %";
+  else if (/fine\s+acc/i.test(raw)) label = "Fine Acc %";
+  else if (/^(overall|average|mean)?\s*accuracy(\s*\(%\))?$/i.test(raw)) label = "Acc %";
+  else if (/any\s+medal/i.test(raw)) label = "Any Medal %";
+  else if (/pass@1/i.test(raw)) label = "Pass@1 %";
+  else if (/success\s+rate|mean\s+success|task\s+success/i.test(raw)) {
+    label = unit === "%" || raw.includes("%") ? "Success %" : "Success";
+  } else if (/weighted\s+average\s+number\s+match/i.test(raw)) label = "Num Match %";
+  else if (/binary\s+memory-awareness/i.test(raw)) label = "Awareness %";
+  else if (/fully-passed\s+score|fps/i.test(raw)) label = "FPS %";
+  else if (/mixed\s+total\s+score/i.test(raw)) label = "Total pts";
+  else if (/race\s+overall/i.test(raw)) label = "RACE pts";
+  else if (/official\s+score/i.test(raw)) label = unit === "%" ? "Score %" : "Score";
+  else if (/full\s+score\s*\(0–100\)/i.test(raw)) label = "Score (0–100)";
+  else if (/overall\s+quantile/i.test(raw)) label = "Quantile";
+  else if (/soft\s+f1/i.test(raw)) label = "Soft F1";
+  else if (/macro\s+f1|macro-f1/i.test(raw)) label = "Macro F1";
+  else if (/mean\s+answer\s+f1/i.test(raw)) label = "Answer F1";
+  else if (/overall\s+f1|joint\s+f1/i.test(raw)) label = unit === "%" ? "F1 %" : "F1";
+  else if (/α-ndcg@25/i.test(raw)) label = "α-nDCG@25";
+  else if (/ndcg@10/i.test(raw)) label = "nDCG@10";
+  else if (/avg@4/i.test(raw)) label = "avg@4 %";
+  else if (/oa\s+percent/i.test(raw)) label = "OA %";
+  else if (/message-wise/i.test(raw)) label = "Msg-wise %";
+  else if (/p-tc/i.test(raw)) label = "P-TC %";
+  else if (/constraint\s+recall|target\s+recall/i.test(raw)) label = "Recall %";
+  else if (/state\s+score/i.test(raw)) label = "State %";
+  else if (/attack\s+success|asr/i.test(raw)) label = "ASR %";
+  else if (/ccl/i.test(raw)) label = "CCL %";
+  else if (/insight\s+llama/i.test(raw)) label = "Insight (0–1)";
+  else if (/mcq\s+em/i.test(raw)) label = "MCQ EM";
+  else if (/choice\s+accuracy/i.test(raw)) label = "Acc (0–1)";
+  else {
+    const cleaned = raw.replace(/\s*\(%\)\s*/g, "").trim();
+    const withUnit =
+      unit === "%" && !cleaned.includes("%") && !lower.includes("percent")
+        ? `${cleaned} %`
+        : cleaned;
+    label = truncateVisual(withUnit || unit || "Score", 15);
+  }
+  return `${label}${dir}`;
+}
+
+function cleanMatrixCellSubLabel(cell) {
+  const method = String(cell?.method_name ?? "").trim();
+  const model = String(cell?.model_display ?? "").trim();
+  const hasModel = Boolean(model && model !== "—");
+  if (
+    !method ||
+    method === "Direct / Base" ||
+    method === "Direct" ||
+    method === "Backbone ()" ||
+    method === "overall" ||
+    method.startsWith("Direct / Base ·")
+  ) {
+    return truncateVisual(hasModel ? model : "Direct", 14);
+  }
+  if (method.startsWith("Direct (") && method.endsWith(")")) {
+    const inner = method.slice(8, -1).trim();
+    return truncateVisual(inner || (hasModel ? model : "Direct"), 14);
+  }
+  const primary =
+    method.includes(" · ") && visualUnits(method) > 14
+      ? method.split(" · ")[0].trim()
+      : method;
+  return truncateVisual(primary, 14);
 }
 
 function parseHex(hex) {
@@ -1178,6 +1296,492 @@ function renderTaxonomyMatrixSvg(lang, themeName, stats) {
 `;
 }
 
+function renderModelMatrixSvg(lang, themeName, stats) {
+  const t = THEMES[themeName];
+  const zh = lang === "zh";
+  const prefix = `model-matrix-${lang}-${themeName}`;
+  const { groups, rows, colCoverage } = stats.evalAnalytics.matrix;
+
+  const title = zh
+    ? "模型家族 × 基准最佳成绩热力矩阵"
+    : "Model Family by Benchmark SOTA Heatmap";
+  const desc = zh
+    ? `覆盖 ${rows.length} 项多模型基准与 ${groups.length} 大主流模型家族的主轨道最佳成绩热力矩阵，发现扫描 ${stats.asOf}。`
+    : `Primary-track best recorded scores across ${rows.length} multi-model benchmarks and ${groups.length} model families, discovery scan ${stats.asOf}.`;
+
+  const gridLeft = 258;
+  const colGap = 6;
+  const colCount = Math.max(1, groups.length);
+  const colW = Math.floor((922 - Math.max(0, colCount - 1) * colGap) / colCount);
+  const rowStart = 99;
+  const rowPitch = 30.5;
+  const cellH = 27;
+
+  const rampAlphas = [0.15, 0.32, 0.5, 0.68, 0.86];
+  const rampMarkup = rampAlphas
+    .map(
+      (a, idx) =>
+        `<rect x="${22 + idx * 12}" y="44" width="10" height="9" rx="2" fill="${t.memory}" fill-opacity="${a}"/>`,
+    )
+    .join("");
+
+  const legendDomains = [
+    { x: zh ? 254 : 316, color: t.memory, label: zh ? "记忆" : "Memory" },
+    { x: zh ? 308 : 382, color: t.rag, label: zh ? "检索" : "RAG" },
+    { x: zh ? 362 : 432, color: t.data, label: zh ? "数据" : "Data" },
+  ]
+    .map(
+      (item) => `
+      <g transform="translate(${item.x}, 44)">
+        <circle cx="4.5" cy="4.5" r="3.5" fill="${item.color}"/>
+        <text x="12" y="8" fill="${t.inkSub}" font-family="${SANS}" font-size="9.8" font-weight="600">${esc(item.label)}</text>
+      </g>`,
+    )
+    .join("");
+
+  const starAccentLegend = themeName === "light" ? "#B45309" : "#FACC15";
+
+  const colHeaders = groups
+    .map((grp, cIdx) => {
+      const cx = gridLeft + cIdx * (colW + colGap) + colW / 2;
+      const cov = colCoverage.get(grp.id) || 0;
+      const subText = grp.open_weights
+        ? zh
+          ? `开源 · ${cov}`
+          : `Open · ${cov}`
+        : `n=${cov}`;
+      return `
+      <g>
+        <text x="${cx}" y="76" fill="${t.ink}" font-family="${SANS}" font-size="10.8" font-weight="700" text-anchor="middle">${esc(truncateVisual(grp.label, 14))}</text>
+        <text x="${cx}" y="88.5" fill="${grp.open_weights ? t.rag : t.inkMuted}" font-family="${zh && grp.open_weights ? SANS : MONO}" font-size="8.8" font-weight="600" text-anchor="middle">${esc(subText)}</text>
+      </g>`;
+    })
+    .join("");
+
+  let bodyMarkup = "";
+  if (rows.length === 0 || groups.length === 0) {
+    bodyMarkup = `<text x="600" y="300" fill="${t.inkMuted}" font-family="${SANS}" font-size="13" text-anchor="middle">${esc(zh ? "暂无多模型矩阵数据" : "No multi-model matrix data available")}</text>`;
+  } else {
+    bodyMarkup = rows
+      .map((row, rIdx) => {
+        const ry = Number((rowStart + rIdx * rowPitch).toFixed(1));
+        const pal = domainPalette(t, row.area);
+        const prevArea = rIdx > 0 ? rows[rIdx - 1].area : row.area;
+        const bandDivider =
+          rIdx > 0 && row.area !== prevArea
+            ? `<line x1="20" y1="${(ry - 1.8).toFixed(1)}" x2="1180" y2="${(ry - 1.8).toFixed(1)}" stroke="${t.grid}" stroke-width="1" stroke-dasharray="3 3"/>`
+            : "";
+
+        const benchName = truncateVisual(row.name, 26);
+        const metricSub = truncateVisual(row.metricTag, 24);
+
+        const cellsMarkup = groups
+          .map((grp, cIdx) => {
+            const cx = gridLeft + cIdx * (colW + colGap);
+            const cell = row.cells[grp.id];
+            if (!cell) {
+              return `
+          <g transform="translate(${cx}, ${ry})">
+            <rect x="0" y="0" width="${colW}" height="${cellH}" rx="5" fill="${t.insetBg}" fill-opacity="0.72" stroke="${t.insetBorder}" stroke-opacity="0.72" stroke-width="0.8"/>
+            <text x="${colW / 2}" y="17.2" fill="${t.inkMuted}" fill-opacity="0.58" font-family="${MONO}" font-size="11" text-anchor="middle">—</text>
+          </g>`;
+            }
+
+            const alpha = cell.alpha;
+            const textColors = cellTextColors(pal.color, t.insetBg, alpha);
+            const isBest = cell.isBest;
+            let starFill;
+            if (textColors.primary === "#FFFFFF") {
+              starFill = row.area === "data-agent" ? "#FFFFFF" : "#FDE047";
+            } else {
+              starFill = row.area === "data-agent" ? "#0F766E" : "#B45309";
+            }
+            const strokeColor = isBest ? starFill : pal.color;
+            const strokeOpacity = isBest ? "0.9" : "0.28";
+            const strokeWidth = isBest ? "1.35" : "0.8";
+            const bestMark = isBest
+              ? `<text x="${colW - 5.5}" y="10.2" fill="${starFill}" font-family="${SANS}" font-size="8.6" font-weight="700" text-anchor="end">★</text>`
+              : "";
+
+            return `
+          <g transform="translate(${cx}, ${ry})">
+            <rect x="0" y="0" width="${colW}" height="${cellH}" rx="5" fill="${t.insetBg}"/>
+            <rect x="0" y="0" width="${colW}" height="${cellH}" rx="5" fill="${pal.color}" fill-opacity="${alpha}" stroke="${strokeColor}" stroke-opacity="${strokeOpacity}" stroke-width="${strokeWidth}"/>
+            <text x="${colW / 2}" y="12.8" fill="${textColors.primary}" font-family="${MONO}" font-size="11.2" font-weight="700" text-anchor="middle">${esc(cell.scoreText)}</text>
+            <text x="${colW / 2}" y="22.8" fill="${textColors.secondary}" font-family="${SANS}" font-size="8.2" font-weight="500" text-anchor="middle">${esc(cell.subLabel)}</text>
+            ${bestMark}
+          </g>`;
+          })
+          .join("");
+
+        return `
+      ${bandDivider}
+      <g>
+        <circle cx="27" cy="${(ry + cellH / 2).toFixed(1)}" r="6.5" fill="${pal.color}" fill-opacity="0.16"/>
+        <circle cx="27" cy="${(ry + cellH / 2).toFixed(1)}" r="3.6" fill="${pal.color}"/>
+        <text x="39" y="${(ry + 12.2).toFixed(1)}" fill="${t.ink}" font-family="${SANS}" font-size="11.2" font-weight="700">${esc(benchName)}</text>
+        <text x="39" y="${(ry + 23.2).toFixed(1)}" fill="${t.inkMuted}" font-family="${MONO}" font-size="8.8" font-weight="500">${esc(metricSub)}</text>
+        ${cellsMarkup}
+      </g>`;
+      })
+      .join("");
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="${prefix}-title ${prefix}-desc">
+  <title id="${prefix}-title">${esc(title)}</title>
+  <desc id="${prefix}-desc">${esc(desc)}</desc>
+
+  <g transform="translate(0, 4)">
+    <rect x="0.5" y="0.5" width="1199" height="531" rx="12" fill="${t.cardBg}" stroke="${t.cardBorder}" stroke-width="1"/>
+    <text x="22" y="26" fill="${t.ink}" font-family="${SANS}" font-size="${zh ? "13.5" : "13"}" font-weight="700" letter-spacing="0.3">${esc(zh ? "模型家族 × 基准最佳成绩热力矩阵" : "MODEL FAMILY × BENCHMARK SOTA HEATMAP")}</text>
+    <text x="1178" y="26" fill="${t.inkMuted}" font-family="${MONO}" font-size="11" font-weight="600" text-anchor="end">${esc(zh ? `${rows.length} 项多模型基准 · ${groups.length} 大模型家族 · 扫描 ${stats.asOf}` : `${rows.length} multi-model benchmarks · ${groups.length} families · Scan ${stats.asOf}`)}</text>
+    <line x1="20" y1="36" x2="1180" y2="36" stroke="${t.grid}" stroke-width="1"/>
+
+    <!-- Header Legend Bar -->
+    ${rampMarkup}
+    <text x="86" y="52" fill="${t.inkMuted}" font-family="${SANS}" font-size="9.8" font-weight="500">${esc(zh ? "色阶 = 归一化得分（↓ 反向）" : "Color = Normalized score (↓ inverted)")}</text>
+    ${legendDomains}
+    <text x="1178" y="52" fill="${t.inkMuted}" font-family="${SANS}" font-size="9.8" font-weight="500" text-anchor="end"><tspan fill="${starAccentLegend}" font-weight="700">★</tspan>${esc(zh ? " = 已录模型家族最佳 · — = 主轨道暂未收录" : " = Best among recorded model families · — = Not yet recorded on primary track")}</text>
+    <line x1="20" y1="60" x2="1180" y2="60" stroke="${t.grid}" stroke-opacity="0.7" stroke-width="1"/>
+
+    <!-- Column Headers -->
+    <text x="22" y="79" fill="${t.inkMuted}" font-family="${SANS}" font-size="10" font-weight="700" letter-spacing="0.3">${esc(zh ? "基准 / 主轨道指标" : "BENCHMARK / PRIMARY METRIC")}</text>
+    ${colHeaders}
+    <line x1="20" y1="94" x2="1180" y2="94" stroke="${t.grid}" stroke-width="1"/>
+
+    <!-- Matrix Rows -->
+    ${bodyMarkup}
+  </g>
+</svg>
+`;
+}
+
+function renderProgressDumbbellSvg(lang, themeName, stats) {
+  const t = THEMES[themeName];
+  const zh = lang === "zh";
+  const prefix = `progress-dumbbell-${lang}-${themeName}`;
+  const rows = stats.evalAnalytics.progress;
+
+  const title = zh
+    ? "首发基线 → 现录最佳进展与饱和度"
+    : "Launch Baseline to Recorded Best Progress and Saturation";
+  const desc = zh
+    ? `展示 ${rows.length} 项同量表基准从首发基线到当前已录最佳成绩的进展幅度与 100% 饱和上限距离，发现扫描 ${stats.asOf}。`
+    : `Horizontal dumbbell plot comparing launch baseline and best recorded normalized scores across ${rows.length} benchmarks against the 100% scale ceiling, scan ${stats.asOf}.`;
+
+  const plotX = 290;
+  const plotW = 654;
+  const plotRight = plotX + plotW;
+  const xPos = (pct) =>
+    Number((plotX + (clamp(pct, 0, 100) / 100) * plotW).toFixed(1));
+
+  const ticks = [0, 25, 50, 75, 100];
+  const gridTop = 80;
+  const gridBottom = 386;
+
+  const gridMarkup = ticks
+    .map((tick) => {
+      const tx = xPos(tick);
+      const isCeiling = tick === 100;
+      const isZero = tick === 0;
+      const stroke = isCeiling ? t.inkMuted : t.grid;
+      const opacity = isCeiling ? "0.62" : "1";
+      const dash = isZero ? "" : isCeiling ? 'stroke-dasharray="4 3"' : 'stroke-dasharray="3 3"';
+      const sw = isCeiling ? "1.25" : "1";
+      return `
+      <line x1="${tx}" y1="${gridTop}" x2="${tx}" y2="${gridBottom}" stroke="${stroke}" stroke-opacity="${opacity}" stroke-width="${sw}" ${dash}/>
+      <text x="${tx}" y="74" fill="${isCeiling ? t.inkSub : t.inkMuted}" font-family="${MONO}" font-size="9.5" font-weight="${isCeiling ? "700" : "500"}" text-anchor="middle">${tick}%</text>
+      <text x="${tx}" y="401" fill="${isCeiling ? t.inkSub : t.inkMuted}" font-family="${MONO}" font-size="9.5" font-weight="${isCeiling ? "700" : "500"}" text-anchor="middle">${tick}%</text>`;
+    })
+    .join("");
+
+  // Subtle 90-100% near-ceiling saturation zone
+  const satX = xPos(90);
+  const satW = Number((plotRight - satX).toFixed(1));
+
+  // Header legend positions
+  const legBestX = zh ? 104 : 144;
+  const legCeilX = zh ? 186 : 260;
+  const domLegend = [
+    { x: zh ? 992 : 956, color: t.memory, label: zh ? "记忆" : "Memory" },
+    { x: zh ? 1054 : 1038, color: t.rag, label: zh ? "检索" : "RAG" },
+    { x: zh ? 1116 : 1102, color: t.data, label: zh ? "数据" : "Data" },
+  ]
+    .map(
+      (item) => `
+      <g transform="translate(${item.x}, 45)">
+        <circle cx="4.5" cy="4.5" r="3.5" fill="${item.color}"/>
+        <text x="12" y="8" fill="${t.inkSub}" font-family="${SANS}" font-size="9.8" font-weight="600">${esc(item.label)}</text>
+      </g>`,
+    )
+    .join("");
+
+  let rowsMarkup = "";
+  if (rows.length === 0) {
+    rowsMarkup = `<text x="600" y="235" fill="${t.inkMuted}" font-family="${SANS}" font-size="13" text-anchor="middle">${esc(zh ? "暂无可对比的首发基线与现录最佳数据" : "No comparable launch-baseline and best-recorded pairs available")}</text>`;
+  } else {
+    const rowStart = 85;
+    const rowPitch = 25;
+    rowsMarkup = rows
+      .map((row, idx) => {
+        const y = rowStart + idx * rowPitch;
+        const cy = Number((y + rowPitch / 2).toFixed(1));
+        const pal = domainPalette(t, row.area);
+        const prevArea = idx > 0 ? rows[idx - 1].area : row.area;
+        const divider =
+          idx > 0 && row.area !== prevArea
+            ? `<line x1="20" y1="${y}" x2="1180" y2="${y}" stroke="${t.grid}" stroke-opacity="0.7" stroke-width="0.9"/>`
+            : "";
+        const zebra =
+          idx % 2 === 1
+            ? `<rect x="16" y="${y + 1}" width="1168" height="${rowPitch - 2}" rx="4" fill="${t.insetBg}" fill-opacity="0.55"/>`
+            : "";
+
+        const xLaunch = xPos(row.launchPct);
+        const xBest = xPos(row.bestPct);
+        const span = Math.abs(xBest - xLaunch);
+
+        let dumbbellMarkup;
+        if (row.hasDelta && span >= 3) {
+          const barX = Math.min(xLaunch, xBest);
+          const barW = Math.max(2, Number(span.toFixed(1)));
+          const chevron =
+            xBest - xLaunch >= 20
+              ? `<polyline points="${(xBest - 12.5).toFixed(1)},${(cy - 2.8).toFixed(1)} ${(xBest - 8.8).toFixed(1)},${cy} ${(xBest - 12.5).toFixed(1)},${(cy + 2.8).toFixed(1)}" fill="none" stroke="${t.cardBg}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`
+              : "";
+          dumbbellMarkup = `
+        <rect x="${barX}" y="${(cy - 2.4).toFixed(1)}" width="${barW}" height="4.8" rx="2.4" fill="${pal.color}" fill-opacity="0.86"/>
+        ${chevron}
+        <circle cx="${xLaunch}" cy="${cy}" r="4.6" fill="${t.cardBg}" stroke="${pal.color}" stroke-width="2"/>
+        <circle cx="${xBest}" cy="${cy}" r="5.4" fill="${pal.color}" stroke="${t.cardBg}" stroke-width="1.4"/>`;
+        } else {
+          dumbbellMarkup = `
+        <circle cx="${xBest}" cy="${cy}" r="7.5" fill="none" stroke="${pal.color}" stroke-opacity="0.34" stroke-width="1.1"/>
+        <circle cx="${xBest}" cy="${cy}" r="4.8" fill="${pal.color}" stroke="${t.cardBg}" stroke-width="1.4"/>`;
+        }
+
+        const scoreCallout = row.hasDelta
+          ? `<tspan fill="${t.inkMuted}">${row.launchPct.toFixed(1)}%</tspan><tspan fill="${t.inkMuted}"> → </tspan><tspan fill="${t.ink}" font-weight="700">${row.bestPct.toFixed(1)}%</tspan>`
+          : `<tspan fill="${t.ink}" font-weight="700">${row.bestPct.toFixed(1)}%</tspan><tspan fill="${t.inkMuted}" font-size="9.2"> ${esc(zh ? "首发" : "launch")}</tspan>`;
+
+        const deltaBadge = row.hasDelta
+          ? `<rect x="1114" y="${(cy - 8.5).toFixed(1)}" width="64" height="17" rx="4.5" fill="${pal.tint}" stroke="${pal.border}" stroke-width="1"/><text x="1146" y="${(cy + 3.4).toFixed(1)}" fill="${pal.text}" font-family="${MONO}" font-size="9.8" font-weight="700" text-anchor="middle">+${row.delta.toFixed(1)}</text>`
+          : `<rect x="1114" y="${(cy - 8.5).toFixed(1)}" width="64" height="17" rx="4.5" fill="${t.insetBg}" stroke="${t.insetBorder}" stroke-width="1"/><text x="1146" y="${(cy + 3.4).toFixed(1)}" fill="${t.inkMuted}" font-family="${MONO}" font-size="10" font-weight="600" text-anchor="middle">—</text>`;
+
+        return `
+      ${zebra}
+      ${divider}
+      <g>
+        <circle cx="27" cy="${cy}" r="3.6" fill="${pal.color}"/>
+        <text x="38" y="${(cy + 3.8).toFixed(1)}" fill="${t.ink}" font-family="${SANS}" font-size="11.2" font-weight="700">${esc(truncateVisual(row.name, 22))}</text>
+        <text x="276" y="${(cy + 3.4).toFixed(1)}" fill="${t.inkMuted}" font-family="${MONO}" font-size="9.1" font-weight="500" text-anchor="end">${esc(truncateVisual(row.metricTag, 13))}</text>
+        <rect x="${plotX}" y="${(cy - 1).toFixed(1)}" width="${plotW}" height="2" rx="1" fill="${t.trackBg}"/>
+        ${dumbbellMarkup}
+        <text x="1104" y="${(cy + 3.6).toFixed(1)}" font-family="${MONO}" font-size="10.5" text-anchor="end">${scoreCallout}</text>
+        ${deltaBadge}
+      </g>`;
+      })
+      .join("");
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="${prefix}-title ${prefix}-desc">
+  <title id="${prefix}-title">${esc(title)}</title>
+  <desc id="${prefix}-desc">${esc(desc)}</desc>
+
+  <g transform="translate(0, 4)">
+    <rect x="0.5" y="0.5" width="1199" height="411" rx="12" fill="${t.cardBg}" stroke="${t.cardBorder}" stroke-width="1"/>
+    <text x="22" y="26" fill="${t.ink}" font-family="${SANS}" font-size="${zh ? "13.5" : "13"}" font-weight="700" letter-spacing="0.3">${esc(zh ? "首发基线 → 现录最佳进展与饱和度" : "LAUNCH BASELINE → RECORDED BEST PROGRESS & SATURATION")}</text>
+    <text x="1178" y="26" fill="${t.inkMuted}" font-family="${MONO}" font-size="11" font-weight="600" text-anchor="end">${esc(zh ? `归一化 0–100% 刻度 · ${rows.length} 项基准 · 扫描 ${stats.asOf}` : `Normalized 0–100% scale · ${rows.length} benchmarks · Scan ${stats.asOf}`)}</text>
+    <line x1="20" y1="37" x2="1180" y2="37" stroke="${t.grid}" stroke-width="1"/>
+
+    <!-- Header Legend -->
+    <circle cx="27" cy="49.5" r="4.2" fill="${t.cardBg}" stroke="${t.inkSub}" stroke-width="1.8"/>
+    <text x="37" y="53" fill="${t.inkSub}" font-family="${SANS}" font-size="10" font-weight="600">${esc(zh ? "首发基线" : "Launch baseline")}</text>
+
+    <line x1="${legBestX - 10}" y1="49.5" x2="${legBestX + 4}" y2="49.5" stroke="${t.memory}" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="${legBestX + 7}" cy="49.5" r="4.5" fill="${t.memory}"/>
+    <text x="${legBestX + 17}" y="53" fill="${t.inkSub}" font-family="${SANS}" font-size="10" font-weight="600">${esc(zh ? "现录最佳" : "Best recorded")}</text>
+
+    <line x1="${legCeilX}" y1="44" x2="${legCeilX}" y2="55" stroke="${t.inkMuted}" stroke-width="1.3" stroke-dasharray="3 2"/>
+    <text x="${legCeilX + 8}" y="53" fill="${t.inkMuted}" font-family="${SANS}" font-size="9.8" font-weight="500">${esc(zh ? "虚线 = 量表上限（100%）" : "Dashed line = Scale ceiling (100%)")}</text>
+    ${domLegend}
+    <line x1="20" y1="61" x2="1180" y2="61" stroke="${t.grid}" stroke-opacity="0.7" stroke-width="1"/>
+
+    <!-- Near-ceiling saturation zone (90-100%) -->
+    <rect x="${satX}" y="${gridTop}" width="${satW}" height="${gridBottom - gridTop}" fill="${t.data}" fill-opacity="${themeName === "light" ? "0.06" : "0.08"}"/>
+
+    <!-- Gridlines & axis ticks -->
+    <text x="22" y="74" fill="${t.inkMuted}" font-family="${SANS}" font-size="9.5" font-weight="700" letter-spacing="0.3">${esc(zh ? "基准 · 指标" : "BENCHMARK · METRIC")}</text>
+    <text x="1178" y="74" fill="${t.inkMuted}" font-family="${SANS}" font-size="9.5" font-weight="700" letter-spacing="0.3" text-anchor="end">${esc(zh ? "进展 · 增幅 Δ" : "PROGRESSION · Δ")}</text>
+    ${gridMarkup}
+    <line x1="20" y1="${gridTop}" x2="1180" y2="${gridTop}" stroke="${t.grid}" stroke-width="1"/>
+
+    <!-- Dumbbell Rows -->
+    ${rowsMarkup}
+
+    <!-- Footer captions -->
+    <line x1="20" y1="${gridBottom}" x2="1180" y2="${gridBottom}" stroke="${t.grid}" stroke-width="1"/>
+    <text x="22" y="401" fill="${t.inkMuted}" font-family="${SANS}" font-size="9.4" font-weight="500">${esc(zh ? "90–100% 浅色区 = 近饱和区间" : "90–100% tint = near-ceiling zone")}</text>
+    <text x="1178" y="401" fill="${t.inkMuted}" font-family="${SANS}" font-size="9.4" font-weight="500" text-anchor="end">${esc(zh ? "同量表可比 · Δ = 最佳 − 首发" : "Same-scale · Δ = Best − Launch")}</text>
+  </g>
+</svg>
+`;
+}
+
+function renderMethodAdoptionSvg(lang, themeName, stats) {
+  const t = THEMES[themeName];
+  const zh = lang === "zh";
+  const prefix = `method-adoption-${lang}-${themeName}`;
+  const { topBenchmarks, topMethods, totalEntries, uniqueModels, uniqueMethods } =
+    stats.evalAnalytics.adoption;
+
+  const title = zh
+    ? "基准评测活跃度与跨基准方法复用"
+    : "Benchmark Evaluation Activity and Cross-Benchmark Method Adoption";
+  const desc = zh
+    ? `左栏展示结构化结果条目最多的前 10 项基准（总计 ${totalEntries} 条记录、${uniqueModels} 个模型），右栏展示跨基准评测复用最多的前 10 种方法与框架（总计 ${uniqueMethods} 种方法）。`
+    : `Top 10 most evaluated benchmarks by structured entries (${totalEntries} entries, ${uniqueModels} unique models) paired with top 10 cross-benchmark methods and frameworks (${uniqueMethods} unique methods).`;
+
+  // Left Panel (x=0, w=610): Most Evaluated Benchmarks
+  const maxEntries = Math.max(1, ...topBenchmarks.map((b) => b.entryCount));
+  const leftBarX = 204;
+  const leftBarMaxW = 224;
+  const rowStart = 68;
+  const rowPitch = 29;
+
+  const leftDomainLegend = [
+    { x: 20, color: t.memory, label: zh ? "记忆" : "Memory" },
+    { x: zh ? 74 : 92, color: t.rag, label: zh ? "检索" : "RAG" },
+    { x: zh ? 128 : 146, color: t.data, label: zh ? "数据" : "Data" },
+  ]
+    .map(
+      (item) => `
+      <g transform="translate(${item.x}, 47)">
+        <circle cx="4" cy="4.5" r="3.4" fill="${item.color}"/>
+        <text x="11.5" y="8" fill="${t.inkSub}" font-family="${SANS}" font-size="9.6" font-weight="600">${esc(item.label)}</text>
+      </g>`,
+    )
+    .join("");
+
+  const leftRowsMarkup =
+    topBenchmarks.length === 0
+      ? `<text x="305" y="210" fill="${t.inkMuted}" font-family="${SANS}" font-size="12" text-anchor="middle">${esc(zh ? "暂无基准评测统计" : "No benchmark entry data available")}</text>`
+      : topBenchmarks
+          .map((item, idx) => {
+            const y = rowStart + idx * rowPitch;
+            const pal = domainPalette(t, item.area);
+            const barW = Math.max(
+              8,
+              Math.round((item.entryCount / maxEntries) * leftBarMaxW),
+            );
+            const rankStr = String(idx + 1).padStart(2, "0");
+            const secondBadge =
+              item.uniqueModels > 0
+                ? zh
+                  ? `${item.uniqueModels} 模型`
+                  : `${item.uniqueModels} ${item.uniqueModels === 1 ? "model" : "models"}`
+                : zh
+                  ? `${item.uniqueMethods} 方法`
+                  : `${item.uniqueMethods} ${item.uniqueMethods === 1 ? "method" : "methods"}`;
+            const zebra =
+              idx % 2 === 1
+                ? `<rect x="14" y="${y}" width="582" height="${rowPitch - 4}" rx="5" fill="${t.insetBg}" fill-opacity="0.55"/>`
+                : "";
+
+            return `
+      ${zebra}
+      <g>
+        <text x="20" y="${y + 15.5}" fill="${idx < 3 ? t.inkSub : t.inkMuted}" font-family="${MONO}" font-size="9.5" font-weight="${idx < 3 ? "700" : "500"}">${rankStr}</text>
+        <circle cx="43" cy="${y + 12}" r="3.5" fill="${pal.color}"/>
+        <text x="53" y="${y + 15.5}" fill="${t.ink}" font-family="${SANS}" font-size="10.8" font-weight="${idx < 3 ? "700" : "600"}">${esc(truncateVisual(item.name, 22))}</text>
+        <rect x="${leftBarX}" y="${y + 6}" width="${leftBarMaxW}" height="12" rx="4" fill="${t.trackBg}"/>
+        <rect x="${leftBarX}" y="${y + 6}" width="${barW}" height="12" rx="4" fill="${pal.color}" fill-opacity="${idx < 3 ? "0.94" : "0.84"}"/>
+        <text x="590" y="${y + 15.5}" font-family="${MONO}" font-size="9.8" text-anchor="end"><tspan fill="${t.ink}" font-weight="700">${item.entryCount}</tspan><tspan fill="${t.inkMuted}"> ${esc(zh ? "条" : "entries")} · </tspan><tspan fill="${pal.text}" font-weight="600">${esc(secondBadge)}</tspan></text>
+      </g>`;
+          })
+          .join("");
+
+  // Right Panel (x=628, w=572): Cross-Benchmark Methods & Frameworks
+  const maxMethodCount = Math.max(1, ...topMethods.map((m) => m.benchmarkCount));
+  const rightBarX = 238;
+  const rightBarMaxW = 212;
+
+  const rightRowsMarkup =
+    topMethods.length === 0
+      ? `<text x="286" y="210" fill="${t.inkMuted}" font-family="${SANS}" font-size="12" text-anchor="middle">${esc(zh ? "暂无跨基准方法数据" : "No cross-benchmark method data available")}</text>`
+      : topMethods
+          .map((item, idx) => {
+            const y = rowStart + idx * rowPitch;
+            const barW = Math.max(
+              10,
+              Math.round((item.benchmarkCount / maxMethodCount) * rightBarMaxW),
+            );
+            const rankStr = String(idx + 1).padStart(2, "0");
+            const zebra =
+              idx % 2 === 1
+                ? `<rect x="14" y="${y}" width="544" height="${rowPitch - 4}" rx="5" fill="${t.insetBg}" fill-opacity="0.55"/>`
+                : "";
+
+            const dots =
+              item.areas.length >= 2
+                ? `<circle cx="39.5" cy="${y + 12}" r="3.2" fill="${domainPalette(t, item.areas[0]).color}"/><circle cx="45.5" cy="${y + 12}" r="3.2" fill="${domainPalette(t, item.areas[1]).color}" stroke="${t.cardBg}" stroke-width="0.9"/>`
+                : `<circle cx="42.5" cy="${y + 12}" r="3.5" fill="${domainPalette(t, item.areas[0] || "agent-memory").color}"/>`;
+
+            const benchWord = zh
+              ? "个基准"
+              : item.benchmarkCount === 1
+                ? "benchmark"
+                : "benchmarks";
+
+            return `
+      ${zebra}
+      <g>
+        <text x="20" y="${y + 15.5}" fill="${idx < 3 ? t.inkSub : t.inkMuted}" font-family="${MONO}" font-size="9.5" font-weight="${idx < 3 ? "700" : "500"}">${rankStr}</text>
+        ${dots}
+        <text x="54" y="${y + 15.5}" fill="${t.ink}" font-family="${SANS}" font-size="10.8" font-weight="${idx < 3 ? "700" : "600"}">${esc(truncateVisual(item.name, 26))}</text>
+        <rect x="${rightBarX}" y="${y + 6}" width="${rightBarMaxW}" height="12" rx="4" fill="${t.trackBg}"/>
+        <rect x="${rightBarX}" y="${y + 6}" width="${barW}" height="12" rx="4" fill="url(#${prefix}-method-grad)" fill-opacity="${idx < 3 ? "0.95" : "0.84"}"/>
+        <text x="552" y="${y + 15.5}" font-family="${MONO}" font-size="10.2" text-anchor="end"><tspan fill="${t.ink}" font-weight="700">${item.benchmarkCount}</tspan><tspan fill="${t.inkMuted}"> ${esc(benchWord)}</tspan></text>
+      </g>`;
+          })
+          .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="${prefix}-title ${prefix}-desc">
+  <title id="${prefix}-title">${esc(title)}</title>
+  <desc id="${prefix}-desc">${esc(desc)}</desc>
+  <defs>
+    <linearGradient id="${prefix}-method-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${t.memory}"/>
+      <stop offset="100%" stop-color="${t.rag}"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left Panel: Most Evaluated Benchmarks -->
+  <g transform="translate(0, 4)">
+    <rect x="0.5" y="0.5" width="609" height="371" rx="12" fill="${t.cardBg}" stroke="${t.cardBorder}" stroke-width="1"/>
+    <text x="20" y="28" fill="${t.ink}" font-family="${SANS}" font-size="${zh ? "13" : "12.5"}" font-weight="700" letter-spacing="0.3">${esc(zh ? "评测最活跃基准（条目与模型）" : "MOST EVALUATED BENCHMARKS")}</text>
+    <text x="590" y="28" fill="${t.inkMuted}" font-family="${MONO}" font-size="10.5" font-weight="600" text-anchor="end">${esc(zh ? `共 ${totalEntries} 条 · ${uniqueModels} 模型` : `${totalEntries} entries · ${uniqueModels} models`)}</text>
+    <line x1="20" y1="40" x2="590" y2="40" stroke="${t.grid}" stroke-width="1"/>
+    ${leftDomainLegend}
+    <text x="590" y="55" fill="${t.inkMuted}" font-family="${SANS}" font-size="9.6" font-weight="500" text-anchor="end">${esc(zh ? "按结构化结果条数前 10" : "Top 10 by structured entries & models")}</text>
+    ${leftRowsMarkup}
+  </g>
+
+  <!-- Right Panel: Cross-Benchmark Methods & Frameworks -->
+  <g transform="translate(628, 4)">
+    <rect x="0.5" y="0.5" width="571" height="371" rx="12" fill="${t.cardBg}" stroke="${t.cardBorder}" stroke-width="1"/>
+    <text x="20" y="28" fill="${t.ink}" font-family="${SANS}" font-size="${zh ? "13" : "12.5"}" font-weight="700" letter-spacing="0.3">${esc(zh ? "跨基准复用方法与框架" : "CROSS-BENCHMARK METHODS & FRAMEWORKS")}</text>
+    <text x="552" y="28" fill="${t.inkMuted}" font-family="${MONO}" font-size="10.5" font-weight="600" text-anchor="end">${esc(zh ? `共 ${uniqueMethods} 种方法` : `${uniqueMethods} unique methods`)}</text>
+    <line x1="20" y1="40" x2="552" y2="40" stroke="${t.grid}" stroke-width="1"/>
+    <rect x="20" y="47.5" width="26" height="8" rx="3" fill="url(#${prefix}-method-grad)"/>
+    <text x="53" y="55" fill="${t.inkMuted}" font-family="${SANS}" font-size="9.6" font-weight="500">${esc(zh ? "已评测不同基准数" : "Distinct benchmarks evaluated")}</text>
+    <text x="552" y="55" fill="${t.inkMuted}" font-family="${SANS}" font-size="9.6" font-weight="500" text-anchor="end">${esc(zh ? "跨基准复用前 10" : "Top 10 cross-benchmark methods")}</text>
+    ${rightRowsMarkup}
+  </g>
+</svg>
+`;
+}
+
 function buildMonthRange(startYm, endYm) {
   const [sy, sm] = startYm.split("-").map(Number);
   const [ey, em] = endYm.split("-").map(Number);
@@ -1193,6 +1797,301 @@ function buildMonthRange(startYm, endYm) {
     }
   }
   return result;
+}
+
+function computeEvalAnalytics(evalSummary) {
+  const groups = Array.isArray(evalSummary?.matrix_groups)
+    ? evalSummary.matrix_groups
+    : [];
+  const groupIds = groups.map((g) => g.id);
+  const benchmarksMap = evalSummary?.benchmarks || {};
+  const allBenchmarks = Object.values(benchmarksMap);
+
+  // Build flagship priority rank map
+  const flagshipRank = new Map();
+  for (const area of AREAS) {
+    const ids = evalSummary?.flagship_ids?.[area] || [];
+    ids.forEach((id, idx) => {
+      if (!flagshipRank.has(id)) flagshipRank.set(id, idx);
+    });
+  }
+
+  // 1. Model Family x Benchmark SOTA Matrix (top 14 balanced across 3 domains, up to 5 per area)
+  const matrixCandidates = [];
+  for (const b of allBenchmarks) {
+    if (!b?.has_results || !b.primary_track || !AREAS.includes(b.area)) continue;
+    const populatedIds = groupIds.filter((gid) => {
+      const cell = b.sota_by_group?.[gid];
+      return cell && Number.isFinite(cell.score);
+    });
+    if (populatedIds.length === 0) continue;
+    const normCount = populatedIds.filter((gid) => {
+      const np = b.sota_by_group[gid]?.normalized_pct;
+      return np != null && Number.isFinite(np);
+    }).length;
+    matrixCandidates.push({
+      b,
+      populatedIds,
+      populatedCount: populatedIds.length,
+      normCount,
+      isFlagship: flagshipRank.has(b.id),
+      fRank: flagshipRank.has(b.id) ? flagshipRank.get(b.id) : 999,
+    });
+  }
+
+  const cmpMatrix = (a, c) =>
+    c.populatedCount - a.populatedCount ||
+    (c.normCount > 0 ? 1 : 0) - (a.normCount > 0 ? 1 : 0) ||
+    (c.isFlagship ? 1 : 0) - (a.isFlagship ? 1 : 0) ||
+    a.fRank - c.fRank ||
+    (c.b.importance || 0) - (a.b.importance || 0) ||
+    (c.b.entry_count || 0) - (a.b.entry_count || 0) ||
+    a.b.id.localeCompare(c.b.id);
+
+  const chosenMatrix = [];
+  const chosenMatrixIds = new Set();
+  const areaMatrixCount = { "agent-memory": 0, rag: 0, "data-agent": 0 };
+
+  // First pass: up to 4 strongest per domain
+  for (const area of AREAS) {
+    const pool = matrixCandidates
+      .filter((item) => item.b.area === area)
+      .sort(cmpMatrix);
+    for (const item of pool.slice(0, 4)) {
+      chosenMatrix.push(item);
+      chosenMatrixIds.add(item.b.id);
+      areaMatrixCount[area] += 1;
+    }
+  }
+  // Second pass: fill up to 14 rows respecting max 5 per area
+  const remainingMatrix = matrixCandidates
+    .filter((item) => !chosenMatrixIds.has(item.b.id))
+    .sort(cmpMatrix);
+  for (const item of remainingMatrix) {
+    if (chosenMatrix.length >= 14) break;
+    if (areaMatrixCount[item.b.area] >= 5) continue;
+    chosenMatrix.push(item);
+    chosenMatrixIds.add(item.b.id);
+    areaMatrixCount[item.b.area] += 1;
+  }
+  // Final fallback if fewer than 14 exist with cap 5
+  if (chosenMatrix.length < 14) {
+    for (const item of remainingMatrix) {
+      if (chosenMatrix.length >= 14) break;
+      if (chosenMatrixIds.has(item.b.id)) continue;
+      chosenMatrix.push(item);
+      chosenMatrixIds.add(item.b.id);
+    }
+  }
+
+  chosenMatrix.sort(
+    (a, c) =>
+      AREAS.indexOf(a.b.area) - AREAS.indexOf(c.b.area) || cmpMatrix(a, c),
+  );
+
+  const colCoverage = new Map(groupIds.map((gid) => [gid, 0]));
+  const matrixRows = chosenMatrix.map(({ b, populatedIds }) => {
+    const dir = b.primary_track.direction === "lower" ? "lower" : "higher";
+    const populatedCells = populatedIds.map((gid) => ({
+      gid,
+      raw: b.sota_by_group[gid],
+    }));
+    const rawScores = populatedCells.map((c) => c.raw.score);
+    const minScore = rawScores.length ? Math.min(...rawScores) : 0;
+    const maxScore = rawScores.length ? Math.max(...rawScores) : 1;
+    const bestScore = dir === "lower" ? minScore : maxScore;
+
+    const cells = {};
+    for (const { gid, raw } of populatedCells) {
+      colCoverage.set(gid, (colCoverage.get(gid) || 0) + 1);
+      let norm;
+      if (raw.normalized_pct != null && Number.isFinite(raw.normalized_pct)) {
+        const pct = clamp(raw.normalized_pct, 0, 100) / 100;
+        norm = dir === "lower" ? 1 - pct : pct;
+      } else if (maxScore > minScore) {
+        const rel = (raw.score - minScore) / (maxScore - minScore);
+        norm = dir === "lower" ? 1 - rel : rel;
+      } else {
+        norm = 0.52;
+      }
+      const alpha = Number((0.12 + clamp(norm, 0, 1) * 0.76).toFixed(2));
+      const isBest =
+        populatedCells.length >= 2 && Math.abs(raw.score - bestScore) <= 1e-9;
+
+      cells[gid] = {
+        score: raw.score,
+        scoreText: formatMatrixScore(raw.score, b.primary_track),
+        subLabel: cleanMatrixCellSubLabel(raw),
+        alpha,
+        isBest,
+      };
+    }
+
+    return {
+      id: b.id,
+      name: b.name,
+      area: b.area,
+      metricTag: compactMetricTag(b.primary_track),
+      direction: dir,
+      cells,
+    };
+  });
+
+  // 2. Launch Baseline -> Recorded Best Progress & Saturation (up to 12 balanced across 3 domains)
+  const progressCandidates = [];
+  for (const b of allBenchmarks) {
+    if (!b?.primary_track || !AREAS.includes(b.area)) continue;
+    if (b.primary_track.direction === "lower") continue;
+    const launchPctRaw = b.launch_baseline?.normalized_pct;
+    const bestPctRaw = b.best_recorded?.normalized_pct;
+    if (
+      launchPctRaw == null ||
+      bestPctRaw == null ||
+      !Number.isFinite(launchPctRaw) ||
+      !Number.isFinite(bestPctRaw)
+    ) {
+      continue;
+    }
+    const launchPct = clamp(launchPctRaw, 0, 100);
+    const bestPct = clamp(bestPctRaw, 0, 100);
+    const rawDelta = bestPct - launchPct;
+    // Exclude cross-metric regressions and same-paper metric discrepancies
+    if (rawDelta < -0.05) continue;
+    if (
+      samePaperSource(b.launch_baseline.source, b.best_recorded.source) &&
+      Math.abs(rawDelta) > 2
+    ) {
+      continue;
+    }
+    const delta = Math.max(0, Number(rawDelta.toFixed(1)));
+    const hasDelta = delta >= 0.5;
+    const isFlagship = flagshipRank.has(b.id);
+    const fRank = isFlagship ? flagshipRank.get(b.id) : 999;
+    const tier =
+      hasDelta && isFlagship
+        ? 3
+        : hasDelta
+          ? 2
+          : isFlagship
+            ? 1
+            : 0;
+
+    progressCandidates.push({
+      id: b.id,
+      name: b.name,
+      area: b.area,
+      metricTag: compactMetricTag(b.primary_track),
+      launchPct: Number(launchPct.toFixed(1)),
+      bestPct: Number(bestPct.toFixed(1)),
+      delta,
+      hasDelta,
+      tier,
+      fRank,
+      importance: b.importance || 0,
+      entryCount: b.entry_count || 0,
+    });
+  }
+
+  const cmpProgress = (a, c) =>
+    c.tier - a.tier ||
+    c.delta - a.delta ||
+    a.fRank - c.fRank ||
+    c.importance - a.importance ||
+    c.entryCount - a.entryCount ||
+    a.id.localeCompare(c.id);
+
+  const chosenProgress = [];
+  const chosenProgressIds = new Set();
+  for (const area of AREAS) {
+    const pool = progressCandidates
+      .filter((item) => item.area === area)
+      .sort(cmpProgress);
+    for (const item of pool.slice(0, 4)) {
+      chosenProgress.push(item);
+      chosenProgressIds.add(item.id);
+    }
+  }
+  if (chosenProgress.length < 12) {
+    const extra = progressCandidates
+      .filter((item) => !chosenProgressIds.has(item.id))
+      .sort(cmpProgress);
+    for (const item of extra) {
+      if (chosenProgress.length >= 12) break;
+      chosenProgress.push(item);
+      chosenProgressIds.add(item.id);
+    }
+  }
+  chosenProgress.sort(
+    (a, c) =>
+      AREAS.indexOf(a.area) - AREAS.indexOf(c.area) ||
+      c.delta - a.delta ||
+      c.bestPct - a.bestPct ||
+      a.id.localeCompare(c.id),
+  );
+
+  // 3. Method Adoption & Evaluation Activity (top 10 benchmarks + top 10 methods)
+  const topBenchmarks = allBenchmarks
+    .filter((b) => (b?.entry_count || 0) > 0 && AREAS.includes(b.area))
+    .sort(
+      (a, c) =>
+        (c.entry_count || 0) - (a.entry_count || 0) ||
+        (c.unique_models || 0) - (a.unique_models || 0) ||
+        (c.importance || 0) - (a.importance || 0) ||
+        a.id.localeCompare(c.id),
+    )
+    .slice(0, 10)
+    .map((b) => ({
+      id: b.id,
+      name: b.name,
+      area: b.area,
+      entryCount: b.entry_count || 0,
+      uniqueModels: b.unique_models || 0,
+      uniqueMethods: b.unique_methods || 0,
+    }));
+
+  const topMethods = (Array.isArray(evalSummary?.methods) ? evalSummary.methods : [])
+    .filter((m) => (m?.benchmark_count || 0) > 0)
+    .sort(
+      (a, c) =>
+        (c.benchmark_count || 0) - (a.benchmark_count || 0) ||
+        String(a.name || "").localeCompare(String(c.name || "")),
+    )
+    .slice(0, 10)
+    .map((m) => {
+      const areaFreq = new Map();
+      for (const entry of m.benchmarks || []) {
+        if (AREAS.includes(entry.area)) {
+          areaFreq.set(entry.area, (areaFreq.get(entry.area) || 0) + 1);
+        }
+      }
+      const areas = [...areaFreq.entries()]
+        .sort((a, c) => c[1] - a[1] || AREAS.indexOf(a[0]) - AREAS.indexOf(c[0]))
+        .map(([area]) => area);
+      return {
+        id: m.id,
+        name: m.name,
+        benchmarkCount: m.benchmark_count || 0,
+        areas: areas.length > 0 ? areas : ["agent-memory"],
+      };
+    });
+
+  const totals = evalSummary?.totals || {};
+
+  return {
+    matrix: {
+      groups,
+      rows: matrixRows,
+      colCoverage,
+    },
+    progress: chosenProgress,
+    adoption: {
+      topBenchmarks,
+      topMethods,
+      totalEntries: totals.total_entries || 0,
+      uniqueModels: totals.unique_models || 0,
+      uniqueMethods: totals.unique_methods || 0,
+    },
+  };
 }
 
 function computeStats(root, records, period, results) {
@@ -1336,6 +2235,10 @@ function computeStats(root, records, period, results) {
     })
     .sort((a, b) => b.count - a.count || a.order - b.order);
 
+  // Evaluation analytics summary (data/eval-summary.json)
+  const evalSummary = loadJsonFallback(root, "data/eval-summary.json") || {};
+  const evalAnalytics = computeEvalAnalytics(evalSummary);
+
   return {
     total: records.length,
     asOf: period.asOf,
@@ -1360,11 +2263,12 @@ function computeStats(root, records, period, results) {
       evalTaggedTotal,
       envRows,
     },
+    evalAnalytics,
   };
 }
 
 /**
- * Deterministically generate or verify all 20 dual-theme bilingual SVG assets.
+ * Deterministically generate or verify all 32 dual-theme bilingual SVG assets.
  * @returns {{ files: string[], stale: string[], count: number }}
  */
 export function generateAssets(
@@ -1399,6 +2303,18 @@ export function generateAssets(
       outputs.set(
         `assets/taxonomy-matrix-${lang}-${theme}.svg`,
         renderTaxonomyMatrixSvg(lang, theme, stats),
+      );
+      outputs.set(
+        `assets/model-matrix-${lang}-${theme}.svg`,
+        renderModelMatrixSvg(lang, theme, stats),
+      );
+      outputs.set(
+        `assets/progress-dumbbell-${lang}-${theme}.svg`,
+        renderProgressDumbbellSvg(lang, theme, stats),
+      );
+      outputs.set(
+        `assets/method-adoption-${lang}-${theme}.svg`,
+        renderMethodAdoptionSvg(lang, theme, stats),
       );
     }
   }

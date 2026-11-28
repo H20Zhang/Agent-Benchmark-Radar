@@ -1,0 +1,168 @@
+{
+  "benchmark_id": "groupmembench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-gpt-5-judged-accuracy-unclea",
+      "primary": true,
+      "label": {
+        "zh": "全部类别 · GPT-5 评判准确率（%）；排除无法解析的判定",
+        "en": "All categories · GPT-5-judged accuracy (%); unclear verdicts excluded"
+      },
+      "task": "Evaluates memory in multi-party conversations where answers depend on speaker-grounded beliefs, group dynamics, and audience-specific language.",
+      "split": "All categories; filtered union of four domains; N not explicitly tabulated",
+      "protocol_version": "arXiv v1 / 2026-05-14 · Table 2, p.7",
+      "metric": {
+        "id": "gpt-5-judged-accuracy-unclear-verdicts-excluded",
+        "family": "accuracy",
+        "label": "GPT-5-judged accuracy (%); unclear verdicts excluded",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下为第 1 版精选事实。总体分数不是六个类别百分比的算术平均；类别最高分来自不同方法，不能把摘要三个数字拼成同一个系统的能力画像。",
+        "en": "Selected v1 facts. Overall is not the mean of the six displayed category percentages. Category maxima come from different methods, so the abstract’s three headline numbers are not one system profile."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.7），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.7); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "hind-all",
+          "method": "Hindsight / All categories",
+          "score": 46.01,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14498v1",
+          "source_locator": "Table 2, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-4o-mini ingestion where applicable; GPT-5 answerer; native retrieval budgets",
+          "model_id": null,
+          "method_name": "Hindsight / All categories"
+        },
+        {
+          "id": "bm-all",
+          "method": "BM25 / All categories",
+          "score": 43.22,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14498v1",
+          "source_locator": "Table 2, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-4o-mini ingestion where applicable; GPT-5 answerer; native retrieval budgets",
+          "model_id": null,
+          "method_name": "BM25 / All categories"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-gpt-5-judged-accuracy-unclea-2",
+      "primary": false,
+      "label": {
+        "zh": "知识更新 · GPT-5 评判准确率（%）；排除无法解析的判定",
+        "en": "Knowledge Update · GPT-5-judged accuracy (%); unclear verdicts excluded"
+      },
+      "task": "Evaluates memory in multi-party conversations where answers depend on speaker-grounded beliefs, group dynamics, and audience-specific language.",
+      "split": "Knowledge Update; filtered union of four domains; N not explicitly tabulated",
+      "protocol_version": "arXiv v1 / 2026-05-14 · Table 2, p.7",
+      "metric": {
+        "id": "gpt-5-judged-accuracy-unclear-verdicts-excluded",
+        "family": "accuracy",
+        "label": "GPT-5-judged accuracy (%); unclear verdicts excluded",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下为第 1 版精选事实。总体分数不是六个类别百分比的算术平均；类别最高分来自不同方法，不能把摘要三个数字拼成同一个系统的能力画像。",
+        "en": "Selected v1 facts. Overall is not the mean of the six displayed category percentages. Category maxima come from different methods, so the abstract’s three headline numbers are not one system profile."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.7），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.7); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "hip-update",
+          "method": "HippoRAG / Knowledge Update",
+          "score": 27.1,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14498v1",
+          "source_locator": "Table 2, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-4o-mini ingestion where applicable; GPT-5 answerer; native retrieval budgets",
+          "model_id": null,
+          "method_name": "HippoRAG / Knowledge Update"
+        },
+        {
+          "id": "hind-update",
+          "method": "Hindsight / Knowledge Update",
+          "score": 17.76,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14498v1",
+          "source_locator": "Table 2, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-4o-mini ingestion where applicable; GPT-5 answerer; native retrieval budgets",
+          "model_id": null,
+          "method_name": "Hindsight / Knowledge Update"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-gpt-5-judged-accuracy-unclea-3",
+      "primary": false,
+      "label": {
+        "zh": "术语歧义 · GPT-5 评判准确率（%）；排除无法解析的判定",
+        "en": "Term Ambiguity · GPT-5-judged accuracy (%); unclear verdicts excluded"
+      },
+      "task": "Evaluates memory in multi-party conversations where answers depend on speaker-grounded beliefs, group dynamics, and audience-specific language.",
+      "split": "Term Ambiguity; filtered union of four domains; N not explicitly tabulated",
+      "protocol_version": "arXiv v1 / 2026-05-14 · Table 2, p.7",
+      "metric": {
+        "id": "gpt-5-judged-accuracy-unclear-verdicts-excluded",
+        "family": "accuracy",
+        "label": "GPT-5-judged accuracy (%); unclear verdicts excluded",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下为第 1 版精选事实。总体分数不是六个类别百分比的算术平均；类别最高分来自不同方法，不能把摘要三个数字拼成同一个系统的能力画像。",
+        "en": "Selected v1 facts. Overall is not the mean of the six displayed category percentages. Category maxima come from different methods, so the abstract’s three headline numbers are not one system profile."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.7），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.7); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "hind-amb",
+          "method": "Hindsight / Term Ambiguity",
+          "score": 37.74,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14498v1",
+          "source_locator": "Table 2, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-4o-mini ingestion where applicable; GPT-5 answerer; native retrieval budgets",
+          "model_id": null,
+          "method_name": "Hindsight / Term Ambiguity"
+        }
+      ]
+    }
+  ]
+}

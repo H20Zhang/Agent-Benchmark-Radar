@@ -8,7 +8,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](inmind.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](inmind.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/inmind.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -17,9 +17,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07-27†` |
 | **Core Focus** | Tests whether an agent retrieves a personal fact when its relevance to a later query is mediated by world knowledge rather than semantic similarity. |
 | **Evaluation Facets** | `Long-term recall` · `User state and personalization` · `Conversation and long histories` · `Retrieval quality` · `Deterministic metric` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.24368) · [💻 Code](https://github.com/imlrz/InMind) · [📚 Citations: 0](https://www.semanticscholar.org/paper/1654c6adad236d9cb98d8b2d76264a3c82962515) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.24368) · [💻 Code](https://github.com/imlrz/InMind) · [📊 Results JSON](../data/results/inmind.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/1654c6adad236d9cb98d8b2d76264a3c82962515) |
 | **Related Benchmarks** | [PerMemSafe](permemsafe.en.md) · [LoCoMo-Plus](locomo-plus.en.md) · [MemoryArena](memoryarena.en.md) · [ImplicitMemBench](implicitmembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/inmind-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/inmind-light.svg" />
+  <img alt="InMind primary-track score comparison chart (Target recall (%))" src="../assets/charts/inmind-light.svg" width="100%" />
+</picture>
+
+<sub>Target recall (%) · 5 recorded entries · 1 backbone model · Best recorded: 100% (Backbone / GPT-5-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/inmind.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

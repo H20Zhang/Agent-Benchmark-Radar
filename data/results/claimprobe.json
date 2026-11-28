@@ -1,0 +1,177 @@
+{
+  "benchmark_id": "claimprobe",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-10-02",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "固定证据后，主张级指标确实改善",
+        "en": "Claim-level gains with fixed evidence"
+      },
+      "task": "Audits deep-research reports at claim-source granularity to distinguish unsupported claims, citation misattribution, uncited support, and missing necessary facts while holding retrieved evidence fixed for writer-side comparisons.",
+      "split": "Table2, sections4–5.2",
+      "protocol_version": "arXiv:2608.28643v1 · Table2, sections4–5.2",
+      "metric": {
+        "id": "hall-lower-better",
+        "family": "other",
+        "label": "Hall (%, lower better)",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "EDR宿主、GPT-5.5写作、GPT-5.4-mini评判，100题微平均；默认指标接受部分支持，严格版另算。",
+        "en": "EDR host, GPT-5.5 writing, GPT-5.4-mini judging, 100-task micro-average; default metrics accept partial support, with strict variants separate."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table2, sections4–5.2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table2, sections4–5.2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "default",
+          "method": "Default",
+          "score": 15.89,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/html/2608.28643v1",
+          "source_locator": "Table2, sections4–5.2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Default"
+        },
+        {
+          "id": "claimwriter",
+          "method": "ClaimWriter",
+          "score": 5.02,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/html/2608.28643v1",
+          "source_locator": "Table2, sections4–5.2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "ClaimWriter"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "三个宿主的整体评分都小幅下降",
+        "en": "Holistic scores decline slightly in all three hosts"
+      },
+      "task": "Audits deep-research reports at claim-source granularity to distinguish unsupported claims, citation misattribution, uncited support, and missing necessary facts while holding retrieved evidence fixed for writer-side comparisons.",
+      "split": "Table1, section5.1",
+      "protocol_version": "arXiv:2608.28643v1 · Table1, section5.1",
+      "metric": {
+        "id": "original-overall-01",
+        "family": "other",
+        "label": "Original Overall (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "RACE、GPT-5.5评判；原文题量50／100冲突未解决。每行只比较同一宿主的原写作模块和ClaimWriter。",
+        "en": "RACE with GPT-5.5 judging; the source's 50/100 task-count conflict is unresolved. Each row compares the original writer and ClaimWriter within one host."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table1, section5.1），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table1, section5.1); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "edr",
+          "method": "EDR",
+          "score": 0.544,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/html/2608.28643v1",
+          "source_locator": "Table1, section5.1",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "EDR"
+        },
+        {
+          "id": "ai-q",
+          "method": "AI-Q",
+          "score": 0.553,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/html/2608.28643v1",
+          "source_locator": "Table1, section5.1",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "AI-Q"
+        },
+        {
+          "id": "odr",
+          "method": "ODR",
+          "score": 0.54,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/html/2608.28643v1",
+          "source_locator": "Table1, section5.1",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "ODR"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "首次写作并非等预算对照",
+        "en": "Initial writing is not budget-matched"
+      },
+      "task": "Audits deep-research reports at claim-source granularity to distinguish unsupported claims, citation misattribution, uncited support, and missing necessary facts while holding retrieved evidence fixed for writer-side comparisons.",
+      "split": "Table7,AppendixE",
+      "protocol_version": "arXiv:2608.28643v1 · Table7,AppendixE",
+      "metric": {
+        "id": "input-tokens-report",
+        "family": "other",
+        "label": "Input tokens / report",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "EDR、GPT-5.5，每份报告的写作阶段平均；不含搜索、工具、查询或计划生成成本。",
+        "en": "EDR with GPT-5.5, per-report writing-stage averages; excludes search, tools, query generation and planning."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table7,AppendixE），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table7,AppendixE); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "default",
+          "method": "Default",
+          "score": 1019276,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/html/2608.28643v1",
+          "source_locator": "Table7,AppendixE",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Default"
+        },
+        {
+          "id": "claimwriter",
+          "method": "ClaimWriter",
+          "score": 9697825,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/html/2608.28643v1",
+          "source_locator": "Table7,AppendixE",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "ClaimWriter"
+        }
+      ]
+    }
+  ]
+}

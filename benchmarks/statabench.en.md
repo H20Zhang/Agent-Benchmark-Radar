@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](statabench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](statabench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/statabench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-06-22†` |
 | **Core Focus** | Evaluates statistical knowledge, tool-grounded practical analysis, and end-to-end open statistical modeling and reporting in one suite. |
 | **Evaluation Facets** | `End-to-end analytics` · `Statistics and causality` · `Business semantics and delivery` · `Documents and corpora` · `Answer quality` · `Trajectory quality` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.22977) · [💻 Code](https://github.com/youxin01/StatABench) · [📚 Citations: 0](https://www.semanticscholar.org/paper/237728a651e017c40279683f250603ee1329c8cd) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.22977) · [💻 Code](https://github.com/youxin01/StatABench) · [📊 Results JSON](../data/results/statabench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/237728a651e017c40279683f250603ee1329c8cd) |
 | **Related Benchmarks** | [CausalDS](causalds.en.md) · [TML-Bench](tml-bench.en.md) · [DSAEval](dsaeval.en.md) · [FDABench](fdabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/statabench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/statabench-light.svg" />
+  <img alt="StatABench primary-track score comparison chart (Accuracy (%))" src="../assets/charts/statabench-light.svg" width="100%" />
+</picture>
+
+<sub>Accuracy (%) · 7 recorded entries · 2 backbone models · Best recorded: 85.35% (CrewAI / DeepSeek-V3) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/statabench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

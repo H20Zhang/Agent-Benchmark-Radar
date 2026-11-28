@@ -8,7 +8,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](scivaliditybench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](scivaliditybench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/scivaliditybench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -16,9 +16,19 @@
 | --- | --- |
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-10-26` |
 | **Core Focus** | Tests whether remembered scientific facts remain admissible for decisions under selection, stopping, definition, absence and sunk-cost constraints. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.34767v1) · [💻 Code](https://github.com/SciValidityBench/SciValidityBench) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.34767v1) · [💻 Code](https://github.com/SciValidityBench/SciValidityBench) · [📊 Results JSON](../data/results/scivaliditybench.json) |
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MPBench](mpbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/scivaliditybench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/scivaliditybench-light.svg" />
+  <img alt="SciValidityBench primary-track score comparison chart (Raw scientific-use-valid decision rate)" src="../assets/charts/scivaliditybench-light.svg" width="100%" />
+</picture>
+
+<sub>Raw scientific-use-valid decision rate · 4 recorded entries · 4 backbone models · Best recorded: 0.798 (Direct · Qwen3-14B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/scivaliditybench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope

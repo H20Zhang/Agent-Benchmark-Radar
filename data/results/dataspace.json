@@ -37,7 +37,10 @@
           "score": 66.34,
           "date": "2026-08-01",
           "source": "https://arxiv.org/abs/2608.03451",
-          "context": "best paper result; harness spread at fixed backbone is 15.36 points"
+          "context": "best paper result; harness spread at fixed backbone is 15.36 points",
+          "model_id": null,
+          "method_name": "Best reported agent",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

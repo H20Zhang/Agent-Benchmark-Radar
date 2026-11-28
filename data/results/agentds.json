@@ -1,0 +1,92 @@
+{
+  "benchmark_id": "agentds",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results",
+      "primary": true,
+      "label": {
+        "zh": "精选定量证据 · 总体分位得分（0–1）",
+        "en": "Selected quantitative evidence · Overall quantile (0–1)"
+      },
+      "task": "Benchmarks AI-only and human-AI collaborative performance on domain-specific predictive data-science challenges across six industries.",
+      "split": "17 challenges / 6 domains",
+      "protocol_version": "arXiv 2603.19005v3 · 2026-06-03 · §2.6.2/Figure 2, p6; §2.6.2, p6; Appendix B, p21; §2.6.2, p6; Appendix A.2, p20; Figure 5, p9; §2.5, p5",
+      "metric": {
+        "id": "overall-quantile-01",
+        "family": "other",
+        "label": "Overall quantile (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "v3；全部 17 项挑战，六个领域分数等权。每项挑战按有效提交者计算分位得分，未提交记零；人类团队与 AI 的条件分别列出。",
+        "en": "V3; all 17 challenges, six equally weighted domain scores. Quantiles use each challenge’s successful-submitter pool; non-submissions score zero. Human and AI conditions are deliberately shown separately."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（§2.6.2/Figure 2, p6; §2.6.2, p6; Appendix B, p21; §2.6.2, p6; Appendix A.2, p20; Figure 5, p9; §2.5, p5），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (§2.6.2/Figure 2, p6; §2.6.2, p6; Appendix B, p21; §2.6.2, p6; Appendix A.2, p20; Figure 5, p9; §2.5, p5); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "morph",
+          "method": "Claude Opus 4.7 + MorphMind",
+          "score": 0.51,
+          "date": "2025-10-18",
+          "source": "https://arxiv.org/pdf/2603.19005v3",
+          "source_locator": "§2.6.2/Figure 2, p. 6",
+          "source_kind": "benchmark-paper",
+          "conditions": "10 min; best submitted result",
+          "model_id": "claude-opus-4-7",
+          "method_name": "MorphMind"
+        },
+        {
+          "id": "claudecode",
+          "method": "Claude Opus 4.7 + Claude Code",
+          "score": 0.458,
+          "date": "2025-10-18",
+          "source": "https://arxiv.org/pdf/2603.19005v3",
+          "source_locator": "§2.6.2, p. 6; Appendix B, p. 21",
+          "source_kind": "benchmark-paper",
+          "conditions": "10 min; CLI 2.1.30; best submitted result",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "direct",
+          "method": "GPT-5.5 · direct prompting",
+          "score": 0.415,
+          "date": "2025-10-18",
+          "source": "https://arxiv.org/pdf/2603.19005v3",
+          "source_locator": "§2.6.2, p. 6; Appendix A.2, p. 20",
+          "source_kind": "benchmark-paper",
+          "conditions": "One call; limited manual code repair",
+          "model_id": "gpt-5-5",
+          "method_name": "direct prompting"
+        },
+        {
+          "id": "team",
+          "method": "Best human–AI team",
+          "score": 0.86,
+          "date": "2025-10-18",
+          "source": "https://arxiv.org/pdf/2603.19005v3",
+          "source_locator": "Figure 5, p. 9; §2.5, p. 5",
+          "source_kind": "benchmark-paper",
+          "conditions": "10 days; up to 100 submissions/challenge",
+          "model_id": null,
+          "method_name": "Best human–AI team"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "benchmark_id": "agentfuel",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "查询类别间的差距",
+        "en": "Differences across query categories"
+      },
+      "task": "Introduces customizable end-to-end functional evaluations for conversational time-series agents, emphasizing domain-specific, stateful, and incident-specific queries.",
+      "split": "§5.1–5.2,pp7–8;Figures6–8,p9",
+      "protocol_version": "arXiv:2603.12483v1 · §5.1–5.2,pp7–8;Figures6–8,p9",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "三领域、六配置的查询类别汇总；每题每配置3次运行，类别分母不同，不是单个模型的分数。",
+        "en": "Pooled query-category results across three domains and six configurations; three runs per question/configuration, with different category denominators rather than one model's scores."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（§5.1–5.2,pp7–8;Figures6–8,p9），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (§5.1–5.2,pp7–8;Figures6–8,p9); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "stateless",
+          "method": "Stateless",
+          "score": 73,
+          "date": "2026-03-12",
+          "source": "https://arxiv.org/pdf/2603.12483v1",
+          "source_locator": "§5.1–5.2,pp7–8;Figures6–8,p9",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Stateless"
+        },
+        {
+          "id": "stateful-no-incident",
+          "method": "Stateful (no incident)",
+          "score": 34,
+          "date": "2026-03-12",
+          "source": "https://arxiv.org/pdf/2603.12483v1",
+          "source_locator": "§5.1–5.2,pp7–8;Figures6–8,p9",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Stateful (no incident)"
+        },
+        {
+          "id": "incident-specific",
+          "method": "Incident-specific",
+          "score": 10,
+          "date": "2026-03-12",
+          "source": "https://arxiv.org/pdf/2603.12483v1",
+          "source_locator": "§5.1–5.2,pp7–8;Figures6–8,p9",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Incident-specific"
+        }
+      ]
+    }
+  ]
+}

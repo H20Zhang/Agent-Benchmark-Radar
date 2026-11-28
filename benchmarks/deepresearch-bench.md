@@ -21,6 +21,16 @@
 | **相关评测** | [BrowseComp-Plus](browsecomp-plus.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [AutoResearchBench](autoresearchbench.md) · [MC-Search](mc-search.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/deepresearch-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/deepresearch-bench-light.svg" />
+  <img alt="DeepResearch Bench 主轨道成绩对比图（RACE Overall）" src="../assets/charts/deepresearch-bench-light.svg" width="100%" />
+</picture>
+
+<sub>RACE Overall · 12 条已记录结果 · 1 个骨干模型 · 已记录最佳：48.88（Deep Research / Gemini 2.5 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/deepresearch-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

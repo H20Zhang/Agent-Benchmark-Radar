@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](memtrapbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](memtrapbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/memtrapbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-20` |
 | **核心考察** | 对同一问题比较有记忆与无记忆设置，检验相关历史是否导致推理固着或信念扭曲。 |
 | **评测维度** | `状态更新` · `生命周期完整性` · `对话与长期历史` · `鲁棒性与安全` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.20202) · [📚 引用 0](https://www.semanticscholar.org/paper/736d61825a5afed4c85b227951a9880d01e2299f) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.20202) · [📊 结构化结果 JSON](../data/results/memtrapbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/736d61825a5afed4c85b227951a9880d01e2299f) |
 | **相关评测** | [PerMemSafe](permemsafe.md) · [EAL-Bench](eal-bench.md) · [MemEvoBench](memevobench.md) · [The Memory Trust Gap](memory-trust-gap.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memtrapbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memtrapbench-light.svg" />
+  <img alt="MemTrapBench 主轨道成绩对比图（Average）" src="../assets/charts/memtrapbench-light.svg" width="100%" />
+</picture>
+
+<sub>Average · 11 条已记录结果 · 2 个骨干模型 · 已记录最佳：85.16（wo/Mem） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memtrapbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

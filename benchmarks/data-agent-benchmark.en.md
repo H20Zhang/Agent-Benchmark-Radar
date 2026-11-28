@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [KramaBench](kramabench.en.md) · [DA-Code](da-code.en.md) · [DataSpace](dataspace.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/data-agent-benchmark-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/data-agent-benchmark-light.svg" />
+  <img alt="Data Agent Benchmark (DAB) primary-track score comparison chart (Pass@1)" src="../assets/charts/data-agent-benchmark-light.svg" width="100%" />
+</picture>
+
+<sub>Pass@1 (%) · 35 recorded entries · 16 backbone models · Best recorded: 87.9% (Camber · tuned · hints · n=5 / Claude Opus 5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/data-agent-benchmark.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](di-bench-data-intelligence.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](di-bench-data-intelligence.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/di-bench-data-intelligence.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-09-04` |
 | **Core Focus** | Tests analytical computation with retrieved business rules using executable ground truth and a graph-based benchmark-generation protocol. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.05776) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.05776) · [📊 Results JSON](../data/results/di-bench-data-intelligence.json) |
 | **Related Benchmarks** | [MLE-bench](mle-bench.en.md) · [Spider](spider.en.md) · [BIRD](bird.en.md) · [MLAgentBench](mlagentbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/di-bench-data-intelligence-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/di-bench-data-intelligence-light.svg" />
+  <img alt="DI-Bench (Data Intelligence) primary-track score comparison chart (Overall accuracy (%))" src="../assets/charts/di-bench-data-intelligence-light.svg" width="100%" />
+</picture>
+
+<sub>Overall accuracy (%) · 9 recorded entries · 3 backbone models · Best recorded: 57.9% (Direct · Claude Opus 4.6) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/di-bench-data-intelligence.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

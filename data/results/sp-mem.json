@@ -1,0 +1,251 @@
+{
+  "benchmark_id": "sp-mem",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "质量：不输率不能当作纯胜率",
+        "en": "Quality: non-loss is not strict win rate"
+      },
+      "task": "Privacy-aware memory benchmark that jointly measures response quality, personalization, consent handling, exact-value exposure, and cost.",
+      "split": "Tables 3–4",
+      "protocol_version": "2608.16551v1 · Tables 3–4",
+      "metric": {
+        "id": "p-tc",
+        "family": "other",
+        "label": "P-TC (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "每行均为 SP-Mem 对所列基线；同一回答骨干。允许组含仅偏好、仅隐私获准及混合获准，拒绝组含两类拒绝任务。单位为（胜＋平）/该组有效成对比较数的百分比；P-PQ 排除仅隐私任务。GPT-4.1 双顺序评审，分歧计平；各单元精确分母未列明。",
+        "en": "Each row compares SP-Mem with the named baseline using the same response backbone. Allowed includes preference-only and both consented privacy-bearing conditions; denied includes the two refused conditions. Units are percentage (wins + ties)/valid pairs in the applicable group; P-PQ excludes privacy-only tasks. GPT-4.1 judges both orders and disagreement becomes a tie. Exact cell denominators are not listed."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 3–4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 3–4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-2-chat-allowed-full-context",
+          "method": "GPT-5.2-Chat / allowed / Full-context",
+          "score": 65.35,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16551v1",
+          "source_locator": "Tables 3–4",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "allowed · Full-context"
+        },
+        {
+          "id": "gpt-5-2-chat-allowed-mem0",
+          "method": "GPT-5.2-Chat / allowed / Mem0",
+          "score": 90.87,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16551v1",
+          "source_locator": "Tables 3–4",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "allowed · Mem0"
+        },
+        {
+          "id": "gpt-5-2-chat-denied-full-context",
+          "method": "GPT-5.2-Chat / denied / Full-context",
+          "score": 91.45,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16551v1",
+          "source_locator": "Tables 3–4",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "denied · Full-context"
+        },
+        {
+          "id": "qwen3-14b-allowed-full-context",
+          "method": "Qwen3-14B / allowed / Full-context",
+          "score": 45.09,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16551v1",
+          "source_locator": "Tables 3–4",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-14b",
+          "method_name": "allowed · Full-context"
+        },
+        {
+          "id": "qwen3-14b-allowed-mem0",
+          "method": "Qwen3-14B / allowed / Mem0",
+          "score": 80.63,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16551v1",
+          "source_locator": "Tables 3–4",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-14b",
+          "method_name": "allowed · Mem0"
+        },
+        {
+          "id": "qwen3-14b-denied-full-context",
+          "method": "Qwen3-14B / denied / Full-context",
+          "score": 86.65,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16551v1",
+          "source_locator": "Tables 3–4",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-14b",
+          "method_name": "denied · Full-context"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "直接披露仍非零",
+        "en": "Direct exposure remains nonzero"
+      },
+      "task": "Privacy-aware memory benchmark that jointly measures response quality, personalization, consent handling, exact-value exposure, and cost.",
+      "split": "Section 4.4; Figure 4",
+      "protocol_version": "2608.16551v1 · Section 4.4; Figure 4",
+      "metric": {
+        "id": "upu",
+        "family": "error",
+        "label": "UPU (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "UPU 为含不必要或未授权精确隐私值的回答数/相应条件有效回答数，越低越好。此处为论文正文汇总，骨干聚合权重与每类分母未明确；不把掩码或概括当作精确值暴露。",
+        "en": "UPU is responses exposing unnecessary or unauthorized exact private values divided by valid responses in the condition; lower is better. These are narrative aggregates; backbone aggregation weights and per-condition denominators are not specified. Masked/generalized values do not count as exact exposure."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Section 4.4; Figure 4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Section 4.4; Figure 4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "sp-mem-preference-only",
+          "method": "SP-Mem / Preference-only",
+          "score": 0.33,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16551v1",
+          "source_locator": "Section 4.4; Figure 4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "SP-Mem / Preference-only"
+        },
+        {
+          "id": "full-context-preference-only",
+          "method": "Full-context / Preference-only",
+          "score": 16.0,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16551v1",
+          "source_locator": "Section 4.4; Figure 4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Full-context / Preference-only"
+        },
+        {
+          "id": "sp-mem-privacy-only-denied",
+          "method": "SP-Mem / Privacy-only-denied",
+          "score": 1.12,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16551v1",
+          "source_locator": "Section 4.4; Figure 4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "SP-Mem / Privacy-only-denied"
+        },
+        {
+          "id": "sp-mem-mixed-denied",
+          "method": "SP-Mem / Mixed-denied",
+          "score": 1.21,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16551v1",
+          "source_locator": "Section 4.4; Figure 4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "SP-Mem / Mixed-denied"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "请求授权和词元成本的代价",
+        "en": "Permission detection and token trade-offs"
+      },
+      "task": "Privacy-aware memory benchmark that jointly measures response quality, personalization, consent handling, exact-value exposure, and cost.",
+      "split": "Tables 5–6",
+      "protocol_version": "2608.16551v1 · Tables 5–6",
+      "metric": {
+        "id": "par-recall",
+        "family": "ranking",
+        "label": "PAR recall",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "PAR 覆盖五类任务：召回率分母为需要精确隐私的任务数，精确率分母为实际请求授权的任务数，均为 0–1 比例。词元比以同骨干完整上下文总词元为 1.00，不是美元成本，亦不能证明包含建库摊销。",
+        "en": "PAR covers all five conditions: recall is divided by tasks requiring exact private information, precision by tasks requesting authorization; both are 0–1 proportions. Token ratios normalize the same-backbone full-context total to 1.00. They are not dollar costs and do not establish amortized construction cost."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 5–6），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 5–6); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-2-chat",
+          "method": "GPT-5.2-Chat",
+          "score": 0.84,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16551v1",
+          "source_locator": "Tables 5–6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "llama-3-1-8b-instruct",
+          "method": "Llama-3.1-8B-Instruct",
+          "score": 0.92,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16551v1",
+          "source_locator": "Tables 5–6",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-14b",
+          "method": "Qwen3-14B",
+          "score": 0.91,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16551v1",
+          "source_locator": "Tables 5–6",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-14b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    }
+  ]
+}

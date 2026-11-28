@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](ontologybench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](ontologybench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/ontologybench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-09-08` |
 | **核心考察** | 测稠密检索能否满足本体定义的概念、关系及表型合取约束，而不只是找到语义相似文本。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.08174) · [💻 代码](https://github.com/cindyzhangxy/OntologyBench) · [📦 数据](https://huggingface.co/datasets/cxyzhang/OntologyBench) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.08174) · [💻 代码](https://github.com/cindyzhangxy/OntologyBench) · [📦 数据](https://huggingface.co/datasets/cxyzhang/OntologyBench) · [📊 结构化结果 JSON](../data/results/ontologybench.json) |
 | **相关评测** | [Q2D-Web](q2d-web.md) · [BRIGHT](bright.md) · [BEIR](beir.md) · [KILT](kilt.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/ontologybench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/ontologybench-light.svg" />
+  <img alt="OntologyBench 主轨道成绩对比图（Phenotype-definition nDCG@10）" src="../assets/charts/ontologybench-light.svg" width="100%" />
+</picture>
+
+<sub>Phenotype-definition nDCG@10 · 7 条已记录结果 · 3 个骨干模型 · 已记录最佳：0.864 nDCG@10（Grounding-only fine-tuning） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/ontologybench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

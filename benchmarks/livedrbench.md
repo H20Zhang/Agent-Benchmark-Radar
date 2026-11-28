@@ -8,7 +8,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](livedrbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](livedrbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/livedrbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -16,9 +16,19 @@
 | --- | --- |
 | **领域与演进阶段** | RAG / Agentic Retrieval · ↗ 过渡 (Transition) · `2025-08-06` |
 | **核心考察** | 把广泛研究表示为结构化主张发现，以精确率、召回率和 F1 评分，而非评价长报告文风。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2508.04183) · [💻 代码](https://github.com/microsoft/LiveDRBench) · [📦 数据](https://huggingface.co/datasets/microsoft/LiveDRBench) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2508.04183) · [💻 代码](https://github.com/microsoft/LiveDRBench) · [📦 数据](https://huggingface.co/datasets/microsoft/LiveDRBench) · [📊 结构化结果 JSON](../data/results/livedrbench.json) |
 | **相关评测** | [BEIR](beir.md) · [KILT](kilt.md) · [RGB](rgb.md) · [BRIGHT](bright.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/livedrbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/livedrbench-light.svg" />
+  <img alt="LiveDRBench 主轨道成绩对比图（Category macro F1）" src="../assets/charts/livedrbench-light.svg" width="100%" />
+</picture>
+
+<sub>Category macro F1 · 6 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.555 F1（OpenAI Deep Research） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/livedrbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

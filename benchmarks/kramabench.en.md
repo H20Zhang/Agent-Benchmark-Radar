@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](kramabench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](kramabench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/kramabench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Data Agents · ↗ Transition · `2025-06-06†` |
 | **Core Focus** | Evaluates end-to-end data-to-insight pipelines that must discover, clean, integrate, analyze, and model messy heterogeneous data-lake files. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `Data understanding and exploration` · `Databases and tables` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.06541) · [💻 Code](https://github.com/mitdbg/Kramabench) · [📦 Data](https://huggingface.co/datasets/eugenie-y/KramaBench) · [🌐 Project](https://kramabench.org/) · [📚 Citations: 32](https://www.semanticscholar.org/paper/80ef8f88487dadb5573e16af7d75fec35695955b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.06541) · [💻 Code](https://github.com/mitdbg/Kramabench) · [📦 Data](https://huggingface.co/datasets/eugenie-y/KramaBench) · [🌐 Project](https://kramabench.org/) · [📊 Results JSON](../data/results/kramabench.json) · [📚 Citations: 32](https://www.semanticscholar.org/paper/80ef8f88487dadb5573e16af7d75fec35695955b) |
 | **Related Benchmarks** | [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [DA-Code](da-code.en.md) · [DataSciBench](datascibench.en.md) · [DSAEval](dsaeval.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/kramabench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/kramabench-light.svg" />
+  <img alt="KramaBench primary-track score comparison chart (Full score (0–100))" src="../assets/charts/kramabench-light.svg" width="100%" />
+</picture>
+
+<sub>Full score (0–100) · 3 recorded entries · 2 backbone models · Best recorded: 55.83 (smolagents DR / Claude 3.7 Sonnet) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/kramabench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

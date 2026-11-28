@@ -42,7 +42,10 @@
           "score": 0.6506,
           "date": "2024-01-27",
           "date_basis": "paper-v1-publication; execution date unknown",
-          "source": "https://arxiv.org/pdf/2401.15391v1"
+          "source": "https://arxiv.org/pdf/2401.15391v1",
+          "model_id": null,
+          "method_name": "voyage-02",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -80,7 +83,10 @@
           "score": 0.7467,
           "date": "2024-01-27",
           "date_basis": "paper-v1-publication; execution date unknown",
-          "source": "https://arxiv.org/pdf/2401.15391v1"
+          "source": "https://arxiv.org/pdf/2401.15391v1",
+          "model_id": null,
+          "method_name": "voyage-02 + bge-reranker-large",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

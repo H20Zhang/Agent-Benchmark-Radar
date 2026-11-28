@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](cess-evidence-selection.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](cess-evidence-selection.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/cess-evidence-selection.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-09-30` |
 | **核心考察** | 审计自适应选择的证据能否代表固定文献池，区分候选池证据方向估计与搜索策略配对干预的效应。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.39026v1) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.39026v1) · [📊 结构化结果 JSON](../data/results/cess-evidence-selection.json) |
 | **相关评测** | [BEIR](beir.md) · [KILT](kilt.md) · [RGB](rgb.md) · [BRIGHT](bright.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/cess-evidence-selection-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/cess-evidence-selection-light.svg" />
+  <img alt="CESS / Evidence-selection audit 主轨道成绩对比图（MAE）" src="../assets/charts/cess-evidence-selection-light.svg" width="100%" />
+</picture>
+
+<sub>MAE ↓ · 4 条已记录结果 · 已记录最佳：0.2287 MAE（CESS） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/cess-evidence-selection.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与发布状态

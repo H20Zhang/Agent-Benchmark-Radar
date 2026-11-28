@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](commercial-tax.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](commercial-tax.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/commercial-tax.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-17` |
 | **核心考察** | 将嵌入模型分数与许可、查询格式、索引构造和部署成本绑定，审计检索结果的可复现性。 |
 | **评测维度** | `相关性与召回` · `轨迹诊断` · `文档与语料库` · `检索质量` · `效率与成本` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.16096) · [💻 代码](https://github.com/Toryx-AI/commercial-tax-multihop-retrieval) · [📦 数据](https://doi.org/10.5281/zenodo.21972866) · [📚 引用 0](https://www.semanticscholar.org/paper/dbf7381f90bc0603aa5f16c8e6ebb3c30f5fc8be) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.16096) · [💻 代码](https://github.com/Toryx-AI/commercial-tax-multihop-retrieval) · [📦 数据](https://doi.org/10.5281/zenodo.21972866) · [📊 结构化结果 JSON](../data/results/commercial-tax.json) · [📚 引用 0](https://www.semanticscholar.org/paper/dbf7381f90bc0603aa5f16c8e6ebb3c30f5fc8be) |
 | **相关评测** | [MC-Search](mc-search.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [ClaimProbe](claimprobe.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/commercial-tax-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/commercial-tax-light.svg" />
+  <img alt="The Commercial Tax 主轨道成绩对比图（Recall@5 percent）" src="../assets/charts/commercial-tax-light.svg" width="100%" />
+</picture>
+
+<sub>Recall@5 percent (%) · 10 条已记录结果 · 1 个骨干模型 · 已记录最佳：69.79%（Nemotron-3-Embed-8B · [-0.94, +1.43]） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/commercial-tax.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

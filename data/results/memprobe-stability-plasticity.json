@@ -38,7 +38,10 @@
           "date_basis": "arXiv v1 report date; experiment execution date not established",
           "source": "https://arxiv.org/html/2609.30558v1",
           "source_locator": "Table 1, main-suite overall probe accuracy; rounded as reported",
-          "comparison_scope": "This adapter and suite only; unequal evidence budgets, ingestion reliability and metadata access prevent causal cross-system ranking."
+          "comparison_scope": "This adapter and suite only; unequal evidence budgets, ingestion reliability and metadata access prevent causal cross-system ranking.",
+          "model_id": "gemini-3-flash",
+          "method_name": "A-MEM",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -73,7 +76,10 @@
           "date_basis": "arXiv v1 report date; experiment execution date not established",
           "source": "https://arxiv.org/html/2609.30558v1",
           "source_locator": "Table 1, main-suite overall probe accuracy; rounded as reported",
-          "comparison_scope": "This adapter and suite only; unequal evidence budgets, ingestion reliability and metadata access prevent causal cross-system ranking."
+          "comparison_scope": "This adapter and suite only; unequal evidence budgets, ingestion reliability and metadata access prevent causal cross-system ranking.",
+          "model_id": "gemini-3-flash",
+          "method_name": "Cognee",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -108,7 +114,10 @@
           "date_basis": "arXiv v1 report date; experiment execution date not established",
           "source": "https://arxiv.org/html/2609.30558v1",
           "source_locator": "Table 1, main-suite overall probe accuracy; rounded as reported",
-          "comparison_scope": "This adapter and suite only; unequal evidence budgets, ingestion reliability and metadata access prevent causal cross-system ranking."
+          "comparison_scope": "This adapter and suite only; unequal evidence budgets, ingestion reliability and metadata access prevent causal cross-system ranking.",
+          "model_id": "gemini-3-flash",
+          "method_name": "Graphiti",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -143,7 +152,10 @@
           "date_basis": "arXiv v1 report date; experiment execution date not established",
           "source": "https://arxiv.org/html/2609.30558v1",
           "source_locator": "Table 1, main-suite overall probe accuracy; rounded as reported",
-          "comparison_scope": "This adapter and suite only; unequal evidence budgets, ingestion reliability and metadata access prevent causal cross-system ranking."
+          "comparison_scope": "This adapter and suite only; unequal evidence budgets, ingestion reliability and metadata access prevent causal cross-system ranking.",
+          "model_id": "gemini-3-flash",
+          "method_name": "LangMem",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -178,7 +190,10 @@
           "date_basis": "arXiv v1 report date; experiment execution date not established",
           "source": "https://arxiv.org/html/2609.30558v1",
           "source_locator": "Table 1, main-suite overall probe accuracy; rounded as reported",
-          "comparison_scope": "This adapter and suite only; unequal evidence budgets, ingestion reliability and metadata access prevent causal cross-system ranking."
+          "comparison_scope": "This adapter and suite only; unequal evidence budgets, ingestion reliability and metadata access prevent causal cross-system ranking.",
+          "model_id": "gemini-3-flash",
+          "method_name": "MemoryOS",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -213,7 +228,10 @@
           "date_basis": "arXiv v1 report date; experiment execution date not established",
           "source": "https://arxiv.org/html/2609.30558v1",
           "source_locator": "Table 1, main-suite overall probe accuracy; rounded as reported",
-          "comparison_scope": "This adapter and suite only; unequal evidence budgets, ingestion reliability and metadata access prevent causal cross-system ranking."
+          "comparison_scope": "This adapter and suite only; unequal evidence budgets, ingestion reliability and metadata access prevent causal cross-system ranking.",
+          "model_id": "gemini-3-flash",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

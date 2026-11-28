@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](sage.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](sage.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/sage.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-02-05†` |
 | **Core Focus** | Benchmarks scientific-literature retrieval for deep-research agents on targeted paper finding and open-ended evidence collection over a controlled corpus. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Documents and corpora` · `Code and research workspaces` · `Retrieval quality` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.05975) · [💻 Code](https://github.com/HughieHu/Sage) · [📚 Citations: 4](https://www.semanticscholar.org/paper/9ca391c5c9e7a7f482408a405f1eeea7dd2c02b7) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.05975) · [💻 Code](https://github.com/HughieHu/Sage) · [📊 Results JSON](../data/results/sage.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/9ca391c5c9e7a7f482408a405f1eeea7dd2c02b7) |
 | **Related Benchmarks** | [Bright-Pro](bright-pro.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/sage-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/sage-light.svg" />
+  <img alt="SAGE primary-track score comparison chart (Short EM)" src="../assets/charts/sage-light.svg" width="100%" />
+</picture>
+
+<sub>Short EM (%) · 5 recorded entries · Best recorded: 81.2% (BM25) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/sage.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

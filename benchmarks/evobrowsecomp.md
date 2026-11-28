@@ -21,6 +21,16 @@
 | **相关评测** | [MERRIN](merrin.md) · [LiveBrowseComp](livebrowsecomp.md) · [MC-Search](mc-search.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/evobrowsecomp-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/evobrowsecomp-light.svg" />
+  <img alt="EvoBrowseComp 主轨道成绩对比图（Accuracy）" src="../assets/charts/evobrowsecomp-light.svg" width="100%" />
+</picture>
+
+<sub>Accuracy (%) · 44 条已记录结果 · 11 个骨干模型 · 已记录最佳：44.8%（直连 · Claude Opus 4.6） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/evobrowsecomp.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

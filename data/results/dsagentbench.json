@@ -36,7 +36,10 @@
           "model": "Paper best",
           "score": 56.7,
           "date": "2026-08-01",
-          "source": "https://arxiv.org/abs/2608.10366"
+          "source": "https://arxiv.org/abs/2608.10366",
+          "model_id": null,
+          "method_name": "Best reported agent",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](claimprobe.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](claimprobe.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/claimprobe.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-12` |
 | **Core Focus** | Audits deep-research reports at claim-source granularity to distinguish unsupported claims, citation misattribution, uncited support, and missing necessary facts while holding retrieved evidence fixed for writer-side comparisons. |
 | **Evaluation Facets** | `Relevance and recall` · `Trajectory diagnosis` · `Documents and corpora` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Retrieval quality` · `Deterministic metric` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.28643) · [💻 Code](https://github.com/SalesforceAIResearch/claimwriter-deep-research) · [📚 Citations: 0](https://www.semanticscholar.org/paper/8e5a72a020b385eafdf54a2d5806f660d2a3862c) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.28643) · [💻 Code](https://github.com/SalesforceAIResearch/claimwriter-deep-research) · [📊 Results JSON](../data/results/claimprobe.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/8e5a72a020b385eafdf54a2d5806f660d2a3862c) |
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [BrowseComp-Plus](browsecomp-plus.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/claimprobe-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/claimprobe-light.svg" />
+  <img alt="ClaimProbe primary-track score comparison chart (Hall (%, lower better))" src="../assets/charts/claimprobe-light.svg" width="100%" />
+</picture>
+
+<sub>Hall (%, lower better) · 7 recorded entries · Best recorded: 15.89 (Default) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/claimprobe.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

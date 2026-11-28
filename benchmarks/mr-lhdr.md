@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](mr-lhdr.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](mr-lhdr.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/mr-lhdr.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-09-10` |
 | **核心考察** | 测长程多模态研究的最终答案，以及受前置依赖约束的中间结论覆盖。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.11318) · [💻 代码](https://github.com/minghaoguo20/Mr-LHDR) · [📦 数据](https://huggingface.co/datasets/Henryeahhh/Mr-LHDR) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.11318) · [💻 代码](https://github.com/minghaoguo20/Mr-LHDR) · [📦 数据](https://huggingface.co/datasets/Henryeahhh/Mr-LHDR) · [📊 结构化结果 JSON](../data/results/mr-lhdr.json) |
 | **相关评测** | [LoHoSearch](lohosearch.md) · [BrowseComp](browsecomp.md) · [GISA](gisa.md) · [LiveBrowseComp](livebrowsecomp.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mr-lhdr-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mr-lhdr-light.svg" />
+  <img alt="Mr.LHDR 主轨道成绩对比图（OA percent）" src="../assets/charts/mr-lhdr-light.svg" width="100%" />
+</picture>
+
+<sub>OA percent (%) · 6 条已记录结果 · 3 个骨干模型 · 已记录最佳：43.1%（search+image / GPT-5.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mr-lhdr.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

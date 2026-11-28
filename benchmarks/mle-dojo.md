@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](mle-dojo.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](mle-dojo.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/mle-dojo.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Data Agents · ↗ 过渡 (Transition) · `2025-05-12` |
 | **核心考察** | 在 Gym 风格环境中，利用代码执行、错误和 HumanRank 反馈迭代机器学习工程任务。 |
 | **评测维度** | `ML Engineering` · `对话与长期历史` · `代码与研究仓库` · `执行成功` · `轨迹质量` · `效率与成本` · `可执行验证` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2505.07782) · [💻 代码](https://github.com/MLE-Dojo/MLE-Dojo) · [📚 引用 26](https://www.semanticscholar.org/paper/13b3a820b0d8cf00d20ce647761e736db5c9876c) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2505.07782) · [💻 代码](https://github.com/MLE-Dojo/MLE-Dojo) · [📊 结构化结果 JSON](../data/results/mle-dojo.json) · [📚 引用 26](https://www.semanticscholar.org/paper/13b3a820b0d8cf00d20ce647761e736db5c9876c) |
 | **相关评测** | [DA-Code](da-code.md) · [DeltaML-Bench](deltaml-bench.md) · [DSGym](dsgym.md) · [TML-Bench](tml-bench.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mle-dojo-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mle-dojo-light.svg" />
+  <img alt="MLE-Dojo 主轨道成绩对比图（Mean HumanRank (%)）" src="../assets/charts/mle-dojo-light.svg" width="100%" />
+</picture>
+
+<sub>Mean HumanRank (%) · 4 条已记录结果 · 3 个骨干模型 · 已记录最佳：42.64%（Tabular / Gemini 2.5 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mle-dojo.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

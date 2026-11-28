@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](lit-ragbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](lit-ragbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/lit-ragbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2025-10-22†` |
 | **核心考察** | 在已给定检索上下文时，考察生成器的逻辑、整合、表格、推理与拒答能力。 |
 | **评测维度** | `推理密集检索` · `数据库与表格` · `代码与研究仓库` · `确定性指标` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.06198) · [💻 代码](https://github.com/Koki-Itai/LIT-RAGBench) · [📦 数据](https://huggingface.co/datasets/neoai-inc/LIT-RAGBench) · [📚 引用 0](https://www.semanticscholar.org/paper/27b75e7545e0addc766dd10464b1350846f4188d) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.06198) · [💻 代码](https://github.com/Koki-Itai/LIT-RAGBench) · [📦 数据](https://huggingface.co/datasets/neoai-inc/LIT-RAGBench) · [📊 结构化结果 JSON](../data/results/lit-ragbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/27b75e7545e0addc766dd10464b1350846f4188d) |
 | **相关评测** | [Bright-Pro](bright-pro.md) · [LoHoSearch](lohosearch.md) · [MC-Search](mc-search.md) · [GISA](gisa.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/lit-ragbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/lit-ragbench-light.svg" />
+  <img alt="LIT-RAGBench 主轨道成绩对比图（Abstention accuracy）" src="../assets/charts/lit-ragbench-light.svg" width="100%" />
+</picture>
+
+<sub>Abstention accuracy · 5 条已记录结果 · 3 个骨干模型 · 已记录最佳：0.967（直连 · Claude Sonnet 4） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/lit-ragbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

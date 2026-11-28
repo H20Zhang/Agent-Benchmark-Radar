@@ -1,0 +1,142 @@
+{
+  "benchmark_id": "das-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "相同 21 个 CS 主题上的结果",
+        "en": "Results on the same twenty-one CS topics"
+      },
+      "task": "Academic-survey benchmark and evaluator that score literature coverage, taxonomy, claims, citations, discourse, and rendered artifact quality.",
+      "split": "Table A16, Appendix F.1, PDF p. 31",
+      "protocol_version": "arXiv 2608.18034v1 · 2026-08-18 · Table A16, Appendix F.1, PDF p. 31",
+      "metric": {
+        "id": "bsc-15",
+        "family": "other",
+        "label": "BSC (1–5)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          1,
+          5
+        ]
+      },
+      "conditions": {
+        "zh": "主 judge Qwen3.5，21 主题逐项平均后等权合并 16 项。DAS 与 Naive RAG 使用同 300 候选表示；AutoSurvey 保留其 530K 文献库。因此主题与主干匹配，检索资源、流程及成本未全匹配。",
+        "en": "Main Qwen3.5 judge, per-criterion means over twenty-one topics and equal aggregation of sixteen criteria. DAS/Naive RAG share three hundred candidate representations; AutoSurvey retains its 530K corpus. Topics/backbone match, but retrieval resources, workflow and costs do not all match."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table A16, Appendix F.1, PDF p. 31），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table A16, Appendix F.1, PDF p. 31); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "das",
+          "method": "DAS",
+          "score": 3.87,
+          "date": "2026-08-07",
+          "source": "https://arxiv.org/pdf/2608.18034v1",
+          "source_locator": "Table A16, Appendix F.1, PDF p. 31",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "DAS"
+        },
+        {
+          "id": "naive-rag",
+          "method": "Naive RAG",
+          "score": 3.67,
+          "date": "2026-08-07",
+          "source": "https://arxiv.org/pdf/2608.18034v1",
+          "source_locator": "Table A16, Appendix F.1, PDF p. 31",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Naive RAG"
+        },
+        {
+          "id": "autosurvey",
+          "method": "AutoSurvey",
+          "score": 3.81,
+          "date": "2026-08-07",
+          "source": "https://arxiv.org/pdf/2608.18034v1",
+          "source_locator": "Table A16, Appendix F.1, PDF p. 31",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "AutoSurvey"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "局部修复的质量／成本取舍",
+        "en": "Quality/cost trade-offs in scoped repair"
+      },
+      "task": "Academic-survey benchmark and evaluator that score literature coverage, taxonomy, claims, citations, discourse, and rendered artifact quality.",
+      "split": "Table 4 and Appendix F.3, PDF pp. 9,31–32",
+      "protocol_version": "arXiv 2608.18034v1 · 2026-08-18 · Table 4 and Appendix F.3, PDF pp. 9,31–32",
+      "metric": {
+        "id": "review-pass-rate",
+        "family": "other",
+        "label": "Review pass rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "30 个主题，从相同审核前状态开始，模型、提示、最多三轮预算和确定性检查一致。通过率分母是受审小节，表示在预算内获得 Reviewer PASS；不是事实正确的主张比例，也不是全部成本。",
+        "en": "Thirty topics, identical pre-review checkpoints, model, prompts, three-round limit and deterministic checker. Pass rate divides reviewed subsections that obtain Reviewer PASS within budget by reviewed subsections; it is neither factual-claim accuracy nor total pipeline cost."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4 and Appendix F.3, PDF pp. 9,31–32），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4 and Appendix F.3, PDF pp. 9,31–32); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "direct-edit-only",
+          "method": "Direct Edit Only",
+          "score": 58.42,
+          "date": "2026-08-07",
+          "source": "https://arxiv.org/pdf/2608.18034v1",
+          "source_locator": "Table 4 and Appendix F.3, PDF pp. 9,31–32",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Direct Edit Only"
+        },
+        {
+          "id": "paragraph-replan-only",
+          "method": "Paragraph Replan Only",
+          "score": 53.69,
+          "date": "2026-08-07",
+          "source": "https://arxiv.org/pdf/2608.18034v1",
+          "source_locator": "Table 4 and Appendix F.3, PDF pp. 9,31–32",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Paragraph Replan Only"
+        },
+        {
+          "id": "full-das",
+          "method": "Full DAS",
+          "score": 74.59,
+          "date": "2026-08-07",
+          "source": "https://arxiv.org/pdf/2608.18034v1",
+          "source_locator": "Table 4 and Appendix F.3, PDF pp. 9,31–32",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Full DAS"
+        }
+      ]
+    }
+  ]
+}

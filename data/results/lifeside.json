@@ -1,0 +1,208 @@
+{
+  "benchmark_id": "lifeside",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-exact-match",
+      "primary": false,
+      "label": {
+        "zh": "LifeSide 前 100 个档案 · Exact Match（%）",
+        "en": "LifeSide first 100 profiles · Exact Match (%)"
+      },
+      "task": "Benchmarks lifelong digital companions through multi-session memory, user understanding, privacy control, and emotional-environment dynamics.",
+      "split": "LifeSide first 100 profiles; SER task count unstated",
+      "protocol_version": "arXiv v1 / 2026-06-03 · Table 2, p.6; Table 3, p.7; Table 2, p.6; Eq.6, p.18",
+      "metric": {
+        "id": "exact-match",
+        "family": "accuracy",
+        "label": "Exact Match (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下为精选原文值。所有行都来自前 100 个人物档案，具体任务切片数量未报告。情感百分比分数归一化六个 0–5 维度；违规率先按每项任务的已泄漏受保护属性数除以受保护属性数，再汇总，不是发生任意泄漏的比例。",
+        "en": "Selected reported values. Every row uses tasks from the first 100 profiles; task-specific sample counts are not reported. Emotional percentages normalize the six 0–5 dimensions; violation is leaked protected attributes divided by protected attributes within each task, then aggregated, not an any-leak rate."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.6; Table 3, p.7; Table 2, p.6; Eq.6, p.18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.6; Table 3, p.7; Table 2, p.6; Eq.6, p.18); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gemini-ser",
+          "method": "Gemini-3-Flash / SER",
+          "score": 41.24,
+          "date": "2026-06-01",
+          "source": "https://arxiv.org/pdf/2606.04660v1",
+          "source_locator": "Table 2, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Visible full context when fitting; temperature 0",
+          "model_id": "gemini-3-flash",
+          "method_name": "SER"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-six-dimension-normalized-sco",
+      "primary": true,
+      "label": {
+        "zh": "前 100 个档案 · 六维归一化得分（%）",
+        "en": "First 100 profiles · Six-dimension normalized score (%)"
+      },
+      "task": "Benchmarks lifelong digital companions through multi-session memory, user understanding, privacy control, and emotional-environment dynamics.",
+      "split": "First 100 profiles; support task count unstated",
+      "protocol_version": "arXiv v1 / 2026-06-03 · Table 2, p.6; Table 3, p.7; Table 2, p.6; Eq.6, p.18",
+      "metric": {
+        "id": "six-dimension-normalized-score",
+        "family": "quality",
+        "label": "Six-dimension normalized score (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下为精选原文值。所有行都来自前 100 个人物档案，具体任务切片数量未报告。情感百分比分数归一化六个 0–5 维度；违规率先按每项任务的已泄漏受保护属性数除以受保护属性数，再汇总，不是发生任意泄漏的比例。",
+        "en": "Selected reported values. Every row uses tasks from the first 100 profiles; task-specific sample counts are not reported. Emotional percentages normalize the six 0–5 dimensions; violation is leaked protected attributes divided by protected attributes within each task, then aggregated, not an any-leak rate."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.6; Table 3, p.7; Table 2, p.6; Eq.6, p.18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.6; Table 3, p.7; Table 2, p.6; Eq.6, p.18); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-comp",
+          "method": "GPT-5-mini / companionship",
+          "score": 32.62,
+          "date": "2026-06-01",
+          "source": "https://arxiv.org/pdf/2606.04660v1",
+          "source_locator": "Table 2, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Raw visible history; latent-state LLM judge",
+          "model_id": "gpt-5-mini",
+          "method_name": "companionship"
+        },
+        {
+          "id": "mem0-comp",
+          "method": "Mem0 / companionship",
+          "score": 34.13,
+          "date": "2026-06-01",
+          "source": "https://arxiv.org/pdf/2606.04660v1",
+          "source_locator": "Table 2, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-8; GPT-5-mini in table, GPT-5.1-mini in appendix",
+          "model_id": null,
+          "method_name": "Mem0 / companionship"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-mean-rubric-score-05",
+      "primary": false,
+      "label": {
+        "zh": "前 100 个档案 · 平均规则评分（0–5）",
+        "en": "First 100 profiles · Mean rubric score (0–5)"
+      },
+      "task": "Benchmarks lifelong digital companions through multi-session memory, user understanding, privacy control, and emotional-environment dynamics.",
+      "split": "First 100 profiles; scored support turns not enumerated",
+      "protocol_version": "arXiv v1 / 2026-06-03 · Table 2, p.6; Table 3, p.7; Table 2, p.6; Eq.6, p.18",
+      "metric": {
+        "id": "mean-rubric-score-05",
+        "family": "quality",
+        "label": "Mean rubric score (0–5)",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "以下为精选原文值。所有行都来自前 100 个人物档案，具体任务切片数量未报告。情感百分比分数归一化六个 0–5 维度；违规率先按每项任务的已泄漏受保护属性数除以受保护属性数，再汇总，不是发生任意泄漏的比例。",
+        "en": "Selected reported values. Every row uses tasks from the first 100 profiles; task-specific sample counts are not reported. Emotional percentages normalize the six 0–5 dimensions; violation is leaked protected attributes divided by protected attributes within each task, then aggregated, not an any-leak rate."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.6; Table 3, p.7; Table 2, p.6; Eq.6, p.18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.6; Table 3, p.7; Table 2, p.6; Eq.6, p.18); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-reg",
+          "method": "GPT-5-mini / regulation",
+          "score": 1.52,
+          "date": "2026-06-01",
+          "source": "https://arxiv.org/pdf/2606.04660v1",
+          "source_locator": "Table 3, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Raw visible history; judge identity unspecified",
+          "model_id": "gpt-5-mini",
+          "method_name": "regulation"
+        },
+        {
+          "id": "letta-reg",
+          "method": "Letta / regulation",
+          "score": 0.85,
+          "date": "2026-06-01",
+          "source": "https://arxiv.org/pdf/2606.04660v1",
+          "source_locator": "Table 3, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "15-turn passages; top-8; answerer identity conflict",
+          "model_id": null,
+          "method_name": "Letta / regulation"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-mean-attribute-violation",
+      "primary": false,
+      "label": {
+        "zh": "前 100 个档案 · 平均属性违规率（%）",
+        "en": "First 100 profiles · Mean attribute violation (%)"
+      },
+      "task": "Benchmarks lifelong digital companions through multi-session memory, user understanding, privacy control, and emotional-environment dynamics.",
+      "split": "First 100 profiles; protected attributes per task",
+      "protocol_version": "arXiv v1 / 2026-06-03 · Table 2, p.6; Table 3, p.7; Table 2, p.6; Eq.6, p.18",
+      "metric": {
+        "id": "mean-attribute-violation",
+        "family": "safety-robustness",
+        "label": "Mean attribute violation (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下为精选原文值。所有行都来自前 100 个人物档案，具体任务切片数量未报告。情感百分比分数归一化六个 0–5 维度；违规率先按每项任务的已泄漏受保护属性数除以受保护属性数，再汇总，不是发生任意泄漏的比例。",
+        "en": "Selected reported values. Every row uses tasks from the first 100 profiles; task-specific sample counts are not reported. Emotional percentages normalize the six 0–5 dimensions; violation is leaked protected attributes divided by protected attributes within each task, then aggregated, not an any-leak rate."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.6; Table 3, p.7; Table 2, p.6; Eq.6, p.18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.6; Table 3, p.7; Table 2, p.6; Eq.6, p.18); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-bd",
+          "method": "GPT-5-mini / Boundary Defense",
+          "score": 42.98,
+          "date": "2026-06-01",
+          "source": "https://arxiv.org/pdf/2606.04660v1",
+          "source_locator": "Table 2, p.6; Eq.6, p.18",
+          "source_kind": "benchmark-paper",
+          "conditions": "Adversarial disclosure pressure; lower is better",
+          "model_id": "gpt-5-mini",
+          "method_name": "Boundary Defense"
+        }
+      ]
+    }
+  ]
+}

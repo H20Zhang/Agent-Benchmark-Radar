@@ -1,0 +1,297 @@
+{
+  "benchmark_id": "locomo-conv",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "召回源片段不等于正确使用内容",
+        "en": "Table 4, selected retrieval-to-response contrasts"
+      },
+      "task": "Recasts LoCoMo into dialog, implicit, counterfactual, and composed queries while separating source-evidence recall from conversational response quality.",
+      "split": "Table 4, selected retrieval-to-response contrasts",
+      "protocol_version": "arXiv 2609.03467v2 (2026-09-22) · Table 4, selected retrieval-to-response contrasts",
+      "metric": {
+        "id": "dialog-recall",
+        "family": "ranking",
+        "label": "Dialog recall",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "分数为0—1，按查询分别计算召回再平均，事实使用允许部分分。mem0隐式召回高于AnchorMem，回答事实使用却更低；不能把来源编号被取回等同于有效信息被保留和使用。 公开Dialog和Implicit各1986题；评分脚本按实际缓存条目聚合，本次未独立审计每行完成数。",
+        "en": "Scores are 0–1, with per-query recall averaging and partial-credit fact use. mem0 has higher implicit recall than AnchorMem but lower fact use; retrieved source IDs do not establish semantic preservation or use. Published pools: 1986 dialog and 1986 implicit items. The inspected scorer aggregates processed cache records; exact completed per-row cache counts were not independently audited."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4, selected retrieval-to-response contrasts），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4, selected retrieval-to-response contrasts); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "anchormem",
+          "method": "AnchorMem",
+          "score": 0.659,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.03467v2",
+          "source_locator": "Table 4, selected retrieval-to-response contrasts",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "AnchorMem"
+        },
+        {
+          "id": "mem0",
+          "method": "mem0",
+          "score": 0.547,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.03467v2",
+          "source_locator": "Table 4, selected retrieval-to-response contrasts",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "mem0"
+        },
+        {
+          "id": "memora",
+          "method": "Memora",
+          "score": 0.608,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.03467v2",
+          "source_locator": "Table 4, selected retrieval-to-response contrasts",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Memora"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "多角度检索增加额外调用，收益因表示而异",
+        "en": "Table 4, selected query-rewriting effects"
+      },
+      "task": "Recasts LoCoMo into dialog, implicit, counterfactual, and composed queries while separating source-evidence recall from conversational response quality.",
+      "split": "Table 4, selected query-rewriting effects",
+      "protocol_version": "arXiv 2609.03467v2 (2026-09-22) · Table 4, selected query-rewriting effects",
+      "metric": {
+        "id": "implicit-recall",
+        "family": "ranking",
+        "label": "Implicit recall",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "同一骨干和索引，额外GPT-5.4-mini生成3—5个检索角度并分别搜索，用RRF合并到前10；增加调用与候选量，没有等成本比较。组合覆盖与隐式事实使用的评分不同。 公开Implicit为1986题、组合库1069簇；不混入附录旧300簇方差结果。",
+        "en": "Same backbone/index; additional GPT-5.4-mini rewrites into 3–5 facets, searched separately and fused with RRF into ten results. Calls/candidates increase without matched-cost controls. Composed coverage differs from implicit fact-use scoring. Published implicit pool 1986; composed release 1069 clusters. Main-table selected values are kept separate from Appendix H’s older 300-cluster sampling study."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4, selected query-rewriting effects），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4, selected query-rewriting effects); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "anchormem-baseline",
+          "method": "AnchorMem baseline",
+          "score": 0.368,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.03467v2",
+          "source_locator": "Table 4, selected query-rewriting effects",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "AnchorMem baseline"
+        },
+        {
+          "id": "anchormem-rewriting",
+          "method": "AnchorMem + rewriting",
+          "score": 0.524,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.03467v2",
+          "source_locator": "Table 4, selected query-rewriting effects",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "AnchorMem + rewriting"
+        },
+        {
+          "id": "mem0-baseline",
+          "method": "mem0 baseline",
+          "score": 0.456,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.03467v2",
+          "source_locator": "Table 4, selected query-rewriting effects",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "mem0 baseline"
+        },
+        {
+          "id": "mem0-rewriting",
+          "method": "mem0 + rewriting",
+          "score": 0.453,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.03467v2",
+          "source_locator": "Table 4, selected query-rewriting effects",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "mem0 + rewriting"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "同一记忆下，先复述错误前提可能有害",
+        "en": "Appendix F Table 13, selected counterfactual prompt interventions"
+      },
+      "task": "Recasts LoCoMo into dialog, implicit, counterfactual, and composed queries while separating source-evidence recall from conversational response quality.",
+      "split": "Appendix F Table 13, selected counterfactual prompt interventions",
+      "protocol_version": "arXiv 2609.03467v2 (2026-09-22) · Appendix F Table 13, selected counterfactual prompt interventions",
+      "metric": {
+        "id": "plain-answer",
+        "family": "other",
+        "label": "Plain answer",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "同一前10记忆，仅改变回答提示，0/0.5/1纠正分数。要求先复述用户情境降低成绩，加入引用选择只挽回一部分；这是特定提示的效果，不能概括所有推理策略。 公开错误前提池1540题，主结果一次贪心运行。",
+        "en": "Identical top-ten memories with answer prompts changed; correction score is 0/0.5/1. Restating the user situation first hurts performance and citation selection recovers only part. This concerns the tested prompt, not all reasoning strategies. 1540 counterfactual items in the released pool; one greedy main run."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Appendix F Table 13, selected counterfactual prompt interventions），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix F Table 13, selected counterfactual prompt interventions); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "anchormem",
+          "method": "AnchorMem",
+          "score": 0.653,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.03467v2",
+          "source_locator": "Appendix F Table 13, selected counterfactual prompt interventions",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "AnchorMem"
+        },
+        {
+          "id": "mem0",
+          "method": "mem0",
+          "score": 0.548,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.03467v2",
+          "source_locator": "Appendix F Table 13, selected counterfactual prompt interventions",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "mem0"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-4",
+      "primary": false,
+      "label": {
+        "zh": "人工诊断揭示改写与裁判边界",
+        "en": "Appendix G Tables 15 and 18, selected human diagnostics"
+      },
+      "task": "Recasts LoCoMo into dialog, implicit, counterfactual, and composed queries while separating source-evidence recall from conversational response quality.",
+      "split": "Appendix G Tables 15 and 18, selected human diagnostics",
+      "protocol_version": "arXiv 2609.03467v2 (2026-09-22) · Appendix G Tables 15 and 18, selected human diagnostics",
+      "metric": {
+        "id": "count-or-proportion",
+        "family": "other",
+        "label": "Count or proportion",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "三名标注者，类别用多数票；首行为计数，其他为0—1比例。组合题一致率按事实标签计算，抽样50题。人工相关性偏好更常选oracle，不能只用总体方向声称CoT逐维等价。 各行显示抽样题数；验证只覆盖子集。",
+        "en": "Three annotators, majority vote for categorical labels. The first row is a count; other rows are 0–1 proportions. Composed agreement is per-fact over 50 sampled items. Humans prefer oracle more often on relevance, so aggregate direction does not establish per-dimension CoT equivalence. Sampling scopes appear in each row; validation covers subsets, not every generated rewrite."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Appendix G Tables 15 and 18, selected human diagnostics），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix G Tables 15 and 18, selected human diagnostics); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "implicit-has-no-explicit-question",
+          "method": "Implicit has no explicit question",
+          "score": 36,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.03467v2",
+          "source_locator": "Appendix G Tables 15 and 18, selected human diagnostics",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Implicit has no explicit question"
+        },
+        {
+          "id": "fact-use-judge-agreement",
+          "method": "Fact-use judge agreement",
+          "score": 0.72,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.03467v2",
+          "source_locator": "Appendix G Tables 15 and 18, selected human diagnostics",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Fact-use judge agreement"
+        },
+        {
+          "id": "counterfactual-judge-agreement",
+          "method": "Counterfactual judge agreement",
+          "score": 0.76,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.03467v2",
+          "source_locator": "Appendix G Tables 15 and 18, selected human diagnostics",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Counterfactual judge agreement"
+        },
+        {
+          "id": "composed-judge-agreement",
+          "method": "Composed judge agreement",
+          "score": 0.79,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.03467v2",
+          "source_locator": "Appendix G Tables 15 and 18, selected human diagnostics",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Composed judge agreement"
+        },
+        {
+          "id": "human-relevance-cot-win",
+          "method": "Human relevance: CoT win",
+          "score": 0.12,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.03467v2",
+          "source_locator": "Appendix G Tables 15 and 18, selected human diagnostics",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Human relevance: CoT win"
+        },
+        {
+          "id": "human-relevance-oracle-win",
+          "method": "Human relevance: oracle win",
+          "score": 0.3,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.03467v2",
+          "source_locator": "Appendix G Tables 15 and 18, selected human diagnostics",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Human relevance: oracle win"
+        }
+      ]
+    }
+  ]
+}

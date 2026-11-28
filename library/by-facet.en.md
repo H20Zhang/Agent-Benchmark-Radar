@@ -1,7 +1,7 @@
 <a id="top"></a>
 # Multi-Dimension Facet & Executable Index
 
-[Back to main README](../README.md#reading-paths) · [中文](by-facet.md) · [Evaluation recipes](evaluation-recipes.en.md) · [Opportunities & genealogy](../docs/opportunities.en.md) · [Result sources](results.en.md)
+[Back to main README](../README.md#reading-paths) · [中文](by-facet.md) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Evaluation recipes](evaluation-recipes.en.md) · [Opportunities & genealogy](../docs/opportunities.en.md) · [Result sources](results.en.md)
 
 > [!NOTE]
 > **131 / 153** benchmarks currently carry structured facet annotations (22 remaining records await facet tagging and are listed in the main README). Facets narrow candidate selection and do not replace protocol review.

@@ -6,31 +6,129 @@
     {
       "track_id": "official-fullwiki-joint-f1",
       "primary": true,
-      "label": {"zh": "官方 Fullwiki Joint F1", "en": "Official Fullwiki Joint F1"},
+      "label": {
+        "zh": "官方 Fullwiki Joint F1",
+        "en": "Official Fullwiki Joint F1"
+      },
       "task": "Open-domain multi-hop question answering over full Wikipedia with supporting-fact prediction",
       "split": "official Fullwiki leaderboard",
       "protocol_version": "hotpotqa-fullwiki-official-leaderboard",
-      "metric": {"id": "joint-f1", "family": "task-success", "label": "Joint F1", "unit": "%", "direction": "higher", "range": [0, 100]},
+      "metric": {
+        "id": "joint-f1",
+        "family": "task-success",
+        "label": "Joint F1",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
       "entries": [
-        {"id": "aiso", "method": "AISO (single model)", "score": 72.00, "date": "2021-05-10", "source": "https://hotpotqa.github.io/"},
-        {"id": "chain-of-skills", "method": "Chain-of-Skills (single model)", "score": 71.65, "date": "2023-01-31", "source": "https://hotpotqa.github.io/"},
-        {"id": "tprr", "method": "TPRR (single model)", "score": 70.83, "date": "2021-02-01", "source": "https://hotpotqa.github.io/"},
-        {"id": "hopretriever-sp-search", "method": "HopRetriever + Sp-search (single model)", "score": 70.61, "date": "2021-01-15", "source": "https://hotpotqa.github.io/"}
+        {
+          "id": "aiso",
+          "method": "AISO (single model)",
+          "score": 72.0,
+          "date": "2021-05-10",
+          "source": "https://hotpotqa.github.io/",
+          "model_id": null,
+          "method_name": "AISO (single model)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "chain-of-skills",
+          "method": "Chain-of-Skills (single model)",
+          "score": 71.65,
+          "date": "2023-01-31",
+          "source": "https://hotpotqa.github.io/",
+          "model_id": null,
+          "method_name": "Chain-of-Skills (single model)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tprr",
+          "method": "TPRR (single model)",
+          "score": 70.83,
+          "date": "2021-02-01",
+          "source": "https://hotpotqa.github.io/",
+          "model_id": null,
+          "method_name": "TPRR (single model)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "hopretriever-sp-search",
+          "method": "HopRetriever + Sp-search (single model)",
+          "score": 70.61,
+          "date": "2021-01-15",
+          "source": "https://hotpotqa.github.io/",
+          "model_id": null,
+          "method_name": "HopRetriever + Sp-search (single model)",
+          "source_kind": "official-leaderboard"
+        }
       ]
     },
     {
       "track_id": "official-distractor-joint-f1",
       "primary": false,
-      "label": {"zh": "官方 Distractor Joint F1", "en": "Official Distractor Joint F1"},
+      "label": {
+        "zh": "官方 Distractor Joint F1",
+        "en": "Official Distractor Joint F1"
+      },
       "task": "Multi-hop question answering over ten supplied paragraphs with supporting-fact prediction",
       "split": "official Distractor leaderboard",
       "protocol_version": "hotpotqa-distractor-official-leaderboard",
-      "metric": {"id": "joint-f1", "family": "task-success", "label": "Joint F1", "unit": "%", "direction": "higher", "range": [0, 100]},
+      "metric": {
+        "id": "joint-f1",
+        "family": "task-success",
+        "label": "Joint F1",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
       "entries": [
-        {"id": "beam-retrieval", "method": "Beam Retrieval (single model)", "score": 77.54, "date": "2023-08-07", "source": "https://hotpotqa.github.io/"},
-        {"id": "pipnet", "method": "PipNet (single model)", "score": 76.95, "date": "2022-07-07", "source": "https://hotpotqa.github.io/"},
-        {"id": "smoothing-r3", "method": "Smoothing R3 (single model)", "score": 76.69, "date": "2022-06-27", "source": "https://hotpotqa.github.io/"},
-        {"id": "fe2h-albert", "method": "FE2H on ALBERT (single model)", "score": 76.54, "date": "2022-01-28", "source": "https://hotpotqa.github.io/"}
+        {
+          "id": "beam-retrieval",
+          "method": "Beam Retrieval (single model)",
+          "score": 77.54,
+          "date": "2023-08-07",
+          "source": "https://hotpotqa.github.io/",
+          "model_id": null,
+          "method_name": "Beam Retrieval (single model)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pipnet",
+          "method": "PipNet (single model)",
+          "score": 76.95,
+          "date": "2022-07-07",
+          "source": "https://hotpotqa.github.io/",
+          "model_id": null,
+          "method_name": "PipNet (single model)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "smoothing-r3",
+          "method": "Smoothing R3 (single model)",
+          "score": 76.69,
+          "date": "2022-06-27",
+          "source": "https://hotpotqa.github.io/",
+          "model_id": null,
+          "method_name": "Smoothing R3 (single model)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "fe2h-albert",
+          "method": "FE2H on ALBERT (single model)",
+          "score": 76.54,
+          "date": "2022-01-28",
+          "source": "https://hotpotqa.github.io/",
+          "model_id": null,
+          "method_name": "FE2H on ALBERT (single model)",
+          "source_kind": "official-leaderboard"
+        }
       ]
     }
   ]

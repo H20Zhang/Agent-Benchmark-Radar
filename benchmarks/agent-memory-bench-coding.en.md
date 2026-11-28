@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](agent-memory-bench-coding.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](agent-memory-bench-coding.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/agent-memory-bench-coding.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-22` |
 | **Core Focus** | Executable benchmark for whether a pluggable memory layer causally helps Claude Code reuse prior repository-task experience under neutral feeds and proof-of-treatment gates. |
 | **Evaluation Facets** | `Memory-driven action` · `Conversation and long histories` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Execution success` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📦 Repo](https://github.com/GiulioDER/agent-memory-bench) |
+| **Primary Artifacts** | [📦 Repo](https://github.com/GiulioDER/agent-memory-bench) · [📊 Results JSON](../data/results/agent-memory-bench-coding.json) |
 | **Related Benchmarks** | [MemGUI-Bench](memgui-bench.en.md) · [MemoryArena](memoryarena.en.md) · [DreamBench-SWE](dreambench-swe.en.md) · [EAL-Bench](eal-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agent-memory-bench-coding-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agent-memory-bench-coding-light.svg" />
+  <img alt="Agent Memory Bench (coding agents) primary-track score comparison chart (Success rate)" src="../assets/charts/agent-memory-bench-coding-light.svg" width="100%" />
+</picture>
+
+<sub>Success rate · 8 recorded entries · Best recorded: 0.6719 (placebo) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agent-memory-bench-coding.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

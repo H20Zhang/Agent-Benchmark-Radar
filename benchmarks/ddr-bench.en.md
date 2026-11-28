@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](ddr-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](ddr-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/ddr-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2025-11-30†` |
 | **Core Focus** | Evaluates investigatory intelligence by giving an agent only an entity and database metadata, then requiring autonomous goal setting, exploration, and verifiable insight discovery. |
 | **Evaluation Facets** | `Text-to-SQL` · `Data code generation` · `Data understanding and exploration` · `Business semantics and delivery` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Answer quality` · `Trajectory quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.02039) · [💻 Code](https://github.com/thinkwee/DDR_Bench) · [📦 Data](https://huggingface.co/collections/thinkwee/ddrbench) · [📚 Citations: 2](https://www.semanticscholar.org/paper/20866ffa5645166cb9b7a1d9688ca816d6d15f51) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.02039) · [💻 Code](https://github.com/thinkwee/DDR_Bench) · [📦 Data](https://huggingface.co/collections/thinkwee/ddrbench) · [📊 Results JSON](../data/results/ddr-bench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/20866ffa5645166cb9b7a1d9688ca816d6d15f51) |
 | **Related Benchmarks** | [DA-Code](da-code.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [Spider 2.0](spider-2.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/ddr-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/ddr-bench-light.svg" />
+  <img alt="DDR-Bench primary-track score comparison chart (Message-wise)" src="../assets/charts/ddr-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Message-wise (%) · 7 recorded entries · 3 backbone models · Best recorded: 77.27% (ReAct / Claude Sonnet 4.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/ddr-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

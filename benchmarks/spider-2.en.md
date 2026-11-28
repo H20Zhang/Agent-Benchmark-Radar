@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Spider](spider.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [DataSpace](dataspace.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/spider-2-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/spider-2-light.svg" />
+  <img alt="Spider 2.0 primary-track score comparison chart (Official Score)" src="../assets/charts/spider-2-light.svg" width="100%" />
+</picture>
+
+<sub>Official Score (%) · 6 recorded entries · 2 backbone models · Best recorded: 96.7% (Genloop's Sentinel Agent v2 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/spider-2.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 

@@ -21,6 +21,12 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Check deterministic bilingual publication and SVG assets
         run: node scripts/render-readme.mjs --check
+      - name: Check normalized result schemas
+        run: python scripts/normalize_results.py --all --check
+      - name: Check deterministic v4 evaluation analytics index
+        run: python scripts/build_eval_index.py --check
+      - name: Check deterministic per-benchmark score charts
+        run: node scripts/render-benchmark-charts.mjs --check
       - name: Check deterministic machine-readable exports (BibTeX, CSV, llms.txt)
         run: python scripts/export_artifacts.py --check
       - name: Check complete Library note cross-links

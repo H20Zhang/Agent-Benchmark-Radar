@@ -1,0 +1,153 @@
+{
+  "benchmark_id": "kbgym",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "精度泛化与动作泛化分离",
+        "en": "Separate accuracy and action transfer"
+      },
+      "task": "Evaluates a supervised curator that edits a persistent document store before a frozen reader is tested on coverage-stratified questions.",
+      "split": "Table IV; Section VII-B",
+      "protocol_version": "arXiv v1, 2026-08-22 · Table IV; Section VII-B",
+      "metric": {
+        "id": "flat-f1",
+        "family": "quality",
+        "label": "Flat F1",
+        "unit": "F1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "每组30题，同阅读器与15动作上限；F1为0–1，动作比为训练库/平面库、越低越好。训练原题95%bootstrap区间[0.52,0.84]；两键/一键区间含1。未见键0.904在KBGym显著，但外部PhantomWiki不复现。",
+        "en": "Thirty tasks per group, same reader and fifteen-action cap. F1 is zero-to-one; action ratio is trained/flat, lower better. Trained-instance 95% bootstrap interval is [0.52,0.84]; both-key/one-key intervals include one. Neither-key 0.904 is significant on KBGym but does not replicate on PhantomWiki."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table IV; Section VII-B），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table IV; Section VII-B); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "trained-question",
+          "method": "Trained question",
+          "score": 0.7,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.21829v1",
+          "source_locator": "Table IV; Section VII-B",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Trained question"
+        },
+        {
+          "id": "both-keys-seen",
+          "method": "Both keys seen",
+          "score": 0.6,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.21829v1",
+          "source_locator": "Table IV; Section VII-B",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Both keys seen"
+        },
+        {
+          "id": "one-key-seen",
+          "method": "One key seen",
+          "score": 0.767,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.21829v1",
+          "source_locator": "Table IV; Section VII-B",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "One key seen"
+        },
+        {
+          "id": "neither-key-seen",
+          "method": "Neither key seen",
+          "score": 0.833,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.21829v1",
+          "source_locator": "Table IV; Section VII-B",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Neither key seen"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "绝对成绩与结构覆盖",
+        "en": "Absolute performance and structural coverage"
+      },
+      "task": "Evaluates a supervised curator that edits a persistent document store before a frozen reader is tested on coverage-stratified questions.",
+      "split": "Table III; Section VII-B",
+      "protocol_version": "arXiv v1, 2026-08-22 · Table III; Section VII-B",
+      "metric": {
+        "id": "corpus-coverage-percent",
+        "family": "other",
+        "label": "Corpus coverage percent",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "120道梯度题合并，F1为0–1，动作按题平均；覆盖分母5864原始句，至少被一个作者索引直接链接。B3是词法实体中心结构适配而非原始HippoRAG-2完整算法。",
+        "en": "All 120 gradient probes, zero-to-one F1 and mean actions per question. Coverage is the fraction of 5,864 source sentences directly linked from at least one authored index. B3 is a lexical entity-hub adaptation, not the complete original HippoRAG-2 algorithm."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table III; Section VII-B），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table III; Section VII-B); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "flat-store",
+          "method": "Flat store",
+          "score": 0,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.21829v1",
+          "source_locator": "Table III; Section VII-B",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Flat store"
+        },
+        {
+          "id": "hipporag2-style-b3",
+          "method": "HippoRAG2-style B3",
+          "score": 100,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.21829v1",
+          "source_locator": "Table III; Section VII-B",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "HippoRAG2-style B3"
+        },
+        {
+          "id": "supervised-store",
+          "method": "Supervised store",
+          "score": 27.6,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.21829v1",
+          "source_locator": "Table III; Section VII-B",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Supervised store"
+        }
+      ]
+    }
+  ]
+}

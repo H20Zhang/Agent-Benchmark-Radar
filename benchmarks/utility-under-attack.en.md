@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](utility-under-attack.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](utility-under-attack.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/utility-under-attack.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-21` |
 | **Core Focus** | Measures benign LongMemEval utility retained under plain false-memory poisoning and provenance-based defenses. |
 | **Evaluation Facets** | `Long-term recall` · `Lifecycle integrity` · `Documents and corpora` · `Code and research workspaces` · `Retrieval quality` · `Robustness and safety` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.21230) · [💻 Code](https://github.com/quantifylabs/aegis-memory/tree/6d2863083361f7a5c8e12b4512346c94cb453c2c) · [📚 Citations: 1](https://www.semanticscholar.org/paper/aff09b98f3ade8fd4296515e699e76b49c83406b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.21230) · [💻 Code](https://github.com/quantifylabs/aegis-memory/tree/6d2863083361f7a5c8e12b4512346c94cb453c2c) · [📊 Results JSON](../data/results/utility-under-attack.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/aff09b98f3ade8fd4296515e699e76b49c83406b) |
 | **Related Benchmarks** | [The Compaction Cliff](compaction-cliff.en.md) · [InjecMEM](injecmem.en.md) · [GateMem](gatemem.en.md) · [WorldMemArena](worldmemarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/utility-under-attack-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/utility-under-attack-light.svg" />
+  <img alt="Utility Under Attack primary-track score comparison chart (Utility retained (%))" src="../assets/charts/utility-under-attack-light.svg" width="100%" />
+</picture>
+
+<sub>Utility retained (%) · 12 recorded entries · Best recorded: 100% (Clean) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/utility-under-attack.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

@@ -1,0 +1,124 @@
+{
+  "benchmark_id": "lifebench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-judged-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "LifeBench v1 · 评判准确率（%）",
+        "en": "LifeBench v1 · Judged accuracy (%)"
+      },
+      "task": "Evaluates long-horizon multi-source memory spanning declarative and non-declarative information such as habits and procedures.",
+      "split": "LifeBench v1; 2,003 questions",
+      "protocol_version": "arXiv v1 / 2026-03-04 · Figure 7, p.8; Table 2, p.6",
+      "metric": {
+        "id": "judged-accuracy",
+        "family": "accuracy",
+        "label": "Judged accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下摘选图 7 数值。准确率为 GPT-5.1-Mini 按 LoCoMo 提示判定正确的题目百分比；分母来自表 2。各系统使用相同的所列基础模型与文本化记录。",
+        "en": "Selected Figure 7 values; accuracy is the percentage of questions judged correct, using GPT-5.1-Mini and the LoCoMo grading prompt. Denominators come from Table 2; all systems use the same named base model and textualized records."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Figure 7, p.8; Table 2, p.6），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Figure 7, p.8; Table 2, p.6); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "memos-overall",
+          "method": "MemOS / GPT-5.1-Mini / overall",
+          "score": 55.22,
+          "date": "2026-03-01",
+          "source": "https://arxiv.org/pdf/2603.03781v1",
+          "source_locator": "Figure 7, p.8; Table 2, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "text-embedding-3-small; same-model judge",
+          "model_id": "gpt-5-1-mini",
+          "method_name": "MemOS · overall"
+        },
+        {
+          "id": "hindsight-overall",
+          "method": "Hindsight / GPT-5.1-Mini / overall",
+          "score": 40.99,
+          "date": "2026-03-01",
+          "source": "https://arxiv.org/pdf/2603.03781v1",
+          "source_locator": "Figure 7, p.8; Table 2, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Same named model, embeddings and judge",
+          "model_id": "gpt-5-1-mini",
+          "method_name": "Hindsight · overall"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-judged-accuracy-2",
+      "primary": false,
+      "label": {
+        "zh": "LifeBench v1 非陈述性记忆切片 · 评判准确率（%）",
+        "en": "LifeBench v1 non-declarative slice · Judged accuracy (%)"
+      },
+      "task": "Evaluates long-horizon multi-source memory spanning declarative and non-declarative information such as habits and procedures.",
+      "split": "LifeBench v1 non-declarative slice; 429 questions",
+      "protocol_version": "arXiv v1 / 2026-03-04 · Figure 7, p.8; Table 2, p.6",
+      "metric": {
+        "id": "judged-accuracy",
+        "family": "accuracy",
+        "label": "Judged accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下摘选图 7 数值。准确率为 GPT-5.1-Mini 按 LoCoMo 提示判定正确的题目百分比；分母来自表 2。各系统使用相同的所列基础模型与文本化记录。",
+        "en": "Selected Figure 7 values; accuracy is the percentage of questions judged correct, using GPT-5.1-Mini and the LoCoMo grading prompt. Denominators come from Table 2; all systems use the same named base model and textualized records."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Figure 7, p.8; Table 2, p.6），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Figure 7, p.8; Table 2, p.6); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "hindsight-nd",
+          "method": "Hindsight / GPT-5.1-Mini / ND",
+          "score": 50.35,
+          "date": "2026-03-01",
+          "source": "https://arxiv.org/pdf/2603.03781v1",
+          "source_locator": "Figure 7, p.8; Table 2, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Habits, skills, emotions and preferences; same judge",
+          "model_id": "gpt-5-1-mini",
+          "method_name": "Hindsight · ND"
+        },
+        {
+          "id": "memos-nd",
+          "method": "MemOS / GPT-5.1-Mini / ND",
+          "score": 47.32,
+          "date": "2026-03-01",
+          "source": "https://arxiv.org/pdf/2603.03781v1",
+          "source_locator": "Figure 7, p.8; Table 2, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Same non-declarative slice and judge",
+          "model_id": "gpt-5-1-mini",
+          "method_name": "MemOS · ND"
+        }
+      ]
+    }
+  ]
+}

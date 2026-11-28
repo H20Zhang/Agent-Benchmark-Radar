@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](cess-evidence-selection.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](cess-evidence-selection.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/cess-evidence-selection.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-30` |
 | **Core Focus** | Audits whether adaptively selected evidence represents a fixed document pool, separating pool-direction estimation from paired search-policy effects. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.39026v1) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.39026v1) · [📊 Results JSON](../data/results/cess-evidence-selection.json) |
 | **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/cess-evidence-selection-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/cess-evidence-selection-light.svg" />
+  <img alt="CESS / Evidence-selection audit primary-track score comparison chart (MAE)" src="../assets/charts/cess-evidence-selection-light.svg" width="100%" />
+</picture>
+
+<sub>MAE ↓ · 4 recorded entries · Best recorded: 0.2287 MAE (CESS) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/cess-evidence-selection.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and release status

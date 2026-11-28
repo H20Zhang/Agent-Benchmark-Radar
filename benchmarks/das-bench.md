@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](das-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](das-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/das-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-07` |
 | **核心考察** | 评估学术综述的文献覆盖、分类体系、论断、引用、论述组织和最终呈现质量。 |
 | **评测维度** | `轨迹诊断` · `文档与语料库` · `数据库与表格` · `代码与研究仓库` · `回答质量` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.18034) · [💻 代码](https://github.com/ZhikaiXu24/DAS) · [📦 数据](https://huggingface.co/datasets/ZhikaiXu24/DAS-Bench) · [📚 引用 0](https://www.semanticscholar.org/paper/7501a0a02474c5bff9be48510878ed1560ad4ca8) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.18034) · [💻 代码](https://github.com/ZhikaiXu24/DAS) · [📦 数据](https://huggingface.co/datasets/ZhikaiXu24/DAS-Bench) · [📊 结构化结果 JSON](../data/results/das-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/7501a0a02474c5bff9be48510878ed1560ad4ca8) |
 | **相关评测** | [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [GISA](gisa.md) · [MC-Search](mc-search.md) · [ClaimProbe](claimprobe.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/das-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/das-bench-light.svg" />
+  <img alt="DAS-Bench / DAS-Eval 主轨道成绩对比图（BSC (1–5)）" src="../assets/charts/das-bench-light.svg" width="100%" />
+</picture>
+
+<sub>BSC (1–5) · 6 条已记录结果 · 已记录最佳：3.87（DAS） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/das-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

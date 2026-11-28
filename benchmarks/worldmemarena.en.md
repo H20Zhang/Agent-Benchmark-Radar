@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](worldmemarena.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](worldmemarena.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/worldmemarena.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-28†` |
 | **Core Focus** | Evaluates multimodal memory over evolving action-world trajectories while separately inspecting writing, maintenance, retrieval, and use. |
 | **Evaluation Facets** | `Long-term recall` · `Multimodal memory` · `Memory-driven action` · `Lifecycle integrity` · `Conversation and long histories` · `Documents and corpora` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.29341) · [💻 Code](https://github.com/UCSB-AI/WorldMemArena) · [📦 Data](https://huggingface.co/datasets/LCZZZZ/WorldMemArena) · [📚 Citations: 0](https://www.semanticscholar.org/paper/12e7f33a0cf266e4f76a57a206d76f26afda7ba3) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.29341) · [💻 Code](https://github.com/UCSB-AI/WorldMemArena) · [📦 Data](https://huggingface.co/datasets/LCZZZZ/WorldMemArena) · [📊 Results JSON](../data/results/worldmemarena.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/12e7f33a0cf266e4f76a57a206d76f26afda7ba3) |
 | **Related Benchmarks** | [Mem-Gallery](mem-gallery.en.md) · [MemEye](memeye.en.md) · [MEMLENS](memlens.en.md) · [The Compaction Cliff](compaction-cliff.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/worldmemarena-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/worldmemarena-light.svg" />
+  <img alt="WorldMemArena primary-track score comparison chart (Memory recall (%))" src="../assets/charts/worldmemarena-light.svg" width="100%" />
+</picture>
+
+<sub>Memory recall (%) · 6 recorded entries · Best recorded: 86.83% (M2A) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/worldmemarena.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

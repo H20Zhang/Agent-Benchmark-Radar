@@ -37,7 +37,10 @@
           "score": 84.3,
           "date": "2026-08-18",
           "source": "https://arxiv.org/abs/2608.20317",
-          "budget": "mean 60.2 retrieval calls"
+          "budget": "mean 60.2 retrieval calls",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Query-built corpus",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "independent-553m",
@@ -46,7 +49,10 @@
           "score": 21.4,
           "date": "2026-08-18",
           "source": "https://arxiv.org/abs/2608.20317",
-          "budget": "mean 98.3 retrieval calls"
+          "budget": "mean 98.3 retrieval calls",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Independent 553M-document corpus",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -82,7 +88,10 @@
           "model": "GPT-5.6 Sol",
           "score": 86,
           "date": "2026-08-18",
-          "source": "https://arxiv.org/abs/2608.20317"
+          "source": "https://arxiv.org/abs/2608.20317",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Query-built corpus",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "independent-553m",
@@ -90,7 +99,10 @@
           "model": "GPT-5.6 Sol",
           "score": 80.7,
           "date": "2026-08-18",
-          "source": "https://arxiv.org/abs/2608.20317"
+          "source": "https://arxiv.org/abs/2608.20317",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Independent 553M-document corpus",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

@@ -36,7 +36,10 @@
           "model": "Paper generic judge",
           "score": 0.467,
           "date": "2026-07-01",
-          "source": "https://arxiv.org/abs/2608.21374"
+          "source": "https://arxiv.org/abs/2608.21374",
+          "model_id": null,
+          "method_name": "Generic judge",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "litjudge",
@@ -44,7 +47,10 @@
           "model": "LitJudge",
           "score": 0.792,
           "date": "2026-07-01",
-          "source": "https://arxiv.org/abs/2608.21374"
+          "source": "https://arxiv.org/abs/2608.21374",
+          "model_id": null,
+          "method_name": "LitJudge",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

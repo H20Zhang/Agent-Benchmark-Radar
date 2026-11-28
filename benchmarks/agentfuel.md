@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](agentfuel.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](agentfuel.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/agentfuel.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-03-12†` |
 | **核心考察** | 面向具体领域的时序对话智能体功能测试，重点覆盖有状态与事故型查询。 |
 | **评测维度** | `端到端分析` · `对话与长期历史` · `代码与研究仓库` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.12483) · [📦 数据](https://huggingface.co/datasets/RockfishData/TimeSeriesAgentEvals) · [📚 引用 1](https://www.semanticscholar.org/paper/310cc57e018fec7b41ac9ffa95ef04fe7bea432b) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.12483) · [📦 数据](https://huggingface.co/datasets/RockfishData/TimeSeriesAgentEvals) · [📊 结构化结果 JSON](../data/results/agentfuel.json) · [📚 引用 1](https://www.semanticscholar.org/paper/310cc57e018fec7b41ac9ffa95ef04fe7bea432b) |
 | **相关评测** | [DSAEval](dsaeval.md) · [Spider 2.0](spider-2.md) · [DAComp](dacomp.md) · [DataSpace](dataspace.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agentfuel-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agentfuel-light.svg" />
+  <img alt="AgentFuel 主轨道成绩对比图（Accuracy (%)）" src="../assets/charts/agentfuel-light.svg" width="100%" />
+</picture>
+
+<sub>Accuracy (%) · 3 条已记录结果 · 已记录最佳：73%（Stateless） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/agentfuel.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

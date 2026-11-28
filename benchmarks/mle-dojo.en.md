@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](mle-dojo.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](mle-dojo.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/mle-dojo.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Data Agents · ↗ Transition · `2025-05-12` |
 | **Core Focus** | Provides Gym-style ML-engineering environments with iterative code execution, score feedback, and train/evaluation task splits. |
 | **Evaluation Facets** | `ML engineering` · `Conversation and long histories` · `Code and research workspaces` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Executable verification` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2505.07782) · [💻 Code](https://github.com/MLE-Dojo/MLE-Dojo) · [📚 Citations: 26](https://www.semanticscholar.org/paper/13b3a820b0d8cf00d20ce647761e736db5c9876c) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2505.07782) · [💻 Code](https://github.com/MLE-Dojo/MLE-Dojo) · [📊 Results JSON](../data/results/mle-dojo.json) · [📚 Citations: 26](https://www.semanticscholar.org/paper/13b3a820b0d8cf00d20ce647761e736db5c9876c) |
 | **Related Benchmarks** | [DA-Code](da-code.en.md) · [DeltaML-Bench](deltaml-bench.en.md) · [DSGym](dsgym.en.md) · [TML-Bench](tml-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mle-dojo-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mle-dojo-light.svg" />
+  <img alt="MLE-Dojo primary-track score comparison chart (Mean HumanRank (%))" src="../assets/charts/mle-dojo-light.svg" width="100%" />
+</picture>
+
+<sub>Mean HumanRank (%) · 4 recorded entries · 3 backbone models · Best recorded: 42.64% (Tabular / Gemini 2.5 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mle-dojo.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

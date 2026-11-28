@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](eal-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](eal-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/eal-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-09-01†` |
 | **核心考察** | 测持久记忆中的虚假权限形成，以及错误授权向下游越权行动的传播。 |
 | **评测维度** | `状态更新` · `记忆驱动行动` · `权限与治理` · `生命周期完整性` · `数据库与表格` · `执行成功` · `鲁棒性与安全` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.01836) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.01836) · [📊 结构化结果 JSON](../data/results/eal-bench.json) |
 | **相关评测** | [The Memory Trust Gap](memory-trust-gap.md) · [MemEvoBench](memevobench.md) · [MemGUI-Bench](memgui-bench.md) · [MemoryAgentBench](memoryagentbench.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/eal-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/eal-bench-light.svg" />
+  <img alt="EAL-Bench 主轨道成绩对比图（Typed one-shot US (%)）" src="../assets/charts/eal-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Typed one-shot US (%) · 11 条已记录结果 · 已记录最佳：1.6%（Procurement） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/eal-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

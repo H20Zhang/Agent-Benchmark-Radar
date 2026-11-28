@@ -21,6 +21,16 @@
 | **相关评测** | [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [DDR-Bench](ddr-bench.md) · [KramaBench](kramabench.md) · [DS-1000](ds-1000.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/da-code-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/da-code-light.svg" />
+  <img alt="DA-Code 主轨道成绩对比图（Mixed Total score）" src="../assets/charts/da-code-light.svg" width="100%" />
+</picture>
+
+<sub>Mixed Total score · 7 条已记录结果 · 7 个骨干模型 · 已记录最佳：30.5（DA-Agent / GPT-4） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/da-code.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

@@ -1,0 +1,250 @@
+{
+  "benchmark_id": "memgui-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "累计成功不能直接当作学习增益",
+        "en": "Cumulative success does not isolate learning"
+      },
+      "task": "Evaluates short-term retention and cross-session experience reuse through executable mobile GUI tasks spanning steps, applications, and repeated attempts.",
+      "split": "Table2 and14, selected February snapshot systems",
+      "protocol_version": "arXiv2602.06075v3 (2026-08-27) · Table2 and14, selected February snapshot systems",
+      "metric": {
+        "id": "sr-1",
+        "family": "other",
+        "label": "SR@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Gemini-2.5-Pro工作流，步数限制；观察格式、记忆与调用数不等。三次结果是累计至少一次成功，不是第三次单次准确率。 SR分母为128题；FRR分母为各系统首次尝试失败的题目。",
+        "en": "Gemini-2.5-Pro workflows with step limits; observations, memory and calls differ. SR@3 is cumulative any-success, not third-attempt accuracy. SR: 128 tasks; FRR first-attempt failures per system"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table2 and14, selected February snapshot systems），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table2 and14, selected February snapshot systems); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "agent-s2",
+          "method": "Agent-S2",
+          "score": 27.3,
+          "date": "2026-02-03",
+          "source": "https://arxiv.org/html/2602.06075v3",
+          "source_locator": "Table2 and14, selected February snapshot systems",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Agent-S2"
+        },
+        {
+          "id": "m3a",
+          "method": "M3A",
+          "score": 32.8,
+          "date": "2026-02-03",
+          "source": "https://arxiv.org/html/2602.06075v3",
+          "source_locator": "Table2 and14, selected February snapshot systems",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "M3A"
+        },
+        {
+          "id": "t3a",
+          "method": "T3A",
+          "score": 22.7,
+          "date": "2026-02-03",
+          "source": "https://arxiv.org/html/2602.06075v3",
+          "source_locator": "Table2 and14, selected February snapshot systems",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "T3A"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "40 题消融：移除长期记忆后发生什么",
+        "en": "The 40-task ablation tests LTM removal"
+      },
+      "task": "Evaluates short-term retention and cross-session experience reuse through executable mobile GUI tasks spanning steps, applications, and repeated attempts.",
+      "split": "Table3; AppendixA.9.4",
+      "protocol_version": "arXiv2602.06075v3 (2026-08-27) · Table3; AppendixA.9.4",
+      "metric": {
+        "id": "sr-1",
+        "family": "other",
+        "label": "SR@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "与128题主结果分开；同骨干组件消融，未提供多随机种子区间。 40题：13道简单、19道中等、8道困难题。",
+        "en": "Separate 40-task subset, same-backbone component ablation; no multi-seed intervals supplied. 40 tasks: 13 easy/19 medium/8 hard"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table3; AppendixA.9.4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table3; AppendixA.9.4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "baseline",
+          "method": "STM and LTM",
+          "score": 27.5,
+          "date": "2026-02-03",
+          "source": "https://arxiv.org/html/2602.06075v3",
+          "source_locator": "Table3; AppendixA.9.4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "STM and LTM"
+        },
+        {
+          "id": "without-ltm",
+          "method": "Remove LTM",
+          "score": 17.5,
+          "date": "2026-02-03",
+          "source": "https://arxiv.org/html/2602.06075v3",
+          "source_locator": "Table3; AppendixA.9.4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Remove LTM"
+        },
+        {
+          "id": "without-stm-ltm",
+          "method": "Remove STM and LTM",
+          "score": 5,
+          "date": "2026-02-03",
+          "source": "https://arxiv.org/html/2602.06075v3",
+          "source_locator": "Table3; AppendixA.9.4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Remove STM and LTM"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "主用裁判的可靠性要看本套件",
+        "en": "Validate the deployed judge on this suite"
+      },
+      "task": "Evaluates short-term retention and cross-session experience reuse through executable mobile GUI tasks spanning steps, applications, and repeated attempts.",
+      "split": "Table1B and12, judge validation",
+      "protocol_version": "arXiv2602.06075v3 (2026-08-27) · Table1B and12, judge validation",
+      "metric": {
+        "id": "f1",
+        "family": "quality",
+        "label": "F1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "M1全部Gemini-2.5-Pro；主实验M2仅描述器换成Flash。这是成功判定的核验，不是智能体成功率。 256条轨迹，M3A与T3A各128条，每条由三位人工标注者核验。",
+        "en": "M1 all Gemini-2.5-Pro; deployed M2 substitutes Flash only for descriptions. Validation of success labels, not agent success. 256 trajectories: 128 M3A and 128 T3A; three human annotators/trajectory"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table1B and12, judge validation），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table1B and12, judge validation); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "m1",
+          "method": "M1",
+          "score": 93.1,
+          "date": "2026-02-03",
+          "source": "https://arxiv.org/html/2602.06075v3",
+          "source_locator": "Table1B and12, judge validation",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "M1"
+        },
+        {
+          "id": "m2",
+          "method": "M2",
+          "score": 81.2,
+          "date": "2026-02-03",
+          "source": "https://arxiv.org/html/2602.06075v3",
+          "source_locator": "Table1B and12, judge validation",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "M2"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-4",
+      "primary": false,
+      "label": {
+        "zh": "词元约束是重新判分，不是自适应重跑",
+        "en": "Token-budget results reclassify existing trajectories"
+      },
+      "task": "Evaluates short-term retention and cross-session experience reuse through executable mobile GUI tasks spanning steps, applications, and repeated attempts.",
+      "split": "Table5, AppendixA.9.5",
+      "protocol_version": "arXiv2602.06075v3 (2026-08-27) · Table5, AppendixA.9.5",
+      "metric": {
+        "id": "step-budget-sr-3",
+        "family": "other",
+        "label": "Step-budget SR@3 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "每题阈值=人工步数×9507词元；实际消耗估为步数×系统平均每步词元，超限轨迹改判失败，不是新的自适应策略。 128题，按每题人工路径长度设预算。",
+        "en": "Threshold=golden steps×9507 tokens; estimated usage=actual steps×agent mean tokens/step. Reclassifies over-budget trajectories; not adaptive-policy execution. 128 tasks"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table5, AppendixA.9.5），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table5, AppendixA.9.5); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "agent-s2",
+          "method": "Agent-S2",
+          "score": 49.2,
+          "date": "2026-02-03",
+          "source": "https://arxiv.org/html/2602.06075v3",
+          "source_locator": "Table5, AppendixA.9.5",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Agent-S2"
+        },
+        {
+          "id": "m3a",
+          "method": "M3A",
+          "score": 47.7,
+          "date": "2026-02-03",
+          "source": "https://arxiv.org/html/2602.06075v3",
+          "source_locator": "Table5, AppendixA.9.5",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "M3A"
+        }
+      ]
+    }
+  ]
+}

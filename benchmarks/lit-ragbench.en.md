@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](lit-ragbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](lit-ragbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/lit-ragbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2025-10-22†` |
 | **Core Focus** | Isolates RAG generator behavior on supplied contexts covering Logic, Integration, Table, Reasoning, and Abstention capabilities in Japanese and English. |
 | **Evaluation Facets** | `Reasoning-intensive retrieval` · `Databases and tables` · `Code and research workspaces` · `Deterministic metric` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.06198) · [💻 Code](https://github.com/Koki-Itai/LIT-RAGBench) · [📦 Data](https://huggingface.co/datasets/neoai-inc/LIT-RAGBench) · [📚 Citations: 0](https://www.semanticscholar.org/paper/27b75e7545e0addc766dd10464b1350846f4188d) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.06198) · [💻 Code](https://github.com/Koki-Itai/LIT-RAGBench) · [📦 Data](https://huggingface.co/datasets/neoai-inc/LIT-RAGBench) · [📊 Results JSON](../data/results/lit-ragbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/27b75e7545e0addc766dd10464b1350846f4188d) |
 | **Related Benchmarks** | [Bright-Pro](bright-pro.en.md) · [LoHoSearch](lohosearch.en.md) · [MC-Search](mc-search.en.md) · [GISA](gisa.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/lit-ragbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/lit-ragbench-light.svg" />
+  <img alt="LIT-RAGBench primary-track score comparison chart (Abstention accuracy)" src="../assets/charts/lit-ragbench-light.svg" width="100%" />
+</picture>
+
+<sub>Abstention accuracy · 5 recorded entries · 3 backbone models · Best recorded: 0.967 (Direct · Claude Sonnet 4) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/lit-ragbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

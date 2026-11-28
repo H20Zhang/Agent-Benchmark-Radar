@@ -1,0 +1,153 @@
+{
+  "benchmark_id": "ontologybench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "同架构监督改变任务取舍",
+        "en": "Supervision tradeoffs within one architecture"
+      },
+      "task": "Tests whether dense retrieval satisfies ontology-defined concepts, relations and conjunctive phenotype constraints rather than semantic similarity alone.",
+      "split": "Table 2; Appendix Table 12",
+      "protocol_version": "arXiv v1, 2026-09-08 · Table 2; Appendix Table 12",
+      "metric": {
+        "id": "phenotype-definition-ndcg-10",
+        "family": "ranking",
+        "label": "Phenotype-definition nDCG@10",
+        "unit": "nDCG@10",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "定义任务4581评测查询，三表型任务2537查询；指标0–1，逐题宏平均。均用各自完整候选集，微调2轮单种子。0.234按附表，正文另写0.170未解。",
+        "en": "Definition retrieval has 4,581 test queries and triplet retrieval 2,537. Metrics are zero-to-one query macro-averages over each full task corpus. Fine-tuning uses two epochs/one seed. The 0.234 cell follows the appendix; prose 0.170 remains unresolved."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2; Appendix Table 12），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2; Appendix Table 12); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "pretrained",
+          "method": "Pretrained",
+          "score": 0.605,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Table 2; Appendix Table 12",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Pretrained"
+        },
+        {
+          "id": "grounding-only-fine-tuning",
+          "method": "Grounding-only fine-tuning",
+          "score": 0.864,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Table 2; Appendix Table 12",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Grounding-only fine-tuning"
+        },
+        {
+          "id": "all-tier-fine-tuning",
+          "method": "All-tier fine-tuning",
+          "score": 0.572,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Table 2; Appendix Table 12",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "All-tier fine-tuning"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "固定前 50 候选的端到端重排",
+        "en": "End-to-end reranking of fixed top-fifty candidates"
+      },
+      "task": "Tests whether dense retrieval satisfies ontology-defined concepts, relations and conjunctive phenotype constraints rather than semantic similarity alone.",
+      "split": "Table 4",
+      "protocol_version": "arXiv v1, 2026-09-08 · Table 4",
+      "metric": {
+        "id": "mrr-10",
+        "family": "ranking",
+        "label": "MRR@10",
+        "unit": "MRR@10",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "完整2537题，含454个前50无正例而记零的题；指标0–1。评分器只重排已有候选，不新增疾病；没有配对置信区间。",
+        "en": "All 2,537 queries, including 454 zero-credit cases with no positive in the top fifty; metrics zero-to-one. Scorers reorder candidates without adding diseases; paired confidence intervals are unavailable."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen0-6b-all-tier-retriever",
+          "method": "Qwen0.6B all-tier retriever",
+          "score": 0.297,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-0-6b",
+          "method_name": "all-tier retriever"
+        },
+        {
+          "id": "moderncolbert",
+          "method": "ModernColBERT",
+          "score": 0.168,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "ModernColBERT"
+        },
+        {
+          "id": "qwen3-6-27b-scorer",
+          "method": "Qwen3.6-27B scorer",
+          "score": 0.306,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-27b",
+          "method_name": "scorer"
+        },
+        {
+          "id": "gpt-5-4-mini-scorer",
+          "method": "GPT-5.4-mini scorer",
+          "score": 0.301,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "scorer"
+        }
+      ]
+    }
+  ]
+}

@@ -21,6 +21,16 @@
 | **相关评测** | [MC-Search](mc-search.md) · [MERRIN](merrin.md) · [AgenticRAGTracer](agenticragtracer.md) · [Bright-Pro](bright-pro.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/browsecomp-plus-cm-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/browsecomp-plus-cm-light.svg" />
+  <img alt="BrowseComp-Plus_CM 主轨道成绩对比图（Evidence recall）" src="../assets/charts/browsecomp-plus-cm-light.svg" width="100%" />
+</picture>
+
+<sub>Evidence recall (%) · 4 条已记录结果 · 1 个骨干模型 · 已记录最佳：84.3%（Query-built corpus / GPT-5.6 Sol） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/browsecomp-plus-cm.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

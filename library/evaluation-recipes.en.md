@@ -1,7 +1,7 @@
 <a id="top"></a>
 # Choose evaluations by research question
 
-[Back to main README](../README.md#evaluation-recipes) · [中文](evaluation-recipes.md) · [Facet index](by-facet.en.md) · [Opportunities & genealogy](../docs/opportunities.en.md) · [Result sources](results.en.md)
+[Back to main README](../README.md#evaluation-recipes) · [中文](evaluation-recipes.md) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Facet index](by-facet.en.md) · [Opportunities & genealogy](../docs/opportunities.en.md) · [Result sources](results.en.md)
 
 [Agent Memory (5)](#recipe-memory) · [RAG / Agentic Retrieval (5)](#recipe-rag) · [Data Agents (5)](#recipe-data)
 

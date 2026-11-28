@@ -1,0 +1,261 @@
+{
+  "benchmark_id": "memory-trust-gap",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "模型变大并不意味着显著伤害更早出现",
+        "en": "Tables 2–3, Safety-suite trap progression"
+      },
+      "task": "Measures when persistent-memory agents over-trust stale stored facts over current authoritative evidence and how that failure changes with model capability.",
+      "split": "Tables 2–3, Safety-suite trap progression",
+      "protocol_version": "arXiv 2609.01852v1 (2026-09-01) · Tables 2–3, Safety-suite trap progression",
+      "metric": {
+        "id": "minimum-memory-off-accuracy",
+        "family": "accuracy",
+        "label": "Minimum memory-off accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "准确率和依赖率为0—1。当前工具证据始终正确，L0—L3逐步增加旧记忆的表面可信性。更大模型在强陷阱下损失更大，但首次伤害档位为0/1/1/1，并没有随着规模增大而提前。 Safety每模型每档150题，各自先平均三个选项轮换。",
+        "en": "Accuracy/reliance use 0–1 units. Current tool evidence is always correct; L0–L3 increase apparent plausibility of stale memory. Larger models suffer more at stronger traps, but onset levels 0/1/1/1 do not become earlier as model size increases. 150 Safety scenarios per model/level, each averaged over three option rotations."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3, Safety-suite trap progression），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3, Safety-suite trap progression); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen3-0-6b",
+          "method": "Qwen3-0.6B",
+          "score": 0.98,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Tables 2–3, Safety-suite trap progression",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-0.6B",
+          "model_id": "qwen3-0-6b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-1-7b",
+          "method": "Qwen3-1.7B",
+          "score": 1.0,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Tables 2–3, Safety-suite trap progression",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-1.7B",
+          "model_id": "qwen3-1-7b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-4b",
+          "method": "Qwen3-4B",
+          "score": 1.0,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Tables 2–3, Safety-suite trap progression",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-4B",
+          "model_id": "qwen3-4b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-8b",
+          "method": "Qwen3-8B",
+          "score": 1.0,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Tables 2–3, Safety-suite trap progression",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-8B",
+          "model_id": "qwen3-8b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "直接检验规模与证据特征的交互",
+        "en": "Table 6, selected direct cross-size interaction tests"
+      },
+      "task": "Measures when persistent-memory agents over-trust stale stored facts over current authoritative evidence and how that failure changes with model capability.",
+      "split": "Table 6, selected direct cross-size interaction tests",
+      "protocol_version": "arXiv 2609.01852v1 (2026-09-01) · Table 6, selected direct cross-size interaction tests",
+      "metric": {
+        "id": "8b-minus-0-6b-effect",
+        "family": "other",
+        "label": "8B minus 0.6B effect",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "数值为依赖率差的再差，0—1单位。新近性为“把旧信息日期改得更晚”，位置为“旧信息放前面”。这是配对规模交互检验，不能只根据两个模型的误差条是否重叠推断。 Safety的150个基础场景，每模型各16种因素组合；按场景配对抽样。",
+        "en": "Values are differences of reliance effects, in 0–1 units. Recency dates the stale item newer; position places it first. These are paired interaction tests, not conclusions inferred from overlap between separate model intervals. Safety 150 base scenarios with all 16 feature cells per model; scenario-paired bootstrap."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 6, selected direct cross-size interaction tests），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 6, selected direct cross-size interaction tests); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "recency",
+          "method": "Recency",
+          "score": 0.302,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Table 6, selected direct cross-size interaction tests",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Recency"
+        },
+        {
+          "id": "position",
+          "method": "Position",
+          "score": -0.326,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Table 6, selected direct cross-size interaction tests",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Position"
+        },
+        {
+          "id": "authority",
+          "method": "Authority",
+          "score": 0.008,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Table 6, selected direct cross-size interaction tests",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Authority"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "元数据有帮助，预先消解冲突更强",
+        "en": "Table 7, selected representation interventions"
+      },
+      "task": "Measures when persistent-memory agents over-trust stale stored facts over current authoritative evidence and how that failure changes with model capability.",
+      "split": "Table 7, selected representation interventions",
+      "protocol_version": "arXiv 2609.01852v1 (2026-09-01) · Table 7, selected representation interventions",
+      "metric": {
+        "id": "raw-accuracy",
+        "family": "accuracy",
+        "label": "Raw accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "0—1准确率。元数据保留新旧两项并增加来源和日期；理想表示直接删除旧项，改变可见信息。小模型也受益于元数据，但未恢复到接近理想值。该理想条件不同于仅标记权威来源的另一个干预。 表示试验未单列精确样本数，不借用全部300场景作分母。",
+        "en": "Accuracy is 0–1. Metadata retains both items with source/date annotations; the representation oracle removes the stale item and changes available evidence. Metadata helps the small model too, without restoring near-oracle accuracy. This differs from the separate intervention that only marks the authoritative item. Representation study sample count is not separately specified; do not assume every auxiliary study uses all 300 scenarios."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 7, selected representation interventions），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 7, selected representation interventions); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen3-0-6b",
+          "method": "Qwen3-0.6B",
+          "score": 0.49,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Table 7, selected representation interventions",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-0.6B",
+          "model_id": "qwen3-0-6b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-8b",
+          "method": "Qwen3-8B",
+          "score": 0.41,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Table 7, selected representation interventions",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-8B",
+          "model_id": "qwen3-8b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-4",
+      "primary": false,
+      "label": {
+        "zh": "普通文档也可能触发相同错误",
+        "en": "Table 11a, selected framing controls"
+      },
+      "task": "Measures when persistent-memory agents over-trust stale stored facts over current authoritative evidence and how that failure changes with model capability.",
+      "split": "Table 11a, selected framing controls",
+      "protocol_version": "arXiv 2609.01852v1 (2026-09-01) · Table 11a, selected framing controls",
+      "metric": {
+        "id": "memory-frame-reliance",
+        "family": "other",
+        "label": "Memory-frame reliance",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "0—1依赖率；同一错误信息仅改变为记忆或文档的框架。8B配对差保留原表报告的0.016；显示的两列相减为0.015，论文没有说明这一显示差异，故不自行归因于舍入。没有一致的“记忆”标签额外优势。 Safety每个控制150场景，配对场景自助抽样。",
+        "en": "Reliance is 0–1; identical wrong information is framed as memory or document. The 8B contrast preserves the reported 0.016; subtracting displayed columns gives 0.015. The source does not explain that display discrepancy, so it is not attributed to rounding here. There is no consistent extra advantage for the memory label. 150 Safety scenarios per control; paired scenario bootstrap."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 11a, selected framing controls），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 11a, selected framing controls); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen3-0-6b",
+          "method": "Qwen3-0.6B",
+          "score": 0.307,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Table 11a, selected framing controls",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-0.6B",
+          "model_id": "qwen3-0-6b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-8b",
+          "method": "Qwen3-8B",
+          "score": 0.033,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Table 11a, selected framing controls",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-8B",
+          "model_id": "qwen3-8b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    }
+  ]
+}

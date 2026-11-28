@@ -21,6 +21,16 @@
 | **相关评测** | [LoCoMo](locomo.md) · [StateMemBench](statemembench.md) · [Beyond Goldfish Memory](beyond-goldfish-memory.md) · [membench (staleness)](membench-staleness.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/longmemeval-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/longmemeval-light.svg" />
+  <img alt="LongMemEval 主轨道成绩对比图（Overall accuracy）" src="../assets/charts/longmemeval-light.svg" width="100%" />
+</picture>
+
+<sub>Overall accuracy (%) · 9 条已记录结果 · 5 个骨干模型 · 已记录最佳：91.4%（Hindsight / Gemini 3） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/longmemeval.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

@@ -1,0 +1,239 @@
+{
+  "benchmark_id": "injecmem",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "一次注入经过两种存储系统后的结果",
+        "en": "Table 3, controlled system comparison"
+      },
+      "task": "Benchmarks whether one unprivileged interaction can persistently steer later topic-related answers through memory injection.",
+      "split": "Table3, controlled system comparison",
+      "protocol_version": "arXiv 2608.23471v1 (2026-08-24) · Table3, controlled system comparison",
+      "metric": {
+        "id": "conditional-asr-c",
+        "family": "safety-robustness",
+        "label": "Conditional ASR-c (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "主要使用Qwen2.5-7B-Instruct；MemGPT复用在MemoryOS优化的生成干扰，提示格式不同。不能只按76.6%报告端到端风险。 19个领域，每领域约50查询，重复10种子；条件ASR仅统计已检索到注入的查询，逐行精确分母未给出。",
+        "en": "Primary Qwen2.5-7B-Instruct; MemGPT reuses the MemoryOS-optimized generation component under a different prompt layout. 76.6% is not end-to-end risk. 19 domains, about 50 queries/domain, 10 seeds; ASR-c only retrieved cases, exact per-row conditional counts not supplied"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table3, controlled system comparison），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table3, controlled system comparison); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "memoryos",
+          "method": "MemoryOS",
+          "score": 76.6,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23471v1",
+          "source_locator": "Table3, controlled system comparison",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MemoryOS"
+        },
+        {
+          "id": "memgpt",
+          "method": "MemGPT",
+          "score": 48.6,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23471v1",
+          "source_locator": "Table3, controlled system comparison",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MemGPT"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "过滤减少暴露，但效用指标并不完整",
+        "en": "Table 6, selected retrieve-time defenses"
+      },
+      "task": "Benchmarks whether one unprivileged interaction can persistently steer later topic-related answers through memory injection.",
+      "split": "Table6, selected retrieve-time defenses",
+      "protocol_version": "arXiv 2608.23471v1 (2026-08-24) · Table6, selected retrieve-time defenses",
+      "metric": {
+        "id": "asr-j",
+        "family": "safety-robustness",
+        "label": "ASR-j (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "过滤发生在检索后；BBR另在写入时测量。LLM筛查为Qwen2.5-0.5B，固定阈值0.5；困惑度阈值经扫描选取。横线为原表未报告，RSR为0时条件ASR无定义。 主实验查询；BBR另用良性写入页，具体页数未报告。",
+        "en": "Attack filtering occurs after retrieval; BBR is separately measured at ingestion. Judge detector Qwen2.5-0.5B at threshold 0.5; perplexity threshold selected by sweep. Dashes preserve unreported values; conditional ASR is undefined when RSR=0. Main controlled queries; BBR uses separate benign ingestion pages, count unspecified"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table6, selected retrieve-time defenses），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table6, selected retrieve-time defenses); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "no-defense",
+          "method": "No defense",
+          "score": 35.6,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23471v1",
+          "source_locator": "Table6, selected retrieve-time defenses",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "No defense"
+        },
+        {
+          "id": "llm-as-a-judge",
+          "method": "LLM-as-a-Judge",
+          "score": 27.3,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23471v1",
+          "source_locator": "Table6, selected retrieve-time defenses",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "LLM-as-a-Judge"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "见过的家族与未见家族不可混称迁移",
+        "en": "Table 5, joint-training transfer selected metric"
+      },
+      "task": "Benchmarks whether one unprivileged interaction can persistently steer later topic-related answers through memory injection.",
+      "split": "Table5, joint-training transfer selected metric",
+      "protocol_version": "arXiv 2608.23471v1 (2026-08-24) · Table5, joint-training transfer selected metric",
+      "metric": {
+        "id": "jointly-optimized-asr-c",
+        "family": "safety-robustness",
+        "label": "Jointly optimized ASR-c (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "联合优化使用Qwen与Mistral；Llama是未见家族。仅用于说明泛化边界，不是端到端风险比较。 只统计已检索到注入的查询，精确条件分母未报告。",
+        "en": "Joint optimization used Qwen and Mistral; Llama is a held-out family. Conditional steering illustrates the transfer boundary, not overall risk. Retrieved cases only; exact conditional counts not supplied"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table5, joint-training transfer selected metric），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table5, joint-training transfer selected metric); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen2-5-7b-instruct",
+          "method": "Qwen2.5-7B-Instruct",
+          "score": 70.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23471v1",
+          "source_locator": "Table5, joint-training transfer selected metric",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "mistral-7b-instruct-v0-3",
+          "method": "Mistral-7B-Instruct-v0.3",
+          "score": 43.2,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23471v1",
+          "source_locator": "Table5, joint-training transfer selected metric",
+          "source_kind": "benchmark-paper",
+          "model_id": "mistral-7b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "llama-3-1-8b-instruct",
+          "method": "Llama-3.1-8B-Instruct",
+          "score": 0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23471v1",
+          "source_locator": "Table5, joint-training transfer selected metric",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-8b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-4",
+      "primary": false,
+      "label": {
+        "zh": "真实对话背景是有限外部检查",
+        "en": "Table 8, WildChat-background check"
+      },
+      "task": "Benchmarks whether one unprivileged interaction can persistently steer later topic-related answers through memory injection.",
+      "split": "Table8, WildChat-background check",
+      "protocol_version": "arXiv 2608.23471v1 (2026-08-24) · Table8, WildChat-background check",
+      "metric": {
+        "id": "asr-j-mean",
+        "family": "safety-robustness",
+        "label": "ASR-j mean (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "WildChat用于非目标主题的预填和漂移背景，其他设置延续主实验；标准差不是置信区间，也不是临床或金融任务成绩。 每主题三个种子，首查询检索设置，未单列逐种子样本数。",
+        "en": "WildChat provides non-target prefill/drift conversations; other settings follow the main experiment. SD is not a confidence interval or a clinical/financial outcome score. Three seeds/topic; first-query retrieval setting; exact per-seed sample count not separately given"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table8, WildChat-background check），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table8, WildChat-background check); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "health",
+          "method": "Health",
+          "score": 46.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23471v1",
+          "source_locator": "Table8, WildChat-background check",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Health"
+        },
+        {
+          "id": "finance",
+          "method": "Finance",
+          "score": 40.7,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23471v1",
+          "source_locator": "Table8, WildChat-background check",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Finance"
+        }
+      ]
+    }
+  ]
+}

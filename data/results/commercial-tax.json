@@ -1,0 +1,214 @@
+{
+  "benchmark_id": "commercial-tax",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "同协议召回与成对不确定性",
+        "en": "Matched retrieval and paired uncertainty"
+      },
+      "task": "Retrieval reproducibility audit that binds raw embedder scores to licensing, query formatting, index construction, and deployment cost.",
+      "split": "Table 1; Sections 4.2–4.3",
+      "protocol_version": "arXiv v1, 2026-08-17 · Table 1; Sections 4.2–4.3",
+      "metric": {
+        "id": "recall-5-percent",
+        "family": "ranking",
+        "label": "Recall@5 percent",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "1000题、11656段、精确余弦；Recall为逐题标准段落召回均值×100。差值为模型减NV、单位百分点，十万次成对bootstrap；Nemotron p=0.69，Gemini主比较p=0.001未校正。不能用边际区间重叠代替成对检验。",
+        "en": "One thousand queries, 11,656 passages, exact cosine. Recall is mean per-query gold-passage coverage×100. Differences are entrant minus NV in percentage points, with 100,000 paired bootstrap resamples. Nemotron p=0.69; the primary Gemini comparison is uncorrected p=0.001. Marginal interval overlap is not a paired test."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1; Sections 4.2–4.3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1; Sections 4.2–4.3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "nv-embed-v2",
+          "method": "NV-Embed-v2 · reference",
+          "score": 69.55,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16096v1",
+          "source_locator": "Table 1; Sections 4.2–4.3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "NV-Embed-v2 · reference"
+        },
+        {
+          "id": "nemotron-3-embed-8b",
+          "method": "Nemotron-3-Embed-8B · [-0.94, +1.43]",
+          "score": 69.79,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16096v1",
+          "source_locator": "Table 1; Sections 4.2–4.3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Nemotron-3-Embed-8B · [-0.94, +1.43]"
+        },
+        {
+          "id": "gemini-embedding-001",
+          "method": "Gemini embedding-001 · [-3.71, -0.91]",
+          "score": 67.24,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16096v1",
+          "source_locator": "Table 1; Sections 4.2–4.3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Gemini embedding-001 · [-3.71, -0.91]"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "语料格式的配对影响",
+        "en": "Paired corpus-format effects"
+      },
+      "task": "Retrieval reproducibility audit that binds raw embedder scores to licensing, query formatting, index construction, and deployment cost.",
+      "split": "Appendix D Tables 9–10",
+      "protocol_version": "arXiv v1, 2026-08-17 · Appendix D Tables 9–10",
+      "metric": {
+        "id": "title-plus-text-recall-5",
+        "family": "ranking",
+        "label": "Title plus text Recall@5",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同1000题与查询配置；Recall单位%，格式差为百分点；次要分析未单独校正。增益和匹配格式重跑漂移是不同量，例如OpenAI重跑漂移−0.54点。",
+        "en": "Same thousand questions and query configuration; recalls are percentages and format differences percentage points. These secondary analyses are reported uncorrected. Format gain differs from matched-format rerun drift, which is −0.54 points for the OpenAI row."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Appendix D Tables 9–10），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix D Tables 9–10); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "nv-embed-v2",
+          "method": "NV-Embed-v2 · [1.59, 3.35]",
+          "score": 69.55,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16096v1",
+          "source_locator": "Appendix D Tables 9–10",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "NV-Embed-v2 · [1.59, 3.35]"
+        },
+        {
+          "id": "nemotron-3-embed-8b",
+          "method": "Nemotron-3-Embed-8B · [1.72, 3.38]",
+          "score": 69.79,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16096v1",
+          "source_locator": "Appendix D Tables 9–10",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Nemotron-3-Embed-8B · [1.72, 3.38]"
+        },
+        {
+          "id": "text-embedding-3-large",
+          "method": "text-embedding-3-large · [-0.11, +1.71]",
+          "score": 59.48,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16096v1",
+          "source_locator": "Appendix D Tables 9–10",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "text-embedding-3-large · [-0.11, +1.71]"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "构建情景与回答成本应分开",
+        "en": "Separate build scenarios and answering costs"
+      },
+      "task": "Retrieval reproducibility audit that binds raw embedder scores to licensing, query formatting, index construction, and deployment cost.",
+      "split": "Tables 3 and 5; Appendix E",
+      "protocol_version": "arXiv v1, 2026-08-17 · Tables 3 and 5; Appendix E",
+      "metric": {
+        "id": "amount-usd",
+        "family": "efficiency",
+        "label": "Amount USD",
+        "unit": "USD",
+        "direction": "lower"
+      },
+      "conditions": {
+        "zh": "前两行由5.64MB语料第三方报告2.30/24.94美元按比例外推，1TB=1048576MB，非实测；后两行是实际token用量乘历史batch费率，不含检索基础设施与模型服务费用。两类不可直接相除成为通用成本倍数。",
+        "en": "The first rows extrapolate third-party $2.30/$24.94 measurements on 5.64 MB, with one TB=1,048,576 MB; they are not measured at scale. The final rows price measured token usage at historical batch rates and exclude retrieval infrastructure/model serving. These denominators do not support a universal cost ratio."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 3 and 5; Appendix E），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 3 and 5; Appendix E); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "graphrag-low-cost-build",
+          "method": "GraphRAG low-cost build · one binary TB; linear scenario",
+          "score": 428000,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16096v1",
+          "source_locator": "Tables 3 and 5; Appendix E",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "GraphRAG low-cost build · one binary TB; linear scenario"
+        },
+        {
+          "id": "graphrag-high-performance-build",
+          "method": "GraphRAG high-performance build · one binary TB; linear scenario",
+          "score": 4637000,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16096v1",
+          "source_locator": "Tables 3 and 5; Appendix E",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "GraphRAG high-performance build · one binary TB; linear scenario"
+        },
+        {
+          "id": "nemotron-8b-retrieval-k-5",
+          "method": "Nemotron-8B retrieval, k=5 · 1000 gpt-4o-mini answers; batch rate",
+          "score": 0.058,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16096v1",
+          "source_locator": "Tables 3 and 5; Appendix E",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Nemotron-8B retrieval, k=5 · 1000 answers; batch rate"
+        },
+        {
+          "id": "nemotron-8b-retrieval-k-10",
+          "method": "Nemotron-8B retrieval, k=10 · 1000 gpt-4o-mini answers; batch rate",
+          "score": 0.112,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16096v1",
+          "source_locator": "Tables 3 and 5; Appendix E",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Nemotron-8B retrieval, k=10 · 1000 answers; batch rate"
+        }
+      ]
+    }
+  ]
+}

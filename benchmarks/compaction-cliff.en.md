@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [InjecMEM](injecmem.en.md) · [Utility Under Attack](utility-under-attack.en.md) · [GateMem](gatemem.en.md) · [WorldMemArena](worldmemarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/compaction-cliff-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/compaction-cliff-light.svg" />
+  <img alt="The Compaction Cliff primary-track score comparison chart (Constraint recall)" src="../assets/charts/compaction-cliff-light.svg" width="100%" />
+</picture>
+
+<sub>Constraint recall (%) · 2 recorded entries · 1 backbone model · Best recorded: 96% (TypeCompact) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/compaction-cliff.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

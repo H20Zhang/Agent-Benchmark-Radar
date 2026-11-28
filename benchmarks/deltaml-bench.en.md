@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [AI4AI-Bench](ai4ai-bench.en.md) · [MLE-bench](mle-bench.en.md) · [CausalDS](causalds.en.md) · [TML-Bench](tml-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/deltaml-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/deltaml-bench-light.svg" />
+  <img alt="DeltaML-Bench primary-track score comparison chart (Per-run success)" src="../assets/charts/deltaml-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Per-run success (%) · 3 recorded entries · 1 backbone model · Best recorded: 33.9% (ARG scaffold / GPT-5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/deltaml-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 

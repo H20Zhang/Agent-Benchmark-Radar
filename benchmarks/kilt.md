@@ -19,6 +19,16 @@
 | **相关评测** | [HotpotQA](hotpotqa.md) · [BEIR](beir.md) · [BrowseComp-Plus](browsecomp-plus.md) · [CRAG](crag.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/kilt-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/kilt-light.svg" />
+  <img alt="KILT 主轨道成绩对比图（KILT-EM）" src="../assets/charts/kilt-light.svg" width="100%" />
+</picture>
+
+<sub>KILT-EM (%) · 25 条已记录结果 · 已记录最佳：40.44%（Re3val + context imputation · 5 contexts / Re3val） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/kilt.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

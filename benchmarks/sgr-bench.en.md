@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [MERRIN](merrin.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) · [Bright-Pro](bright-pro.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/sgr-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/sgr-bench-light.svg" />
+  <img alt="SGR-Bench primary-track score comparison chart (Item-F1)" src="../assets/charts/sgr-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Item-F1 (%) · 22 recorded entries · 8 backbone models · Best recorded: 66.18% (Direct · GPT-5.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/sgr-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

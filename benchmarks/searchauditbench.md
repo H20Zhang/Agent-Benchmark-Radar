@@ -21,6 +21,16 @@
 | **相关评测** | [AgenticRAGTracer](agenticragtracer.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [VAKRA](vakra.md) · [GISA](gisa.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/searchauditbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/searchauditbench-light.svg" />
+  <img alt="SearchAuditBench 主轨道成绩对比图（Fully-Passed Score (FPS)）" src="../assets/charts/searchauditbench-light.svg" width="100%" />
+</picture>
+
+<sub>Fully-Passed Score (FPS) (%) · 20 条已记录结果 · 3 个骨干模型 · 已记录最佳：32.26%（SearchAuditor / GPT-5.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/searchauditbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

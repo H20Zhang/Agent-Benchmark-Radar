@@ -8,7 +8,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](groupmembench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](groupmembench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/groupmembench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -17,9 +17,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-14†` |
 | **Core Focus** | Evaluates memory in multi-party conversations where answers depend on speaker-grounded beliefs, group dynamics, and audience-specific language. |
 | **Evaluation Facets** | `State update` · `User state and personalization` · `Conversation and long histories` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.14498) · [💻 Code](https://github.com/UCSB-NLP-Chang/GroupMemBench) · [📚 Citations: 5](https://www.semanticscholar.org/paper/469cd86992948b1b4d4286d1bbf5a7e2a779ff33) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.14498) · [💻 Code](https://github.com/UCSB-NLP-Chang/GroupMemBench) · [📊 Results JSON](../data/results/groupmembench.json) · [📚 Citations: 5](https://www.semanticscholar.org/paper/469cd86992948b1b4d4286d1bbf5a7e2a779ff33) |
 | **Related Benchmarks** | [Mem2ActBench](mem2actbench.en.md) · [MEMLENS](memlens.en.md) · [PerMemSafe](permemsafe.en.md) · [MedMemoryBench](medmemorybench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/groupmembench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/groupmembench-light.svg" />
+  <img alt="GroupMemBench primary-track score comparison chart (GPT-5-judged accuracy (%); unclear verdicts excluded)" src="../assets/charts/groupmembench-light.svg" width="100%" />
+</picture>
+
+<sub>GPT-5-judged accuracy (%); unclear verdicts excluded · 5 recorded entries · Best recorded: 46.01% (Hindsight / All categories) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/groupmembench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

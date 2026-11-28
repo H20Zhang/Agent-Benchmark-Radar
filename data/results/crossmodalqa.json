@@ -1,0 +1,153 @@
+{
+  "benchmark_id": "crossmodalqa",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "检索系统与标准证据对照",
+        "en": "Retrieval systems and oracle evidence"
+      },
+      "task": "Tests text-question answering that requires multi-hop transitions between textual and visual evidence, with retrieval and answer metrics.",
+      "split": "Tables 2–3",
+      "protocol_version": "arXiv 2609.05518v1 · Tables 2–3",
+      "metric": {
+        "id": "overall-atom-em-percent",
+        "family": "accuracy",
+        "label": "Overall atom EM percent",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "全部1863题；EM逐题平均，F1汇总原子TP/FP/FN后计算。oracle直接供标准证据，检索上下文预算未完全披露，因此不是等信息/等资源干预。",
+        "en": "All 1,863 questions; EM averages questions and F1 pools atom TP/FP/FN. Oracle supplies gold evidence directly. Retrieval context budgets are incompletely disclosed, preventing equal-information/resource interpretation."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-4o-closed-book",
+          "method": "GPT-4o closed-book",
+          "score": 24.3,
+          "date": "2026-08-31",
+          "source": "https://arxiv.org/pdf/2609.05518v1",
+          "source_locator": "Tables 2–3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "closed-book"
+        },
+        {
+          "id": "m2rag-gpt-4o",
+          "method": "M2RAG + GPT-4o",
+          "score": 14.2,
+          "date": "2026-08-31",
+          "source": "https://arxiv.org/pdf/2609.05518v1",
+          "source_locator": "Tables 2–3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "M2RAG"
+        },
+        {
+          "id": "mkg-rag-t2i-gpt-4o",
+          "method": "mKG-RAG T2I + GPT-4o",
+          "score": 19.0,
+          "date": "2026-08-31",
+          "source": "https://arxiv.org/pdf/2609.05518v1",
+          "source_locator": "Tables 2–3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "mKG-RAG T2I"
+        },
+        {
+          "id": "gpt-4o-gold-text-and-images",
+          "method": "GPT-4o + gold text and images",
+          "score": 66.1,
+          "date": "2026-08-31",
+          "source": "https://arxiv.org/pdf/2609.05518v1",
+          "source_locator": "Tables 2–3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "gold text and images"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "视觉 oracle 的捷径与集合难题",
+        "en": "Visual-oracle shortcuts and set-level difficulty"
+      },
+      "task": "Tests text-question answering that requires multi-hop transitions between textual and visual evidence, with retrieval and answer metrics.",
+      "split": "Table 2",
+      "protocol_version": "arXiv 2609.05518v1 · Table 2",
+      "metric": {
+        "id": "gold-images-em-percent",
+        "family": "accuracy",
+        "label": "Gold images EM percent",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同GPT-4o，原子集合完全正确的题目比例×100。不同模态oracle提供的信息和目标实体暴露程度不同；并非图像检索器优于联合检索器的成绩。",
+        "en": "Same GPT-4o; percentage of questions with exact atom sets. Oracle modalities differ in information and advance target-entity disclosure. These are not image-versus-multimodal retriever scores."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "text-to-vision",
+          "method": "Text-to-vision",
+          "score": 66.6,
+          "date": "2026-08-31",
+          "source": "https://arxiv.org/pdf/2609.05518v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Text-to-vision"
+        },
+        {
+          "id": "vision-to-text-to-vision",
+          "method": "Vision-to-text-to-vision",
+          "score": 74.7,
+          "date": "2026-08-31",
+          "source": "https://arxiv.org/pdf/2609.05518v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Vision-to-text-to-vision"
+        },
+        {
+          "id": "image-set",
+          "method": "Image-set",
+          "score": 29.2,
+          "date": "2026-08-31",
+          "source": "https://arxiv.org/pdf/2609.05518v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Image-set"
+        }
+      ]
+    }
+  ]
+}

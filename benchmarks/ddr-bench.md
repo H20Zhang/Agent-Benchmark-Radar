@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](ddr-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](ddr-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/ddr-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2025-11-30†` |
 | **核心考察** | 只给实体和数据库元数据，要求智能体自主设定目标、探索、形成假设并发现可核验洞见。 |
 | **评测维度** | `Text-to-SQL` · `数据代码生成` · `数据理解与探索` · `业务语义与交付` · `文档与语料库` · `数据库与表格` · `代码与研究仓库` · `回答质量` · `轨迹质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.02039) · [💻 代码](https://github.com/thinkwee/DDR_Bench) · [📦 数据](https://huggingface.co/collections/thinkwee/ddrbench) · [📚 引用 2](https://www.semanticscholar.org/paper/20866ffa5645166cb9b7a1d9688ca816d6d15f51) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.02039) · [💻 代码](https://github.com/thinkwee/DDR_Bench) · [📦 数据](https://huggingface.co/collections/thinkwee/ddrbench) · [📊 结构化结果 JSON](../data/results/ddr-bench.json) · [📚 引用 2](https://www.semanticscholar.org/paper/20866ffa5645166cb9b7a1d9688ca816d6d15f51) |
 | **相关评测** | [DA-Code](da-code.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [Spider 2.0](spider-2.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/ddr-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/ddr-bench-light.svg" />
+  <img alt="DDR-Bench 主轨道成绩对比图（Message-wise）" src="../assets/charts/ddr-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Message-wise (%) · 7 条已记录结果 · 3 个骨干模型 · 已记录最佳：77.27%（ReAct / Claude Sonnet 4.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/ddr-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

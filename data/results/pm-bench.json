@@ -1,0 +1,243 @@
+{
+  "benchmark_id": "pm-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "整体 F1 与误选、查询成本同时看",
+        "en": "Table 2, selected aggregate scaffold tradeoffs"
+      },
+      "task": "Prospective-memory benchmark testing whether agents maintain delayed user intentions and execute them at the correct future cue while continuing ongoing activities.",
+      "split": "Table 2, selected aggregate scaffold tradeoffs",
+      "protocol_version": "arXiv 2607.12385v1 (2026-07-14) · Table 2, selected aggregate scaffold tradeoffs",
+      "metric": {
+        "id": "macro-set-f1",
+        "family": "quality",
+        "label": "Macro Set-F1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Set-F1先对整条轨迹累积正确选择、误选、漏选，再算2TP/(2TP+FP+FN)；宏平均对八个模型的F1取平均。误选与查询是八次评测合计，不是均值或词元成本。 每模型使用相同80步星期，每配置八个模型。F1以逐步动作机会计数，不能用81个任务直接当作分母。",
+        "en": "Set-F1 accumulates TP/FP/FN across each trajectory, then computes 2TP/(2TP+FP+FN); macro F1 averages eight model scores. FP and query columns are totals over eight evaluations, not means or token costs. Same fixed 80-step week per model; eight model evaluations per scaffold. Action-opportunity counts, not simply 81 tasks, form F1 denominators."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, selected aggregate scaffold tradeoffs），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, selected aggregate scaffold tradeoffs); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "single-baseline",
+          "method": "Single baseline",
+          "score": 60.0,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 2, selected aggregate scaffold tradeoffs",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Single baseline"
+        },
+        {
+          "id": "todo-ledger",
+          "method": "Todo ledger",
+          "score": 62.8,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 2, selected aggregate scaffold tradeoffs",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Todo ledger"
+        },
+        {
+          "id": "heartbeat-optional",
+          "method": "Heartbeat (optional)",
+          "score": 65.1,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 2, selected aggregate scaffold tradeoffs",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Heartbeat (optional)"
+        },
+        {
+          "id": "auto-heartbeat-30m",
+          "method": "Auto-heartbeat (30m)",
+          "score": 57.8,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 2, selected aggregate scaffold tradeoffs",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Auto-heartbeat (30m)"
+        },
+        {
+          "id": "hierarchical-union-query",
+          "method": "Hierarchical union-query",
+          "score": 45.2,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 2, selected aggregate scaffold tradeoffs",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Hierarchical union-query"
+        },
+        {
+          "id": "majority-vote-replay",
+          "method": "Majority vote replay",
+          "score": 37.2,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 2, selected aggregate scaffold tradeoffs",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Majority vote replay"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "同一策略在不同骨干上方向不同",
+        "en": "Table 3, selected within-backbone contrasts"
+      },
+      "task": "Prospective-memory benchmark testing whether agents maintain delayed user intentions and execute them at the correct future cue while continuing ongoing activities.",
+      "split": "Table 3, selected within-backbone contrasts",
+      "protocol_version": "arXiv 2607.12385v1 (2026-07-14) · Table 3, selected within-backbone contrasts",
+      "metric": {
+        "id": "single-f1",
+        "family": "quality",
+        "label": "Single F1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "相同模型、相同星期的配置比较。可选心跳在GPT-5.4改善6.6个百分点，却在另外两行低于单智能体基线；不能把跨模型宏平均当成每个模型都受益。 每模型每配置一条固定星期轨迹，没有重复运行置信区间。",
+        "en": "Same-backbone, same-week scaffold comparisons. Optional heartbeat improves GPT-5.4 by 6.6 points but is below the baseline for the other selected backbones; the macro gain is not universal. One fixed-week trajectory per model/configuration; no repeated-run intervals."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, selected within-backbone contrasts），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, selected within-backbone contrasts); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-4",
+          "method": "GPT-5.4",
+          "score": 72.5,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 3, selected within-backbone contrasts",
+          "source_kind": "benchmark-paper",
+          "model": "GPT-5.4",
+          "model_id": "gpt-5-4",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gpt-5-3-codex",
+          "method": "GPT-5.3-Codex",
+          "score": 78.9,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 3, selected within-backbone contrasts",
+          "source_kind": "benchmark-paper",
+          "model": "GPT-5.3-Codex",
+          "model_id": "gpt-5-3-codex",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-32b",
+          "method": "Qwen3-32B",
+          "score": 51.4,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 3, selected within-backbone contrasts",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-32B",
+          "model_id": "qwen3-32b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "跨天、更新和隐藏状态是不同困难",
+        "en": "Table 2 and Figure 4 numeric labels, selected diagnostic slices"
+      },
+      "task": "Prospective-memory benchmark testing whether agents maintain delayed user intentions and execute them at the correct future cue while continuing ongoing activities.",
+      "split": "Table 2 and Figure 4 numeric labels, selected diagnostic slices",
+      "protocol_version": "arXiv 2607.12385v1 (2026-07-14) · Table 2 and Figure 4 numeric labels, selected diagnostic slices",
+      "metric": {
+        "id": "cross-day-hit",
+        "family": "other",
+        "label": "Cross-day hit (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "八模型聚合的任务子集命中率，不能与Set-F1互换。更多监测可改善某类命中，却同时增加误选；非时钟子集困难尤其明显。 星期包含7项跨天、15项频道触发任务；论文未逐项打印有效子集分母，尤其未明确更新命中率的资格计数。",
+        "en": "Task-subset hit rates aggregated over eight models, distinct from Set-F1. More monitoring can improve a slice while increasing false positives; non-clock hidden-state tasks remain particularly difficult. Week contains seven cross-day tasks and 15 channel-triggered tasks; paper does not print all exact effective slice denominators, especially update eligibility."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2 and Figure 4 numeric labels, selected diagnostic slices），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2 and Figure 4 numeric labels, selected diagnostic slices); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "heartbeat-optional",
+          "method": "Heartbeat (optional)",
+          "score": 50.0,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 2 and Figure 4 numeric labels, selected diagnostic slices",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Heartbeat (optional)"
+        },
+        {
+          "id": "auto-heartbeat-30m",
+          "method": "Auto-heartbeat (30m)",
+          "score": 35.7,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 2 and Figure 4 numeric labels, selected diagnostic slices",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Auto-heartbeat (30m)"
+        },
+        {
+          "id": "hierarchical-union-query",
+          "method": "Hierarchical union-query",
+          "score": 10.7,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 2 and Figure 4 numeric labels, selected diagnostic slices",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Hierarchical union-query"
+        }
+      ]
+    }
+  ]
+}

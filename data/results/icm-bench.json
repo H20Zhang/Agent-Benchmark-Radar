@@ -1,0 +1,272 @@
+{
+  "benchmark_id": "icm-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "总体改善可能掩盖画像推断退步",
+        "en": "Table 4, selected Qwen3.5-9B comparisons"
+      },
+      "task": "Tests person-linked recall, cross-episode identity retrieval and long-term profile inference over a synthetic multimodal life album.",
+      "split": "Table 4, selected Qwen3.5-9B comparisons",
+      "protocol_version": "arXiv 2609.04438v2 (2026-09-08) · Table 4, selected Qwen3.5-9B comparisons",
+      "metric": {
+        "id": "overall-accuracy",
+        "family": "accuracy",
+        "label": "Overall accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同一回答器与题集，但感知和记忆流程不等。两种框架都提高总体与事件检索成绩，却降低长期画像成绩；不是所有记忆能力一起改善。 总计1217题，三类分母400/500/317；总体按题数加权。",
+        "en": "Same answerer and questions, with unequal perception/memory procedures. Both frameworks improve overall/event retrieval scores while lowering Profile accuracy; gains do not extend to every memory capability. 1217 overall; category denominators 400/500/317. Overall weights questions, not three equally weighted categories."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4, selected Qwen3.5-9B comparisons），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4, selected Qwen3.5-9B comparisons); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "caption-memory-qwen3-5-9b",
+          "method": "Caption-memory / Qwen3.5-9B",
+          "score": 47.9,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4, selected Qwen3.5-9B comparisons",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Caption-memory"
+        },
+        {
+          "id": "vgent-qwen3-5-9b",
+          "method": "Vgent / Qwen3.5-9B",
+          "score": 52.3,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4, selected Qwen3.5-9B comparisons",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Vgent"
+        },
+        {
+          "id": "hipporag2-qwen3-5-9b",
+          "method": "HippoRAG2 / Qwen3.5-9B",
+          "score": 49.6,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4, selected Qwen3.5-9B comparisons",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "HippoRAG2"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "非转录证据有用，但不是身份机制的单独证明",
+        "en": "Table 4, visual-evidence and strong-reader references"
+      },
+      "task": "Tests person-linked recall, cross-episode identity retrieval and long-term profile inference over a synthetic multimodal life album.",
+      "split": "Table 4, visual-evidence and strong-reader references",
+      "protocol_version": "arXiv 2609.04438v2 (2026-09-08) · Table 4, visual-evidence and strong-reader references",
+      "metric": {
+        "id": "overall-accuracy",
+        "family": "accuracy",
+        "label": "Overall accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "ASR控制移除全部图像、视觉描述和人脸线索，显示非转录证据有用，不能单独证明人脸身份识别是唯一原因。人工为两名独立评估者无时间限制的平均，不是可比计算预算或硬上限。 总体1217题，Profile为317题；人工取两份完整答题结果的均值。",
+        "en": "ASR controls remove frames, visual captions and face cues, demonstrating value beyond transcripts without isolating face identity as the sole cause. Human scores average two untimed independent evaluators, not matched compute or a hard ceiling. 1217 questions overall and 317 Profile; human row averages two full answer sets."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4, visual-evidence and strong-reader references），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4, visual-evidence and strong-reader references); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "caption-memory-gemini-3-5-flash",
+          "method": "Caption-memory / Gemini 3.5 Flash",
+          "score": 73.4,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4, visual-evidence and strong-reader references",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Caption-memory"
+        },
+        {
+          "id": "asr-only-gemini-3-5-flash",
+          "method": "ASR-only / Gemini 3.5 Flash",
+          "score": 38.7,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4, visual-evidence and strong-reader references",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "ASR-only"
+        },
+        {
+          "id": "caption-memory-gemini-3-1-pro",
+          "method": "Caption-memory / Gemini 3.1 Pro",
+          "score": 74.0,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4, visual-evidence and strong-reader references",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Caption-memory"
+        },
+        {
+          "id": "human",
+          "method": "Human",
+          "score": 93.8,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4, visual-evidence and strong-reader references",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Human"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "身份组件的作用依赖题集和类别",
+        "en": "Tables 1 and 4, identity-component diagnostic"
+      },
+      "task": "Tests person-linked recall, cross-episode identity retrieval and long-term profile inference over a synthetic multimodal life album.",
+      "split": "Tables 1 and 4, identity-component diagnostic",
+      "protocol_version": "arXiv 2609.04438v2 (2026-09-08) · Tables 1 and 4, identity-component diagnostic",
+      "metric": {
+        "id": "icm-overall",
+        "family": "other",
+        "label": "ICM overall (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "M3-Agent的相应组件删除；ICM使用原始Qwen2.5-Omni-7B SFT配置。两个基准分母不同，只比较各基准内部方向。删除链接降低ICM总体，却提高Profile，不支持每类任务都受益。未给重复运行置信区间。 M3-Bench Web为随机100视频对应的575题；ICM为总体1217题和317道Profile题。",
+        "en": "Corresponding M3-Agent component removals; ICM uses the original Qwen2.5-Omni-7B SFT configuration. Compare directions within each benchmark, not absolute cross-benchmark scores. Removing links lowers ICM overall but raises Profile; no repeated-run intervals are supplied. M3-Bench Web: all 575 questions from 100 randomly sampled videos. ICM: 1217 overall/317 Profile."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 1 and 4, identity-component diagnostic），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 1 and 4, identity-component diagnostic); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "m3-agent-full",
+          "method": "M3-Agent full",
+          "score": 45.4,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Tables 1 and 4, identity-component diagnostic",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "M3-Agent full"
+        },
+        {
+          "id": "m3-agent-no-face",
+          "method": "M3-Agent no face",
+          "score": 41.0,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Tables 1 and 4, identity-component diagnostic",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "M3-Agent no face"
+        },
+        {
+          "id": "m3-agent-no-equiv",
+          "method": "M3-Agent no equiv",
+          "score": 42.9,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Tables 1 and 4, identity-component diagnostic",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "M3-Agent no equiv"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-4",
+      "primary": false,
+      "label": {
+        "zh": "裁判核验覆盖两份完整答案",
+        "en": "Appendix F, judge–human agreement on two audited answer runs"
+      },
+      "task": "Tests person-linked recall, cross-episode identity retrieval and long-term profile inference over a synthetic multimodal life album.",
+      "split": "Appendix F, judge–human agreement on two audited answer runs",
+      "protocol_version": "arXiv 2609.04438v2 (2026-09-08) · Appendix F, judge–human agreement on two audited answer runs",
+      "metric": {
+        "id": "gemini-3-flash-agreement",
+        "family": "accuracy",
+        "label": "Gemini 3 Flash agreement (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "两个裁判各自与两份独立人工标签比较后平均；这是正确性标签一致率，不是所有模型的回答正确率。人工评估者先完成可回答性试验，再核验模型输出。 每运行1217回答，共2434条；每运行有两份人工标签。",
+        "en": "Each judge is compared with two independent human label sets and agreement is averaged. This validates correctness labels for two runs, not answer accuracy or all systems. Human evaluators completed answerability first, then verified model outputs. 1217 responses per audited run, 2434 total; two human label sets per run."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Appendix F, judge–human agreement on two audited answer runs），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix F, judge–human agreement on two audited answer runs); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "m3-agent-qwen2-5-omni-7b-sft",
+          "method": "M3-Agent / Qwen2.5-Omni-7B SFT",
+          "score": 96.6,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Appendix F, judge–human agreement on two audited answer runs",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "M3-Agent / Qwen2.5-Omni-7B SFT"
+        },
+        {
+          "id": "caption-memory-gemini-3-1-pro",
+          "method": "Caption-memory / Gemini 3.1 Pro",
+          "score": 96.1,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Appendix F, judge–human agreement on two audited answer runs",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Caption-memory"
+        }
+      ]
+    }
+  ]
+}

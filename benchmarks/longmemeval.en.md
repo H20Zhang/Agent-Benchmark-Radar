@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [StateMemBench](statemembench.en.md) · [Beyond Goldfish Memory](beyond-goldfish-memory.en.md) · [membench (staleness)](membench-staleness.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/longmemeval-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/longmemeval-light.svg" />
+  <img alt="LongMemEval primary-track score comparison chart (Overall accuracy)" src="../assets/charts/longmemeval-light.svg" width="100%" />
+</picture>
+
+<sub>Overall accuracy (%) · 9 recorded entries · 5 backbone models · Best recorded: 91.4% (Hindsight / Gemini 3) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/longmemeval.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

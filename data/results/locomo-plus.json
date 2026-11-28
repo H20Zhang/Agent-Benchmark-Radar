@@ -1,0 +1,124 @@
+{
+  "benchmark_id": "locomo-plus",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-reported-factual-average",
+      "primary": false,
+      "label": {
+        "zh": "LoCoMo · 原文事实型平均分（%）",
+        "en": "LoCoMo · Reported factual average (%)"
+      },
+      "task": "Evaluates cognitive memory where agents must retain and apply latent user constraints even when later cues are semantically disconnected.",
+      "split": "LoCoMo; aggregate denominator/weights not specified",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.acl-long.1150 · Table 1, p.25090 (PDF p.6)",
+      "metric": {
+        "id": "reported-factual-average",
+        "family": "other",
+        "label": "Reported factual average (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下摘选原文百分比分数。认知成绩来自最终认知集合上的二值记忆意识判断，论文未明确给出该集合的数值规模。事实平均分沿用论文对不同评分任务的汇总，不假定它是五类任务的宏平均。",
+        "en": "Selected reported percentages. Cognitive scores use binary memory-awareness judgments over the final cognitive set, whose size is not numerically specified in the paper. The factual average is the paper’s reported aggregate across differently graded task types, not assumed to be a five-category macro-average."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p.25090 (PDF p.6)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p.25090 (PDF p.6)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gemini-factual",
+          "method": "gemini-2.5-pro / factual",
+          "score": 71.78,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Full context; Gemini-2.5-Flash judge; task-specific labels",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "factual"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-binary-memory-awareness-succ",
+      "primary": true,
+      "label": {
+        "zh": "LoCoMo-Plus · 二值记忆意识成功率（%）",
+        "en": "LoCoMo-Plus · Binary memory-awareness success (%)"
+      },
+      "task": "Evaluates cognitive memory where agents must retain and apply latent user constraints even when later cues are semantically disconnected.",
+      "split": "LoCoMo-Plus; final item count unspecified",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.acl-long.1150 · Table 1, p.25090 (PDF p.6)",
+      "metric": {
+        "id": "binary-memory-awareness-success",
+        "family": "task-success",
+        "label": "Binary memory-awareness success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下摘选原文百分比分数。认知成绩来自最终认知集合上的二值记忆意识判断，论文未明确给出该集合的数值规模。事实平均分沿用论文对不同评分任务的汇总，不假定它是五类任务的宏平均。",
+        "en": "Selected reported percentages. Cognitive scores use binary memory-awareness judgments over the final cognitive set, whose size is not numerically specified in the paper. The factual average is the paper’s reported aggregate across differently graded task types, not assumed to be a five-category macro-average."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p.25090 (PDF p.6)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p.25090 (PDF p.6)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gemini-cognitive",
+          "method": "gemini-2.5-pro / cognitive",
+          "score": 26.06,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Full context; main judge; no task-type disclosure",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "cognitive"
+        },
+        {
+          "id": "gpt-cognitive",
+          "method": "gpt-4o / cognitive",
+          "score": 21.05,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Full context; same main judge",
+          "model_id": "gpt-4o",
+          "method_name": "cognitive"
+        },
+        {
+          "id": "amem-cognitive",
+          "method": "A-Mem / GPT-4o / cognitive",
+          "score": 17.2,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Structured memory; exact retrieval/token budget unstated",
+          "model_id": "gpt-4o",
+          "method_name": "A-Mem · cognitive"
+        }
+      ]
+    }
+  ]
+}

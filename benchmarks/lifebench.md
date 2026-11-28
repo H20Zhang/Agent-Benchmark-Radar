@@ -8,7 +8,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](lifebench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](lifebench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/lifebench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -17,9 +17,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-03†` |
 | **核心考察** | 多源长期轨迹中的事件、语义、习惯和程序性记忆。 |
 | **评测维度** | `长期召回` · `代码与研究仓库` · `多源与异构数据` · `回答质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.03781) · [💻 代码](https://github.com/1754955896/LifeBench) · [📚 引用 7](https://www.semanticscholar.org/paper/33284572e05aa5a0426c54312abdbc26738a0255) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.03781) · [💻 代码](https://github.com/1754955896/LifeBench) · [📊 结构化结果 JSON](../data/results/lifebench.json) · [📚 引用 7](https://www.semanticscholar.org/paper/33284572e05aa5a0426c54312abdbc26738a0255) |
 | **相关评测** | [LongMemEval-V2](longmemeval-v2.md) · [CAME-Bench](came-bench.md) · [MEMLENS](memlens.md) · [WorldMemArena](worldmemarena.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/lifebench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/lifebench-light.svg" />
+  <img alt="LifeBench 主轨道成绩对比图（Judged accuracy (%)）" src="../assets/charts/lifebench-light.svg" width="100%" />
+</picture>
+
+<sub>Judged accuracy (%) · 4 条已记录结果 · 1 个骨干模型 · 已记录最佳：55.22%（MemOS · overall / GPT-5.1-mini） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/lifebench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

@@ -8,7 +8,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](pm-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](pm-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/pm-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -17,9 +17,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-07-14†` |
 | **核心考察** | 在持续进行其他活动时，智能体能否保留延迟意图，并在正确线索或状态出现时执行。 |
 | **评测维度** | `长期召回` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.12385) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.12385) · [📊 结构化结果 JSON](../data/results/pm-bench.json) |
 | **相关评测** | [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) · [AMA-Bench](ama-bench.md) · [The Compaction Cliff](compaction-cliff.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/pm-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/pm-bench-light.svg" />
+  <img alt="PM-Bench 主轨道成绩对比图（Macro Set-F1 (%)）" src="../assets/charts/pm-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Macro Set-F1 (%) · 12 条已记录结果 · 3 个骨干模型 · 已记录最佳：65.1%（Heartbeat (optional)） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/pm-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

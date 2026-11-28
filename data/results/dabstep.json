@@ -38,7 +38,10 @@
           "score": 14.55,
           "date": "2025-06-30",
           "date_basis": "paper-version-publication; experiment execution date unverified",
-          "source": "https://arxiv.org/html/2506.23719v1"
+          "source": "https://arxiv.org/html/2506.23719v1",
+          "model_id": "o4-mini",
+          "method_name": "Reasoning baseline",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -72,7 +75,10 @@
           "score": 76.39,
           "date": "2025-06-30",
           "date_basis": "paper-version-publication; experiment execution date unverified",
-          "source": "https://arxiv.org/html/2506.23719v1"
+          "source": "https://arxiv.org/html/2506.23719v1",
+          "model_id": "o4-mini",
+          "method_name": "Reasoning baseline",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -106,7 +112,10 @@
           "score": 13.76,
           "date": "2025-06-30",
           "date_basis": "paper-version-publication; experiment execution date unverified",
-          "source": "https://arxiv.org/html/2506.23719v1"
+          "source": "https://arxiv.org/html/2506.23719v1",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "ReAct baseline",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -140,7 +149,10 @@
           "score": 75.0,
           "date": "2025-06-30",
           "date_basis": "paper-version-publication; experiment execution date unverified",
-          "source": "https://arxiv.org/html/2506.23719v1"
+          "source": "https://arxiv.org/html/2506.23719v1",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "ReAct baseline",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -174,7 +186,10 @@
           "score": 12.43,
           "date": "2025-06-30",
           "date_basis": "paper-version-publication; experiment execution date unverified",
-          "source": "https://arxiv.org/html/2506.23719v1"
+          "source": "https://arxiv.org/html/2506.23719v1",
+          "model_id": "gpt-4-1",
+          "method_name": "ReAct baseline",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -208,7 +223,10 @@
           "score": 80.56,
           "date": "2025-06-30",
           "date_basis": "paper-version-publication; experiment execution date unverified",
-          "source": "https://arxiv.org/html/2506.23719v1"
+          "source": "https://arxiv.org/html/2506.23719v1",
+          "model_id": "gpt-4-1",
+          "method_name": "ReAct baseline",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

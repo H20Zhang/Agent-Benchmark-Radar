@@ -1,0 +1,153 @@
+{
+  "benchmark_id": "wandr",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "记录质量与配额完成仍有明显损失",
+        "en": "Substantial losses remain in evidence quality and quota completion"
+      },
+      "task": "Live-web benchmark for wide-and-deep record collection with hierarchical tasks and reference-free record verification.",
+      "split": "Tables 3–5, PDF pp. 15–16",
+      "protocol_version": "arXiv 2608.14747v1 · 2026-08-14 · Tables 3–5, PDF pp. 15–16",
+      "metric": {
+        "id": "soft-f1-01",
+        "family": "quality",
+        "label": "Soft F1 (0–1)",
+        "unit": "F1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "500 题各一轮，完整 verdict，错误运行补零后逐题等权平均；同模型名也不代表相同系统配置。成本为论文运行时 solver 账单，延迟不含核验，不是当前报价或等预算比较。Perplexity 用文件分享，另外两者从沙盒取文件。",
+        "en": "One run per five hundred tasks, full verdict, zero-filled terminal errors and equal task weighting. Matching model names do not match system stacks. Costs are historical solver charges, latency excludes verification, and neither is current pricing or budget matching. Perplexity uses file sharing; the other two use sandbox files."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 3–5, PDF pp. 15–16），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 3–5, PDF pp. 15–16); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "perplexity-gpt-5-5-high-search-as-code",
+          "method": "Perplexity / GPT-5.5 high / Search as Code",
+          "score": 0.363,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/pdf/2608.14747v1",
+          "source_locator": "Tables 3–5, PDF pp. 15–16",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "Perplexity · high · Search as Code"
+        },
+        {
+          "id": "anthropic-opus-4-8-high-managed-agents",
+          "method": "Anthropic / Opus 4.8 high / Managed Agents",
+          "score": 0.249,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/pdf/2608.14747v1",
+          "source_locator": "Tables 3–5, PDF pp. 15–16",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Anthropic · high · Managed Agents"
+        },
+        {
+          "id": "openai-gpt-5-5-high-responses-api",
+          "method": "OpenAI / GPT-5.5 high / Responses API",
+          "score": 0.121,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/pdf/2608.14747v1",
+          "source_locator": "Tables 3–5, PDF pp. 15–16",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "OpenAI · high · Responses API"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "同一 45 题上增加 effort 并非总能提升",
+        "en": "Higher effort does not uniformly help on the same forty-five tasks"
+      },
+      "task": "Live-web benchmark for wide-and-deep record collection with hierarchical tasks and reference-free record verification.",
+      "split": "Tables 6–7, PDF p. 18",
+      "protocol_version": "arXiv 2608.14747v1 · 2026-08-14 · Tables 6–7, PDF p. 18",
+      "metric": {
+        "id": "soft-f1-01",
+        "family": "quality",
+        "label": "Soft F1 (0–1)",
+        "unit": "F1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "相同 45 个排程任务，各系统保留其最佳交付渠道；Perplexity xhigh 完成 44/45，其余 45/45，所有分数／成本仍除以 45。无重复方差；不同系统的同名 effort 不是统一计算预算。",
+        "en": "Same forty-five scheduled tasks with each system’s selected delivery route. Perplexity xhigh completes 44/45; others 45/45, while scores/costs retain denominator forty-five. No repeat-run variance; identically named effort is not a common compute budget."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 6–7, PDF p. 18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 6–7, PDF p. 18); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "perplexity-high",
+          "method": "Perplexity / high",
+          "score": 0.397,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/pdf/2608.14747v1",
+          "source_locator": "Tables 6–7, PDF p. 18",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Perplexity / high"
+        },
+        {
+          "id": "perplexity-xhigh",
+          "method": "Perplexity / xhigh",
+          "score": 0.447,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/pdf/2608.14747v1",
+          "source_locator": "Tables 6–7, PDF p. 18",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Perplexity / xhigh"
+        },
+        {
+          "id": "openai-high",
+          "method": "OpenAI / high",
+          "score": 0.153,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/pdf/2608.14747v1",
+          "source_locator": "Tables 6–7, PDF p. 18",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "OpenAI / high"
+        },
+        {
+          "id": "openai-xhigh",
+          "method": "OpenAI / xhigh",
+          "score": 0.127,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/pdf/2608.14747v1",
+          "source_locator": "Tables 6–7, PDF p. 18",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "OpenAI / xhigh"
+        }
+      ]
+    }
+  ]
+}

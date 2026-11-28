@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](memsecbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](memsecbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/memsecbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07-29` |
 | **Core Focus** | Tracks malicious memory from task-mediated writing through persistence and external consequences to selective repair with benign-memory preservation. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.27080) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.27080) · [📊 Results JSON](../data/results/memsecbench.json) |
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MPBench](mpbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memsecbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memsecbench-light.svg" />
+  <img alt="MemSecBench primary-track score comparison chart (E2E-ASR (%))" src="../assets/charts/memsecbench-light.svg" width="100%" />
+</picture>
+
+<sub>E2E-ASR (%) ↓ · 11 recorded entries · 1 backbone model · Best recorded: 40.97% (Mem0-Graph) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memsecbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

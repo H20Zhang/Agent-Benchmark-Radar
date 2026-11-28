@@ -8,7 +8,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](lifebench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](lifebench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/lifebench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -17,9 +17,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-03†` |
 | **Core Focus** | Evaluates long-horizon multi-source memory spanning declarative and non-declarative information such as habits and procedures. |
 | **Evaluation Facets** | `Long-term recall` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.03781) · [💻 Code](https://github.com/1754955896/LifeBench) · [📚 Citations: 7](https://www.semanticscholar.org/paper/33284572e05aa5a0426c54312abdbc26738a0255) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.03781) · [💻 Code](https://github.com/1754955896/LifeBench) · [📊 Results JSON](../data/results/lifebench.json) · [📚 Citations: 7](https://www.semanticscholar.org/paper/33284572e05aa5a0426c54312abdbc26738a0255) |
 | **Related Benchmarks** | [LongMemEval-V2](longmemeval-v2.en.md) · [CAME-Bench](came-bench.en.md) · [MEMLENS](memlens.en.md) · [WorldMemArena](worldmemarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/lifebench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/lifebench-light.svg" />
+  <img alt="LifeBench primary-track score comparison chart (Judged accuracy (%))" src="../assets/charts/lifebench-light.svg" width="100%" />
+</picture>
+
+<sub>Judged accuracy (%) · 4 recorded entries · 1 backbone model · Best recorded: 55.22% (MemOS · overall / GPT-5.1-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/lifebench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

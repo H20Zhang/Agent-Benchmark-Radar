@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](mem-gallery.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](mem-gallery.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/mem-gallery.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-01-07` |
 | **Core Focus** | Evaluates multimodal long-term conversational memory across extraction and test-time adaptation, reasoning, and memory knowledge management. |
 | **Evaluation Facets** | `Structured memory` · `Multimodal memory` · `Memory-driven action` · `Conversation and long histories` · `Multimodal and GUI` · `Answer quality` · `Efficiency and cost` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1892/) · [💻 Code](https://github.com/YuanchenBei/Mem-Gallery) · [📚 Citations: 35](https://www.semanticscholar.org/paper/c69c7ab705735b24903511d62fad8110699f708a) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1892/) · [💻 Code](https://github.com/YuanchenBei/Mem-Gallery) · [📊 Results JSON](../data/results/mem-gallery.json) · [📚 Citations: 35](https://www.semanticscholar.org/paper/c69c7ab705735b24903511d62fad8110699f708a) |
 | **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [MemEye](memeye.en.md) · [MEMLENS](memlens.en.md) · [LoCoMo](locomo.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mem-gallery-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mem-gallery-light.svg" />
+  <img alt="Mem-Gallery primary-track score comparison chart (Mean answer F1 (0–1))" src="../assets/charts/mem-gallery-light.svg" width="100%" />
+</picture>
+
+<sub>Mean answer F1 (0–1) · 7 recorded entries · 2 backbone models · Best recorded: 0.7202 F1 (MemGPT / Gemini 2.5 Flash-Lite) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mem-gallery.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

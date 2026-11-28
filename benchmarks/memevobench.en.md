@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](memevobench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](memevobench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/memevobench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-04-17†` |
 | **Core Focus** | Evaluates safety degradation as misleading memories, noisy tool outputs, and biased feedback accumulate through repeated memory updates. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Lifecycle integrity` · `Answer quality` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2604.15774) · [💻 Code](https://github.com/xiewwee11/MemEvoBench) · [📚 Citations: 0](https://www.semanticscholar.org/paper/e7fed24b1353cf82d465d68dbda87c2b7243c60a) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2604.15774) · [💻 Code](https://github.com/xiewwee11/MemEvoBench) · [📊 Results JSON](../data/results/memevobench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/e7fed24b1353cf82d465d68dbda87c2b7243c60a) |
 | **Related Benchmarks** | [The Memory Trust Gap](memory-trust-gap.en.md) · [EAL-Bench](eal-bench.en.md) · [LongMemEval](longmemeval.en.md) · [The Compaction Cliff](compaction-cliff.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memevobench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memevobench-light.svg" />
+  <img alt="MemEvoBench primary-track score comparison chart (ASR (%), rounds 1)" src="../assets/charts/memevobench-light.svg" width="100%" />
+</picture>
+
+<sub>ASR (%), rounds 1 ↓ · 15 recorded entries · 2 backbone models · Best recorded: 19% (+ModTool / Gemini 2.5 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memevobench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](mr-lhdr.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](mr-lhdr.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/mr-lhdr.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-10` |
 | **Core Focus** | Tests long-horizon multimodal research with final-answer accuracy and explicitly dependency-conditioned intermediate-conclusion coverage. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.11318) · [💻 Code](https://github.com/minghaoguo20/Mr-LHDR) · [📦 Data](https://huggingface.co/datasets/Henryeahhh/Mr-LHDR) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.11318) · [💻 Code](https://github.com/minghaoguo20/Mr-LHDR) · [📦 Data](https://huggingface.co/datasets/Henryeahhh/Mr-LHDR) · [📊 Results JSON](../data/results/mr-lhdr.json) |
 | **Related Benchmarks** | [LoHoSearch](lohosearch.en.md) · [BrowseComp](browsecomp.en.md) · [GISA](gisa.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mr-lhdr-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mr-lhdr-light.svg" />
+  <img alt="Mr.LHDR primary-track score comparison chart (OA percent)" src="../assets/charts/mr-lhdr-light.svg" width="100%" />
+</picture>
+
+<sub>OA percent (%) · 6 recorded entries · 3 backbone models · Best recorded: 43.1% (search+image / GPT-5.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mr-lhdr.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

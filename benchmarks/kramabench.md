@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](kramabench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](kramabench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/kramabench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Data Agents · ↗ 过渡 (Transition) · `2025-06-06†` |
 | **核心考察** | 在杂乱异构数据湖上完成发现、清洗、整合、分析与建模的端到端管线。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `数据理解与探索` · `数据库与表格` · `代码与研究仓库` · `多源与异构数据` · `回答质量` · `执行成功` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.06541) · [💻 代码](https://github.com/mitdbg/Kramabench) · [📦 数据](https://huggingface.co/datasets/eugenie-y/KramaBench) · [🌐 项目](https://kramabench.org/) · [📚 引用 32](https://www.semanticscholar.org/paper/80ef8f88487dadb5573e16af7d75fec35695955b) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.06541) · [💻 代码](https://github.com/mitdbg/Kramabench) · [📦 数据](https://huggingface.co/datasets/eugenie-y/KramaBench) · [🌐 项目](https://kramabench.org/) · [📊 结构化结果 JSON](../data/results/kramabench.json) · [📚 引用 32](https://www.semanticscholar.org/paper/80ef8f88487dadb5573e16af7d75fec35695955b) |
 | **相关评测** | [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [DA-Code](da-code.md) · [DataSciBench](datascibench.md) · [DSAEval](dsaeval.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/kramabench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/kramabench-light.svg" />
+  <img alt="KramaBench 主轨道成绩对比图（Full score (0–100)）" src="../assets/charts/kramabench-light.svg" width="100%" />
+</picture>
+
+<sub>Full score (0–100) · 3 条已记录结果 · 2 个骨干模型 · 已记录最佳：55.83（smolagents DR / Claude 3.7 Sonnet） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/kramabench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](maple.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](maple.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/maple.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-04` |
 | **Core Focus** | Scientific retrieval benchmark that measures whether one paper remains retrievable across motivation, method, and result aspects. |
 | **Evaluation Facets** | `Relevance and recall` · `Multimodal retrieval` · `Documents and corpora` · `Databases and tables` · `Multimodal and GUI` · `Answer quality` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.15624) · [💻 Code](https://github.com/Ggballs/MAPLE) · [📦 Data](https://huggingface.co/datasets/kai-02/MAPLE) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d28f6919624b960ad5def90e854a522c55e0af51) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.15624) · [💻 Code](https://github.com/Ggballs/MAPLE) · [📦 Data](https://huggingface.co/datasets/kai-02/MAPLE) · [📊 Results JSON](../data/results/maple.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d28f6919624b960ad5def90e854a522c55e0af51) |
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [VisDocAgentBench](visdocagentbench.en.md) · [MERRIN](merrin.en.md) · [MuDABench](mudabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

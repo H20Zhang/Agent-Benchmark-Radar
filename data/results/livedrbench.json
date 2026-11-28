@@ -1,0 +1,142 @@
+{
+  "benchmark_id": "livedrbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "整体成绩与两种平均",
+        "en": "Overall scores under two aggregations"
+      },
+      "task": "Tests broad research as structured claim discovery, scoring precision, recall, and F1 separately from the writing quality of a long report.",
+      "split": "Table 2; Section 5.2",
+      "protocol_version": "arXiv v1, 2025-08-06 · Table 2; Section 5.2",
+      "metric": {
+        "id": "category-macro-f1",
+        "family": "quality",
+        "label": "Category macro F1",
+        "unit": "F1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "100题、8类别；所有分数0–1，越高越好。GPT-4o主张判分；题数加权等价逐题平均，类别宏平均给每类相同权重。商业DR预算不透明且未对齐。",
+        "en": "One hundred tasks and eight categories; all metrics are on zero-to-one scales, higher is better. GPT-4o judges agreement. Count weighting corresponds to a query average; macro averaging weights categories equally. Commercial DR budgets are opaque and unmatched."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2; Section 5.2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2; Section 5.2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "openai-deep-research",
+          "method": "OpenAI Deep Research",
+          "score": 0.555,
+          "date": "2025-08-06",
+          "source": "https://arxiv.org/pdf/2508.04183v1",
+          "source_locator": "Table 2; Section 5.2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "OpenAI Deep Research"
+        },
+        {
+          "id": "perplexity-deep-research",
+          "method": "Perplexity Deep Research",
+          "score": 0.355,
+          "date": "2025-08-06",
+          "source": "https://arxiv.org/pdf/2508.04183v1",
+          "source_locator": "Table 2; Section 5.2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Perplexity Deep Research"
+        },
+        {
+          "id": "gemini-deep-research-2-5-pro",
+          "method": "Gemini Deep Research 2.5 Pro",
+          "score": 0.263,
+          "date": "2025-08-06",
+          "source": "https://arxiv.org/pdf/2508.04183v1",
+          "source_locator": "Table 2; Section 5.2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Deep Research"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "类别结构与人工重判",
+        "en": "Category structure and author rejudgment"
+      },
+      "task": "Tests broad research as structured claim discovery, scoring precision, recall, and F1 separately from the writing quality of a long report.",
+      "split": "Table 2; Appendix D Table 11",
+      "protocol_version": "arXiv v1, 2025-08-06 · Table 2; Appendix D Table 11",
+      "metric": {
+        "id": "macro-f1-gpt-4o",
+        "family": "quality",
+        "label": "Macro F1 GPT-4o",
+        "unit": "F1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "材料17题、地学19题；后两列是100题的八类等权宏平均，单位0–1。材料要求嵌套提取而地学不含同样子主张结构，跨类别差异不是纯检索能力差异。作者重判未给独立标注一致性。",
+        "en": "Materials has seventeen tasks and geoscience nineteen; the final columns are eight-category macro averages over one hundred tasks, on zero-to-one scales. Materials requires nested extraction unlike geoscience, so cross-category gaps do not isolate retrieval ability. Independent annotation agreement is not reported for author rejudgment."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2; Appendix D Table 11），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2; Appendix D Table 11); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "openai-deep-research",
+          "method": "OpenAI Deep Research",
+          "score": 0.555,
+          "date": "2025-08-06",
+          "source": "https://arxiv.org/pdf/2508.04183v1",
+          "source_locator": "Table 2; Appendix D Table 11",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "OpenAI Deep Research"
+        },
+        {
+          "id": "perplexity-deep-research",
+          "method": "Perplexity Deep Research",
+          "score": 0.355,
+          "date": "2025-08-06",
+          "source": "https://arxiv.org/pdf/2508.04183v1",
+          "source_locator": "Table 2; Appendix D Table 11",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Perplexity Deep Research"
+        },
+        {
+          "id": "gemini-deep-research-2-5-pro",
+          "method": "Gemini Deep Research 2.5 Pro",
+          "score": 0.263,
+          "date": "2025-08-06",
+          "source": "https://arxiv.org/pdf/2508.04183v1",
+          "source_locator": "Table 2; Appendix D Table 11",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Deep Research"
+        }
+      ]
+    }
+  ]
+}

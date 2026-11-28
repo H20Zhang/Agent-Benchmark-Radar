@@ -19,6 +19,16 @@
 | **Related Benchmarks** | [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [LeakDojo](leakdojo.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [MERRIN](merrin.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/t2-ragbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/t2-ragbench-light.svg" />
+  <img alt="T²-RAGBench primary-track score comparison chart (Weighted average Number Match)" src="../assets/charts/t2-ragbench-light.svg" width="100%" />
+</picture>
+
+<sub>Weighted average Number Match (%) · 8 recorded entries · 3 backbone models · Best recorded: 73.7% (Metadata-aware BM25 / GPT-5.4) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/t2-ragbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

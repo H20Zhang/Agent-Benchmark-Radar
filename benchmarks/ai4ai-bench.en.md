@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](ai4ai-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](ai4ai-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/ai4ai-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-08-20` |
 | **Core Focus** | Evaluates agents that diagnose and modify learning algorithms inside frozen research repositories, with proxy-only exploration and a clean-start formal run behind a source-patch boundary. |
 | **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `ML engineering` · `Web and live search` · `Code and research workspaces` · `Multi-source and heterogeneous data` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.20318) · [💻 Code](https://github.com/Einsia/AI4AI-Bench) · [📦 Data](https://lab.einsia.ai/ai4ai/trajectories/) · [📚 Citations: 3](https://www.semanticscholar.org/paper/3a779ef95d25521f2859c5710184e96f473a3352) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.20318) · [💻 Code](https://github.com/Einsia/AI4AI-Bench) · [📦 Data](https://lab.einsia.ai/ai4ai/trajectories/) · [📊 Results JSON](../data/results/ai4ai-bench.json) · [📚 Citations: 3](https://www.semanticscholar.org/paper/3a779ef95d25521f2859c5710184e96f473a3352) |
 | **Related Benchmarks** | [DeltaML-Bench](deltaml-bench.en.md) · [MLE-bench](mle-bench.en.md) · [Spider 2.0](spider-2.en.md) · [DataSpace](dataspace.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/ai4ai-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/ai4ai-bench-light.svg" />
+  <img alt="AI4AI-Bench primary-track score comparison chart (Mean σ (0–1))" src="../assets/charts/ai4ai-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Mean σ (0–1) · 5 recorded entries · 2 backbone models · Best recorded: 0.288 (Claude Code · medium / Claude Opus 5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/ai4ai-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

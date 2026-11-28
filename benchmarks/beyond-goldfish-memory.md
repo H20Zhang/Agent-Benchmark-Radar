@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](beyond-goldfish-memory.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](beyond-goldfish-memory.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/beyond-goldfish-memory.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🧩 先驱 (Precursor) · `2022-05†` |
 | **核心考察** | 多次真人聊天之间的开放域长期记忆与前后自洽。 |
 | **评测维度** | `长期召回` · `记忆驱动行动` · `对话与长期历史` · `回答质量` · `检索质量` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2022.acl-long.356/) · [📚 引用 382](https://www.semanticscholar.org/paper/88064de690af282dbdf222774f03ff070b9df22b) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2022.acl-long.356/) · [📊 结构化结果 JSON](../data/results/beyond-goldfish-memory.json) · [📚 引用 382](https://www.semanticscholar.org/paper/88064de690af282dbdf222774f03ff070b9df22b) |
 | **相关评测** | [LongMemEval](longmemeval.md) · [LoCoMo](locomo.md) · [AMA-Bench](ama-bench.md) · [WorldMemArena](worldmemarena.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/beyond-goldfish-memory-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/beyond-goldfish-memory-light.svg" />
+  <img alt="Beyond Goldfish Memory 主轨道成绩对比图（Session 2 perplexity）" src="../assets/charts/beyond-goldfish-memory-light.svg" width="100%" />
+</picture>
+
+<sub>Session 2 perplexity ↓ · 15 条已记录结果 · 已记录最佳：8.7（SumMem-MSC 2.7B (FiD-RAG)） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/beyond-goldfish-memory.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

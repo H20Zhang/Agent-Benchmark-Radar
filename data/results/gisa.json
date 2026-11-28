@@ -1,0 +1,116 @@
+{
+  "benchmark_id": "gisa",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "完整成功与局部信息质量",
+        "en": "Complete success and partial information quality"
+      },
+      "task": "Evaluates general information-seeking assistants on human-authored stable and live web queries with structured answers and complete human search trajectories.",
+      "split": "Table 3",
+      "protocol_version": "arXiv v1 · Table 3",
+      "metric": {
+        "id": "overall-em",
+        "family": "accuracy",
+        "label": "Overall EM",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "分数为百分数；整体 EM 分母为 373 题，表格指标在 253 题上计算；共享 ReAct 工具及 30 次调用上限。",
+        "en": "Scores are percentages; overall EM uses 373 tasks and table metrics use 253 tasks, with shared ReAct tools and a 30-call limit."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "non-thinking",
+          "method": "Non-thinking",
+          "score": 16.36,
+          "date": "2026-02-06",
+          "source": "https://arxiv.org/pdf/2602.08543v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Non-thinking"
+        },
+        {
+          "id": "thinking",
+          "method": "Thinking",
+          "score": 19.3,
+          "date": "2026-02-06",
+          "source": "https://arxiv.org/pdf/2602.08543v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Thinking"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "更高分不必更多调用或费用",
+        "en": "Higher scores need not require more calls or cost"
+      },
+      "task": "Evaluates general information-seeking assistants on human-authored stable and live web queries with structured answers and complete human search trajectories.",
+      "split": "Tables 3–4",
+      "protocol_version": "arXiv v1 · Tables 3–4",
+      "metric": {
+        "id": "token-cost-usd",
+        "family": "efficiency",
+        "label": "Token cost USD",
+        "unit": "USD",
+        "direction": "lower"
+      },
+      "conditions": {
+        "zh": "373 题每题平均；费用使用论文当时单价，含主推理与浏览摘要的模型 token，不应解释为现价或完整服务成本。",
+        "en": "Per-question means over 373 tasks; costs use historical paper prices and include model tokens for main reasoning and browse summaries, not current prices or necessarily total service cost."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 3–4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 3–4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "non-thinking",
+          "method": "Non-thinking",
+          "score": 1.62,
+          "date": "2026-02-06",
+          "source": "https://arxiv.org/pdf/2602.08543v1",
+          "source_locator": "Tables 3–4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Non-thinking"
+        },
+        {
+          "id": "thinking",
+          "method": "Thinking",
+          "score": 1.37,
+          "date": "2026-02-06",
+          "source": "https://arxiv.org/pdf/2602.08543v1",
+          "source_locator": "Tables 3–4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Thinking"
+        }
+      ]
+    }
+  ]
+}

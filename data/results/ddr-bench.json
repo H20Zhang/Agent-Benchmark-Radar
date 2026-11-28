@@ -1,0 +1,192 @@
+{
+  "benchmark_id": "ddr-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-message-wise",
+      "primary": true,
+      "label": {
+        "zh": "10-K · 逐轮洞察",
+        "en": "10-K · Message-wise"
+      },
+      "task": "Evaluates investigatory intelligence by giving an agent only an entity and database metadata, then requiring autonomous goal setting, exploration, and verifiable insight discovery.",
+      "split": "10-K; 100 entities / 849 items",
+      "protocol_version": "arXiv 2602.02039v2 · 2026-05-15 · Table 2, p6; Table 5, p11",
+      "metric": {
+        "id": "message-wise",
+        "family": "other",
+        "label": "Message-wise",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v2；下列 10-K 结果按 100 家公司、849 个清单项汇总支持率。逐轮洞察与最终报告分别计分；响应式对照获得显式问题。",
+        "en": "V2; selected 10-K results use item-averaged checklist support over 849 items from 100 companies. Message-wise and final-report outputs are scored separately; the reactive control is given explicit questions."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p6; Table 5, p11），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p6; Table 5, p11); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "claude",
+          "method": "Claude 4.5 Sonnet · ReAct",
+          "score": 77.27,
+          "date": "2025-11-30",
+          "source": "https://arxiv.org/pdf/2602.02039v2",
+          "source_locator": "Table 2, p. 6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Entity-only start; GPT-5-mini checker",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "deepseek",
+          "method": "DeepSeek-V3.2 · ReAct",
+          "score": 60.66,
+          "date": "2025-11-30",
+          "source": "https://arxiv.org/pdf/2602.02039v2",
+          "source_locator": "Table 2, p. 6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Entity-only start; GPT-5-mini checker",
+          "model_id": "deepseek-v3-2",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "qwen-proactive",
+          "method": "Qwen3-Next-80B-A3B · proactive",
+          "score": 45.58,
+          "date": "2025-11-30",
+          "source": "https://arxiv.org/pdf/2602.02039v2",
+          "source_locator": "Table 5, p. 11",
+          "source_kind": "benchmark-paper",
+          "conditions": "No explicit checklist questions",
+          "model_id": "qwen3-next-80b-a3b",
+          "method_name": "proactive"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-final-report-support",
+      "primary": false,
+      "label": {
+        "zh": "10-K · 最终报告支持率（%）",
+        "en": "10-K · final-report support (%)"
+      },
+      "task": "Evaluates investigatory intelligence by giving an agent only an entity and database metadata, then requiring autonomous goal setting, exploration, and verifiable insight discovery.",
+      "split": "10-K; 100 entities / 849 items",
+      "protocol_version": "arXiv 2602.02039v2 · 2026-05-15 · Table 2, p6; Table 5, p11",
+      "metric": {
+        "id": "final-report-support",
+        "family": "other",
+        "label": "final-report support (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v2；下列 10-K 结果按 100 家公司、849 个清单项汇总支持率。逐轮洞察与最终报告分别计分；响应式对照获得显式问题。",
+        "en": "V2; selected 10-K results use item-averaged checklist support over 849 items from 100 companies. Message-wise and final-report outputs are scored separately; the reactive control is given explicit questions."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p6; Table 5, p11），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p6; Table 5, p11); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "claude",
+          "method": "Claude 4.5 Sonnet · ReAct",
+          "score": 61.25,
+          "date": "2025-11-30",
+          "source": "https://arxiv.org/pdf/2602.02039v2",
+          "source_locator": "Table 2, p. 6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Entity-only start; GPT-5-mini checker",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "deepseek",
+          "method": "DeepSeek-V3.2 · ReAct",
+          "score": 38.16,
+          "date": "2025-11-30",
+          "source": "https://arxiv.org/pdf/2602.02039v2",
+          "source_locator": "Table 2, p. 6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Entity-only start; GPT-5-mini checker",
+          "model_id": "deepseek-v3-2",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "qwen-proactive",
+          "method": "Qwen3-Next-80B-A3B · proactive",
+          "score": 31.1,
+          "date": "2025-11-30",
+          "source": "https://arxiv.org/pdf/2602.02039v2",
+          "source_locator": "Table 5, p. 11",
+          "source_kind": "benchmark-paper",
+          "conditions": "No explicit checklist questions",
+          "model_id": "qwen3-next-80b-a3b",
+          "method_name": "proactive"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-explicit-query-support",
+      "primary": false,
+      "label": {
+        "zh": "10-K · 显式问题支持率（%）",
+        "en": "10-K · Explicit-query support (%)"
+      },
+      "task": "Evaluates investigatory intelligence by giving an agent only an entity and database metadata, then requiring autonomous goal setting, exploration, and verifiable insight discovery.",
+      "split": "10-K; 100 entities / 849 items",
+      "protocol_version": "arXiv 2602.02039v2 · 2026-05-15 · Table 2, p6; Table 5, p11",
+      "metric": {
+        "id": "explicit-query-support",
+        "family": "other",
+        "label": "Explicit-query support (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v2；下列 10-K 结果按 100 家公司、849 个清单项汇总支持率。逐轮洞察与最终报告分别计分；响应式对照获得显式问题。",
+        "en": "V2; selected 10-K results use item-averaged checklist support over 849 items from 100 companies. Message-wise and final-report outputs are scored separately; the reactive control is given explicit questions."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p6; Table 5, p11），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p6; Table 5, p11); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen-reactive",
+          "method": "Qwen3-Next-80B-A3B · reactive",
+          "score": 70.55,
+          "date": "2025-11-30",
+          "source": "https://arxiv.org/pdf/2602.02039v2",
+          "source_locator": "Table 5, p. 11",
+          "source_kind": "benchmark-paper",
+          "conditions": "Each checklist item becomes a user query",
+          "model_id": "qwen3-next-80b-a3b",
+          "method_name": "reactive"
+        }
+      ]
+    }
+  ]
+}

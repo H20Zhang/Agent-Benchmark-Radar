@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](mtrag-un.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](mtrag-un.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/mtrag-un.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-02-26†` |
 | **Core Focus** | Tests retrieval and generation in multi-turn RAG conversations containing unanswerable, underspecified, non-standalone, and unclear turns. |
 | **Evaluation Facets** | `Relevance and recall` · `Reliability and robustness` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.503/) · [💻 Code](https://github.com/IBM/mt-rag-benchmark) · [📚 Citations: 24](https://www.semanticscholar.org/paper/f5354cb3ee53a1048c9fe60e5b50e12bcb8cdab6) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.503/) · [💻 Code](https://github.com/IBM/mt-rag-benchmark) · [📊 Results JSON](../data/results/mtrag-un.json) · [📚 Citations: 24](https://www.semanticscholar.org/paper/f5354cb3ee53a1048c9fe60e5b50e12bcb8cdab6) |
 | **Related Benchmarks** | [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [RGB](rgb.en.md) · [MERRIN](merrin.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mtrag-un-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mtrag-un-light.svg" />
+  <img alt="MTRAG-UN primary-track score comparison chart (Last-turn R@5)" src="../assets/charts/mtrag-un-light.svg" width="100%" />
+</picture>
+
+<sub>Last-turn R@5 · 5 recorded entries · Best recorded: 0.4 (All answerable/partial) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mtrag-un.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

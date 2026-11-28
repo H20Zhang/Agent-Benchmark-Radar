@@ -1,0 +1,192 @@
+{
+  "benchmark_id": "mem-gallery",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-mean-answer-f1-01",
+      "primary": true,
+      "label": {
+        "zh": "Mem-Gallery · 平均答案 F1（0–1）",
+        "en": "Mem-Gallery · Mean answer F1 (0–1)"
+      },
+      "task": "Evaluates multimodal long-term conversational memory across extraction and test-time adaptation, reasoning, and memory knowledge management.",
+      "split": "Mem-Gallery; 1,711 QA pairs",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.acl-long.1892 · Table 4, p.40756 (PDF p.7); Table 12, p.40776 (PDF p.27); Table 15, p.40780 (PDF p.31); Table 16, p.40781 (PDF p.32)",
+      "metric": {
+        "id": "mean-answer-f1-01",
+        "family": "quality",
+        "label": "Mean answer F1 (0–1)",
+        "unit": "F1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "以下为精选事实单元格。答案 F1 对 1,711 对问答取平均。检索召回对 1,527 个有支持证据的问题平均其找回线索比例，排除 184 个拒答问题；该分母由表 8 与表 16 的排除规则计算得到。所选 F1／召回值不使用模型评判器。",
+        "en": "Selected factual cells. Answer F1 is averaged across 1,711 QA pairs. Retrieval recall averages the recovered-clue fraction over 1,527 supported questions, excluding 184 refusal questions; that denominator is calculated from Table 8 and the Table 16 exclusion rule. No LLM judge is used for these selected F1/recall values."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4, p.40756 (PDF p.7); Table 12, p.40776 (PDF p.27); Table 15, p.40780 (PDF p.31); Table 16, p.40781 (PDF p.32)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4, p.40756 (PDF p.7); Table 12, p.40776 (PDF p.27); Table 15, p.40780 (PDF p.31); Table 16, p.40781 (PDF p.32)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "amem-qwen",
+          "method": "A-Mem / Qwen-2.5-VL-7B",
+          "score": 0.6228,
+          "date": "2026-01-07",
+          "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
+          "source_locator": "Table 4, p.40756 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-10 where applicable; GPT-5.1 captions",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "A-Mem"
+        },
+        {
+          "id": "murag-qwen",
+          "method": "MuRAG / Qwen-2.5-VL-7B / K=10",
+          "score": 0.6966,
+          "date": "2026-01-07",
+          "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
+          "source_locator": "Table 4, p.40756 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-10 multimodal memory; same embedder",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "MuRAG · K=10"
+        },
+        {
+          "id": "memgpt-gemini",
+          "method": "MemGPT / Gemini-2.5-Flash-Lite",
+          "score": 0.7202,
+          "date": "2026-01-07",
+          "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
+          "source_locator": "Table 12, p.40776 (PDF p.27)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Text memory with GPT-5.1 captions; native memory control",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "MemGPT"
+        },
+        {
+          "id": "murag-gemini",
+          "method": "MuRAG / Gemini-2.5-Flash-Lite",
+          "score": 0.7155,
+          "date": "2026-01-07",
+          "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
+          "source_locator": "Table 12, p.40776 (PDF p.27)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-10 multimodal memory",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "MuRAG"
+        },
+        {
+          "id": "murag-qwen20",
+          "method": "MuRAG / Qwen-2.5-VL-7B / K=20",
+          "score": 0.6884,
+          "date": "2026-01-07",
+          "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
+          "source_locator": "Table 15, p.40780 (PDF p.31)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-20; same corpus and answerer",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "MuRAG · K=20"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-mean-recall-10-01",
+      "primary": false,
+      "label": {
+        "zh": "Mem-Gallery · 平均 Recall@10（0–1）",
+        "en": "Mem-Gallery · Mean Recall@10 (0–1)"
+      },
+      "task": "Evaluates multimodal long-term conversational memory across extraction and test-time adaptation, reasoning, and memory knowledge management.",
+      "split": "Mem-Gallery; 1,527 supported questions (derived)",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.acl-long.1892 · Table 4, p.40756 (PDF p.7); Table 12, p.40776 (PDF p.27); Table 15, p.40780 (PDF p.31); Table 16, p.40781 (PDF p.32)",
+      "metric": {
+        "id": "mean-recall-10-01",
+        "family": "ranking",
+        "label": "Mean Recall@10 (0–1)",
+        "unit": "Recall@10",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "以下为精选事实单元格。答案 F1 对 1,711 对问答取平均。检索召回对 1,527 个有支持证据的问题平均其找回线索比例，排除 184 个拒答问题；该分母由表 8 与表 16 的排除规则计算得到。所选 F1／召回值不使用模型评判器。",
+        "en": "Selected factual cells. Answer F1 is averaged across 1,711 QA pairs. Retrieval recall averages the recovered-clue fraction over 1,527 supported questions, excluding 184 refusal questions; that denominator is calculated from Table 8 and the Table 16 exclusion rule. No LLM judge is used for these selected F1/recall values."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4, p.40756 (PDF p.7); Table 12, p.40776 (PDF p.27); Table 15, p.40780 (PDF p.31); Table 16, p.40781 (PDF p.32)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4, p.40756 (PDF p.7); Table 12, p.40776 (PDF p.27); Table 15, p.40780 (PDF p.31); Table 16, p.40781 (PDF p.32)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "murag-recall10",
+          "method": "MuRAG / clue recall / K=10",
+          "score": 0.8601,
+          "date": "2026-01-07",
+          "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
+          "source_locator": "Table 16, p.40781 (PDF p.32)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Annotated clue entries; no refusal questions",
+          "model_id": null,
+          "method_name": "MuRAG / clue recall / K=10"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-mean-recall-20-01",
+      "primary": false,
+      "label": {
+        "zh": "Mem-Gallery · 平均 Recall@20（0–1）",
+        "en": "Mem-Gallery · Mean Recall@20 (0–1)"
+      },
+      "task": "Evaluates multimodal long-term conversational memory across extraction and test-time adaptation, reasoning, and memory knowledge management.",
+      "split": "Mem-Gallery; 1,527 supported questions (derived)",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.acl-long.1892 · Table 4, p.40756 (PDF p.7); Table 12, p.40776 (PDF p.27); Table 15, p.40780 (PDF p.31); Table 16, p.40781 (PDF p.32)",
+      "metric": {
+        "id": "mean-recall-20-01",
+        "family": "ranking",
+        "label": "Mean Recall@20 (0–1)",
+        "unit": "Recall@20",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "以下为精选事实单元格。答案 F1 对 1,711 对问答取平均。检索召回对 1,527 个有支持证据的问题平均其找回线索比例，排除 184 个拒答问题；该分母由表 8 与表 16 的排除规则计算得到。所选 F1／召回值不使用模型评判器。",
+        "en": "Selected factual cells. Answer F1 is averaged across 1,711 QA pairs. Retrieval recall averages the recovered-clue fraction over 1,527 supported questions, excluding 184 refusal questions; that denominator is calculated from Table 8 and the Table 16 exclusion rule. No LLM judge is used for these selected F1/recall values."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4, p.40756 (PDF p.7); Table 12, p.40776 (PDF p.27); Table 15, p.40780 (PDF p.31); Table 16, p.40781 (PDF p.32)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4, p.40756 (PDF p.7); Table 12, p.40776 (PDF p.27); Table 15, p.40780 (PDF p.31); Table 16, p.40781 (PDF p.32)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "murag-recall20",
+          "method": "MuRAG / clue recall / K=20",
+          "score": 0.9228,
+          "date": "2026-01-07",
+          "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
+          "source_locator": "Table 16, p.40781 (PDF p.32)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Same clue protocol; expanded retrieval",
+          "model_id": null,
+          "method_name": "MuRAG / clue recall / K=20"
+        }
+      ]
+    }
+  ]
+}

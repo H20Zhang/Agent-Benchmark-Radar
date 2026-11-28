@@ -1,0 +1,112 @@
+{
+  "benchmark_id": "mc-search",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "图像起始链的过程监督结果",
+        "en": "Process supervision on image-initiated chains"
+      },
+      "task": "Benchmarks multimodal agentic RAG with long, stepwise search chains annotated for subquestions, retrieval modality, supporting evidence, and intermediate answers.",
+      "split": "Table 3; Appendix I",
+      "protocol_version": "arXiv 2603.00873v1 · Table 3; Appendix I",
+      "metric": {
+        "id": "answer-f1",
+        "family": "quality",
+        "label": "Answer F1",
+        "unit": "F1",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "图像起始链类别共1306题；具体训练/验证分母未给出。top-1；F1/HPS为0–100分，RD为平均绝对步数差。结果是原表报告，不宣称已核验无泄漏。",
+        "en": "The image-initiated category contains 1,306 questions, but exact train/validation denominators are unspecified. Retrieval is top one; F1/HPS use 0–100 scales and RD is mean absolute step-count difference. These are reported results without independently verified leakage control."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3; Appendix I），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3; Appendix I); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "base",
+          "method": "Base",
+          "score": 26.3,
+          "date": "2026-02-22",
+          "source": "https://arxiv.org/pdf/2603.00873v1",
+          "source_locator": "Table 3; Appendix I",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Base"
+        },
+        {
+          "id": "search-align",
+          "method": "Search-Align",
+          "score": 45.7,
+          "date": "2026-02-22",
+          "source": "https://arxiv.org/pdf/2603.00873v1",
+          "source_locator": "Table 3; Appendix I",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Search-Align"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "严格证据身份与语义匹配",
+        "en": "Exact evidence identity versus semantic matching"
+      },
+      "task": "Benchmarks multimodal agentic RAG with long, stepwise search chains annotated for subquestions, retrieval modality, supporting evidence, and intermediate answers.",
+      "split": "Appendix J Table 13",
+      "protocol_version": "arXiv 2603.00873v1 · Appendix J Table 13",
+      "metric": {
+        "id": "hps",
+        "family": "other",
+        "label": "HPS",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "纯文本类别945题，表中具体评测子集规模未重述；HPS为找回标准步骤证据比例×100，软匹配阈值降低会提高得分，不等于新增真实检索能力。",
+        "en": "The text-only category has 945 questions; the precise evaluated subset size is not restated in the table. HPS is gold-step evidence recovery×100. Relaxing the similarity threshold raises the metric without creating new retrieval capability."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Appendix J Table 13），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix J Table 13); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "exact-match",
+          "method": "Exact match",
+          "score": 21.59,
+          "date": "2026-02-22",
+          "source": "https://arxiv.org/pdf/2603.00873v1",
+          "source_locator": "Appendix J Table 13",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Exact match"
+        },
+        {
+          "id": "similarity-at-least-0-85",
+          "method": "Similarity at least 0.85",
+          "score": 41.26,
+          "date": "2026-02-22",
+          "source": "https://arxiv.org/pdf/2603.00873v1",
+          "source_locator": "Appendix J Table 13",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Similarity at least 0.85"
+        }
+      ]
+    }
+  ]
+}

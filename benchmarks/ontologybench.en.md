@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](ontologybench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](ontologybench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/ontologybench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-08` |
 | **Core Focus** | Tests whether dense retrieval satisfies ontology-defined concepts, relations and conjunctive phenotype constraints rather than semantic similarity alone. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.08174) · [💻 Code](https://github.com/cindyzhangxy/OntologyBench) · [📦 Data](https://huggingface.co/datasets/cxyzhang/OntologyBench) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.08174) · [💻 Code](https://github.com/cindyzhangxy/OntologyBench) · [📦 Data](https://huggingface.co/datasets/cxyzhang/OntologyBench) · [📊 Results JSON](../data/results/ontologybench.json) |
 | **Related Benchmarks** | [Q2D-Web](q2d-web.en.md) · [BRIGHT](bright.en.md) · [BEIR](beir.en.md) · [KILT](kilt.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/ontologybench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/ontologybench-light.svg" />
+  <img alt="OntologyBench primary-track score comparison chart (Phenotype-definition nDCG@10)" src="../assets/charts/ontologybench-light.svg" width="100%" />
+</picture>
+
+<sub>Phenotype-definition nDCG@10 · 7 recorded entries · 3 backbone models · Best recorded: 0.864 nDCG@10 (Grounding-only fine-tuning) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/ontologybench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

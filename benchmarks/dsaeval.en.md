@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](dsaeval.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](dsaeval.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/dsaeval.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-01-20†` |
 | **Core Focus** | Evaluates agents on cumulative multi-query data-science projects over tabular, image, and text data, scoring reasoning, code, and results. |
 | **Evaluation Facets** | `End-to-end analytics` · `Conversation and long histories` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.13591) · [💻 Code](https://github.com/AMA-CMFAI/DSAEval) · [📚 Citations: 5](https://www.semanticscholar.org/paper/4085251a5d889f7673af3bcfe0df3d35d462bbe3) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.13591) · [💻 Code](https://github.com/AMA-CMFAI/DSAEval) · [📊 Results JSON](../data/results/dsaeval.json) · [📚 Citations: 5](https://www.semanticscholar.org/paper/4085251a5d889f7673af3bcfe0df3d35d462bbe3) |
 | **Related Benchmarks** | [KramaBench](kramabench.en.md) · [FDABench](fdabench.en.md) · [DataSpace](dataspace.en.md) · [DataSciBench](datascibench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/dsaeval-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/dsaeval-light.svg" />
+  <img alt="DSAEval primary-track score comparison chart (Mean overall score (0–10))" src="../assets/charts/dsaeval-light.svg" width="100%" />
+</picture>
+
+<sub>Mean overall score (0–10) · 2 recorded entries · 2 backbone models · Best recorded: 8.164 (overall / Claude Sonnet 4.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dsaeval.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

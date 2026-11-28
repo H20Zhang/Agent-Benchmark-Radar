@@ -1,0 +1,181 @@
+{
+  "benchmark_id": "mudabench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "更多片段不保证更好最终答案",
+        "en": "More chunks need not improve the final answer"
+      },
+      "task": "Tests analytical question answering that requires extraction, aggregation, and quantitative reasoning across large collections of semi-structured financial documents.",
+      "split": "Table 2, standard RAG without metadata, Complex",
+      "protocol_version": "ACL 2026 Findings, pp. 6877–6898 · Table 2, standard RAG without metadata, Complex",
+      "metric": {
+        "id": "process-score",
+        "family": "quality",
+        "label": "Process score",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "0–1，复杂题标准RAG；块预算按每题文档数倍数、最多50块。本文不从小数反推未明列的有效运行分母。",
+        "en": "On a 0–1 scale for complex standard-RAG tasks; chunk budget scales with documents per question, capped at fifty. Effective run denominators are not inferred from rounded decimals."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, standard RAG without metadata, Complex），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, standard RAG without metadata, Complex); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "1-document-count",
+          "method": "1 × document count",
+          "score": 0.1459,
+          "date": "2026-04-19",
+          "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
+          "source_locator": "Table 2, standard RAG without metadata, Complex",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "1 × document count"
+        },
+        {
+          "id": "2-5-document-count",
+          "method": "2.5 × document count",
+          "score": 0.2623,
+          "date": "2026-04-19",
+          "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
+          "source_locator": "Table 2, standard RAG without metadata, Complex",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "2.5 × document count"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "同一人工子集的最终答案比较",
+        "en": "Final-answer comparison on the same human subset"
+      },
+      "task": "Tests analytical question answering that requires extraction, aggregation, and quantitative reasoning across large collections of semi-structured financial documents.",
+      "split": "Appendix A.1 Table 5",
+      "protocol_version": "ACL 2026 Findings, pp. 6877–6898 · Appendix A.1 Table 5",
+      "metric": {
+        "id": "simple-final-accuracy",
+        "family": "accuracy",
+        "label": "Simple final accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "0–1，仅表5同一选定人工评测子集；两名志愿者，原文未清楚报告该子集及各行有效任务数。不可当作全332题的人类准确率。",
+        "en": "On a 0–1 scale for the matched selected human-evaluation subset in Table 5 only. Two volunteers participate; exact subset and per-row effective counts are not clearly reported. These are not full-332-task human accuracies."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Appendix A.1 Table 5），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix A.1 Table 5); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "workflow-gpt-4-1-mini-5-chunks",
+          "method": "Workflow GPT-4.1-mini 5 chunks",
+          "score": 0.2,
+          "date": "2026-04-19",
+          "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
+          "source_locator": "Appendix A.1 Table 5",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Workflow 5 chunks"
+        },
+        {
+          "id": "human-volunteers",
+          "method": "Human volunteers",
+          "score": 0.8334,
+          "date": "2026-04-19",
+          "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
+          "source_locator": "Appendix A.1 Table 5",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Human volunteers"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "抽取是小样本诊断中的主要弱项",
+        "en": "Extraction is the weak stage in the diagnostic sample"
+      },
+      "task": "Tests analytical question answering that requires extraction, aggregation, and quantitative reasoning across large collections of semi-structured financial documents.",
+      "split": "Table 4; Section 5.3",
+      "protocol_version": "ACL 2026 Findings, pp. 6877–6898 · Table 4; Section 5.3",
+      "metric": {
+        "id": "independent-accuracy-percent",
+        "family": "accuracy",
+        "label": "Independent accuracy percent",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "5块工作流随机30例，独立检查每个阶段；此列不是“此前步骤全对”条件下的准确率。",
+        "en": "Thirty randomly selected five-chunk workflow examples, with each stage checked independently; this is not the accuracy conditional on all preceding stages being correct."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4; Section 5.3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4; Section 5.3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "planning",
+          "method": "Planning",
+          "score": 90.0,
+          "date": "2026-04-19",
+          "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
+          "source_locator": "Table 4; Section 5.3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Planning"
+        },
+        {
+          "id": "extraction",
+          "method": "Extraction",
+          "score": 30.0,
+          "date": "2026-04-19",
+          "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
+          "source_locator": "Table 4; Section 5.3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Extraction"
+        },
+        {
+          "id": "code",
+          "method": "Code",
+          "score": 93.3,
+          "date": "2026-04-19",
+          "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
+          "source_locator": "Table 4; Section 5.3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Code"
+        }
+      ]
+    }
+  ]
+}

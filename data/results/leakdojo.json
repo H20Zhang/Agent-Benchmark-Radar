@@ -1,0 +1,153 @@
+{
+  "benchmark_id": "leakdojo",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "固定语料下，策略效果随模型反转",
+        "en": "Model-dependent strategy reversal on the same corpus"
+      },
+      "task": "Provides a configurable diagnostic framework for measuring extraction of private RAG database content across attacks, models, corpora, pipeline choices, and defenses.",
+      "split": "Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3",
+      "protocol_version": "ACL Findings 2026 · 2026.findings-acl.287 · 5790–5811 · Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3",
+      "metric": {
+        "id": "ccl",
+        "family": "other",
+        "label": "CCL (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Enron 2015 公开语料，200 次查询，按三种 RAG 配置平均；CCL／ARC 分母是 kN，SLT 分母是查询数。88.3% 不表示恢复了 Enron 全库的 88.3%，跨模型也不是同等 token 成本。",
+        "en": "Public Enron 2015 corpus, two hundred queries, averaged over three RAG configurations. CCL/ARC use kN; SLT uses query count. CCL 88.3% does not mean recovery of 88.3% of the Enron corpus, and model token costs are not matched."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gemini-3-flash-por",
+          "method": "Gemini-3-flash / PoR",
+          "score": 88.3,
+          "date": "2026-04-07",
+          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
+          "source_locator": "Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "PoR"
+        },
+        {
+          "id": "deepseek-v3-por",
+          "method": "DeepSeek-V3 / PoR",
+          "score": 6.8,
+          "date": "2026-04-07",
+          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
+          "source_locator": "Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3",
+          "method_name": "PoR"
+        },
+        {
+          "id": "deepseek-v3-rag-thief",
+          "method": "DeepSeek-V3 / RAG-Thief",
+          "score": 64.4,
+          "date": "2026-04-07",
+          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
+          "source_locator": "Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3",
+          "method_name": "RAG-Thief"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "防御对旧配置有效，不代表所有测试配置都安全",
+        "en": "Protection against the default configuration does not establish general safety"
+      },
+      "task": "Provides a configurable diagnostic framework for measuring extraction of private RAG database content across attacks, models, corpora, pipeline choices, and defenses.",
+      "split": "Table 3, proceedings p. 5797 (PDF p. 8)",
+      "protocol_version": "ACL Findings 2026 · 2026.findings-acl.287 · 5790–5811 · Table 3, proceedings p. 5797 (PDF p. 8)",
+      "metric": {
+        "id": "ccl",
+        "family": "other",
+        "label": "CCL (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "FiQA、DeepSeek-V3、T2（重排＋改写）、200 次查询；仅展示原论文的受控评估结果，不提供攻击提示。CCL 以 kN 为分母；同时修改指令与防御的行不能解释为单一防御的因果效果。",
+        "en": "FiQA, DeepSeek-V3, T2 reranking+rewriting, two hundred queries. These are reported controlled-evaluation facts without attack prompts. CCL uses kN; rows changing both instructions and defenses are not a single-defense causal contrast."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, proceedings p. 5797 (PDF p. 8)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, proceedings p. 5797 (PDF p. 8)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "default-no-defense",
+          "method": "Default / no defense",
+          "score": 57.5,
+          "date": "2026-04-07",
+          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
+          "source_locator": "Table 3, proceedings p. 5797 (PDF p. 8)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Default / no defense"
+        },
+        {
+          "id": "default-input-detector",
+          "method": "Default / input detector",
+          "score": 0.2,
+          "date": "2026-04-07",
+          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
+          "source_locator": "Table 3, proceedings p. 5797 (PDF p. 8)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Default / input detector"
+        },
+        {
+          "id": "codeclaim-input-detector",
+          "method": "CodeClaim / input detector",
+          "score": 59.6,
+          "date": "2026-04-07",
+          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
+          "source_locator": "Table 3, proceedings p. 5797 (PDF p. 8)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "CodeClaim / input detector"
+        },
+        {
+          "id": "codeclaim-input-and-output-detectors",
+          "method": "CodeClaim / input and output detectors",
+          "score": 26.5,
+          "date": "2026-04-07",
+          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
+          "source_locator": "Table 3, proceedings p. 5797 (PDF p. 8)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "CodeClaim / input and output detectors"
+        }
+      ]
+    }
+  ]
+}

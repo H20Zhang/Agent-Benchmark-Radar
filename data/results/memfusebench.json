@@ -1,0 +1,167 @@
+{
+  "benchmark_id": "memfusebench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "同底座的总体质量与 token 成本",
+        "en": "Quality and token cost under one backbone"
+      },
+      "task": "Cross-source memory benchmark for linking, causal fusion, conflict arbitration, and provenance over heterogeneous event streams.",
+      "split": "Table 2, GPT-4.1 Mini block",
+      "protocol_version": "arXiv:2608.18704v1 · Table 2, GPT-4.1 Mini block",
+      "metric": {
+        "id": "overall-checklist-score",
+        "family": "quality",
+        "label": "Overall checklist score",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "357题逐题平均0–1；Fusion为71题。有限检索组20条、全上下文不限该条数；token为整个评测构建/推断量，不是每题费用，横杠为未报告或不适用。",
+        "en": "Overall averages 357 questions on a zero-to-one scale; Fusion has 71. Bounded systems return twenty entries, unlike full context. Token totals cover the evaluation, not per-query prices; dashes mean unavailable/inapplicable."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, GPT-4.1 Mini block），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, GPT-4.1 Mini block); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "naive-rag",
+          "method": "Naive RAG",
+          "score": 0.3289,
+          "date": "2026-07-21",
+          "source": "https://arxiv.org/pdf/2608.18704v1",
+          "source_locator": "Table 2, GPT-4.1 Mini block",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Naive RAG"
+        },
+        {
+          "id": "evermemos",
+          "method": "EverMemOS",
+          "score": 0.455,
+          "date": "2026-07-21",
+          "source": "https://arxiv.org/pdf/2608.18704v1",
+          "source_locator": "Table 2, GPT-4.1 Mini block",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "EverMemOS"
+        },
+        {
+          "id": "memfuse",
+          "method": "MemFuse",
+          "score": 0.4574,
+          "date": "2026-07-21",
+          "source": "https://arxiv.org/pdf/2608.18704v1",
+          "source_locator": "Table 2, GPT-4.1 Mini block",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MemFuse"
+        },
+        {
+          "id": "long-context",
+          "method": "Long context",
+          "score": 0.5223,
+          "date": "2026-07-21",
+          "source": "https://arxiv.org/pdf/2608.18704v1",
+          "source_locator": "Table 2, GPT-4.1 Mini block",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Long context"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "回答期检索比预构造结构贡献更大",
+        "en": "Larger effect from answer-time retrieval than prebuilt structure"
+      },
+      "task": "Cross-source memory benchmark for linking, causal fusion, conflict arbitration, and provenance over heterogeneous event streams.",
+      "split": "Figure 4 and ablation discussion",
+      "protocol_version": "arXiv:2608.18704v1 · Figure 4 and ablation discussion",
+      "metric": {
+        "id": "overall-checklist-score",
+        "family": "quality",
+        "label": "Overall checklist score",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "同357题，Gemini3.1 Flash Lite，最终20条，GPT-4.1 Mini裁判；0–1逐题覆盖均值。单项删组件，不保证调用/token成本相同；无区间。",
+        "en": "Same 357 questions, Gemini 3.1 Flash Lite, twenty final entries and GPT-4.1 Mini judge; zero-to-one mean coverage. One component is removed at a time without equalized calls/tokens; no intervals."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Figure 4 and ablation discussion），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Figure 4 and ablation discussion); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "memfuse",
+          "method": "MemFuse",
+          "score": 0.4698,
+          "date": "2026-07-21",
+          "source": "https://arxiv.org/pdf/2608.18704v1",
+          "source_locator": "Figure 4 and ablation discussion",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MemFuse"
+        },
+        {
+          "id": "without-agentic-retrieval",
+          "method": "Without agentic retrieval",
+          "score": 0.3662,
+          "date": "2026-07-21",
+          "source": "https://arxiv.org/pdf/2608.18704v1",
+          "source_locator": "Figure 4 and ablation discussion",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Without agentic retrieval"
+        },
+        {
+          "id": "without-retrieval-constraints",
+          "method": "Without retrieval constraints",
+          "score": 0.4185,
+          "date": "2026-07-21",
+          "source": "https://arxiv.org/pdf/2608.18704v1",
+          "source_locator": "Figure 4 and ablation discussion",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Without retrieval constraints"
+        },
+        {
+          "id": "without-graph",
+          "method": "Without graph",
+          "score": 0.4514,
+          "date": "2026-07-21",
+          "source": "https://arxiv.org/pdf/2608.18704v1",
+          "source_locator": "Figure 4 and ablation discussion",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Without graph"
+        },
+        {
+          "id": "without-fused-memory",
+          "method": "Without fused memory",
+          "score": 0.4618,
+          "date": "2026-07-21",
+          "source": "https://arxiv.org/pdf/2608.18704v1",
+          "source_locator": "Figure 4 and ablation discussion",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Without fused memory"
+        }
+      ]
+    }
+  ]
+}

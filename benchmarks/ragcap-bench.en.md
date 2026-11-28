@@ -19,6 +19,16 @@
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/ragcap-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/ragcap-bench-light.svg" />
+  <img alt="RAGCap-Bench primary-track score comparison chart (Overall F1)" src="../assets/charts/ragcap-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Overall F1 (%) · 42 recorded entries · 14 backbone models · Best recorded: 81.05% (Direct · DeepSeek-R1) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/ragcap-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 

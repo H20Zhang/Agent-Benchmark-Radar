@@ -1,0 +1,68 @@
+{
+  "benchmark_id": "cue-mem",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-10-03",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "关键结果及解释边界",
+        "en": "Evidence and inference boundary · Non-oracle (%)"
+      },
+      "task": "Tests recovery and use of recurring background visual and acoustic cues across synthetic conversation histories, alongside refusal under insufficient evidence.",
+      "split": "Table 2; Appendices C.1-C.3, D.1",
+      "protocol_version": "arXiv:2609.32574v1 · Table 2; Appendices C.1-C.3, D.1",
+      "metric": {
+        "id": "non-oracle",
+        "family": "other",
+        "label": "Non-oracle (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2；隐式 Memory Avg.，准确率百分比，三个非拒答任务的宏平均；同一骨干内比较。Oracle 直接提供合成线索的源文本。",
+        "en": "Table 2; implicit Memory Avg., percentage accuracy, macro-average across three non-refusal tasks; compare within backbone. Oracle supplies synthesis-source text."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2; Appendices C.1-C.3, D.1），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2; Appendices C.1-C.3, D.1); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen3-6-35b-a3b",
+          "method": "MemGPT · Qwen3.6-35B-A3B",
+          "score": 38.5,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/html/2609.32574v1",
+          "source_locator": "Table 2; Appendices C.1-C.3, D.1",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3.6-35B-A3B",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "MemGPT"
+        },
+        {
+          "id": "gpt-5-4-mini",
+          "method": "Reflexion · GPT-5.4-mini",
+          "score": 41.9,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/html/2609.32574v1",
+          "source_locator": "Table 2; Appendices C.1-C.3, D.1",
+          "source_kind": "benchmark-paper",
+          "model": "GPT-5.4-mini",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Reflexion"
+        }
+      ]
+    }
+  ]
+}

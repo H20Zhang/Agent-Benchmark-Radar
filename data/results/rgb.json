@@ -42,7 +42,10 @@
           "score": 96.33,
           "date": "2023-09-04",
           "date_basis": "paper-v1-publication; execution date unknown",
-          "source": "https://arxiv.org/pdf/2309.01431v1"
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -80,7 +83,10 @@
           "score": 76.0,
           "date": "2023-09-04",
           "date_basis": "paper-v1-publication; execution date unknown",
-          "source": "https://arxiv.org/pdf/2309.01431v1"
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](fdabench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](fdabench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/fdabench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2025-09†` |
 | **核心考察** | 在结构化数据、非结构化材料、网页和多模态来源上完成多源分析。 |
 | **评测维度** | `Text-to-SQL` · `端到端分析` · `文档与语料库` · `网页与实时搜索` · `数据库与表格` · `代码与研究仓库` · `多模态与 GUI` · `多源与异构数据` · `回答质量` · `轨迹质量` · `效率与成本` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2509.02473) · [💻 代码](https://github.com/fdabench/FDAbench) · [📚 引用 13](https://www.semanticscholar.org/paper/61f18d20ee4050500319ae16ca35257385195f08) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2509.02473) · [💻 代码](https://github.com/fdabench/FDAbench) · [📊 结构化结果 JSON](../data/results/fdabench.json) · [📚 引用 13](https://www.semanticscholar.org/paper/61f18d20ee4050500319ae16ca35257385195f08) |
 | **相关评测** | [DataSpace](dataspace.md) · [DA-Code](da-code.md) · [DSAEval](dsaeval.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/fdabench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/fdabench-light.svg" />
+  <img alt="FDABench 主轨道成绩对比图（RS (0–1)）" src="../assets/charts/fdabench-light.svg" width="100%" />
+</picture>
+
+<sub>RS (0–1) · 5 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.45（Tool-use / GPT-5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/fdabench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

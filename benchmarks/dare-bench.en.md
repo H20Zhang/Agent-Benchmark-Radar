@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](dare-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](dare-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/dare-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-02-27†` |
 | **Core Focus** | Evaluates verifiable machine-learning modeling and instruction fidelity, including whether agents follow prescribed data-science processes rather than only obtain a plausible score. |
 | **Evaluation Facets** | `Data code generation` · `ML engineering` · `Documents and corpora` · `Code and research workspaces` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.24288) · [💻 Code](https://github.com/Snowflake-Labs/dare-bench) · [📚 Citations: 2](https://www.semanticscholar.org/paper/c3a6d001f6970d3c53c4d7b21a0218e727a38ac9) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.24288) · [💻 Code](https://github.com/Snowflake-Labs/dare-bench) · [📊 Results JSON](../data/results/dare-bench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/c3a6d001f6970d3c53c4d7b21a0218e727a38ac9) |
 | **Related Benchmarks** | [DA-Code](da-code.en.md) · [DDR-Bench](ddr-bench.en.md) · [DABstep](dabstep.en.md) · [DeltaML-Bench](deltaml-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/dare-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/dare-bench-light.svg" />
+  <img alt="DARE-bench primary-track score comparison chart (IF (%))" src="../assets/charts/dare-bench-light.svg" width="100%" />
+</picture>
+
+<sub>IF (%) · 6 recorded entries · 3 backbone models · Best recorded: 38.96% (RL / Qwen3-4B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dare-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

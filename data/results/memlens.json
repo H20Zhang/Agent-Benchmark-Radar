@@ -1,0 +1,372 @@
+{
+  "benchmark_id": "memlens",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-reported-overall-accuracy-32",
+      "primary": false,
+      "label": {
+        "zh": "MEMLENS 全集 · 原文总体准确率（%），32K",
+        "en": "Full MEMLENS · Reported overall accuracy (%), 32K"
+      },
+      "task": "Compares long-context vision-language models and memory-augmented agents on multimodal multi-session memory under controlled context lengths.",
+      "split": "Full MEMLENS; 789 questions",
+      "protocol_version": "arXiv v1 / 2026-05-14 · Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39",
+      "metric": {
+        "id": "reported-overall-accuracy-32k",
+        "family": "accuracy",
+        "label": "Reported overall accuracy (%), 32K",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "精选数值保留论文报告尺度。不能把 789 题行与 195 题行当作同分母直接排名。图片消融和确定性重评分是诊断对照，不是额外排行榜单元格。",
+        "en": "Selected values retain the paper’s reported scale. Do not rank a 789-question row against a 195-question row as if denominators matched. Image ablation and deterministic rescoring are diagnostic controls, not additional leaderboard cells."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen-full",
+          "method": "Qwen3.5-122B-A10B / direct",
+          "score": 58.68,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "source_kind": "benchmark-paper",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge",
+          "model_id": "qwen3-5-122b-a10b",
+          "method_name": "direct"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-128k",
+      "primary": false,
+      "label": {
+        "zh": "MEMLENS 全集 · 128K",
+        "en": "Full MEMLENS · 128K"
+      },
+      "task": "Compares long-context vision-language models and memory-augmented agents on multimodal multi-session memory under controlled context lengths.",
+      "split": "Full MEMLENS; 789 questions",
+      "protocol_version": "arXiv v1 / 2026-05-14 · Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39",
+      "metric": {
+        "id": "128k",
+        "family": "other",
+        "label": "128K",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "精选数值保留论文报告尺度。不能把 789 题行与 195 题行当作同分母直接排名。图片消融和确定性重评分是诊断对照，不是额外排行榜单元格。",
+        "en": "Selected values retain the paper’s reported scale. Do not rank a 789-question row against a 195-question row as if denominators matched. Image ablation and deterministic rescoring are diagnostic controls, not additional leaderboard cells."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen-full",
+          "method": "Qwen3.5-122B-A10B / direct",
+          "score": 45.5,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "source_kind": "benchmark-paper",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge",
+          "model_id": "qwen3-5-122b-a10b",
+          "method_name": "direct"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-reported-overall-accuracy-32-2",
+      "primary": true,
+      "label": {
+        "zh": "固定共有子集 · 原文总体准确率（%），32K",
+        "en": "Canonical shared subset · Reported overall accuracy (%), 32K"
+      },
+      "task": "Compares long-context vision-language models and memory-augmented agents on multimodal multi-session memory under controlled context lengths.",
+      "split": "Canonical shared subset; 195 questions",
+      "protocol_version": "arXiv v1 / 2026-05-14 · Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39",
+      "metric": {
+        "id": "reported-overall-accuracy-32k",
+        "family": "accuracy",
+        "label": "Reported overall accuracy (%), 32K",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "精选数值保留论文报告尺度。不能把 789 题行与 195 题行当作同分母直接排名。图片消融和确定性重评分是诊断对照，不是额外排行榜单元格。",
+        "en": "Selected values retain the paper’s reported scale. Do not rank a 789-question row against a 195-question row as if denominators matched. Image ablation and deterministic rescoring are diagnostic controls, not additional leaderboard cells."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen-sub",
+          "method": "Qwen3-VL-8B (I) / direct",
+          "score": 50.77,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 16, p.50",
+          "source_kind": "benchmark-paper",
+          "conditions": "Raw images; same subset/judge, different interface from agents",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "(I) · direct"
+        },
+        {
+          "id": "mem0",
+          "method": "Mem0 / Qwen3-8B",
+          "score": 31.79,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 14, p.49",
+          "source_kind": "benchmark-paper",
+          "conditions": "BLIP-2 captions; FAISS; no original pixels at answer time",
+          "model_id": "qwen3-8b",
+          "method_name": "Mem0"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-128k-2",
+      "primary": false,
+      "label": {
+        "zh": "固定共有子集 · 128K",
+        "en": "Canonical shared subset · 128K"
+      },
+      "task": "Compares long-context vision-language models and memory-augmented agents on multimodal multi-session memory under controlled context lengths.",
+      "split": "Canonical shared subset; 195 questions",
+      "protocol_version": "arXiv v1 / 2026-05-14 · Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39",
+      "metric": {
+        "id": "128k",
+        "family": "other",
+        "label": "128K",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "精选数值保留论文报告尺度。不能把 789 题行与 195 题行当作同分母直接排名。图片消融和确定性重评分是诊断对照，不是额外排行榜单元格。",
+        "en": "Selected values retain the paper’s reported scale. Do not rank a 789-question row against a 195-question row as if denominators matched. Image ablation and deterministic rescoring are diagnostic controls, not additional leaderboard cells."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen-sub",
+          "method": "Qwen3-VL-8B (I) / direct",
+          "score": 34.36,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 16, p.50",
+          "source_kind": "benchmark-paper",
+          "conditions": "Raw images; same subset/judge, different interface from agents",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "(I) · direct"
+        },
+        {
+          "id": "mem0",
+          "method": "Mem0 / Qwen3-8B",
+          "score": 30.26,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 14, p.49",
+          "source_kind": "benchmark-paper",
+          "conditions": "BLIP-2 captions; FAISS; no original pixels at answer time",
+          "model_id": "qwen3-8b",
+          "method_name": "Mem0"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-reported-accuracy-images-pre",
+      "primary": false,
+      "label": {
+        "zh": "634 道图片必需／图片辅助题 · 原文准确率（%），保留",
+        "en": "634 image-essential/supportive questions · Reported accuracy (%), images present"
+      },
+      "task": "Compares long-context vision-language models and memory-augmented agents on multimodal multi-session memory under controlled context lengths.",
+      "split": "634 image-essential/supportive questions",
+      "protocol_version": "arXiv v1 / 2026-05-14 · Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39",
+      "metric": {
+        "id": "reported-accuracy-images-present",
+        "family": "accuracy",
+        "label": "Reported accuracy (%), images present",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "精选数值保留论文报告尺度。不能把 789 题行与 195 题行当作同分母直接排名。图片消融和确定性重评分是诊断对照，不是额外排行榜单元格。",
+        "en": "Selected values retain the paper’s reported scale. Do not rank a 789-question row against a 195-question row as if denominators matched. Image ablation and deterministic rescoring are diagnostic controls, not additional leaderboard cells."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-oracle",
+          "method": "GPT-5.4 / evidence-image ablation",
+          "score": 93.13,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 3, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Gold evidence facts; no haystack; not long-context accuracy",
+          "model_id": "gpt-5-4",
+          "method_name": "evidence-image ablation"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-removed",
+      "primary": false,
+      "label": {
+        "zh": "634 道图片必需／图片辅助题 · 移除图片",
+        "en": "634 image-essential/supportive questions · removed"
+      },
+      "task": "Compares long-context vision-language models and memory-augmented agents on multimodal multi-session memory under controlled context lengths.",
+      "split": "634 image-essential/supportive questions",
+      "protocol_version": "arXiv v1 / 2026-05-14 · Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39",
+      "metric": {
+        "id": "removed",
+        "family": "other",
+        "label": "removed",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "精选数值保留论文报告尺度。不能把 789 题行与 195 题行当作同分母直接排名。图片消融和确定性重评分是诊断对照，不是额外排行榜单元格。",
+        "en": "Selected values retain the paper’s reported scale. Do not rank a 789-question row against a 195-question row as if denominators matched. Image ablation and deterministic rescoring are diagnostic controls, not additional leaderboard cells."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-oracle",
+          "method": "GPT-5.4 / evidence-image ablation",
+          "score": 1.74,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 3, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Gold evidence facts; no haystack; not long-context accuracy",
+          "model_id": "gpt-5-4",
+          "method_name": "evidence-image ablation"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-accuracy-llm-judge",
+      "primary": false,
+      "label": {
+        "zh": "12,234 个模型与题目配对，32K · 准确率（%），模型评判",
+        "en": "12,234 model–item pairs at 32K · Accuracy (%), LLM judge"
+      },
+      "task": "Compares long-context vision-language models and memory-augmented agents on multimodal multi-session memory under controlled context lengths.",
+      "split": "12,234 model–item pairs at 32K",
+      "protocol_version": "arXiv v1 / 2026-05-14 · Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39",
+      "metric": {
+        "id": "accuracy-llm-judge",
+        "family": "accuracy",
+        "label": "Accuracy (%), LLM judge",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "精选数值保留论文报告尺度。不能把 789 题行与 195 题行当作同分母直接排名。图片消融和确定性重评分是诊断对照，不是额外排行榜单元格。",
+        "en": "Selected values retain the paper’s reported scale. Do not rank a 789-question row against a 195-question row as if denominators matched. Image ablation and deterministic rescoring are diagnostic controls, not additional leaderboard cells."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "typed",
+          "method": "All evaluated rosters / closed-form audit",
+          "score": 42.3,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 12, p.39",
+          "source_kind": "benchmark-paper",
+          "conditions": "Mixed full/subset rosters; only deterministically scorable answers",
+          "model_id": null,
+          "method_name": "All evaluated rosters / closed-form audit"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-deterministic-rule",
+      "primary": false,
+      "label": {
+        "zh": "12,234 个模型与题目配对，32K · 确定性规则",
+        "en": "12,234 model–item pairs at 32K · deterministic rule"
+      },
+      "task": "Compares long-context vision-language models and memory-augmented agents on multimodal multi-session memory under controlled context lengths.",
+      "split": "12,234 model–item pairs at 32K",
+      "protocol_version": "arXiv v1 / 2026-05-14 · Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39",
+      "metric": {
+        "id": "deterministic-rule",
+        "family": "other",
+        "label": "deterministic rule",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "精选数值保留论文报告尺度。不能把 789 题行与 195 题行当作同分母直接排名。图片消融和确定性重评分是诊断对照，不是额外排行榜单元格。",
+        "en": "Selected values retain the paper’s reported scale. Do not rank a 789-question row against a 195-question row as if denominators matched. Image ablation and deterministic rescoring are diagnostic controls, not additional leaderboard cells."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "typed",
+          "method": "All evaluated rosters / closed-form audit",
+          "score": 37.8,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 12, p.39",
+          "source_kind": "benchmark-paper",
+          "conditions": "Mixed full/subset rosters; only deterministically scorable answers",
+          "model_id": null,
+          "method_name": "All evaluated rosters / closed-form audit"
+        }
+      ]
+    }
+  ]
+}

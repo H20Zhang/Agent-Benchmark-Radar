@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](hybrid-deep-research.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](hybrid-deep-research.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/hybrid-deep-research.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-06` |
 | **Core Focus** | Tests whether agents preserve entities, filters and candidate sets while composing SQL database queries with web evidence. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.09410) · [💻 Code](https://github.com/Snowflake-AI-Research/HybridDeepResearch) · [📦 Data](https://huggingface.co/datasets/Snowflake/HybridDeepResearch) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.09410) · [💻 Code](https://github.com/Snowflake-AI-Research/HybridDeepResearch) · [📦 Data](https://huggingface.co/datasets/Snowflake/HybridDeepResearch) · [📊 Results JSON](../data/results/hybrid-deep-research.json) |
 | **Related Benchmarks** | [DataClawBench](dataclawbench.en.md) · [MLE-bench](mle-bench.en.md) · [Spider](spider.en.md) · [BIRD](bird.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/hybrid-deep-research-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/hybrid-deep-research-light.svg" />
+  <img alt="HybridDeepResearch primary-track score comparison chart (Avg@8 (%))" src="../assets/charts/hybrid-deep-research-light.svg" width="100%" />
+</picture>
+
+<sub>Avg@8 (%) · 7 recorded entries · 3 backbone models · Best recorded: 32.76% (MiroFlow) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/hybrid-deep-research.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

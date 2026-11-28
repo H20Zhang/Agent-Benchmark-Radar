@@ -8,7 +8,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](scivaliditybench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](scivaliditybench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/scivaliditybench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -16,9 +16,19 @@
 | --- | --- |
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-10-26` |
 | **核心考察** | 将正确记忆是否适合当前科学决策变成可执行测试；编译状态的收益不等于图结构或长程记忆普遍更优。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.34767v1) · [💻 代码](https://github.com/SciValidityBench/SciValidityBench) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.34767v1) · [💻 代码](https://github.com/SciValidityBench/SciValidityBench) · [📊 结构化结果 JSON](../data/results/scivaliditybench.json) |
 | **相关评测** | [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) · [MemoryAgentBench](memoryagentbench.md) · [MPBench](mpbench.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/scivaliditybench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/scivaliditybench-light.svg" />
+  <img alt="SciValidityBench 主轨道成绩对比图（Raw scientific-use-valid decision rate）" src="../assets/charts/scivaliditybench-light.svg" width="100%" />
+</picture>
+
+<sub>Raw scientific-use-valid decision rate · 4 条已记录结果 · 4 个骨干模型 · 已记录最佳：0.798（直连 · Qwen3-14B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/scivaliditybench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围

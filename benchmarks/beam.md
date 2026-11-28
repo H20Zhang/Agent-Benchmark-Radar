@@ -8,7 +8,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](beam.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](beam.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/beam.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -17,9 +17,19 @@
 | **领域与演进阶段** | Agent Memory · ↗ 过渡 (Transition) · `2025-10†` |
 | **核心考察** | 百万到千万词元的连贯对话记忆。 |
 | **评测维度** | `长期召回` · `对话与长期历史` · `回答质量` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2510.27246) · [📚 引用 46](https://www.semanticscholar.org/paper/de7d68cf4796d23ffa562bcde4c4cbc903e16923) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2510.27246) · [📊 结构化结果 JSON](../data/results/beam.json) · [📚 引用 46](https://www.semanticscholar.org/paper/de7d68cf4796d23ffa562bcde4c4cbc903e16923) |
 | **相关评测** | [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) · [SCALE-QA](scale-qa.md) · [AMA-Bench](ama-bench.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/beam-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/beam-light.svg" />
+  <img alt="BEAM 主轨道成绩对比图（Reported mixed-metric average (unitless)）" src="../assets/charts/beam-light.svg" width="100%" />
+</picture>
+
+<sub>Reported mixed-metric average (unitless) · 6 条已记录结果 · 2 个骨干模型 · 已记录最佳：0.359（LIGHT · 500K / Llama 4 Maverick） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/beam.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

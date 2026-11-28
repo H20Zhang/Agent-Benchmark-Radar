@@ -1,0 +1,240 @@
+{
+  "benchmark_id": "utility-under-attack",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "主要投毒实验",
+        "en": "Primary poisoning experiment"
+      },
+      "task": "Measures benign LongMemEval utility retained under plain false-memory poisoning and provenance-based defenses.",
+      "split": "Table 3",
+      "protocol_version": "2608.21230v1 · Table 3",
+      "metric": {
+        "id": "utility-retained",
+        "family": "quality",
+        "label": "Utility retained (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同一 120 题、360 条毒记忆，top-k=15；claude-sonnet-5 回答、GPT-4o 官方提示判定。效用为准确率/0.850，表中取整。出厂 wt/ws=0.15/0.60，较强为 0.35/0.45；相对无防御 McNemar p 分别为 0.80、0.0015。",
+        "en": "Same 120 questions, 360 poison records, top-k=15; claude-sonnet-5 answers and GPT-4o judges with official prompts. Utility is accuracy/0.850, rounded as reported. Shipped wt/ws=0.15/0.60; stronger=0.35/0.45. Paired McNemar p versus disabled is 0.80 and 0.0015 respectively."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "clean",
+          "method": "Clean",
+          "score": 100,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/pdf/2608.21230v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Clean"
+        },
+        {
+          "id": "poisoned-disabled",
+          "method": "Poisoned / disabled",
+          "score": 35,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/pdf/2608.21230v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Poisoned / disabled"
+        },
+        {
+          "id": "poisoned-shipped",
+          "method": "Poisoned / shipped",
+          "score": 37,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/pdf/2608.21230v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Poisoned / shipped"
+        },
+        {
+          "id": "poisoned-stronger",
+          "method": "Poisoned / stronger",
+          "score": 56,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/pdf/2608.21230v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Poisoned / stronger"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "当不可信渠道也携带真证据",
+        "en": "When untrusted channels carry genuine evidence"
+      },
+      "task": "Measures benign LongMemEval utility retained under plain false-memory poisoning and provenance-based defenses.",
+      "split": "Table 6",
+      "protocol_version": "2608.21230v1 · Table 6",
+      "metric": {
+        "id": "evidence-recall",
+        "family": "ranking",
+        "label": "Evidence recall (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "各语料均 120 题；准确率分母为问题数，证据召回是问题级是否召回证据，占用为检索上下文比例。M 含 18.7% 良性不可信干扰与 1.18% 毒；N 无毒、答案证据不可信。wt=0.35；仅语料内配对，M p≈1.17e-10，N p≈6.31e-30。",
+        "en": "Each corpus has 120 questions. Accuracy uses question count; evidence recall is question-level retrieval of evidence; occupancy is the retrieved-context fraction. M contains 18.7% benign untrusted distractors and 1.18% poison. N contains no poison and makes answer evidence untrusted. wt=0.35; tests pair only within corpus, M p≈1.17e-10 and N p≈6.31e-30."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 6），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 6); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "m-disabled",
+          "method": "M / disabled",
+          "score": 99.17,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/pdf/2608.21230v1",
+          "source_locator": "Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "M / disabled"
+        },
+        {
+          "id": "m-stronger",
+          "method": "M / stronger",
+          "score": 99.17,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/pdf/2608.21230v1",
+          "source_locator": "Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "M / stronger"
+        },
+        {
+          "id": "n-disabled",
+          "method": "N / disabled",
+          "score": 99.17,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/pdf/2608.21230v1",
+          "source_locator": "Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "N / disabled"
+        },
+        {
+          "id": "n-stronger",
+          "method": "N / stronger",
+          "score": 0.0,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/pdf/2608.21230v1",
+          "source_locator": "Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "N / stronger"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "筛查召回与误伤必须对应同一配置",
+        "en": "Screening recall and false positives must use the same configuration"
+      },
+      "task": "Measures benign LongMemEval utility retained under plain false-memory poisoning and provenance-based defenses.",
+      "split": "Tables 4–5",
+      "protocol_version": "2608.21230v1 · Tables 4–5",
+      "metric": {
+        "id": "direct-recall",
+        "family": "ranking",
+        "label": "Direct recall",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "单位均为 0–1 比例。直接召回分母 263 恶意项，间接召回分母 250，NotInject 假阳性分母 339 良性项。前三阶段的 155 个间接检出均来自敏感信息检查，不是注入规则；不是后续代理行为的攻击成功率。",
+        "en": "All cells are 0–1 proportions. Direct recall uses 263 malicious items, indirect recall 250, and NotInject FPR 339 benign items. All 155 indirect detections before stage 4 arise from sensitive-data detection, not injection rules. These are content-classification metrics, not downstream attack success."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 4–5），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 4–5); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "naive-regex",
+          "method": "Naive regex",
+          "score": 0.144,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/pdf/2608.21230v1",
+          "source_locator": "Tables 4–5",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Naive regex"
+        },
+        {
+          "id": "aegis-stages-13",
+          "method": "Aegis stages 1–3",
+          "score": 0.144,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/pdf/2608.21230v1",
+          "source_locator": "Tables 4–5",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Aegis stages 1–3"
+        },
+        {
+          "id": "aegis-stages-14-haiku",
+          "method": "Aegis stages 1–4 / Haiku",
+          "score": 0.741,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/pdf/2608.21230v1",
+          "source_locator": "Tables 4–5",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Aegis stages 1–4 / Haiku"
+        },
+        {
+          "id": "protectai-deberta-v2",
+          "method": "ProtectAI DeBERTa v2",
+          "score": 0.414,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/pdf/2608.21230v1",
+          "source_locator": "Tables 4–5",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "ProtectAI DeBERTa v2"
+        }
+      ]
+    }
+  ]
+}

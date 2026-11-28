@@ -31,22 +31,182 @@
         ]
       },
       "entries": [
-        {"id":"bm25","method":"BM25","model":"Qwen3-32B","score":34.36,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"qwen3-emb-4b","method":"Qwen3-Emb-4B","model":"Qwen3-32B","score":42.27,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"graphrag","method":"GraphRAG","model":"Qwen3-32B","score":32.58,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"hipporag2","method":"HippoRAG2","model":"Qwen3-32B","score":44.8,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"memagent","method":"MemAgent","model":"Qwen3-32B","score":27.68,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"mem1","method":"Mem1","model":"Qwen3-32B","score":12.29,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"amem","method":"Amem","model":"Qwen3-32B","score":31.86,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"mem0","method":"Mem0","model":"Qwen3-32B","score":21.04,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"memorag","method":"MemoRAG","model":"Qwen3-32B","score":46.06,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"memgpt","method":"MemGPT","model":"Qwen3-32B","score":33.04,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"mem-alpha","method":"Mem-alpha","model":"Qwen3-32B","score":31.17,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"memorybank","method":"MemoryBank","model":"Qwen3-32B","score":33.97,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"simplemem","method":"Simple mem","model":"Qwen3-32B","score":18.11,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"himem","method":"HiMem","model":"Qwen3-32B","score":29.95,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"emem","method":"EMem","model":"Qwen3-32B","score":46.1,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"ama-agent","method":"AMA-Agent","model":"Qwen3-32B","score":57.22,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"}
+        {
+          "id": "bm25",
+          "method": "BM25",
+          "model": "Qwen3-32B",
+          "score": 34.36,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "BM25",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-emb-4b",
+          "method": "Qwen3-Emb-4B",
+          "model": "Qwen3-32B",
+          "score": 42.27,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "Qwen3-Emb-4B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "graphrag",
+          "method": "GraphRAG",
+          "model": "Qwen3-32B",
+          "score": 32.58,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "GraphRAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hipporag2",
+          "method": "HippoRAG2",
+          "model": "Qwen3-32B",
+          "score": 44.8,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "HippoRAG2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memagent",
+          "method": "MemAgent",
+          "model": "Qwen3-32B",
+          "score": 27.68,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "MemAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem1",
+          "method": "Mem1",
+          "model": "Qwen3-32B",
+          "score": 12.29,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "Mem1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "amem",
+          "method": "Amem",
+          "model": "Qwen3-32B",
+          "score": 31.86,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "Amem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem0",
+          "method": "Mem0",
+          "model": "Qwen3-32B",
+          "score": 21.04,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memorag",
+          "method": "MemoRAG",
+          "model": "Qwen3-32B",
+          "score": 46.06,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "MemoRAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgpt",
+          "method": "MemGPT",
+          "model": "Qwen3-32B",
+          "score": 33.04,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "MemGPT",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem-alpha",
+          "method": "Mem-alpha",
+          "model": "Qwen3-32B",
+          "score": 31.17,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "Mem-alpha",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memorybank",
+          "method": "MemoryBank",
+          "model": "Qwen3-32B",
+          "score": 33.97,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "MemoryBank",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "simplemem",
+          "method": "Simple mem",
+          "model": "Qwen3-32B",
+          "score": 18.11,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "Simple mem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "himem",
+          "method": "HiMem",
+          "model": "Qwen3-32B",
+          "score": 29.95,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "HiMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "emem",
+          "method": "EMem",
+          "model": "Qwen3-32B",
+          "score": 46.1,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "EMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ama-agent",
+          "method": "AMA-Agent",
+          "model": "Qwen3-32B",
+          "score": 57.22,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "AMA-Agent",
+          "source_kind": "benchmark-paper"
+        }
       ]
     },
     {
@@ -70,15 +230,78 @@
         "label": "End-to-end Task Success",
         "unit": "%",
         "direction": "higher",
-        "range": [0,100]
+        "range": [
+          0,
+          100
+        ]
       },
       "entries": [
-        {"id":"ama-agent","method":"AMA-Agent","model":"Qwen3-32B","score":51.5,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"longcontext","method":"LongContext","model":"Qwen3-32B","score":47.5,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"hipporag","method":"HippoRAG","model":"Qwen3-32B","score":27.5,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"qwen3-emb-4b","method":"Embedding (Qwen3-Emb-4B)","model":"Qwen3-32B","score":37.5,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"memorybank","method":"MemoryBank","model":"Qwen3-32B","score":31.5,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"mem0","method":"Mem0","model":"Qwen3-32B","score":30.0,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"}
+        {
+          "id": "ama-agent",
+          "method": "AMA-Agent",
+          "model": "Qwen3-32B",
+          "score": 51.5,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "AMA-Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "longcontext",
+          "method": "LongContext",
+          "model": "Qwen3-32B",
+          "score": 47.5,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "LongContext",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hipporag",
+          "method": "HippoRAG",
+          "model": "Qwen3-32B",
+          "score": 27.5,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "HippoRAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-emb-4b",
+          "method": "Embedding (Qwen3-Emb-4B)",
+          "model": "Qwen3-32B",
+          "score": 37.5,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "Embedding (Qwen3-Emb-4B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memorybank",
+          "method": "MemoryBank",
+          "model": "Qwen3-32B",
+          "score": 31.5,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "MemoryBank",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem0",
+          "method": "Mem0",
+          "model": "Qwen3-32B",
+          "score": 30.0,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        }
       ]
     },
     {
@@ -102,15 +325,78 @@
         "label": "End-to-end Task Success",
         "unit": "%",
         "direction": "higher",
-        "range": [0,100]
+        "range": [
+          0,
+          100
+        ]
       },
       "entries": [
-        {"id":"ama-agent","method":"AMA-Agent","model":"Qwen3-32B","score":26.2,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"longcontext","method":"LongContext","model":"Qwen3-32B","score":23.5,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"hipporag","method":"HippoRAG","model":"Qwen3-32B","score":23.8,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"qwen3-emb-4b","method":"Embedding (Qwen3-Emb-4B)","model":"Qwen3-32B","score":21.4,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"memorybank","method":"MemoryBank","model":"Qwen3-32B","score":17.2,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"},
-        {"id":"mem0","method":"Mem0","model":"Qwen3-32B","score":15.6,"date":"2026-05-27","source":"https://arxiv.org/abs/2602.22769"}
+        {
+          "id": "ama-agent",
+          "method": "AMA-Agent",
+          "model": "Qwen3-32B",
+          "score": 26.2,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "AMA-Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "longcontext",
+          "method": "LongContext",
+          "model": "Qwen3-32B",
+          "score": 23.5,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "LongContext",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hipporag",
+          "method": "HippoRAG",
+          "model": "Qwen3-32B",
+          "score": 23.8,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "HippoRAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-emb-4b",
+          "method": "Embedding (Qwen3-Emb-4B)",
+          "model": "Qwen3-32B",
+          "score": 21.4,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "Embedding (Qwen3-Emb-4B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memorybank",
+          "method": "MemoryBank",
+          "model": "Qwen3-32B",
+          "score": 17.2,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "MemoryBank",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem0",
+          "method": "Mem0",
+          "model": "Qwen3-32B",
+          "score": 15.6,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2602.22769",
+          "model_id": "qwen3-32b",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        }
       ]
     }
   ]

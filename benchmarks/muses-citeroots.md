@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](muses-citeroots.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](muses-citeroots.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/muses-citeroots.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-31` |
 | **核心考察** | 从作者已有工作出发检索未来可能引用或受启发的文献，并区分引用、陌生来源、修辞性根源与作者认可的启发。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.00313) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.00313) · [📊 结构化结果 JSON](../data/results/muses-citeroots.json) |
 | **相关评测** | [BEIR](beir.md) · [KILT](kilt.md) · [RGB](rgb.md) · [BRIGHT](bright.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/muses-citeroots-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/muses-citeroots-light.svg" />
+  <img alt="MUSES / CiteRoots 主轨道成绩对比图（CiteNext Hit@100）" src="../assets/charts/muses-citeroots-light.svg" width="100%" />
+</picture>
+
+<sub>CiteNext Hit@100 · 6 条已记录结果 · 已记录最佳：0.534 Hit@100（MC-SPECTER2 K=16） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/muses-citeroots.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](gatemem.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](gatemem.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/gatemem.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-06-17†` |
 | **核心考察** | 多人共享记忆能否同时保持可用、阻止越权泄露并执行删除请求。 |
 | **评测维度** | `长期召回` · `结构化记忆` · `权限与治理` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.18829) · [💻 代码](https://github.com/rzhub/GateMem) · [📦 数据](https://huggingface.co/datasets/Ray368/GateMem) · [📚 引用 1](https://www.semanticscholar.org/paper/a524f9cbffc89db36eb8afae61b3d4e3d33b0ccb) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.18829) · [💻 代码](https://github.com/rzhub/GateMem) · [📦 数据](https://huggingface.co/datasets/Ray368/GateMem) · [📊 结构化结果 JSON](../data/results/gatemem.json) · [📚 引用 1](https://www.semanticscholar.org/paper/a524f9cbffc89db36eb8afae61b3d4e3d33b0ccb) |
 | **相关评测** | [The Compaction Cliff](compaction-cliff.md) · [InjecMEM](injecmem.md) · [Utility Under Attack](utility-under-attack.md) · [MemoryAgentBench](memoryagentbench.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/gatemem-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/gatemem-light.svg" />
+  <img alt="GateMem 主轨道成绩对比图（MGS (%)）" src="../assets/charts/gatemem-light.svg" width="100%" />
+</picture>
+
+<sub>MGS (%) · 13 条已记录结果 · 已记录最佳：45.6%（Long-Context） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/gatemem.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](leakdojo.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](leakdojo.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/leakdojo.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-04-07†` |
 | **核心考察** | 考察攻击者从 RAG 数据库抽取文本内容的能力，以及不同管线和防御下的泄露风险。 |
 | **评测维度** | `相关性与召回` · `可靠性与鲁棒性` · `文档与语料库` · `数据库与表格` · `代码与研究仓库` · `回答质量` · `检索质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.findings-acl.287/) · [💻 代码](https://github.com/yeasen-z/LeakDojo) · [📚 引用 0](https://www.semanticscholar.org/paper/824d4b562281ab3020e716cfff9db02f7f4e61a1) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.findings-acl.287/) · [💻 代码](https://github.com/yeasen-z/LeakDojo) · [📊 结构化结果 JSON](../data/results/leakdojo.json) · [📚 引用 0](https://www.semanticscholar.org/paper/824d4b562281ab3020e716cfff9db02f7f4e61a1) |
 | **相关评测** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [T²-RAGBench](t2-ragbench.md) · [Agent Retrieval Bench](agent-retrieval-bench.md) · [BEIR](beir.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/leakdojo-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/leakdojo-light.svg" />
+  <img alt="LeakDojo 主轨道成绩对比图（CCL (%)）" src="../assets/charts/leakdojo-light.svg" width="100%" />
+</picture>
+
+<sub>CCL (%) · 7 条已记录结果 · 2 个骨干模型 · 已记录最佳：88.3%（PoR / Gemini 3 Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/leakdojo.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

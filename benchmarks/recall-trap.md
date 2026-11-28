@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](recall-trap.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](recall-trap.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/recall-trap.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-10` |
 | **核心考察** | 在固定检索槽位的代码检索协议下，审计更高文件召回率是否反而降低下游修复成功率。 |
 | **评测维度** | `相关性与召回` · `轨迹诊断` · `代码与研究仓库` · `检索质量` · `执行成功` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.14838) · [📦 数据](https://doi.org/10.5281/zenodo.21879550) · [📚 引用 0](https://www.semanticscholar.org/paper/c52dfaa3162a810616024f6fa153c5bd3de28d0d) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.14838) · [📦 数据](https://doi.org/10.5281/zenodo.21879550) · [📊 结构化结果 JSON](../data/results/recall-trap.json) · [📚 引用 0](https://www.semanticscholar.org/paper/c52dfaa3162a810616024f6fa153c5bd3de28d0d) |
 | **相关评测** | [MC-Search](mc-search.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [ClaimProbe](claimprobe.md) · [AgenticRAGTracer](agenticragtracer.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/recall-trap-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/recall-trap-light.svg" />
+  <img alt="The Recall Trap 主轨道成绩对比图（ON resolved (%)）" src="../assets/charts/recall-trap-light.svg" width="100%" />
+</picture>
+
+<sub>ON resolved (%) · 5 条已记录结果 · 2 个骨干模型 · 已记录最佳：41.5%（DENSE-1 · [−0.9, +8.6] / GPT-5.6 Sol） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/recall-trap.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

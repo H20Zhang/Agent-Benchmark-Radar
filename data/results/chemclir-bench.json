@@ -1,0 +1,76 @@
+{
+  "benchmark_id": "chemclir-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "同语强不代表跨语强",
+        "en": "Same-language strength need not transfer"
+      },
+      "task": "Tests chemical-patent retrieval across query and document languages, with language-pair, query-origin, ranking-depth, and recoverability diagnostics.",
+      "split": "Table 2",
+      "protocol_version": "arXiv v1, 2026-09-19 · Table 2",
+      "metric": {
+        "id": "google-same-r-10",
+        "family": "other",
+        "label": "Google same R@10",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "0–1语言宏平均；Google同语261、跨语524查询，EPO198双金标题；相关对象为源专利语言版本。不同路由分母须保留，不能把差值直接当同题效应。",
+        "en": "Language-macro recall on eligible routes; Google 261 same/524 cross queries, EPO 198 dual-gold queries. Source-patent versions define relevance; different denominators prevent a direct paired interpretation."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "embeddinggemma",
+          "method": "embeddinggemma",
+          "score": 0.74,
+          "date": "2026-09-19",
+          "source": "https://arxiv.org/pdf/2609.23231v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model": "embeddinggemma",
+          "model_id": null,
+          "method_name": "embeddinggemma"
+        },
+        {
+          "id": "bge-m3",
+          "method": "bge-m3",
+          "score": 0.64,
+          "date": "2026-09-19",
+          "source": "https://arxiv.org/pdf/2609.23231v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model": "bge-m3",
+          "model_id": null,
+          "method_name": "bge-m3"
+        },
+        {
+          "id": "e5-large-instruct",
+          "method": "e5-large-instruct",
+          "score": 0.73,
+          "date": "2026-09-19",
+          "source": "https://arxiv.org/pdf/2609.23231v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model": "e5-large-instruct",
+          "model_id": null,
+          "method_name": "e5-large-instruct"
+        }
+      ]
+    }
+  ]
+}

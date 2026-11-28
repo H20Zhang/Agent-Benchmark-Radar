@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [Spider 2.0](spider-2.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [WikiSQL](wikisql.en.md) · [DS-1000](ds-1000.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/spider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/spider-light.svg" />
+  <img alt="Spider primary-track score comparison chart (Execution accuracy)" src="../assets/charts/spider-light.svg" width="100%" />
+</picture>
+
+<sub>Execution accuracy (%) · 10 recorded entries · 1 backbone model · Best recorded: 91.2% (MiniSeek) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/spider.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 

@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [MERRIN](merrin.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) · [MC-Search](mc-search.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/evobrowsecomp-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/evobrowsecomp-light.svg" />
+  <img alt="EvoBrowseComp primary-track score comparison chart (Accuracy)" src="../assets/charts/evobrowsecomp-light.svg" width="100%" />
+</picture>
+
+<sub>Accuracy (%) · 44 recorded entries · 11 backbone models · Best recorded: 44.8% (Direct · Claude Opus 4.6) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/evobrowsecomp.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

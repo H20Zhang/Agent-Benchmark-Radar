@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [BRIGHT](bright.en.md) · [MC-Search](mc-search.en.md) · [BEIR](beir.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/bright-pro-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/bright-pro-light.svg" />
+  <img alt="Bright-Pro primary-track score comparison chart (α-nDCG@25)" src="../assets/charts/bright-pro-light.svg" width="100%" />
+</picture>
+
+<sub>α-nDCG@25 (%) · 43 recorded entries · 2 backbone models · Best recorded: 68% (BGE-Reasoner-8B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/bright-pro.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 

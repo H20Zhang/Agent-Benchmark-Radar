@@ -1,0 +1,142 @@
+{
+  "benchmark_id": "rag-collapse",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "同模型下三种反馈机制",
+        "en": "Three feedback mechanisms within one model"
+      },
+      "task": "Diagnoses recursive retrieval feedback when model-authored sources displace independent evidence across rounds.",
+      "split": "Table 3; Sections 8–9.2",
+      "protocol_version": "arXiv 2608.22118v1 · Table 3; Sections 8–9.2",
+      "metric": {
+        "id": "collapsed-at-start-percent",
+        "family": "other",
+        "label": "Collapsed at start percent",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "GPT-5.2 Chat，每轮10答；实体为集合相同，开放建议为10个抽样答案对全等价。各机制轮数和上下文单位不同，不能解释为单一等预算干预；起始时无新增自写材料。",
+        "en": "GPT-5.2 Chat, ten answers per round. Entity collapse requires identical sets; editorial collapse requires all ten sampled pairs to be equivalent. Round caps and context units differ, preventing a single matched-budget treatment interpretation. Start precedes added self-authored articles."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3; Sections 8–9.2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3; Sections 8–9.2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "replace-all-entity",
+          "method": "Replace All / entity",
+          "score": 2.97,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.22118v1",
+          "source_locator": "Table 3; Sections 8–9.2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Replace All / entity"
+        },
+        {
+          "id": "replace-one-entity",
+          "method": "Replace One / entity",
+          "score": 2.97,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.22118v1",
+          "source_locator": "Table 3; Sections 8–9.2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Replace One / entity"
+        },
+        {
+          "id": "search-entity",
+          "method": "Search / entity",
+          "score": 1.98,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.22118v1",
+          "source_locator": "Table 3; Sections 8–9.2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Search / entity"
+        },
+        {
+          "id": "search-editorial",
+          "method": "Search / editorial",
+          "score": 31.58,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.22118v1",
+          "source_locator": "Table 3; Sections 8–9.2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Search / editorial"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "额外问题的大样本搜索模拟",
+        "en": "Larger Search simulations on additional questions"
+      },
+      "task": "Diagnoses recursive retrieval feedback when model-authored sources displace independent evidence across rounds.",
+      "split": "Table 3; Section 9.4",
+      "protocol_version": "arXiv 2608.22118v1 · Table 3; Section 9.4",
+      "metric": {
+        "id": "collapsed-at-start-percent",
+        "family": "other",
+        "label": "Collapsed at start percent",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "GPT-5.2而非Chat版本；最多30轮，连续4轮同答率100%提前停止。每题一次模拟，定义同上；不是同题模型版本配对实验。",
+        "en": "GPT-5.2 rather than the Chat variant; at most thirty rounds with early stopping after four fully same-answer rounds. One simulation per question, definitions as above; this is not a paired model-version comparison."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3; Section 9.4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3; Section 9.4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "entity",
+          "method": "Entity",
+          "score": 7.01,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.22118v1",
+          "source_locator": "Table 3; Section 9.4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Entity"
+        },
+        {
+          "id": "editorial",
+          "method": "Editorial",
+          "score": 7.84,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.22118v1",
+          "source_locator": "Table 3; Section 9.4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Editorial"
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](agenticragtracer.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](agenticragtracer.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/agenticragtracer.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-02†` |
 | **核心考察** | 对多步检索与推理逐跳核验，并检查步骤分配。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `迭代式搜索` · `轨迹诊断` · `回答质量` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.19127) · [💻 代码](https://github.com/YqjMartin/AgenticRAGTracer) · [📚 引用 2](https://www.semanticscholar.org/paper/7ed984c9a29d00ef01dc8311601c7df7b0055949) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.19127) · [💻 代码](https://github.com/YqjMartin/AgenticRAGTracer) · [📊 结构化结果 JSON](../data/results/agenticragtracer.json) · [📚 引用 2](https://www.semanticscholar.org/paper/7ed984c9a29d00ef01dc8311601c7df7b0055949) |
 | **相关评测** | [SearchAuditBench](searchauditbench.md) · [VAKRA](vakra.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [MC-Search](mc-search.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agenticragtracer-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agenticragtracer-light.svg" />
+  <img alt="AgenticRAGTracer 主轨道成绩对比图（EM percent）" src="../assets/charts/agenticragtracer-light.svg" width="100%" />
+</picture>
+
+<sub>EM percent (%) · 6 条已记录结果 · 2 个骨干模型 · 已记录最佳：76.2%（Comparison 2-hop） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/agenticragtracer.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

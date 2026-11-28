@@ -37,7 +37,10 @@
           "score": 9.4,
           "date": "2026-08-20",
           "source": "https://arxiv.org/abs/2608.19653",
-          "budget": "4 runs × 6h; one H100 per run"
+          "budget": "4 runs × 6h; one H100 per run",
+          "model_id": "gpt-5",
+          "method_name": "Base scaffold",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gpt5-arg",
@@ -46,7 +49,10 @@
           "score": 33.9,
           "date": "2026-08-20",
           "source": "https://arxiv.org/abs/2608.19653",
-          "budget": "4 runs × 6h; one H100 per run"
+          "budget": "4 runs × 6h; one H100 per run",
+          "model_id": "gpt-5",
+          "method_name": "ARG scaffold",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -83,7 +89,10 @@
           "score": 49,
           "date": "2026-08-20",
           "source": "https://arxiv.org/abs/2608.19653",
-          "budget": "2 runs × 12h; one H100 per run"
+          "budget": "2 runs × 12h; one H100 per run",
+          "model_id": "gpt-5",
+          "method_name": "ARG scaffold",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

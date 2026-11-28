@@ -1,0 +1,238 @@
+{
+  "benchmark_id": "dynamicmem",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "记得某个习惯，不代表会在场景中主动用上",
+        "en": "Named-habit recall differs from scenario-triggered service"
+      },
+      "task": "Evaluates whether personal-assistant memory infers and updates attributes, habits, and preferences from months of distributed multi-application behavior.",
+      "split": "Table2, selected systems; §4.3 scoring",
+      "protocol_version": "arXiv2606.22877v1 (2026-06-22) · Table2, selected systems; §4.3 scoring",
+      "metric": {
+        "id": "habit-state-completion-score",
+        "family": "task-success",
+        "label": "Habit State Completion score",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "0–100分；每字段s=0.8×Core+0.2×Detail/2，Core∈{0,1}、Detail∈{0,1,2}。同一记忆库但查询不同，不能断言检索内容相同。 跨五个检查点；总计1824个状态补全问题、1810个服务问题。表未单列习惯类别的评分字段数。",
+        "en": "0–100 score; per-field s=0.8 × Core+0.2 × Detail/2, Core binary/Detail 0, 1, 2. Same stored corpus, different queries, not necessarily identical retrieved context. All five checkpoints; 1824 SC/1810 PS problems total; exact habit-family field count not separately supplied in table"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table2, selected systems; §4.3 scoring），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table2, selected systems; §4.3 scoring); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "vanilla-rag",
+          "method": "Vanilla RAG",
+          "score": 53.5,
+          "date": "2026-06-22",
+          "source": "https://arxiv.org/html/2606.22877v1",
+          "source_locator": "Table2, selected systems; §4.3 scoring",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Vanilla RAG"
+        },
+        {
+          "id": "a-mem",
+          "method": "A-Mem",
+          "score": 56.9,
+          "date": "2026-06-22",
+          "source": "https://arxiv.org/html/2606.22877v1",
+          "source_locator": "Table2, selected systems; §4.3 scoring",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "A-Mem"
+        },
+        {
+          "id": "memoryos",
+          "method": "MemoryOS",
+          "score": 52.3,
+          "date": "2026-06-22",
+          "source": "https://arxiv.org/html/2606.22877v1",
+          "source_locator": "Table2, selected systems; §4.3 scoring",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MemoryOS"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "从 3 个月到 15 个月：两类任务的变化不同",
+        "en": "Three to fifteen months affect the task families differently"
+      },
+      "task": "Evaluates whether personal-assistant memory infers and updates attributes, habits, and preferences from months of distributed multi-application behavior.",
+      "split": "§5.1 Finding1, explicit reportedC5−C1changes",
+      "protocol_version": "arXiv2606.22877v1 (2026-06-22) · §5.1 Finding1, explicit reportedC5−C1changes",
+      "metric": {
+        "id": "state-completion-change-points",
+        "family": "task-success",
+        "label": "State Completion change (points)",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "原文明确报告的差值，不是从图中估算的绝对分数；历史长度和当前目标状态同时变化。 C1对应前3个月，C5对应15个月；每个检查点的可评分字段随状态变化。",
+        "en": "Explicit source-reported deltas, not digitized absolute values; history length and current target states both change. C1=first 3 months; C5=15 months; per-checkpoint eligible fields differ"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（§5.1 Finding1, explicit reportedC5−C1changes），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (§5.1 Finding1, explicit reportedC5−C1changes); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "vanilla-rag",
+          "method": "Vanilla RAG",
+          "score": -4.4,
+          "date": "2026-06-22",
+          "source": "https://arxiv.org/html/2606.22877v1",
+          "source_locator": "§5.1 Finding1, explicit reportedC5−C1changes",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Vanilla RAG"
+        },
+        {
+          "id": "a-mem",
+          "method": "A-Mem",
+          "score": -8.9,
+          "date": "2026-06-22",
+          "source": "https://arxiv.org/html/2606.22877v1",
+          "source_locator": "§5.1 Finding1, explicit reportedC5−C1changes",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "A-Mem"
+        },
+        {
+          "id": "simplemem",
+          "method": "SimpleMem",
+          "score": -16.7,
+          "date": "2026-06-22",
+          "source": "https://arxiv.org/html/2606.22877v1",
+          "source_locator": "§5.1 Finding1, explicit reportedC5−C1changes",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "SimpleMem"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "相同回答模型，检索上下文仍不等长",
+        "en": "The shared answerer receives unequal context budgets"
+      },
+      "task": "Evaluates whether personal-assistant memory infers and updates attributes, habits, and preferences from months of distributed multi-application behavior.",
+      "split": "AppendixI, measured answer-context budget",
+      "protocol_version": "arXiv2606.22877v1 (2026-06-22) · AppendixI, measured answer-context budget",
+      "metric": {
+        "id": "sc-context-thousand-tokens",
+        "family": "other",
+        "label": "SC context (thousand tokens)",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "回答器GPT-5-mini一致，但输入预算不等；不含统一化写入成本。 每次查询实际返回的记忆上下文平均长度。",
+        "en": "Shared GPT-5-mini answerer, unequal context sizes; does not normalize ingestion cost. Average retrieved-memory context per query"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（AppendixI, measured answer-context budget），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (AppendixI, measured answer-context budget); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "vanilla-rag",
+          "method": "Vanilla RAG",
+          "score": 12.6,
+          "date": "2026-06-22",
+          "source": "https://arxiv.org/html/2606.22877v1",
+          "source_locator": "AppendixI, measured answer-context budget",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Vanilla RAG"
+        },
+        {
+          "id": "a-mem",
+          "method": "A-Mem",
+          "score": 15.6,
+          "date": "2026-06-22",
+          "source": "https://arxiv.org/html/2606.22877v1",
+          "source_locator": "AppendixI, measured answer-context budget",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "A-Mem"
+        },
+        {
+          "id": "simplemem",
+          "method": "SimpleMem",
+          "score": 20.8,
+          "date": "2026-06-22",
+          "source": "https://arxiv.org/html/2606.22877v1",
+          "source_locator": "AppendixI, measured answer-context budget",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "SimpleMem"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-4",
+      "primary": false,
+      "label": {
+        "zh": "评分核验只覆盖一个人物和四种配置",
+        "en": "Judge calibration covers one user and four configurations"
+      },
+      "task": "Evaluates whether personal-assistant memory infers and updates attributes, habits, and preferences from months of distributed multi-application behavior.",
+      "split": "AppendixI human judge audit",
+      "protocol_version": "arXiv2606.22877v1 (2026-06-22) · AppendixI human judge audit",
+      "metric": {
+        "id": "agreement",
+        "family": "accuracy",
+        "label": "Agreement (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "A-Mem、HippoRAG2、Oracle、RAG各189项；不能扩展为所有人物/系统的误差保证，也未验证失败原因分类器。 用户001，A-Mem、HippoRAG2、Oracle和RAG各189项。",
+        "en": "189 items each from A-Mem/HippoRAG2/Oracle/RAG; does not validate all users/systems or the error-taxonomy classifier. Sample sizes are shown in the table."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（AppendixI human judge audit），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (AppendixI human judge audit); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "user001",
+          "method": "User001, four configurations",
+          "score": 96.3,
+          "date": "2026-06-22",
+          "source": "https://arxiv.org/html/2606.22877v1",
+          "source_locator": "AppendixI human judge audit",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "User001, four configurations"
+        }
+      ]
+    }
+  ]
+}

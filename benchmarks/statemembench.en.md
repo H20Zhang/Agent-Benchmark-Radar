@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [membench (staleness)](membench-staleness.en.md) · [LongMemEval-V2](longmemeval-v2.en.md) · [MEMLENS](memlens.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/statemembench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/statemembench-light.svg" />
+  <img alt="StateMemBench primary-track score comparison chart (State score)" src="../assets/charts/statemembench-light.svg" width="100%" />
+</picture>
+
+<sub>State score (%) · 2 recorded entries · 1 backbone model · Best recorded: 36.3% (StateMem / DeepSeek) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/statemembench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 

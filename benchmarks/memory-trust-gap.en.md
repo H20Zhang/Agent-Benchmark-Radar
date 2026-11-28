@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](memory-trust-gap.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](memory-trust-gap.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/memory-trust-gap.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-01†` |
 | **Core Focus** | Measures when persistent-memory agents over-trust stale stored facts over current authoritative evidence and how that failure changes with model capability. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Lifecycle integrity` · `Code and research workspaces` · `Robustness and safety` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01852) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01852) · [📊 Results JSON](../data/results/memory-trust-gap.json) |
 | **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [MemEvoBench](memevobench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [DynamicMem](dynamicmem.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memory-trust-gap-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memory-trust-gap-light.svg" />
+  <img alt="The Memory Trust Gap primary-track score comparison chart (Minimum memory-off accuracy)" src="../assets/charts/memory-trust-gap-light.svg" width="100%" />
+</picture>
+
+<sub>Minimum memory-off accuracy · 11 recorded entries · 4 backbone models · Best recorded: 1 (Direct · Qwen3-1.7B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memory-trust-gap.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

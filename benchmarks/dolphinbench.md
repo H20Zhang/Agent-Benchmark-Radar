@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](dolphinbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](dolphinbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/dolphinbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-09-21` |
 | **核心考察** | 在模拟工作应用中，以冻结记忆、历史依赖对照和逐题状态重置，测任务行动、总成本与延迟。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.24971) · [💻 代码](https://github.com/mem0ai/dolphinbench) · [🌐 项目](https://dolphinbench.ai) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.24971) · [💻 代码](https://github.com/mem0ai/dolphinbench) · [🌐 项目](https://dolphinbench.ai) · [📊 结构化结果 JSON](../data/results/dolphinbench.json) |
 | **相关评测** | [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) · [MemoryAgentBench](memoryagentbench.md) · [MPBench](mpbench.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/dolphinbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/dolphinbench-light.svg" />
+  <img alt="DolphinBench 主轨道成绩对比图（Task success (%)）" src="../assets/charts/dolphinbench-light.svg" width="100%" />
+</picture>
+
+<sub>Task success (%) · 6 条已记录结果 · 已记录最佳：70.67%（Mem0） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/dolphinbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

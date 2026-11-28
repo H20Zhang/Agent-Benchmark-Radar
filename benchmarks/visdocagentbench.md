@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](visdocagentbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](visdocagentbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/visdocagentbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-18` |
 | **核心考察** | 在统一页面排序协议下，比较静态排序模型与迭代视觉／OCR 智能体的视觉文档检索。 |
 | **评测维度** | `相关性与召回` · `迭代式搜索` · `多模态检索` · `文档与语料库` · `数据库与表格` · `代码与研究仓库` · `多模态与 GUI` · `检索质量` · `效率与成本` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.17889) · [💻 代码](https://github.com/hulx2002/VisDocAgentBench) · [📦 数据](https://huggingface.co/datasets/hulx2002/VisDocAgentBench) · [📚 引用 0](https://www.semanticscholar.org/paper/c82c8f676c2bfd0e1c39bfb7cc167a3c317b4a94) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.17889) · [💻 代码](https://github.com/hulx2002/VisDocAgentBench) · [📦 数据](https://huggingface.co/datasets/hulx2002/VisDocAgentBench) · [📊 结构化结果 JSON](../data/results/visdocagentbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/c82c8f676c2bfd0e1c39bfb7cc167a3c317b4a94) |
 | **相关评测** | [MC-Search](mc-search.md) · [MERRIN](merrin.md) · [Agent Retrieval Bench](agent-retrieval-bench.md) · [MAPLE](maple.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/visdocagentbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/visdocagentbench-light.svg" />
+  <img alt="VisDocAgentBench 主轨道成绩对比图（Overall R@1 (%)）" src="../assets/charts/visdocagentbench-light.svg" width="100%" />
+</picture>
+
+<sub>Overall R@1 (%) · 5 条已记录结果 · 2 个骨干模型 · 已记录最佳：67.5%（直连 · Claude Opus 5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/visdocagentbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

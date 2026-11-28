@@ -1,0 +1,140 @@
+{
+  "benchmark_id": "beam",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-reported-mixed-metric-averag",
+      "primary": true,
+      "label": {
+        "zh": "BEAM v1 500K 长度组 · 原文混合指标均值（无量纲）",
+        "en": "BEAM v1 500K bucket · Reported mixed-metric average (unitless)"
+      },
+      "task": "Tests long-term memory on coherent conversations extending from million-token to multi-million-token horizons.",
+      "split": "BEAM v1 500K bucket; mean over 10 abilities; bucket question count unstated",
+      "protocol_version": "arXiv v1 / 2025-10-31 · Table 1, p.8",
+      "metric": {
+        "id": "reported-mixed-metric-average-unitless",
+        "family": "other",
+        "label": "Reported mixed-metric average (unitless)",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "以下摘选 v1 的事实行。Average 对十个能力分数取平均，其中九个汇总原子条件得分，一个使用事件排序相关系数。每段对话贡献二十题，但各长度组题数未列出，评判模型也未说明。",
+        "en": "Selected factual rows from v1. The denominator of Average is ten ability scores; nine aggregate rubric nuggets and one uses event-order correlation. Each chat contributes twenty probes, but counts by length bucket are not reported. The judge model is unspecified."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p.8），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p.8); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "llama-light500",
+          "method": "Llama-4-Maverick-fp8 / LIGHT / 500K",
+          "score": 0.359,
+          "date": "2025-10-01",
+          "source": "https://arxiv.org/pdf/2510.27246v1",
+          "source_locator": "Table 1, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Key–value index, filtered scratchpad, recent turns",
+          "model_id": "llama-4-maverick",
+          "method_name": "LIGHT · 500K"
+        },
+        {
+          "id": "llama-rag500",
+          "method": "Llama-4-Maverick-fp8 / RAG / 500K",
+          "score": 0.33,
+          "date": "2025-10-01",
+          "source": "https://arxiv.org/pdf/2510.27246v1",
+          "source_locator": "Table 1, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-5 raw dialogue pairs; same BGE embedder",
+          "model_id": "llama-4-maverick",
+          "method_name": "RAG · 500K"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-reported-mixed-metric-averag-2",
+      "primary": false,
+      "label": {
+        "zh": "BEAM v1 10M 长度组 · 原文混合指标均值（无量纲）",
+        "en": "BEAM v1 10M bucket · Reported mixed-metric average (unitless)"
+      },
+      "task": "Tests long-term memory on coherent conversations extending from million-token to multi-million-token horizons.",
+      "split": "BEAM v1 10M bucket; mean over 10 abilities; bucket question count unstated",
+      "protocol_version": "arXiv v1 / 2025-10-31 · Table 1, p.8",
+      "metric": {
+        "id": "reported-mixed-metric-average-unitless",
+        "family": "other",
+        "label": "Reported mixed-metric average (unitless)",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "以下摘选 v1 的事实行。Average 对十个能力分数取平均，其中九个汇总原子条件得分，一个使用事件排序相关系数。每段对话贡献二十题，但各长度组题数未列出，评判模型也未说明。",
+        "en": "Selected factual rows from v1. The denominator of Average is ten ability scores; nine aggregate rubric nuggets and one uses event-order correlation. Each chat contributes twenty probes, but counts by length bucket are not reported. The judge model is unspecified."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p.8），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p.8); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "llama-light10m",
+          "method": "Llama-4-Maverick-fp8 / LIGHT / 10M",
+          "score": 0.266,
+          "date": "2025-10-01",
+          "source": "https://arxiv.org/pdf/2510.27246v1",
+          "source_locator": "Table 1, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Key–value index, filtered scratchpad, recent turns",
+          "model_id": "llama-4-maverick",
+          "method_name": "LIGHT · 10M"
+        },
+        {
+          "id": "llama-rag10m",
+          "method": "Llama-4-Maverick-fp8 / RAG / 10M",
+          "score": 0.249,
+          "date": "2025-10-01",
+          "source": "https://arxiv.org/pdf/2510.27246v1",
+          "source_locator": "Table 1, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-5 raw dialogue pairs; same BGE embedder",
+          "model_id": "llama-4-maverick",
+          "method_name": "RAG · 10M"
+        },
+        {
+          "id": "gemini-light10m",
+          "method": "Gemini-2.0-flash / LIGHT / 10M",
+          "score": 0.192,
+          "date": "2025-10-01",
+          "source": "https://arxiv.org/pdf/2510.27246v1",
+          "source_locator": "Table 1, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Key–value index, filtered scratchpad, recent turns",
+          "model_id": "gemini-2-0-flash",
+          "method_name": "LIGHT · 10M"
+        },
+        {
+          "id": "gemini-rag10m",
+          "method": "Gemini-2.0-flash / RAG / 10M",
+          "score": 0.216,
+          "date": "2025-10-01",
+          "source": "https://arxiv.org/pdf/2510.27246v1",
+          "source_locator": "Table 1, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-5 raw dialogue pairs; same BGE embedder",
+          "model_id": "gemini-2-0-flash",
+          "method_name": "RAG · 10M"
+        }
+      ]
+    }
+  ]
+}

@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [AutoResearchBench](autoresearchbench.en.md) · [MC-Search](mc-search.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/deepresearch-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/deepresearch-bench-light.svg" />
+  <img alt="DeepResearch Bench primary-track score comparison chart (RACE Overall)" src="../assets/charts/deepresearch-bench-light.svg" width="100%" />
+</picture>
+
+<sub>RACE Overall · 12 recorded entries · 1 backbone model · Best recorded: 48.88 (Deep Research / Gemini 2.5 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/deepresearch-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 

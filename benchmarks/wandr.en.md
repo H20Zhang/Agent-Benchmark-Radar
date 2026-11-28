@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](wandr.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](wandr.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/wandr.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-07-14` |
 | **Core Focus** | Live-web benchmark for wide-and-deep record collection with hierarchical tasks and reference-free record verification. |
 | **Evaluation Facets** | `Live and evolving corpora` · `Web and live search` · `Code and research workspaces` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.14747) · [💻 Code](https://github.com/perplexityai/wandr) · [📚 Citations: 1](https://www.semanticscholar.org/paper/d8c31710779e097a4aecedee399ad29f3e511334) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.14747) · [💻 Code](https://github.com/perplexityai/wandr) · [📊 Results JSON](../data/results/wandr.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/d8c31710779e097a4aecedee399ad29f3e511334) |
 | **Related Benchmarks** | [LoHoSearch](lohosearch.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) · [BrowseComp-Plus](browsecomp-plus.en.md) · [MERRIN](merrin.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/wandr-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/wandr-light.svg" />
+  <img alt="WANDR primary-track score comparison chart (Soft F1 (0–1))" src="../assets/charts/wandr-light.svg" width="100%" />
+</picture>
+
+<sub>Soft F1 (0–1) · 7 recorded entries · 2 backbone models · Best recorded: 0.363 F1 (Perplexity · high · Search as Code / GPT-5.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/wandr.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

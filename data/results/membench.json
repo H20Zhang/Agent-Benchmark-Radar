@@ -1,0 +1,208 @@
+{
+  "benchmark_id": "membench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-choice-accuracy-01",
+      "primary": true,
+      "label": {
+        "zh": "事实型，标称 100K · 选择题准确率（0–1）",
+        "en": "Factual, nominal 100K · Choice accuracy (0–1)"
+      },
+      "task": "Broadens memory evaluation across factual and reflective memory, participation and observation scenarios, and effectiveness, efficiency, and capacity.",
+      "split": "Factual, nominal 100K; 90 sampled items",
+      "protocol_version": "arXiv v1 / 2025-06-20 · Table 3, p.7; Table 10, p.17",
+      "metric": {
+        "id": "choice-accuracy-01",
+        "family": "accuracy",
+        "label": "Choice accuracy (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "以下仅摘选原文报告值，不合成总排名。准确率为答对选择题数除以评测题数；论文给出抽样项数，但未完整解释实际分母。计时单位为秒／记忆操作，并非整次回答耗时。",
+        "en": "Selected reported values, not a composite ranking. Accuracy is correct choices divided by evaluated questions; the paper reports sampled item counts but does not fully reconcile effective denominators. Timing is seconds per memory operation, not complete answer latency."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p.7; Table 10, p.17），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p.7; Table 10, p.17); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "retrieval-p100",
+          "method": "RetrievalMemory / Qwen2.5-7B / participation",
+          "score": 0.833,
+          "date": "2025-06-01",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "MemEngine; multilingual-e5-small; noisy history",
+          "model_id": "qwen2-5-7b",
+          "method_name": "RetrievalMemory · participation"
+        },
+        {
+          "id": "full-p100",
+          "method": "FullMemory / Qwen2.5-7B / participation",
+          "score": 0.489,
+          "date": "2025-06-01",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Same factual sample; window cap unspecified",
+          "model_id": "qwen2-5-7b",
+          "method_name": "FullMemory · participation"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-choice-accuracy-01-2",
+      "primary": false,
+      "label": {
+        "zh": "事实型，表头标为 100K · 选择题准确率（0–1）",
+        "en": "Factual, table labels 100K · Choice accuracy (0–1)"
+      },
+      "task": "Broadens memory evaluation across factual and reflective memory, participation and observation scenarios, and effectiveness, efficiency, and capacity.",
+      "split": "Factual, table labels 100K; 84 sampled items; effective denominator unresolved",
+      "protocol_version": "arXiv v1 / 2025-06-20 · Table 3, p.7; Table 10, p.17",
+      "metric": {
+        "id": "choice-accuracy-01",
+        "family": "accuracy",
+        "label": "Choice accuracy (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "以下仅摘选原文报告值，不合成总排名。准确率为答对选择题数除以评测题数；论文给出抽样项数，但未完整解释实际分母。计时单位为秒／记忆操作，并非整次回答耗时。",
+        "en": "Selected reported values, not a composite ranking. Accuracy is correct choices divided by evaluated questions; the paper reports sampled item counts but does not fully reconcile effective denominators. Timing is seconds per memory operation, not complete answer latency."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p.7; Table 10, p.17），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p.7; Table 10, p.17); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "retrieval-o100",
+          "method": "RetrievalMemory / Qwen2.5-7B / observation",
+          "score": 0.933,
+          "date": "2025-06-01",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "MemEngine; multilingual-e5-small",
+          "model_id": "qwen2-5-7b",
+          "method_name": "RetrievalMemory · observation"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-write-latency-seconds-operat",
+      "primary": false,
+      "label": {
+        "zh": "事实型参与式 · 写入延迟（秒／操作）",
+        "en": "Factual participation · Write latency (seconds / operation)"
+      },
+      "task": "Broadens memory evaluation across factual and reflective memory, participation and observation scenarios, and effectiveness, efficiency, and capacity.",
+      "split": "Factual participation; per operation; timing sample size unspecified",
+      "protocol_version": "arXiv v1 / 2025-06-20 · Table 3, p.7; Table 10, p.17",
+      "metric": {
+        "id": "write-latency-seconds-operation",
+        "family": "efficiency",
+        "label": "Write latency (seconds / operation)",
+        "unit": "s",
+        "direction": "lower"
+      },
+      "conditions": {
+        "zh": "以下仅摘选原文报告值，不合成总排名。准确率为答对选择题数除以评测题数；论文给出抽样项数，但未完整解释实际分母。计时单位为秒／记忆操作，并非整次回答耗时。",
+        "en": "Selected reported values, not a composite ranking. Accuracy is correct choices divided by evaluated questions; the paper reports sampled item counts but does not fully reconcile effective denominators. Timing is seconds per memory operation, not complete answer latency."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p.7; Table 10, p.17），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p.7; Table 10, p.17); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "ga-write",
+          "method": "GenerativeAgent / Qwen2.5-7B / write",
+          "score": 6.116,
+          "date": "2025-06-01",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Memory write only; hardware unspecified",
+          "model_id": "qwen2-5-7b",
+          "method_name": "GenerativeAgent · write"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-choice-accuracy-01-3",
+      "primary": false,
+      "label": {
+        "zh": "普通规模反思型参与式 · 选择题准确率（0–1）",
+        "en": "Ordinary reflective participation · Choice accuracy (0–1)"
+      },
+      "task": "Broadens memory evaluation across factual and reflective memory, participation and observation scenarios, and effectiveness, efficiency, and capacity.",
+      "split": "Ordinary reflective participation; per-slice denominator unspecified",
+      "protocol_version": "arXiv v1 / 2025-06-20 · Table 3, p.7; Table 10, p.17",
+      "metric": {
+        "id": "choice-accuracy-01",
+        "family": "accuracy",
+        "label": "Choice accuracy (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "以下仅摘选原文报告值，不合成总排名。准确率为答对选择题数除以评测题数；论文给出抽样项数，但未完整解释实际分母。计时单位为秒／记忆操作，并非整次回答耗时。",
+        "en": "Selected reported values, not a composite ranking. Accuracy is correct choices divided by evaluated questions; the paper reports sampled item counts but does not fully reconcile effective denominators. Timing is seconds per memory operation, not complete answer latency."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p.7; Table 10, p.17），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p.7; Table 10, p.17); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "ga-preference",
+          "method": "GenerativeAgent / Qwen2.5-7B / preference",
+          "score": 0.742,
+          "date": "2025-06-01",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 10, p.17",
+          "source_kind": "benchmark-paper",
+          "conditions": "Preference slice; predefined dialogue",
+          "model_id": "qwen2-5-7b",
+          "method_name": "GenerativeAgent · preference"
+        },
+        {
+          "id": "ga-emotion",
+          "method": "GenerativeAgent / Qwen2.5-7B / emotion",
+          "score": 0.412,
+          "date": "2025-06-01",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 10, p.17",
+          "source_kind": "benchmark-paper",
+          "conditions": "Emotion slice; predefined dialogue",
+          "model_id": "qwen2-5-7b",
+          "method_name": "GenerativeAgent · emotion"
+        }
+      ]
+    }
+  ]
+}

@@ -21,6 +21,16 @@
 | **相关评测** | [MERRIN](merrin.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [LiveBrowseComp](livebrowsecomp.md) · [Bright-Pro](bright-pro.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/sgr-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/sgr-bench-light.svg" />
+  <img alt="SGR-Bench 主轨道成绩对比图（Item-F1）" src="../assets/charts/sgr-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Item-F1 (%) · 22 条已记录结果 · 8 个骨干模型 · 已记录最佳：66.18%（直连 · GPT-5.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/sgr-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

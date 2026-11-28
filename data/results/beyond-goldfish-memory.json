@@ -1,0 +1,304 @@
+{
+  "benchmark_id": "beyond-goldfish-memory",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "先区分训练增益与记忆架构增量",
+        "en": "Table 7, selected test perplexity comparisons"
+      },
+      "task": "Benchmarks long-term open-domain conversation across multiple human-human chat sessions where partners must remember and remain consistent with prior interactions.",
+      "split": "Table 7, selected test perplexity comparisons",
+      "protocol_version": "ACL 2022 final (2022-05) · Table 7, selected test perplexity comparisons",
+      "metric": {
+        "id": "session-2-perplexity",
+        "family": "error",
+        "label": "Session 2 perplexity",
+        "unit": "score",
+        "direction": "lower"
+      },
+      "conditions": {
+        "zh": "测试集，困惑度越低越好。BST到MSC同时改变训练数据；后两行与MSC-1024的差距才更接近记忆架构增量，但检索计算预算仍不同。 测试会话2为501系列、5939句；会话5为501系列、5945句。困惑度按词元似然聚合，不是正确系列数。",
+        "en": "Test set; lower perplexity is better. BST-to-MSC changes training data as well. Differences from MSC-1024 better represent incremental memory architecture, although retrieval computation differs. Test session 2: 501 episodes/5939 utterances; session 5: 501/5945. Perplexity aggregates token likelihood, not a count of correct episodes; opening rows use opening responses."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 7, selected test perplexity comparisons），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 7, selected test perplexity comparisons); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "bst-2-7b",
+          "method": "BST 2.7B",
+          "score": 9.98,
+          "date": "2022-05-01",
+          "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_locator": "Table 7, selected test perplexity comparisons",
+          "source_kind": "benchmark-paper",
+          "model": "BST 2.7B",
+          "model_id": null,
+          "method_name": "BST 2.7B"
+        },
+        {
+          "id": "msc-2-7b-truncate-1024",
+          "method": "MSC 2.7B (truncate 1024)",
+          "score": 8.76,
+          "date": "2022-05-01",
+          "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_locator": "Table 7, selected test perplexity comparisons",
+          "source_kind": "benchmark-paper",
+          "model": "MSC 2.7B (truncate 1024)",
+          "model_id": null,
+          "method_name": "MSC 2.7B (truncate 1024)"
+        },
+        {
+          "id": "msc-2-7b-fid-rag",
+          "method": "MSC 2.7B (FiD-RAG)",
+          "score": 8.75,
+          "date": "2022-05-01",
+          "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_locator": "Table 7, selected test perplexity comparisons",
+          "source_kind": "benchmark-paper",
+          "model": "MSC 2.7B (FiD-RAG)",
+          "model_id": null,
+          "method_name": "MSC 2.7B (FiD-RAG)"
+        },
+        {
+          "id": "summem-msc-2-7b-fid-rag",
+          "method": "SumMem-MSC 2.7B (FiD-RAG)",
+          "score": 8.7,
+          "date": "2022-05-01",
+          "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_locator": "Table 7, selected test perplexity comparisons",
+          "source_kind": "benchmark-paper",
+          "model": "SumMem-MSC 2.7B (FiD-RAG)",
+          "model_id": null,
+          "method_name": "SumMem-MSC 2.7B (FiD-RAG)"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "旧信息对开场尤其重要",
+        "en": "Table 4, selected validation context controls"
+      },
+      "task": "Benchmarks long-term open-domain conversation across multiple human-human chat sessions where partners must remember and remain consistent with prior interactions.",
+      "split": "Table 4, selected validation context controls",
+      "protocol_version": "ACL 2022 final (2022-05) · Table 4, selected validation context controls",
+      "metric": {
+        "id": "session-5-perplexity",
+        "family": "error",
+        "label": "Session 5 perplexity",
+        "unit": "score",
+        "direction": "lower"
+      },
+      "conditions": {
+        "zh": "同一BST 2.7B-1024初始化并用MSC训练；人工作出的金摘要是诊断参照，不是可部署写入器。开头更依赖旧信息，因此差距大于整会话。 验证第五会话500系列、5964句；开头只取开场回复。",
+        "en": "Same BST 2.7B-1024 initialization with MSC training. Human gold summaries are diagnostic context, not a deployable writer. Openings depend more on old information and show larger gaps than the full session. Validation session 5: 500 episodes, 5964 utterances; opening perplexity uses only opening responses."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4, selected validation context controls），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4, selected validation context controls); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "no-session-history",
+          "method": "No session history",
+          "score": 9.3,
+          "date": "2022-05-01",
+          "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_locator": "Table 4, selected validation context controls",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "No session history"
+        },
+        {
+          "id": "dialogue-history",
+          "method": "Dialogue history",
+          "score": 9.08,
+          "date": "2022-05-01",
+          "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_locator": "Table 4, selected validation context controls",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Dialogue history"
+        },
+        {
+          "id": "gold-summary",
+          "method": "Gold summary",
+          "score": 8.96,
+          "date": "2022-05-01",
+          "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_locator": "Table 4, selected validation context controls",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Gold summary"
+        },
+        {
+          "id": "predicted-summary",
+          "method": "Predicted summary",
+          "score": 9.0,
+          "date": "2022-05-01",
+          "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_locator": "Table 4, selected validation context controls",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Predicted summary"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "人工评分的分母与指标分别看",
+        "en": "Table 8, selected human conversation evaluations"
+      },
+      "task": "Benchmarks long-term open-domain conversation across multiple human-human chat sessions where partners must remember and remain consistent with prior interactions.",
+      "split": "Table 8, selected human conversation evaluations",
+      "protocol_version": "ACL 2022 final (2022-05) · Table 8, selected human conversation evaluations",
+      "metric": {
+        "id": "partner-topic-reference",
+        "family": "other",
+        "label": "Partner-topic reference %",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "验证人物的第五会话，工人拿到此前四会话摘要，15条新消息中人类7条、机器人8条。前两指标按标注回复，最终评分按整场；不能将回复数当成独立会话数。RAG和FiD-RAG在不同指标上领先，不能选一个统一赢家。 表中列逐回复标注数；独立会话和工人数量未明确。显著性检验以BST为参照，不覆盖所有方法两两比较。",
+        "en": "Fifth-session conversations with validation personas; workers receive summaries of four prior sessions. Each new conversation has seven human and eight bot messages. Percentages use annotated replies, final ratings whole conversations; reply counts are not independent conversation counts. RAG and FiD-RAG lead different metrics. Response counts shown per row. Exact independent conversation/worker counts are not printed. Reported t-tests compare with BST, not every pair among memory models."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 8, selected human conversation evaluations），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 8, selected human conversation evaluations); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "bst-2-7b",
+          "method": "BST 2.7B",
+          "score": 14.5,
+          "date": "2022-05-01",
+          "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_locator": "Table 8, selected human conversation evaluations",
+          "source_kind": "benchmark-paper",
+          "model": "BST 2.7B",
+          "model_id": null,
+          "method_name": "BST 2.7B"
+        },
+        {
+          "id": "msc-2-7b-truncate-1024",
+          "method": "MSC 2.7B (truncate 1024)",
+          "score": 22.5,
+          "date": "2022-05-01",
+          "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_locator": "Table 8, selected human conversation evaluations",
+          "source_kind": "benchmark-paper",
+          "model": "MSC 2.7B (truncate 1024)",
+          "model_id": null,
+          "method_name": "MSC 2.7B (truncate 1024)"
+        },
+        {
+          "id": "summem-msc-2-7b-rag",
+          "method": "SumMem-MSC 2.7B (RAG)",
+          "score": 33.8,
+          "date": "2022-05-01",
+          "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_locator": "Table 8, selected human conversation evaluations",
+          "source_kind": "benchmark-paper",
+          "model": "SumMem-MSC 2.7B (RAG)",
+          "model_id": null,
+          "method_name": "SumMem-MSC 2.7B (RAG)"
+        },
+        {
+          "id": "summem-msc-2-7b-fid-rag",
+          "method": "SumMem-MSC 2.7B (FiD-RAG)",
+          "score": 26.4,
+          "date": "2022-05-01",
+          "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_locator": "Table 8, selected human conversation evaluations",
+          "source_kind": "benchmark-paper",
+          "model": "SumMem-MSC 2.7B (FiD-RAG)",
+          "model_id": null,
+          "method_name": "SumMem-MSC 2.7B (FiD-RAG)"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-4",
+      "primary": false,
+      "label": {
+        "zh": "词汇指标补充证据，不能代替事实正确性",
+        "en": "Appendix A Tables 13–14, selected test lexical metrics"
+      },
+      "task": "Benchmarks long-term open-domain conversation across multiple human-human chat sessions where partners must remember and remain consistent with prior interactions.",
+      "split": "Appendix A Tables 13–14, selected test lexical metrics",
+      "protocol_version": "ACL 2022 final (2022-05) · Appendix A Tables 13–14, selected test lexical metrics",
+      "metric": {
+        "id": "session-5-f1",
+        "family": "quality",
+        "label": "Session 5 F1",
+        "unit": "F1",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "保留论文原始数值刻度；按参考回复的词汇重合评分，开放聊天可能有多个好答案，因此不是任务成功百分比。 与表7相同测试池，开场为单独子集，保留原文F1/BLEU刻度。",
+        "en": "Original reported scales; lexical overlap against reference replies. Open dialogue can have multiple good answers, so these are not task-success percentages. Same test-session pool as Table 7; opening responses are a separate subset."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Appendix A Tables 13–14, selected test lexical metrics），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix A Tables 13–14, selected test lexical metrics); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "bst-2-7b",
+          "method": "BST 2.7B",
+          "score": 19.4,
+          "date": "2022-05-01",
+          "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_locator": "Appendix A Tables 13–14, selected test lexical metrics",
+          "source_kind": "benchmark-paper",
+          "model": "BST 2.7B",
+          "model_id": null,
+          "method_name": "BST 2.7B"
+        },
+        {
+          "id": "msc-2-7b-truncate-1024",
+          "method": "MSC 2.7B (truncate 1024)",
+          "score": 20.0,
+          "date": "2022-05-01",
+          "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_locator": "Appendix A Tables 13–14, selected test lexical metrics",
+          "source_kind": "benchmark-paper",
+          "model": "MSC 2.7B (truncate 1024)",
+          "model_id": null,
+          "method_name": "MSC 2.7B (truncate 1024)"
+        },
+        {
+          "id": "summem-msc-2-7b-fid-rag",
+          "method": "SumMem-MSC 2.7B (FiD-RAG)",
+          "score": 20.2,
+          "date": "2022-05-01",
+          "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_locator": "Appendix A Tables 13–14, selected test lexical metrics",
+          "source_kind": "benchmark-paper",
+          "model": "SumMem-MSC 2.7B (FiD-RAG)",
+          "model_id": null,
+          "method_name": "SumMem-MSC 2.7B (FiD-RAG)"
+        }
+      ]
+    }
+  ]
+}

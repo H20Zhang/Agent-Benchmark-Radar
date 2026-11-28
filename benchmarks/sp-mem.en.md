@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](sp-mem.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](sp-mem.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/sp-mem.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-17` |
 | **Core Focus** | Privacy-aware memory benchmark that jointly measures response quality, personalization, consent handling, exact-value exposure, and cost. |
 | **Evaluation Facets** | `User state and personalization` · `Authority and governance` · `Lifecycle integrity` · `Robustness and safety` · `Efficiency and cost` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.16551) · [💻 Code](https://github.com/Jensassss/SP-Mem) · [📚 Citations: 0](https://www.semanticscholar.org/paper/5e223c2c94b112dda6df62c7a869d48cddd0e9f0) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.16551) · [💻 Code](https://github.com/Jensassss/SP-Mem) · [📊 Results JSON](../data/results/sp-mem.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/5e223c2c94b112dda6df62c7a869d48cddd0e9f0) |
 | **Related Benchmarks** | [PerMemSafe](permemsafe.en.md) · [EAL-Bench](eal-bench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [DynamicMem](dynamicmem.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/sp-mem-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/sp-mem-light.svg" />
+  <img alt="SP-Mem Privacy-Aware Memory Benchmark primary-track score comparison chart (P-TC (%))" src="../assets/charts/sp-mem-light.svg" width="100%" />
+</picture>
+
+<sub>P-TC (%) · 13 recorded entries · 3 backbone models · Best recorded: 91.45% (denied · Full-context / GPT-5.2) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/sp-mem.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

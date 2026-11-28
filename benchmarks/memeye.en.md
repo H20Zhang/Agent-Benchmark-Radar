@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](memeye.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](memeye.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/memeye.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-14†` |
 | **Core Focus** | Benchmarks visual-centric agent memory across fine-grained visual evidence and temporal visual-state synthesis while checking whether visual evidence is genuinely necessary. |
 | **Evaluation Facets** | `State update` · `Multimodal memory` · `Code and research workspaces` · `Multimodal and GUI` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.15128) · [💻 Code](https://github.com/MinghoKwok/MemEye) · [📚 Citations: 9](https://www.semanticscholar.org/paper/e5766ec08844810e4772beb40fffd7c4cc3576e9) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.15128) · [💻 Code](https://github.com/MinghoKwok/MemEye) · [📊 Results JSON](../data/results/memeye.json) · [📚 Citations: 9](https://www.semanticscholar.org/paper/e5766ec08844810e4772beb40fffd7c4cc3576e9) |
 | **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [Mem-Gallery](mem-gallery.en.md) · [MEMLENS](memlens.en.md) · [LongMemEval-V2](longmemeval-v2.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memeye-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memeye-light.svg" />
+  <img alt="MemEye primary-track score comparison chart (MCQ EM)" src="../assets/charts/memeye-light.svg" width="100%" />
+</picture>
+
+<sub>MCQ EM · 7 recorded entries · 1 backbone model · Best recorded: 0.6177 EM (SRAG(V) · main / GPT-5.4-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memeye.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

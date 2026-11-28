@@ -19,6 +19,16 @@
 | **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [MC-Search](mc-search.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/ragbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/ragbench-light.svg" />
+  <img alt="RAGBench primary-track score comparison chart (Mean Hallucination AUROC)" src="../assets/charts/ragbench-light.svg" width="100%" />
+</picture>
+
+<sub>Mean Hallucination AUROC · 10 recorded entries · 1 backbone model · Best recorded: 0.7917 (Fine-tuned DeBERTa-v3-Large / DeBERTa-v3-Large) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/ragbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 

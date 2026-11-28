@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [AI4AI-Bench](ai4ai-bench.en.md) · [DeltaML-Bench](deltaml-bench.en.md) · [Spider 2.0](spider-2.en.md) · [DABstep](dabstep.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mle-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mle-bench-light.svg" />
+  <img alt="MLE-bench primary-track score comparison chart (Any Medal)" src="../assets/charts/mle-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Any Medal (%) · 5 recorded entries · 2 backbone models · Best recorded: 64.44% (Famou-Agent 2.0 / Gemini 3 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mle-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 

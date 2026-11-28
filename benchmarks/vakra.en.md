@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](vakra.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](vakra.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/vakra.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08†` |
 | **Core Focus** | Evaluates agents that must compose executable APIs, document retrieval, multi-hop reasoning, and natural-language tool-use policies. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Documents and corpora` · `Databases and tables` · `Multi-source and heterogeneous data` · `Retrieval quality` · `Execution success` · `Trajectory quality` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.12282) · [💻 Code](https://github.com/IBM/VAKRA) · [📦 Data](https://huggingface.co/datasets/ibm-research/VAKRA) · [📚 Citations: 0](https://www.semanticscholar.org/paper/550f6ebd4d60d5e5bb1be68330362c4314971dcd) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.12282) · [💻 Code](https://github.com/IBM/VAKRA) · [📦 Data](https://huggingface.co/datasets/ibm-research/VAKRA) · [📊 Results JSON](../data/results/vakra.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/550f6ebd4d60d5e5bb1be68330362c4314971dcd) |
 | **Related Benchmarks** | [AgenticRAGTracer](agenticragtracer.en.md) · [T²-RAGBench](t2-ragbench.en.md) · [SearchAuditBench](searchauditbench.en.md) · [BRIGHT](bright.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/vakra-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/vakra-light.svg" />
+  <img alt="VAKRA primary-track score comparison chart (SEL (%))" src="../assets/charts/vakra-light.svg" width="100%" />
+</picture>
+
+<sub>SEL (%) · 5 recorded entries · 3 backbone models · Best recorded: 51% (Direct · GPT-5.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/vakra.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

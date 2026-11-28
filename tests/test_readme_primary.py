@@ -70,7 +70,7 @@ class ReadmePrimary(unittest.TestCase):
         self.assertTrue(
             validate(
                 self.zh.replace(
-                    "https://github.com/snap-research/locomo", "https://example.invalid", 1
+                    "https://github.com/snap-research/locomo", "https://example.invalid"
                 ),
                 self.en,
                 self.records,
@@ -110,14 +110,23 @@ class ReadmePrimary(unittest.TestCase):
         self.assertNotRegex(self.zh, r"\[📄 论(?:&#8288;)?文\]\(https://github.com/[^)]+(?<!\.pdf)\)")
 
     def test_dual_theme_bilingual_svg_assets_exist_and_are_valid(self):
-        suites = ("hero", "overview", "latest-radar", "landscape", "taxonomy-matrix")
+        suites = (
+            "hero",
+            "overview",
+            "latest-radar",
+            "landscape",
+            "taxonomy-matrix",
+            "model-matrix",
+            "progress-dumbbell",
+            "method-adoption",
+        )
         expected = [
             f"assets/{kind}-{lang}-{theme}.svg"
             for kind in suites
             for lang in ("zh", "en")
             for theme in ("light", "dark")
         ]
-        self.assertEqual(20, len(expected))
+        self.assertEqual(32, len(expected))
         for rel in expected:
             path = ROOT / rel
             with self.subTest(asset=rel):
@@ -150,8 +159,11 @@ class ReadmePrimary(unittest.TestCase):
         self.assertFalse((ROOT / "README.en.md").exists(), "Legacy README.en.md should not remain when README.md is English")
 
         for lang, suffix in (("zh", ""), ("en", ".en")):
+            matrix_suffix = ".zh-CN" if lang == "zh" else ""
             facet_page = ROOT / f"library/by-facet{suffix}.md"
             opp_page = ROOT / f"docs/opportunities{suffix}.md"
+            model_matrix_page = ROOT / f"matrix/model-x-benchmark{matrix_suffix}.md"
+            method_adoption_page = ROOT / f"matrix/method-adoption{matrix_suffix}.md"
             assert_picture_embed(
                 facet_page.read_text(encoding="utf-8"),
                 f"library/by-facet{suffix}.md",
@@ -166,6 +178,29 @@ class ReadmePrimary(unittest.TestCase):
                 lang,
                 "../",
             )
+            model_matrix_text = model_matrix_page.read_text(encoding="utf-8")
+            method_adoption_text = method_adoption_page.read_text(encoding="utf-8")
+            assert_picture_embed(
+                model_matrix_text,
+                f"matrix/model-x-benchmark{matrix_suffix}.md",
+                "model-matrix",
+                lang,
+                "../",
+            )
+            assert_picture_embed(
+                method_adoption_text,
+                f"matrix/method-adoption{matrix_suffix}.md",
+                "method-adoption",
+                lang,
+                "../",
+            )
+            assert_picture_embed(
+                method_adoption_text,
+                f"matrix/method-adoption{matrix_suffix}.md",
+                "progress-dumbbell",
+                lang,
+                "../",
+            )
 
     def test_facet_and_opportunity_pages_exist_and_stay_in_sync(self):
         taxonomy = json.loads((ROOT / "data/taxonomy.json").read_text(encoding="utf-8"))
@@ -174,9 +209,12 @@ class ReadmePrimary(unittest.TestCase):
         genealogy = json.loads((ROOT / "data/genealogy.json").read_text(encoding="utf-8"))
 
         for lang, suffix in (("zh", ""), ("en", ".en")):
+            matrix_suffix = ".zh-CN" if lang == "zh" else ""
             facet_path = ROOT / f"library/by-facet{suffix}.md"
             opp_path = ROOT / f"docs/opportunities{suffix}.md"
-            for page in (facet_path, opp_path):
+            model_matrix_path = ROOT / f"matrix/model-x-benchmark{matrix_suffix}.md"
+            method_adoption_path = ROOT / f"matrix/method-adoption{matrix_suffix}.md"
+            for page in (facet_path, opp_path, model_matrix_path, method_adoption_path):
                 with self.subTest(page=str(page.relative_to(ROOT))):
                     self.assertTrue(page.is_file())
                     raw = page.read_bytes()
@@ -189,7 +227,7 @@ class ReadmePrimary(unittest.TestCase):
                         if target.startswith("#"):
                             self.assertIn(target[1:], anchors, f"Broken anchor {target}")
                             continue
-                        file_part = target.split("#", 1)[0]
+                        file_part = target.split("#", 1)[0].split("?", 1)[0]
                         if file_part:
                             resolved = (page.parent / file_part).resolve()
                             self.assertTrue(resolved.exists(), f"Broken local link {target}")

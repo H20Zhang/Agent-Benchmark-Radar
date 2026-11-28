@@ -1,0 +1,83 @@
+{
+  "benchmark_id": "kramabench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "相同模型下的输入与框架对照（选取结果）",
+        "en": "Selected input and framework comparisons with the same model"
+      },
+      "task": "Evaluates end-to-end data-to-insight pipelines that must discover, clean, integrate, analyze, and model messy heterogeneous data-lake files.",
+      "split": "Table 5, PDF p. 7; score definition Table 3 and Appendix G.1, pp. 4, 29",
+      "protocol_version": "arXiv 2506.06541v3 · 2026-03-05 · Table 5, PDF p. 7; score definition Table 3 and Appendix G.1, pp. 4, 29",
+      "metric": {
+        "id": "full-score-0100",
+        "family": "quality",
+        "label": "Full score (0–100)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "104 个任务；每题答案分数的均值×100，非二元完成率；三次运行的均值±标准差；开源系统断网；同一行比较 Full 与 Oracle。",
+        "en": "104 tasks; mean per-task answer score ×100, not binary completion rate; mean ± standard deviation over three runs; open systems have no internet; compare Full and Oracle within each row."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 5, PDF p. 7; score definition Table 3 and Appendix G.1, pp. 4, 29），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 5, PDF p. 7; score definition Table 3 and Appendix G.1, pp. 4, 29); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "ds-guru-few-shot",
+          "method": "DS-Guru few-shot",
+          "score": 24.98,
+          "date": "2025-06-06",
+          "source": "https://arxiv.org/pdf/2506.06541v3",
+          "source_locator": "Table 5, PDF p. 7; score definition Table 3 and Appendix G.1, pp. 4, 29",
+          "source_kind": "benchmark-paper",
+          "model": "GPT-o3",
+          "standard_deviation": 1.25,
+          "model_id": "o3",
+          "method_name": "DS-Guru few-shot"
+        },
+        {
+          "id": "smolagents-dr",
+          "method": "smolagents DR",
+          "score": 55.83,
+          "date": "2025-06-06",
+          "source": "https://arxiv.org/pdf/2506.06541v3",
+          "source_locator": "Table 5, PDF p. 7; score definition Table 3 and Appendix G.1, pp. 4, 29",
+          "source_kind": "benchmark-paper",
+          "model": "Claude-3.7",
+          "standard_deviation": 3.41,
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "smolagents DR"
+        },
+        {
+          "id": "smolagents-reflexion",
+          "method": "smolagents Reflexion",
+          "score": 55.37,
+          "date": "2025-06-06",
+          "source": "https://arxiv.org/pdf/2506.06541v3",
+          "source_locator": "Table 5, PDF p. 7; score definition Table 3 and Appendix G.1, pp. 4, 29",
+          "source_kind": "benchmark-paper",
+          "model": "Claude-3.7",
+          "standard_deviation": 3.36,
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "smolagents Reflexion"
+        }
+      ]
+    }
+  ]
+}

@@ -21,6 +21,16 @@
 | **相关评测** | [DS-1000](ds-1000.md) · [Spider](spider.md) · [DA-Code](da-code.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/wikisql-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/wikisql-light.svg" />
+  <img alt="WikiSQL 主轨道成绩对比图（Test execution accuracy）" src="../assets/charts/wikisql-light.svg" width="100%" />
+</picture>
+
+<sub>Test execution accuracy (%) · 10 条已记录结果 · 已记录最佳：93%（SeaD + Execution-Guided Decoding） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/wikisql.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

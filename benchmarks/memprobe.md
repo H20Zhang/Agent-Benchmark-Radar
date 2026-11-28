@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](memprobe.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](memprobe.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/memprobe.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-06-23†` |
 | **核心考察** | 普通协助结束后，能否从智能体留下的记忆产物中恢复隐藏的用户状态。 |
 | **评测维度** | `长期召回` · `结构化记忆` · `记忆驱动行动` · `用户状态与个性化` · `代码与研究仓库` · `检索质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.24595) · [💻 代码](https://github.com/sora1998/MemProbe) · [📚 引用 2](https://www.semanticscholar.org/paper/dcbc83076a37f6200d84d8815b7a6ba0aa309ef4) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.24595) · [💻 代码](https://github.com/sora1998/MemProbe) · [📊 结构化结果 JSON](../data/results/memprobe.json) · [📚 引用 2](https://www.semanticscholar.org/paper/dcbc83076a37f6200d84d8815b7a6ba0aa309ef4) |
 | **相关评测** | [MemoryArena](memoryarena.md) · [ImplicitMemBench](implicitmembench.md) · [WorldMemArena](worldmemarena.md) · [Agent Memory Bakeoff](agent-memory-bakeoff.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memprobe-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memprobe-light.svg" />
+  <img alt="MEMPROBE 主轨道成绩对比图（Full-store B (0–1)）" src="../assets/charts/memprobe-light.svg" width="100%" />
+</picture>
+
+<sub>Full-store B (0–1) · 4 条已记录结果 · 已记录最佳：0.624（longctx_full） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memprobe.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

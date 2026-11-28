@@ -1,0 +1,120 @@
+{
+  "benchmark_id": "enterpriserag-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "正确性与完整性分开比较",
+        "en": "Separate correctness from completeness"
+      },
+      "task": "Evaluates enterprise-style RAG over a coherent synthetic company corpus containing multiple source types, duplicates, noise, conflicts, and absent information.",
+      "split": "Table 6; Section 6.1",
+      "protocol_version": "arXiv v1, 2026-05-05 · Table 6; Section 6.1",
+      "metric": {
+        "id": "correctness-percent",
+        "family": "accuracy",
+        "label": "Correctness percent",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "答案指标覆盖500题；无效文档数只对470道有金标ID的题计分，单位为篇而非比例。BM25固定10篇，Bash最多10分钟、返回量可变；GPT-5.4 medium生成/评判。",
+        "en": "Answer metrics cover 500 tasks; invalid extras apply only to 470 tasks with gold IDs and count documents rather than a proportion. BM25 returns ten, while Bash has up to ten minutes and variable output volume; GPT-5.4 medium generates/judges."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 6; Section 6.1），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 6; Section 6.1); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "bm25",
+          "method": "BM25",
+          "score": 68.8,
+          "date": "2026-04-14",
+          "source": "https://arxiv.org/pdf/2605.05253v1",
+          "source_locator": "Table 6; Section 6.1",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "BM25"
+        },
+        {
+          "id": "bash-agent",
+          "method": "Bash Agent",
+          "score": 60.6,
+          "date": "2026-04-14",
+          "source": "https://arxiv.org/pdf/2605.05253v1",
+          "source_locator": "Table 6; Section 6.1",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Bash Agent"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "完整性题：召回更多不保证答对",
+        "en": "Completeness tasks: more recall need not mean correctness"
+      },
+      "task": "Evaluates enterprise-style RAG over a coherent synthetic company corpus containing multiple source types, duplicates, noise, conflicts, and absent information.",
+      "split": "Table 7, Completeness row",
+      "protocol_version": "arXiv v1, 2026-05-05 · Table 7, Completeness row",
+      "metric": {
+        "id": "correctness-percent",
+        "family": "accuracy",
+        "label": "Correctness percent",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "20道完整性问题，平均6.5个标准文档、范围2–10；百分数，召回按每题标准集合，正确率按最终回答；两系统预算不等。",
+        "en": "Twenty completeness questions with an average of 6.5 gold documents, range two to ten. Percentages measure gold-set recall and final-answer correctness, with unequal system budgets."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 7, Completeness row），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 7, Completeness row); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "bm25",
+          "method": "BM25",
+          "score": 40.0,
+          "date": "2026-04-14",
+          "source": "https://arxiv.org/pdf/2605.05253v1",
+          "source_locator": "Table 7, Completeness row",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "BM25"
+        },
+        {
+          "id": "bash-agent",
+          "method": "Bash Agent",
+          "score": 35.0,
+          "date": "2026-04-14",
+          "source": "https://arxiv.org/pdf/2605.05253v1",
+          "source_locator": "Table 7, Completeness row",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Bash Agent"
+        }
+      ]
+    }
+  ]
+}

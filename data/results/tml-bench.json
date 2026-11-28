@@ -1,0 +1,120 @@
+{
+  "benchmark_id": "tml-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-rmse",
+      "primary": true,
+      "label": {
+        "zh": "客流预测 · RMSE",
+        "en": "Foot traffic · RMSE"
+      },
+      "task": "Evaluates whether coding agents can reliably produce valid, competitive tabular-ML submissions under fixed wall-clock budgets and hidden labels.",
+      "split": "Foot traffic; 10,289 holdout rows",
+      "protocol_version": "arXiv 2603.05764v1 · 2026-03-05 · §3.6, p6; Table 2, p19",
+      "metric": {
+        "id": "rmse",
+        "family": "error",
+        "label": "RMSE",
+        "unit": "RMSE",
+        "direction": "lower"
+      },
+      "conditions": {
+        "zh": "v1 §3.6；采用隐藏留出集的原生指标，每格取五次成功运行的中位数。期限约束 agent 阶段，不含后续计分。",
+        "en": "V1 §3.6; native hidden-holdout metrics, each median over five successful runs. Deadlines apply to the agent, excluding later scoring."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（§3.6, p6; Table 2, p19），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (§3.6, p6; Table 2, p19); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "foot240",
+          "method": "MiniMax-M2.1-TEE · 240 s",
+          "score": 0.066846,
+          "date": "2026-03-05",
+          "source": "https://arxiv.org/pdf/2603.05764v1",
+          "source_locator": "§3.6, p. 6; Table 2, p. 19",
+          "source_kind": "benchmark-paper",
+          "conditions": "Kilo Code; 240 s",
+          "model_id": "minimax-m2-1",
+          "method_name": "240 s"
+        },
+        {
+          "id": "foot600",
+          "method": "MiniMax-M2.1-TEE · 600 s",
+          "score": 0.06577,
+          "date": "2026-03-05",
+          "source": "https://arxiv.org/pdf/2603.05764v1",
+          "source_locator": "§3.6, p. 6; Table 2, p. 19",
+          "source_kind": "benchmark-paper",
+          "conditions": "Kilo Code; 600 s",
+          "model_id": "minimax-m2-1",
+          "method_name": "600 s"
+        },
+        {
+          "id": "foot1200",
+          "method": "MiniMax-M2.1-TEE · 1200 s",
+          "score": 0.065489,
+          "date": "2026-03-05",
+          "source": "https://arxiv.org/pdf/2603.05764v1",
+          "source_locator": "§3.6, p. 6; Table 2, p. 19",
+          "source_kind": "benchmark-paper",
+          "conditions": "Kilo Code; 1200 s; XGBoost prompt",
+          "model_id": "minimax-m2-1",
+          "method_name": "1200 s"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-auc-01",
+      "primary": false,
+      "label": {
+        "zh": "银行客户流失 · AUC （0–1）",
+        "en": "Bank customer churn · AUC (0–1)"
+      },
+      "task": "Evaluates whether coding agents can reliably produce valid, competitive tabular-ML submissions under fixed wall-clock budgets and hidden labels.",
+      "split": "Bank customer churn; 3,000 holdout rows",
+      "protocol_version": "arXiv 2603.05764v1 · 2026-03-05 · §3.6, p6; Table 2, p19",
+      "metric": {
+        "id": "auc-01",
+        "family": "other",
+        "label": "AUC (0–1)",
+        "unit": "AUC",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "v1 §3.6；采用隐藏留出集的原生指标，每格取五次成功运行的中位数。期限约束 agent 阶段，不含后续计分。",
+        "en": "V1 §3.6; native hidden-holdout metrics, each median over five successful runs. Deadlines apply to the agent, excluding later scoring."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（§3.6, p6; Table 2, p19），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (§3.6, p6; Table 2, p19); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "churn1200",
+          "method": "GPT OSS120B TEE · 1200 s",
+          "score": 0.928,
+          "date": "2026-03-05",
+          "source": "https://arxiv.org/pdf/2603.05764v1",
+          "source_locator": "§3.6, p. 6; Table 2, p. 19",
+          "source_kind": "benchmark-paper",
+          "conditions": "Kilo Code; 1200 s; XGBoost prompt",
+          "model_id": "gpt-oss-120b",
+          "method_name": "TEE · 1200 s"
+        }
+      ]
+    }
+  ]
+}

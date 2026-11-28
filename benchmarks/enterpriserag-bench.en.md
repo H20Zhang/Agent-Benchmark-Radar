@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](enterpriserag-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](enterpriserag-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/enterpriserag-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-04-14†` |
 | **Core Focus** | Evaluates enterprise-style RAG over a coherent synthetic company corpus containing multiple source types, duplicates, noise, conflicts, and absent information. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Reliability and robustness` · `Documents and corpora` · `Multi-source and heterogeneous data` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.05253) · [💻 Code](https://github.com/onyx-dot-app/EnterpriseRAG-Bench) · [📦 Data](https://huggingface.co/datasets/onyx-dot-app/EnterpriseRAG-Bench) · [📚 Citations: 6](https://www.semanticscholar.org/paper/5d41c21f0cf12c5f0822b81cb8f77a6e3067ece6) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.05253) · [💻 Code](https://github.com/onyx-dot-app/EnterpriseRAG-Bench) · [📦 Data](https://huggingface.co/datasets/onyx-dot-app/EnterpriseRAG-Bench) · [📊 Results JSON](../data/results/enterpriserag-bench.json) · [📚 Citations: 6](https://www.semanticscholar.org/paper/5d41c21f0cf12c5f0822b81cb8f77a6e3067ece6) |
 | **Related Benchmarks** | [MERRIN](merrin.en.md) · [MC-Search](mc-search.en.md) · [T²-RAGBench](t2-ragbench.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/enterpriserag-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/enterpriserag-bench-light.svg" />
+  <img alt="EnterpriseRAG-Bench primary-track score comparison chart (Correctness percent)" src="../assets/charts/enterpriserag-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Correctness percent (%) · 4 recorded entries · Best recorded: 68.8% (BM25) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/enterpriserag-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

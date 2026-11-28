@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](statformbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](statformbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/statformbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-09-02` |
 | **核心考察** | 在执行分析之前，测统计问题的粗细类别选择、相关变量识别及变量角色分配。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.01982) · [💻 代码](https://github.com/THU-CongLab/StatFormBench) · [📦 数据](https://huggingface.co/datasets/THU-CongLab/StatFormBench) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.01982) · [💻 代码](https://github.com/THU-CongLab/StatFormBench) · [📦 数据](https://huggingface.co/datasets/THU-CongLab/StatFormBench) · [📊 结构化结果 JSON](../data/results/statformbench.json) |
 | **相关评测** | [MLE-bench](mle-bench.md) · [Spider](spider.md) · [BIRD](bird.md) · [MLAgentBench](mlagentbench.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/statformbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/statformbench-light.svg" />
+  <img alt="StatFormBench 主轨道成绩对比图（Fine ACC）" src="../assets/charts/statformbench-light.svg" width="100%" />
+</picture>
+
+<sub>Fine ACC (%) · 10 条已记录结果 · 2 个骨干模型 · 已记录最佳：72%（Direct / Base · zero-shot / Gemini 3.1 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/statformbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

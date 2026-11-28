@@ -19,6 +19,16 @@
 | **Related Benchmarks** | [T²-RAGBench](t2-ragbench.en.md) · [LeakDojo](leakdojo.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [BEIR](beir.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/rgb-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/rgb-light.svg" />
+  <img alt="RGB primary-track score comparison chart (Accuracy)" src="../assets/charts/rgb-light.svg" width="100%" />
+</picture>
+
+<sub>Accuracy (%) · 2 recorded entries · 1 backbone model · Best recorded: 96.33% (Direct · GPT-3.5-Turbo) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/rgb.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 

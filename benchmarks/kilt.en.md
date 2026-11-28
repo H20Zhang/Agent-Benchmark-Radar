@@ -19,6 +19,16 @@
 | **Related Benchmarks** | [HotpotQA](hotpotqa.en.md) · [BEIR](beir.en.md) · [BrowseComp-Plus](browsecomp-plus.en.md) · [CRAG](crag.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/kilt-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/kilt-light.svg" />
+  <img alt="KILT primary-track score comparison chart (KILT-EM)" src="../assets/charts/kilt-light.svg" width="100%" />
+</picture>
+
+<sub>KILT-EM (%) · 25 recorded entries · Best recorded: 40.44% (Re3val + context imputation · 5 contexts / Re3val) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/kilt.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 

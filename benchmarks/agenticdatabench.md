@@ -19,6 +19,16 @@
 | **相关评测** | [Data Exploration Benchmark](data-exploration-benchmark.md) · [DataClawBench](dataclawbench.md) · [DSGym](dsgym.md) · [StatABench](statabench.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agenticdatabench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agenticdatabench-light.svg" />
+  <img alt="AgenticDataBench 主轨道成绩对比图（Overall accuracy）" src="../assets/charts/agenticdatabench-light.svg" width="100%" />
+</picture>
+
+<sub>Overall accuracy (%) · 12 条已记录结果 · 3 个骨干模型 · 已记录最佳：49.39%（Codex / Kimi-K2.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/agenticdatabench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](medmemorybench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](medmemorybench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/medmemorybench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-05-12†` |
 | **核心考察** | 在持续增长的医疗对话中追踪病情、时间变化和复杂临床信息，并观察记忆饱和。 |
 | **评测维度** | `状态更新` · `对话与长期历史` · `回答质量` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.11814) · [💻 代码](https://github.com/AQ-MedAI/MedMemoryBench) · [📦 数据](https://huggingface.co/datasets/Cyan27/MedMemoryBench) · [📚 引用 1](https://www.semanticscholar.org/paper/916768bffc01cae15c7f4b913f0a0c6f66cf2fc7) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.11814) · [💻 代码](https://github.com/AQ-MedAI/MedMemoryBench) · [📦 数据](https://huggingface.co/datasets/Cyan27/MedMemoryBench) · [📊 结构化结果 JSON](../data/results/medmemorybench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/916768bffc01cae15c7f4b913f0a0c6f66cf2fc7) |
 | **相关评测** | [GroupMemBench](groupmembench.md) · [LongMemEval](longmemeval.md) · [MEMLENS](memlens.md) · [StateMemBench](statemembench.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/medmemorybench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/medmemorybench-light.svg" />
+  <img alt="MedMemoryBench 主轨道成绩对比图（Reported Avg. (%), Efficient）" src="../assets/charts/medmemorybench-light.svg" width="100%" />
+</picture>
+
+<sub>Reported Avg. (%), Efficient · 10 条已记录结果 · 已记录最佳：51.58%（Long-Context） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/medmemorybench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

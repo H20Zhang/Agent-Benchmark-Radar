@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [LoHoSearch](lohosearch.en.md) · [BrowseComp](browsecomp.en.md) · [MERRIN](merrin.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/livebrowsecomp-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/livebrowsecomp-light.svg" />
+  <img alt="LiveBrowseComp primary-track score comparison chart (avg@4)" src="../assets/charts/livebrowsecomp-light.svg" width="100%" />
+</picture>
+
+<sub>avg@4 (%) · 6 recorded entries · 6 backbone models · Best recorded: 43.2% (Direct · GPT-5.4) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/livebrowsecomp.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

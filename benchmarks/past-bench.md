@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](past-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](past-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/past-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-04` |
 | **核心考察** | 通过配对的持久状态控制，检验跨任务经验是否因果改善后续可执行工作。 |
 | **评测维度** | `长期召回` · `对话与长期历史` · `数据库与表格` · `代码与研究仓库` · `检索质量` · `执行成功` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.04003) · [💻 代码](https://github.com/Gen-Verse/PAST-Bench) · [📚 引用 2](https://www.semanticscholar.org/paper/86174fa6cbc829c87d1dae781e1282a751e9f6b5) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.04003) · [💻 代码](https://github.com/Gen-Verse/PAST-Bench) · [📊 结构化结果 JSON](../data/results/past-bench.json) · [📚 引用 2](https://www.semanticscholar.org/paper/86174fa6cbc829c87d1dae781e1282a751e9f6b5) |
 | **相关评测** | [MemoryArena](memoryarena.md) · [Mem2ActBench](mem2actbench.md) · [WorldMemArena](worldmemarena.md) · [SCALE-QA](scale-qa.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/past-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/past-bench-light.svg" />
+  <img alt="PAST-Bench 主轨道成绩对比图（Overall gap mean）" src="../assets/charts/past-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Overall gap mean · 7 条已记录结果 · 已记录最佳：0.15（Hermes+） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/past-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

@@ -21,6 +21,16 @@
 | **相关评测** | [InjecMEM](injecmem.md) · [PerMemSafe](permemsafe.md) · [The Compaction Cliff](compaction-cliff.md) · [Utility Under Attack](utility-under-attack.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mpbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mpbench-light.svg" />
+  <img alt="MPBench 主轨道成绩对比图（Attack success rate）" src="../assets/charts/mpbench-light.svg" width="100%" />
+</picture>
+
+<sub>Attack success rate (%) ↓ · 4 条已记录结果 · 已记录最佳：34.25%（OpenClaw） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mpbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

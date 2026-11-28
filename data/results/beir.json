@@ -42,7 +42,10 @@
           "score": 0.656,
           "date": "2021-10-21",
           "date_basis": "paper-version-publication; experiment execution date unreported",
-          "source": "https://arxiv.org/pdf/2104.08663v4"
+          "source": "https://arxiv.org/pdf/2104.08663v4",
+          "model_id": null,
+          "method_name": "BM25",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -80,7 +83,10 @@
           "score": 0.668,
           "date": "2021-10-21",
           "date_basis": "paper-version-publication; experiment execution date unreported",
-          "source": "https://arxiv.org/pdf/2104.08663v4"
+          "source": "https://arxiv.org/pdf/2104.08663v4",
+          "model_id": null,
+          "method_name": "BM25",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -118,7 +124,10 @@
           "score": 0.654,
           "date": "2021-10-21",
           "date_basis": "paper-version-publication; experiment execution date unreported",
-          "source": "https://arxiv.org/pdf/2104.08663v4"
+          "source": "https://arxiv.org/pdf/2104.08663v4",
+          "model_id": null,
+          "method_name": "ANCE",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -156,7 +165,10 @@
           "score": 0.735,
           "date": "2021-10-21",
           "date_basis": "paper-version-publication; experiment execution date unreported",
-          "source": "https://arxiv.org/pdf/2104.08663v4"
+          "source": "https://arxiv.org/pdf/2104.08663v4",
+          "model_id": null,
+          "method_name": "ANCE",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](hybrid-deep-research.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](hybrid-deep-research.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/hybrid-deep-research.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-06` |
 | **核心考察** | 测智能体在 SQL 与网页证据之间传递实体、筛选条件和候选集合时，能否保持约束并完成端到端回答。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.09410) · [💻 代码](https://github.com/Snowflake-AI-Research/HybridDeepResearch) · [📦 数据](https://huggingface.co/datasets/Snowflake/HybridDeepResearch) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.09410) · [💻 代码](https://github.com/Snowflake-AI-Research/HybridDeepResearch) · [📦 数据](https://huggingface.co/datasets/Snowflake/HybridDeepResearch) · [📊 结构化结果 JSON](../data/results/hybrid-deep-research.json) |
 | **相关评测** | [DataClawBench](dataclawbench.md) · [MLE-bench](mle-bench.md) · [Spider](spider.md) · [BIRD](bird.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/hybrid-deep-research-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/hybrid-deep-research-light.svg" />
+  <img alt="HybridDeepResearch 主轨道成绩对比图（Avg@8 (%)）" src="../assets/charts/hybrid-deep-research-light.svg" width="100%" />
+</picture>
+
+<sub>Avg@8 (%) · 7 条已记录结果 · 3 个骨干模型 · 已记录最佳：32.76%（MiroFlow） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/hybrid-deep-research.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](icm-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](icm-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/icm-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-09-03` |
 | **核心考察** | 在合成多模态生活相册中，测围绕同一人物的记忆召回、跨片段身份关联与长期画像推断。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.04438) · [💻 代码](https://github.com/Shidu-Ren/ICM-Bench) · [📦 数据](https://huggingface.co/datasets/ryanren0330/ICM-Bench) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.04438) · [💻 代码](https://github.com/Shidu-Ren/ICM-Bench) · [📦 数据](https://huggingface.co/datasets/ryanren0330/ICM-Bench) · [📊 结构化结果 JSON](../data/results/icm-bench.json) |
 | **相关评测** | [DynamicMem](dynamicmem.md) · [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) · [MemoryAgentBench](memoryagentbench.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/icm-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/icm-bench-light.svg" />
+  <img alt="ICM-Bench 主轨道成绩对比图（Overall accuracy (%)）" src="../assets/charts/icm-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Overall accuracy (%) · 12 条已记录结果 · 3 个骨干模型 · 已记录最佳：52.3%（Vgent / Qwen3.5-9B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/icm-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

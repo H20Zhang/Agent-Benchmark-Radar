@@ -19,6 +19,16 @@
 | **Related Benchmarks** | [MEMPROBE](memprobe.en.md) · [WorldMemArena](worldmemarena.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [ImplicitMemBench](implicitmembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agent-memory-bakeoff-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agent-memory-bakeoff-light.svg" />
+  <img alt="Agent Memory Bakeoff primary-track score comparison chart (MRR@10)" src="../assets/charts/agent-memory-bakeoff-light.svg" width="100%" />
+</picture>
+
+<sub>MRR@10 · 4 recorded entries · Best recorded: 0.783 (Write-enriched memory / BM25) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agent-memory-bakeoff.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

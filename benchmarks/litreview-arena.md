@@ -21,6 +21,16 @@
 | **相关评测** | [BrowseComp-Plus](browsecomp-plus.md) · [Bright-Pro](bright-pro.md) · [LoHoSearch](lohosearch.md) · [ClaimProbe](claimprobe.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/litreview-arena-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/litreview-arena-light.svg" />
+  <img alt="LitReview Arena / LitReviewBench / LitJudge 主轨道成绩对比图（Spearman ρ）" src="../assets/charts/litreview-arena-light.svg" width="100%" />
+</picture>
+
+<sub>Spearman ρ · 2 条已记录结果 · 已记录最佳：0.792（LitJudge） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/litreview-arena.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

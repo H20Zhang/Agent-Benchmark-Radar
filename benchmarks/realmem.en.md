@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](realmem.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](realmem.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/realmem.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-01†` |
 | **Core Focus** | Evaluates long-term memory over project-oriented cross-session interactions whose goals, artifacts, and relevant state evolve over time. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Conversation and long histories` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.703/) · [💻 Code](https://github.com/AvatarMemory/RealMemBench) · [📚 Citations: 14](https://www.semanticscholar.org/paper/0ae281ed1924a8f79642f0828927790e515f0142) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.703/) · [💻 Code](https://github.com/AvatarMemory/RealMemBench) · [📊 Results JSON](../data/results/realmem.json) · [📚 Citations: 14](https://www.semanticscholar.org/paper/0ae281ed1924a8f79642f0828927790e515f0142) |
 | **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [MemGUI-Bench](memgui-bench.en.md) · [MEMLENS](memlens.en.md) · [MemoryAgentBench](memoryagentbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/realmem-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/realmem-light.svg" />
+  <img alt="RealMem primary-track score comparison chart (Reported QA Score; rubric 0–3, table scaling unspecified)" src="../assets/charts/realmem-light.svg" width="100%" />
+</picture>
+
+<sub>Reported QA Score; rubric 0–3, table scaling unspecified · 5 recorded entries · 1 backbone model · Best recorded: 0.804 (Oracle · memory / GPT-4o) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/realmem.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](agentds.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](agentds.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/agentds.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Data Agents · ↗ Transition · `2025-10-18†` |
 | **Core Focus** | Benchmarks AI-only and human-AI collaborative performance on domain-specific predictive data-science challenges across six industries. |
 | **Evaluation Facets** | `Data understanding and exploration` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Executable verification` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.19005) · [📦 Data](https://huggingface.co/datasets/lainmn/AgentDS) · [🌐 Project](https://agentds.org/) · [📚 Citations: 8](https://www.semanticscholar.org/paper/c8677d78a6989da7c8fc3166083c979ece5d4cda) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.19005) · [📦 Data](https://huggingface.co/datasets/lainmn/AgentDS) · [🌐 Project](https://agentds.org/) · [📊 Results JSON](../data/results/agentds.json) · [📚 Citations: 8](https://www.semanticscholar.org/paper/c8677d78a6989da7c8fc3166083c979ece5d4cda) |
 | **Related Benchmarks** | [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [KramaBench](kramabench.en.md) · [DataClawBench](dataclawbench.en.md) · [DataSpace](dataspace.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agentds-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agentds-light.svg" />
+  <img alt="AgentDS primary-track score comparison chart (Overall quantile (0–1))" src="../assets/charts/agentds-light.svg" width="100%" />
+</picture>
+
+<sub>Overall quantile (0–1) · 4 recorded entries · 2 backbone models · Best recorded: 0.86 (Best human–AI team) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agentds.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

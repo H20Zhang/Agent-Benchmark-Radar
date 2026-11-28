@@ -1,0 +1,123 @@
+{
+  "benchmark_id": "mtrag-un",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "最后一问与对话改写",
+        "en": "Last turn versus conversational rewrite"
+      },
+      "task": "Tests retrieval and generation in multi-turn RAG conversations containing unanswerable, underspecified, non-standalone, and unclear turns.",
+      "split": "Tables 2–3",
+      "protocol_version": "ACL 2026 Findings · Tables 2–3",
+      "metric": {
+        "id": "last-turn-r-5",
+        "family": "other",
+        "label": "Last-turn R@5",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "R@5 为 0–1；全体 468 题按六领域宏平均，非独立/独立子集分别 214/254 题；改写使用 GPT-OSS-20B。",
+        "en": "R@5 is on a 0–1 scale; all 468 answerable/partial tasks use a six-domain macro-average, while non-standalone and standalone subsets contain 214 and 254 tasks. Rewriting uses GPT-OSS-20B."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "all-answerable-partial",
+          "method": "All answerable/partial",
+          "score": 0.4,
+          "date": "2026-02-26",
+          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
+          "source_locator": "Tables 2–3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "All answerable/partial"
+        },
+        {
+          "id": "non-standalone",
+          "method": "Non-standalone",
+          "score": 0.39,
+          "date": "2026-02-26",
+          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
+          "source_locator": "Tables 2–3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Non-standalone"
+        },
+        {
+          "id": "standalone",
+          "method": "Standalone",
+          "score": 0.4,
+          "date": "2026-02-26",
+          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
+          "source_locator": "Tables 2–3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Standalone"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "生成分数与证据条件",
+        "en": "Generation scores and evidence conditions"
+      },
+      "task": "Tests retrieval and generation in multi-turn RAG conversations containing unanswerable, underspecified, non-standalone, and unclear turns.",
+      "split": "Table 4; metric definitions inherited from original MTRAG Section 6.3",
+      "protocol_version": "ACL 2026 Findings · Table 4; metric definitions inherited from original MTRAG Section 6.3",
+      "metric": {
+        "id": "rlf",
+        "family": "other",
+        "label": "RLF",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "三个指标均为 0–1、按可答性/IDK 条件化；信息不足用另一个裁判，各项精确分母未明确报告。参考最多 10 段，对照只取检索前 5 段。",
+        "en": "All metrics are on a 0–1 scale and conditioned on answerability/IDK. Underspecified tasks use a separate judge and exact metric denominators are not explicitly reported. Reference evidence has up to ten passages versus five retrieved passages."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4; metric definitions inherited from original MTRAG Section 6.3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4; metric definitions inherited from original MTRAG Section 6.3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "reference-up-to-10",
+          "method": "Reference up to 10",
+          "score": 0.65,
+          "date": "2026-02-26",
+          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
+          "source_locator": "Table 4; metric definitions inherited from original MTRAG Section 6.3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Reference up to 10"
+        },
+        {
+          "id": "elser-rewrite-top-5",
+          "method": "Elser rewrite top 5",
+          "score": 0.59,
+          "date": "2026-02-26",
+          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
+          "source_locator": "Table 4; metric definitions inherited from original MTRAG Section 6.3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Elser rewrite top 5"
+        }
+      ]
+    }
+  ]
+}

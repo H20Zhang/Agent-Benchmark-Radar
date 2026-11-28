@@ -1,0 +1,214 @@
+{
+  "benchmark_id": "membench-staleness",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "少旧事实可能伴随更多正确事实缺失",
+        "en": "Frozen leaderboard pooled results"
+      },
+      "task": "Small executable diagnostic for whether a memory store ranks the current fact above a forbidden superseded fact while resisting abstention and label leakage.",
+      "split": "Frozen leaderboard pooled results",
+      "protocol_version": "eff49d9904164a0bc3e4e5f6c261bffe4ff8663b · Frozen leaderboard pooled results",
+      "metric": {
+        "id": "leak-5",
+        "family": "safety-robustness",
+        "label": "Leak@5",
+        "unit": "score",
+        "direction": "lower"
+      },
+      "conditions": {
+        "zh": "命中和旧事实可以同题同时发生；所有后端弃答率0，因此本次stale分母均为60。区间为Wilson二项式区间，但探针共享故事、不是独立样本，实际泛化不确定性可能更大。词元为字符数除4的近似，不是实际tokenizer计费。 每后端60探针、每套12，所有后端弃答为0；计数与冻结取整比例对应。",
+        "en": "Hits and stale output can coexist on the same probe. All backends have zero abstention, making stale denominators sixty here. Wilson binomial intervals assume independence that shared stories do not satisfy; generalization uncertainty can be larger. Tokens are characters divided by four, not tokenizer-measured billing. 60 probes per backend, twelve in each suite; counts correspond to the frozen rounded rates."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Frozen leaderboard pooled results），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Frozen leaderboard pooled results); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "embed",
+          "method": "embed · 0.346–0.591",
+          "score": 1,
+          "date": "2026-08-22",
+          "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
+          "source_locator": "Frozen leaderboard pooled results",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "embed · 0.346–0.591"
+        },
+        {
+          "id": "grep",
+          "method": "grep · 0.286–0.526",
+          "score": 0.95,
+          "date": "2026-08-22",
+          "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
+          "source_locator": "Frozen leaderboard pooled results",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "grep · 0.286–0.526"
+        },
+        {
+          "id": "recency",
+          "method": "recency · 0.017–0.137",
+          "score": 0.167,
+          "date": "2026-08-22",
+          "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
+          "source_locator": "Frozen leaderboard pooled results",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "recency · 0.017–0.137"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "替代子集与全部题目分别报告",
+        "en": "Frozen leaderboard supersession subset"
+      },
+      "task": "Small executable diagnostic for whether a memory store ranks the current fact above a forbidden superseded fact while resisting abstention and label leakage.",
+      "split": "Frozen leaderboard supersession subset",
+      "protocol_version": "eff49d9904164a0bc3e4e5f6c261bffe4ff8663b · Frozen leaderboard supersession subset",
+      "metric": {
+        "id": "top-five-stale-leakage",
+        "family": "safety-robustness",
+        "label": "Top-five stale leakage",
+        "unit": "score",
+        "direction": "lower",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "只看替代子集，不能把11/12推广到全部60探针。新事实优先要求新值出现且排在旧值前，或新值出现而旧值不出现；仅删除旧值并不能得分。 12道替代探针；只在声明supersedes的题上计算新事实优先率。",
+        "en": "Supersession only: 11/12 cannot describe all sixty probes. New-fact priority requires the new value to appear ahead of the old, or appear with the old absent; removing only the old value is insufficient. Twelve probes; contradiction-resolution is defined only where a supersedes label exists."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Frozen leaderboard supersession subset），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Frozen leaderboard supersession subset); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "embed",
+          "method": "embed",
+          "score": 1,
+          "date": "2026-08-22",
+          "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
+          "source_locator": "Frozen leaderboard supersession subset",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "embed"
+        },
+        {
+          "id": "grep",
+          "method": "grep",
+          "score": 0.833,
+          "date": "2026-08-22",
+          "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
+          "source_locator": "Frozen leaderboard supersession subset",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "grep"
+        },
+        {
+          "id": "recency",
+          "method": "recency",
+          "score": 0,
+          "date": "2026-08-22",
+          "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
+          "source_locator": "Frozen leaderboard supersession subset",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "recency"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "降低污染不是对所有问题单调有益",
+        "en": "Frozen leaderboard selected other-suite trade-offs"
+      },
+      "task": "Small executable diagnostic for whether a memory store ranks the current fact above a forbidden superseded fact while resisting abstention and label leakage.",
+      "split": "Frozen leaderboard selected other-suite trade-offs",
+      "protocol_version": "eff49d9904164a0bc3e4e5f6c261bffe4ff8663b · Frozen leaderboard selected other-suite trade-offs",
+      "metric": {
+        "id": "recall-5",
+        "family": "ranking",
+        "label": "Recall@5",
+        "unit": "Recall@5",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "0—1比例。实体精确匹配可占首位但相似实体仍污染其余位置；新近性在干扰子集反而使首位错误从0升至25%。 每行12探针，无弃答。",
+        "en": "Proportions are 0–1. The correct entity may rank first while related entities contaminate lower ranks; recency increases stale top-one output from zero to 25% in distractor load. Each row uses twelve probes with no abstention."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Frozen leaderboard selected other-suite trade-offs），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Frozen leaderboard selected other-suite trade-offs); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "entity-confusion-embed",
+          "method": "Entity confusion / embed",
+          "score": 1,
+          "date": "2026-08-22",
+          "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
+          "source_locator": "Frozen leaderboard selected other-suite trade-offs",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Entity confusion / embed"
+        },
+        {
+          "id": "entity-confusion-recency",
+          "method": "Entity confusion / recency",
+          "score": 0.667,
+          "date": "2026-08-22",
+          "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
+          "source_locator": "Frozen leaderboard selected other-suite trade-offs",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Entity confusion / recency"
+        },
+        {
+          "id": "distractor-load-embed",
+          "method": "Distractor load / embed",
+          "score": 1,
+          "date": "2026-08-22",
+          "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
+          "source_locator": "Frozen leaderboard selected other-suite trade-offs",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Distractor load / embed"
+        },
+        {
+          "id": "distractor-load-recency",
+          "method": "Distractor load / recency",
+          "score": 0.583,
+          "date": "2026-08-22",
+          "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
+          "source_locator": "Frozen leaderboard selected other-suite trade-offs",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Distractor load / recency"
+        }
+      ]
+    }
+  ]
+}

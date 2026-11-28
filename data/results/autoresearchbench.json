@@ -37,7 +37,10 @@
           "model": "Qwen3.5-35B-A3B",
           "score": 1.94,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "qwen3-5-122b-a10b",
@@ -45,7 +48,10 @@
           "model": "Qwen3.5-122B-A10B",
           "score": 3.88,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "qwen3-5-122b-a10b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "qwen3-5-397b-a17b",
@@ -53,7 +59,10 @@
           "model": "Qwen3.5-397B-A17B",
           "score": 6.97,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "deepseek-v3-2",
@@ -61,7 +70,10 @@
           "model": "DeepSeek-V3.2",
           "score": 4.21,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "deepseek-v3-2",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "minimax-m2-5",
@@ -69,7 +81,10 @@
           "model": "MiniMax-M2.5",
           "score": 2.91,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "minimax-m2-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "kimi-k2-5",
@@ -77,7 +92,10 @@
           "model": "Kimi-K2.5",
           "score": 4.69,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "kimi-k2-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "qwen3-max",
@@ -85,7 +103,10 @@
           "model": "Qwen3-Max",
           "score": 3.24,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "qwen3-max",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "seed-2-0-pro",
@@ -93,7 +114,10 @@
           "model": "Seed-2.0-Pro",
           "score": 6.8,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "seed-2-0-pro",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gemini-3-flash",
@@ -101,7 +125,10 @@
           "model": "Gemini-3-Flash",
           "score": 2.75,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "gemini-3-flash",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gemini-3-1-pro-preview",
@@ -109,7 +136,10 @@
           "model": "Gemini-3.1-Pro-Preview",
           "score": 7.93,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gpt-5-4",
@@ -117,7 +147,10 @@
           "model": "GPT-5.4",
           "score": 7.44,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "gpt-5-4",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "claude-sonnet-4-6",
@@ -125,7 +158,10 @@
           "model": "Claude-Sonnet-4.6",
           "score": 6.96,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "claude-opus-4-6",
@@ -133,7 +169,10 @@
           "model": "Claude-Opus-4.6",
           "score": 9.39,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -170,7 +209,10 @@
           "model": "Qwen3.5-35B-A3B",
           "score": 2.71,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "qwen3-5-122b-a10b",
@@ -178,7 +220,10 @@
           "model": "Qwen3.5-122B-A10B",
           "score": 2.76,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "qwen3-5-122b-a10b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "qwen3-5-397b-a17b",
@@ -186,7 +231,10 @@
           "model": "Qwen3.5-397B-A17B",
           "score": 3.83,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "deepseek-v3-2",
@@ -194,7 +242,10 @@
           "model": "DeepSeek-V3.2",
           "score": 7.7,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "deepseek-v3-2",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "minimax-m2-5",
@@ -202,7 +253,10 @@
           "model": "MiniMax-M2.5",
           "score": 1.39,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "minimax-m2-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "kimi-k2-5",
@@ -210,7 +264,10 @@
           "model": "Kimi-K2.5",
           "score": 6.23,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "kimi-k2-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "qwen3-max",
@@ -218,7 +275,10 @@
           "model": "Qwen3-Max",
           "score": 6.89,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "qwen3-max",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "seed-2-0-pro",
@@ -226,7 +286,10 @@
           "model": "Seed-2.0-Pro",
           "score": 7.87,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "seed-2-0-pro",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gemini-3-flash",
@@ -234,7 +297,10 @@
           "model": "Gemini-3-Flash",
           "score": 6.61,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "gemini-3-flash",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gemini-3-1-pro-preview",
@@ -242,7 +308,10 @@
           "model": "Gemini-3.1-Pro-Preview",
           "score": 9.31,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gpt-5-4",
@@ -250,7 +319,10 @@
           "model": "GPT-5.4",
           "score": 8.12,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "gpt-5-4",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "claude-sonnet-4-6",
@@ -258,7 +330,10 @@
           "model": "Claude-Sonnet-4.6",
           "score": 5.83,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "claude-opus-4-6",
@@ -266,7 +341,10 @@
           "model": "Claude-Opus-4.6",
           "score": 6.56,
           "date": "2026-04-28",
-          "source": "https://arxiv.org/abs/2604.25256"
+          "source": "https://arxiv.org/abs/2604.25256",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

@@ -1,0 +1,218 @@
+{
+  "benchmark_id": "agent-retrieval-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "排行随预算和仓库权重改变",
+        "en": "Rankings change with budget and repository weighting"
+      },
+      "task": "File-level context-acquisition benchmark for coding agents, where relevance is defined by the repository context an agent needs next rather than direct query–file semantic similarity.",
+      "split": "Tables 4–5",
+      "protocol_version": "arXiv v1, 2026-07-27 · Tables 4–5",
+      "metric": {
+        "id": "repository-macro-recall-20",
+        "family": "ranking",
+        "label": "Repository macro Recall@20",
+        "unit": "Recall@20",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "345正例、25仓库，全值0–1；Recall为标准文件召回比例，MRR看首个金标，BCY为8000正则token内金标文件暴露。仓库宏平均先库内平均，再25库等权。",
+        "en": "345 positives across twenty-five repositories, all values zero-to-one. Recall covers gold files, MRR uses first-gold rank and BCY counts file exposure within eight thousand regex tokens. Repository macro first averages within repositories, then weights them equally."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 4–5），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 4–5); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen3-embedding-4b",
+          "method": "Qwen3-Embedding-4B",
+          "score": 0.6344,
+          "date": "2026-07-27",
+          "source": "https://arxiv.org/pdf/2607.24882v1",
+          "source_locator": "Tables 4–5",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Qwen3-Embedding-4B"
+        },
+        {
+          "id": "qwen3-embedding-8b",
+          "method": "Qwen3-Embedding-8B",
+          "score": 0.6193,
+          "date": "2026-07-27",
+          "source": "https://arxiv.org/pdf/2607.24882v1",
+          "source_locator": "Tables 4–5",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Qwen3-Embedding-8B"
+        },
+        {
+          "id": "repomap",
+          "method": "RepoMap",
+          "score": 0.4619,
+          "date": "2026-07-27",
+          "source": "https://arxiv.org/pdf/2607.24882v1",
+          "source_locator": "Tables 4–5",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "RepoMap"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "自然无金标下阈值拒答的负结果",
+        "en": "Negative abstention result on natural no-gold cases"
+      },
+      "task": "File-level context-acquisition benchmark for coding agents, where relevance is defined by the repository context an agent needs next rather than direct query–file semantic similarity.",
+      "split": "Table 19, natural-only rows",
+      "protocol_version": "arXiv v1, 2026-07-27 · Table 19, natural-only rows",
+      "metric": {
+        "id": "positive-pass-rate",
+        "family": "other",
+        "label": "Positive pass rate",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "345正例+50自然无金标题，排除32错库对照后重建5折。0–1比例；成功为无金标正确拒答或正例放行且前20至少命中一标准文件，不是标准文件召回。",
+        "en": "345 positives plus fifty natural no-gold cases, rebuilding five folds after excluding thirty-two wrong-repository controls. Zero-to-one rates; success means correct no-gold abstention or an accepted positive with any gold in top twenty, not gold-file recall."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 19, natural-only rows），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 19, natural-only rows); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "lexical",
+          "method": "Lexical",
+          "score": 0.423,
+          "date": "2026-07-27",
+          "source": "https://arxiv.org/pdf/2607.24882v1",
+          "source_locator": "Table 19, natural-only rows",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Lexical"
+        },
+        {
+          "id": "jina-0-5b",
+          "method": "Jina-0.5B",
+          "score": 0.377,
+          "date": "2026-07-27",
+          "source": "https://arxiv.org/pdf/2607.24882v1",
+          "source_locator": "Table 19, natural-only rows",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Jina-0.5B"
+        },
+        {
+          "id": "bm25",
+          "method": "BM25",
+          "score": 0.188,
+          "date": "2026-07-27",
+          "source": "https://arxiv.org/pdf/2607.24882v1",
+          "source_locator": "Table 19, natural-only rows",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "BM25"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "固定工具策略的上下文种子试验",
+        "en": "Context-seed pilot with fixed tools"
+      },
+      "task": "File-level context-acquisition benchmark for coding agents, where relevance is defined by the repository context an agent needs next rather than direct query–file semantic similarity.",
+      "split": "Table 16",
+      "protocol_version": "arXiv v1, 2026-07-27 · Table 16",
+      "metric": {
+        "id": "final-file-f1",
+        "family": "quality",
+        "label": "Final File F1",
+        "unit": "F1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "45题，每任务15题，每组每题单次Codex GPT-5.5轨迹；F1为0–1，其他为每题均值。后续token不含预装种子，不能称总token。仅提交3文件，无编辑/测试动作。",
+        "en": "Forty-five queries, fifteen per task, one Codex GPT-5.5 trajectory per query/arm. F1 is zero-to-one; other values are query means. Post-seed tokens exclude preload and are not total tokens. The agent submits three files without editing or testing."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 16），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 16); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "no-seed",
+          "method": "No seed",
+          "score": 0.3222,
+          "date": "2026-07-27",
+          "source": "https://arxiv.org/pdf/2607.24882v1",
+          "source_locator": "Table 16",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "No seed"
+        },
+        {
+          "id": "random-non-gold",
+          "method": "Random non-gold",
+          "score": 0.3437,
+          "date": "2026-07-27",
+          "source": "https://arxiv.org/pdf/2607.24882v1",
+          "source_locator": "Table 16",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Random non-gold"
+        },
+        {
+          "id": "rrf",
+          "method": "RRF",
+          "score": 0.3967,
+          "date": "2026-07-27",
+          "source": "https://arxiv.org/pdf/2607.24882v1",
+          "source_locator": "Table 16",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "RRF"
+        },
+        {
+          "id": "oracle-gold",
+          "method": "Oracle gold",
+          "score": 0.6337,
+          "date": "2026-07-27",
+          "source": "https://arxiv.org/pdf/2607.24882v1",
+          "source_locator": "Table 16",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Oracle gold"
+        }
+      ]
+    }
+  ]
+}

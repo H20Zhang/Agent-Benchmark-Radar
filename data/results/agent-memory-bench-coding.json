@@ -1,0 +1,188 @@
+{
+  "benchmark_id": "agent-memory-bench-coding",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "主运行：正向点估计尚未排除零效应",
+        "en": "official-003 leaderboard_summary.json, selected arms"
+      },
+      "task": "Executable benchmark for whether a pluggable memory layer causally helps Claude Code reuse prior repository-task experience under neutral feeds and proof-of-treatment gates.",
+      "split": "official-003 leaderboard_summary.json, selected arms",
+      "protocol_version": "695dd26a6732174a59386fa28aa844ad31d31a48 · official-003 leaderboard_summary.json, selected arms",
+      "metric": {
+        "id": "success-rate",
+        "family": "task-success",
+        "label": "Success rate",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "比例与绝对差均为0–1；基线的[0,0]只是自比较，不是成功率置信区间。其余为原样报告的差值区间，均跨零；存在已披露的标签暴露。 26个任务、317个通过接入检查的任务/种子/条件配对单元；区间不含整次运行之间的波动。",
+        "en": "Rates/absolute deltas on 0–1 scale. Baseline [0,0] is self-comparison, not a success-rate confidence interval. Other bounds are reported contrast intervals crossing zero; disclosed label exposure remains. 317 admitted matched task/seed/condition cells; 26 tasks; interval excludes whole-run variability"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（official-003 leaderboard_summary.json, selected arms），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (official-003 leaderboard_summary.json, selected arms); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "claude-md",
+          "method": "claude_md",
+          "score": 0.5773,
+          "date": "2026-08-22",
+          "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/official-003/leaderboard_summary.json",
+          "source_locator": "official-003 leaderboard_summary.json, selected arms",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "claude_md"
+        },
+        {
+          "id": "recall",
+          "method": "recall",
+          "score": 0.6593,
+          "date": "2026-08-22",
+          "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/official-003/leaderboard_summary.json",
+          "source_locator": "official-003 leaderboard_summary.json, selected arms",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "recall"
+        },
+        {
+          "id": "bare",
+          "method": "bare",
+          "score": 0.6593,
+          "date": "2026-08-22",
+          "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/official-003/leaderboard_summary.json",
+          "source_locator": "official-003 leaderboard_summary.json, selected arms",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "bare"
+        },
+        {
+          "id": "placebo",
+          "method": "placebo",
+          "score": 0.6719,
+          "date": "2026-08-22",
+          "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/official-003/leaderboard_summary.json",
+          "source_locator": "official-003 leaderboard_summary.json, selected arms",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "placebo"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "旧先导的全部任务和筛选子集不能混用",
+        "en": "pilot-001 analysis.json, separate all-task and screened estimands"
+      },
+      "task": "Executable benchmark for whether a pluggable memory layer causally helps Claude Code reuse prior repository-task experience under neutral feeds and proof-of-treatment gates.",
+      "split": "pilot-001 analysis.json, separate all-task and screened estimands",
+      "protocol_version": "695dd26a6732174a59386fa28aa844ad31d31a48 · pilot-001 analysis.json, separate all-task and screened estimands",
+      "metric": {
+        "id": "recall-delta",
+        "family": "ranking",
+        "label": "Recall delta",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "旧先导实验，差值为按任务平均的recall−claude_md；95%区间按任务聚类重采样，不含整次运行波动。两种范围McNemar p均为1.0。不可与official-003作直接进步对比。 旧先导计划24题×3种子=72单元，实际71个接入有效；13个筛选后任务保留38单元。",
+        "en": "Historical pilot; per-task mean recall−claude_md, task-cluster bootstrap 95% intervals excluding whole-run variation. Both scopes have McNemar p=1.0. Not directly comparable as progress against official-003. pilot-001;24 tasks×3 seeds planned 72 cells, 71 admitted; 13 screened tasks retain 38 cells"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（pilot-001 analysis.json, separate all-task and screened estimands），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (pilot-001 analysis.json, separate all-task and screened estimands); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "all-tasks",
+          "method": "All tasks",
+          "score": 0.0139,
+          "date": "2026-08-22",
+          "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/pilot-001/analysis.json",
+          "source_locator": "pilot-001 analysis.json, separate all-task and screened estimands",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "All tasks"
+        },
+        {
+          "id": "screened-tasks",
+          "method": "After ceiling/floor screening",
+          "score": 0.0256,
+          "date": "2026-08-22",
+          "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/pilot-001/analysis.json",
+          "source_locator": "pilot-001 analysis.json, separate all-task and screened estimands",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "After ceiling/floor screening"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "同一配置在不同证据条件下表现不同",
+        "en": "official-003 summary, selected condition counts"
+      },
+      "task": "Executable benchmark for whether a pluggable memory layer causally helps Claude Code reuse prior repository-task experience under neutral feeds and proof-of-treatment gates.",
+      "split": "official-003 summary, selected condition counts",
+      "protocol_version": "695dd26a6732174a59386fa28aa844ad31d31a48 · official-003 summary, selected condition counts",
+      "metric": {
+        "id": "recall-passes",
+        "family": "ranking",
+        "label": "Recall passes",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "执行检查器二元通过数；不同条件难度和样本集合不同，不能用两行差异估计条件的纯因果效应。 分母为各条件通过接入检查的配对单元。",
+        "en": "Binary checker pass counts; condition difficulty and admitted sets differ, so differences between rows do not isolate a condition effect. Per-condition admitted cells; same selected arms and seed/task pairing"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（official-003 summary, selected condition counts），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (official-003 summary, selected condition counts); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "present",
+          "method": "present",
+          "score": 56,
+          "date": "2026-08-22",
+          "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/official-003/leaderboard_summary.json",
+          "source_locator": "official-003 summary, selected condition counts",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "present"
+        },
+        {
+          "id": "contradictory",
+          "method": "contradictory",
+          "score": 37,
+          "date": "2026-08-22",
+          "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/official-003/leaderboard_summary.json",
+          "source_locator": "official-003 summary, selected condition counts",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "contradictory"
+        }
+      ]
+    }
+  ]
+}

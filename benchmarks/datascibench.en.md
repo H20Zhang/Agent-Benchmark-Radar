@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [KramaBench](kramabench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [DA-Code](da-code.en.md) · [DABstep](dabstep.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/datascibench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/datascibench-light.svg" />
+  <img alt="DataSciBench primary-track score comparison chart (Pass@1)" src="../assets/charts/datascibench-light.svg" width="100%" />
+</picture>
+
+<sub>Pass@1 (%) · 10 recorded entries · 6 backbone models · Best recorded: 19.82% (Direct · GPT-4o) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/datascibench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

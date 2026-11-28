@@ -25,13 +25,56 @@
         "label": "Mean Hallucination AUROC",
         "unit": "",
         "direction": "higher",
-        "range": [0, 1]
+        "range": [
+          0,
+          1
+        ]
       },
       "entries": [
-        {"id":"gpt-3-5-judge","method":"GPT-3.5 judge","model":"GPT-3.5","score":0.5558,"date":"2024-06-25","source":"https://arxiv.org/abs/2407.11005"},
-        {"id":"ragas","method":"RAGAS","model":"GPT-3.5 judge","score":0.6008,"date":"2024-06-25","source":"https://arxiv.org/abs/2407.11005"},
-        {"id":"trulens","method":"TruLens","model":"LLM judge","score":0.5933,"date":"2024-06-25","source":"https://arxiv.org/abs/2407.11005"},
-        {"id":"deberta","method":"Fine-tuned DeBERTa-v3-Large","model":"DeBERTa-v3-Large","score":0.7917,"date":"2024-06-25","source":"https://arxiv.org/abs/2407.11005"}
+        {
+          "id": "gpt-3-5-judge",
+          "method": "GPT-3.5 judge",
+          "model": "GPT-3.5",
+          "score": 0.5558,
+          "date": "2024-06-25",
+          "source": "https://arxiv.org/abs/2407.11005",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "LLM judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ragas",
+          "method": "RAGAS",
+          "model": "GPT-3.5 judge",
+          "score": 0.6008,
+          "date": "2024-06-25",
+          "source": "https://arxiv.org/abs/2407.11005",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "RAGAS",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "trulens",
+          "method": "TruLens",
+          "model": "LLM judge",
+          "score": 0.5933,
+          "date": "2024-06-25",
+          "source": "https://arxiv.org/abs/2407.11005",
+          "model_id": null,
+          "method_name": "TruLens",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deberta",
+          "method": "Fine-tuned DeBERTa-v3-Large",
+          "model": "DeBERTa-v3-Large",
+          "score": 0.7917,
+          "date": "2024-06-25",
+          "source": "https://arxiv.org/abs/2407.11005",
+          "model_id": null,
+          "method_name": "Fine-tuned DeBERTa-v3-Large",
+          "source_kind": "benchmark-paper"
+        }
       ]
     },
     {
@@ -55,13 +98,56 @@
         "label": "Mean Context Relevance RMSE",
         "unit": "",
         "direction": "lower",
-        "range": [0, 1]
+        "range": [
+          0,
+          1
+        ]
       },
       "entries": [
-        {"id":"gpt-3-5-judge","method":"GPT-3.5 judge","model":"GPT-3.5","score":0.19,"date":"2024-06-25","source":"https://arxiv.org/abs/2407.11005"},
-        {"id":"ragas","method":"RAGAS","model":"GPT-3.5 judge","score":0.2058,"date":"2024-06-25","source":"https://arxiv.org/abs/2407.11005"},
-        {"id":"trulens","method":"TruLens","model":"LLM judge","score":0.6508,"date":"2024-06-25","source":"https://arxiv.org/abs/2407.11005"},
-        {"id":"deberta","method":"Fine-tuned DeBERTa-v3-Large","model":"DeBERTa-v3-Large","score":0.1775,"date":"2024-06-25","source":"https://arxiv.org/abs/2407.11005"}
+        {
+          "id": "gpt-3-5-judge",
+          "method": "GPT-3.5 judge",
+          "model": "GPT-3.5",
+          "score": 0.19,
+          "date": "2024-06-25",
+          "source": "https://arxiv.org/abs/2407.11005",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "LLM judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ragas",
+          "method": "RAGAS",
+          "model": "GPT-3.5 judge",
+          "score": 0.2058,
+          "date": "2024-06-25",
+          "source": "https://arxiv.org/abs/2407.11005",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "RAGAS",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "trulens",
+          "method": "TruLens",
+          "model": "LLM judge",
+          "score": 0.6508,
+          "date": "2024-06-25",
+          "source": "https://arxiv.org/abs/2407.11005",
+          "model_id": null,
+          "method_name": "TruLens",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deberta",
+          "method": "Fine-tuned DeBERTa-v3-Large",
+          "model": "DeBERTa-v3-Large",
+          "score": 0.1775,
+          "date": "2024-06-25",
+          "source": "https://arxiv.org/abs/2407.11005",
+          "model_id": null,
+          "method_name": "Fine-tuned DeBERTa-v3-Large",
+          "source_kind": "benchmark-paper"
+        }
       ]
     },
     {
@@ -85,11 +171,34 @@
         "label": "Mean Context Utilization RMSE",
         "unit": "",
         "direction": "lower",
-        "range": [0, 1]
+        "range": [
+          0,
+          1
+        ]
       },
       "entries": [
-        {"id":"gpt-3-5-judge","method":"GPT-3.5 judge","model":"GPT-3.5","score":0.1258,"date":"2024-06-25","source":"https://arxiv.org/abs/2407.11005"},
-        {"id":"deberta","method":"Fine-tuned DeBERTa-v3-Large","model":"DeBERTa-v3-Large","score":0.1167,"date":"2024-06-25","source":"https://arxiv.org/abs/2407.11005"}
+        {
+          "id": "gpt-3-5-judge",
+          "method": "GPT-3.5 judge",
+          "model": "GPT-3.5",
+          "score": 0.1258,
+          "date": "2024-06-25",
+          "source": "https://arxiv.org/abs/2407.11005",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "LLM judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deberta",
+          "method": "Fine-tuned DeBERTa-v3-Large",
+          "model": "DeBERTa-v3-Large",
+          "score": 0.1167,
+          "date": "2024-06-25",
+          "source": "https://arxiv.org/abs/2407.11005",
+          "model_id": null,
+          "method_name": "Fine-tuned DeBERTa-v3-Large",
+          "source_kind": "benchmark-paper"
+        }
       ]
     }
   ]

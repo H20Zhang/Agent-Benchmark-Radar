@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](memlens.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](memlens.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/memlens.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-14†` |
 | **Core Focus** | Compares long-context vision-language models and memory-augmented agents on multimodal multi-session memory under controlled context lengths. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Multimodal memory` · `Memory-driven action` · `Conversation and long histories` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.14906) · [💻 Code](https://github.com/xrenaf/MEMLENS) · [📦 Data](https://huggingface.co/datasets/xiyuRenBill/MEMLENS) · [📚 Citations: 1](https://www.semanticscholar.org/paper/c868704871d238746bbb3b6c3b5549979558d41b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.14906) · [💻 Code](https://github.com/xrenaf/MEMLENS) · [📦 Data](https://huggingface.co/datasets/xiyuRenBill/MEMLENS) · [📊 Results JSON](../data/results/memlens.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/c868704871d238746bbb3b6c3b5549979558d41b) |
 | **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [LongMemEval](longmemeval.en.md) · [LongMemEval-V2](longmemeval-v2.en.md) · [LoCoMo](locomo.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memlens-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memlens-light.svg" />
+  <img alt="MEMLENS primary-track score comparison chart (Reported overall accuracy (%), 32K)" src="../assets/charts/memlens-light.svg" width="100%" />
+</picture>
+
+<sub>Reported overall accuracy (%), 32K · 10 recorded entries · 4 backbone models · Best recorded: 50.77% ((I) · direct / Qwen3-VL-8B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memlens.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

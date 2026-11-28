@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](rag-collapse.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](rag-collapse.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/rag-collapse.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-22` |
 | **Core Focus** | Diagnoses recursive retrieval feedback when model-authored sources displace independent evidence across rounds. |
 | **Evaluation Facets** | `Relevance and recall` · `Corpus state and feedback` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.22118) · [📚 Citations: 0](https://www.semanticscholar.org/paper/eba9ce0d2a0c0accc93c7518ead27c857f6ee44a) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.22118) · [📊 Results JSON](../data/results/rag-collapse.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/eba9ce0d2a0c0accc93c7518ead27c857f6ee44a) |
 | **Related Benchmarks** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [KBGym / Training a Knowledge Base](kbgym.en.md) · [MC-Search](mc-search.en.md) · [MultiHop-RAG](multihop-rag.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/rag-collapse-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/rag-collapse-light.svg" />
+  <img alt="RAG Collapse primary-track score comparison chart (Collapsed at start percent)" src="../assets/charts/rag-collapse-light.svg" width="100%" />
+</picture>
+
+<sub>Collapsed at start percent (%) · 6 recorded entries · Best recorded: 31.58% (Search / editorial) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/rag-collapse.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

@@ -1,0 +1,66 @@
+{
+  "benchmark_id": "retailbridge",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-11-17",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "主要证据 · 包含准确率",
+        "en": "Selected primary evidence · Containment accuracy"
+      },
+      "task": "Tests source routing and evidence chaining across simulated retail tables and text, separating reasoning depth, source multiplicity and evidence modality.",
+      "split": "Table 2; Appendix D.2–D.3",
+      "protocol_version": "arXiv:2610.25096v1 · Table 2; Appendix D.2–D.3",
+      "metric": {
+        "id": "containment-accuracy",
+        "family": "accuracy",
+        "label": "Containment accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表2：共享GPT-oss-120B基础模型，全部1,680题；平均字符串包含准确率、语义评审准确率与每题API调用次数。",
+        "en": "Table 2: shared GPT-oss-120B backbone, all 1,680 questions; average string-containment accuracy, semantic-judge accuracy and API calls per query."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2; Appendix D.2–D.3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2; Appendix D.2–D.3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "retailrag",
+          "method": "RetailRAG",
+          "score": 0.298,
+          "date": "2026-10-18",
+          "source": "https://arxiv.org/html/2610.25096v1",
+          "source_locator": "Table 2; Appendix D.2–D.3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "RetailRAG"
+        },
+        {
+          "id": "hetarag",
+          "method": "HetaRAG",
+          "score": 0.149,
+          "date": "2026-10-18",
+          "source": "https://arxiv.org/html/2610.25096v1",
+          "source_locator": "Table 2; Appendix D.2–D.3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "HetaRAG"
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](crossmodalqa.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](crossmodalqa.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/crossmodalqa.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-31` |
 | **Core Focus** | Tests text-question answering that requires multi-hop transitions between textual and visual evidence, with retrieval and answer metrics. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.05518) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.05518) · [📊 Results JSON](../data/results/crossmodalqa.json) |
 | **Related Benchmarks** | [HotpotQA](hotpotqa.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) · [BEIR](beir.en.md) · [KILT](kilt.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/crossmodalqa-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/crossmodalqa-light.svg" />
+  <img alt="CrossModalQA primary-track score comparison chart (Overall atom EM percent)" src="../assets/charts/crossmodalqa-light.svg" width="100%" />
+</picture>
+
+<sub>Overall atom EM percent (%) · 7 recorded entries · 1 backbone model · Best recorded: 66.1% (gold text and images / GPT-4o) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/crossmodalqa.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

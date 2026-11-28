@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](mem-gallery.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](mem-gallery.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/mem-gallery.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-01-07` |
 | **核心考察** | 多模态长期对话中的记忆抽取、适应、推理和知识管理。 |
 | **评测维度** | `结构化记忆` · `多模态记忆` · `记忆驱动行动` · `对话与长期历史` · `多模态与 GUI` · `回答质量` · `效率与成本` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.1892/) · [💻 代码](https://github.com/YuanchenBei/Mem-Gallery) · [📚 引用 35](https://www.semanticscholar.org/paper/c69c7ab705735b24903511d62fad8110699f708a) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.1892/) · [💻 代码](https://github.com/YuanchenBei/Mem-Gallery) · [📊 结构化结果 JSON](../data/results/mem-gallery.json) · [📚 引用 35](https://www.semanticscholar.org/paper/c69c7ab705735b24903511d62fad8110699f708a) |
 | **相关评测** | [WorldMemArena](worldmemarena.md) · [MemEye](memeye.md) · [MEMLENS](memlens.md) · [LoCoMo](locomo.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mem-gallery-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mem-gallery-light.svg" />
+  <img alt="Mem-Gallery 主轨道成绩对比图（Mean answer F1 (0–1)）" src="../assets/charts/mem-gallery-light.svg" width="100%" />
+</picture>
+
+<sub>Mean answer F1 (0–1) · 7 条已记录结果 · 2 个骨干模型 · 已记录最佳：0.7202 F1（MemGPT / Gemini 2.5 Flash-Lite） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mem-gallery.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

@@ -21,6 +21,16 @@
 | **相关评测** | [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [Spider](spider.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [DataSpace](dataspace.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/spider-2-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/spider-2-light.svg" />
+  <img alt="Spider 2.0 主轨道成绩对比图（Official Score）" src="../assets/charts/spider-2-light.svg" width="100%" />
+</picture>
+
+<sub>Official Score (%) · 6 条已记录结果 · 2 个骨干模型 · 已记录最佳：96.7%（Genloop's Sentinel Agent v2 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/spider-2.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

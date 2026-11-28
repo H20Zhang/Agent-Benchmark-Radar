@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](das-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](das-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/das-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-07` |
 | **Core Focus** | Academic-survey benchmark and evaluator that score literature coverage, taxonomy, claims, citations, discourse, and rendered artifact quality. |
 | **Evaluation Facets** | `Trajectory diagnosis` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Answer quality` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.18034) · [💻 Code](https://github.com/ZhikaiXu24/DAS) · [📦 Data](https://huggingface.co/datasets/ZhikaiXu24/DAS-Bench) · [📚 Citations: 0](https://www.semanticscholar.org/paper/7501a0a02474c5bff9be48510878ed1560ad4ca8) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.18034) · [💻 Code](https://github.com/ZhikaiXu24/DAS) · [📦 Data](https://huggingface.co/datasets/ZhikaiXu24/DAS-Bench) · [📊 Results JSON](../data/results/das-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/7501a0a02474c5bff9be48510878ed1560ad4ca8) |
 | **Related Benchmarks** | [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [GISA](gisa.en.md) · [MC-Search](mc-search.en.md) · [ClaimProbe](claimprobe.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/das-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/das-bench-light.svg" />
+  <img alt="DAS-Bench / DAS-Eval primary-track score comparison chart (BSC (1–5))" src="../assets/charts/das-bench-light.svg" width="100%" />
+</picture>
+
+<sub>BSC (1–5) · 6 recorded entries · Best recorded: 3.87 (DAS) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/das-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

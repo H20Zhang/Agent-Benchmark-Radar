@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](memprobe.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](memprobe.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/memprobe.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-06-23†` |
 | **Core Focus** | Audits the final memory artifact left after ordinary assistance by reconstructing a simulated user's hidden structured state. |
 | **Evaluation Facets** | `Long-term recall` · `Structured memory` · `Memory-driven action` · `User state and personalization` · `Code and research workspaces` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.24595) · [💻 Code](https://github.com/sora1998/MemProbe) · [📚 Citations: 2](https://www.semanticscholar.org/paper/dcbc83076a37f6200d84d8815b7a6ba0aa309ef4) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.24595) · [💻 Code](https://github.com/sora1998/MemProbe) · [📊 Results JSON](../data/results/memprobe.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/dcbc83076a37f6200d84d8815b7a6ba0aa309ef4) |
 | **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [ImplicitMemBench](implicitmembench.en.md) · [WorldMemArena](worldmemarena.en.md) · [Agent Memory Bakeoff](agent-memory-bakeoff.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memprobe-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memprobe-light.svg" />
+  <img alt="MEMPROBE primary-track score comparison chart (Full-store B (0–1))" src="../assets/charts/memprobe-light.svg" width="100%" />
+</picture>
+
+<sub>Full-store B (0–1) · 4 recorded entries · Best recorded: 0.624 (longctx_full) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memprobe.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

@@ -21,6 +21,16 @@
 | **相关评测** | [BRIGHT](bright.md) · [MC-Search](mc-search.md) · [BEIR](beir.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/bright-pro-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/bright-pro-light.svg" />
+  <img alt="Bright-Pro 主轨道成绩对比图（α-nDCG@25）" src="../assets/charts/bright-pro-light.svg" width="100%" />
+</picture>
+
+<sub>α-nDCG@25 (%) · 43 条已记录结果 · 2 个骨干模型 · 已记录最佳：68%（BGE-Reasoner-8B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/bright-pro.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

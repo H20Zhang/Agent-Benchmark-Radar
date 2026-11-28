@@ -1,0 +1,263 @@
+{
+  "benchmark_id": "memcalib",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "总体分数掩盖不同方向的错误",
+        "en": "Table 1, selected untrained model profiles"
+      },
+      "task": "Tests whether each supplied memory proposition is ignored, used as bounded support, or allowed to control a response at its query-specific target level.",
+      "split": "Table 1, selected untrained model profiles",
+      "protocol_version": "arXiv 2609.24259v2 (2026-09-22) · Table 1, selected untrained model profiles",
+      "metric": {
+        "id": "scs-mean",
+        "family": "quality",
+        "label": "SCS mean",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "同一1500题测试和主裁判。SCS/严重度为0—100分，Exact为回答级比例；Qwen3-8B过用较少却少用更多。大小、代际与结构同时变化，不是参数量的孤立因果实验。 每种子1500测试样本；三个种子的均值与标准差。",
+        "en": "Same test and primary judge. SCS/severity are 0–100 scores; Exact is response-level. Qwen3-8B over-uses less but under-uses more. Size, generation and architecture vary together, so this is not a causal parameter-count experiment. 1500 test examples per seed; mean and SD over three seeds."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, selected untrained model profiles），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, selected untrained model profiles); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-6-sol",
+          "method": "GPT-5.6-SOL",
+          "score": 46.25,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 1, selected untrained model profiles",
+          "source_kind": "benchmark-paper",
+          "model": "GPT-5.6-SOL",
+          "standard_deviation": 0.6,
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-8b",
+          "method": "Qwen3-8B",
+          "score": 31.17,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 1, selected untrained model profiles",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-8B",
+          "standard_deviation": 0.21,
+          "model_id": "qwen3-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-5-35b-a3b",
+          "method": "Qwen3.5-35B-A3B",
+          "score": 26.54,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 1, selected untrained model profiles",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3.5-35B-A3B",
+          "standard_deviation": 0.28,
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "训练比较必须同时读过用和少用",
+        "en": "Tables 2 and 9, Qwen3-8B selected training comparisons"
+      },
+      "task": "Tests whether each supplied memory proposition is ignored, used as bounded support, or allowed to control a response at its query-specific target level.",
+      "split": "Tables 2 and 9, Qwen3-8B selected training comparisons",
+      "protocol_version": "arXiv 2609.24259v2 (2026-09-22) · Tables 2 and 9, Qwen3-8B selected training comparisons",
+      "metric": {
+        "id": "scs-mean",
+        "family": "quality",
+        "label": "SCS mean",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "Qwen3-8B，主裁判DeepSeek-V4-Pro。GRPO比冷启动减少少用却增加过用；MemCalib-RL两方向都改善，但SFT的过用严重度仍更低，所以不是每一指标都胜出。三种子标准差不是置信区间。 每种子1500留出样本，训练集与初始化见上文。",
+        "en": "Qwen3-8B with DeepSeek-V4-Pro judging. GRPO reduces under-use but increases over-use versus cold start. MemCalib-RL improves both, yet SFT still has lower over-use severity, so it does not win every metric. Three-seed SD is not a confidence interval. 1500 held-out examples per seed; training data and initialization are described above."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2 and 9, Qwen3-8B selected training comparisons），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2 and 9, Qwen3-8B selected training comparisons); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "cold-start",
+          "method": "Cold-start",
+          "score": 51.98,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Tables 2 and 9, Qwen3-8B selected training comparisons",
+          "source_kind": "benchmark-paper",
+          "standard_deviation": 1.24,
+          "model_id": null,
+          "method_name": "Cold-start"
+        },
+        {
+          "id": "sft",
+          "method": "SFT",
+          "score": 65.72,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Tables 2 and 9, Qwen3-8B selected training comparisons",
+          "source_kind": "benchmark-paper",
+          "standard_deviation": 0.64,
+          "model_id": null,
+          "method_name": "SFT"
+        },
+        {
+          "id": "grpo",
+          "method": "GRPO",
+          "score": 67.61,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Tables 2 and 9, Qwen3-8B selected training comparisons",
+          "source_kind": "benchmark-paper",
+          "standard_deviation": 0.71,
+          "model_id": null,
+          "method_name": "GRPO"
+        },
+        {
+          "id": "memcalib-rl",
+          "method": "MemCalib-RL",
+          "score": 79.54,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Tables 2 and 9, Qwen3-8B selected training comparisons",
+          "source_kind": "benchmark-paper",
+          "standard_deviation": 0.77,
+          "model_id": null,
+          "method_name": "MemCalib-RL"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "自然分布一致率不能代表难边界",
+        "en": "Appendix C, natural and stress-stratified human audit"
+      },
+      "task": "Tests whether each supplied memory proposition is ignored, used as bounded support, or allowed to control a response at its query-specific target level.",
+      "split": "Appendix C, natural and stress-stratified human audit",
+      "protocol_version": "arXiv 2609.24259v2 (2026-09-22) · Appendix C, natural and stress-stratified human audit",
+      "metric": {
+        "id": "agreement",
+        "family": "accuracy",
+        "label": "Agreement (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同一名盲于模型裁判结果的人工标注者，逐命题使用相同rubric。自然样本127个Ignore全部一致；压力样本按九种目标—实际组合分层，Bound/Control边界出现26次互换。不能只引用96.7%代表所有边界。 150个自然抽样、150个压力分层的回答—命题判定；Wilson区间。",
+        "en": "One human annotator, blinded to model-judge decisions, applies the same atom rubrics. All 127 natural-sample Ignore labels agree; stress sampling covers nine target/actual combinations and has 26 Bound/Control swaps. The 96.7% headline does not characterize every boundary. 150 natural plus 150 stress-stratified response–atom judgments; Wilson intervals."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Appendix C, natural and stress-stratified human audit），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix C, natural and stress-stratified human audit); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "natural",
+          "method": "Natural",
+          "score": 96.7,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Appendix C, natural and stress-stratified human audit",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Natural"
+        },
+        {
+          "id": "stress-stratified",
+          "method": "Stress-stratified",
+          "score": 74.0,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Appendix C, natural and stress-stratified human audit",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Stress-stratified"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-4",
+      "primary": false,
+      "label": {
+        "zh": "外部迁移的总体提升仍伴随少用增加",
+        "en": "Table 11, selected RPEval transfer results"
+      },
+      "task": "Tests whether each supplied memory proposition is ignored, used as bounded support, or allowed to control a response at its query-specific target level.",
+      "split": "Table 11, selected RPEval transfer results",
+      "protocol_version": "arXiv 2609.24259v2 (2026-09-22) · Table 11, selected RPEval transfer results",
+      "metric": {
+        "id": "all-preferences-correct-macro",
+        "family": "other",
+        "label": "All-preferences-correct Macro (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "无额外训练；RPEval显式多偏好子集，每个偏好单独提供。Macro要求一个回答所有偏好都使用正确，Micro按偏好计数。总体提升同时伴随UPB恶化，不能声称跨域两方向都改善。 150问题，三个采样种子；逐偏好分母随题变化，原表未单列总数。",
+        "en": "No extra training; RPEval explicit multi-preference subset with separate preference memories. Macro requires every preference in a response to be used correctly; Micro counts preferences. Overall gains accompany worse UPB, precluding a claim of bidirectional transfer improvement. 150 queries, three sampling seeds; preference-level denominator varies by query and is not separately printed."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 11, selected RPEval transfer results），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 11, selected RPEval transfer results); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "base",
+          "method": "Base",
+          "score": 19.78,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 11, selected RPEval transfer results",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Base"
+        },
+        {
+          "id": "memcalib-rl",
+          "method": "MemCalib-RL",
+          "score": 33.78,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 11, selected RPEval transfer results",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MemCalib-RL"
+        }
+      ]
+    }
+  ]
+}

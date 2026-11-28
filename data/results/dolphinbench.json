@@ -1,0 +1,142 @@
+{
+  "benchmark_id": "dolphinbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "同一 Luna 骨干下存在三项指标权衡",
+        "en": "Table 2, selected Hermes / GPT-5.6-Luna configurations"
+      },
+      "task": "Tests history-dependent actions in simulated work apps with frozen memory checkpoints, paired history certification, and accuracy, total cost, and latency reporting.",
+      "split": "Table 2, selected Hermes / GPT-5.6-Luna configurations",
+      "protocol_version": "arXiv 2609.24971v2 (2026-09-22) · Table 2, selected Hermes / GPT-5.6-Luna configurations",
+      "metric": {
+        "id": "task-success",
+        "family": "task-success",
+        "label": "Task success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同一Hermes与GPT-5.6-Luna，记忆系统各自摄入历史。数值沿用论文v2，不代表当前价格或实时榜单；总成本不按已取整分项重新相加。内置记忆的0表示没有单列记忆账单，不是摄入免费。 每配置600题、三人物；成本覆盖相应摄入和测试运行，不是每题美元成本。",
+        "en": "Hermes and GPT-5.6-Luna are fixed, but each memory configuration ingests independently. Values are paper-v2 reports, not current prices or a live board; totals are not recomputed from rounded components. Built-in zero memory cost means no separately billed memory component, not free ingestion. 600 tasks across three personas; total costs cover the reported ingestion/test run, not USD per task."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, selected Hermes / GPT-5.6-Luna configurations），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, selected Hermes / GPT-5.6-Luna configurations); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "built-in-memory",
+          "method": "Built-in memory",
+          "score": 65.67,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24971v2",
+          "source_locator": "Table 2, selected Hermes / GPT-5.6-Luna configurations",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Built-in memory"
+        },
+        {
+          "id": "mem0",
+          "method": "Mem0",
+          "score": 70.67,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24971v2",
+          "source_locator": "Table 2, selected Hermes / GPT-5.6-Luna configurations",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Mem0"
+        },
+        {
+          "id": "hindsight",
+          "method": "Hindsight",
+          "score": 69.5,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24971v2",
+          "source_locator": "Table 2, selected Hermes / GPT-5.6-Luna configurations",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Hindsight"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "换框架和骨干后，系统次序会改变",
+        "en": "Table 2, selected Claude Code / Claude Sonnet 5 configurations"
+      },
+      "task": "Tests history-dependent actions in simulated work apps with frozen memory checkpoints, paired history certification, and accuracy, total cost, and latency reporting.",
+      "split": "Table 2, selected Claude Code / Claude Sonnet 5 configurations",
+      "protocol_version": "arXiv 2609.24971v2 (2026-09-22) · Table 2, selected Claude Code / Claude Sonnet 5 configurations",
+      "metric": {
+        "id": "task-success",
+        "family": "task-success",
+        "label": "Task success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同一Claude Code与Claude Sonnet 5；与Hermes表分轨解释，不能把骨干、框架和记忆差异全部归因于某个后端。Honcho在此配置分组分数高于Mem0，而Luna分组顺序不同。 每配置600题；报告一次汇总，没有重复运行区间。",
+        "en": "Claude Code and Claude Sonnet 5 are fixed. Keep this group separate from Hermes; backbone/harness differences are not backend effects. Honcho outscores Mem0 here, unlike the Luna group. 600 tasks per configuration; one reported aggregate without repeated-run intervals."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, selected Claude Code / Claude Sonnet 5 configurations），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, selected Claude Code / Claude Sonnet 5 configurations); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "built-in-memory",
+          "method": "Built-in memory",
+          "score": 26.33,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24971v2",
+          "source_locator": "Table 2, selected Claude Code / Claude Sonnet 5 configurations",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Built-in memory"
+        },
+        {
+          "id": "mem0",
+          "method": "Mem0",
+          "score": 32.33,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24971v2",
+          "source_locator": "Table 2, selected Claude Code / Claude Sonnet 5 configurations",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Mem0"
+        },
+        {
+          "id": "honcho",
+          "method": "Honcho",
+          "score": 35.83,
+          "date": "2026-09-21",
+          "source": "https://arxiv.org/html/2609.24971v2",
+          "source_locator": "Table 2, selected Claude Code / Claude Sonnet 5 configurations",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Honcho"
+        }
+      ]
+    }
+  ]
+}

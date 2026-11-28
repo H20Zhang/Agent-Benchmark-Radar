@@ -21,6 +21,16 @@
 | **相关评测** | [BrowseComp-Plus](browsecomp-plus.md) · [DeepResearch Bench](deepresearch-bench.md) · [MC-Search](mc-search.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/autoresearchbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/autoresearchbench-light.svg" />
+  <img alt="AutoResearchBench 主轨道成绩对比图（Deep Research Accuracy）" src="../assets/charts/autoresearchbench-light.svg" width="100%" />
+</picture>
+
+<sub>Deep Research Accuracy (%) · 26 条已记录结果 · 13 个骨干模型 · 已记录最佳：9.39%（直连 · Claude Opus 4.6） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/autoresearchbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

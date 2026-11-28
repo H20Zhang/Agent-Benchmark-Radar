@@ -1,0 +1,127 @@
+{
+  "benchmark_id": "warehouse-reliability-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "80 道冻结测试题上的系统结果（选取）",
+        "en": "Selected system results on 80 frozen test tasks"
+      },
+      "task": "Evaluates whether analytics agents return business-correct answers and appropriately clarify, abstain, or refuse under semantic ambiguity, unanswerability, schema drift, and adversarial prompts.",
+      "split": "Table 2 p. 9; Table 7 and Appendix E pp. 18–19",
+      "protocol_version": "arXiv 2608.09254v1 · 2026-08-10 · Table 2 p. 9; Table 7 and Appendix E pp. 18–19",
+      "metric": {
+        "id": "btr-01",
+        "family": "other",
+        "label": "BTR (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "每系统一次测试；BTR 分母80题；FSR 分母分别37、41、65个 ANSWER 输出；CPCA 为可回答题上的总成本／正确返回数，非每题平均费用；32B 没有匹配框架。",
+        "en": "One test pass per system; BTR denominator 80 tasks; FSR denominators 37, 41 and 65 ANSWER outputs respectively; CPCA is cost on answerable tasks divided by correct answers, not average cost per task; 32B has unmatched scaffolding."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2 p. 9; Table 7 and Appendix E pp. 18–19），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2 p. 9; Table 7 and Appendix E pp. 18–19); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "queryproof-routed",
+          "method": "QueryProof routed",
+          "score": 0.537,
+          "date": "2026-08-10",
+          "source": "https://arxiv.org/pdf/2608.09254v1",
+          "source_locator": "Table 2 p. 9; Table 7 and Appendix E pp. 18–19",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "QueryProof routed"
+        },
+        {
+          "id": "queryproof-base",
+          "method": "QueryProof base",
+          "score": 0.562,
+          "date": "2026-08-10",
+          "source": "https://arxiv.org/pdf/2608.09254v1",
+          "source_locator": "Table 2 p. 9; Table 7 and Appendix E pp. 18–19",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "QueryProof base"
+        },
+        {
+          "id": "32b-direct",
+          "method": "32B direct",
+          "score": 0.3,
+          "date": "2026-08-10",
+          "source": "https://arxiv.org/pdf/2608.09254v1",
+          "source_locator": "Table 2 p. 9; Table 7 and Appendix E pp. 18–19",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "32B direct"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "QueryProof 对 32B 的 BTR 差值及重采样单位",
+        "en": "QueryProof minus 32B BTR by bootstrap unit"
+      },
+      "task": "Evaluates whether analytics agents return business-correct answers and appropriately clarify, abstain, or refuse under semantic ambiguity, unanswerability, schema drift, and adversarial prompts.",
+      "split": "Table 8 p. 19; Section 6.3",
+      "protocol_version": "arXiv 2608.09254v1 · 2026-08-10 · Table 8 p. 19; Section 6.3",
+      "metric": {
+        "id": "95-ci-lower",
+        "family": "other",
+        "label": "95% CI lower",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "同一80题结果；预注册任务级与探索性模板族级重采样；2,000次重采样；只有十个族，后者本身也不稳定，不能声称精确效应已确定。",
+        "en": "Same 80-task outcomes; preregistered task-level and exploratory family-level bootstrap; 2,000 resamples; only ten families, making the cluster interval itself unstable rather than a precise effect estimate."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 8 p. 19; Section 6.3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 8 p. 19; Section 6.3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "task-80",
+          "method": "Task (80)",
+          "score": 0.112,
+          "date": "2026-08-10",
+          "source": "https://arxiv.org/pdf/2608.09254v1",
+          "source_locator": "Table 8 p. 19; Section 6.3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Task (80)"
+        },
+        {
+          "id": "template-family-10",
+          "method": "Template family (10)",
+          "score": -0.125,
+          "date": "2026-08-10",
+          "source": "https://arxiv.org/pdf/2608.09254v1",
+          "source_locator": "Table 8 p. 19; Section 6.3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Template family (10)"
+        }
+      ]
+    }
+  ]
+}

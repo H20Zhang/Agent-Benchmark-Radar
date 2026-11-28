@@ -19,6 +19,16 @@
 | **Related Benchmarks** | [Bright-Pro](bright-pro.en.md) · [BEIR](beir.en.md) · [BrowseComp-Plus](browsecomp-plus.en.md) · [EnterpriseRAG-Bench](enterpriserag-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/bright-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/bright-light.svg" />
+  <img alt="BRIGHT primary-track score comparison chart (nDCG@10)" src="../assets/charts/bright-light.svg" width="100%" />
+</picture>
+
+<sub>nDCG@10 · 5 recorded entries · Best recorded: 66.9 (Mira-Reasoning-Retrieval) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/bright.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 

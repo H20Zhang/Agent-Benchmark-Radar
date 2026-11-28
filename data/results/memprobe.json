@@ -1,0 +1,123 @@
+{
+  "benchmark_id": "memprobe",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "同一最终存储，不同访问方式",
+        "en": "Same final store, different access"
+      },
+      "task": "Audits the final memory artifact left after ordinary assistance by reconstructing a simulated user's hidden structured state.",
+      "split": "v2 Table 2",
+      "protocol_version": "arXiv:2606.24595v2 · v2 Table 2",
+      "metric": {
+        "id": "full-store-b-01",
+        "family": "other",
+        "label": "Full-store B (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "论文v2表2，50用户×31目标；五类等权恢复分数，同一轨迹结束后的同一存储分别完整读取与前5条读取。",
+        "en": "Paper v2 Table 2, 50 users × 31 targets; five-category-balanced recovery, probing the same final store from one trajectory through full-store or top-5 access."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（v2 Table 2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (v2 Table 2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "amem",
+          "method": "amem",
+          "score": 0.611,
+          "date": "2026-06-23",
+          "source": "https://arxiv.org/html/2606.24595v2",
+          "source_locator": "v2 Table 2",
+          "source_kind": "benchmark-paper",
+          "standard_deviation": 0.062,
+          "model_id": null,
+          "method_name": "amem"
+        },
+        {
+          "id": "longctx-full",
+          "method": "longctx_full",
+          "score": 0.624,
+          "date": "2026-06-23",
+          "source": "https://arxiv.org/html/2606.24595v2",
+          "source_locator": "v2 Table 2",
+          "source_kind": "benchmark-paper",
+          "standard_deviation": 0.067,
+          "model_id": null,
+          "method_name": "longctx_full"
+        },
+        {
+          "id": "mem0",
+          "method": "mem0",
+          "score": 0.613,
+          "date": "2026-06-23",
+          "source": "https://arxiv.org/html/2606.24595v2",
+          "source_locator": "v2 Table 2",
+          "source_kind": "benchmark-paper",
+          "standard_deviation": 0.06,
+          "model_id": null,
+          "method_name": "mem0"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "即时任务完成与持久恢复不是同一个指标",
+        "en": "Immediate completion and durable recovery differ"
+      },
+      "task": "Audits the final memory artifact left after ordinary assistance by reconstructing a simulated user's hidden structured state.",
+      "split": "v2 Table 2",
+      "protocol_version": "arXiv:2606.24595v2 · v2 Table 2",
+      "metric": {
+        "id": "task-completion",
+        "family": "task-success",
+        "label": "Task completion (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v2表2的无记忆对照；完成率和类别平衡恢复分数有不同测量对象与汇总，不能互换。",
+        "en": "No-memory control from v2 Table 2; completion and category-balanced recovery have different targets/aggregation and are not interchangeable."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（v2 Table 2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (v2 Table 2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "nomem",
+          "method": "nomem",
+          "score": 99.935,
+          "date": "2026-06-23",
+          "source": "https://arxiv.org/html/2606.24595v2",
+          "source_locator": "v2 Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "nomem"
+        }
+      ]
+    }
+  ]
+}

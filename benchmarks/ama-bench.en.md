@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [Beyond Goldfish Memory](beyond-goldfish-memory.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryArena](memoryarena.en.md) · [WorldMemArena](worldmemarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/ama-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/ama-bench-light.svg" />
+  <img alt="AMA-Bench primary-track score comparison chart (Average Accuracy)" src="../assets/charts/ama-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Average Accuracy (%) · 28 recorded entries · 1 backbone model · Best recorded: 57.22% (AMA-Agent / Qwen3-32B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/ama-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

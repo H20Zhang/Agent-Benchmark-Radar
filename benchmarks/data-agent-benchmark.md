@@ -21,6 +21,16 @@
 | **相关评测** | [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [KramaBench](kramabench.md) · [DA-Code](da-code.md) · [DataSpace](dataspace.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/data-agent-benchmark-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/data-agent-benchmark-light.svg" />
+  <img alt="Data Agent Benchmark (DAB) 主轨道成绩对比图（Pass@1）" src="../assets/charts/data-agent-benchmark-light.svg" width="100%" />
+</picture>
+
+<sub>Pass@1 (%) · 35 条已记录结果 · 16 个骨干模型 · 已记录最佳：87.9%（Camber · tuned · hints · n=5 / Claude Opus 5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/data-agent-benchmark.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

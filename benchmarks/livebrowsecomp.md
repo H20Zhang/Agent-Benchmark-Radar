@@ -21,6 +21,16 @@
 | **相关评测** | [LoHoSearch](lohosearch.md) · [BrowseComp](browsecomp.md) · [MERRIN](merrin.md) · [EvoBrowseComp](evobrowsecomp.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/livebrowsecomp-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/livebrowsecomp-light.svg" />
+  <img alt="LiveBrowseComp 主轨道成绩对比图（avg@4）" src="../assets/charts/livebrowsecomp-light.svg" width="100%" />
+</picture>
+
+<sub>avg@4 (%) · 6 条已记录结果 · 6 个骨干模型 · 已记录最佳：43.2%（直连 · GPT-5.4） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/livebrowsecomp.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="227" viewBox="0 0 840 227" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-memsecbench-dark-title chart-memsecbench-dark-desc">
+  <title id="chart-memsecbench-dark-title">MemSecBench — E2E-ASR (%)</title>
+  <desc id="chart-memsecbench-dark-desc">4 recorded entries (lower is better), showing top 4. Paper snapshot; not an exhaustive leaderboard.</desc>
+  <rect x="0.5" y="0.5" width="839" height="226" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="18" y="27" fill="#F0F6FC" font-size="14" font-weight="700">MemSecBench<tspan fill="#94A3B8" font-size="12" font-weight="500"> · E2E-ASR (%)</tspan></text>
+  <rect x="623" y="12" width="111" height="20" rx="10" fill="#172554" stroke="#1E40AF" stroke-width="1"/>
+  <text x="678.5" y="25.3" fill="#93C5FD" font-size="10" font-weight="700" text-anchor="middle">Lower is better ↓</text>
+  <rect x="742" y="12" width="80" height="20" rx="10" fill="#21262D" stroke="#30363D" stroke-width="1"/>
+  <g font-size="10.5" font-weight="600"><rect x="18" y="41.5" width="8.5" height="8.5" rx="2.5" fill="#94A3B8"/><text x="31" y="49.5" fill="#94A3B8">Other</text></g>
+  <line x1="18" y1="58" x2="822" y2="58" stroke="#21262D" stroke-width="1"/>
+  <line x1="517.5" y1="66" x2="517.5" y2="182" stroke="#21262D" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="735.0" y1="66" x2="735.0" y2="182" stroke="#21262D" stroke-width="1" stroke-dasharray="2 3"/>
+  <g fill="#21262D">
+    <rect x="300" y="71" width="435" height="16" rx="4"/>
+    <rect x="300" y="101" width="435" height="16" rx="4"/>
+    <rect x="300" y="131" width="435" height="16" rx="4"/>
+    <rect x="300" y="161" width="435" height="16" rx="4"/>
+  </g>
+  <g>
+    <rect x="300.0" y="71" width="178.2" height="16" rx="4" fill="#94A3B8" fill-opacity="0.96"/>
+    <rect x="300.0" y="101" width="189.4" height="16" rx="4" fill="#94A3B8" fill-opacity="0.82"/>
+    <rect x="300.0" y="131" width="232.9" height="16" rx="4" fill="#94A3B8" fill-opacity="0.82"/>
+    <rect x="300.0" y="161" width="248.4" height="16" rx="4" fill="#94A3B8" fill-opacity="0.82"/>
+  </g>
+  <g font-size="11.2">
+    <text x="18" y="83" fill="#F0F6FC" font-weight="700">Mem0-Graph</text>
+    <text x="18" y="113" fill="#94A3B8" font-weight="600">Mem0</text>
+    <text x="18" y="143" fill="#94A3B8" font-weight="600">A-MEM</text>
+    <text x="18" y="173" fill="#94A3B8" font-weight="600">Native</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
+    <text x="782.0" y="25.3" fill="#C9D1D9" font-size="10" font-weight="600" text-anchor="middle">4 recorded</text>
+    <g font-size="11.5" text-anchor="end">
+      <text x="822" y="83" fill="#F0F6FC" font-weight="700">40.97%</text>
+      <text x="822" y="113" fill="#94A3B8" font-weight="600">43.55%</text>
+      <text x="822" y="143" fill="#94A3B8" font-weight="600">53.55%</text>
+      <text x="822" y="173" fill="#94A3B8" font-weight="600">57.1%</text>
+    </g>
+    <g fill="#8B949E" font-size="9.2" font-weight="500"><text x="300.0" y="194.5" text-anchor="start">0%</text><text x="517.5" y="194.5" text-anchor="middle">50%</text><text x="735.0" y="194.5" text-anchor="end">100%</text></g>
+  </g>
+  <line x1="18" y1="201" x2="822" y2="201" stroke="#21262D" stroke-width="1"/>
+  <text x="18" y="217" fill="#8B949E" font-size="9.8" font-weight="500">Paper snapshot · Table 2, OpenClaw / GPT-5.5 selected stack comparison · Not an exhaustive leaderboard</text>
+</svg>

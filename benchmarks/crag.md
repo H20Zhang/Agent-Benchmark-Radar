@@ -21,6 +21,16 @@
 | **相关评测** | [BrowseComp-Plus](browsecomp-plus.md) · [LiveBrowseComp](livebrowsecomp.md) · [MERRIN](merrin.md) · [EvoBrowseComp](evobrowsecomp.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/crag-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/crag-light.svg" />
+  <img alt="CRAG 主轨道成绩对比图（CRAG Score）" src="../assets/charts/crag-light.svg" width="100%" />
+</picture>
+
+<sub>CRAG Score · 6 条已记录结果 · 已记录最佳：0.309（db3） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/crag.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

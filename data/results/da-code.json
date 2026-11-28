@@ -39,7 +39,10 @@
           "date": "2024-10-09",
           "date_basis": "arxiv-v1-publication; execution date unknown",
           "source": "https://arxiv.org/html/2410.07331v1",
-          "source_locator": "Table 3; Sections 3.4 and 5.1; Appendices B-C"
+          "source_locator": "Table 3; Sections 3.4 and 5.1; Appendices B-C",
+          "model_id": "gpt-4",
+          "method_name": "DA-Agent",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gpt-4o",
@@ -49,7 +52,10 @@
           "date": "2024-10-09",
           "date_basis": "arxiv-v1-publication; execution date unknown",
           "source": "https://arxiv.org/html/2410.07331v1",
-          "source_locator": "Table 3; Sections 3.4 and 5.1; Appendices B-C"
+          "source_locator": "Table 3; Sections 3.4 and 5.1; Appendices B-C",
+          "model_id": "gpt-4o",
+          "method_name": "DA-Agent",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "claude-3-opus",
@@ -59,7 +65,10 @@
           "date": "2024-10-09",
           "date_basis": "arxiv-v1-publication; execution date unknown",
           "source": "https://arxiv.org/html/2410.07331v1",
-          "source_locator": "Table 3; Sections 3.4 and 5.1; Appendices B-C"
+          "source_locator": "Table 3; Sections 3.4 and 5.1; Appendices B-C",
+          "model_id": "claude-3-opus",
+          "method_name": "DA-Agent",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "qwen25-72b",
@@ -69,7 +78,10 @@
           "date": "2024-10-09",
           "date_basis": "arxiv-v1-publication; execution date unknown",
           "source": "https://arxiv.org/html/2410.07331v1",
-          "source_locator": "Table 3; Sections 3.4 and 5.1; Appendices B-C"
+          "source_locator": "Table 3; Sections 3.4 and 5.1; Appendices B-C",
+          "model_id": "qwen2-5-72b",
+          "method_name": "DA-Agent",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "deepseek-coder-v25",
@@ -79,7 +91,10 @@
           "date": "2024-10-09",
           "date_basis": "arxiv-v1-publication; execution date unknown",
           "source": "https://arxiv.org/html/2410.07331v1",
-          "source_locator": "Table 3; Sections 3.4 and 5.1; Appendices B-C"
+          "source_locator": "Table 3; Sections 3.4 and 5.1; Appendices B-C",
+          "model_id": "deepseek-coder-v2-5",
+          "method_name": "DA-Agent",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "mixtral-8x22b",
@@ -89,7 +104,10 @@
           "date": "2024-10-09",
           "date_basis": "arxiv-v1-publication; execution date unknown",
           "source": "https://arxiv.org/html/2410.07331v1",
-          "source_locator": "Table 3; Sections 3.4 and 5.1; Appendices B-C"
+          "source_locator": "Table 3; Sections 3.4 and 5.1; Appendices B-C",
+          "model_id": "mixtral-8x22b",
+          "method_name": "DA-Agent",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "deepseek-coder-33b",
@@ -99,7 +117,10 @@
           "date": "2024-10-09",
           "date_basis": "arxiv-v1-publication; execution date unknown",
           "source": "https://arxiv.org/html/2410.07331v1",
-          "source_locator": "Table 3; Sections 3.4 and 5.1; Appendices B-C"
+          "source_locator": "Table 3; Sections 3.4 and 5.1; Appendices B-C",
+          "model_id": "deepseek-coder-33b",
+          "method_name": "DA-Agent",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

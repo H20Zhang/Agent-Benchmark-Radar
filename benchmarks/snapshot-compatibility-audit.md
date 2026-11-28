@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](snapshot-compatibility-audit.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](snapshot-compatibility-audit.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/snapshot-compatibility-audit.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-24` |
 | **核心考察** | 语料快照增长时，在扣除同一快照内的随机分歧后，已有答案会发生多少额外翻转。 |
 | **评测维度** | `相关性与召回` · `实时与变化语料` · `轨迹诊断` · `语料状态与反馈` · `可靠性与鲁棒性` · `文档与语料库` · `网页与实时搜索` · `数据库与表格` · `回答质量` · `检索质量` · `鲁棒性与安全` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.22856) · [📚 引用 0](https://www.semanticscholar.org/paper/b57acad4dcfb773ba69da1f92b72cdb595b36f03) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.22856) · [📊 结构化结果 JSON](../data/results/snapshot-compatibility-audit.json) · [📚 引用 0](https://www.semanticscholar.org/paper/b57acad4dcfb773ba69da1f92b72cdb595b36f03) |
 | **相关评测** | [KBGym / Training a Knowledge Base](kbgym.md) · [RAG Collapse](rag-collapse.md) · [AgenticRAGTracer](agenticragtracer.md) · [MC-Search](mc-search.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/snapshot-compatibility-audit-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/snapshot-compatibility-audit-light.svg" />
+  <img alt="Snapshot Compatibility Audit 主轨道成绩对比图（Within agreement percent）" src="../assets/charts/snapshot-compatibility-audit-light.svg" width="100%" />
+</picture>
+
+<sub>Within agreement percent (%) · 6 条已记录结果 · 已记录最佳：96.75%（TriviaQA / semantic · [0.125, 4.500]） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/snapshot-compatibility-audit.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

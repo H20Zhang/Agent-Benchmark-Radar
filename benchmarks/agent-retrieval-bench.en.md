@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](agent-retrieval-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](agent-retrieval-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/agent-retrieval-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-07-27†` |
 | **Core Focus** | File-level context-acquisition benchmark for coding agents, where relevance is defined by the repository context an agent needs next rather than direct query–file semantic similarity. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Reliability and robustness` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Efficiency and cost` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.24882) · [💻 Code](https://github.com/eyuansu62/agent-retrieval-bench) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.24882) · [💻 Code](https://github.com/eyuansu62/agent-retrieval-bench) · [📊 Results JSON](../data/results/agent-retrieval-bench.json) |
 | **Related Benchmarks** | [MERRIN](merrin.en.md) · [LeakDojo](leakdojo.en.md) · [MC-Search](mc-search.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agent-retrieval-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agent-retrieval-bench-light.svg" />
+  <img alt="Agent Retrieval Bench primary-track score comparison chart (Repository macro Recall@20)" src="../assets/charts/agent-retrieval-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Repository macro Recall@20 · 10 recorded entries · Best recorded: 0.6344 Recall@20 (Qwen3-Embedding-4B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agent-retrieval-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

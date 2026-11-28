@@ -514,12 +514,292 @@ class ReleaseReferenceRenderingTests(unittest.TestCase):
                 for phrase in forbidden_scale_qa_phrases:
                     self.assertNotIn(phrase, card_zh.lower())
 
+    def _sample_eval_bm(self, *, has_chart: bool = True):
+        return {
+            'id': 'alpha-sql',
+            'name': 'AlphaSQL',
+            'has_results': True,
+            'has_chart': has_chart,
+            'entry_count': 6,
+            'unique_models': 3,
+            'primary_track': {
+                'track_id': 'main-exec',
+                'metric_label': 'Execution accuracy',
+                'unit': '%',
+                'direction': 'higher',
+                'entries': [
+                    {'id': 'e1', 'score': 82.5, 'model_id': 'gpt-5', 'method_name': 'AlphaAgent'},
+                    {'id': 'e2', 'score': 70.0, 'model_id': 'claude-opus-4', 'method_name': 'Direct / Base'},
+                ],
+            },
+            'best_recorded': {
+                'score': 82.5,
+                'method_name': 'AlphaAgent',
+                'model_display': 'GPT-5',
+                'model_id': 'gpt-5',
+            },
+        }
+
+    def test_render_scores_block_bilingual_eligibility_and_edge_cases(self):
+        items, _ctx = self._card_fixture()
+        alpha = items[0]
+
+        self.assertIsNone(renderer.render_scores_block(alpha, 'en', None))
+        self.assertIsNone(renderer.render_scores_block(alpha, 'zh', {}))
+        self.assertIsNone(renderer.render_scores_block(alpha, 'en', self._sample_eval_bm(has_chart=False)))
+        with self.assertRaises(ValueError):
+            renderer.render_scores_block(alpha, 'fr', self._sample_eval_bm())
+
+        eval_bm = self._sample_eval_bm(has_chart=True)
+        block_en = renderer.render_scores_block(alpha, 'en', eval_bm)
+        self.assertIsNotNone(block_en)
+        self.assertTrue(block_en.startswith(renderer.SCORES_START + '\n<picture>\n'))
+        self.assertTrue(block_en.endswith('\n' + renderer.SCORES_END))
+        self.assertIn('srcset="../assets/charts/alpha-sql-dark.svg"', block_en)
+        self.assertIn('srcset="../assets/charts/alpha-sql-light.svg"', block_en)
+        self.assertIn('src="../assets/charts/alpha-sql-light.svg" width="100%"', block_en)
+        self.assertIn('Execution accuracy (%)', block_en)
+        self.assertIn('6 recorded entries', block_en)
+        self.assertIn('3 backbone models', block_en)
+        self.assertIn('Best recorded: 82.5% (AlphaAgent / GPT-5)', block_en)
+        self.assertIn('[Model × Benchmark](../matrix/model-x-benchmark.md)', block_en)
+        self.assertIn('[Method Adoption](../matrix/method-adoption.md)', block_en)
+        self.assertIn('[Raw JSON](../data/results/alpha-sql.json)', block_en)
+
+        block_zh = renderer.render_scores_block(alpha, 'zh', eval_bm)
+        self.assertIsNotNone(block_zh)
+        self.assertIn('srcset="../assets/charts/alpha-sql-dark.svg"', block_zh)
+        self.assertIn('srcset="../assets/charts/alpha-sql-light.svg"', block_zh)
+        self.assertIn('6 条已记录结果', block_zh)
+        self.assertIn('3 个骨干模型', block_zh)
+        self.assertIn('已记录最佳：82.5%（AlphaAgent / GPT-5）', block_zh)
+        self.assertIn('[模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md)', block_zh)
+        self.assertIn('[方法覆盖度](../matrix/method-adoption.zh-CN.md)', block_zh)
+        self.assertIn('[原始 JSON](../data/results/alpha-sql.json)', block_zh)
+
+        # Model-less best_recorded + zero models + zero score + lower-is-better
+        edge_bm = {
+            'id': 'alpha-sql',
+            'name': 'AlphaSQL',
+            'has_chart': True,
+            'entry_count': 2,
+            'unique_models': 0,
+            'primary_track': {
+                'metric_label': 'Error rate',
+                'unit': '%',
+                'direction': 'lower',
+                'entries': [],
+            },
+            'best_recorded': {
+                'score': 0,
+                'method_name': 'Backboard',
+                'model_display': '—',
+                'model_id': None,
+            },
+        }
+        edge_en = renderer.render_scores_block(alpha, 'en', edge_bm)
+        self.assertIn('Error rate (%) ↓', edge_en)
+        self.assertIn('Best recorded: 0% (Backboard)', edge_en)
+        self.assertNotIn('backbone model', edge_en)
+        self.assertNotIn('/ —', edge_en)
+
+        # Direct / Base with model_display should avoid awkward double slash
+        direct_bm = self._sample_eval_bm(has_chart=True)
+        direct_bm['best_recorded'] = {
+            'score': 90.0,
+            'method_name': 'Direct / Base',
+            'model_display': 'GPT-5',
+            'model_id': 'gpt-5',
+        }
+        direct_en = renderer.render_scores_block(alpha, 'en', direct_bm)
+        direct_zh = renderer.render_scores_block(alpha, 'zh', direct_bm)
+        self.assertIn('Best recorded: 90% (Direct · GPT-5)', direct_en)
+        self.assertIn('已记录最佳：90%（直连 · GPT-5）', direct_zh)
+
+        # Synthetic scale-qa Chinese block must never emit forbidden English phrases
+        scale_item = {'id': 'scale-qa', 'name': 'SCALE-QA'}
+        scale_zh = renderer.render_scores_block(scale_item, 'zh', self._sample_eval_bm(has_chart=True))
+        for phrase in (
+            'memory system',
+            'evidence containment',
+            'system-level evidence',
+            'runtime noise construction',
+            'protocol cell',
+        ):
+            self.assertNotIn(phrase, scale_zh.lower())
+
+    def test_strip_scores_and_unbalanced_marker_rejection(self):
+        items, _ctx = self._card_fixture()
+        alpha = items[0]
+        block = renderer.render_scores_block(alpha, 'en', self._sample_eval_bm(has_chart=True))
+
+        plain = '# AlphaSQL\n\nBody.\n'
+        self.assertEqual(renderer.strip_scores(plain), plain)
+        with_block = f'# AlphaSQL\n\n{block}\n\nBody.\n'
+        self.assertEqual(renderer.strip_scores(with_block), '# AlphaSQL\n\nBody.\n')
+
+        with self.assertRaises(ValueError):
+            renderer.strip_scores('# X\n' + renderer.SCORES_START)
+        with self.assertRaises(ValueError):
+            renderer.strip_scores('# X\n' + renderer.SCORES_END)
+        with self.assertRaises(ValueError):
+            renderer.strip_scores('# X\n' + block + '\n' + block)
+        with self.assertRaises(ValueError):
+            renderer.strip_scores('# X\n' + renderer.SCORES_END + '\n' + renderer.SCORES_START)
+
+    def test_render_note_with_scores_ordering_idempotency_and_cli_sync(self):
+        items, base_ctx = self._card_fixture()
+        alpha, beta = items[0], items[1]
+        eval_benchmarks = {
+            'alpha-sql': self._sample_eval_bm(has_chart=True),
+            'beta-recipe': {'id': 'beta-recipe', 'has_chart': False},
+        }
+        ctx = dict(base_ctx, eval_benchmarks=eval_benchmarks)
+
+        note = (
+            '# AlphaSQL\n\n'
+            '**中文** | [English](alpha-sql.en.md)\n\n'
+            '<!-- EVIDENCE:reading:START -->\n## 阅读范围\nReviewed v1.\n<!-- EVIDENCE:reading:END -->\n'
+        )
+        once = renderer.render_note(note, example(), 'zh', item=alpha, has_results=True, card_ctx=ctx)
+        twice = renderer.render_note(once, example(), 'zh', item=alpha, has_results=True, card_ctx=ctx)
+        self.assertEqual(once, twice)
+        self.assertEqual(once.count(renderer.SCORES_START), 1)
+        self.assertEqual(once.count(renderer.SCORES_END), 1)
+        self.assertLess(once.index(renderer.END), once.index(renderer.NAV_START))
+        self.assertLess(once.index(renderer.NAV_END), once.index(renderer.CARD_START))
+        self.assertLess(once.index(renderer.CARD_END), once.index(renderer.SCORES_START))
+        self.assertLess(once.index(renderer.SCORES_END), once.index('<!-- EVIDENCE:reading:START -->'))
+        self.assertEqual(renderer.extract_evidence_blocks(note), renderer.extract_evidence_blocks(once))
+
+        # Non-chartable benchmark omits BENCHMARK-SCORES and strips any stale block
+        stale_scores = renderer.render_scores_block(beta, 'en', self._sample_eval_bm(has_chart=True))
+        beta_note = (
+            f'# BetaRecipe\n\n{stale_scores}\n\n'
+            '<!-- EVIDENCE:reading:START -->\n## Reading\nBody.\n<!-- EVIDENCE:reading:END -->\n'
+        )
+        beta_rendered = renderer.render_note(beta_note, example(), 'en', item=beta, has_results=False, card_ctx=ctx)
+        self.assertNotIn(renderer.SCORES_START, beta_rendered)
+        self.assertEqual(beta_rendered, renderer.render_note(beta_rendered, example(), 'en', item=beta, has_results=False, card_ctx=ctx))
+
+        # CLI end-to-end with data/eval-summary.json present
+        subset = items[:2]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for rel in ('data/locales/zh', 'data/results', 'benchmarks'):
+                (root / rel).mkdir(parents=True, exist_ok=True)
+            (root / 'data/benchmarks.json').write_text(json.dumps(subset), encoding='utf-8', newline='\n')
+            (root / 'data/locales/zh/benchmarks.json').write_text(
+                json.dumps({k: base_ctx['zh_locales'][k] for k in ('alpha-sql', 'beta-recipe')}, ensure_ascii=False),
+                encoding='utf-8',
+                newline='\n',
+            )
+            (root / 'data/taxonomy.json').write_text(json.dumps(base_ctx['taxonomy'], ensure_ascii=False), encoding='utf-8', newline='\n')
+            (root / 'data/recipes.json').write_text(json.dumps(base_ctx['recipes'], ensure_ascii=False), encoding='utf-8', newline='\n')
+            (root / 'data/genealogy.json').write_text(json.dumps(base_ctx['genealogy'], ensure_ascii=False), encoding='utf-8', newline='\n')
+            (root / 'data/release-references.json').write_text(
+                json.dumps({'schema_version': 1, 'benchmarks': {'alpha-sql': example()}}, ensure_ascii=False),
+                encoding='utf-8',
+                newline='\n',
+            )
+            (root / 'data/eval-summary.json').write_text(
+                json.dumps({'schema_version': 4, 'benchmarks': eval_benchmarks}, ensure_ascii=False),
+                encoding='utf-8',
+                newline='\n',
+            )
+            (root / 'data/results/alpha-sql.json').write_text('{"tracks": []}\n', encoding='utf-8', newline='\n')
+            note_hashes = {}
+            for item in subset:
+                ident = item['id']
+                for lang, ext in (('zh', ''), ('en', '.en')):
+                    content = (
+                        f'# {item["name"]}\n\n'
+                        f'<!-- EVIDENCE:reading:START -->\nEvidence {ident} {lang}.\n<!-- EVIDENCE:reading:END -->\n'
+                    )
+                    (root / f'benchmarks/{ident}{ext}.md').write_text(content, encoding='utf-8', newline='\n')
+                    note_hashes[(ident, lang)] = hashlib.sha256(content.encode('utf-8')).hexdigest()
+            baseline = {'beta-recipe': {'zh': note_hashes[('beta-recipe', 'zh')], 'en': note_hashes[('beta-recipe', 'en')]}}
+            evidence_state = {
+                'schema_version': 1,
+                'legacy_baseline': baseline,
+                'reviews': {
+                    'alpha-sql': {
+                        'status': 'full-text-reviewed',
+                        'note_sha256': {
+                            'zh': note_hashes[('alpha-sql', 'zh')],
+                            'en': note_hashes[('alpha-sql', 'en')],
+                        },
+                    }
+                },
+            }
+            (root / 'data/note-evidence.json').write_text(json.dumps(evidence_state, indent=2), encoding='utf-8', newline='\n')
+
+            render_run = subprocess.run(
+                [sys.executable, str(ROOT / 'scripts/render-release-references.py'), '--root', str(root), '--sync-evidence-hashes'],
+                text=True,
+                capture_output=True,
+                timeout=30,
+            )
+            self.assertEqual(render_run.returncode, 0, render_run.stdout + render_run.stderr)
+
+            check_after = subprocess.run(
+                [sys.executable, str(ROOT / 'scripts/render-release-references.py'), '--root', str(root), '--check'],
+                text=True,
+                capture_output=True,
+                timeout=30,
+            )
+            self.assertEqual(check_after.returncode, 0, check_after.stdout + check_after.stderr)
+
+            alpha_en = (root / 'benchmarks/alpha-sql.en.md').read_text(encoding='utf-8')
+            beta_en = (root / 'benchmarks/beta-recipe.en.md').read_text(encoding='utf-8')
+            self.assertIn(renderer.SCORES_START, alpha_en)
+            self.assertIn('../assets/charts/alpha-sql-dark.svg', alpha_en)
+            self.assertNotIn(renderer.SCORES_START, beta_en)
+            synced = json.loads((root / 'data/note-evidence.json').read_text(encoding='utf-8'))
+            self.assertEqual(synced['legacy_baseline'], baseline)
+            self.assertEqual(
+                synced['reviews']['alpha-sql']['note_sha256']['en'],
+                hashlib.sha256(alpha_en.encode('utf-8')).hexdigest(),
+            )
+
+    def test_real_registry_scores_blocks_in_memory_pure_chinese(self):
+        items = json.loads((ROOT / 'data/benchmarks.json').read_text(encoding='utf-8'))
+        ctx = renderer.build_card_context(ROOT, items=items)
+        eval_benchmarks = ctx.get('eval_benchmarks') or {}
+        self.assertTrue(eval_benchmarks, 'Expected data/eval-summary.json benchmarks in card_ctx')
+        forbidden_scale_qa_phrases = (
+            'memory system',
+            'evidence containment',
+            'system-level evidence',
+            'runtime noise construction',
+            'protocol cell',
+        )
+        chartable = 0
+        for item in items:
+            ident = item['id']
+            eval_bm = eval_benchmarks.get(ident)
+            zh_block = renderer.render_scores_block(item, 'zh', eval_bm)
+            en_block = renderer.render_scores_block(item, 'en', eval_bm)
+            if eval_bm and eval_bm.get('has_chart'):
+                chartable += 1
+                self.assertIsNotNone(zh_block, ident)
+                self.assertIsNotNone(en_block, ident)
+                self.assertIn(f'../assets/charts/{ident}-dark.svg', zh_block)
+                self.assertIn(f'../assets/charts/{ident}-light.svg', en_block)
+                for phrase in forbidden_scale_qa_phrases:
+                    self.assertNotIn(phrase, zh_block.lower(), ident)
+            else:
+                self.assertIsNone(zh_block, ident)
+                self.assertIsNone(en_block, ident)
+        self.assertGreaterEqual(chartable, 100)
+
 
 class RepositoryReleaseReferenceContract(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.items=json.loads((ROOT/'data/benchmarks.json').read_text(encoding='utf-8'))
         cls.data=json.loads((ROOT/'data/release-references.json').read_text(encoding='utf-8'))
+        cls.eval_benchmarks=renderer.load_eval_benchmarks(ROOT)
 
     def test_no_orphan_records_and_every_record_validates(self):
         self.assertEqual(self.data['schema_version'],1)
@@ -545,6 +825,30 @@ class RepositoryReleaseReferenceContract(unittest.TestCase):
                 for row in record['results']:
                     self.assertIn(row['score'],renderer.render_block(record,lang),r['id'])
                     self.assertIn(row['system'],renderer.render_block(record,lang),r['id'])
+
+    def test_all_chartable_notes_embed_benchmark_scores_block(self):
+        self.assertTrue(self.eval_benchmarks, 'Expected data/eval-summary.json to be populated')
+        chartable = 0
+        for r in self.items:
+            ident = r['id']
+            eval_bm = self.eval_benchmarks.get(ident)
+            has_chart = bool(eval_bm and eval_bm.get('has_chart'))
+            if has_chart:
+                chartable += 1
+            for lang, ext in (('zh', ''), ('en', '.en')):
+                text = (ROOT / f'benchmarks/{ident}{ext}.md').read_text(encoding='utf-8')
+                if has_chart:
+                    self.assertEqual(text.count(renderer.SCORES_START), 1, ident)
+                    self.assertEqual(text.count(renderer.SCORES_END), 1, ident)
+                    expected = renderer.render_scores_block(r, lang, eval_bm)
+                    self.assertIn(expected, text, ident)
+                    self.assertLess(text.index(renderer.CARD_END), text.index(renderer.SCORES_START), ident)
+                    if '<!-- EVIDENCE:reading:START -->' in text:
+                        self.assertLess(text.index(renderer.SCORES_END), text.index('<!-- EVIDENCE:reading:START -->'), ident)
+                else:
+                    self.assertEqual(text.count(renderer.SCORES_START), 0, ident)
+                    self.assertEqual(text.count(renderer.SCORES_END), 0, ident)
+        self.assertGreaterEqual(chartable, 100)
 
     def test_full_projection_is_current(self):
         process=subprocess.run([sys.executable,str(ROOT/'scripts/render-release-references.py'),'--check'],cwd=ROOT,text=True,capture_output=True,timeout=30)

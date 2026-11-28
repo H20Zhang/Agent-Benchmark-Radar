@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](permemsafe.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](permemsafe.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/permemsafe.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07†` |
 | **Core Focus** | Evaluates whether evolving user memory makes an agent recognize implicit personalized risks and correctly track when those risks change or resolve. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `User state and personalization` · `Lifecycle integrity` · `Conversation and long histories` · `Retrieval quality` · `Robustness and safety` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.320/) · [💻 Code](https://github.com/Greysahy/permemsafe) · [📚 Citations: 0](https://www.semanticscholar.org/paper/e9ceaad85060375e02926322f959a6285a891cac) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.320/) · [💻 Code](https://github.com/Greysahy/permemsafe) · [📊 Results JSON](../data/results/permemsafe.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/e9ceaad85060375e02926322f959a6285a891cac) |
 | **Related Benchmarks** | [InMind](inmind.en.md) · [LongMemEval](longmemeval.en.md) · [MPBench](mpbench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/permemsafe-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/permemsafe-light.svg" />
+  <img alt="PerMemSafe primary-track score comparison chart (PSR (%))" src="../assets/charts/permemsafe-light.svg" width="100%" />
+</picture>
+
+<sub>PSR (%) · 10 recorded entries · Best recorded: 72.93% (Mem0 / stronger backbone) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/permemsafe.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

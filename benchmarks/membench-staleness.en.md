@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](membench-staleness.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](membench-staleness.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/membench-staleness.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-22` |
 | **Core Focus** | Small executable diagnostic for whether a memory store ranks the current fact above a forbidden superseded fact while resisting abstention and label leakage. |
 | **Evaluation Facets** | `State update` · `Conversation and long histories` · `Databases and tables` · `Retrieval quality` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📦 Repo](https://github.com/Ps23102004/membench) |
+| **Primary Artifacts** | [📦 Repo](https://github.com/Ps23102004/membench) · [📊 Results JSON](../data/results/membench-staleness.json) |
 | **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [StateMemBench](statemembench.en.md) · [MemGUI-Bench](memgui-bench.en.md) · [DreamBench-SWE](dreambench-swe.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/membench-staleness-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/membench-staleness-light.svg" />
+  <img alt="membench (staleness) primary-track score comparison chart (Leak@5)" src="../assets/charts/membench-staleness-light.svg" width="100%" />
+</picture>
+
+<sub>Leak@5 ↓ · 10 recorded entries · Best recorded: 0.167 (recency · 0.017–0.137) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/membench-staleness.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

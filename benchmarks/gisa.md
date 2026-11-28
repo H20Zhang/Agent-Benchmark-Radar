@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](gisa.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](gisa.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/gisa.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-02-06†` |
 | **核心考察** | 考察真实信息需求下的搜索规划、纵向推理、横向汇总和结构化作答。 |
 | **评测维度** | `推理密集检索` · `迭代式搜索` · `实时与变化语料` · `轨迹诊断` · `网页与实时搜索` · `数据库与表格` · `多源与异构数据` · `回答质量` · `轨迹质量` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.08543) · [💻 代码](https://github.com/RUC-NLPIR/GISA) · [📦 数据](https://huggingface.co/datasets/RUC-NLPIR/GISA) · [📚 引用 5](https://www.semanticscholar.org/paper/85dbc02766ab1e47b63a4422e5392694fe31e49f) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.08543) · [💻 代码](https://github.com/RUC-NLPIR/GISA) · [📦 数据](https://huggingface.co/datasets/RUC-NLPIR/GISA) · [📊 结构化结果 JSON](../data/results/gisa.json) · [📚 引用 5](https://www.semanticscholar.org/paper/85dbc02766ab1e47b63a4422e5392694fe31e49f) |
 | **相关评测** | [MERRIN](merrin.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [MC-Search](mc-search.md) · [EvoBrowseComp](evobrowsecomp.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/gisa-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/gisa-light.svg" />
+  <img alt="GISA 主轨道成绩对比图（Overall EM）" src="../assets/charts/gisa-light.svg" width="100%" />
+</picture>
+
+<sub>Overall EM (%) · 4 条已记录结果 · 已记录最佳：19.3%（Thinking） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/gisa.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

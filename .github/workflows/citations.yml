@@ -45,10 +45,13 @@ jobs:
           shopt -s nullglob
           paths=(
             data/benchmarks.json
+            data/eval-summary.json
             README.md
             README.zh-CN.md
             assets/
+            assets/charts/
             library/
+            matrix/
             docs/opportunities*.md
             exports/
             llms.txt

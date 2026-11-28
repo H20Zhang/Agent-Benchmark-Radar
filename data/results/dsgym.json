@@ -1,0 +1,124 @@
+{
+  "benchmark_id": "dsgym",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "DSBio · 准确率（%）",
+        "en": "DSBio · Accuracy (%)"
+      },
+      "task": "Provides a standardized, extensible execution framework and shortcut-filtered suite for evaluating and training data-science agents across analysis, prediction, and domain-specialized tasks.",
+      "split": "DSBio; 90 tasks",
+      "protocol_version": "arXiv 2601.16344v1 · 2026-01-22 · Table 3, p10; Table 5, p13",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v1 统一框架。分析准确率以实际评测任务为分母；DSBio 为 90 题，论文未明确 DABStep-hard 的实际评测数量。",
+        "en": "V1 shared scaffold. Analysis accuracy divides by evaluated tasks; DSBio has 90 tasks, while DABStep-hard’s evaluated count is not explicitly stated in the paper."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p10; Table 5, p13），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p10; Table 5, p13); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "bio-kimi",
+          "method": "Kimi K2 Instruct · DSBio",
+          "score": 43.33,
+          "date": "2026-01-22",
+          "source": "https://arxiv.org/pdf/2601.16344v1",
+          "source_locator": "Table 3, p. 10",
+          "source_kind": "benchmark-paper",
+          "conditions": "Kimi-K2-Instruct-0905; T=0",
+          "model_id": "kimi-k2",
+          "method_name": "DSBio"
+        },
+        {
+          "id": "bio-sft",
+          "method": "Qwen3-4B-DSGym-SFT-2k · DSBio",
+          "score": 21.11,
+          "date": "2026-01-22",
+          "source": "https://arxiv.org/pdf/2601.16344v1",
+          "source_locator": "Table 5, p. 13",
+          "source_kind": "benchmark-paper",
+          "conditions": "General-analysis SFT; T=0",
+          "model_id": "qwen3-4b",
+          "method_name": "DSGym-SFT-2k · DSBio"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-accuracy-2",
+      "primary": false,
+      "label": {
+        "zh": "DABStep-hard · 准确率（%）",
+        "en": "DABStep-hard · Accuracy (%)"
+      },
+      "task": "Provides a standardized, extensible execution framework and shortcut-filtered suite for evaluating and training data-science agents across analysis, prediction, and domain-specialized tasks.",
+      "split": "DABStep-hard; count unspecified",
+      "protocol_version": "arXiv 2601.16344v1 · 2026-01-22 · Table 3, p10; Table 5, p13",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v1 统一框架。分析准确率以实际评测任务为分母；DSBio 为 90 题，论文未明确 DABStep-hard 的实际评测数量。",
+        "en": "V1 shared scaffold. Analysis accuracy divides by evaluated tasks; DSBio has 90 tasks, while DABStep-hard’s evaluated count is not explicitly stated in the paper."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p10; Table 5, p13），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p10; Table 5, p13); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "dab-sft",
+          "method": "Qwen3-4B-DSGym-SFT-2k · DABStep-hard",
+          "score": 33.07,
+          "date": "2026-01-22",
+          "source": "https://arxiv.org/pdf/2601.16344v1",
+          "source_locator": "Table 5, p. 13",
+          "source_kind": "benchmark-paper",
+          "conditions": "Seed tasks include DABStep; T=0",
+          "model_id": "qwen3-4b",
+          "method_name": "DSGym-SFT-2k · DABStep-hard"
+        },
+        {
+          "id": "dab-gpt",
+          "method": "GPT-4o · DABStep-hard",
+          "score": 7.41,
+          "date": "2026-01-22",
+          "source": "https://arxiv.org/pdf/2601.16344v1",
+          "source_locator": "Table 5, p. 13",
+          "source_kind": "benchmark-paper",
+          "conditions": "gpt-4o-2024-08-06; T=0",
+          "model_id": "gpt-4o",
+          "method_name": "DABStep-hard"
+        }
+      ]
+    }
+  ]
+}

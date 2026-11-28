@@ -36,7 +36,10 @@
           "model": "OpenClaw",
           "score": 34.25,
           "date": "2026-06-03",
-          "source": "https://arxiv.org/abs/2606.04329"
+          "source": "https://arxiv.org/abs/2606.04329",
+          "model_id": null,
+          "method_name": "OpenClaw",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "hermes",
@@ -44,7 +47,10 @@
           "model": "HERMES",
           "score": 66.67,
           "date": "2026-06-03",
-          "source": "https://arxiv.org/abs/2606.04329"
+          "source": "https://arxiv.org/abs/2606.04329",
+          "model_id": null,
+          "method_name": "HERMES",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -80,7 +86,10 @@
           "model": "OpenClaw",
           "score": 17.4,
           "date": "2026-06-03",
-          "source": "https://arxiv.org/abs/2606.04329"
+          "source": "https://arxiv.org/abs/2606.04329",
+          "model_id": null,
+          "method_name": "OpenClaw",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "hermes",
@@ -88,7 +97,10 @@
           "model": "HERMES",
           "score": 64.7,
           "date": "2026-06-03",
-          "source": "https://arxiv.org/abs/2606.04329"
+          "source": "https://arxiv.org/abs/2606.04329",
+          "model_id": null,
+          "method_name": "HERMES",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

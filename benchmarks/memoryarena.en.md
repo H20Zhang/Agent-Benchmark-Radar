@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](memoryarena.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](memoryarena.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/memoryarena.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-02-18†` |
 | **Core Focus** | Evaluates memory inside multi-session Memory-Agent-Environment loops where earlier actions and feedback must be distilled and used to guide later actions. |
 | **Evaluation Facets** | `Long-term recall` · `Memory-driven action` · `User state and personalization` · `Conversation and long histories` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Retrieval quality` · `Execution success` · `Trajectory quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.16313) · [💻 Code](https://github.com/ZexueHe/MemoryArena) · [📚 Citations: 62](https://www.semanticscholar.org/paper/001da1314eb127dd40c6c7bf1f14081ec208978c) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.16313) · [💻 Code](https://github.com/ZexueHe/MemoryArena) · [📊 Results JSON](../data/results/memoryarena.json) · [📚 Citations: 62](https://www.semanticscholar.org/paper/001da1314eb127dd40c6c7bf1f14081ec208978c) |
 | **Related Benchmarks** | [Mem2ActBench](mem2actbench.en.md) · [PAST-Bench](past-bench.en.md) · [WorldMemArena](worldmemarena.en.md) · [DynamicMem](dynamicmem.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memoryarena-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memoryarena-light.svg" />
+  <img alt="MemoryArena primary-track score comparison chart (Shopping SR)" src="../assets/charts/memoryarena-light.svg" width="100%" />
+</picture>
+
+<sub>Shopping SR · 6 recorded entries · 1 backbone model · Best recorded: 0.13 (Long context / Claude Sonnet 4.6) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memoryarena.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

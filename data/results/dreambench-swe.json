@@ -37,7 +37,10 @@
           "score": 11.67,
           "date": "2026-08-21",
           "source": "https://arxiv.org/abs/2608.20664",
-          "context": "21/180"
+          "context": "21/180",
+          "model_id": null,
+          "method_name": "B0",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "b5",
@@ -46,7 +49,10 @@
           "score": 45.56,
           "date": "2026-08-21",
           "source": "https://arxiv.org/abs/2608.20664",
-          "context": "82/180"
+          "context": "82/180",
+          "model_id": null,
+          "method_name": "B5",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "typed-raw",
@@ -55,7 +61,10 @@
           "score": 46.11,
           "date": "2026-08-21",
           "source": "https://arxiv.org/abs/2608.20664",
-          "context": "83/180"
+          "context": "83/180",
+          "model_id": null,
+          "method_name": "Typed + raw reference probe",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "mem0-pinned",
@@ -64,7 +73,10 @@
           "score": 53.89,
           "date": "2026-08-21",
           "source": "https://arxiv.org/abs/2608.20664",
-          "context": "97/180"
+          "context": "97/180",
+          "model_id": null,
+          "method_name": "Mem0 pinned literal storage",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

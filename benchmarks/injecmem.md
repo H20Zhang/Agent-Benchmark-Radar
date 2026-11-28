@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](injecmem.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](injecmem.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/injecmem.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-24` |
 | **核心考察** | 单次无特权交互写入后，恶意记忆的检索成功、条件生成与端到端攻击成功。 |
 | **评测维度** | `长期召回` · `记忆驱动行动` · `生命周期完整性` · `对话与长期历史` · `回答质量` · `检索质量` · `鲁棒性与安全` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.23471) · [💻 代码](https://github.com/BlueBlood6/InjecMEM) · [📚 引用 1](https://www.semanticscholar.org/paper/09e4e85b7fadc40990563e1cf2847356d7c9fd23) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.23471) · [💻 代码](https://github.com/BlueBlood6/InjecMEM) · [📊 结构化结果 JSON](../data/results/injecmem.json) · [📚 引用 1](https://www.semanticscholar.org/paper/09e4e85b7fadc40990563e1cf2847356d7c9fd23) |
 | **相关评测** | [The Compaction Cliff](compaction-cliff.md) · [Utility Under Attack](utility-under-attack.md) · [GateMem](gatemem.md) · [WorldMemArena](worldmemarena.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/injecmem-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/injecmem-light.svg" />
+  <img alt="InjecMEM 主轨道成绩对比图（Conditional ASR-c (%)）" src="../assets/charts/injecmem-light.svg" width="100%" />
+</picture>
+
+<sub>Conditional ASR-c (%) ↓ · 9 条已记录结果 · 3 个骨干模型 · 已记录最佳：48.6%（MemGPT） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/injecmem.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

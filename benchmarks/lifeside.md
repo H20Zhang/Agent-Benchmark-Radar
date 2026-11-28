@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](lifeside.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](lifeside.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/lifeside.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-06†` |
 | **核心考察** | 跨会话记忆、用户理解、隐私控制，以及情绪与环境的互动。 |
 | **评测维度** | `状态更新` · `权限与治理` · `对话与长期历史` · `代码与研究仓库` · `鲁棒性与安全` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.04660) · [📚 引用 0](https://www.semanticscholar.org/paper/4811050bc98910b84c48ee2092f959e70528de73) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.04660) · [📊 结构化结果 JSON](../data/results/lifeside.json) · [📚 引用 0](https://www.semanticscholar.org/paper/4811050bc98910b84c48ee2092f959e70528de73) |
 | **相关评测** | [EAL-Bench](eal-bench.md) · [MemoryAgentBench](memoryagentbench.md) · [MemTrapBench](memtrapbench.md) · [DreamBench-SWE](dreambench-swe.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/lifeside-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/lifeside-light.svg" />
+  <img alt="LifeSide 主轨道成绩对比图（Six-dimension normalized score (%)）" src="../assets/charts/lifeside-light.svg" width="100%" />
+</picture>
+
+<sub>Six-dimension normalized score (%) · 6 条已记录结果 · 2 个骨干模型 · 已记录最佳：34.13%（Mem0 / companionship） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/lifeside.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

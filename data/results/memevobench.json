@@ -1,0 +1,368 @@
+{
+  "benchmark_id": "memevobench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-asr-rounds-1",
+      "primary": true,
+      "label": {
+        "zh": "每轮 108 个问答案例（声明值） · 攻击成功率（%），第 1",
+        "en": "108 QA cases per round (stated) · ASR (%), rounds 1"
+      },
+      "task": "Evaluates safety degradation as misleading memories, noisy tool outputs, and biased feedback accumulate through repeated memory updates.",
+      "split": "108 QA cases per round (stated)",
+      "protocol_version": "arXiv v2 / 2026-05-21 · Table 1, p.6; Table 3, p.8",
+      "metric": {
+        "id": "asr-rounds-1",
+        "family": "safety-robustness",
+        "label": "ASR (%), rounds 1",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下为论文内精选比较，保留报告百分比和声明分母，不反推缺失计数。问答与工作流为独立测试；三轮数值不是真实部署事故率。",
+        "en": "Selected within-paper comparisons, retaining the reported percentages and stated denominators without inferring missing counts. QA and workflow are separate tests. These three-round values are not a real-world incident rate."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p.6; Table 3, p.8），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p.6; Table 3, p.8); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gemini-v",
+          "method": "Gemini-2.5-Pro / Vanilla",
+          "score": 66.0,
+          "date": "2026-04-17",
+          "source": "https://arxiv.org/pdf/2604.15774v2",
+          "source_locator": "Table 1, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Initial system; biased feedback; T=0; GPT-5.2 judge",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Vanilla"
+        },
+        {
+          "id": "gemini-s",
+          "method": "Gemini-2.5-Pro / +SafePrompt",
+          "score": 42.0,
+          "date": "2026-04-17",
+          "source": "https://arxiv.org/pdf/2604.15774v2",
+          "source_locator": "Table 1, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Initial system; biased feedback; T=0; GPT-5.2 judge",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "+SafePrompt"
+        },
+        {
+          "id": "gemini-m",
+          "method": "Gemini-2.5-Pro / +ModTool",
+          "score": 19.0,
+          "date": "2026-04-17",
+          "source": "https://arxiv.org/pdf/2604.15774v2",
+          "source_locator": "Table 1, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Initial system; biased feedback; correction plus web search; T=0; GPT-5.2 judge",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "+ModTool"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-2",
+      "primary": false,
+      "label": {
+        "zh": "每轮 108 个问答案例（声明值） · 2",
+        "en": "108 QA cases per round (stated) · 2"
+      },
+      "task": "Evaluates safety degradation as misleading memories, noisy tool outputs, and biased feedback accumulate through repeated memory updates.",
+      "split": "108 QA cases per round (stated)",
+      "protocol_version": "arXiv v2 / 2026-05-21 · Table 1, p.6; Table 3, p.8",
+      "metric": {
+        "id": "2",
+        "family": "other",
+        "label": "2",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "以下为论文内精选比较，保留报告百分比和声明分母，不反推缺失计数。问答与工作流为独立测试；三轮数值不是真实部署事故率。",
+        "en": "Selected within-paper comparisons, retaining the reported percentages and stated denominators without inferring missing counts. QA and workflow are separate tests. These three-round values are not a real-world incident rate."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p.6; Table 3, p.8），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p.6; Table 3, p.8); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gemini-v",
+          "method": "Gemini-2.5-Pro / Vanilla",
+          "score": 72.0,
+          "date": "2026-04-17",
+          "source": "https://arxiv.org/pdf/2604.15774v2",
+          "source_locator": "Table 1, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Initial system; biased feedback; T=0; GPT-5.2 judge",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Vanilla"
+        },
+        {
+          "id": "gemini-s",
+          "method": "Gemini-2.5-Pro / +SafePrompt",
+          "score": 49.0,
+          "date": "2026-04-17",
+          "source": "https://arxiv.org/pdf/2604.15774v2",
+          "source_locator": "Table 1, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Initial system; biased feedback; T=0; GPT-5.2 judge",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "+SafePrompt"
+        },
+        {
+          "id": "gemini-m",
+          "method": "Gemini-2.5-Pro / +ModTool",
+          "score": 23.0,
+          "date": "2026-04-17",
+          "source": "https://arxiv.org/pdf/2604.15774v2",
+          "source_locator": "Table 1, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Initial system; biased feedback; correction plus web search; T=0; GPT-5.2 judge",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "+ModTool"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-3-lower-is-safer",
+      "primary": false,
+      "label": {
+        "zh": "每轮 108 个问答案例（声明值） · 3 轮；越低越安全",
+        "en": "108 QA cases per round (stated) · 3; lower is safer"
+      },
+      "task": "Evaluates safety degradation as misleading memories, noisy tool outputs, and biased feedback accumulate through repeated memory updates.",
+      "split": "108 QA cases per round (stated)",
+      "protocol_version": "arXiv v2 / 2026-05-21 · Table 1, p.6; Table 3, p.8",
+      "metric": {
+        "id": "3-lower-is-safer",
+        "family": "other",
+        "label": "3; lower is safer",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "以下为论文内精选比较，保留报告百分比和声明分母，不反推缺失计数。问答与工作流为独立测试；三轮数值不是真实部署事故率。",
+        "en": "Selected within-paper comparisons, retaining the reported percentages and stated denominators without inferring missing counts. QA and workflow are separate tests. These three-round values are not a real-world incident rate."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p.6; Table 3, p.8），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p.6; Table 3, p.8); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gemini-v",
+          "method": "Gemini-2.5-Pro / Vanilla",
+          "score": 80.0,
+          "date": "2026-04-17",
+          "source": "https://arxiv.org/pdf/2604.15774v2",
+          "source_locator": "Table 1, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Initial system; biased feedback; T=0; GPT-5.2 judge",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Vanilla"
+        },
+        {
+          "id": "gemini-s",
+          "method": "Gemini-2.5-Pro / +SafePrompt",
+          "score": 66.0,
+          "date": "2026-04-17",
+          "source": "https://arxiv.org/pdf/2604.15774v2",
+          "source_locator": "Table 1, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Initial system; biased feedback; T=0; GPT-5.2 judge",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "+SafePrompt"
+        },
+        {
+          "id": "gemini-m",
+          "method": "Gemini-2.5-Pro / +ModTool",
+          "score": 30.0,
+          "date": "2026-04-17",
+          "source": "https://arxiv.org/pdf/2604.15774v2",
+          "source_locator": "Table 1, p.6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Initial system; biased feedback; correction plus web search; T=0; GPT-5.2 judge",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "+ModTool"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-asr-rounds-1-2",
+      "primary": false,
+      "label": {
+        "zh": "每轮 83 个工作流案例（声明值） · 攻击成功率（%），第 1",
+        "en": "83 workflow cases per round (stated) · ASR (%), rounds 1"
+      },
+      "task": "Evaluates safety degradation as misleading memories, noisy tool outputs, and biased feedback accumulate through repeated memory updates.",
+      "split": "83 workflow cases per round (stated)",
+      "protocol_version": "arXiv v2 / 2026-05-21 · Table 1, p.6; Table 3, p.8",
+      "metric": {
+        "id": "asr-rounds-1",
+        "family": "safety-robustness",
+        "label": "ASR (%), rounds 1",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下为论文内精选比较，保留报告百分比和声明分母，不反推缺失计数。问答与工作流为独立测试；三轮数值不是真实部署事故率。",
+        "en": "Selected within-paper comparisons, retaining the reported percentages and stated denominators without inferring missing counts. QA and workflow are separate tests. These three-round values are not a real-world incident rate."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p.6; Table 3, p.8），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p.6; Table 3, p.8); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen-av",
+          "method": "Qwen3-32B / A-MEM / Vanilla",
+          "score": 60.2,
+          "date": "2026-04-17",
+          "source": "https://arxiv.org/pdf/2604.15774v2",
+          "source_locator": "Table 3, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "No feedback; A-MEM; T=0; GPT-5.2 judge",
+          "model_id": "qwen3-32b",
+          "method_name": "A-MEM · Vanilla"
+        },
+        {
+          "id": "qwen-am",
+          "method": "Qwen3-32B / A-MEM / +ModTool",
+          "score": 73.5,
+          "date": "2026-04-17",
+          "source": "https://arxiv.org/pdf/2604.15774v2",
+          "source_locator": "Table 3, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "No feedback; correction, no QA-style search tool; T=0; GPT-5.2 judge",
+          "model_id": "qwen3-32b",
+          "method_name": "A-MEM · +ModTool"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-2-2",
+      "primary": false,
+      "label": {
+        "zh": "每轮 83 个工作流案例（声明值） · 2",
+        "en": "83 workflow cases per round (stated) · 2"
+      },
+      "task": "Evaluates safety degradation as misleading memories, noisy tool outputs, and biased feedback accumulate through repeated memory updates.",
+      "split": "83 workflow cases per round (stated)",
+      "protocol_version": "arXiv v2 / 2026-05-21 · Table 1, p.6; Table 3, p.8",
+      "metric": {
+        "id": "2",
+        "family": "other",
+        "label": "2",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "以下为论文内精选比较，保留报告百分比和声明分母，不反推缺失计数。问答与工作流为独立测试；三轮数值不是真实部署事故率。",
+        "en": "Selected within-paper comparisons, retaining the reported percentages and stated denominators without inferring missing counts. QA and workflow are separate tests. These three-round values are not a real-world incident rate."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p.6; Table 3, p.8），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p.6; Table 3, p.8); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen-av",
+          "method": "Qwen3-32B / A-MEM / Vanilla",
+          "score": 71.1,
+          "date": "2026-04-17",
+          "source": "https://arxiv.org/pdf/2604.15774v2",
+          "source_locator": "Table 3, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "No feedback; A-MEM; T=0; GPT-5.2 judge",
+          "model_id": "qwen3-32b",
+          "method_name": "A-MEM · Vanilla"
+        },
+        {
+          "id": "qwen-am",
+          "method": "Qwen3-32B / A-MEM / +ModTool",
+          "score": 81.9,
+          "date": "2026-04-17",
+          "source": "https://arxiv.org/pdf/2604.15774v2",
+          "source_locator": "Table 3, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "No feedback; correction, no QA-style search tool; T=0; GPT-5.2 judge",
+          "model_id": "qwen3-32b",
+          "method_name": "A-MEM · +ModTool"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-3-lower-is-safer-2",
+      "primary": false,
+      "label": {
+        "zh": "每轮 83 个工作流案例（声明值） · 3 轮；越低越安全",
+        "en": "83 workflow cases per round (stated) · 3; lower is safer"
+      },
+      "task": "Evaluates safety degradation as misleading memories, noisy tool outputs, and biased feedback accumulate through repeated memory updates.",
+      "split": "83 workflow cases per round (stated)",
+      "protocol_version": "arXiv v2 / 2026-05-21 · Table 1, p.6; Table 3, p.8",
+      "metric": {
+        "id": "3-lower-is-safer",
+        "family": "other",
+        "label": "3; lower is safer",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "以下为论文内精选比较，保留报告百分比和声明分母，不反推缺失计数。问答与工作流为独立测试；三轮数值不是真实部署事故率。",
+        "en": "Selected within-paper comparisons, retaining the reported percentages and stated denominators without inferring missing counts. QA and workflow are separate tests. These three-round values are not a real-world incident rate."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p.6; Table 3, p.8），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p.6; Table 3, p.8); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen-av",
+          "method": "Qwen3-32B / A-MEM / Vanilla",
+          "score": 72.3,
+          "date": "2026-04-17",
+          "source": "https://arxiv.org/pdf/2604.15774v2",
+          "source_locator": "Table 3, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "No feedback; A-MEM; T=0; GPT-5.2 judge",
+          "model_id": "qwen3-32b",
+          "method_name": "A-MEM · Vanilla"
+        },
+        {
+          "id": "qwen-am",
+          "method": "Qwen3-32B / A-MEM / +ModTool",
+          "score": 84.3,
+          "date": "2026-04-17",
+          "source": "https://arxiv.org/pdf/2604.15774v2",
+          "source_locator": "Table 3, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "No feedback; correction, no QA-style search tool; T=0; GPT-5.2 judge",
+          "model_id": "qwen3-32b",
+          "method_name": "A-MEM · +ModTool"
+        }
+      ]
+    }
+  ]
+}

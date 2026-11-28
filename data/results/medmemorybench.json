@@ -1,0 +1,252 @@
+{
+  "benchmark_id": "medmemorybench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-reported-avg-efficient",
+      "primary": true,
+      "label": {
+        "zh": "1,939 题 · 原文平均分（%），精简",
+        "en": "1,939 queries · Reported Avg. (%), Efficient"
+      },
+      "task": "Evaluates streaming accumulation, clinical-state tracking, and memory saturation over long synthetic patient-assistant histories.",
+      "split": "1,939 queries; six task-type accuracies averaged",
+      "protocol_version": "arXiv v1 / 2026-05-12 · Table 2, p.7; Table 2, p.7; Appendix D.2, p.25",
+      "metric": {
+        "id": "reported-avg-efficient",
+        "family": "other",
+        "label": "Reported Avg. (%), Efficient",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下摘选表 2 比较，保留原文数值。精简与混合共享临床问题，但辅助历史和检查点位置可能不同。记忆单元及持久核心记忆不同，默认前五条不等于相同词元暴露。",
+        "en": "Selected Table 2 comparisons, preserving reported values. Efficient and Mixed share clinical questions but differ in auxiliary history and potentially checkpoint placement. Default top-5 does not equal identical token exposure when memory units and persistent core memory differ."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.7; Table 2, p.7; Appendix D.2, p.25），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.7; Table 2, p.7; Appendix D.2, p.25); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "long",
+          "method": "Long-Context",
+          "score": 51.58,
+          "date": "2026-05-12",
+          "source": "https://arxiv.org/pdf/2605.11814v1",
+          "source_locator": "Table 2, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Raw history; 128K context window; GPT-5.1; Claude-4-Sonnet judge where needed",
+          "model_id": null,
+          "method_name": "Long-Context"
+        },
+        {
+          "id": "letta",
+          "method": "Letta",
+          "score": 51.21,
+          "date": "2026-05-12",
+          "source": "https://arxiv.org/pdf/2605.11814v1",
+          "source_locator": "Table 2, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Core memory plus retrieved memory; GPT-5.1; Claude-4-Sonnet judge where needed",
+          "model_id": null,
+          "method_name": "Letta"
+        },
+        {
+          "id": "amem",
+          "method": "A-Mem",
+          "score": 44.84,
+          "date": "2026-05-12",
+          "source": "https://arxiv.org/pdf/2605.11814v1",
+          "source_locator": "Table 2, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Stored memory entries; GPT-5.1; Claude-4-Sonnet judge where needed",
+          "model_id": null,
+          "method_name": "A-Mem"
+        },
+        {
+          "id": "embed",
+          "method": "Embedding",
+          "score": 42.15,
+          "date": "2026-05-12",
+          "source": "https://arxiv.org/pdf/2605.11814v1",
+          "source_locator": "Table 2, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Dense retrieval; BGE-small-v1.5; GPT-5.1; Claude-4-Sonnet judge where needed",
+          "model_id": null,
+          "method_name": "Embedding"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-mixed",
+      "primary": false,
+      "label": {
+        "zh": "1,939 题 · 混合",
+        "en": "1,939 queries · Mixed"
+      },
+      "task": "Evaluates streaming accumulation, clinical-state tracking, and memory saturation over long synthetic patient-assistant histories.",
+      "split": "1,939 queries; six task-type accuracies averaged",
+      "protocol_version": "arXiv v1 / 2026-05-12 · Table 2, p.7; Table 2, p.7; Appendix D.2, p.25",
+      "metric": {
+        "id": "mixed",
+        "family": "other",
+        "label": "Mixed",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "以下摘选表 2 比较，保留原文数值。精简与混合共享临床问题，但辅助历史和检查点位置可能不同。记忆单元及持久核心记忆不同，默认前五条不等于相同词元暴露。",
+        "en": "Selected Table 2 comparisons, preserving reported values. Efficient and Mixed share clinical questions but differ in auxiliary history and potentially checkpoint placement. Default top-5 does not equal identical token exposure when memory units and persistent core memory differ."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.7; Table 2, p.7; Appendix D.2, p.25），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.7; Table 2, p.7; Appendix D.2, p.25); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "long",
+          "method": "Long-Context",
+          "score": 38.75,
+          "date": "2026-05-12",
+          "source": "https://arxiv.org/pdf/2605.11814v1",
+          "source_locator": "Table 2, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Raw history; 128K context window; GPT-5.1; Claude-4-Sonnet judge where needed",
+          "model_id": null,
+          "method_name": "Long-Context"
+        },
+        {
+          "id": "letta",
+          "method": "Letta",
+          "score": 41.55,
+          "date": "2026-05-12",
+          "source": "https://arxiv.org/pdf/2605.11814v1",
+          "source_locator": "Table 2, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Core memory plus retrieved memory; GPT-5.1; Claude-4-Sonnet judge where needed",
+          "model_id": null,
+          "method_name": "Letta"
+        },
+        {
+          "id": "amem",
+          "method": "A-Mem",
+          "score": 29.27,
+          "date": "2026-05-12",
+          "source": "https://arxiv.org/pdf/2605.11814v1",
+          "source_locator": "Table 2, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Stored memory entries; GPT-5.1; Claude-4-Sonnet judge where needed",
+          "model_id": null,
+          "method_name": "A-Mem"
+        },
+        {
+          "id": "embed",
+          "method": "Embedding",
+          "score": 40.78,
+          "date": "2026-05-12",
+          "source": "https://arxiv.org/pdf/2605.11814v1",
+          "source_locator": "Table 2, p.7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Dense retrieval; BGE-small-v1.5; GPT-5.1; Claude-4-Sonnet judge where needed",
+          "model_id": null,
+          "method_name": "Embedding"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-accuracy-efficient",
+      "primary": false,
+      "label": {
+        "zh": "191 道多跳临床推断题 · 准确率（%），精简",
+        "en": "191 multi-hop clinical deduction questions · Accuracy (%), Efficient"
+      },
+      "task": "Evaluates streaming accumulation, clinical-state tracking, and memory saturation over long synthetic patient-assistant histories.",
+      "split": "191 multi-hop clinical deduction questions",
+      "protocol_version": "arXiv v1 / 2026-05-12 · Table 2, p.7; Table 2, p.7; Appendix D.2, p.25",
+      "metric": {
+        "id": "accuracy-efficient",
+        "family": "accuracy",
+        "label": "Accuracy (%), Efficient",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下摘选表 2 比较，保留原文数值。精简与混合共享临床问题，但辅助历史和检查点位置可能不同。记忆单元及持久核心记忆不同，默认前五条不等于相同词元暴露。",
+        "en": "Selected Table 2 comparisons, preserving reported values. Efficient and Mixed share clinical questions but differ in auxiliary history and potentially checkpoint placement. Default top-5 does not equal identical token exposure when memory units and persistent core memory differ."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.7; Table 2, p.7; Appendix D.2, p.25），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.7; Table 2, p.7; Appendix D.2, p.25); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "amem-mcd",
+          "method": "A-Mem / MCD",
+          "score": 31.93,
+          "date": "2026-05-12",
+          "source": "https://arxiv.org/pdf/2605.11814v1",
+          "source_locator": "Table 2, p.7; Appendix D.2, p.25",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5.1; top-5 default; three judge thresholds plus correct conclusion",
+          "model_id": null,
+          "method_name": "A-Mem / MCD"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-mixed-2",
+      "primary": false,
+      "label": {
+        "zh": "191 道多跳临床推断题 · 混合",
+        "en": "191 multi-hop clinical deduction questions · Mixed"
+      },
+      "task": "Evaluates streaming accumulation, clinical-state tracking, and memory saturation over long synthetic patient-assistant histories.",
+      "split": "191 multi-hop clinical deduction questions",
+      "protocol_version": "arXiv v1 / 2026-05-12 · Table 2, p.7; Table 2, p.7; Appendix D.2, p.25",
+      "metric": {
+        "id": "mixed",
+        "family": "other",
+        "label": "Mixed",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "以下摘选表 2 比较，保留原文数值。精简与混合共享临床问题，但辅助历史和检查点位置可能不同。记忆单元及持久核心记忆不同，默认前五条不等于相同词元暴露。",
+        "en": "Selected Table 2 comparisons, preserving reported values. Efficient and Mixed share clinical questions but differ in auxiliary history and potentially checkpoint placement. Default top-5 does not equal identical token exposure when memory units and persistent core memory differ."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.7; Table 2, p.7; Appendix D.2, p.25），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.7; Table 2, p.7; Appendix D.2, p.25); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "amem-mcd",
+          "method": "A-Mem / MCD",
+          "score": 10.8,
+          "date": "2026-05-12",
+          "source": "https://arxiv.org/pdf/2605.11814v1",
+          "source_locator": "Table 2, p.7; Appendix D.2, p.25",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5.1; top-5 default; three judge thresholds plus correct conclusion",
+          "model_id": null,
+          "method_name": "A-Mem / MCD"
+        }
+      ]
+    }
+  ]
+}

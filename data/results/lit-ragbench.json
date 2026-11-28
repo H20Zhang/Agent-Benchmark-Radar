@@ -1,0 +1,131 @@
+{
+  "benchmark_id": "lit-ragbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "弃答正确与过度弃答的取舍",
+        "en": "Correct abstention versus over-abstention"
+      },
+      "task": "Isolates RAG generator behavior on supplied contexts covering Logic, Integration, Table, Reasoning, and Abstention capabilities in Japanese and English.",
+      "split": "Tables 2–3",
+      "protocol_version": "arXiv 2603.06198v1 · Tables 2–3",
+      "metric": {
+        "id": "abstention-accuracy",
+        "family": "safety-robustness",
+        "label": "Abstention accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "均为0–1；Main是54道主任务所属四类别的均值，类别重叠；弃答分母60题，过度弃答分母54题，GPT-4.1裁判。",
+        "en": "All values use a 0–1 scale. Main averages four overlapping categories across fifty-four main tasks; abstention uses sixty tasks and over-abstention fifty-four, with GPT-4.1 judging."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "claude-sonnet-4",
+          "method": "Claude-Sonnet-4",
+          "score": 0.967,
+          "date": "2025-10-22",
+          "source": "https://arxiv.org/pdf/2603.06198v1",
+          "source_locator": "Tables 2–3",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "o4-mini",
+          "method": "o4-mini",
+          "score": 0.9,
+          "date": "2025-10-22",
+          "source": "https://arxiv.org/pdf/2603.06198v1",
+          "source_locator": "Tables 2–3",
+          "source_kind": "benchmark-paper",
+          "model_id": "o4-mini",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gpt-5",
+          "method": "GPT-5",
+          "score": 0.933,
+          "date": "2025-10-22",
+          "source": "https://arxiv.org/pdf/2603.06198v1",
+          "source_locator": "Tables 2–3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "同一模型的语言差异",
+        "en": "Language differences for the same model"
+      },
+      "task": "Isolates RAG generator behavior on supplied contexts covering Logic, Integration, Table, Reasoning, and Abstention capabilities in Japanese and English.",
+      "split": "Tables 2–3",
+      "protocol_version": "arXiv 2603.06198v1 · Tables 2–3",
+      "metric": {
+        "id": "reasoning-accuracy",
+        "family": "accuracy",
+        "label": "Reasoning accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "0–1；每语言114题，推理与表格仅各自重叠子集，过度弃答为54题；英文是同场景翻译，不是独立抽样基准。",
+        "en": "On a 0–1 scale, with 114 tasks per language; reasoning/table scores use their overlapping category subsets and over-abstention fifty-four tasks. English translates the same scenarios rather than an independently sampled benchmark."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "japanese",
+          "method": "Japanese",
+          "score": 0.783,
+          "date": "2025-10-22",
+          "source": "https://arxiv.org/pdf/2603.06198v1",
+          "source_locator": "Tables 2–3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Japanese"
+        },
+        {
+          "id": "english",
+          "method": "English",
+          "score": 0.565,
+          "date": "2025-10-22",
+          "source": "https://arxiv.org/pdf/2603.06198v1",
+          "source_locator": "Tables 2–3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "English"
+        }
+      ]
+    }
+  ]
+}

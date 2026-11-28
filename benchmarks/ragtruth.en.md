@@ -19,6 +19,16 @@
 | **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [DAS-Bench / DAS-Eval](das-bench.en.md) · [DeepResearch Bench](deepresearch-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/ragtruth-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/ragtruth-light.svg" />
+  <img alt="RAGTruth primary-track score comparison chart (Overall F1)" src="../assets/charts/ragtruth-light.svg" width="100%" />
+</picture>
+
+<sub>Overall F1 (%) · 8 recorded entries · 3 backbone models · Best recorded: 78.7% (Fine-tuned / Llama 2 13B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/ragtruth.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 

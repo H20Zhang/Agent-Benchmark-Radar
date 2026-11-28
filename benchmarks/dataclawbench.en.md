@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](dataclawbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](dataclawbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/dataclawbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-05-04†` |
 | **Core Focus** | Evaluates exploratory financial analysis when agents receive little prior guidance and must find, understand, and reason across unfamiliar noisy data before producing verifiable conclusions. |
 | **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.02503) · [💻 Code](https://github.com/GTML-LAB-sysu/DataClaw) · [📦 Data](https://huggingface.co/datasets/GTML-LAB/DataClaw) · [📚 Citations: 0](https://www.semanticscholar.org/paper/52d44ba95a8044cfb8f1f798c63deabefef06855) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.02503) · [💻 Code](https://github.com/GTML-LAB-sysu/DataClaw) · [📦 Data](https://huggingface.co/datasets/GTML-LAB/DataClaw) · [📊 Results JSON](../data/results/dataclawbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/52d44ba95a8044cfb8f1f798c63deabefef06855) |
 | **Related Benchmarks** | [DataSpace](dataspace.en.md) · [DSAgentBench](dsagentbench.en.md) · [Data Exploration Benchmark](data-exploration-benchmark.en.md) · [AgenticDataBench](agenticdatabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/dataclawbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/dataclawbench-light.svg" />
+  <img alt="DataClawBench primary-track score comparison chart (Acc (%))" src="../assets/charts/dataclawbench-light.svg" width="100%" />
+</picture>
+
+<sub>Acc (%) · 3 recorded entries · 3 backbone models · Best recorded: 63.4% (Direct · Claude Opus 4.6) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dataclawbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

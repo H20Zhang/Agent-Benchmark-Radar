@@ -19,6 +19,16 @@
 | **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [StatABench](statabench.en.md) · [TML-Bench](tml-bench.en.md) · [DAComp](dacomp.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/insightbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/insightbench-light.svg" />
+  <img alt="InsightBench primary-track score comparison chart (insight LLaMA-3-Eval)" src="../assets/charts/insightbench-light.svg" width="100%" />
+</picture>
+
+<sub>insight LLaMA-3-Eval (normalized score) · 8 recorded entries · 4 backbone models · Best recorded: 0.6 normalized score (AgentPoirot / GPT-4o) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/insightbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

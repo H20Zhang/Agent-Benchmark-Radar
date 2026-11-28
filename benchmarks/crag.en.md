@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) · [MERRIN](merrin.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/crag-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/crag-light.svg" />
+  <img alt="CRAG primary-track score comparison chart (CRAG Score)" src="../assets/charts/crag-light.svg" width="100%" />
+</picture>
+
+<sub>CRAG Score · 6 recorded entries · Best recorded: 0.309 (db3) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/crag.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 

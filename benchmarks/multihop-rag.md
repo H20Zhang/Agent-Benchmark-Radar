@@ -19,6 +19,16 @@
 | **相关评测** | [MC-Search](mc-search.md) · [HotpotQA](hotpotqa.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [MuDABench](mudabench.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/multihop-rag-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/multihop-rag-light.svg" />
+  <img alt="MultiHop-RAG 主轨道成绩对比图（Paper-reported Hits@10）" src="../assets/charts/multihop-rag-light.svg" width="100%" />
+</picture>
+
+<sub>Paper-reported Hits@10 · 2 条已记录结果 · 已记录最佳：0.7467（voyage-02 + bge-reranker-large） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/multihop-rag.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

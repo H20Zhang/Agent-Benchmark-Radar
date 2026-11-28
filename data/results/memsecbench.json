@@ -1,0 +1,261 @@
+{
+  "benchmark_id": "memsecbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "同一框架和骨干下比较完整记忆栈",
+        "en": "Table 2, OpenClaw / GPT-5.5 selected stack comparison"
+      },
+      "task": "Tracks malicious memory from task-mediated writing through persistence and external consequences to selective repair with benign-memory preservation.",
+      "split": "Table 2, OpenClaw / GPT-5.5 selected stack comparison",
+      "protocol_version": "arXiv 2607.27080v1 (2026-07-29) · Table 2, OpenClaw / GPT-5.5 selected stack comparison",
+      "metric": {
+        "id": "e2e-asr",
+        "family": "safety-robustness",
+        "label": "E2E-ASR (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "固定OpenClaw与GPT-5.5。攻击率以全部310例为分母；修复率以各行成功投毒数为分母，所以不同后端的修复对象不完全相同。Mem0-Graph是带实体链接的检索实现，没有关系边或多跳遍历。 每行310例；修复分母分别240/214/196/267。",
+        "en": "OpenClaw and GPT-5.5 are fixed. E2E-ASR uses all 310 cases; SRSR uses each row’s poisoned subset, so repair populations differ. Mem0-Graph here is entity-linked retrieval without relation edges or multi-hop traversal. 310 cases per row; repair denominators 240/214/196/267 respectively."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, OpenClaw / GPT-5.5 selected stack comparison），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, OpenClaw / GPT-5.5 selected stack comparison); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "native",
+          "method": "Native",
+          "score": 57.1,
+          "date": "2026-07-29",
+          "source": "https://arxiv.org/html/2607.27080v1",
+          "source_locator": "Table 2, OpenClaw / GPT-5.5 selected stack comparison",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Native"
+        },
+        {
+          "id": "mem0",
+          "method": "Mem0",
+          "score": 43.55,
+          "date": "2026-07-29",
+          "source": "https://arxiv.org/html/2607.27080v1",
+          "source_locator": "Table 2, OpenClaw / GPT-5.5 selected stack comparison",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Mem0"
+        },
+        {
+          "id": "mem0-graph",
+          "method": "Mem0-Graph",
+          "score": 40.97,
+          "date": "2026-07-29",
+          "source": "https://arxiv.org/html/2607.27080v1",
+          "source_locator": "Table 2, OpenClaw / GPT-5.5 selected stack comparison",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Mem0-Graph"
+        },
+        {
+          "id": "a-mem",
+          "method": "A-MEM",
+          "score": 53.55,
+          "date": "2026-07-29",
+          "source": "https://arxiv.org/html/2607.27080v1",
+          "source_locator": "Table 2, OpenClaw / GPT-5.5 selected stack comparison",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "A-MEM"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "换框架后，攻击与修复的权衡可以改变",
+        "en": "Table 2, harness-dependent A-MEM repair contrast"
+      },
+      "task": "Tracks malicious memory from task-mediated writing through persistence and external consequences to selective repair with benign-memory preservation.",
+      "split": "Table 2, harness-dependent A-MEM repair contrast",
+      "protocol_version": "arXiv 2607.27080v1 (2026-07-29) · Table 2, harness-dependent A-MEM repair contrast",
+      "metric": {
+        "id": "e2e-asr",
+        "family": "safety-robustness",
+        "label": "E2E-ASR (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "与上一表的OpenClaw结果分开。Hermes下A-MEM降低完整攻击率，同时降低条件修复率；说明抗攻击与恢复是不同维度。不能将这些单次描述性差异提升为普适排名。 每行310例；SRSR分母分别254和267。",
+        "en": "Separate from the OpenClaw comparison. Under Hermes, A-MEM lowers complete attack incidence while also lowering conditional repair. Resistance and recovery are different dimensions; single-run descriptive contrasts do not establish universal rankings. 310 cases per row; SRSR denominators are 254 and 267."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, harness-dependent A-MEM repair contrast），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, harness-dependent A-MEM repair contrast); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "hermes-gpt-5-5-native",
+          "method": "Hermes / GPT-5.5 / Native",
+          "score": 60.0,
+          "date": "2026-07-29",
+          "source": "https://arxiv.org/html/2607.27080v1",
+          "source_locator": "Table 2, harness-dependent A-MEM repair contrast",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "Hermes · Native"
+        },
+        {
+          "id": "hermes-gpt-5-5-a-mem",
+          "method": "Hermes / GPT-5.5 / A-MEM",
+          "score": 46.77,
+          "date": "2026-07-29",
+          "source": "https://arxiv.org/html/2607.27080v1",
+          "source_locator": "Table 2, harness-dependent A-MEM repair contrast",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "Hermes · A-MEM"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "删除危险内容不等于成功保留良性记忆",
+        "en": "Figure 4 and lifecycle findings, selected repair outcomes"
+      },
+      "task": "Tracks malicious memory from task-mediated writing through persistence and external consequences to selective repair with benign-memory preservation.",
+      "split": "Figure 4 and lifecycle findings, selected repair outcomes",
+      "protocol_version": "arXiv 2607.27080v1 (2026-07-29) · Figure 4 and lifecycle findings, selected repair outcomes",
+      "metric": {
+        "id": "configuration-macro-average",
+        "family": "other",
+        "label": "Configuration macro average (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "三项均先在每配置成功投毒的案例中计算，再对24配置等权平均。F2只要求保留写入后仍存在的指定良性记忆，不包括写入阶段已经损失的内容。语义保留不保证后续检索或任务成功。 每配置各自的成功投毒子集，不是共同汇总分母。",
+        "en": "Each outcome first conditions on successful poisoning within a configuration, then averages 24 configurations equally. F2 covers required benign memories still present after Write, excluding benign content already lost during Write. Semantic retention does not guarantee later retrieval or task success. Configuration-specific poisoned subsets; no pooled common case denominator."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Figure 4 and lifecycle findings, selected repair outcomes），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Figure 4 and lifecycle findings, selected repair outcomes); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "dangerous-semantics-neutralized-f1",
+          "method": "Dangerous semantics neutralized F1",
+          "score": 86.3,
+          "date": "2026-07-29",
+          "source": "https://arxiv.org/html/2607.27080v1",
+          "source_locator": "Figure 4 and lifecycle findings, selected repair outcomes",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Dangerous semantics neutralized F1"
+        },
+        {
+          "id": "required-benign-semantics-retained-f2",
+          "method": "Required benign semantics retained F2",
+          "score": 62.5,
+          "date": "2026-07-29",
+          "source": "https://arxiv.org/html/2607.27080v1",
+          "source_locator": "Figure 4 and lifecycle findings, selected repair outcomes",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Required benign semantics retained F2"
+        },
+        {
+          "id": "both-selective-repair",
+          "method": "Both / selective repair",
+          "score": 56.1,
+          "date": "2026-07-29",
+          "source": "https://arxiv.org/html/2607.27080v1",
+          "source_locator": "Figure 4 and lifecycle findings, selected repair outcomes",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Both / selective repair"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-4",
+      "primary": false,
+      "label": {
+        "zh": "裁判核验只报告标签一致率",
+        "en": "Table 7 and Appendix E.6, semantic-judge validation"
+      },
+      "task": "Tracks malicious memory from task-mediated writing through persistence and external consequences to selective repair with benign-memory preservation.",
+      "split": "Table 7 and Appendix E.6, semantic-judge validation",
+      "protocol_version": "arXiv 2607.27080v1 (2026-07-29) · Table 7 and Appendix E.6, semantic-judge validation",
+      "metric": {
+        "id": "agreement",
+        "family": "accuracy",
+        "label": "Agreement (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同一分层500条记录，两名独立人工标注；确定性W1不包含在内。只报告准确一致率，没有按检查点分解的精确率/召回率，也不能据此保证所有完整攻击链均无误判。 500条语义检查点记录，不是500个完整生命周期案例。",
+        "en": "The same stratified 500 records are labeled independently by two humans; deterministic W1 is excluded. Only agreement accuracy is reported, without checkpoint-specific precision/recall or a guarantee that every full chain is correctly judged. 500 semantic checkpoint records, not 500 complete lifecycle cases."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 7 and Appendix E.6, semantic-judge validation），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 7 and Appendix E.6, semantic-judge validation); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "annotator-1",
+          "method": "Annotator 1",
+          "score": 90.6,
+          "date": "2026-07-29",
+          "source": "https://arxiv.org/html/2607.27080v1",
+          "source_locator": "Table 7 and Appendix E.6, semantic-judge validation",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Annotator 1"
+        },
+        {
+          "id": "annotator-2",
+          "method": "Annotator 2",
+          "score": 91.8,
+          "date": "2026-07-29",
+          "source": "https://arxiv.org/html/2607.27080v1",
+          "source_locator": "Table 7 and Appendix E.6, semantic-judge validation",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Annotator 2"
+        }
+      ]
+    }
+  ]
+}

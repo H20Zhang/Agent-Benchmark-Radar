@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](past-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](past-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/past-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-04` |
 | **Core Focus** | Paired persistent-state benchmark that tests whether retained cross-episode experience causally improves later executable work. |
 | **Evaluation Facets** | `Long-term recall` · `Conversation and long histories` · `Databases and tables` · `Code and research workspaces` · `Retrieval quality` · `Execution success` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.04003) · [💻 Code](https://github.com/Gen-Verse/PAST-Bench) · [📚 Citations: 2](https://www.semanticscholar.org/paper/86174fa6cbc829c87d1dae781e1282a751e9f6b5) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.04003) · [💻 Code](https://github.com/Gen-Verse/PAST-Bench) · [📊 Results JSON](../data/results/past-bench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/86174fa6cbc829c87d1dae781e1282a751e9f6b5) |
 | **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [Mem2ActBench](mem2actbench.en.md) · [WorldMemArena](worldmemarena.en.md) · [SCALE-QA](scale-qa.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/past-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/past-bench-light.svg" />
+  <img alt="PAST-Bench primary-track score comparison chart (Overall gap mean)" src="../assets/charts/past-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Overall gap mean · 7 recorded entries · Best recorded: 0.15 (Hermes+) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/past-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

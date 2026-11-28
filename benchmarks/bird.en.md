@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [Spider 2.0](spider-2.en.md) · [DA-Code](da-code.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/bird-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/bird-light.svg" />
+  <img alt="BIRD primary-track score comparison chart (Execution Accuracy)" src="../assets/charts/bird-light.svg" width="100%" />
+</picture>
+
+<sub>Execution Accuracy (%) · 10 recorded entries · 1 backbone model · Best recorded: 81.95% (AskData / GPT-4o) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/bird.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 

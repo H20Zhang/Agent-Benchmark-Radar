@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](locomo-plus.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](locomo-plus.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/locomo-plus.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-02-11` |
 | **Core Focus** | Evaluates cognitive memory where agents must retain and apply latent user constraints even when later cues are semantically disconnected. |
 | **Evaluation Facets** | `Long-term recall` · `User state and personalization` · `Conversation and long histories` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1150/) · [💻 Code](https://github.com/xjtuleeyf/Locomo-Plus) · [📚 Citations: 8](https://www.semanticscholar.org/paper/301809842a80f6231a8d00883f92290b62e65d97) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1150/) · [💻 Code](https://github.com/xjtuleeyf/Locomo-Plus) · [📊 Results JSON](../data/results/locomo-plus.json) · [📚 Citations: 8](https://www.semanticscholar.org/paper/301809842a80f6231a8d00883f92290b62e65d97) |
 | **Related Benchmarks** | [InMind](inmind.en.md) · [MemoryArena](memoryarena.en.md) · [PerMemSafe](permemsafe.en.md) · [ImplicitMemBench](implicitmembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/locomo-plus-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/locomo-plus-light.svg" />
+  <img alt="LoCoMo-Plus primary-track score comparison chart (Binary memory-awareness success (%))" src="../assets/charts/locomo-plus-light.svg" width="100%" />
+</picture>
+
+<sub>Binary memory-awareness success (%) · 4 recorded entries · 2 backbone models · Best recorded: 26.06% (cognitive / Gemini 2.5 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/locomo-plus.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

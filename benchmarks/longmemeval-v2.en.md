@@ -19,6 +19,16 @@
 | **Related Benchmarks** | [MEMLENS](memlens.en.md) · [LoCoMo](locomo.en.md) · [WorldMemArena](worldmemarena.en.md) · [LongMemEval](longmemeval.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/longmemeval-v2-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/longmemeval-v2-light.svg" />
+  <img alt="LongMemEval-V2 primary-track score comparison chart (Accuracy)" src="../assets/charts/longmemeval-v2-light.svg" width="100%" />
+</picture>
+
+<sub>Accuracy (%) · 24 recorded entries · Best recorded: 74.9% (AgentRunbook-C) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/longmemeval-v2.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

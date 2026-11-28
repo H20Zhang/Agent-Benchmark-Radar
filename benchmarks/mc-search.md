@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](mc-search.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](mc-search.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/mc-search.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-02-22†` |
 | **核心考察** | 考察多模态搜索规划、模态选择、逐跳证据检索和长链推理一致性。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `迭代式搜索` · `多模态检索` · `轨迹诊断` · `语料状态与反馈` · `文档与语料库` · `代码与研究仓库` · `多模态与 GUI` · `回答质量` · `检索质量` · `轨迹质量` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.00873) · [💻 代码](https://github.com/YennNing/MC-Search) · [📦 数据](https://huggingface.co/datasets/YennNing/MC-Search) · [📚 引用 9](https://www.semanticscholar.org/paper/45bce40ccf1997b960f08fc1f03d276ff3128c34) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.00873) · [💻 代码](https://github.com/YennNing/MC-Search) · [📦 数据](https://huggingface.co/datasets/YennNing/MC-Search) · [📊 结构化结果 JSON](../data/results/mc-search.json) · [📚 引用 9](https://www.semanticscholar.org/paper/45bce40ccf1997b960f08fc1f03d276ff3128c34) |
 | **相关评测** | [MERRIN](merrin.md) · [VisDocAgentBench](visdocagentbench.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [Bright-Pro](bright-pro.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mc-search-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mc-search-light.svg" />
+  <img alt="MC-Search 主轨道成绩对比图（Answer F1）" src="../assets/charts/mc-search-light.svg" width="100%" />
+</picture>
+
+<sub>Answer F1 · 4 条已记录结果 · 已记录最佳：45.7 F1（Search-Align） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mc-search.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

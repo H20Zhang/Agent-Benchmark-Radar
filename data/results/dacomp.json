@@ -1,0 +1,127 @@
+{
+  "benchmark_id": "dacomp",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "英文 DE 轨道选定结果（Table 3）",
+        "en": "Selected English DE results (Table 3)"
+      },
+      "task": "Benchmarks both repository-level data engineering and open-ended data analysis to cover a broader data-intelligence lifecycle.",
+      "split": "Table3 PDFp6;§2.2;AppendixA.1 pp16–17;B.2 pp22–23",
+      "protocol_version": "arXiv 2512.04324v1 · 2025-12-03 · Table3 PDFp6;§2.2;AppendixA.1 pp16–17;B.2 pp22–23",
+      "metric": {
+        "id": "de-score",
+        "family": "quality",
+        "label": "DE Score",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "英文轨道：30 实现、50 演化；工程总分还包括 30 架构题。CS/CFS 为加权分数；SR@8 为八次尝试指标，正文全组件正确定义与附录 CFS≥80 阈值冲突，不能称为严格全对率。",
+        "en": "English track: 30 implementation and 50 evolution tasks; engineering total also includes 30 architecture tasks. CS/CFS are weighted scores; SR@8 uses eight attempts, with a conflict between strict main-text success and Appendix CFS≥80. Do not call it strict perfect-task success."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table3 PDFp6;§2.2;AppendixA.1 pp16–17;B.2 pp22–23），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table3 PDFp6;§2.2;AppendixA.1 pp16–17;B.2 pp22–23); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-5",
+          "method": "GPT-5",
+          "score": 43.45,
+          "date": "2025-12-01",
+          "source": "https://arxiv.org/pdf/2512.04324v1",
+          "source_locator": "Table3 PDFp6;§2.2;AppendixA.1 pp16–17;B.2 pp22–23",
+          "source_kind": "benchmark-paper",
+          "model": "GPT-5",
+          "model_id": "gpt-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-coder",
+          "method": "Qwen3-Coder",
+          "score": 32.8,
+          "date": "2025-12-01",
+          "source": "https://arxiv.org/pdf/2512.04324v1",
+          "source_locator": "Table3 PDFp6;§2.2;AppendixA.1 pp16–17;B.2 pp22–23",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-Coder",
+          "model_id": "qwen3-coder",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "英文 100 题分析轨道（Table 5）",
+        "en": "English 100-task analysis track (Table 5)"
+      },
+      "task": "Benchmarks both repository-level data engineering and open-ended data analysis to cover a broader data-intelligence lifecycle.",
+      "split": "§2.2,§3.1;Table5 PDFp7;AppendixA.3/B.1",
+      "protocol_version": "arXiv 2512.04324v1 · 2025-12-03 · §2.2,§3.1;Table5 PDFp7;AppendixA.3/B.1",
+      "metric": {
+        "id": "da-score-reported-0100",
+        "family": "quality",
+        "label": "DA Score (reported 0–100)",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "英文分析轨道 100 题；0.6 归一化规则分+0.4 GSB；Gemini-2.5-Flash 裁判；保留作者报告的变动范围，不是二元任务正确率。",
+        "en": "100 English analysis tasks; 0.6 normalized rubric +0.4 GSB; Gemini-2.5-Flash judge; reported variability retained; not binary task accuracy."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（§2.2,§3.1;Table5 PDFp7;AppendixA.3/B.1），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (§2.2,§3.1;Table5 PDFp7;AppendixA.3/B.1); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-openhands",
+          "method": "GPT-5 / OpenHands",
+          "score": 46.99,
+          "date": "2025-12-01",
+          "source": "https://arxiv.org/pdf/2512.04324v1",
+          "source_locator": "§2.2,§3.1;Table5 PDFp7;AppendixA.3/B.1",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "gpt-5-da-agent",
+          "method": "GPT-5 / DA-Agent",
+          "score": 50.84,
+          "date": "2025-12-01",
+          "source": "https://arxiv.org/pdf/2512.04324v1",
+          "source_locator": "§2.2,§3.1;Table5 PDFp7;AppendixA.3/B.1",
+          "source_kind": "benchmark-paper",
+          "standard_deviation": 3.12,
+          "model_id": "gpt-5",
+          "method_name": "DA-Agent"
+        },
+        {
+          "id": "kimi-k2-da-agent",
+          "method": "Kimi-K2 / DA-Agent",
+          "score": 41.89,
+          "date": "2025-12-01",
+          "source": "https://arxiv.org/pdf/2512.04324v1",
+          "source_locator": "§2.2,§3.1;Table5 PDFp7;AppendixA.3/B.1",
+          "source_kind": "benchmark-paper",
+          "standard_deviation": 1.78,
+          "model_id": "kimi-k2",
+          "method_name": "DA-Agent"
+        }
+      ]
+    }
+  ]
+}

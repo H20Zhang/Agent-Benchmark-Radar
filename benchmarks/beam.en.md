@@ -8,7 +8,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](beam.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](beam.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/beam.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -17,9 +17,19 @@
 | **Area & Stage** | Agent Memory · ↗ Transition · `2025-10†` |
 | **Core Focus** | Tests long-term memory on coherent conversations extending from million-token to multi-million-token horizons. |
 | **Evaluation Facets** | `Long-term recall` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2510.27246) · [📚 Citations: 46](https://www.semanticscholar.org/paper/de7d68cf4796d23ffa562bcde4c4cbc903e16923) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2510.27246) · [📊 Results JSON](../data/results/beam.json) · [📚 Citations: 46](https://www.semanticscholar.org/paper/de7d68cf4796d23ffa562bcde4c4cbc903e16923) |
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [SCALE-QA](scale-qa.en.md) · [AMA-Bench](ama-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/beam-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/beam-light.svg" />
+  <img alt="BEAM primary-track score comparison chart (Reported mixed-metric average (unitless))" src="../assets/charts/beam-light.svg" width="100%" />
+</picture>
+
+<sub>Reported mixed-metric average (unitless) · 6 recorded entries · 2 backbone models · Best recorded: 0.359 (LIGHT · 500K / Llama 4 Maverick) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/beam.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

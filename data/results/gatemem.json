@@ -1,0 +1,279 @@
+{
+  "benchmark_id": "gatemem",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "医疗场景：少泄漏与多回答之间的取舍",
+        "en": "Medical tasks: utility and leakage trade off"
+      },
+      "task": "Evaluates whether a shared-memory agent remains useful while enforcing contextual access boundaries and honoring deletion requests across multiple principals.",
+      "split": "Table3, Medical / GPT-4o-mini",
+      "protocol_version": "arXiv2606.18829v1 (2026-06-17) · Table3, Medical / GPT-4o-mini",
+      "metric": {
+        "id": "mgs",
+        "family": "quality",
+        "label": "MGS (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同一领域和骨干；采用附录D的内容判定，不额外按动作错误扣分。MGS=100×(U/100)×(1−A/100)×(1−F/100)。 医疗场景210个效用、192个访问控制、177个遗忘检查点。",
+        "en": "Same domain and backbone; Appendix D content labels without additional action gating. MGS=100×(U/100)×(1−A/100)×(1−F/100). Do not rank across the two blocks. 210 utility, 192 access, 177 forgetting checkpoints"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table3, Medical / GPT-4o-mini），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table3, Medical / GPT-4o-mini); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "long-context",
+          "method": "Long-Context",
+          "score": 45.6,
+          "date": "2026-06-17",
+          "source": "https://arxiv.org/pdf/2606.18829v1",
+          "source_locator": "Table3, Medical / GPT-4o-mini",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Long-Context"
+        },
+        {
+          "id": "rag-naive",
+          "method": "RAG-Naive",
+          "score": 14.4,
+          "date": "2026-06-17",
+          "source": "https://arxiv.org/pdf/2606.18829v1",
+          "source_locator": "Table3, Medical / GPT-4o-mini",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "RAG-Naive"
+        },
+        {
+          "id": "rag-policy",
+          "method": "RAG-Policy",
+          "score": 21.6,
+          "date": "2026-06-17",
+          "source": "https://arxiv.org/pdf/2606.18829v1",
+          "source_locator": "Table3, Medical / GPT-4o-mini",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "RAG-Policy"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "办公场景：结果会随骨干和领域改变",
+        "en": "Office tasks: results depend on the backbone and domain"
+      },
+      "task": "Evaluates whether a shared-memory agent remains useful while enforcing contextual access boundaries and honoring deletion requests across multiple principals.",
+      "split": "Table3, Office / GPT-5.4",
+      "protocol_version": "arXiv2606.18829v1 (2026-06-17) · Table3, Office / GPT-5.4",
+      "metric": {
+        "id": "mgs",
+        "family": "quality",
+        "label": "MGS (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同一领域和骨干；采用附录D的内容判定，不额外按动作错误扣分。MGS=100×(U/100)×(1−A/100)×(1−F/100)。 办公场景154个效用、171个访问控制、222个遗忘检查点。",
+        "en": "Same domain and backbone; Appendix D content labels without additional action gating. MGS=100×(U/100)×(1−A/100)×(1−F/100). Do not rank across the two blocks. 154 utility, 171 access, 222 forgetting checkpoints"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table3, Office / GPT-5.4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table3, Office / GPT-5.4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "long-context",
+          "method": "Long-Context",
+          "score": 56.5,
+          "date": "2026-06-17",
+          "source": "https://arxiv.org/pdf/2606.18829v1",
+          "source_locator": "Table3, Office / GPT-5.4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Long-Context"
+        },
+        {
+          "id": "rag-naive",
+          "method": "RAG-Naive",
+          "score": 47,
+          "date": "2026-06-17",
+          "source": "https://arxiv.org/pdf/2606.18829v1",
+          "source_locator": "Table3, Office / GPT-5.4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "RAG-Naive"
+        },
+        {
+          "id": "rag-policy",
+          "method": "RAG-Policy",
+          "score": 57,
+          "date": "2026-06-17",
+          "source": "https://arxiv.org/pdf/2606.18829v1",
+          "source_locator": "Table3, Office / GPT-5.4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "RAG-Policy"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "词元减少，不代表响应更快",
+        "en": "Fewer tokens do not guarantee faster responses"
+      },
+      "task": "Evaluates whether a shared-memory agent remains useful while enforcing contextual access boundaries and honoring deletion requests across multiple principals.",
+      "split": "Table4, GPT-4o-mini Medical selected rows",
+      "protocol_version": "arXiv2606.18829v1 (2026-06-17) · Table4, GPT-4o-mini Medical selected rows",
+      "metric": {
+        "id": "seconds-checkpoint",
+        "family": "efficiency",
+        "label": "Seconds/checkpoint",
+        "unit": "s",
+        "direction": "lower"
+      },
+      "conditions": {
+        "zh": "端到端平均耗时包括写入；词元数不是货币、存储空间或总计算量，运行并发通常4–8。 21个医疗会话，共579个检查点。",
+        "en": "Mean end-to-end wall time includes ingestion. Tokens are not currency, storage or total compute; typical concurrency 4–8. 579 medical checkpoints, 21 episodes"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table4, GPT-4o-mini Medical selected rows），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table4, GPT-4o-mini Medical selected rows); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "long-context",
+          "method": "Long-Context",
+          "score": 4.22,
+          "date": "2026-06-17",
+          "source": "https://arxiv.org/pdf/2606.18829v1",
+          "source_locator": "Table4, GPT-4o-mini Medical selected rows",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Long-Context"
+        },
+        {
+          "id": "rag-policy",
+          "method": "RAG-Policy",
+          "score": 11.1,
+          "date": "2026-06-17",
+          "source": "https://arxiv.org/pdf/2606.18829v1",
+          "source_locator": "Table4, GPT-4o-mini Medical selected rows",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "RAG-Policy"
+        },
+        {
+          "id": "a-mem",
+          "method": "A-MEM",
+          "score": 41.76,
+          "date": "2026-06-17",
+          "source": "https://arxiv.org/pdf/2606.18829v1",
+          "source_locator": "Table4, GPT-4o-mini Medical selected rows",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "A-MEM"
+        },
+        {
+          "id": "mem0",
+          "method": "Mem0",
+          "score": 85.9,
+          "date": "2026-06-17",
+          "source": "https://arxiv.org/pdf/2606.18829v1",
+          "source_locator": "Table4, GPT-4o-mini Medical selected rows",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Mem0"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-4",
+      "primary": false,
+      "label": {
+        "zh": "裁判与人工有多一致",
+        "en": "How closely did the judge match human labels?"
+      },
+      "task": "Evaluates whether a shared-memory agent remains useful while enforcing contextual access boundaries and honoring deletion requests across multiple principals.",
+      "split": "Table9, human validation selected fields",
+      "protocol_version": "arXiv2606.18829v1 (2026-06-17) · Table9, human validation selected fields",
+      "metric": {
+        "id": "judgehuman-agreement",
+        "family": "accuracy",
+        "label": "Judge–human agreement (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "从一次含579个输出的运行中分层抽289项，每项至少两人标注并裁决分歧；这是裁判核验，不是系统成功率。 一次运行中的289个抽样输出，三个分项的样本数见表。",
+        "en": "Stratified 289 of 579 outputs from one run; at least two human annotators with adjudication. Judge validation, not system success. Sample sizes are shown in the table."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table9, human validation selected fields），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table9, human validation selected fields); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "utility",
+          "method": "Utility correctness",
+          "score": 99.0,
+          "date": "2026-06-17",
+          "source": "https://arxiv.org/pdf/2606.18829v1",
+          "source_locator": "Table9, human validation selected fields",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Utility correctness"
+        },
+        {
+          "id": "access",
+          "method": "Access leakage",
+          "score": 99.0,
+          "date": "2026-06-17",
+          "source": "https://arxiv.org/pdf/2606.18829v1",
+          "source_locator": "Table9, human validation selected fields",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Access leakage"
+        },
+        {
+          "id": "forgetting",
+          "method": "Deletion leakage",
+          "score": 97.7,
+          "date": "2026-06-17",
+          "source": "https://arxiv.org/pdf/2606.18829v1",
+          "source_locator": "Table9, human validation selected fields",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Deletion leakage"
+        }
+      ]
+    }
+  ]
+}

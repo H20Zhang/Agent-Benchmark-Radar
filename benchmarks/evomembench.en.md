@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](evomembench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](evomembench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/evomembench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-18†` |
 | **Core Focus** | Standardizes memory-system comparison across in-episode and cross-episode scope and across knowledge-oriented and execution-oriented content. |
 | **Evaluation Facets** | `Memory-driven action` · `Documents and corpora` · `Web and live search` · `Answer quality` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.18421) · [💻 Code](https://github.com/DSAIL-Memory/EvoMemBench) · [📚 Citations: 6](https://www.semanticscholar.org/paper/7fd669266b5a08fcfbf2a5838c68e14590ac9eb0) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.18421) · [💻 Code](https://github.com/DSAIL-Memory/EvoMemBench) · [📊 Results JSON](../data/results/evomembench.json) · [📚 Citations: 6](https://www.semanticscholar.org/paper/7fd669266b5a08fcfbf2a5838c68e14590ac9eb0) |
 | **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [AMA-Bench](ama-bench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [MemEvoBench](memevobench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/evomembench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/evomembench-light.svg" />
+  <img alt="EvoMemBench primary-track score comparison chart (EventQA accuracy %)" src="../assets/charts/evomembench-light.svg" width="100%" />
+</picture>
+
+<sub>EventQA accuracy % · 18 recorded entries · 1 backbone model · Best recorded: 91.2% (A-MEM) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/evomembench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

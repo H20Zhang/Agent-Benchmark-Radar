@@ -19,6 +19,16 @@
 | **相关评测** | [Bright-Pro](bright-pro.md) · [BEIR](beir.md) · [BrowseComp-Plus](browsecomp-plus.md) · [EnterpriseRAG-Bench](enterpriserag-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/bright-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/bright-light.svg" />
+  <img alt="BRIGHT 主轨道成绩对比图（nDCG@10）" src="../assets/charts/bright-light.svg" width="100%" />
+</picture>
+
+<sub>nDCG@10 · 5 条已记录结果 · 已记录最佳：66.9（Mira-Reasoning-Retrieval） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/bright.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

@@ -21,6 +21,16 @@
 | **相关评测** | [Spider 2.0](spider-2.md) · [DataSciBench](datascibench.md) · [KramaBench](kramabench.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/dabstep-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/dabstep-light.svg" />
+  <img alt="DABstep 主轨道成绩对比图（Hard accuracy）" src="../assets/charts/dabstep-light.svg" width="100%" />
+</picture>
+
+<sub>Hard accuracy (%) · 6 条已记录结果 · 3 个骨干模型 · 已记录最佳：14.55%（Reasoning baseline / o4-mini） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/dabstep.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

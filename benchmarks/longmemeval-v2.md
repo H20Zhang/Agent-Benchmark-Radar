@@ -19,6 +19,16 @@
 | **相关评测** | [MEMLENS](memlens.md) · [LoCoMo](locomo.md) · [WorldMemArena](worldmemarena.md) · [LongMemEval](longmemeval.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/longmemeval-v2-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/longmemeval-v2-light.svg" />
+  <img alt="LongMemEval-V2 主轨道成绩对比图（Accuracy）" src="../assets/charts/longmemeval-v2-light.svg" width="100%" />
+</picture>
+
+<sub>Accuracy (%) · 24 条已记录结果 · 已记录最佳：74.9%（AgentRunbook-C） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/longmemeval-v2.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

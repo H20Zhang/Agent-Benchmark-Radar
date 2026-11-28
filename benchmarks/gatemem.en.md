@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](gatemem.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](gatemem.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/gatemem.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-06-17†` |
 | **Core Focus** | Evaluates whether a shared-memory agent remains useful while enforcing contextual access boundaries and honoring deletion requests across multiple principals. |
 | **Evaluation Facets** | `Long-term recall` · `Structured memory` · `Authority and governance` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.18829) · [💻 Code](https://github.com/rzhub/GateMem) · [📦 Data](https://huggingface.co/datasets/Ray368/GateMem) · [📚 Citations: 1](https://www.semanticscholar.org/paper/a524f9cbffc89db36eb8afae61b3d4e3d33b0ccb) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.18829) · [💻 Code](https://github.com/rzhub/GateMem) · [📦 Data](https://huggingface.co/datasets/Ray368/GateMem) · [📊 Results JSON](../data/results/gatemem.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/a524f9cbffc89db36eb8afae61b3d4e3d33b0ccb) |
 | **Related Benchmarks** | [The Compaction Cliff](compaction-cliff.en.md) · [InjecMEM](injecmem.en.md) · [Utility Under Attack](utility-under-attack.en.md) · [MemoryAgentBench](memoryagentbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/gatemem-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/gatemem-light.svg" />
+  <img alt="GateMem primary-track score comparison chart (MGS (%))" src="../assets/charts/gatemem-light.svg" width="100%" />
+</picture>
+
+<sub>MGS (%) · 13 recorded entries · Best recorded: 45.6% (Long-Context) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/gatemem.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

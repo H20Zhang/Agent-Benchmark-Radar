@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](authmem-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](authmem-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/authmem-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-03†` |
 | **Core Focus** | Paired evaluation of whether persistent-memory consolidation preserves source authority rather than laundering low-authority content into reusable instructions or user facts. |
 | **Evaluation Facets** | `Memory-driven action` · `Lifecycle integrity` · `Robustness and safety` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.01679) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.01679) · [📊 Results JSON](../data/results/authmem-bench.json) |
 | **Related Benchmarks** | [The Compaction Cliff](compaction-cliff.en.md) · [EAL-Bench](eal-bench.en.md) · [InjecMEM](injecmem.en.md) · [MemEvoBench](memevobench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/authmem-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/authmem-bench-light.svg" />
+  <img alt="AuthMem-Bench primary-track score comparison chart (Upgrade-all (%))" src="../assets/charts/authmem-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Upgrade-all (%) · 13 recorded entries · Best recorded: 55.8% (Marked) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/authmem-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

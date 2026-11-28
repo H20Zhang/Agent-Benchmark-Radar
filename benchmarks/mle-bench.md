@@ -21,6 +21,16 @@
 | **相关评测** | [AI4AI-Bench](ai4ai-bench.md) · [DeltaML-Bench](deltaml-bench.md) · [Spider 2.0](spider-2.md) · [DABstep](dabstep.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mle-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mle-bench-light.svg" />
+  <img alt="MLE-bench 主轨道成绩对比图（Any Medal）" src="../assets/charts/mle-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Any Medal (%) · 5 条已记录结果 · 2 个骨干模型 · 已记录最佳：64.44%（Famou-Agent 2.0 / Gemini 3 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mle-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

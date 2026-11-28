@@ -1,0 +1,124 @@
+{
+  "benchmark_id": "mle-dojo",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-mean-humanrank",
+      "primary": true,
+      "label": {
+        "zh": "表格数据 · 平均 HumanRank（%）",
+        "en": "Tabular · Mean HumanRank (%)"
+      },
+      "task": "Provides Gym-style ML-engineering environments with iterative code execution, score feedback, and train/evaluation task splits.",
+      "split": "Tabular; 10 evaluation tasks",
+      "protocol_version": "arXiv 2505.07782v1 · 2025-05-12 · Table 2, p9; Table 4, pp25–26; Table 2, p9; Table 4, p25",
+      "metric": {
+        "id": "mean-humanrank",
+        "family": "other",
+        "label": "Mean HumanRank (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v1 表 2；同一 MLE Agent 与两次取优反馈协议。HumanRank 为平均排行榜百分位，越高越好。",
+        "en": "V1 Table 2; same MLE Agent and best-of-two feedback protocol. HumanRank is a mean leaderboard percentile, higher is better."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p9; Table 4, pp25–26; Table 2, p9; Table 4, p25），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p9; Table 4, pp25–26; Table 2, p9; Table 4, p25); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gem-tab",
+          "method": "Gemini-2.5-Pro · Tabular",
+          "score": 42.64,
+          "date": "2025-05-12",
+          "source": "https://arxiv.org/pdf/2505.07782v1",
+          "source_locator": "Table 2, p. 9; Table 4, pp. 25–26",
+          "source_kind": "benchmark-paper",
+          "conditions": "exp-3-25; shared harness",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Tabular"
+        },
+        {
+          "id": "r1-tab",
+          "method": "DeepSeek-r1 · Tabular",
+          "score": 38.13,
+          "date": "2025-05-12",
+          "source": "https://arxiv.org/pdf/2505.07782v1",
+          "source_locator": "Table 2, p. 9; Table 4, pp. 25–26",
+          "source_kind": "benchmark-paper",
+          "conditions": "Shared harness",
+          "model_id": "deepseek-r1",
+          "method_name": "Tabular"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-mean-humanrank-2",
+      "primary": false,
+      "label": {
+        "zh": "视觉 · 平均 HumanRank（%）",
+        "en": "CV · Mean HumanRank (%)"
+      },
+      "task": "Provides Gym-style ML-engineering environments with iterative code execution, score feedback, and train/evaluation task splits.",
+      "split": "CV; 10 evaluation tasks",
+      "protocol_version": "arXiv 2505.07782v1 · 2025-05-12 · Table 2, p9; Table 4, pp25–26; Table 2, p9; Table 4, p25",
+      "metric": {
+        "id": "mean-humanrank",
+        "family": "other",
+        "label": "Mean HumanRank (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v1 表 2；同一 MLE Agent 与两次取优反馈协议。HumanRank 为平均排行榜百分位，越高越好。",
+        "en": "V1 Table 2; same MLE Agent and best-of-two feedback protocol. HumanRank is a mean leaderboard percentile, higher is better."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p9; Table 4, pp25–26; Table 2, p9; Table 4, p25），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p9; Table 4, pp25–26; Table 2, p9; Table 4, p25); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gem-cv",
+          "method": "Gemini-2.5-Pro · CV",
+          "score": 42.83,
+          "date": "2025-05-12",
+          "source": "https://arxiv.org/pdf/2505.07782v1",
+          "source_locator": "Table 2, p. 9; Table 4, p. 25",
+          "source_kind": "benchmark-paper",
+          "conditions": "exp-3-25; shared harness",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "CV"
+        },
+        {
+          "id": "o3-cv",
+          "method": "o3-mini · CV",
+          "score": 35.02,
+          "date": "2025-05-12",
+          "source": "https://arxiv.org/pdf/2505.07782v1",
+          "source_locator": "Table 2, p. 9; Table 4, p. 25",
+          "source_kind": "benchmark-paper",
+          "conditions": "2025-01-31; shared harness",
+          "model_id": "o3-mini",
+          "method_name": "CV"
+        }
+      ]
+    }
+  ]
+}

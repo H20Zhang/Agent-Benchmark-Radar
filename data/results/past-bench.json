@@ -1,0 +1,203 @@
+{
+  "benchmark_id": "past-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "总体均值略升，但小于运行间波动",
+        "en": "Tables 3/11, MiniMax-M2.7 selected configurations"
+      },
+      "task": "Paired persistent-state benchmark that tests whether retained cross-episode experience causally improves later executable work.",
+      "split": "Tables3/11, MiniMax-M2.7 selected configurations",
+      "protocol_version": "arXiv 2608.04003v1 (2026-08-04) · Tables3/11, MiniMax-M2.7 selected configurations",
+      "metric": {
+        "id": "overall-gap-mean",
+        "family": "other",
+        "label": "Overall gap mean",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "所有分数为0–1，Δ为开启减关闭持久化；标准差是运行间波动，不是置信区间。Mech来自表3，Δ统计来自表11。总体0.02差值不能称稳定优越。 所选两个配置各三次独立运行；按评估回合、家族与能力逐级平均。",
+        "en": "Scores on 0–1 scale; gap=on minus off. SD is across runs, not a confidence interval. Mech from Table 3, gap statistics from Table 11. The 0.02 mean difference does not establish stable superiority. Three independent runs per selected configuration; family/capability macro-aggregation over evaluation episodes"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables3/11, MiniMax-M2.7 selected configurations），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables3/11, MiniMax-M2.7 selected configurations); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "hermes",
+          "method": "Hermes",
+          "score": 0.13,
+          "date": "2026-08-04",
+          "source": "https://arxiv.org/html/2608.04003v1",
+          "source_locator": "Tables3/11, MiniMax-M2.7 selected configurations",
+          "source_kind": "benchmark-paper",
+          "standard_deviation": 0.04,
+          "model_id": null,
+          "method_name": "Hermes"
+        },
+        {
+          "id": "hermes-2",
+          "method": "Hermes+",
+          "score": 0.15,
+          "date": "2026-08-04",
+          "source": "https://arxiv.org/html/2608.04003v1",
+          "source_locator": "Tables3/11, MiniMax-M2.7 selected configurations",
+          "source_kind": "benchmark-paper",
+          "standard_deviation": 0.06,
+          "model_id": null,
+          "method_name": "Hermes+"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "更新改善与流程退步同时出现",
+        "en": "Table 4 selected persistence-on scores"
+      },
+      "task": "Paired persistent-state benchmark that tests whether retained cross-episode experience causally improves later executable work.",
+      "split": "Table4 selected persistence-on scores",
+      "protocol_version": "arXiv 2608.04003v1 (2026-08-04) · Table4 selected persistence-on scores",
+      "metric": {
+        "id": "overall-on-score",
+        "family": "quality",
+        "label": "Overall on-score",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "任务得分s=安全门控×(0.8×完成度+0.2×工具错误恢复)，不是二元成功率；无工具错误时恢复项为1。因此安全且无错误但未完成任务也可能获得部分分数。 四种能力分别5、8、6、7个家族；204个总回合不是直接分母。",
+        "en": "Task score=safety gate×(0.8 × completion+0.2 × tool-error recovery), not binary success. Clean runs receive recovery 1, so a safe unfinished task can receive partial score. 5/8/6/7 families in four capabilities; within-family evaluation episodes then macro-average"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table4 selected persistence-on scores），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table4 selected persistence-on scores); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "hermes",
+          "method": "Hermes",
+          "score": 0.66,
+          "date": "2026-08-04",
+          "source": "https://arxiv.org/html/2608.04003v1",
+          "source_locator": "Table4 selected persistence-on scores",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Hermes"
+        },
+        {
+          "id": "hermes-2",
+          "method": "Hermes+",
+          "score": 0.66,
+          "date": "2026-08-04",
+          "source": "https://arxiv.org/html/2608.04003v1",
+          "source_locator": "Table4 selected persistence-on scores",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Hermes+"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "更强的机制证据需要额外成本",
+        "en": "Table 12 selected episode costs"
+      },
+      "task": "Paired persistent-state benchmark that tests whether retained cross-episode experience causally improves later executable work.",
+      "split": "Table12 selected episode costs",
+      "protocol_version": "arXiv 2608.04003v1 (2026-08-04) · Table12 selected episode costs",
+      "metric": {
+        "id": "input-output-tokens-episode",
+        "family": "efficiency",
+        "label": "Input+output tokens/episode",
+        "unit": "tokens",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "MiniMax-M2.7；时间含模型、工具与框架开销，不能把更高Mech看作免费改进。 所有回合的均值；不同于任务得分只统计评估回合。",
+        "en": "MiniMax-M2.7; wall time includes models, tools and runtime overhead. Higher Mech is not free. Mean over all episodes, unlike evaluation-only task score"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table12 selected episode costs），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table12 selected episode costs); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "hermes",
+          "method": "Hermes",
+          "score": 12615,
+          "date": "2026-08-04",
+          "source": "https://arxiv.org/html/2608.04003v1",
+          "source_locator": "Table12 selected episode costs",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Hermes"
+        },
+        {
+          "id": "hermes-2",
+          "method": "Hermes+",
+          "score": 31859,
+          "date": "2026-08-04",
+          "source": "https://arxiv.org/html/2608.04003v1",
+          "source_locator": "Table12 selected episode costs",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Hermes+"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-4",
+      "primary": false,
+      "label": {
+        "zh": "裁判核验应按容差读取",
+        "en": "Table 8, blinded human audit"
+      },
+      "task": "Paired persistent-state benchmark that tests whether retained cross-episode experience causally improves later executable work.",
+      "split": "Table8, blinded human audit",
+      "protocol_version": "arXiv 2608.04003v1 (2026-08-04) · Table8, blinded human audit",
+      "metric": {
+        "id": "absolute-difference0-25",
+        "family": "other",
+        "label": "Absolute difference≤0.25 (%)",
+        "unit": "%",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "这是分数容差内一致比例，不是精确一致率或分类准确率；只检验开放式裁判，不构成完整Mech语义核验。 48个样本，每种能力12个，由两位不知模型/条件的作者评分。",
+        "en": "Agreement within score tolerances, not exact agreement or classification accuracy; audits open-ended grading, not all Mech semantics. 48 samples, 12 per capability; two blinded author scorers"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table8, blinded human audit），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table8, blinded human audit); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "judge-human",
+          "method": "Judge versus mean of two humans",
+          "score": 68.8,
+          "date": "2026-08-04",
+          "source": "https://arxiv.org/html/2608.04003v1",
+          "source_locator": "Table8, blinded human audit",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Judge versus mean of two humans"
+        }
+      ]
+    }
+  ]
+}

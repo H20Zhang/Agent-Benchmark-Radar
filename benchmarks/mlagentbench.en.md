@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](mlagentbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](mlagentbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/mlagentbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Data Agents · ↗ Transition · `2023-10†` |
 | **Core Focus** | Benchmarks agents that iteratively design, execute, inspect, and improve machine-learning experiments rather than merely generating code once. |
 | **Evaluation Facets** | `ML engineering` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2310.03302) · [💻 Code](https://github.com/snap-stanford/MLAgentBench) · [📚 Citations: 322](https://www.semanticscholar.org/paper/b8ee0b5322382807e687c95cc87b059d3f348495) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2310.03302) · [💻 Code](https://github.com/snap-stanford/MLAgentBench) · [📊 Results JSON](../data/results/mlagentbench.json) · [📚 Citations: 322](https://www.semanticscholar.org/paper/b8ee0b5322382807e687c95cc87b059d3f348495) |
 | **Related Benchmarks** | [DSGym](dsgym.en.md) · [TML-Bench](tml-bench.en.md) · [DA-Code](da-code.en.md) · [MLE-Dojo](mle-dojo.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mlagentbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mlagentbench-light.svg" />
+  <img alt="MLAgentBench primary-track score comparison chart (Mean success (%))" src="../assets/charts/mlagentbench-light.svg" width="100%" />
+</picture>
+
+<sub>Mean success (%) · 4 recorded entries · 2 backbone models · Best recorded: 37.5% (paper agent / Claude 3 Opus) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mlagentbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

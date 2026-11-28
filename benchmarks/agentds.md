@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](agentds.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](agentds.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/agentds.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Data Agents · ↗ 过渡 (Transition) · `2025-10-18†` |
 | **核心考察** | 在六个行业的领域预测任务上比较纯 AI 与人机协作方案。 |
 | **评测维度** | `数据理解与探索` · `多模态与 GUI` · `多源与异构数据` · `可执行验证` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.19005) · [📦 数据](https://huggingface.co/datasets/lainmn/AgentDS) · [🌐 项目](https://agentds.org/) · [📚 引用 8](https://www.semanticscholar.org/paper/c8677d78a6989da7c8fc3166083c979ece5d4cda) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.19005) · [📦 数据](https://huggingface.co/datasets/lainmn/AgentDS) · [🌐 项目](https://agentds.org/) · [📊 结构化结果 JSON](../data/results/agentds.json) · [📚 引用 8](https://www.semanticscholar.org/paper/c8677d78a6989da7c8fc3166083c979ece5d4cda) |
 | **相关评测** | [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [KramaBench](kramabench.md) · [DataClawBench](dataclawbench.md) · [DataSpace](dataspace.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agentds-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agentds-light.svg" />
+  <img alt="AgentDS 主轨道成绩对比图（Overall quantile (0–1)）" src="../assets/charts/agentds-light.svg" width="100%" />
+</picture>
+
+<sub>Overall quantile (0–1) · 4 条已记录结果 · 2 个骨干模型 · 已记录最佳：0.86（Best human–AI team） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/agentds.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

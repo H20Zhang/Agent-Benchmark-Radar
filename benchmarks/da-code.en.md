@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [DDR-Bench](ddr-bench.en.md) · [KramaBench](kramabench.en.md) · [DS-1000](ds-1000.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/da-code-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/da-code-light.svg" />
+  <img alt="DA-Code primary-track score comparison chart (Mixed Total score)" src="../assets/charts/da-code-light.svg" width="100%" />
+</picture>
+
+<sub>Mixed Total score · 7 recorded entries · 7 backbone models · Best recorded: 30.5 (DA-Agent / GPT-4) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/da-code.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

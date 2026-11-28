@@ -1,0 +1,64 @@
+{
+  "benchmark_id": "dsaeval",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results",
+      "primary": true,
+      "label": {
+        "zh": "精选定量证据 · 平均总分（0–10）",
+        "en": "Selected quantitative evidence · Mean overall score (0–10)"
+      },
+      "task": "Evaluates agents on cumulative multi-query data-science projects over tabular, image, and text data, scoring reasoning, code, and results.",
+      "split": "641 assigned tasks; missing-output policy unclear",
+      "protocol_version": "arXiv 2601.13591v3 · 2026-09-07 · §5, p7; Table 2, p6; §4.1, p7",
+      "metric": {
+        "id": "mean-overall-score-010",
+        "family": "quality",
+        "label": "Mean overall score (0–10)",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "v3 双评审协议，分数范围 0–10。CV 行在同一模型下比较关闭／启用图像观察，论文未明确这些类别的样本数。",
+        "en": "V3 dual-judge protocol; scores range 0–10. CV rows compare the same model with plot observations disabled/enabled. Their category sample counts are not explicitly reported."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（§5, p7; Table 2, p6; §4.1, p7），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (§5, p7; Table 2, p6; §4.1, p7); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "claude",
+          "method": "Claude-Sonnet-4.5 · overall",
+          "score": 8.164,
+          "date": "2026-01-20",
+          "source": "https://arxiv.org/pdf/2601.13591v3",
+          "source_locator": "§5, p. 7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Reported main value; dual judges",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "overall"
+        },
+        {
+          "id": "mimo",
+          "method": "MiMo-V2-Pro · overall",
+          "score": 7.912,
+          "date": "2026-01-20",
+          "source": "https://arxiv.org/pdf/2601.13591v3",
+          "source_locator": "§5, p. 7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Same session budget; dual judges",
+          "model_id": "mimo-v2-pro",
+          "method_name": "overall"
+        }
+      ]
+    }
+  ]
+}

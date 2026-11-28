@@ -21,6 +21,16 @@
 | **相关评测** | [AI4AI-Bench](ai4ai-bench.md) · [MLE-bench](mle-bench.md) · [CausalDS](causalds.md) · [TML-Bench](tml-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/deltaml-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/deltaml-bench-light.svg" />
+  <img alt="DeltaML-Bench 主轨道成绩对比图（Per-run success）" src="../assets/charts/deltaml-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Per-run success (%) · 3 条已记录结果 · 1 个骨干模型 · 已记录最佳：33.9%（ARG scaffold / GPT-5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/deltaml-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

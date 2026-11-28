@@ -19,6 +19,16 @@
 | **Related Benchmarks** | [Data Exploration Benchmark](data-exploration-benchmark.en.md) · [DataClawBench](dataclawbench.en.md) · [DSGym](dsgym.en.md) · [StatABench](statabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agenticdatabench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agenticdatabench-light.svg" />
+  <img alt="AgenticDataBench primary-track score comparison chart (Overall accuracy)" src="../assets/charts/agenticdatabench-light.svg" width="100%" />
+</picture>
+
+<sub>Overall accuracy (%) · 12 recorded entries · 3 backbone models · Best recorded: 49.39% (Codex / Kimi-K2.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agenticdatabench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

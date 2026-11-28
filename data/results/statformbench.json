@@ -1,0 +1,312 @@
+{
+  "benchmark_id": "statformbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-fine-acc",
+      "primary": true,
+      "label": {
+        "zh": "1,013 个样本 · 细类 ACC",
+        "en": "1,013 samples · Fine ACC"
+      },
+      "task": "Tests the upstream formulation of a statistical problem: selecting its coarse and fine task category, identifying variables, and assigning their roles.",
+      "split": "1,013 samples",
+      "protocol_version": "arXiv 2609.01982v2 · 2026-09-05 · Table 1, p6; Table 3, p8; Table 6, p18",
+      "metric": {
+        "id": "fine-acc",
+        "family": "accuracy",
+        "label": "Fine ACC",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v2；主指标为百分比或平均比例乘以100。定义提示行报告百分点变化。审查分母为60个选定案例，并非1,013。",
+        "en": "V2; main metrics are percentages or mean ratios ×100. Definition rows report percentage-point changes. The audit denominator is 60 selected cases, not 1,013."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p6; Table 3, p8; Table 6, p18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p6; Table 3, p8; Table 6, p18); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gemini",
+          "method": "Gemini 3.1 Pro · zero-shot",
+          "score": 72.0,
+          "date": "2026-09-02",
+          "source": "https://arxiv.org/pdf/2609.01982v2",
+          "source_locator": "Table 1, p. 6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Shared formulation prompt",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Direct / Base · zero-shot"
+        },
+        {
+          "id": "claude",
+          "method": "Claude Opus 4.6 · zero-shot",
+          "score": 69.5,
+          "date": "2026-09-02",
+          "source": "https://arxiv.org/pdf/2609.01982v2",
+          "source_locator": "Table 1, p. 6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Shared formulation prompt",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Direct / Base · zero-shot"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-jcv",
+      "primary": false,
+      "label": {
+        "zh": "1,013 个样本 · JCV",
+        "en": "1,013 samples · JCV"
+      },
+      "task": "Tests the upstream formulation of a statistical problem: selecting its coarse and fine task category, identifying variables, and assigning their roles.",
+      "split": "1,013 samples",
+      "protocol_version": "arXiv 2609.01982v2 · 2026-09-05 · Table 1, p6; Table 3, p8; Table 6, p18",
+      "metric": {
+        "id": "jcv",
+        "family": "other",
+        "label": "JCV",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "v2；主指标为百分比或平均比例乘以100。定义提示行报告百分点变化。审查分母为60个选定案例，并非1,013。",
+        "en": "V2; main metrics are percentages or mean ratios ×100. Definition rows report percentage-point changes. The audit denominator is 60 selected cases, not 1,013."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p6; Table 3, p8; Table 6, p18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p6; Table 3, p8; Table 6, p18); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gemini",
+          "method": "Gemini 3.1 Pro · zero-shot",
+          "score": 61.5,
+          "date": "2026-09-02",
+          "source": "https://arxiv.org/pdf/2609.01982v2",
+          "source_locator": "Table 1, p. 6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Shared formulation prompt",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Direct / Base · zero-shot"
+        },
+        {
+          "id": "claude",
+          "method": "Claude Opus 4.6 · zero-shot",
+          "score": 63.2,
+          "date": "2026-09-02",
+          "source": "https://arxiv.org/pdf/2609.01982v2",
+          "source_locator": "Table 1, p. 6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Shared formulation prompt",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Direct / Base · zero-shot"
+        },
+        {
+          "id": "gem-def",
+          "method": "Gemini 3.1 Pro · category definitions",
+          "score": -0.7,
+          "date": "2026-09-02",
+          "source": "https://arxiv.org/pdf/2609.01982v2",
+          "source_locator": "Table 3, p. 8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Added taxonomy definitions",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "category definitions"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-vri",
+      "primary": false,
+      "label": {
+        "zh": "1,013 个样本 · VRI（%）",
+        "en": "1,013 samples · VRI (%)"
+      },
+      "task": "Tests the upstream formulation of a statistical problem: selecting its coarse and fine task category, identifying variables, and assigning their roles.",
+      "split": "1,013 samples",
+      "protocol_version": "arXiv 2609.01982v2 · 2026-09-05 · Table 1, p6; Table 3, p8; Table 6, p18",
+      "metric": {
+        "id": "vri",
+        "family": "other",
+        "label": "VRI (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v2；主指标为百分比或平均比例乘以100。定义提示行报告百分点变化。审查分母为60个选定案例，并非1,013。",
+        "en": "V2; main metrics are percentages or mean ratios ×100. Definition rows report percentage-point changes. The audit denominator is 60 selected cases, not 1,013."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p6; Table 3, p8; Table 6, p18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p6; Table 3, p8; Table 6, p18); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gemini",
+          "method": "Gemini 3.1 Pro · zero-shot",
+          "score": 63.1,
+          "date": "2026-09-02",
+          "source": "https://arxiv.org/pdf/2609.01982v2",
+          "source_locator": "Table 1, p. 6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Shared formulation prompt",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Direct / Base · zero-shot"
+        },
+        {
+          "id": "claude",
+          "method": "Claude Opus 4.6 · zero-shot",
+          "score": 66.2,
+          "date": "2026-09-02",
+          "source": "https://arxiv.org/pdf/2609.01982v2",
+          "source_locator": "Table 1, p. 6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Shared formulation prompt",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Direct / Base · zero-shot"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-fine-acc-2",
+      "primary": false,
+      "label": {
+        "zh": "1,013 个样本 · Δ 细类 ACC",
+        "en": "1,013 samples · Δ Fine ACC"
+      },
+      "task": "Tests the upstream formulation of a statistical problem: selecting its coarse and fine task category, identifying variables, and assigning their roles.",
+      "split": "1,013 samples; change from zero-shot",
+      "protocol_version": "arXiv 2609.01982v2 · 2026-09-05 · Table 1, p6; Table 3, p8; Table 6, p18",
+      "metric": {
+        "id": "fine-acc",
+        "family": "accuracy",
+        "label": "Δ Fine ACC",
+        "unit": "%",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "v2；主指标为百分比或平均比例乘以100。定义提示行报告百分点变化。审查分母为60个选定案例，并非1,013。",
+        "en": "V2; main metrics are percentages or mean ratios ×100. Definition rows report percentage-point changes. The audit denominator is 60 selected cases, not 1,013."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p6; Table 3, p8; Table 6, p18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p6; Table 3, p8; Table 6, p18); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gem-def",
+          "method": "Gemini 3.1 Pro · category definitions",
+          "score": 3.8,
+          "date": "2026-09-02",
+          "source": "https://arxiv.org/pdf/2609.01982v2",
+          "source_locator": "Table 3, p. 8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Added taxonomy definitions",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "category definitions"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-vri-points",
+      "primary": false,
+      "label": {
+        "zh": "1,013 个样本 · VRI（百分点）",
+        "en": "1,013 samples · VRI (points)"
+      },
+      "task": "Tests the upstream formulation of a statistical problem: selecting its coarse and fine task category, identifying variables, and assigning their roles.",
+      "split": "1,013 samples; change from zero-shot",
+      "protocol_version": "arXiv 2609.01982v2 · 2026-09-05 · Table 1, p6; Table 3, p8; Table 6, p18",
+      "metric": {
+        "id": "vri-points",
+        "family": "other",
+        "label": "VRI (points)",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "v2；主指标为百分比或平均比例乘以100。定义提示行报告百分点变化。审查分母为60个选定案例，并非1,013。",
+        "en": "V2; main metrics are percentages or mean ratios ×100. Definition rows report percentage-point changes. The audit denominator is 60 selected cases, not 1,013."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p6; Table 3, p8; Table 6, p18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p6; Table 3, p8; Table 6, p18); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gem-def",
+          "method": "Gemini 3.1 Pro · category definitions",
+          "score": -0.9,
+          "date": "2026-09-02",
+          "source": "https://arxiv.org/pdf/2609.01982v2",
+          "source_locator": "Table 3, p. 8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Added taxonomy definitions",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "category definitions"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-outputs-with-1-matching-indu",
+      "primary": false,
+      "label": {
+        "zh": "60 个抽样案例，来自 387 个困难教材案例 · 含 ≥1 个匹配引发错误的输出（%）",
+        "en": "60 sampled from 387 difficult textbook cases · Outputs with ≥1 matching-induced error (%)"
+      },
+      "task": "Tests the upstream formulation of a statistical problem: selecting its coarse and fine task category, identifying variables, and assigning their roles.",
+      "split": "60 sampled from 387 difficult textbook cases",
+      "protocol_version": "arXiv 2609.01982v2 · 2026-09-05 · Table 1, p6; Table 3, p8; Table 6, p18",
+      "metric": {
+        "id": "outputs-with-1-matching-induced-error",
+        "family": "error",
+        "label": "Outputs with ≥1 matching-induced error (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v2；主指标为百分比或平均比例乘以100。定义提示行报告百分点变化。审查分母为60个选定案例，并非1,013。",
+        "en": "V2; main metrics are percentages or mean ratios ×100. Definition rows report percentage-point changes. The audit denominator is 60 selected cases, not 1,013."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p6; Table 3, p8; Table 6, p18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p6; Table 3, p8; Table 6, p18); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "claude-audit",
+          "method": "Claude Opus 4.6 · matching audit",
+          "score": 11.7,
+          "date": "2026-09-02",
+          "source": "https://arxiv.org/pdf/2609.01982v2",
+          "source_locator": "Table 6, p. 18",
+          "source_kind": "benchmark-paper",
+          "conditions": "Human review; nonrepresentative subset",
+          "model_id": "claude-opus-4-6",
+          "method_name": "matching audit"
+        }
+      ]
+    }
+  ]
+}

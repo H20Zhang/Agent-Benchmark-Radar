@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](beyond-goldfish-memory.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](beyond-goldfish-memory.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/beyond-goldfish-memory.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🧩 Precursor · `2022-05†` |
 | **Core Focus** | Benchmarks long-term open-domain conversation across multiple human-human chat sessions where partners must remember and remain consistent with prior interactions. |
 | **Evaluation Facets** | `Long-term recall` · `Memory-driven action` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2022.acl-long.356/) · [📚 Citations: 382](https://www.semanticscholar.org/paper/88064de690af282dbdf222774f03ff070b9df22b) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2022.acl-long.356/) · [📊 Results JSON](../data/results/beyond-goldfish-memory.json) · [📚 Citations: 382](https://www.semanticscholar.org/paper/88064de690af282dbdf222774f03ff070b9df22b) |
 | **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [LoCoMo](locomo.en.md) · [AMA-Bench](ama-bench.en.md) · [WorldMemArena](worldmemarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/beyond-goldfish-memory-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/beyond-goldfish-memory-light.svg" />
+  <img alt="Beyond Goldfish Memory primary-track score comparison chart (Session 2 perplexity)" src="../assets/charts/beyond-goldfish-memory-light.svg" width="100%" />
+</picture>
+
+<sub>Session 2 perplexity ↓ · 15 recorded entries · Best recorded: 8.7 (SumMem-MSC 2.7B (FiD-RAG)) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/beyond-goldfish-memory.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

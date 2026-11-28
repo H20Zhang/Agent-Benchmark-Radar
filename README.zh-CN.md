@@ -23,14 +23,14 @@
 
 [English](README.md) · **简体中文** · **153 个基准** · 发现扫描 **2026-11-17**
 
-[近期时间轴](#release-timeline) · [Agent Memory (57)](#registry-memory) · [RAG / Agentic Retrieval (56)](#registry-rag) · [Data Agents (40)](#registry-data)<br />
-[多维标签索引](library/by-facet.md) · [评测组合](library/evaluation-recipes.md) · [研究空缺与谱系](docs/opportunities.md) · [周期摘要](digests/README.md)
+[核心基准总览](#flagship-overview) · [近期时间轴](#release-timeline) · [Agent Memory (57)](#registry-memory) · [RAG / Agentic Retrieval (56)](#registry-rag) · [Data Agents (40)](#registry-data)<br />
+[模型 × 基准矩阵](matrix/model-x-benchmark.zh-CN.md) · [论文方法图谱](matrix/method-adoption.zh-CN.md) · [多维标签索引](library/by-facet.md) · [评测组合](library/evaluation-recipes.md) · [研究空缺与谱系](docs/opportunities.md) · [交互式看板](explorer/README.md)
 
 </div>
 
-| ⏱️ 找最新基准 | 🧭 按条件筛选 | 🔬 读深度评测 | 🤖 引用与集成 |
+| 🏆 核心基准与 SOTA | 🧩 模型 × 基准矩阵 | 🔬 论文方法与进展 | 🧭 交互看板与导出 |
 |---|---|---|---|
-| 直看下方[**近六个月可视化时间轴**](#release-timeline)，一眼定位各领域最新动态 | 用[**多维标签索引**](library/by-facet.md)与[**15 个评测组合**](library/evaluation-recipes.md)快速缩小范围 | 点任意基准名进入 **306 篇双语笔记**（含速览卡、原文表与局限边界） | 一键获取 [**BibTeX**](exports/benchmarks.bib) · [**CSV**](exports/benchmarks.csv) · [**llms.txt**](llms.txt) |
+| 直看下方[**24 个旗舰基准总览**](#flagship-overview)与模型热力图，快速把握三领域进度与饱和度 | 查阅[**完整模型 × 基准矩阵**](matrix/model-x-benchmark.zh-CN.md)（80 基准 × 8 模型族 · 102 独立模型） | 浏览[**论文方法采用图谱**](matrix/method-adoption.zh-CN.md)（150 基准 · 1247 条成绩 · 383 种方法） | 启动[**零构建交互式看板**](explorer/README.md)，或一键获取 [**BibTeX**](exports/benchmarks.bib) · [**CSV**](exports/benchmarks.csv) · [**llms.txt**](llms.txt) |
 
 <div align="center">
 
@@ -45,6 +45,48 @@
 名称链接到双语解读；论文、代码和数据可直接访问。
 
 <!-- ONBOARDING:END -->
+
+<a id="flagship-overview"></a>
+## 核心基准总览与模型 SOTA
+
+精选三领域共 **24 个旗舰基准**（每领域 8 项），呈现主轨道已记录最佳成绩、被测覆盖度与原生指标饱和度（🏛️ 奠基 · ↗ 过渡 · 🔭 前沿）。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/model-matrix-zh-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/model-matrix-zh-light.svg" />
+  <img alt="Agent Benchmark Radar 模型家族 × 旗舰基准 SOTA 热力矩阵" src="assets/model-matrix-zh-light.svg" width="100%" />
+</picture>
+
+[完整模型 × 基准矩阵 →](matrix/model-x-benchmark.zh-CN.md) · [论文方法图谱与图表 →](matrix/method-adoption.zh-CN.md) · [启动交互式看板 →](explorer/README.md)
+
+| 基准 | 阶段与验证 | 资料 | 被测数 | 已记录最佳（模型 / 方法） | 饱和度 |
+|---|---|---|---|---|---|
+| [**LoCoMo**](benchmarks/locomo.md)<br><sub>🟣 记忆</sub> | 🏛️ 确定性指标 | [📄 论&#8288;文](https://aclanthology.org/2024.acl-long.747/) · [💻 代&#8288;码](https://github.com/snap-research/locomo) | 8 条 / 3 模型 | 41.4% → **90%** ([Backboard](https://github.com/vectorize-io/hindsight-benchmarks/blob/55c51f1d6e2477ee69c0a730a80b96a1596ff475/README.md)) | `▓▓▓▓▓▓▓▓▓░` 90% |
+| [**LongMemEval**](benchmarks/longmemeval.md)<br><sub>🟣 记忆</sub> | 🏛️ 确定性指标 | [📄 论&#8288;文](https://arxiv.org/abs/2410.10813) · [💻 代&#8288;码](https://github.com/xiaowu0162/LongMemEval) | 9 条 / 5 模型 | 72% → **91.4%** ([Hindsight · Gemini 3](https://github.com/vectorize-io/hindsight-benchmarks/blob/55c51f1d6e2477ee69c0a730a80b96a1596ff475/README.md)) | `▓▓▓▓▓▓▓▓▓░` 91% |
+| [**LongMemEval-V2**](benchmarks/longmemeval-v2.md)<br><sub>🟣 记忆</sub> | 🔭 确定性指标 | [📄 论&#8288;文](https://arxiv.org/abs/2605.12493) · [💻 代&#8288;码](https://github.com/xiaowu0162/LongMemEval-V2) | 24 条 | **74.9%** ([AgentRunbook-C](https://longmemeval.github.io/)) | `▓▓▓▓▓▓▓░░░` 75% |
+| [**MemoryAgentBench**](benchmarks/memoryagentbench.md)<br><sub>🟣 记忆</sub> | ↗ 过渡 | [📄 论&#8288;文](https://arxiv.org/abs/2507.05257) · [💻 代&#8288;码](https://github.com/HUST-AI-HYZ/MemoryAgentBench) | 6 条 / 1 模型 | **0.92** ([MindMemOS-MindVan… · GPT-5-mini](https://github.com/mindscale-noah/MindMemOS)) | `▓▓▓▓▓▓▓▓▓░` 92% |
+| [**AMA-Bench**](benchmarks/ama-bench.md)<br><sub>🟣 记忆</sub> | 🔭 确定性指标 | [📄 论&#8288;文](https://arxiv.org/abs/2602.22769) | 28 条 / 1 模型 | **57.22%** ([AMA-Agent · Qwen3-32B](https://arxiv.org/abs/2602.22769)) | `▓▓▓▓▓▓░░░░` 57% |
+| [**StructMemEval**](benchmarks/structmemeval.md)<br><sub>🟣 记忆</sub> | 🔭 前沿 | [📄 论&#8288;文](https://arxiv.org/abs/2602.11243) | 10 条 / 5 模型 | **66%** ([Mem-agent · Gemini 3.1 Pro](https://arxiv.org/abs/2602.11243v2)) | `▓▓▓▓▓▓▓░░░` 66% |
+| [**MemProbe (stability–plasticity)**](benchmarks/memprobe-stability-plasticity.md)<br><sub>🟣 记忆</sub> | 🔭 前沿 | [📄 论&#8288;文](https://arxiv.org/abs/2609.30558v1) · [💻 代&#8288;码](https://github.com/jq-ding/MemProbe) · [📦 数&#8288;据](https://github.com/jq-ding/MemProbe/tree/9068d8d9a2a47268fe6f7601b99a56a283c37be5/data/suite56) | 6 条 / 1 模型 | **88.4%** ([A-MEM · Gemini 3 Flash](https://arxiv.org/html/2609.30558v1)) | `▓▓▓▓▓▓▓▓▓░` 88% |
+| [**DolphinBench**](benchmarks/dolphinbench.md)<br><sub>🟣 记忆</sub> | 🔭 前沿 | [📄 论&#8288;文](https://arxiv.org/abs/2609.24971) · [💻 代&#8288;码](https://github.com/mem0ai/dolphinbench) · [🌐 项&#8288;目](https://dolphinbench.ai) | 6 条 | **70.67%** ([Mem0](https://arxiv.org/html/2609.24971v2)) | `▓▓▓▓▓▓▓░░░` 71% |
+| [**BEIR**](benchmarks/beir.md)<br><sub>🟢 检索</sub> | 🏛️ 确定性指标 | [📄 论&#8288;文](https://arxiv.org/abs/2104.08663) · [💻 代&#8288;码](https://github.com/beir-cellar/beir) | 4 条 | **0.656** ([BM25](https://arxiv.org/pdf/2104.08663v4)) | `▓▓▓▓▓▓▓░░░` 66% |
+| [**KILT**](benchmarks/kilt.md)<br><sub>🟢 检索</sub> | 🏛️ 奠基 | [📄 论&#8288;文](https://arxiv.org/abs/2009.02252) · [💻 代&#8288;码](https://github.com/facebookresearch/KILT) | 25 条 | **40.44%** ([Re3val + context imputation · 5 c…](https://aclanthology.org/2024.findings-eacl.27/)) | `▓▓▓▓░░░░░░` 40% |
+| [**HotpotQA**](benchmarks/hotpotqa.md)<br><sub>🟢 检索</sub> | 📜 先驱 | [📄 论&#8288;文](https://aclanthology.org/D18-1259/) | 8 条 | **72%** ([AISO (single model)](https://hotpotqa.github.io/)) | `▓▓▓▓▓▓▓░░░` 72% |
+| [**BRIGHT**](benchmarks/bright.md)<br><sub>🟢 检索</sub> | ↗ 过渡 | [📄 论&#8288;文](https://arxiv.org/abs/2407.12883) | 5 条 | **66.9** ([Mira-Reasoning-Retrieval](https://brightbenchmark.github.io/)) | `▓▓▓▓▓▓▓░░░` 67% |
+| [**Bright-Pro**](benchmarks/bright-pro.md)<br><sub>🟢 检索</sub> | 🔭 确定性指标 | [📄 论&#8288;文](https://aclanthology.org/2026.acl-long.1705/) · [💻 代&#8288;码](https://github.com/yale-nlp/Bright-Pro) · [📦 数&#8288;据](https://huggingface.co/datasets/yale-nlp/Bright-Pro) | 43 条 / 2 模型 | **68%** ([BGE-Reasoner-8B](https://arxiv.org/abs/2605.04018)) | `▓▓▓▓▓▓▓░░░` 68% |
+| [**BrowseComp**](benchmarks/browsecomp.md)<br><sub>🟢 检索</sub> | ↗ 过渡 | [📄 论&#8288;文](https://arxiv.org/abs/2504.12516) · [💻 代&#8288;码](https://github.com/openai/simple-evals) | 5 条 / 3 模型 | **51.5%** ([Deep Research · OpenAI Deep Res…](https://openai.com/index/browsecomp/)) | `▓▓▓▓▓░░░░░` 52% |
+| [**BrowseComp-Plus**](benchmarks/browsecomp-plus.md)<br><sub>🟢 检索</sub> | ↗ 确定性指标 | [📄 论&#8288;文](https://arxiv.org/abs/2508.06600) · [💻 代&#8288;码](https://github.com/texttron/BrowseComp-Plus) | 3 条 / 1 模型 | **70.1%** ([Qwen3-Embedding-8… · GPT-5](https://aclanthology.org/2026.acl-long.1023/)) | `▓▓▓▓▓▓▓░░░` 70% |
+| [**EvoBrowseComp**](benchmarks/evobrowsecomp.md)<br><sub>🟢 检索</sub> | 🔭 LLM Judge | [📄 论&#8288;文](https://arxiv.org/abs/2606.13120) · [📦 数&#8288;据](https://huggingface.co/datasets/Krystalan/EvoBrowseComp) | 44 条 / 11 模型 | **44.8%** ([Claude Opus 4.6](https://arxiv.org/abs/2606.13120)) | `▓▓▓▓░░░░░░` 45% |
+| [**Spider**](benchmarks/spider.md)<br><sub>🟠 数据</sub> | 🏛️ 确定性指标 | [📄 论&#8288;文](https://aclanthology.org/D18-1425/) | 10 条 / 1 模型 | 14.3% → **91.2%** ([MiniSeek](https://yale-lily.github.io/spider)) | `▓▓▓▓▓▓▓▓▓░` 91% |
+| [**Spider 2.0**](benchmarks/spider-2.md)<br><sub>🟠 数据</sub> | ↗ 过渡 | [📄 论&#8288;文](https://arxiv.org/abs/2411.07763) | 6 条 / 2 模型 | 17% → **96.7%** ([Genloop's Sentinel Agent v2 Pro](https://spider2-sql.github.io/)) | `▓▓▓▓▓▓▓▓▓▓` 97% |
+| [**BIRD**](benchmarks/bird.md)<br><sub>🟠 数据</sub> | ↗ 确定性指标 | [📄 论&#8288;文](https://arxiv.org/abs/2305.03111) | 10 条 / 1 模型 | 40.08% → **81.95%** ([AskData · GPT-4o](https://bird-bench.github.io/)) | `▓▓▓▓▓▓▓▓░░` 82% |
+| [**DS-1000**](benchmarks/ds-1000.md)<br><sub>🟠 数据</sub> | 🏛️ 可执行验证 | [📄 论&#8288;文](https://arxiv.org/abs/2211.11501) | 5 条 / 5 模型 | 43.3% → **59.9%** ([GPT-4o](https://ds1000-code-gen.github.io/model_DS1000.html)) | `▓▓▓▓▓▓░░░░` 60% |
+| [**MLE-bench**](benchmarks/mle-bench.md)<br><sub>🟠 数据</sub> | 🏛️ 人工评估 | [📄 论&#8288;文](https://arxiv.org/abs/2410.07095) · [💻 代&#8288;码](https://github.com/openai/mle-bench) | 5 条 / 2 模型 | 16.9% → **64.44%** ([Famou-Agent 2.0 · Gemini 3 Pro](https://github.com/openai/mle-bench)) | `▓▓▓▓▓▓░░░░` 64% |
+| [**DABstep**](benchmarks/dabstep.md)<br><sub>🟠 数据</sub> | ↗ 可执行验证 | [📄 论&#8288;文](https://arxiv.org/abs/2506.23719) · [📦 数&#8288;据](https://huggingface.co/datasets/adyen/DABstep) · [🏆 榜&#8288;单](https://huggingface.co/spaces/adyen/DABstep) | 6 条 / 3 模型 | **14.55%** ([Reasoning baseline · o4-mini](https://arxiv.org/html/2506.23719v1)) | `▓░░░░░░░░░` 15% |
+| [**DA-Code**](benchmarks/da-code.md)<br><sub>🟠 数据</sub> | ↗ 确定性指标 | [📄 论&#8288;文](https://aclanthology.org/2024.emnlp-main.748/) · [💻 代&#8288;码](https://github.com/yiyihum/dabench) | 7 条 / 7 模型 | **30.5 pts** ([DA-Agent · GPT-4](https://arxiv.org/html/2410.07331v1)) | `▓▓▓░░░░░░░` 31% |
+| [**DataSciBench**](benchmarks/datascibench.md)<br><sub>🟠 数据</sub> | ↗ 可执行验证 | [📄 论&#8288;文](https://arxiv.org/abs/2502.13897) · [💻 代&#8288;码](https://github.com/THUDM/DataSciBench) | 10 条 / 6 模型 | **19.82%** ([GPT-4o](https://github.com/THUDM/DataSciBench/blob/84ef3d4d94d7362a5149cf14a73dc168fc4f2f33/evaluation_results/final_results.csv)) | `▓▓░░░░░░░░` 20% |
+
+[回到顶部](#top)
 
 <a id="release-timeline"></a>
 <a id="timeline"></a><a id="latest"></a><a id="periods"></a>
@@ -402,7 +444,25 @@
 ## 选评测与深入阅读
 
 > [!NOTE]
-> 以下页面为辅助阅读与检索工具，不是基准质量排名；正式实验仍需核对任务、模型、工具、预算和判分协议。
+> 以下页面与图表为辅助阅读与检索工具，不是基准质量排名；正式实验仍需核对任务、模型、工具、预算和判分协议。
+
+### 成绩演进：首发基线 → 已记录最佳
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/progress-dumbbell-zh-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/progress-dumbbell-zh-light.svg" />
+  <img alt="Agent Benchmark Radar 核心基准首发基线与已记录最佳成绩演进哑铃图" src="assets/progress-dumbbell-zh-light.svg" width="100%" />
+</picture>
+
+### 跨基准论文方法与框架采用广度
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/method-adoption-zh-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/method-adoption-zh-light.svg" />
+  <img alt="Agent Benchmark Radar 跨基准论文方法与框架覆盖广度图谱" src="assets/method-adoption-zh-light.svg" width="100%" />
+</picture>
+
+### 验证方式与评测环境多维覆盖矩阵
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/taxonomy-matrix-zh-dark.svg" />
@@ -417,11 +477,14 @@
 
 | 阅读与导出入口 | 覆盖范围 | 说明 |
 |---|---|---|
+| [**模型 × 基准 SOTA 矩阵**](matrix/model-x-benchmark.zh-CN.md) | 80 基准 × 8 模型族 · 102 独立模型 | 按三领域展开完整模型家族 SOTA 矩阵与单模型评测覆盖排行，每格直达原论文出处 |
+| [**论文方法采用与进展图谱**](matrix/method-adoption.zh-CN.md) | 150 基准 · 1247 条成绩 · 383 种方法 | 追踪跨基准论文方法覆盖广度，以及全部 150 个基准的首发基线、最佳记录与独立图表 |
+| [**零构建交互式评测看板**](explorer/README.md) | 本地 / GitHub Pages 零依赖 Web 看板 | 即时多维搜索筛选、交互式 SOTA 热力矩阵、单基准柱状图可视化与详情抽屉 |
 | [**按研究问题选评测**](library/evaluation-recipes.md) | 15 个评测组合 | 按研究主张给出 Core 与 Complement 组合、适用边界及下一步验证 |
 | [**多维标签与可执行索引**](library/by-facet.md) | 131 项已标注 · 24 项开源可执行 | 按验证方式、评测环境、评测目标与领域能力交叉检索 |
 | [**研究空缺、前沿迁移与谱系**](docs/opportunities.md) | 6 项空缺 · 3 项迁移 · 3 领域谱系 | 梳理尚未被充分评测的问题坐标、结构性变化与演进脉络 |
 | [**编辑阅读指南与能力地图**](docs/reading-guide.md) | 3 幅领域能力图 | 编辑观察与能力演进地图，与原始基准表分开阅读 |
-| [**结构化结果来源索引**](library/results.md) | 51 个基准 | 查看各基准结构化轨道、核验日期与原始 JSON，不在首页混排分数 |
+| [**结构化结果来源索引**](library/results.md) | 150 个基准 | 查看各基准结构化轨道、核验日期与原始 JSON，不在首页混排分数 |
 | [**周期研究摘要**](digests/README.md) | 周度与月度归档 | 按入库时间闭环的周期综合摘要，追踪评价对象变化 |
 | [**完整 Library**](library/README.md) | 全部 153 项 | 完整时间线与三领域演进归档索引 |
 | **机器可读导出** | [BibTeX](exports/benchmarks.bib) · [CSV](exports/benchmarks.csv) · [llms.txt](llms.txt) | 面向论文引用、表格分析与 LLM 检索的标准导出格式 |

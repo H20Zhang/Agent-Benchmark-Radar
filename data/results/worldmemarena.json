@@ -1,0 +1,138 @@
+{
+  "benchmark_id": "worldmemarena",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "写入覆盖高，不一定回答得更好",
+        "en": "More writing coverage need not yield better answers"
+      },
+      "task": "Evaluates multimodal memory over evolving action-world trajectories while separately inspecting writing, maintenance, retrieval, and use.",
+      "split": "v2 Table2, selected columns/rows",
+      "protocol_version": "arXiv2605.29341v2 (2026-06-01) · v2 Table2, selected columns/rows",
+      "metric": {
+        "id": "memory-recall",
+        "family": "ranking",
+        "label": "Memory recall (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "主文称共同GPT-5.4-nano骨干，表注称GPT-5.4-mini裁判；保留附录配置矛盾。RC由裁判评估前10条证据，不是确定性Recall@K。 先在每个轨迹内汇总，再跨轨迹平均；公布语料为461个轨迹、24258个问答，各方法实际有效标签数未报告。干扰拒绝仅统计含干扰项的轨迹。",
+        "en": "Main text specifies shared GPT-5.4-nano, caption GPT-5.4-mini judge; retain Appendix A conflict. RC is judge-based coverage of top 10, distinct from deterministic Recall@K. Per-trajectory means; advertised full corpus 461 trajectories/24258 QA; actual valid-label counts not supplied; IntRej only trajectories with interference."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（v2 Table2, selected columns/rows），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (v2 Table2, selected columns/rows); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen3-vl-embedding-8b",
+          "method": "Qwen3-VL-Embedding-8B",
+          "score": 86.22,
+          "date": "2026-05-28",
+          "source": "https://arxiv.org/html/2605.29341v2",
+          "source_locator": "v2 Table2, selected columns/rows",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Qwen3-VL-Embedding-8B"
+        },
+        {
+          "id": "a-mem",
+          "method": "A-Mem",
+          "score": 52.54,
+          "date": "2026-05-28",
+          "source": "https://arxiv.org/html/2605.29341v2",
+          "source_locator": "v2 Table2, selected columns/rows",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "A-Mem"
+        },
+        {
+          "id": "m2a",
+          "method": "M2A",
+          "score": 86.83,
+          "date": "2026-05-28",
+          "source": "https://arxiv.org/html/2605.29341v2",
+          "source_locator": "v2 Table2, selected columns/rows",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "M2A"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "更新指标允许新旧事实并存得半分",
+        "en": "Update gives partial credit to stale-fact coexistence"
+      },
+      "task": "Evaluates multimodal memory over evolving action-world trajectories while separately inspecting writing, maintenance, retrieval, and use.",
+      "split": "AppendixB Eq3, metric definition",
+      "protocol_version": "arXiv2605.29341v2 (2026-06-01) · AppendixB Eq3, metric definition",
+      "metric": {
+        "id": "update-credit",
+        "family": "other",
+        "label": "Update credit",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "定义表，不是新的实验结果；新旧并存可得半分，不能把Update读作完全纠正率。 每轨迹内的金标准更新项先汇总，再跨轨迹平均。",
+        "en": "Metric definition, not a new experiment. Half credit for coexistence means Update is not strict correction rate. Gold updates pooled within each instance, then averaged across instances"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（AppendixB Eq3, metric definition），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (AppendixB Eq3, metric definition); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "new-only",
+          "method": "New fact only",
+          "score": 1.0,
+          "date": "2026-05-28",
+          "source": "https://arxiv.org/html/2605.29341v2",
+          "source_locator": "AppendixB Eq3, metric definition",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "New fact only"
+        },
+        {
+          "id": "both",
+          "method": "Old and new coexist",
+          "score": 0.5,
+          "date": "2026-05-28",
+          "source": "https://arxiv.org/html/2605.29341v2",
+          "source_locator": "AppendixB Eq3, metric definition",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Old and new coexist"
+        },
+        {
+          "id": "old-only",
+          "method": "Old fact only",
+          "score": 0.0,
+          "date": "2026-05-28",
+          "source": "https://arxiv.org/html/2605.29341v2",
+          "source_locator": "AppendixB Eq3, metric definition",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Old fact only"
+        }
+      ]
+    }
+  ]
+}

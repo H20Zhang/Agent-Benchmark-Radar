@@ -19,6 +19,16 @@
 | **Related Benchmarks** | [BRIGHT](bright.en.md) · [Bright-Pro](bright-pro.en.md) · [HotpotQA](hotpotqa.en.md) · [EnterpriseRAG-Bench](enterpriserag-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/beir-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/beir-light.svg" />
+  <img alt="BEIR primary-track score comparison chart (nDCG@10)" src="../assets/charts/beir-light.svg" width="100%" />
+</picture>
+
+<sub>nDCG@10 · 4 recorded entries · Best recorded: 0.656 (BM25) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/beir.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

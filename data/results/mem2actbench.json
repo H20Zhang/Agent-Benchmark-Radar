@@ -1,0 +1,210 @@
+{
+  "benchmark_id": "mem2actbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "主实验比较参数 F1，不是执行成功",
+        "en": "Main results compare arguments, not successful execution"
+      },
+      "task": "Evaluates whether long-term memory is proactively used for tool selection and parameter grounding during tool-based assistant actions.",
+      "split": "ACL final Table3, selected parameter metric",
+      "protocol_version": "ACL 2026 · ACL final Table3, selected parameter metric",
+      "metric": {
+        "id": "qwen2-5-7b-argument-f1",
+        "family": "quality",
+        "label": "Qwen2.5-7B argument F1",
+        "unit": "F1",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "论文报告的参数F1，0–100；不是执行成功率。直接提供正确工具，同列骨干一致；索引和检索实现不同。 400题，历史为429个含所需证据的会话；F1的微/宏汇总实现未在论文中明确。",
+        "en": "Reported parameter F1,0–100; not successful execution rate. Gold tool supplied; same backbone within each column. Indexing and retrieval implementations differ. Main 400 tasks; selected 429-session history; precise F1 micro/macro implementation not supplied in inspected paper"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（ACL final Table3, selected parameter metric），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (ACL final Table3, selected parameter metric); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "a-mem",
+          "method": "A-mem",
+          "score": 30.99,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table3, selected parameter metric",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "A-mem"
+        },
+        {
+          "id": "ltmemory",
+          "method": "LTMemory",
+          "score": 26.71,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table3, selected parameter metric",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "LTMemory"
+        },
+        {
+          "id": "mem0",
+          "method": "Mem0",
+          "score": 14.21,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table3, selected parameter metric",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Mem0"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "澄清带来更多证据和额外轮次",
+        "en": "Clarification supplies more evidence and extra turns"
+      },
+      "task": "Evaluates whether long-term memory is proactively used for tool selection and parameter grounding during tool-based assistant actions.",
+      "split": "ACL final Table6, §5.6",
+      "protocol_version": "ACL 2026 · ACL final Table6, §5.6",
+      "metric": {
+        "id": "argument-f1",
+        "family": "quality",
+        "label": "Argument F1",
+        "unit": "F1",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "参数F1和一元词重合度，0–100。Qwen2.5-72B-Instruct。澄清条件由理想用户提供历史片段，改变轮次与信息访问，不是直接可比条件或硬上限。 独立200题子集。",
+        "en": "Parameter F1 and unigram overlap, 0–100. Qwen2.5-72B-Instruct. Oracle user reveals historical fragments during clarification; this changes turns/information access and is not directly comparable or a hard ceiling. 200-task subset"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（ACL final Table6, §5.6），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (ACL final Table6, §5.6); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "baseline",
+          "method": "LTMemory baseline",
+          "score": 29.24,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table6, §5.6",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "LTMemory baseline"
+        },
+        {
+          "id": "query-expansion",
+          "method": "Query expansion",
+          "score": 32.42,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table6, §5.6",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Query expansion"
+        },
+        {
+          "id": "self-refine",
+          "method": "Self-refine",
+          "score": 29.68,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table6, §5.6",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Self-refine"
+        },
+        {
+          "id": "interactive-clarification",
+          "method": "Interactive clarification",
+          "score": 48.68,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table6, §5.6",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Interactive clarification"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "91.3%是数据质量核验",
+        "en": "91.3% validates data quality, not agent success"
+      },
+      "task": "Evaluates whether long-term memory is proactively used for tool selection and parameter grounding during tool-based assistant actions.",
+      "split": "ACL final Table2",
+      "protocol_version": "ACL 2026 · ACL final Table2",
+      "metric": {
+        "id": "validated",
+        "family": "other",
+        "label": "Validated (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "五位专家，每个受检条目至少两人审阅；属于样本质量核验，不是智能体结果。91.3%无法直接对应200题中的整数通过数，汇总细节不明。 各阶段抽样数见表，每个条目至少两位专家审阅。",
+        "en": "Five experts, at least two per reviewed item; sample validation, not agent outcomes. 91.3% does not identify an integer pass count out of 200; aggregation details unclear. The subset and protocol are specified above; exact per-cell sample counts are not supplied."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（ACL final Table2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (ACL final Table2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "fact-extraction",
+          "method": "Fact extraction",
+          "score": 96.5,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Fact extraction"
+        },
+        {
+          "id": "conflict-resolution",
+          "method": "Conflict resolution",
+          "score": 86.7,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Conflict resolution"
+        },
+        {
+          "id": "memory-dependency",
+          "method": "Memory dependency",
+          "score": 91.3,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Memory dependency"
+        }
+      ]
+    }
+  ]
+}

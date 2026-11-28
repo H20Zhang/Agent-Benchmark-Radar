@@ -19,6 +19,16 @@
 | **相关评测** | [BrowseComp-Plus](browsecomp-plus.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [DAS-Bench / DAS-Eval](das-bench.md) · [DeepResearch Bench](deepresearch-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/ragtruth-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/ragtruth-light.svg" />
+  <img alt="RAGTruth 主轨道成绩对比图（Overall F1）" src="../assets/charts/ragtruth-light.svg" width="100%" />
+</picture>
+
+<sub>Overall F1 (%) · 8 条已记录结果 · 3 个骨干模型 · 已记录最佳：78.7%（Fine-tuned / Llama 2 13B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/ragtruth.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

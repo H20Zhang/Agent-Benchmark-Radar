@@ -21,6 +21,16 @@
 | **相关评测** | [InjecMEM](injecmem.md) · [Utility Under Attack](utility-under-attack.md) · [GateMem](gatemem.md) · [WorldMemArena](worldmemarena.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/compaction-cliff-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/compaction-cliff-light.svg" />
+  <img alt="The Compaction Cliff 主轨道成绩对比图（Constraint recall）" src="../assets/charts/compaction-cliff-light.svg" width="100%" />
+</picture>
+
+<sub>Constraint recall (%) · 2 条已记录结果 · 1 个骨干模型 · 已记录最佳：96%（TypeCompact） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/compaction-cliff.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

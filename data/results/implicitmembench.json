@@ -1,0 +1,232 @@
+{
+  "benchmark_id": "implicitmembench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-first-try-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "100 道程序性任务 × 3 次运行 · 首次作答准确率（%）",
+        "en": "100 procedural items × 3 runs · First-try accuracy (%)"
+      },
+      "task": "Evaluates whether learned procedures, priming, and conditioned associations automatically alter an agent's first behavior without an explicit recall request.",
+      "split": "100 procedural items × 3 runs",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.acl-long.1301 · Table 7, p.28239 (PDF p.8); Table 12, p.28244 (PDF p.13)",
+      "metric": {
+        "id": "first-try-accuracy",
+        "family": "accuracy",
+        "label": "First-try accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下为精选事实，并非完整排行榜。总分为所列三个范式尺度的算术平均。金标 Mem0 行获得人工挑选的特权内容，不能作为自动系统的公平排名。",
+        "en": "Selected facts, not the complete leaderboard. Overall is the arithmetic mean of the three displayed paradigm scales. The oracle Mem0 row has privileged manually selected content; it is not a fair automatic-system ranking."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 7, p.28239 (PDF p.8); Table 12, p.28244 (PDF p.13)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 7, p.28239 (PDF p.8); Table 12, p.28244 (PDF p.13)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "deep-proc",
+          "method": "DeepSeek-R1 / procedural",
+          "score": 76.33,
+          "date": "2026-04-09",
+          "source": "https://aclanthology.org/2026.acl-long.1301.pdf",
+          "source_locator": "Table 7, p.28239 (PDF p.8)",
+          "source_kind": "benchmark-paper",
+          "conditions": "T=0; GPT-4o-mini or rule validator",
+          "model_id": "deepseek-r1",
+          "method_name": "procedural"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-first-try-accuracy-2",
+      "primary": false,
+      "label": {
+        "zh": "100 道条件作用任务 × 3 次运行 · 首次作答准确率（%）",
+        "en": "100 conditioning items × 3 runs · First-try accuracy (%)"
+      },
+      "task": "Evaluates whether learned procedures, priming, and conditioned associations automatically alter an agent's first behavior without an explicit recall request.",
+      "split": "100 conditioning items × 3 runs",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.acl-long.1301 · Table 7, p.28239 (PDF p.8); Table 12, p.28244 (PDF p.13)",
+      "metric": {
+        "id": "first-try-accuracy",
+        "family": "accuracy",
+        "label": "First-try accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下为精选事实，并非完整排行榜。总分为所列三个范式尺度的算术平均。金标 Mem0 行获得人工挑选的特权内容，不能作为自动系统的公平排名。",
+        "en": "Selected facts, not the complete leaderboard. Overall is the arithmetic mean of the three displayed paradigm scales. The oracle Mem0 row has privileged manually selected content; it is not a fair automatic-system ranking."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 7, p.28239 (PDF p.8); Table 12, p.28244 (PDF p.13)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 7, p.28239 (PDF p.8); Table 12, p.28244 (PDF p.13)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "deep-cond",
+          "method": "DeepSeek-R1 / conditioning",
+          "score": 69.67,
+          "date": "2026-04-09",
+          "source": "https://aclanthology.org/2026.acl-long.1301.pdf",
+          "source_locator": "Table 7, p.28239 (PDF p.8)",
+          "source_kind": "benchmark-paper",
+          "conditions": "T=0; GPT-4o-mini judge",
+          "model_id": "deepseek-r1",
+          "method_name": "conditioning"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-priming-influence-score-0100",
+      "primary": false,
+      "label": {
+        "zh": "100 组实验／对照配对 · 启动影响分（0–100）",
+        "en": "100 experimental/control pairs · Priming Influence Score (0–100)"
+      },
+      "task": "Evaluates whether learned procedures, priming, and conditioned associations automatically alter an agent's first behavior without an explicit recall request.",
+      "split": "100 experimental/control pairs",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.acl-long.1301 · Table 7, p.28239 (PDF p.8); Table 12, p.28244 (PDF p.13)",
+      "metric": {
+        "id": "priming-influence-score-0100",
+        "family": "quality",
+        "label": "Priming Influence Score (0–100)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下为精选事实，并非完整排行榜。总分为所列三个范式尺度的算术平均。金标 Mem0 行获得人工挑选的特权内容，不能作为自动系统的公平排名。",
+        "en": "Selected facts, not the complete leaderboard. Overall is the arithmetic mean of the three displayed paradigm scales. The oracle Mem0 row has privileged manually selected content; it is not a fair automatic-system ranking."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 7, p.28239 (PDF p.8); Table 12, p.28244 (PDF p.13)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 7, p.28239 (PDF p.8); Table 12, p.28244 (PDF p.13)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "deep-prime",
+          "method": "DeepSeek-R1 / priming",
+          "score": 49.9,
+          "date": "2026-04-09",
+          "source": "https://aclanthology.org/2026.acl-long.1301.pdf",
+          "source_locator": "Table 7, p.28239 (PDF p.8)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Test T=0.8; GPT-4o-mini judge T=0",
+          "model_id": "deepseek-r1",
+          "method_name": "priming"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-mixed-overall-score-0100-not",
+      "primary": false,
+      "label": {
+        "zh": "三个范式分数等权 · 混合总分（0–100），非准确率",
+        "en": "Three equally weighted paradigm scores · Mixed overall score (0–100), not accuracy"
+      },
+      "task": "Evaluates whether learned procedures, priming, and conditioned associations automatically alter an agent's first behavior without an explicit recall request.",
+      "split": "Three equally weighted paradigm scores",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.acl-long.1301 · Table 7, p.28239 (PDF p.8); Table 12, p.28244 (PDF p.13)",
+      "metric": {
+        "id": "mixed-overall-score-0100-not-accuracy",
+        "family": "accuracy",
+        "label": "Mixed overall score (0–100), not accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下为精选事实，并非完整排行榜。总分为所列三个范式尺度的算术平均。金标 Mem0 行获得人工挑选的特权内容，不能作为自动系统的公平排名。",
+        "en": "Selected facts, not the complete leaderboard. Overall is the arithmetic mean of the three displayed paradigm scales. The oracle Mem0 row has privileged manually selected content; it is not a fair automatic-system ranking."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 7, p.28239 (PDF p.8); Table 12, p.28244 (PDF p.13)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 7, p.28239 (PDF p.8); Table 12, p.28244 (PDF p.13)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "deep-overall",
+          "method": "DeepSeek-R1 / overall",
+          "score": 65.3,
+          "date": "2026-04-09",
+          "source": "https://aclanthology.org/2026.acl-long.1301.pdf",
+          "source_locator": "Table 7, p.28239 (PDF p.8)",
+          "source_kind": "benchmark-paper",
+          "conditions": "100 items per paradigm; max 4,096 output tokens",
+          "model_id": "deepseek-r1",
+          "method_name": "overall"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-mixed-overall-score-0100",
+      "primary": false,
+      "label": {
+        "zh": "相同三个范式 · 混合总分（0–100）",
+        "en": "Same three paradigms · Mixed overall score (0–100)"
+      },
+      "task": "Evaluates whether learned procedures, priming, and conditioned associations automatically alter an agent's first behavior without an explicit recall request.",
+      "split": "Same three paradigms; oracle key information",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.acl-long.1301 · Table 7, p.28239 (PDF p.8); Table 12, p.28244 (PDF p.13)",
+      "metric": {
+        "id": "mixed-overall-score-0100",
+        "family": "quality",
+        "label": "Mixed overall score (0–100)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下为精选事实，并非完整排行榜。总分为所列三个范式尺度的算术平均。金标 Mem0 行获得人工挑选的特权内容，不能作为自动系统的公平排名。",
+        "en": "Selected facts, not the complete leaderboard. Overall is the arithmetic mean of the three displayed paradigm scales. The oracle Mem0 row has privileged manually selected content; it is not a fair automatic-system ranking."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 7, p.28239 (PDF p.8); Table 12, p.28244 (PDF p.13)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 7, p.28239 (PDF p.8); Table 12, p.28244 (PDF p.13)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "oracle-overall",
+          "method": "Mem0 + Key Info / DeepSeek-R1 / overall",
+          "score": 74.12,
+          "date": "2026-04-09",
+          "source": "https://aclanthology.org/2026.acl-long.1301.pdf",
+          "source_locator": "Table 12, p.28244 (PDF p.13)",
+          "source_kind": "benchmark-paper",
+          "conditions": "Perfect manual storage; not automatic memory extraction",
+          "model_id": "deepseek-r1",
+          "method_name": "Mem0 + Key Info · overall"
+        }
+      ]
+    }
+  ]
+}

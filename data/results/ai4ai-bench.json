@@ -1,0 +1,200 @@
+{
+  "benchmark_id": "ai4ai-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-mean-01",
+      "primary": true,
+      "label": {
+        "zh": "10 项任务 · 平均 σ（0–1）",
+        "en": "10 tasks · Mean σ (0–1)"
+      },
+      "task": "Evaluates agents that diagnose and modify learning algorithms inside frozen research repositories, with proxy-only exploration and a clean-start formal run behind a source-patch boundary.",
+      "split": "10 tasks; 10 cells",
+      "protocol_version": "arXiv 2608.20318v1 · 2026-08-20 · Table 3, p8; §3.2, p6; Figure 2, p8; Table 4, p9",
+      "metric": {
+        "id": "mean-01",
+        "family": "other",
+        "label": "Mean σ (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "v1；归一化 σ 无量纲，不是准确率。每个任务／配置对应一个评分单元格，未提供多种子置信区间。",
+        "en": "V1; normalized σ is unitless, not accuracy. Each task/configuration has one scored cell; no repeated-seed confidence interval is supplied."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p8; §3.2, p6; Figure 2, p8; Table 4, p9），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p8; §3.2, p6; Figure 2, p8; Table 4, p9); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "opus-medium",
+          "method": "Claude Opus 5 / Claude Code / medium",
+          "score": 0.288,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/pdf/2608.20318v1",
+          "source_locator": "Table 3, p. 8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Best reported configuration",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code · medium"
+        },
+        {
+          "id": "sol",
+          "method": "GPT-5.6 Sol / Codex / max",
+          "score": 0.245,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/pdf/2608.20318v1",
+          "source_locator": "Table 3, p. 8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Model and harness both differ",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex · max"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-mean-01-2",
+      "primary": false,
+      "label": {
+        "zh": "10 项任务 × 5 档 · 平均 σ（0–1）",
+        "en": "10 tasks × 5 efforts · Mean σ (0–1)"
+      },
+      "task": "Evaluates agents that diagnose and modify learning algorithms inside frozen research repositories, with proxy-only exploration and a clean-start formal run behind a source-patch boundary.",
+      "split": "10 tasks × 5 efforts; 50 cells",
+      "protocol_version": "arXiv 2608.20318v1 · 2026-08-20 · Table 3, p8; §3.2, p6; Figure 2, p8; Table 4, p9",
+      "metric": {
+        "id": "mean-01",
+        "family": "other",
+        "label": "Mean σ (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "v1；归一化 σ 无量纲，不是准确率。每个任务／配置对应一个评分单元格，未提供多种子置信区间。",
+        "en": "V1; normalized σ is unitless, not accuracy. Each task/configuration has one scored cell; no repeated-seed confidence interval is supplied."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p8; §3.2, p6; Figure 2, p8; Table 4, p9），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p8; §3.2, p6; Figure 2, p8; Table 4, p9); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "opus-system",
+          "method": "Claude Opus 5 / Claude Code / all efforts",
+          "score": 0.25,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/pdf/2608.20318v1",
+          "source_locator": "§3.2, p. 6; Figure 2, p. 8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Across-effort system average",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code · all efforts"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-mean-01-3",
+      "primary": false,
+      "label": {
+        "zh": "122 个提交，来自 263 个已改动提交 · 平均 σ（0–1）",
+        "en": "122 of 263 changed submissions · Mean σ (0–1)"
+      },
+      "task": "Evaluates agents that diagnose and modify learning algorithms inside frozen research repositories, with proxy-only exploration and a clean-start formal run behind a source-patch boundary.",
+      "split": "122 of 263 changed submissions",
+      "protocol_version": "arXiv 2608.20318v1 · 2026-08-20 · Table 3, p8; §3.2, p6; Figure 2, p8; Table 4, p9",
+      "metric": {
+        "id": "mean-01",
+        "family": "other",
+        "label": "Mean σ (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "v1；归一化 σ 无量纲，不是准确率。每个任务／配置对应一个评分单元格，未提供多种子置信区间。",
+        "en": "V1; normalized σ is unitless, not accuracy. Each task/configuration has one scored cell; no repeated-seed confidence interval is supplied."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p8; §3.2, p6; Figure 2, p8; Table 4, p9），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p8; §3.2, p6; Figure 2, p8; Table 4, p9); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "learning",
+          "method": "Learning-side patch cohort",
+          "score": 0.226,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/pdf/2608.20318v1",
+          "source_locator": "Table 4, p. 9",
+          "source_kind": "benchmark-paper",
+          "conditions": "Five systems; Kimi K3 excluded",
+          "model_id": null,
+          "method_name": "Learning-side patch cohort"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-mean-01-4",
+      "primary": false,
+      "label": {
+        "zh": "141 个提交，来自 263 个已改动提交 · 平均 σ（0–1）",
+        "en": "141 of 263 changed submissions · Mean σ (0–1)"
+      },
+      "task": "Evaluates agents that diagnose and modify learning algorithms inside frozen research repositories, with proxy-only exploration and a clean-start formal run behind a source-patch boundary.",
+      "split": "141 of 263 changed submissions",
+      "protocol_version": "arXiv 2608.20318v1 · 2026-08-20 · Table 3, p8; §3.2, p6; Figure 2, p8; Table 4, p9",
+      "metric": {
+        "id": "mean-01",
+        "family": "other",
+        "label": "Mean σ (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "v1；归一化 σ 无量纲，不是准确率。每个任务／配置对应一个评分单元格，未提供多种子置信区间。",
+        "en": "V1; normalized σ is unitless, not accuracy. Each task/configuration has one scored cell; no repeated-seed confidence interval is supplied."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p8; §3.2, p6; Figure 2, p8; Table 4, p9），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p8; §3.2, p6; Figure 2, p8; Table 4, p9); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "runonly",
+          "method": "Run-side-only patch cohort",
+          "score": 0.126,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/pdf/2608.20318v1",
+          "source_locator": "Table 4, p. 9",
+          "source_kind": "benchmark-paper",
+          "conditions": "Five systems; Kimi K3 excluded",
+          "model_id": null,
+          "method_name": "Run-side-only patch cohort"
+        }
+      ]
+    }
+  ]
+}

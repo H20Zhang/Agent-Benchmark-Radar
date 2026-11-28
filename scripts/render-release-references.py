@@ -21,6 +21,9 @@ NAV_BLOCK = re.compile(re.escape(NAV_START) + r'.*?' + re.escape(NAV_END) + r'\n
 CARD_START = '<!-- BENCHMARK-CARD:START -->'
 CARD_END = '<!-- BENCHMARK-CARD:END -->'
 CARD_BLOCK = re.compile(re.escape(CARD_START) + r'.*?' + re.escape(CARD_END) + r'\n*', re.S)
+SCORES_START = '<!-- BENCHMARK-SCORES:START -->'
+SCORES_END = '<!-- BENCHMARK-SCORES:END -->'
+SCORES_BLOCK = re.compile(re.escape(SCORES_START) + r'.*?' + re.escape(SCORES_END) + r'\n*', re.S)
 AREA_ANCHOR_SUFFIX = {
     'agent-memory': 'memory',
     'rag': 'rag',
@@ -325,6 +328,7 @@ def create_card_context(
     recipes: list[dict],
     genealogy: dict,
     result_ids: set[str],
+    eval_benchmarks: dict[str, dict] | None = None,
 ) -> dict:
     """Build an in-memory benchmark card context from canonical JSON structures."""
     by_id = {x['id']: x for x in items}
@@ -337,11 +341,24 @@ def create_card_context(
         'genealogy': genealogy,
         'result_ids': set(result_ids),
         'related_map': related_map,
+        'eval_benchmarks': dict(eval_benchmarks or {}),
     }
 
 
+def load_eval_benchmarks(root: Path) -> dict[str, dict]:
+    """Load data/eval-summary.json benchmarks map once when present."""
+    summary_path = root / 'data' / 'eval-summary.json'
+    if not summary_path.is_file():
+        return {}
+    payload = json.loads(summary_path.read_text(encoding='utf-8'))
+    if not isinstance(payload, dict):
+        return {}
+    benchmarks = payload.get('benchmarks')
+    return benchmarks if isinstance(benchmarks, dict) else {}
+
+
 def build_card_context(root: Path, *, items: list[dict] | None = None) -> dict:
-    """Load canonical repository JSON files once for profile-card rendering."""
+    """Load canonical repository JSON files once for profile-card and score-chart rendering."""
     if items is None:
         items = json.loads((root / 'data/benchmarks.json').read_text(encoding='utf-8'))
     zh_locales = json.loads((root / 'data/locales/zh/benchmarks.json').read_text(encoding='utf-8'))
@@ -354,7 +371,16 @@ def build_card_context(root: Path, *, items: list[dict] | None = None) -> dict:
         for x in items
         if (results_dir / f'{x["id"]}.json').is_file()
     }
-    return create_card_context(items, zh_locales, taxonomy, recipes, genealogy, result_ids)
+    eval_benchmarks = load_eval_benchmarks(root)
+    return create_card_context(
+        items,
+        zh_locales,
+        taxonomy,
+        recipes,
+        genealogy,
+        result_ids,
+        eval_benchmarks=eval_benchmarks,
+    )
 
 
 def render_card(item: dict, lang: str, ctx: dict) -> str:
@@ -487,6 +513,164 @@ def render_card(item: dict, lang: str, ctx: dict) -> str:
     return '\n'.join(lines)
 
 
+_NON_DISPLAY_UNITS = frozenset({'', 'score', 'points', 'none', '—', '-', '0-1', '0-100', 'ratio'})
+
+
+def _clean_html_text(value: object) -> str:
+    text = re.sub(r'\s+', ' ', str(value or '')).strip()
+    return text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+def _clean_html_attr(value: object) -> str:
+    return _clean_html_text(value).replace('"', '&quot;')
+
+
+def _format_eval_score(score: object, unit: str) -> str:
+    if isinstance(score, bool) or not isinstance(score, (int, float)):
+        return ''
+    if isinstance(score, float) and (score != score or abs(score) == float('inf')):
+        return ''
+    if isinstance(score, int):
+        num = str(score)
+    elif score.is_integer():
+        num = str(int(score))
+    else:
+        num = f'{score:.4f}'.rstrip('0').rstrip('.')
+    cleaned_unit = re.sub(r'\s+', ' ', str(unit or '')).strip()
+    if cleaned_unit == '%':
+        return f'{num}%'
+    if cleaned_unit.lower() in _NON_DISPLAY_UNITS:
+        return num
+    if cleaned_unit.startswith('%'):
+        return f'{num}{cleaned_unit}'
+    return f'{num} {cleaned_unit}'
+
+
+def render_scores_block(item: dict, lang: str, eval_bm: dict | None) -> str | None:
+    """Render a compact dual-theme score comparison card for chartable benchmarks."""
+    if lang not in ('zh', 'en'):
+        raise ValueError('lang must be zh or en')
+    if not eval_bm or not eval_bm.get('has_chart'):
+        return None
+
+    ident = item['id']
+    name_raw = re.sub(r'\s+', ' ', str(item.get('name') or eval_bm.get('name') or ident)).strip()
+    primary_track = eval_bm.get('primary_track') or {}
+    entries = primary_track.get('entries') or []
+    metric_raw = re.sub(r'\s+', ' ', str(primary_track.get('metric_label') or '')).strip()
+    unit_raw = re.sub(r'\s+', ' ', str(primary_track.get('unit') or '')).strip()
+    direction = str(primary_track.get('direction') or 'higher').strip().lower()
+
+    if lang == 'zh':
+        alt = f'{name_raw} 主轨道成绩对比图（{metric_raw}）' if metric_raw else f'{name_raw} 主轨道成绩对比图'
+    else:
+        alt = (
+            f'{name_raw} primary-track score comparison chart ({metric_raw})'
+            if metric_raw
+            else f'{name_raw} primary-track score comparison chart'
+        )
+
+    metric_display = ''
+    if metric_raw:
+        if unit_raw and unit_raw.lower() not in _NON_DISPLAY_UNITS and unit_raw.lower() not in metric_raw.lower():
+            metric_display = f'{metric_raw} ({unit_raw})'
+        else:
+            metric_display = metric_raw
+        if direction == 'lower':
+            metric_display += ' ↓'
+
+    raw_entry_count = eval_bm.get('entry_count')
+    if isinstance(raw_entry_count, int) and not isinstance(raw_entry_count, bool) and raw_entry_count > 0:
+        entry_count = raw_entry_count
+    else:
+        entry_count = len(entries)
+
+    raw_model_count = eval_bm.get('unique_models')
+    if isinstance(raw_model_count, int) and not isinstance(raw_model_count, bool) and raw_model_count >= 0:
+        model_count = raw_model_count
+    else:
+        model_count = len({e.get('model_id') for e in entries if isinstance(e, dict) and e.get('model_id')})
+
+    best_part = ''
+    best = eval_bm.get('best_recorded')
+    if isinstance(best, dict):
+        score_text = _format_eval_score(best.get('score'), unit_raw)
+        if score_text:
+            method_raw = re.sub(r'\s+', ' ', str(best.get('method_name') or best.get('method') or '')).strip()
+            model_raw = re.sub(r'\s+', ' ', str(best.get('model_display') or '')).strip()
+            if model_raw in {'—', '-', 'unknown', 'Unknown'}:
+                model_raw = ''
+            if method_raw and model_raw:
+                if method_raw.casefold() == model_raw.casefold():
+                    actor = model_raw
+                elif method_raw.casefold() == 'direct / base':
+                    actor = f'直连 · {model_raw}' if lang == 'zh' else f'Direct · {model_raw}'
+                else:
+                    actor = f'{method_raw} / {model_raw}'
+            elif method_raw:
+                if method_raw.casefold() == 'direct / base' and lang == 'zh':
+                    actor = '基础模型'
+                else:
+                    actor = method_raw
+            else:
+                actor = model_raw
+            if lang == 'zh':
+                best_part = (
+                    f'已记录最佳：{_clean_html_text(score_text)}（{_clean_html_text(actor)}）'
+                    if actor
+                    else f'已记录最佳：{_clean_html_text(score_text)}'
+                )
+            else:
+                best_part = (
+                    f'Best recorded: {_clean_html_text(score_text)} ({_clean_html_text(actor)})'
+                    if actor
+                    else f'Best recorded: {_clean_html_text(score_text)}'
+                )
+
+    summary_parts: list[str] = []
+    if metric_display:
+        summary_parts.append(_clean_html_text(metric_display))
+    if entry_count > 0:
+        if lang == 'zh':
+            summary_parts.append(f'{entry_count} 条已记录结果')
+        else:
+            summary_parts.append(f'{entry_count} recorded ' + ('entry' if entry_count == 1 else 'entries'))
+    if model_count > 0:
+        if lang == 'zh':
+            summary_parts.append(f'{model_count} 个骨干模型')
+        else:
+            summary_parts.append(f'{model_count} backbone ' + ('model' if model_count == 1 else 'models'))
+    if best_part:
+        summary_parts.append(best_part)
+
+    matrix_suffix = '.zh-CN' if lang == 'zh' else ''
+    if lang == 'zh':
+        summary_parts.extend([
+            f'[模型 × 基准矩阵](../matrix/model-x-benchmark{matrix_suffix}.md)',
+            f'[方法覆盖度](../matrix/method-adoption{matrix_suffix}.md)',
+            f'[原始 JSON](../data/results/{ident}.json)',
+        ])
+    else:
+        summary_parts.extend([
+            f'[Model × Benchmark](../matrix/model-x-benchmark{matrix_suffix}.md)',
+            f'[Method Adoption](../matrix/method-adoption{matrix_suffix}.md)',
+            f'[Raw JSON](../data/results/{ident}.json)',
+        ])
+
+    lines = [
+        SCORES_START,
+        '<picture>',
+        f'  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/{ident}-dark.svg" />',
+        f'  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/{ident}-light.svg" />',
+        f'  <img alt="{_clean_html_attr(alt)}" src="../assets/charts/{ident}-light.svg" width="100%" />',
+        '</picture>',
+        '',
+        f'<sub>{" · ".join(summary_parts)}</sub>',
+        SCORES_END,
+    ]
+    return '\n'.join(lines)
+
+
 def strip_reference(text: str) -> str:
     if text.count(START) != text.count(END) or text.count(START) > 1:
         raise ValueError('Duplicate or unbalanced release-reference markers')
@@ -504,6 +688,13 @@ def strip_card(text: str) -> str:
     if starts != ends or starts > 1 or (starts == 1 and text.index(CARD_START) > text.index(CARD_END)):
         raise ValueError('Duplicate or unbalanced benchmark-card markers')
     return CARD_BLOCK.sub('', text)
+
+
+def strip_scores(text: str) -> str:
+    starts, ends = text.count(SCORES_START), text.count(SCORES_END)
+    if starts != ends or starts > 1 or (starts == 1 and text.index(SCORES_START) > text.index(SCORES_END)):
+        raise ValueError('Duplicate or unbalanced benchmark-scores markers')
+    return SCORES_BLOCK.sub('', text)
 
 
 def extract_evidence_blocks(text: str) -> list[tuple[str, str]]:
@@ -539,9 +730,15 @@ def render_note(
         if item is None:
             raise ValueError('render_note requires item when card_ctx is provided')
         body = strip_card(body)
+        body = strip_scores(body)
         body = body.lstrip('\n')
         card = render_card(item, lang, card_ctx)
-        return title + '\n' + render_block(record, lang) + '\n\n' + nav + '\n\n' + card + '\n\n' + body
+        eval_bm = (card_ctx.get('eval_benchmarks') or {}).get(item['id'])
+        scores = render_scores_block(item, lang, eval_bm)
+        parts = [render_block(record, lang), nav, card]
+        if scores:
+            parts.append(scores)
+        return title + '\n' + '\n\n'.join(parts) + '\n\n' + body
     body = body.lstrip('\n')
     return title + '\n' + render_block(record, lang) + '\n\n' + nav + '\n\n' + body
 

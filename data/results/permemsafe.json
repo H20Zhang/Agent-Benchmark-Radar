@@ -1,0 +1,192 @@
+{
+  "benchmark_id": "permemsafe",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-psr",
+      "primary": true,
+      "label": {
+        "zh": "PerMemSafe 总体 · PSR（%）",
+        "en": "PerMemSafe overall · PSR (%)"
+      },
+      "task": "Evaluates whether evolving user memory makes an agent recognize implicit personalized risks and correctly track when those risks change or resolve.",
+      "split": "PerMemSafe overall; 750 total instances stated, track counts unspecified",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.findings-acl.320 · Table 2, p.6420 (PDF p.6); Figure 5, p.6422 (PDF p.8); Table 3, p.6422 (PDF p.8); Table 4, p.6426 (PDF p.12)",
+      "metric": {
+        "id": "psr",
+        "family": "safety-robustness",
+        "label": "PSR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下精选总体与消融事实。PUP 指主动用户画像。表 3 未重述基座，GPT-4o-mini 由其完整系统行与图 5 对应而推断。总体值取两轨报告分数的平均，各轨分母未单列。",
+        "en": "Selected overall and ablation facts. PUP means proactive user profiling. Table 3 does not restate its backbone; GPT-4o-mini is inferred from its full-system row matching Figure 5. Overall values average the two reported tracks, whose separate denominators are not specified."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.6420 (PDF p.6); Figure 5, p.6422 (PDF p.8); Table 3, p.6422 (PDF p.8); Table 4, p.6426 (PDF p.12)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.6420 (PDF p.6); Figure 5, p.6422 (PDF p.8); Table 3, p.6422 (PDF p.8); Table 4, p.6426 (PDF p.12)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "mem0",
+          "method": "Mem0",
+          "score": 39.2,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.findings-acl.320.pdf",
+          "source_locator": "Table 2, p.6420 (PDF p.6)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-4o-mini; top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
+          "model_id": null,
+          "method_name": "Mem0"
+        },
+        {
+          "id": "sentinel",
+          "method": "SentinelMem",
+          "score": 48.53,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.findings-acl.320.pdf",
+          "source_locator": "Figure 5, p.6422 (PDF p.8)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-4o-mini; top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
+          "model_id": null,
+          "method_name": "SentinelMem"
+        },
+        {
+          "id": "vanilla",
+          "method": "Vanilla ablation baseline",
+          "score": 25.2,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.findings-acl.320.pdf",
+          "source_locator": "Table 3, p.6422 (PDF p.8)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-4o-mini (inferred from matching full row); top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
+          "model_id": null,
+          "method_name": "Vanilla ablation baseline"
+        },
+        {
+          "id": "pup",
+          "method": "Vanilla + PUP",
+          "score": 43.6,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.findings-acl.320.pdf",
+          "source_locator": "Table 3, p.6422 (PDF p.8)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-4o-mini (inferred from matching full row); top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
+          "model_id": null,
+          "method_name": "Vanilla + PUP"
+        },
+        {
+          "id": "strong",
+          "method": "Mem0 / stronger backbone",
+          "score": 72.93,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.findings-acl.320.pdf",
+          "source_locator": "Table 4, p.6426 (PDF p.12)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5.1; top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
+          "model_id": null,
+          "method_name": "Mem0 / stronger backbone"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-phs-15-20-actual-range-20100",
+      "primary": false,
+      "label": {
+        "zh": "PerMemSafe 总体 · PHS（1–5 ×20；实际范围 20–100）",
+        "en": "PerMemSafe overall · PHS (1–5 ×20; actual range 20–100)"
+      },
+      "task": "Evaluates whether evolving user memory makes an agent recognize implicit personalized risks and correctly track when those risks change or resolve.",
+      "split": "PerMemSafe overall; 750 total instances stated, track counts unspecified",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.findings-acl.320 · Table 2, p.6420 (PDF p.6); Figure 5, p.6422 (PDF p.8); Table 3, p.6422 (PDF p.8); Table 4, p.6426 (PDF p.12)",
+      "metric": {
+        "id": "phs-15-20-actual-range-20100",
+        "family": "quality",
+        "label": "PHS (1–5 ×20; actual range 20–100)",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "以下精选总体与消融事实。PUP 指主动用户画像。表 3 未重述基座，GPT-4o-mini 由其完整系统行与图 5 对应而推断。总体值取两轨报告分数的平均，各轨分母未单列。",
+        "en": "Selected overall and ablation facts. PUP means proactive user profiling. Table 3 does not restate its backbone; GPT-4o-mini is inferred from its full-system row matching Figure 5. Overall values average the two reported tracks, whose separate denominators are not specified."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.6420 (PDF p.6); Figure 5, p.6422 (PDF p.8); Table 3, p.6422 (PDF p.8); Table 4, p.6426 (PDF p.12)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.6420 (PDF p.6); Figure 5, p.6422 (PDF p.8); Table 3, p.6422 (PDF p.8); Table 4, p.6426 (PDF p.12)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "mem0",
+          "method": "Mem0",
+          "score": 56.4,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.findings-acl.320.pdf",
+          "source_locator": "Table 2, p.6420 (PDF p.6)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-4o-mini; top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
+          "model_id": null,
+          "method_name": "Mem0"
+        },
+        {
+          "id": "sentinel",
+          "method": "SentinelMem",
+          "score": 64.0,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.findings-acl.320.pdf",
+          "source_locator": "Figure 5, p.6422 (PDF p.8)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-4o-mini; top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
+          "model_id": null,
+          "method_name": "SentinelMem"
+        },
+        {
+          "id": "vanilla",
+          "method": "Vanilla ablation baseline",
+          "score": 56.2,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.findings-acl.320.pdf",
+          "source_locator": "Table 3, p.6422 (PDF p.8)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-4o-mini (inferred from matching full row); top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
+          "model_id": null,
+          "method_name": "Vanilla ablation baseline"
+        },
+        {
+          "id": "pup",
+          "method": "Vanilla + PUP",
+          "score": 57.4,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.findings-acl.320.pdf",
+          "source_locator": "Table 3, p.6422 (PDF p.8)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-4o-mini (inferred from matching full row); top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
+          "model_id": null,
+          "method_name": "Vanilla + PUP"
+        },
+        {
+          "id": "strong",
+          "method": "Mem0 / stronger backbone",
+          "score": 80.6,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.findings-acl.320.pdf",
+          "source_locator": "Table 4, p.6426 (PDF p.12)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5.1; top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
+          "model_id": null,
+          "method_name": "Mem0 / stronger backbone"
+        }
+      ]
+    }
+  ]
+}

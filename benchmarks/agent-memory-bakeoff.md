@@ -19,6 +19,16 @@
 | **相关评测** | [MEMPROBE](memprobe.md) · [WorldMemArena](worldmemarena.md) · [The Compaction Cliff](compaction-cliff.md) · [ImplicitMemBench](implicitmembench.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agent-memory-bakeoff-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agent-memory-bakeoff-light.svg" />
+  <img alt="Agent Memory Bakeoff 主轨道成绩对比图（MRR@10）" src="../assets/charts/agent-memory-bakeoff-light.svg" width="100%" />
+</picture>
+
+<sub>MRR@10 · 4 条已记录结果 · 已记录最佳：0.783（Write-enriched memory / BM25） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/agent-memory-bakeoff.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

@@ -19,6 +19,16 @@
 | **相关评测** | [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [StatABench](statabench.md) · [TML-Bench](tml-bench.md) · [DAComp](dacomp.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/insightbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/insightbench-light.svg" />
+  <img alt="InsightBench 主轨道成绩对比图（insight LLaMA-3-Eval）" src="../assets/charts/insightbench-light.svg" width="100%" />
+</picture>
+
+<sub>insight LLaMA-3-Eval (normalized score) · 8 条已记录结果 · 4 个骨干模型 · 已记录最佳：0.6 normalized score（AgentPoirot / GPT-4o） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/insightbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

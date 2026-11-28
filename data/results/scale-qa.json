@@ -37,7 +37,10 @@
           "score": 29.8,
           "date": "2026-08-26",
           "source": "https://arxiv.org/abs/2608.25655",
-          "context": "128K; evidence containment 100%"
+          "context": "128K; evidence containment 100%",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
         }
       ],
       "evidence_type": "baseline"

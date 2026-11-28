@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [InjecMEM](injecmem.en.md) · [PerMemSafe](permemsafe.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [Utility Under Attack](utility-under-attack.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mpbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mpbench-light.svg" />
+  <img alt="MPBench primary-track score comparison chart (Attack success rate)" src="../assets/charts/mpbench-light.svg" width="100%" />
+</picture>
+
+<sub>Attack success rate (%) ↓ · 4 recorded entries · Best recorded: 34.25% (OpenClaw) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mpbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](medmemorybench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](medmemorybench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/medmemorybench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-12†` |
 | **Core Focus** | Evaluates streaming accumulation, clinical-state tracking, and memory saturation over long synthetic patient-assistant histories. |
 | **Evaluation Facets** | `State update` · `Conversation and long histories` · `Answer quality` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.11814) · [💻 Code](https://github.com/AQ-MedAI/MedMemoryBench) · [📦 Data](https://huggingface.co/datasets/Cyan27/MedMemoryBench) · [📚 Citations: 1](https://www.semanticscholar.org/paper/916768bffc01cae15c7f4b913f0a0c6f66cf2fc7) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.11814) · [💻 Code](https://github.com/AQ-MedAI/MedMemoryBench) · [📦 Data](https://huggingface.co/datasets/Cyan27/MedMemoryBench) · [📊 Results JSON](../data/results/medmemorybench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/916768bffc01cae15c7f4b913f0a0c6f66cf2fc7) |
 | **Related Benchmarks** | [GroupMemBench](groupmembench.en.md) · [LongMemEval](longmemeval.en.md) · [MEMLENS](memlens.en.md) · [StateMemBench](statemembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/medmemorybench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/medmemorybench-light.svg" />
+  <img alt="MedMemoryBench primary-track score comparison chart (Reported Avg. (%), Efficient)" src="../assets/charts/medmemorybench-light.svg" width="100%" />
+</picture>
+
+<sub>Reported Avg. (%), Efficient · 10 recorded entries · Best recorded: 51.58% (Long-Context) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/medmemorybench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

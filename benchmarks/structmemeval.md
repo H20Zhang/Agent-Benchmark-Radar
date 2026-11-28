@@ -19,6 +19,16 @@
 | **相关评测** | [MemoryAgentBench](memoryagentbench.md) · [MemBench](membench.md) · [EAL-Bench](eal-bench.md) · [MemGUI-Bench](memgui-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/structmemeval-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/structmemeval-light.svg" />
+  <img alt="StructMemEval 主轨道成绩对比图（Equal-weighted Total Accuracy）" src="../assets/charts/structmemeval-light.svg" width="100%" />
+</picture>
+
+<sub>Equal-weighted Total Accuracy (%) · 10 条已记录结果 · 5 个骨干模型 · 已记录最佳：66%（Mem-agent / Gemini 3.1 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/structmemeval.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

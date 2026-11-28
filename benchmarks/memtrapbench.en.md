@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](memtrapbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](memtrapbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/memtrapbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-20` |
 | **Core Focus** | Tests whether faithfully stored and semantically relevant memories harm current reasoning through reasoning fixation or belief distortion. |
 | **Evaluation Facets** | `State update` · `Lifecycle integrity` · `Conversation and long histories` · `Robustness and safety` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.20202) · [📚 Citations: 0](https://www.semanticscholar.org/paper/736d61825a5afed4c85b227951a9880d01e2299f) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.20202) · [📊 Results JSON](../data/results/memtrapbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/736d61825a5afed4c85b227951a9880d01e2299f) |
 | **Related Benchmarks** | [PerMemSafe](permemsafe.en.md) · [EAL-Bench](eal-bench.en.md) · [MemEvoBench](memevobench.en.md) · [The Memory Trust Gap](memory-trust-gap.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memtrapbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memtrapbench-light.svg" />
+  <img alt="MemTrapBench primary-track score comparison chart (Average)" src="../assets/charts/memtrapbench-light.svg" width="100%" />
+</picture>
+
+<sub>Average · 11 recorded entries · 2 backbone models · Best recorded: 85.16 (wo/Mem) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memtrapbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

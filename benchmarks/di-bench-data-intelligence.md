@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](di-bench-data-intelligence.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](di-bench-data-intelligence.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/di-bench-data-intelligence.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-09-04` |
 | **核心考察** | 以可执行标准答案和关联图生成协议，测数据智能体能否把检索到的业务规则正确用于分析计算。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.05776) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.05776) · [📊 结构化结果 JSON](../data/results/di-bench-data-intelligence.json) |
 | **相关评测** | [MLE-bench](mle-bench.md) · [Spider](spider.md) · [BIRD](bird.md) · [MLAgentBench](mlagentbench.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/di-bench-data-intelligence-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/di-bench-data-intelligence-light.svg" />
+  <img alt="DI-Bench (Data Intelligence) 主轨道成绩对比图（Overall accuracy (%)）" src="../assets/charts/di-bench-data-intelligence-light.svg" width="100%" />
+</picture>
+
+<sub>Overall accuracy (%) · 9 条已记录结果 · 3 个骨干模型 · 已记录最佳：57.9%（直连 · Claude Opus 4.6） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/di-bench-data-intelligence.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

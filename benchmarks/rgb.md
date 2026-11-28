@@ -19,6 +19,16 @@
 | **相关评测** | [T²-RAGBench](t2-ragbench.md) · [LeakDojo](leakdojo.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [BEIR](beir.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/rgb-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/rgb-light.svg" />
+  <img alt="RGB 主轨道成绩对比图（Accuracy）" src="../assets/charts/rgb-light.svg" width="100%" />
+</picture>
+
+<sub>Accuracy (%) · 2 条已记录结果 · 1 个骨干模型 · 已记录最佳：96.33%（直连 · GPT-3.5-Turbo） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/rgb.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

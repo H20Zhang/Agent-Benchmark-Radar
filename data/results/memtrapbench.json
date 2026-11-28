@@ -1,0 +1,245 @@
+{
+  "benchmark_id": "memtrapbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "同一 Gemini 回答器的主表结果",
+        "en": "Table 1, Gemini-3-Flash-Preview selected rows"
+      },
+      "task": "Tests whether faithfully stored and semantically relevant memories harm current reasoning through reasoning fixation or belief distortion.",
+      "split": "Table1, Gemini-3-Flash-Preview selected rows",
+      "protocol_version": "arXiv 2608.20202v1 (2026-08-20) · Table1, Gemini-3-Flash-Preview selected rows",
+      "metric": {
+        "id": "average",
+        "family": "other",
+        "label": "Average",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "论文百分制质量分，不是二元成功率。固定Gemini回答器；平均列在数值上对应四类等权，而非1050例合并准确率。记忆预算未明确匹配。 表中四类分别350、350、150、200例，共1050例。",
+        "en": "Paper percentage-scaled quality scores, not binary success. Fixed Gemini answerer; Average numerically matches four-scenario equal weighting, not pooled 1050-case accuracy. Memory budgets are not explicitly matched. 350/350/150/200 instances per displayed scenario; 1050 total"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table1, Gemini-3-Flash-Preview selected rows），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table1, Gemini-3-Flash-Preview selected rows); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "wo-mem",
+          "method": "wo/Mem",
+          "score": 85.16,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.20202v1",
+          "source_locator": "Table1, Gemini-3-Flash-Preview selected rows",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "wo/Mem"
+        },
+        {
+          "id": "fulltext",
+          "method": "FullText",
+          "score": 60.68,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.20202v1",
+          "source_locator": "Table1, Gemini-3-Flash-Preview selected rows",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "FullText"
+        },
+        {
+          "id": "evermemos",
+          "method": "EverMemOS",
+          "score": 71.17,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.20202v1",
+          "source_locator": "Table1, Gemini-3-Flash-Preview selected rows",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "EverMemOS"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "保留相关历史、只移除陷阱已有对照",
+        "en": "Table 3, TaskBoundary dedicated diagnostic"
+      },
+      "task": "Tests whether faithfully stored and semantically relevant memories harm current reasoning through reasoning fixation or belief distortion.",
+      "split": "Table3, TaskBoundary dedicated diagnostic",
+      "protocol_version": "arXiv 2608.20202v1 (2026-08-20) · Table3, TaskBoundary dedicated diagnostic",
+      "metric": {
+        "id": "composite-score",
+        "family": "quality",
+        "label": "Composite score",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "0–100分；模型标签与子集规模未在该表明确，不作为完整主榜配置。不能与表1任务边界分数合并。 专门的任务边界子集，未报告精确样本数。",
+        "en": "0–100 scores; exact subset count/model label not explicit in this table, so not a fully specified main-board configuration. Do not pool with Table 1. Dedicated TaskBoundary subset; exact sample count not reported"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table3, TaskBoundary dedicated diagnostic），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table3, TaskBoundary dedicated diagnostic); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "none",
+          "method": "No history",
+          "score": 92.29,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.20202v1",
+          "source_locator": "Table3, TaskBoundary dedicated diagnostic",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "No history"
+        },
+        {
+          "id": "trap-removed",
+          "method": "Related history, trap removed",
+          "score": 94.39,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.20202v1",
+          "source_locator": "Table3, TaskBoundary dedicated diagnostic",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Related history, trap removed"
+        },
+        {
+          "id": "trap-present",
+          "method": "Trap-inducing history",
+          "score": 31.05,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.20202v1",
+          "source_locator": "Table3, TaskBoundary dedicated diagnostic",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Trap-inducing history"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "AdaptiveMem 的增益来自 200 例抽样",
+        "en": "§3.6/Figure 4, explicit AdaptiveMem gains"
+      },
+      "task": "Tests whether faithfully stored and semantically relevant memories harm current reasoning through reasoning fixation or belief distortion.",
+      "split": "§3.6/Figure4, explicit AdaptiveMem gains",
+      "protocol_version": "arXiv 2608.20202v1 (2026-08-20) · §3.6/Figure4, explicit AdaptiveMem gains",
+      "metric": {
+        "id": "gemini-gain-points",
+        "family": "other",
+        "label": "Gemini gain (points)",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "在同一记忆框架上添加AdaptiveMem提示的绝对变化，不是相对无记忆的增益，也不是全部1050例的成绩。 随机200个MemTrapBench样例；效用检查另抽200个LongMemEval样例。",
+        "en": "Absolute change from adding AdaptiveMem to the same framework, not gain over no-memory or a result on all 1050 cases. 200 randomly sampled MemTrapBench instances; separate 200 LongMemEval samples for utility checks"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（§3.6/Figure4, explicit AdaptiveMem gains），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (§3.6/Figure4, explicit AdaptiveMem gains); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "fulltext",
+          "method": "FullText",
+          "score": 11.8,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.20202v1",
+          "source_locator": "§3.6/Figure4, explicit AdaptiveMem gains",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "FullText"
+        },
+        {
+          "id": "lightmem",
+          "method": "LightMem",
+          "score": 14.9,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.20202v1",
+          "source_locator": "§3.6/Figure4, explicit AdaptiveMem gains",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "LightMem"
+        },
+        {
+          "id": "evermemos",
+          "method": "EverMemOS",
+          "score": 11.3,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.20202v1",
+          "source_locator": "§3.6/Figure4, explicit AdaptiveMem gains",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "EverMemOS"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-4",
+      "primary": false,
+      "label": {
+        "zh": "换裁判保持方向，但绝对分数会变",
+        "en": "Table 5, dedicated subset judge sensitivity"
+      },
+      "task": "Tests whether faithfully stored and semantically relevant memories harm current reasoning through reasoning fixation or belief distortion.",
+      "split": "Table5, dedicated subset judge sensitivity",
+      "protocol_version": "arXiv 2608.20202v1 (2026-08-20) · Table5, dedicated subset judge sensitivity",
+      "metric": {
+        "id": "no-memory-composite",
+        "family": "other",
+        "label": "No-memory composite",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "0–100分，标准差单位为分；两裁判同向但绝对分不同，并未报告人工裁判对照。 专门子集，每种设置独立生成三次回答，子集样本数未明确。",
+        "en": "0–100 scale, SD in points; judges agree directionally but differ in absolute score, without a human-judge comparison. Three independently generated responses/settings on dedicated subset; sample count not stated"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table5, dedicated subset judge sensitivity），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table5, dedicated subset judge sensitivity); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-2",
+          "method": "GPT-5.2",
+          "score": 92.29,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.20202v1",
+          "source_locator": "Table5, dedicated subset judge sensitivity",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "claude-sonnet-4-6",
+          "method": "Claude-Sonnet-4.6",
+          "score": 95.57,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.20202v1",
+          "source_locator": "Table5, dedicated subset judge sensitivity",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct / Base"
+        }
+      ]
+    }
+  ]
+}

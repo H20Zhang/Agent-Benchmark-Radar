@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](enterpriserag-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](enterpriserag-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/enterpriserag-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-04-14†` |
 | **核心考察** | 考察企业式知识库中的检索、多文档推理、冲突处理、完整性和无答案识别。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `可靠性与鲁棒性` · `文档与语料库` · `多源与异构数据` · `回答质量` · `检索质量` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.05253) · [💻 代码](https://github.com/onyx-dot-app/EnterpriseRAG-Bench) · [📦 数据](https://huggingface.co/datasets/onyx-dot-app/EnterpriseRAG-Bench) · [📚 引用 6](https://www.semanticscholar.org/paper/5d41c21f0cf12c5f0822b81cb8f77a6e3067ece6) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.05253) · [💻 代码](https://github.com/onyx-dot-app/EnterpriseRAG-Bench) · [📦 数据](https://huggingface.co/datasets/onyx-dot-app/EnterpriseRAG-Bench) · [📊 结构化结果 JSON](../data/results/enterpriserag-bench.json) · [📚 引用 6](https://www.semanticscholar.org/paper/5d41c21f0cf12c5f0822b81cb8f77a6e3067ece6) |
 | **相关评测** | [MERRIN](merrin.md) · [MC-Search](mc-search.md) · [T²-RAGBench](t2-ragbench.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/enterpriserag-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/enterpriserag-bench-light.svg" />
+  <img alt="EnterpriseRAG-Bench 主轨道成绩对比图（Correctness percent）" src="../assets/charts/enterpriserag-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Correctness percent (%) · 4 条已记录结果 · 已记录最佳：68.8%（BM25） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/enterpriserag-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

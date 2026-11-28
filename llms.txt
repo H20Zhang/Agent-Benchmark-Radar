@@ -11,8 +11,15 @@
 - [library/evaluation-recipes.en.md](library/evaluation-recipes.en.md): 15 claim-bounded evaluation recipes (EN)
 - [library/evaluation-recipes.md](library/evaluation-recipes.md): 15 claim-bounded evaluation recipes (ZH)
 - [library/results.en.md](library/results.en.md): Scope-bounded source result snapshots (EN)
+- [matrix/model-x-benchmark.md](matrix/model-x-benchmark.md): Cross-benchmark Model × Benchmark SOTA matrix and model coverage (EN)
+- [matrix/model-x-benchmark.zh-CN.md](matrix/model-x-benchmark.zh-CN.md): Cross-benchmark Model × Benchmark SOTA matrix and model coverage (ZH)
+- [matrix/method-adoption.md](matrix/method-adoption.md): Cross-benchmark method adoption and launch-to-best progress (EN)
+- [matrix/method-adoption.zh-CN.md](matrix/method-adoption.zh-CN.md): Cross-benchmark method adoption and launch-to-best progress (ZH)
+- [explorer/README.md](explorer/README.md): Zero-build bilingual interactive evaluation explorer guide (`explorer/index.html`)
 - [data/benchmarks.json](data/benchmarks.json): Canonical machine-readable benchmark registry
 - [data/locales/zh/benchmarks.json](data/locales/zh/benchmarks.json): Chinese benchmark summaries
+- [data/eval-summary.json](data/eval-summary.json): Canonical v4 evaluation analytics index (SOTA matrices, models, methods, chart series)
+- [data/models.json](data/models.json): Canonical backbone LLM model catalog, alias table, and 8 matrix families
 - [exports/benchmarks.bib](exports/benchmarks.bib): Deterministic BibTeX citations for all benchmarks
 - [exports/benchmarks.csv](exports/benchmarks.csv): Flat UTF-8 CSV table for spreadsheet and programmatic analysis
 - [SCHEMA.md](SCHEMA.md): Canonical schema, date-evidence contract, and comparison rules

@@ -1,0 +1,92 @@
+{
+  "benchmark_id": "irts-toolbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "有无工具的同模型对照（选取指标）",
+        "en": "Selected within-model comparisons with and without tools"
+      },
+      "task": "Evaluates tool-grounded question answering over irregularly sampled time series with asynchronous observations, informative observation gaps, and varying frequencies.",
+      "split": "Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4",
+      "protocol_version": "arXiv 2606.15107v1 · 2026-06-13 · Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4",
+      "metric": {
+        "id": "overall-accuracy",
+        "family": "accuracy",
+        "label": "Overall accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 完整 10 类结果，总分以 1,700 题为分母，子类分母见表头；选项精确匹配；零样本；工具开关是论文对照条件，但预算、重跑和具体封装未完整披露。",
+        "en": "Table 2 rows reporting all ten categories; overall denominator 1,700, category denominators shown in headers; exact option matching; zero-shot; tool availability is the reported contrast, but budgets, repeats and scaffold details are incomplete."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen3-6-27b-without-tools",
+          "method": "Qwen3.6-27B / Without tools",
+          "score": 78.59,
+          "date": "2026-06-13",
+          "source": "https://arxiv.org/pdf/2606.15107v1",
+          "source_locator": "Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3.6-27B / Without tools",
+          "model_id": "qwen3-6-27b",
+          "method_name": "Without tools"
+        },
+        {
+          "id": "qwen3-6-27b-with-tools",
+          "method": "Qwen3.6-27B / With tools",
+          "score": 74.41,
+          "date": "2026-06-13",
+          "source": "https://arxiv.org/pdf/2606.15107v1",
+          "source_locator": "Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3.6-27B / With tools",
+          "model_id": "qwen3-6-27b",
+          "method_name": "With tools"
+        },
+        {
+          "id": "deepseek-v4-flash-without-tools",
+          "method": "DeepSeek-V4-Flash / Without tools",
+          "score": 60.29,
+          "date": "2026-06-13",
+          "source": "https://arxiv.org/pdf/2606.15107v1",
+          "source_locator": "Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4",
+          "source_kind": "benchmark-paper",
+          "model": "DeepSeek-V4-Flash / Without tools",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Without tools"
+        },
+        {
+          "id": "deepseek-v4-flash-with-tools",
+          "method": "DeepSeek-V4-Flash / With tools",
+          "score": 74.0,
+          "date": "2026-06-13",
+          "source": "https://arxiv.org/pdf/2606.15107v1",
+          "source_locator": "Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4",
+          "source_kind": "benchmark-paper",
+          "model": "DeepSeek-V4-Flash / With tools",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "With tools"
+        }
+      ]
+    }
+  ]
+}

@@ -21,6 +21,16 @@
 | **相关评测** | [StructMemEval](structmemeval.md) · [LongMemEval](longmemeval.md) · [MemBench](membench.md) · [EAL-Bench](eal-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memoryagentbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memoryagentbench-light.svg" />
+  <img alt="MemoryAgentBench 主轨道成绩对比图（Substring Exact Match）" src="../assets/charts/memoryagentbench-light.svg" width="100%" />
+</picture>
+
+<sub>Substring Exact Match · 6 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.92（MindMemOS-MindVanilla + Dreaming / GPT-5-mini） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memoryagentbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

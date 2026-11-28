@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Agent Benchmark Radar — Interactive Evaluation Explorer</title>
+  <meta name="description" content="Zero-build bilingual interactive explorer for Agent Memory, RAG / Agentic Retrieval, and Data Agent benchmarks, SOTA matrices, and method evaluations." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23818CF8' stroke-width='1.5' stroke-opacity='0.45'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%232DD4BF' stroke-width='1.5' stroke-opacity='0.7'/%3E%3Cpath d='M16 16 L16 5 A11 11 0 0 1 25.5 10.5 Z' fill='%23818CF8' fill-opacity='0.35'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23F0F6FC'/%3E%3Ccircle cx='21' cy='11' r='2' fill='%232DD4BF'/%3E%3Ccircle cx='11.5' cy='20.5' r='1.8' fill='%23FBBF24'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('abr-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <div class="brand-cluster">
+        <a class="brand-link" href="#overview" id="brand-home" aria-label="Agent Benchmark Radar Explorer Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+            <rect x="1" y="1" width="34" height="34" rx="9" class="mark-bg" />
+            <circle cx="18" cy="18" r="12" fill="none" class="mark-ring-outer" stroke-width="1.2" stroke-dasharray="2.5 2.5" />
+            <circle cx="18" cy="18" r="7" fill="none" class="mark-ring-inner" stroke-width="1.2" />
+            <path d="M18 18 L18 6 A12 12 0 0 1 28.4 12 Z" class="mark-sweep" />
+            <circle cx="18" cy="18" r="2.2" class="mark-center" />
+            <circle cx="13" cy="12" r="2" fill="var(--memory)" />
+            <circle cx="24" cy="14" r="2" fill="var(--rag)" />
+            <circle cx="20.5" cy="24.5" r="2" fill="var(--data)" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-title">Agent Benchmark <span class="brand-accent">Radar</span></span>
+            <span class="brand-badge" data-i18n="brand.badge">Interactive Explorer</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="topbar-actions">
+        <a class="nav-ext-link" id="readme-link" href="../README.md" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.5 3.5A1.5 1.5 0 0 1 4 2h8.5v11.5H4a1.5 1.5 0 0 0-1.5 1V3.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+            <path d="M2.5 13a1.5 1.5 0 0 1 1.5-1.5h8.5" stroke="currentColor" stroke-width="1.35" />
+            <path d="M5.5 5.5h4.5M5.5 8h3.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+          </svg>
+          <span data-i18n="topbar.readme">Registry README</span>
+        </a>
+
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
+            <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-wrap">
+    <!-- Hero + KPI Telemetry Strip -->
+    <section class="telemetry-band" aria-label="Registry telemetry">
+      <div class="container">
+        <div class="hero-copy-row">
+          <div class="hero-copy">
+            <p class="hero-eyebrow" data-i18n="hero.eyebrow">EVIDENCE-FIRST BENCHMARK TELEMETRY · ZERO-BUILD</p>
+            <h1 class="hero-heading" data-i18n="hero.title">Explore Agent Memory, RAG &amp; Data Agent Evaluations</h1>
+            <p class="hero-sub" data-i18n="hero.subtitle">Filter benchmarks by domain, stage, evaluator, and open artifacts; inspect model-by-benchmark SOTA matrices and track method adoption with direct primary sources.</p>
+          </div>
+          <div class="hero-domain-legend" id="hero-domain-legend" aria-label="Domain breakdown"></div>
+        </div>
+
+        <div class="kpi-grid" id="kpi-strip" aria-live="polite">
+          <div class="kpi-card skeleton-card"></div>
+          <div class="kpi-card skeleton-card"></div>
+          <div class="kpi-card skeleton-card"></div>
+          <div class="kpi-card skeleton-card"></div>
+          <div class="kpi-card skeleton-card"></div>
+          <div class="kpi-card skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Tab Navigation -->
+    <div class="tabs-bar-wrap">
+      <div class="container">
+        <nav class="tabs-bar" role="tablist" aria-label="Explorer views" id="primary-tabs">
+          <button type="button" class="tab-btn is-active" role="tab" id="tab-overview" data-tab="overview" aria-selected="true" aria-controls="panel-overview">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="2.5" width="12" height="11" rx="1.8" stroke="currentColor" stroke-width="1.35" />
+              <path d="M2 6h12M6 6v7.5" stroke="currentColor" stroke-width="1.35" />
+            </svg>
+            <span data-i18n="tabs.overview">Master Overview</span>
+            <span class="tab-count" id="tab-count-overview">—</span>
+          </button>
+
+          <button type="button" class="tab-btn" role="tab" id="tab-matrix" data-tab="matrix" aria-selected="false" aria-controls="panel-matrix">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.35" />
+              <rect x="9" y="2" width="5" height="5" rx="1" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.35" />
+              <rect x="2" y="9" width="5" height="5" rx="1" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.35" />
+              <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.35" />
+            </svg>
+            <span data-i18n="tabs.matrix">Model × Benchmark Matrix</span>
+            <span class="tab-count" id="tab-count-matrix">—</span>
+          </button>
+
+          <button type="button" class="tab-btn" role="tab" id="tab-visualizer" data-tab="visualizer" aria-selected="false" aria-controls="panel-visualizer">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2.5 3.5h8.5M2.5 8h11M2.5 12.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span data-i18n="tabs.visualizer">Method &amp; Score Visualizer</span>
+            <span class="tab-count" id="tab-count-visualizer">—</span>
+          </button>
+
+          <button type="button" class="tab-btn" role="tab" id="tab-latest" data-tab="latest" aria-selected="false" aria-controls="panel-latest">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.35" />
+              <circle cx="8" cy="8" r="2.7" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.6" />
+              <path d="M8 8l3.8-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span data-i18n="tabs.latest">Latest Benchmarks Radar</span>
+            <span class="tab-count" id="tab-count-latest">—</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Loading / Error Banner -->
+    <div class="container">
+      <div id="status-banner" class="status-banner" hidden role="alert"></div>
+    </div>
+
+    <!-- Tab Panels -->
+    <div class="container panels-wrap">
+      <!-- PANEL 1: Master Overview -->
+      <section class="tab-panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="control-surface">
+          <div class="search-row">
+            <div class="search-field">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5" />
+                <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                id="overview-search"
+                class="search-input"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Search benchmark, capability, model, or method..."
+                data-i18n-placeholder="overview.searchPlaceholder"
+                aria-label="Search benchmarks"
+              />
+              <kbd class="search-kbd" title="Press / to focus">/</kbd>
+              <button type="button" class="search-clear" id="overview-search-clear" hidden aria-label="Clear search">&times;</button>
+            </div>
+
+            <div class="overview-meta-right">
+              <span class="result-counter" id="overview-count">Loading…</span>
+              <button type="button" class="btn-ghost btn-sm" id="overview-reset" hidden data-i18n="common.resetFilters">Reset filters</button>
+            </div>
+          </div>
+
+          <div class="filter-groups" id="overview-filters">
+            <div class="filter-group">
+              <span class="filter-label" data-i18n="filters.domain">Domain</span>
+              <div class="pill-row" id="filter-domain"></div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label" data-i18n="filters.stage">Stage</span>
+              <div class="pill-row" id="filter-stage"></div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label" data-i18n="filters.evaluator">Evaluator</span>
+              <div class="pill-row" id="filter-evaluator"></div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label" data-i18n="filters.quick">Quick</span>
+              <div class="pill-row" id="filter-toggles"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="data-table" id="overview-table">
+              <thead>
+                <tr>
+                  <th class="col-name sticky-col" data-i18n="table.benchmark">Benchmark</th>
+                  <th class="col-stage" data-i18n="table.stage">Stage</th>
+                  <th class="col-summary" data-i18n="table.summary">What it measures</th>
+                  <th class="col-artifacts" data-i18n="table.artifacts">Artifacts</th>
+                  <th class="col-date is-sortable" data-sort="date">
+                    <button type="button" class="sort-btn" data-sort="date">
+                      <span data-i18n="table.date">Date</span>
+                      <span class="sort-ind" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th class="col-citations is-sortable" data-sort="citations">
+                    <button type="button" class="sort-btn" data-sort="citations">
+                      <span data-i18n="table.citations">Citations</span>
+                      <span class="sort-ind" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th class="col-methods is-sortable" data-sort="methods">
+                    <button type="button" class="sort-btn" data-sort="methods">
+                      <span data-i18n="table.methods">Methods</span>
+                      <span class="sort-ind" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th class="col-score is-sortable" data-sort="score">
+                    <button type="button" class="sort-btn" data-sort="score">
+                      <span data-i18n="table.scoreRange">Launch → Best</span>
+                      <span class="sort-ind" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="overview-tbody"></tbody>
+            </table>
+          </div>
+          <div id="overview-empty" class="empty-state" hidden></div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: Model x Benchmark SOTA Matrix -->
+      <section class="tab-panel" id="panel-matrix" role="tabpanel" aria-labelledby="tab-matrix" hidden>
+        <div class="control-surface">
+          <div class="matrix-controls-row">
+            <div class="filter-group">
+              <span class="filter-label" data-i18n="filters.domain">Domain</span>
+              <div class="pill-row" id="matrix-domain-pills"></div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label" data-i18n="matrix.rows">Benchmarks</span>
+              <div class="segmented" id="matrix-scope-seg" role="group">
+                <button type="button" class="seg-btn is-active" data-scope="flagship" data-i18n="matrix.flagship">Flagship</button>
+                <button type="button" class="seg-btn" data-scope="all" data-i18n="matrix.allScored">All with Model Scores</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label" data-i18n="matrix.columns">Models</span>
+              <div class="segmented" id="matrix-weights-seg" role="group">
+                <button type="button" class="seg-btn is-active" data-weights="all" data-i18n="matrix.allModels">All Models</button>
+                <button type="button" class="seg-btn" data-weights="open" data-i18n="matrix.openWeights">Open-Weights Only</button>
+              </div>
+            </div>
+
+            <div class="matrix-search-wrap">
+              <input
+                type="search"
+                id="matrix-search"
+                class="search-input search-input-sm"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Filter rows..."
+                data-i18n-placeholder="matrix.filterRows"
+                aria-label="Filter matrix rows"
+              />
+            </div>
+          </div>
+
+          <div class="caveat-strip">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.35" />
+              <path d="M8 5v3.5M8 11h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span data-i18n="matrix.caveat">Each cell reports the best recorded score on that benchmark's primary track and native metric. Click any cell for exact model, method, split, date, and source paper. Scores are not averaged across incompatible metrics.</span>
+          </div>
+        </div>
+
+        <div class="table-card matrix-card">
+          <div class="matrix-header-bar">
+            <div class="matrix-summary-text" id="matrix-summary-text"></div>
+            <div class="heat-legend" aria-label="Heatmap scale">
+              <span data-i18n="matrix.heatLow">Lower</span>
+              <span class="heat-swatch h1"></span>
+              <span class="heat-swatch h2"></span>
+              <span class="heat-swatch h3"></span>
+              <span class="heat-swatch h4"></span>
+              <span class="heat-swatch h5"></span>
+              <span data-i18n="matrix.heatHigh">Higher (%)</span>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="matrix-table" id="matrix-table">
+              <thead id="matrix-thead"></thead>
+              <tbody id="matrix-tbody"></tbody>
+            </table>
+          </div>
+          <div id="matrix-empty" class="empty-state" hidden></div>
+        </div>
+
+        <!-- Individual Model Coverage Leaderboard -->
+        <section class="sub-section" aria-labelledby="model-leaderboard-heading">
+          <div class="sub-section-head">
+            <div>
+              <h2 class="section-title" id="model-leaderboard-heading" data-i18n="matrix.modelLeaderboardTitle">Individual Model Coverage Leaderboard</h2>
+              <p class="section-sub" data-i18n="matrix.modelLeaderboardSub">Ranked by number of benchmarks with recorded evaluation entries.</p>
+            </div>
+            <div class="model-lb-controls">
+              <div class="search-field search-field-sm">
+                <input
+                  type="search"
+                  id="model-lb-search"
+                  class="search-input search-input-sm"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Search models or families..."
+                  data-i18n-placeholder="matrix.searchModels"
+                  aria-label="Search models"
+                />
+              </div>
+              <button type="button" class="pill-btn" id="model-lb-open-toggle" aria-pressed="false" data-i18n="matrix.openWeights">Open-Weights Only</button>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="data-table model-lb-table">
+                <thead>
+                  <tr>
+                    <th class="col-rank">#</th>
+                    <th data-i18n="matrix.colModel">Model</th>
+                    <th data-i18n="matrix.colFamily">Family</th>
+                    <th data-i18n="matrix.colGroup">Matrix Group</th>
+                    <th data-i18n="matrix.colCoverage">Benchmark Coverage</th>
+                    <th data-i18n="matrix.colBenchmarks">Evaluated Benchmarks</th>
+                  </tr>
+                </thead>
+                <tbody id="model-lb-tbody"></tbody>
+              </table>
+            </div>
+            <div id="model-lb-empty" class="empty-state" hidden></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- PANEL 3: Method Adoption & Score Visualizer -->
+      <section class="tab-panel" id="panel-visualizer" role="tabpanel" aria-labelledby="tab-visualizer" hidden>
+        <div class="split-layout">
+          <aside class="split-sidebar" aria-label="Benchmark and method selector">
+            <div class="sidebar-top">
+              <div class="segmented segmented-full" id="viz-mode-seg" role="group">
+                <button type="button" class="seg-btn is-active" data-mode="benchmark" data-i18n="viz.byBenchmark">By Benchmark</button>
+                <button type="button" class="seg-btn" data-mode="method" data-i18n="viz.byMethod">By Method</button>
+              </div>
+
+              <div class="sidebar-search-row">
+                <input
+                  type="search"
+                  id="viz-search"
+                  class="search-input search-input-sm"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Filter list..."
+                  data-i18n-placeholder="viz.searchPlaceholder"
+                  aria-label="Filter visualizer items"
+                />
+              </div>
+
+              <div class="pill-row pill-row-compact" id="viz-domain-pills"></div>
+            </div>
+
+            <div class="sidebar-list-meta" id="viz-list-meta"></div>
+            <div class="sidebar-list" id="viz-list" role="listbox" aria-label="Selectable items"></div>
+          </aside>
+
+          <div class="split-canvas" id="viz-canvas" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: Latest Benchmarks Radar -->
+      <section class="tab-panel" id="panel-latest" role="tabpanel" aria-labelledby="tab-latest" hidden>
+        <div class="control-surface">
+          <div class="latest-controls-row">
+            <div class="filter-group">
+              <span class="filter-label" data-i18n="latest.window">Time Window</span>
+              <div class="segmented" id="latest-window-seg" role="group">
+                <button type="button" class="seg-btn" data-window="30d" data-i18n="latest.w30d">30 Days</button>
+                <button type="button" class="seg-btn" data-window="90d" data-i18n="latest.w90d">90 Days</button>
+                <button type="button" class="seg-btn is-active" data-window="6m" data-i18n="latest.w6m">6 Months</button>
+                <button type="button" class="seg-btn" data-window="all" data-i18n="latest.wAll">All</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label" data-i18n="filters.domain">Domain</span>
+              <div class="pill-row" id="latest-domain-pills"></div>
+            </div>
+
+            <div class="latest-window-meta" id="latest-window-meta"></div>
+          </div>
+        </div>
+
+        <div class="momentum-card">
+          <div class="momentum-head">
+            <div>
+              <h2 class="section-title" data-i18n="latest.momentumTitle">Monthly Release Momentum</h2>
+              <p class="section-sub" id="latest-momentum-sub"></p>
+            </div>
+            <div class="momentum-actions">
+              <span class="active-month-chip" id="latest-month-chip" hidden></span>
+              <div class="domain-inline-legend" id="latest-chart-legend"></div>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="latest-momentum-chart"></div>
+        </div>
+
+        <div class="latest-cards-header">
+          <h2 class="section-title" id="latest-grid-heading"></h2>
+          <span class="date-legend-note" data-i18n="latest.dateLegend">† marks historical date not yet classified as first public release; month-only dates retain source precision.</span>
+        </div>
+
+        <div class="cards-grid" id="latest-cards-grid"></div>
+        <div id="latest-empty" class="empty-state" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>Agent Benchmark Radar</strong>
+        <span class="footer-sep">·</span>
+        <span data-i18n="footer.note">Zero-build static evaluation explorer · Evidence-first, never fabricated.</span>
+      </div>
+      <div class="footer-links">
+        <a href="../README.md" target="_blank" rel="noopener noreferrer">README (EN)</a>
+        <a href="../README.zh-CN.md" target="_blank" rel="noopener noreferrer">README (中文)</a>
+        <a href="../data/benchmarks.json" target="_blank" rel="noopener noreferrer">benchmarks.json</a>
+        <a href="../data/eval-summary.json" target="_blank" rel="noopener noreferrer">eval-summary.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Benchmark Inspector Drawer -->
+  <div class="modal-backdrop" id="inspector-backdrop" hidden>
+    <div class="drawer" id="inspector-drawer" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
+      <div class="drawer-header">
+        <div class="drawer-header-meta" id="inspector-header-meta"></div>
+        <div class="drawer-header-actions">
+          <button type="button" class="btn-ghost btn-sm" id="inspector-copy-link" data-i18n="inspector.copyLink">Copy Link</button>
+          <button type="button" class="icon-btn" id="inspector-close" aria-label="Close inspector">&times;</button>
+        </div>
+      </div>
+      <div class="drawer-body" id="inspector-body"></div>
+    </div>
+  </div>
+
+  <!-- Matrix Cell Evidence Modal -->
+  <div class="modal-backdrop modal-backdrop-center" id="cell-modal-backdrop" hidden>
+    <div class="cell-modal" id="cell-modal" role="dialog" aria-modal="true" aria-labelledby="cell-modal-title">
+      <div class="cell-modal-header">
+        <h3 class="cell-modal-title" id="cell-modal-title"></h3>
+        <button type="button" class="icon-btn" id="cell-modal-close" aria-label="Close cell details">&times;</button>
+      </div>
+      <div class="cell-modal-body" id="cell-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating Tooltip for Interactive SVG Charts -->
+  <div class="chart-tooltip" id="chart-tooltip" hidden role="tooltip"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

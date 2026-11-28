@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](memgui-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](memgui-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/memgui-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-02-03†` |
 | **核心考察** | 移动端操作中的跨步骤保持、跨应用迁移、跨会话学习和失败恢复。 |
 | **评测维度** | `状态更新` · `记忆驱动行动` · `对话与长期历史` · `数据库与表格` · `多模态与 GUI` · `执行成功` · `轨迹质量` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.06075) · [💻 代码](https://github.com/lgy0404/MemGUI-Bench) · [📦 数据](https://huggingface.co/datasets/lgy0404/MemGUI-Bench) · [📚 引用 15](https://www.semanticscholar.org/paper/5b037191c54cab52e9df3aadba62c140fdf4a51d) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.06075) · [💻 代码](https://github.com/lgy0404/MemGUI-Bench) · [📦 数据](https://huggingface.co/datasets/lgy0404/MemGUI-Bench) · [📊 结构化结果 JSON](../data/results/memgui-bench.json) · [📚 引用 15](https://www.semanticscholar.org/paper/5b037191c54cab52e9df3aadba62c140fdf4a51d) |
 | **相关评测** | [EAL-Bench](eal-bench.md) · [Agent Memory Bench (coding agents)](agent-memory-bench-coding.md) · [MEMLENS](memlens.md) · [MemoryArena](memoryarena.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memgui-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memgui-bench-light.svg" />
+  <img alt="MemGUI-Bench 主轨道成绩对比图（SR@1 (%)）" src="../assets/charts/memgui-bench-light.svg" width="100%" />
+</picture>
+
+<sub>SR@1 (%) · 10 条已记录结果 · 已记录最佳：32.8%（M3A） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memgui-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

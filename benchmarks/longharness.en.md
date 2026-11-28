@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](longharness.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](longharness.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/longharness.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-29` |
 | **Core Focus** | Tests adaptive evidence search, verification and computation reuse across four long-context tasks, reporting exact answers alongside harness resource use. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.38137v1) · [💻 Code](https://github.com/StringNLPLAB/longharness) · [📦 Data](https://huggingface.co/datasets/StringNLP/longharness) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.38137v1) · [💻 Code](https://github.com/StringNLPLAB/longharness) · [📦 Data](https://huggingface.co/datasets/StringNLP/longharness) · [📊 Results JSON](../data/results/longharness.json) |
 | **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/longharness-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/longharness-light.svg" />
+  <img alt="LongHarness Bench primary-track score comparison chart (Macro accuracy (%))" src="../assets/charts/longharness-light.svg" width="100%" />
+</picture>
+
+<sub>Macro accuracy (%) · 3 recorded entries · Best recorded: 68% (mini-swe-agent) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/longharness.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope

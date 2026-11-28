@@ -21,6 +21,16 @@
 | **相关评测** | [LongMemEval](longmemeval.md) · [membench (staleness)](membench-staleness.md) · [LongMemEval-V2](longmemeval-v2.md) · [MEMLENS](memlens.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/statemembench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/statemembench-light.svg" />
+  <img alt="StateMemBench 主轨道成绩对比图（State score）" src="../assets/charts/statemembench-light.svg" width="100%" />
+</picture>
+
+<sub>State score (%) · 2 条已记录结果 · 1 个骨干模型 · 已记录最佳：36.3%（StateMem / DeepSeek） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/statemembench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

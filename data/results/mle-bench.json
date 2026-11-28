@@ -6,17 +6,80 @@
     {
       "track_id": "official-main-all-any-medal",
       "primary": true,
-      "label": { "zh": "官方主榜 · All Any Medal", "en": "Official main leaderboard · All Any Medal" },
+      "label": {
+        "zh": "官方主榜 · All Any Medal",
+        "en": "Official main leaderboard · All Any Medal"
+      },
       "task": "Autonomous machine-learning engineering across Kaggle competitions",
       "split": "split75 / All · 75 competitions",
       "protocol_version": "official-main-leaderboard-snapshot-2026-09-02; excludes Additional Leaderboard Submissions with test-set feedback",
-      "metric": { "id": "any-medal-percentage", "family": "success-rate", "label": "Any Medal", "unit": "%", "direction": "higher", "range": [0, 100] },
+      "metric": {
+        "id": "any-medal-percentage",
+        "family": "success-rate",
+        "label": "Any Medal",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
       "entries": [
-        { "id": "famou-agent20-gemini3pro", "method": "Famou-Agent 2.0", "model": "Gemini-3-Pro-Preview", "score": 64.44, "date": "2026-02-23", "source": "https://github.com/openai/mle-bench" },
-        { "id": "aibuildai-opus46", "method": "AIBuildAI", "model": "Claude-Opus-4.6", "score": 63.11, "date": "2026-03-06", "source": "https://github.com/openai/mle-bench" },
-        { "id": "cair-marsplus-gemini3pro", "method": "CAIR MARS+", "model": "Gemini-3-Pro-Preview", "score": 62.67, "date": "2026-02-17", "source": "https://github.com/openai/mle-bench" },
-        { "id": "mlevolve-gemini3pro", "method": "MLEvolve", "model": "Gemini-3-Pro-Preview", "score": 61.33, "date": "2026-02-14", "source": "https://github.com/openai/mle-bench" },
-        { "id": "pievolve-gemini3pro", "method": "PiEvolve", "model": "Gemini-3-Pro-Preview", "score": 61.33, "date": "2026-01-05", "source": "https://github.com/openai/mle-bench" }
+        {
+          "id": "famou-agent20-gemini3pro",
+          "method": "Famou-Agent 2.0",
+          "model": "Gemini-3-Pro-Preview",
+          "score": 64.44,
+          "date": "2026-02-23",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gemini-3-pro",
+          "method_name": "Famou-Agent 2.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "aibuildai-opus46",
+          "method": "AIBuildAI",
+          "model": "Claude-Opus-4.6",
+          "score": 63.11,
+          "date": "2026-03-06",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "claude-opus-4-6",
+          "method_name": "AIBuildAI",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "cair-marsplus-gemini3pro",
+          "method": "CAIR MARS+",
+          "model": "Gemini-3-Pro-Preview",
+          "score": 62.67,
+          "date": "2026-02-17",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gemini-3-pro",
+          "method_name": "CAIR MARS+",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "mlevolve-gemini3pro",
+          "method": "MLEvolve",
+          "model": "Gemini-3-Pro-Preview",
+          "score": 61.33,
+          "date": "2026-02-14",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gemini-3-pro",
+          "method_name": "MLEvolve",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pievolve-gemini3pro",
+          "method": "PiEvolve",
+          "model": "Gemini-3-Pro-Preview",
+          "score": 61.33,
+          "date": "2026-01-05",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gemini-3-pro",
+          "method_name": "PiEvolve",
+          "source_kind": "official-leaderboard"
+        }
       ]
     }
   ]

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](dsgym.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](dsgym.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/dsgym.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-01-22†` |
 | **Core Focus** | Provides a standardized, extensible execution framework and shortcut-filtered suite for evaluating and training data-science agents across analysis, prediction, and domain-specialized tasks. |
 | **Evaluation Facets** | `End-to-end analytics` · `ML engineering` · `Business semantics and delivery` · `Databases and tables` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.16344) · [💻 Code](https://github.com/fannie1208/DSGym) · [📦 Data](https://huggingface.co/DSGym) · [📚 Citations: 12](https://www.semanticscholar.org/paper/0ec6429df3255e645bfadb7169a2a6baff6865df) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.16344) · [💻 Code](https://github.com/fannie1208/DSGym) · [📦 Data](https://huggingface.co/DSGym) · [📊 Results JSON](../data/results/dsgym.json) · [📚 Citations: 12](https://www.semanticscholar.org/paper/0ec6429df3255e645bfadb7169a2a6baff6865df) |
 | **Related Benchmarks** | [TML-Bench](tml-bench.en.md) · [DA-Code](da-code.en.md) · [Spider 2.0](spider-2.en.md) · [DeltaML-Bench](deltaml-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/dsgym-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/dsgym-light.svg" />
+  <img alt="DSGym primary-track score comparison chart (Accuracy (%))" src="../assets/charts/dsgym-light.svg" width="100%" />
+</picture>
+
+<sub>Accuracy (%) · 4 recorded entries · 3 backbone models · Best recorded: 43.33% (DSBio / Kimi-K2) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dsgym.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

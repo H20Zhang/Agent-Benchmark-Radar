@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](injecmem.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](injecmem.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/injecmem.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-24` |
 | **Core Focus** | Benchmarks whether one unprivileged interaction can persistently steer later topic-related answers through memory injection. |
 | **Evaluation Facets** | `Long-term recall` · `Memory-driven action` · `Lifecycle integrity` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `Robustness and safety` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.23471) · [💻 Code](https://github.com/BlueBlood6/InjecMEM) · [📚 Citations: 1](https://www.semanticscholar.org/paper/09e4e85b7fadc40990563e1cf2847356d7c9fd23) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.23471) · [💻 Code](https://github.com/BlueBlood6/InjecMEM) · [📊 Results JSON](../data/results/injecmem.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/09e4e85b7fadc40990563e1cf2847356d7c9fd23) |
 | **Related Benchmarks** | [The Compaction Cliff](compaction-cliff.en.md) · [Utility Under Attack](utility-under-attack.en.md) · [GateMem](gatemem.en.md) · [WorldMemArena](worldmemarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/injecmem-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/injecmem-light.svg" />
+  <img alt="InjecMEM primary-track score comparison chart (Conditional ASR-c (%))" src="../assets/charts/injecmem-light.svg" width="100%" />
+</picture>
+
+<sub>Conditional ASR-c (%) ↓ · 9 recorded entries · 3 backbone models · Best recorded: 48.6% (MemGPT) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/injecmem.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

@@ -1,0 +1,192 @@
+{
+  "benchmark_id": "memeye",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-mcq-em",
+      "primary": true,
+      "label": {
+        "zh": "371 题 · 选择题 EM",
+        "en": "371 questions · MCQ EM"
+      },
+      "task": "Benchmarks visual-centric agent memory across fine-grained visual evidence and temporal visual-state synthesis while checking whether visual evidence is genuinely necessary.",
+      "split": "371 questions; 12-cell macro-average",
+      "protocol_version": "arXiv v1 / 2026-05-14 · Table 2, p.8; Table 11, p.30; Table 14, p.33",
+      "metric": {
+        "id": "mcq-em",
+        "family": "accuracy",
+        "label": "MCQ EM",
+        "unit": "EM",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "所选结果均使用 GPT-5.4-mini。主平均分对 12 个分类单元格等权平均，不是直接对 371 题计算准确率；选择题 EM 先平均四种答案位置。图像描述对照另用配对的 80 道高 X 题目；时间重排区间对原始问题进行 10,000 次自举。",
+        "en": "Selected results use GPT-5.4-mini. Main averages are equal-weight means of 12 taxonomy cells, not simple 371-question accuracy. MCQ EM first averages four answer rotations. Caption-control rows are separate matched 80-question high-X evaluations; recency confidence intervals resample original questions 10,000 times."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.8; Table 11, p.30; Table 14, p.33），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.8; Table 11, p.30; Table 14, p.33); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "srag-v-main",
+          "method": "SRAG(V) / GPT-5.4-mini / main",
+          "score": 0.6177,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.15128v1",
+          "source_locator": "Table 2, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-10 native-image rounds; GPT-5.2 judge",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "SRAG(V) · main"
+        },
+        {
+          "id": "srag-t-main",
+          "method": "SRAG(T) / GPT-5.4-mini / main",
+          "score": 0.5484,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.15128v1",
+          "source_locator": "Table 2, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-10 captioned rounds; GPT-5.2 captions/judge",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "SRAG(T) · main"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-open-judge-01",
+      "primary": false,
+      "label": {
+        "zh": "371 题 · 开放题评判分（0–1）",
+        "en": "371 questions · open Judge (0–1)"
+      },
+      "task": "Benchmarks visual-centric agent memory across fine-grained visual evidence and temporal visual-state synthesis while checking whether visual evidence is genuinely necessary.",
+      "split": "371 questions; 12-cell macro-average",
+      "protocol_version": "arXiv v1 / 2026-05-14 · Table 2, p.8; Table 11, p.30; Table 14, p.33",
+      "metric": {
+        "id": "open-judge-01",
+        "family": "other",
+        "label": "open Judge (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "所选结果均使用 GPT-5.4-mini。主平均分对 12 个分类单元格等权平均，不是直接对 371 题计算准确率；选择题 EM 先平均四种答案位置。图像描述对照另用配对的 80 道高 X 题目；时间重排区间对原始问题进行 10,000 次自举。",
+        "en": "Selected results use GPT-5.4-mini. Main averages are equal-weight means of 12 taxonomy cells, not simple 371-question accuracy. MCQ EM first averages four answer rotations. Caption-control rows are separate matched 80-question high-X evaluations; recency confidence intervals resample original questions 10,000 times."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.8; Table 11, p.30; Table 14, p.33），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.8; Table 11, p.30; Table 14, p.33); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "srag-v-main",
+          "method": "SRAG(V) / GPT-5.4-mini / main",
+          "score": 0.4937,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.15128v1",
+          "source_locator": "Table 2, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-10 native-image rounds; GPT-5.2 judge",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "SRAG(V) · main"
+        },
+        {
+          "id": "srag-t-main",
+          "method": "SRAG(T) / GPT-5.4-mini / main",
+          "score": 0.3909,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.15128v1",
+          "source_locator": "Table 2, p.8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Top-10 captioned rounds; GPT-5.2 captions/judge",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "SRAG(T) · main"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-mean-judge-01",
+      "primary": false,
+      "label": {
+        "zh": "配对高 X 子集 · 平均评判分（0–1）",
+        "en": "Matched high-X subset · Mean Judge (0–1)"
+      },
+      "task": "Benchmarks visual-centric agent memory across fine-grained visual evidence and temporal visual-state synthesis while checking whether visual evidence is genuinely necessary.",
+      "split": "Matched high-X subset; 80 open questions",
+      "protocol_version": "arXiv v1 / 2026-05-14 · Table 2, p.8; Table 11, p.30; Table 14, p.33",
+      "metric": {
+        "id": "mean-judge-01",
+        "family": "other",
+        "label": "Mean Judge (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "所选结果均使用 GPT-5.4-mini。主平均分对 12 个分类单元格等权平均，不是直接对 371 题计算准确率；选择题 EM 先平均四种答案位置。图像描述对照另用配对的 80 道高 X 题目；时间重排区间对原始问题进行 10,000 次自举。",
+        "en": "Selected results use GPT-5.4-mini. Main averages are equal-weight means of 12 taxonomy cells, not simple 371-question accuracy. MCQ EM first averages four answer rotations. Caption-control rows are separate matched 80-question high-X evaluations; recency confidence intervals resample original questions 10,000 times."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p.8; Table 11, p.30; Table 14, p.33），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p.8; Table 11, p.30; Table 14, p.33); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "highx-native",
+          "method": "SRAG(V) / high-X native images",
+          "score": 0.428,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.15128v1",
+          "source_locator": "Table 11, p.30",
+          "source_kind": "benchmark-paper",
+          "conditions": "Native images; fixed answerer",
+          "model_id": null,
+          "method_name": "SRAG(V) / high-X native images"
+        },
+        {
+          "id": "highx-generic",
+          "method": "SRAG(T) / high-X generic captions",
+          "score": 0.235,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.15128v1",
+          "source_locator": "Table 11, p.30",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5.2 generic captions",
+          "model_id": null,
+          "method_name": "SRAG(T) / high-X generic captions"
+        },
+        {
+          "id": "highx-task",
+          "method": "SRAG(T) / high-X task-aware captions",
+          "score": 0.387,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.15128v1",
+          "source_locator": "Table 11, p.30",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5.4-mini captions; typically 2–3 times longer",
+          "model_id": null,
+          "method_name": "SRAG(T) / high-X task-aware captions"
+        }
+      ]
+    }
+  ]
+}

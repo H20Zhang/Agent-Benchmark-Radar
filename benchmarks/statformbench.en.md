@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](statformbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](statformbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/statformbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -14,9 +14,19 @@
 | --- | --- |
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-09-02` |
 | **Core Focus** | Tests the upstream formulation of a statistical problem: selecting its coarse and fine task category, identifying variables, and assigning their roles. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01982) · [💻 Code](https://github.com/THU-CongLab/StatFormBench) · [📦 Data](https://huggingface.co/datasets/THU-CongLab/StatFormBench) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01982) · [💻 Code](https://github.com/THU-CongLab/StatFormBench) · [📦 Data](https://huggingface.co/datasets/THU-CongLab/StatFormBench) · [📊 Results JSON](../data/results/statformbench.json) |
 | **Related Benchmarks** | [MLE-bench](mle-bench.en.md) · [Spider](spider.en.md) · [BIRD](bird.en.md) · [MLAgentBench](mlagentbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/statformbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/statformbench-light.svg" />
+  <img alt="StatFormBench primary-track score comparison chart (Fine ACC)" src="../assets/charts/statformbench-light.svg" width="100%" />
+</picture>
+
+<sub>Fine ACC (%) · 10 recorded entries · 2 backbone models · Best recorded: 72% (Direct / Base · zero-shot / Gemini 3.1 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/statformbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions

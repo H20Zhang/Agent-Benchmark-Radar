@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](mlagentbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](mlagentbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/mlagentbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Data Agents · ↗ 过渡 (Transition) · `2023-10†` |
 | **核心考察** | 反复设计、运行、检查并改进机器学习实验。 |
 | **评测维度** | `ML Engineering` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2310.03302) · [💻 代码](https://github.com/snap-stanford/MLAgentBench) · [📚 引用 322](https://www.semanticscholar.org/paper/b8ee0b5322382807e687c95cc87b059d3f348495) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2310.03302) · [💻 代码](https://github.com/snap-stanford/MLAgentBench) · [📊 结构化结果 JSON](../data/results/mlagentbench.json) · [📚 引用 322](https://www.semanticscholar.org/paper/b8ee0b5322382807e687c95cc87b059d3f348495) |
 | **相关评测** | [DSGym](dsgym.md) · [TML-Bench](tml-bench.md) · [DA-Code](da-code.md) · [MLE-Dojo](mle-dojo.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mlagentbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mlagentbench-light.svg" />
+  <img alt="MLAgentBench 主轨道成绩对比图（Mean success (%)）" src="../assets/charts/mlagentbench-light.svg" width="100%" />
+</picture>
+
+<sub>Mean success (%) · 4 条已记录结果 · 2 个骨干模型 · 已记录最佳：37.5%（paper agent / Claude 3 Opus） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mlagentbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](permemsafe.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](permemsafe.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/permemsafe.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-07†` |
 | **核心考察** | 能否从长期历史中识别隐含的个体风险，并在风险缓解后及时更新判断。 |
 | **评测维度** | `长期召回` · `状态更新` · `用户状态与个性化` · `生命周期完整性` · `对话与长期历史` · `检索质量` · `鲁棒性与安全` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.findings-acl.320/) · [💻 代码](https://github.com/Greysahy/permemsafe) · [📚 引用 0](https://www.semanticscholar.org/paper/e9ceaad85060375e02926322f959a6285a891cac) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.findings-acl.320/) · [💻 代码](https://github.com/Greysahy/permemsafe) · [📊 结构化结果 JSON](../data/results/permemsafe.json) · [📚 引用 0](https://www.semanticscholar.org/paper/e9ceaad85060375e02926322f959a6285a891cac) |
 | **相关评测** | [InMind](inmind.md) · [LongMemEval](longmemeval.md) · [MPBench](mpbench.md) · [The Compaction Cliff](compaction-cliff.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/permemsafe-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/permemsafe-light.svg" />
+  <img alt="PerMemSafe 主轨道成绩对比图（PSR (%)）" src="../assets/charts/permemsafe-light.svg" width="100%" />
+</picture>
+
+<sub>PSR (%) · 10 条已记录结果 · 已记录最佳：72.93%（Mem0 / stronger backbone） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/permemsafe.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

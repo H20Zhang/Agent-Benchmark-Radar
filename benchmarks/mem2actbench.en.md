@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](mem2actbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](mem2actbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/mem2actbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07†` |
 | **Core Focus** | Evaluates whether long-term memory is proactively used for tool selection and parameter grounding during tool-based assistant actions. |
 | **Evaluation Facets** | `Memory-driven action` · `User state and personalization` · `Conversation and long histories` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` · `Trajectory quality` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.370/) · [💻 Code](https://github.com/Cantaloupe-M/Mem2ActBench) · [📚 Citations: 26](https://www.semanticscholar.org/paper/c8e2417a59515b4f74dec06f631cc0a2280cbf60) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.370/) · [💻 Code](https://github.com/Cantaloupe-M/Mem2ActBench) · [📊 Results JSON](../data/results/mem2actbench.json) · [📚 Citations: 26](https://www.semanticscholar.org/paper/c8e2417a59515b4f74dec06f631cc0a2280cbf60) |
 | **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [PAST-Bench](past-bench.en.md) · [DynamicMem](dynamicmem.en.md) · [GroupMemBench](groupmembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mem2actbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mem2actbench-light.svg" />
+  <img alt="Mem2ActBench primary-track score comparison chart (Qwen2.5-7B argument F1)" src="../assets/charts/mem2actbench-light.svg" width="100%" />
+</picture>
+
+<sub>Qwen2.5-7B argument F1 · 10 recorded entries · Best recorded: 30.99 F1 (A-mem) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mem2actbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

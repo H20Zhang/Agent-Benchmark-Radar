@@ -8,7 +8,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](livedrbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](livedrbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/livedrbench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -16,9 +16,19 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2025-08-06` |
 | **Core Focus** | Tests broad research as structured claim discovery, scoring precision, recall, and F1 separately from the writing quality of a long report. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2508.04183) · [💻 Code](https://github.com/microsoft/LiveDRBench) · [📦 Data](https://huggingface.co/datasets/microsoft/LiveDRBench) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2508.04183) · [💻 Code](https://github.com/microsoft/LiveDRBench) · [📦 Data](https://huggingface.co/datasets/microsoft/LiveDRBench) · [📊 Results JSON](../data/results/livedrbench.json) |
 | **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/livedrbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/livedrbench-light.svg" />
+  <img alt="LiveDRBench primary-track score comparison chart (Category macro F1)" src="../assets/charts/livedrbench-light.svg" width="100%" />
+</picture>
+
+<sub>Category macro F1 · 6 recorded entries · 1 backbone model · Best recorded: 0.555 F1 (OpenAI Deep Research) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/livedrbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version

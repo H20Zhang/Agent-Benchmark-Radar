@@ -1,0 +1,280 @@
+{
+  "benchmark_id": "came-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-results-answer-set-macro-f1-01-s",
+      "primary": true,
+      "label": {
+        "zh": "CAME-Bench 小／中／大 · 答案集合宏平均 F1（0–1），小",
+        "en": "CAME-Bench S / M / L · Answer-set macro-F1 (0–1), S"
+      },
+      "task": "Evaluates context-aware retrieval when recurring entities and facts belong to different latent goals in long, interleaved trajectories.",
+      "split": "CAME-Bench S / M / L; 144 / 168 / 61 questions",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.findings-acl.584 · Table 1, p.12014 (PDF p.7); Table 2, p.12014 (PDF p.7)",
+      "metric": {
+        "id": "answer-set-macro-f1-01-s",
+        "family": "quality",
+        "label": "Answer-set macro-F1 (0–1), S",
+        "unit": "F1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "精选的是终端回答 F1，而非检索召回率或完整排行榜。完整上下文行采用不同输入预算；消融行保留 STITCH 执行框架。分数为按题宏平均，不是整条轨迹全对的比例。",
+        "en": "Selected end-task F1 comparisons, not retrieval recall or full leaderboard. The full-context row has a different input budget; the ablations retain the STITCH harness. Scores are question-macro averages, not percentages of fully correct trajectories."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p.12014 (PDF p.7); Table 2, p.12014 (PDF p.7)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p.12014 (PDF p.7); Table 2, p.12014 (PDF p.7)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "stitch",
+          "method": "STITCH / GPT-5-mini",
+          "score": 0.844,
+          "date": "2026-01-15",
+          "source": "https://aclanthology.org/2026.findings-acl.584.pdf",
+          "source_locator": "Table 1, p.12014 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5-mini medium reasoning; 4,096 retrieved tokens; GPT-4.1-mini judge",
+          "model_id": "gpt-5-mini",
+          "method_name": "STITCH"
+        },
+        {
+          "id": "secom",
+          "method": "Secom / GPT-5-mini",
+          "score": 0.501,
+          "date": "2026-01-15",
+          "source": "https://aclanthology.org/2026.findings-acl.584.pdf",
+          "source_locator": "Table 1, p.12014 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5-mini medium reasoning; 4,096 retrieved tokens; GPT-4.1-mini judge",
+          "model_id": "gpt-5-mini",
+          "method_name": "Secom"
+        },
+        {
+          "id": "no-scope",
+          "method": "STITCH without thematic scope",
+          "score": 0.463,
+          "date": "2026-01-15",
+          "source": "https://aclanthology.org/2026.findings-acl.584.pdf",
+          "source_locator": "Table 2, p.12014 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5-mini medium reasoning; 4,096 retrieved tokens; GPT-4.1-mini judge",
+          "model_id": null,
+          "method_name": "STITCH without thematic scope"
+        },
+        {
+          "id": "no-coref",
+          "method": "STITCH without coreference rewriting",
+          "score": 0.578,
+          "date": "2026-01-15",
+          "source": "https://aclanthology.org/2026.findings-acl.584.pdf",
+          "source_locator": "Table 2, p.12014 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5-mini medium reasoning; 4,096 retrieved tokens; GPT-4.1-mini judge",
+          "model_id": null,
+          "method_name": "STITCH without coreference rewriting"
+        },
+        {
+          "id": "full",
+          "method": "GPT-5-mini / full context",
+          "score": 0.804,
+          "date": "2026-01-15",
+          "source": "https://aclanthology.org/2026.findings-acl.584.pdf",
+          "source_locator": "Table 1, p.12014 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "400K window; oldest content truncated if exceeded; same judge",
+          "model_id": "gpt-5-mini",
+          "method_name": "full context"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-m",
+      "primary": false,
+      "label": {
+        "zh": "CAME-Bench 小／中／大 · 中",
+        "en": "CAME-Bench S / M / L · M"
+      },
+      "task": "Evaluates context-aware retrieval when recurring entities and facts belong to different latent goals in long, interleaved trajectories.",
+      "split": "CAME-Bench S / M / L; 144 / 168 / 61 questions",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.findings-acl.584 · Table 1, p.12014 (PDF p.7); Table 2, p.12014 (PDF p.7)",
+      "metric": {
+        "id": "m",
+        "family": "other",
+        "label": "M",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "精选的是终端回答 F1，而非检索召回率或完整排行榜。完整上下文行采用不同输入预算；消融行保留 STITCH 执行框架。分数为按题宏平均，不是整条轨迹全对的比例。",
+        "en": "Selected end-task F1 comparisons, not retrieval recall or full leaderboard. The full-context row has a different input budget; the ablations retain the STITCH harness. Scores are question-macro averages, not percentages of fully correct trajectories."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p.12014 (PDF p.7); Table 2, p.12014 (PDF p.7)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p.12014 (PDF p.7); Table 2, p.12014 (PDF p.7)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "stitch",
+          "method": "STITCH / GPT-5-mini",
+          "score": 0.682,
+          "date": "2026-01-15",
+          "source": "https://aclanthology.org/2026.findings-acl.584.pdf",
+          "source_locator": "Table 1, p.12014 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5-mini medium reasoning; 4,096 retrieved tokens; GPT-4.1-mini judge",
+          "model_id": "gpt-5-mini",
+          "method_name": "STITCH"
+        },
+        {
+          "id": "secom",
+          "method": "Secom / GPT-5-mini",
+          "score": 0.114,
+          "date": "2026-01-15",
+          "source": "https://aclanthology.org/2026.findings-acl.584.pdf",
+          "source_locator": "Table 1, p.12014 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5-mini medium reasoning; 4,096 retrieved tokens; GPT-4.1-mini judge",
+          "model_id": "gpt-5-mini",
+          "method_name": "Secom"
+        },
+        {
+          "id": "no-scope",
+          "method": "STITCH without thematic scope",
+          "score": 0.257,
+          "date": "2026-01-15",
+          "source": "https://aclanthology.org/2026.findings-acl.584.pdf",
+          "source_locator": "Table 2, p.12014 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5-mini medium reasoning; 4,096 retrieved tokens; GPT-4.1-mini judge",
+          "model_id": null,
+          "method_name": "STITCH without thematic scope"
+        },
+        {
+          "id": "no-coref",
+          "method": "STITCH without coreference rewriting",
+          "score": 0.489,
+          "date": "2026-01-15",
+          "source": "https://aclanthology.org/2026.findings-acl.584.pdf",
+          "source_locator": "Table 2, p.12014 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5-mini medium reasoning; 4,096 retrieved tokens; GPT-4.1-mini judge",
+          "model_id": null,
+          "method_name": "STITCH without coreference rewriting"
+        },
+        {
+          "id": "full",
+          "method": "GPT-5-mini / full context",
+          "score": 0.566,
+          "date": "2026-01-15",
+          "source": "https://aclanthology.org/2026.findings-acl.584.pdf",
+          "source_locator": "Table 1, p.12014 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "400K window; oldest content truncated if exceeded; same judge",
+          "model_id": "gpt-5-mini",
+          "method_name": "full context"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-l",
+      "primary": false,
+      "label": {
+        "zh": "CAME-Bench 小／中／大 · 大",
+        "en": "CAME-Bench S / M / L · L"
+      },
+      "task": "Evaluates context-aware retrieval when recurring entities and facts belong to different latent goals in long, interleaved trajectories.",
+      "split": "CAME-Bench S / M / L; 144 / 168 / 61 questions",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.findings-acl.584 · Table 1, p.12014 (PDF p.7); Table 2, p.12014 (PDF p.7)",
+      "metric": {
+        "id": "l",
+        "family": "other",
+        "label": "L",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "精选的是终端回答 F1，而非检索召回率或完整排行榜。完整上下文行采用不同输入预算；消融行保留 STITCH 执行框架。分数为按题宏平均，不是整条轨迹全对的比例。",
+        "en": "Selected end-task F1 comparisons, not retrieval recall or full leaderboard. The full-context row has a different input budget; the ablations retain the STITCH harness. Scores are question-macro averages, not percentages of fully correct trajectories."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p.12014 (PDF p.7); Table 2, p.12014 (PDF p.7)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p.12014 (PDF p.7); Table 2, p.12014 (PDF p.7)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "stitch",
+          "method": "STITCH / GPT-5-mini",
+          "score": 0.592,
+          "date": "2026-01-15",
+          "source": "https://aclanthology.org/2026.findings-acl.584.pdf",
+          "source_locator": "Table 1, p.12014 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5-mini medium reasoning; 4,096 retrieved tokens; GPT-4.1-mini judge",
+          "model_id": "gpt-5-mini",
+          "method_name": "STITCH"
+        },
+        {
+          "id": "secom",
+          "method": "Secom / GPT-5-mini",
+          "score": 0.236,
+          "date": "2026-01-15",
+          "source": "https://aclanthology.org/2026.findings-acl.584.pdf",
+          "source_locator": "Table 1, p.12014 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5-mini medium reasoning; 4,096 retrieved tokens; GPT-4.1-mini judge",
+          "model_id": "gpt-5-mini",
+          "method_name": "Secom"
+        },
+        {
+          "id": "no-scope",
+          "method": "STITCH without thematic scope",
+          "score": 0.213,
+          "date": "2026-01-15",
+          "source": "https://aclanthology.org/2026.findings-acl.584.pdf",
+          "source_locator": "Table 2, p.12014 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5-mini medium reasoning; 4,096 retrieved tokens; GPT-4.1-mini judge",
+          "model_id": null,
+          "method_name": "STITCH without thematic scope"
+        },
+        {
+          "id": "no-coref",
+          "method": "STITCH without coreference rewriting",
+          "score": 0.404,
+          "date": "2026-01-15",
+          "source": "https://aclanthology.org/2026.findings-acl.584.pdf",
+          "source_locator": "Table 2, p.12014 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "GPT-5-mini medium reasoning; 4,096 retrieved tokens; GPT-4.1-mini judge",
+          "model_id": null,
+          "method_name": "STITCH without coreference rewriting"
+        },
+        {
+          "id": "full",
+          "method": "GPT-5-mini / full context",
+          "score": 0.212,
+          "date": "2026-01-15",
+          "source": "https://aclanthology.org/2026.findings-acl.584.pdf",
+          "source_locator": "Table 1, p.12014 (PDF p.7)",
+          "source_kind": "benchmark-paper",
+          "conditions": "400K window; oldest content truncated if exceeded; same judge",
+          "model_id": "gpt-5-mini",
+          "method_name": "full context"
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](warehouse-reliability-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](warehouse-reliability-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/warehouse-reliability-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-08-10†` |
 | **Core Focus** | Evaluates whether analytics agents return business-correct answers and appropriately clarify, abstain, or refuse under semantic ambiguity, unanswerability, schema drift, and adversarial prompts. |
 | **Evaluation Facets** | `Text-to-SQL` · `End-to-end analytics` · `Data understanding and exploration` · `Data engineering and warehouses` · `Business semantics and delivery` · `Databases and tables` · `Multimodal and GUI` · `Answer quality` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.09254) · [💻 Code](https://github.com/k-w-lee/query_proof) · [📚 Citations: 0](https://www.semanticscholar.org/paper/8fa93945e0db5cce9a187f6a902f98708833ad7a) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.09254) · [💻 Code](https://github.com/k-w-lee/query_proof) · [📊 Results JSON](../data/results/warehouse-reliability-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/8fa93945e0db5cce9a187f6a902f98708833ad7a) |
 | **Related Benchmarks** | [Spider 2.0](spider-2.en.md) · [DataSpace](dataspace.en.md) · [Spider](spider.en.md) · [DSAgentBench](dsagentbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/warehouse-reliability-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/warehouse-reliability-bench-light.svg" />
+  <img alt="WarehouseReliabilityBench primary-track score comparison chart (BTR (0–1))" src="../assets/charts/warehouse-reliability-bench-light.svg" width="100%" />
+</picture>
+
+<sub>BTR (0–1) · 5 recorded entries · Best recorded: 0.562 (QueryProof base) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/warehouse-reliability-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

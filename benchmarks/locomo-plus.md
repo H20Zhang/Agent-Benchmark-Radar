@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-**中文** · [English](locomo-plus.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
+**中文** · [English](locomo-plus.en.md) &nbsp;|&nbsp; [🏠 主页](../README.zh-CN.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/locomo-plus.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-02-11` |
 | **核心考察** | 在后续问题省略旧约束时，评测智能体持续应用潜在用户约束的能力。 |
 | **评测维度** | `长期召回` · `用户状态与个性化` · `对话与长期历史` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.1150/) · [💻 代码](https://github.com/xjtuleeyf/Locomo-Plus) · [📚 引用 8](https://www.semanticscholar.org/paper/301809842a80f6231a8d00883f92290b62e65d97) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.1150/) · [💻 代码](https://github.com/xjtuleeyf/Locomo-Plus) · [📊 结构化结果 JSON](../data/results/locomo-plus.json) · [📚 引用 8](https://www.semanticscholar.org/paper/301809842a80f6231a8d00883f92290b62e65d97) |
 | **相关评测** | [InMind](inmind.md) · [MemoryArena](memoryarena.md) · [PerMemSafe](permemsafe.md) · [ImplicitMemBench](implicitmembench.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/locomo-plus-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/locomo-plus-light.svg" />
+  <img alt="LoCoMo-Plus 主轨道成绩对比图（Binary memory-awareness success (%)）" src="../assets/charts/locomo-plus-light.svg" width="100%" />
+</picture>
+
+<sub>Binary memory-awareness success (%) · 4 条已记录结果 · 2 个骨干模型 · 已记录最佳：26.06%（cognitive / Gemini 2.5 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/locomo-plus.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

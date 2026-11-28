@@ -6,7 +6,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](dacomp.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](dacomp.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/dacomp.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -15,9 +15,19 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2025-12†` |
 | **Core Focus** | Benchmarks both repository-level data engineering and open-ended data analysis to cover a broader data-intelligence lifecycle. |
 | **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `Data engineering and warehouses` · `Business semantics and delivery` · `Code and research workspaces` · `Execution success` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2512.04324) · [💻 Code](https://github.com/ByteDance-Seed/DAComp) · [📚 Citations: 14](https://www.semanticscholar.org/paper/3225bcfaed8f408d32912f1bf143bbb7fb238f3e) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2512.04324) · [💻 Code](https://github.com/ByteDance-Seed/DAComp) · [📊 Results JSON](../data/results/dacomp.json) · [📚 Citations: 14](https://www.semanticscholar.org/paper/3225bcfaed8f408d32912f1bf143bbb7fb238f3e) |
 | **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Spider 2.0](spider-2.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [Data Exploration Benchmark](data-exploration-benchmark.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/dacomp-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/dacomp-light.svg" />
+  <img alt="DAComp primary-track score comparison chart (DE Score)" src="../assets/charts/dacomp-light.svg" width="100%" />
+</picture>
+
+<sub>DE Score · 5 recorded entries · 3 backbone models · Best recorded: 43.45 (Direct · GPT-5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dacomp.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

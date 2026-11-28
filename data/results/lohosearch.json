@@ -1,0 +1,145 @@
+{
+  "benchmark_id": "lohosearch",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "选取模型的分数与置信度误差",
+        "en": "Selected model scores and calibration error"
+      },
+      "task": "Evaluates long-horizon web search on questions constructed to have large candidate spaces and structurally complex constraint graphs.",
+      "split": "Table 2, p. 5; Appendix A, pp. 10–11",
+      "protocol_version": "arXiv 2606.12837v2 · 2026-06-17 · Table 2, p. 5; Appendix A, pp. 10–11",
+      "metric": {
+        "id": "mean-two-judge-accuracy",
+        "family": "accuracy",
+        "label": "Mean two-judge accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v2 全部 544 题；每位裁判以题数为分母，再平均正确率；ECE 越低越好，缺失置信度处理未充分说明。模型推理模式不同，不能称同等推理计算。",
+        "en": "All 544 v2 questions; each judge uses question-level accuracy and the two values are averaged. Lower ECE is better, with missing-confidence handling incompletely specified. Reasoning modes differ rather than matching inference compute."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p. 5; Appendix A, pp. 10–11），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p. 5; Appendix A, pp. 10–11); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-5",
+          "method": "GPT-5.5",
+          "score": 34.74,
+          "date": "2026-06-11",
+          "source": "https://arxiv.org/pdf/2606.12837v2",
+          "source_locator": "Table 2, p. 5; Appendix A, pp. 10–11",
+          "source_kind": "benchmark-paper",
+          "model": "GPT-5.5",
+          "model_id": "gpt-5-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "claude-opus-4-6",
+          "method": "Claude-Opus-4.6",
+          "score": 15.62,
+          "date": "2026-06-11",
+          "source": "https://arxiv.org/pdf/2606.12837v2",
+          "source_locator": "Table 2, p. 5; Appendix A, pp. 10–11",
+          "source_kind": "benchmark-paper",
+          "model": "Claude-Opus-4.6",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "deepseek-v4-flash",
+          "method": "DeepSeek-V4-Flash",
+          "score": 10.02,
+          "date": "2026-06-11",
+          "source": "https://arxiv.org/pdf/2606.12837v2",
+          "source_locator": "Table 2, p. 5; Appendix A, pp. 10–11",
+          "source_kind": "benchmark-paper",
+          "model": "DeepSeek-V4-Flash",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "固定 DeepSeek-V4-Flash 的上下文处理对照",
+        "en": "Context interventions with DeepSeek-V4-Flash fixed"
+      },
+      "task": "Evaluates long-horizon web search on questions constructed to have large candidate spaces and structurally complex constraint graphs.",
+      "split": "Table 3, p. 5; Section 3.3, p. 6",
+      "protocol_version": "arXiv 2606.12837v2 · 2026-06-17 · Table 3, p. 5; Section 3.3, p. 6",
+      "metric": {
+        "id": "lohosearch-accuracy",
+        "family": "accuracy",
+        "label": "LoHoSearch accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "544 题、相同主干与搜索工具；上下文使用超过 80% 时处理历史；Verify 另外做提交前条件检查，实际总计算预算未配平。选取三项，不把 6.80 个百分点写成 6.8% 相对提升。",
+        "en": "544 questions with the same backbone/tools; history is managed above 80% context use. Verify additionally checks conditions before submission, without equalized realized compute. Three selected strategies; the gain is 6.80 percentage points, not a 6.8% relative increase."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p. 5; Section 3.3, p. 6），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p. 5; Section 3.3, p. 6); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "baseline",
+          "method": "Baseline",
+          "score": 10.02,
+          "date": "2026-06-11",
+          "source": "https://arxiv.org/pdf/2606.12837v2",
+          "source_locator": "Table 3, p. 5; Section 3.3, p. 6",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Baseline"
+        },
+        {
+          "id": "summary",
+          "method": "Summary",
+          "score": 11.31,
+          "date": "2026-06-11",
+          "source": "https://arxiv.org/pdf/2606.12837v2",
+          "source_locator": "Table 3, p. 5; Section 3.3, p. 6",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Summary"
+        },
+        {
+          "id": "discard-all-verify",
+          "method": "Discard-all + Verify",
+          "score": 16.82,
+          "date": "2026-06-11",
+          "source": "https://arxiv.org/pdf/2606.12837v2",
+          "source_locator": "Table 3, p. 5; Section 3.3, p. 6",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Discard-all + Verify"
+        }
+      ]
+    }
+  ]
+}

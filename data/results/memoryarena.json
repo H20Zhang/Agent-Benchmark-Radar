@@ -1,0 +1,162 @@
+{
+  "benchmark_id": "memoryarena",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-09-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+  },
+  "tracks": [
+    {
+      "track_id": "note-result-1",
+      "primary": true,
+      "label": {
+        "zh": "同一任务智能体，外部记忆有得有失",
+        "en": "External memory helps some tasks and hurts others"
+      },
+      "task": "Evaluates memory inside multi-session Memory-Agent-Environment loops where earlier actions and feedback must be distilled and used to guide later actions.",
+      "split": "v2 Table5, AppendixC.1",
+      "protocol_version": "arXiv 2602.16313v2 (2026-09-17) · v2 Table5, AppendixC.1",
+      "metric": {
+        "id": "shopping-sr",
+        "family": "other",
+        "label": "Shopping SR",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "均为[0,1]比例；进度先计算每组通过子任务比例再平均；软进度进一步对各子任务满足的约束比例取平均。任务智能体均为Claude-Sonnet-4.6，记忆表示与访问方式不同，没有普遍最优者。搜索/形式推理按最终答案评分，购物/旅行要求整体输出有效。 购物150组、旅行270组、搜索221组、数学40组、物理20组；表中为四舍五入比例。",
+        "en": "Fractions in [0,1]; PS averages passed-subtask fractions per group; sPS additionally averages satisfied constraints within each subtask. Same Claude-Sonnet-4.6 task agent. Memory representations/access differ; no universal winner. Search/formal SR scores final answers, while shopping/travel require globally valid output. Shopping 150, travel 270, search 221, math 40, physics 20 groups, per v2 Table 2; reported rounded fractions"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（v2 Table5, AppendixC.1），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (v2 Table5, AppendixC.1); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "claude-sonnet-4-6-long-context",
+          "method": "Claude-Sonnet-4.6 / Long context",
+          "score": 0.13,
+          "date": "2026-02-18",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table5, AppendixC.1",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Long context"
+        },
+        {
+          "id": "claude-sonnet-4-6-text-embedding-3-small",
+          "method": "Claude-Sonnet-4.6 / Text-Embedding-3-Small",
+          "score": 0.04,
+          "date": "2026-02-18",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table5, AppendixC.1",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Text-Embedding-3-Small"
+        },
+        {
+          "id": "claude-sonnet-4-6-memorag",
+          "method": "Claude-Sonnet-4.6 / MemoRAG",
+          "score": 0.01,
+          "date": "2026-02-18",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table5, AppendixC.1",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "MemoRAG"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "依赖深度增加，条件通过率下降但非零",
+        "en": "Conditional constraint accuracy declines without reaching zero"
+      },
+      "task": "Evaluates memory inside multi-session Memory-Agent-Environment loops where earlier actions and feedback must be distilled and used to guide later actions.",
+      "split": "v2 Table7, AppendixC.3",
+      "protocol_version": "arXiv 2602.16313v2 (2026-09-17) · v2 Table7, AppendixC.3",
+      "metric": {
+        "id": "l0",
+        "family": "other",
+        "label": "L0",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "条件约束通过率，[0,1]。到深度4仍非零。这不是无条件的整趟旅行成功率，也不能证明只有推理环节失败。 团体旅行约束，仅在前序约束正确时统计；各深度的具体样本数未给出。",
+        "en": "Conditional constraint pass rate, [0,1]. Observed decline remains nonzero at L4. This is not unconditional whole-trip success or proof that only reasoning failed. Group-travel constraints conditional on previous correct constraints; counts per level not supplied"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（v2 Table7, AppendixC.3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (v2 Table7, AppendixC.3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "long-context",
+          "method": "Long-context memory",
+          "score": 0.48,
+          "date": "2026-02-18",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table7, AppendixC.3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Long-context memory"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-3",
+      "primary": false,
+      "label": {
+        "zh": "论文已有近似理想记忆干预",
+        "en": "An approximate oracle intervention is already reported"
+      },
+      "task": "Evaluates memory inside multi-session Memory-Agent-Environment loops where earlier actions and feedback must be distilled and used to guide later actions.",
+      "split": "v2 Table8, AppendixC.3",
+      "protocol_version": "arXiv 2602.16313v2 (2026-09-17) · v2 Table8, AppendixC.3",
+      "metric": {
+        "id": "original-score",
+        "family": "quality",
+        "label": "Original score",
+        "unit": "score",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "长上下文任务分数及增量，采用[0,1]尺度。注入前序金标准结果和LLM整理的流程。近似理想条件同时改变证据和呈现方式，并非硬上限。 表8未明确给出干预样本数与模型名称。",
+        "en": "Long-context task score and delta on [0,1] scale. Inject gold prior outcomes plus LLM-distilled workflows. Approximate oracle changes evidence and presentation, so it is not a hard upper bound. Exact intervention sample counts/model identifier not specified in Table 8"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（v2 Table8, AppendixC.3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (v2 Table8, AppendixC.3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "travel",
+          "method": "Group travel",
+          "score": 0.0,
+          "date": "2026-02-18",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table8, AppendixC.3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Group travel"
+        },
+        {
+          "id": "search",
+          "method": "Progressive search",
+          "score": 0.06,
+          "date": "2026-02-18",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table8, AppendixC.3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Progressive search"
+        }
+      ]
+    }
+  ]
+}

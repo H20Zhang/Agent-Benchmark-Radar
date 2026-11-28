@@ -8,7 +8,7 @@
 <!-- RELEASE-REFERENCE:END -->
 
 <!-- NOTE-NAV:START -->
-[中文](pm-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
+[中文](pm-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/pm-bench.json)
 <!-- NOTE-NAV:END -->
 
 <!-- BENCHMARK-CARD:START -->
@@ -17,9 +17,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07-14†` |
 | **Core Focus** | Prospective-memory benchmark testing whether agents maintain delayed user intentions and execute them at the correct future cue while continuing ongoing activities. |
 | **Evaluation Facets** | `Long-term recall` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.12385) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.12385) · [📊 Results JSON](../data/results/pm-bench.json) |
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [AMA-Bench](ama-bench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/pm-bench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/pm-bench-light.svg" />
+  <img alt="PM-Bench primary-track score comparison chart (Macro Set-F1 (%))" src="../assets/charts/pm-bench-light.svg" width="100%" />
+</picture>
+
+<sub>Macro Set-F1 (%) · 12 recorded entries · 3 backbone models · Best recorded: 65.1% (Heartbeat (optional)) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/pm-bench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
