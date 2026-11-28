@@ -9,32 +9,41 @@
 [中文](statformbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-09-02` |
+| **Core Focus** | Tests the upstream formulation of a statistical problem: selecting its coarse and fine task category, identifying variables, and assigning their roles. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01982) · [💻 Code](https://github.com/THU-CongLab/StatFormBench) · [📦 Data](https://huggingface.co/datasets/THU-CongLab/StatFormBench) |
+| **Related Benchmarks** | [MLE-bench](mle-bench.en.md) · [Spider](spider.en.md) · [BIRD](bird.en.md) · [MLAgentBench](mlagentbench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
 Full substantive paper and appendix reading completed for the stated primary version; experiments were not independently reproduced.
 
-Read the complete 20-page v2 and Appendices A–E, including processing, all taxonomy entries and prompts, exact-match validation, source breakdowns and all supplementary result figures. This is the September 5 revision.
+- **Scope reviewed:** Read the complete 20-page v2 (September 5 revision) and Appendices A–E covering data processing, all taxonomy entries and prompts, exact-match validation, source breakdowns, and all supplementary result figures.
 
 [arXiv 2609.01982v2 · 2026-09-05](https://arxiv.org/pdf/2609.01982v2)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
-## What the method measures
+## Measurement object and method
 
-StatFormBench predicts problem categories and required variables/roles before execution. Variables match only when serialized values are identical, without semantic normalization. JCV averages per-sample set overlap; VRI averages the fraction of reference variables both recovered and correctly assigned a role.
+StatFormBench evaluates pre-execution statistical problem categorization and variable/role specification. Variables match only under exact serialized equality without semantic normalization; JCV averages per-sample variable-set overlap, and VRI averages the fraction of reference variables both recovered and assigned the right role.
 
 <!-- EDITORIAL-METHOD:START -->
-Inputs are statistical problem narratives and relevant data summaries; outputs specify categories, variables and roles before code is written. Labels derive from solved textbook/case-library material mapped into a common hierarchy. An illustrative group-comparison case requires selecting an analysis class, identifying variables and distinguishing the outcome from grouping roles. Runnable downstream code cannot repair a wrongly formulated target. This makes formulation visible, while dependence on solved-source taxonomies limits coverage of ambiguous consultations.
-
-Editorial placement: StatABench covers statistical tools and reports; StatFormBench isolates their prerequisite. Compared with final-answer analysis tasks, it adds diagnosis of the chosen problem and variables without replacing estimation, execution or scientific interpretation.
+- **Measurement object:** Given a statistical problem narrative and compact data summary, models output analysis category, relevant variables, and their roles before writing code (for example, choosing a group-comparison class and separating outcome from grouping variables). Labels derive from solved textbook and case-library items mapped into a shared taxonomy; runnable downstream code cannot rescue an incorrectly formulated target.
+- **Compared to prior benchmarks:** Whereas StatABench evaluates statistical tools and reports and typical analysis benchmarks score final answers, StatFormBench isolates pre-execution problem and variable formulation as an explicit diagnostic coordinate, without replacing estimation, execution, or scientific interpretation.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Experimental setup
+## Evaluation protocol and experimental setup
 
-The full zero-shot evaluation uses 1,013 samples: 629 textbook and 384 case-library items. Case inputs are data summaries with simulated previews, not original complete datasets. Sampling, context/token limits and repeat counts are not pinned in the paper.
+- **Sample composition:** Full zero-shot evaluation covers 1,013 items—629 textbook problems and 384 case-library items.
+- **Input format and unpinned parameters:** Case inputs consist of data summaries with simulated previews rather than complete raw datasets; sampling parameters, context/token caps, and repeat counts are not pinned in the paper.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -53,11 +62,12 @@ Fact source: [Table 1, p. 6; Table 3, p. 8; Table 6, p. 18](https://arxiv.org/pd
 <!-- EVIDENCE:results:END -->
 
 <!-- EVIDENCE:limitations:START -->
-## Limits and interpretation
+## Limitations and interpretation boundary
 
-The highest fine-category accuracy and overlap belong to different models. Category definitions improve classification but not every variable metric. Matching-induced errors were audited on a targeted difficult subset, not the whole benchmark. Solved-source labels, category imbalance and translated cases limit real-consultation generalization.
+- **Limitations and confounders:** Top fine-category accuracy and top variable-overlap/role scores belong to different models, and supplying category definitions improves classification while slightly lowering JCV and VRI.
+- **Audit scope and generalization:** Matching-induced errors were audited only on 60 targeted difficult textbook cases rather than a benchmark-wide sample; reliance on solved-source taxonomies, class imbalance, and translated items limits generalization to ambiguous real-world consultations.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, add human-confirmed synonym matching on identical samples with fixed category definitions, comparing serialized equality and semantic matching. Connect a common statistical executor to test whether better formulation improves downstream outcomes.
+- **Remaining gap and next control:** Next, add human-confirmed synonym matching on identical items with frozen taxonomy definitions to compare serialized equality against semantic matching, then couple formulation to a shared statistical executor to verify whether better formulation improves downstream analytical outcomes.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

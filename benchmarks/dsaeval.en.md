@@ -9,32 +9,45 @@
 [中文](dsaeval.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-01-20†` |
+| **Core Focus** | Evaluates agents on cumulative multi-query data-science projects over tabular, image, and text data, scoring reasoning, code, and results. |
+| **Evaluation Facets** | `End-to-end analytics` · `Conversation and long histories` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Executable verification` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.13591) · [💻 Code](https://github.com/AMA-CMFAI/DSAEval) · [📚 Citations: 5](https://www.semanticscholar.org/paper/4085251a5d889f7673af3bcfe0df3d35d462bbe3) |
+| **Related Benchmarks** | [KramaBench](kramabench.en.md) · [FDABench](fdabench.en.md) · [DataSpace](dataspace.en.md) · [DataSciBench](datascibench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
 Full substantive paper and appendix reading completed for the stated primary version; experiments were not independently reproduced.
 
-Read the complete 35-page v3 and Appendices A–K, including validation, every prompt, full code/report examples, all judge tables, the complete weight sweep and error audit. V3 evaluates 13 models, not the older note’s 11.
+- **Scope reviewed:** Read the complete 35-page v3 and Appendices A–K, covering validation, every prompt, full code/report examples, all judge tables, the complete weight sweep, and the error audit.
+- **Version update:** V3 evaluates 13 models rather than the 11 recorded in the older note.
 
 [arXiv 2601.13591v3 · 2026-09-07](https://arxiv.org/pdf/2601.13591v3)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
-## What the method measures
+## Measurement object and method
 
-DSAEval uses persistent, multi-query notebook sessions and report-style outputs. Scores combine reasoning, code and results with weights 0.3/0.3/0.4, then average Claude-Haiku-4.5 and GPT-5.1 judgments. These are rubric points, not execution-success percentages.
+DSAEval evaluates multimodal data science inside persistent, multi-query notebook sessions with report-style outputs. Overall scores weight reasoning, code, and results at 0.3 / 0.3 / 0.4 and average Claude-Haiku-4.5 and GPT-5.1 judgments; these are rubric points rather than execution-success percentages.
 
 <!-- EDITORIAL-METHOD:START -->
-Problems are organized into persistent notebook sessions around datasets, allowing later questions to reuse earlier objects and analysis. Outputs include reasoning, code and result reports rather than only short answers. An illustrative sequence cleans and plots data, answers a dependent statistical question and explains conclusions. Multimodal configurations inspect visual outputs while text-only configurations rely on textual observations, changing available evidence rather than just output format. Two judges assess reasoning, code and results before aggregation.
-
-Editorial placement: DS-1000 snippets and DA-Code’s task workflows are useful references. DSAEval adds cumulative multi-query context, visual feedback and report-style grading. Its scores are not directly comparable to binary execution success or evidence of long-term cross-project memory.
+- **Measurement object:** Problems are organized into persistent notebook sessions around datasets so later questions can reuse earlier objects and analysis. Outputs include reasoning, code, and result reports rather than short answers alone—for instance, cleaning and plotting data, answering a dependent statistical question, and explaining conclusions.
+- **Observation and grading:** Multimodal configurations inspect visual plot outputs whereas text-only configurations rely on textual observations, changing available evidence rather than output format alone. Two judges assess reasoning, code, and results before aggregation.
+- **Compared to prior benchmarks:** Relative to DS-1000 snippets and DA-Code's single-task workflows, DSAEval adds cumulative multi-query context, visual feedback, and report-style grading. Its scores cannot be compared directly to binary execution success and do not establish long-term cross-project memory.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Experimental setup
+## Evaluation protocol and experimental setup
 
-The suite has 641 problems and 285 datasets. Sessions allow 20 turns, with a one-hour timeout per iteration and four A100 80 GB GPUs. Three PhD candidates calibrated the judges on Gemini-3-Pro’s complete log, not all agent styles.
+- **Benchmark scale:** The suite contains 641 problems across 285 datasets.
+- **Protocol and budget:** Sessions allow up to 20 turns with a one-hour timeout per iteration on four A100 80 GB GPUs.
+- **Judge calibration:** Three PhD candidates calibrated the judges on Gemini-3-Pro's complete log, which does not cover every agent style.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -53,11 +66,12 @@ Fact source: [§5, p. 7; Table 2, p. 6; §4.1, p. 7](https://arxiv.org/pdf/2601.
 <!-- EVIDENCE:results:END -->
 
 <!-- EVIDENCE:limitations:START -->
-## Limits and interpretation
+## Limitations and interpretation boundary
 
-Multimodal gains are relative changes; several paired confidence intervals include zero. Valid-output handling is not fully specified. Main Claude score 8.164 slightly differs from averaging appendix judge summaries. Public-source contamination and a contradictory time-series reference split remain risks; judge agreement does not establish error-free ground truth.
+- **Limitations and confounders:** Multimodal gains are relative changes, and several paired confidence intervals include zero. Missing-output handling is not fully specified, and the main Claude score (8.164) differs slightly from averaging the appendix judge summaries.
+- **Contamination and ground-truth risks:** Public-source contamination and a contradictory time-series reference split remain unresolved; judge agreement does not establish error-free ground truth.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, match sessions/budgets and intervene on visual observations, textual alternatives and state resets. Combine numerical checks with independent blind review to determine whether multimodal gains correct analytical errors or primarily affect judge preferences.
+- **Remaining gap and next control:** Next, match sessions and budgets while intervening on visual observations, textual alternatives, and state resets. Pair automated numerical checks with independent blind review to test whether multimodal gains correct analytical errors or primarily satisfy judge preferences.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

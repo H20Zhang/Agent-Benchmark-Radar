@@ -9,6 +9,16 @@
 [中文](scholarquest.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-05-19†` |
+| **Core Focus** | Benchmarks iterative academic paper search as intent-conditioned set retrieval over a shared arXiv-scale backend and citation graph. |
+| **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Documents and corpora` · `Answer quality` · `Retrieval quality` · `Efficiency and cost` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.20235) · [💻 Code](https://github.com/pty12345/ScholarQuest) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d28ae019fc3e3d737353e14f322c658719d3789c) |
+| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [Agent Retrieval Bench](agent-retrieval-bench.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [Bright-Pro](bright-pro.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,9 +32,11 @@ Read Sections 1–6 and Appendices A–E, including construction settings, the h
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-Qwen3-Max maps 1,682 ACM topics to arXiv categories, retaining 1,638 CS seeds, generates four intents per seed and filters to 1,111 queries. Gold construction searches multiple sources using ten rewrites and expands references/citations up to two hops. Papers are deduplicated by arXiv ID and assessed by multiple unnamed LLMs using titles, abstracts and metadata. An illustrative query requests remote-replication papers while excluding local replication; treating the excluded concept as a positive keyword explores the wrong neighborhood. Gold relevance does not amount to full-text verification of every detailed claim.
+ScholarQuest constructs 1,111 paper-set retrieval queries across ACM computer-science topics and controlled intents to evaluate coverage and scope adherence.
 
-Editorial placement: direct references are PaSa’s RealScholar/AutoScholar and SPARBench. ScholarQuest adds taxonomy-driven topics, controlled intents and a shared agent backend. Unlike MAPLE’s many queries per paper, it retrieves many papers for one query, measuring set coverage and scope preservation rather than full-text fact checking or survey quality.
+- **Measurement object & construction:** Qwen3-Max maps 1,682 ACM topics to arXiv categories (retaining 1,638 CS seeds), generates four intent variants per seed, and filters to 1,111 queries. Gold sets combine ten rewrites across multiple sources with up to two hops of reference/citation expansion, deduplicated by arXiv ID and judged by multiple unnamed LLMs using titles, abstracts, and metadata.
+- **Exclusion behavior & annotation boundary:** An illustrative query asks for remote-replication papers while excluding local replication; treating the excluded concept as a positive keyword pulls search into the wrong neighborhood. Gold relevance does not represent full-text verification of every claim.
+- **Compared to prior benchmarks:** Compared to PaSa’s RealScholar/AutoScholar and SPARBench, ScholarQuest adds taxonomy-driven topics, controlled intents, and a shared agent backend; unlike MAPLE’s many queries per paper, it retrieves many papers per query to measure set coverage and scope preservation rather than full-text fact checking or survey quality.
 
 [Source](https://arxiv.org/pdf/2606.20235v1)
 <!-- EVIDENCE:method:END -->
@@ -32,7 +44,10 @@ Editorial placement: direct references are PaSa’s RealScholar/AutoScholar and 
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-ScholarBase uses abstract-bearing S2/arXiv records with BGE-M3 dense retrieval, BM25/RRF hybrid retrieval, metadata lookup and citation expansion. PaSa, SPAR and PaperScout retain released code/checkpoints while sharing the backend; precise backbones, maximum call/token/time budgets and repeats are not fully specified. External search systems return up to three hundred papers per query rather than using one common internal ranker. Recall@100 measures gold recovery within the top hundred; Recall@All uses all returned items, summarized across queries rather than pooling every gold paper. Human auditing samples 150 pairs from each automatic-label tier, totaling 450, with majority judgments from three PhD experts.
+The evaluation standardizes the retrieval backend and computes query-level recall, though internal policies and total compute budgets remain unmatched.
+
+- **Evaluation protocol & backend:** ScholarBase indexes abstract-bearing S2/arXiv records with BGE-M3 dense retrieval, BM25/RRF hybrid search, metadata lookup, and citation expansion. PaSa, SPAR, and PaperScout keep their released code/checkpoints on this shared backend without fully specifying backbones, call/token/time caps, or repeats; external search systems return up to 300 papers per query without sharing an internal ranker.
+- **Metrics & human audit:** Recall@100 measures gold recovery in the top 100 and Recall@All over all returned papers, both averaged per query rather than pooled across one global denominator. Human auditing samples 150 pairs per automatic-label tier (450 total), taking majority votes from three PhD experts.
 
 [Source](https://arxiv.org/pdf/2606.20235v1)
 <!-- EVIDENCE:setup:END -->
@@ -67,11 +82,11 @@ Source location: Figure 4, p. 5; Section 4.3, pp. 6–7 · [Source](https://arxi
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, limitations and next experiment
 
-PaperScout leads overall recall but trails PaSa on scope-controlled R@100, so it does not win every intent. Only 129/150 automatically high-scoring pairs are strict human matches, versus 148/150 relaxed matches. High relaxed agreement does not remove gold-label errors or quantify relevant papers missed before candidate collection. Policies, backbones and actual budgets differ, preventing exclusive attribution to autonomous planning. Extensive exploration can remain off-intent under the gold labels, but missing gold does not establish that every out-of-gold retrieval is useless.
+Higher aggregate recall does not guarantee wins across intents, and label noise, unmatched budgets, and record discrepancies bound interpretation.
 
-The historical block records May 19, whereas the inspected arXiv v1 is June 18; this does not disprove an earlier public artifact, so the block is preserved pending verification. BQ_002897 has twelve gold papers in Tables 10–11 but eleven in Appendix D, which omits 2002.03740; no unified denominator is inferred from that case. Actual intents are method, setting, scope control and claim comparison, not generic survey or method-comparison categories. The paper explicitly supports a million-scale backend, not the original note’s unverified approximately three-million count.
-
-Fix backbone, backend and call/candidate budgets while separately enabling rewrites, citation expansion and exclusion checking. Independently audit full texts for selected gold and out-of-gold results, reporting precision, deduplicated recall and marginal evidence utility. Stratify by intent and answer-set size, and reconcile the versioned case lists.
+- **Limitations & confounders:** PaperScout leads overall recall yet trails PaSa on scope-control R@100. Only 129/150 automatically high-scoring pairs pass strict human agreement (148/150 relaxed), so relaxed agreement neither removes gold-label errors nor measures relevant papers missed before candidate pooling. Policies, backbones, and actual budgets vary jointly—blocking exclusive attribution to autonomous planning—and missing gold does not mean out-of-gold papers are useless.
+- **Record & scope discrepancies:** The header preserves May 19 while the inspected arXiv v1 is June 18 (pending verification). Case BQ_002897 lists 12 gold papers in Tables 10–11 versus 11 in Appendix D (omitting 2002.03740), preventing unified denominator inference. Actual intents are method, setting, scope control, and claim comparison—not generic survey/method-comparison labels—and the paper verifies a million-scale backend rather than an unverified ~3M figure.
+- **Remaining gap & next control:** Fix backbone, backend, and call/candidate budgets while separately toggling rewrites, citation expansion, and exclusion checks. Audit full texts for gold and out-of-gold hits—reporting precision, deduplicated recall, and marginal utility—stratify by intent and answer-set size, and reconcile versioned case lists.
 
 [Source](https://arxiv.org/pdf/2606.20235v1)
 <!-- EVIDENCE:limitations:END -->

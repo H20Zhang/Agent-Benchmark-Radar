@@ -9,6 +9,15 @@
 [中文](ontologybench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-08` |
+| **Core Focus** | Tests whether dense retrieval satisfies ontology-defined concepts, relations and conjunctive phenotype constraints rather than semantic similarity alone. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.08174) · [💻 Code](https://github.com/cindyzhangxy/OntologyBench) · [📦 Data](https://huggingface.co/datasets/cxyzhang/OntologyBench) |
+| **Related Benchmarks** | [Q2D-Web](q2d-web.en.md) · [BRIGHT](bright.en.md) · [BEIR](beir.en.md) · [KILT](kilt.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -24,19 +33,25 @@ Read Sections 1–8, split-integrity audit, metrics, training, ontology referenc
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Compared with BEIR/NFCorpus semantic document relevance, this defines directional relations and phenotype intersections through ontologies. It targets structural compatibility, while shared concepts/relations make it transductive and ontology references use a different information regime.
+- **Compared to prior benchmarks:** Compared to BEIR/NFCorpus topical document relevance, OntologyBench defines directional relations and multi-phenotype intersections via biomedical ontologies—shifting from topical similarity to structural compatibility, though shared vocabularies and cross-task relations make it transductive and ontology references operate under a richer information regime.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Eight tasks use 6,611 MONDO diseases, 8,253 HPO phenotypes and 2,345 HGNC/NCBI genes: three alias-to-definition tasks, four directional disease/phenotype/gene relations and phenotype-triplet-to-disease retrieval. The 471,854 training and 125,744 evaluation relevance pairs are not independent query counts. Triplets come from one disease and target diseases compatible with all constraints; training has 5,642 queries with 4.39 positives on average, evaluation 2,537 with 2.26. Exact directed pairs do not overlap within tasks, but inverse relations can appear in other training tasks and 146 test triplets occur with different training targets. This is transductive relational/compositional transfer over a shared vocabulary.
+OntologyBench constructs eight biomedical retrieval tasks from disease, phenotype, and gene ontologies, centering on joint multi-phenotype compatibility.
+
+- **Measurement object & scale:** Using 6,611 MONDO diseases, 8,253 HPO phenotypes, and 2,345 HGNC/NCBI genes, eight tasks span three alias-to-definition lookups, four directional disease/phenotype/gene relations, and phenotype-triplet-to-disease retrieval; 471,854 train and 125,744 eval relevance pairs are not independent query counts.
+- **Compositional targets & transductive splits:** Triplets come from one disease and target all jointly compatible diseases (5,642 train queries averaging 4.39 positives; 2,537 eval queries averaging 2.26). Directed pairs do not overlap within tasks, yet inverse relations appear across training tasks and 146 test triplets recur with other training diseases—making this transductive relational/compositional transfer over a shared vocabulary.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-Each task ranks its complete corpus without ontology pruning; binary nDCG/MRR/Hit macro-average questions. Grounding-only and all-task supervision use BioLORD cached multiple-negative loss, Qwen0.6B InfoNCE and ModernColBERT MaxSim contrastive training. Within architectures both regimes run two epochs on one H100 MIG at seed 42, not multi-seed averages. Bi-encoders cap at 256 tokens; ColBERT uses 48 query/300 document tokens. Tier 3 reranking fixes the unified-supervision Qwen top fifty: 2,083 of 2,537 queries contain a positive and 454 remain zero-credit failures. LLMs independently score each triplet/disease-description pair from zero to 100 without outside medical knowledge. Phenomizer-style references directly access ontology information unavailable in full to text models.
+Evaluation ranks full unpruned corpora under two-epoch single-seed fine-tuning and retains zero-credit misses during top-50 reranking.
+
+- **Evaluation protocol & training:** Each task ranks its full candidate space without ontology pruning, macro-averaging binary nDCG/MRR/Hit across queries. Grounding-only and all-task regimes run two epochs on one H100 MIG at seed 42 (not multi-seed means) with BioLORD cached multiple-negative loss, Qwen0.6B InfoNCE, and ModernColBERT MaxSim (bi-encoders cap at 256 tokens; ColBERT 48 query / 300 doc).
+- **Reranking & reference regime:** Tier 3 reranking fixes unified-supervision Qwen’s top 50 (2,083/2,537 contain a positive; 454 remain zero-credit). LLMs score each triplet–disease description pair 0–100 without external medical knowledge, whereas Phenomizer-style references directly query ontology structure unavailable in full to text models.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -71,13 +86,18 @@ Source: Table 4 · [Paper](https://arxiv.org/pdf/2609.08174v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-All-task supervision raises Qwen0.6B triplet nDCG from 0.109 to 0.313 while lowering phenotype-definition nDCG from 0.605 to 0.572, showing task tradeoffs. Fixed-candidate reranking peaks at nDCG 0.315 or Hit 0.574, near the retriever’s 0.313/0.572. Without paired uncertainty, these small changes do not establish a winner. The ontology reference’s 0.739 demonstrates the value of explicit structure without attributing the entire gap to an inherent inability of embeddings to represent composition.
+All-task supervision introduces clear task trade-offs, top-50 reranking yields tiny unverified deltas, and ontology references operate with richer information.
+
+- **Supervision trade-off & reranking:** All-task supervision lifts Qwen0.6B triplet nDCG from 0.109 to 0.313 while dropping phenotype-definition nDCG from 0.605 to 0.572; fixed-candidate reranking peaks at nDCG 0.315 / Hit 0.574 (near the retriever’s 0.313/0.572) without paired CIs to establish a winner.
+- **Structure-reference bound:** The ontology reference’s 0.739 underscores explicit structure’s value without proving embeddings inherently cannot represent composition.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Disease descriptions may omit structure used to define relevance. Candidate spaces, ambiguity and positive counts differ across tiers, preventing isolated complexity conclusions. Equal epochs do not equalize training data or optimizer updates; all-task gains need not arise solely from ontology structure. Failure classes prioritize low information content, then phenotype overlap/reference rank, making them operational categories rather than causal cognitive diagnoses. No disease course, prevalence, demographics or full patient context is modeled, so this is not clinical diagnostic validation. Next match supervision volume, hold out inverse relations and full triplet combinations across tasks, use multiple seeds and equal candidate information, and human-audit joint constraint satisfaction.
+Incomplete text descriptions, unmatched training volumes, and prose-table conflicts bound compositional and clinical claims.
 
-Section 5.5 says pretrained Qwen Tier 3 Hit@10 is 0.170, but Appendix Table 12 reports 0.234; use table-attributed 0.234, leaving the prose conflict explicit. The introductory roughly-five compatible diseases refers to ontology-wide triplet statistics, not the evaluation AvgPos 2.26 or training 4.39. The four failure percentages lack a clear absolute failure-subset count and specific model identity in the reviewed error appendix; they should not be reported as proportions of all 2537 queries. Task-specific held-out pairs do not imply unseen entities/relations: inverse associations and 5.8% repeated triplet queries are explicitly present.
+- **Limitations & confounders:** Disease descriptions may omit structural cues used to define relevance; varying candidate spaces, ambiguity, and positive counts prevent isolated complexity tests, and equal epochs do not match training volume or updates. Failure classes follow operational priority rules rather than causal cognitive diagnoses, and lacking disease course, prevalence, demographics, or patient records precludes clinical validation.
+- **Internal discrepancies:** Section 5.5 cites pretrained Qwen Tier 3 Hit@10 as 0.170 vs. Appendix Table 12’s 0.234 (used here). The “~5 compatible diseases” stat reflects ontology-wide triplets rather than eval AvgPos 2.26 or train 4.39; four failure percentages omit exact failure denominators and model attribution, and within-task disjointness still retains inverse relations and 5.8% repeated triplets.
+- **Remaining gap & next control:** Match supervision volume, hold out inverse relations and full triplet combinations across tasks, run multiple seeds under equal candidate information, and human-audit joint constraint satisfaction.
 <!-- EVIDENCE:limitations:END -->

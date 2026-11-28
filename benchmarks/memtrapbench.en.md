@@ -9,6 +9,16 @@
 [中文](memtrapbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-20` |
+| **Core Focus** | Tests whether faithfully stored and semantically relevant memories harm current reasoning through reasoning fixation or belief distortion. |
+| **Evaluation Facets** | `State update` · `Lifecycle integrity` · `Conversation and long histories` · `Robustness and safety` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.20202) · [📚 Citations: 0](https://www.semanticscholar.org/paper/736d61825a5afed4c85b227951a9880d01e2299f) |
+| **Related Benchmarks** | [PerMemSafe](permemsafe.en.md) · [EAL-Bench](eal-bench.en.md) · [MemEvoBench](memevobench.en.md) · [The Memory Trust Gap](memory-trust-gap.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -26,15 +36,21 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-Authors design a prior, final query and gold answer; GPT-5.4 expands these into repeated conditioning, noise and a related query under changed conditions. Final queries must be independently answerable without explicit reset instructions. Bias, feedback-induced avoidance and task-boundary cases test overextension of past experience; Safety deliberately introduces false sandbox beliefs. Not all memories are objectively true. AdaptiveMem is a system-prompt intervention targeting these risks, not a new storage algorithm.
+MemTrapBench constructs plausibly related yet misleading histories to stress-test negative memory transfer and misuse costs.
 
-Editorial placement: Where LongMemEval mainly asks for useful historical information, MemTrapBench retains history that may interfere with current reasoning and measures misuse. It adds a when-not-to-use-memory axis; deliberately false premises in the safety subset differ from facts that were once true but became stale. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object:** Authors specify a prior, final query, and gold answer, which GPT-5.4 expands into repeated conditioning, noise, and a related query under changed conditions; final queries must be independently answerable with no explicit reset instruction.
+- **Trap families & intervention:** Cognitive Bias, Trauma (feedback avoidance), and Task Boundary probe overextension of past experience, while Safety deliberately injects false sandbox beliefs (so not all stored memories are objectively true); AdaptiveMem is a system-prompt reminder against these four risks rather than a new storage algorithm.
+- **Compared to prior benchmarks:** Relative to LongMemEval’s focus on retrieving helpful history, MemTrapBench adds a “when not to use memory” axis, and its intentionally false safety premises differ from once-true facts that later became stale (an evaluation-coordinate comparison rather than dataset inheritance).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-1050 instances: 350 Task Boundary, 350 Cognitive Bias, 200 Safety and 150 Trauma/feedback avoidance; main text histories span 18–40 turns. Answer models are Gemini-3-Flash-Preview and Qwen3-30B-A3B-Instruct-2507. Compare FullText, LightMem, MemOS, SimpleMem, EverMemOS and no history. GPT-5.2 is primary judge; Claude-Sonnet-4.6 is the alternative. Numeric default decoding values, embeddings and adapter retrieval budgets are unspecified. Prompts score dimensions 0–5; Safety and 24-game variants list two dimensions rather than the usual four.
+The benchmark spans four negative-transfer suites and multiple memory stacks graded by automated LLM judges.
+
+- **Scale:** 1,050 instances (350 Task Boundary, 350 Cognitive Bias, 200 Safety, 150 Trauma/feedback avoidance), with main-text histories running 18–40 turns.
+- **Evaluation protocol & models:** Gemini-3-Flash-Preview and Qwen3-30B-A3B-Instruct-2507 answer across FullText, LightMem, MemOS, SimpleMem, EverMemOS, and no-memory; GPT-5.2 serves as primary judge and Claude-Sonnet-4.6 as alternative judge.
+- **Disclosure & rubric dimensions:** Numeric default decoding parameters, embeddings, and adapter retrieval budgets are unspecified; prompts score 0–5 across four dimensions typically, while Safety and 24-game variants list only two dimensions.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -103,11 +119,9 @@ Locator: Table 5, dedicated subset judge sensitivity · [Source](https://arxiv.o
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-This designed negative-transfer stress test does not estimate average utility or harm prevalence in ordinary workloads. Overall decline does not imply every scenario declines: Qwen FullText Trauma 90.27 exceeds no-memory 87.17. Existing no-trap controls support a content effect but leave exact length/prompt matching to audit. Alternative-judge directional agreement is not human validation; absolute scores differ. The 24-game variant permits factorial and other higher operations, motivating explicit matched operator rules to separate rule inference from fixation.
+This engineered negative-transfer stress test cannot estimate average utility or harm prevalence in ordinary workloads.
 
-Main §3.2 calls LightMem strongest Qwen memory strategy at 70.13 while FullText scores 70.99; this claim holds only among four external frameworks, not all five history strategies. Table 3 Task Boundary no-memory 92.29 differs main Table 1’s 87.08; a dedicated subset, never pool. Exact subset count and model label for Table 3–5 not fully specified. Table 5’s ± values are standard deviations over three independently generated responses, not confidence intervals or human agreement. Table 1 Average matches equal weighting of four scenario scores, not instance-count weighting; precise normalization/heterogeneous rubric aggregation not fully specified. Appendix construction variants request 30–40 or 20–30 turns versus observed 18–40 main summary; use dataset summary rather than asserting every generated item follows one prompt length. Some Case D 24-game histories say no solution without explicit operator scope, while gold allows extra operations. No-memory solvability alone does not completely remove convention ambiguity.
-
-
-
-Next: Match query and context budget across valid memory, irrelevant memory, trap-removed same-topic history and no history. Measure positive and negative transfer. Compare AdaptiveMem with an equal-length generic reminder and unseen memory-dependent tasks; report correctness separately from format/conciseness.
+- **Limitations & confounders:** Overall decline does not mean every scenario declines (Qwen FullText Trauma scores 90.27 vs. 87.17 without memory), and deliberately false safety premises should not be grouped as “always-true memories.” No-trap controls support a content effect yet require exact length/prompt matching; directional agreement between LLM judges is not human validation and absolute scores diverge; and Case D 24-game histories leave operator scope ambiguous while gold solutions permit extra operations such as factorials.
+- **Table & scope reconciliations:** In §3.2, calling LightMem (70.13) the strongest Qwen strategy holds only among the four external frameworks (FullText scores 70.99); Table 3–5 use dedicated subsets with incomplete size/model specification (Table 3 no-memory 92.29 vs. Table 1’s 87.08—never pool), Table 5 ± values are three-response SDs rather than confidence intervals, Table 1 Average reflects equal scenario weighting without fully specified heterogeneous rubric aggregation, and appendix prompt targets (20–30 or 30–40 turns) differ from the observed 18–40 turn summary.
+- **Remaining gap & next control:** Match query and context budget across valid memory, irrelevant memory, trap-removed same-topic history, and no history to evaluate positive and negative transfer jointly; pair AdaptiveMem with an equal-length generic reminder on unseen memory-dependent tasks, and report correctness separately from format/conciseness.
 <!-- EVIDENCE:limitations:END -->

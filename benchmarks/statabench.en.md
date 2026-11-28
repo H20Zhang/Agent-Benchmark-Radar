@@ -9,32 +9,43 @@
 [中文](statabench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-06-22†` |
+| **Core Focus** | Evaluates statistical knowledge, tool-grounded practical analysis, and end-to-end open statistical modeling and reporting in one suite. |
+| **Evaluation Facets** | `End-to-end analytics` · `Statistics and causality` · `Business semantics and delivery` · `Documents and corpora` · `Answer quality` · `Trajectory quality` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.22977) · [💻 Code](https://github.com/youxin01/StatABench) · [📚 Citations: 0](https://www.semanticscholar.org/paper/237728a651e017c40279683f250603ee1329c8cd) |
+| **Related Benchmarks** | [CausalDS](causalds.en.md) · [TML-Bench](tml-bench.en.md) · [DSAEval](dsaeval.en.md) · [FDABench](fdabench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
 Full substantive paper and appendix reading completed for the stated primary version; experiments were not independently reproduced.
 
-Read the complete 28-page PDF: main text, Appendices A–I, all prompts, toolkit functions and both embedded generated reports. The text extraction contains an extra page-break character; physical page count is 28.
+- **Scope reviewed:** Read the complete 28-page PDF including main text, Appendices A–I, all prompts, toolkit functions, and both embedded generated reports (text extraction contains an extra page-break character; physical length is 28 pages).
 
 [arXiv 2606.22977v1 · 2026-06-22](https://arxiv.org/pdf/2606.22977v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
-## What the method measures
+## Measurement object and method
 
-Stat-Closed contains 404 questions, including 198 practical tasks using a 35-function toolkit. Stat-Open contains 30 report-producing modeling tasks. Closed grading mixes exact checks and semantic judgments; open reports receive rubric scores rather than execution-success labels.
+StatABench pairs closed questions (Stat-Closed, 404 items including a 198-question practical subset using a 35-function toolkit) with open modeling reports (Stat-Open, 30 tasks). Closed grading mixes exact checks and semantic judgments, while open reports receive rubric points rather than execution-success labels.
 
 <!-- EDITORIAL-METHOD:START -->
-Closed tasks separate conceptual judgment from practical statistical-tool use; open tasks require modeling, analysis and a report. An illustrative workflow checks assumptions for two sample groups, selects a statistical function and interprets effect and uncertainty, while an open report must justify the method. This exposes gaps between concepts and tool execution but also introduces report-judge preferences. The 198 practical tasks are a subset of the 404 closed tasks, not an additional corpus.
-
-Editorial placement: relative to DS-1000’s functional code checks, StatABench covers conceptual choice, statistical tools and open reports. StatFormBench isolates pre-execution formulation. The added coordinate is statistical judgment rather than merely runnable analysis code.
+- **Measurement object:** Closed tasks separate conceptual judgment from practical statistical-tool execution, whereas open tasks require model selection, data analysis, and report writing—for instance, checking assumptions for two sample groups, choosing an appropriate test, interpreting effects and uncertainty, and justifying methodology.
+- **Diagnostic trade-off:** Splitting tracks exposes gaps between conceptual knowledge and tool execution, while introducing report-judge preferences on the open track.
+- **Compared to prior benchmarks:** Relative to DS-1000's functional code checks, StatABench spans conceptual choice, statistical tools, and open reports, whereas StatFormBench isolates pre-execution problem formulation. Its added coordinate is statistical judgment rather than merely runnable analysis code.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Experimental setup
+## Evaluation protocol and experimental setup
 
-Evaluation uses temperature 0; Qwen3-8B thinking is disabled. The limit is five tool calls per interaction turn, with no clear overall runtime cap. Open comparisons share DeepSeek-V3 and use Gemini 3 Pro as judge.
+- **Decoding and tool limits:** Evaluation runs at temperature 0 with Qwen3-8B thinking disabled; each interaction turn allows up to five tool calls, while no clear overall runtime cap is stated.
+- **Open-track protocol:** Both open-task agent frameworks share DeepSeek-V3 as backbone and Gemini 3 Pro as automatic judge.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -54,11 +65,12 @@ Fact source: [Table 3, p. 7; Table 4, p. 7; Table 5, p. 8](https://arxiv.org/pdf
 <!-- EVIDENCE:results:END -->
 
 <!-- EVIDENCE:limitations:START -->
-## Limits and interpretation
+## Limitations and interpretation boundary
 
-The practical/fundamental gap compares different tasks, not a tool-use ablation. Table 5 averages seven displayed criteria despite four high-level rubric dimensions. Human subset size and rater counts are unclear; MathModelAgent’s Practical Science agreement is only κ=0.092. Perturbation-based filtering does not prove decontamination.
+- **Limitations and confounders:** The gap between practical and fundamental subsets compares different questions rather than isolating a tool-use ablation; Table 5 averages seven displayed criteria rather than weighting the four high-level rubric dimensions equally.
+- **Audit and contamination caveats:** Human subset size and rater counts are unclear, MathModelAgent's Practical Science agreement is only κ = 0.092, and perturbation-based filtering does not establish decontamination.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, express identical statistical problems as conceptual questions, tool tasks and reports under matched models/budgets. Independent statisticians should blind-review assumptions, effect interpretation and error control to separate knowledge, interface and report-scoring failures.
+- **Remaining gap and next control:** Next, pose identical statistical problems in conceptual-QA, tool-execution, and open-report formats under matched backbones and budgets, with independent statisticians blind-reviewing assumptions, effect interpretation, and error control to separate knowledge, interface, and report-scoring failures.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

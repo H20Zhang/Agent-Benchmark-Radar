@@ -9,6 +9,15 @@
 [中文](mr-lhdr.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-10` |
+| **Core Focus** | Tests long-horizon multimodal research with final-answer accuracy and explicitly dependency-conditioned intermediate-conclusion coverage. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.11318) · [💻 Code](https://github.com/minghaoguo20/Mr-LHDR) · [📦 Data](https://huggingface.co/datasets/Henryeahhh/Mr-LHDR) |
+| **Related Benchmarks** | [LoHoSearch](lohosearch.en.md) · [BrowseComp](browsecomp.en.md) · [GISA](gisa.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -24,19 +33,25 @@ Read Sections 1–6, Node-Relation construction, metrics, main results, ablation
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Compared with MM-BrowseComp’s shorter checklists and MC-Search’s local evidence paths, Mr.LHDR gates intermediate statements by prerequisites in open-web tasks. It measures dependency-consistent submitted conclusions; citation and trace evidence are still needed to verify the actual research process.
+- **Compared to prior benchmarks:** Compared to MM-BrowseComp’s shorter checklists and MC-Search’s local evidence paths, Mr.LHDR adds prerequisite-dependency gating over intermediate conclusions on open-web tasks—measuring dependency-consistent submitted statements while still needing citations and traces to verify real research execution.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Six graduate-level researchers construct entity–relation graphs, use AI to expand candidates and manually prune/audit them into 102 open-web short-answer tasks across eight categories with 1,231 intermediate conclusions. Each has ten to twenty-one conclusions, mean 12.1; the longest prerequisite path averages 10.4 nodes. Every item has annotated state-changing nontext evidence; 101 attach an image and one relies on nontext source URLs. Models see only questions and available images, not gold answers/checklists/sources/DAGs. OA scores final answers; SA additionally requires every checklist conclusion; CS averages within-question coverage. DACS credits a stated conclusion only when it and all transitive prerequisites are correctly stated, preserving independent-branch credit.
+Mr.LHDR builds 102 long-horizon multimodal open-web short-answer tasks gated by prerequisite DAGs over 1,231 intermediate conclusions.
+
+- **Measurement object & scale:** Six graduate researchers build entity–relation graphs, expand candidates with AI, and manually prune/audit 102 tasks across eight categories (10–21 conclusions/item, mean 12.1; mean longest prerequisite chain 10.4 nodes). Every item has annotated state-changing nontext evidence (101 attach images; 1 uses nontext source URLs), while gold answers, checklists, sources, and DAGs remain hidden.
+- **Four scoring tiers:** OA grades final answers only, SA requires final answers plus every checklist item, CS averages within-question checklist coverage, and DACS credits a conclusion only when it and all transitive prerequisites are stated correctly while preserving credit on independent branches.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-Twenty-five systems run from 2026-04-30 through 05-05 via OpenRouter or DeerFlow, one request per item without an added system prompt or explicit sampling settings; browsing occurs inside services. Token/tool/latency budgets are unmatched. Groups comprise eleven image-plus-search configurations, seven image-only, four research endpoints and three DeerFlow backends. Research endpoints receive image URLs in text rather than inline image bytes, preventing interface equivalence. The main Qwen3-VL-235B-A22B-Instruct-FP8 judge sees question/reference/checklist/response without source verification. Missing/failed runs score zero with denominator 102. Ten thousand item bootstraps estimate uncertainty; twelve-model rejudging has no human-label calibration. DACS therefore measures dependency consistency of submitted statements, not actual browsing or latent reasoning.
+Twenty-five systems ran through heterogeneous routes with unmatched budgets under a text-statement judge that performs no source verification.
+
+- **Evaluation protocol & route asymmetry:** Systems ran 2026-04-30 to 05-05 via OpenRouter or DeerFlow (one request per item, no added system prompt or explicit sampling settings, internal browsing, unmatched token/tool/latency budgets): 11 image+search, 7 image-only, 4 dedicated research endpoints (receiving image URLs as text rather than inline bytes), and 3 DeerFlow configs.
+- **Judge & uncertainty rules:** The main Qwen3-VL-235B-A22B-Instruct-FP8 judge inspects only question/reference/checklist/response with no provenance check, scoring failures/missing runs as zero (n=102). Uncertainty uses 10,000 item bootstraps, and 12-model rejudging lacks human-label calibration—so DACS measures submitted statement consistency rather than actual browsing or latent reasoning.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -70,13 +85,18 @@ Source: Figure 5; Appendix Table 12 · [Paper](https://arxiv.org/pdf/2609.11318v
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-GPT-5.5 scores OA 43.1/SA 34.3 and o3 Research 32.4/19.6: final-answer success does not ensure every annotated conclusion is correctly stated, but these are not verified retrieval-chain completion rates. Tool-free Gemini3.1 Pro still obtains DACS 70.1, underscoring that visual/prior-knowledge statements can earn credit without provenance checks. The paired Qwen image probe raises DACS from 21.6 to 34.2, a 12.6-point gain with interval[6.9,18.9]. SA gains only 2.9 points and is positive under seven of twelve judges, so all four metrics are not uniformly robust or significant.
+Final-answer accuracy exceeds full-checklist compliance, yet high DACS does not verify browsing and strict image gains remain fragile.
+
+- **Answer vs. dependency gaps:** GPT-5.5 (OA 43.1 / SA 34.3) and o3 Deep Research (32.4 / 19.6) show correct final answers do not guarantee all checklist nodes, while tool-free Gemini 3.1 Pro reaching DACS 70.1 proves visual/prior-knowledge statements earn credit without provenance checks.
+- **Image-ablation bounds:** Paired Qwen image input raises DACS from 21.6 to 34.2 (+12.6 pp, 95% CI [6.9, 18.9]), but SA rises only 2.9 pp and is positive under just 7 of 12 judges—preventing uniform robustness claims across all four metrics.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Small samples, authored long chains, live-web drift and provider routes constrain generality. SA’s all-node product becomes mechanically stricter with more requirements; trends for three representative models are not universal causal length effects. The main judge is relatively lenient, and high model agreement is not truth; cross-model checks do not replace human calibration. Failure analysis uses Qwen3.5-Flash to define failures and Qwen3.6 Plus to classify them, micro-averaging failed steps rather than the main CS protocol. Next match image interfaces/resources, log execution and citations, human-verify key nodes, admit verified alternative proof paths, repeat runs and separate service failures.
+Small sample size, live-web drift, lenient judging, and internal disclosure inconsistencies bound conclusions.
 
-SectionE.1 calls a 72.7% conditional answer-completeness penalty more than eight in ten; 72.7% is below eight in ten. Section 5 says hidden paths/full source chains are withheld, while Appendix H.1 promises release of checklists, source URLs and verified dependency graphs. Actual public availability requires repository inspection. Judge rescoring scope is described as 2065 responses, pooled reference as 2157, and balanced grid as 702 after 799 candidates; the first two cohort relationship is not fully reconciled. Illustrative success Table 20 grants all twelve checklist items despite some details, such as 1935 and Angus Hyland, not being explicitly stated in the displayed response; this needs human review under the stated complete-statement rule. Claimed multimodal necessity and irreducibility are annotation properties, not demonstrated impossibility of alternate routes; the model ablation establishes an average benefit, not necessity for every item.
+- **Limitations & confounders:** 102 authored chains and live-web/provider drift limit generalization; SA tightens mechanically with checklist length, and trends across three models are not universal causal length effects. The main judge is relatively lenient without human validation, and failure analysis switches to Qwen3.5-Flash/Qwen3.6 Plus micro-averaged over failed steps (not directly subtractable from main CS).
+- **Internal discrepancies:** Section E.1 misstates 72.7% as “more than eight in ten”; Section 5 withholds hidden paths/chains while Appendix H.1 promises releasing checklists, URLs, and verified DAGs (unverified). Judge cohorts of 2,065 vs. 2,157 responses (plus 702 balanced grid) are not fully reconciled; Table 20 grants all 12 checklist items despite omitted details (e.g., 1935, Angus Hyland), and multimodal necessity/irreducibility are annotation judgments rather than per-item proofs.
+- **Remaining gap & next control:** Unify image interfaces and budgets, log traces and citations with human verification of key nodes, admit verified alternative proof paths, repeat runs, and separate service failures.
 <!-- EVIDENCE:limitations:END -->

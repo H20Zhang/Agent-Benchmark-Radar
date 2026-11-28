@@ -11,6 +11,16 @@
 [中文](locomo.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/locomo.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🏛️ Foundation · `2024-02-27` |
+| **Core Focus** | Long-horizon conversational-memory benchmark spanning QA, event summarization, and multimodal dialogue generation over very long multi-session conversations. |
+| **Evaluation Facets** | `Long-term recall` · `Multimodal memory` · `Conversation and long histories` · `Multimodal and GUI` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2024.acl-long.747/) · [💻 Code](https://github.com/snap-research/locomo) · [📊 Results JSON](../data/results/locomo.json) · [📚 Citations: 794](https://www.semanticscholar.org/paper/0bf3a1867f7245b8a702093901c66b08b518eafc) |
+| **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [Beyond Goldfish Memory](beyond-goldfish-memory.en.md) · [WorldMemArena](worldmemarena.en.md) · [LongMemEval-V2](longmemeval-v2.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -28,15 +38,21 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-Two persona-conditioned agents converse along dated causal event graphs; humans repair inconsistent dialogue, images and event grounding. Evaluate historical QA, event-summary factual coverage and multimodal continuation separately. Observations convert utterances into speaker-linked factual statements with source turn IDs.
+LoCoMo uses long multi-session dialogues grounded in dated causal event graphs to test historical recall, event summarization, and multimodal continuation side by side.
 
-Editorial placement: Relative to shorter multi-session dialogue evaluations, LoCoMo extends persistent personas into longer conversations with image sharing and evaluates QA, event summaries and dialogue generation. Later work reusing only QA does not cover the full original task suite. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object & construction:** Two persona-conditioned agents converse along dated causal event graphs, with humans repairing inconsistent dialogue, images, and event grounding; the suite evaluates historical QA, event-summary factual coverage, and multimodal continuation separately.
+- **Memory representation (observations):** Utterances are converted into speaker-linked factual statements with source turn IDs, allowing comparisons across raw turns, observations, and summaries.
+- **Compared to prior benchmarks:** Relative to shorter multi-session dialogue evaluations, LoCoMo extends persistent personas into longer conversations with image sharing across three differently scored tasks; later work reusing only QA does not cover the full original suite (an evaluation-coordinate comparison, not a claim of direct dataset inheritance).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-Ten English test conversations average 588.2 turns, 27.2 sessions and 16,618.1 tokens. There are 1,986 QA items: 841 single-hop, 282 multi-hop, 321 temporal, 96 open-domain and 446 adversarial. Images become BLIP-2 captions for QA/summary. DRAGON retrieves dialogues, observations or summaries; k counts units, not matched tokens. Evaluation temperature 0/top-p 1, one inference run per model.
+The evaluation protocol and denominators bound what can be compared across systems:
+
+- **Scale & denominators:** Ten English test conversations average 588.2 turns, 27.2 sessions, and 16,618.1 tokens, with 1,986 QA items (841 single-hop, 282 multi-hop, 321 temporal, 96 open-domain, and 446 adversarial).
+- **Modality & retrieval protocol:** Images are converted into BLIP-2 captions for QA and summarization; DRAGON retrieves dialogues, observations, or summaries where `k` counts retrieved units rather than matched tokens.
+- **Inference controls:** Evaluation uses temperature 0, top-p 1, and a single inference run per model.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -91,10 +107,10 @@ Locator: ACL final Table 4 · [Source](https://aclanthology.org/2024.acl-long.74
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-Evidence representation changes answer quality: observations improve F1 despite similar top-5 evidence recall, and higher recall need not improve answers. The ten synthetic, human-edited dialogues, single runs, lexical scoring and caption substitution limit external validity; no architecture-only effect or deployment gain is established.
+The evidence shows that memory representation changes retrieval and answer quality, but small sample size, single runs, and lexical scoring prevent architecture-only or deployment-gain claims.
 
-February v1 and ACL final contain different models/results; historical 41.4/45.9 confirmed in v1 Tables 3/4. ACL Table 3 extraction has an observation row k=5 after k=25; omitted that ambiguous row from selected facts. ACL prose contains inconsistent Gemini naming versus Table 2; use the printed Table 2 model labels. Do not infer normalized lexical F1 as binary accuracy.
-
-Next: Retain original QA F1 alongside any later judge. Fix reader, test items and token budget; compare raw turns, observations, full history and supplied evidence. Pair with LongMemEval for temporal updates and MemoryArena for whether recovered history changes action success.
-QA and summaries use 10 human-edited dialogues; MiniGPT-5 continuation training uses 50 additional unfiltered dialogues. The ACL final RAG reader is labeled gpt-3.5-turbo, distinct from the original 16K label.
+- **What the evidence supports & score boundary:** Observations improve F1 despite similar top-5 evidence recall, and higher recall does not necessarily improve answers; however, ten synthetic human-edited dialogues, single runs, lexical scoring, and caption substitution limit external validity.
+- **Version & split caveats:** February v1 and ACL final contain different models and results (historical 41.4 / 45.9 confirmed in v1 Tables 3–4), and the ACL final RAG reader is labeled `gpt-3.5-turbo` rather than the original 16K label; QA and summaries use 10 human-edited dialogues, whereas MiniGPT-5 continuation training uses 50 additional unfiltered dialogues.
+- **Metric & table ambiguities:** Do not read normalized lexical F1 as binary accuracy or equate it with event-summary FactScore. ACL Table 3 extraction contains an ambiguous `k=5` observation row after `k=25` (omitted here), and prose Gemini naming differs from Table 2 (use printed Table 2 labels).
+- **Remaining gap & next control:** Retain original QA F1 alongside any later judge; fix reader, test items, and token budget to compare raw turns, observations, full history, and supplied evidence; pair with LongMemEval for temporal updates and MemoryArena for whether recovered history improves action success.
 <!-- EVIDENCE:limitations:END -->

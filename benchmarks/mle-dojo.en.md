@@ -9,32 +9,43 @@
 [中文](mle-dojo.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · ↗ Transition · `2025-05-12` |
+| **Core Focus** | Provides Gym-style ML-engineering environments with iterative code execution, score feedback, and train/evaluation task splits. |
+| **Evaluation Facets** | `ML engineering` · `Conversation and long histories` · `Code and research workspaces` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Executable verification` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2505.07782) · [💻 Code](https://github.com/MLE-Dojo/MLE-Dojo) · [📚 Citations: 26](https://www.semanticscholar.org/paper/13b3a820b0d8cf00d20ce647761e736db5c9876c) |
+| **Related Benchmarks** | [DA-Code](da-code.en.md) · [DeltaML-Bench](deltaml-bench.en.md) · [DSGym](dsgym.en.md) · [TML-Bench](tml-bench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
 Full substantive paper and appendix reading completed for the stated primary version; experiments were not independently reproduced.
 
-Read all substantive text of the 36-page v1 and Appendices A–I, including the complete task inventory, metric definitions, prompts, examples and both agent integrations.
+- **Scope reviewed:** Read all substantive text of the 36-page v1 and Appendices A–I, including the full task inventory, metric definitions, prompts, examples, and both agent integrations.
 
 [arXiv 2505.07782v1 · 2025-05-12](https://arxiv.org/pdf/2505.07782v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
-## What the method measures
+## Measurement object and method
 
-MLE-Dojo exposes competition-score feedback in an iterative environment. HumanRank averages relative public/private leaderboard positions; it is not task success. AUP summarizes a cross-task performance profile, not improvement over successive actions.
+MLE-Dojo exposes competition-score feedback inside a resettable iterative machine-learning environment. HumanRank averages relative public and private leaderboard percentiles rather than task success, while AUP summarizes a cross-task performance profile rather than step-by-step improvement along a single trajectory.
 
 <!-- EDITORIAL-METHOD:START -->
-The environment organizes two hundred competitions into resettable tasks where agents submit predictions, receive score feedback and revise them, supporting evaluation and future policy training. An illustrative loop reads data, trains a baseline, submits, uses leaderboard-derived feedback to adjust features and selects a final version. This measures feedback-conditioned optimization, unlike a one-shot submission without final-test scores. HumanRank is relative historical leaderboard position, not a fraction of completed tasks or independently tested experts surpassed.
-
-Editorial placement: MLE-bench is the direct competition-delivery reference; MLE-Dojo adds iterative rewards and a train/evaluation task split. Turning evaluation into a potential learning environment is meaningful, but an interface for training is not evidence of demonstrated trained-policy transfer.
+- **Measurement object:** Organizes 200 competitions as resettable tasks where agents submit predictions, receive leaderboard-mapped feedback, and iterate (training baselines, tuning features, and picking a final submission), supporting both evaluation and future policy training.
+- **Metric semantics:** Measures feedback-conditioned optimization rather than blind one-shot submission; HumanRank captures relative historical leaderboard position rather than task completion rate or independently tested experts surpassed.
+- **Compared to prior benchmarks:** Relative to MLE-bench's competition-delivery setting, MLE-Dojo adds iterative rewards and a train/evaluation task split, turning an evaluation suite into a potential learning environment—though providing a training interface does not itself demonstrate trained-policy transfer.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Experimental setup
+## Evaluation protocol and experimental setup
 
-Main results use MLE Agent, the better of two runs, at most 15 steps and 12 hours, with a 32 GB GPU-memory limit, 50k input tokens and 8,192 output tokens. The corpus has 150 training and 50 evaluation tasks.
+- **Task split:** The corpus is partitioned into 150 training tasks and 50 evaluation tasks.
+- **Protocol and resource caps:** Main results run MLE Agent under a best-of-two protocol with at most 15 steps and 12 hours per run, capped at 32 GB GPU memory, 50k input tokens, and 8,192 output tokens.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -53,11 +64,12 @@ Fact source: [Table 2, p. 9; Table 4, pp. 25–26; Table 2, p. 9; Table 4, p. 25
 <!-- EVIDENCE:results:END -->
 
 <!-- EVIDENCE:limitations:START -->
-## Limits and interpretation
+## Limitations and interpretation boundary
 
-The split enables future training experiments; the paper does not demonstrate learned-policy transfer. Its MLE-Lite count is inconsistent: a footnote says 22, but the evaluation inventory lists 21. The selected Tabular/CV subsets each have ten tasks. AUP’s formula/reporting discrepancy makes exact AUP comparisons unsafe without clarification.
+- **Limitations and confounders:** The train/eval split enables future policy-training studies, yet the paper does not demonstrate learned-policy transfer; the Tabular and CV subsets shown each cover only ten tasks.
+- **Reporting discrepancies:** MLE-Lite counts conflict between a footnote (22) and the evaluation inventory (21), and an unresolved mismatch between AUP's formula and reporting prevents safe exact AUP comparisons.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, compare no-score, public-validation-only and full-feedback conditions on identical tasks with matched steps/hardware and an independent final holdout. Replace oracle best-of-two reporting with a prespecified selection rule to separate feedback overfitting from transferable improvement.
+- **Remaining gap and next control:** Next, compare no-score, public-validation-only, and full-feedback arms on identical tasks with matched steps, hardware, and an independent final holdout, replacing oracle best-of-two selection with a prespecified selection rule to separate feedback overfitting from transferable gains.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

@@ -9,6 +9,16 @@
 [中文](commercial-tax.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-17` |
+| **Core Focus** | Retrieval reproducibility audit that binds raw embedder scores to licensing, query formatting, index construction, and deployment cost. |
+| **Evaluation Facets** | `Relevance and recall` · `Trajectory diagnosis` · `Documents and corpora` · `Retrieval quality` · `Efficiency and cost` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.16096) · [💻 Code](https://github.com/Toryx-AI/commercial-tax-multihop-retrieval) · [📦 Data](https://doi.org/10.5281/zenodo.21972866) · [📚 Citations: 0](https://www.semanticscholar.org/paper/dbf7381f90bc0603aa5f16c8e6ebb3c30f5fc8be) |
+| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [ClaimProbe](claimprobe.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -24,19 +34,25 @@ Read Sections 1–7 including inference, licensing/disclosure audit, costs, limi
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-This audit retains the MuSiQue/HippoRAG-2 retrieval protocol and adds licensing, formatting and cost conditions rather than a new reasoning task. It contextualizes recall for deployment without measuring complete multi-step RAG utility.
+- **Compared to prior benchmarks:** This audit retains the fixed MuSiQue/HippoRAG-2 retrieval protocol while adding licensing, formatting, and cost conditions rather than a new reasoning task; it grounds recall comparisons in deployment constraints without measuring full multi-step RAG utility.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-This is a retrieval and disclosure audit of a fixed MuSiQue/HippoRAG-2 protocol, not a new QA dataset. One thousand released development queries share 11,656 Wikipedia passages, uniformly title plus body. Thirteen embedders use exhaustive exact cosine search without query decomposition, rewriting, reranking or graph augmentation. Recall@k averages each question’s fraction of recovered gold supporting passages; it is not complete-chain success. Paired question bootstrapping uses 100,000 resamples; panel inference applies Holm correction and also reports simultaneous leader-referenced intervals. The disclosure audit is a purposive snowball sample: three NV-Embed-v2-dependent systems plus KET-RAG, adding GraphRAG for cost. Omission counts cannot estimate field-wide prevalence.
+Rather than introducing a new QA dataset, this study audits retrieval, formatting, and disclosure under the fixed MuSiQue/HippoRAG-2 protocol.
+
+- **Measurement object & construction:** One thousand released development queries search 11,656 uniform title-plus-body Wikipedia passages across 13 embedders using exhaustive exact cosine similarity, with query decomposition, rewriting, reranking, and graph augmentation disabled.
+- **Inference & disclosure sample:** Recall@k averages per-query recovery of gold supporting passages (not full-chain success), paired bootstrapping uses 100,000 resamples, and panel inference applies Holm correction alongside simultaneous leader-referenced CIs. The disclosure audit is a purposive snowball sample (three NV-Embed-v2-dependent systems plus KET-RAG, adding GraphRAG for cost), so omission counts do not estimate field-wide prevalence.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-NV-Embed-v2 uses the best of four query instructions and Qwen also receives a formatting sweep, while Nemotron-8B and each API use one configuration; intervals exclude unequal tuning-selection uncertainty. APIs use their asymmetric query/document modes, and BGE-M3 is dense-only. Exact search removes ANN loss without establishing production recall. Answering costs fix gpt-4o-mini at temperature zero, thirty-two output tokens and one completion per query, with five or ten passages, short answers and guessing when evidence is absent. Table 5 has twelve models because NV answering was not rerun after index correction. Dollar rates are historical author-used prices from 2026-07-21, not current quotations. Build/embedding costs scale by corpus size and answering by query volume; query-time retrieval-LLM costs of audited systems are not all measured.
+Exact search, asymmetric tuning sweeps, and historical batch answering prices create important boundaries for reproduction.
+
+- **Evaluation protocol & tuning:** NV-Embed-v2 takes the best of four query instructions and Qwen sweeps formats, whereas Nemotron-8B and APIs use single configurations—CIs omit this unequal tuning-selection variance. APIs run asymmetric query/document modes, BGE-M3 is dense-only, and exact search removes ANN loss without modeling production recall.
+- **Cost & answering rules:** Answering costs fix gpt-4o-mini (temperature 0, 32-token cap, one completion per query) over 5 or 10 passages with forced guessing when evidence is absent; Table 5 lists 12 models because NV answering was not rerun after index correction. Rates reflect author prices on 2026-07-21, build/embedding scale by corpus size, answering scales by query volume, and query-time retrieval-LLM costs of audited systems are not fully measured.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -85,15 +101,20 @@ Source: Tables 3 and 5; Appendix E · [Paper](https://arxiv.org/pdf/2608.16096v1
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-Nemotron-8B minus NV is +0.24 Recall@5 points, with 95% interval [−0.94,+1.43] and p=0.69: this experiment fails to separate them, rather than proving equivalence or zero commercial penalty. The roughly 1.7-point minimum detectable effect and failed ±0.5-point equivalence test are essential. The 2Wiki pilot’s Gemini-minus-NV gap is only −0.12 points and nonsignificant, so MuSiQue’s 2.31-point gap is not universal. Self-hosting’s zero dollars per token means no provider token toll, not zero compute, electricity, labor or total ownership cost. Million-dollar graph builds are linear scenarios extrapolated from a tiny corpus, not measured production bills.
+Paired tests do not establish equivalence or universal gaps, and modeled build costs must stay separate from measured serving bills.
+
+- **Retrieval contrast:** Nemotron-8B minus NV is +0.24 Recall@5 points (95% CI [−0.94, +1.43], p=0.69), failing to separate them rather than proving equivalence or zero commercial penalty (minimum detectable effect ~1.7 points; ±0.5-point equivalence fails). In the 2Wiki pilot, Gemini minus NV is −0.12 points and nonsignificant, showing MuSiQue’s 2.31-point gap is not universal.
+- **Cost interpretation:** Self-hosted $0/token means no vendor token toll—not zero compute, power, labor, or TCO—and million-dollar graph builds are linear scenarios from a 5.64 MB corpus rather than measured production bills.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Unequal format search, one main corpus, hosted drift and selective vendor composition limit ranking transfer; 2Wiki is only a three-model pilot. Bootstrap uncertainty covers question resampling, not deployment domains or tuning selection. License conclusions belong to the paper’s model-card audit; deployment requires renewed version/terms verification, and training-data provenance is not a universal legal rule. Costs omit electricity, operations, labor and systems’ query-time retrieval reasoning; thirty-two-token short answers do not represent research reports. Cross-model token-rate reconstruction and binary versus decimal corpus units must remain explicit. Next, use separate tuning data, multiple real domains, fixed versions and measured ANN retrieval, jointly reporting evidence recall, answer quality and full costs.
+Unequal tuning, single-corpus concentration, and internal contradictions limit ranking and cost generalization.
 
-Appendix D initially says every entrant was measured body-only, but Table 9 and Section 6 explicitly say three cached models were not; only ten have full format ablations. The primary comparison was not externally preregistered. The stated internal dates, July 18 and panel entry July 22, follow Nemotron’s July 16 release, so before it existed is not supported. Abstract/intro calls the panel vendor-neutral, but Section 3.2 explicitly rejects that description because five of thirteen are NVIDIA models. Appendix Table 5 and Section 3.4 initially imply all thirteen answering runs, while the table explicitly has twelve and excludes NV after correction. The paper’s statement that guessing keeps answer F1 purely evidence-supported is not established: guessing can draw on parametric knowledge; no answer-quality evidence in these cost rows establishes support.
+- **Limitations & confounders:** Asymmetric format sweeps, one main corpus, hosted drift, and selective vendor composition restrict ranking transfer (2Wiki is a 3-model pilot), and question-level bootstrapping omits domain and tuning-selection variance. License audits bind to inspected model cards (not universal legal rules), costs omit electricity, operations, labor, and query-time retrieval reasoning, 32-token answers do not represent research reports, and binary vs. decimal TB units must stay explicit.
+- **Internal paper discrepancies:** Appendix D initially claims all entrants ran body-only, yet Table 9 and Section 6 omit three cached models (10 complete ablations). Internal dates (July 18/22) follow Nemotron’s July 16 release without external preregistration; the abstract/intro call the panel vendor-neutral while Section 3.2 notes 5 of 13 models are NVIDIA; Table 5 lists 12 rows (excluding NV), and forced guessing lets parametric knowledge contribute to answer F1.
+- **Remaining gap & next control:** Use held-out tuning data, multiple real domains, pinned model versions, and measured ANN retrieval, jointly reporting evidence recall, answer quality, and full ownership costs.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [beir](beir.en.md) · [bright](bright.en.md)

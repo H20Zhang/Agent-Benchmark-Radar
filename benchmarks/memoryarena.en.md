@@ -9,6 +9,16 @@
 [中文](memoryarena.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-02-18†` |
+| **Core Focus** | Evaluates memory inside multi-session Memory-Agent-Environment loops where earlier actions and feedback must be distilled and used to guide later actions. |
+| **Evaluation Facets** | `Long-term recall` · `Memory-driven action` · `User state and personalization` · `Conversation and long histories` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Retrieval quality` · `Execution success` · `Trajectory quality` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.16313) · [💻 Code](https://github.com/ZexueHe/MemoryArena) · [📚 Citations: 62](https://www.semanticscholar.org/paper/001da1314eb127dd40c6c7bf1f14081ec208978c) |
+| **Related Benchmarks** | [Mem2ActBench](mem2actbench.en.md) · [PAST-Bench](past-bench.en.md) · [WorldMemArena](worldmemarena.en.md) · [DynamicMem](dynamicmem.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -26,15 +36,19 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-Reset memory per task group. Execute interdependent subtasks in separate sessions, store completed interaction traces, retrieve for the next session and continue acting. Shopping enforces compatibility; travel accumulates cross-person constraints; search adds conditions; formal reasoning reuses intermediate derivations.
+MemoryArena shifts multi-session memory from passive QA to interdependent action sequences, testing whether prior interaction traces sustain later task execution.
 
-Editorial placement: Compared with LongMemEval’s historical QA, MemoryArena uses earlier subtask experience/state in later actions and evaluates dependent task groups. The new coordinate is cross-session action dependence; some search subquestions still need memory-off controls to verify that dependence. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object & construction:** Memory resets per task group; agents execute interdependent subtasks across sessions, store interaction traces, and retrieve them to continue acting—enforcing compatibility in shopping, cross-person constraints in travel, cumulative conditions in search, and intermediate derivations in formal reasoning.
+- **Compared to prior benchmarks:** Compared with LongMemEval’s historical QA, MemoryArena turns prior subtask outcomes into inputs for subsequent actions scored over dependent task groups; the added coordinate is cross-session action dependence rather than context length alone, though some search subquestions still require memory-off controls to verify dependence (an evaluation-coordinate comparison, not a claim of direct dataset inheritance).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-v2 contains 701 task groups and 4,850 subtasks: 150 shopping, 270 travel, 221 search, 40 math and 20 physics groups. Appendix B uses session-start retrieval, although general equations allow action-level retrieval. Shopping permits 20 rounds/item and 4,096 output tokens; travel 30 tool steps/person; formal reasoning 8,192 output tokens at temperature 0.
+The evaluation protocol specifies task-group scale, retrieval timing, and per-domain action budgets:
+
+- **Scale & denominators:** v2 spans 701 task groups and 4,850 subtasks: 150 shopping, 270 travel, 221 search, 40 math, and 20 physics groups.
+- **Evaluation protocol & budgets:** Appendix B uses session-start retrieval even though general equations permit action-level retrieval; shopping allows 20 rounds/item and 4,096 output tokens, travel allows 30 tool steps/person, and formal reasoning allows 8,192 output tokens at temperature 0.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -85,10 +99,9 @@ Locator: v2 Table 8, Appendix C.3 · [Source](https://arxiv.org/html/2602.16313v
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-External memory can help search while hurting shopping under the same task agent. Zero strict travel success coexists with substantial soft constraint satisfaction. End-to-end scores conflate memory with action/reasoning; approximate-oracle gains narrow the diagnosis without proving a single cause.
+External memory shows sharp cross-domain tradeoffs under the same task agent, while end-to-end scores entangle memory, action execution, and reasoning.
 
-Table 3/caption GPT-5.1-mini versus §4.1 GPT-5-mini; exact identifier unresolved. Appendix C.3 prose says depth pass rate eventually zero; Table 7 L4=0.15. Use table. Table 8 math original 0.26 differs Table 3 long-context 0.21; do not merge. Main equations action-level retrieval versus Appendix B session-level actual setup. Progressive-search decomposition prompt asks self-contained independent subqueries despite cross-session dependence framing; final prompt includes original full question, so dependency necessity needs controlled no-history validation.
-
-Next: Use identical task seeds for no-history, raw-history, learned memory and gold-outcome-plus-workflow conditions. Match action/retrieval budgets and log acquisition versus use failures. Pair with LoCoMo for recall and MemProbe for controlled preservation/update behavior.
-Search and formal reasoning score the final subtask; shopping and travel require globally valid outputs. Approximate oracle memory is an existing diagnostic, not a substitute for a matched intervention.
+- **What the evidence supports & score boundary:** External memory improves search while hurting shopping, and zero strict travel success coexists with high soft constraint satisfaction; search and formal reasoning score only the final subtask whereas shopping and travel require globally valid outputs; approximate-oracle gains narrow diagnosis without substituting for matched interventions.
+- **Table & protocol caveats:** Table 3 / caption GPT-5.1-mini conflicts with §4.1 GPT-5-mini (hence cleanly labeled Claude-Sonnet-4.6 rows are used here); Table 7 shows L4 = 0.15 rather than prose’s “eventually zero”; Table 8 math original (0.26) differs from Table 3 long-context (0.21) and should not be merged; equations state action-level retrieval while Appendix B implements session-level retrieval; progressive-search decomposition prompts ask self-contained subqueries and the final prompt includes the full original question, so dependency necessity needs no-history checks.
+- **Remaining gap & next control:** Run identical task seeds across no-history, raw-history, learned-memory, and gold-outcome-plus-workflow conditions with matched action/retrieval budgets to log acquisition versus use failures; pair with LoCoMo for recall and MemProbe for controlled preservation/update checks.
 <!-- EVIDENCE:limitations:END -->

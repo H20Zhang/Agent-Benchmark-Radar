@@ -11,6 +11,16 @@
 [中文](beam.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · ↗ Transition · `2025-10†` |
+| **Core Focus** | Tests long-term memory on coherent conversations extending from million-token to multi-million-token horizons. |
+| **Evaluation Facets** | `Long-term recall` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2510.27246) · [📚 Citations: 46](https://www.semanticscholar.org/paper/de7d68cf4796d23ffa562bcde4c4cbc903e16923) |
+| **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [SCALE-QA](scale-qa.en.md) · [AMA-Bench](ama-bench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,19 +34,25 @@ Read all 80 pages: §§1–6 and Appendices A–G, including generation algorith
 <!-- EVIDENCE:method:START -->
 ## Method and measurement
 
-BEAM generates narrative plans, expands them into user–assistant conversations, then human-validates probes and atomic answer criteria. Each conversation has two probes for each of ten abilities. Nine abilities use 0/0.5/1 criterion satisfaction; event ordering uses LLM-aligned Kendall tau-b. The displayed average therefore is not binary answer accuracy (§2).
+BEAM expands planned narratives into very long synthetic dialogues and scores ten memory abilities with a mixed rubric/correlation metric.
 
-A contradiction probe asks about prior attendance after incompatible statements; the reference expects both claims and a clarification request. Event ordering follows when topics were mentioned, not necessarily real-world event dates (Appendices B.6, D; Listings 6, 16).
+- **Measurement object & construction:** Narrative plans are expanded into user–assistant conversations with human-validated probes and atomic answer criteria (two probes per ability per conversation). Nine abilities use 0/0.5/1 criterion satisfaction and event ordering uses LLM-aligned Kendall tau-b, so the reported average is not binary accuracy (§2).
+- **Illustrative items:** Contradiction probes expect the answer to cite both incompatible claims and request clarification; event ordering tracks when topics were mentioned rather than real-world dates (Appendices B.6, D; Listings 6, 16).
 
 ### Measurement genealogy
 
-Relative to LoCoMo and LongMemEval’s conversational-memory tests, BEAM adds much longer planned narratives, broader domains and a ten-ability profile. LIGHT combines an episodic index, recent-turn working memory and a compressed scratchpad. The remaining coordinate is whether the same supported questions survive longer histories at matched ingestion and answer-time cost.
+- **Compared to prior benchmarks:** Relative to conversational-memory suites such as LoCoMo and LongMemEval, BEAM adds longer planned narratives, broader domains, and a ten-ability profile, while LIGHT combines an episodic index, recent-turn working memory, and a compressed scratchpad.
+- **Remaining gap:** Whether identical supported questions survive longer histories under matched ingestion and answer-time cost remains unverified.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-The dataset contains 100 conversations and 2,000 probes. Inference temperature is 0. RAG retrieves five dialogue pairs with BGE-small-en-v1.5/FAISS. LIGHT additionally uses Qwen2.5-32B-AWQ for indexing/filtering and GPT-4.1-nano to compress scratchpads from a 30K threshold toward 15K tokens. Qwen uses 128K for vanilla and 32K for RAG/LIGHT. At 10M, vanilla sees only the recent window. Judge identity, working-memory length, repeated runs and per-bucket sample counts are not pinned (§§3–4).
+The evaluation protocol specifies conversation scale, retrieval/LIGHT components, and unpinned controls (§§3–4):
+
+- **Scale & decoding:** 100 conversations and 2,000 probes evaluated at inference temperature 0.
+- **Evaluation protocol & LIGHT pipeline:** RAG retrieves five dialogue pairs with BGE-small-en-v1.5 / FAISS; LIGHT adds Qwen2.5-32B-AWQ for indexing/filtering and GPT-4.1-nano to compress scratchpads from a 30K threshold toward 15K tokens.
+- **Context windows & unpinned controls:** Qwen uses 128K for vanilla and 32K for RAG / LIGHT, and at 10M vanilla sees only the recent window; judge identity, working-memory length, repeated runs, and per-bucket sample counts are not pinned.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -59,11 +75,15 @@ Source: [Table 1, p.8](https://arxiv.org/pdf/2510.27246v1)
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-The selected Gemini rows refute a universal LIGHT advantage. Table 8 also shows benefits from removing working memory at some shorter lengths, contrary to the blanket claim that every component always helps. Its first two base averages differ from Table 1’s Qwen rows, and the ablation backbone is not explicitly identified. Early-evidence-biased generation and different questions across length groups preclude a pure length-effect estimate.
+Cross-model reversals, ablation-table discrepancies, and non-identical questions across length buckets block universal-advantage or pure length-effect claims.
+
+- **Boundary on architecture claims:** Selected Gemini rows refute a universal LIGHT advantage, and Table 8 shows gains from removing working memory at some shorter lengths, contradicting the claim that every component always helps.
+- **Table & design confounders:** Table 8’s first two base averages differ from Table 1’s Qwen rows with an unidentified ablation backbone; early-evidence-biased generation and distinct questions across length buckets preclude estimating a pure length effect.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- EVIDENCE:next:START -->
 ## Next experiment
 
-Use identical probes and evidence at several history lengths, match total retrieved and scratchpad tokens, and publish ingestion calls/cost. Pin the judge and event-alignment procedure, validate a blinded human subset, and report each ability separately with conversation-clustered uncertainty.
+- **Remaining gap & budget matching:** Evaluate identical probes and evidence across history lengths with matched retrieved plus scratchpad tokens, publishing ingestion calls and cost.
+- **Scoring & uncertainty controls:** Pin the judge and event-alignment procedure, validate a blinded human subset, and report each ability separately with conversation-clustered uncertainty.
 <!-- EVIDENCE:next:END -->

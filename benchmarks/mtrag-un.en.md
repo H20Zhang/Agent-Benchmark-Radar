@@ -9,14 +9,23 @@
 [中文](mtrag-un.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-02-26†` |
+| **Core Focus** | Tests retrieval and generation in multi-turn RAG conversations containing unanswerable, underspecified, non-standalone, and unclear turns. |
+| **Evaluation Facets** | `Relevance and recall` · `Reliability and robustness` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.503/) · [💻 Code](https://github.com/IBM/mt-rag-benchmark) · [📚 Citations: 24](https://www.semanticscholar.org/paper/f5354cb3ee53a1048c9fe60e5b50e12bcb8cdab6) |
+| **Related Benchmarks** | [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [RGB](rgb.en.md) · [MERRIN](merrin.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-Read Full seven-page paper, Sections 1–5 and limitations; appendices inspected: A–B, task distribution, judge validation and underspecified-turn stitching; visual checks: Figures 2–6 and Table 4 rendered pages 2, 4 and 6; supporting source: Original MTRAG https://aclanthology.org/2025.tacl-1.36.pdf, targeted reading of Sections 6.3–8 for inherited metrics; not a full reread of this supporting paper. Not performed: No rerun or implementation audit; inherited settings beyond cited metric definitions not independently reconstructed
-
-[ACL 2026 Findings — ACL 2026 Findings, pp. 10363–10369](https://aclanthology.org/2026.findings-acl.503.pdf) · [TACL 2025 — TACL 2025, Section 6.3–8 targeted metric reading](https://aclanthology.org/2025.tacl-1.36.pdf)
+- **Checked scope:** Full seven-page paper (Sections 1–5, limitations, Appendices A–B), Figures 2–6, and Table 4; targeted check of original MTRAG Sections 6.3–8 for inherited metric definitions (not a full reread of the supporting paper).
+- **Primary & supporting sources:** [ACL 2026 Findings — ACL 2026 Findings, pp. 10363–10369](https://aclanthology.org/2026.findings-acl.503.pdf) · [TACL 2025 — TACL 2025, Section 6.3–8 targeted metric reading](https://aclanthology.org/2025.tacl-1.36.pdf)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -24,19 +33,27 @@ Read Full seven-page paper, Sections 1–5 and limitations; appendices inspected
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-MTRAG-UN directly extends MTRAG’s multi-turn enterprise QA with unanswerable and underspecified requests. It distinguishes missing facts requiring abstention from missing constraints requiring clarification, beyond generic answer similarity.
+- **Compared to prior benchmarks:** MTRAG-UN extends MTRAG's multi-turn enterprise QA by adding unanswerable and underspecified user requests.
+- **Measurement shift:** It separates missing facts (requiring abstention) from missing constraints (requiring explicit clarification), going beyond generic answer similarity.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Each of 666 conversations contributes one selected evaluation turn with its preceding history, emphasizing unanswerable, underspecified, context-dependent and clarification cases rather than treating every turn as a task. Six domains combine four inherited corpora with banking and telecommunications pages. Some underspecified tasks stitch human questions onto existing conversations, 75% on similar topics and 25% across topics, followed by validation that ambiguity remains. Retrieval compares the last user turn with GPT-OSS-20B rewriting on 468 answerable or partially answerable tasks. Generation contrasts up to ten gold passages with the top five Elser rewrite-retrieved passages, requesting responses under 150 words and explicit requests for missing information when underspecified.
+MTRAG-UN makes multi-turn query rewriting, unanswerable refusal, and explicit clarification of underspecified requests its joint measurement object.
+
+- **Measurement object & construction:** Each of 666 conversations yields one target turn with prior history—focusing on unanswerable, underspecified, context-dependent, and clarification turns across six domains (four original corpora plus banking and telecom pages).
+- **Underspecified stitching & tracks:** Part of the underspecified set stitches human questions onto existing dialogues (75% same/near topic, 25% cross-topic) with ambiguity re-verified. Retrieval contrasts last-turn vs. `GPT-OSS-20B` rewriting on 468 answerable/partial items, while generation contrasts up to ten gold passages vs. top five Elser rewrite hits under a 150-word cap.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-Retrieval uses only 468 answerable/partial tasks with a six-domain macro-average; non-standalone/standalone subsets contain 214/254. RBalg harmonically averages BERT reference recall, BERT knowledge precision against evidence and ROUGE-L. RBllm judges faithfulness, appropriateness and completeness against reference and evidence; RLF is reference-less RAGAS faithfulness. Answerability/IDK conditioning gives one to correct abstention on an unanswerable task and zero to abstention on an answerable task. Underspecified tasks use a separate explicit-information-request judge, validated at 96.2% on eighty sampled responses. GPT-OSS-120B replaces the specified GPT-4o-mini judge, with other inherited judges unchanged.
+Interpreting Tables 2–4 requires keeping subset denominators, answerability conditioning, and judge substitutions explicit.
+
+- **Evaluation protocol & denominators:** Retrieval evaluates only 468 answerable/partial items (six-domain macro-average), split into 214 non-standalone and 254 standalone queries.
+- **Conditioned generation metrics:** `RBalg` harmonically averages BERT reference recall, evidence-grounded BERT precision, and ROUGE-L; `RBllm` scores faithfulness, appropriateness, and completeness; `RLF` is reference-less RAGAS faithfulness. All three condition on answerability/IDK (1 for correct abstention on unanswerable items, 0 for abstaining on answerable items).
+- **Clarification judge & swap:** Underspecified tasks use a dedicated explicit-request judge (96.2% agreement on 80 sampled responses); `GPT-OSS-120B` replaces the original `GPT-4o-mini` judge while keeping other inherited judges unchanged.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -69,15 +86,16 @@ Source: Table 4; metric definitions inherited from original MTRAG Section 6.3 ·
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-Rewriting yields matched retrieval gains: Elser R@5 rises from 0.40 to 0.49, with a larger change for non-standalone questions, 0.39 to 0.52, than standalone questions, 0.40 to 0.46. Generation differs between reference and retrieved evidence, but passage counts also change, so the entire gap is not a causal estimate of retrieval noise. Unanswerable and underspecified questions need different behavior: abstention can be correct for the former, while the latter judge requires an explicit request for missing information. Merely saying information is missing does not count as successful clarification.
+- **Conversational rewriting gives matched retrieval gains:** Elser `R@5` rises from 0.40 to 0.49, with larger gains on context-dependent turns (0.39 to 0.52) than standalone turns (0.40 to 0.46).
+- **Unmatched passage counts & distinct failure modes:** Reference (up to 10 passages) vs. retrieved (top 5) changes passage count simultaneously, so the gap is not pure retrieval noise; likewise, merely stating information is missing fails the clarification rubric, which demands an explicit request for missing details.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Corpus-relative unanswerability means annotators found no relevant passage, not that the world has no answer. Collection relies on Elser and initial Mixtral 8×7B responses, potentially favoring that retrieval pipeline. The clarification judge mainly detects requests for information rather than their usefulness or eventual task resolution. GPT-OSS-120B appears as both judge and evaluated model, motivating independent judging. Next, match reference/retrieved passage counts, audit clarification usefulness with humans, and evaluate task completion after the user supplies the missing information.
-
-Figure 3 is captioned RBalg throughout, although Section 3.1 says underspecified examples use a distinct clarification judge and are not scored with the other metrics; distinguish the red underspecified bars from RBalg. The abstract says over 2,800 turns while Section 2 describes 666 conversations averaging eight turns; the paper does not clearly reconcile turn units or full-versus-prefix counts. Keep 666 selected tasks and avoid treating either count as exact. Table 4 does not supply the precise denominators/aggregation for every generation metric after separating underspecified examples; do not label all entries as a uniform 666-task average. The text broadly calls GPT-OSS-120B best, but RAG RBalg is 0.37 versus 0.38 for Granite-4-small and Llama-3.3-70B; rankings depend on the metric.
+- **Limitations & confounders:** Corpus-relative unanswerability reflects annotator failure to locate passages rather than global unanswerability; collection uses Elser and `Mixtral 8×7B`, potentially biasing toward that pipeline; the clarification judge checks presence of a request rather than usefulness or resolution; and `GPT-OSS-120B` acts as both evaluated model and judge.
+- **Source discrepancies:** Figure 3 labels all bars `RBalg` despite underspecified turns using the separate clarification judge (red bars); abstract "2,800+ turns" vs. 666 dialogues averaging 8 turns leaves turn units unreconciled; Table 4 omits exact post-exclusion denominators; and calling `GPT-OSS-120B` uniformly best misses Granite-4-small and Llama-3.3-70B reaching 0.38 RAG `RBalg` vs. 0.37.
+- **Remaining gap & next control:** Passage-matched generation controls and closed-loop post-clarification solving remain unmeasured; next, match reference and retrieved passage counts, audit clarification quality with humans, and score end-to-end resolution after user follow-up.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [rgb](rgb.en.md) · [longmemeval](longmemeval.en.md)

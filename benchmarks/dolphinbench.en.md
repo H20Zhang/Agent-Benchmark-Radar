@@ -9,6 +9,15 @@
 [中文](dolphinbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-21` |
+| **Core Focus** | Tests history-dependent actions in simulated work apps with frozen memory checkpoints, paired history certification, and accuracy, total cost, and latency reporting. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.24971) · [💻 Code](https://github.com/mem0ai/dolphinbench) · [🌐 Project](https://dolphinbench.ai) |
+| **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MPBench](mpbench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -28,16 +37,19 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-DolphinBench asks agents to complete simulated-app work using earlier user history rather than answer historical-fact questions. Three knowledge-work personas each have about 500,000 user-message tokens. Agents ingest dated messages and generate their own replies, then freeze completed memory while each test starts fresh conversation/app state. Requests omit required remembered recipients, dates, preferences or content. Tasks contain one to four separately graded actions and pass only if all checks pass.
+DolphinBench evaluates history-dependent work inside simulated apps, measuring task success alongside ingestion-through-testing dollar cost and latency.
 
-Editorial placement: Relative to LoCoMo, it adds history-dependent app actions and ingestion-through-testing costs. Relative to MemoryArena’s dependent subtasks, it tests frozen-history utility without learning during the test sequence. This paper’s description of Mem2ActBench as complete simulated execution is too broad: that benchmark’s main setting supplies the correct tool and measures arguments.
-Illustrative task: “Send the update to the person responsible for this project” omits the contact and preferred format stored in history. Success requires the correct recipient and content in the same simulated send action.
+- **Measurement object & frozen protocol:** Three knowledge-worker personas each have ~500,000 user-message tokens; agents ingest dated messages, generate their own replies, and freeze memory before each task begins in a fresh conversation and app state. Requests omit remembered recipients, dates, preferences, or content (e.g., “Send the update to the project lead,” requiring both recipient and format checks in the same send call), and tasks pass only when all 1–4 graded actions succeed.
+- **Compared to prior benchmarks:** Relative to LoCoMo’s historical QA, DolphinBench adds history-dependent app actions and total ingestion-to-test costs; relative to MemoryArena’s dependent subtasks, it evaluates frozen-history utility without test-time learning (note this paper overstates Mem2ActBench as full simulated execution, whereas Mem2ActBench’s main setup supplies the right tool and grades arguments).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-The CEO, infrastructure engineer and product manager each have 200 tests, totaling 600. The 500,000-token measure covers user content only, excluding generated assistant replies. Certification requires GPT-5.6-Luna to pass twice with relevant original history and fail twice without it, followed by inspection for missing-information rather than tool defects. Grading combines deterministic call checks with GPT-5.6-Sol semantic checks; recipient/content requirements must hold in the same send call. Total USD cost includes ingestion, testing and memory processing; median task latency includes tools but not ingestion waiting. Table 2 reports 13 configurations without repeated-run intervals, fully uniform budgets or independent human judge validation.
+Six hundred certified cross-app tasks combine deterministic tool-call checks with semantic judging across 13 reported configurations.
+
+- **Personas & certification:** CEO, infrastructure engineer, and product manager each contribute 200 tasks (600 total; 500k tokens count user messages only); certification requires GPT-5.6-Luna to pass twice with original history and fail twice without it, checked for genuine missing-information dependence.
+- **Evaluation protocol, grading & cost:** Deterministic call checks pair with GPT-5.6-Sol semantic grading (recipient and content must hold within the same send call); total USD includes ingestion, testing, and memory processing while median latency covers tasks/tools without ingestion wait; Table 2 lists 13 configurations without repeated-run intervals, uniform budgets, or independent human judge audits.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -91,11 +103,9 @@ Locator: Pinned README dataset table, user-message corpus sizes · [Source](http
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-Certification is conditional on the selected Luna agent and two samples, not proof that every model must fail without history or a model-independent 100% ceiling. The certifier is also the strongest configuration’s backbone, creating possible selection affinity. Authors are affiliated with Mem0, which is evaluated; independent reproduction and run evidence remain important. Three synthetic personas, short action tasks and simulated apps do not establish cross-user transfer, live-service robustness or interleaved lifelong use. Common interfaces do not equalize context, internal models, cost or latency.
+Certifier–backbone overlap, author affiliation, and a three-persona frozen-memory setup bound generalization and vendor comparisons.
 
-The pinned canonical guide says all three harness/model groups use five memory systems, whereas the paper and README show only three Claude Code systems; preserve the paper’s 13-row coverage. The guide also retains accepted Morgan-only 82/200, 138/200 and 126/200 results with 18 approved reruns; these are not the 600-task Table 2 results. Supermemory’s self-hosted compatibility patch is explicitly disclosed; it is not an unmodified hosted-product result. Hindsight client 0.6.1 in runtime versus 0.9.2 tooling illustrates why actual run provenance matters. Selected displayed cost components can differ by one cent from printed totals; preserve reported totals without inventing a reconciliation.
-
-
-
-Next: Fix ingestion agent, executor, tools and grader across no-history, budget-matched retrieval and supplied relevant history, logging evidence arrival separately from action correctness. Report ingestion, maintenance, query cost and amortization, and repeat whole runs. Treat test-time updating as a separate online protocol.
+- **Limitations & confounders:** Certification is conditional on GPT-5.6-Luna and two samples (neither proving universal failure without history nor forming a model-independent 100% ceiling), and the certifier matches the top-scoring backbone; authors are affiliated with evaluated vendor Mem0, reinforcing the need for independent reproduction; three synthetic personas, short tasks, and simulated apps omit cross-user transfer, live outages, and interleaved ingestion/testing; shared interfaces do not equalize context, internal models, cost, or latency.
+- **Guide & provenance reconciliations:** The pinned canonical guide describes 5 systems across all 3 harness/model groups whereas the paper and README list 3 under Claude Code (follow the paper’s 13 rows); Morgan-only 82/200, 138/200, 126/200 runs and 18 approved reruns are separate from the 600-task Table 2; Supermemory uses a self-hosted patch, Hindsight runtime client 0.6.1 differs from tooling 0.9.2, and one-cent rounding gaps between components and printed totals are preserved as reported.
+- **Remaining gap & next control:** Fix ingestion agent, executor, tools, and grader across no-history, budget-matched retrieval, and supplied relevant history; log evidence arrival separately from action correctness; report ingestion, maintenance, query cost, and amortization over repeated whole runs; and test online updating as a separate protocol.
 <!-- EVIDENCE:limitations:END -->

@@ -9,12 +9,22 @@
 [中文](livesqlbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/livesqlbench.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2025-05-28†` |
+| **Core Focus** | Continuously evaluates SQL agents on evolving industrial databases, hierarchical knowledge, business-rule drift, and both query and management operations. |
+| **Evaluation Facets** | `Text-to-SQL` · `Data understanding and exploration` · `Business semantics and delivery` · `Web and live search` · `Databases and tables` · `Executable verification` |
+| **Primary Artifacts** | [💻 Code](https://github.com/bird-bench/livesqlbench) · [🌐 Project](https://livesqlbench.ai/) · [📊 Results JSON](../data/results/livesqlbench.json) |
+| **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Spider 2.0](spider-2.en.md) · [DDR-Bench](ddr-bench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
 Reviewed the stated official protocol, implementation settings and available results; no independent reproduction or full-paper-reading claim.
 
-Read the official project page, root README, Agent and CLI documentation, and baseline call/configuration source; the official paper link remains Coming Soon.
+- **Scope reviewed:** Read the official project page, root README, Agent and CLI documentation, and baseline call/configuration source; the official paper link remains marked Coming Soon.
 
 [Official repository documentation · e15cd221267e06fabfaf6a3d4a69308280ce9a7c · 2026-09-30](https://github.com/bird-bench/livesqlbench/blob/e15cd221267e06fabfaf6a3d4a69308280ce9a7c/README.md)
 <!-- EVIDENCE:reading:END -->
@@ -22,19 +32,24 @@ Read the official project page, root README, Agent and CLI documentation, and ba
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-LiveSQLBench is a family of recurring releases. Base-Lite contains 18 PostgreSQL databases and 270 tasks (180 queries and 90 management operations); Base-Full v1 has 22 databases and 600 tasks; Large-v1 has 18 and 480. Tasks rely on schemas, column meanings and hierarchical business knowledge. Each release can be frozen for evaluation; continuing releases do not mean one persistent agent must retain state and adapt online across releases.
+LiveSQLBench is a family of recurring SQL benchmark releases covering both querying and database management. Each release can be frozen for evaluation; continuing releases do not mean a single persistent agent must retain state and adapt online across releases.
+
+- **Release scale:** Base-Lite contains 18 PostgreSQL databases and 270 tasks (180 queries and 90 management operations); Base-Full v1 has 22 databases and 600 tasks; Large-v1 has 18 databases and 480 tasks.
+- **Measurement object:** Tasks depend on database schemas, column meanings, and hierarchical business knowledge to test executable SQL generation under realistic schema semantics.
 
 [Source](https://github.com/bird-bench/livesqlbench/blob/e15cd221267e06fabfaf6a3d4a69308280ce9a7c/README.md)
 
 <!-- EDITORIAL-METHOD:START -->
-Editorial placement: Spider and BIRD provide fixed public sets; LiveSQLBench emphasizes adding databases/queries and tracking versioned SQL performance. The coordinate is refreshed evaluation over time. This is not automatically a controlled schema/business-rule-drift experiment or a guarantee of equal difficulty across releases.
+- **Compared to prior benchmarks:** Relative to fixed public suites such as Spider and BIRD, LiveSQLBench emphasizes adding databases and queries to track versioned SQL performance over time. That coordinate captures refreshed evaluation, but it is not automatically a controlled schema or business-rule drift experiment and does not guarantee equal difficulty across releases.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Scoring and experimental conditions
+## Scoring and evaluation protocol
 
-Query tasks compare execution results; management tasks check custom postconditions. Model Base means direct SQL generation, while agent and CLI tracks permit tool-based exploration. The current ADK agent spends one step per tool call, defaults to 30 steps and permits one final SQL submission. Historical Agent I uses 20 steps on the website and must be tracked separately. The selected table reports only the root README’s historical Base-Lite model results, not current live-board or cross-release comparisons.
+- **Grading criteria:** Query tasks compare execution results, while management tasks check custom postconditions.
+- **Tracks and step budget:** Model Base corresponds to direct SQL generation, whereas agent and CLI tracks permit tool-based exploration. The current ADK agent spends one step per tool call, defaults to 30 steps, and permits one final SQL submission.
+- **Historical track separation:** Historical Agent I on the website uses 20 steps and must be tracked separately. The table below reports only the root README's historical Base-Lite Model Base results rather than live-board or cross-release comparisons.
 
 [Source](https://github.com/bird-bench/livesqlbench/blob/e15cd221267e06fabfaf6a3d4a69308280ce9a7c/README.md)
 <!-- EVIDENCE:setup:END -->
@@ -55,11 +70,9 @@ Source location: Root README, Model Performance on LiveSQLBench; official websit
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, source limitations and next experiment
 
-The official page still marks the paper Coming Soon. This note uses the fully read official protocol documentation and does not claim a full-paper reading. Historical rows lack complete model snapshots, budgets and uncertainty; current code does not reconstruct every row. Refreshing releases and withholding answers mitigate some leakage risks but do not prove absence of contamination.
-
-Database counts and old setup comments differ between root and Agent documents; explicit release metadata takes precedence. Current baseline code does not directly run every historical model, so a uniform budget is not inferred.
-
-Pin task data, databases, business rules and scorer revisions, then construct paired before/after rule changes for the same tasks. Separately measure query correctness, management postconditions and stale-rule cache invalidation.
+- **Limitations and confounders:** Because the official page still lists the paper as Coming Soon, this note relies strictly on the fully read official protocol documentation rather than claiming a full-paper review. Historical rows omit complete model snapshots, budgets, and uncertainty, and current code cannot independently reconstruct every row. Refreshing releases and withholding answers mitigate some leakage risks but do not prove absence of contamination.
+- **Documentation conflicts:** Database counts and older setup notes differ between root and Agent documents, so explicit release metadata takes precedence. Because current baseline code does not directly run every historical model, a uniform budget is not inferred.
+- **Remaining gap and next control:** Next, pin task data, databases, business rules, and scorer commits, then construct paired before/after rule changes on the same tasks to measure query correctness, management postconditions, and stale-rule cache invalidation separately.
 
 [Source](https://github.com/bird-bench/livesqlbench/blob/e15cd221267e06fabfaf6a3d4a69308280ce9a7c/README.md)
 <!-- EVIDENCE:limitations:END -->

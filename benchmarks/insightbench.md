@@ -9,6 +9,16 @@
 **中文** · [English](insightbench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/insightbench.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| 基准速览 | 信息 |
+| --- | --- |
+| **领域与演进阶段** | Data Agents · ↗ 过渡 (Transition) · `2024-07†` |
+| **核心考察** | 从提出问题、探索性分析到形成洞见和行动建议的业务分析。 |
+| **评测维度** | `端到端分析` · `业务语义与交付` · `回答质量` |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2407.06423) · [💻 代码](https://github.com/ServiceNow/insight-bench) · [📊 结构化结果 JSON](../data/results/insightbench.json) · [📚 引用 30](https://www.semanticscholar.org/paper/739526c3ba9536953b65373d66d3469138e227ef) |
+| **相关评测** | [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [StatABench](statabench.md) · [TML-Bench](tml-bench.md) · [DAComp](dacomp.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 
@@ -22,26 +32,27 @@
 <!-- EVIDENCE:method:START -->
 ## 方法与测量对象
 
-InsightBench 的 100 组合成业务数据借鉴 ServiceNow 模式，植入 475 个参考洞察。AgentPoirot 先读取模式，根据高层目标提出三个主问题，每个再做四次跟进，最多形成 15 项洞察后汇总。它通过 Python 与定制 cba 工具分析和绘图；对照包括修改过的迭代式 Pandas Agent，以及改用泛化目标的同框架版本。
+InsightBench 基于借鉴 ServiceNow 模式的 100 组合成业务数据与 475 个植入参考洞察，评测代理围绕业务目标自主提出问题并发现洞察的能力。
+
+- **测量对象与构造**：AgentPoirot 先读取模式，依据高层目标提出三个主问题并各做四次跟进，最多形成 15 项洞察后汇总，借助 Python 与定制 cba 工具分析和绘图；对照包含修改过的迭代式 Pandas Agent，以及改用泛化目标的同框架版本。
+- **相比既有基准**：<!-- EDITORIAL-METHOD:START -->相比固定问题的数据问答预先指定目标答案，InsightBench 要求代理自行提出分析问题并覆盖潜在洞察，新增探索与见解覆盖坐标；但对参考洞察的软匹配不证明因果发现、商业价值或不存在未标注的正确新发现（DDR-Bench 可作为另一种隐藏事实覆盖参照）。<!-- EDITORIAL-METHOD:END -->
 
 [来源](https://arxiv.org/pdf/2407.06423v4)
-
-<!-- EDITORIAL-METHOD:START -->
-编辑比较：固定问题的数据问答给定要找的答案，InsightBench 让代理围绕业务目标自行提出分析问题并发现洞察。它新增的是探索与见解覆盖坐标；软匹配参考洞察不证明因果发现、商业价值或不存在未标注的正确新发现。DDR-Bench 可作为另一种隐藏事实覆盖参照。
-<!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## 评分与实验条件
 
-实验温度为 0，报告五个种子的均值与标准差。LLaMA-3-70B 裁判为每条参考洞察寻找最相符的预测，另行比较摘要；这是带参考的软相似度，不是双向精确率／召回率或商业收益。裁判提示使用 1–10，结果表报告归一化软分。未给出各框架匹配的 token 或时间上限。
+实验固定温度为 0 并报告五个种子的均值与标准差，采用参考导向的 LLM 单向软匹配评分。
+
+- **协议与控制**：以含处理时长变化的事件表为例，代理需自行选题、执行计算、解释趋势并生成摘要；LLaMA-3-70B 裁判为每条参考洞察匹配最高分预测并另行评估摘要（裁判提示为 1–10 分，结果表报告归一化软分），随后先在数据组内、再在数据组间取均值（475 项参考并非微平均分母）。
+- **判分与预算边界**：该指标是有参考的软相似度，不是双向精确率／召回率或商业收益；单向匹配不会逐项扣减多报的错误洞察，且原文未给出各框架匹配的 token 或时间上限，因此输出数量与预算均须受控。
 
 [来源](https://arxiv.org/pdf/2407.06423v4)
-例如，面对含处理时长变化的事件表，智能体需要自行选择分析问题、执行计算、解释趋势，再给出摘要。评分先对每条参考洞察选取最高分预测，再在数据组内、数据组间分别取均值；475项参考不是微平均分母。多报的错误洞察不会在这个单向匹配中逐项直接扣分，因此输出数量和预算必须控制。
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
-## GPT-4o控制组的选定软评分，表1
+## GPT-4o 控制组的选定软评分（表 1）
 
 100 组数据、475 项参考洞察；GPT-4o；五个种子的均值±标准差，不是置信区间；AgentPoirot 最多 15 项洞察，裁判 LLaMA-3-70B；无匹配的 token／时间上限。
 
@@ -66,7 +77,7 @@ v4完整100组数据；AgentPoirot；定制SMART目标与多样化后续问题�
 | gpt-3.5-turbo-0125 | 0.50±0.02 | 0.31±0.06 |
 | llama-3-70b | 0.52±0.04 | 0.33±0.01 |
 
-两个指标分别记录；泛化目标、仅描述性后续问题、Pandas Agent和前十组数据的裁判消融不并入。未确定等额时间、词元或重试预算；不是准确率、可相加总分或当前排行榜。
+两个指标分别记录；泛化目标、仅描述性后续问题、Pandas Agent 和前十组数据的裁判消融不并入。未确定等额时间、词元或重试预算；这不是准确率、可相加总分或当前排行榜。
 
 [Table 1](https://arxiv.org/pdf/2407.06423v4) · [JSON](../data/results/insightbench.json)
 <!-- EVIDENCE:backbone-results:END -->
@@ -74,11 +85,11 @@ v4完整100组数据；AgentPoirot；定制SMART目标与多样化后续问题�
 <!-- EVIDENCE:limitations:START -->
 ## 结果解读、来源限定与下一步
 
-特定业务目标优于泛化目标，但不能把一个指标上的优势推广到所有指标：GPT-4o 的洞察 ROUGE-1 中，Pandas Agent 为 0.35，AgentPoirot 为 0.32。合成趋势与参考洞察覆盖限制了对开放业务发现的外推。
+特定业务目标明显优于泛化目标，但跨指标方向不一致、合成趋势设定与硬件报告冲突均制约外推。
 
-算力描述有两处不一致：正文写四块 A100，复现部分写两块 80 GB A100，不能拼成确定的统一硬件配置。
-
-固定洞察数量与计算预算，加入没有预埋趋势的数据和专家未知的新趋势，盲审新洞察的证据、正确性与价值，并区分参考覆盖率和错误发现率。
+- **边界与混杂**：单一指标优势不能推广至全部指标——在 GPT-4o 洞察 ROUGE-1 上，Pandas Agent 为 0.35 而 AgentPoirot 为 0.32；合成趋势与参考洞察覆盖也限制了对开放业务发现的泛化。
+- **硬件口径冲突**：正文称使用四块 A100，复现部分则写两块 80 GB A100，不能拼成统一的确定硬件配置。
+- **未覆盖缺口与下一步**：固定洞察数量与计算预算，加入无预埋趋势的数据与专家未知的新趋势，盲审新洞察的证据、正确性与价值，并将参考覆盖率与错误发现率分开报告。
 
 [来源](https://arxiv.org/pdf/2407.06423v4)
 <!-- EVIDENCE:limitations:END -->

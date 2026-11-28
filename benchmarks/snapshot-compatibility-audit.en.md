@@ -9,6 +9,16 @@
 [中文](snapshot-compatibility-audit.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-24` |
+| **Core Focus** | Audits answer compatibility across nested corpus snapshots while subtracting within-snapshot stochastic disagreement. |
+| **Evaluation Facets** | `Relevance and recall` · `Live and evolving corpora` · `Trajectory diagnosis` · `Corpus state and feedback` · `Reliability and robustness` · `Documents and corpora` · `Web and live search` · `Databases and tables` · `Answer quality` · `Retrieval quality` · `Robustness and safety` · `Deterministic metric` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.22856) · [📚 Citations: 0](https://www.semanticscholar.org/paper/b57acad4dcfb773ba69da1f92b72cdb595b36f03) |
+| **Related Benchmarks** | [KBGym / Training a Knowledge Base](kbgym.en.md) · [RAG Collapse](rag-collapse.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) · [MC-Search](mc-search.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -24,19 +34,25 @@ Read Complete Sections 1–7, equations 1–8, all results tables/figures and et
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Compared with controlled-noise tests such as RGB and accuracy-only corpus-scaling studies, this audit changes corpus access while measuring within-state repeat noise. It adds behavioral compatibility: answer distributions can move despite little net utility change.
+- **Compared to prior benchmarks:** Compared to controlled-noise tests like RGB and accuracy-only corpus-scaling studies, this audit shifts corpus access while explicitly subtracting within-state repeat noise—adding behavioral compatibility to show answer distributions can move even when net utility barely shifts.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-The audit asks whether a fixed single-turn retriever-generator preserves answers after a corpus-snapshot change. Each question receives two independent generations at each endpoint. Average the two within-snapshot similarities as w and the four cross-snapshot similarities as c; mean w−c is excess answer churn D. Subtracting repeat noise yields an agreement gap, not the proportion of questions that changed. Normalized exact equality and blinded semantic equivalence are co-primary measures. Under equality, population D is half the squared difference between answer distributions; semantic judgments need not be positive-semidefinite or transitive, so their gap is not automatically MMD. A post-hoc strict flip requires semantic agreement within each endpoint and disagreement for all four cross-endpoint pairs.
+This audit tests whether a fixed single-turn retriever-generator preserves its answers across a corpus-snapshot change after subtracting baseline repeat noise.
+
+- **Measurement object & statistic:** Each question gets two independent generations per endpoint; averaging the two within-snapshot similarities (w) minus the four cross-snapshot similarities (c) yields excess answer churn D—an agreement gap rather than a fraction of changed questions.
+- **Co-primary kernels & strict flips:** Normalized exact equality and blinded semantic equivalence serve as co-primary kernels (under exact equality population D equals half the squared distribution difference, whereas semantic judgments are not guaranteed positive-semidefinite or transitive and cannot automatically be read as MMD). Post-hoc strict flips require semantic agreement within each endpoint and disagreement across all four cross pairs.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-Confirmatory NQ uses four hundred hash-selected questions after excluding 2,400 development IDs; supportive TriviaQA independently uses two hundred. DeepResearchGym exposes fixed FineWeb prefixes of zero, one, three and seven shards. Each nonzero condition retrieves eight documents from the unchanged question, rendering at most 1,200 whitespace-compacted characters each. This is neither an iterative agent nor a temporal refresh. Main deepseek-v4-flash runs as independent singleton sessions through a Claude CLI DeepSeek adapter at low effort without tools or session persistence. Temperature/top-p are unset and provider-default numbers unrecorded. Answers are capped at 512 UTF-8 bytes. A blind semantic judge labels all twenty-eight pairs of eight anonymous answers before gold is unlocked for EM/F1. Fifty thousand whole-question bootstrap draws preserve repeated-output clusters. Confirmation requires exact D≥3 points and positive one-sided 95% lower bounds for both kernels.
+The study pins nested FineWeb shards and single-turn inference under a two-stage blind-judgment then gold-unlock scoring workflow.
+
+- **Evaluation protocol & retrieval:** Confirmatory NQ draws 400 hash-selected questions (excluding 2,400 dev IDs) and supportive TriviaQA independently uses 200. DeepResearchGym exposes nested FineWeb prefixes of 0, 1, 3, and 7 shards, retrieving 8 documents per nonzero state (≤1,200 whitespace-compacted characters each)—neither an iterative agent nor a real temporal refresh.
+- **Generation & judging rules:** Main deepseek-v4-flash runs as independent singleton sessions via a Claude CLI DeepSeek adapter (low effort, no tools/session state, 512 UTF-8 byte cap; provider-default temperature/top-p unset and unrecorded). A blind semantic judge labels all 28 pairs of 8 anonymous answers before unlocking gold for EM/F1; 50,000 question-cluster bootstraps require exact D ≥ 3 pp and positive one-sided 95% lower bounds on both kernels.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -70,15 +86,20 @@ Source: Sections 5.2–5.4; Table 4 · [Paper](https://arxiv.org/pdf/2608.22856v
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-NQ cross-state semantic disagreement is 21.125 percent, but same-state repeat disagreement is already 10.875 percent; the corrected gap is 10.250 percentage points. Neither all raw disagreement nor a deterministic 10.25-percent changed-question rate is justified. Net EM falls only 1.50 points because forty-six match-to-nonmatch and thirty-four reverse transitions cancel among eight hundred matched-repeat pairs; another 155 pairs change between distinct EM-nonmatching answers. Strict semantic flips separately occur on forty of four hundred questions, thirty-five with all four outputs EM-nonmatching and thus invisible to EM. Changes can include improvements, aliases, ambiguity and errors; churn is not harm or an automatic release-blocking criterion.
+Small net EM shifts conceal offsetting flips and EM-invisible semantic switches, though churn itself does not equate to harm.
+
+- **Noise-corrected churn:** NQ cross-state semantic disagreement is 21.125%, while within-state repeat disagreement is already 10.875%, leaving 10.250 pp excess churn—justifying neither attributing all 21.125% to expansion nor reading 10.25% as a deterministic changed-question share.
+- **Hidden switches under EM:** Net EM drops only 1.50 pp because 46 match-to-nonmatch and 34 reverse shifts cancel across 800 matched pairs, while 155 pairs switch between distinct EM-nonmatching answers; strict semantic flips hit 40/400 (35 with all four outputs EM-nonmatching, invisible to EM). Because changes mix improvements, aliases, ambiguity, and errors, churn is not automatically harmful or release-blocking.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-One fixed shard path confounds scale with added-document identity and ranking. Two repeats are the minimum identifiable design, not a precise estimate of each answer distribution. Bootstrap intervals concern selected-question sampling, not alternate paths, dates or models. Retrieval EM is below closed-book EM at every main-study scale, so this is not an optimized production RAG stack. EM nonmatch need not be false, and semantic judgments can be style-sensitive without human validation. Next randomize multiple corpus paths, collect more repeats with recorded decoding controls, replicate across model families and real refreshes, and have humans assess factual and practical risks of high-impact flips.
+One shard path, minimal repetition, and unrecorded serving defaults bound causal and production transfer.
 
-No decisive numerical inconsistency found in the selected main tables. Exact output controls are intentionally interface-level: provider-default temperature and top-p values were not recorded. Absolute shard document/token counts and a fully specified retriever encoder/ranking configuration are not given in the reviewed paper; do not invent a universal sevenfold corpus-size effect. The semantic-judge robustness check is a fifty-question second-model audit, not human validation, and its raw execution trace was not retained. V4-Pro replication changes both generator and serving interface, and its four-answer judge packets differ from V4-Flash eight-answer packets; it is not a pure model ablation.
+- **Limitations & confounders:** A single fixed shard path confounds scale with added-document identity/ranking, two repeats provide minimal identifiability rather than precise per-item distributions, and bootstraps capture only question sampling. Retrieval EM trails closed-book EM across every main-study scale (not an optimized production stack), EM nonmatches need not be wrong, and semantic judging lacks human validation.
+- **Reporting gaps & ablation bounds:** No decisive numerical conflict appears in the main tables, but provider-default temperature/top-p, absolute shard counts, and full retriever configs are omitted (blocking a universal 7× scale claim). The 50-item second-model judge check is not human validation and omits raw traces, while V4-Pro simultaneously alters generator, serving interface, and judge packet size (4 vs. 8 answers).
+- **Remaining gap & next control:** Randomize multiple corpus paths, collect more repeats with recorded decoding controls, replicate across model families and real temporal refreshes, and run human audits of factual and operational risks on high-impact flips.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [crag](crag.en.md) · [rag-collapse](rag-collapse.en.md)

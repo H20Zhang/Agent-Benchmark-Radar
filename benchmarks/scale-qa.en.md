@@ -11,6 +11,16 @@
 [中文](scale-qa.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/scale-qa.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-26` |
+| **Core Focus** | Evaluates whether memory systems reconstruct the causally relevant earlier episode from flat, unsegmented, mixed-topic conversational threads when a later task decision depends on dormant local constraints. |
+| **Evaluation Facets** | `Long-term recall` · `Conversation and long histories` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.25655) · [💻 Code](https://github.com/LordTARN1SHED/SCALE-QA) · [📊 Results JSON](../data/results/scale-qa.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c73b59d446d064835acc4f499b12ae0b33c647de) |
+| **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [BEAM](beam.en.md) · [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -24,23 +34,29 @@ Read Sections 1–9 and Appendices A–F: construction/human audits, runtime pac
 <!-- EVIDENCE:placement:START -->
 ## Relation to neighboring evaluations
 
-The closest predecessor is LongMemEval: decisive historical evidence is embedded in scalable chat distraction. SCALE-QA removes supplied session/topic boundaries, replaces direct personal-fact QA with task decisions governed by local constraints, and uses deterministic four-choice grading. The recovery unit becomes the episode jointly establishing a rule, exception and scope rather than one relevant sentence. It adopts the scalable-history/distractor design but generates new audited counterfactual questions; LongMemEval is evaluated separately for transfer. Episode-integrity failure can coexist with retrieval misses, positional effects and update errors rather than forming a mutually exclusive taxonomy.
+SCALE-QA shifts the measurement target from recovering a single personal fact to reconstructing the intact episode that governs a local-constraint decision inside an unsegmented chat stream.
+
+- **Compared to prior benchmarks:** Closest to LongMemEval in embedding decisive evidence inside scalable chat distraction, but removes session/topic boundaries, replaces personal-fact QA with local-constraint task decisions, and adopts deterministic four-choice grading.
+- **Provenance & failure overlap:** Uses newly authored, audited counterfactual scenarios rather than reusing LongMemEval items (LongMemEval serves as a separate transfer test); episode-integrity failures can coexist with retrieval misses, positional effects, and update errors rather than forming mutually exclusive classes.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Each domain starts with 5–10 human seeds, expanded by models into dialogue, four options, a label and exact evidence. Ten domains contribute 300 questions each, totaling 3,000, with 750 labels per option. The codex and claude-code partitions contain 1,500 records each; these are dataset labels, not evaluated methods. Fictional organizations, local policies, nonstandard identifiers and counterintuitive exceptions reduce generic-prior shortcuts. Machine filters accept 28.8% and three reviewers accept 84.3% of reviewed candidates; all 3,000 final records pass full-turn exact alignment across 4,346 evidence snippets. An illustrative model-selection question depends on an earlier episode imposing a single-consumer-GPU/CPU policy and reduced budget. Recalling only a lightweight preference can omit the binding rule; this is local evidence reasoning, not universal hardware advice.
+Counterfactual domain seeds expand into multi-turn dialogues with exact full-turn evidence spans, then pack into unsegmented noisy streams with intra-batch writeback.
 
-The runtime builder mixes backgrounds with chat noise into an unsegmented turn stream. Reported experiments use an author-generated seed plus WildChat; the public default instead uses UltraChat, so exact reproduction needs the pinned WildChat rebuild and hashes. Length is estimated as roughly 1.3 times whitespace words. Truth backgrounds total about 393,245 estimated tokens; smaller targets use deterministic capacity-constrained batches with a default 0.82 truth cap. The main 128k setting has four batches. Memory persists with answer writeback inside each batch and resets between batches, allowing earlier answers to affect later context.
+- **Measurement object & dataset:** 5–10 human seeds per domain expand across 10 domains into 3,000 four-choice items (300/domain; 750 per A/B/C/D option; `codex` and `claude-code` partitions of 1,500 each are data labels, not evaluated methods). Fictional organizations, local policies, nonstandard IDs, and counterintuitive exceptions curb prior-knowledge shortcuts; machine filters pass 28.8% and three reviewers pass 84.3%, achieving exact full-turn alignment on all 4,346 evidence snippets (3,000/3,000). For example, a model-selection query depends on an earlier episode mandating a single consumer GPU/CPU and reduced budget rather than generic hardware advice.
+- **Runtime packing & writeback:** Reported runs mix author seeds with WildChat whereas the public default uses UltraChat (reproduction requires the pinned WildChat rebuild and hashes); length is estimated at ~1.3 × whitespace words (~393,245 truth tokens total), packed into capacity-constrained batches (default 0.82 truth cap; 4 batches at 128k) with persistent answer writeback inside each batch and resets between batches.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup and scoring
 
-TSIM embeds turns with BAAI/bge-large-en-v1.5, comparing incoming turns with a recent-four-turn semantic center at threshold 0.70, adding 0.03 for model-to-user transitions, with 120/320 estimated-token episode guards. It indexes raw turns, episode summaries and clusters. Summaries are deterministic recency/ID-prefixed text truncated to 1,200 characters; cluster summaries combine recent members, without LLM summarization calls. It retrieves 28/20/2 items across views, maps hits to episode scores and selects five episodes, capping prompt units at eight messages with two-message overlap. Cluster text routes evidence rather than entering the answer prompt.
+TSIM segments turns into deterministic three-view episodes without LLM summarization, while evaluation separates full-3,000 accuracy from Quick100 latency and 400-item million-token diagnostics.
 
-Each 16k–128k main setting uses all 3,000 questions. The 128k backbones are Gemma2:9b, Gemini 2.5 Flash and GPT-4o-mini, with one frozen TSIM configuration. Configuration selection uses 300 search questions, 600 confirmation questions, 200 answer-validation questions and a full-set retrieval check; the full result is not wholly untouched blind testing. Accuracy is correct four-option selection, with 25% random chance. CL Hit is expected-evidence presence along backend-conditioned closed-loop trajectories and should be compared within backbone. Rationale cosine similarity is semantic overlap, not correctness. Separate exact-evidence recall@5 checks whether the union of five returned units covers all gold evidence. Main API latency comes from serial Quick100 controls while accuracy uses the full set; the 1M experiment is a stratified 400-question diagnostic. Complete main-generation caps are not consolidated in the text, so equal compute should not be assumed.
+- **TSIM indexing & routing:** Embeds turns with `BAAI/bge-large-en-v1.5`, compares each turn to a recent-4-turn semantic center (threshold 0.70, +0.03 on model-to-user shifts, 120–320 estimated-token guards), and indexes raw turns, deterministic 1,200-char recency/ID episode summaries, and cluster summaries (no LLM summarization); retrieves 28/20/2 items, scores episodes, and feeds 5 episodes (up to 8 messages with 2-message overlap; clusters route only).
+- **Evaluation protocol & tuning scope:** Main 16k–128k settings run all 3,000 questions across Gemma2:9b, Gemini 2.5 Flash, and GPT-4o-mini with one frozen TSIM config; tuning used 300 search, 600 confirmation, 200 answer-validation questions, and a full-set retrieval check, so the full result is not untouched blind testing, and consolidated generation caps are omitted.
+- **Scoring definitions:** Accuracy is four-choice correctness (25% chance); `CL Hit` tracks expected-evidence presence along closed-loop trajectories (compare within backbone only); rationale cosine similarity is semantic overlap rather than correctness; exact-evidence `recall@5` checks whether five retrieved units cover all gold snippets; main API latency uses serial Quick100 and 1M uses a stratified 400-question subset.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -91,17 +107,18 @@ Source: Section 6.4; Figure 5 · [Paper](https://arxiv.org/pdf/2608.25655v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the evidence supports
 
-TSIM has the highest aggregate accuracy on all three backbones. The closest Gemini comparison improves over MemGPT by 5.58 points with paired-bootstrap interval [4.15,6.97]. It does not win every domain: Gemini software is 85.3% for TSIM versus 91.7% for MemGPT, and daily life is 81.3% versus 83.7%. A stronger GPT-4o-mini chunk control combines BM25, BGE reranking, HyDE, RRF, parent windows and MMR, reaching 56.2% versus TSIM’s 73.8%; this is not a one-component causal intervention. Progressive ablation reports 26.2% standard retrieval, 43.4% fixed windows, 55.5% semantic episodes and 74.2% full stack; its final value belongs to a separate run from the main 73.8%.
+TSIM leads overall accuracy on all three backbones, yet domain exceptions, bundled baselines, and ingestion/retrieval overhead remain clear trade-offs.
 
-Exact-evidence diagnostics support episode-based retrieval, but compact answer prompts trade against higher ingestion/retrieval costs. The 1M diagnostic shows that visible evidence does not guarantee correct rule use, without establishing performance on every natural million-token conversation. Provider cache reuse can change economics. LongMemEval’s 71.0% versus 61.2% fixed-chunk result uses a configuration selected on full-set retrieval criteria: it is transductive diagnosis, not a strict unseen-distribution generalization estimate.
+- **Aggregate & domain contrasts:** On Gemini, TSIM leads MemGPT by 5.58 pp (paired bootstrap `[4.15, 6.97]`), yet trails MemGPT in software (85.3% vs. 91.7%) and daily life (81.3% vs. 83.7%); on GPT-4o-mini, a tuned hybrid-rerank chunk control (BM25 + BGE rerank + HyDE + RRF + parent windows + MMR) scores 56.2% vs. TSIM’s 73.8% (multi-component contrast); progressive ablation (26.2% → 43.4% → 55.5% → 74.2%) comes from a separate run from the main 73.8%.
+- **Costs & transfer bounds:** Compact prompts trade off against higher ingestion and retrieval latency; the 1M diagnostic shows visible evidence does not guarantee rule application without generalizing to all natural million-token chats (and provider cache reuse shifts economics); LongMemEval’s 71.0% vs. 61.2% uses a full-set-selected config (transductive diagnosis rather than strict unseen-distribution generalization).
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source gaps and next test
 
-Counterfactual synthesis plus zero-shot-hardness and oracle-answerability filtering favor local-constraint tasks rather than natural chat prevalence. The 300-item human audit sees short source dialogues, median seven turns and about 136 tokens, not noise-packed histories. Its 296/299 majority correctness and κ=0.895 are not a human 128k retrieval ceiling. Four-choice evaluation excludes open-ended answers, clarification, tool behavior and partial correctness; errors also include reader misuse of recovered rules. Closed-loop writeback changes later memory, so cross-backbone CL Hit differences cannot all be assigned to retrieval.
+Counterfactual filtering, short-dialogue human audits, closed-loop writeback coupling, and appendix accounting discrepancies bound external validity.
 
-Next tests should use independent untuned natural conversations, paired no-writeback/shared-writeback controls, matched context budgets for episodes/windows, amortized indexing costs, end-to-end latency and repeated runs. Batch-level rather than only question-level resampling could examine dependence induced by shared closed-loop state.
-
-Length accounting: 128k is a packing target, not each provider’s native token count. The GPT-4o-mini full-context diagnostic reports mean 88,425 tokens there and 29,938 at the nominal 16k point; targets must not be presented as measured inputs. Appendix Table 28 purports to partition outputs into hit/miss × correct/wrong, but several rows neither sum to 100% nor reconstruct accuracy. Gemini TSIM gives 66.5, 1.2, 8.4 and 2.8, totaling 78.9; correct cells total 74.9 rather than 80.2%. This unresolved source-accounting issue prevents precise error attribution from that table.
+- **Limitations & confounders:** Counterfactual synthesis plus zero-shot-hardness and oracle-answerability filtering skew tasks toward local constraints rather than natural chat prevalence; the 300-item human audit inspects short dialogues (median 7 turns, ~136 tokens; 296/299 majority correctness, `κ=0.895`), not 128k noisy histories; four-choice scoring omits open-ended generation, clarification, tools, and partial credit; closed-loop writeback couples retrieval to prior answers across backbones.
+- **Length & table accounting caveats:** Nominal 128k is a packing target rather than native provider token count (GPT-4o-mini full context averages 88,425 tokens at 128k and 29,938 at 16k); Appendix Table 28’s hit/miss × correct/wrong breakdown fails to sum to 100% or match main accuracy (Gemini TSIM gives 66.5/1.2/8.4/2.8 = 78.9%, with correct cells totaling 74.9% vs. 80.2%), preventing precise error attribution from that table.
+- **Remaining gap & next control:** Test untuned natural long conversations with paired no-writeback vs. shared-writeback controls, match context budgets across episodes and windows, include amortized indexing cost, end-to-end latency, and repeated runs, and resample by batch as well as question to assess closed-loop state dependence.
 <!-- EVIDENCE:limitations:END -->

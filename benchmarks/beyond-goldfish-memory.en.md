@@ -9,6 +9,16 @@
 [中文](beyond-goldfish-memory.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🧩 Precursor · `2022-05†` |
+| **Core Focus** | Benchmarks long-term open-domain conversation across multiple human-human chat sessions where partners must remember and remain consistent with prior interactions. |
+| **Evaluation Facets** | `Long-term recall` · `Memory-driven action` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2022.acl-long.356/) · [📚 Citations: 382](https://www.semanticscholar.org/paper/88064de690af282dbdf222774f03ff070b9df22b) |
+| **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [LoCoMo](locomo.en.md) · [AMA-Bench](ama-bench.en.md) · [WorldMemArena](worldmemarena.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -26,16 +36,21 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-Beyond Goldfish Memory introduces Multi-Session Chat (MSC), where two roles resume conversation after simulated hours or days, testing how previous interaction supplies personal knowledge. Crowdworkers can change between sessions while roles remain fixed; this is not a months-long relationship between the same real users. Session one directly inherits PersonaChat, followed by new human dialogue and turn-level salient-information summaries, establishing actual data genealogy.
+Beyond Goldfish Memory introduces Multi-Session Chat (MSC) to measure whether open-domain dialogue models retain and reuse personal facts across simulated session breaks.
 
-Compared with a fixed PersonaChat profile, MSC expands personal knowledge through interaction and reserves a fifth session beyond training-session length. SumMem trains a supervised summarizer to write new personal information or no-summary, then retrieves summary memories to generate replies. RAG, FiD and FiD-RAG distinguish retriever training and decoder fusion. This is an early foundation for later long-conversation memory evaluation, without testing tool actions, authority revocation or physical deletion.
-Illustrative continuation: after discussing a pet in an earlier session, a later opening asks how the pet is doing. Summary memory should support continuity, while more references to old topics do not automatically establish detail-level correctness.
+- **Measurement object & construction:** Two roles resume chatting after simulated hours or days while crowdworkers may change across sessions (so this is not months-long interaction among identical real users). Session one directly inherits PersonaChat, followed by new human dialogue and turn-level salient summaries, establishing explicit data genealogy.
+- **Compared to prior benchmarks & methods:** Compared with static PersonaChat profiles, MSC expands personal knowledge dynamically and holds out session five beyond training length. SumMem trains a supervised summarizer (emitting new facts or no-summary) for retrieval-augmented generation, while RAG, FiD, and FiD-RAG separate retriever training from decoder fusion. It is an early foundation for long-dialogue memory without testing tool actions, authority revocation, or physical deletion.
+- **Illustrative continuation:** After discussing a pet in an earlier session, a later opening naturally asks how the pet is doing; summary memory supports continuity, yet more old-topic references do not prove detail-level accuracy.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-Training contains 4000 three-session series and 1001 four-session series; validation/test session five contain 500/501 episodes. Summing per-session rows does not count independent personas. Sessions typically have six or seven turns per speaker; five-session test histories average about 66 utterances and 1614 BlenderBot BPE tokens. The 1155 role profiles are separated between training and validation/test. Models initialize from BlenderBot BST 2.7B and fine-tune on MSC, with 128/512/1024 encoder truncation. DPR retrieves whole-session or summary documents; N is selected from 3/5/6 on validation. Training uses up to eight 32GB V100s, 4000 updates and batch size 128, typically eight hours for standard models and sixteen for retrieval models. Automatic metrics use ParlAI defaults: lower perplexity is better, while lexical F1/BLEU are not memory-fact accuracy.
+The evaluation protocol specifies dataset splits, fine-tuning controls, and automatic metrics:
+
+- **Scale & splits:** Training has 4,000 three-session series and 1,001 four-session series; validation and test session five contain 500 and 501 episodes (summing per-session rows does not count independent personas). Sessions average 6–7 turns per speaker (~66 utterances and 1,614 BlenderBot BPE tokens across five test sessions), with 1,155 role profiles split cleanly between train and val/test.
+- **Evaluation protocol & retrieval:** Models initialize from BlenderBot BST 2.7B and fine-tune on MSC with 128/512/1024 encoder truncation; DPR retrieves whole sessions or summary documents with `N` chosen from 3/5/6 on validation.
+- **Training budget & metric bounds:** Training uses up to eight 32GB V100s for 4,000 updates (batch size 128; ~8h standard, ~16h retrieval). Automatic metrics follow ParlAI defaults: lower perplexity is better, while lexical F1 and BLEU do not measure factual accuracy.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -108,11 +123,9 @@ Locator: Appendix A Tables 13–14, selected test lexical metrics · [Source](ht
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-The clearest evidence is that multisession training and access to history help; automatic gains from summary retrieval beyond the stronger 1024-token baseline are modest. All improvement cannot be attributed to retrieval, and more topic references do not establish factual correctness. Three-to-five-session experiments do not validate indefinite memory; persistent storage cannot guarantee perfect retrieval/generation. Role-play and instructions to continue earlier topics shape both collection and human evaluation. No persona/conversation-clustered intervals are provided. The ethics section says memory stays private to the individual conversation, but leakage and privacy guarantees are not separately tested.
+The clearest evidence is that multisession training and history access help, whereas automatic gains from summary retrieval over the stronger 1024-token baseline remain modest.
 
-Table 9 prints Unique counts larger than Total, inconsistent with its near-100% uniqueness percentages; do not use those columns to certify exact deduplication counts. The prose says keeping the self summary is slightly more important, while Table 4’s partner-only row has lower perplexity than self-only; report rows rather than that interpretation. Table 5 sparsity caption says how often a summary is generated, but the prose identifies the gold 42% as no-summary frequency; that convention is ambiguous, so it is not used as a memory-size result.
-
-
-
-Next: Pair with LoCoMo, first comparing raw versus predicted-summary memory with the same backbone/training data and matched retrieval tokens/candidates. Separately evaluate factual correctness, contradictions and engagement at openings versus mid-session. Extend session length and add profile changes, reporting persona-series intervals rather than relying only on lexical similarity.
+- **What the evidence supports & score boundary:** Improvement cannot be attributed solely to retrieval, and more topic references do not establish factual correctness; 3–5-session runs do not validate indefinite memory, and persistent storage cannot guarantee error-free retrieval or generation. Role-play and continuation prompts shape both data collection and human ratings without persona/conversation-clustered intervals, and privacy statements in ethics are not empirically tested.
+- **Table & reporting conflicts:** Table 9 prints Unique counts larger than Total (inconsistent with near-100% uniqueness percentages), so those columns cannot certify deduplication; prose argues self-summaries matter slightly more while Table 4 shows lower perplexity for partner-only than self-only; Table 5’s sparsity caption defines summary-generation frequency while prose reads gold 42% as no-summary frequency, making it unsuitable as a memory-size result.
+- **Remaining gap & next control:** Pair with LoCoMo to compare raw versus predicted-summary memory under identical backbone, training data, and matched retrieval tokens/candidates; evaluate factual correctness, contradictions, and engagement separately for openings versus mid-session, extend session length with profile updates, and report persona-series intervals beyond lexical overlap.
 <!-- EVIDENCE:limitations:END -->

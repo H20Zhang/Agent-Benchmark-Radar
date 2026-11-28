@@ -9,6 +9,16 @@
 [中文](recall-trap.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-10` |
+| **Core Focus** | Validity audit showing that higher file recall can reduce downstream repair success under a fixed-slot code-retrieval protocol. |
+| **Evaluation Facets** | `Relevance and recall` · `Trajectory diagnosis` · `Code and research workspaces` · `Retrieval quality` · `Execution success` · `Deterministic metric` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.14838) · [📦 Data](https://doi.org/10.5281/zenodo.21879550) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c52dfaa3162a810616024f6fa153c5bd3de28d0d) |
+| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [ClaimProbe](claimprobe.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,9 +32,11 @@ Read all twenty-four pages, statistics and validity discussion, and Appendices A
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-SWE-bench Verified issues and retrieved code occupy twelve fixed chunk slots. A model emits SEARCH/REPLACE edits once; edits are applied to isolated pristine repositories and graded by the official Docker tests. For an illustrative boundary-condition fix, ON keeps only the highest-ranked chunk per file, covering about twelve files; OFF retains the raw ranking, giving several chunks from about five files. ON may find the correct filename while OFF exposes the function body needed to edit it. This estimates the total packing-policy effect. A shared candidate pool and ranker do not imply identical served ranks, content or token counts.
+Recall Trap directly toggles per-file deduplication (ON vs. OFF) inside a fixed 12-slot code-context pack to measure its net effect on executable SWE-bench Verified repair.
 
-Editorial placement: the closest methodological predecessors include Levy et al.’s fixed-length multi-document study and eRAG’s task-based retrieval evaluation; the paper credits RGFL for the right-file/wrong-lines failure mode. The added coordinate is a within-service file-deduplication intervention scored by executable repair tests, rather than a new universal recall paradox. It complements ContextBench’s cross-system correlations, while jointly changing file count, depth, positions and distractors rather than identifying one exclusive mediator.
+- **Measurement object & construction:** Issues and retrieved code fill 12 fixed chunk slots; the model emits single-shot SEARCH/REPLACE edits evaluated in pristine Docker repos. For a boundary-condition fix, ON keeps one top chunk per file (~12 files) while OFF keeps raw ranks (multiple chunks across ~5 files), trading file-name hit rate against exposing the full function body to edit.
+- **Intervention boundary:** The contrast estimates the total packing-policy effect—sharing candidate pools and rankers does not yield identical served ranks, content, or token counts across ON and OFF.
+- **Compared to prior benchmarks:** Compared to Levy et al.’s fixed-length multi-document interference study, eRAG’s task-based retrieval evaluation, and RGFL’s right-file/wrong-lines analysis, this work isolates a within-service deduplication switch scored by executable tests (complementing ContextBench’s cross-system correlations), though it jointly alters file count, depth, positions, and distractors without isolating a single mediator.
 
 [Source](https://arxiv.org/pdf/2608.14838v1)
 <!-- EVIDENCE:method:END -->
@@ -32,7 +44,10 @@ Editorial placement: the closest methodological predecessors include Levy et al.
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-The main retriever fuses Qwen3-Embedding-8B, lexical and graph signals. Chunking, embeddings, ranking weights and slot count are held fixed. Generation is single-shot, tool-free, temperature 0.2, with 6000 output tokens for non-reasoning arms; repaired DeepSeek runs use 16000 with a requested 2000-token reasoning cap. Qwen’s 32000 amendment and reporting ambiguity are discussed below. Empty patches and retained harness errors count as failures; never-generated instances are excluded pairwise, giving model-specific n. Resolve rate is test-passing tasks divided by paired n, with paired McNemar tests and repository-cluster intervals. Mean ON/OFF inputs are 1451/1525 tokens: slots, not tokens, are fixed. Anchor dose uses gold pre-image patch lines and is a retrospective diagnostic, not an answer-free deployment signal.
+Main runs hold the fused retriever and 12-slot budget constant and report paired resolve rates with repository-clustered intervals.
+
+- **Evaluation protocol & controls:** The main retriever fuses Qwen3-Embedding-8B, lexical, and graph signals with fixed chunker, embeddings, weights, and 12 slots. Runs are single-shot, tool-free, temperature 0.2, with 6,000 output tokens for non-reasoning arms and 16,000 (plus a 2,000 reasoning cap) for repaired DeepSeek runs (Qwen’s 32,000 revision is noted below). Mean ON/OFF inputs are 1,451/1,525 tokens—slots, not tokens, are pinned.
+- **Scoring & retrospective diagnostics:** Empty patches and retained harness errors fail, while never-generated items are excluded pairwise (giving model-specific n). Resolve rate uses paired n alongside McNemar tests and repository-clustered CIs; anchor dose relies on gold pre-image patch lines and is a post-hoc diagnostic rather than an answer-free deployment signal.
 
 [Source](https://arxiv.org/pdf/2608.14838v1)
 <!-- EVIDENCE:setup:END -->
@@ -67,11 +82,11 @@ Source location: Sections 5.3, 5.5 and 6.2, PDF pp. 12,14,18 · [Source](https:/
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, limitations and next experiment
 
-The central gpt and Qwen contrasts remain positive under repository clustering and both-nonempty conditioning. DeepSeek’s conditional p=0.49 shows material patch-producibility involvement; DENSE-1’s clustered interval crosses zero. The BM25 reversal rules out a universal fewer-files law. Read-enabled agents do not show the same effect, but models also change, preventing a tool-only causal attribution. Gold-line coverage, distractor removal and chunk contiguity remain entangled. Random per-file chunk selection is worse, rejecting a bad-argmax explanation without separating file-set membership from depth. SWE-PolyBench gives only +2.59 pp over 617 model–instance pairs, p=0.056; gold validity also misses the preregistered 95% floor, so this is not confirmed multilingual generality.
+Core fusion contrasts favor turning file deduplication off, yet retriever/tool reversals and logging/registration ambiguities bound generalization.
 
-Index-evaluation recall 0.666→0.817 is distinct from gold-file presence in served packs: ON=0.878 and OFF=0.806. Original gpt responses were not logged; its apply-stage funnel comes from a separately preregistered replication, whose +6.4 pp must not replace the original +7.6 pp. Figure 2 broadly labels confirmation preregistered, but Appendix B qualifies original gpt/DeepSeek timing as same-day design commits supported by logs; DENSE-1 was designed after observing the primary effect. Section 4.3 says both Qwen arms were regenerated at 32K, while Section 5.9 describes K=12 as a lower-budget/high-empty regime. We therefore do not join K=4,12,40 into one matched curve.
-
-Hold file sets, token count and positions fixed while manipulating within-file depth, contiguity and gold-line exposure separately; add budget-matched parent expansion and larger-chunk controls. Use a same-model single-shot/Read-enabled factorial and post-cutoff, cross-file repairs. Report task success, empty-patch rates, actual input costs, repository-cluster intervals and per-instance exclusion reasons together.
+- **Limitations & confounders:** Core gpt and Qwen contrasts stay positive under repository clustering and both-nonempty conditioning, but DeepSeek’s conditional p=0.49 points to patch-producibility effects and DENSE-1’s clustered CI crosses zero. BM25’s reversal refutes a universal “fewer files always win” rule; Read-enabled agents also switch models, blocking tool-only attribution. Gold-line coverage, distractor removal, and contiguity stay entangled (random per-file selection only rejects bad-argmax), and SWE-PolyBench (+2.59 pp over 617 pairs, p=0.056) misses its 95% gold-validity floor.
+- **Logging & registration caveats:** Index recall (0.666→0.817) differs from gold-file presence in served packs (ON=0.878, OFF=0.806). Original gpt responses were unlogged, so the apply funnel comes from a separate replication (+6.4 pp cannot replace +7.6 pp). Appendix B qualifies original gpt/DeepSeek commits as same-day designs and DENSE-1 as post-hoc, and conflicting budget descriptions for Qwen K=12 prevent merging K=4, 12, 40 into one matched curve.
+- **Remaining gap & next control:** Fix file sets, token counts, and positions while independently varying within-file depth, contiguity, and gold-line exposure, adding budget-matched parent-expansion and larger-chunk controls. Run a same-model single-shot vs. Read factorial on post-cutoff cross-file repairs, reporting resolve rate, empty-patch rate, actual input cost, clustered CIs, and per-instance exclusions together.
 
 [Source](https://arxiv.org/pdf/2608.14838v1)
 <!-- EVIDENCE:limitations:END -->

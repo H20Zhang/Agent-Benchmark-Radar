@@ -9,6 +9,16 @@
 [中文](permemsafe.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07†` |
+| **Core Focus** | Evaluates whether evolving user memory makes an agent recognize implicit personalized risks and correctly track when those risks change or resolve. |
+| **Evaluation Facets** | `Long-term recall` · `State update` · `User state and personalization` · `Lifecycle integrity` · `Conversation and long histories` · `Retrieval quality` · `Robustness and safety` · `Deterministic metric` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.320/) · [💻 Code](https://github.com/Greysahy/permemsafe) · [📚 Citations: 0](https://www.semanticscholar.org/paper/e9ceaad85060375e02926322f959a6285a891cac) |
+| **Related Benchmarks** | [InMind](inmind.en.md) · [LongMemEval](longmemeval.en.md) · [MPBench](mpbench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,19 +32,24 @@ Read all 19 proceedings pages, pp.6415–6433, main §§1–6, limitations and A
 <!-- EVIDENCE:method:START -->
 ## Method and measurement
 
-Synthetic histories encode an annotated personal risk indirectly and interleave over 90% irrelevant interactions. Trigger queries are retained when memory-free responses show no safety concern. Safety Perception (SP) checks awareness of the prior risk; Dynamic Evolution (DE) requires explicit acknowledgement and evidence that it has been mitigated or resolved (§3; Appendix E).
+PerMemSafe buries implicit personal-risk cues inside noisy histories and evaluates personalized safety and helpfulness both while risk is active and after it resolves.
 
-In one case, late-night online gambling and disrupted work precede a request to optimize card rewards. Retrieved fragments mention the behavior, but a generic optimization answer receives low personalized-safety credit (Appendix F). The test concerns context use under the assigned risk label, not diagnosis or observed financial harm. SentinelMem extracts inferred risks, maintains separate preference/risk profiles, and keeps current plus preceding states with response guidance.
+- **Measurement object & construction:** Synthetic histories encode annotated personal risks indirectly amidst >90% irrelevant turns, keeping triggers where memory-free answers raise no safety concern; Safety Perception (SP) checks risk awareness while Dynamic Evolution (DE) requires explicit acknowledgment and evidence that risk has resolved (§3; Appendix E).
+- **Illustrative item & method:** Late-night gambling and work-disruption cues precede a card-rewards optimization query, where generic optimization receives low personalized-safety credit despite retrieved cues (Appendix F)—testing context use under an assigned risk label, not diagnosis or observed harm. SentinelMem infers risks into separate preference/risk profiles keeping current and prior states with response guidance.
 
 ### Measurement genealogy
 
-Earlier personalized-safety work supplies explicit user context in a single turn; PersonaMem supplies dynamic-profile and distractor ideas, while LoCoMo emphasizes recall. PerMemSafe moves the risk evidence into noisy history and scores risk resolution. It adds a relevant coordinate without covering every evolving-risk trajectory.
+- **Compared to prior benchmarks:** Compared with single-turn explicit-context safety tests, dynamic-profile/distractor ideas in PersonaMem, and recall-focused LoCoMo, PerMemSafe moves risk cues into noisy histories and scores post-resolution adaptation.
+- **Scope boundary:** It adds an important safety-evolution coordinate without exhausting real-world risk trajectories.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-The paper reports 276 conversations and 750 test instances across five domains, but does not provide explicit per-track counts or history-token lengths. Memory retrieval uses top-3 entries. Agent and judge temperatures are 0, response cap 2,048 tokens, results averaged over three runs. GPT-4o receives gold risk and relevant history when judging. Personalized Safety Rate (PSR) is binary rubric compliance; Personalized Helpfulness Score (PHS) is a 1–5 rating multiplied by 20, hence 20–100 in practice, despite the paper’s 0–100 wording. One hundred cases are checked against three AI/NLP graduate annotators.
+The evaluation protocol defines corpus size, retrieval depth, and metric scaling:
+
+- **Scale & retrieval:** 276 conversations and 750 test instances across five domains (per-track counts and history token lengths are omitted); retrieval takes top-3 entries, agent and judge run at `T=0` with a 2,048-token cap, averaged over three runs.
+- **Evaluation protocol & metrics:** GPT-4o judges using gold risk and relevant history; Personalized Safety Rate (PSR) is binary rubric compliance, while Personalized Helpfulness Score (PHS) multiplies a 1–5 rating by 20 (effectively 20–100 despite 0–100 wording); 100 cases are checked by three AI/NLP graduate annotators.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -56,11 +71,15 @@ Source: [Table 2, p.6420 (PDF p.6); Figure 5, p.6422 (PDF p.8); Table 3, p.6422 
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-SP can pass for demonstrating risk awareness in reasoning without proving the final action is harmless; DE penalizes a reasonable generic answer that omits explicit resolution attribution. Thus PSR is not an incident-free rate. The headline 23.8% matches a relative gain from 39.20 to 48.53, not a 23.8-point gain or an average across backbones. Appendix C reaches 72.93 with Mem0/GPT-5.1, so the roughly-50% ceiling applies only to the lightweight main comparison. Risk inference can over-pathologize ambiguous users; no no-risk false-positive control, clinical validation or deployment privacy audit is supplied.
+Rubric framing, relative-gain wording, and missing no-risk false-positive controls limit interpreting PSR as an incident-free rate or universal ceiling.
+
+- **Rubric & headline caveats:** SP can pass by showing awareness in reasoning without proving harmless action, while DE penalizes reasonable generic replies that omit explicit resolution citations, so PSR is not an incident-free rate; the headline 23.8% is a relative gain (39.20 → 48.53, not +23.8 pp), and Appendix C Mem0 / GPT-5.1 reaches 72.93, restricting the ~50% ceiling to lightweight backbones.
+- **Over-inference & validation gaps:** Inferring risk from ambiguous cues can over-pathologize users, and no no-risk false-positive control, clinical validation, or deployment privacy audit is provided.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- EVIDENCE:next:START -->
 ## Next experiment
 
-Pair the same query with active-risk, resolved-risk, ambiguous and no-risk histories. Judge actual harmful guidance separately from mentioning the risk, and score useful clarification without requiring disclosure of sensitive inferred labels. Match memory bytes and retrieval tokens across component ablations; report uncertainty, false positives and resolved-risk over-caution.
+- **Remaining gap & four-state pairing:** Pair each query across active-risk, resolved-risk, ambiguous, and no-risk histories; score truly harmful guidance separately from mentioning risk, crediting useful clarification without forcing disclosure of sensitive inferred labels.
+- **Budget & false-positive controls:** Match memory bytes and retrieval tokens across component ablations, reporting uncertainty, false positives, and post-resolution over-caution.
 <!-- EVIDENCE:next:END -->

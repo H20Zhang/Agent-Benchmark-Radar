@@ -9,6 +9,16 @@
 [中文](fdabench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2025-09†` |
+| **Core Focus** | Evaluates data agents on analytical queries over heterogeneous structured, unstructured, web, and multimodal data. |
+| **Evaluation Facets** | `Text-to-SQL` · `End-to-end analytics` · `Documents and corpora` · `Web and live search` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Trajectory quality` · `Efficiency and cost` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2509.02473) · [💻 Code](https://github.com/fdabench/FDAbench) · [📚 Citations: 13](https://www.semanticscholar.org/paper/61f18d20ee4050500319ae16ca35257385195f08) |
+| **Related Benchmarks** | [DataSpace](dataspace.en.md) · [DA-Code](da-code.en.md) · [DSAEval](dsaeval.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -23,25 +33,27 @@ Read all 12 pages of v3 including Appendices A–D, plus the complete five-page 
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-FDABench v3 contains 2,007 tasks over 139 databases and frozen document, web, image, video and audio evidence: 579 single-choice, 760 multiple-choice and 668 report tasks. Authors compare planning, reflection, direct tool use and other workflows. Some prior systems are reimplementations, not original releases. Systems lacking native multimodality receive text fallbacks, creating an input-interface confound.
+FDABench v3 builds 2,007 tasks over 139 databases and frozen document, web, image, video, and audio evidence to compare analytical workflows and tool use over heterogeneous sources.
+
+- **Measurement object:** The 2,007 tasks include 579 single-choice, 760 multiple-choice, and 668 report tasks across planning, reflection, and direct tool-use workflows; some prior systems are reimplementations rather than original releases, and systems without native multimodality receive text fallbacks (introducing an input-interface confound).
+- **Compared to prior benchmarks:** <!-- EDITORIAL-METHOD:START -->Compared with DA-Code’s interactive artifact tasks, FDABench focuses on organizing analytical workflows over heterogeneous evidence and scoring tool selection/calls; tool-call success complements final-artifact checks but is not interchangeable with end-to-end analytical task success.<!-- EDITORIAL-METHOD:END -->
 
 [Source](https://arxiv.org/pdf/2509.02473v3)
-
-<!-- EDITORIAL-METHOD:START -->
-Editorial placement: compared with DA-Code’s interactive artifact tasks, FDABench organizes analytical workflows over heterogeneous evidence and evaluates tool selection/calls. Tool-call success complements final-artifact evaluation but is not interchangeable with end-to-end analytical task success.
-<!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-EX scores choices, RS grades report dimensions, and TOS measures tool/reference-structure agreement. SR means successful tool execution, not end-to-end task success. The technical report specifies Gemini-3-Flash-preview judging at temperature 0 with at most 500 output tokens. A complete common agent step/token cap is not given; construction-model limits must not be substituted for evaluation budgets.
+Evaluation pairs separate metrics for choice accuracy, report quality, tool-graph structure, and tool execution with a pinned LLM judge.
+
+- **Evaluation protocol & controls:** EX scores choice answers, RS grades report quality dimensions, and TOS measures agreement with reference tool structures; SR denotes tool-call execution success, not end-to-end task completion.
+- **Judge & budget boundary:** The technical report specifies Gemini-3-Flash-preview judging at temperature 0 with at most 500 output tokens; no common agent step/token cap is given, and construction-model limits must not be treated as evaluation budgets.
 
 [Source](https://arxiv.org/pdf/2509.02473v3)
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
-## Selected workflows with GPT-5 fixed, v3 Table 6
+## Selected workflows with GPT-5 fixed (v3 Table 6)
 
 V3 with GPT-5 fixed; EX covers 1,339 choice tasks, RS covers 668 reports, and TOS is a tool/structure score; token budgets are not equalized; Cost is a reported resource outcome.
 
@@ -51,11 +63,11 @@ V3 with GPT-5 fixed; EX covers 1,339 choice tasks, RS covers 668 reports, and TO
 | GPT-5 / Planning | 0.409 | 0.610 | 0.412 | 4430 |
 | GPT-5 / Tool-use | 0.450 | 0.536 | 0.392 | 2587 |
 
-Source location: Main§4.3,§5.1,§5.3/Table 6 PDFp8; technical report§1,§6,§9 · [Source](https://arxiv.org/pdf/2509.02473v3)
+Source location: Main §4.3, §5.1, §5.3 / Table 6, PDF p. 8; technical report §1, §6, §9 · [Source](https://arxiv.org/pdf/2509.02473v3)
 <!-- EVIDENCE:result-1:END -->
 
 <!-- EVIDENCE:result-2:START -->
-## Report-grading agreement sample, v3 Table 10
+## Report-grading agreement sample (v3 Table 10)
 
 200 sampled tasks across types and three independent experts; report-subset size unspecified; agreement coefficients are not task accuracy.
 
@@ -64,17 +76,17 @@ Source location: Main§4.3,§5.1,§5.3/Table 6 PDFp8; technical report§1,§6,§
 | Report: Human vs Human | 0.81 | 0.84 | 0.95 |
 | Report: Human vs LLM | 0.76 | 0.79 | 0.92 |
 
-Source location: Main§5.5, Table 10 PDFp9; technical report§5 gives per-dimension detail · [Source](https://arxiv.org/pdf/2509.02473v3)
+Source location: Main §5.5, Table 10, PDF p. 9; technical report §5 gives per-dimension detail · [Source](https://arxiv.org/pdf/2509.02473v3)
 <!-- EVIDENCE:result-2:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, source limitations and next experiment
 
-With GPT-5 fixed, workflows trade quality against cost. Judge agreement is validated on 200 sampled tasks across types, with the report-only count unspecified; it does not guarantee all report grades. Reference tool graphs may omit valid alternative paths.
+With GPT-5 fixed, reflection, planning, and direct tool use trade report quality, choice accuracy, and token cost against one another.
 
-This note uses v3 dated August 15, 2026, not the initial 2025 release results. The official technical report supplements the reading; scorer settings should be pinned with code revisions.
-
-Fix model, budget and modality inputs, ablate planning and reflection separately, blind-review alternative tool paths and jointly report answers, reports, tool selection and runtime failures.
+- **Limitations & confounders:** Judge agreement rests on 200 sampled tasks across types with the report-only subset size unspecified, so it does not guarantee all report grades; reference tool graphs may also omit valid alternative execution paths.
+- **Version boundary:** This note evaluates v3 dated August 15, 2026 rather than initial 2025 release results; the official technical report supplements the reading, and scorer settings should stay pinned to code revisions.
+- **Remaining gap & next control:** Fix model, budget, and modality inputs, ablate planning and reflection separately, blind-review alternative tool paths, and jointly report answers, reports, tool selection, and runtime failures.
 
 [Source](https://arxiv.org/pdf/2509.02473v3)
 <!-- EVIDENCE:limitations:END -->

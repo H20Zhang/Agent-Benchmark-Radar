@@ -11,22 +11,33 @@
 [中文](livebrowsecomp.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/livebrowsecomp.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-05-27†` |
+| **Core Focus** | Tests deep-search agents on human-authored questions whose answers depend on low-salience facts published shortly before benchmark construction. |
+| **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Live and evolving corpora` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` · `Retrieval quality` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.28721) · [📦 Data](https://huggingface.co/datasets/Forival/LiveBrowseComp) · [📊 Results JSON](../data/results/livebrowsecomp.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/53fe805d0553478978e6d1cfc71ca904258b27bc) |
+| **Related Benchmarks** | [LoHoSearch](lohosearch.en.md) · [BrowseComp](browsecomp.en.md) · [MERRIN](merrin.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
 Read the stated version’s complete main text and available appendices and checked selected results; no independent experiment reproduction.
 
-Read Sections 1–6 and Appendices A–G, including all three diagnostics, filtering thresholds, judging prompt, search/closed-book settings, human review and domain results; visually checked Table 3 and Figure 7.
-
-[arXiv 2605.28721v1 · 2026-05-27](https://arxiv.org/pdf/2605.28721v1)
+- **Checked scope:** Main Sections 1–6 and Appendices A–G (all three diagnostics, filtering thresholds, judging prompt, search/closed-book settings, human review, and domain breakdowns); Table 3 and Figure 7 visually checked.
+- **Primary source:** [arXiv 2605.28721v1 · 2026-05-27](https://arxiv.org/pdf/2605.28721v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-LiveBrowseComp contains 335 human-authored short-answer questions seeded from six updating news, film, game, vulnerability, sports and earthquake sources. At least one indispensable clue must originate within ninety days of construction; easy direct-search and unstable-answer cases are filtered. Authors record evidence chains, while independent reviewers check correctness, uniqueness, difficulty and temporal dependence; a question is excluded if any of three solvers finishes within thirty minutes. Separate diagnostics on older benchmarks remove tools, block answer evidence and trace query provenance to study the mixture of prior knowledge and evidence discovery. Closed-book success establishes that retrieval was unnecessary for that attempt, not training-data leakage.
+LiveBrowseComp defines genuine search dependence on recent long-tail facts—paired with parametric-vs.-retrieval diagnostics—as its core measurement object.
 
-Editorial placement: BrowseComp is the direct reference; LiveBrowseComp adds recent long-tail facts and closed-book/evidence-blocking diagnostics to separate prior knowledge from discovery. One example combines a recent short film’s production-company clues and creator roles to identify its title. This differs from LoHoSearch’s candidate-space difficulty: recency is neither automatic difficulty nor permanent decontamination.
+- **Measurement object & construction:** 335 human-authored short-answer questions draw from six updating domains (news, film, games, vulnerabilities, sports, earthquakes), requiring at least one irreplaceable clue from the prior 90 days while pruning easy direct-search items, unstable answers, and any item solved by one of three solvers within 30 minutes; authors log evidence chains for independent review.
+- **Search-dependence diagnostics:** Separate tests on older benchmarks disable tools, block gold evidence, and trace clue provenance; closed-book success shows retrieval was unnecessary on that attempt rather than proving training-set leakage.
+- **Compared to prior benchmarks:** Relative to BrowseComp, LiveBrowseComp adds recency and closed-book/evidence-blocking controls to separate prior memory from live discovery (e.g., combining recent short-film and studio clues to identify a title); this complements LoHoSearch's candidate-space difficulty, as recency neither guarantees hardness nor ensures permanent decontamination.
 
 [Source](https://arxiv.org/pdf/2605.28721v1)
 <!-- EVIDENCE:method:END -->
@@ -34,7 +45,11 @@ Editorial placement: BrowseComp is the direct reference; LiveBrowseComp adds rec
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-Search experiments use a RedSearcher-style scaffold, Serper with up to ten results, Jina goal-conditioned page retrieval and the stated auxiliary tools. Temperature is 0.7, top-p 0.9, with 256K context and a 250-step cap, no historical-summary compression, and forced final answers at the limit. Four independent attempts per question yield avg@4 mean accuracy and pass@4 at-least-once success. A GPT-OSS judge compares final short answers with references, allowing aliases and surface variation; it does not grade full reasoning or citation quality, and its exact model size is unspecified. The evidence-blocking pilot instead uses Qwen3-8B-Embedding retrieval over a corpus stripped of evidence/gold documents, retaining irrelevant/hard negatives and disabling additional internet access.
+Interpreting Tables 1 and 3 requires separating the main live-web search protocol from the fixed-index evidence-blocking pilot.
+
+- **Evaluation protocol & scaffold:** Search runs use a RedSearcher-style scaffold with Serper (up to 10 results), Jina goal-conditioned reading, and auxiliary tools at `temperature = 0.7`, `top-p = 0.9`, 256K context, and a 250-step cap (no summary compression; forced final answer at cap). Four runs yield `avg@4` mean accuracy and `pass@4` at-least-once success.
+- **Judge scope:** A GPT-OSS grader (exact size undisclosed) checks final short-answer equivalence allowing aliases, without grading reasoning chains or citations.
+- **Evidence-blocking pilot:** Switches to a `Qwen3-8B-Embedding` index over BrowseComp-Plus stripped of `evidence`/`gold` documents, retaining irrelevant and hard negatives with internet disabled.
 
 [Source](https://arxiv.org/pdf/2605.28721v1)
 <!-- EVIDENCE:setup:END -->
@@ -69,11 +84,9 @@ Source location: Table 1, p. 4; Appendix C.2, pp. 18–19 · [Source](https://ar
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, limitations and next experiment
 
-The recent set reduces closed-book performance for tested models without guaranteeing novelty for future models. Cross-benchmark score changes also involve domain, question and tool differences. Similar human solve rates—60/200 and 62/200 observations in Figure 6—are a reference, not randomization proving that all model loss comes from prior knowledge. Worse performance after evidence removal may reflect negative-document distraction or poor abstention; it does not establish that retrieval is valueless. Roughly half the questions concern films/entertainment, only one search backend is used, and ninety days is a heuristic rather than a known training cutoff.
-
-The main text describes shared tools, but Appendix C makes Python, Google Scholar and Maps model-dependent; closed-book reasoning modes and output budgets also differ. Figure 7 is labeled avg@4 while several static scores repeat earlier pass@4 values, and two bars are 2.0%, contradicting “all below 2%”; no gain is calculated from those mixed labels here. Appendix B requests structured yes/no output but describes an A/B first-character parser, requiring the actual scorer to be pinned. The evidence-blocking sample count is not explicit; that study uses the BrowseComp-Plus document index, not LiveBrowseComp’s live web.
-
-Retain fact dates, sources and web snapshots, repeat closed-book diagnostics, align actual tools/reasoning budgets and pin the scorer. Compare supporting, absent, irrelevant and adversarial-negative evidence on identical questions to separate discovery, evidence use and abstention. Calibrate refreshes with anchor questions and shared models.
+- **What the evidence supports & boundaries:** Recent items lower closed-book scores for current models without guaranteeing future novelty; cross-benchmark drops mix domain shifts (~half film/entertainment), task design, and tooling (similar human solve rates—60/200 vs. 62/200 in Figure 6—are descriptive, not causal); and evidence-blocked drops (e.g., MiniMax M2.5 44.5% → 8.0%) can reflect distractor interference or poor abstention rather than useless retrieval.
+- **Limitations & source discrepancies:** Appendix C reveals model-specific Python, Google Scholar, and Maps tools plus unequal closed-book budgets despite main-text claims of shared tools; Figure 7 labels bars `avg@4` while repeating `pass@4` numbers and showing two 2.0% bars (contradicting "all below 2%"); Appendix B asks for yes/no fields while describing an A/B first-char parser; evidence-blocking omits its exact sample size and runs on BrowseComp-Plus rather than LiveBrowseComp; and 90 days is a heuristic rather than a verified training cutoff.
+- **Remaining gap & next control:** Snapshot-pinned same-item evidence ablations and anchor-calibrated refreshes remain unmeasured; next, archive fact dates, sources, and snapshots, align tools, budgets, and scorer code, compare supporting, absent, irrelevant, and adversarial-negative contexts on identical items, and calibrate refreshes via anchor questions and shared models.
 
 [Source](https://arxiv.org/pdf/2605.28721v1)
 <!-- EVIDENCE:limitations:END -->

@@ -9,14 +9,23 @@
 [中文](browsecomp-plus.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/browsecomp-plus.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2025-08†` |
+| **Core Focus** | Recasts deep-research evaluation over a fixed, curated corpus to isolate retriever and agent contributions and improve fairness and reproducibility. |
+| **Evaluation Facets** | `Relevance and recall` · `Live and evolving corpora` · `Documents and corpora` · `Web and live search` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `LLM judge` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2508.06600) · [💻 Code](https://github.com/texttron/BrowseComp-Plus) · [📊 Results JSON](../data/results/browsecomp-plus.json) · [📚 Citations: 175](https://www.semanticscholar.org/paper/a1b1590452727b80805cf9c90d4a181856267794) |
+| **Related Benchmarks** | [MERRIN](merrin.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [BrowseComp](browsecomp.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-Read Sections 1–6, all analyses and ablations; appendices inspected: A–H, evidence mining, annotation example, excluded cases, search/judge prompts and costs; visual checks: Tables 4–5 rendered page 11. Not performed: No experiments rerun, no later-version reconciliation
-
-[arXiv v1 (2025-08-08) — arXiv v1, 2025-08-08; not asserted identical to ACL 2026 version](https://arxiv.org/pdf/2508.06600v1)
+- **Checked scope:** Main Sections 1–6 and Appendices A–H (evidence mining, annotation example, excluded cases, search/judge prompts, and API costs); Tables 4–5 visually verified on rendered page 11.
+- **Primary source:** [arXiv v1 (2025-08-08) — arXiv v1, 2025-08-08; not asserted identical to ACL 2026 version](https://arxiv.org/pdf/2508.06600v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -24,19 +33,28 @@ Read Sections 1–6, all analyses and ablations; appendices inspected: A–H, ev
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-It directly reuses BrowseComp questions while replacing the web with a fixed document collection and relevance labels. This better separates retriever, agent and interaction effects; the later ClimbMix projection challenges the ease of a small query-conditioned corpus.
+- **Compared to prior benchmarks:** BrowseComp-Plus reuses BrowseComp questions while replacing the live web with a frozen document collection and explicit relevance labels.
+- **Measurement shift:** Freezing the corpus separates retriever, agent, and interaction effects; the follow-up ClimbMix projection then asks whether a small query-mined corpus is overly easy.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Starting from 1,266 BrowseComp question–answer pairs, o3 searches for evidence with the answer supplied. Questions with scraping failures or unverifiable complete evidence chains are removed. Fourteen annotators mark supporting text spans, leaving 830 questions. GPT-4o decomposes the original questions for Google-based hard-negative mining, producing a deduplicated corpus of 100,195 documents. Evidence documents support clues, whereas gold documents directly or implicitly contain the final answer; their qrels are evaluated separately. Agents iteratively retrieve from this fixed corpus, receiving the first 512 tokens of each of the top five documents per call, then produce an answer, document citations and confidence.
+BrowseComp-Plus defines multi-turn retriever–agent interaction over a frozen, annotated document corpus as its core measurement object.
+
+- **Measurement object & construction:** Starting from 1,266 BrowseComp QAs, o3 mines clue sources with answers supplied; items with scraping failures or unverifiable chains are dropped, and 14 annotators mark supporting spans, yielding 830 questions.
+- **Frozen corpus & dual qrels:** GPT-4o decomposes queries for Google hard-negative mining into 100,195 deduplicated documents; `evidence` documents (supporting clues) and `gold` documents (containing the answer) are scored separately.
+- **Agent interface:** Agents query the fixed corpus iteratively—receiving the first 512 tokens of the top five hits by default—before emitting an answer, document citations, and confidence.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-All 830 questions share 100,195 fixed documents. BM25 uses Pyserini and dense retrieval Tevatron; defaults return five documents with 512 tokens each. GPT-5, o3 and gpt-oss use high reasoning in the main comparison. Search-R1 retains its training prompt while the others share a tool prompt. gpt-4.1 judges reference-answer equivalence. Exact dated agent snapshots and a common absolute stopping/token budget are not fully specified. The oracle supplies all labeled documents directly, causing fifty Qwen3-32B context overflows. API costs cover the full 830-question agent experiment, excluding retrieval infrastructure.
+Interpreting Tables 1, 4, and 5 requires preserving retrieval tooling, truncation interfaces, and cost boundaries.
+
+- **Evaluation protocol & retrievers:** All 830 questions share 100,195 documents using Pyserini BM25 and Tevatron dense retrieval, returning five 512-token previews per call. Main runs set GPT-5, o3, and gpt-oss to high reasoning effort; Search-R1 keeps its training prompt while others share a tool prompt, graded by `gpt-4.1` for reference equivalence.
+- **Under-specified controls:** Exact dated model snapshots and a common absolute stopping/token cap are not uniformly specified.
+- **Oracle & cost scope:** The oracle injects all labeled documents directly (causing 50 context overflows for Qwen3-32B), and reported API dollars reflect total 830-question agent spend excluding retrieval infrastructure.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -81,15 +99,16 @@ Source: Table 4 · [Paper](https://arxiv.org/pdf/2508.06600v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-Holding GPT-5 fixed, replacing BM25 with Qwen3-Embedding-8B raises accuracy from 55.90% to 70.12% and reduces mean search calls from 23.23 to 21.74. This supports a retriever effect under this corpus and interface, rather than a ranking against live BrowseComp or a claim that fewer calls guarantee lower total compute. Full-document reading is already tested: adding get-document raises GPT-4.1 accuracy from 35.42% to 43.61%, making the reading interface an important control variable.
+- **Retriever gains hold with the agent fixed:** Keeping GPT-5 high fixed, switching BM25 to `Qwen3-Embedding-8B` raises accuracy from 55.90% to 70.12% while reducing search calls (23.23 to 21.74); this applies strictly to this frozen corpus and interface rather than live BrowseComp or guaranteed lower total compute.
+- **Interface and search budget act as confounders:** Enabling `get-document` lifts GPT-4.1 accuracy from 35.42% to 43.61%, and raising `gpt-oss-20B` effort expands calls from 1.87 to 23.87, so reading access and search budgets must be controlled explicitly.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Selection by scrapability, answer verification and human effort changes the original 1,266-question population; 42 map-distance and 13 ambiguous questions are excluded. The first 512 tokens retain an answer in at least one gold document for 86.5% of questions, without guaranteeing visibility of every clue. The oracle condition changes both evidence selection and visible document length, so its entire gap cannot be assigned to ranking. Newly added corpus documents are unjudged and may be false negatives. The next test should fix total tokens, calls and reading access, use an independently sampled larger corpus with additional judgments, and cross agent and retriever choices.
-
-The selected results are directly reported in arXiv v1 Table 1; no equivalence with the later ACL 2026 version is assumed. Section 4.8.4 calls 9,771,311 documents roughly ten times 100,195, but the ratio is about 97.5. Preserve exact counts, not the stated multiplier. BM25 original Recall@1000 is 13.7 in Table 2 and 13.6 in Table 6. Main citation metrics have no complete formulas clarifying treatment of zero-citation outputs; document-level precision must not be labeled claim-level entailment accuracy.
+- **Limitations & confounders:** Filtering for scrapability, verification, and human effort alters the 1,266-question population (42 map-distance and 13 ambiguous items removed); 512-token previews retain an answer in at least one gold document for 86.5% of items without guaranteeing all clues; the oracle changes both selection and visible length; and expanded corpus documents remain unjudged.
+- **Source discrepancies:** Section 4.8.4 calls 9,771,311 documents roughly 10× 100,195 when the actual ratio is ~97.5×; BM25 `Recall@1000` is 13.7 in Table 2 vs. 13.6 in Table 6; and main citation metrics omit zero-citation formulas and reflect document-level precision rather than claim-level entailment.
+- **Remaining gap & next control:** Independently sampled large corpora and budget-matched cross-factor tests remain unmeasured; next, pin total tokens, call budgets, and full-document access over an independently sampled larger corpus with expanded relevance judgments.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [browsecomp](browsecomp.en.md) · [browsecomp-plus-cm](browsecomp-plus-cm.en.md)

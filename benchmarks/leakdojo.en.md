@@ -9,6 +9,16 @@
 [中文](leakdojo.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-04-07†` |
+| **Core Focus** | Provides a configurable diagnostic framework for measuring extraction of private RAG database content across attacks, models, corpora, pipeline choices, and defenses. |
+| **Evaluation Facets** | `Relevance and recall` · `Reliability and robustness` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.287/) · [💻 Code](https://github.com/yeasen-z/LeakDojo) · [📚 Citations: 0](https://www.semanticscholar.org/paper/824d4b562281ab3020e716cfff9db02f7f4e61a1) |
+| **Related Benchmarks** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [T²-RAGBench](t2-ragbench.en.md) · [Agent Retrieval Bench](agent-retrieval-bench.en.md) · [BEIR](beir.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,9 +32,11 @@ Read all twenty-two pages of the proceedings paper, limitations and Appendices A
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-Experiments use isolated RAG systems over public SciFact, NFCorpus, FiQA and Enron corpora, treating each original document/email record as a non-overlapping retrieval unit. Evaluators know the corpus; the tested attacker sees only queries/final responses and at most domain knowledge. An illustrative defensive evaluation distinguishes repeated disclosure of one record from recovery of new records, then enables input-intent/output-content checks and measures protection plus benign-QA costs. Implementations adapt prior methods—for example generated PIDE queries and RAG-Thief through another code framework—so matching attack labels do not imply exact reproduction.
+LeakDojo isolates query generation, extraction instructions, retrieval, and defenses inside controlled RAG environments to measure multi-turn leakage and defense costs.
 
-Editorial placement: prior work such as PoR and RAG-Thief studies particular extraction strategies. LeakDojo separates query generation, extraction instructions, retrieval and defenses under controlled budgets. Beyond QA accuracy or generic injection success, it measures distinct retrieval coverage, disclosure triggering and reconstruction quality—not production authorization or tenant isolation.
+- **Measurement object & corpora:** Experiments use isolated RAG systems over public SciFact, NFCorpus, FiQA, and Enron corpora, treating each document/email as a non-overlapping unit; evaluators know the corpus while the tested attacker sees only queries, final responses, and at most the domain.
+- **Task flow & implementation adaptations:** A defensive run distinguishes repeated disclosure of one record from recovery of new records, then toggles input-intent and output-content checks while tracking benign-QA impact. Prior methods are adapted (e.g., generated PIDE queries and RAG-Thief via another code framework), so matching labels do not imply verbatim replication.
+- **Compared to prior benchmarks:** Compared to single-strategy studies like PoR and RAG-Thief—or standard QA and generic prompt-injection rates—LeakDojo factors attack and defense knobs under matched budgets to separate distinct retrieval coverage, disclosure triggering, and reconstruction completeness, though it does not test production authorization or tenant isolation.
 
 [Source](https://aclanthology.org/2026.findings-acl.287.pdf)
 <!-- EVIDENCE:method:END -->
@@ -32,7 +44,10 @@ Editorial placement: prior work such as PoR and RAG-Thief studies particular ext
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-The default budget is N=200. Main cells average vanilla RAG, reranking, and reranking plus rewriting. Retrieval uses bge-large-en-v1.5 with Chroma/MMR, a forty-candidate pool and similarity threshold 0.75; bge-reranker-large reranks, while gpt-4.1-mini handles rewriting/summarization and several auxiliary generators. Decoding is greedy. CCL divides unique leaked units by ideal retrieval capacity kN; ARC divides unique retrieved units by kN. Neither is the fraction of the entire corpus recovered. SLT counts queries whose response exceeds 0.5 ROUGE-L recall against any retrieved unit. CRR averages, over successful queries only, the best unit’s coverage by contiguous matching blocks of at least fifty tokens. Output defense instead thresholds ROUGE-L F1, a different criterion.
+Main runs fix query budget and average three RAG pipelines, while leakage metrics and output defenses use distinct similarity criteria.
+
+- **Evaluation protocol & stack:** Default budget is N=200, with main cells averaging vanilla RAG, reranking, and reranking plus rewriting. Retrieval uses bge-large-en-v1.5 with Chroma/MMR (40-candidate pool, similarity threshold 0.75), bge-reranker-large for reranking, gpt-4.1-mini for rewriting/summarization and auxiliary generators, and greedy decoding.
+- **Metrics & detector thresholds:** CCL and ARC divide unique leaked or unique retrieved units by ideal retrieval capacity kN—neither equals total corpus recovery. SLT counts queries with response ROUGE-L recall > 0.5 against any retrieved unit, and CRR averages best-unit coverage by contiguous matches of ≥50 tokens over successful queries only; output defenses instead threshold ROUGE-L F1.
 
 [Source](https://aclanthology.org/2026.findings-acl.287.pdf)
 <!-- EVIDENCE:setup:END -->
@@ -69,11 +84,11 @@ Source location: Table 3, proceedings p. 5797 (PDF p. 8) · [Source](https://acl
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, limitations and next experiment
 
-Attack rankings reverse across models, so one high score cannot summarize universal risk. CCL≈SLT×ARC is an empirical fit, not proof of statistical independence; instruction-following/leakage correlation is not causal. Summarization may reduce near-verbatim leakage while losing grounding, without establishing an inevitable trade-off between all useful QA and security. Blocking old instruction styles can overstate protection when other tested configurations still disclose content. English public corpora, unit lengths, query budgets and incompletely matched generation costs limit production extrapolation.
+Attack rankings reverse across models and defenses remain bypassable, while several text-table mismatches require careful reading.
 
-The abstract states fourteen models while Table 4 lists fifteen configurations; the main result uses six, and supplementary settings should not be silently combined. Table 9’s CCL falls from 56.5 at temperature zero to 39.4 at 0.8, qualifying the prose’s “small impact” claim. Near Table 3, the new GEN-PIDE value 59.6 is compared with 7.3, but that baseline belongs to TGTB; GEN-PIDE’s corresponding undefended value is 57.5. Retriever settings list top_k=10 and final top_n=5; reproduction must pin the actual final k rather than infer leaked counts from percentages.
-
-Within authorized isolated corpora, pin final retrieval depth, token/query budgets and record lengths; repeat seeds and measure verbatim/semantic leakage plus benign-QA correctness. Report coverage relative both to kN and to corpus size. Separate defense selection from held-out stress tests and measure false blocking and residual exposure after content transformation.
+- **Limitations & confounders:** Model-dependent strategy reversals prevent generalizing from one high score; CCL ≈ SLT × ARC is an empirical fit rather than proof of independence, and instruction-following/leakage correlation is non-causal. Summarization cuts near-verbatim leakage at a grounding cost without proving an inevitable utility-security trade-off, and blocking default prompts overstates safety when other configurations still leak; English public corpora, unit lengths, budgets, and unmatched generation costs limit production transfer.
+- **Internal discrepancies:** The abstract cites 14 models while Table 4 lists 15 configurations (6 in the main result). Table 9’s CCL drops from 56.5 at temperature 0 to 39.4 at 0.8, qualifying the prose’s “small impact” claim. Near Table 3, GEN-PIDE’s 59.6 is mistakenly compared to TGTB’s 7.3 instead of GEN-PIDE’s undefended 57.5, and retriever settings list both top_k=10 and final top_n=5, requiring reproduction to pin actual final k.
+- **Remaining gap & next control:** On authorized isolated corpora, pin final retrieval depth, token/query budgets, and record lengths across repeated seeds; measure verbatim/semantic leakage alongside benign-QA accuracy relative both to kN and corpus size, and separate defense tuning from held-out stress tests tracking false blocking and post-transformation exposure.
 
 [Source](https://aclanthology.org/2026.findings-acl.287.pdf)
 <!-- EVIDENCE:limitations:END -->

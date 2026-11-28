@@ -11,22 +11,33 @@
 [中文](sgr-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/sgr-bench.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-05†` |
+| **Core Focus** | Benchmarks search agents when answer-bearing evidence appears only after the agent establishes the correct site-specific retrieval state. |
+| **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Web and live search` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.22219) · [📦 Data](https://huggingface.co/datasets/PKUAIWeb/SGR-BENCH) · [📊 Results JSON](../data/results/sgr-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/3f6def10f5444e66469fd5cd5d81800344096e53) |
+| **Related Benchmarks** | [MERRIN](merrin.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) · [Bright-Pro](bright-pro.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
 Read the stated version’s complete main text and available appendices and checked selected results; no independent experiment reproduction.
 
-Read Sections 1–5 and Appendices A–K, including metric formulas, tool restrictions, six cases, all error analyses and output-cardinality analysis; visually checked Table 3. References are not treated as experimental content.
-
-[arXiv 2605.22219v1 · 2026-05-21](https://arxiv.org/pdf/2605.22219v1)
+- **Checked scope:** Main Sections 1–5 and Appendices A–K (metric formulas, tool restrictions, six cases, error analyses, and output-cardinality analysis); Table 3 visually checked. References are excluded from experimental evidence.
+- **Primary source:** [arXiv 2605.22219v1 · 2026-05-21](https://arxiv.org/pdf/2605.22219v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-The 100 tasks comprise fifty underlying problems with two paired formulations: one supplies explicit retrieval constraints and the other emphasizes the goal. Each pair shares its target site, reference and output schema. Six source families cover twelve public ecosystems, with ordered-table answers. Sites are selected from Wikipedia external links with Qwen-Plus prioritization; ChatGPT-5.2 Pro assists drafting before human solving, state-necessity and shortcut checks. Filtering retains tasks where a baseline makes partial progress, conditioning the distribution on that baseline. One concrete failure changes medical OR doctor to medical bills OR doctors, producing analyzable records for the wrong population.
+SGR-Bench pairs specialist-portal retrieval-state control with ordered-table extraction as its joint measurement object.
 
-Editorial placement: BrowseComp emphasizes discovering answer evidence; SGR-Bench additionally requires configuring specialist-site filters, hierarchies and scope to recover structured rows. It adds retrieval state and row-bound constraints. Compared with general web interaction tasks, the endpoint remains information extraction rather than arbitrary website changes.
+- **Measurement object & construction:** The 100 tasks encode 50 underlying problems under paired formulations (one explicit about retrieval constraints, one goal-oriented), sharing target site, reference answer, and ordered-table schema across six source families and 12 public data ecosystems.
+- **Site selection & filtering:** Sites come from Wikipedia external links prioritized with Qwen-Plus; ChatGPT-5.2 Pro assists drafting before human solving, state-necessity, and shortcut checks. Retaining items with partial baseline progress conditions the distribution on that baseline (e.g., altering `medical OR doctor` to `medical bills OR doctors` yields plausible records for the wrong cohort).
+- **Compared to prior benchmarks:** Relative to BrowseComp's evidence discovery, SGR-Bench requires configuring portal filters, hierarchies, and scope to recover structured rows; unlike general web-action suites, the endpoint remains information extraction rather than arbitrary site mutations.
 
 [Source](https://arxiv.org/pdf/2605.22219v1)
 <!-- EVIDENCE:method:END -->
@@ -34,7 +45,11 @@ Editorial placement: BrowseComp emphasizes discovering answer evidence; SGR-Benc
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-Eight CLI systems are limited to Serper search, webpage fetching and PDF reading. Tasks use isolated sessions, medium effort, a 6,000-second cap and a 3,000-second no-progress stall threshold. Commercial products are separately tested through their web interfaces, not the same tool configuration. Reviewer-defined alias, date and unit canonicalization precedes deterministic scoring without filling omissions or correcting facts. Item-F1 is twice the number of correct fields divided by total reference and predicted fields; Row-F1 applies the same formula to fully correct rows. P.O.A. scores relative order among shared rows, assigning zero when fewer than two are shared. Overall scores average tasks rather than binary passes; repeats and variance are not fully reported.
+Interpreting SGR-Bench requires tracking the CLI evaluation protocol, normalization rules, and separate structured-output metrics.
+
+- **Evaluation protocol & controls:** Eight CLI systems are restricted to Serper search, webpage fetching, and PDF reading in isolated sessions at medium effort, with a 6,000-second timeout and 3,000-second stall cap. Commercial products tested manually via web UIs are not protocol-matched.
+- **Deterministic scoring:** Reviewer-defined alias, date, and unit canonicalization precedes scoring without filling missing values or repairing errors. Item-F1 scores fields, Row-F1 scores complete rows, and P.O.A. evaluates pairwise order over shared rows (zero if fewer than two match).
+- **Aggregation note:** Overall scores average across tasks rather than reporting binary task pass rates; repeat counts and variance are incompletely reported.
 
 [Source](https://arxiv.org/pdf/2605.22219v1)
 <!-- EVIDENCE:setup:END -->
@@ -70,11 +85,10 @@ Source location: Appendices G–H, Table 4, pp. 20–21 · [Source](https://arxi
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, limitations and next experiment
 
-The gap between field and complete-row scores motivates explicit constraint binding, but cannot alone establish state control as the unique causal bottleneck. The manual audit covers eight models on twenty-two sampled task slots: 176 trajectories, including 156 failures. Each failure receives its earliest unrecoverable cause; commercial systems and vulnerability-database tasks are absent. Stable public-source selection, assisted construction and modest scale limit generalization. The complete batch runner and trajectory corpus are not released, so single-case instructions do not constitute complete experimental reproducibility.
-
-The CLI is not identical across models: GPT-5.5 uses Codex CLI and the others Claude Code, with controlled external retrieval tools, prompts and time caps. The original claim that explicit guidance significantly reduces difficulty is too strong: some models score higher on goal-oriented tasks and no significance test is reported. Figure 5 labels the scholarly sample as 62 versus 64 in Table 5; Figure 7’s cardinality sample counts and values differ from surrounding prose and are not used here.
-
-Fix page snapshots and models, separately supply the correct site, retrieval state and complete evidence, and compare structured APIs with page access over the same data. Use paired inference over fifty task pairs and report field, row and order scores alongside time and tool calls.
+- **What the evidence supports:** Large gaps between Item-F1 and Row-F1 (e.g., 66.18% vs. 43.37% for GPT-5.5) motivate row-bound constraint evaluation, though F1 gaps alone do not establish state control as the sole causal bottleneck.
+- **Limitations & confounders:** The manual failure audit covers 22 slots × 8 models (176 runs, 156 failures), assigning one earliest unrecoverable cause while excluding commercial systems and vulnerability databases; public-site selection, assisted drafting, modest scale, and unreleased batch runners and trajectory logs limit generalization and reproduction.
+- **Controller mismatch & source discrepancies:** GPT-5.5 runs on Codex CLI whereas others use Claude Code; the claim that explicit guidance significantly lowers difficulty overreaches (some models score higher on goal-oriented prompts with no significance test); Figure 5 labels scholarly samples as 62 vs. 64 in Table 5, and Figure 7 cardinality figures conflict with surrounding prose and are omitted here.
+- **Remaining gap & next control:** Matched API-versus-page access and paired statistical tests remain unmeasured; next, freeze page snapshots and models, supply site, retrieval state, and full evidence incrementally, run paired inference on the 50 problem pairs, and report item, row, order, time, and call budgets together.
 
 [Source](https://arxiv.org/pdf/2605.22219v1)
 <!-- EVIDENCE:limitations:END -->

@@ -11,6 +11,16 @@
 [中文](lifebench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-03†` |
+| **Core Focus** | Evaluates long-horizon multi-source memory spanning declarative and non-declarative information such as habits and procedures. |
+| **Evaluation Facets** | `Long-term recall` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.03781) · [💻 Code](https://github.com/1754955896/LifeBench) · [📚 Citations: 7](https://www.semanticscholar.org/paper/33284572e05aa5a0426c54312abdbc26738a0255) |
+| **Related Benchmarks** | [LongMemEval-V2](longmemeval-v2.en.md) · [CAME-Bench](came-bench.en.md) · [MEMLENS](memlens.en.md) · [WorldMemArena](worldmemarena.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,19 +34,25 @@ Read all 28 pages: §§1–5 and Appendices A–H, including synthesis algorithm
 <!-- EVIDENCE:method:START -->
 ## Method and measurement
 
-DeepSeek-R1 expands survey-informed personas into yearly plots, nested events, daily activities and phone traces. A second agent checks time, location and travel feasibility; the benchmark then asks questions grounded in those records. Questions test extraction, multi-hop reasoning, temporal updates, inferred habits/preferences and abstention. Evidence gaps are filled by generating additional phone records after question creation (§3.2.5). This is controlled synthetic QA, not demonstrated real-user personalization.
+LifeBench synthesizes multi-source yearly phone and life records to evaluate extraction, temporal updating, and habit inference over heterogeneous traces.
 
-A source example asks about a person’s first time caring for a neighbor’s cat: the reference distinguishes initial nervousness and awkwardness from later confidence. Retrieving the event alone can miss the state that the question asks about (Table 4).
+- **Measurement object & construction:** DeepSeek-R1 expands survey-informed personas into yearly plots, nested events, daily activities, and phone traces; a second agent checks time, location, and travel feasibility before question creation covering extraction, multi-hop reasoning, temporal updates, inferred habits/preferences, and abstention, with extra phone records generated to fill evidence gaps (§3.2.5). This is controlled synthetic QA rather than demonstrated real-user personalization.
+- **Illustrative item:** Asked about a person’s first time caring for a neighbor’s cat, the reference distinguishes initial nervousness and awkwardness from later confidence, so retrieving the event alone can miss the targeted psychological state (Table 4).
 
 ### Measurement genealogy
 
-LoCoMo and LongMemEval center on conversational histories; Mem-Pal adds application logs. LifeBench moves the observable evidence to dense, heterogeneous life records, making cross-source aggregation and inferred habits explicit. Its next coordinate is time-correct, revisable personalization on less scripted records, rather than a larger synthetic history alone.
+- **Compared to prior benchmarks:** Compared with dialogue-centered LoCoMo and LongMemEval and application-log Mem-Pal, LifeBench expands observable evidence to dense, heterogeneous life records, making cross-source aggregation and inferred habits explicit measurement targets.
+- **Remaining gap:** Time-correct, revisable personalization on less scripted records remains unmeasured beyond longer synthetic histories.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-Ten synthetic users, one year each; 2,003 questions: 517 multiple-choice and 1,486 short-answer. GPT-5.1-Mini handles memory, answering and grading; text-embedding-3-small supplies embeddings. Structured records become textual summaries in LoCoMo-compatible inputs; monthly ground-truth summaries are excluded. Retrieval caps, temperatures, repeats and exact ingestion cutoffs are unspecified (§4.2; Appendix H.5).
+The evaluation protocol specifies user volume, shared models, and unreported parameters (§4.2; Appendix H.5):
+
+- **Scale & denominators:** Ten synthetic users (one year each) yield 2,003 questions: 517 multiple-choice and 1,486 short-answer.
+- **Evaluation protocol & models:** GPT-5.1-Mini handles memory, answering, and grading with text-embedding-3-small embeddings; structured records are converted into LoCoMo-compatible textual summaries while monthly ground-truth summaries are excluded.
+- **Unreported controls:** Retrieval caps, temperatures, repeat counts, and exact ingestion cutoffs are unspecified.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -57,11 +73,15 @@ Source: [Figure 7, p.8; Table 2, p.6](https://arxiv.org/pdf/2603.03781v1)
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-Overall ranking hides the non-declarative reversal in the preceding table. Shared answering/judging models and summary preprocessing constrain attribution; the synthetic-history generator is a different model. Chinese-adult personas limit coverage; synthetic health traces are explicitly non-clinical. Figure 9 provides coarse per-user costs, not standardized latency. Architectural explanations in §4.3 lack matched component ablations.
+Overall rankings hide non-declarative reversals, while shared models, summary preprocessing, and missing ablations restrict architectural attribution.
+
+- **Slice reversal & attribution limits:** Hindsight outperforms MemOS on the non-declarative slice despite trailing overall; shared answering/judging models and summary preprocessing constrain attribution (even though the history generator is a separate model), and §4.3 architectural explanations lack matched component ablations.
+- **Coverage & cost boundaries:** Chinese-adult personas limit population coverage, synthetic health traces are explicitly non-clinical, and Figure 9 reports coarse per-user cost estimates rather than standardized latency.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- EVIDENCE:next:START -->
 ## Next experiment
 
-Enforce and publish timestamp cutoffs. Compare raw records, supplied summaries and source-shuffled summaries with fixed retrieval tokens; add an independent blinded judge and user-clustered intervals. Test whether inferred habits remain useful after explicit corrections.
+- **Remaining gap & controls:** Enforce and publish timestamp cutoffs; fix retrieval token budgets to compare raw records, supplied summaries, and source-shuffled summaries.
+- **Judging & revision checks:** Add an independent blinded judge with user-clustered intervals, and test whether inferred habits remain useful after explicit user corrections.
 <!-- EVIDENCE:next:END -->

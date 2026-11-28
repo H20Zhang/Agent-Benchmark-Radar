@@ -11,6 +11,16 @@
 [中文](inmind.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07-27†` |
+| **Core Focus** | Tests whether an agent retrieves a personal fact when its relevance to a later query is mediated by world knowledge rather than semantic similarity. |
+| **Evaluation Facets** | `Long-term recall` · `User state and personalization` · `Conversation and long histories` · `Retrieval quality` · `Deterministic metric` · `LLM judge` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.24368) · [💻 Code](https://github.com/imlrz/InMind) · [📚 Citations: 0](https://www.semanticscholar.org/paper/1654c6adad236d9cb98d8b2d76264a3c82962515) |
+| **Related Benchmarks** | [PerMemSafe](permemsafe.en.md) · [LoCoMo-Plus](locomo-plus.en.md) · [MemoryArena](memoryarena.en.md) · [ImplicitMemBench](implicitmembench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -26,19 +36,21 @@ The tables reorganize selected sourced facts. The title-level historical referen
 <!-- EVIDENCE:method:START -->
 ## Measurement, method and comparison
 
-Each item pairs a personal fact with a direct recall query and an indirect query requiring an unstated world-knowledge bridge. Content filtering removes obvious lexical/semantic cues; expert review checks relevance and correctness. Compare direct recall, whether the actual answer context contains the target, and whether the answer applies it.
+InMind tests whether a system that recalls a personal fact directly can also apply it in an indirect query without lexical overlap.
 
-[Primary source](https://arxiv.org/html/2607.24368v1)
-A paper case illustrates the gap: the system recalls a tree-nut allergy on direct request but fails to apply it during an indirect dessert recommendation. The challenge is surfacing a fact whose wording is unlike the current question.
-
+- **Measurement object:** Each item pairs a personal fact with a direct recall query and an indirect query requiring an unstated world-knowledge bridge; content filtering removes obvious lexical/semantic cues, and expert review checks relevance and correctness.
+- **Three observation layers:** Evaluation separately tracks direct recall, whether the actual answer context contains the target fact (target recall), and whether the generated response applies it.
+- **Illustrative case:** In a paper case, the system recalls a tree-nut allergy when asked directly but fails to apply it during an indirect dessert recommendation, highlighting the challenge of surfacing a fact worded unlike the current query ([Primary source](https://arxiv.org/html/2607.24368v1)).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and denominators
 
-125 English tasks across 10 domains: 113 public-source grounded and 12 expert-authored. One fixed 47-session LongMemEval-s background trace. GPT-5-mini answers and judges all tasks; most memory builders use GPT-4o-mini. Naive RAG retrieves five raw chunks; A-Mem retrieves ten, while other budgets differ. Always-in-State uses a GPT-5-mini updater with a 200-line/25,000-byte state budget.
+All configurations share one background trace, while retrieval budgets and state-update models differ across systems ([Setup source](https://arxiv.org/html/2607.24368v1)).
 
-[Setup source](https://arxiv.org/html/2607.24368v1)
+- **Tasks and background:** 125 English tasks across 10 domains (113 public-source grounded, 12 expert-authored), embedded into one fixed 47-session LongMemEval-s trace.
+- **Evaluation protocol & models:** GPT-5-mini answers and judges all tasks; most memory builders use GPT-4o-mini.
+- **Budget differences:** Naive RAG retrieves 5 raw chunks, A-Mem retrieves 10, and other budgets differ; Always-in-State uses a GPT-5-mini updater with a 200-line/25,000-byte state budget.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -90,13 +102,12 @@ Fact source: Appendix 14.2 human audit · [Source](https://arxiv.org/html/2607.2
 <!-- EVIDENCE:limitations:START -->
 ## Limitations, remaining gaps and next experiment
 
-The selected results expose a substantial direct-recall versus indirect-use gap on deliberately difficult associations. They do not establish how often such failures occur in normal traffic or prove one architecture universally superior. The 84.0% backbone is a model-conditioned reference, not a hard ceiling; the answer-only post-hoc metric is separate from the main application metric.
+The selected results expose a substantial direct-recall versus indirect-use gap on deliberately difficult associations, without establishing everyday failure rates or universal architecture rankings ([Primary evidence](https://arxiv.org/html/2607.24368v1)).
 
-The main text describes 38 subsequent sessions broadly, but appendices document prebuilt-bank/raw-target paths for A-Mem and HippoRAG 2. Do not describe every row as the same longitudinal ingestion intervention. Compared with explicit-recall cases in LongMemEval, this benchmark separately controls indirect use requiring a world-knowledge bridge.
-
-Pair with LongMemEval for explicit recall, then freeze a memory bank and answerer while varying retrieval expansion or an equally budgeted visible-state policy. Report target recall and application separately, audit false positives, and match updater model and target exposure before attributing causality.
-
-[Primary evidence](https://arxiv.org/html/2607.24368v1)
+- **Limitations & confounders:** The 84.0% backbone score is a model-conditioned reference rather than a hard ceiling, and the answer-only post-hoc metric must stay separate from the main application metric.
+- **Ingestion path mismatch:** Although the main text describes 38 subsequent sessions broadly, appendices document prebuilt-bank/raw-target paths for A-Mem and HippoRAG 2, so not every row represents the same longitudinal ingestion intervention.
+- **Compared to prior benchmarks:** Relative to explicit-recall cases in LongMemEval, InMind separately isolates indirect use requiring a world-knowledge bridge.
+- **Remaining gap & next control:** Pair with LongMemEval for explicit recall, freeze a memory bank and answerer while varying retrieval expansion or an equally budgeted visible-state policy, report target recall and application separately with false-positive audits, and match updater model and target exposure before attributing causality.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- RESEARCH-DECISION:START -->

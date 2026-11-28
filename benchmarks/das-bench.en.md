@@ -9,6 +9,16 @@
 [中文](das-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-07` |
+| **Core Focus** | Academic-survey benchmark and evaluator that score literature coverage, taxonomy, claims, citations, discourse, and rendered artifact quality. |
+| **Evaluation Facets** | `Trajectory diagnosis` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Answer quality` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.18034) · [💻 Code](https://github.com/ZhikaiXu24/DAS) · [📦 Data](https://huggingface.co/datasets/ZhikaiXu24/DAS-Bench) · [📚 Citations: 0](https://www.semanticscholar.org/paper/7501a0a02474c5bff9be48510878ed1560ad4ca8) |
+| **Related Benchmarks** | [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [GISA](gisa.en.md) · [MC-Search](mc-search.en.md) · [ClaimProbe](claimprobe.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,9 +32,11 @@ Read all thirty-five pages and Appendices A–H, including metadata extraction/a
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-DAS-Bench fixes thirty survey topics, twenty-one CS and nine interdisciplinary, requiring complete English survey PDFs. DAS extracts eight groups/twenty-five fields, retrieves candidates, and grounds taxonomy planning in those candidates rather than topic alone. Each paper is routed to at most three sections. Paragraph planning precedes explicit claim/citation groups and drafting. For example, a retrieval-method section first organizes sparse/dense/hybrid families; papers support both methods and limitations. A missing comparison condition can trigger replanning of one paragraph’s claims and draft rather than whole-corpus retrieval. Review selects acceptance, direct paragraph edits, paragraph replanning or section replanning; finalization builds figures, BibTeX and LaTeX and compiles the manuscript.
+DAS-Bench fixes 30 survey topics (21 CS, 9 interdisciplinary) and requires complete compiled English survey PDFs to evaluate evidence grounding, organization, and deliverable quality.
 
-Editorial placement: AutoSurvey/SurveyForge connect retrieval, outlines and survey writing, while DeepSurvey already includes full-paper analysis and section evidence. DAS adds reusable paper representations, explicit writing states and scoped state reactivation. Evaluation extends beyond answer/citation quality to taxonomy, hierarchical discourse and rendered manuscripts. This motivates a measurable design, not proof of a generally superior shared data layer or of every component’s necessity.
+- **Measurement object & construction:** DAS extracts 8 groups / 25 fields per paper, retrieves candidates, grounds taxonomy planning directly in retrieved candidates rather than topics alone, and routes each paper to at most 3 sections. Paragraph planning defines explicit claim/citation groups before drafting, followed by figure, BibTeX, and LaTeX assembly.
+- **Scoped state reactivation:** In a retrieval-method section organized by sparse/dense/hybrid families, if review flags a missing comparison condition, the system can replan just that paragraph’s claims and draft rather than re-retrieving the whole corpus; semantic review chooses among accept, direct paragraph edit, paragraph replan, or section replan.
+- **Compared to prior benchmarks:** Compared to AutoSurvey/SurveyForge (retrieval-outline-writing pipelines) and DeepSurvey (full-paper analysis with section evidence), DAS adds reusable paper representations, explicit writing states, and scoped state reactivation while extending scoring to taxonomy, hierarchical discourse, and rendered manuscripts—without proving a shared data layer is universally superior or every module necessary.
 
 [Source](https://arxiv.org/pdf/2608.18034v1)
 <!-- EVIDENCE:method:END -->
@@ -32,7 +44,10 @@ Editorial placement: AutoSurvey/SurveyForge connect retrieval, outlines and surv
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-Reproducible systems share Qwen3.5-397B-A17B-FP8 but retain native workflows and available literature resources. Systems lacking reproducible retrieval receive the same three hundred candidates as DAS; closed systems retain native search/configuration, so the full comparison is not uniformly controlled. DAS retrieves up to one thousand papers and uses three hundred for taxonomy/routing. Parsed-source access is capped at one request per paragraph/two per section; review permits three rounds and drafting/checking six attempts per paragraph. DAS-Eval equally averages sixteen 1–5 criteria: four each for Balanced Scholarly Citation Quality (BSC), Taxonomic Synthesis Quality (TSQ), Hierarchical Discourse Quality (HDQ), and Manuscript Assembly Reliability (MAR). These are rubric scores, not accuracy. The main judge shares the generation backbone at temperature 0.2; Kimi K2.6 rejudges at 0.6. Citation judgments trust evidence cards only, missing evidence is unassessable rather than an error, and long-document MAR uses sampled pages. A twelve-hour failure to produce a PDF receives no quality score, not zero.
+Reproducible baselines share a backbone under a 16-criterion 1–5 rubric, though literature pools and pipelines are not uniformly matched.
+
+- **Evaluation protocol & controls:** Reproducible systems share Qwen3.5-397B-A17B-FP8 while keeping native workflows and corpora (systems lacking reproducible retrieval share DAS’s 300 candidates); closed systems retain native search and settings, preventing full-stack parity. DAS retrieves up to 1,000 papers, routes 300, caps parsed-source revisits at 1/paragraph and 2/section, and allows 3 review rounds and 6 drafting checks per paragraph.
+- **Rubric & judge rules:** DAS-Eval equally averages 16 criteria (1–5 scale, not accuracy): four each for Balanced Scholarly Citation Quality (BSC), Taxonomic Synthesis Quality (TSQ), Hierarchical Discourse Quality (HDQ), and Manuscript Assembly Reliability (MAR). The main judge shares the generation backbone (temperature 0.2) with Kimi K2.6 rejudging (0.6); citation checks rely solely on evidence cards (missing cards are unassessable, not errors), long-manuscript MAR samples pages, and 12-hour PDF timeouts receive no score rather than zero.
 
 [Source](https://arxiv.org/pdf/2608.18034v1)
 <!-- EVIDENCE:setup:END -->
@@ -68,11 +83,11 @@ Source location: Table 4 and Appendix F.3, PDF pp. 9,31–32 · [Source](https:/
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, limitations and next experiment
 
-DAS leads matched-topic comparisons, but its displayed 4.34 tie with human surveys does not establish interchangeability: human references were not generated from identical inputs, and assessors do not verify every domain claim. Three external experts specialize in AI/survey assessment rather than each non-CS field. Cross-judge submetric correlation is moderate (overall ρ=0.507); shared generator/judge and metadata can introduce correlated bias. The semantic Reviewer does not read sources, and deterministic checks verify syntax/identifiers rather than entailment. Components trade dimensions: removing candidate-grounded taxonomy yields 4.35 versus full DAS 4.34. Runtime excludes full offline-lake construction; DAS 1.49 hours versus Naive RAG 0.20 reflects different execution structures, not pure model speed.
+DAS leads matched topics, yet shared-judge bias, lossy corpus parsing, and unreleased core code constrain how far claims generalize.
 
-DAS-2M’s roughly two million is acquisition scale; 1.53 million papers survive deduplication/parsing. After PDF parsing, preprocessing removes HTML tables, images and trailing reference/appendix material, disables formula recognition and truncates long inputs: this is not a lossless full-evidence lake. Monthly ingestion appends new papers without guaranteeing automatic replacement of older versions. In the twenty-paper model audit, only 16/20 evaluation-result domains are correct; structural validity is not factual reliability. The official repository still marks core method implementation as pending, distinct from the paper’s references to accompanying code materials: [release status](https://github.com/ZhikaiXu24/DAS).
-
-Independently audit source-level numerical, conditional and attribution errors with subject specialists rather than recycling the same evidence cards. Match candidate pools, backbone, total tokens and visual budgets; report scholarly scores without MAR plus utility including timeouts. Stress shared representations with stale versions, conflicting sources and incremental updates, then amortize offline extraction cost when measuring cross-topic reuse.
+- **Limitations & confounders:** A displayed 4.34 tie with human surveys does not imply human interchangeability (human surveys were not written from identical inputs, and assessors do not verify every domain claim), and the three external reviewers cover AI/survey research rather than all nine non-CS fields. Cross-judge correlation is moderate (overall ρ=0.507) with shared-model/metadata risk; the semantic Reviewer never reads source papers, deterministic checks do not prove entailment, removing candidate-grounded taxonomy raises total score to 4.35, and 1.49h vs. 0.20h Naive RAG runtime excludes offline lake construction.
+- **Data-layer & release status:** DAS-2M acquires ~2M papers but retains 1.53M after deduplication/parsing; preprocessing strips HTML tables, images, and trailing references/appendices, disables formula recognition, and truncates long texts, while monthly appends do not guarantee version replacement. Only 16/20 audited evaluation-result fields are accurate, and the official repo still marks core method code as pending: [release status](https://github.com/ZhikaiXu24/DAS).
+- **Remaining gap & next control:** Replace circular evidence-card judging with source-level specialist audits of numerical, conditional, and attribution errors; match candidate pools, backbone, total tokens, and visual budgets, report scholarly scores without MAR plus timeout-penalized utility, and test stale versions, conflicting sources, and amortized offline cost.
 
 [Source](https://arxiv.org/pdf/2608.18034v1)
 <!-- EVIDENCE:limitations:END -->

@@ -9,6 +9,16 @@
 [中文](memlens.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-14†` |
+| **Core Focus** | Compares long-context vision-language models and memory-augmented agents on multimodal multi-session memory under controlled context lengths. |
+| **Evaluation Facets** | `Long-term recall` · `State update` · `Multimodal memory` · `Memory-driven action` · `Conversation and long histories` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.14906) · [💻 Code](https://github.com/xrenaf/MEMLENS) · [📦 Data](https://huggingface.co/datasets/xiyuRenBill/MEMLENS) · [📚 Citations: 1](https://www.semanticscholar.org/paper/c868704871d238746bbb3b6c3b5549979558d41b) |
+| **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [LongMemEval](longmemeval.en.md) · [LongMemEval-V2](longmemeval-v2.en.md) · [LoCoMo](locomo.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,17 +32,25 @@ Read all 63 pages, main §§1–5 and Appendices A–I, including every publishe
 <!-- EVIDENCE:method:START -->
 ## Method and measurement
 
-A fixed question and its evidence sessions are embedded into progressively longer, timestamped histories. Images are selected before dialogue generation; entity names are abstracted so text often cannot identify the visual referent. QA covers extraction, cross-session aggregation, temporal reasoning, four-step updates and abstention (§3). In the hat-preference example, successive images anchor changing preferences; the final hat image determines the current value, so recalling an earlier attractive hat fails (Figure 14). This is offline QA over frozen histories, not an online write/delete test.
+MEMLENS embeds fixed visual questions and evidence sessions inside progressively longer timestamped histories to test visual-memory decay under controlled context lengths.
+
+- **Measurement object & construction:** Images are selected before dialogue generation and entity names are abstracted so text rarely identifies the visual referent alone; QA covers extraction, cross-session aggregation, temporal reasoning, four-step updates, and abstention (§3). This is offline QA over frozen histories, not an online write/delete test.
+- **Illustrative item:** In the hat-preference case, successive images anchor changing preferences so only the final hat image determines the active answer (Figure 14).
 
 ### Measurement genealogy
 
-LongMemEval supplies the five-ability conversational template, MMLongBench supplies multimodal length accounting, and LoCoMo/Mem-Gallery provide multi-session precedents. MEMLENS adds evidence-image removal controls and shared length conditions. Its comparison is between specified deployed pipelines, not an architecture-only experiment.
+- **Compared to prior benchmarks:** Compared with LongMemEval’s five-ability conversational template, MMLongBench’s multimodal length accounting, and multi-session precedents (LoCoMo, Mem-Gallery), MEMLENS adds evidence-image removal controls and shared length tiers.
+- **Comparison scope:** Comparisons evaluate end-to-end deployed pipelines rather than architecture-only isolations.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-The full set has 789 questions. Direct LVLMs use 32K/64K/128K; seven memory agents use a fixed, seed-42 stratified 195-question subset through 256K. Table 16 rescored direct models on those same IDs. Text-only agents receive BLIP-2 captions; M3-Agent receives session composites; M2A/M3C retain embeddings. Qwen3-VL-235B-A22B-Instruct judges binary answers, with independent and human audits. Outputs over 500 parsed words are auto-zeroed; generation caps are 2,048 direct/16,384 thinking tokens. Native image-token accounting, decoding temperatures and agent retrieval budgets are not fully enumerated.
+The evaluation protocol specifies split denominators, system input interfaces, and judging rules:
+
+- **Scale & shared subset:** The full benchmark has 789 questions; direct LVLMs run at 32K / 64K / 128K, while seven memory agents run on a fixed seed-42 stratified 195-question subset up to 256K (Table 16 rescores direct models on those same IDs).
+- **Input interfaces:** Text-only agents receive BLIP-2 captions, M3-Agent receives session composites, and M2A / M3C retain embeddings; native image-token accounting, decoding temperatures, and agent retrieval budgets are not fully enumerated.
+- **Evaluation protocol & judge:** Qwen3-VL-235B-A22B-Instruct judges binary correctness (with independent and human audits); outputs exceeding 500 parsed words are auto-zeroed, with generation caps of 2,048 (direct) / 16,384 (thinking) tokens.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -54,11 +72,15 @@ Source: [Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12,
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-The evidence-image ablation covers 634 questions, not all 789, and uses isolated gold facts rather than full histories. Adapter loss, retrieval, backbone and post-training differ jointly; neither score gaps nor error labels isolate their causal contributions. M3-Agent can reread composites, contrary to the blanket claim that all agents lose pixel access. Table 21 and §G.6 use noncanonical scores; some Table 14/16 category totals also fail to reconstruct their stated overall values. Judge rules change closed-form rankings and over-credit answers, so “no leaderboard reordering” is too strong. Four length points do not establish continuous memory safety.
+Partial ablation scope, bundled pipeline factors, and table-total discrepancies bound architectural attribution and rank-stability claims.
+
+- **Ablation & attribution limits:** Evidence-image ablation tests 634 items (not all 789) on isolated gold facts rather than full histories; adapter loss, retrieval, backbone, and post-training vary jointly so neither gaps nor error tags isolate a single cause, and M3-Agent can reread composites—contradicting the blanket claim that all agents lose pixel access.
+- **Aggregation & judge caveats:** Table 21 and §G.6 use noncanonical scores and some Table 14/16 category totals fail to reconstruct stated overall figures; LLM judging alters closed-form rankings and over-credits answers (making “no leaderboard reordering” too strong), and four length points do not establish continuous memory safety.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- EVIDENCE:next:START -->
 ## Next experiment
 
-First reconcile per-item outputs, denominators and all derived totals. On the common 195 IDs, hold checkpoint and answer budget fixed and vary only original pixels, fixed captions and retrievable raw-image pointers. Audit retrieval using all required sessions, not a 0.5-recall threshold; report exact-match, judge and human disagreement together with ingestion cost and retained bytes.
+- **Remaining gap & reconciliation:** Reconcile per-item outputs, denominators, and derived totals first; on the shared 195 IDs, hold checkpoint and answer budget fixed while varying only native pixels, fixed captions, and retrievable raw-image pointers.
+- **Retrieval & cost audit:** Audit retrieval against all required sessions rather than a 0.5-recall cutoff, reporting exact-match, judge/human disagreement, ingestion cost, and retained bytes.
 <!-- EVIDENCE:next:END -->

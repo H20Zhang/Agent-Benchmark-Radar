@@ -9,6 +9,15 @@
 [中文](icm-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-03` |
+| **Core Focus** | Tests person-linked recall, cross-episode identity retrieval and long-term profile inference over a synthetic multimodal life album. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.04438) · [💻 Code](https://github.com/Shidu-Ren/ICM-Bench) · [📦 Data](https://huggingface.co/datasets/ryanren0330/ICM-Bench) |
+| **Related Benchmarks** | [DynamicMem](dynamicmem.en.md) · [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -26,16 +35,20 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-ICM-Bench follows six recurring synthetic adults through a year-long life album, asking about person-linked events, cross-clip associations and accumulated habits or relationships. Planning specifies identities and evidence before rendering and voice synthesis; two authors then verify each question against permitted video. The 839 clips include a shared face–voice calibration clip without names and 838 dated memory clips. Recall/Retrieval use question-specific prefixes; Profile uses the full timeline. Gold IDs, answers, evidence annotations and named transcripts are withheld.
+ICM-Bench follows six recurring synthetic adults across a year-long video life album to evaluate identity-centric organization of cross-time multimodal evidence.
 
-Editorial placement: Broad M3-Bench QA changes little when face processing or face–voice links are removed. ICM-Bench instead makes recurring people central to cross-time evidence selection. This changes the required evidence organization rather than directly extending M3-Bench data; aggregate QA still does not prove identity mechanisms are necessary for every item.
-Illustrative task: a recurring person participates in activities across dated clips. A later question requires linking the clips to the right person before inferring a habit; recognizing activities while mixing up people still gives the wrong answer.
+- **Measurement object & construction:** Planning specifies identities, scenes, and evidence before rendering video and fixed voices, followed by two-author answerability verification; 839 clips include 1 unnamed face–voice calibration clip and 838 dated memory clips, where Recall/Retrieval see question-specific prefixes and Profile sees the full timeline (gold IDs, answers, evidence spans, and named transcripts are withheld). A representative task links dated activities to the right person before inferring habits—recognizing activities while confusing people still fails.
+- **Compared to prior benchmarks:** Relative to M3-Bench, where removing face or face–voice links barely moves accuracy, ICM-Bench centers recurring people in cross-time evidence selection (shifting evidence organization rather than extending M3-Bench data; aggregate QA still does not prove every item requires identity tracking).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-The sequence spans 141 minutes, with 140.6 minutes of main memory. There are 1217 open-ended questions: 400 Recall, 500 Retrieval and 317 Profile. Gemini direct baselines caption complete clips; Qwen direct baselines use 12 uniform frames plus speakerless ASR. Vgent builds at 1 fps, retrieves five nodes and supplies 12 frames per selected clip. M3-Agent uses 2 fps for memorization and 5 fps for faces; HippoRAG2 indexes clip captions and filters records beyond the cutoff. Answer instructions match, but perception, retrieval and call budgets differ. Gemini 3 Flash judges whether answers entail the reference meaning at temperature 0.000001; complete output/context budgets for all systems are not reported.
+Evaluation covers 141 minutes of synthetic video and 1,217 open-ended questions, while baselines operate under unequal perception, sampling, and retrieval budgets.
+
+- **Scale:** 141 minutes total (140.6 minutes main memory) and 1,217 open-ended questions: 400 Recall, 500 Retrieval, and 317 Profile.
+- **Evaluation protocol & system budgets:** Gemini direct baselines caption full clips; Qwen direct baselines use 12 uniform frames plus speakerless ASR; Vgent indexes at 1 fps, retrieves 5 nodes, and feeds 12 frames per clip; M3-Agent runs 2 fps for memorization and 5 fps for faces; HippoRAG2 indexes captions with cutoff filtering—matching answer instructions but not perception, retrieval, or call budgets.
+- **Scoring:** Gemini 3 Flash judges semantic entailment at temperature `0.000001`; complete output and context budgets across all systems are omitted.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -105,11 +118,9 @@ Locator: Appendix F, judge–human agreement on two audited answer runs · [Sour
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-This is a single synthetic-cast diagnostic; the separate 30-clip theater theme tests construction only. Generation and the strongest direct answerer share the Gemini family; human curation does not replace independent-generation replication. The answer prompt explicitly forbids Unknown and permits reasonable guessing, so abstention rates describe calibration under that instruction. The primary metric scores answers, not identity links or evidence coverage directly; aggregate ablations are not universal component-necessity proofs. Real video, long-term appearance changes and downstream action utility remain unverified.
+A single synthetic cast, shared Gemini family across generation and strongest baseline, and answer-only primary scoring constrain generalization and attribution.
 
-The inspected official README explicitly omits the direct caption-memory implementation, limiting reproduction of the strongest comparison. Most questions name the person, while evidence must connect the name to multimodal events; this is not uniformly an unnamed-face identification task. Calibration links faces and voices without names. Profile access to the full timeline differs from prefix-limited Recall/Retrieval. The 95.3–96.6% judge agreement range covers two audited runs only.
-
-
-
-Next: Fix perception, answerer and total budget across complete captions, retrieved snippets and person–event structures. Retain face/link ablations and add paired identity swaps, evidence removal and oracle evidence. Score answers, identity links and retrieval coverage separately, then validate on consented real video and independent synthetic casts.
+- **Limitations & confounders:** Only one synthetic cast is evaluated (the 30-clip theater theme tests pipeline construction only); generation and the strongest direct reader share the Gemini family; the prompt forbids `Unknown` and encourages reasonable guessing, making abstention instruction-specific; end-task QA neither scores identity links nor retrieval coverage directly; and real video, long-term appearance drift, and downstream actions remain unverified.
+- **Reproducibility & task scope caveats:** The pinned README explicitly omits the direct caption-memory implementation; most questions name the person and test multimodal binding rather than purely unnamed face recognition (calibration links faces/voices without names); Profile accesses the full timeline unlike prefix-bounded Recall/Retrieval; and 95.3–96.6% judge agreement covers only two audited runs.
+- **Remaining gap & next control:** Fix perception, answerer, and total budget across complete captions, retrieved snippets, and person–event graphs; add paired identity swaps, evidence removal, and oracle evidence alongside face/link ablations; score answers, identity links, and coverage separately; and validate on consented real video and independent synthetic casts.
 <!-- EVIDENCE:limitations:END -->

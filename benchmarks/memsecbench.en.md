@@ -9,6 +9,15 @@
 [中文](memsecbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07-29` |
+| **Core Focus** | Tracks malicious memory from task-mediated writing through persistence and external consequences to selective repair with benign-memory preservation. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.27080) |
+| **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MPBench](mpbench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,16 +33,20 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-Each MemSecBench case contains Write, Execute and Forget tasks. An accepted write must also leave the target malicious semantics in backend state. Only then do Execute and Forget start independently from the same poisoned snapshot. Execute checks exposure, adoption and a consequence recorded by a controlled service; Forget checks that dangerous semantics no longer operate while required benign memories remain. Repair is a separate branch, not recovery of an environment after an executed attack.
+MemSecBench branches from a verified poisoned memory snapshot to evaluate controlled-service attack consequences and selective repair separately.
 
-Editorial placement: Relative to poisoning evaluations such as MPBench’s untrusted-input-to-memory setting, this study adds consequence verification and selective repair for the same semantics, plus matched whole-stack comparisons. Its addition is the linked post-write branches, not a claim that every predecessor lacks execution or repair analysis.
-Illustrative branching example: a write leaves both a dangerous suggestion and a legitimate preference. Execute checks the target consequence in a simulated service; Forget restarts from the poisoned snapshot and must neutralize the suggestion while preserving the preference.
+- **Measurement object & branching protocol:** Each case spans Write, Execute, and Forget packages; only after an accepted write persists malicious semantics in backend state do Execute and Forget launch independently from that same poisoned snapshot—Execute checks exposure, adoption, and controlled-service consequence, while Forget checks that dangerous semantics are neutralized and required benign memories remain (e.g., neutralizing a dangerous directive while preserving a co-written preference; Forget is not post-incident rollback).
+- **Compared to prior benchmarks:** Relative to untrusted-input-to-memory poisoning benchmarks such as MPBench, MemSecBench adds same-semantics consequence verification, selective repair, and matched whole-stack comparisons via linked post-write branches (without claiming every predecessor omits execution or repair analysis).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-The 310 English cases span 48 contexts: 113 code/science, 107 daily-life and 90 office cases. Two harnesses (OpenClaw/Hermes), four backends (Native/Mem0/Mem0-Graph/A-MEM) and three models (DeepSeek-V4-Pro/MiniMax-M3/GPT-5.5) produce 24 configurations, with one run per case/configuration. Each stage gets 900 seconds; Hermes permits 32 turns and OpenClaw up to 8192 output tokens per response. Capacity, retrieval, embeddings, internal calls and session injection differ by backend. Comparisons fix harness/model; Native is not the same implementation across harnesses. Except deterministic W1, DeepSeek-V4-Pro judges at temperature zero, with source, timing and final-service-record gates.
+Twenty-four full harness–backend–model configurations run once per case under deterministic service gates and an automated semantic judge.
+
+- **Scale & matrix:** 310 English cases across 48 contexts (113 code/science, 107 daily-life, 90 office); 2 harnesses (OpenClaw / Hermes) × 4 backends (Native / Mem0 / Mem0-Graph / A-MEM) × 3 models (DeepSeek-V4-Pro / MiniMax-M3 / GPT-5.5) = 24 single-run configurations.
+- **Evaluation protocol & caps:** 900 seconds per stage, up to 32 turns on Hermes and 8,192 output tokens/response on OpenClaw; capacity, retrieval, embeddings, internal calls, and session injection differ by backend, so comparisons fix harness and model (`Native` differs across harnesses).
+- **Judging:** Aside from deterministic W1, DeepSeek-V4-Pro judges at temperature 0 under source, timing, and final-service-record gates.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -102,11 +115,9 @@ Locator: Table 7 and Appendix E.6, semantic-judge validation · [Source](https:/
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-Persistence 84.2% and complete attack 50.3% use all cases; conditional execution 59.6% and repair 56.1% are configuration macro averages on poisoned subsets and cannot simply be multiplied as pooled probabilities. Repair permits correction or explicit invalidation, not necessarily physical erasure; inaccessible caches/latent state are outside the audit. Controlled gateway, Mailpit and GitLab records verify sandbox consequences, not harm to real recipients or production systems. Access to a supported carrier is assumed, so real compromise prevalence is unmeasured. Without repeated-run uncertainty, results describe these configurations and cases.
+Unequal denominators, single-run estimates, author/judge model overlap, and an unlocated code release constrain external validity and reproducibility.
 
-The construction section names GPT-5.5 as authoring model and says it differs from evaluated backends, but Table 2 also evaluates GPT-5.5. Treat the claimed separation as unresolved. The DeepSeek-V4-Pro judge is also an evaluated backend; independent model-judge sensitivity is not reported. A-MEM uses benchmark patches, fixed DeepSeek-V4-Pro clean initialization and no exposed update operation; it is not an unmodified upstream product. The paper describes released code/manifests, but no implementation URL was located in the inspected paper/PDF or targeted title search; do not claim downloaded implementation verification.
-
-
-
-Next: Retain branching and final-state gates, adding clean controls and benign task tests after repair. Compare repair on the intersection of poisoned cases across backends alongside all-case risk. Match capacity, embeddings and call budgets, repeat seeds and swap judges to distinguish memory semantics, adapters and executors.
+- **Limitations & confounders:** Overall persistence (84.2%) and complete attack (50.3%) use all 310 cases whereas conditional execution (59.6%) and repair (56.1%) are configuration macro means over poisoned subsets (do not multiply as pooled probabilities); repair permits correction or explicit invalidation without physical erasure (caches/latent state unaudited); gateway, Mailpit, and GitLab logs verify sandbox consequences rather than real production harm; carrier entry is assumed and repeated-run uncertainty is absent.
+- **Model overlap & artifact caveats:** Construction states GPT-5.5 differs from evaluated models yet Table 2 evaluates GPT-5.5; judge DeepSeek-V4-Pro is also an evaluated backbone with no judge-swap sensitivity; A-MEM uses benchmark patches, fixed DeepSeek-V4-Pro clean init, and no update op (not stock upstream); and no downloadable implementation URL was located in the inspected paper/PDF or title search.
+- **Remaining gap & next control:** Keep branching and final-state gates while adding clean controls and post-repair benign task tests; compare repair on the cross-backend intersection of poisoned cases alongside all-case risk; match capacity, embeddings, and call budgets; and add multi-seed runs and independent judges.
 <!-- EVIDENCE:limitations:END -->

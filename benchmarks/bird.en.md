@@ -11,6 +11,16 @@
 [中文](bird.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/bird.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · ↗ Transition · `2023-05†` |
+| **Core Focus** | A large database-grounded text-to-SQL benchmark emphasizing real database values, dirty content, external knowledge, and SQL efficiency. |
+| **Evaluation Facets** | `Text-to-SQL` · `End-to-end analytics` · `Data understanding and exploration` · `Databases and tables` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2305.03111) · [📊 Results JSON](../data/results/bird.json) · [📚 Citations: 1,149](https://www.semanticscholar.org/paper/8f831f341e959955a495730d81996e62c57cc0bd) |
+| **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [Spider 2.0](spider-2.en.md) · [DA-Code](da-code.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
@@ -24,19 +34,22 @@ Read all substantive text of the 28-page v3 and Appendices A.1–A.7 and B.1–B
 <!-- EVIDENCE:method:START -->
 ## What the method measures
 
-BIRD evaluates SQL grounded in database values and optional expert-written evidence. EX compares result sets, discarding duplicates and order. VES averages correctness times the square root of reference/prediction runtime across all questions; incorrect outputs contribute zero.
+BIRD evaluates SQL grounded in real database values with and without expert-written knowledge evidence; EX compares result sets (ignoring duplicates and order), while VES averages correctness times the square root of reference/prediction runtime across all questions (scoring incorrect outputs as zero).
 
 <!-- EDITORIAL-METHOD:START -->
-BIRD collects real databases from multiple domains, retaining non-normalized values and practical scale, and annotates questions, SQL and external-knowledge notes with review. An illustrative workflow asks for an aggregate using a business abbreviation: the model must map it to actual column values, choose filters/joins and produce executable SQLite SQL. Supplied evidence may provide that mapping or a calculation definition. The task therefore combines schema interpretation with content grounding. VES rewards efficient execution only when the result is correct, aggregated over every question; it is not a standalone runtime measure.
-
-Editorial placement: Spider emphasizes SQL structure on unfamiliar schemas; BIRD adds value grounding, external knowledge and execution efficiency. Spider 2.0 later adds documentation, project code and interactive workflows. Larger databases alone do not establish cross-system discovery or production reliability.
+- **Measurement object:** BIRD collects real multi-domain databases retaining non-normalized values and practical scale, paired with reviewed questions, SQL, and external-knowledge notes.
+- **Workflow & metric boundary:** Given a business abbreviation in an aggregate request, the model must map it to actual column values, choose filters and joins, and emit executable SQLite SQL (with optional evidence supplying mappings or definitions). Because VES rewards faster execution only on correct outputs and averages across every question, it is not a standalone runtime metric.
+- **Compared to prior benchmarks:** Compared to Spider’s emphasis on SQL structure over unfamiliar schemas, BIRD adds value grounding, external knowledge, and execution efficiency, while Spider 2.0 later adds documentation, project code, and interactive workflows; larger databases alone do not establish cross-system discovery or production reliability.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-The v3 test split has 1,789 questions across 15 databases. GPT-4 uses a zero-shot programming prompt and temperature 0; ChatGPT+CoT adds one pseudo-demonstration. DIN-SQL adds retrieval/examples/self-correction, with no complete token/retry budget reported.
+The v3 test split comprises 1,789 questions across 15 SQLite databases evaluated under distinct prompting and scaffold regimes.
+
+- **Evaluation protocol & controls:** GPT-4 uses a zero-shot programming prompt at temperature 0; ChatGPT + CoT adds one pseudo-demonstration.
+- **Scaffold budget boundary:** DIN-SQL adds retrieval, examples, and self-correction without a complete token or retry budget report.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -57,9 +70,11 @@ Fact source: [Table 2, p. 7](https://arxiv.org/pdf/2305.03111v3)
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-The header retains a selected later-v3 result: ChatGPT+CoT with evidence scores 40.08%, not plain ChatGPT or the best result in that version. V3 is dated 2023-11-15, not the initial release. The human 92.96% reference uses trained annotators before expert correction without matched model budgets. EX can miss order-sensitive errors.
+The header retains a selected later-v3 result (dated 2023-11-15, not the initial release): ChatGPT + CoT with evidence scores 40.08%, which is neither plain ChatGPT nor the top score in v3.
+
+- **Limitations & confounders:** The 92.96% human reference comes from trained annotators prior to expert correction without matched model budgets; EX discards order and duplicates, so it can miss order-sensitive errors.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, supply gold value mappings, business rules and both on identical questions, retaining the relatively clean GPT-4 evidence comparison. Add order/duplicate-aware validation and match DIN-SQL retry/token budgets; otherwise scaffold gains may reflect privileged guidance or additional compute.
+- **Remaining gap & next control:** Next, supply gold value mappings, business rules, and both on identical questions while retaining the clean GPT-4 evidence contrast, add order- and duplicate-aware checks, and match DIN-SQL retry and token budgets so scaffold gains are not confounded by privileged guidance or extra compute.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

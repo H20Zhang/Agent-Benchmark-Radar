@@ -9,6 +9,16 @@
 [中文](kramabench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · ↗ Transition · `2025-06-06†` |
+| **Core Focus** | Evaluates end-to-end data-to-insight pipelines that must discover, clean, integrate, analyze, and model messy heterogeneous data-lake files. |
+| **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `Data understanding and exploration` · `Databases and tables` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.06541) · [💻 Code](https://github.com/mitdbg/Kramabench) · [📦 Data](https://huggingface.co/datasets/eugenie-y/KramaBench) · [🌐 Project](https://kramabench.org/) · [📚 Citations: 32](https://www.semanticscholar.org/paper/80ef8f88487dadb5573e16af7d75fec35695955b) |
+| **Related Benchmarks** | [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [DA-Code](da-code.en.md) · [DataSciBench](datascibench.en.md) · [DSAEval](dsaeval.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,19 +32,22 @@ Read all substantive main sections, ethics/reproducibility statements and Append
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-KramaBench v3 contains 104 end-to-end tasks and 633 subtasks over 1,764 files from 24 sources in six domains. It evaluates final answers, coverage of essential operations in generated code, and separately prompted subtasks given the gold files. DS-Guru samples each file before generating Python; its few-shot variant repairs execution failures. smolagents DR repeatedly inspects files, executes code and revises its plan, while Reflexion adds evaluator and reflection agents. Full exposes the entire lake, Oracle supplies gold files, and Trimmed limits uploads to ten files. Internet access is disabled for the open systems but cannot be reliably disabled for commercial web interfaces, preventing a strictly matched cross-system ranking.
+KramaBench v3 constructs 104 end-to-end tasks and 633 subtasks over 1,764 files from 24 sources across six domains, centering data-lake discovery, cleaning, and integration.
+
+- **Measurement object:** Evaluation checks final answers, coverage of essential operations in generated code, and separately prompted subtasks given gold files; input settings span Full (entire data lake), Oracle (gold files only), and Trimmed (up to ten uploaded files).
+- **Systems & network boundary:** DS-Guru samples each file before generating Python (with few-shot execution-error repair), smolagents DR iteratively inspects files, runs code, and revises plans, and Reflexion adds evaluator and reflection agents. Open systems run offline whereas commercial web interfaces cannot reliably disable internet access, preventing strictly matched cross-system rankings.
+- **Compared to prior benchmarks:** <!-- EDITORIAL-METHOD:START -->Compared to DS-1000’s supplied code/local context and DA-Code’s interactive analysis, KramaBench shifts the center to input preparation and source selection in a noisy data lake without yet establishing cross-task memory reuse.<!-- EDITORIAL-METHOD:END -->
 
 [Source](https://arxiv.org/pdf/2506.06541v3)
-
-<!-- EDITORIAL-METHOD:START -->
-Editorial placement: DS-1000 supplies code and local context, while DA-Code adds interactive analysis. KramaBench centers discovery, cleaning and integration in a noisy data lake. Its additional coordinate is input preparation and source selection, not demonstrated cross-task memory reuse.
-<!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-Each end-to-end answer receives a score between 0 and 1, averaged over tasks and displayed on a 0–100 scale. Exact strings and numbers use binary matching, approximate numbers use relative absolute error, lists use F1, and some semantic matches use an LLM. The reported score is therefore not a binary complete-task success rate. Unstarred results generally report the mean and standard deviation of three runs. Within-system Full/Oracle contrasts are more informative about retrieval than cross-framework leaderboards. A complete common agent action or token cap is not specified; DS-Guru iteration and sampling ablations are reported separately.
+End-to-end scores aggregate heterogeneous per-task grading functions onto a 0–100 display scale rather than measuring binary full-task completion.
+
+- **Evaluation protocol & controls:** Exact strings and numbers use binary matching, approximate numbers use relative absolute error, lists use F1, and selected semantic matches use an LLM, averaging 0–1 scores across tasks and scaling by 100. Unstarred entries generally report mean ± SD over three runs, and within-system Full/Oracle contrasts isolate retrieval effects better than cross-framework rankings.
+- **Budget boundary:** No common agent step or token cap is specified across frameworks; DS-Guru iteration and sampling ablations are reported separately.
 
 [Source](https://arxiv.org/pdf/2506.06541v3)
 <!-- EVIDENCE:setup:END -->
@@ -56,11 +69,11 @@ Source location: Table 5, PDF p. 7; score definition Table 3 and Appendix G.1, p
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, source limitations and next experiment
 
-The selected same-model comparisons show that gold-file selection helps by an amount that depends on the framework. Reflexion is close to single-agent DR under Full, which does not establish that all multi-agent designs are ineffective. Approximate-answer grading, method changes across revisions and conflicting prose/table values qualify the conclusions.
+Within-model Full vs. Oracle contrasts confirm that gold-file discovery helps to a framework-dependent degree, while several reporting conflicts qualify causal interpretation.
 
-Source conflicts reRead Tables 5/11 give OpenAI DR 52.18 on Trimmed, while the prose incorrectly assigns it another system’s 58.12. The claimed 0–7-point Oracle benefit does not cover the 18.73-point DS-Guru/GPT-o3 gain, and one GPT-o3 row in Appendix Table 9 conflicts with the main table. Obscured-input coverage is inconsistently described as 20% versus all tasks. The human-study task denominator and judge model are incompletely specified.
-
-Fix the model, action count and token budget, then compare iterative retrieval with a prebuilt catalog under Full, Oracle and gold-intermediate-table conditions. Track operation-level errors, incremental maintenance cost and reuse across repeated tasks.
+- **Limitations & confounders:** Reflexion performing close to single-agent DR under Full does not prove all multi-agent designs ineffective; approximate grading, cross-revision method changes, and incomplete reporting of the human-study task denominator and judge model bound conclusions.
+- **Source conflicts to retain:** Tables 5 and 11 report OpenAI DR at 52.18 on Trimmed whereas the prose misassigns another system’s 58.12; the claimed 0–7-point Oracle gain omits DS-Guru / GPT-o3’s 18.73-point gain; one GPT-o3 row in Appendix Table 9 conflicts with the main table; and obscured-input coverage is inconsistently stated as 20% versus all tasks.
+- **Remaining gap & next control:** Fix model, action count, and token budget to compare iterative retrieval against a prebuilt catalog across Full, Oracle, and gold-intermediate-table conditions, tracking operation-level errors, incremental maintenance cost, and cross-task reuse.
 
 [Source](https://arxiv.org/pdf/2506.06541v3)
 <!-- EVIDENCE:limitations:END -->

@@ -9,6 +9,16 @@
 [中文](agent-retrieval-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-07-27†` |
+| **Core Focus** | File-level context-acquisition benchmark for coding agents, where relevance is defined by the repository context an agent needs next rather than direct query–file semantic similarity. |
+| **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Reliability and robustness` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Efficiency and cost` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.24882) · [💻 Code](https://github.com/eyuansu62/agent-retrieval-bench) |
+| **Related Benchmarks** | [MERRIN](merrin.en.md) · [LeakDojo](leakdojo.en.md) · [MC-Search](mc-search.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -24,19 +34,25 @@ Read Sections 1–13, all retrieval, budget, selective, trajectory and seed-inte
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Compared with RepoBench’s context-conditioned completion and SWE-bench’s final repair, this isolates workflow-signal-to-next-file retrieval with budgets and natural no-gold abstention. It distinguishes file discovery, useful-line localization and repair; file scores do not replace test success.
+- **Compared to prior benchmarks:** Compared to RepoBench’s context-conditioned completion and SWE-bench’s end-to-end repair, this benchmark isolates workflow-signal-to-next-file retrieval with token budgets and natural no-gold abstention—separating file discovery, line localization, and repair without substituting file scores for test passes.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-This isolates which repository files a coding agent should read next before editing. The 427 samples span twenty-five repositories: 106 implementation-to-test, eighty review-to-additional-context, 101 failure-trace-to-root-cause and fifty-eight anchored-edit-to-ripple cases, plus fifty naturally externally resolved no-gold cases and thirty-two wrong-repository controls. Positives freeze pre-resolution base commits; given files are excluded from additional targets and exact gold paths, final patches and fix hashes are sanitized. Samples use 271 snapshots, while the reusable manifest has 308 across twenty-nine repositories, about 392,000 files and 7.92 million chunks. Each query searches its own snapshot, not all repositories. Workflow evidence supports labels without exhausting useful files.
+Agent Retrieval Bench isolates which repository files a coding agent should inspect next before writing a patch across four workflow signals plus two abstention controls.
+
+- **Measurement object & composition:** Across 25 repositories, 427 samples cover 106 implementation-to-test, 80 review-to-additional-context, 101 failure-trace-to-root-cause, and 58 anchored-edit-to-ripple cases, alongside 50 naturally externally resolved no-gold items and 32 wrong-repository controls.
+- **Sanitization & snapshots:** Positives freeze pre-resolution base commits, exclude already-given files from targets, and strip exact gold paths, final patches, and fix hashes. Samples span 271 snapshots (308 across 29 repos, ~392K files and 7.92M chunks in the reusable manifest), with each query searching its own snapshot; workflow evidence supports labels without exhausting all helpful files.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-SentenceTransformers embeddings use no recommended query instruction, L2 normalization and cosine retrieval; file scores are maximum chunk scores and all files remain candidates. Qwen4B/8B cap at 40,960 tokens and Jina/Nomic/pplx at 32,768. The pplx run omits the recommended fix_mistral_regex option and is provisional. BCY greedily packs ranked files using a regex code tokenizer, charging path headers and prefix-truncating the boundary; one gold content token earns file exposure, not comprehension or model-token coverage. Main static results cover 345 positives; trajectories/fusion/spans use 287. Abstention uses repository-grouped five-fold calibration maximizing balanced accuracy. The forty-five-query seed pilot fixes Codex GPT-5.5 with sixteen calls, twenty turns, eight thousand post-seed read tokens, twelve hundred per file and three final files. Each sample–arm has one trajectory, with no recorded temperature or seed.
+Static retrieval, budget-constrained packing, abstention calibration, and the seed pilot each carry specific constraints required for reproduction.
+
+- **Evaluation protocol & static retrieval:** SentenceTransformers embeddings run L2-normalized cosine retrieval without model-recommended query prompts, scoring files by maximum chunk score across all candidates (40,960 tokens for Qwen4B/8B; 32,768 for Jina/Nomic/pplx, with pplx omitting `fix_mistral_regex` and marked provisional). BCY greedily packs ranked files using a regex code tokenizer—counting path headers and prefix-truncating the boundary—where a single gold content token counts as exposure (not model tokens or comprehension).
+- **Splits, abstention & seed pilot:** Static main results use 345 positives while trajectories/fusion/spans use 287; abstention calibrates thresholds via repo-grouped 5-fold CV maximizing balanced accuracy. The 45-query seed pilot fixes Codex GPT-5.5 (16 calls, 20 turns, 8,000 post-seed tokens, 1,200/file, 3 final files) with one trajectory per query/arm and no recorded temperature or seed.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -85,15 +101,20 @@ Source: Table 16 · [Paper](https://arxiv.org/pdf/2607.24882v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-Qwen8B leads sample-weighted Recall@20 at 0.7029, but equal weighting of twenty-five repositories favors Qwen4B at 0.6344 over 0.6193. Rankings depend on task/repository composition. Recalibration on natural no-gold cases alone makes every tested threshold policy worse than always returning files, so easy wrong-repository controls must not mask calibration failure. RRF seeds improve File F1 and reduce post-seed reading versus random context, but total reading must include preloaded seeds. One trajectory per arm cannot resolve small differences statistically or establish improved repair success.
+Rankings shift with repository weighting, threshold abstention fails on natural no-gold items, and seed gains must account for preload budgets.
+
+- **Weighting & abstention:** Qwen8B leads sample-weighted Recall@20 (0.7029), but equal weighting across 25 repos flips the lead to Qwen4B (0.6344 vs. 0.6193). Recalibrated solely on natural no-gold cases, every threshold ranker trails always-retrieve, so easy wrong-repo controls must not mask calibration failure.
+- **Seed pilot bounds:** RRF seeds raise File F1 and cut post-seed reads relative to random context, yet total reads must add preloaded seed tokens; single trajectories per arm cannot verify small gaps statistically or establish repair gains.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Repositories are purposively sampled and Gin contributes 25.5 percent of positives. Zero violations in specified hygiene checks do not prove freedom from training contamination or exhaustive semantic gold. Results lack repeated-seed intervals and model-specific instruction optimization. File hits may remain far from useful lines, whose median evidence occupies only 4.7 percent of the file. PES is a potential first-hit-delay proxy, not causal tool savings; a post-hoc trajectory prefix is not a smaller-budget rerun. Next intervene on executable repair tasks with fixed model/tools/total tokens/sampling and random, retrieval and oracle seeds, jointly measuring tests and file/span localization.
+Repository skew, coarse file-level granularity, and minor label/budget inconsistencies limit transfer.
 
-Appendix B’s comment2context example lists tokio/src/sync/mpsc/chan.rs both as required gold and as a negative distractor. Official all-files gold scoring is clear, but this auxiliary label conflict needs artifact verification. General sanitization prose says raw diffs are removed, while edit2ripple intentionally retains the anchor diff; this permitted anchor is distinct from revealing the target ripple patch. Canonical BCY counts regex tokens; Table 12’s span diagnostic instead uses legacy 8,000-character packing and must not be merged into the same-budget leaderboard. No selected main-table numeric inconsistency found; pplx remains explicitly provisional, and high-budget BCY points may be lower bounds.
+- **Limitations & confounders:** Purposive sampling puts 25.5% of positives in Gin, zero hygiene violations cover only listed shortcuts rather than contamination or exhaustive gold, and results lack repeat intervals and model-specific prompts. File hits remain far from edit lines (median evidence is 4.7% of file length), PES is an upper-bound proxy rather than causal savings, and post-hoc prefixes are not low-budget reruns.
+- **Artifact & metric caveats:** Appendix B’s comment2context sample lists `tokio/src/sync/mpsc/chan.rs` as both required gold and negative distractor (needs artifact check); sanitization prose omits that `edit2ripple` intentionally keeps anchor diffs; Table 12’s span check uses legacy 8,000-char packing rather than regex-token BCY; pplx stays provisional and high-budget BCY points may be lower bounds.
+- **Remaining gap & next control:** Run executable repair tasks with fixed model, tools, total tokens, and sampling across paired random, retrieval, and oracle seeds, reporting test pass rates alongside file and span localization.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [BEIR](beir.en.md) · [The Recall Trap](recall-trap.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md)

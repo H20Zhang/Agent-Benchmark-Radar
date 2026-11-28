@@ -9,32 +9,43 @@
 [中文](agentds.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · ↗ Transition · `2025-10-18†` |
+| **Core Focus** | Benchmarks AI-only and human-AI collaborative performance on domain-specific predictive data-science challenges across six industries. |
+| **Evaluation Facets** | `Data understanding and exploration` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Executable verification` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.19005) · [📦 Data](https://huggingface.co/datasets/lainmn/AgentDS) · [🌐 Project](https://agentds.org/) · [📚 Citations: 8](https://www.semanticscholar.org/paper/c8677d78a6989da7c8fc3166083c979ece5d4cda) |
+| **Related Benchmarks** | [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [KramaBench](kramabench.en.md) · [DataClawBench](dataclawbench.en.md) · [DataSpace](dataspace.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
 Full substantive paper and appendix reading completed for the stated primary version; experiments were not independently reproduced.
 
-Read the complete 21-page v3, including the disclosure and Appendices A.1–A.3 and B: full prompts, data previews, manual repair policy, inference settings and agent deployment. The June revision follows the October 2025 competition.
+- **Scope reviewed:** Read the complete 21-page v3, including the disclosure and Appendices A.1–A.3 and B covering full prompts, data previews, manual repair policy, inference settings, and agent deployment; the June revision follows the October 2025 competition.
 
 [arXiv 2603.19005v3 · 2026-06-03](https://arxiv.org/pdf/2603.19005v3)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
-## What the method measures
+## Measurement object and method
 
-AgentDS compares AI-allowed competition teams with later AI baselines on 17 synthetic multimodal challenges. It has no controlled human-only arm. Scores are participant-relative quantiles, averaged within domains and then equally across six domains; they are not success rates.
+AgentDS places AI-allowed competition teams alongside later autonomous AI baselines across 17 synthetic multimodal challenges without a controlled human-only arm. Overall scores are participant-relative quantiles averaged within each domain and then equally across six domains, rather than absolute success rates.
 
 <!-- EDITORIAL-METHOD:START -->
-Seventeen synthetic challenges span six application domains and modalities including tables, text and images, with difficulty calibrated against generic pipelines. Teams may use AI, choose tools and submit repeatedly; autonomous agents and direct-prompt baselines are evaluated afterward. An illustrative team workflow interprets multimodal inputs, chooses features/models and revises submissions using feedback, while agent baselines deliver under much shorter deadlines. Scores become participant-relative quantiles, so changing the comparison population can change the relative score of an unchanged solution.
-
-Editorial placement: unlike MLE-bench’s autonomous agents and historical medal thresholds, AgentDS includes AI-allowed competition teams in the outcome distribution. It describes a collaborative ecosystem but lacks budget-/population-matched human-only controls needed for causal collaboration claims.
+- **Measurement object:** Seventeen synthetic challenges span six domains across tables, text, and images, with difficulty calibrated against generic pipelines. Teams may use AI, choose tools, and iterate over multiple submissions, while autonomous agents and direct-prompt baselines are evaluated afterward under far shorter deadlines.
+- **Relative quantile scoring:** Because outcomes are converted into participant-relative quantiles, changing the comparison cohort can shift the relative score of an unchanged solution.
+- **Compared to prior benchmarks:** Compared with MLE-bench's autonomous agents and historical medal lines, AgentDS embeds AI-allowed competition teams in the same outcome distribution. It offers a descriptive view of collaborative practice, but lacks budget- and population-matched human-only controls required for causal collaboration claims.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Experimental setup
+## Evaluation protocol and experimental setup
 
-Teams had ten days and up to 100 submissions per challenge. Agentic tools share Claude Opus 4.7, receive ten minutes and report their best submitted score. Direct prompting uses one call, later code execution and limited manual repairs; its default execution timeout is one hour.
+- **Competition teams:** Teams had ten days and up to 100 submissions per challenge.
+- **Agent and direct-prompt protocol:** Agentic harnesses share Claude Opus 4.7 with a ten-minute budget and score their best submitted result; direct prompting makes a single call followed by code execution (default one-hour timeout) with limited manual repair.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -53,11 +64,12 @@ Fact source: [§2.6.2/Figure 2, p. 6; §2.6.2, p. 6; Appendix B, p. 21; §2.6.2,
 <!-- EVIDENCE:results:END -->
 
 <!-- EVIDENCE:limitations:START -->
-## Limits and interpretation
+## Limitations and interpretation boundary
 
-Time, retries, compute and participant selection are unmatched, so the gap cannot establish a causal collaboration benefit or replacement claim. Domains are equally weighted, not individual challenges. Synthetic difficulty is deliberately calibrated against generic pipelines. The authors disclose affiliations with MorphMind’s developer.
+- **Limitations and confounders:** Time, retries, compute, and participant selection are all unmatched, so observed gaps cannot establish a causal collaboration gain or replacement claim.
+- **Weighting and disclosure:** Domains rather than individual challenges are weighted equally, synthetic difficulty is deliberately tuned against generic pipelines, and the authors disclose affiliations with MorphMind's developer.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, randomize similarly experienced teams to no-AI, standardized-AI and unrestricted-tool conditions with matched time, submissions and compute; give autonomous agents the same resources. Normalize against fixed external references to avoid participant-composition score drift.
+- **Remaining gap and next control:** Next, randomize similarly experienced teams into no-AI, standardized-AI, and unrestricted-tool arms with matched time, submission caps, and compute while giving autonomous agents the same resources, and normalize against fixed external references to prevent cohort-composition score drift.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

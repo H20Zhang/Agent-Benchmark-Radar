@@ -11,6 +11,16 @@
 [中文](membench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · ↗ Transition · `2025-06†` |
+| **Core Focus** | Broadens memory evaluation across factual and reflective memory, participation and observation scenarios, and effectiveness, efficiency, and capacity. |
+| **Evaluation Facets** | `Memory-driven action` · `Answer quality` · `Efficiency and cost` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.21605) · [💻 Code](https://github.com/import-myself/Membench) · [📚 Citations: 83](https://www.semanticscholar.org/paper/ccdd3d4ba73aa28c538960f8ac91deba61cd670f) |
+| **Related Benchmarks** | [MemoryAgentBench](memoryagentbench.en.md) · [StructMemEval](structmemeval.en.md) · [EvoMemBench](evomembench.en.md) · [LongMemEval](longmemeval.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,19 +34,26 @@ Read all 17 pages, including §§1–5, limitations and Appendices A–D: profil
 <!-- EVIDENCE:method:START -->
 ## Method and measurement
 
-MemBench starts from user–entity graphs, turns attributes into evidence-bearing conversations or observed messages, inserts unrelated news-derived material, and ingests the result chronologically. Synthetic streams test factual recall and preference/emotion inference. Participation replays predefined assistant replies; it does not measure an agent’s freely chosen actions. Answers are multiple-choice, scored against labels. Recall@10 concerns evidence retrieval; latency concerns individual memory operations (§§3–4).
+MemBench constructs chronological synthetic streams from user–entity graphs to separate participation versus observation and factual recall versus reflective inference.
 
-For example, a correction changes an event duration from four days to one; the later choice question should use the corrected value. Repeated preferences for different sweet-and-salty dishes support a higher-level taste judgment (Figure 3; Appendix A.4).
+- **Measurement object & construction:** Attributes become evidence-bearing conversations or observed messages padded with unrelated news-derived material before chronological ingestion; participation replays predefined assistant replies rather than measuring freely chosen agent actions (§§3–4).
+- **Illustrative items:** When an event duration is corrected from four days to one, later multiple-choice questions require the updated value; repeated preferences across sweet-and-salty dishes support a higher-level taste judgment (Figure 3; Appendix A.4).
+- **Scoring & latency targets:** Multiple-choice answers are scored directly against labels; Recall@10 measures evidence retrieval, while latency measures individual memory operations.
 
 ### Measurement genealogy
 
-MemSim supplies the graph-based simulation foundation. Compared with long-history QA in LoCoMo and LongMemEval, MemBench makes participation versus observation and factual versus reflective content explicit evaluation coordinates, alongside operation time and history-length stress. The next coordinate is whether these stored or inferred memories improve subsequent actions under matched costs.
+- **Compared to prior benchmarks:** Building on MemSim’s graph simulation, MemBench separates participation versus observation and factual versus reflective memory beyond long-history QA in LoCoMo and LongMemEval, adding operation time and history-length stress.
+- **Remaining gap:** The next coordinate is whether stored or inferred memories improve subsequent actions under matched costs.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-Main runs use MemEngine, Qwen2.5-7B and multilingual-e5-small. News-derived noise lengthens histories. Ordinary samples contain 360/280 factual and 120/60 reflective items for participation/observation; enlarged samples contain 90/84 and 30/15. Exact memory caps, sampling settings, timing hardware and repetition counts are not specified.
+The evaluation protocol specifies the memory engine, sample counts, and unreported controls:
+
+- **Evaluation protocol & models:** Main runs use MemEngine, Qwen2.5-7B, and multilingual-e5-small, with news-derived noise lengthening histories.
+- **Sample counts:** Ordinary samples contain 360/280 factual and 120/60 reflective items for participation/observation; enlarged samples contain 90/84 and 30/15.
+- **Unreported controls:** Exact memory caps, sampling settings, timing hardware, and repetition counts are not specified.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -59,11 +76,15 @@ Source: [Table 3, p.7; Table 10, p.17](https://arxiv.org/pdf/2506.21605v1)
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-Table 4 repeats all RetrievalMemory accuracy cells from Table 3; retain them as reported, not independently confirmed. Its ordinary reflective scores match preference columns in Table 10, which separately reports emotion. Observation lengths conflict between §4.1 and table headings, and 0.933 cannot be reconstructed from 84 single binary trials. Capacity curves therefore do not identify an architecture-only storage limit.
+Duplicated table entries, slice alignment, and denominator mismatches prevent capacity curves from identifying an architecture-only storage limit.
+
+- **Duplicated entries & slice alignment:** Table 4 repeats all RetrievalMemory accuracy cells from Table 3 (retain as reported, not independent confirmation), and its ordinary reflective scores match Table 10 preference columns while emotion is reported separately.
+- **Denominator & length conflicts:** Observation lengths conflict between §4.1 and table headings, and 0.933 cannot be reconstructed from 84 single binary trials.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- EVIDENCE:next:START -->
 ## Next experiment
 
-Release an item-level scoring ledger, reconcile the duplicated cells and lengths, and repeat with fixed answerer/context caps. Plot factual, preference and emotion accuracy against ingestion and query cost, using the same questions as noise increases.
+- **Remaining gap & audit:** Release an item-level scoring ledger, reconcile duplicated cells and length labels, and rerun with fixed answerer and context caps.
+- **Cost–noise control:** Hold questions fixed as noise grows, plotting factual, preference, and emotion accuracy against ingestion and query cost.
 <!-- EVIDENCE:next:END -->

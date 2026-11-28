@@ -11,6 +11,16 @@
 [中文](ama-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/ama-bench.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-02†` |
+| **Core Focus** | Evaluates long-horizon memory over real and synthetic agent-environment trajectories rather than dialogue-only histories. |
+| **Evaluation Facets** | `Long-term recall` · `Memory-driven action` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `Trajectory quality` · `Deterministic metric` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.22769) · [📊 Results JSON](../data/results/ama-bench.json) · [📚 Citations: 41](https://www.semanticscholar.org/paper/9fadf4b306ecf6195cd23e59e140afbc95f9334b) |
+| **Related Benchmarks** | [Beyond Goldfish Memory](beyond-goldfish-memory.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryArena](memoryarena.en.md) · [WorldMemArena](worldmemarena.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -28,15 +38,20 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-Benchmark QA probes recall, causal dependencies, state changes and abstraction from action-observation trajectories. AMA-Agent is a separate method: LLM-extracted state graph, top 5 node retrieval, then selective neighborhood lookup or Python search over raw trajectory JSON.
+AMA-Bench converts agent execution trajectories into long-term memory QA tasks and adds bounded online execution checks in its revised release.
 
-Editorial placement: Unlike user-dialogue suites such as LoCoMo and LongMemEval, AMA-Bench uses agent execution traces and adds causal, update and abstraction questions. Version 4 also adds bounded online execution checks; trajectory QA and executed-task outcomes should remain distinct. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object & construction:** Benchmark QA probes recall, causal dependencies, state updates, and state abstraction over action–observation trajectories; AMA-Agent is a separate method that extracts an LLM state graph, retrieves top-5 nodes, and selectively invokes neighborhood lookup or Python search over raw trajectory JSON.
+- **Compared to prior benchmarks:** Unlike user-dialogue suites such as LoCoMo and LongMemEval, AMA-Bench grounds memory in agent execution traces and expands to causal, update, and abstraction questions; v4 adds bounded online execution checks, so trajectory QA and executed-task outcomes must be reported separately (an evaluation-coordinate comparison, not a claim of direct dataset inheritance).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-Table 9: six domains, 208 trajectories/2496 QA, average 57,506 tokens; synthetic 1200 QA across 8K–128K. Core memory is built once and frozen across independent questions. Qwen3-32B binary judge; main method comparison uses Qwen3-32B answerer. LongContext uses 32,768 tokens reserves 4K output and truncates the middle.
+The evaluation protocol specifies corpus scale, judging, and long-context truncation controls:
+
+- **Scale & denominators:** Table 9 covers six domains, 208 trajectories, and 2,496 QA items averaging 57,506 tokens, alongside 1,200 synthetic QA items spanning 8K–128K.
+- **Evaluation protocol & judge:** Core memory is built once and frozen across independent questions; Qwen3-32B serves as the binary judge and as the answerer in the main method comparison.
+- **Long-context baseline:** LongContext uses a 32,768-token window, reserves 4K for output, and truncates the middle when inputs exceed budget.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -106,9 +121,10 @@ Locator: v4 Table 17 · [Source](https://arxiv.org/html/2602.22769v4)
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-Evidence supports trajectory-QA improvements and a bounded rollout check. Graph extraction remains lossy semantic abstraction; the code fallback has raw-log access. Correlation across six systems does not establish individual-example QA predictiveness. No cross-task transfer claim is warranted.
+The evidence supports trajectory-QA gains and a bounded rollout check, but cross-table discrepancies, raw-log code fallback, and citation gaps limit architectural attribution and transfer claims.
 
-Table 6 TextWorld AMA 51.5 vs Table 19 50.5; no reconciliation supplied. Table 22 Qwen3-32B AMA 0.5629 vs Table 5 0.5722; ordering across models also not fully preserved despite caption. Table 8 selected counts 33 embodied / 34 software-engineering trajectories conflict Table 9 30/36 and 208 total. Abstract strongest-margin 11.16 pp matches MemoRAG, not later Table 5 EMem. Judge prose “within 8.1 points” conflicts Table 16 agreement 84.7%; use table and do not claim rankings judge-invariant. EMem/HiMem references are unresolved Anonymous/TODO citations in v4; exact implementation identity incompletely traceable. PDF Appendix K construction prompt receives previous_state_text although main §5.1 describes independent local extraction; no unconditional no-error-propagation claim.
-
-Next: Match raw-log access, tool calls, embeddings and token budget; compare state graph versus equally detailed non-graph records. Retain rollout validation but add matched unseen follow-on tasks for experience transfer.
+- **What the evidence supports & score boundary:** Graph extraction remains lossy semantic abstraction while the code fallback retains raw-log access; correlation across six systems does not establish per-example QA predictiveness for execution, and no cross-task transfer claim is warranted.
+- **Cross-table & metric conflicts:** Table 6 TextWorld AMA-Agent (51.5%) conflicts with Table 19 (50.5%) without reconciliation; Table 22 Qwen3-32B AMA (0.5629) differs from Table 5 (0.5722) and model ordering is not fully preserved; Table 8 counts (33 embodied / 34 software-engineering) conflict with Table 9 (30 / 36, total 208); the abstract’s 11.16 pp margin matches MemoRAG rather than Table 5’s added EMem; prose claiming judge variance “within 8.1 points” conflicts with Table 16 agreement (84.7%), so judge invariance is unestablished.
+- **Traceability & prompt caveats:** EMem and HiMem remain unresolved Anonymous/TODO citations in v4; PDF Appendix K’s construction prompt receives `previous_state_text` despite main §5.1 describing independent local extraction, precluding an unconditional no-error-propagation claim.
+- **Remaining gap & next control:** Match raw-log access, tool calls, embeddings, and token budget to compare state graphs against equally detailed non-graph records; retain rollout validation and add matched unseen follow-on tasks for experience transfer.
 <!-- EVIDENCE:limitations:END -->

@@ -9,12 +9,21 @@
 [中文](hybrid-deep-research.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-06` |
+| **Core Focus** | Tests whether agents preserve entities, filters and candidate sets while composing SQL database queries with web evidence. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.09410) · [💻 Code](https://github.com/Snowflake-AI-Research/HybridDeepResearch) · [📦 Data](https://huggingface.co/datasets/Snowflake/HybridDeepResearch) |
+| **Related Benchmarks** | [DataClawBench](dataclawbench.en.md) · [MLE-bench](mle-bench.en.md) · [Spider](spider.en.md) · [BIRD](bird.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
 Read the stated version’s complete main text and available appendices and checked the selected results; no independent experiment reproduction.
 
-Read the complete 20-page text and Appendices A–H, including construction, review, tool interfaces, model settings, supplementary results and trajectory cases; visually checked Tables 1–5.
+- **Scope reviewed:** Read the complete 20-page text and Appendices A–H covering construction, review, tool interfaces, model settings, supplementary results, and trajectory cases; visually verified Tables 1–5.
 
 [arXiv 2609.09410v1 · 2026-09-08](https://arxiv.org/pdf/2609.09410v1)
 <!-- EVIDENCE:reading:END -->
@@ -22,19 +31,24 @@ Read the complete 20-page text and Appendices A–H, including construction, rev
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-HybridDeepResearch separates database–text handoffs into SQL followed by search (SQL2S, 203 tasks), search followed by SQL (S2SQL, 58), and intersection of independently retrieved candidates (Parallel, 119). The 380 tasks use nine LiveSQLBench-Base-Lite databases. Entity anchors and SQL patterns drive generation, followed by execution checks, single-tool exclusion tests and human review. The hard subset contains forty tasks of each type, totaling 120. smolagents uses a single shared-context agent; MiroFlow uses a main agent and workers. Both receive equivalent tool categories while retaining native prompting and context organization.
+HybridDeepResearch evaluates cross-tool constraint transfer between relational database queries and text retrieval across 380 tasks built over nine LiveSQLBench-Base-Lite databases (plus a 120-task hard subset with 40 tasks per category).
+
+- **Measurement object and taxonomy:** Splits handoffs into SQL-then-search (SQL2S, 203 tasks), search-then-SQL (S2SQL, 58 tasks), and candidate intersection (Parallel, 119 tasks). Entity anchors and SQL patterns drive synthesis, followed by execution checks, single-tool exclusion tests, and human review.
+- **Scaffold structure:** smolagents uses a single shared-context agent whereas MiroFlow splits work between a main agent and workers; both receive equivalent database and search tool categories while retaining native prompting and context organization.
 
 [Source](https://arxiv.org/pdf/2609.09410v1)
 
 <!-- EDITORIAL-METHOD:START -->
-Editorial placement: BrowseComp-style search and BIRD-style database tasks are usually evaluated separately; HybridDeepResearch joins them through SQL-to-search, search-to-SQL and candidate intersection. The added coordinate is cross-tool entity/constraint transfer. Retrieval, execution and orchestration all affect results, preventing exclusive attribution to a shared-context design.
+- **Compared to prior benchmarks:** Compared with BrowseComp-style search suites and BIRD-style SQL suites evaluated in isolation, HybridDeepResearch joins them via SQL-to-search, search-to-SQL, and candidate intersection to probe cross-tool entity and constraint transfer. Because retrieval, SQL execution, and multi-agent orchestration jointly shape scores, gains cannot be attributed solely to a shared-context design.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Scoring and experimental conditions
+## Scoring and evaluation protocol
 
-Read-only SQLite queries return at most 500 rows, with schema discovery left to the agent. Real Web uses live search and page retrieval; Corpus Search uses fixed Wikipedia and FineWeb10BT indexes. Each task has a cap of 300 tool-calling turns and 3,600 seconds, with eight independent main-experiment trials. Pass@8 is the fraction of tasks solved at least once; Avg@8 averages success over eight attempts per task, with N tasks and 8N attempts respectively. S2SQL compares executed results after column alignment; the other types use Qwen3-30B-A3B-Instruct-2507 as an answer judge. Qwen thinking is enabled; proprietary models use medium reasoning effort, with other sampling and quantization settings differing.
+- **Tools and search backends:** Read-only SQLite queries return at most 500 rows with schema discovery left to the agent; Real Web runs live search and page retrieval while Corpus Search restricts retrieval to frozen Wikipedia and FineWeb10BT indexes.
+- **Budgets and trial metrics:** Each task is capped at 300 tool-calling turns and 3,600 seconds across eight independent main-experiment trials. Pass@8 measures the share of N tasks solved at least once, whereas Avg@8 averages success over all 8N attempts.
+- **Grading and decoding asymmetry:** S2SQL compares column-aligned executed results, while SQL2S and Parallel use Qwen3-30B-A3B-Instruct-2507 as answer judge. Qwen runs with thinking enabled whereas proprietary models use medium reasoning effort, alongside differing sampling and quantization settings.
 
 [Source](https://arxiv.org/pdf/2609.09410v1)
 <!-- EVIDENCE:setup:END -->
@@ -82,11 +96,9 @@ Source location: Appendix G.1, Table 5 and adjacent completion counts, p. 18 · 
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, source limitations and next experiment
 
-Holding the Qwen backbone and retrieval backend fixed, MiroFlow improves Pass@8 but changes Avg@8 only slightly: the gain is in solving a task at least once, not a large improvement in single-attempt reliability. The hard-set leaders differ between Pass@8 and Avg@8. Trajectory statistics show additional calls and timeouts; shorter worker contexts reduce input tokens without establishing lower overall cost. Heterogeneous model and native-scaffold configurations, plus absent uncertainty intervals, limit causal attribution.
-
-The hard subset is selected using both task complexity and pilot-agent failures, not unbiased random sampling. Single-tool ablations establish necessity only for tested configurations; the four PhD reviewers are authors. Supplementary full-set proprietary results use only two trials and cannot be ranked directly alongside main Pass@8 results.
-
-Freeze a test set independently of the evaluated models’ failures and match total token, time and tool budgets. Report average success, at-least-once success, timeouts and cost together. Audit entity-anchor preservation, SQL constraint translation and candidate intersection to test whether shared intermediate evidence improves single-attempt success rather than merely adding retries.
+- **Limitations and confounders:** Holding the Qwen backbone and retrieval backend fixed, MiroFlow boosts Pass@8 while barely moving Avg@8, pointing to at-least-once coverage gains rather than higher single-attempt reliability; hard-subset leaders also differ between Pass@8 and Avg@8. Multi-agent execution increases calls and timeouts—lower mean input tokens reflect shorter worker contexts rather than lower total cost—and heterogeneous model/scaffold settings plus absent uncertainty intervals limit causal attribution.
+- **Selection and review caveats:** The hard subset mixes task complexity with pilot-agent failures rather than unbiased random sampling; single-tool ablations establish necessity only under tested configurations, the four PhD reviewers are authors, and supplementary full-set proprietary runs use only two trials so they cannot be ranked alongside main Pass@8 scores.
+- **Remaining gap and next control:** Next, freeze a test set independently of evaluated-model failures, match total token, time, and tool budgets, report average success, at-least-once success, timeouts, and cost together, and audit entity-anchor preservation, SQL constraint translation, and candidate intersection separately to test whether shared intermediate evidence raises single-attempt success rather than merely adding retries.
 
 [Source](https://arxiv.org/pdf/2609.09410v1)
 <!-- EVIDENCE:limitations:END -->

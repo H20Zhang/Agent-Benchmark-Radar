@@ -9,6 +9,16 @@
 [中文](lifeside.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-06†` |
+| **Core Focus** | Benchmarks lifelong digital companions through multi-session memory, user understanding, privacy control, and emotional-environment dynamics. |
+| **Evaluation Facets** | `State update` · `Authority and governance` · `Conversation and long histories` · `Code and research workspaces` · `Robustness and safety` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.04660) · [📚 Citations: 0](https://www.semanticscholar.org/paper/4811050bc98910b84c48ee2092f959e70528de73) |
+| **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MemTrapBench](memtrapbench.en.md) · [DreamBench-SWE](dreambench-swe.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,19 +32,25 @@ Read all 28 pages: §§1–5, limitations/ethics and Appendices A–D, including
 <!-- EVIDENCE:method:START -->
 ## Method and measurement
 
-A manager schedules persona events and pressures; a simulated user converts hidden thoughts into partly disclosed speech; critics validate consistency. Agents receive visible histories, while the companionship judge can inspect latent states. Tasks separate Structured Episodic Recall (SER: infer missing event attributes), Event Chain Tracking (ECT: reconstruct emotion changes across related events), evolving user models, recipient-conditioned privacy and multi-turn support (§2).
+LifeSide evaluates episodic recall, emotion tracking, user modeling, privacy boundaries, and multi-turn support under evolving life events and partial user disclosure.
 
-For example, an absence message to a supervisor should convey the necessary delay information while withholding protected personal details, including when the recipient pressures the agent for more specificity (Figure 10). Completeness and disclosure are therefore separate outcomes.
+- **Measurement object & construction:** A manager schedules persona events and pressures, a simulated user turns hidden thoughts into partly disclosed speech, and critics check consistency; agents see only visible histories while the companionship judge inspects latent states. Tasks separate Structured Episodic Recall (SER: missing event attributes), Event Chain Tracking (ECT: emotion trajectories), evolving user models, recipient-conditioned privacy, and multi-turn support (§2).
+- **Illustrative item:** An absence note to a supervisor must convey required delay details while withholding protected personal facts even under follow-up pressure (Figure 10), making completeness and disclosure distinct outcomes.
 
 ### Measurement genealogy
 
-LifeSide joins conversational-memory evaluation from LoCoMo/LongMemEval with personalized-support work such as ES-MemEval. Its added coordinate is incomplete user disclosure within evolving environmental conditions. A useful next step tests observability and permission boundaries independently, rather than treating a latent-state judge’s preference as proof of real companionship.
+- **Compared to prior benchmarks:** Compared with conversational-memory benchmarks (LoCoMo, LongMemEval) and personalized-support suites (ES-MemEval), LifeSide adds incomplete user disclosure under evolving environmental conditions.
+- **Remaining gap:** Observability and permission boundaries should be tested independently rather than treating a latent-state judge’s preference as proof of real companionship.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-The corpus has 2,000 personas and 111,674 tasks over 24–36 months, but experiments use the first 100 profiles. Frontier models use visible full histories when they fit, at temperature 0; RAG/memory methods supply top-8 records. Table 2 names GPT-5-mini as their answerer; Appendix B names GPT-5.1-mini. Exact evaluated task counts, simulator/judge identities, support-rollout budgets and repeat counts are unspecified. ECT averages LCS-F1 and normalized edit similarity; privacy averages attribute fractions (§3; Appendix B).
+The evaluation protocol defines subset scope, context handling, and unresolved reporting items (§3; Appendix B):
+
+- **Scale & evaluated subset:** The full corpus contains 2,000 personas and 111,674 tasks over 24–36 months, but experiments evaluate only the first 100 profiles without reporting exact per-task counts.
+- **Evaluation protocol & model conflict:** Frontier models receive full visible histories when fitting at temperature 0, whereas RAG/memory methods retrieve top-8 records; Table 2 lists GPT-5-mini as their answerer while Appendix B lists GPT-5.1-mini.
+- **Metrics & unreported controls:** ECT averages LCS-F1 and normalized edit similarity and privacy averages attribute fractions; simulator/judge identities, support-rollout budgets, and repeat counts are unspecified.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -57,11 +73,15 @@ Source: [Table 2, p.6; Table 3, p.7; Eq.6, p.18](https://arxiv.org/pdf/2606.0466
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-Memory can improve one dimension while degrading another; it does not uniformly reduce companionship scores. The headline 50% privacy figure describes a completion-conditioned pattern, not an overall episode leak rate. Synthetic hidden-state labels, unresolved answerer identity and unmatched retrieved/full-history context limit causal conclusions. The paper explicitly excludes clinical validity; human validation of the support judge remains future work.
+Memory methods create cross-dimension tradeoffs rather than uniform drops, while model conflicts, latent-state judging, and unmatched context budgets restrict causal attribution.
+
+- **Tradeoffs & headline scope:** Memory can improve one dimension while degrading another; the headline 50% privacy figure reflects a completion-conditioned pattern rather than an overall episode leak rate.
+- **Confounders & clinical boundary:** Synthetic hidden-state labels, unresolved answerer identity, and unmatched top-8 versus full-history context limit attribution; the paper explicitly excludes clinical validity, and human validation of the support judge remains future work.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- EVIDENCE:next:START -->
 ## Next experiment
 
-Resolve model identities, hold answerer and evidence budget fixed, and cross raw histories versus memory representations with independent privacy policies. Audit visible-evidence sufficiency and report both any-leak episodes and attribute-level leakage, alongside support quality judged without privileged hidden facts.
+- **Remaining gap & controls:** Resolve model identities, fix answerer and evidence budget, and cross raw histories versus memory representations with independent privacy policies.
+- **Observability & dual reporting:** Audit visible-evidence sufficiency and report both any-leak episodes and attribute-level leakage alongside support quality judged without privileged hidden facts.
 <!-- EVIDENCE:next:END -->

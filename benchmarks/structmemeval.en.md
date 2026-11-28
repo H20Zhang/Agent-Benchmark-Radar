@@ -9,6 +9,16 @@
 [中文](structmemeval.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/structmemeval.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-02†` |
+| **Core Focus** | Tests whether agents organize memory into task-appropriate structures such as ledgers, lists, and trees rather than only retrieving facts. |
+| **Evaluation Facets** | `State update` · `Structured memory` · `Memory-driven action` · `Execution success` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.11243) · [📊 Results JSON](../data/results/structmemeval.json) · [📚 Citations: 9](https://www.semanticscholar.org/paper/2891780dd30f854b2ae3d9124d64ad729f71d068) |
+| **Related Benchmarks** | [MemoryAgentBench](memoryagentbench.en.md) · [MemBench](membench.en.md) · [EAL-Bench](eal-bench.en.md) · [MemGUI-Bench](memgui-bench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,19 +34,19 @@ The tables reorganize selected sourced facts. The title-level historical referen
 <!-- EVIDENCE:method:START -->
 ## Measurement, method and comparison
 
-Synthetic conversation streams test whether an agent maintains structures needed for state updates, hierarchical relations, aggregation/counting and recommendations. Compare retrieval and memory-writing systems, with and without hints about useful organization.
+StructMemEval uses synthetic conversation streams to test whether agents maintain task-required information structures during ingestion rather than merely retrieving raw chunks.
 
-[Primary source](https://arxiv.org/html/2602.11243v3)
-Illustrative task: after a user moves, neighbor relations change with location; matching the word “neighbor” can return people from the old address unless the relevant relations are maintained.
-
+- **Measurement object & construction:** Tests state updates, hierarchical relations, aggregation/counting, and recommendations, comparing retrieval and memory-writing systems with and without organization hints ([Primary source](https://arxiv.org/html/2602.11243v3)).
+- **Illustrative task:** After a user moves, neighbor relations change with location; matching the word “neighbor” alone can surface people from the old address unless time- and location-consistent relations are maintained.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and denominators
 
-Main set: 51 hard problems (10 tree, 15 counting, 14 state, 12 recommendation), each at least 250 messages. Extended set: 207 scenarios and over 2,000 questions. Main selected rows share Gemini-3.1-Pro without hints; GPT-4o-mini judges factual correctness. Main retrieval uses text-embedding-3-large, top 10; extended state retrieval below uses top 20 and a different backbone.
+The evaluation protocol and denominators separate main-set and extended-set comparisons ([Setup source](https://arxiv.org/html/2602.11243v3)):
 
-[Setup source](https://arxiv.org/html/2602.11243v3)
+- **Scale & denominators:** The main set has 51 hard problems (10 tree, 15 counting, 14 state, 12 recommendation), each with at least 250 messages; the extended set contains 207 scenarios and over 2,000 questions.
+- **Evaluation protocol & retrieval:** Main selected rows share Gemini-3.1-Pro without hints, judged for factual correctness by GPT-4o-mini; main retrieval uses text-embedding-3-large at top 10, whereas extended state retrieval below uses top 20 and a different backbone.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -74,13 +84,11 @@ Fact source: v3 Appendix, Table 6 · [Source](https://arxiv.org/html/2602.11243v
 <!-- EVIDENCE:limitations:START -->
 ## Limitations, remaining gaps and next experiment
 
-Under the main tested configuration, writable memory improves several structure-sensitive categories, while counting remains unsolved in these rows. Hints can help extended state tracking but are not a universal remedy. Synthetic tasks, default/minimally tuned adapters, different retrieval budgets and distinct main/extended backbones limit architecture-wide rankings.
+Under the main tested configuration, writable memory improves several structure-sensitive categories, yet counting remains zero and cross-table differences limit architecture-wide rankings ([Primary evidence](https://arxiv.org/html/2602.11243v3)).
 
-Compared with retrieving raw chunks, writable memory can maintain task-relevant structure during ingestion; this does not mean all differences have been isolated by matched budgets. The existing structured result file retains a v2 snapshot (Mem-agent Total 66.0%, Mem0 39.0%); the tables here use v3 and do not overwrite old-version scores. Only v2 Tables 1–2 were rechecked here, not the entire older version.
-
-Pair with ordinary long-conversation recall to separate retrieval from maintaining usable structure. Use a fixed backbone, token budget and stream; compare no hint versus hint and raw notes versus structured state. Report every category and the exact averaging rule, plus counting behavior as the stream grows.
-
-[Primary evidence](https://arxiv.org/html/2602.11243v3)
+- **What the evidence supports & score boundary:** Hints can help extended state tracking but are not a universal remedy; synthetic tasks, default or minimally tuned adapters, differing retrieval budgets, and distinct main/extended backbones constrain generalization.
+- **Compared to raw retrieval & version boundary:** Compared with retrieving raw chunks, writable memory can maintain task-relevant structure during ingestion, but matched-budget isolation is not yet established. The structured result file retains a v2 snapshot (Mem-agent Total 66.0%, Mem0 39.0%); tables here use v3 without overwriting v2, and only v2 Tables 1–2 were spot-checked rather than the full older version.
+- **Remaining gap & next control:** Pair with ordinary long-conversation recall to separate retrieval from maintaining usable structure; fix backbone, token budget, and stream to compare no-hint versus hint and raw notes versus structured state, reporting per-category scores, exact averaging rules, and counting behavior as stream length grows.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- RESEARCH-DECISION:START -->

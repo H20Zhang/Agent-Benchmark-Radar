@@ -9,6 +9,15 @@
 [中文](muses-citeroots.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-31` |
+| **Core Focus** | Tests prospective literature retrieval from an author’s prior work, separating later citations, unfamiliar sources, rhetorical roots and author-endorsed inspiration. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.00313) |
+| **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -24,19 +33,25 @@ Read Sections 1–5, prospective contract, familiarity/function axes, all compar
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Unlike SAGE/AutoResearchBench retrieval from explicit current requests, MUSES predicts future citations from prior author trajectories, separating citation behavior, local rhetoric and author endorsement. It adds prospective discovery and familiarity control rather than generic relevance; changing cohorts across layers require separate interpretation.
+- **Compared to prior benchmarks:** Compared to SAGE and AutoResearchBench—which retrieve from explicit current requests—MUSES predicts unwritten future citations from prior author trajectories while stratifying citation behavior, local rhetoric, and author endorsement; it adds prospective discovery and familiarity control, though shifting cohorts across tiers require separate interpretation.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-MUSES builds last-author publication trajectories from S2ORC dated 2026-03-10. Given pre-time-t history, it predicts which existing papers enter a subsequent bibliography. A fixed 2,330,779-paper pool is filtered per instance to publication≤t. The 1,038,780 instances use author-disjoint career-midpoint splits of 687,624/182,543/168,613. CiteNext contains future citations; CiteNew removes previously cited works; CiteNew-Isolated additionally removes five-year coauthor-exposure targets. CiteRoots separately measures local citation rhetoric and retrospective author-confirmed inspiration. Of six rhetorical roles, theoretical foundation, method extension and generative motivation are roots; comparison, tools and background are not. At least one linked root-labeled passage makes a focal-to-candidate edge positive.
+MUSES and CiteRoots frame prospective citation prediction from author publication histories across familiarity and functional layers.
+
+- **Measurement object & scale:** Last-author trajectories from S2ORC (2026-03-10) predict which existing papers enter a subsequent bibliography given pre-time-t history. A fixed 2,330,779-paper pool is filtered per instance to publication ≤ t, and 1,038,780 instances split author-disjointly at career midpoints into 687,624 train / 182,543 val / 168,613 test.
+- **Familiarity & function tiers:** CiteNext includes all future citations, CiteNew removes previously cited works, and CiteNew-Isolated also removes 5-year coauthor-exposure targets. CiteRoots separates local rhetorical roles (3 of 6 roles—theoretical foundation, method extension, generative motivation—count as roots, making a paper edge positive if ≥1 linked passage is a root) from retrospective author-confirmed inspiration.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-Retrieval receives historical titles/abstracts, never future text, bibliography or author responses. MC-SPECTER2 embeds history with unfine-tuned specter2_base, clusters into K=16 and scores candidates by maximum centroid cosine. BM25 uses Pyserini k1=0.9, b=0.4; candidate encoding costs about 48 A100-80GB hours. BGE trains three epochs and the sequence model five. Both rerankers start from the MC top thousand; greedy Qwen2.5-14B processes twenty candidates per page and merges within-page ranks. Hit@k means at least one target, not target recall. GPT-5.4-mini at medium effort is the rhetorical teacher, distilled into Qwen3-8B for release labeling; teacher κ0.896 does not validate every student label. Author endorsement shrinks from 1,518 pairs/753 papers to 402 in-pool pairs/134 papers, including 145 habitual and 257 novel pairs.
+Retrieval receives only historical titles and abstracts, while scoring separates any-hit rates, distilled rhetorical labels, and the narrowed author-endorsed cohort.
+
+- **Evaluation protocol & models:** Inputs exclude future text, bibliographies, and author replies. MC-SPECTER2 encodes history with unfine-tuned `specter2_base`, clusters into K=16, and scores candidates by max centroid cosine (~48 A100-80GB hours for pool encoding); BM25 uses Pyserini (k1=0.9, b=0.4). BGE trains 3 epochs, the sequence model 5; both rerankers start from MC top-1,000, with greedy Qwen2.5-14B scoring 20 candidates per page and merging within-page ranks.
+- **Metrics & label provenance:** Hit@k measures hitting at least one target rather than target recall. GPT-5.4-mini (medium) serves as rhetorical teacher distilled into Qwen3-8B for release labels (teacher κ=0.896 does not automatically validate all student labels); author endorsement narrows from 1,518 pairs/753 papers to 402 in-pool pairs/134 papers (145 habitual, 257 novel).
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -70,13 +85,18 @@ Source: Table 14 · [Paper](https://arxiv.org/pdf/2609.00313v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-MC retrieval reaches 0.424 Hit@100 on broad CiteNew,0.205 on rhetorical CiteNew and 0.171 on novel endorsed pairs, but cohorts and scoring units change. The 3.1-fold headline decline is not a same-question controlled intervention. Last-author history proxies public citation behavior, not complete reading or inspiration. Teacher agreement of κ0.896 with human rhetoric but κ0.037 with endorsement suggests distinct constructs; because unselected author items are not negatives, endorsement-recovery negative-label provenance and denominators need clarification.
+The drop across functional tiers mixes changing cohorts and scoring units, and local rhetoric diverges sharply from author endorsement.
+
+- **Shifting cohorts:** MC Hit@100 moves from 0.424 (broad CiteNew) to 0.205 (rhetorical CiteNew) and 0.171 (novel endorsed pairs), yet cohorts and units shift at each step—so the 3.1-fold drop is not a controlled same-question intervention.
+- **Construct & negative-label gaps:** Last-author history proxies public citing rather than full reading or inspiration; teacher agreement is κ=0.896 with human rhetoric but κ=0.037 with endorsement, and because unselected items are not negatives, endorsement-recovery negative provenance and denominators need clarification.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Candidate-date filtering does not prove that pretrained encoders never saw future citation structure; time filtering of global citation counts/coauthor edges needs verification. Career-midpoint splits are not simple paper-year splits, and last-author conventions vary across fields. The response-conditioned endorsement sample is not an influence census and misses uncited or conversational inspiration. Teacher/student agreement, the 1,900-context audit and 1,202-context model-selection subset must remain distinct; selection on human labels is not a fresh blind test. Next use matched-question/target-count nested comparisons, publish eight-method audit scope, reranker output lengths and temporal edge filtering, and validate on independent endorsements.
+Temporal filtering does not rule out encoder pretraining leakage, and several cohort, ceiling, and reranker figures conflict across tables.
 
-Abstract/early text says roughly 140K test instances per tier, whereas Tables 4 and setup report 168613/167568/166180. Use explicit table cohort counts. Prose claims benchmark instances unchanged along the functional climb, but rhetorical scoring uses 5702/4483 nonempty instances and endorsement uses 257 or 402 pairs; broad denominators are approximately 167K instances. Table 10 reports 47.8% CiteNext unsolved by all at K=1000, implying union hit 52.2%, while Table 15 reports MC-SPECTER2 hit 67.6% on the full CiteNext set. Cohort/method inclusion differences must be reconciled before calling this a shared hardness ceiling. Broad CiteNew mean 13.8 targets uses the full release, while rhetorical density 0.0405 divides test positive edges by all broad test instances; this is not the mean target count in the scored 5702-instance rhetorical cohort. Reranker h@1000 is far below the unchanged MC top 1000 membership in rhetorical tables; if all candidates were retained, reranking alone would preserve coverage. Output filtering/truncation/validity behavior is not explained sufficiently. Endorsement appendix time origin refers to the focal paper while broad prose predicts its next paper; exact instance alignment needs release-code verification.
+- **Limitations & confounders:** Candidate-date filtering does not prove pretrained encoders never saw future citation links (temporal truncation of global citation counts/coauthor edges needs verification), career-midpoint splits differ from year splits, and last-author norms vary by field. Voluntary author responses miss uncited/conversational inspiration, and the 1,900-context human audit must stay separate from the 1,202-context model-selection subset.
+- **Internal discrepancies:** The abstract cites ~140K test instances vs. Table 4’s 168,613/167,568/166,180; the functional climb switches from ~167K broad instances to 5,702/4,483 rhetorical instances and 257/402 endorsed pairs. Table 10’s 47.8% “unsolved by all” at K=1,000 (implying 52.2% union hit) conflicts with Table 15’s 67.6% single-MC CiteNext hit; 13.8 mean targets vs. 0.0405 density use mismatched denominators; reranker h@1000 falls far below MC top-1,000 without explaining output truncation, and focal-paper vs. next-paper time alignment needs code verification.
+- **Remaining gap & next control:** Run matched-question/target-count nested comparisons, publish eight-method audit scope, reranker output lengths, and temporal edge filtering, and validate on independent author endorsements.
 <!-- EVIDENCE:limitations:END -->

@@ -9,14 +9,23 @@
 **中文** · [English](hotpotqa.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-rag) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/hotpotqa.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| 基准速览 | 信息 |
+| --- | --- |
+| **领域与演进阶段** | RAG / Agentic Retrieval · 🧩 先驱 (Precursor) · `2018-10†` |
+| **核心考察** | 从多个 Wikipedia 文档中找证据、组合推理，并标出支撑事实。 |
+| **评测维度** | `相关性与召回` · `推理密集检索` · `文档与语料库` · `代码与研究仓库` · `回答质量` · `检索质量` |
+| **原始资源** | [📄 论文](https://aclanthology.org/D18-1259/) · [📊 结构化结果 JSON](../data/results/hotpotqa.json) · [📚 引用 5,282](https://www.semanticscholar.org/paper/22655979df781d222eaf812b0d325fa9adf11594) |
+| **相关评测** | [MultiHop-RAG](multihop-rag.md) · [BEIR](beir.md) · [KILT](kilt.md) · [MC-Search](mc-search.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 
 已阅读下述主论文全文的方法、实验设置、结果与局限；未独立复现实验。
 
-全文第1–7节及附录A–C；关键表4–7经PDF图像核对。
-
-[EMNLP 2018 终稿](https://aclanthology.org/D18-1259.pdf)
+- **核对范围**：全文第 1–7 节及附录 A–C；关键表 4–7 经 PDF 图像核对。
+- **主来源版本**：[EMNLP 2018 终稿](https://aclanthology.org/D18-1259.pdf)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -24,19 +33,27 @@
 
 以下为基于所读协议的编辑比较，不表示论文宣称直接继承。
 
-相较较早的单段、单跳问答，HotpotQA把跨段组合与支持句标注同时纳入任务。谱系上的关键变化是从只看答案，转向答案和证据链联合正确；它仍不等同开放网页上的自主研究。
+- **相比既有基准**：相较较早的单段、单跳问答，HotpotQA 把跨段组合与支持句标注同时纳入任务。
+- **测量坐标变化**：谱系上的关键变化是从只看答案，转向答案和证据链联合正确；它仍不等同于开放网页上的自主研究。
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## 任务与证据如何构造
 
-从Wikipedia首段超链接采样桥接实体，另从同类实体列表采样比较题；众包写问题、答案和支持句。三折模型筛选区分中等与困难题，开发/测试只取困难题。基线联合预测答案和支持句。
+HotpotQA 将多跳证据组合与可解释支持句设为显式测量对象，要求系统在给出答案的同时定位支撑句。
+
+- **测量对象与构造**：从 Wikipedia 首段超链接采样桥接实体，另从同类实体列表采样比较题，由众包撰写问题、答案和支持句。
+- **难度筛选与基线**：通过三折模型筛选区分中等与困难题，开发集与测试集只保留困难题；论文基线联合预测答案和支持句。
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## 复现时必须保留的条件
 
-语料是 2017-10-01 英文 Wikipedia 首段，训练 90564 题，开发 7405 题；两个测试设置各有独立的 7405 题。Distractor 给定两个标准段落和八个 tf-idf 干扰段落；Fullwiki 在约 500 万页中先用倒排索引取最多 5000 个候选，再以 bigram tf-idf 取前 10 段。基线是带字符表示、自注意力及双向注意力的 RNN 阅读器，联合训练支持句预测与 yes/no/span 答案头。联合指标先把答案和支持事实的 precision/recall 相乘，再算 F1 并逐题平均。
+复现或解释分数时，需固定语料切分、两种检索设置以及联合计分协议。
+
+- **语料与规模**：语料为 2017-10-01 英文 Wikipedia 首段，训练 90,564 题、开发 7,405 题，两个测试设置各有独立的 7,405 题。
+- **评测协议与控制**：Distractor 设置给定 2 个标准段落和 8 个 tf-idf 干扰段落；Fullwiki 设置在约 500 万页中先用倒排索引取最多 5,000 个候选，再以 bigram tf-idf 取前 10 段。
+- **模型与联合指标**：基线为带字符表示、自注意力及双向注意力的 RNN 阅读器，联合训练支持句预测与 yes/no/span 答案头；联合指标先把答案和支持事实的 precision/recall 相乘，再计算 F1 并逐题平均。
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -49,7 +66,7 @@
 | 干扰段落开发集 | 44.44 | 58.28 | 66.66 | 40.86 |
 | 全维基开发集 | 24.68 | 34.36 | 40.98 | 17.73 |
 
-事实来源：表 4, 节 5.2 · [论文](https://aclanthology.org/D18-1259.pdf)
+事实来源：表 4，节 5.2 · [论文](https://aclanthology.org/D18-1259.pdf)
 <!-- EVIDENCE:result-1:END -->
 
 <!-- EVIDENCE:result-2:START -->
@@ -70,15 +87,16 @@
 <!-- EVIDENCE:interpretation:START -->
 ## 这些比较支持什么结论
 
-答对与支持链正确必须分开：开发集干扰条件答案F1为58.28，联合F1只有40.86。不要跨不同测试集把差值当逐题干预；开发集比较更直接。
+- **答案与证据链必须分开评估**：在开发集干扰条件下，答案 F1 为 58.28，但联合 F1 只有 40.86，说明答对不代表支持事实链同时正确。
+- **配对比较的边界**：两个测试设置采用各自独立的 7,405 题样本，不能跨不同测试集把差值当作逐题干预效应；同一 7,405 题开发集上的对照更直接。
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## 局限、来源冲突与下一步
 
-模型筛选、首段语料和仅100例人工类型分析限制外推；其中6%单跳、2%不可回答。下一步固定读者和候选预算，比较自主多跳检索。
-
-附录 C 把未找到段落的排名截为候选数加一，因而其平均排名是乐观截断值，并非全语料真实排名。
+- **局限与混杂**：模型筛选、仅取 Wikipedia 首段语料以及仅 100 例人工类型分析限制了结论外推；人工分析中约 6% 为单跳题、2% 为不可回答题。
+- **附录指标边界**：附录 C 将未找到段落的排名截断为候选数加一，因此其平均排名属于乐观截断值，并非全语料真实排名。
+- **未覆盖缺口与下一步**：当前协议未覆盖自主多轮检索；下一步应固定阅读器与候选预算，在同一配对题集上比较自主多跳检索策略。
 <!-- EVIDENCE:limitations:END -->
 
 相关基准：[multihop-rag](multihop-rag.md) · [browsecomp-plus](browsecomp-plus.md)

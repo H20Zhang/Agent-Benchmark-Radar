@@ -9,14 +9,23 @@
 [中文](lit-ragbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2025-10-22†` |
+| **Core Focus** | Isolates RAG generator behavior on supplied contexts covering Logic, Integration, Table, Reasoning, and Abstention capabilities in Japanese and English. |
+| **Evaluation Facets** | `Reasoning-intensive retrieval` · `Databases and tables` · `Code and research workspaces` · `Deterministic metric` · `LLM judge` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.06198) · [💻 Code](https://github.com/Koki-Itai/LIT-RAGBench) · [📦 Data](https://huggingface.co/datasets/neoai-inc/LIT-RAGBench) · [📚 Citations: 0](https://www.semanticscholar.org/paper/27b75e7545e0addc766dd10464b1350846f4188d) |
+| **Related Benchmarks** | [Bright-Pro](bright-pro.en.md) · [LoHoSearch](lohosearch.en.md) · [MC-Search](mc-search.en.md) · [GISA](gisa.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-Read All Sections 1–7, dataset example, results and limitations; appendices inspected: No separate appendix; prompts deferred to repository and not independently inspected; visual checks: Figure 3 and Table 2 checked on rendered page 7. Not performed: No rerun, prompt/code audit or overall-score aggregation reconciliation
-
-[arXiv 2603.06198v1 — arXiv v1, 2026-03-06; PDF marked LREC 2026](https://arxiv.org/pdf/2603.06198v1)
+- **Checked scope:** Main Sections 1–7, dataset example, results, and limitations (no separate appendix; prompts reside in the repository and were not audited); Figure 3 and Table 2 visually checked on page 7.
+- **Primary source:** [arXiv 2603.06198v1 — arXiv v1, 2026-03-06; PDF marked LREC 2026](https://arxiv.org/pdf/2603.06198v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -24,19 +33,28 @@ Read All Sections 1–7, dataset example, results and limitations; appendices in
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Like RGB, LIT-RAGBench controls supplied evidence, adding fictional content, logic, tables and deletion variants. Removing the retriever helps localize reader errors but cannot rank complete search systems.
+- **Compared to prior benchmarks:** Like RGB, LIT-RAGBench controls supplied evidence, adding fictional scenarios, logic, tables, and gold-deletion variants to stress reader reasoning and abstention.
+- **Measurement shift:** Removing the retriever isolates generator reading failures but cannot rank end-to-end search systems.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-The benchmark isolates the generator rather than the retriever. Three native Japanese authors design fictional company, product and person scenarios, aided by GPT-5 and independently reviewed by two contributors. Fifty-four main tasks cover integration, reasoning, logic and tables; forty-two combine two capabilities and twelve one. Removing gold evidence creates fifty-four insufficient-evidence tasks, supplemented by three conflicting-evidence and three incomplete-chunk tasks, for 114 per language. English is GPT-5-translated with human curation described in the abstract. Models receive shuffled relevant/distractor chunks directly, at least eight per task and roughly 512 tokens each, and must answer from context or abstain when evidence is insufficient.
+LIT-RAGBench isolates generator context consumption, compound reasoning, and abstention calibration as its core measurement object.
+
+- **Measurement object & construction:** Three native Japanese authors craft fictional company, product, and persona scenarios aided by GPT-5 and independently reviewed by two contributors: 54 main tasks cover integration, reasoning, logic, and tables (42 compound, 12 single-capability).
+- **Abstention variants & translation:** Deleting gold chunks yields 54 insufficient-evidence items, plus three conflicting-evidence and three incomplete-chunk items (114 per language); English is translated by GPT-5 with human curation noted in the abstract.
+- **Input format:** Models receive at least eight shuffled relevant/distractor chunks (~512 tokens each) and must answer strictly from context or abstain when evidence is lacking.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-GPT-4.1-2025-04-14 assigns binary semantic-consistency judgments against reference answers, without a reported dataset-specific human-agreement test. Selected versions are GPT-5-2025-08-07, o4-mini-2025-04-16 and Claude-Sonnet-4-2025-05-14. Configurable models use temperature zero and top_p=1; reasoning models use maximum generation length. Categories overlap, so compound tasks contribute to both. Main averages the four main categories; abstention contains sixty tasks and over-abstention uses fifty-four answerable main tasks. The overall aggregation formula does not fully agree with Figure 3, so the selected evidence emphasizes identifiable category scores.
+Interpreting Tables 2 and 3 requires pinning the judge snapshot, decoding rules, overlapping category denominators, and unresolved overall aggregation.
+
+- **Evaluation protocol & versions:** `GPT-4.1-2025-04-14` assigns binary semantic-consistency scores without a dataset-specific human-agreement study; tabulated models are `GPT-5-2025-08-07`, `o4-mini-2025-04-16`, and `Claude-Sonnet-4-2025-05-14`.
+- **Decoding & category overlaps:** Configurable models use temperature 0 and `top_p = 1`, while reasoning models use max generation length. Compound tasks count in both categories; `Main` averages the four main categories, abstention covers 60 items, and over-abstention covers 54 answerable main items.
+- **Aggregation note:** Because the stated overall formula disagrees with Figure 3, this note prioritizes identifiable category scores.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -69,15 +87,16 @@ Source: Tables 2–3 · [Paper](https://arxiv.org/pdf/2603.06198v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-Abstention should be read together with refusal on answerable tasks. Claude-Sonnet-4 reaches English abstention accuracy 0.967, but over-abstains on 0.370 of the fifty-four main tasks and has Main mean 0.650. The corresponding o4-mini values are 0.900, 0.074 and 0.839. Caution and usefulness therefore differ, and language-specific results matter. This benchmark does not evaluate ranking, tool choice or autonomous multi-turn search; agentic RAG is a proposed extension, not an established capability here.
+- **Read abstention alongside over-refusal:** `Claude-Sonnet-4` hits 0.967 English abstention accuracy yet over-abstains on 0.370 of answerable main items (Main 0.650), whereas `o4-mini` pairs 0.900 abstention with 0.074 over-abstention and 0.839 Main, separating caution from usefulness.
+- **Language shifts & scope boundary:** The same `Claude-Sonnet-4` shifts from 0.148 over-abstention in Japanese to 0.370 in English; the benchmark does not test retrieval ranking, tool selection, or multi-turn agentic search.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-The sample is small and imbalanced, and insufficient-evidence variants share their underlying fifty-four scenarios rather than creating 114 independent situations. Fictional entities reduce memorization but do not remove language or synthesis-style bias. Overlapping capability labels prevent pure single-factor category comparisons, and shuffling does not prove that position effects disappear. Next, publish reproducible aggregation rules, repeat over document-order seeds, audit the judge with humans, expand contradictory/incomplete-chunk cases, and compare generators on identical retrieval results.
-
-Section 5.2 defines overall as the mean of five category accuracies, but GPT-5 Japanese Table 2 values average to about 0.862, not Figure 3’s 0.872. Do not silently assign macro-average semantics to that figure. Section 5.3 describes Qwen Instruct/Thinking best open-weight values as 0.859/0.821, whereas Figure 3 shows Thinking 0.840 Japanese and 0.859 English; 0.821 is its Japanese Main mean in Table 2. Abstention aspect percentages 34.6/1.9/1.9 are not percentages of 114 unique questions; category/aspect incidences differ because main tasks can overlap. Only three contradictory and three incomplete-chunk questions per language support those individual subaspect claims.
+- **Limitations & confounders:** Scale is small and imbalanced, with 54 insufficient-evidence tasks derived from the same 54 scenarios rather than 114 independent situations; fictional entities do not remove language or synthesis bias; overlapping labels preclude single-factor category attribution; and single shuffling does not guarantee position invariance.
+- **Source discrepancies:** Section 5.2 defines overall as a five-category mean, yet Table 2 Japanese GPT-5 averages ~0.862 vs. Figure 3's 0.872; Section 5.3 cites Qwen Thinking 0.821 (actually Table 2 Japanese Main) while Figure 3 plots 0.840 JA / 0.859 EN; abstention sub-shares (34.6/1.9/1.9%) are not fractions of 114 unique tasks; and contradictory/incomplete-chunk sets have only three items per language.
+- **Remaining gap & next control:** Reproducible aggregation, judge validation, and real-retrieval coupling remain unmeasured; next, publish exact aggregation code, run multi-seed chunk-order repeats and human judge audits, expand conflict/chunking sets, and compare generators on shared retrieved contexts.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [rgb](rgb.en.md) · [t2-ragbench](t2-ragbench.en.md)

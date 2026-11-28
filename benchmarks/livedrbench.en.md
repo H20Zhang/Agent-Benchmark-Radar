@@ -11,6 +11,15 @@
 [中文](livedrbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2025-08-06` |
+| **Core Focus** | Tests broad research as structured claim discovery, scoring precision, recall, and F1 separately from the writing quality of a long report. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2508.04183) · [💻 Code](https://github.com/microsoft/LiveDRBench) · [📦 Data](https://huggingface.co/datasets/microsoft/LiveDRBench) |
+| **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -26,19 +35,25 @@ Read Sections 1–6, formal definition, construction, claim metrics, experiments
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Compared with DeepResearch Bench’s long-report evaluation, LiveDRBench constrains outputs to structured claims and subclaims. It isolates evidence discovery and field extraction while not directly assessing free-form report organization.
+- **Compared to prior benchmarks:** Compared to DeepResearch Bench’s long-report scoring, LiveDRBench constrains outputs to structured claims and subclaims—isolating evidence discovery and field extraction at the cost of not directly evaluating free-form report organization.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-The hundred tasks span eight categories: materials 17, geoscience 19, novel-dataset identification 6, identification/extraction 11, peer-dataset retrieval 3, prior art 17, entity enumeration 20 and flight investigations 7. Papers, reviews and investigation reports are inverted into search-and-reasoning requests whose nested JSON answers contain top-level claims and supporting subclaims. Standard precision/recall combine top-level agreement with recursive subclaim credit before computing per-query F1. Finding the paper while extracting the wrong material therefore receives less credit. A strict worst-subclaim variant is defined but not used in the main results. Authors inspect all systems’ outputs and enrich gold answers with valid omissions before rescoring; this improves coverage without proving web-wide exhaustiveness.
+LiveDRBench turns 100 deep-research prompts into nested JSON claim/subclaim targets to grade structured discovery and extraction.
+
+- **Measurement object & categories:** Eight categories span 100 tasks: materials (17), geoscience (19), novel-dataset identification (6), identification/extraction (11), peer-dataset retrieval (3), prior art (17), entity enumeration (20), and flight investigations (7), inverted from papers, reviews, and investigation reports.
+- **Recursive scoring & gold enrichment:** Standard metrics combine top-level agreement with recursive subclaim precision/recall before per-query F1 (so finding a paper while extracting the wrong material loses credit; a strict worst-subclaim variant is defined but not used in main tables). Authors inspect all system outputs to add valid omissions to gold before rescoring—improving coverage without proving web-wide exhaustiveness.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-The three Deep Research systems run manually through chat interfaces, with a fixed proceed response to clarification questions. Search-enabled baselines use APIs: o4-mini at low effort, Sonar reasoning at medium and Gemini 2.5 Pro with 128 thinking tokens, described as roughly thirty seconds. OpenAI/Perplexity search context is medium; other parameters default. These are not compute-matched DR comparisons. GPT-4o judges claim agreement. NovelDS/Flights first align dictionaries by primary keys, then grade each field from zero to three, allowing one-percent numeric error. Some Gemini prose reports are manually parsed into JSON. F1 is calculated per question and averaged, not recomputed from aggregate precision/recall. Appendix D repeats scoring with author judgments without reporting independent blinded annotation or an agreement coefficient.
+Commercial chat-UI research agents and API search baselines differ in interaction, compute budgets, and manual JSON parsing.
+
+- **Evaluation protocol & system settings:** Three Deep Research systems run manually via chat interfaces (answering clarifications with a fixed proceed reply), whereas API baselines run o4-mini (low), Sonar reasoning (medium), and Gemini 2.5 Pro (128 thinking tokens, ~30s), with OpenAI/Perplexity search context medium and other defaults—not compute-matched to commercial DR.
+- **Judging & aggregation:** GPT-4o judges claim agreement; NovelDS/Flights align dictionaries by primary keys and grade fields 0–3 (1% numeric tolerance), and some Gemini prose reports are manually converted to JSON. F1 averages per-question values (never recomputed from mean precision/recall), and Appendix D’s author rejudgment reports no independent blinded agreement coefficient.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -72,15 +87,20 @@ Source: Table 2; Appendix D Table 11 · [Paper](https://arxiv.org/pdf/2508.04183
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-Question-count-weighted F1 is 0.550, 0.331 and 0.236, whereas equal-category macro F1 is 0.555, 0.355 and 0.263; the aggregations must remain separate. On materials, OpenAI’s paper-title F1 is 0.735 and material-name F1 0.504, but joint F1 is only 0.314, illustrating why isolated field retrieval does not establish a correct evidence chain. Author rejudgment preserves the macro ranking without establishing unbiased grading for all future systems. F1 per source or backtrack is a behavioral proxy, not dollar, latency or token efficiency.
+Aggregation choices must stay separate, and nested joint F1 exposes sharp gaps beyond single-field retrieval.
+
+- **Aggregation & nesting drop:** Count-weighted F1 (0.550/0.331/0.236) differs from equal-category macro F1 (0.555/0.355/0.263). On materials, OpenAI scores 0.735 on paper-title F1 and 0.504 on material-name F1 yet only 0.314 jointly, showing isolated hits do not complete an evidence chain.
+- **Rejudgment & trace proxies:** Author rejudgment preserves macro order without proving unbiased future grading, and F1 per source or backtrack is a behavioral proxy rather than dollar, latency, or token efficiency.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Category sizes are small and uneven, with only three peer-retrieval questions; differing answer nesting also changes scoring difficulty. Authors construct and rejudge the benchmark, and gold enrichment depends on answers discovered by tested systems. Opaque commercial interfaces lack reproducible internal versions, tools and compute budgets, so these historical results are not current product rankings. Public summarized traces are not complete internal reasoning, and branch/backtrack associations are not causal evidence. “Live” describes refreshable construction, whose ongoing update history was not verified here. Next, fix versions/budgets, preregister independent human judges, release per-question outputs and gold additions, and test sensitivity to field-match strictness and missing sources.
+Small uneven categories, opaque commercial stacks, and prose-table discrepancies restrict current reuse.
 
-Section 4.2.1 says 31 SciFacts tasks, but Table 1 lists 17 materials plus 19 geoscience, totaling 36 and making the full benchmark total 100. Materials prose gives Perplexity joint F1 0.158 and Gemini 0.023, whereas Table 2 gives 0.150 and 0.022; retain table-specific attribution. Appendix B permits CNN and ResNet as equivalent strings, a broad semantic matching example that may erase meaningful specificity. The author-rejudged results in Table 11 are an alternative judgment condition, not corrections to be substituted silently into GPT-4o Table 2.
+- **Limitations & confounders:** Categories are small and unbalanced (only 3 peer-retrieval tasks) with differing nesting difficulty; authors both build and rejudge tasks while expanding gold from tested outputs. Opaque commercial interfaces lack reproducible versions, tools, and compute budgets (not current product rankings), summarized traces are not full reasoning, and ongoing “Live” refreshes were not verified.
+- **Internal discrepancies:** Section 4.2.1 says 31 SciFacts tasks vs. Table 1’s 17+19=36 (totaling 100); materials prose lists Perplexity 0.158 / Gemini 0.023 vs. Table 2’s 0.150/0.022 (used here). Appendix B’s judge prompt treats CNN and ResNet as equivalent—potentially erasing specificity—and Table 11 author rejudgment is an alternate condition, not a drop-in fix for Table 2.
+- **Remaining gap & next control:** Pin versions and compute budgets, preregister independent human judges, release per-question outputs and gold additions, and test sensitivity to field-match strictness and missing sources.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [deepresearch-bench](deepresearch-bench.en.md) · [claimprobe](claimprobe.en.md) · [mr-lhdr](mr-lhdr.en.md)

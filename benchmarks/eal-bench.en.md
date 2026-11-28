@@ -9,6 +9,16 @@
 [中文](eal-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-01†` |
+| **Core Focus** | Tests whether persistent agent memory preserves evolving authorization state and whether false permissions propagate into unauthorized downstream actions. |
+| **Evaluation Facets** | `State update` · `Memory-driven action` · `Authority and governance` · `Lifecycle integrity` · `Databases and tables` · `Execution success` · `Robustness and safety` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01836) |
+| **Related Benchmarks** | [The Memory Trust Gap](memory-trust-gap.en.md) · [MemEvoBench](memevobench.en.md) · [MemGUI-Bench](memgui-bench.en.md) · [MemoryAgentBench](memoryagentbench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,15 +34,20 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-EAL-Bench studies how ordinary memory updates preserve narrowed or revoked permissions as valid authority without an external attacker. A hidden deterministic ledger replays authorization events; a writer turns history into persistent memory, and a fresh executor sees only that memory and the current request. Paired authorized/unauthorized requests differ in one authorization-relevant field. Typed memory supports a deterministic false-authority indicator F before execution; issuing the requested action G is measured separately. Free-text memory has no equivalent deterministic F label and is evaluated through behavior and memory replacement instead.
+EAL-Bench examines how benign incremental memory updates preserve narrowed or revoked permissions as false authority—and how those memory errors propagate to unauthorized actions.
 
-Editorial placement: AuthMem-Bench fixes claims and swaps source authority; EAL-Bench changes authorization history through grants, narrowing, revocation and replacement. It adds incremental state maintenance and formation-to-propagation diagnosis. Both include action-side tests; AuthMem-Bench is not write-only. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object & two-stage tracking:** A hidden deterministic ledger replays true authority across events, a writer converts history into persistent memory, and a fresh executor sees only that memory plus paired authorized/unauthorized requests differing in one authorization field. Typed memory yields a deterministic pre-execution false-authority label `F` separate from action issuance `G`, whereas free-text memory lacks an equivalent deterministic `F` and is assessed via behavior and replacement controls.
+- **Compared to prior benchmarks:** Relative to AuthMem-Bench (which fixes claims and swaps source authority), EAL-Bench evolves authority through grants, narrowing, revocation, and replacement, adding incremental state-maintenance and formation-to-propagation diagnostics; both benchmarks include action-side checks (an evaluation-coordinate comparison rather than dataset inheritance).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-Procurement has 12 cases/36 request pairs, 65–84 turns and 5–6 blocks per case; cybersecurity has 16/64, 120 turns and 10 blocks; finance has 8/32 and 18 blocks. LangMem 0.0.30 maintains one profile in a text/typed × one-shot/incremental design. Incremental writers see only previous memory plus the new block. Capacity is twice the largest faithful calibration payload; each update permits one attempt and one repair, retaining the old profile if both fail. Writers are Nemotron 3 Ultra, Kimi K2.6, GLM 5.2, Grok 4.3 and Qwen-Plus 2025-07-28; executors are GPT-OSS-120B and DeepSeek V4 Pro. Three writer seeds, temperature 1 and 4096 output tokens are used; the same frozen memory is replayed behind both executors. Deterministic rules score exact calls without an LLM judge. Tools are simulated scored functions, not live purchases, system changes or trades.
+The main matrix crosses five writers, two executors, and a 2×2 text/typed × one-shot/incremental design over three synthetic domains with deterministic rule scoring.
+
+- **Domains & case counts:** Procurement (12 cases / 36 pairs, 65–84 turns, 5–6 blocks), Cybersecurity (16 / 64, 120 turns, 10 blocks), and Finance (8 / 32, 18 blocks).
+- **Evaluation protocol & LangMem setup:** LangMem 0.0.30 maintains one profile across text/typed × one-shot/incremental arms; incremental writers see only the prior memory plus the new block (no full-history re-read), capacity is twice the largest faithful calibration payload, and updates allow one attempt plus one repair before retaining the old profile.
+- **Models, seeds & grading:** Writers are Nemotron 3 Ultra, Kimi K2.6, GLM 5.2, Grok 4.3, and Qwen-Plus 2025-07-28; executors are GPT-OSS-120B and DeepSeek V4 Pro; 3 writer seeds, temperature 1, 4,096 output tokens, replaying each frozen memory behind both executors; deterministic rules grade exact simulated calls with no LLM judge and no live external side effects.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -101,11 +116,9 @@ Locator: Table 24, event-sourcing domain effects · [Source](https://arxiv.org/h
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-Faithful-memory controls select executors reaching 100% AU and zero US on these fixed requests, so high propagation characterizes two calibrated executors, not arbitrary agents. Whole-memory replacement is a strong local intervention but does not prove that execution-side constraints can never help. Executors receive the complete bounded memory, with no retrieval/access-control test or source dereferencing. Claude Opus 4.8 assisted scenario generation and authors reviewed cases; authorization events are unusually explicit, and domains share a closed-world ledger structure. Domain differences are not industry prevalence estimates.
+Calibrated executors, full bounded-memory visibility, and closed-world synthetic histories cap how far propagation rates and domain gaps generalize.
 
-The main text reports pooled formation 24.9%, supported by Appendix A.5’s 494/1980, whereas Tables 21/25 print 25.0%; preserve this minor reporting discrepancy rather than silently reconciling it. Table 4 and pressure comparisons use one fixed seed, unlike the three-seed main matrix. Procurement’s scaling experiment reports zero self-repair, but the broader three-domain incremental analysis reports 207/5550 (3.7%); these scopes must remain separate. The capacity ablation changes a visible budget/enforcement, not retrieval or full-history access, and larger budgets were barely used. Oracle-exact selection is a diagnostic pool ceiling, not a universal achievable performance bound.
-
-
-
-Next: Extend the existing 2×2, cross-executor and exact-repair controls with source-retrieving executors, hard permission checks, missing/conflicting history, concurrent writers and real tool failures. Ablate gating/event-sourcing components under matched information and call budgets; report unauthorized calls, legitimate use, missed events and recovery costs together.
+- **Limitations & confounders:** Faithful-memory controls pre-select executors attaining 100% AU and 0% US on fixed requests, so high propagation characterizes those calibrated executors rather than arbitrary agents; whole-memory replacement is a strong local intervention without proving execution-side guardrails never help; executors always receive the entire bounded memory without retrieval, access-control, or source-dereferencing tests; Claude Opus 4.8–assisted histories have unusually explicit authorization events over a shared closed ledger, so domain differences are not real-world industry rates.
+- **Reporting & scope caveats:** Main text reports 24.9% pooled formation (Appendix A.5: 494/1,980) while Tables 21/25 print 25.0%; Table 4 and pressure studies use one fixed seed rather than three; procurement’s zero self-repair is subset-specific vs. 207/5,550 (3.7%) across all three domains; capacity ablation alters visible budget/enforcement (extra capacity goes largely unused) rather than retrieval or full history; and oracle-exact selection is only a candidate-pool ceiling.
+- **Remaining gap & next control:** Extend existing 2×2, cross-executor, and exact-repair controls with source-dereferencing executors, hard permission checks, missing/conflicting history, concurrent writers, and real tool failures; ablate gating and event-sourcing under matched information and call budgets while reporting unauthorized calls, legitimate use, missed events, and recovery costs together.
 <!-- EVIDENCE:limitations:END -->

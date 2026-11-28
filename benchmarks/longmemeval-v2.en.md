@@ -9,6 +9,16 @@
 [中文](longmemeval-v2.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/longmemeval-v2.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05†` |
+| **Core Focus** | Evaluates whether memory systems internalize environment-specific experience from large web-agent trajectory histories. |
+| **Evaluation Facets** | `Long-term recall` · `State update` · `Multimodal memory` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Retrieval quality` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.12493) · [💻 Code](https://github.com/xiaowu0162/LongMemEval-V2) · [📊 Results JSON](../data/results/longmemeval-v2.json) · [📚 Citations: 9](https://www.semanticscholar.org/paper/0a664e226ad908e615063af230a87cfeaeee5d94) |
+| **Related Benchmarks** | [MEMLENS](memlens.en.md) · [LoCoMo](locomo.en.md) · [WorldMemArena](worldmemarena.en.md) · [LongMemEval](longmemeval.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,15 +34,20 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-Sequentially insert pre-collected web trajectories, retrieve compact multimodal evidence, then let a fixed reader answer 451 questions. Separate static state, dynamic changes, workflow, gotchas and false-premise awareness. R uses state/event/note pools; C searches files with manifests, workflow instructions and inspection helpers.
+LongMemEval-V2 shifts long-term memory QA onto large web-trajectory archives and compares retrieval pools against file- and coding-tool workflows.
 
-Editorial placement: LongMemEval-V2 continues long-term memory QA but centers user–agent tool-use histories and compares file/coding workflows with retrieval. It is not merely a longer original dataset; changed questions and controllers prevent direct subtraction of cross-version scores. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object & construction:** Pre-collected web trajectories are ingested sequentially, compact multimodal evidence is gathered, and a fixed reader answers 451 questions spanning static state, dynamic changes, workflows, gotchas, and false-premise awareness; AgentRunbook-R uses state/event/note pools, whereas AgentRunbook-C searches files via manifests, workflow instructions, and inspection helpers.
+- **Compared to prior benchmarks:** Compared with original LongMemEval’s dialogue QA, LongMemEval-V2 centers user–agent tool-use histories and compares file/coding workflows against retrieval; changed questions and controllers prevent direct cross-version subtraction (an evaluation-coordinate comparison, not a claim of direct dataset inheritance).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-Small has separate domain-shared 100-trajectory haystacks, about 25M tokens; Medium uses roughly 500/question, about 115M. Qwen3.5-9B reader, 200K-token context cap; sampled temperature 0.6/top-p 0.95. R controller Qwen3.5-9B thinking with Qwen3-Embedding-8B; coding controller GPT-5.4-mini xhigh in Codex 0.117.0. Query concurrency capped 3. Structured answers use matching; GPT-5.2 medium judges gotchas/premise answers.
+The evaluation protocol defines archive tiers, controllers, and grading controls:
+
+- **History tiers:** Small uses domain-shared 100-trajectory haystacks (~25M tokens); Medium uses roughly 500 trajectories per question (~115M tokens).
+- **Evaluation protocol & controllers:** The fixed reader is Qwen3.5-9B (200K-token cap, temperature 0.6, top-p 0.95); the R controller uses Qwen3.5-9B thinking with Qwen3-Embedding-8B, the coding controller uses GPT-5.4-mini xhigh in Codex 0.117.0, and query concurrency is capped at 3.
+- **Scoring:** Structured answers use exact/rule matching, while GPT-5.2 medium judges gotcha and false-premise answers.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -86,10 +101,9 @@ Locator: Figure 4/tabulated pilot, Appendix B · [Source](https://arxiv.org/html
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-File scaffolding improves the measured accuracy/latency tradeoff, yet no live task-execution or lifelong-update gain is tested. Questions are selected to defeat frontier no-history models, limiting natural-traffic prevalence claims. UNKNOWN scores 0; gotchas permit one correct noncontradictory insight, while premise rubric also accepts explicit inability to verify the live instance.
+File scaffolding improves the measured accuracy/latency tradeoff, yet live task execution and lifelong-update gains remain untested, and selection/metadata caveats apply.
 
-Table 1 says 100–498 sessions, prose targets 500; report approximately 500 rather than exact every-item size. Query-generation template includes question_type and original_goals metadata; audit parity with baseline inputs before causal interpretation.
-
-Next: Compare R and C under the same controller and cost budget; separately measure insertion, query and reader costs. Preserve exact Small/Medium evidence seeds, test new environments, then add executable downstream tasks with and without history.
-AgentRunbook-C preserves raw trajectories and gathers evidence rather than compressing the whole archive. It selects at most 20 states and returns at most 200K context tokens. Two-tier means 72.5/69.3/48.5 refer to C/Codex/slice+notes; 48.5 excludes AgentRunbook-R at 57.8.
+- **What the evidence supports & score boundary:** AgentRunbook-C preserves raw trajectories and gathers evidence (up to 20 states and 200K context tokens) rather than compressing the archive; questions are filtered to defeat no-history frontier models, limiting natural-traffic prevalence claims; `UNKNOWN` scores 0, gotchas accept one correct noncontradictory insight, and premise rubrics accept stating inability to verify the live instance.
+- **Reporting & metadata caveats:** Table 1 lists 100–498 sessions while prose targets ~500, so report approximately 500 rather than exact per-item size; two-tier means 72.5 / 69.3 / 48.5 refer to C / Codex / slice+notes (48.5 excludes AgentRunbook-R at 57.8); query templates include `question_type` and `original_goals` metadata, requiring input-parity checks across baselines before causal attribution.
+- **Remaining gap & next control:** Compare R and C under the same controller and cost budget, separating insertion, query, and reader costs; preserve identical Small/Medium evidence seeds, test new environments, and add executable downstream tasks with and without history.
 <!-- EVIDENCE:limitations:END -->

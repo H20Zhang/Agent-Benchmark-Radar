@@ -11,14 +11,23 @@
 [中文](deepresearch-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/deepresearch-bench.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2025-06†` |
+| **Core Focus** | Evaluates deep-research agents on multi-step web research, evidence collection, citation quality, and long-form report synthesis. |
+| **Evaluation Facets** | `Relevance and recall` · `Documents and corpora` · `Web and live search` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.11763) · [💻 Code](https://github.com/Ayanami0730/deep_research_bench) · [📊 Results JSON](../data/results/deepresearch-bench.json) · [📚 Citations: 223](https://www.semanticscholar.org/paper/cca73506ab839718879a49ccce389d33907aa053) |
+| **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [AutoResearchBench](autoresearchbench.en.md) · [MC-Search](mc-search.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-Read Sections 1–6; appendices inspected: A–H, including limitations, metric formulas, collection dates, search configurations and all supplied prompt templates; visual checks: Table 2 checked on rendered page 8. Not performed: No experiments rerun or implementation audit; prompt templates contain author-provided ellipses
-
-[arXiv v1 — arXiv v1, 2025-06-13; PDF front matter dated 2025-06-16](https://arxiv.org/pdf/2506.11763v1)
+- **Checked scope:** Main Sections 1–6 and Appendices A–H (limitations, metric formulas, collection dates, search configurations, and supplied prompt templates); Table 2 visually checked on rendered page 8. Prompt templates contain author-provided ellipses.
+- **Primary source:** [arXiv v1 — arXiv v1, 2025-06-13; PDF front matter dated 2025-06-16](https://arxiv.org/pdf/2506.11763v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -26,19 +35,28 @@ Read Sections 1–6; appendices inspected: A–H, including limitations, metric 
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Unlike BrowseComp’s short-answer fact finding, this evaluates long-report content, organization and citation support. The axes are complementary: finding a fact does not prove report coverage, and relative report quality does not replace verifiable QA correctness.
+- **Compared to prior benchmarks:** Unlike BrowseComp's short-answer fact finding, DeepResearch Bench evaluates long-report organization, coverage, and citation support.
+- **Complementary axes:** Locating a single fact does not prove report completeness, and relative report quality does not replace verifiable QA accuracy.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-DeepSeek-V3-0324 filtered 96,147 anonymized search-chat queries to 44,019 research requests and categorized them into 22 domains. Experts then authored 100 tasks, evenly split between Chinese and English. RACE removes citation formatting, generates task-specific dimension weights and detailed criteria, and asks Gemini 2.5 Pro to score the target and a Gemini Deep Research reference report together. Its final score divides the target weighted score by the sum of target and reference scores. FACT extracts and deduplicates statement–URL pairs, retrieves pages through Jina Reader and uses Gemini 2.5 Flash to judge support. Citation accuracy averages per-task proportions, assigning zero to tasks without citations. Effective citations count supported statement–URL pairs per task, rather than distinct sources.
+DeepResearch Bench separates long-form relative report quality from citation-level factual support as its dual measurement object.
+
+- **Measurement object & construction:** `DeepSeek-V3-0324` filters 96,147 anonymized search-chat queries down to 44,019 research requests across 22 domains; experts author 100 tasks (50 Chinese, 50 English).
+- **RACE relative scoring:** After stripping citation markup, the scorer generates task-specific dimension weights and criteria, then prompts Gemini 2.5 Pro to score the target alongside a Gemini Deep Research reference report (target weighted score divided by target plus reference).
+- **FACT citation checking:** Statement–URL pairs are extracted, deduplicated, fetched via Jina Reader, and judged by Gemini 2.5 Flash. Citation accuracy macro-averages per-task proportions (zero for uncited reports), while effective citations count supported pairs per task rather than unique sources.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-Main evaluation covers 100 tasks, fifty per language. RACE uses Gemini 2.5 Pro Preview, FACT Gemini 2.5 Flash, and references come from Gemini Deep Research in April 2025. Output collection spans April 1–May 8 for OpenAI, April 27–29 for Gemini, April 1–29 for Perplexity and April 27–29 for Grok, all in 2025. Search-enabled LLMs use high search context, 16,000 thinking tokens, up to five search turns and 36,000 output tokens or native maximum where configurable. These settings do not establish matched budgets for opaque commercial DRAs. Human validation covers fifty Chinese tasks, four systems and three raters; filtered task-level correlations retain only 37 tasks.
+Reproducing or interpreting Tables 1 and 2 requires retaining the language split, collection dates, judge pairing, and human-validation denominator.
+
+- **Evaluation protocol & judges:** Main evaluation spans 100 tasks (50 per language), using Gemini 2.5 Pro Preview for RACE, Gemini 2.5 Flash for FACT, and April 2025 Gemini Deep Research outputs as reference reports.
+- **Collection windows & budgets:** 2025 collection spans Apr 1–May 8 (OpenAI), Apr 27–29 (Gemini, Grok), and Apr 1–29 (Perplexity). Configurable search LLMs use high search context, 16,000 thinking tokens, up to five search turns, and 36,000 output tokens (or native max), which do not guarantee matched budgets for opaque commercial DRAs.
+- **Human validation subset:** Fifty Chinese tasks × four systems × three raters; filtering low-consensus items leaves 37 tasks for task-level correlation.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -72,15 +90,18 @@ Source: Table 2; Section 4.3; Appendix F · [Paper](https://arxiv.org/pdf/2506.1
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-A RACE score of 48.88 is not 48.88% task accuracy: it is report quality relative to a reference. Gemini produces more effective citations but lower citation accuracy than Perplexity, separating supported information quantity from precision. RACE improves agreement with human preferences over direct scoring, but overall Pearson correlation is computed across only four system means. Its 99.54 value is not report-level accuracy, and task-level correlations exclude 13 low-consensus tasks.
+- **Relative quality is not task accuracy:** A RACE score of 48.88 reflects quality relative to the reference report, not 48.88% factual accuracy.
+- **Citation quantity and precision diverge:** Gemini generates far more effective citations (111.21 vs. 31.26) yet trails Perplexity on citation accuracy (81.44% vs. 90.24%), separating volume from precision.
+- **Correlation caveats:** RACE improves pairwise human agreement over vanilla prompting (71.33% vs. 58.89%), but the 99.54 overall Pearson rests on only four system means, and task-level Pearson omits 13 low-consensus items.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-The benchmark has only 100 tasks, and human validation covers 50 Chinese tasks. Both reference reports and the principal judge come from the Gemini family, motivating independent judges and reference sensitivity checks. FACT evaluates cited statement–URL pairs; it does not directly measure hallucinations in uncited claims or recall against all required facts. Commercial systems differ in collection dates and opaque internal budgets. A useful next experiment fixes evidence, length, dates and budget, swaps references and judges, and reports unfiltered correlations plus claim-level coverage audits.
-
-Appendix A describes 600 reports, but 50 tasks × four agents yields 200 distinct reports and 600 ratings when three annotators are included. Appendix F defines pairwise agreement over 50 × 6 = 300 report pairs, yet Table 2 values such as 58.89% are not increments of 1/300; aggregation or repeat details are insufficient to reconcile this. The prompt appendix contains ellipses rather than complete executable templates; the number T of dimension-weight trials is not specified in the reviewed paper. FACT validation reports 96% support and 92% non-support agreement on 100 pairs, without class-specific denominators or full confusion matrix.
+- **Limitations & confounders:** Scale is limited to 100 tasks with human validation only on 50 Chinese items; both reference reports and main judges belong to the Gemini family, and commercial runs differ in collection dates and opaque budgets.
+- **FACT boundary:** FACT audits only cited statement–URL pairs and cannot directly measure uncited hallucinations or recall against all required facts.
+- **Source discrepancies:** Appendix A calls 50 tasks × 4 systems × 3 raters "600 reports" (actually 200 distinct reports and 600 ratings); Appendix F defines 300 report pairs, yet Table 2 values like 58.89% are not multiples of 1/300; weight-trial count T is omitted, prompts contain ellipses, and FACT's 100-pair audit (96% support / 92% non-support) lacks class denominators and a confusion matrix.
+- **Remaining gap & next control:** Uncited-claim audits and cross-family judge controls remain unmeasured; next, fix evidence, length, dates, and budgets, swap references and judges, and report unfiltered correlations alongside claim-level coverage audits.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [claimprobe](claimprobe.en.md) · [litreview-arena](litreview-arena.en.md)

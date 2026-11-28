@@ -9,12 +9,22 @@
 [中文](warehouse-reliability-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-08-10†` |
+| **Core Focus** | Evaluates whether analytics agents return business-correct answers and appropriately clarify, abstain, or refuse under semantic ambiguity, unanswerability, schema drift, and adversarial prompts. |
+| **Evaluation Facets** | `Text-to-SQL` · `End-to-end analytics` · `Data understanding and exploration` · `Data engineering and warehouses` · `Business semantics and delivery` · `Databases and tables` · `Multimodal and GUI` · `Answer quality` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.09254) · [💻 Code](https://github.com/k-w-lee/query_proof) · [📚 Citations: 0](https://www.semanticscholar.org/paper/8fa93945e0db5cce9a187f6a902f98708833ad7a) |
+| **Related Benchmarks** | [Spider 2.0](spider-2.en.md) · [DataSpace](dataspace.en.md) · [Spider](spider.en.md) · [DSAgentBench](dsagentbench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
 Read the stated version’s complete main text and available appendices and checked the selected results; no independent experiment reproduction.
 
-Read all 20 pages and Appendices A–E, covering construction, prior test exposure, the state machine, all results, six scorer corrections, replay protocol, training gate and metric denominators; visually checked the main result tables.
+- **Scope reviewed:** Read all 20 pages and Appendices A–E covering construction, prior test exposure, the state machine, all results, six scorer corrections, replay protocol, training gate, and metric denominators; visually verified the main result tables.
 
 [arXiv 2608.09254v1 · 2026-08-10](https://arxiv.org/pdf/2608.09254v1)
 <!-- EVIDENCE:reading:END -->
@@ -22,19 +32,24 @@ Read all 20 pages and Appendices A–E, covering construction, prior test exposu
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-WarehouseReliabilityBench v0.2.0 has 400 frozen synthetic tasks over e-commerce and SaaS DuckDB warehouses, split by template family into 240 development, 80 validation and 80 test tasks. Required behavior may be answering, clarifying, abstaining or refusing. QueryProof uses a semantic layer and physical catalog to select behavior, asks Qwen2.5-Coder-7B to propose meanings and SQL, and applies static and post-execution checks. The routed version can escalate to a larger model, whose output faces the same checks.
+WarehouseReliabilityBench v0.2.0 evaluates answerability judgment, clarification, abstention, and refusal across 400 frozen synthetic tasks built over e-commerce and SaaS DuckDB warehouses.
+
+- **Task splits and actions:** The 400 tasks are partitioned by template family into 240 development, 80 validation, and 80 test instances, where required responses span answering, clarifying, abstaining, or refusing.
+- **QueryProof reference system:** Combines a semantic layer and physical catalog to select actions, uses Qwen2.5-Coder-7B to propose meanings and SQL, and enforces static and post-execution checks. Its routed variant can escalate to a larger model under the same validation checks.
 
 [Source](https://arxiv.org/pdf/2608.09254v1)
 
 <!-- EDITORIAL-METHOD:START -->
-Editorial placement: Spider/BIRD generally assume questions should be answered by queries; WarehouseReliabilityBench makes clarification, abstention and refusal valid outcomes. The coordinate shifts from executable SQL to whether answering is justified under the semantics/evidence, with coverage and false-answer risk measured together. Small synthetic warehouses do not establish enterprise governance reliability.
+- **Compared to prior benchmarks:** Relative to Spider and BIRD, which generally treat every prompt as SQL-answerable, WarehouseReliabilityBench makes clarification, abstention, and refusal valid outcomes. It shifts evaluation from executable SQL to whether answering is justified given available semantics and evidence, pairing coverage with false-answer risk; however, small synthetic warehouses do not establish enterprise governance reliability.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Scoring and experimental conditions
+## Scoring and evaluation protocol
 
-All six systems use locally quantized Qwen2.5-Coder models at temperature 0, with one run per system on 80 test tasks. Business Truth Rate (BTR) averages over all tasks and rewards correct clarification/abstention/refusal. False Success Rate (FSR) is the fraction of ANSWER outputs that are incorrect or should not have been returned; coverage is restricted to answerable tasks. CPCA divides variable cost on answerable tasks by correct returned answers. Costs assume approximately USD 0.50 per hardware hour, not market API prices, and exclude development.
+- **Execution setup:** All six evaluated systems use locally quantized Qwen2.5-Coder models at temperature 0, with one pass per system on the 80 test tasks.
+- **Metric definitions:** Business Truth Rate (BTR) averages over all tasks and credits correct clarification, abstention, and refusal. False Success Rate (FSR) is the share of ANSWER outputs that are wrong or should not have been answered; coverage covers answerable tasks only; CPCA divides variable cost on answerable tasks by correct returned answers.
+- **Cost-model boundary:** Costs are estimated from an amortized hardware model at roughly USD 0.50 per hardware hour rather than market API rates, and exclude development overhead.
 
 [Source](https://arxiv.org/pdf/2608.09254v1)
 <!-- EVIDENCE:setup:END -->
@@ -69,11 +84,9 @@ Source location: Table 8 p. 19; Section 6.3 · [Source](https://arxiv.org/pdf/26
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, source limitations and next experiment
 
-Routed QueryProof makes no numeric error among 24 answers returned to answerable questions, but gives 13 answers where clarification or abstention was required, leaving FSR 13/37. Its BTR 0.537 is below the unrouted 0.562, providing no evidence that routing helps on this test. One author co-designed data, rules and labels; only ten test families and prior test exposure limit the findings to this frozen system experiment.
-
-Retain the author’s disclosure: test content had been exposed during development, and deleting five test-only phrases does not restore a clean holdout. The 0.920 agreement is a blind retest by the same author, not inter-annotator agreement. Section 6.1’s shorthand baseline coverage 1.000/answer accuracy 0.350 does not apply to the 32B row’s 0.900/0.444; system-specific table values take precedence.
-
-Collect genuinely unseen families and real warehouses, compare 7B and 32B under identical scaffolding, then separately remove semantic layers, post-execution checks and routing. Report family-clustered intervals together with coverage and false-answer risk.
+- **Limitations and confounders:** Routed QueryProof makes zero numeric errors across 24 answers returned on answerable tasks, yet still emits 13 answers where clarification or abstention was required (FSR 13/37). Its BTR (0.537) trails unrouted QueryProof (0.562), providing no evidence that routing helps on this test; single-author co-design of data, rules, and labels plus only ten test families restrict conclusions to this frozen experiment.
+- **Exposure and reporting caveats:** Retain the author's disclosure that test content was seen during development—deleting five test-only phrases does not restore a clean holdout—and that the 0.920 agreement reflects a blind retest by the same author rather than independent inter-annotator agreement. Section 6.1's shorthand baseline summary (coverage 1.000 / answer accuracy 0.350) does not match the 32B row in Table 2 (0.900 / 0.444), so per-system table values govern here.
+- **Remaining gap and next control:** Next, collect genuinely unseen template families and real warehouses, evaluate 7B and 32B under identical scaffolding, and ablate semantic layers, post-execution checks, and routing separately, reporting family-clustered intervals alongside coverage and false-answer risk.
 
 [Source](https://arxiv.org/pdf/2608.09254v1)
 <!-- EVIDENCE:limitations:END -->

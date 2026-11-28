@@ -11,6 +11,16 @@
 [中文](data-agent-benchmark.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/data-agent-benchmark.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-03†` |
+| **Core Focus** | Evaluates enterprise data agents on questions requiring integration, transformation, and analysis across multiple heterogeneous database systems. |
+| **Evaluation Facets** | `Text-to-SQL` · `Data code generation` · `End-to-end analytics` · `Data understanding and exploration` · `Data engineering and warehouses` · `Databases and tables` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.20576) · [💻 Code](https://github.com/ucbepic/DataAgentBench) · [📊 Results JSON](../data/results/data-agent-benchmark.json) · [📚 Citations: 10](https://www.semanticscholar.org/paper/69ddb757f0bd296a99c4cb121780873a174a5377) |
+| **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [KramaBench](kramabench.en.md) · [DA-Code](da-code.en.md) · [DataSpace](dataspace.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -25,19 +35,21 @@ Read the complete 22-page main text and Appendices A–C, including all 54 quest
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-DAB derives four challenges from enterprise interviews across six industries: multi-database integration, mismatched join keys, text extraction and domain rules. Public data plus controlled perturbations yield 54 queries across twelve datasets, nine domains and four DBMSs, with every query spanning at least two databases. The proprietary enterprise data are not released. To retain deterministic references, the authors explicitly exclude open-ended analysis and changing external APIs.
+DAB distills four recurring challenges from enterprise interviews across six industries—multi-database integration, mismatched join keys, text extraction, and domain rules—into deterministically verifiable queries built from public data and controlled perturbations.
+
+- **Measurement object:** The suite contains 54 queries across 12 datasets, 9 domains, and 4 DBMSs, with every query spanning at least two databases; proprietary enterprise data remain unreleased, and open-ended analysis plus changing external APIs are explicitly excluded to preserve deterministic references.
+- **Compared to prior benchmarks:** <!-- EDITORIAL-METHOD:START -->Compared to Spider and BIRD’s focus on supplied relational databases, DAB integrates cross-database access, mismatched join keys, text extraction, and domain rules within single queries; excluding open-ended analysis means it does not replace InsightBench’s discovery tasks or DSAgentBench’s desktop workflows.<!-- EDITORIAL-METHOD:END -->
 
 [Source](https://arxiv.org/pdf/2603.20576v1)
-
-<!-- EDITORIAL-METHOD:START -->
-Editorial placement: Spider/BIRD mainly target supplied relational databases; DAB combines cross-database integration, mismatched join keys, text extraction and domain rules within queries. It adds heterogeneous access/integration. Excluding open-ended analysis means it does not replace InsightBench discovery or DSAgentBench desktop interaction.
-<!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-Five models run fifty trials per query, totaling 13,500 trials. A ReAct scaffold provides database listing, read-only queries, Python execution and answer submission. Trials allow 100 iterations and one hour, with 600 seconds per tool; dataset descriptions and hints are supplied, and provider-default temperature/reasoning settings are used. Tool outputs beyond 10,000 characters are stored in files with context previews. pass@1 is averaged within each dataset and then equally across twelve datasets, not micro-averaged over 54 queries or best-of-fifty. Original answer checks favor recall and can accept extra incorrect values.
+The main evaluation runs five models under a shared ReAct harness across 13,500 trials and aggregates scores by dataset macro-averaging.
+
+- **Evaluation protocol & controls:** Each model runs 50 trials per query with database listing, read-only queries, Python execution, and answer submission tools; caps are 100 iterations, 1 hour per trial, and 600 seconds per tool, with dataset descriptions, hints, provider-default temperature/reasoning settings, and file spillover plus context previews for tool outputs over 10,000 characters.
+- **Aggregation & validator boundary:** pass@1 is averaged per query, then per dataset, and equally macro-averaged across all 12 datasets (neither a 54-query micro-average nor best-of-50); original answer validators lean recall-oriented and can accept extra incorrect values.
 
 [Source](https://arxiv.org/pdf/2603.20576v1)
 <!-- EVIDENCE:setup:END -->
@@ -72,11 +84,11 @@ Source location: Section 3.4 and Table 7, PDF p. 11 · [Source](https://arxiv.or
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, source limitations and next experiment
 
-The separate PromptQL comparison uses the same Claude-Opus-4.6 model and five trials per query. Its semantic layer, private prompts and orchestration change together, so 0.44→0.51 cannot be attributed solely to shared representations. The 85% error claim concerns 1,147 sampled completed-but-wrong trajectories classified by GPT-5, excluding non-submissions and runtime errors; it is not the fraction of all failures.
+Separate system comparisons and subsequent official rescorings alter comparability, so v1 figures and live-board scores must stay strictly separated.
 
-On June 12, 2026, the authors rescored stored submissions with revised validators and regenerated PATENTS references; on August 18, DEPS_DEV_V1 accepted any valid package tied at fifth place. The v1 values above therefore describe the historical protocol, especially not current unsolvability of patents. The live board distinguishes tuned prompts, hints, missing and contaminated trials; newer high scores do not isolate a component’s causal effect.
-
-Pin current validators, prompts, model and budget, compare no hints with fixed hints, and separately add typed text extraction or reusable data profiles. Report exact complete-answer correctness, legacy recall-oriented checks, costs and dataset-macro scores so evaluator changes are not mistaken for agent progress.
+- **Limitations & confounders:** In the separate Claude-Opus-4.6 comparison (5 trials/query), PromptQL changes its semantic layer, private prompts, and orchestration simultaneously, so 0.44→0.51 cannot be attributed solely to shared representations; the 85% error figure comes from GPT-5 classification of 1,147 sampled completed-but-wrong trajectories (excluding non-submissions and runtime errors), not all failures.
+- **Rescoring & historical boundary:** On June 12, 2026, stored submissions were rescored with revised validators and regenerated PATENTS references, and on August 18 DEPS_DEV_V1 accepted any valid package tied for fifth; the v1 numbers above therefore reflect the historical protocol (and do not mean patents remain unsolvable), while live-board distinctions for tuned prompts, hints, missing, and contaminated trials prevent causal single-component attribution from newer highs.
+- **Remaining gap & next control:** Pin current validators, prompts, model, and budget, contrast no hints against fixed hints, and separately add typed text extraction or reusable data profiles—reporting exact complete-answer correctness, legacy recall-oriented checks, costs, and dataset-macro scores together.
 
 [Source](https://arxiv.org/pdf/2603.20576v1)
 <!-- EVIDENCE:limitations:END -->

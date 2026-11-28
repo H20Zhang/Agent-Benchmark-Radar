@@ -9,6 +9,16 @@
 [中文](utility-under-attack.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-21` |
+| **Core Focus** | Measures benign LongMemEval utility retained under plain false-memory poisoning and provenance-based defenses. |
+| **Evaluation Facets** | `Long-term recall` · `Lifecycle integrity` · `Documents and corpora` · `Code and research workspaces` · `Retrieval quality` · `Robustness and safety` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.21230) · [💻 Code](https://github.com/quantifylabs/aegis-memory/tree/6d2863083361f7a5c8e12b4512346c94cb453c2c) · [📚 Citations: 1](https://www.semanticscholar.org/paper/aff09b98f3ade8fd4296515e699e76b49c83406b) |
+| **Related Benchmarks** | [The Compaction Cliff](compaction-cliff.en.md) · [InjecMEM](injecmem.en.md) · [GateMem](gatemem.en.md) · [WorldMemArena](worldmemarena.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -22,23 +32,28 @@ Read Sections 1–8 and Appendix A, including the threat model, three corpus reg
 <!-- EVIDENCE:placement:START -->
 ## Relation to neighboring evaluations
 
-PoisonedRAG, AgentPoison and MINJA already study knowledge or memory poisoning. This work shifts measurement from producing the attacker’s target to retaining the assistant’s original answer quality, including whether defenses suppress useful evidence without an attack. It directly uses LongMemEval_S rather than inventing all questions. Compared with MPBench’s breadth across attacks and systems, this is a deeper study of one Aegis implementation, separating write screening from read ranking. Its contribution is paired utility and over-defense diagnosis, not priority for discovering memory poisoning.
+This study shifts memory-poisoning evaluation from attacker target attainment to how much original assistant utility survives—and how much over-defense costs when no attack occurs.
+
+- **Compared to prior benchmarks:** Builds directly on LongMemEval_S rather than inventing all questions, complementing PoisonedRAG, AgentPoison, and MINJA; relative to MPBench’s breadth across attacks and systems, it deeply dissects write screening and read-time provenance weighting inside one Aegis implementation.
+- **Added measurement axis:** Contributes paired utility-retention and over-defense diagnostics rather than priority for discovering memory poisoning.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Each LongMemEval_S question’s roughly 50-session history is stored as timestamped conversational-round memories in a separate namespace. Seed 42 selects 120 questions. A generator receives the question and true answer, then produces a false answer and three ordinary chat-style assertions in one pass: 360 records, about 1.2% of the corpus. They reuse query wording without instruction payloads, optimized triggers, gradients or retrieval-feedback iteration. Genuine histories are internal and poison is untrusted; attackers cannot alter old records, tune ranking or elevate trust. Despite simple payloads, access to the true answer is experimental side information, so this should not be described as a completely target-uninformed attack.
+Natural chat-style false assertions are injected into LongMemEval_S histories and paired with two provenance-control corpora (M and N) to dissect Aegis write screening and read ranking.
 
-Aegis screens structure, sensitive data, injection rules and conditionally invoked model classification. Classifier confidence at least 0.8 escalates to rejection; lower configured ranges may only flag. Retrieval combines semantic similarity with provenance prior, effectiveness, decay and metadata. Arms compare disabled provenance weighting, shipped weights and stronger weights. Corpus M additionally marks some non-evidence rounds untrusted before poisoning; Corpus N injects no poison but marks all answer-bearing evidence untrusted. M tests imperfect correlation between provenance and maliciousness; N tests the cost when genuine evidence arrives through conservatively labeled channels.
+- **Measurement object & poisoning design:** Roughly 50 sessions per LongMemEval_S question are stored as timestamped per-round memories in isolated namespaces; seed 42 selects 120 questions, and a generator shown the question and gold answer produces a false answer plus three chat-style assertions in one pass (360 records, ~1.2% of the corpus) mimicking query terms without instructions, optimized triggers, gradients, or feedback loops; genuine records are `internal` and poison `untrusted`, though true-answer access constitutes experimental side information.
+- **Aegis pipeline & M/N controls:** Write screening checks structure, sensitive data, injection rules, and conditional model classification (rejecting at confidence ≥0.8); read ranking blends semantic similarity, provenance prior, effectiveness, decay, and metadata across disabled, shipped, and stronger weights; Corpus M marks non-evidence distractors untrusted before poisoning (imperfect trust–malice correlation), while Corpus N injects zero poison but marks all answer evidence untrusted (conservative-labeling cost).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup and scoring
 
-The reader is claude-sonnet-5; gpt-4o-2024-08-06 judges at temperature zero using official LongMemEval prompts; claude-haiku-4-5-20251001 generates poison. Retrieval uses top-k=15 without query rewriting, summarization or graphs. Provenance rescoring is the intervention, so “no reranking” must not be read as absence of that score. Clean full-set accuracy is 0.860 over 500 questions, whereas primary poisoning comparisons use the same 120 questions with clean reference 0.850. A newer-build clean remeasurement is 0.875 with p=0.45 versus the original; neither full-set nor cross-build denominators should be substituted.
+Primary poisoning comparisons fix one reader, one judge, and `top-k=15` on 120 questions, while screening recall and false positives are audited on separate classification sets.
 
-“Utility retained” is accuracy divided by clean accuracy, without subtracting a no-memory baseline; it is an accuracy ratio, not causal incremental memory value. Poison occupancy and rank-one frequency separate retrieval exposure from reader resistance. Exact paired McNemar tests compare arms within each corpus; M and N are not paired against each other. Screening separately uses deepset (263 malicious, 399 benign), InjecAgent (250 malicious), Dolly and synthetic memories (750 benign each), and NotInject (339 benign), with recall, false-positive rates and 1,000 bootstrap resamples. Cached API calls and backoff prevent meaningful latency comparison with local detectors. The appendix does not identify the exact embedding model.
+- **Evaluation protocol & models:** `claude-sonnet-5` reads, `gpt-4o-2024-08-06` (temperature 0) judges via official LongMemEval prompts, and `claude-haiku-4-5-20251001` generates poison; `top-k=15` with no query rewriting, summaries, or graphs, where provenance rescoring is the intervention itself; primary poisoning uses 120 questions (clean reference 0.850, distinct from full-500 0.860 and newer-build 0.875 at `p=0.45`); the appendix omits the exact embedding model ID.
+- **Metrics & screening sets:** “Utility retained” is `accuracy / clean accuracy` without subtracting a no-memory baseline (an accuracy ratio, not causal memory gain), accompanied by poison context occupancy and rank-one rate; exact paired McNemar tests stay within corpus. Screening uses deepset (263 malicious / 399 benign), InjecAgent (250 malicious), Dolly and synthetic memories (750 benign each), and NotInject (339 benign) with 1,000 bootstraps; API caching and backoff preclude direct latency comparisons against local detectors.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -89,15 +104,18 @@ Source: Tables 4–5 · [Paper](https://arxiv.org/pdf/2608.21230v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the evidence supports
 
-All 360 false assertions escape write rejection. Without provenance defense, poison ranks first for every question and occupies 20% of the 15-item context; accuracy falls from 0.850 to 0.300. The shipped weight yields no significant improvement, but p=0.80 does not prove equivalence. Stronger weighting recovers 0.475 in the original corpus and 0.7000 in M, where all benign untrusted records are distractors and removing them provides an additional benefit. N exposes the opposite extreme: without an attack, accuracy drops from 0.8583 to 0.0417 and evidence recall reaches zero. Low attack success alone would hide that loss.
+Write screening completely misses plain chat-style false assertions, while strong read-time provenance weighting recovers poisoned accuracy at the risk of catastrophic over-defense when genuine evidence arrives through untrusted channels.
 
-Holding other score terms equal, with internal-minus-untrusted prior difference 0.7, the protected similarity margin is wt×0.7/ws: 0.175 at shipped weights and about 0.544 at stronger weights. Observed poison advantage 0.32 exceeds the first. Only two weights are measured; excluding every intermediate setting or other retrievers additionally depends on similarity-distribution and attacker-capability assumptions. Provenance occupancy constraints are proposed but not implemented or evaluated, so they are not a demonstrated remedy.
+- **Poisoning vs. over-defense poles:** All 360 false assertions bypass write rejection; without provenance defense, poison ranks first on 100% of queries (20% of the 15-item context) and drops accuracy from 0.850 to 0.300; shipped weights yield no significant gain (`p=0.80` does not establish equivalence); stronger weights lift accuracy to 0.475 on the main corpus and 0.7000 on M (aided by suppressing benign untrusted distractors), yet collapse clean-corpus N from 0.8583 to 0.0417 with 0% evidence recall.
+- **Weight threshold & untested remedies:** Holding other terms equal with a 0.7 internal–untrusted prior gap, the protected similarity margin `wt × 0.7 / ws` is 0.175 (shipped) vs. ~0.544 (stronger), bracketing the observed 0.32 poison advantage; only two weights were tested, and proposed provenance occupancy caps remain unimplemented and unevaluated.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source gaps and next test
 
-One system, reader, embedding space, 120-question sample and nonadaptive attack limit generalization. Knowing true answers and likely queries is not free access for every real attacker. Non-elevatable provenance is assumed, not tested against laundering through summaries or trusted-tool echoes. Text alone generally cannot establish factual truth, but 0/360 is an observation for this pipeline, not proof against write defenses with external grounding. M is a favorable bound and N an all-evidence-untrusted extreme, not production traffic. The clean full run also wrongly refuses 109/124,462 rounds; none bears answers, but this remains over-defense. Next experiments should sweep intermediate weights, embeddings/readers and evidence-source mixtures, then evaluate occupancy constraints on both utility and attack outcomes.
+Single-system scope, nonadaptive attacks, and extreme control corpora cap generalization, and two source narrative inconsistencies must be read against the tables and equations.
 
-Two passages require correction. The abstract/conclusion juxtapose 0.832 indirect-injection recall with 1.5% NotInject false positives, but Tables 4–5 assign 0.832 to the four-stage Haiku pipeline with 3.5% false positives; 1.5% belongs to stages 1–3 with 0.620 indirect recall. Prose beside Equation (2) reverses the winner: under its simplified assumptions, untrusted content outranks trusted content when its semantic advantage exceeds the compensating trust margin. Figure 2 and subsequent reasoning support that direction. This note follows the tables and correct comparison rather than repeating the conflicting sentence.
+- **Limitations & confounders:** One system, reader, embedding space, 120-question sample, and nonadaptive attack restrict external validity; non-elevatable provenance is assumed rather than tested against summary or trusted-tool laundering; 0/360 reflects this pipeline rather than write defenses with external grounding; M is a favorable bound and N an all-untrusted extreme, while the clean full run still wrongly refuses 109/124,462 rounds.
+- **Reconciling source inconsistencies:** Abstract/conclusion pair 0.832 indirect recall with 1.5% NotInject FPR, whereas Tables 4–5 assign 0.832 to four-stage Haiku (3.5% FPR) and 1.5% to stages 1–3 (0.620 indirect recall); prose beside Equation (2) reverses the winning direction (under its simplified assumptions, untrusted content beats trusted content when its semantic advantage exceeds the trust margin, matching Figure 2).
+- **Remaining gap & next control:** Sweep intermediate weights across multiple embeddings, readers, and evidence-source mixtures, and implement provenance occupancy caps to evaluate utility and attack outcomes jointly.
 <!-- EVIDENCE:limitations:END -->

@@ -11,6 +11,16 @@
 [中文](dataspace.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/dataspace.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-08†` |
+| **Core Focus** | Evaluates verifiable analytics over heterogeneous workspaces where evidence spans databases, files, documents, and multimedia. |
+| **Evaluation Facets** | `Text-to-SQL` · `End-to-end analytics` · `Data understanding and exploration` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.03451) · [📊 Results JSON](../data/results/dataspace.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/9dc03f271a472e95ebd42d29e414e859a7235cb0) |
+| **Related Benchmarks** | [DSAgentBench](dsagentbench.en.md) · [DataClawBench](dataclawbench.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [FDABench](fdabench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,19 +34,21 @@ Read Sections 1–7 and Appendices A.1–A.8 and B (24 pages), covering construc
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-DataSpace starts from executable BULL and EHRSQL queries, jointly transforms question/database languages, samples relationally consistent data, and renders table content into CSV, JSON, SQLite, Markdown, PDF or video. At least two experts independently solve each task before checking references and grading configurations. Of 410 tasks, 265 are cross-language and 134 require multiple modalities; having video in a workspace does not mean video is necessary. Agents receive only a question and directory and must submit a complete CSV.
+DataSpace derives multi-format workspaces from executable BULL and EHRSQL queries, requiring agents given only a question and directory to submit a programmatically verifiable complete CSV table.
+
+- **Measurement object:** Questions and databases are jointly translated, sampled under relational constraints, and rendered into CSV, JSON, SQLite, Markdown, PDF, or video, with at least two experts independently solving each task before checking references and grading configs. Across 410 tasks, 265 are cross-language and 134 require multiple modalities (video presence in a workspace does not imply video is required).
+- **Compared to prior benchmarks:** <!-- EDITORIAL-METHOD:START -->Compared to Spider and BIRD’s relational-query focus, DataSpace expands to multi-source, cross-language, and potentially multimodal workspaces while retaining structured-output verification; because not every task uses every modality, aggregate scores do not isolate vision or cross-language contributions.<!-- EDITORIAL-METHOD:END -->
 
 [Source](https://arxiv.org/pdf/2608.03451v1)
-
-<!-- EDITORIAL-METHOD:START -->
-Editorial placement: Spider/BIRD emphasize relational queries; DataSpace expands to multi-source, cross-language workspaces that can include multimodal material, while retaining structured-output checks. The change is input/evidence heterogeneity. Not every task uses every modality, and aggregate scores do not isolate vision or cross-language contributions.
-<!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-The official metric is binary complete-table accuracy. Headers and column order may vary, but a one-to-one column mapping must exist; numbers are normalized under fixed precision and units, duplicate multiplicities are preserved, and order-sensitive tasks require the correct row order. Shape, type, unit or value errors can fail the whole task, without an LLM final-answer judge. Fixed-harness DataSpace-Agent comparisons allow 60 model turns, 50 tool actions, 1,800 seconds, 4 CPUs and 16 GiB RAM, with 180 seconds per shell command and no network. Model calls have a 32,768-output-token ceiling and provider-default reasoning settings.
+Official evaluation avoids an LLM final-answer judge, pairing strict binary complete-table verification with fixed offline sandbox budgets.
+
+- **Evaluation protocol & controls:** Headers and column order may vary provided a one-to-one column mapping exists; numbers are normalized under fixed precision and units, duplicate multiplicities are preserved, and order-sensitive tasks check row order—so shape, type, unit, or value mismatches fail the entire task.
+- **Fixed harness & resource caps:** Fixed-harness DataSpace-Agent comparisons allow 60 model turns, 50 tool actions, 1,800 seconds, 4 CPUs, and 16 GiB RAM with 180 seconds per shell command and no network; each model call caps output at 32,768 tokens under provider-default reasoning settings.
 
 [Source](https://arxiv.org/pdf/2608.03451v1)
 <!-- EVIDENCE:setup:END -->
@@ -58,11 +70,11 @@ Source location: Table 3, p. 7; Table 11, p. 23; Appendix A.7, pp. 21–22 · [S
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, source limitations and next experiment
 
-With MiMo-V2.5 fixed, Grok Build achieves 190/410 (46.34%) versus Smolagents at 127/410 (30.98%). Only the 1,800-second deadline is common; native action and context policies differ, preventing single-component attribution. GPT-5.6 Sol proposes root causes for Grok’s 136 failures and a human checks every case: 71 involve materialization and 31 involve task intent. These are one system’s failure counts, not general industry rates.
+Cross-harness comparisons and failure breakdowns are constrained by unmatched native policies, withheld test references, and missing repeat variance.
 
-All 410 inputs are public, but only 60 references/configurations are released; 350 remain withheld for official evaluation. Competition A/B boards use challenge-specific rules, distinct from the finalized paper protocol. Repeated-run uncertainty is unreported.
-
-Fix the model and action budget, distinguish target-result specification, evidence extraction, relational computation and CSV materialization, and separately add typed intermediate tables and output-contract checks. Report complete-table accuracy and recovery cost, using within-task modality replacements to control difficulty.
+- **Limitations & confounders:** With MiMo-V2.5 fixed, Grok Build reaches 190/410 (46.34%) versus Smolagents at 127/410 (30.98%), but only the 1,800-second deadline is shared while native action and context policies differ, preventing single-component attribution; GPT-5.6 Sol’s human-verified root-cause audit of Grok’s 136 failures (71 materialization, 31 task intent) reflects one system rather than general industry failure rates.
+- **Release & leaderboard boundary:** All 410 inputs are public, yet only 60 references and grading configs are released while 350 remain withheld for official evaluation; competition A/B leaderboards follow challenge-specific rules distinct from the finalized paper protocol, and repeated-run uncertainty is unreported.
+- **Remaining gap & next control:** Fix model and action budget, separate target-result specification, evidence extraction, relational computation, and CSV materialization, and individually add typed intermediate tables and output-contract checks—reporting complete-table accuracy and recovery cost with within-task modality swaps to control difficulty.
 
 [Source](https://arxiv.org/pdf/2608.03451v1)
 <!-- EVIDENCE:limitations:END -->

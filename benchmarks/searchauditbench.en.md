@@ -11,6 +11,16 @@
 [中文](searchauditbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/searchauditbench.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-05†` |
+| **Core Focus** | Expert-annotated failed search trajectories for critical-step localization, root-cause diagnosis, and repair suggestions graded against expert rubrics, not search re-execution. |
+| **Evaluation Facets** | `Trajectory diagnosis` · `Offline execution traces` · `Trajectory quality` · `Deterministic metric` · `LLM judge` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.05212) · [💻 Code](https://github.com/lzzzx666/SearchAuditor) · [📊 Results JSON](../data/results/searchauditbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/b1c420e524ff84330896886bf30bb369c8239c0b) |
+| **Related Benchmarks** | [AgenticRAGTracer](agenticragtracer.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [VAKRA](vakra.en.md) · [GISA](gisa.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,9 +34,11 @@ Read Sections 1–6 and Appendices A–G across thirty-three pages, including ex
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-Eight open-weight search models run a shared Search/Visit scaffold on five benchmarks. From 3,500 raw traces, gradable incorrect runs are retained after excluding bad references, corrupted traces, offline-unidentifiable environmental failures and cases lacking a single critical cause, leaving 1,243. Four author annotators split the cases, one labeler per case, with Claude Opus 4.6 proposing candidate error regions. Auditors know the final answer failed but receive no gold answer or web access. SearchAuditor combines holistic, backward-constraint and forward-timeline branches, adjudicates with trace windows and writes a repair. One case recognizes a perfect-cube requirement but substitutes a familiar sum-of-cubes puzzle and outputs 1729; repair must restore the mathematical constraint rather than reveal the target answer.
+SearchAuditBench curates 1,243 single-cause web-search failure traces to evaluate offline diagnosis separately from process-level repair.
 
-Editorial placement: AgentRx is the closest diagnostic-framework comparison, while underlying tasks such as BrowseComp primarily supply final-answer correctness. SearchAuditBench adds critical-step, root-cause and process-repair supervision, then separately links repairs to actual resumption. This is not yet early online detection when failure is unknown.
+- **Measurement object & construction:** Eight open-weight search models run a shared Search/Visit scaffold across five benchmarks, yielding 3,500 raw traces; filtering retains 1,243 gradable incorrect runs after removing bad references, corrupted traces, offline-unidentifiable environmental failures, and multi-cause failures. Four author annotators label one case each after Claude Opus 4.6 proposes candidate error regions.
+- **Auditing task & example:** Auditors know the run failed but get no gold answer or web access; SearchAuditor merges holistic, backward-constraint, and forward-timeline branches, adjudicates over trace windows, and writes a repair. In one case the agent recognizes a perfect-cube constraint yet outputs 1729 from a familiar sum-of-cubes puzzle, so valid repair must restore the constraint without leaking the answer.
+- **Compared to prior benchmarks:** Compared to AgentRx (the closest diagnostic framework) and outcome-only tasks like BrowseComp, SearchAuditBench adds critical-step, root-cause, and process-repair supervision and separately tests resumption in Section 5.4—though not yet early online detection when failure is unknown.
 
 [Source](https://arxiv.org/pdf/2608.05212v1)
 <!-- EVIDENCE:method:END -->
@@ -34,7 +46,10 @@ Editorial placement: AgentRx is the closest diagnostic-framework comparison, whi
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-GPT-5.5, Gemini-3.1-Pro and Claude-Opus-4.8 are evaluated with high effort and the same backbone across auditing stages. CS-Strict requires the exact critical assistant message; CS-Loose permits its annotated span. Diag requires loose localization and the correct cause. DeepSeek-V4-Flash checks three to five expert repair criteria per case. Rep@Diag uses only correctly diagnosed cases, whereas FPS uses all cases. A blinded validation of two hundred diagnosis-passing outputs obtains 82.5% case-level agreement, not end-to-end annotation agreement. Main total budgets and repeated-run uncertainty are incompletely specified; the cost study permits model and transport retries, so five nominal stages need not mean exactly five calls.
+Main runs hold one high-effort auditor backbone fixed across stages while separating localization, diagnosis, and repair rubrics.
+
+- **Evaluation protocol & metrics:** GPT-5.5, Gemini-3.1-Pro, and Claude-Opus-4.8 run at high effort with the same backbone across auditing stages. CS-Strict requires the exact critical assistant message, CS-Loose allows its annotated span, and Diag requires loose localization plus the right cause; DeepSeek-V4-Flash checks 3–5 expert repair criteria per case, with Rep@Diag scoped to correctly diagnosed cases and FPS scored over all cases.
+- **Grader audit & budget limits:** Blinded validation on 200 diagnosis-passing outputs finds 82.5% case-level agreement—not end-to-end annotation agreement. Main total budgets and repeat uncertainty are incompletely specified, and the cost study allows model and transport retries, so five nominal stages do not equal exactly five calls.
 
 [Source](https://arxiv.org/pdf/2608.05212v1)
 <!-- EVIDENCE:setup:END -->
@@ -82,11 +97,11 @@ Source location: Table 3 and Section 5.3, p. 6 · [Source](https://arxiv.org/pdf
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, limitations and next experiment
 
-Selecting only failures with one offline-identifiable cause excludes some environmental and multi-cause cases. Evidence-use-versus-retrieval proportions characterize this corpus, not all search failures. Actual recovery is tested separately: 213 Kimi and 300 Quest gradable failures on another benchmark resume from predicted critical steps with repairs; non-gradable runs still count as incorrect in overall accuracy. SearchAuditor beats retries and a generic hint at the same location, but added auditing compute is not fully matched against larger retry budgets, and failure is known. On one hundred cases, GPT-5.5 auditing averages 214.1 seconds/275.6K input tokens versus 38.5 seconds/68.9K for All-at-Once, a genuine quality-cost trade-off.
+Offline auditing and repair-guided resumption provide complementary evidence, yet selection bias, auditing overhead, and mismatched tables limit generalization.
 
-The original note treated actual rerun utility as future work, but Section 5.4 already performs repair-guided resumption on LiveBrowseComp. FPS remains offline diagnosis/repair-rubric success and is distinct from recovery. Appendix E measures cost on one hundred cases while Table 9 copies FPS from all 1,243, not the same cost-quality sample. A shared grader does not automatically eliminate differential error across output styles.
-
-Test online triggering on unfiltered successful, failed and environmentally blocked traces, reporting false alarms, harmful corrections and final success. Match total tokens/time including auditing against multiple fresh retries and diagnosis-free rollback. Independently double-annotate critical steps/causes and quantify reference/grader uncertainty.
+- **Limitations & confounders:** Filtering to single offline-identifiable causes excludes environmental and multi-cause failures, so evidence-use-vs.-retrieval shares apply only to this corpus. Section 5.4 tests actual recovery on 213 Kimi and 300 Quest gradable LiveBrowseComp failures (non-gradable runs still count as wrong overall); SearchAuditor beats retries and same-step generic hints, yet auditing compute is not matched against larger retry budgets and failure is known beforehand. On 100 cases, GPT-5.5 auditing averages 214.1s / 275.6K input tokens versus 38.5s / 68.9K for All-at-Once.
+- **Record & metric cautions:** Actual rerun recovery is already evaluated in Section 5.4 and should not be mislabeled as future work, though FPS still reflects offline rubric success rather than live recovery. Appendix E measures cost on 100 cases while Table 9 copies FPS from all 1,243—not a matched cost-quality cohort—and a shared grader does not rule out style-dependent error differences.
+- **Remaining gap & next control:** Evaluate online triggering on unfiltered successful, failed, and environmentally blocked traces (reporting false alarms, harmful edits, and final success), match total tokens/time including auditing against repeated fresh retries and diagnosis-free rollback, and double-annotate critical steps/causes to quantify label and grader uncertainty.
 
 [Source](https://arxiv.org/pdf/2608.05212v1)
 <!-- EVIDENCE:limitations:END -->

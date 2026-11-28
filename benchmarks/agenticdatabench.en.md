@@ -9,6 +9,16 @@
 [中文](agenticdatabench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/agenticdatabench.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-07†` |
+| **Core Focus** | Benchmarks data agents across realistic data-science workflows using a skill taxonomy to quantify fine-grained coverage. |
+| **Evaluation Facets** | `End-to-end analytics` · `Business semantics and delivery` · `Trajectory quality` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.01647) · [📊 Results JSON](../data/results/agenticdatabench.json) · [📚 Citations: 5](https://www.semanticscholar.org/paper/737422a2cb857d6f59da6d51036d7ec14fc73fe6) |
+| **Related Benchmarks** | [Data Exploration Benchmark](data-exploration-benchmark.en.md) · [DataClawBench](dataclawbench.en.md) · [DSGym](dsgym.en.md) · [StatABench](statabench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,19 +32,22 @@ Read Sections 1–7 and all method, setup, result, skill-diagnosis and budget di
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-AgenticDataBench extracts 29,602 step descriptions from 6,510 Stack Overflow solutions and uses embedding clustering, LLM splitting/merging and expert review to obtain 433 data-science skills. These guide the selection of 102 real business tasks and the generation and human validation of 242 additional tasks, yielding 344 tasks in 15 domains. Docker provides Bash, Python and database execution. Four harnesses are paired with Qwen3.5-397B-A17B, Kimi-K2.5 and Claude Sonnet 4.6, using default temperatures and different budgets: DA-Agent has 80 steps, a 15-step history and a one-minute action timeout; Smolagents has 40 coding steps and five minutes per action; Claude Code and CodeX receive 60 minutes per task with adaptive action timeouts.
+AgenticDataBench builds a 433-skill data-science taxonomy and pairs it with 344 executable tasks across 15 domains inside Dockerized Bash, Python, and database workspaces.
+
+- **Measurement object:** The authors extract 29,602 step descriptions from 6,510 Stack Overflow solutions and apply embedding clustering, LLM splitting/merging, and expert review to derive 433 skills; these guide 102 real business tasks plus 242 generated and human-validated tasks over public data (344 total).
+- **Harness & budget differences:** Four harnesses are paired with Qwen3.5-397B-A17B, Kimi-K2.5, and Claude Sonnet 4.6 under default temperatures but heterogeneous caps: DA-Agent allows 80 steps, a 15-step history, and 1 minute/action; Smolagents allows 40 coding steps and 5 minutes/action; Claude Code and CodeX receive 60 minutes/task with adaptive action timeouts.
+- **Compared to prior benchmarks:** <!-- EDITORIAL-METHOD:START -->Compared to DataSciBench and DA-Code’s focus on final task outputs, AgenticDataBench adds fine-grained skill labels to executing such tasks—raising diagnostic resolution rather than creating a universal success definition, while harness budgets and soft-score differences remain separate constraints.<!-- EDITORIAL-METHOD:END -->
 
 [Source](https://arxiv.org/pdf/2607.01647v1)
-
-<!-- EDITORIAL-METHOD:START -->
-Editorial placement: DataSciBench and DA-Code emphasize task outputs; AgenticDataBench adds fine-grained skill labels to executing such tasks. The added coordinate is diagnostic resolution, not a universal success definition. Harness budgets and soft-score differences remain separate comparison constraints.
-<!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-Task scores combine table, JSON, text and chart checks with normalized modeling metrics, mapped to 0–1 and reported on a 0–100 scale. A separate LLM diagnoses skill applications using reference solutions, skill annotations and scoring feedback; skills with fewer than three applications are excluded from skill comparisons. This diagnostic layer is not independent executable ground truth for each step.
+Evaluation combines heterogeneous artifact/metric grading with post-hoc LLM skill diagnosis across distinct verification tiers.
+
+- **Evaluation protocol & controls:** Task scores combine table, JSON, text, and chart checks with normalized modeling metrics, mapped to 0–1 and reported on a 0–100 scale.
+- **Diagnostic boundary:** A separate LLM diagnoses skill applications from reference solutions, skill annotations, and scoring feedback (excluding skills appearing fewer than three times from skill comparisons); this interpretive layer is not independent executable step-level ground truth.
 
 [Source](https://arxiv.org/pdf/2607.01647v1)
 <!-- EVIDENCE:setup:END -->
@@ -56,11 +69,11 @@ Source location: Tables 4–5, PDF pp. 9–10; sections 3.3 and 6.1 · [Source](
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, source limitations and next experiment
 
-The same Kimi-K2.5 model has substantially different scores and token consumption across harnesses. CodeX scores higher while taking more steps and having a lower successful-step ratio, illustrating an exploration/efficiency tradeoff rather than a simple error-rate ranking. Budgets, context management and prompt adaptation vary together, so the advantage cannot be attributed solely to skill coverage or cross-step data reuse.
+Fixing Kimi-K2.5 reveals wide score and token disparities across harnesses, while bundled design differences block single-factor attribution.
 
-Table 4 gives Claude Code/Kimi-K2.5 a total of 44.3, while one paragraph says 43.3; the table is used. The skill-judge model, human agreement, repeats and full aggregation weights are unspecified. A budget intervention on at most ten failures cannot establish general budget insensitivity.
-
-Within one harness, fix the model, wall-clock time and token budget, then separately add data profiles, cross-step caching and skill retrieval. Evaluate final task outputs, manually audit skill-diagnosis accuracy, and measure redundant large-file reads and stale-cache failures.
+- **Limitations & confounders:** CodeX scores higher yet takes more steps with a lower successful-step ratio, reflecting an exploration–efficiency tradeoff rather than a simple error-rate ranking; because budgets, context management, and prompt adaptation vary together, gains cannot be attributed solely to skill coverage or cross-step data reuse.
+- **Reporting & disclosure gaps:** Table 4 reports Claude Code / Kimi-K2.5 at 44.3 while one text passage prints 43.3 (this note uses Table 4); the skill-judge model, human agreement, repeats, and full aggregation weights are unspecified, and a budget test on at most ten failures cannot establish general budget insensitivity.
+- **Remaining gap & next control:** Within one harness, fix model, wall-clock time, and token budget, then separately add data profiles, cross-step caching, and skill retrieval—scoring final task outputs, manually auditing skill diagnosis, and measuring redundant large-file reads and stale-cache failures.
 
 [Source](https://arxiv.org/pdf/2607.01647v1)
 <!-- EVIDENCE:limitations:END -->

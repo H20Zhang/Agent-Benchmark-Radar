@@ -1,4 +1,4 @@
-# SynthCorp
+# SynthCorp: controllable synthetic enterprise data-context benchmark platform
 
 <!-- RELEASE-REFERENCE:START -->
 > **Best at release (not yet verified)** · `Benchmark recorded date: 2026-11-10` · [Original source](https://arxiv.org/abs/2611.14765v1)<br>
@@ -9,24 +9,44 @@
 [中文](synthcorp.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-11-10` |
+| **Core Focus** | Generates data-agent benchmarks by simulating business events, materializing databases and documents, and checking executable gold programs against provenance logs. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.14765v1) |
+| **Related Benchmarks** | [Spider](spider.en.md) · [KramaBench](kramabench.en.md) · [MLE-bench](mle-bench.en.md) · [BIRD](bird.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
-## Reading scope
+## Reading scope and version
+
 Read the primary generation pipeline, data-context evaluation, result table and simulation-boundary discussion. Checked the arXiv release statement; no public official artifact was verified. No experiment reproduction or independent figure-pixel inspection.
+
 [arXiv:2611.14765v1](https://arxiv.org/html/2611.14765v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
-## Measured object and construction
-SynthCorp is a benchmark-generation platform rather than a single fixed question set. It compiles reusable business-event definitions into simulation programs, schedules routine and disruptive events, and materializes relational data, documents and a catalog. An operation log preserves provenance for checking candidate reference programs. Seven generated estates yield 256 analytical tasks across five domains, reaching 1,000 operational tables. The key distinction is that a task can require historical business rules absent from a schema. The logged event history helps resolve conflicting candidate programs; it is not a formal proof that every generated question has a unique interpretation.
+## Measurement object and construction
+
+SynthCorp is a controllable benchmark-generation platform rather than a single fixed question set, compiling reusable business-event definitions into simulated enterprise environments with layered data context.
+
+- **Measurement object:** The pipeline compiles business-event definitions into simulation programs, schedules routine and disruptive events, materializes relational tables, documents, and a data catalog, and records an operation provenance log to audit candidate reference programs. Seven generated estates span five domains and 256 analytical tasks, scaling up to 1,000 operational tables.
+- **Rules and provenance boundary:** A defining challenge is that tasks may rely on historical business rules absent from the database schema; logged event histories help arbitrate conflicting candidate programs, but do not formally prove that every generated question has a single unambiguous interpretation.
+- **Compared to prior benchmarks:** Relative to static SQL benchmarks anchored on fixed schemas alone, SynthCorp co-generates tables, documents, catalogs, and disruptive events within one controllable simulation pipeline to test rule discovery and computation across enterprise data context.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Protocol and fair comparison
-Three reasoning-enabled models are evaluated with three runs per task. The four settings expose schema alone, schema plus one BM25-retrieved document, an agent with seven catalog/search/SQL tools, or files and a command line. Thus context and interface change together across parts of the comparison. The evaluator executes submitted queries and matches reference values to distinct output rows, allowing extra columns, reordering and float rounding. arXiv v1 says benchmark release is forthcoming. No unrelated repository sharing the name is treated as the official implementation.
+## Evaluation protocol and fair comparison
+
+- **Models and repeats:** Three reasoning-enabled models are evaluated with three runs per task.
+- **Context and interface settings:** Four settings provide schema alone (S1), schema plus one BM25-retrieved document, an agent equipped with seven catalog/search/SQL tools (S3), or files plus a command line (S4), so cross-setting contrasts shift both available context and interface together.
+- **Grading and release status:** The evaluator executes submitted queries and matches reference values to distinct output rows, tolerating extra columns, row reordering, and floating-point rounding. arXiv v1 states that benchmark release is forthcoming; no unrelated repository sharing the name should be treated as an official implementation.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
 ## Selected primary evidence
+
 Table 7: Claude Opus 5.5, reasoning enabled, 256 tasks, three runs per task; reported execution accuracy (%) as mean ± standard error.
 
 | Setting | Execution accuracy (%) |
@@ -35,13 +55,16 @@ Table 7: Claude Opus 5.5, reasoning enabled, 256 tasks, three runs per task; rep
 | S3 | 86.6 ± 1.9 |
 | S4 | 88.8 ± 1.7 |
 
-The selected result shows the value of richer access in this generated environment. It does not isolate a search policy: S1 lacks the documents containing relevant rules. S3 and S4 give a closer interface comparison, but their token costs differ. The reported numbers should remain attached to the original grader rather than replaced by a more permissive post-hoc audit.
+- **Takeaway:** These results highlight the value of richer data and document access in the generated environment, but cannot isolate a search policy because S1 omits documents carrying the relevant business rules. S3 versus S4 offers a closer interface comparison, though token costs still differ; reported accuracy must stay bound to the original grader rather than being replaced by a more permissive post-hoc human audit.
+
 [arXiv:2611.14765v1](https://arxiv.org/html/2611.14765v1)
 <!-- EVIDENCE:result-1:END -->
 
 <!-- EVIDENCE:limitations:START -->
-## Limits and next control
-Output conventions are consequential: the paper’s failure audit identifies correct computations rejected for representation differences. That makes semantic equivalence a needed control, not permission to count every failed output as correct. Simulated values also differ from empirical business distributions. The generative pipeline and provenance audit make difficult examples inspectable, but independent validation is still necessary when the same system designs questions and gold programs. A useful release would pin simulation seeds, event definitions, task versions, model configurations and raw outputs. Before comparing agents, distinguish whether an error came from unavailable rules, failure to discover them, incorrect calculation or output normalization. This is an early signal about controllable enterprise evaluation, not evidence of general deployment readiness.
+## Limitations, remaining gaps and next control
+
+- **Limitations and confounders:** Output conventions materially affect scores—the paper's failure audit finds correct computations rejected for representation differences, showing that semantic equivalence requires explicit control rather than counting every failure as correct. Simulated values also diverge from empirical business distributions, and while provenance logs aid inspection, independent validation remains essential when one system generates both questions and reference programs.
+- **Remaining gap and next control:** Next, a public release should pin simulation seeds, event definitions, task versions, model configurations, and raw outputs; before comparing agents, evaluation should separate unavailable rules, missed rule discovery, calculation errors, and output-normalization mismatches. These findings offer an early signal for controllable enterprise evaluation rather than proof of broad deployment readiness.
 <!-- EVIDENCE:limitations:END -->
 
 [arXiv:2611.14765v1](https://arxiv.org/html/2611.14765v1)

@@ -11,12 +11,22 @@
 **中文** · [English](ama-bench.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/ama-bench.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| 基准速览 | 信息 |
+| --- | --- |
+| **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-02†` |
+| **核心考察** | 真实和可扩展合成的智能体—环境轨迹上的长程记忆。 |
+| **评测维度** | `长期召回` · `记忆驱动行动` · `对话与长期历史` · `回答质量` · `检索质量` · `轨迹质量` · `确定性指标` · `人工评估` |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.22769) · [📊 结构化结果 JSON](../data/results/ama-bench.json) · [📚 引用 41](https://www.semanticscholar.org/paper/9fadf4b306ecf6195cd23e59e140afbc95f9334b) |
+| **相关评测** | [Beyond Goldfish Memory](beyond-goldfish-memory.md) · [LongMemEval](longmemeval.md) · [MemoryArena](memoryarena.md) · [WorldMemArena](worldmemarena.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 
 已核对所述论文版本的方法、实验设置、关键结果与局限；未独立复现实验。
 
-已阅读v4正文第1—7节及附录A—L，包括PDF中的构造、路由、代码提示及WebArena、BabyAI、TextWorld案例；核对跨表差异，未复现实验。
+已阅读 v4 正文第 1—7 节及附录 A—L，包括 PDF 中的构造、路由、代码提示及 WebArena、BabyAI、TextWorld 案例；核对跨表差异，未复现实验。
 
 [arXiv 2602.22769v4 (2026-05-27)](https://arxiv.org/html/2602.22769v4)
 
@@ -28,19 +38,24 @@
 <!-- EVIDENCE:method:START -->
 ## 任务怎样产生记忆需求
 
-基准对行动—观察轨迹提出回忆、因果依赖、状态变化和抽象问题。AMA-Agent是另一个方法：LLM提取状态图，先取top5节点，再按需查邻域或用Python搜索原始轨迹JSON。
+AMA-Bench 将智能体执行轨迹转化为长期记忆问答任务，并在修订版中补充了有限的在线执行检验。
 
-定位比较：与LoCoMo、LongMemEval的用户对话不同，AMA-Bench以智能体执行轨迹为记忆来源，增加因果、状态更新和状态抽象问题。v4又加入有限在线执行检查，因此轨迹问答与实际任务结果应并列但分开报告。 这里是评测坐标比较，不表示直接继承了前者的数据。
+- **测量对象与构造**：基准围绕行动—观察轨迹提出回忆、因果依赖、状态更新和状态抽象四类问题；配套方法 AMA-Agent 则用 LLM 提取状态图，先检索 top 5 节点，再按需查邻域或通过 Python 搜索原始轨迹 JSON。
+- **相比既有基准**：相比 LoCoMo、LongMemEval 的用户对话记忆，AMA-Bench 以智能体执行轨迹为记忆来源，扩展至因果、更新与抽象问题；v4 又加入有限在线执行检查，轨迹问答与实际任务结果必须并列但分开报告（此为评测坐标比较，不表示直接继承前者数据）。
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## 实验设置与评分对象
 
-表9：六领域、208轨迹/2496QA，平均57,506tokens；合成集1200QA覆盖8K–128K。核心协议一次建记忆，独立回答问题，题间冻结。Qwen3-32B作二元裁判，主方法比较也用该模型回答。LongContext的32,768token窗口预留4K输出，超长时删去中间。
+以下评测协议与分母界定了轨迹问答和长上下文对照的可比边界：
+
+- **规模与分母**：表 9 包含 6 个领域、208 条轨迹、2,496 道 QA（平均 57,506 tokens）；另有覆盖 8K–128K 的 1,200 道合成 QA。
+- **评测协议与裁判**：核心协议一次建记忆、独立回答问题并在题间冻结；Qwen3-32B 担任二元裁判，主方法比较亦共用该模型作答。
+- **长上下文基线设定**：LongContext 使用 32,768 token 窗口、预留 4K 输出，超长时截去中间部分。
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
-## 固定Qwen3-32B时，四种能力分别怎样变化
+## 固定 Qwen3-32B 时，四种能力分别怎样变化
 
 准确率为0–1，原表括号是F1，不是误差范围。共用Qwen3-32B，记忆和工具流程不同。
 
@@ -72,7 +87,7 @@
 <!-- EVIDENCE:result-2:END -->
 
 <!-- EVIDENCE:result-3:START -->
-## v4已有有限的在线执行检查
+## v4 已有有限的在线执行检查
 
 沿用表6，分数为0–100。同一Qwen3-32B执行智能体，但Table19另报TextWorld 50.5%，差异未解释。
 
@@ -106,9 +121,10 @@
 <!-- EVIDENCE:limitations:START -->
 ## 结论边界与下一步验证
 
-证据支持轨迹QA改进及有限的执行验证。图提取仍是有损语义抽象，代码后备路径可访问原始日志。六个系统间的相关性不能证明单题QA可预测执行。不能据此声称跨任务迁移。
+现有证据支持轨迹 QA 改进与有限的在线执行验证，但跨表冲突、代码后备路径及引用缺口限制了架构归因与跨任务迁移结论。
 
-表6的AMA-Agent TextWorld成功率为51.5%，表19却为50.5%，不自行调和。表22的Qwen3-32B AMA分数0.5629也不同于主表0.5722。摘要的11.16个百分点对应MemoRAG，不是表5新增的EMem。EMem/HiMem引用仍有Anonymous/TODO身份缺口。图构造提示接收previous_state_text，不能声称完全独立抽取且绝无历史错误传播。
-
-下一步：匹配原始日志访问、工具调用、嵌入和token预算，对比状态图与同等细节的非图记录。保留执行验证，并增加匹配的未见后续任务来测经验迁移。
+- **证据支持与结论边界**：图提取仍是有损语义抽象，而代码后备路径可直接访问原始日志；六个系统间的相关性不能证明单题 QA 可预测执行，亦不能据此声称跨任务迁移。
+- **跨表数值与引用冲突**：表 6 中 AMA-Agent 的 TextWorld 成功率为 51.5%，表 19 却为 50.5%，未予调和；表 22 的 Qwen3-32B AMA 分数 0.5629 不同于表 5 的 0.5722 且排序未完全保持；表 8 所列 33 条具身 / 34 条软件工程轨迹与表 9 的 30 / 36 及总计 208 条冲突；摘要中的 11.16 个百分点优势对应 MemoRAG，而非表 5 新增的 EMem；正文称裁判差异“8.1 分以内”与表 16 一致率 84.7% 冲突，不能声称排名对裁判不变。
+- **实现追溯与提示边界**：v4 中 EMem / HiMem 引用仍存在 Anonymous / TODO 身份缺口；PDF 附录 K 的图构造提示接收 `previous_state_text`，与正文第 5.1 节的独立局部抽取表述不完全一致，不能声称绝无历史错误传播。
+- **未覆盖缺口与下一步**：匹配原始日志访问、工具调用、嵌入与 token 预算，对比状态图与同等细节的非图记录；保留执行验证，并增加匹配的未见后续任务检验经验迁移。
 <!-- EVIDENCE:limitations:END -->

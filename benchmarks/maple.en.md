@@ -9,6 +9,16 @@
 [中文](maple.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-04` |
+| **Core Focus** | Scientific retrieval benchmark that measures whether one paper remains retrievable across motivation, method, and result aspects. |
+| **Evaluation Facets** | `Relevance and recall` · `Multimodal retrieval` · `Documents and corpora` · `Databases and tables` · `Multimodal and GUI` · `Answer quality` · `Retrieval quality` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.15624) · [💻 Code](https://github.com/Ggballs/MAPLE) · [📦 Data](https://huggingface.co/datasets/kai-02/MAPLE) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d28f6919624b960ad5def90e854a522c55e0af51) |
+| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [VisDocAgentBench](visdocagentbench.en.md) · [MERRIN](merrin.en.md) · [MuDABench](mudabench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,16 +32,20 @@ Read all 24 pages: §§1–6, limitations, Appendices A–F, query-generation an
 <!-- EVIDENCE:method:START -->
 ## Method and measurement
 
-AllAspect requires every associated query to retrieve its target; AnyAspect requires one. AspectCoverage averages query success within each paper, then across papers. These are paper-level measures, not a three-category checklist (§4.1).
-MAPLE-Synth extracts motivation, method and experimental aspects from OpenReview discussions of ICLR 2026 papers, retrieves same-aspect human exemplars from LitSearch/PaSa, and guides GPT-5.4 generation and decontextualization. Retrieval targets full papers; semantic search and full-text relevance judgments select hard negatives, while ACL Anthology provides background negatives. An illustrative quantization paper must be recovered through separate queries about its motivation, technique and experimental conditions, each placing the target within the top twenty rather than relying on one easy aspect.
+MAPLE routes multiple aspect-specific queries to each target scientific paper to test whether retrievers recover full papers consistently.
 
-Editorial placement: LitSearch already links queries to full text, and PaSa introduces researcher-style search. MAPLE adds many queries pointing to one paper and tests consistent recovery across them. It measures retrieval consistency, not survey writing or verification of scientific conclusions. AllAspect also declines as query count and difficulty increase, so its gap from AnyAspect does not alone establish failure to understand a paper.
+- **Measurement object & metrics:** AllAspect requires every associated query to retrieve the target paper, AnyAspect requires one hit, and AspectCoverage averages query hit rates within each paper before macro-averaging across papers—these are paper-level consistency metrics rather than a three-category checklist (§4.1).
+- **Construction & task structure:** MAPLE-Synth extracts motivation, method, and experimental points from OpenReview discussions of ICLR 2026 papers, pairs them with same-aspect human exemplars from LitSearch/PaSa, and prompts GPT-5.4 to generate decontextualized queries. Retrieval targets full papers against hard negatives selected via semantic search plus full-text relevance judgments and background negatives from ACL Anthology; for instance, one quantization paper must rank top-20 across separate motivation, technique, and experimental-condition queries.
+- **Compared to prior benchmarks:** Compared to LitSearch (query-to-full-text matching) and PaSa (researcher-style search), MAPLE binds multiple queries to one paper to test consistent recovery rather than survey writing or truth verification; because AllAspect falls as query count and difficulty grow, its gap from AnyAspect does not alone prove lack of comprehension.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-The corpus contains 73,973 papers, including 210 targets and 23,739 mined hard negatives; 2,095 queries include 415 multimodal references. GPT-5.4 generates queries; DeepSeek-V4-Pro filters negatives. Text inputs are truncated to model limits; screenshots serve multimodal models. Exact limits, hardware and repeated-run uncertainty are unspecified (§§3–4; Appendices C, F).
+Evaluation fixes a 73,973-paper corpus, though exact truncation lengths and repeat-run variance remain unspecified.
+
+- **Evaluation protocol & corpus:** The corpus contains 73,973 papers (210 targets and 23,739 mined hard negatives), with 2,095 queries including 415 multimodal items; GPT-5.4 generates queries and DeepSeek-V4-Pro filters negatives.
+- **Inputs & reporting gaps:** Text is truncated to each model’s context limit while multimodal models consume page screenshots; exact truncation limits, hardware, and repeated-run uncertainty are unspecified (§§3–4; Appendices C, F).
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -52,11 +66,14 @@ Source: [Table 5, p. 6; Table 6a, p. 7](https://arxiv.org/pdf/2608.15624v1)
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-Accepted ICLR 2026 papers and generated queries constrain generalization. The abstract-overlap filter does not prove that full text is necessary. Negative labels remain model judgments. Human-exemplar counts conflict: Appendix B gives 11/33/40, Table 11 gives 48/105/47. The abstract’s 15.7% is the main holistic result; later representation experiments reach 24.76% (Table 13).
+Venue concentration, synthetic query generation, and model-filtered negatives restrict generalization alongside internal count discrepancies.
+
+- **Limitations & confounders:** Accepted ICLR 2026 papers and generated queries narrow domain scope; abstract-overlap filtering does not prove full text is required, and negative labels rely on model judgments.
+- **Internal discrepancies:** Human-exemplar counts conflict between Appendix B (11/33/40) and Table 11 (48/105/47); the abstract’s 15.7% reflects the main holistic run, whereas later representation experiments reach 24.76% (Table 13).
 <!-- EVIDENCE:limitations:END -->
 
 <!-- EVIDENCE:next:START -->
 ## Next experiment
 
-Fix query count per paper and representation budget; compare holistic and chunked encoders, with bootstrap intervals clustered by paper. Audit negatives and use independently collected researcher queries before interpreting all-query failure as incomplete scientific understanding.
+- **Remaining gap & next control:** Fix query count per paper and representation budget, compare holistic versus chunked encoders with paper-clustered bootstrap intervals, and audit negatives plus independently collected researcher queries before attributing all-query failure to incomplete scientific understanding.
 <!-- EVIDENCE:next:END -->

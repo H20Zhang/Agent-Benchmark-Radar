@@ -9,6 +9,16 @@
 [中文](mem-gallery.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-01-07` |
+| **Core Focus** | Evaluates multimodal long-term conversational memory across extraction and test-time adaptation, reasoning, and memory knowledge management. |
+| **Evaluation Facets** | `Structured memory` · `Multimodal memory` · `Memory-driven action` · `Conversation and long histories` · `Multimodal and GUI` · `Answer quality` · `Efficiency and cost` |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1892/) · [💻 Code](https://github.com/YuanchenBei/Mem-Gallery) · [📚 Citations: 35](https://www.semanticscholar.org/paper/c69c7ab705735b24903511d62fad8110699f708a) |
+| **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [MemEye](memeye.en.md) · [MEMLENS](memlens.en.md) · [LoCoMo](locomo.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,19 +32,25 @@ Read all 35 proceedings pages, pp.40750–40784: §§1–5, limitations and Appe
 <!-- EVIDENCE:method:START -->
 ## Method and measurement
 
-Human-designed stories and reorganized MMRC sessions become long image–text conversations; annotations identify supporting rounds. Memory accumulates round by round before answering nine task types spanning extraction/adaptation, reasoning and knowledge management. Test-time learning means using newly seen exemplars without parameter updates (§3; Appendix A.3).
+Mem-Gallery accumulates long image–text dialogues round by round to evaluate visual retrieval, test-time exemplar learning, and knowledge updates.
 
-In one case, a new dog photograph must be compared with a friend’s previously mentioned pet. UniversalRAG retrieves the Cairn Terrier clue yet contradicts that clue in its final comparison; retrieval success alone therefore does not establish visual reasoning success (Figure 17).
+- **Measurement object & construction:** Human-designed stories and reorganized MMRC sessions form multi-session image–text conversations with annotated supporting rounds; memory accumulates across rounds before answering nine task types covering extraction/adaptation, reasoning, and knowledge management, where test-time learning uses new exemplars without parameter updates (§3; Appendix A.3).
+- **Illustrative item:** When comparing a new dog photo against a friend’s earlier pet, UniversalRAG retrieves the Cairn Terrier clue yet contradicts it in the final comparison, showing retrieval success does not imply visual reasoning success (Figure 17).
 
 ### Measurement genealogy
 
-LoCoMo supplies the multi-session conversational precedent, while MMDU/MMRC supply localized multimodal dialogue precedents and some construction material. Mem-Gallery joins cross-session persistence with visual search, exemplars and corrections. The next coordinate is isolating perceptual loss, memory loss and post-retrieval reasoning under the same evidence budget.
+- **Compared to prior benchmarks:** Compared with multi-session text dialogue in LoCoMo and localized multimodal dialogue in MMDU/MMRC (which also supplies construction material), Mem-Gallery joins cross-session persistence with visual search, exemplars, and corrections.
+- **Remaining gap:** Separating perceptual loss, memory loss, and post-retrieval reasoning under a matched evidence budget remains unmeasured.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-Twenty conversation scenarios contain 240 sessions, 3,962 rounds, 1,003 history images and 1,711 QA pairs. Text methods receive GPT-5.1 captions. MemEngine uses a fixed seed, temperature 0, GME-Qwen2-VL-2B-Instruct embeddings and default top-10 retrieval; open backbones run with vLLM on A100s. Other method settings follow original implementations; exact caps and repeat counts are unspecified. F1 is mean normalized token overlap; the separate Qwen-2.5-72B-Instruct judge uses five grades from 0 to 1 (Appendices A.2, A.5).
+The evaluation protocol specifies corpus volume, retrieval settings, and scoring methods (Appendices A.2, A.5):
+
+- **Scale & denominators:** 20 conversation scenarios span 240 sessions, 3,962 rounds, 1,003 history images, and 1,711 QA pairs, with GPT-5.1 captions supplied to text-only methods.
+- **Evaluation protocol & retrieval:** MemEngine uses a fixed seed, temperature 0, GME-Qwen2-VL-2B-Instruct embeddings, and default top-10 retrieval; open backbones run on A100s with vLLM, while other methods retain original settings and exact caps/repeat counts are unspecified.
+- **Scoring:** Answer F1 averages normalized token overlap across questions; a separate Qwen-2.5-72B-Instruct judge assigns five grades from 0 to 1.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -58,11 +74,15 @@ Source: [Table 4, p.40756 (PDF p.7); Table 12, p.40776 (PDF p.27); Table 15, p.4
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-The backbone-specific reversal in the preceding table prevents a universal claim that caption memory is inferior. Equal retrieved-entry counts do not equal image-token or compute budgets, and full-memory baselines truncate. Higher recall at larger K need not improve answer F1. The judge explicitly rewards confidence and penalizes some hedging/filler, introducing style sensitivity; no independent human judge-calibration study is reported. These are synthetic conversational results, not deployment or action-safety evidence.
+Backbone-specific reversals and unmatched image-token budgets prevent universal claims about caption versus visual memory or architecture-only gains.
+
+- **Reversal & budget boundary:** MemGPT edges out MuRAG under Gemini-2.5-Flash-Lite, refuting universal inferiority of caption memory; equal retrieved-entry counts do not match image-token or compute budgets, full-memory baselines truncate, and higher recall at larger `K` need not lift answer F1.
+- **Judge & external-validity limits:** The judge explicitly rewards confidence and penalizes some hedging or filler without an independent human calibration study; synthetic dialogue results do not provide deployment or action-safety evidence.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- EVIDENCE:next:START -->
 ## Next experiment
 
-Use clue-provided images and matched caption token budgets to separate perception from retrieval. Cross these controls with fixed backbone and memory updates, then measure answer F1, clue recall and correction success with per-conversation uncertainty and complete image/ingestion costs.
+- **Remaining gap & perceptual control:** Supply gold clue images alongside matched caption token budgets to isolate perception from retrieval.
+- **Crossed controls & reporting:** Cross those conditions with fixed backbones and memory updates, reporting answer F1, clue recall, and correction success with per-conversation uncertainty plus complete image and ingestion costs.
 <!-- EVIDENCE:next:END -->

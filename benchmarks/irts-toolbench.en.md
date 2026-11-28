@@ -9,12 +9,22 @@
 [中文](irts-toolbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-06-13†` |
+| **Core Focus** | Evaluates tool-grounded question answering over irregularly sampled time series with asynchronous observations, informative observation gaps, and varying frequencies. |
+| **Evaluation Facets** | `End-to-end analytics` · `Answer quality` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.15107) · [💻 Code](https://github.com/SanhornC/IRTS-ToolBench) · [📚 Citations: 0](https://www.semanticscholar.org/paper/db7f79b56c8dbb846510867063c07a20bdd29b23) |
+| **Related Benchmarks** | [DA-Code](da-code.en.md) · [DataClawBench](dataclawbench.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [StatABench](statabench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
 Read the stated version’s complete main text and available appendices and checked the selected results; no independent experiment reproduction.
 
-Read Sections 1–6 and Appendices A–E (15 pages), covering all task definitions, construction, tools, results and three illustrated examples; visually checked Table 2.
+- **Scope reviewed:** Read Sections 1–6 and Appendices A–E (15 pages), covering task definitions, construction pipeline, tools, results, and three illustrated cases; visually checked Table 2.
 
 [arXiv 2606.15107v1 · 2026-06-13](https://arxiv.org/pdf/2606.15107v1)
 <!-- EVIDENCE:reading:END -->
@@ -22,19 +32,23 @@ Read Sections 1–6 and Appendices A–E (15 pages), covering all task definitio
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-IRTS-ToolBench transforms regular sequences from two existing time-series QA resources using LLM-selected missingness mechanisms and executable parameters. It contains 1,700 irregular univariate questions across ten task types and thirteen domains, with multiple-choice or true/false outputs. GPT-5.1, Claude Sonnet 4.5 and Gemini 2.5 Flash support generation and quality filtering. The library contains seven irregularity operators and 23 analytical tools. Reference tool sets come from three-model voting, with a union fallback, making them conventional reference sets rather than proven minimal necessary sequences.
+IRTS-ToolBench evaluates tool-assisted reasoning on irregular univariate time series across 1,700 multiple-choice or true/false questions spanning ten task types and thirteen domains.
+
+- **Measurement object and construction:** Regular sequences from two existing time-series QA resources are transformed via LLM-selected missingness mechanisms and executable parameters; GPT-5.1, Claude Sonnet 4.5, and Gemini 2.5 Flash assist generation and quality filtering.
+- **Tool library and reference sets:** Provides seven irregularity operators and 23 analytical tools. Reference tool sets are created by three-model voting with a union fallback, making them conventional references rather than mathematically proven minimal necessary sequences.
 
 [Source](https://arxiv.org/pdf/2606.15107v1)
 
 <!-- EDITORIAL-METHOD:START -->
-Editorial placement: general analysis suites often underemphasize sampling structure; IRTS-ToolBench specializes in irregular time series and suitable tools. It spans regularity, statistics and other reasoning targets beyond forecasting. The changed coordinate is temporal structure/tool fit, not an assumption that tool use always improves prediction.
+- **Compared to prior benchmarks:** Compared with general data-analysis suites that underemphasize sampling structure, IRTS-ToolBench specifically tests irregular time-series handling and tool fit across regularity, statistics, and other reasoning targets beyond forecasting, without assuming tool use always improves accuracy.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Scoring and experimental conditions
+## Scoring and evaluation protocol
 
-Answer options are exactly matched, yielding sample-weighted overall and task-specific accuracy. Exact, partial and mismatched tool-set rates are separate and do not affect answer scores. The selected comparisons use two models with every task category reported, avoiding the missing categories in two no-tool Claude rows. Evaluation is zero-shot, but complete step, token, temperature and repetition settings are not provided.
+- **Separated answer and tool scoring:** Final options are scored by exact match for sample-weighted overall and per-category accuracy; exact, partial, and mismatched tool-set rates are tracked separately and do not enter answer accuracy.
+- **Protocol and row selection:** The table below retains two models with all ten categories reported to avoid the missing categories in two no-tool Claude rows. Evaluation is zero-shot, while complete step, token, temperature, and repetition settings are not disclosed.
 
 [Source](https://arxiv.org/pdf/2606.15107v1)
 <!-- EVIDENCE:setup:END -->
@@ -57,11 +71,9 @@ Source location: Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, source limitations and next experiment
 
-Tool effects depend on model and task. DeepSeek greatly improves missingness-density estimation and overall accuracy; Qwen improves anomaly detection but loses overall accuracy, especially on regularity discrimination. Generated mechanisms and contextual descriptions can make answers depend on construction rules; these results do not establish causal identification of missingness mechanisms in real sensors.
-
-Two no-tool Claude rows omit forecasting and regularity-discrimination results, leaving their overall denominator unclear; they are excluded here. The claim that Qwen wins in every setting is too strong: its tool score 74.41 is below Claude’s tool score 76.00. Two human reviewers inspect approximately 2%, not the full benchmark.
-
-Hold the model, prompt, total budget and tool-selection interface fixed and report numerical analysis, regularity detection and mechanism attribution separately. Add naturally irregular sequences and accept multiple equivalent correct tool paths to test whether the reference tool set penalizes valid solutions.
+- **Limitations and confounders:** Tool effects vary across models and tasks: DeepSeek-V4-Flash gains sharply on missingness-density estimation and overall accuracy, whereas Qwen3.6-27B improves on anomaly detection yet drops in overall accuracy (notably on regularity discrimination). Synthesized missingness mechanisms and contextual text can tie answers to construction rules and do not establish causal identification of missingness in real sensors.
+- **Reporting caveats:** Two no-tool Claude rows omit forecasting and regularity discrimination, leaving their overall denominator opaque and excluding them here. The prose claim that Qwen leads in every setting is too strong given its with-tools score (74.41) trails Claude's with-tools score (76.00); human review covers only roughly 2% by two reviewers, not a full human baseline.
+- **Remaining gap and next control:** Next, hold model, prompt, total budget, and tool-selection interface fixed while reporting numerical computation, regularity detection, and mechanism attribution separately; add naturally irregular series and accept multiple equivalent valid tool paths to check whether reference tool sets penalize valid solutions.
 
 [Source](https://arxiv.org/pdf/2606.15107v1)
 <!-- EVIDENCE:limitations:END -->

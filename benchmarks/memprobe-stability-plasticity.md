@@ -11,6 +11,15 @@
 **中文** · [English](memprobe-stability-plasticity.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-memory) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md) · [📊 结构化结果 JSON](../data/results/memprobe-stability-plasticity.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| 基准速览 | 信息 |
+| --- | --- |
+| **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-09-24` |
+| **核心考察** | 诊断记忆能否接受有效更新、抵抗不可靠证据的覆盖，并分别保留历史、来源与时间信息。 |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.30558v1) · [💻 代码](https://github.com/jq-ding/MemProbe) · [📦 数据](https://github.com/jq-ding/MemProbe/tree/9068d8d9a2a47268fe6f7601b99a56a283c37be5/data/suite56) · [📊 结构化结果 JSON](../data/results/memprobe-stability-plasticity.json) |
+| **相关评测** | [EAL-Bench](eal-bench.md) · [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) · [MemoryAgentBench](memoryagentbench.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与来源
 
@@ -24,13 +33,11 @@
 <!-- EVIDENCE:method:START -->
 ## 它改变了什么测量对象
 
-Jiaqi Ding、Guorong Wu 的这篇 9 月论文，与 6 月 Ma 等人的 [MEMPROBE / MemAudit](memprobe.md) 是不同工作；后者检查最终记忆能恢复多少隐藏用户状态。本篇提供可复用范式说明与评分协议，研究在什么条件下应该更新、保留或把冲突当成不确定信息。
+Jiaqi Ding、Guorong Wu 的这篇 9 月论文与 6 月 Ma 等人的 [MEMPROBE / MemAudit](memprobe.md) 是不同工作：后者检验最终记忆能恢复多少隐藏用户状态，本篇则通过可复用范式与类型化探针分别诊断有效更新、抗干扰保留与来源追溯（依据：[第 3—4 节及附录 B—C](https://arxiv.org/html/2609.30558v1)）。
 
-运行过程是：清空一个情节的记忆 → 按顺序摄入会话 → 从该系统取得记忆／检索上下文 → 交给统一阅读器回答 → 对照类型化字段评分。四种范式分别操纵相似事实的干扰、错误信息的来源可信度、旧事实被反复确认的强度，以及回忆旧事实后再遇到新证据的时机。它们是实验条件，不是已经证明相互独立的四种能力。
-
-**示意例子，非原始数据行：** 旧部署端口为 8080，可信部署日志确认改为 9090，随后同事不确定地提到 7070。只回答“当前是 9090”还不够：还要能找回原来是 8080、识别变更来源、说明 7070 没有被正式接受。把这些答案分别评分，才能区分没更新、误覆盖和来源丢失。
-
-相比 LongMemEval、MemoryAgentBench，增量是让有效更新、抗干扰保留和历史／来源／时间信息分别可观察；它不能替代 MemoryArena 的闭环行动效用。依据：[第 3—4 节及附录 B—C](https://arxiv.org/html/2609.30558v1)。
+- **测量对象与运行流程**：按“清空单情节记忆 → 顺序摄入会话 → 取回记忆/检索上下文 → 交统一阅读器作答 → 按类型化字段评分”运行；四种范式分别操纵相似事实干扰、错误信息的来源可信度、旧事实重复确认强度及回忆后再遇新证据的时机（属实验条件而非已证明正交的能力轴）。
+- **示意例子（非原始数据行）**：旧部署端口 8080 经可信部署日志更新为 9090，随后同事不确定提及 7070；不仅要答“当前 9090”，还需找回历史值 8080、识别变更来源并说明 7070 未被正式接受，从而区分未更新、误覆盖与来源丢失。
+- **相比既有基准**：相比 LongMemEval 与 MemoryAgentBench，新增坐标在于将有效更新、抗干扰保留与历史/来源/时间信息分别拆出观察；它不能替代 MemoryArena 的闭环行动效用。
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
@@ -133,7 +140,7 @@ A-MEM 的绝对分数明显下降；Graphiti 与 LangMem 的顺序交换，但�
 - **适用范围有限。** 英文、文本、受控合成／改编情节尚不证明真实长期行动效用、多语言与多模态泛化，完整生命周期成本也没有在这些表中被匹配。
 - **下一步实验。** 固定摄入成功率、嵌入、元数据访问和证据／词元预算，分别评直接提供正确证据、系统检索证据、直接检查存储。报告每类探针的有效分母、排除项与不确定性，再讨论保留／更新机制。
 
-以上边界根据[原文第 5—6 节、附录 C—G](https://arxiv.org/html/2609.30558v1)及[实现细节](https://github.com/jq-ding/MemProbe/blob/9068d8d9a2a47268fe6f7601b99a56a283c37be5/IMPLEMENTATION_DETAILS.md)分析。尚无本笔记的独立复现结果。
+以上边界根据 [原文第 5—6 节、附录 C—G](https://arxiv.org/html/2609.30558v1) 及 [实现细节](https://github.com/jq-ding/MemProbe/blob/9068d8d9a2a47268fe6f7601b99a56a283c37be5/IMPLEMENTATION_DETAILS.md) 分析。尚无本笔记的独立复现结果。
 <!-- EVIDENCE:limitations:END -->
 
 <!-- RESEARCH-DECISION:START -->

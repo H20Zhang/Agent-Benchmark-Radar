@@ -11,6 +11,16 @@
 [中文](groupmembench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-14†` |
+| **Core Focus** | Evaluates memory in multi-party conversations where answers depend on speaker-grounded beliefs, group dynamics, and audience-specific language. |
+| **Evaluation Facets** | `State update` · `User state and personalization` · `Conversation and long histories` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.14498) · [💻 Code](https://github.com/UCSB-NLP-Chang/GroupMemBench) · [📚 Citations: 5](https://www.semanticscholar.org/paper/469cd86992948b1b4d4286d1bbf5a7e2a779ff33) |
+| **Related Benchmarks** | [Mem2ActBench](mem2actbench.en.md) · [MEMLENS](memlens.en.md) · [PerMemSafe](permemsafe.en.md) · [MedMemoryBench](medmemorybench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,19 +34,25 @@ Read all 24 pages of v1, main §§1–5 and Appendices A–L: graph schema, samp
 <!-- EVIDENCE:method:START -->
 ## Method and measurement
 
-Graph traversal chooses a speaker, audience, project phase and reply parent; GPT-5 realizes messages with personas and occasional noise, disagreement or reversals. A solver–judge–refiner loop retains questions that defeat its retrieval solver. Every query includes an asker identity (§3).
+GroupMemBench constructs multi-party workplace chats via graph traversal and uses adversarial solver filtering to evaluate asker-conditioned memory QA.
 
-In the worked Finance case, User_13 asks which teams must align on formatting. The gold is Finance and Data Engineering. BM25 retrieves the original request; Hindsight preserves that request with its speaker in a rewritten note. Other systems retrieve wrong speakers or merge extra teams (Appendix J). This distinguishes useful speaker-preserving compression from lossy rewriting; it does not prove all compression is harmful.
+- **Measurement object & construction:** Graph traversal selects speaker, audience, project phase, and reply parent; GPT-5 renders persona-grounded messages with occasional noise, disagreement, or reversals, and a solver–judge–refiner loop retains questions that defeat its retrieval solver with every query tagged by asker identity (§3).
+- **Illustrative item:** In the Finance case, `User_13` asks which teams must align on formatting (gold: Finance and Data Engineering); BM25 finds the original request and Hindsight preserves speaker attribution in rewritten notes, whereas other systems pull wrong speakers or extra teams (Appendix J)—separating speaker-preserving compression from lossy rewriting without claiming all compression fails.
 
 ### Measurement genealogy
 
-LoCoMo and LongMemEval supply long-history QA precedents. EverMemBench is the closer multi-party predecessor; GroupMemBench adds controlled reply structure, persona/audience wording and asker-conditioned questions. Those mechanisms operationalize social context, without establishing human-like Theory of Mind or enforcing access permissions.
+- **Compared to prior benchmarks:** Compared with long-history QA precedents (LoCoMo, LongMemEval) and multi-party predecessor EverMemBench, GroupMemBench adds controlled reply structure, persona/audience wording, and asker-conditioned queries.
+- **Boundary:** These controls operationalize social context without establishing human-like Theory of Mind or enforcing access permissions.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-Four English workplace domains each contain 30,000 messages, with six query categories. GPT-4o-mini standardizes ingestion, GPT-5 answers and judges, and dense components use text-embedding-3-large where supported. Judge T=1, output cap 2,048, one verdict per answer; unclear parsed verdicts leave the denominator. Cross-domain scores are micro-averaged over filtered questions. Exact total/type counts, solver identity/refinement budget, answer decoding and matched retrieval-token caps are not fully tabulated. The worked dense retriever uses top-10, while several memory traces show three entries.
+The evaluation protocol specifies corpus size, model assignments, and unpinned controls:
+
+- **Scale & models:** Four English workplace domains contain 30,000 messages each across six query categories; GPT-4o-mini standardizes ingestion, GPT-5 answers and judges, and dense components use text-embedding-3-large where supported.
+- **Evaluation protocol & judging:** The judge runs at `T=1` with a 2,048-token cap and one verdict per answer (unparseable verdicts leave the denominator); cross-domain scores micro-average filtered items.
+- **Unlisted details:** Exact total/per-category counts, solver identity/refinement budget, answer decoding, and matched retrieval-token caps are not fully tabulated (worked dense retrieval uses top-10 while several memory traces show three entries).
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -58,11 +74,15 @@ Source: [Table 2, p.7](https://arxiv.org/pdf/2605.14498v1)
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-Table 2 identifies Hindsight as the v1 overall winner. The category leaders differ: 27.10 Update belongs to HippoRAG, while Hindsight scores 17.76. Adversarial selection measures a solver-conditioned hard distribution. Missing gold-message IDs can reflect rewritten alternative evidence, and conditional accuracy on retrieved cases is not an oracle intervention. One hundred manual checks with 99 agreements do not establish uniform judge bias or immutable rankings. Cost excludes querying and failed calls; allocated database sizes are not pure memory payload bytes. No privacy, membership-change or production-workflow safety is tested.
+Category-leader splits, solver-conditioned adversarial filtering, and incomplete cost accounting bound generalization beyond v1 Table 2.
+
+- **Split winners & filtering caveats:** Hindsight leads v1 overall, yet HippoRAG leads Knowledge Update (27.10 vs. 17.76); adversarial filtering targets a solver-conditioned hard distribution, missed gold-message IDs can still have rewritten substitutes, and conditional accuracy on retrieved items is not an oracle intervention.
+- **Judge, cost & safety gaps:** 99/100 human agreement does not establish uniform judge bias or rank invariance; cost excludes querying and failed calls, and allocated database size is not pure payload bytes; privacy, membership changes, and production-workflow safety are untested.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- EVIDENCE:next:START -->
 ## Next experiment
 
-Use the same answerer and token budget for raw, speaker-preserving compressed and speaker-shuffled stores. Independently replace retrieval with complete gold evidence, retaining a held-out non-adversarial query set. Measure answer quality, attribution, updates and access-policy compliance separately, and preserve exact verdict denominators plus ingestion/query costs.
+- **Remaining gap & matched controls:** Fix answerer and token budget across raw, speaker-preserving compressed, and speaker-shuffled stores; independently swap in complete gold evidence while retaining a held-out non-adversarial query set.
+- **Disaggregated reporting:** Score answer quality, attribution, updates, and access-policy compliance separately, preserving exact verdict denominators plus ingestion and query costs.
 <!-- EVIDENCE:next:END -->

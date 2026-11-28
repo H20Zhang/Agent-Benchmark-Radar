@@ -9,12 +9,21 @@
 **中文** · [English](hybrid-deep-research.en.md) &nbsp;|&nbsp; [🏠 主页](../README.md#registry-data) · [📚 完整库](../library/README.md) · [🧭 维度速查](../library/by-facet.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| 基准速览 | 信息 |
+| --- | --- |
+| **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-06` |
+| **核心考察** | 测智能体在 SQL 与网页证据之间传递实体、筛选条件和候选集合时，能否保持约束并完成端到端回答。 |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.09410) · [💻 代码](https://github.com/Snowflake-AI-Research/HybridDeepResearch) · [📦 数据](https://huggingface.co/datasets/Snowflake/HybridDeepResearch) |
+| **相关评测** | [DataClawBench](dataclawbench.md) · [MLE-bench](mle-bench.md) · [Spider](spider.md) · [BIRD](bird.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 
 已完整阅读下述版本的正文与可用附录，并核对所用结果；未独立复现实验。
 
-完整阅读 20 页正文与附录 A–H，涵盖构造、审核、工具接口、模型配置、补充结果和轨迹案例；核对表 1–5。
+- **核对范围**：完整阅读 20 页正文与附录 A–H，涵盖任务构造、审核流程、工具接口、模型配置、补充结果与轨迹案例，并核对表 1–5。
 
 [arXiv 2609.09410v1 · 2026-09-08](https://arxiv.org/pdf/2609.09410v1)
 <!-- EVIDENCE:reading:END -->
@@ -22,19 +31,24 @@
 <!-- EVIDENCE:method:START -->
 ## 方法与测量对象
 
-HybridDeepResearch 将数据库计算与文本证据衔接分成三种任务：先 SQL 后检索（SQL2S，203 题）、先检索后 SQL（S2SQL，58 题）及两路结果求交集（Parallel，119 题），合计 380 题，基于九个 LiveSQLBench-Base-Lite 数据库。生成流程用实体锚点和 SQL 模板构造问题，通过执行校验、单工具排除测试和人工审核筛选。困难集共 120 题，每类 40 题。smolagents 使用共享上下文中的单代理；MiroFlow 采用主代理与工作代理。两者得到同类数据库和搜索工具，但保留各自原生提示和上下文组织。
+HybridDeepResearch 评测数据库查询与文本检索之间的跨工具约束传递，基于 9 个 LiveSQLBench-Base-Lite 数据库构建 380 道任务（含每类 40 题、共 120 题的困难子集）。
+
+- **测量对象与任务结构**：将衔接模式分为先 SQL 后检索（SQL2S，203 题）、先检索后 SQL（S2SQL，58 题）以及两路候选求交集（Parallel，119 题）；问题由实体锚点与 SQL 模板生成，经执行校验、单工具排除测试与人工审核筛选。
+- **框架差异**：smolagents 采用共享上下文的单代理，MiroFlow 采用主代理与工作代理分工；两者获得同类数据库与搜索工具，但保留各自原生提示与上下文组织。
 
 [来源](https://arxiv.org/pdf/2609.09410v1)
 
 <!-- EDITORIAL-METHOD:START -->
-编辑比较：BrowseComp 类搜索题和 BIRD 类数据库题通常分开评，HybridDeepResearch 把二者衔接成 SQL→搜索、搜索→SQL 或候选交集。新增坐标是跨工具传递实体与约束；总体检索、数据库执行和多代理调度都可能影响分数，不能把改进独占归因于某种共享上下文设计。
+- **相比既有基准**：BrowseComp 类搜索任务与 BIRD 类数据库任务通常分开评测，HybridDeepResearch 将两者衔接为 SQL → 搜索、搜索 → SQL 或候选交集，新增跨工具传递实体与约束的测量坐标；但最终分数同时受检索、SQL 执行与多代理调度影响，不能将改进独占归因于某种共享上下文设计。
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## 评分与实验条件
+## 评分与评测协议
 
-只读 SQLite 查询最多返回 500 行，代理自行发现模式。Real Web 用实时搜索和页面读取；Corpus Search 限定到 Wikipedia 与 FineWeb10BT 的固定索引。每题至多 300 次工具调用轮次、3,600 秒；主实验独立运行八次。Pass@8 是至少答对一次的题数比例，Avg@8 是所有题的八次平均成功率，分别以 N 题和 8N 次尝试为基础。S2SQL 比较执行后且列对齐的结果；其余两类用 Qwen3-30B-A3B-Instruct-2507 作答案裁判。Qwen 启用 thinking；闭源模型采用 medium reasoning effort，其他采样和量化设置也不完全相同。
+- **工具与检索环境**：只读 SQLite 查询单次最多返回 500 行，数据库模式由代理自行探索；Real Web 使用实时搜索与网页读取，Corpus Search 限定在 Wikipedia 与 FineWeb10BT 的固定索引。
+- **预算与重复口径**：每题上限 300 轮工具调用与 3,600 秒，主实验独立运行 8 次。Pass@8 为至少答对 1 次的任务占比（分母 N 题），Avg@8 为跨 8 次尝试的平均成功率（分母 8N 次尝试）。
+- **判分与推理配置**：S2SQL 比对列对齐后的 SQL 执行结果，另两类由 Qwen3-30B-A3B-Instruct-2507 担任答案裁判；Qwen 开启 thinking，闭源模型采用 medium reasoning effort，其余采样与量化设置亦未完全统一。
 
 [来源](https://arxiv.org/pdf/2609.09410v1)
 <!-- EVIDENCE:setup:END -->
@@ -82,11 +96,9 @@ HybridDeepResearch 将数据库计算与文本证据衔接分成三种任务：�
 <!-- EVIDENCE:limitations:START -->
 ## 结果解读、来源限定与下一步
 
-固定 Qwen 主干和检索后端时，MiroFlow 的 Pass@8 较高，但 Avg@8 只小幅变化，支持的是“多次尝试至少成功一次”的改善，不能读成单次可靠性大幅提升。困难集的最高 Pass@8 与最高 Avg@8 分属不同模型。轨迹统计进一步显示，多代理增加了调用和超时；输入 token 较少来自较短的工作代理上下文，并不意味着整体更便宜。不同工具、模型和原生框架设置，及未报告的不确定区间，限制了因果归因。
-
-困难子集同时依据题目复杂度和预试代理失败挑选，并非无偏随机样本。单工具排除测试只支持被测配置下的工具必要性；四位审核者是作者中的博士研究者。完整集闭源模型补充结果只有两次尝试，不能与主实验 Pass@8 直接拼榜。
-
-在预先冻结且不依赖待测模型失败的题集上，匹配总 token、时间和工具预算；同时报告平均成功、至少一次成功、超时与费用。分别检查实体锚点保留、SQL 约束翻译和候选交集，验证中间证据共享能否提高单次成功，而非仅增加重试。
+- **边界与混杂**：固定 Qwen 主干与检索后端时，MiroFlow 显著拉高了 Pass@8，但 Avg@8 仅小幅变化，说明增益主要落在“多次尝试至少成功一次”而非单次可靠性提升；困难子集上的最高 Pass@8 与最高 Avg@8 亦分属不同模型。轨迹统计显示多代理显著推高调用量与超时率，较少的输入 token 源于较短的工作代理上下文，不代表整体更便宜；工具、模型、原生框架差异及缺失的不确定性区间均限制了因果归因。
+- **筛选与评审限定**：困难子集结合了题目复杂度与预试代理失败进行筛选，并非无偏随机样本；单工具排除测试仅证明所测配置下的工具必要性，4 位审核者均为作者中的博士研究者；完整集上的闭源模型补充结果仅运行 2 次，不能与主实验 Pass@8 直接拼榜。
+- **未覆盖缺口与下一步**：下一步应在独立于待测模型失败情况的冻结题集上匹配总 token、时间与工具预算，同步报告平均成功、至少一次成功、超时与费用，并分环节审计实体锚点保留、SQL 约束翻译与候选交集，检验共享中间证据究竟提升单次成功率还是仅增加重试覆盖。
 
 [来源](https://arxiv.org/pdf/2609.09410v1)
 <!-- EVIDENCE:limitations:END -->

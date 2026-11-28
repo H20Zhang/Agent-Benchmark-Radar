@@ -11,14 +11,23 @@
 [中文](bright-pro.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/bright-pro.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-04-30†` |
+| **Core Focus** | Evaluates reasoning-intensive retrievers with expert-annotated reasoning aspects and evidence portfolios under both static ranking and retriever-in-the-loop agentic search. |
+| **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Iterative agentic search` · `Documents and corpora` · `Code and research workspaces` · `Retrieval quality` · `Deterministic metric` · `LLM judge` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1705/) · [💻 Code](https://github.com/yale-nlp/Bright-Pro) · [📦 Data](https://huggingface.co/datasets/yale-nlp/Bright-Pro) · [📊 Results JSON](../data/results/bright-pro.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/7da6291b9b411f15ea5a37ffea1dd21a7a44c08b) |
+| **Related Benchmarks** | [BRIGHT](bright.en.md) · [MC-Search](mc-search.en.md) · [BEIR](beir.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-Read Sections 1–7 and limitations; appendices inspected: A–H, metric formulas, reference validation, prompts, decoding, all seven dataset examples, full result tables and five qualitative trace cases; visual checks: Tables 3–4 checked on rendered PDF page 8. Not performed: No training or evaluation rerun; no repository audit
-
-[ACL 2026 — ACL 2026 proceedings, pp. 36776–36806; no claim of arXiv v1 equivalence](https://aclanthology.org/2026.acl-long.1705.pdf)
+- **Checked scope:** Main Sections 1–7, limitations, and Appendices A–H (metric formulas, reference validation, prompts, decoding, seven dataset examples, full tables, and five trace cases); Tables 3–4 visually checked on rendered PDF page 8.
+- **Primary source:** [ACL 2026 — ACL 2026 proceedings, pp. 36776–36806; no claim of arXiv v1 equivalence](https://aclanthology.org/2026.acl-long.1705.pdf)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -26,19 +35,28 @@ Read Sections 1–7 and limitations; appendices inspected: A–H, metric formula
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Bright-Pro extends BRIGHT-style reasoning relevance with weighted aspects and coverage/generation evaluation. The question becomes whether evidence combinations cover required facets, allowing static ranking and agent answer quality to order systems differently.
+- **Compared to prior benchmarks:** Bright-Pro extends BRIGHT's reasoning relevance by decomposing queries into weighted complementary aspects and jointly evaluating coverage and generated answer quality.
+- **Measurement shift:** The target shifts from finding single relevant passages to assembling multi-aspect evidence sets, allowing static rankings and agent answer quality to diverge.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Experts re-audit evidence from seven BRIGHT StackExchange domains, decompose each query into complementary reasoning aspects, and normalize 1–5 importance ratings. Weak evidence is removed, overlapping same-source passages are merged, new evidence is collected, and a second domain annotator reviews each example. Static evaluation covers 739 queries: α-nDCG with α=0.5 discounts repeated hits on the same aspect, while weighted aspect recall credits the importance of aspects covered at least once. Agentic evaluation uses the same 175 questions, retrieving five passages per round under either exactly one to three rounds or adaptive stopping. RTriever-Synth contains 140,000 query bundles built by decomposing reference answers into aspects and generating complementary positives and topically close negatives that omit essential evidence. Actual training still samples one positive and one negative per query per step to LoRA-tune Qwen3-Embedding-4B.
+Bright-Pro defines multi-aspect reasoning coverage and downstream agent answer quality as its joint measurement object.
+
+- **Measurement object & construction:** Experts re-audit seven BRIGHT StackExchange domains, decompose each query into weighted complementary aspects (normalized 1–5 importance), prune weak items, merge same-source duplicates, add evidence, and review via a second domain annotator.
+- **Static & agentic protocols:** Static retrieval (739 queries) uses α-nDCG (`α = 0.5`) to discount redundant aspect hits plus weighted aspect recall; agentic evaluation fixes 175 queries with five hits per round under fixed 1–3 rounds or adaptive stopping.
+- **Synthetic training set:** `RTriever-Synth` builds 140,000 query bundles pairing complementary positives with aspect-missing near-topic negatives, though each training step still samples one positive and one negative to LoRA-tune `Qwen3-Embedding-4B`.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-Static evaluation uses 739 questions; agentic evaluation fixes 175, twenty-five per domain. Each call returns five passages capped at 2,048 tokens using Qwen3-0.6B tokenization, without a full-document reader. GPT-5-mini-08-07 uses medium effort and output limits of 30,000 per turn and 10,000 final tokens; Qwen3.5-122B-A10B-GPTQ-Int4 runs on vLLM 0.19.1 with 25,600/12,800 limits. Fixed runs take exactly one to three rounds; adaptive runs cap at 100. GPT-5 generates references and judges: aspect coverage 0/0.5/1 is weight-averaged to w and mapped to round(4w+1) for completeness; overall quality is 1–5. Per-example AER is quality×exp[-0.05(R−1)].
+Interpreting Tables 2–4 requires separating the 739-query static pool from the 175-query agent subset and noting backend output-limit differences.
+
+- **Evaluation protocol & truncation:** Static covers 739 items and agentic evaluation fixes 175 (25 per domain); each search call returns five passages truncated to 2,048 `Qwen3-0.6B` tokens with no full-document reader.
+- **Backend settings:** `GPT-5-mini-08-07` uses medium effort with 30,000 per-turn / 10,000 final token caps; `Qwen3.5-122B-A10B-GPTQ-Int4` runs on vLLM 0.19.1 with 25,600 / 12,800 caps; fixed runs execute 1–3 rounds and adaptive runs cap at 100.
+- **Judge & discounted score:** GPT-5 both generates references and judges—weighted 0/0.5/1 aspect coverage `w` maps to `round(4w + 1)` completeness alongside 1–5 overall quality, and per-query `AER = quality × exp[-0.05(R − 1)]`.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -73,13 +91,16 @@ Source: Table 4; Equation 1 · [Paper](https://aclanthology.org/2026.acl-long.17
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-Static rankings do not fully survive agent integration: DIVER-4B-1020 has higher static α-nDCG@25 than DIVER-4B, yet lower GPT-5-mini answer quality after three fixed rounds, 4.16 versus 4.29. Under adaptive stopping, GTE-7B has higher answer quality than BGE, 4.51 versus 4.43, but needs 6.67 rather than 5.10 rounds and scores 3.44 rather than 3.65 on AER. AER discounts quality by round count; it is not a measurement of tokens, dollars or latency, so quality and rounds should remain visible.
+- **Static rankings can invert under agent use:** `DIVER-4B-1020` outscores `DIVER-4B` statically (63.7 vs. 59.9) yet produces lower 3-round GPT-5-mini answer quality (4.16 vs. 4.29).
+- **Quality and rounds must stay paired:** Under adaptive stopping, `GTE-7B` exceeds `BGE-Reasoner-8B` in quality (4.51 vs. 4.43) but requires more rounds (6.67 vs. 5.10), reversing AER (3.44 vs. 3.65). Because AER only discounts quality by round count—not actual tokens, dollars, or latency—both dimensions should remain visible.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-The full static set differs from the 175-question agentic subset, and static α-nDCG@25 is not directly comparable with cumulative @5/@10/@15 across rounds. The reported κ=0.742 validates importance ratings on 50 questions only. Reference validation on 40 examples uses one author as rater and does not establish independent human agreement with the final judge. Expert-added aspects can favor broader answers than a narrow reading of the question. Next, add the untouched 4B base and matched-budget training ablations, paired confidence intervals, independent judges, and measured token, latency and repeated-evidence costs.
-
-The abstract and conclusion claim substantial improvement over the Qwen3-Embedding-4B base, but reviewed result tables include Qwen3-8B rather than an untrained Qwen3-4B control. A causal training gain over the exact base is not numerically established here. Appendix F initially calls LLM-side settings shared, but specifies different per-turn and final output limits across GPT and Qwen backends. Matching is within backend, not equal compute across backends. Section 6.2 says the upper tier is 4–14 points above every general embedder, whereas Table 2 includes BGE 68.0 versus Qwen3-8B 49.5, an 18.5-point gap. Use table rows rather than the range. The note’s exact totals of 2,763 aspects and 5,272 gold passages are not directly reported in the reviewed paper tables, which give rounded per-query averages. They require dataset verification; do not present them as paper-verified counts.
+- **Limitations & confounders:** Static (739) and agentic (175) denominators differ, and static `@25` is not directly comparable with cumulative `@5/@10/@15`; `κ = 0.742` checks importance ratings on only 50 queries, 40-item reference checks use a single author rather than independent raters, and expanded aspects can reward broad answers.
+- **Source discrepancies:** Claims of large gains over `Qwen3-Embedding-4B` lack an untrained 4B control in reviewed tables (only `Qwen3-8B` appears); Appendix F backend output limits are not identical across GPT and Qwen; Section 6.2's "4–14 point" margin misses Table 2's 18.5-point BGE vs. Qwen3-8B gap (68.0 vs. 49.5); and exact totals of 2,763 aspects / 5,272 gold passages are not directly reported in paper tables and require dataset verification.
+- **Remaining gap & next control:** Untrained 4B controls, paired CIs, and real cost accounting remain unmeasured; next, include the untouched 4B base with matched-budget training ablations, paired CIs, independent judges, and measured token, latency, and duplicate-evidence costs.
 <!-- EVIDENCE:limitations:END -->
+
+Related benchmarks: [bright](bright.en.md) · [claimprobe](claimprobe.en.md)

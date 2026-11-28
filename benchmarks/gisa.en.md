@@ -9,14 +9,23 @@
 [中文](gisa.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-02-06†` |
+| **Core Focus** | Evaluates general information-seeking assistants on human-authored stable and live web queries with structured answers and complete human search trajectories. |
+| **Evaluation Facets** | `Reasoning-intensive retrieval` · `Iterative agentic search` · `Live and evolving corpora` · `Trajectory diagnosis` · `Web and live search` · `Databases and tables` · `Multi-source and heterogeneous data` · `Answer quality` · `Trajectory quality` · `Deterministic metric` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.08543) · [💻 Code](https://github.com/RUC-NLPIR/GISA) · [📦 Data](https://huggingface.co/datasets/RUC-NLPIR/GISA) · [📚 Citations: 5](https://www.semanticscholar.org/paper/85dbc02766ab1e47b63a4422e5392694fe31e49f) |
+| **Related Benchmarks** | [MERRIN](merrin.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [MC-Search](mc-search.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-Read Sections 1–8, all quantitative analyses and limitations; appendices inspected: A–C, data format, prompts, tool schema and behavioral metric formulas. Not performed: No rerun, code audit or verification that monthly updates actually occurred
-
-[arXiv v1 — arXiv v1, 2026-02-09, as printed in PDF](https://arxiv.org/pdf/2602.08543v1)
+- **Checked scope:** Main Sections 1–8 and Appendices A–C (data format, normalization, prompts, tool schema, and behavioral metric formulas); actual monthly live-update history was not verified.
+- **Primary source:** [arXiv v1 — arXiv v1, 2026-02-09, as printed in PDF](https://arxiv.org/pdf/2602.08543v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -24,19 +33,28 @@ Read Sections 1–8, all quantitative analyses and limitations; appendices inspe
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Between BrowseComp’s short answers and DeepResearch Bench’s report quality, GISA requests normalizable sets, lists and tables. It makes broad information gathering deterministically comparable while exposing whole-table sensitivity to local errors.
+- **Compared to prior benchmarks:** Sitting between BrowseComp's short answers and DeepResearch Bench's long-report rubrics, GISA requires deterministically normalizable sets, lists, and tables.
+- **Measurement shift:** Broad web information gathering becomes deterministically gradable while exposing how strongly whole-table exact match penalizes partial errors.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Fifteen graduate annotators specializing in information retrieval formulate browsing-inspired questions with explicit item, set, list or table structures and ordering constraints. They answer using Google only while logging searches, results and clicks; separate checks enforce consistency between answers and trajectories. Queries fully solved by DeepSeek-V3.2 without reasoning or search are excluded, leaving 373 tasks: 223 stable and 150 live. TSV outputs undergo case, whitespace and numeric normalization before whole-answer exact match. Additional metrics are set F1, list content F1 and SequenceMatcher order similarity, and table row/cell F1. Human traces provide process references rather than uniquely correct search paths.
+GISA defines structured web information gathering—paired with human search trajectories—as its core measurement object.
+
+- **Measurement object & construction:** Fifteen IR graduate annotators craft browsing-inspired tasks with explicit item, set, list, or table schemas and ordering constraints, solve them via Google while logging queries, SERPs, and clicks, and verify answer–trace consistency.
+- **Filtering & split:** Items solved directly by `DeepSeek-V3.2` without reasoning or search are pruned, leaving 373 tasks (223 stable, 150 live).
+- **Deterministic structured metrics:** TSV outputs undergo case, whitespace, and numeric normalization for whole-answer EM alongside set F1, list content F1, SequenceMatcher order score, and table row/cell F1; human traces act as process references rather than unique optimal paths.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-The four answer types contain 22, 50, 48 and 253 tasks. ReAct uses Google Serper top ten results and Jina page reading, summarized by the same backbone in non-thinking mode. Each task allows thirty tool calls and 8,192 output tokens per step, with parallel calling disabled. Commercial budgets differ and Google AI Mode is manually converted to CSV. Final scoring is deterministic after normalization, without an LLM answer judge, although browsing summaries remain model-dependent. Monthly live-answer maintenance is promised but its actual update history was not verified.
+Interpreting Tables 3 and 4 requires tracking answer-type counts, ReAct tool limits, and manual conversion steps for commercial products.
+
+- **Evaluation protocol & tool limits:** The four types contain 22, 50, 48, and 253 tasks. ReAct retrieves top-10 Google Serper hits and reads pages via Jina, summarized by the same backbone in non-thinking mode, with a 30-call cap, 8,192 output tokens/step, and no parallel calls.
+- **Commercial asymmetry:** Commercial systems operate under opaque budgets, and Google AI Mode outputs are manually converted to CSV, preventing direct ranking against ReAct baselines.
+- **Scoring & maintenance note:** Answer grading is deterministic after normalization (no LLM answer judge), though page summaries remain model-dependent; monthly live-answer updates are promised but unverified.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -68,15 +86,16 @@ Source: Tables 3–4 · [Paper](https://arxiv.org/pdf/2602.08543v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-Claude 4.5 Sonnet thinking achieves 19.30% whole-answer EM but 65.17 table cell F1: perfect structured output and partially correct information are distinct metrics. Enabling thinking raises overall EM from 16.36 to 19.30 while the paper’s estimated token cost falls from $1.62 to $1.37 per question because calls and input volume decrease. Reasoning mode is therefore not uniformly more expensive. Opaque commercial budgets, formatting compliance and manual CSV conversion also prevent interpreting product scores as pure backbone capability.
+- **Whole-table EM diverges from cell-level extraction:** Claude 4.5 Sonnet thinking reaches 19.30% overall EM yet 65.17% table cell F1, separating strict schema completeness from partial fact recovery.
+- **Thinking mode can reduce total spend:** Enabling thinking lifts overall EM (16.36% to 19.30%) while lowering estimated per-question token cost ($1.62 to $1.37) via fewer search and browse calls, refuting a blanket rule that reasoning always costs more; opaque commercial budgets and manual CSV conversion prevent pure backbone comparisons.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Worse live-subset performance does not prove training contamination because task content and difficulty also differ. A no-search DeepSeek filter tests one model configuration rather than guaranteeing retrieval necessity for every system. Tables comprise 253 of 373 tasks, making overall EM highly sensitive to formatting and completeness; partial F1 is essential context. Human-trace similarity is correlational, and error categories come from 50 failed cases with multiple labels, not all-task failure probabilities. Next, fix answer dates and tool budgets, independently review scoring before and after format repair, and test deeper browsing through paired interventions.
-
-Conclusion reports best EM 18.23%, whereas abstract and Table 3 report Claude thinking 19.30%; use the identified Table 3 row. Figure 5 says 40 queries but Best@1=8.90% and Best@16=22.22% are not multiples of 1/40; sample/aggregation details do not reconcile the denominator. Do not promote these as exact 40-query rates. Appendix C defines search diversity as adjacent-query Jaccard similarity with lower meaning more diverse, then narrates the direction oppositely. Keep the formula and avoid the inconsistent verbal interpretation. The headline claim that reasoning raises token cost has a counterexample in Table 4: Claude thinking costs less than its non-thinking condition. The registry date is 2026-02-06, while this exact arXiv v1 PDF is dated 2026-02-09; dates may refer to different events and should not be silently equated.
+- **Limitations & confounders:** Lower live-subset scores do not prove contamination because content and difficulty also change; single-model no-search screening does not guarantee retrieval necessity for all models; 253/373 table dominance makes overall EM format-sensitive; human-trace similarity is correlational; and multi-label error breakdowns come from 50 failures rather than all tasks.
+- **Source discrepancies:** The conclusion cites 18.23% best EM while abstract and Table 3 show 19.30%; Figure 5 lists 40 queries yet 8.90% and 22.22% are not multiples of 1/40; Appendix C's prose reverses the direction of its own Jaccard diversity formula; the claim that reasoning raises token cost has a direct Table 4 counterexample; and registry date 2026-02-06 differs from PDF date 2026-02-09.
+- **Remaining gap & next control:** Format-repair sensitivity and snapshot-pinned comparisons remain unmeasured; next, pin answer dates and tool budgets, audit scores before and after format repair, and test deeper browsing via paired interventions.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [sgr-bench](sgr-bench.en.md) · [wandr](wandr.en.md)

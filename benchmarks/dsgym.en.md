@@ -9,6 +9,16 @@
 [中文](dsgym.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-01-22†` |
+| **Core Focus** | Provides a standardized, extensible execution framework and shortcut-filtered suite for evaluating and training data-science agents across analysis, prediction, and domain-specialized tasks. |
+| **Evaluation Facets** | `End-to-end analytics` · `ML engineering` · `Business semantics and delivery` · `Databases and tables` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.16344) · [💻 Code](https://github.com/fannie1208/DSGym) · [📦 Data](https://huggingface.co/DSGym) · [📚 Citations: 12](https://www.semanticscholar.org/paper/0ec6429df3255e645bfadb7169a2a6baff6865df) |
+| **Related Benchmarks** | [TML-Bench](tml-bench.en.md) · [DA-Code](da-code.en.md) · [Spider 2.0](spider-2.en.md) · [DeltaML-Bench](deltaml-bench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
@@ -22,19 +32,22 @@ Read all substantive text of the 37-page v1 and Appendices A–E, including refi
 <!-- EVIDENCE:method:START -->
 ## What the method measures
 
-DSGym standardizes stateful Docker/Jupyter execution. It removes tasks answered correctly without data by at least three of five models. SFT uses 2,000 synthetic query/trajectory pairs filtered by execution-aware judging and semantic diversity.
+DSGym standardizes stateful Docker/Jupyter execution, filters out tasks answered without data by at least three of five models, and applies SFT on 2,000 synthetic query–trajectory pairs screened for execution validity and semantic diversity.
 
 <!-- EDITORIAL-METHOD:START -->
-The platform standardizes persistent code execution for analysis and prediction. Analysis tasks require computation from files; prediction tasks require models and scorable outputs. An illustrative workflow inspects columns/distributions, cleans and computes in a notebook, repairs through execution feedback and submits. No-data filtering removes questions solved by several models without consulting the files; execution and diversity filters select synthetic trajectories for supervised training. This controls one shortcut class without ruling out others in retained tasks.
-
-Editorial placement: rather than connecting suites such as DABStep through different executors, DSGym emphasizes a common environment and no-data shortcut audit. Relative to DataSciBench’s task checks, it also trains on synthetic execution trajectories. Environment, filtering and training effects require separate attribution.
+- **Measurement object:** The platform provides persistent code execution for analysis (computing answers from files) and prediction (training models and emitting scorable outputs), following a notebook loop of inspecting columns/distributions, cleaning/computing, debugging via execution feedback, and submitting.
+- **Shortcut filtering & synthesis:** No-data filtering removes questions solved without inspecting files, and execution/diversity filters select synthetic trajectories for supervised training—controlling one shortcut class without ruling out others in retained tasks.
+- **Compared to prior benchmarks:** Compared with wiring suites such as DABStep to disparate executors, DSGym emphasizes a shared environment and no-data shortcut auditing; relative to DataSciBench’s task-level checks, it adds synthetic trajectory training, though environment, filtering, and training effects require separate attribution.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-Evaluation uses CodeAct, temperature 0, no auxiliary tools and exact matching with numeric tolerance. Concrete action/time/hardware limits, tolerance values and repeat count are unspecified. SFT runs six epochs at learning rate 2e-5.
+Evaluation runs CodeAct at temperature 0, while key runtime limits and repeat counts remain unreported.
+
+- **Evaluation protocol & controls:** The harness uses CodeAct at temperature 0 with no auxiliary tools and exact matching under numeric tolerance; SFT runs for 6 epochs at learning rate 2e-5.
+- **Budget boundary:** Concrete action, time, hardware, tolerance, and repeat-count limits are unspecified.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -55,9 +68,11 @@ Fact source: [Table 3, p. 10; Table 5, p. 13](https://arxiv.org/pdf/2601.16344v1
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-The trained 4B model beats GPT-4o only on DABStep easy/hard, not all analysis tracks. The no-data filter does not prove contamination absence. DSPredict’s reported percentage denominators do not match corpus counts clearly, while runtime budgets remain unknown. Seed/test independence for same-domain synthesis is also incompletely specified.
+The trained small model’s advantage is restricted to specific subsets, while denominator, budget, and seed-isolation details remain incomplete.
+
+- **Limitations & confounders:** The trained 4B model beats GPT-4o only on DABStep easy/hard rather than all analysis tracks; no-data filtering does not prove absence of contamination; DSPredict’s percentage denominators do not clearly map to corpus counts, runtime budgets remain unknown, and same-domain seed/test independence is incompletely specified.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, audit shortcuts with models excluded from filtering and split synthesis seeds/test tasks across domains. Under matched CodeAct budgets, compare no training, random-trajectory training and filtered-trajectory training, reporting both original and filtered suites.
+- **Remaining gap & next control:** Next, audit shortcuts with models excluded from filtering and split synthesis seeds from test tasks across domains; under matched CodeAct budgets, compare no training, random-trajectory training, and filtered-trajectory training on both original and filtered suites.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

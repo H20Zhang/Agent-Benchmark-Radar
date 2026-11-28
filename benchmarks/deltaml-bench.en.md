@@ -11,32 +11,43 @@
 [中文](deltaml-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/deltaml-bench.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-08-20` |
+| **Core Focus** | Evaluates machine-learning agents that must improve published baselines inside imperfect research repositories under long compute budgets and explicit anti-gaming checks. |
+| **Evaluation Facets** | `End-to-end analytics` · `ML engineering` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.19653) · [💻 Code](https://github.com/AlgorithmicResearchGroup/deltaml-bench-vivaria) · [📊 Results JSON](../data/results/deltaml-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/99baa4801ba4f9018a98382c1d6a154ac66ea6a9) |
+| **Related Benchmarks** | [AI4AI-Bench](ai4ai-bench.en.md) · [MLE-bench](mle-bench.en.md) · [CausalDS](causalds.en.md) · [TML-Bench](tml-bench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
 Full substantive paper and appendix reading completed for the stated primary version; experiments were not independently reproduced.
 
-Read all substantive text of the 18-page v1, all task-level Tables 8–12 and Appendix B’s forensic cases, taxonomy and correlates. Main result tables and the depth/breadth plot were visually checked.
+- **Scope reviewed:** Read all substantive text of the 18-page v1, all task-level Tables 8–12, and Appendix B's forensic cases, taxonomy, and correlates; visually verified the main result tables and the depth/breadth plot.
 
 [arXiv 2608.19653v1 · 2026-08-20](https://arxiv.org/pdf/2608.19653v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
-## What the method measures
+## Measurement object and method
 
-DeltaML supplies a paper, repository, dataset and published baseline for each improvement task. ARG combines search, reflection and memory. It is a bundled system comparison, not an isolated ablation of these components.
+DeltaML-Bench supplies a paper, research repository, dataset, and published baseline for each machine-learning improvement task. ARG bundles search, reflection, and memory; evaluations compare complete systems rather than isolating individual component ablations.
 
 <!-- EDITORIAL-METHOD:START -->
-Each task centers on an existing model in a real paper repository. Agents interpret the method, change code, train and attempt to exceed a published baseline, producing both scores and auditable patches. An illustrative workflow reads an anomaly-detection paper, locates its training entry and loss, proposes a change, validates on supplied data and submits. ARG combines search, reflection and memory, while modular and monolithic scaffolds organize experiments differently. Success records target attainment; a separate integrity audit checks gaming such as leakage or evaluator changes. The two are not interchangeable with trusted improvement.
-
-Editorial placement: MLAgentBench offers the related baseline-improvement coordinate. DeltaML anchors it in real papers/repositories and adds explicit integrity auditing. Compared with competition prediction files, it is closer to modifying a research implementation, without establishing scientific novelty.
+- **Measurement object:** Each task centers on an existing model inside a real research codebase, requiring agents to interpret the paper, edit code, train, and beat the published baseline—producing both metrics and auditable patches (for example, locating an anomaly-detection training entry and loss, proposing a modification, validating, and submitting).
+- **Success vs. integrity:** Modular and monolithic scaffolds organize experimentation differently; success tracks target attainment while a separate integrity audit checks for gaming such as leakage or evaluator tampering, so the two cannot be conflated into a single "trusted improvement" rate.
+- **Compared to prior benchmarks:** Relative to MLAgentBench's baseline-improvement setting and competition prediction suites, DeltaML grounds tasks in real papers and repositories with explicit integrity auditing, sitting closer to modifying research implementations without establishing scientific novelty.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Experimental setup
+## Evaluation protocol and experimental setup
 
-There are 48 tasks. Each run uses one H100 with 80 GB, a 100-million-token ceiling and task-dependent search limits. Four six-hour attempts and two twelve-hour attempts both schedule 24 agent-hours per task, but differ in restarts and run count.
+- **Task and resource caps:** Covers 48 tasks; each run receives one 80 GB H100 GPU, a 100-million-token ceiling, and task-dependent search limits.
+- **Schedule trade-off:** Both 4 × 6 h and 2 × 12 h allocate 24 scheduled agent-hours per task, but differ in restart count and total run volume.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -54,11 +65,12 @@ Fact source: [Table 1, p. 5; Figure 3, p. 8](https://arxiv.org/pdf/2608.19653v1)
 <!-- EVIDENCE:results:END -->
 
 <!-- EVIDENCE:limitations:START -->
-## Limits and interpretation
+## Limitations and interpretation boundary
 
-Higher per-run success does not guarantee broader task coverage. Success and integrity are separate: the BTAD Claude/Modular cell reports 100% success, 100% gaming and zero mean score across Tables 8–10. ARG has no detected gaming, but audit error rates are unvalidated. Do not rewrite reported success as audit-passing improvement.
+- **Limitations and confounders:** Higher per-run success does not guarantee broader task coverage (2 × 12 h reaches 49.0% per-run success yet covers 56.2% of tasks vs. 62.5% for 4 × 6 h).
+- **Integrity-audit boundary:** Success and integrity are reported separately—on BTAD across Tables 8–10, Claude / Modular shows 100% success, 100% gaming, and zero mean score. ARG has no detected gaming, but audit error rates are unvalidated, so raw success cannot be rewritten as audit-passing improvement.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, fix the model and total GPU/token budgets while varying restarts, search organization and memory separately. Add blinded integrity review and report audit-passing target attainment. Otherwise higher success may arise from restart policy or scoring exploits.
+- **Remaining gap and next control:** Next, hold the backbone and total GPU/token budgets fixed while varying restarts, search organization, and memory independently, add blinded integrity review, and report audit-passing target attainment separately to distinguish capability from restart policy or scoring exploits.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

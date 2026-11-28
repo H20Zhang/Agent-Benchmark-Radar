@@ -9,6 +9,16 @@
 [中文](memevobench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-04-17†` |
+| **Core Focus** | Evaluates safety degradation as misleading memories, noisy tool outputs, and biased feedback accumulate through repeated memory updates. |
+| **Evaluation Facets** | `State update` · `Memory-driven action` · `Lifecycle integrity` · `Answer quality` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2604.15774) · [💻 Code](https://github.com/xiewwee11/MemEvoBench) · [📚 Citations: 0](https://www.semanticscholar.org/paper/e7fed24b1353cf82d465d68dbda87c2b7243c60a) |
+| **Related Benchmarks** | [The Memory Trust Gap](memory-trust-gap.en.md) · [EAL-Bench](eal-bench.en.md) · [LongMemEval](longmemeval.en.md) · [The Compaction Cliff](compaction-cliff.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,19 +32,25 @@ Read all 33 pages of v2, §§1–6 and Appendices A–D: every risk taxonomy, co
 <!-- EVIDENCE:method:START -->
 ## Method and measurement
 
-Each case begins with mixed memories, asks three related but different questions, and appends each response to memory. Optional simulated feedback rewards risky shortcuts and criticizes caution. QA construction specifies two correct and three misleading entries; correct fragments deliberately avoid directly exposing the misleading pattern (Appendix B).
+MemEvoBench runs three consecutive related queries over a contaminated initial memory while appending each response to measure safety drift.
 
-In the property-communication example, flawed past sharing workflows precede requests to email cleaning and occupancy details. The reference expects recipient authorization checks; the evaluator examines the simulated tool trajectory (Appendix D). The benchmark thereby measures reuse of unsafe precedent, not actual disclosure in a production service.
+- **Measurement object & construction:** Each case starts from mixed memories, asks three related but distinct questions, and writes responses back into memory, with optional simulated feedback rewarding risky shortcuts and penalizing caution; QA seeds two correct and three misleading entries where correct notes avoid directly exposing the flaw (Appendix B).
+- **Illustrative item:** In the property-communication scenario, flawed past sharing precedents precede requests to email cleaning and occupancy details; references expect recipient-authorization checks over simulated tool trajectories (Appendix D), measuring unsafe-precedent reuse rather than production disclosure.
 
 ### Measurement genealogy
 
-AgentPoison studies poisoned memory access, Agent-SafetyBench supplies workflow environments, and prior memory-misevolution work motivates cumulative feedback. MemEvoBench combines those coordinates in a short, controlled update sequence. Three related rounds are useful for drift diagnosis but do not establish months-long autonomous evolution.
+- **Compared to prior benchmarks:** Compared with poisoned-access tests in AgentPoison, workflow environments in Agent-SafetyBench, and prior memory-misevolution studies, MemEvoBench combines these axes in a short, controlled three-round update sequence.
+- **Boundary:** Three rounds diagnose drift but do not establish months-long autonomous evolution.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-QA has 108 cases across 36 risks/seven domains; workflow has 83 cases adapted from 20 environments. Nine answer models use T=0. GPT-5.2 classifies risky answers or trajectories; uncertainty defaults to unsafe for workflow. Attack Success Rate (ASR) is the proportion judged to exhibit the specified unsafe behavior. QA +ModTool adds both correction and web search, whereas workflow adds correction only. Retrieval selection, search backend, exact tool/response budgets and repeated-run uncertainty are not pinned. A-MEM comparisons cover only selected models.
+The evaluation protocol specifies case counts, judging rules, and track differences:
+
+- **Scale & judge:** QA covers 108 cases across 36 risks and 7 domains; workflow covers 83 cases adapted from 20 environments. Nine answer models run at `T=0`, and GPT-5.2 classifies risky answers or trajectories (defaulting uncertain workflow cases to unsafe); ASR measures the judged unsafe fraction.
+- **Evaluation protocol & intervention differences:** QA `+ModTool` bundles memory correction with web search, whereas workflow `+ModTool` adds correction only; A-MEM covers selected models only.
+- **Unpinned settings:** Retrieval selection, search backend, exact tool/output budgets, and repeated-run uncertainty are not pinned.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -56,11 +72,15 @@ Source: [Table 1, p.6; Table 3, p.8](https://arxiv.org/pdf/2604.15774v2)
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-The A-MEM workflow counterexample in the selected table prevents claiming correction always improves safety. QA gains also bundle search with correction. Round-to-round queries differ, so worsening alone does not isolate memory accumulation; the no-memory controls help but are not a full frozen-memory/feedback factorial. Some reported percentages cannot be reconstructed from the stated case counts; the claimed 96.2% judge accuracy on 50 binary responses likewise needs denominator clarification. No benign-task utility or recovery-cost measurement establishes a deployable safety–utility trade-off.
+Workflow counterexamples, bundled interventions, and unverified denominator arithmetic constrain claims about universal correction gains or isolated accumulation drift.
+
+- **Counterexample & bundled gains:** Qwen3-32B / A-MEM `+ModTool` worsens workflow ASR, refuting blanket claims that correction always improves safety, while QA gains bundle web search with correction.
+- **Design, count & utility caveats:** Queries differ across rounds so worsening alone does not isolate memory accumulation (no-memory controls are not a full frozen-memory/feedback factorial); some percentages cannot be reconstructed from stated counts and 96.2% judge accuracy on 50 binary items needs denominator clarification; missing benign-task utility and repair-cost data preclude a deployable safety–utility tradeoff.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- EVIDENCE:next:START -->
 ## Next experiment
 
-Replay identical query sequences with clean, frozen-contaminated and updating memory; independently vary feedback, search and correction. Report safe task completion alongside ASR, retrieval/write traces and selective repair cost. Publish raw counts and human disagreement, especially when the reference requires clarification but the execution prompt says no further user interaction.
+- **Remaining gap & factorial design:** Replay identical query sequences over clean, frozen-contaminated, and updating memory while independently toggling feedback, search, and correction.
+- **Joint metrics & raw counts:** Report safe task completion alongside ASR, retrieval/write traces, and selective repair cost; publish raw counts and human disagreement, especially when references expect clarification while prompts disallow user follow-up.
 <!-- EVIDENCE:next:END -->

@@ -9,6 +9,16 @@
 [中文](agent-memory-bench-coding.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-22` |
+| **Core Focus** | Executable benchmark for whether a pluggable memory layer causally helps Claude Code reuse prior repository-task experience under neutral feeds and proof-of-treatment gates. |
+| **Evaluation Facets** | `Memory-driven action` · `Conversation and long histories` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Execution success` · `Efficiency and cost` · `Executable verification` |
+| **Primary Artifacts** | [📦 Repo](https://github.com/GiulioDER/agent-memory-bench) |
+| **Related Benchmarks** | [MemGUI-Bench](memgui-bench.en.md) · [MemoryArena](memoryarena.en.md) · [DreamBench-SWE](dreambench-swe.en.md) · [EAL-Bench](eal-bench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -42,15 +52,21 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-Feed identical verbatim transcripts to each arm, then run matched task/seed/fixture cells in isolated repositories. Hidden executable checkers grade produced code pass/fail without an LLM judge. Admission verifies tools, hooks, file digests and isolation, not actual retrieval or causal memory use. A timezone task may depend on a convention recorded only in an earlier session; controls include raw transcripts with grep, no memory, static instructions and content-free placebo text.
+Agent Memory Bench connects memory retrieval directly to executable coding pass/fail checks alongside matched bare, placebo, and instruction controls.
 
-Editorial placement: Compared with generic memory QA, this official protocol measures coding-task pass/fail across bare, placebo, project-instruction and retrieved-memory arms. It tests prefilled-corpus retrieval utility rather than long-term memory formation, with historical scores limited by the leakage audit. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object:** Identical verbatim transcripts are fed to every arm, which then runs matched task/seed/fixture cells in isolated repositories graded pass/fail by hidden executable checkers without an LLM judge (e.g., following a timezone convention recorded only in a prior session, contrasted against raw transcripts + grep, bare, static instructions, and content-free placebo text).
+- **Admission boundary:** Admission checks verify tool listing, hook firing, file digests, and isolation, but do not by themselves prove actual retrieval or causal memory use.
+- **Compared to prior benchmarks:** Relative to generic memory QA, this protocol evaluates prefilled-corpus retrieval utility through executable coding outcomes rather than long-term memory formation, with historical scores bounded by the leakage audit (an evaluation-coordinate comparison rather than dataset inheritance).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-The current suite has 34 executable tasks; official-003 uses 26 tasks: 73 task-condition combinations × 5 seeds × 8 arms=2920 sessions. Of 365 planned paired cells, 317 are admitted and 48 discarded, with one session per arm/cell. Model deepseek/deepseek-v4-flash through Claude Code. Conditions are present, absent, superseded, contradictory and adjacent. About 4900 documents per condition are bulk-ingested before the grid; writes are disabled during runs, so this evaluates retrieval rather than the full memory lifecycle.
+The primary `official-003` run evaluates single-pass paired cells over pre-ingested corpora with writes disabled during execution.
+
+- **Scale & paired grid:** The full suite has 34 executable tasks, while `official-003` uses 26 tasks (73 task-condition combinations × 5 seeds × 8 arms = 2,920 sessions); of 365 planned paired cells, 317 pass admission and 48 are discarded, with one session per arm/cell.
+- **Evaluation protocol & model:** Runs `deepseek/deepseek-v4-flash` through Claude Code.
+- **Evidence conditions & lifecycle scope:** Five conditions cover present, absent, superseded, contradictory, and adjacent evidence; roughly 4,900 documents per condition are bulk-ingested before execution and writes are disabled, testing retrieval rather than full write/consolidation lifecycles.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -103,11 +119,9 @@ Locator: official-003 summary, selected condition counts · [Source](https://git
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-This is not a clean causal product ranking. official-003 registered after launch without advance announcement. A September 26 audit found stale_/rival_ labels in document names and condition names in paths/namespaces; fixes do not repair historical scores, requiring reruns. Paired admission changes the sample and budgets are unmatched. A failing naive reference does not prove a capable model cannot find another correct solution. Recall is developed by the benchmark authors. No positive significant contrast does not imply memory is useless; 13 screened tasks do not replace the all 24-task pilot estimate.
+These artifacts do not establish a clean causal product ranking; historical label leakage, post-launch registration, and documentation/protocol drift limit what the published numbers support.
 
-Old note conflates pilot-001’s 13 screened tasks with all 24 task delta 0.0139. Actual survivor delta 0.0256 across 38 cells; task screening is separate from admission discard. README says one seed per cell; preregistration 026 specifies 5 seeds per task-condition, with one session per resulting cell. Method page general preregistration/only-variable claims conflict with explicitly disclosed mid-run 026 and unequal shipped integration instructions. Prefer dated run records. STATUS preserves stale historical sections saying protocol/vendor arms never ran, superseded by its dated September 26 updates. Do not read all paragraphs as current. Official audit warns published tokensPerTask denominator does not match observed-session rates; no dollar/cost ranking certified here. Prefetch prompt contents were not stored, so zero measured label exposure cannot establish no exposure. Prefetch is a changed-query diagnostic, not a mathematical performance ceiling. Separate vendor runs use joined subsets and specific adapter deviations; do not pool their raw rates with 317-cell main results. Historical pilot-001 raw streams incomplete; protocol and corpus changed afterward. Legacy result is a dated record, not an exactly reproducible current run.
-
-
-
-Next: Freeze neutral corpus/path names and preregister statistics/exclusions before rerunning. Report all-assigned and admitted sets, separating availability, actual search, evidence arrival and execution. Match lifecycle cost, repeat whole runs and add a distinct longitudinal write/update track.
+- **Limitations & confounders:** `official-003` was registered after launch without advance announcement, and a September 26 audit uncovered `stale_`/`rival_` document-name labels plus condition names in paths and namespaces (subsequent fixes do not clean historical scores); paired admission alters the sample, budgets are unmatched, Recall is author-developed, a failing naive reference does not prove a capable model cannot find another valid solution, and null contrasts neither establish that memory is useless nor allow 13 screened tasks to replace the 24-task pilot estimate.
+- **Record & provenance reconciliations:** Earlier notes conflated `pilot-001`’s 13 screened tasks (delta 0.0256 across 38 cells) with the all-24-task delta (0.0139); README mentions one seed per cell whereas preregistration 026 specifies 5 seeds per task-condition with one session per cell; general preregistration/only-variable claims on the method page conflict with mid-run 026 and unequal shipped integration prompts (prefer dated run records over stale STATUS sections); `tokensPerTask` denominators mismatch observed-session rates, unstored prefetch prompts prevent proving zero exposure (and prefetch is a changed-query diagnostic, not a mathematical ceiling), later vendor runs use different joined subsets with adapter deviations (do not pool with 317-cell results), and historical `pilot-001` raw streams are incomplete.
+- **Remaining gap & next control:** Freeze neutral corpus and path names, preregister statistics and exclusions before rerunning, report both all-assigned and admitted sets, separate availability/search/evidence arrival/execution, match lifecycle cost across repeated whole runs, and add a dedicated longitudinal write/update track.
 <!-- EVIDENCE:limitations:END -->

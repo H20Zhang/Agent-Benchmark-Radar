@@ -9,14 +9,23 @@
 [中文](ragbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/ragbench.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2024-07†` |
+| **Core Focus** | A large-scale labeled benchmark for explainable evaluation of RAG systems across industry-oriented domains. |
+| **Evaluation Facets** | `Relevance and recall` · `Answer quality` · `Retrieval quality` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2407.11005) · [📦 Data](https://huggingface.co/datasets/rungalileo/ragbench) · [📊 Results JSON](../data/results/ragbench.json) · [📚 Citations: 139](https://www.semanticscholar.org/paper/1b0aba023d7aa5fb9853f9e942efb5c243dc1201) |
+| **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [MC-Search](mc-search.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-main sections 1–8; Appendix 9.1–9.7 including prompts, postprocessing, training, OOD; Tables 1–4; Table 3 visually verified
-
-[arXiv v1 — v1; PDF header 2024-06-25; do not reinterpret as verified first-public date](https://arxiv.org/pdf/2407.11005v1)
+- **Checked scope:** Main Sections 1–8, Appendices 9.1–9.7 (prompts, postprocessing, training, OOD evaluation), Tables 1–4; Table 3 visually verified.
+- **Primary source:** [arXiv v1 — v1; PDF header 2024-06-25; do not reinterpret as verified first-public date](https://arxiv.org/pdf/2407.11005v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -24,19 +33,27 @@ main sections 1–8; Appendix 9.1–9.7 including prompts, postprocessing, train
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Relative to answer-only QA benchmarks, RAGBench turns document–question–response triples into evaluator training/testing data and separates relevance, evidence use and faithfulness. It belongs to the evaluator branch; fitting evaluator labels is not a gain in generator capability.
+- **Compared to prior benchmarks:** Relative to answer-only QA benchmarks, RAGBench turns document–question–response triples into evaluator training and test data while separating relevance, evidence utilization, and faithfulness.
+- **Measurement shift:** It sits on the RAG-evaluator branch; fitting evaluator labels measures judge quality rather than a gain in generator capability.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Normalize 12 sources into documents, question, response; GPT-4-0125-preview labels relevant, used and supporting sentences. TRACe measures relevance, utilization, completeness and adherence; sentence labels train token-level DeBERTa heads.
+RAGBench defines fine-grained automatic RAG evaluation across relevance, utilization, and adherence as its measurement object.
+
+- **Measurement object & construction:** Twelve data sources are normalized into documents, questions, and responses, with `GPT-4-0125-preview` annotating relevant, utilized, and supporting sentences.
+- **TRACe metrics & training:** TRACe tracks context relevance, utilization, completeness, and adherence; sentence-level labels are broadcast to tokens to train a multi-head DeBERTa evaluator.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-Training, development and test contain approximately 78,000, 12,000 and 11,000 examples, split by question within each source. Responses mainly come from GPT-3.5-0125 and Claude 3 Haiku at temperature one, with some inherited responses. GPT-4-0125-preview supplies supervision. The actual scorer is a DeBERTa-v3-Large NLI checkpoint with three heads, trained for three epochs on an A100, with binary threshold 0.5. Hallucination detection uses AUROC; relevance and utilization use RMSE. Completeness is defined but lacks a separate main-table prediction result.
+Interpreting evaluator comparisons on RAGBench requires keeping data splits, labeling models, and metric coverage intact.
+
+- **Splits & generation:** Training, development, and test contain approximately 78,000, 12,000, and 11,000 examples split by question within each source. Responses mainly come from `GPT-3.5-0125` and Claude 3 Haiku at temperature 1 (plus some inherited responses), supervised by `GPT-4-0125-preview`.
+- **Evaluation protocol & scorer:** The trained evaluator is a DeBERTa-v3-Large NLI checkpoint with three heads trained for three epochs on an A100 using a 0.5 binary threshold.
+- **Metric coverage:** Hallucination detection is measured by AUROC and relevance/utilization by RMSE; Completeness is defined in the framework but lacks standalone main-table prediction results.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -50,7 +67,7 @@ Source-specific test sets; higher hallucination AUROC and lower relevance RMSE a
 | DelucionQA/Hall_AUROC | 0.57 | 0.7 | 0.64 |
 | PubMedQA/Rel_RMSE | 0.21 | 0.37 | 0.26 |
 
-Source: Table 3, section 5 · [Paper](https://arxiv.org/pdf/2407.11005v1)
+Source: Table 3, Section 5 · [Paper](https://arxiv.org/pdf/2407.11005v1)
 <!-- EVIDENCE:result-1:END -->
 
 <!-- EVIDENCE:result-2:START -->
@@ -69,15 +86,16 @@ Source: Table 4, Appendix 9.7 · [Paper](https://arxiv.org/pdf/2407.11005v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-Use DeBERTa-v3-Large; the abstract says RoBERTa inconsistently. Gains are not universal. Completeness is defined but lacks standalone main-table prediction results.
+- **Gains are selective rather than universal:** Fine-tuned DeBERTa-v3-Large improves markedly on HotpotQA hallucination AUROC, yet trails RAGAS on DelucionQA and trails GPT-3.5 on PubMedQA relevance RMSE.
+- **Domain-transfer & scope limits:** Training on general-knowledge domains alone reduces FinQA and TechQA hallucination AUROC by 0.14 and 0.10, and Completeness has no standalone main-table score.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-GPT-4 labeling can transfer bias; synthetic-system ranking validation is not per-example human validity. Next: independent human labels, held-out generators and cost-matched judges.
-
-Abstract RoBERTa vs§5.2/Table 3 DeBERTa. §6 universal-superiority wording contradicts Table 3 exceptions. TechQA Table 1 gives 5 documents; Appendix 9.2 says subsample 10.
+- **Limitations & confounders:** Relying on GPT-4 labels can transfer model bias into both training and test targets, and synthetic-system ranking validation does not establish per-example human validity.
+- **Source discrepancies:** The abstract names RoBERTa whereas Section 5.2 and Table 3 specify DeBERTa-v3-Large; Section 6's universal-superiority phrasing conflicts with Table 3 counterexamples; and Table 1 lists five documents for TechQA while Appendix 9.2 mentions subsampling ten.
+- **Remaining gap & next control:** Independent human ground truth and unseen-generator transfer remain unmeasured; next, test with independent human annotations, held-out generator families, and cost-matched judges.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [ragtruth](ragtruth.en.md) · [claimprobe](claimprobe.en.md)

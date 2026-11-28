@@ -9,6 +9,15 @@
 [中文](chemclir-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-19` |
+| **Core Focus** | Tests chemical-patent retrieval across query and document languages, with language-pair, query-origin, ranking-depth, and recoverability diagnostics. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.23231) · [💻 Code](https://github.com/MohammadKhodadad/Multi-Lingual-QAC) · [📦 Data](https://huggingface.co/datasets/MehdiAstaraki/multilingual_GP) |
+| **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -24,19 +33,25 @@ Read Complete official HTML Sections 1–5, metrics, uncertainty and limitations
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Unlike language-local MIRACL and English-domain ChemTEB, this controls target identity through patent variants and isolates foreign-language routes. It diagnoses parallel-document retrieval rather than complete prior-art search or scientific QA.
+- **Compared to prior benchmarks:** Compared to language-local MIRACL and English-domain ChemTEB, ChemCLIR-Bench fixes target identity via parallel patent language variants to isolate cross-language routes and ranking depth—diagnosing parallel-document retrieval rather than full prior-art search or scientific QA.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Relevance links each generated query to language versions of its source patent. Google Patents supplies 23,787 title/abstract versions and 524 queries; EPO supplies 11,315 title/abstract/first-claim versions and 198 queries. EPO covers English/German/French; Google’s Chinese coverage adds 400 GPT-5.5 translations. GPT-5-mini generates three candidates and Sonnet 4.6 selects by faithfulness and query quality. Existing-language, missing-language and all-language modes create both dual-gold and no-home queries. Gold labels recover source versions, not every topically relevant patent.
+ChemCLIR-Bench treats parallel language versions of each chemical patent as gold targets to separate same-language from cross-language recall.
+
+- **Measurement object & corpora:** Google Patents supplies 23,787 title/abstract versions and 524 queries (adding 400 GPT-5.5 Chinese translations); EPO supplies 11,315 title/abstract/first-claim versions and 198 queries across English, German, and French only.
+- **Query generation & gold scope:** GPT-5-mini generates three candidates per document and Sonnet 4.6 selects by faithfulness and technical/conceptual quality across existing-language, missing-language, and all-language modes (creating dual-gold and no-home queries). Labels capture source-patent versions rather than every topically relevant patent.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-Eight sub-billion embedders lack complete checkpoint, prefix, truncation and index specifications. Recall is language-macro-averaged within eligible same/cross-gold queries; Google’s 261 same-gold versus 524 cross-gold queries are not fully paired. Paired analyses use 261 Google plus 198 EPO dual-gold queries. Pooled depth diagnostics use those 459: the 80th percentiles of first same, first foreign and maximum paired rank, censored beyond 1,000; ± denotes bootstrap standard error. XRC compares depths at equal coverage, RRC is foreign-gold any-hit rate, and ARI partitions the top-K shortfall by what remains missing at 1,000.
+Eight sub-billion embedders are scored via route-specific language macro-averages and dual-gold depth quantiles, though several model parameters remain undisclosed.
+
+- **Evaluation protocol & route denominators:** Exact checkpoints, prefixes, truncation lengths, and ANN index settings are incompletely specified. Recall is language-macro-averaged over eligible routes (Google’s 261 same-gold vs. 524 cross-gold queries are not fully paired), while paired analyses combine 261 Google + 198 EPO dual-gold queries (459 total).
+- **Depth diagnostics:** Over the 459 paired queries, depth tracks 80th percentiles of first same, first foreign, and max paired rank (right-censored beyond 1,000; ± denotes 2,000-draw bootstrap standard error, not 95% CI). XRC compares depths at equal coverage, RRC measures foreign any-hit rate, and ARI partitions top-K shortfalls by what remains missing at 1,000.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -56,15 +71,20 @@ Source: Table 2 · [Paper](https://arxiv.org/pdf/2609.23231v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-Embeddinggemma leads foreign-version recall, while e5’s strong same-language scores conceal weak cross-language retrieval. However, the seven-percent residual beyond the top thousand is only unrecoverable by reranking that fixed pool. It does not prove permanent irretrievability or isolate alignment as the sole cause. Deeper first-stage retrieval, translation, hybrid search and version-equivalence auditing could change it.
+Strong same-language scores do not predict cross-language retrieval, yet the 7% top-1,000 miss rate bounds fixed-pool reranking rather than proving an alignment-only cause.
+
+- **Cross-language drop:** Embeddinggemma leads foreign recall (Google 0.54 / EPO 0.52), while e5-large-instruct pairs near-top same-language recall (0.73 / 0.63) with weak cross-language scores (0.09 / 0.12).
+- **Residual-miss caveat:** The 7% beyond top-1,000 is unrecoverable only within that fixed pool—deeper first-stage search, query translation, hybrid retrieval, or version-equivalence audits could shift it without establishing alignment as the sole causal barrier.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Patent versions need not be claim-equivalent; language tags do not establish native authorship. The small translation and near-ceiling single-rater quality audits cannot certify all items or poor-query detection. Rank depth is not measured time, tokens or money, and no actual reranker is tested. Next disclose configurations and family/route denominators, audit parallel equivalence, pair content-matched queries and compare translation, lexical/hybrid retrieval and deeper pools.
+Unverified patent-version equivalence, small single-rater audits, and internal cohort discrepancies bound interpretation.
 
-Human quality audit is 106/mean 8.40 in the main text,106/mean 8.33 in FigureS.2 and 97 in agreement/limitations. Cohort/mean differences are not reconciled. The general statement that every recall averages five languages does not apply literally to EPO, whose queries are only 72 English,58 German and 68 French. EPO prose calls 11315 granted specifications each a triple, while Table 1 defines 11315 corpus documents as single-language versions; use the table unit, not 11315×3. E5 is excluded by a cross-recall<.10 gate despite EPO .12; the exact corpus/aggregation governing this exclusion is not stated. The source’s alignment-only irreducible floor is operationally a top 1000 miss rate; cause and irreducibility beyond that cutoff are not identified.
+- **Limitations & confounders:** Patent variants need not be claim-equivalent and language tags do not verify native authorship (only 34/40 audited Chinese translations passed). Near-ceiling single-rater quality scores (96.9% agreement, AC1=0.97) do not certify poor-query detection; rank depth is not measured latency, tokens, or cost, and no real reranker is run.
+- **Internal discrepancies:** Human quality audits report 106/mean 8.40 in prose, 106/mean 8.33 in Figure S.2, and 97 in agreement/limitations without reconciliation. “Five-language average” does not fit EPO (72 English, 58 German, 68 French); EPO prose mixes 11,315 granted triples with Table 1’s 11,315 single-language docs (do not multiply by 3); e5’s cross-recall <0.10 exclusion conflicts with EPO 0.12 under unclear aggregation, and the “alignment-only floor” is operationally a top-1,000 miss rate.
+- **Remaining gap & next control:** Disclose exact model/index configs and family/route denominators, audit parallel claim equivalence, pair content-matched queries, and test translation, lexical/hybrid retrieval, and deeper pools.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [beir](beir.en.md) · [ontologybench](ontologybench.en.md) · [commercial-tax](commercial-tax.en.md)

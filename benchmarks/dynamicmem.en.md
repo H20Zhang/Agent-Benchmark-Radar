@@ -9,6 +9,16 @@
 [中文](dynamicmem.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-06-22†` |
+| **Core Focus** | Evaluates whether personal-assistant memory infers and updates attributes, habits, and preferences from months of distributed multi-application behavior. |
+| **Evaluation Facets** | `State update` · `Memory-driven action` · `User state and personalization` · `Robustness and safety` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.22877) · [💻 Code](https://github.com/wenyaxie023/DynamicMem) · [📦 Data](https://huggingface.co/datasets/xiewenya/dynamicmem) · [📚 Citations: 2](https://www.semanticscholar.org/paper/3ec6edd820d52abe3b15a6f25624be0997d2d39c) |
+| **Related Benchmarks** | [Mem2ActBench](mem2actbench.en.md) · [MemoryArena](memoryarena.en.md) · [PerMemSafe](permemsafe.en.md) · [EAL-Bench](eal-bench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,15 +34,21 @@ The frozen release reference is preserved. Newly reviewed versions and condition
 <!-- EVIDENCE:method:START -->
 ## Task construction and memory observation
 
-Generate attributes, habits and preferences with externally motivated changes, turn these into cross-app event chains and state-consistent request/response logs, then retain only checkpoint-supported gold fields. State Completion names the state key; Personalized Service supplies a situation and task requiring a reminder, filter or configuration. Five quarterly checkpoints use only the available log prefix.
+DynamicMem centers evolving user profiles and evaluates explicit state reconstruction alongside situation-driven personalized service.
 
-Editorial placement: Compared with LongMemEval’s long-history QA, DynamicMem centers changing user profiles and measures both state completion and situation-driven service. Checkpoints and different task demands expose the gap between recovering a fact and using it when needed. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object:** Generate attributes, habits, and preferences with externally motivated changes, convert them into cross-app event chains and state-consistent request/response logs, and retain only checkpoint-supported gold fields.
+- **Dual task structure:** State Completion names the target state key directly, whereas Personalized Service provides a situation and task requiring a reminder, filter, or configuration; five quarterly checkpoints expose only the available log prefix.
+- **Compared to prior benchmarks:** Relative to LongMemEval’s long-history QA, DynamicMem places changing-profile state completion side by side with situation-driven service, using checkpoints and divergent task demands to expose the gap between recovering a fact and using it when needed. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental conditions and scoring targets
 
-10 PersonaHub users; 1790 event chains/17715 logs, about 2.2M tokens per user. 1824 State Completion and 1810 Service problems, 4994 fine-grained scoring points in total. Gemini-3-Flash-preview constructs data; GPT-5-mini builds memory and answers, text-embedding-3-large retrieves, GPT-5.4 scores. Fixed authored queries/tasks. RAG/HippoRAG2 top 20; A-Mem: 5 plus 5 linked neighbors; MemoryOS/SimpleMem: 10; actual context budgets differ.
+The evaluation fixes authored queries and task prompts across synthetic multi-app histories, while memory systems operate under unequal retrieved-context budgets.
+
+- **Corpus and scale:** 10 PersonaHub users, 1,790 event chains, and 17,715 log events (~2.2M tokens per user), yielding 1,824 State Completion problems, 1,810 Service problems, and 4,994 fine-grained scoring points.
+- **Evaluation protocol & models:** Gemini-3-Flash-preview constructs data; GPT-5-mini builds memory and answers; text-embedding-3-large retrieves; GPT-5.4 scores.
+- **Retrieval caps:** RAG and HippoRAG2 retrieve top 20 entries, A-Mem retrieves 5 plus 5 linked neighbors, and MemoryOS and SimpleMem retrieve 10, leaving realized context budgets unequal.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -100,11 +116,10 @@ Locator: Appendix I human judge audit · [Source](https://arxiv.org/html/2606.22
 <!-- EVIDENCE:limitations:START -->
 ## Supported conclusions and unresolved questions
 
-Profile completion declines with history, but Service is not uniformly stable: SimpleMem drops slightly. Retention and updating should be separated; curves/cases alone cannot prove a compression/index mechanism caused a failure. Gold evidence marks first occurrence only, so valid later restatements can make exact citation recall understate evidence availability. Oracle logs provide a model-conditioned reference, not a hard ceiling. Ten synthetic users, observability filtering, no error bars and single-user judge calibration limit generalization.
+Profile completion declines with history, while Service is not uniformly stable (SimpleMem drops slightly), and several methodological confounders cap causal claims.
 
-Appendix K says cited evidence is everything the answerer saw; Appendix J generates a local concise citation list from a larger memory context. Treat attribution as conditional until code/artifacts reconcile. §5.1 says the habit Service gap is not a memory failure because corpus is shared; different queries/retrieved contexts still confound that inference. Update figure caption uses changes from most recent previous presence; nearby prose says both regimes anchoredC 1. Use caption definition for update, C1 anchor for stable retention. No statistical significance/error bars, explicitly acknowledged in checklist.
-
-Next experiment: Freeze logs, queries and total budget; compare raw records, summaries and explicit updated state, separating stable/changed fields quarterly. Retain full retrieved context and answer citations, audit sufficiency separately, then run paired oracle-evidence and answerer-swap interventions. Add executed service tasks to measure stale-profile costs.
-All app records are synthetic. Service tasks generate and score reminder, filter or configuration fields without executing tools or testing realized outcomes.
-The reported “over 93%” failure attribution comes from 300 sampled non-perfect cases per system/task with nonempty citations; failures without citations are excluded. The answerer generates local evidence excerpts, while diagnosis treats those excerpts as all available evidence. Without verifying equivalence to the full retrieved context, this does not establish that changing the answerer cannot help.
+- **Limitations & confounders:** Retention and updating should be separated; curves and cases alone cannot prove a specific compression or indexing mechanism caused a failure. Gold evidence marks first occurrence only, so valid later restatements can make exact citation recall understate evidence availability, and oracle logs provide a model-conditioned reference rather than a hard ceiling.
+- **Attribution & definition caveats:** The reported “over 93%” failure attribution samples 300 non-perfect cases per system/task with nonempty citations, excluding uncited failures. Appendix K treats cited evidence as everything the answerer saw whereas Appendix J generates a local concise citation list from a larger memory context; without verifying equivalence to the full retrieved context, this does not establish that changing the answerer cannot help. Likewise, §5.1’s claim that the habit Service gap is not a memory failure because the corpus is shared remains confounded by different queries and retrieved contexts. The update figure caption defines changes relative to the most recent prior presence whereas nearby prose says both regimes anchor at C1 (use the caption definition for updates and the C1 anchor for stable retention).
+- **Ecological & statistical scope:** Ten synthetic users, observability filtering, no statistical significance or error bars (acknowledged in the checklist), and single-user judge calibration restrict generalization. All app records are synthetic, and Service tasks generate and score reminder, filter, or configuration fields without executing tools or testing realized outcomes.
+- **Remaining gap & next control:** Freeze logs, queries, and total budget to compare raw records, summaries, and explicit updated state while separating stable and changed fields quarterly. Retain full retrieved context alongside answer citations, audit sufficiency separately, run paired oracle-evidence and answerer-swap interventions, and add executed service tasks to measure stale-profile costs.
 <!-- EVIDENCE:limitations:END -->

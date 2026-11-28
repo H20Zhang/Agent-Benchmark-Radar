@@ -9,14 +9,23 @@
 [中文](kilt.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/kilt.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🏛️ Foundation · `2020-09†` |
+| **Core Focus** | Unifies knowledge-intensive tasks against one Wikipedia snapshot and evaluates downstream task quality together with provenance. |
+| **Evaluation Facets** | `Relevance and recall` · `Live and evolving corpora` · `Answer quality` · `Retrieval quality` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2009.02252) · [💻 Code](https://github.com/facebookresearch/KILT) · [📊 Results JSON](../data/results/kilt.json) · [📚 Citations: 851](https://www.semanticscholar.org/paper/3af229f3da1bd24378fd8d76c88fd393b4464058) |
+| **Related Benchmarks** | [HotpotQA](hotpotqa.en.md) · [BEIR](beir.en.md) · [BrowseComp-Plus](browsecomp-plus.en.md) · [CRAG](crag.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-main sections 1–9; Appendix 11: annotation, mapping, retrieval/classifier details, interface; Tables 1–17; Table 4 visually verified
-
-[v1,2020-09-04](https://arxiv.org/pdf/2009.02252v1)
+- **Checked scope:** Main Sections 1–9, Appendix 11 (annotation, mapping, retrieval/classifier details, interface), Tables 1–17; Table 4 visually verified.
+- **Primary source:** [v1,2020-09-04](https://arxiv.org/pdf/2009.02252v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -24,19 +33,27 @@ main sections 1–9; Appendix 11: annotation, mapping, retrieval/classifier deta
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-KILT maps previously separate knowledge-intensive tasks onto one Wikipedia snapshot. Shared provenance and evidence-gated scoring make comparisons more interpretable, without equalizing training budgets or eliminating incomplete provenance labels.
+- **Compared to prior benchmarks:** KILT maps previously separate knowledge-intensive tasks onto a single Wikipedia snapshot rather than dataset-specific corpora.
+- **Measurement shift:** Shared provenance and evidence-gated scoring make cross-task comparisons more interpretable, without equalizing training budgets or eliminating incomplete provenance labels.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Map 11 datasets/five tasks onto the 2019-08-01 Wikipedia snapshot (5.9M pages), using redirects and highest-BLEU span alignment; filter evaluation mappings below 0.5. Score output, retrieval and provenance-gated KILT metrics separately.
+KILT makes joint answer quality and page-level provenance over one unified snapshot its core measurement object.
+
+- **Measurement object & construction:** Eleven datasets across five task families are aligned to the 2019-08-01 Wikipedia snapshot (5.9M pages) using redirects and highest-BLEU span alignment, filtering evaluation mappings below 0.5.
+- **Layered metrics:** Output quality, page retrieval, and provenance-gated KILT metrics are reported separately so provenance failures remain visible.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-DPR indexes 22,220,793 disjoint 100-word passages. BART+DPR uses the top three passages from a fixed DPR model; RAG uses five and updates the query encoder, so training also differs. KILT metrics retain the answer score only when R-precision=1 for at least one complete gold provenance set. The selected test sets contain 1,444 NQ and 5,569 HotpotQA questions. Scoring is reference- and provenance-based, without an LLM judge.
+Interpreting KILT results requires tracking the passage index, training differences across baselines, and the strict provenance gate.
+
+- **Evaluation protocol & controls:** DPR indexes 22,220,793 disjoint 100-word passages. The selected test sets contain 1,444 NQ and 5,569 HotpotQA questions, scored via reference answers and provenance without an LLM judge.
+- **Baseline differences:** BART+DPR uses the top three passages from a fixed DPR model, whereas RAG uses five passages and updates the query encoder, changing both training and passage count.
+- **Gating rule:** KILT metrics retain the answer score only when R-precision = 1 for at least one complete gold provenance set.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -57,15 +74,16 @@ Source: Tables 2–4, Appendix Tables 13–14 · [Paper](https://arxiv.org/pdf/2
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-A shared snapshot does not unify abilities: RAG HotpotQA EM 26.97 falls to provenance-gated 3.21. RAG versus fixed DPR also changes training and passage count.
+- **Answer accuracy hides provenance failure:** A shared snapshot does not unify capabilities; RAG reaches 26.97 Answer EM on HotpotQA, but provenance-gated KILT-EM drops to 3.21.
+- **Confounded baseline contrast:** Comparing RAG against fixed BART+DPR simultaneously changes query-encoder training and retrieved passage count, preventing single-factor attribution to retrieval alone.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-All tasks are designed to be answerable inside the knowledge base. Provenance can be incomplete or extended after system outputs are seen. Human provenance annotation agreement is κ=0.3 for NQ and κ=0.1 for ELI5. Next, match passage counts and expand equivalent provenance labels.
-
-Appendix discusses BERT+DPR classifier whereas one main-text sentence says BART+DPR; use method/table naming.
+- **Limitations & confounders:** All tasks are designed to be answerable inside the knowledge base (no abstention test). Provenance sets can be incomplete or extended post hoc after observing system outputs, and human provenance agreement is low (κ = 0.3 on NQ, κ = 0.1 on ELI5).
+- **Source discrepancy:** The appendix discusses a BERT+DPR classifier whereas one main-text sentence writes BART+DPR; retain method/table naming without inferring an undocumented variant.
+- **Remaining gap & next control:** Unanswerable items and matched passage budgets remain unmeasured; the next control should match passage counts and expand equivalent provenance annotations.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [beir](beir.en.md) · [crag](crag.en.md)

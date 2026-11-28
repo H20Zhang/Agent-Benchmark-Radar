@@ -9,6 +9,16 @@
 [中文](visdocagentbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-18` |
+| **Core Focus** | Visual-document retrieval benchmark that compares static rankers and iterative visual/OCR agents under one ranked-page contract. |
+| **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Multimodal retrieval` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Retrieval quality` · `Efficiency and cost` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.17889) · [💻 Code](https://github.com/hulx2002/VisDocAgentBench) · [📦 Data](https://huggingface.co/datasets/hulx2002/VisDocAgentBench) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c82c8f676c2bfd0e1c39bfb7cc167a3c317b4a94) |
+| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [Agent Retrieval Bench](agent-retrieval-bench.en.md) · [MAPLE](maple.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,9 +32,11 @@ Read all thirty pages and Appendices A–H, including path construction, full-do
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-One hundred 2026 papers, ten per topic, yield 2375 rendered pages; 2324 content pages support construction. GPT-5.5 extracts query anchors, hidden semantic bridges and visual-target descriptors. Embedding candidates plus VLM verification connect pages into direct, one-bridge and two-bridge paths. One author and a separate AI review 1522 paths in full-document context; both scores must reach 60/100. The final set has forty queries per level and 120 unique targets. Queries expose relations but hide bridge identities, titles, page numbers and exact captions. An example follows a task failure into its broader taxonomy before locating a yellow-labeled page bearing the related error name. Appearance-only matching can retrieve a plausible wrong page. Full-document checks and top-ten hard-negative review reduce ambiguity without exhaustively labeling the entire corpus.
+VisDocAgentBench builds latent cross-page evidence paths over visual documents so static rankers and iterative agents compete on a single ranked-page endpoint.
 
-Editorial placement: compared with page retrieval in MMDocIR/IRPAPERS and final QA in ViDoRAG, the added coordinate is a common ranked-page endpoint for static rankers and iterative agents, with latent paths and discovery/examination/ranking separated. It connects visual-document retrieval with agentic search, but six cross-document paths cannot establish a mature large-scale cross-document measure.
+- **Measurement object & construction:** One hundred 2026 papers (10 per topic) render 2,375 pages (2,324 content pages). GPT-5.5 extracts query anchors, hidden semantic bridges, and visual-target descriptors, which embedding search plus VLM checks assemble into direct, one-bridge, and two-bridge paths; one author and a separate AI review 1,522 paths in full-document context (both ≥60/100) to yield 40 queries per level and 120 unique targets.
+- **Latent bridges & disambiguation:** Queries keep relations while hiding bridge entities, titles, page numbers, and exact captions (e.g., mapping a failure to its taxonomy before locating a yellow-labeled page), so appearance-only search retrieves plausible wrong pages; full-document and top-10 hard-negative reviews reduce ambiguity without exhaustive corpus labeling.
+- **Compared to prior benchmarks:** Compared to page retrieval in MMDocIR/IRPAPERS and final QA in ViDoRAG, this benchmark shares one ranked-page endpoint across static rankers and agents while separating discovery, examination, and ranking; with only 6 cross-document paths, however, it is not yet a mature large-scale cross-document test.
 
 [Source](https://arxiv.org/pdf/2608.17889v1)
 <!-- EVIDENCE:method:END -->
@@ -32,7 +44,10 @@ Editorial placement: compared with page retrieval in MMDocIR/IRPAPERS and final 
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-Static rankers order all pages once. Agents receive twelve one-action steps and, if needed, one ranking-only final call. Visual search uses Qwen3-VL-Embedding-8B; OCR search embeds PaddleOCR-VL-1.6 output with Qwen3-Embedding-8B. Both can inspect up to ten pages per batch and crop them. Searches expose opaque handles/scores without snippets or document identity. Final lists contain up to ten distinct discovered pages, exactly ten when enough are available. R@1 is the query fraction ranking the unique target first; R@10 measures top-ten inclusion and MRR@10 averages truncated reciprocal rank. Invalid outputs score zero; rationales are not graded. Supported planners use medium effort; open Qwen3.5-397B-A17B runs BF16 on sixteen A100 GPUs with thinking on/off.
+The protocol contrasts one-shot full-corpus ranking against 12-step tool use under shared top-10 page-ranking metrics.
+
+- **Evaluation protocol & indices:** Static rankers order all pages once; agents get 12 one-action steps plus an optional ranking-only final call. Visual search uses Qwen3-VL-Embedding-8B while OCR search embeds PaddleOCR-VL-1.6 text with Qwen3-Embedding-8B; both routes inspect up to 10 pages per batch and crop images, while searches return opaque handles and scores without snippets or document IDs.
+- **Metrics & planner settings:** Final submissions list up to 10 distinct discovered pages (exactly 10 when enough exist). R@1, R@10, and MRR@10 score exact rank-1, top-10 inclusion, and truncated reciprocal rank (invalid outputs score zero; rationales are ungraded). Supported planners run at medium effort, and open Qwen3.5-397B-A17B runs BF16 on 16 A100 GPUs with thinking toggled on/off.
 
 [Source](https://arxiv.org/pdf/2608.17889v1)
 <!-- EVIDENCE:setup:END -->
@@ -67,11 +82,11 @@ Source location: Table 5, PDF p. 11 · [Source](https://arxiv.org/pdf/2608.17889
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, limitations and next experiment
 
-Visual retrieval consistently beats the OCR index within planners, supporting the value of discovery representation, but embedding models differ and not every visual tool helps. Agent gains over static/fixed-candidate ranking include extra inference/input costs. Removing crops raises visual R@1 from 61.67 to 64.17, contradicting any blanket all-tools-help reading. Gold supports improve retrieval but do not guarantee correct ranking. Only 120 English scientific queries, author-led construction, absent repeat-run intervals and six cross-document cases limit transfer. Source licenses may require local page reconstruction; annotation licensing does not authorize redistribution of all underlying papers.
+Visual indexing and iterative search help on multi-bridge queries, yet differing index encoders, counterproductive tools, and conditional funnel stats narrow claims.
 
-OCR-Text describes corpus-wide search representation: both agent routes can inspect page images and crops, so this is not a pure text-only versus visual-model experiment. Figure 3 is conditional on prior discovery/examination: its final OCR count of forty-two is not the forty-four rank-one successes over all 120 queries in Table 3. Support-provided initialization gives gold support observations upfront; equal action counts do not mean equal information or token budgets. Retrieval uses defaults, but complete closed-model temperatures, output limits and repeat-run uncertainty are not reported.
-
-Match planner, actual token/image budget and candidate exposure while comparing visual, OCR and hybrid indices. Separately measure not-discovered, discovered-but-unexamined, and examined-but-misranked targets; add equal-information non-gold controls to support initialization. Expand cross-document, form and multilingual cases and report repeated-seed paired intervals before claiming robust path reasoning.
+- **Limitations & confounders:** Visual search beats the OCR index within planners, but embedding models differ, agent gains carry extra inference/input costs, and removing crops raises visual R@1 from 61.67 to 64.17—refuting any blanket “every tool helps” claim. Prepending gold supports improves coverage without ensuring rank-1 accuracy; 120 English scientific queries, author-led curation, absent repeat intervals, 6 cross-document items, and source-redistribution limits constrain transfer.
+- **Control & accounting clarifications:** “OCR-Text” refers only to corpus-wide search—both agent routes view page images and crops, so this is not a pure text-vs.-vision isolation. Figure 3 is a conditional funnel (its final OCR count of 42 differs from Table 3’s 44 rank-1 hits across all 120 queries); support initialization grants free gold pages so equal step caps do not match information or token budgets, and closed-model temperatures, output caps, and repeat intervals are incomplete.
+- **Remaining gap & next control:** Match planner, actual token/image budget, and candidate exposure across visual, OCR, and hybrid indices; separate undiscovered, unexamined, and misranked errors, add equal-information non-gold controls for support initialization, and expand cross-document, form, and multilingual tests with repeated-seed paired intervals.
 
 [Source](https://arxiv.org/pdf/2608.17889v1)
 <!-- EVIDENCE:limitations:END -->

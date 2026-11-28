@@ -11,6 +11,16 @@
 [中文](litreview-arena.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/litreview-arena.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-07-01` |
+| **Core Focus** | Evaluates literature-review drafts through topic-matched expert pairwise judgments and an expert-calibrated judge. |
+| **Evaluation Facets** | `Code and research workspaces` · `LLM judge` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.21374) · [💻 Code](https://github.com/VanellopeAsher/LitReview-Arena) · [📊 Results JSON](../data/results/litreview-arena.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/da4028dfa1824942b1d0cc86e10ad51f1af0f8d2) |
+| **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [Bright-Pro](bright-pro.en.md) · [LoHoSearch](lohosearch.en.md) · [ClaimProbe](claimprobe.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -26,19 +36,25 @@ Read Sections 1–8 and impact statement; appendices inspected: A.1–A.11, comp
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Compared with DeepResearch Bench’s automated report rubrics and SciArena’s broader scientific tasks, LitReview Arena topic-matches review experts and collects dimension-specific preferences. Structure and research suggestions guide judge calibration, while factual correctness remains a separate requirement.
+- **Compared to prior benchmarks:** Compared to DeepResearch Bench’s automated report rubrics and SciArena’s broader scientific tasks, LitReview Arena topic-matches review experts to gather five-dimension preferences—making structure and research suggestions primary calibration signals while leaving factual verification separate.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Topics are extracted from over three thousand OpenAlex AI surveys published in 2022–2025 with more than fifty citations and converted into standardized review requests. One hundred five researchers with AI paper-writing experience are topic-matched and compare anonymous, randomly ordered drafts. They vote A/B/tie/both-bad with written reasoning on coverage, claim support, structure, research suggestions and overall utility. Approximately three thousand expert judgments each contain five outcomes, not fifteen thousand independent experts. Frozen battles yield BT/Elo-style rankings. Qwen3-235B-based LitJudge retrieves up to three structure-similar battles, three content-similar battles and three human-review gap anchors, using maximal marginal relevance for anchor relevance/diversity.
+LitReview Arena pairs topic-matched expert pairwise votes with retrieval-calibrated LLM judging over AI literature reviews.
+
+- **Measurement object & voting:** Topics come from 3,000+ OpenAlex AI surveys (2022–2025, >50 citations) converted into standardized requests. One hundred five researchers with AI paper-writing experience compare anonymous randomized drafts on coverage, claim support, structure, research suggestions, and overall utility (A/B/tie/both-bad with written rationales); ~3,000 five-dimensional judgments (not 15,000 independent raters) feed BT/Elo aggregation.
+- **Judge calibration:** Qwen3-235B-based LitJudge retrieves up to three structure-similar battles, three content-similar battles, and three human-review gap anchors selected via MMR for relevance and diversity.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-The main leaderboard contains humans and nine systems. Generation prompts, tools/retrieval, dated versions, stopping budgets, total topics/per-pair denominators and human-draft production effort are not fully disclosed, preventing matched-budget agent ablations. Five hundred battles support meta-evaluation/calibration; the paper mentions twenty-percent held-out AI subfields without fully specifying battle/topic disjointness, self-example exclusion or same-topic anchor availability. Figure 2 explicitly draws corresponding human reviews as anchor inputs. Neutral expert labels receive half credit regardless of judge output, so reported accuracy is not ordinary four-class accuracy. Spearman measures system-ranking correlation, unlike expert pairwise agreement. The appendix specifies Elo initialization 1,500, K=32 and half-wins for ties, but not complete BothBad handling in leaderboard construction.
+The leaderboard spans humans and nine systems, but undisclosed generation settings, calibration split rules, and neutral-label scoring require care.
+
+- **Evaluation protocol & disclosure gaps:** Generation prompts, tools/retrieval, dated versions, stopping budgets, per-pair denominators, and human-draft effort are incompletely disclosed, preventing matched-budget ablations. Five hundred battles support calibration/meta-evaluation with 20% held-out AI subfields, yet battle/topic disjointness, self-example exclusion, and same-topic anchor rules stay underspecified (Figure 2 explicitly depicts corresponding human reviews as anchor inputs).
+- **Scoring & leaderboard rules:** Neutral expert labels receive 0.5 credit regardless of judge output (so “accuracy” is not standard four-class accuracy), Spearman measures system-ranking correlation rather than pairwise agreement, and the appendix specifies Elo 1,500, K=32, and half-wins for ties without fully detailing BothBad handling.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -87,15 +103,20 @@ Source: Table 3 · [Paper](https://arxiv.org/pdf/2608.21374v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-The 23.0-percent result pools all nonhuman systems’ 208 wins in 904 decisive human comparisons; it is not the strongest model’s win rate and excludes ties. GPT-5.2’s overall relative rating is 1,449.1 versus humans’ 1,668.8, but Elo is not ratio-scale performance, so a greater-than-sixty-percent agent advantage cannot be inferred from rating ratios. Qwen LitJudge raises D5 leaderboard correlation from 0.467 to 0.792, versus 0.634 for equal-example-count random ICL. This supports task-matched calibration over that control, not 79.2-percent instance accuracy or demonstrated human-level agreement.
+Win rates, Elo scores, and rank correlations operate on distinct scales and must not be conflated.
+
+- **Win-rate & Elo bounds:** The 23.0% figure pools all nonhuman systems (208/904 decisive matches vs. humans, ties excluded) rather than the top model alone. GPT-5.2’s 1,449.1 vs. humans’ 1,668.8 is an interval-like Elo rating, not a ratio scale supporting a >60% agent advantage claim.
+- **Calibration takeaway:** Qwen LitJudge lifts D5 leaderboard correlation from 0.467 to 0.792 (vs. 0.634 for equal-count random ICL), supporting task-matched calibration over that baseline without establishing 79.2% instance accuracy or human-level pairwise agreement.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Preference does not replace factual/citation verification, and human reviews are a reference group rather than an absolute ceiling. Relative ranks depend on opponents, topics, vote distribution and aggregation. Exact independent-topic counts, multi-rater coverage and confidence intervals are absent; 107 questionnaire respondents need not contradict 105 recruited annotators. Calibration may require corresponding human reviews, leaving cold-start judging unestablished. Biology lacks clear sample counts and Table 7 metric units, limiting cross-domain claims. Next lock topic-disjoint calibration data, disclose anchor provenance/self-example exclusion, match generation budgets, and report ordinary four-class instance metrics, ranking bootstraps and human factual audits.
+Preference rankings do not replace factual audits, and several prose statements contradict the paper’s own tables.
 
-Abstract calls 23% the strongest-system result, but Section 4.1 defines it as pooled nonhuman 208/904 decisive matches. Section 5.2 says expert agreement exceeds judge agreement on D3/D4, but Table 3 reports expert .639/.556 versus judge .747/.739, the opposite. Section 6.2 calls its alignment measure agreement accuracy while the numerical .467→.792 series is Spearman according to Table 5 and Figure 2. The claim comparable to inter-expert consistency compares ranking correlation with pairwise accuracy, unlike quantities. PDF date margin says July 1 although arXiv identifier is August; version/date provenance is unresolved.
+- **Limitations & confounders:** Expert preferences do not verify citations or facts, human reviews are a reference group rather than an absolute ceiling, and relative ranks shift with opponents, topics, vote distribution, and aggregation. Independent topic counts, multi-rater overlap, and CIs are absent (107 questionnaire responses need not contradict 105 annotators); cold-start judging without corresponding human reviews is unestablished, and biology lacks clear sample sizes and Table 7 units.
+- **Internal discrepancies:** The abstract misattributes 23% to the strongest system instead of pooled nonhuman 208/904 matches; Section 5.2 claims expert D3/D4 agreement beats judge agreement whereas Table 3 shows 0.639/0.556 vs. 0.747/0.739 (reversed); Section 6.2 calls the 0.467→0.792 Spearman series “agreement accuracy” and compares rank correlation with pairwise accuracy; the July 1 PDF margin date conflicts with the August arXiv identifier.
+- **Remaining gap & next control:** Lock topic-disjoint calibration splits, disclose anchor provenance and self-example exclusion, match generation budgets, and report four-class instance metrics, ranking bootstraps, and human factual audits.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [das-bench](das-bench.en.md) · [deepresearch-bench](deepresearch-bench.en.md)

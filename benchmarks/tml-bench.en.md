@@ -9,6 +9,16 @@
 [中文](tml-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-03-05†` |
+| **Core Focus** | Evaluates whether coding agents can reliably produce valid, competitive tabular-ML submissions under fixed wall-clock budgets and hidden labels. |
+| **Evaluation Facets** | `End-to-end analytics` · `ML engineering` · `Business semantics and delivery` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.05764) · [💻 Code](https://github.com/MykolaPinchuk/TML-bench) · [📚 Citations: 2](https://www.semanticscholar.org/paper/83d1649c2fb9e8ea0d8d6e2eb4071a6aeceb6163) |
+| **Related Benchmarks** | [DSGym](dsgym.en.md) · [DeltaML-Bench](deltaml-bench.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [DA-Code](da-code.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
@@ -22,19 +32,22 @@ Read the complete 19-page v1 and Appendices A–F, including scoring, harness op
 <!-- EVIDENCE:method:START -->
 ## What the method measures
 
-TML-bench measures prediction quality under short agent-stage deadlines. Kilo Code runs offline, validates the submitted predictions and scores a hidden holdout afterward. Its headline aggregate selects each model’s best normalized budget per competition.
+TML-Bench evaluates predictive modeling quality under short agent-stage deadlines: Kilo Code runs offline, validates submitted predictions, and scores a hidden holdout after the deadline, while the headline aggregate picks each model’s best normalized budget per competition.
 
 <!-- EDITORIAL-METHOD:START -->
-Each competition supplies training data and test inputs. The offline agent builds a model and writes a prediction file, scored on a hidden holdout only after the deadline. An illustrative workflow loads tables, creates a validation split, selects preprocessing/algorithms under time pressure and predicts every test row. Short deadlines combine modeling quality, execution speed and timely delivery. Reporting medians only over successful runs separates conditional solution quality from the reliability of producing a submission.
-
-Editorial placement: MLE-bench’s longer competition workflow is a useful reference; TML-Bench makes a short wall-clock deadline central. The changed coordinate is deliverable modeling quality under time pressure, not general research ability inferred from a higher normalized aggregate.
+- **Measurement object:** Each competition provides training data and test inputs; the offline agent loads tables, constructs a validation split, chooses preprocessing and algorithms under time pressure, and writes predictions for every test row before post-deadline hidden-holdout scoring.
+- **Quality vs. reliability:** Short deadlines simultaneously test modeling quality, execution speed, and timely delivery; taking medians over successful runs only separates conditional solution quality from submission reliability.
+- **Compared to prior benchmarks:** Compared to MLE-bench’s longer competition workflows, TML-Bench makes short wall-clock deadlines central, measuring deliverable modeling under time pressure rather than general research ability from a normalized aggregate.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-Each score is the median of the earliest five successful runs, not five total attempts. Only models covering all 12 settings enter the main comparison. The 1,200-second condition adds XGBoost-focused instructions; budget and prompt therefore change together.
+Reported scores take the median of the earliest five successful runs, while the longest time condition also changes prompt guidance.
+
+- **Evaluation protocol & controls:** Each entry is the median of the earliest five successful runs (not five total attempts), and only models covering all 12 settings enter the main comparison.
+- **Prompt–budget confound:** The 1,200-second condition adds XGBoost-focused instructions, so time budget and prompt guidance vary together.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -55,9 +68,11 @@ Fact source: [§3.6, p. 6; Table 2, p. 19](https://arxiv.org/pdf/2603.05764v1)
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-MiniMax-M2.1-TEE leads the relative best-budget aggregate; that is not accuracy or a fixed-budget win. Selection among successful runs omits reliability from the score median. Precise hardware and token usage are unavailable. Time-scaling claims cannot isolate additional compute from changed instructions.
+Best-budget aggregation, successful-run filtering, and omitted hardware/token disclosures constrain causal claims about time scaling.
+
+- **Limitations & confounders:** MiniMax-M2.1-TEE leads the relative best-budget aggregate rather than accuracy or every fixed-budget slice; taking medians among successful runs omits delivery reliability; precise hardware and token usage are unavailable, and the 1,200-second XGBoost prompt confounds extra time with changed instructions.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, hold prompts, hardware and network conditions fixed while changing only deadlines. Include timeouts and invalid submissions in the denominator and report conditional quality separately, disentangling XGBoost guidance, additional time and successful-run selection.
+- **Remaining gap & next control:** Next, hold prompts, hardware, and network conditions fixed while varying only deadlines, include timeouts and invalid submissions in the denominator alongside separate conditional quality, and disentangle XGBoost guidance, additional time, and successful-run selection.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

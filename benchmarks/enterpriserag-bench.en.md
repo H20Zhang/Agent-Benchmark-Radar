@@ -9,14 +9,23 @@
 [中文](enterpriserag-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-04-14†` |
+| **Core Focus** | Evaluates enterprise-style RAG over a coherent synthetic company corpus containing multiple source types, duplicates, noise, conflicts, and absent information. |
+| **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Reliability and robustness` · `Documents and corpora` · `Multi-source and heterogeneous data` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.05253) · [💻 Code](https://github.com/onyx-dot-app/EnterpriseRAG-Bench) · [📦 Data](https://huggingface.co/datasets/onyx-dot-app/EnterpriseRAG-Bench) · [📚 Citations: 6](https://www.semanticscholar.org/paper/5d41c21f0cf12c5f0822b81cb8f77a6e3067ece6) |
+| **Related Benchmarks** | [MERRIN](merrin.en.md) · [MC-Search](mc-search.en.md) · [T²-RAGBench](t2-ragbench.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-Read Sections 1–8, all evaluation and limitation discussion; appendices inspected: A–D, artifact/harness description, generation and question-type procedures, exact corpus and gold statistics. Not performed: No benchmark run, implementation audit or public leaderboard lookup
-
-[arXiv v1, 2026-05-05](https://arxiv.org/pdf/2605.05253v1)
+- **Checked scope:** Main Sections 1–8 and Appendices A–D (artifact/harness overview, generation and question-type procedures, and exact corpus/gold statistics); no live run or public leaderboard lookup was performed.
+- **Primary source:** [arXiv v1, 2026-05-05](https://arxiv.org/pdf/2605.05253v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -24,19 +33,27 @@ Read Sections 1–8, all evaluation and limitation discussion; appendices inspec
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Compared with public-web or single-source QA, this combines enterprise source types, conflicting versions, constraints and no-answer requests in one synthetic company. It measures work-document organization without testing permission enforcement or task execution.
+- **Compared to prior benchmarks:** Relative to public-web or single-source QA, EnterpriseRAG-Bench packs multi-source enterprise files, conflicting versions, constraints, and missing-information queries into one synthetic company.
+- **Measurement shift:** It brings workplace document organization and noise into evaluation while remaining a file-retrieval test rather than access-control enforcement or live app execution.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-The synthetic Redwood Inference company begins with organizational, initiative, employee, directory and document-format scaffolds. High-coherence project documents form a core, while topic-controlled generation supplies background volume. Completeness questions distribute facts across four to ten mutually visible documents. Noise includes five percent random misfiling, three percent model-selected plausible misfiling, conflicting near-duplicates and informal files. The final 511,962 documents span nine enterprise source types and support 500 questions in ten categories. Questions are back-generated from documents, discovered through corpus tools or tied to designed document clusters; BM25, vector and Bash-agent pools help check gold labels. This is a synthetic enterprise-style file corpus, not live application interaction.
+EnterpriseRAG-Bench defines cross-source conflict resolution, constrained retrieval, multi-document completeness, and missing-info detection in an enterprise corpus as its measurement object.
+
+- **Measurement object & construction:** The synthetic company Redwood Inference starts from organizational, initiative, employee, directory, and format scaffolds, pairing a coherent project core with topic-controlled background volume to reach 511,962 documents across nine enterprise source types and 500 questions across ten categories.
+- **Noise & pooling:** Completeness tasks spread facts across 4–10 mutually visible files; injected noise includes 5% random misfiling, 3% model-selected plausible misfiling, conflicting near-duplicates, and informal files. Questions are back-generated, tool-discovered, or cluster-authored, with BM25, vector, and Bash-agent pools checking gold labels.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-BM25 uses an OpenSearch standard analyzer over concatenated text; vector search uses 3,072-dimensional text-embedding-3-large with Qdrant cosine similarity. Both return a fixed top ten. The GPT-5.4-low Bash agent iterates through directory tools for up to ten minutes and returns a variable number of documents. Answer generation and evaluation use GPT-5.4 medium throughout. Correctness is binary semantic alignment; completeness independently checks each atomic fact, after removing citation formatting. Document recall and invalid extras cover only the 470 questions with gold IDs, excluding ten High Level and twenty Info Not Found questions. Leaderboard scores average per-question completeness gated by correctness, not the product of two overall means.
+Interpreting Tables 6 and 7 requires separating fixed top-10 retrieval from variable-budget agent exploration and tracking each metric's denominator.
+
+- **Retrieval & agent setup:** BM25 uses OpenSearch standard analysis over concatenated text; dense retrieval uses 3,072-dim `text-embedding-3-large` in Qdrant cosine search (both fixed top-10). The `GPT-5.4 low` Bash agent iterates `grep`/`find`/`read` for up to 10 minutes with variable output volume; all answer generation and judging use `GPT-5.4 medium`.
+- **Evaluation protocol & denominators:** Correctness checks binary semantic alignment and completeness checks atomic-fact coverage independently after stripping citation markup; document recall and invalid extras cover only the 470 items with gold IDs (excluding 10 High Level and 20 Info Not Found tasks).
+- **Leaderboard aggregation:** Leaderboard scores average per-item completeness gated by correctness (zero when incorrect), not the product of overall means.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -68,15 +85,16 @@ Source: Table 7, Completeness row · [Paper](https://arxiv.org/pdf/2605.05253v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-BM25 correctness, 68.8%, exceeds the Bash agent’s 60.6%, while Bash completeness, 61.1%, exceeds BM25’s 56.0% and includes fewer invalid extra documents. On the twenty completeness questions, Bash recall is higher, 59.0% versus 46.5%, but correctness is lower, 35.0% versus 40.0%. More required documents do not guarantee correct synthesis. Bash also has up to ten minutes of exploration rather than fixed top-ten retrieval, making this a system-level tradeoff rather than a matched-budget algorithm comparison.
+- **Correctness and completeness trade off:** Overall, BM25 leads correctness (68.8% vs. 60.6%) while Bash leads completeness (61.1% vs. 56.0%) with far fewer invalid extras (2.0 vs. 9.0), preventing a single-number winner.
+- **Higher recall does not guarantee synthesis:** On the 20 completeness items, Bash lifts document recall (59.0% vs. 46.5%) yet drops correctness (35.0% vs. 40.0%); with Bash granted up to 10 minutes vs. fixed top-10, this is a system-level tradeoff rather than a budget-matched algorithm test.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-A single technology company is simulated, and flattened JSON omits real thread trees, rich media and access-control constraints. Bulk background documents have weaker coherence than the high-fidelity core. Similar local embedding density to the authors’ Onyx sample does not establish broad realism. Pooling uses retrieval systems also evaluated as baselines, potentially influencing judgments. Perfect results on twenty missing-information questions do not establish robust abstention. The paper leaves true sequential clue discovery, multimodality, recency and people-centric questions to future work. Next, freeze gold versions, expand to independent enterprise corpora and blinded human review, and match latency/token budgets.
-
-Constrained questions are described as requiring exactly one gold document in Sections 2/4.4/C.2, but Table 11 and Appendix D.3 report a mean of 1.4, range one to two. Treat the exact gold-file snapshot as authoritative when reproducing. Section 5 discusses correction-aware scoring, while the explicit leaderboard note freezes gold within a release; distinguish experimental comparative correction from published within-version leaderboard scoring. The headline approximately 500,000 and Table 1 approximate source counts differ from exact released total 511,962 in Table 9; use the exact total for reproducibility. High Level generation explicitly does not guarantee every question is fully answerable from the released document set, despite references being produced from company scaffolding.
+- **Limitations & confounders:** Only one tech company is simulated, flattened JSON omits thread trees, rich media, and permissions, and bulk background docs are less coherent than the core; local embedding density matching the authors' Onyx sample does not prove broad realism; pooling reuses evaluated baselines; and 100% scores on 20 missing-info tasks do not establish robust abstention.
+- **Source discrepancies:** Constrained items are described as single-gold-doc in Sections 2/4.4/C.2 yet Table 11/Appendix D.3 show mean 1.4 (range 1–2); correction-aware experimental comparisons differ from frozen-gold within-release leaderboard scoring; ~500,000 and Table 1 estimates differ from Table 9's exact 511,962 total; and High Level generation explicitly does not guarantee full answerability from released files despite scaffolding-based references.
+- **Remaining gap & next control:** Sequential clue discovery, multimodality, recency, permissions, and matched latency/token budgets remain unmeasured; next, freeze gold versions, add independent enterprise corpora with blinded human review, and align latency and token budgets.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [gatemem](gatemem.en.md) · [mudabench](mudabench.en.md)

@@ -9,6 +9,16 @@
 [中文](memgui-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-02-03†` |
+| **Core Focus** | Evaluates short-term retention and cross-session experience reuse through executable mobile GUI tasks spanning steps, applications, and repeated attempts. |
+| **Evaluation Facets** | `State update` · `Memory-driven action` · `Conversation and long histories` · `Databases and tables` · `Multimodal and GUI` · `Execution success` · `Trajectory quality` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.06075) · [💻 Code](https://github.com/lgy0404/MemGUI-Bench) · [📦 Data](https://huggingface.co/datasets/lgy0404/MemGUI-Bench) · [📚 Citations: 15](https://www.semanticscholar.org/paper/5b037191c54cab52e9df3aadba62c140fdf4a51d) |
+| **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [Agent Memory Bench (coding agents)](agent-memory-bench-coding.en.md) · [MEMLENS](memlens.en.md) · [MemoryArena](memoryarena.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -16,25 +26,29 @@ Reviewed the stated paper version, method, experimental setup, key results and l
 
 Substantive main 1–7 and Appendix A.1–A.11 read; all evaluator prompts checked in downloaded 59-page v3 PDF because HTML omits prompt bodies. Table 10 long task catalogue sampled across 1–4 app cases, not independently executed or exhaustively re-annotated; screenshot case text read, graphical curves not digitized. No code audit or rerun.
 
-[arXiv2602.06075v3 (2026-08-27)](https://arxiv.org/html/2602.06075v3)
+- [arXiv2602.06075v3 (2026-08-27)](https://arxiv.org/html/2602.06075v3)
+- [Fixed-version PDF 2602.06075v3](https://arxiv.org/pdf/2602.06075v3)
+- [Official source observed 2026-09-30 (mutable page)](https://memgui-bench.github.io/)
 
 The frozen release reference is preserved. Newly reviewed versions and conditions do not replace initial-release results.
-[Fixed-version PDF 2602.06075v3](https://arxiv.org/pdf/2602.06075v3)
-[Official source observed 2026-09-30 (mutable page)](https://memgui-bench.github.io/)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task construction and memory observation
 
-Execute app tasks in snapshot-resettable Android emulators, retry failures up to three times while allowing persistent agent experience. Mirror pairs share app combinations but vary requirements. Evaluation starts with logs and final three screenshots, adds step descriptions, then requests selected historical screenshots. Information-unit scoring supplements binary success.
+MemGUI-Bench evaluates multi-app GUI execution in resettable Android emulators to separate retries, experience reuse, and interface memory retention.
 
-Editorial placement: Compared with dialogue QA such as LoCoMo, MemGUI-Bench embeds memory demands in app operations, retries and mirror tasks. It adds execution and experience reuse while introducing vision, control and judging into the score. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object & construction:** Agents run real app tasks with snapshot resets and up to three attempts while retaining persistent experience, paired with mirror tasks sharing app combinations under modified goals. Evaluation checks logs and the final three screenshots, generates step descriptions when uncertain, requests historical screenshots as needed, and supplements binary success with information-unit retention (IRR).
+- **Compared to prior benchmarks:** Compared with dialogue QA such as LoCoMo, MemGUI-Bench embeds memory demands into app operations, retries, and mirror tasks, adding execution and experience reuse while also bringing vision, control, and judge errors into the score (an evaluation-coordinate comparison, not a claim of direct dataset inheritance).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental conditions and scoring targets
 
-128 tasks / 26 apps: 48 easy, 42 medium, 38 hard; 28/56/34/10 tasks involve 1/2/3/4 apps. Workflow agents share Gemini-2.5-Pro without thinking, but observations and calls differ; end-to-end agents use their own fine-tuned models. Main M2 evaluator uses Gemini-2.5-Flash descriptions and Gemini-2.5-Pro judgments. Step cap=floor(1.4×golden steps+1).
+The evaluation protocol specifies task stratification, model baselines, and step caps:
+
+- **Scale & stratification:** 128 tasks across 26 apps—48 easy, 42 medium, 38 hard; 28 / 56 / 34 / 10 tasks span 1 / 2 / 3 / 4 apps.
+- **Evaluation protocol & judge:** Workflow agents share non-thinking Gemini-2.5-Pro (with different observations and call counts) while end-to-end agents use their own fine-tuned models; the main M2 evaluator uses Gemini-2.5-Flash descriptions with Gemini-2.5-Pro judgments, and step caps follow `floor(1.4 × golden steps + 1)`.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -102,10 +116,9 @@ Locator: Table 5, Appendix A.9.5 · [Source](https://arxiv.org/html/2602.06075v3
 <!-- EVIDENCE:limitations:START -->
 ## Supported conclusions and unresolved questions
 
-This executable GUI suite diagnoses memory-related behavior, not isolated memory-module quality. MTPR is confounded by difficulty and only 13 standard tasks. IRR averages 115 task-level ratios; FRR divides by first-attempt failures and weights first recovery on attempts 2/3 by 1/0.5. Judge prompts permit explaining an impossible task to count as success. The deployed evaluator has 81.2% F1 on this suite; 99% from another evaluator/dataset is not interchangeable.
+This executable GUI suite diagnoses memory-related behavior rather than ranking isolated memory modules cleanly.
 
-Main prose gives M3A 5.3 seconds/step versus Table 13 14.7 and Table 14 14.5; do not reuse prose value. Table 1 M2 SPA cost 0.028 versus prose 0.031; use table with scope. Table 1 baseline G1 F1=88.2, prose 92.5 is single-app subset Table 11. Table 6/A.5 mention 12 agents, main/Table 7 show 11. Table 9 percentages are multi-label category instances, not percentages of 128 tasks. Token normalization 9507 described as 11-agent mean, but listed per-step numbers are not consistent with that simple mean; treat as authors’ chosen threshold. Failure-analysis percentages have changing denominators and inconsistent Agent-S2 partial hallucination rates 58.2 vs 66.7; omit causal prevalence claims.
-
-Next experiment: Extend the existing 40-task ablation with actual fixed-token reruns; separate same-task retries from held-out mirror transfer, reset experience by group and disclose order. Human final-state checks and app-state validators can separate memory, vision, execution and judge errors. Pair with MemoryArena groups and Mem2ActBench argument grounding.
-IRR does not directly measure internal memory: successful tasks are assigned 100%, while unsuccessful implicit-decision tasks are assigned 0%; other cases use correctly retained information units divided by required units.
+- **What the evidence supports & metric boundary:** MTPR is confounded by difficulty across only 13 standard tasks; IRR averages 115 task ratios and is not direct internal-memory probing (successful tasks receive 100%, unsuccessful implicit-decision tasks receive 0%, others use retained/required unit ratios); FRR divides by first-attempt failures (weighting attempts 2 / 3 by 1 / 0.5); judge prompts allow explaining an impossible task to count as success, and deployed M2 attains 81.2% F1 here (not interchangeable with 99% from another evaluator or SPA-Bench).
+- **Snapshot & reporting discrepancies:** Table 2 reflects a February 2026 snapshot (not the v3 revision date); prose M3A 5.3 s/step conflicts with Table 13 (14.7) and Table 14 (14.5); Table 1 M2 SPA cost (0.028) differs from prose (0.031); Table 1 baseline G1 F1 is 88.2% while prose 92.5% is Table 11’s single-app subset; Table 6 / A.5 mention 12 agents while main / Table 7 list 11; Table 9 percentages are multi-label category instances rather than shares of 128 tasks; the 9507-token threshold is inconsistent with the simple 11-agent mean and should be treated as an author-chosen cutoff; failure-analysis denominators shift and Agent-S2 partial hallucination rates conflict (58.2 vs. 66.7).
+- **Remaining gap & next control:** Extend the 40-task ablation with true fixed-token reruns; separate same-task retries from held-out mirror transfer, resetting experience by group and disclosing order; combine human final-state checks and app-state validators to separate memory, vision, execution, and judge errors alongside MemoryArena and Mem2ActBench.
 <!-- EVIDENCE:limitations:END -->

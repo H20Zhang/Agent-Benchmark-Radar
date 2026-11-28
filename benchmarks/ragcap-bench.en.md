@@ -9,14 +9,23 @@
 [中文](ragcap-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/ragcap-bench.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2025-10†` |
+| **Core Focus** | Decomposes agentic RAG into intermediate capabilities and evaluates those capabilities independently of final-answer quality. |
+| **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Iterative agentic search` · `Answer quality` · `Retrieval quality` · `Trajectory quality` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2510.13910) · [📊 Results JSON](../data/results/ragcap-bench.json) · [📚 Citations: 5](https://www.semanticscholar.org/paper/b8aa4af01192f66c0757553dec657f457d455ab6) |
+| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-Read Sections 1–6, taxonomy, construction, metrics and experiments; appendices inspected: A–H, source datasets, error examples, all supplied generation/evaluation prompts, MCQ examples and bare-prompt results. Not performed: No dataset/code audit, no rerun; exact downstream graph values not digitized
-
-[arXiv v1, 2025-10-15](https://arxiv.org/pdf/2510.13910v1)
+- **Checked scope:** Main Sections 1–6 and Appendices A–H (taxonomy, source datasets, error examples, generation/evaluation prompts, MCQ examples, and bare-prompt results); downstream figure values were not digitized.
+- **Primary source:** [arXiv v1, 2025-10-15](https://arxiv.org/pdf/2510.13910v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -24,19 +33,28 @@ Read Sections 1–6, taxonomy, construction, metrics and experiments; appendices
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Compared with end-to-end search such as BrowseComp, RAGCap-Bench tests abstention, evidence and planning judgments on context snapshots through multiple choice. It diagnoses component capabilities rather than replacing completion rates on dynamic trajectories.
+- **Compared to prior benchmarks:** Relative to end-to-end search benchmarks such as BrowseComp, RAGCap-Bench extracts intermediate context snapshots and uses multiple choice to probe planning, evidence selection, reasoning, and noise handling in isolation.
+- **Measurement shift:** It diagnoses component judgment rather than replacing end-to-end completion rates over dynamic search trajectories.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-The benchmark constructs 255 Chinese/English multiple-choice questions from existing research queries and trajectories produced by WebThinker, HiRA, WebSailor and WebDancer. It probes planning, evidence selection, grounded reasoning and noise robustness. Planning separates convergent and divergent strategies; noise separates abstention and source reliability. GPT-4o, Qwen-Plus and DeepSeek-V3 format questions or generate error-guided distractors, followed by removal of unanimously answered easy cases and malformed items. Experts determine gold answers by majority vote. The main task selects an option set given an intermediate state rather than autonomously executing search for all 255 questions.
+RAGCap-Bench isolates four intermediate agentic-RAG capabilities on fixed trajectory snapshots as its measurement object.
+
+- **Measurement object & construction:** Using existing research queries and trajectories from WebThinker, HiRA, WebSailor, and WebDancer, the authors build 255 Chinese/English MCQs covering planning (convergent and divergent), evidence selection, grounded reasoning, and noise robustness (abstention and source reliability).
+- **Distractors & gold labels:** GPT-4o, Qwen-Plus, and DeepSeek-V3 format prompts and craft error-guided distractors; unanimously solved easy items and malformed items are pruned, and experts determine gold labels via majority vote.
+- **Task scope:** The main benchmark selects an option set from a supplied intermediate state rather than executing autonomous multi-turn search on the 255 items.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-Main Table 3 uses informative prompts with typical-error examples; Appendix Table 6 uses bare prompts. EM requires an exact option-set match. F1 is averaged per instance and then within groups; overall scores equally weight four capabilities rather than micro-averaging 255 questions. Divergent planning and noise abstention report only EM, so EM and F1 cover different subcomponents. Downstream validation has three Qwen3 sizes, 8B/32B/235B, in WebThinker and HiRA on InfoDeepSeek/BrowseComp-Zh with at most ten Google calls. A separate study samples 500 WebThinker trajectories: the three models score each step from one to ten, average across steps, and correlate with final binary correctness. There are no human process-quality gold scores.
+Interpreting Tables 3, 4, and Appendix Table 6 requires tracking the prompt variant, macro weighting, and scope of downstream validation.
+
+- **Evaluation protocol & prompts:** Main Table 3 uses informative prompts with typical error examples, whereas Appendix Table 6 uses bare prompts. EM requires exact option-set match; F1 averages per item then within groups, and overall scores equally weight four capabilities rather than micro-averaging all 255 items.
+- **Asymmetric metric coverage:** Divergent planning and noise abstention report only EM, so EM and F1 do not span identical subcomponents.
+- **Downstream & process studies:** Downstream validation tests three Qwen3 sizes (8B/32B/235B) across WebThinker and HiRA on InfoDeepSeek and BrowseComp-Zh (capped at ten Google calls). Separately, those three models rate each step (1–10) of 500 WebThinker trajectories, correlating mean step ratings with final binary correctness without human process gold labels.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -81,15 +99,17 @@ Source: Table 4; Section 4.5 · [Paper](https://arxiv.org/pdf/2510.13910v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-RAGCap exposes uneven capabilities: GPT-4o reaches 97.30% noise-abstention EM but only 10.00% exact source-reliability selection. Knowing when to abstain differs from identifying reliable sources. Prompt gains are not uniform either: Qwen3-235B overall EM rises from 46.56 to 51.57 while evidence-selection EM falls from 42.03 to 39.13. The 0.528 value from 500 trajectories is a correlation between process ratings and final correctness, not agreement with human process judgments or proof that MCQ scores replace end-to-end evaluation.
+- **Uneven component profiles:** GPT-4o achieves 97.3% noise-abstention EM yet only 10.0% exact source-reliability selection, separating refusal from reliability discrimination.
+- **Mixed prompt effects:** Adding error examples raises Qwen3-235B overall EM (46.56 to 51.57) while reducing evidence-selection EM (42.03 to 39.13).
+- **Correlation boundary:** The `r = 0.528` coefficient on 500 trajectories links model process ratings to final outcomes; it is neither human process-label agreement nor proof that MCQs replace end-to-end tests.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Multiple choice measures recognition among supplied options, not plan generation or tool execution. Option counts differ across categories, affecting exact-match difficulty. Model-consensus filtering induces model dependence, and source questions overlap in benchmark families with downstream validation, requiring sample-independence checks. Source reliability includes normative choices rather than direct truth verification. Next, use disjoint questions with fixed backbones and budgets, intervene on intermediate modules, and obtain human evidence/answer judgments to test causal diagnostic value.
-
-The paper says evidence-extraction F1 generally exceeds 70%, but informative Qwen3-32B is 62.97; retain per-model rows rather than universal prose. The strong downstream-surrogate claim relies on three model sizes and two frameworks, with Figure 4 rather than a reported broad correlation coefficient/confidence interval. Table 4 coefficients quantify evaluator ratings versus final binary correctness on 500 trajectories, not the correlation of MCQ scores with human process labels. The source-reliability prompt categorically lists promotional company pages and user-upload sites as less credible; this operational definition can penalize informative primary sources and should be visible. No inter-annotator agreement number or explicit annotator count is given for expert majority-vote labels in the reviewed paper.
+- **Limitations & confounders:** Multiple choice evaluates option recognition rather than plan synthesis or tool execution, with varying option counts across categories. Model-consensus pruning introduces model dependence, source benchmarks overlap downstream families, and the reliability rubric's normative rules (penalizing promotional company pages and user-upload sites) can downgrade valid primary sources.
+- **Source discrepancies:** Prose claims evidence-extraction F1 generally exceeds 70% even though informative Qwen3-32B scores 62.97; downstream-surrogate claims rely on Figure 4 across three sizes and two harnesses without broad correlation CIs; expert majority-vote annotator counts and inter-annotator agreement are unreported.
+- **Remaining gap & next control:** Causal diagnostic transfer on disjoint benchmarks remains unmeasured; next, intervene on intermediate modules over disjoint tasks with fixed backbones, matched budgets, and human evidence/answer audits.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [agenticragtracer](agenticragtracer.en.md) · [browsecomp-plus](browsecomp-plus.en.md)

@@ -9,14 +9,23 @@
 [中文](mudabench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-04-19†` |
+| **Core Focus** | Tests analytical question answering that requires extraction, aggregation, and quantitative reasoning across large collections of semi-structured financial documents. |
+| **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Multimodal retrieval` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.341/) · [💻 Code](https://github.com/Zhanli-Li/MuDABench) · [📦 Data](https://huggingface.co/datasets/Zhanli-Li/MuDABench) · [📚 Citations: 1](https://www.semanticscholar.org/paper/3f1e7620f1c192a1c730660100634772e59cfa54) |
+| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [Bright-Pro](bright-pro.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-Read Sections 1–6, metric formulas, algorithm, all results and limitations; appendices inspected: A.1–A.8, matched human subset, cases, data/model sources, merger strategy and complete prompts/examples. Not performed: No experiments rerun, no exact evaluation denominator reconstruction from released files
-
-[ACL 2026 Findings, pp. 6877–6898](https://aclanthology.org/2026.findings-acl.341.pdf)
+- **Checked scope:** Main Sections 1–6 (metric formulas, algorithm, results, and limitations) and Appendices A.1–A.8 (matched human subset, cases, data/model sources, merger strategy, prompts, and examples); exact per-run denominators were not reconstructed from released files.
+- **Primary source:** [ACL 2026 Findings, pp. 6877–6898](https://aclanthology.org/2026.findings-acl.341.pdf)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -24,19 +33,27 @@ Read Sections 1–6, metric formulas, algorithm, all results and limitations; ap
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Unlike multi-hop QA needing a few supporting passages, MuDABench requires extraction, calculation and aggregation across supplied document collections. It shifts toward collection coverage and computation completeness without testing archive-wide discovery.
+- **Compared to prior benchmarks:** Unlike multi-hop QA needing only a few supporting passages, MuDABench demands collection-wide extraction, normalization, and aggregation over supplied document sets.
+- **Measurement shift:** Evaluation moves from finding one evidence chain to collection coverage and computational completeness, though archive-wide document discovery remains outside scope.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-A corpus of 589 Chinese/U.S. annual reports, ESG disclosures and announcements exceeds 80,000 pages. Each analytical question receives five to thirty-eight PDFs, averaging 14.8. Metadata records ticker, fiscal year and document type; experts turn structured financial-database metrics into intermediate natural-language facts and instantiate 332 simple/complex analytical questions. The proposed workflow creates metadata-conditioned per-document question templates, extracts through single-document RAG, normalizes records into a shared flat JSON schema in batches, then generates code to analyze the complete records. It targets filtering, aggregation and cross-year computation over a specified collection rather than retrieving a few snippets.
+MuDABench defines exhaustive cross-document extraction, schema normalization, and code-based aggregation over a fixed file set as its measurement object.
+
+- **Measurement object & construction:** 589 Chinese and U.S. annual reports, ESG disclosures, and announcements (>80,000 pages) supply 5–38 PDFs per analytical task (mean 14.8); metadata tracks ticker, fiscal year, and document type, and experts convert structured financial-database metrics into intermediate facts to instantiate 332 simple and complex questions.
+- **Multi-stage workflow:** The proposed pipeline generates per-document question templates from metadata, extracts via single-document RAG, normalizes records into a flat JSON schema in batches, and generates code to filter, aggregate, and compute across all extracted rows.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-Standard RAG uses OpenAI File Search and GPT-4o-2024-11-20 with chunk budgets of 1/1.5/2/2.5 times document count, capped at fifty by the API. Workflow planning/code use DeepSeek-R1-0528, normalization V3-0324, and single-document QA mainly GPT-4.1-mini-2025-04-14 with three or five chunks per document. A separate GPT-4o large-chunk setting is not a matched-backbone budget comparison. Temperatures are zero. Kimi K2 handles final/other judgments and DeepSeek-V3.2 aligned-cell judgments. Standard-RAG process scoring takes the minimum of estimated coverage and one minus missing/error rate; workflow process scoring counts correct metric cells in aligned rows. Full accuracy requires both perfect process and correct answer; numerical judgments generally require integer digits and the first decimal place to match.
+Interpreting Tables 2, 4, and Appendix Table 5 requires separating standard-RAG and workflow backbones, chunk caps, and distinct process-score definitions.
+
+- **Standard RAG vs. workflow:** Standard RAG uses OpenAI File Search with `GPT-4o-2024-11-20` at 1 / 1.5 / 2 / 2.5 × document count (capped at 50 chunks); the workflow combines `DeepSeek-R1-0528` (planning/code), `DeepSeek-V3-0324` (normalization), and `GPT-4.1-mini-2025-04-14` (3 or 5 chunks per document), alongside a separate GPT-4o large-chunk setting (not backbone-matched). All temperatures are 0.
+- **Evaluation protocol & judges:** `Kimi K2` grades final answers and general checks while `DeepSeek-V3.2` grades aligned table cells.
+- **Divergent process metrics:** Standard-RAG process score takes `min(coverage, 1 − missing/error rate)`, whereas workflow process score measures correct metric cells across aligned rows. `Full` accuracy requires both perfect process and correct final answer, with numeric tolerance generally matching integer digits and the first decimal place.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -82,15 +99,16 @@ Source: Table 4; Section 5.3 · [Paper](https://aclanthology.org/2026.findings-a
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-More retrieved chunks improve estimated process coverage without reliably improving answers: on complex standard-RAG tasks, increasing from |D| to 2.5|D| raises process score from 0.1459 to 0.2623 while final accuracy stays 0.0482 and full accuracy falls from 0.0181 to 0.0120. Human/workflow comparisons should use the matched-subset Appendix Table 5 rather than subtracting differently scoped main-table results. In thirty diagnostic examples, independent extraction accuracy is 30.0%, below planning’s 90.0% and code’s 93.3%; this is a small-sample diagnostic, not proof that all errors are retrieval errors.
+- **Higher chunk budgets do not guarantee better answers:** Scaling complex standard RAG from `|D|` to `2.5|D|` lifts process score (0.1459 to 0.2623) while final accuracy stays flat (0.0482) and Full accuracy dips (0.0181 to 0.0120).
+- **Matched human comparisons & bottleneck signal:** Human vs. workflow gaps must rely on matched-subset Appendix Table 5 rather than subtracting differently scoped main-table scores; the 30-item audit shows extraction lagging (30.0% vs. 90.0% planning and 93.3% code), giving a diagnostic signal rather than proof that all failures are retrieval errors.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Fact granularity affects process scoring: a growth rate and two yearly values may be equivalent but counted differently, while numeric tolerance is not exact financial verification. Language, document type and length co-vary, so length correlations are not controlled causal effects. Questions come with document collections and do not establish exhaustive selection from a whole enterprise archive. Next, disclose per-run denominators/costs, match backbone and extraction budgets, intervene separately on planning/extraction, and programmatically verify key values and complete lists.
-
-Standard RAG and workflow process scores use different judge protocols and atomic units; they are diagnostic signals rather than directly matched retrieval recall. Per-configuration successful-run denominators are not explicitly listed; displayed workflow percentages cannot simply be assumed to use all 332 questions. Human performance uses a subset; Appendix A.1 provides the appropriate matched workflow comparison, unlike a direct full-main-table human gap. The paper describes public financial documents, but Appendix Table 6 also uses commercial WIND/CSMAR sources for announcements/structured gold data; distinguish public filings from gold-data provenance. Figure 8’s error case asks about 2023 while its restriction shows 2021, in addition to the narrated schema problem; it is not an isolated single-factor schema example.
+- **Limitations & confounders:** Fact granularity alters process credit (e.g., growth rate vs. two yearly values), and rounding tolerance falls short of exact financial auditing; language, filing type, and length co-vary, preventing causal length claims; and supplying each question's file set leaves archive-wide discovery untested.
+- **Source discrepancies:** Standard-RAG and workflow process scores use different atomic units and judge protocols; exact per-run successful denominators are omitted (do not assume 332 for every cell); Appendix Table 6 relies on commercial WIND/CSMAR sources alongside public filings; and Figure 8 mixes a 2023 query with a 2021 filter constraint in addition to its narrated schema bug.
+- **Remaining gap & next control:** Per-run denominators, backbone-matched budgets, and deterministic numeric verification remain unmeasured; next, publish per-run counts and costs, align backbones and extraction budgets, ablate planning vs. extraction on matched runs, and verify key values and full lists programmatically.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [t2-ragbench](t2-ragbench.en.md) · [dataspace](dataspace.en.md)

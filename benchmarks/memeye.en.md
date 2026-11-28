@@ -9,6 +9,16 @@
 [中文](memeye.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-14†` |
+| **Core Focus** | Benchmarks visual-centric agent memory across fine-grained visual evidence and temporal visual-state synthesis while checking whether visual evidence is genuinely necessary. |
+| **Evaluation Facets** | `State update` · `Multimodal memory` · `Code and research workspaces` · `Multimodal and GUI` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.15128) · [💻 Code](https://github.com/MinghoKwok/MemEye) · [📚 Citations: 9](https://www.semanticscholar.org/paper/e5766ec08844810e4772beb40fffd7c4cc3576e9) |
+| **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [Mem-Gallery](mem-gallery.en.md) · [MEMLENS](memlens.en.md) · [LongMemEval-V2](longmemeval-v2.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,19 +32,25 @@ Read the substantive content across all 46 pages: §§1–6 and Appendices A–E
 <!-- EVIDENCE:method:START -->
 ## Method and measurement
 
-Questions receive visual-granularity labels X1–X4: scene, region, individual object/person, and fine pixel detail such as small text or color. Memory-operation labels Y1–Y3 denote atomic fact retrieval, relational association across sessions, and synthesis of changing or conflicting states. Thus high-X means X3–X4, while Y3 requires handling updates and overrides. Candidate tests remove robust option-only/text-only shortcuts and minimal-caption successes; gold images check answerability. These gates use GPT-5.4-mini and GPT-5.2 across four answer rotations, followed by human adjudication (Appendix A.4).
+MemEye crosses visual evidence granularity (X1–X4) with memory operations (Y1–Y3) to separate lost visual detail from stale state timing.
 
-A fossil display’s identification tag changes between sessions. Retrieving several older photographs can favor the old tag even when the new photograph is present; the task is to read the latest valid state, not count how often a tag appears (Figure 12).
+- **Measurement object & construction:** Visual granularity X1–X4 spans scene, region, individual object/person, and fine pixel detail such as small text or color (high-X = X3–X4); memory operations Y1–Y3 cover atomic fact retrieval, cross-session relational association, and changing/conflicting state synthesis (Y3 requires updates and overrides). Candidate gates run GPT-5.4-mini and GPT-5.2 across four answer rotations to remove option/text/minimal-caption shortcuts and verify gold-image answerability, followed by human adjudication (Appendix A.4).
+- **Illustrative item:** When a fossil display’s tag changes across sessions, retrieving several older photos can bias answers toward the outdated tag even when the newer photo is present; the task requires reading the latest valid state rather than tag frequency (Figure 12).
 
 ### Measurement genealogy
 
-Mem-Gallery extends multi-session visual conversation evaluation. MemEye adds explicit evidence-granularity, visual substitution and changing-state controls. Its diagnostic contribution is separating missing details from wrong evidence timing, rather than proving that all captions are intrinsically inadequate. The next coordinate is budget-matched preservation and state selection on independently collected trajectories.
+- **Compared to prior benchmarks:** Compared with multi-session visual dialogue in Mem-Gallery, MemEye adds explicit visual-granularity, caption-substitution, and state-change controls to distinguish missing details from wrong timing rather than claiming all captions fail.
+- **Remaining gap:** Budget-matched preservation and state selection on independently collected trajectories remain unmeasured.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-There are 371 original questions, each in MCQ and open form, over 221 sessions/438 images; MCQs use four rotations. Main GPT-5.4-mini runs use temperature 0 and 128 output tokens; full-context methods cap history at 128K with FIFO truncation. Semantic RAG (SRAG) retrieves ten dialogue rounds with MiniLM text embeddings and, for visual input, SigLIP2. Text streams use GPT-5.2 captions; GPT-5.2 also judges open answers on five grades from 0 to 1. Other methods retain different encoders or iteration budgets; SimpleMem retrieves twenty memories (Appendix C).
+The evaluation protocol defines question formats, retrieval pipelines, and grading controls (Appendix C):
+
+- **Scale & formats:** 371 original questions appear in both MCQ (four answer rotations) and open forms across 221 sessions and 438 images.
+- **Evaluation protocol & retrieval:** Main GPT-5.4-mini runs use temperature 0 and 128 output tokens, with full-context capped at 128K (FIFO truncation). Semantic RAG (SRAG) retrieves 10 rounds using MiniLM text embeddings plus SigLIP2 for visual inputs; other methods retain separate encoders or budgets (SimpleMem retrieves 20 memories).
+- **Captions & judging:** Text streams rely on GPT-5.2 captions, and GPT-5.2 also grades open answers on a five-point 0–1 rubric.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -57,11 +73,15 @@ Source: [Table 2, p.8; Table 11, p.30; Table 14, p.33](https://arxiv.org/pdf/260
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-Minimal-caption filtering is not proof against arbitrary detailed captions: the task-aware control substantially narrows the gap. Macro-cell scores weight small and large cells equally. Judge validation uses one human and 71 retained predictions after excluding one borderline case; its agreement concerns binary acceptance, not full graded calibration. Recency gains in answer quality are statistically inconclusive. Image preprocessing, method-specific budgets and generated visual states limit architecture-only attribution and deployment generalization.
+Minimal-caption filtering does not rule out rich captions, while single-annotator validation and wide recency intervals bound statistical claims.
+
+- **Caption & aggregation caveats:** Task-aware captions substantially narrow the native-image gap; 12-cell macro-averaging weights unequal cell sizes equally; recency reranking’s 95% CI crosses zero, leaving answer-quality gains statistically inconclusive.
+- **Judge & external-validity limits:** Human validation uses one annotator over 71 retained predictions (excluding one borderline case) for binary acceptance rather than full five-grade calibration; preprocessing, method-specific budgets, and generated visual states limit architecture-only attribution and deployment generalization.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- EVIDENCE:next:START -->
 ## Next experiment
 
-Match original images against captions at several explicit token budgets, while freezing the answerer and judge. Cross this with supplied latest-clue and all-clue controls; separate state-location questions from genuine change-comparison questions. Report both question-weighted and cell-macro scores, plus trajectory-clustered intervals and ingestion cost.
+- **Remaining gap & budget controls:** Compare native images against captions across explicit token budgets while freezing answerer and judge.
+- **State controls & reporting:** Cross latest-clue versus all-clue controls to separate state localization from change comparison, reporting both question-weighted and cell-macro averages, trajectory-clustered intervals, and ingestion cost.
 <!-- EVIDENCE:next:END -->

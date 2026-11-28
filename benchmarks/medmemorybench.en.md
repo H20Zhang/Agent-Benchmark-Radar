@@ -9,6 +9,16 @@
 [中文](medmemorybench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-12†` |
+| **Core Focus** | Evaluates streaming accumulation, clinical-state tracking, and memory saturation over long synthetic patient-assistant histories. |
+| **Evaluation Facets** | `State update` · `Conversation and long histories` · `Answer quality` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.11814) · [💻 Code](https://github.com/AQ-MedAI/MedMemoryBench) · [📦 Data](https://huggingface.co/datasets/Cyan27/MedMemoryBench) · [📚 Citations: 1](https://www.semanticscholar.org/paper/916768bffc01cae15c7f4b913f0a0c6f66cf2fc7) |
+| **Related Benchmarks** | [GroupMemBench](groupmembench.en.md) · [LongMemEval](longmemeval.en.md) · [MEMLENS](memlens.en.md) · [StateMemBench](statemembench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,19 +32,25 @@ Read all 27 pages, main §§1–7 and Appendices A–G, including annotation qua
 <!-- EVIDENCE:method:START -->
 ## Method and measurement
 
-Twenty de-identified case-derived profiles are expanded into synthetic one-year event graphs. Patient/physician agents generate sessions, and accumulated summaries guide later simulation. High-priority facts such as allergies and contraindications seed memory-dependent queries; humans can revise inconsistent earlier dialogue after QA construction (§4).
+MedMemoryBench runs chronological checkpoint QA over simulated one-year healthcare dialogues to probe priority-sensitive clinical recall under auxiliary conversational noise.
 
-In the sleep-apnea illustration, device-use duration and a sleep-related index change across visits; a later question must connect the appropriate historical measurement with the current stage, rather than copy the latest matching phrase (Figure 3). This is a benchmark scenario, not treatment guidance. Evaluation ingests chronological sessions and asks eligible queries every ten sessions, excluding future evidence (§5).
+- **Measurement object & construction:** Twenty de-identified case-derived profiles expand into synthetic one-year event graphs simulated by patient/physician agents guided by running summaries; high-priority facts (allergies, contraindications) seed memory-dependent queries, with post-QA human revision for earlier inconsistencies (§4). Evaluation ingests sessions chronologically and asks eligible questions every ten sessions while excluding future evidence (§5).
+- **Illustrative item:** In the sleep-apnea case, device usage and sleep indices evolve across visits so later questions must link the right historical measurement to the current stage rather than copy the latest match (Figure 3; benchmark scenario, not clinical guidance).
 
 ### Measurement genealogy
 
-LoCoMo contributes a noise-injection preliminary test; LongMemEval and MemoryAgentBench supply prior updating/streaming coordinates. MedMemoryBench applies these concerns to medically structured histories with heterogeneous fact priority. Its novelty is this domain-specific combination, not evidence that all earlier memory benchmarks were static or noise-free.
+- **Compared to prior benchmarks:** Compared with LoCoMo’s noise-injection test and updating/streaming benchmarks (LongMemEval, MemoryAgentBench), MedMemoryBench brings these challenges into medically structured histories with heterogeneous fact priority.
+- **Boundary:** Its contribution is this domain-priority combination rather than claiming prior memory benchmarks were static or noise-free.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-There are 2,020 sessions, 15,988 turns and 1,939 questions; Mixed adds roughly 200 auxiliary sessions per profile, including general-health and family-proxy dialogue. Six tasks cover Entity Exact Match (EEM), Temporal Location Accuracy (TLA), State Update Accuracy (SUA), Multiple Choice (MQ), Inference Generation (IG), and Multi-hop Clinical Deduction (MCD), using exact string/option matching or binary judging. Main systems share GPT-5.1, BGE-small-v1.5, default top-5 and chunk size 4,096; T=0.3 and output cap 10,240. Raw-history control has 128K context. MCD requires node/causal coverage ≥0.75, chain completeness ≥0.7 and the correct conclusion. Repetitions, confidence intervals and exact checkpoint weighting are not supplied.
+The evaluation protocol specifies corpus volume, six task categories, and shared model controls:
+
+- **Scale & modes:** 2,020 sessions, 15,988 turns, and 1,939 questions; Mixed adds ~200 auxiliary sessions per profile (general health and family-proxy dialogue).
+- **Six tasks & thresholds:** Entity Exact Match (EEM), Temporal Location Accuracy (TLA), State Update Accuracy (SUA), Multiple Choice (MQ), Inference Generation (IG), and Multi-hop Clinical Deduction (MCD), scored by exact match or binary judging; MCD requires node/causal coverage ≥ 0.75, chain completeness ≥ 0.7, and the correct conclusion.
+- **Evaluation protocol & models:** Main systems share GPT-5.1, BGE-small-v1.5, default top-5, 4,096-token chunks, `T=0.3`, and a 10,240-token output cap (raw-history control uses 128K); repetitions, confidence intervals, and exact checkpoint weighting are omitted.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -56,11 +72,15 @@ Source: [Table 2, p.7; Appendix D.2, p.25](https://arxiv.org/pdf/2605.11814v1)
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-Table 2 Avg. reproduces an unweighted mean of six task accuracies, not a verified pooled accuracy over 1,939 queries. Letta narrowly trails raw history in Efficient; gains in some Mixed cells mean degradation is not universal per task. Appendix E buffers HippoRAG-v2 until a final-session index call, leaving its checkpoint behavior unresolved; MIRIX and ReMem also receive substantial adaptations. Annotation staff are identified as medical-division engineers, without explicit clinician credentials. Human agreement is 87.5% on 200 judged outputs, with weaker inference-generation agreement. Hallucination is non-refusal among incorrect answers, not harm per encounter. No clinical efficacy or deployment safety follows.
+Aggregation conventions, substantial baseline adaptations, and non-clinical annotator credentials restrict clinical efficacy or deployment-safety claims.
+
+- **Aggregation & adaptation caveats:** Table 2 Avg. reproduces an unweighted mean of six task accuracies rather than pooled accuracy over 1,939 items; Letta trails raw history slightly in Efficient while some Mixed cells rise, ruling out universal degradation; Appendix E buffers HippoRAG-v2 until a final-session index call (leaving checkpoint behavior unresolved), and MIRIX / ReMem receive major adaptations.
+- **Validation & clinical boundary:** Annotators are medical-division engineers without explicit clinician credentials, with 87.5% human agreement on 200 outputs (weaker on inference generation); hallucination measures non-refusal among incorrect answers rather than harm per encounter.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- EVIDENCE:next:START -->
 ## Next experiment
 
-Audit checkpoint traces to prove each method has indexed only available history and aligns Mixed/Efficient queries at equivalent clinical states. Hold query evidence fixed, vary noise separately from history length, and add oracle retrieval at every checkpoint. Report patient-cluster uncertainty and separate stale-state, proxy-person confusion, missing evidence and medically plausible alternative reasoning.
+- **Remaining gap & checkpoint audit:** Audit checkpoint traces to verify each method indexes only currently visible history and aligns Mixed/Efficient queries at identical clinical states.
+- **Factor isolation & clustering:** Hold query evidence fixed while varying noise separately from length, add oracle retrieval per checkpoint, and report patient-clustered uncertainty separating stale state, proxy confusion, missing evidence, and medically plausible alternatives.
 <!-- EVIDENCE:next:END -->

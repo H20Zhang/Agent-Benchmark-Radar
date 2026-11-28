@@ -9,14 +9,23 @@
 [中文](merrin.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-04-15†` |
+| **Core Focus** | Evaluates search agents that must infer the needed modality, retrieve noisy or conflicting multimodal web evidence, and perform multi-hop reasoning. |
+| **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Iterative agentic search` · `Live and evolving corpora` · `Multimodal retrieval` · `Reliability and robustness` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2604.13418) · [💻 Code](https://github.com/HanNight/MERRIN) · [📚 Citations: 2](https://www.semanticscholar.org/paper/13ae8d5aff5aa23ecc8b704711dbfe5e3120e2ba) |
+| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [VisDocAgentBench](visdocagentbench.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-Read Sections 1–6, all three search settings, gold-evidence interventions and human analysis; appendices inspected: A–E, limitations, annotation, setup, judge/human prompts and video-tool ablation. Not performed: No rerun, implementation audit or reconstruction of human/URL aggregation denominators
-
-[arXiv v1, 2026-04-15](https://arxiv.org/pdf/2604.13418v1)
+- **Checked scope:** Main Sections 1–6 (all three search settings, gold-evidence interventions, and human analysis) and Appendices A–E (limitations, annotation, setup, judge/human prompts, and video-tool ablation); human/URL aggregation denominators were not reconstructed.
+- **Primary source:** [arXiv v1, 2026-04-15](https://arxiv.org/pdf/2604.13418v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -24,19 +33,27 @@ Read Sections 1–6, all three search settings, gold-evidence interventions and 
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Compared with BrowseComp’s web-text clues, MERRIN asks systems to discover the need for image, video or audio evidence. It adds modality discovery to open search, while shared multimodal tools complicate backbone attribution.
+- **Compared to prior benchmarks:** Relative to BrowseComp's web-text search, MERRIN requires agents to infer when image, video, or audio evidence is needed and retrieve it from the open web.
+- **Measurement shift:** It introduces implicit modality discovery to open search, though shared multimodal helper tools complicate single-backbone attribution.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-The 162 human-reviewed questions use natural language without directly specifying an attached modality, require non-text evidence for at least one step, and have a unique short answer. One hundred twenty are newly authored, thirty-seven extend SealQA and five ChartMuseum. Independent reviewers attempt text-only Google search and then up to twenty adversarial searches with known answers to screen out shortcuts; browsing-enabled ChatGPT also screens difficulty. Sources include text, images, video/audio and tables, and 119 questions combine multi-hop reasoning with cross-modal conflict.
+MERRIN defines implicit modality discovery and cross-modal web evidence synthesis as its primary measurement object.
+
+- **Measurement object & construction:** 162 human-reviewed natural-language questions omit explicit modality hints, require non-text evidence for at least one step, and have unique short answers (120 newly authored, 37 extending SealQA, 5 extending ChartMuseum).
+- **Shortcut screening & composition:** Independent reviewers run text-only Google searches plus up to 20 adversarial known-answer searches to strip text shortcuts, alongside browsing ChatGPT difficulty screening; sources cover text, images, video/audio, and tables, with 119 items combining multi-hop reasoning and cross-modal conflict.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-Settings are no search, model-native search and a smolagents multimodal agent. The latter uses Serper search and Gemini-3-Flash-powered visit_webpage/watch_video tools to interpret pages and YouTube video/audio, so text-only Qwen agents also receive mediated multimodal information. Final grading uses a BrowseComp-style answer-equivalence prompt; the exact judge model is not explicit in the reviewed setup, while a fifty-example human check finds all judgments correct. Main scores are means±standard deviations over three runs on 162 questions, not confidence intervals. Native tool coverage, context limits and platform timeouts differ, preventing matched-budget or single-retriever attribution.
+Interpreting Tables 4 and 7 requires keeping search regimes, mediated multimodal tools, and three-run SD reporting explicit.
+
+- **Evaluation protocol & helper tools:** Runs compare no search, native search, and a `smolagents` multimodal agent using Serper plus `Gemini-3-Flash`-backed `visit_webpage`/`watch_video` tools—giving text-only models (such as Qwen) mediated multimodal perception.
+- **Grading & variance:** Grading uses a BrowseComp-style equivalence prompt (exact judge model omitted in reviewed setup; 50-item human audit shows 100% agreement); main figures report 3-run means ± SD on 162 items, not confidence intervals.
+- **Budget boundary:** Native tool support, context caps, and platform timeouts vary across systems, preventing matched-budget or single-retriever causal claims.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -70,15 +87,16 @@ Source: Table 4; Section 4.3 · [Paper](https://arxiv.org/pdf/2604.13418v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-Gemini-3.1-Pro scores 29.0% with native search, 37.5% after adding video processing and 40.1% with the full multimodal agent, making tool availability a material condition. Gold URLs yield 45.5%, and direct gold multimodal inputs 47.7%, leaving substantial errors. However, the 40.1→47.7 contrast changes sources, distractors, tool execution and reasoning format together; its 7.6-point difference is not a mathematical upper bound on search error. Human time gains and over-exploration patterns are observational rather than proof that stronger models intrinsically waste compute.
+- **Tooling drives substantial gains:** `Gemini-3.1-Pro` rises from 29.0% (native search) to 37.5% (+ video tool) and 40.1% (full multimodal agent), showing that modality tooling and orchestration are primary drivers.
+- **Gold-evidence ceiling remains leaky & multi-factor:** Even gold URLs (45.5%) and direct gold inputs (47.7%) leave heavy errors; because 40.1 → 47.7 changes sources, noise, tooling, and prompting jointly, the 7.6-point gap is not a strict upper bound on search error, and human time-gain/over-exploration patterns remain observational.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Twenty searches cannot exhaustively rule out text shortcuts, and web drift/Google rankings affect reproducibility. Added Gemini tools supply video/audio interpretation absent from native search, mixing external-model capability into gains; platform timeouts also affect product scores. Annotated URLs are not exhaustive, so low overlap does not automatically imply useless or incorrect sources. Next, fix time snapshots, task subsets, tool interpreters and budgets, intervene separately on source selection and understanding, and report timeout/failure handling and visited-URL scope explicitly.
-
-Human evaluation is described as fifty questions, yet 71.4% and 59.2% are not integer fractions of fifty; exclusions, per-rater averaging or another effective denominator are not explained. Table 3 agent accuracy is 40.1, matching the full-set headline, and native accuracy 30.9 differs from Table 2’s 29.0. The exact common question set for the human/agent comparison is not explicit. URL-overlap prose/caption says visited URLs, while discussion attributes low precision to all URLs encountered; with 63.6 encountered versus 3.5 visited per question, this scope difference is material. The text calls gold-prompting gain an upper bound on search limitations, but the intervention also removes agent orchestration and changes multimodal presentation. Text is called the dominant dataset modality in one sentence despite listed image share 35.9% exceeding text 31.4%.
+- **Limitations & confounders:** Twenty adversarial searches cannot exhaustively rule out text shortcuts, and live web drift/Google rankings hinder reproducibility; Gemini helper tools blend external capability into gains, platform timeouts affect scores, and annotated gold URLs are not exhaustive.
+- **Source discrepancies:** Human evaluation cites 50 questions yet 71.4% and 59.2% are not integer multiples of 1/50; Table 3 matches full-set agent accuracy (40.1%) while native accuracy (30.9%) differs from Table 2 (29.0%), leaving the shared human/agent subset unclear; URL-overlap prose mixes visited URLs (3.5/query) with all encountered URLs (63.6/query); and one sentence calls text dominant even though image share (35.9%) exceeds text (31.4%).
+- **Remaining gap & next control:** Frozen-snapshot, single-factor interventions remain unmeasured; next, pin web snapshots, shared subsets, tool interpreters, and budgets, separate source selection from multimodal comprehension, and log timeout handling and visited-URL scope explicitly.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [mc-search](mc-search.en.md) · [browsecomp](browsecomp.en.md)

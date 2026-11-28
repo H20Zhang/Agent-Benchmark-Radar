@@ -9,6 +9,16 @@
 [中文](locomo-plus.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-02-11` |
+| **Core Focus** | Evaluates cognitive memory where agents must retain and apply latent user constraints even when later cues are semantically disconnected. |
+| **Evaluation Facets** | `Long-term recall` · `User state and personalization` · `Conversation and long histories` · `Retrieval quality` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1150/) · [💻 Code](https://github.com/xjtuleeyf/Locomo-Plus) · [📚 Citations: 8](https://www.semanticscholar.org/paper/301809842a80f6231a8d00883f92290b62e65d97) |
+| **Related Benchmarks** | [InMind](inmind.en.md) · [MemoryArena](memoryarena.en.md) · [PerMemSafe](permemsafe.en.md) · [ImplicitMemBench](implicitmembench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,19 +32,25 @@ Read all 16 proceedings pages, pp.25085–25100: §§1–7, limitations, Appendi
 <!-- EVIDENCE:method:START -->
 ## Method and measurement
 
-The pipeline generates short cue dialogues, manually screens their memory relevance, generates semantically distant triggers, filters overlap with BM25/MPNet, and inserts validated pairs into LoCoMo histories after a gap. Questions do not announce a memory-test category (§4).
+LoCoMo-Plus injects semantically distant cue–trigger pairs into long conversations to test whether models apply prior constraints without direct reminders.
 
-A user who earlier wanted fewer distractions while preparing for an exam later asks about starting a television series. The response should use the earlier goal without a direct reminder (§1). The cognitive judge labels explicit cue acknowledgment or adaptation as correct, and generic cue-ignoring responses as wrong (Table 7).
+- **Measurement object & construction:** The pipeline generates short cue dialogues, screens memory relevance manually, generates semantically distant triggers filtered for overlap with BM25 / MPNet, and inserts validated pairs into LoCoMo histories after a gap without disclosing the test category (§4).
+- **Illustrative item & rubric:** A user who earlier wanted fewer exam distractions later asks about starting a TV series (§1); the cognitive judge marks explicit cue acknowledgment or adaptation as correct and generic cue-ignoring replies as wrong (Table 7).
 
 ### Measurement genealogy
 
-This is a direct extension of LoCoMo: the new coordinate is a weak semantic link between historical cue and present trigger, rather than an additional factual question type. Its next boundary is distinguishing appropriate application from merely mentioning a memory, including cases where a former goal has changed or no longer applies.
+- **Compared to prior benchmarks:** As a direct extension of LoCoMo, the new coordinate is a weak semantic link between historical cue and current trigger rather than another factual question type.
+- **Remaining gap:** Separating appropriate application from mere cue mention—including obsolete or revised goals—remains unmeasured.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-Context-only models receive full conversations. RAG retrieves top-5 segments; RAG and memory-system responses use GPT-4o. Gemini-2.5-Flash is the main judge; GPT-4o provides a judge check. Cognitive/temporal/adversarial labels are binary, while factual/commonsense labels allow partial credit. The final cognitive denominator, partial-credit weights, inference temperature, token caps and repeat counts are not specified. Generation uses temperature 0.7, 256 output tokens and 50 samples per relation type; these are not evaluation budgets (§6; Appendices A–B).
+The evaluation protocol specifies context budgets, judge roles, and unspecified parameters (§6; Appendices A–B):
+
+- **Context & answerer:** Context-only models receive full conversations; RAG retrieves top-5 segments, and GPT-4o answers for RAG and memory systems.
+- **Evaluation protocol & grading:** Gemini-2.5-Flash is the main judge with GPT-4o as a check; cognitive, temporal, and adversarial items are binary while factual/commonsense allow partial credit.
+- **Unspecified controls vs. generation settings:** Final cognitive denominator, partial-credit weights, inference temperature, token caps, and repeat counts are unstated; generation settings (temperature 0.7, 256 output tokens, 50 samples per relation) are not evaluation budgets.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -55,11 +71,15 @@ Source: [Table 1, p.25090 (PDF p.6)](https://aclanthology.org/2026.acl-long.1150
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-The factual-to-cognitive gap changes tasks and grading criteria; it is not an isolated storage or retrieval effect. Cross-judge stability in Table 3 concerns factual aggregates. Human-agreement sample size and the normalized agreement formula are absent. Appendix B reports camera-ready judge discrepancies under investigation. Cognitive awareness does not establish optimal advice, calibrated uncertainty, or protection from stale-constraint overuse.
+The factual-to-cognitive drop combines task and rubric changes, while cognitive-subset judging lacks complete calibration.
+
+- **Attribution & judge caveats:** The gap is not an isolated storage or retrieval effect; Table 3 cross-judge stability covers factual aggregates, human-agreement sample size and normalized formula are omitted, and Appendix B flags camera-ready judge discrepancies under investigation.
+- **Score ceiling:** Cognitive cue awareness does not establish optimal advice, calibrated uncertainty, or protection against over-applying stale constraints.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- EVIDENCE:next:START -->
 ## Next experiment
 
-Create direct-cue, distant-cue and explicitly obsolete-cue variants for the same histories. Hold answerer and evidence budget fixed; score retrieval, acknowledgment, appropriate adaptation and over-application separately. Use blinded human judgments and a frozen evaluator on the cognitive subset.
+- **Remaining gap & controls:** Build direct-cue, distant-cue, and explicitly obsolete-cue variants over identical histories while holding answerer and evidence budget fixed.
+- **Granular & blinded checks:** Score retrieval, acknowledgment, appropriate adaptation, and over-application separately using blinded human judgments and a frozen evaluator on the cognitive subset.
 <!-- EVIDENCE:next:END -->

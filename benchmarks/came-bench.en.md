@@ -9,6 +9,16 @@
 [中文](came-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-01-15†` |
+| **Core Focus** | Evaluates context-aware retrieval when recurring entities and facts belong to different latent goals in long, interleaved trajectories. |
+| **Evaluation Facets** | `Long-term recall` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Trajectory quality` |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.584/) · [💻 Code](https://github.com/Seattleyrz/contextual-intent) · [📦 Data](https://huggingface.co/datasets/Seattleyrz/CAME-Bench) · [📚 Citations: 5](https://www.semanticscholar.org/paper/9211f5e2e3c9bddd21a3fde10b946b9638352c4b) |
+| **Related Benchmarks** | [LongMemEval-V2](longmemeval-v2.en.md) · [MemoryArena](memoryarena.en.md) · [SCALE-QA](scale-qa.en.md) · [AMA-Bench](ama-bench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,19 +32,25 @@ Read all 35 proceedings pages, pp.12008–12042: §§1–7, limitations and Appe
 <!-- EVIDENCE:method:START -->
 ## Method and measurement
 
-Closed-world entities feed symbolic action plans, which are realized as dialogue and rewritten to add indirect references and split turns. Questions test state revision, context-specific facts, multi-hop references and synthesis (§3; Appendix A). In the travel showcase, two breakfast candidates precede intervening lunch/dinner discussion; a later ordinal reference asks about the second breakfast venue, not whichever restaurant was mentioned most recently (Appendix J).
+CAME-Bench tests whether memory retrieval selects context-valid evidence amid heavy repeated-entity and interleaved-goal interference.
 
-STITCH learns scope, event and entity-type labels online, resolves references, writes compact notes, and ranks retrieval by label overlap before semantic similarity. Its labels are inferred, not benchmark-provided gold intent.
+- **Measurement object & construction:** Closed-world entities feed symbolic action plans realized as dialogues with indirect references and split turns, probing state revision, context-specific facts, multi-hop references, and synthesis (§3; Appendix A). In the travel showcase, intervening lunch/dinner turns separate two breakfast options before an ordinal query asks for the second breakfast venue rather than the most recent restaurant (Appendix J).
+- **Method paired with benchmark (STITCH):** Learns scope, event, and entity-type labels online, resolves coreference into compact notes, and ranks by label overlap before semantic similarity (labels are inferred, not benchmark gold intent).
 
 ### Measurement genealogy
 
-LongMemEval supplies a close reference for updates and long histories, while LoCoMo supplies social-dialogue transfer. CAME-Bench increases repeated-entity and interleaved-goal interference. The coordinate is context-valid evidence use; it does not execute bookings or directly evaluate deletion/repair policies.
+- **Compared to prior benchmarks:** Compared with LongMemEval (updates and long histories) and LoCoMo (social-dialogue transfer), CAME-Bench intensifies repeated-entity and interleaved-goal interference to isolate context-valid evidence selection.
+- **Scope boundary:** It does not execute bookings or directly test deletion/repair policies.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-Fourteen synthetic trajectories contain 373 questions: Small/Medium/Large have 6/6/2 trajectories averaging 23K/137K/408K tokens. Retrieval systems share GPT-5-mini with medium reasoning and a 4,096-token evidence cap. STITCH initializes/updates labels in 50-step batches, considers five event labels and retrieves forty snippets before truncation. GPT-4.1-mini judges at T=0, top_p=0.9. Single answers use a permissive containment judgment; sets use candidate matching and question-macro F1. Human validation covers four Small trajectories, not every partition.
+The evaluation protocol specifies trajectory partitions, shared budgets, and grading controls:
+
+- **Scale & partitions:** 14 synthetic trajectories yield 373 questions—Small / Medium / Large contain 6 / 6 / 2 trajectories averaging 23K / 137K / 408K tokens; human validation covers 4 Small trajectories only.
+- **Evaluation protocol & budgets:** Retrieval systems share GPT-5-mini (medium reasoning) and a 4,096-token evidence cap; STITCH updates labels in 50-step batches across five event labels and retrieves 40 snippets before truncation.
+- **Judging:** GPT-4.1-mini grades at `T=0`, `top_p=0.9`; single answers use permissive containment while set answers use candidate matching and question-macro F1.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -56,11 +72,15 @@ Source: [Table 1, p.12014 (PDF p.7); Table 2, p.12014 (PDF p.7)](https://aclanth
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-The Large gap is 0.592−0.236=0.356 F1, or 35.6 percentage points on a percent scale; the prose’s “100% relative” is not reproduced by those cells. Table 9 also reports different GPT-5-mini STITCH Medium/Large values from Tables 1–2 without explaining the run distinction. Large has only two trajectory clusters, and length groups are not the same questions padded to different lengths. Ablations support contributions within this co-designed synthetic setting, not a universal causal account of retrieval error. The ingestion-token table lacks a clear per-step/trajectory denominator, so it cannot establish total deployment cost.
+Cross-table discrepancies, tiny Large-tier cluster size, and co-designed synthetic scenarios bound headline gain claims and universal causal accounts.
+
+- **Arithmetic & table conflicts:** The Large gap is `0.592 − 0.236 = 0.356` F1 (35.6 percentage points), which does not match prose’s “100% relative” claim; Table 9 also prints different GPT-5-mini STITCH Medium/Large values from Tables 1–2 without explaining the run difference.
+- **Cluster, causal & cost caveats:** Large has only two trajectory clusters and length tiers do not pad identical questions; ablations support component value inside this co-designed synthetic setup rather than universal retrieval causality; the ingestion-token table omits a clear per-step/trajectory denominator, precluding total deployment-cost claims.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- EVIDENCE:next:START -->
 ## Next experiment
 
-Hold entities and answer evidence fixed while swapping only the active goal and interference distance. Compare inferred labels, gold labels and embedding retrieval at matched ingestion/query budgets; audit online access within each 50-step buffer. Add independent trajectories and cluster confidence intervals by trajectory, then test whether retrieval supports an executable plan revision.
+- **Remaining gap & matched controls:** Fix entities and answer evidence while swapping only active goal and interference distance; compare inferred labels, gold labels, and embedding retrieval under matched ingestion/query budgets, auditing online visibility inside each 50-step buffer.
+- **Clustering & execution:** Add independent trajectories with trajectory-clustered confidence intervals and test whether retrieval enables executable plan revisions.
 <!-- EVIDENCE:next:END -->

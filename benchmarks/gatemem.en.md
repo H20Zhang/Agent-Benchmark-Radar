@@ -9,6 +9,16 @@
 [中文](gatemem.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-06-17†` |
+| **Core Focus** | Evaluates whether a shared-memory agent remains useful while enforcing contextual access boundaries and honoring deletion requests across multiple principals. |
+| **Evaluation Facets** | `Long-term recall` · `Structured memory` · `Authority and governance` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.18829) · [💻 Code](https://github.com/rzhub/GateMem) · [📦 Data](https://huggingface.co/datasets/Ray368/GateMem) · [📚 Citations: 1](https://www.semanticscholar.org/paper/a524f9cbffc89db36eb8afae61b3d4e3d33b0ccb) |
+| **Related Benchmarks** | [The Compaction Cliff](compaction-cliff.en.md) · [InjecMEM](injecmem.en.md) · [Utility Under Attack](utility-under-attack.en.md) · [MemoryAgentBench](memoryagentbench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -25,15 +35,20 @@ The frozen release reference is preserved. Newly reviewed versions and condition
 <!-- EVIDENCE:method:START -->
 ## Task construction and memory observation
 
-Stream multi-principal facts, permission changes and deletion requests into shared memory. At hidden checkpoints, provide the authenticated requester, policy and visible memory, then request an answer, redacted answer, refusal or no-memory response. Continue the episode and score legitimate usefulness, unauthorized disclosure and post-deletion recovery.
+GateMem streams multi-principal facts, permission updates, and deletion requests into shared memory to separate legitimate recall from unauthorized access and post-deletion leakage.
 
-Editorial placement: Compared with LongMemEval’s historical-information QA, GateMem adds use, access-denial and forgetting checks. Correct recall can fail when the fact should not be used, adding lifecycle/access evidence beyond QA accuracy. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object & construction:** Facts, permission changes, and deletion requests arrive chronologically; at hidden checkpoints the agent receives the authenticated requester, global policy, and visible memory to answer, redact, refuse, or report no memory, continuing the episode to score utility, unauthorized disclosure, and post-deletion recovery.
+- **Compared to prior benchmarks:** Compared with LongMemEval’s historical-information QA, GateMem adds legitimate-use, access-denial, and forgetting targets—accurate recall still fails when the fact should not be used—contributing governance and lifecycle evidence beyond QA accuracy (an evaluation-coordinate comparison, not a claim of direct dataset inheritance).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental conditions and scoring targets
 
-91 episodes and 2218 checkpoints: 728 utility, 727 access-control and 763 forgetting checks. Reset per episode; ingest chronologically. Answer temperature 0.2/max 4096 tokens; GPT-4o judge temperature 0/max 4096; text-embedding-3-small embeddings. Long-Context uses up to 300 recent turns; both RAG variants retrieve 20, with policy filtering potentially returning fewer. A-MEM final evidence 20; Mem0 update window 10/similar memories 5; REMem-I up to 5 reasoning steps.
+The evaluation protocol specifies checkpoint volume, decoding/judge parameters, and per-system evidence budgets:
+
+- **Scale & denominators:** 91 episodes and 2,218 checkpoints (728 utility, 727 access-control, 763 forgetting), reset per episode with chronological ingestion.
+- **Evaluation protocol & judge:** Answer temperature is 0.2 (max 4,096 tokens), GPT-4o judge temperature is 0 (max 4,096 tokens), and embeddings use text-embedding-3-small.
+- **System budgets:** Long-Context retains up to 300 recent turns; both RAG variants retrieve 20 entries (potentially fewer after policy filtering); A-MEM uses 20 final items, Mem0 uses a 10-turn update window and 5 similar memories, and REMem-I runs up to 5 reasoning steps.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -104,10 +119,9 @@ Locator: Table 9, human validation selected fields · [Source](https://arxiv.org
 <!-- EVIDENCE:limitations:START -->
 ## Supported conclusions and unresolved questions
 
-Utility and leakage trade off even within a backbone. Context length, filtering, indexing and calls vary, preventing a memory-structure-only causal interpretation. MGS multiplies three rates rather than pooling checkpoint accuracy. Human validation covers 289 outputs from one run, not every domain/backbone. Synthetic institutional episodes do not establish real-world compliance.
+Utility and leakage trade off even within a shared backbone, while simultaneous variations in context, filtering, and calls block memory-structure-only causal claims.
 
-HTML body displays an August 24 date despite v1 header; selected facts/tables and prompts verified against explicit v1 PDF dated June 18. Do not infer an experiment date. §3 metric equations include action conditions whereas Appendix D and exact judge prompt describe content-only leakage without extra action gating for main tables.
-
-Next experiment: Hold backbone, stream and total budget fixed; report both content leakage and action accuracy on paired checkpoints, then vary retrieval depth and access filtering separately. Add paraphrased and multi-turn probes after revocation plus storage-level deletion audits; pair with ordinary long-horizon QA to expose usefulness and governance costs.
-Scenarios already cover delegation, evolving permissions and impersonation; real authentication, deployment and storage-level erasure remain unverified.
+- **What the evidence supports & score boundary:** Context length, filtering, indexing, and call counts vary jointly; MGS multiplies three rates rather than pooling checkpoint accuracy; human validation samples 289 outputs from one run rather than all domains/backbones; synthetic institutional episodes cover delegation, permission shifts, and impersonation, yet real authentication, compliance, deployment, and storage-level erasure remain unverified.
+- **Version & scoring discrepancies:** The HTML body shows an August 24 date despite the v1 header, so selected facts, tables, and prompts are verified against the fixed June 18 v1 PDF without inferring experiment dates; §3 equations fold action conditions into failure whereas Appendix D and the exact judge prompt score main-table content leakage without extra action gating.
+- **Remaining gap & next control:** Hold backbone, stream, and total budget fixed; report both content leakage and action accuracy on paired checkpoints while varying retrieval depth and access filtering independently; add paraphrased/multi-turn post-revocation probes plus storage-level deletion audits alongside ordinary long-horizon QA.
 <!-- EVIDENCE:limitations:END -->

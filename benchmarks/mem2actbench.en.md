@@ -9,6 +9,16 @@
 [中文](mem2actbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07†` |
+| **Core Focus** | Evaluates whether long-term memory is proactively used for tool selection and parameter grounding during tool-based assistant actions. |
+| **Evaluation Facets** | `Memory-driven action` · `User state and personalization` · `Conversation and long histories` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` · `Trajectory quality` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.370/) · [💻 Code](https://github.com/Cantaloupe-M/Mem2ActBench) · [📚 Citations: 26](https://www.semanticscholar.org/paper/c8e2417a59515b4f74dec06f631cc0a2280cbf60) |
+| **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [PAST-Bench](past-bench.en.md) · [DynamicMem](dynamicmem.en.md) · [GroupMemBench](groupmembench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -26,15 +36,19 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-Merge tool-use dialogue and conversational noise, extract entity-bound facts, resolve local conflicts and topologically order memory updates. Generate gold calls first, then hide memory-derived arguments in the final query; lexical and model filters reject obvious leakage.
+Mem2ActBench tests whether an agent can populate hidden tool-call arguments from noisy multi-session dialogue once the target tool is already provided.
 
-Editorial placement: Compared with historical-fact QA such as LoCoMo, Mem2ActBench requires history-grounded tool arguments. Because the main setting supplies the correct tool, its added coordinate is argument grounding rather than tool selection or full execution success. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object & construction:** Tool-use dialogues and chitchat noise are merged to extract entity-bound facts, resolve local conflicts, and topologically order memory updates; gold calls are generated first and memory-derived arguments are hidden in the final query, with lexical and model filters rejecting obvious leakage.
+- **Compared to prior benchmarks:** Compared with historical-fact QA such as LoCoMo, Mem2ActBench requires grounding history into tool arguments; because the main protocol supplies the correct tool, the added coordinate is argument grounding rather than tool selection or end-to-end execution (an evaluation-coordinate comparison, not a claim of direct dataset inheritance).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-400 generated tasks; evaluation uses 429 evidence-containing sessions in original order. Seven memory frameworks share Qwen2.5-Instruct backbones at 7B/32B/72B, temperature 0; BGE-M3 embeddings for retrieval. Main table supplies the target tool. History-chain construction uses Qwen3-Next-80B-A3B-Instruct; reverse queries use Kimi-K2-Thinking.
+The evaluation protocol defines task scale, shared backbones, and data-construction models:
+
+- **Scale & session subset:** 400 generated tasks are evaluated over 429 evidence-containing sessions in original order (drawn from a 2,029-session construction corpus).
+- **Evaluation protocol & models:** Seven memory frameworks share Qwen2.5-Instruct backbones (7B / 32B / 72B) at temperature 0 with BGE-M3 retrieval, and the main table supplies the target tool; Qwen3-Next-80B-A3B-Instruct builds history chains and Kimi-K2-Thinking generates reverse queries.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -89,10 +103,9 @@ Locator: ACL final Table 2 · [Source](https://aclanthology.org/2026.acl-long.37
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-The argument metric and selected diagnostics show headroom in evidence use. Main results cannot establish autonomous tool choice or execution quality. Synthetic conflict removal, model-dependent leakage screening, unreported F1 aggregation and unresolved TA semantics limit stronger conclusions.
+Argument metrics and diagnostics reveal clear headroom in evidence use, yet conflicting metric definitions and an unverified evaluator constrain stronger execution claims.
 
-§4.1 defines TA as correct tool plus exact all-argument match; Table 3 reports TA 87–97% with parameter F1 of 14–36, while §5.4 separately names TSA(tool only) and EM(tool plus all arguments). Do not silently relabel or certify TA; unresolved evaluator gap. Table 4 column Recall@k contains 1/5/10 retrieval depths, not measured recall. Table 4 and Table 5 do not clearly name backbone/configuration; omit from fully conditioned primary comparison until verified. Abstract/Table 1 average 12 turns versus §3.4 average 13. Report approximately 12–13 or avoid precise average. Table 1 session/token definitions mix corpus totals and per-session statistics; do not claim each query sees 2029 sessions/3238 total tokens.
-
-Next: First verify the released evaluator against hand-scored calls. Then fix backbone/schema/budget and compare gold versus retrieved evidence with hidden versus supplied tool identity. Track exact argument match and real execution separately; pair with MemoryArena for closed-loop utility.
-The construction corpus contains 2029 sessions, while evaluation uses 429 evidence-containing sessions. Queries may explicitly mention earlier preferences; they hide parameter values rather than every cue to memory use.
+- **What the evidence supports & score boundary:** Main results do not establish autonomous tool choice or execution quality; queries may still explicitly reference earlier preferences (hiding parameter values rather than all cues to memory use), and synthetic conflict removal, model-based leakage screening, and unstated F1 aggregation limit generalization.
+- **Metric & table ambiguities:** §4.1 defines TA as correct tool plus exact all-argument match, yet Table 3 lists TA 87–97% alongside parameter F1 of 14–36 while §5.4 separates TSA (tool only) and EM (tool plus all arguments)—TA is therefore not certified here. Table 4’s `Recall@k` column reports retrieval depths 1/5/10 rather than measured recall, and Tables 4–5 omit clear backbone labels. Average turns conflict between 12 (Abstract/Table 1) and 13 (§3.4), and Table 1 mixes corpus totals with per-session stats (do not claim each query sees 2,029 sessions / 3,238 total tokens).
+- **Remaining gap & next control:** Verify the released evaluator against hand-scored calls first; then fix backbone, schema, and budget to cross gold versus retrieved evidence with hidden versus supplied tool identity, tracking exact argument match and real execution separately alongside MemoryArena.
 <!-- EVIDENCE:limitations:END -->

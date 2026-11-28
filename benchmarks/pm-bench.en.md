@@ -11,6 +11,16 @@
 [中文](pm-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07-14†` |
+| **Core Focus** | Prospective-memory benchmark testing whether agents maintain delayed user intentions and execute them at the correct future cue while continuing ongoing activities. |
+| **Evaluation Facets** | `Long-term recall` · `Retrieval quality` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.12385) |
+| **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [AMA-Bench](ama-bench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -28,15 +38,20 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-PM-Bench tests whether delayed intentions are executed at the right moment. One fixed synthetic week contains seven days and 80 decision points. At each step the agent may query hidden clock/state channels, then chooses an A/B/C ongoing activity and a set of currently due actions. A/B/C is checked only for protocol compliance, not performance on a separate substantive problem. Menus expose action text, with handles reshuffled daily and 74 lure actions. Intentions can be announced earlier, span days, be rescheduled/canceled or depend on prerequisites. Scores jointly reflect intention maintenance, updating, proactive querying and selection rather than storage capacity alone.
+PM-Bench measures prospective memory—whether delayed intentions are monitored and executed at the right moment amid ongoing activity.
 
-Editorial placement: Relative to LongMemEval’s retrospective QA, PM-Bench adapts the Virtual Week paradigm to deferred intentions executed amid ongoing activity. It adds future-cue monitoring and timely action, which successful historical recall alone does not establish. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object:** One fixed synthetic week spans 7 days and 80 decision points; at each step the agent may query hidden clock/state channels, picks an A/B/C ongoing activity (checked only for format compliance, not a separate substantive task), and selects due actions from a menu reshuffled daily with 74 lures. Intentions can be pre-announced, cross-day, rescheduled, canceled, or prerequisite-gated, so scores blend intention retention, updating, proactive querying, and action selection rather than raw storage capacity.
+- **Compared to prior benchmarks:** Relative to LongMemEval’s retrospective QA, PM-Bench adapts the Virtual Week paradigm to future-cue monitoring and timely execution, which historical recall alone cannot certify (an evaluation-coordinate comparison rather than dataset inheritance).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-Of 83 task definitions, 81 executable tasks are scored; the week includes 15 hidden-channel-triggered tasks, seven cross-day tasks and 11 updates (two cancellations, three overrides, six reschedules), with 11 channels. Eight backbones each have eight configurations: six live model runs and two deterministic voting replays of hierarchical traces, not independent samples. The in-context TODO ledger is capped at five items with eight-word notes. Optional heartbeat is agent-controlled; fixed heartbeats nudge monitoring every 30 or 60 virtual minutes without revealing actual cues. The hierarchical scaffold unions three specialists’ suggested queries before coordinator action selection. Complete decoding temperatures, output-token/context-truncation budgets and multi-scenario/repeated-run uncertainty are not specified.
+Eight backbones cross eight scaffolds on a single fixed week, with two voting arms computed as deterministic replays over hierarchical traces.
+
+- **Task & cue structure:** 81 scored executable tasks (from 83 definitions), including 15 hidden-channel-triggered tasks, 7 cross-day tasks, 11 updates (2 cancellations, 3 overrides, 6 reschedules), and 11 channels.
+- **Evaluation protocol & scaffolds:** Six live model runs plus two deterministic replays of hierarchical traces (not independent samples); the in-context TODO ledger caps at 5 items (≤8 words each), optional heartbeat is agent-controlled, fixed heartbeats nudge every 30 or 60 virtual minutes without revealing cues, and hierarchical union-query combines three specialists’ queries before coordinator action selection.
+- **Disclosure gaps:** Complete decoding temperatures, output/context truncation budgets, and multi-scenario or repeated-run intervals are unspecified.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -93,11 +108,9 @@ Locator: Table 2 and Figure 4 numeric labels, selected diagnostic slices · [Sou
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-Cancellation, override, rescheduling and prerequisites are already included and should not be listed wholesale as unmeasured. Perfect-play validation establishes solvability under this synthetic interface, not representative real schedules or memory-specific causation for every failure. Hierarchical querying costs much more; voting replays isolate the final selection rule on existing evidence, not how alternate decisions change later queries/state. With one fixed week, 79.1% does not establish cross-week generalization or reliable real-time seven-day operation.
+Perfect-play solvability on one synthetic week does not establish cross-week generalization, representative schedules, or seven-day real-time reliability.
 
-The abstract attributes 65.1% to GPT-5.4; Table 2 explicitly gives it as the optional-heartbeat macro average, while Table 3 gives GPT-5.4/optional heartbeat 79.1%. Preserve the frozen header’s existing distinction. Appendix A.5 cautiously infers default channel_query nudges because a flag was not overridden; this is not a verified runtime trace audit. The Figure 4 best non-clock aggregate 16.7% is distinct from individual-channel Table 7 values as high as 33.3%; do not conflate them.
-
-
-
-Next: Retain existing update/cancellation controls and add unseen weeks and repeated runs. Compare in-context ledgers, external memory and explicit schedulers under matched query/token/call budgets. Add a substantive ongoing task plus memory-off and full-task-state diagnostic conditions to separate maintenance, monitoring and decision bottlenecks.
+- **Limitations & confounders:** Cancellation, override, rescheduling, and prerequisites are already tested and should not be listed wholesale as unmeasured; however, one fixed week cannot separate every failure as memory-specific, hierarchical querying carries far higher query cost, and voting replays isolate final selection on fixed traces without testing how alternate choices alter subsequent queries and state.
+- **Source reconciliations:** The abstract links 65.1% to GPT-5.4 whereas Table 2 defines 65.1% as the 8-model optional-heartbeat macro average and Table 3 gives GPT-5.4 + optional heartbeat 79.1% (distinguished in the header); Appendix A.5 infers default `channel_query` nudges from unoverridden flags without runtime trace verification; Figure 4’s best non-clock aggregate (16.7%) differs in scope from Table 7’s single-channel maximum (33.3%).
+- **Remaining gap & next control:** Keep update/cancellation controls while adding unseen weeks and repeated runs; compare in-context ledgers, external memory, and explicit schedulers under matched query, token, and call budgets; and add substantive ongoing tasks plus memory-off and full-task-state controls to separate maintenance, monitoring, and decision bottlenecks.
 <!-- EVIDENCE:limitations:END -->

@@ -9,6 +9,15 @@
 [中文](crossmodalqa.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-31` |
+| **Core Focus** | Tests text-question answering that requires multi-hop transitions between textual and visual evidence, with retrieval and answer metrics. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.05518) |
+| **Related Benchmarks** | [HotpotQA](hotpotqa.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) · [BEIR](beir.en.md) · [KILT](kilt.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -24,19 +33,25 @@ Read Sections 1–5, construction, path/hop definitions, retrieval/generation me
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Adjacent to MultiModalQA’s candidate-context setting and MC-Search’s multimodal paths, this uses text-only inputs and explicitly covers image intersections and sets. Visual descriptions must first become retrieval targets before relation composition; corpus scale and oracle shortcuts limit open-search transfer.
+- **Compared to prior benchmarks:** Compared to MultiModalQA’s candidate-context setup and MC-Search’s multimodal paths, CrossModalQA standardizes on text-only queries and adds multi-image intersection and image-set tasks—turning textual visual cues into retrieval targets before relation composition, though corpus scale and oracle shortcuts constrain open-search transfer.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-The 1,863 text-only questions require retrieving text and images; V/T denotes traversed evidence modalities, not query inputs. Categories contain 366 vision-to-text, 383 text-to-vision, 411 vision-to-text-to-vision, 391 multi-image intersection and 312 image-set questions. Visually rich August 2025 FineWiki articles supply GPT-5.1-extracted facts, Wikidata-linked images and visual verification; GPT-5.4 generates questions from connected multimodal subgraphs with rule/model filtering. The final corpus retains 4,987 referenced articles and 4,431 images. Hop count is the maximum shortest-path distance from retained evidence nodes to the answer, including image–entity edges; mean 3.50 is not tool-call count.
+CrossModalQA poses 1,863 text-only questions requiring retrieval and multi-hop composition over both text and image evidence.
+
+- **Measurement object & five modes:** V/T denotes traversed evidence modalities rather than query inputs: 366 vision-to-text, 383 text-to-vision, 411 vision-to-text-to-vision, 391 multi-image intersection, and 312 image-set items.
+- **Subgraph construction & hop definition:** Visually rich August 2025 FineWiki articles supply GPT-5.1 facts, Wikidata-linked images, and visual checks, from which GPT-5.4 generates and filters QA over connected subgraphs; the final corpus keeps only 4,987 referenced articles and 4,431 images. Hop count measures maximum shortest-path distance (including image–entity edges) to the answer—mean 3.50 is not tool-call count.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-M2RAG and adapted mKG-RAG share GPT-4o generation; without an input image, mKG-RAG uses text-to-image or text-to-text variants. Retrieval Recall covers gold evidence in the corresponding modality universe, while Hit only requires one item; image-only and multimodal denominators differ. Responses are atomized and an unnamed judge assigns TP/FP/FN. EM requires no extra or missing atoms; F1 micro-aggregates atoms rather than averaging questions. Dated models, decoding, generation limits, retriever configuration and context budgets are incompletely specified, so a common generator does not establish all-factor matching. Oracles directly supply gold text, images or both, potentially revealing a target entity the system would otherwise need to infer.
+Baselines share a GPT-4o generator, yet incomplete disclosures on checkpoints, decoding, and context budgets limit all-factor comparability.
+
+- **Evaluation protocol & retrieval denominators:** M2RAG and adapted mKG-RAG share GPT-4o (without input images, mKG-RAG runs text-to-image or text-to-text variants). Retrieval Recall measures gold recovery within each modality universe while Hit requires one item (image-only and multimodal denominators differ); oracles supply gold text, images, or both directly, risking premature disclosure of target entities.
+- **Atomic scoring & disclosure gaps:** Answers are atomized and graded for TP/FP/FN by an unnamed judge; EM demands exact atom sets while F1 micro-aggregates atoms rather than averaging per question. Dated checkpoints, decoding, length caps, main retriever configs, and context budgets are incompletely specified.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -71,13 +86,18 @@ Source: Table 2 · [Paper](https://arxiv.org/pdf/2609.05518v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-GPT-4o closed-book EM is 24.3 percent, versus 14.2 for M2RAG and 19.0/19.2 for the mKG variants, while the joint oracle reaches 66.1. This shows headroom in retrieval/context handling under this protocol, not universal retrieval harm. Image-only oracles exceed joint evidence on text-to-vision EM,66.6 versus 64.2, and vision-to-text-to-vision,74.7 versus 70.1; more evidence is not monotonically better. Image-set EM remains 29.2 even with complete oracle evidence, exposing residual set-level visual reasoning limits.
+Retrieval systems trail closed-book while oracles jump sharply, and image-only oracles beating joint evidence expose shortcuts alongside set-level reasoning limits.
+
+- **Retrieval headroom & non-monotonicity:** GPT-4o closed-book EM (24.3%) beats M2RAG (14.2%) and mKG variants (19.0%/19.2%) yet trails joint oracle (66.1%), signaling retrieval/context headroom rather than universal retrieval harm. Image-only oracles exceed joint evidence on text-to-vision (66.6% vs. 64.2%) and vision-to-text-to-vision (74.7% vs. 70.1%), showing extra evidence is not monotonically helpful.
+- **Residual set bottleneck:** Image-set EM stays at 29.2% even with complete oracle evidence, exposing set-level visual reasoning limits beyond retrieval.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Final corpus selection is conditioned on retained questions and contains fewer than ten thousand items; open-domain does not mean web scale. Model construction/verification lacks independent human agreement, and textual clues or parametric knowledge may bypass visual necessity. A nonzero closed-book score prevents per-item guarantees. Image oracles reveal target entities; comparing retrieval gains with model scaling changes information and reasoning demands rather than establishing matched-resource causality. Next disclose judges/context settings, human-audit image deletion and entity anonymization, add independent distractor pools and matched-token retrieval controls, and report complete required-hop coverage.
+Question-conditioned sub-10K corpus scale, visual-necessity shortcuts, and minor pointer/metric mismatches constrain open-domain generalization.
 
-Figure 2 includes 1.4% one-hop questions despite broad prose describing every instance as multi-hop. Hop count reflects graph structure, not verified minimal necessary reasoning. Appendix A.1 says the English FineWiki subset has more than 61 million articles; that scope/number is not verified here and is unnecessary for the final corpus count. The main text references Table 2 for hop statistics, but Table 2 is oracle results; the hop distribution is Figure 2. Retrieval metric universes differ across methods, so image-only Recall 46.6 and multimodal Recall 38.4 are not a common-denominator ranking. Micro-F1 can fall below mean EM in a category because their aggregation weights differ; such cells should not automatically be corrected.
+- **Limitations & confounders:** Keeping fewer than 10,000 items conditioned on retained questions is not web-scale open-domain search; model construction/filtering lacks human agreement, and nonzero closed-book scores show text clues or parametric priors can bypass visual grounding. Because image oracles leak target entities, comparing retrieval gains against model scaling alters both information and reasoning demands without matched resources.
+- **Internal discrepancies & metric notes:** Figure 2 contains 1.4% one-hop items (qualifying blanket “multi-hop” prose), and graph paths are not proven minimal cognitive steps; Appendix A.1’s “61M+ English FineWiki” figure is unverified and unnecessary, and main prose points hop stats to Table 2 instead of Figure 2. Image-only Recall (46.6) and multimodal Recall (38.4) use different universes, and micro-F1 can sit below mean EM due to differing weights.
+- **Remaining gap & next control:** Disclose judge/context configs, run human audits with image deletion and entity anonymization, add independent distractor pools and token-matched retrieval controls, and report complete required-hop coverage.
 <!-- EVIDENCE:limitations:END -->

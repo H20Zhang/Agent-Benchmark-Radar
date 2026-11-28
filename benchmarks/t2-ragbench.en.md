@@ -9,6 +9,16 @@
 [中文](t2-ragbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/t2-ragbench.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2025-05-14†` |
+| **Core Focus** | Evaluates end-to-end retrieval and numerical reasoning over real financial reports containing both text and tables, using context-independent questions. |
+| **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Reliability and robustness` · `Documents and corpora` · `Databases and tables` · `Answer quality` · `Retrieval quality` · `Robustness and safety` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.eacl-long.8/) · [💻 Code](https://github.com/uhh-hcds/g4kmu-paper) · [📦 Data](https://huggingface.co/datasets/G4KMU/t2-ragbench) · [📊 Results JSON](../data/results/t2-ragbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/ddaa0ae18f1c2ae8f1e6633848ab883cb200f43e) |
+| **Related Benchmarks** | [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [LeakDojo](leakdojo.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [MERRIN](merrin.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,9 +32,11 @@ Read all twenty-seven pages of the EACL proceedings paper, including the main te
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-The proceedings version contains 23,088 question-answer-context triples: 8,281 FinQA, 3,458 first-turn ConvFinQA and 11,349 TAT-DQA questions. Text and tables form Markdown context units, deduplicated to 7,318 units averaging approximately 924 tokens—not necessarily complete long reports. Llama 3.3-70B adds metadata while preserving reference answers. An illustrative workflow replaces a vague free-cash-flow question with a named company, year and calculation definition, retrieves the relevant text/table, reads its rows/columns and computes a number. Each question assumes one required gold context without exhaustive alternative-evidence annotation.
+T²-RAGBench rewrites financial text-and-table QA into context-independent queries to measure numerical reasoning after retrieval.
 
-Editorial placement: FinQA, ConvFinQA and TAT-DQA are the direct sources, originally supplying answer-bearing context. T²-RAGBench adds company/year/metric qualifiers to make the retrieval target identifiable, then introduces retrieval. The new coordinate is the gap between locating text-table evidence and answering numerically, not full raw-PDF understanding, cross-report synthesis or persistent financial analysis.
+- **Measurement object & construction:** The EACL proceedings release contains 23,088 question-answer-context triples (8,281 FinQA, 3,458 first-turn ConvFinQA, 11,349 TAT-DQA). Text and tables are merged into 7,318 deduplicated Markdown context units averaging ~924 tokens—not full long reports—while Llama 3.3-70B adds metadata without changing reference answers.
+- **Task flow & single-gold assumption:** An illustrative rewrite turns a vague free-cash-flow question into a query naming the company, year, and definition, then retrieves the text/table unit to read rows/columns and compute the value. Each question assumes a single required gold context without exhaustive alternative-evidence annotation.
+- **Compared to prior benchmarks:** Compared to its source datasets FinQA, ConvFinQA, and TAT-DQA—which supply gold contexts directly—T²-RAGBench adds entity/year/metric qualifiers so retrieval targets become identifiable and introduces a retrieval stage. Its added coordinate is the gap between locating text-table evidence and answering numerically, not raw-PDF layout parsing, cross-report synthesis, or persistent financial analysis.
 
 [Source](https://aclanthology.org/2026.eacl-long.8.pdf)
 <!-- EVIDENCE:method:END -->
@@ -32,7 +44,10 @@ Editorial placement: FinQA, ConvFinQA and TAT-DQA are the direct sources, origin
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-The three subsets are indexed/evaluated separately. Main retrieval uses multilingual-e5-large-instruct and Chroma, passing the top three units to quantized Llama 3.3-70B or QwQ-32B on two H100s. Hybrid BM25 combines lexical/dense retrieval; Summarization retrieves and answers from summaries, whereas SumContext retrieves summaries but supplies originals to the reader. MRR@3 rewards the first gold context’s reciprocal rank; Recall@3 measures any hit. Number Match first takes absolute values and removes the nearest power-of-ten scale difference. The normalized prediction/reference ratio must lie within 0.01 of one; alternatively, both absolute values below 0.01 count as a match. By definition it can overlook sign and power-of-ten magnitude errors, so it is not strict financial numerical correctness. Outputs use a fixed JSON format and nonnumeric answers fail; complete decoding/retry/cost budgets are unreported.
+The three subsets are indexed separately under a shared retrieve-then-read pipeline, but the main numerical metric is permissive on sign and scale.
+
+- **Evaluation protocol & retrieval setup:** Subsets are indexed and scored separately using multilingual-e5-large-instruct and Chroma, passing the top three units to quantized Llama 3.3-70B or QwQ-32B on two H100s. Hybrid BM25 combines lexical and dense search; Summarization retrieves and reads summaries, whereas SumContext retrieves summaries but passes originals to the reader. Outputs use fixed JSON where nonnumeric responses fail; full decoding, retry, and cost budgets are unreported.
+- **Metric definitions:** MRR@3 scores the first gold context’s reciprocal rank and Recall@3 measures any hit. Number Match (NM) takes absolute values, removes the nearest power-of-ten scale difference, and accepts a normalized prediction/reference ratio within 0.01 of 1 (or both absolute values below 0.01)—so it can forgive sign and order-of-magnitude errors and is not strict financial numerical accuracy.
 
 [Source](https://aclanthology.org/2026.eacl-long.8.pdf)
 <!-- EVIDENCE:setup:END -->
@@ -68,11 +83,11 @@ Source location: Tables 2–3, proceedings pp. 168,171 (PDF pp. 4,7) · [Source]
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, limitations and next experiment
 
-Hybrid BM25 has stronger overall NM, but SumContext leads separately on FinQA/ConvFinQA; there is no universal subset win. Higher MRR need not improve answers when summaries remove required values. A model family participates in both rewriting and answering, with only sampled question validation. Low closed-book scores do not establish absence of contamination. The 1,583-error manual analysis concerns Llama with supplied gold context, not retrieval failures. Overall table values are question-weighted, not equal averages of the three subsets.
+Better retrieval ranking does not guarantee better numerical answers, and subset splits plus internal prose-table discrepancies bound conclusions.
 
-The abstract gives 91.3% context independence while Section 4.2/Figure 3 give 93%; they are not reconciled. SumContext prose gives 37.4/36.7 versus Table 3’s 39.5/38.3; this note uses the table. Table 4’s E5/OpenAI values also differ from adjacent prose. MRR@3 below 50% does not mean the correct document appears in the top three for only half the queries—that is Recall@3. The proceedings contain 23,088 questions from three sources; this pass does not verify the earlier 32,908-item version or removal history.
-
-Freeze this proceedings set and its context units; cross original/summary indexing with original/summary reading. Report original NM alongside sign-/unit-sensitive numerical checks and evidence localization. Audit alternative contexts and metric-changing rewrites, then test independent companies/years and real PDF parsing pipelines.
+- **Limitations & confounders:** Hybrid BM25 leads overall NM while SumContext leads FinQA/ConvFinQA separately, so no method wins every subset; summaries can lift MRR while stripping values needed for calculation. One model family participates in both rewriting and answering with only sampled question validation, and low closed-book scores do not rule out contamination. The 1,583-error manual audit covers gold-context Llama failures rather than retrieval errors, and overall scores are question-weighted rather than equal subset averages.
+- **Internal paper discrepancies:** Context-independence rates differ between the abstract (91.3%) and Section 4.2/Figure 3 (93%). SumContext prose reports 37.4/36.7 versus Table 3’s 39.5/38.3 (used here), and Table 4’s E5/OpenAI numbers also diverge from adjacent prose. MRR@3 below 50% is not Recall@3; this proceedings release has 23,088 questions from three sources and does not verify the earlier 32,908-item version or removal history.
+- **Remaining gap & next control:** Freeze this proceedings set and cross original/summary indexing against original/summary reading, reporting original NM alongside sign-/unit-sensitive numerical checks and evidence localization. Audit multi-context answers and metric-shifting rewrites, then validate on independent companies/years and real PDF parsing pipelines.
 
 [Source](https://aclanthology.org/2026.eacl-long.8.pdf)
 <!-- EVIDENCE:limitations:END -->

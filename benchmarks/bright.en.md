@@ -9,14 +9,23 @@
 [中文](bright.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/bright.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2024-07†` |
+| **Core Focus** | Benchmarks retrieval on real-world queries where identifying relevant documents itself requires substantial reasoning. |
+| **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Documents and corpora` · `Multi-source and heterogeneous data` · `Retrieval quality` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2407.12883) · [📊 Results JSON](../data/results/bright.json) · [📚 Citations: 184](https://www.semanticscholar.org/paper/d79927715a88825737d2ff44f70b1d6698e0bae9) |
+| **Related Benchmarks** | [Bright-Pro](bright-pro.en.md) · [BEIR](beir.en.md) · [BrowseComp-Plus](browsecomp-plus.en.md) · [EnterpriseRAG-Bench](enterpriserag-bench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-main sections 1–6; Appendices A–I, construction/annotation instructions, examples and prompts; Tables 1–49; Table 2 visually verified; PDF filled mirror truncation after Table 18
-
-[arXiv v4 (2025-03-26) — v4,2025-03-26, ICLR 2025; NOT initial-release result](https://arxiv.org/pdf/2407.12883v4)
+- **Checked scope:** Main Sections 1–6, Appendices A–I (construction/annotation guidelines, examples, prompts), and Tables 1–49; Table 2 visually verified, with PDF filling mirror truncation after Table 18.
+- **Primary source:** [arXiv v4 (2025-03-26) — v4,2025-03-26, ICLR 2025; NOT initial-release result](https://arxiv.org/pdf/2407.12883v4)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -24,19 +33,27 @@ main sections 1–6; Appendices A–I, construction/annotation instructions, exa
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Compared with BEIR’s heterogeneous zero-shot retrieval, BRIGHT makes relevance depend specifically on solving the query rather than topical or lexical similarity. It targets reasoning-dependent relevance; conversational agents and downstream QA still require separate controls.
+- **Compared to prior benchmarks:** Relative to BEIR's heterogeneous zero-shot retrieval, BRIGHT makes relevance depend on solving the underlying problem rather than lexical or topical overlap.
+- **Measurement shift:** It shifts retrieval evaluation toward reasoning-intensive relevance, while conversational search agents and independent downstream QA still need separate controls.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-1384 queries span 12 tasks: seven StackExchange domains use cited and verified evidence; coding/math relevance follows algorithms, syntax or shared theorems. Topically similar negatives are unhelpful; some query-specific candidate exclusions reduce false negatives.
+BRIGHT establishes reasoning-dependent document relevance as its primary measurement object.
+
+- **Measurement object & construction:** 1,384 queries span 12 tasks: seven StackExchange domains build positive evidence from answer citations plus human verification, while coding and math tasks define relevance via shared algorithms, syntax, or theorems.
+- **Hard negatives & filtering:** Topically similar negatives remain unhelpful for solving the query, and selected math/coding tasks apply per-query candidate exclusions to suppress false negatives.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-This note uses v4: 1,384 queries across twelve tasks, with equally weighted dataset-macro nDCG@10×100. SFR is SFR-Embedding-Mistral with a 4,096-token limit; Qwen is gte-Qwen1.5-7B-instruct with 8,192 tokens. Reranking compares MS-MARCO MiniLM-L12 with gpt-4-0125-preview, retaining candidate counts. Downstream QA covers only seven StackExchange domains; Claude 3.5 Sonnet both generates and scores reference-content coverage, rather than binary answer accuracy.
+Interpreting Tables 2–4 requires keeping the v4 version, separate reranking block, and downstream coverage rubric distinct.
+
+- **Evaluation protocol & encoders:** This note tracks v4 (1,384 queries, 12 tasks), scored by equal-weight dataset-macro `nDCG@10 × 100`. SFR is `SFR-Embedding-Mistral` (4,096-token cap) and Qwen is `gte-Qwen1.5-7B-instruct` (8,192-token cap).
+- **Reranking block:** Reranking compares `MS-MARCO MiniLM-L12` (`k=100`) and `gpt-4-0125-preview` (`k=10`) on a separate block whose BM25 baseline is 14.3, not Table 2's 14.5.
+- **Downstream QA scope:** Downstream QA covers only seven StackExchange domains with Claude 3.5 Sonnet acting as both generator and reference-coverage grader rather than binary accuracy.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -84,15 +101,16 @@ Source: Table 4, Table 46 · [Paper](https://arxiv.org/pdf/2407.12883v4)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-The paper includes initial downstream QA; do not say evidence use is wholly untested. Same-model generation/grading and coverage rubrics do not prove independent factual accuracy or agent-policy causality.
+- **Initial downstream QA is present but bounded:** Evidence use is tested, yet same-model generation and reference-coverage scoring cannot establish independent factual accuracy or causal agent-policy gains.
+- **Standard rerankers can hurt reasoning retrieval:** Within Table 3's block, MS-MARCO-trained `MiniLM-L12` drops BM25 from 14.3 to 8.3, whereas GPT-4 reranking over top 10 rises to 17.4.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Relevance remains subjective; GritLM continuation tests one leakage condition without query-document mappings. Next: fixed candidates, version and compute, with separate retrieval/answer evaluation.
-
-v1:1398 queries/SFR 18.0; v4:1384/SFR 18.3. v4 Table 2 best row 22.5; caption/text say 24.3. Raw BM25 Table 2=14.5; rerank baseline Table 3/41=14.3. Keep blocks separate. Table 46 places predicted_answer in PROBLEM as well as STUDENT ANSWER; implementation verification required. Table 6 and Table 39 differ for some long-context averages (e.g. OpenAI 21.9 vs 21.3).
+- **Limitations & confounders:** Relevance judgments retain subjectivity, and GritLM continual-training checks test only one leakage regime without query–document mappings rather than universal contamination immunity.
+- **Version & source discrepancies:** v1 uses 1,398 queries (SFR 18.0) vs. v4's 1,384 (SFR 18.3); v4 Table 2's best row is 22.5 while caption/text cite 24.3; Table 2 BM25 (14.5) and Table 3/41 rerank baseline (14.3) must stay separate; Table 46 places `predicted_answer` in both PROBLEM and STUDENT ANSWER; and Table 6 vs. Table 39 differ on some long-context averages (e.g., OpenAI 21.9 vs. 21.3).
+- **Remaining gap & next control:** Independent answer grading and compute-matched iterative retrieval remain unmeasured; next, pin candidates, paper version, and compute while evaluating retrieval and answer accuracy separately with independent judges.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [beir](beir.en.md) · [bright-pro](bright-pro.en.md)

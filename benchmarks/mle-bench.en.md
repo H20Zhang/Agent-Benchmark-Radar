@@ -11,32 +11,43 @@
 [中文](mle-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/mle-bench.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🏛️ Foundation · `2024-10-09` |
+| **Core Focus** | Evaluates from-scratch ML engineering on reconstructed Kaggle competitions with local grading and human-relative medal thresholds. |
+| **Evaluation Facets** | `End-to-end analytics` · `ML engineering` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2410.07095) · [💻 Code](https://github.com/openai/mle-bench) · [📊 Results JSON](../data/results/mle-bench.json) · [📚 Citations: 372](https://www.semanticscholar.org/paper/7c44b7fdcec2e517799f6c54f6ba42bf1a89d2e6) |
+| **Related Benchmarks** | [AI4AI-Bench](ai4ai-bench.en.md) · [DeltaML-Bench](deltaml-bench.en.md) · [Spider 2.0](spider-2.en.md) · [DABstep](dabstep.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
 Full substantive paper and appendix reading completed for the stated primary version; experiments were not independently reproduced.
 
-Read the entire substantive 27-page v1 and Appendices A.1–A.8, including the full competition/split inventory, scaffold configuration and obfuscated-task example.
+- **Scope reviewed:** Read the entire substantive 27-page v1 and Appendices A.1–A.8, including the full competition/split inventory, scaffold configuration, and obfuscated-task example.
 
 [arXiv 2410.07095v1 · 2024-10-09](https://arxiv.org/pdf/2410.07095v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
-## What the method measures
+## Measurement object and method
 
-MLE-bench evaluates final prediction files against historical private-leaderboard medal thresholds. Its submission validator exposes format validity, not test performance. AIDE searches candidate solutions and uses GPT-4o for feedback even with another generation model.
+MLE-bench grades final prediction files against historical private-leaderboard medal thresholds. Its submission validator returns format validity only rather than test scores; AIDE searches candidate programs and uses GPT-4o for feedback even when paired with a different generation model.
 
 <!-- EDITORIAL-METHOD:START -->
-The benchmark repackages seventy-five Kaggle competitions: agents read descriptions/training data, conduct local experiments and produce submission files, then hidden evaluation compares results with historical medal thresholds. AIDE debugs, expands and improves a tree of candidate programs, while OpenHands follows an interactive software workflow. An illustrative task trains a predictor, selects it using local validation and emits predictions aligned to test rows. The submission validator checks format rather than exposing hidden scores, although prior knowledge of public competitions and solutions can still influence performance.
-
-Editorial placement: MLAgentBench centers improvement over supplied baselines; MLE-bench emphasizes full competition delivery and historical medal tiers. MLE-Dojo adds explicit iterative score feedback. Final submission without hidden-score access differs from score-visible optimization.
+- **Measurement object:** Repackages 75 Kaggle competitions in which agents read task descriptions and training data, iterate locally, and emit submission files aligned to test rows for hidden scoring against historical medal lines. AIDE searches and debugs a tree of candidate programs, whereas OpenHands runs an interactive software workflow.
+- **Feedback and contamination boundary:** Because the validator checks format without revealing hidden scores, agents cannot repeatedly probe test performance, though prior exposure to public competitions and solutions can still influence outcomes.
+- **Compared to prior benchmarks:** Compared with MLAgentBench's improvement over supplied baselines, MLE-bench targets full competition delivery and historical medal tiers, whereas MLE-Dojo adds explicit iterative score feedback. Final delivery without hidden-score feedback differs fundamentally from score-visible optimization.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Experimental setup
+## Evaluation protocol and experimental setup
 
-Runs receive 24 hours, one A10 with 24 GB GPU memory, 36 vCPUs and 440 GB host RAM. OpenHands has a 100 GiB subcontainer allowance. Main text specifies 500 AIDE nodes, while its appendix configuration lists 2,000 steps; the mismatch remains unresolved.
+- **Time and hardware budget:** Each run receives 24 hours, one 24 GB A10 GPU, 36 vCPUs, and 440 GB host RAM; OpenHands uses a 100 GiB subcontainer allowance.
+- **Configuration mismatch:** Main text specifies 500 AIDE nodes while the appendix configuration lists 2,000 steps; this discrepancy remains unresolved.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -55,11 +66,12 @@ Fact source: [Table 2, p. 6; Table 2, p. 6; A.6.2, p. 18; §3.2, p. 6; Figure 3,
 <!-- EVIDENCE:results:END -->
 
 <!-- EVIDENCE:limitations:START -->
-## Limits and interpretation
+## Limitations and interpretation boundary
 
-Medal rates include failures; SEM describes seed variability. Pass@6 is any-success coverage, not a demonstrated selection policy. Reconstructed holdouts and later methods complicate comparison with historical humans. Different scaffolds and memory allowances prevent single-component causal attribution.
+- **Limitations and confounders:** Medal rates include failed runs, and SEM captures seed-to-seed variance. Pass@6 measures any-success coverage rather than a demonstrated candidate-selection policy.
+- **Historical and scaffold caveats:** Reconstructed holdouts and newer methods complicate historical human comparisons, while differing scaffolds and memory caps prevent single-component causal attribution.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, compare tree search and linear revision under matched model, hardware and budgets, testing candidate selection without hidden scores. Repeat on fresh or obfuscated competitions. Higher pass@6 coverage does not establish a deployable method for selecting among six outputs.
+- **Remaining gap and next control:** Next, compare tree search against linear revision under matched models, hardware, and budgets, evaluate candidate-selection policies without hidden scores, and retest on fresh or obfuscated competitions; higher pass@6 coverage does not establish how to select among six outputs at deployment.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

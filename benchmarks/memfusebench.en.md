@@ -9,6 +9,16 @@
 [中文](memfusebench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07-21` |
+| **Core Focus** | Cross-source memory benchmark for linking, causal fusion, conflict arbitration, and provenance over heterogeneous event streams. |
+| **Evaluation Facets** | `Long-term recall` · `Lifecycle integrity` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Retrieval quality` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.18704) · [📦 Data](https://github.com/Darwin-Agent/Mi-Memory/tree/master/MemFuse/MemFuseBench) · [📚 Citations: 0](https://www.semanticscholar.org/paper/660441819b931d4b953873222bdc9c34c7641a9b) |
+| **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [Utility Under Attack](utility-under-attack.en.md) · [PerMemSafe](permemsafe.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -22,19 +32,30 @@ The complete main paper and Appendices A–E were read, including all published 
 <!-- EVIDENCE:placement:START -->
 ## Relation to neighboring evaluations
 
-Compared with LoCoMo/LongMemEval conversation memory, this distributes one episode across devices, applications, users and time, requiring complementary evidence, conflict resolution and perspective tracking. It is adjacent to LifeBench/SMMBench, but uses semantic events generated from shared latent scenarios rather than independently collected real multimodal streams. The added axis is source fusion, not raw sensor perception.
+MemFuseBench introduces **cross-source semantic event fusion** with provenance retention as its core added evaluation axis.
+
+- **Compared to prior benchmarks:** Relative to LoCoMo and LongMemEval conversation memory, this benchmark distributes one episode across devices, applications, users, and time, requiring complementary evidence integration, conflict resolution, and perspective tracking.
+- **Distinction from multimodal sensor suites:** Adjacent to LifeBench and SMMBench, it uses semantic events projected from shared latent scenarios rather than independently collected raw multimodal sensor streams, so source tags should not be equated with raw perception capability.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Scene-to-Sensor generates personas/devices, causal timelines and timestamped observations limited to each device’s view. It then generates six question types, removes duplicates/common-sense shortcuts and injects similar distractors without changing answers. Stagewise review/correction is followed by three strong full-context models and human correction of disagreements; about twenty percent of questions receive revisions. Six scenarios contain 7,823 events and 357 questions, requiring 9.4 evidence events on average. The 71 fusion questions need 15.2 events, while 70 conflict questions need 2.8. An example combines household dialogue, a work calendar and a call while rejecting a wrong-day record. MemFuse preserves immutable events, uses fused summaries as retrieval entries and connects membership, causal and semantic edges for evidence recovery.
+The Scene-to-Sensor pipeline projects shared latent scenarios into device-scoped event logs to test cross-source evidence fusion and provenance recovery.
+
+- **Measurement object:** Generates personas, devices, causal timelines, and timestamped observations bounded by each device’s view, then derives six question types, removes duplicates and common-sense shortcuts, and injects answer-preserving distractors.
+- **Verification & scale:** Stagewise review and correction are followed by three strong full-context models and human adjudication of disagreements (roughly 20% of questions revised); six scenarios yield 7,823 events and 357 questions averaging 9.4 evidence events (15.2 across 71 fusion questions vs. 2.8 across 70 conflict questions).
+- **Example & MemFuse baseline:** A representative task combines household dialogue, a work calendar, and a phone call while rejecting a wrong-day record; MemFuse retains immutable atomic events, uses fused summaries as retrieval entries, and links membership, causal, and semantic edges to trace back original events.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup and scoring
 
-Qwen3-30B-A3B, GPT-4.1 Mini and Gemini 3.1 Flash Lite each supply both system-specific calls and final answering, with BGE-M3 embeddings. Full context receives the entire scenario; other systems return twenty context entries, without matched tokens or compute. MemFuse uses thirty retrieval seed candidates, up to three rewrites, two causal hops, one semantic hop, threshold 0.8 and two to five answer-time retrieval rounds. The appendix permits three fused summaries with up to ten members each; summaries consume entry slots, with a 128,000-character cap. Answers use temperature one and 2,048 output tokens; construction/planning use 4,096. GPT-4.1 Mini judges at temperature zero with 4,096 tokens. Checklist coverage is averaged per question, not equally across categories, and has no independent penalty for extra hallucinations. Unresolved scoring failures withhold aggregates after retries rather than count as zero.
+Bounded-entry memory systems and full-context baselines are compared across three backbones without matched final token or compute budgets.
+
+- **Evaluation protocol & backbones:** Qwen3-30B-A3B, GPT-4.1 Mini, and Gemini 3.1 Flash Lite each handle both system-specific LLM calls and final answering with BGE-M3 embeddings; full context reads the entire scenario, whereas other systems return 20 context entries without matched tokens or compute.
+- **Retrieval & packing caps:** MemFuse starts from 30 seed candidates with up to 3 rewrites, 2 causal hops, 1 semantic hop (threshold 0.8), and 2–5 answer-time retrieval rounds; Appendix C allows up to 3 fused summaries (up to 10 members each) that count toward the 20-entry limit, under a 128,000-character cap.
+- **Generation & judging:** Answers use temperature 1 and 2,048 output tokens (4,096 for construction/planning); GPT-4.1 Mini judges at temperature 0 with 4,096 tokens, averaging checklist coverage per question (not equally across categories, and with no separate penalty for extra hallucinations); unresolved failures after 8 retries and 3 format retries withhold aggregates rather than scoring zero.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -71,13 +92,19 @@ Source: Figure 4 and ablation discussion · [Paper](https://arxiv.org/pdf/2608.1
 <!-- EVIDENCE:interpretation:START -->
 ## What the evidence supports
 
-MemFuse has the highest overall point estimate among bounded-entry systems under all three backbones, but full context is stronger under GPT/Gemini, and the GPT margin over EverMemOS is only 0.0024. Removing Gemini answer-time iterative retrieval loses 0.1036, versus 0.0080 without fused summaries, pointing toward search as a major contributor. These ablations also change compute, preventing pure graph attribution. Qwen ingestion uses 93.27 million tokens versus EverMemOS’s 76.52 million, so cost savings are not universal.
+MemFuse posts the highest overall point estimate among bounded-entry systems across all three backbones, yet iterative answer-time retrieval drives most of the gain and neither quality nor cost dominance is universal.
+
+- **Relative to baselines:** Full context remains stronger under GPT and Gemini, and MemFuse’s GPT margin over EverMemOS is only 0.0024.
+- **Ablation attribution:** Removing Gemini answer-time agentic retrieval drops score by 0.1036 versus 0.0080 for removing fused summaries, indicating search contributes heavily; because component removals also alter compute, the gap cannot be attributed purely to graph structure.
+- **Cost boundary:** Under Qwen, MemFuse ingestion requires 93.27 million tokens versus 76.52 million for EverMemOS, so token savings are not universal.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source gaps and next test
 
-Only six synthetic scenarios underlie the 357 questions; source realism, authority and causal links inherit generation assumptions. Model-guided revisions do not establish an independent human ceiling or label agreement. One tested backbone shares the judge family, and checklist coverage does not verify provenance for every claim. Memory units vary in length/compression, reader prompts differ slightly and single-pass estimates lack intervals. Next cluster uncertainty by scenario, match final tokens/search calls, remove evidence events to test source necessity, and validate on independently collected records with human provenance/hallucination audits.
+Synthetic scenario breadth, judge-backbone overlap, and text-vs-appendix discrepancies bound external validity and mechanism attribution.
 
-The main text describes twenty atomic events, while Appendix C admits fused summaries first and charges them as entries; implementation is needed to resolve packing. The main ranking description mentions temporal decay, but the explicit appendix equation lists graph-hop decay, RRF, path priors and a date boost set to zero here; no unreported temporal constant should be inferred. The complete prompt library and precise synthesis-model role configuration are not published.
+- **Limitations & confounders:** Only six synthetic scenarios underlie all 357 questions, so source realism, conflict authority, and causal links inherit generator assumptions; model-guided revisions (~20%) do not establish an independent human ceiling or label agreement; one tested backbone shares the judge family, checklist coverage does not audit per-claim provenance, memory units vary in length/compression, reader prompts differ slightly, and single-pass scores lack confidence intervals.
+- **Source-text discrepancies:** The main text describes 20 atomic events, whereas Appendix C admits fused summaries first and charges them as entry slots (requiring implementation verification); the main ranking prose mentions temporal decay, while the explicit appendix formula lists graph-hop decay, RRF, path priors, and a zeroed date boost (no unreported temporal constant should be inferred); the full prompt library and synthesis-model role details remain unpublished.
+- **Remaining gap & next control:** Cluster uncertainty by scenario, compare systems under matched final tokens and search calls, ablate individual evidence events to verify multi-source necessity, and validate on independently collected records with human provenance and hallucination audits.
 <!-- EVIDENCE:limitations:END -->

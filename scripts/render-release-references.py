@@ -18,10 +18,51 @@ BLOCK = re.compile(re.escape(START) + r'.*?' + re.escape(END) + r'\n*', re.S)
 NAV_START = '<!-- NOTE-NAV:START -->'
 NAV_END = '<!-- NOTE-NAV:END -->'
 NAV_BLOCK = re.compile(re.escape(NAV_START) + r'.*?' + re.escape(NAV_END) + r'\n*', re.S)
+CARD_START = '<!-- BENCHMARK-CARD:START -->'
+CARD_END = '<!-- BENCHMARK-CARD:END -->'
+CARD_BLOCK = re.compile(re.escape(CARD_START) + r'.*?' + re.escape(CARD_END) + r'\n*', re.S)
 AREA_ANCHOR_SUFFIX = {
     'agent-memory': 'memory',
     'rag': 'rag',
     'data-agent': 'data',
+}
+AREA_NAMES = {
+    'agent-memory': 'Agent Memory',
+    'rag': 'RAG / Agentic Retrieval',
+    'data-agent': 'Data Agents',
+}
+ROLE_BADGES = {
+    'zh': {
+        'foundation': '🏛️ 基石 (Foundation)',
+        'transition': '↗ 过渡 (Transition)',
+        'frontier': '🔭 前沿 (Frontier)',
+        'precursor': '🧩 先驱 (Precursor)',
+    },
+    'en': {
+        'foundation': '🏛️ Foundation',
+        'transition': '↗ Transition',
+        'frontier': '🔭 Frontier',
+        'precursor': '🧩 Precursor',
+    },
+}
+CAPABILITY_FACETS = {'memory-capability', 'rag-capability', 'data-capability'}
+ROLE_PRIORITY = {'foundation': 3, 'transition': 2, 'frontier': 1, 'precursor': 0}
+TYPED_DATE_FIELDS = ('first_public_at', 'publication_at', 'data_release_at')
+ARTIFACT_LABELS = {
+    'zh': (
+        ('paper', '📄 论文'),
+        ('code', '💻 代码'),
+        ('data', '📦 数据'),
+        ('project', '🌐 项目'),
+        ('leaderboard', '🏆 榜单'),
+    ),
+    'en': (
+        ('paper', '📄 Paper'),
+        ('code', '💻 Code'),
+        ('data', '📦 Data'),
+        ('project', '🌐 Project'),
+        ('leaderboard', '🏆 Leaderboard'),
+    ),
 }
 LEGACY_NAV_LINE = re.compile(
     r'^(?:'
@@ -180,6 +221,272 @@ def render_nav(item: dict, lang: str, *, has_results: bool = False) -> str:
     return '\n'.join([NAV_START, line, NAV_END])
 
 
+def _clean_cell(value: object) -> str:
+    return re.sub(r'\s+', ' ', str(value or '')).strip().replace('|', '&#124;')
+
+
+def _is_https_url(value: object) -> bool:
+    if not isinstance(value, str) or not value.strip():
+        return False
+    parsed = urlsplit(value.strip())
+    return parsed.scheme == 'https' and bool(parsed.netloc)
+
+
+def _facet_pairs(item: dict) -> set[tuple[str, str]]:
+    assignments = item.get('facet_assignments') or {}
+    return {
+        (facet_id, option_id)
+        for facet_id, options in assignments.items()
+        for option_id in (options or [])
+    }
+
+
+def _raw_tags(item: dict) -> set[str]:
+    tags: set[str] = set()
+    for field in ('capabilities', 'environment', 'protocol'):
+        for val in item.get(field) or []:
+            if isinstance(val, str) and val.strip():
+                tags.add(val.strip())
+    return tags
+
+
+def compute_related_benchmarks(
+    items: list[dict],
+    recipes: list[dict],
+    genealogy: dict,
+    *,
+    limit: int = 4,
+) -> dict[str, list[str]]:
+    """Compute deterministic top-N related benchmark IDs within the same area."""
+    recipe_sets = [
+        set(r.get('core') or []) | set(r.get('complement') or [])
+        for r in recipes
+    ]
+    stage_sets = [
+        set(stage.get('benchmarks') or [])
+        for area_entry in genealogy.get('areas') or []
+        for stage in area_entry.get('stages') or []
+    ]
+    facets_by_id = {x['id']: _facet_pairs(x) for x in items}
+    cap_facets_by_id = {
+        ident: {pair for pair in pairs if pair[0] in CAPABILITY_FACETS}
+        for ident, pairs in facets_by_id.items()
+    }
+    raw_tags_by_id = {x['id']: _raw_tags(x) for x in items}
+
+    by_area: dict[str, list[dict]] = {}
+    for item in items:
+        by_area.setdefault(item.get('area', ''), []).append(item)
+
+    related: dict[str, list[str]] = {}
+    for item in items:
+        ident = item['id']
+        area = item.get('area', '')
+        xf = facets_by_id[ident]
+        xcap = cap_facets_by_id[ident]
+        xother = xf - xcap
+        xtags = raw_tags_by_id[ident]
+        scored: list[tuple[int, int, int, int, int, int, int, int, str]] = []
+        for candidate in by_area.get(area, []):
+            cid = candidate['id']
+            if cid == ident:
+                continue
+            shared_recipes = sum(1 for group in recipe_sets if ident in group and cid in group)
+            shared_stages = sum(1 for group in stage_sets if ident in group and cid in group)
+            yf = facets_by_id[cid]
+            ycap = cap_facets_by_id[cid]
+            yother = yf - ycap
+            shared_cap = len(xcap & ycap)
+            shared_other = len(xother & yother)
+            primary = shared_recipes * 6 + shared_stages * 4 + shared_cap * 2 + shared_other
+            raw_overlap = len(xtags & raw_tags_by_id[cid])
+            importance = int(candidate.get('importance') or 0)
+            role_rank = ROLE_PRIORITY.get(candidate.get('evolution_role') or '', 0)
+            scored.append((
+                primary,
+                raw_overlap,
+                shared_recipes,
+                shared_stages,
+                shared_cap,
+                shared_other,
+                importance,
+                role_rank,
+                cid,
+            ))
+        scored.sort(key=lambda t: (-t[0], -t[1], -t[2], -t[3], -t[4], -t[5], -t[6], -t[7], t[8]))
+        related[ident] = [t[8] for t in scored[:limit]]
+    return related
+
+
+def create_card_context(
+    items: list[dict],
+    zh_locales: dict[str, dict],
+    taxonomy: dict,
+    recipes: list[dict],
+    genealogy: dict,
+    result_ids: set[str],
+) -> dict:
+    """Build an in-memory benchmark card context from canonical JSON structures."""
+    by_id = {x['id']: x for x in items}
+    related_map = compute_related_benchmarks(items, recipes, genealogy)
+    return {
+        'by_id': by_id,
+        'zh_locales': zh_locales,
+        'taxonomy': taxonomy,
+        'recipes': recipes,
+        'genealogy': genealogy,
+        'result_ids': set(result_ids),
+        'related_map': related_map,
+    }
+
+
+def build_card_context(root: Path, *, items: list[dict] | None = None) -> dict:
+    """Load canonical repository JSON files once for profile-card rendering."""
+    if items is None:
+        items = json.loads((root / 'data/benchmarks.json').read_text(encoding='utf-8'))
+    zh_locales = json.loads((root / 'data/locales/zh/benchmarks.json').read_text(encoding='utf-8'))
+    taxonomy = json.loads((root / 'data/taxonomy.json').read_text(encoding='utf-8'))
+    recipes = json.loads((root / 'data/recipes.json').read_text(encoding='utf-8'))
+    genealogy = json.loads((root / 'data/genealogy.json').read_text(encoding='utf-8'))
+    results_dir = root / 'data' / 'results'
+    result_ids = {
+        x['id']
+        for x in items
+        if (results_dir / f'{x["id"]}.json').is_file()
+    }
+    return create_card_context(items, zh_locales, taxonomy, recipes, genealogy, result_ids)
+
+
+def render_card(item: dict, lang: str, ctx: dict) -> str:
+    """Render a deterministic, localized At-a-Glance Profile Card from canonical JSON."""
+    if lang not in ('zh', 'en'):
+        raise ValueError('lang must be zh or en')
+    ident = item['id']
+    area = item.get('area')
+    if area not in AREA_NAMES:
+        raise ValueError(f'{ident}: unknown benchmark area {area!r}')
+    role = item.get('evolution_role')
+    if role not in ROLE_BADGES[lang]:
+        raise ValueError(f'{ident}: unknown evolution_role {role!r}')
+
+    has_typed_date = any(bool(item.get(field)) for field in TYPED_DATE_FIELDS)
+    date_value = str(
+        next((item[field] for field in TYPED_DATE_FIELDS if item.get(field)), None)
+        or item.get('released')
+        or 'unknown'
+    )
+    date_display = date_value if has_typed_date else f'{date_value}†'
+    stage_cell = f'{AREA_NAMES[area]} · {ROLE_BADGES[lang][role]} · `{_clean_cell(date_display)}`'
+
+    if lang == 'zh':
+        locale_entry = (ctx.get('zh_locales') or {}).get(ident) or {}
+        focus_raw = locale_entry.get('summary')
+        if not isinstance(focus_raw, str) or not focus_raw.strip():
+            raise ValueError(f'{ident}: missing localized Chinese summary')
+    else:
+        focus_raw = item.get('summary')
+        if not isinstance(focus_raw, str) or not focus_raw.strip():
+            raise ValueError(f'{ident}: missing English summary')
+    focus_cell = _clean_cell(focus_raw)
+
+    rows: list[tuple[str, str]] = [
+        ('**领域与演进阶段**' if lang == 'zh' else '**Area & Stage**', stage_cell),
+        ('**核心考察**' if lang == 'zh' else '**Core Focus**', focus_cell),
+    ]
+
+    # Row 3: Evaluation Facets (only if facet_assignments resolves to non-empty localized chips)
+    assignments = item.get('facet_assignments') or {}
+    facet_chips: list[str] = []
+    seen_chips: set[str] = set()
+    for facet in (ctx.get('taxonomy') or {}).get('facets') or []:
+        assigned_options = set(assignments.get(facet.get('id')) or [])
+        if not assigned_options:
+            continue
+        for option in facet.get('options') or []:
+            if option.get('id') in assigned_options:
+                chip_label = _clean_cell((option.get('label') or {}).get(lang, ''))
+                if chip_label and chip_label not in seen_chips:
+                    seen_chips.add(chip_label)
+                    facet_chips.append(f'`{chip_label}`')
+    if facet_chips:
+        rows.append((
+            '**评测维度**' if lang == 'zh' else '**Evaluation Facets**',
+            ' · '.join(facet_chips),
+        ))
+
+    # Row 4: Primary Artifacts (+ Results JSON if present + verified citation count link)
+    artifacts = item.get('artifacts') or {}
+    artifact_links: list[str] = []
+    seen_urls: set[str] = set()
+    for key, label in ARTIFACT_LABELS[lang]:
+        raw_url = artifacts.get(key)
+        if key == 'paper' and not raw_url:
+            raw_url = artifacts.get('preprint')
+        if not _is_https_url(raw_url):
+            continue
+        url = raw_url.strip()
+        if url in seen_urls:
+            continue
+        seen_urls.add(url)
+        display_label = label
+        if key == 'paper':
+            parsed = urlsplit(url)
+            if (parsed.hostname or '').lower() == 'github.com' and not parsed.path.lower().endswith('.pdf'):
+                display_label = '📦 仓库' if lang == 'zh' else '📦 Repo'
+        artifact_links.append(f'[{display_label}]({url})')
+
+    if ident in (ctx.get('result_ids') or set()):
+        res_label = '📊 结构化结果 JSON' if lang == 'zh' else '📊 Results JSON'
+        artifact_links.append(f'[{res_label}](../data/results/{ident}.json)')
+
+    citations = item.get('citations') or {}
+    cit_count = citations.get('count')
+    cit_url = citations.get('url')
+    if (
+        citations.get('status') == 'ok'
+        and isinstance(cit_count, int)
+        and not isinstance(cit_count, bool)
+        and cit_count >= 0
+        and _is_https_url(cit_url)
+    ):
+        cit_label = f'📚 引用 {cit_count:,}' if lang == 'zh' else f'📚 Citations: {cit_count:,}'
+        artifact_links.append(f'[{cit_label}]({cit_url.strip()})')
+
+    if artifact_links:
+        rows.append((
+            '**原始资源**' if lang == 'zh' else '**Primary Artifacts**',
+            ' · '.join(artifact_links),
+        ))
+
+    # Row 5: Related Benchmarks (top 4 distinct same-area IDs)
+    by_id = ctx.get('by_id') or {}
+    related_ids = (ctx.get('related_map') or {}).get(ident) or []
+    ext = '' if lang == 'zh' else '.en'
+    related_links: list[str] = []
+    seen_rel: set[str] = set()
+    for other_id in related_ids:
+        if other_id == ident or other_id in seen_rel or other_id not in by_id:
+            continue
+        seen_rel.add(other_id)
+        other = by_id[other_id]
+        other_name = _clean_cell(other.get('name') or other_id)
+        related_links.append(f'[{other_name}]({other_id}{ext}.md)')
+        if len(related_links) == 4:
+            break
+    if related_links:
+        rows.append((
+            '**相关评测**' if lang == 'zh' else '**Related Benchmarks**',
+            ' · '.join(related_links),
+        ))
+
+    header = '| 基准速览 | 信息 |' if lang == 'zh' else '| At a Glance | Specification |'
+    lines = [CARD_START, header, '| --- | --- |']
+    for key_label, val_cell in rows:
+        lines.append(f'| {key_label} | {val_cell} |')
+    lines.append(CARD_END)
+    return '\n'.join(lines)
+
+
 def strip_reference(text: str) -> str:
     if text.count(START) != text.count(END) or text.count(START) > 1:
         raise ValueError('Duplicate or unbalanced release-reference markers')
@@ -192,22 +499,49 @@ def strip_nav(text: str) -> str:
     return NAV_BLOCK.sub('', text)
 
 
+def strip_card(text: str) -> str:
+    starts, ends = text.count(CARD_START), text.count(CARD_END)
+    if starts != ends or starts > 1 or (starts == 1 and text.index(CARD_START) > text.index(CARD_END)):
+        raise ValueError('Duplicate or unbalanced benchmark-card markers')
+    return CARD_BLOCK.sub('', text)
+
+
 def extract_evidence_blocks(text: str) -> list[tuple[str, str]]:
     return [(m.group(1), m.group(0)) for m in EVIDENCE_BLOCK.finditer(text)]
 
 
-def render_note(text: str, record: dict, lang: str, *, nav: str | None = None) -> str:
+def render_note(
+    text: str,
+    record: dict,
+    lang: str,
+    item: dict | None = None,
+    has_results: bool = False,
+    card_ctx: dict | None = None,
+    *,
+    nav: str | None = None,
+) -> str:
     clean = strip_reference(text)
     match = re.match(r'(#[^\n]*\n)(\n*)(.*)', clean, re.S)
     if not match:
         raise ValueError('Benchmark note must start with its existing H1')
     title, _gap, body = match.groups()
-    if nav is None:
+    if nav is None and card_ctx is None:
         return title + '\n' + render_block(record, lang) + '\n\n' + body
+    if nav is None:
+        if item is None:
+            raise ValueError('render_note requires item when card_ctx is provided')
+        nav = render_nav(item, lang, has_results=has_results)
     had_nav = NAV_START in body or NAV_END in body
     body = strip_nav(body)
     if not had_nav:
         body = LEGACY_NAV_LINE.sub('', body, count=1)
+    if card_ctx is not None:
+        if item is None:
+            raise ValueError('render_note requires item when card_ctx is provided')
+        body = strip_card(body)
+        body = body.lstrip('\n')
+        card = render_card(item, lang, card_ctx)
+        return title + '\n' + render_block(record, lang) + '\n\n' + nav + '\n\n' + card + '\n\n' + body
     body = body.lstrip('\n')
     return title + '\n' + render_block(record, lang) + '\n\n' + nav + '\n\n' + body
 
@@ -275,6 +609,7 @@ def main() -> int:
     ids = {x['id'] for x in items}
     if len(ids) != len(items) or set(references) - ids:
         raise ValueError('Duplicate registry ID or orphan release-reference record')
+    card_ctx = build_card_context(root, items=items)
     stale, pending = [], []
     hash_updates: dict[tuple[str, str], tuple[str, str]] = {}
     counts = {status: 0 for status in sorted(STATUSES)}
@@ -283,12 +618,20 @@ def main() -> int:
         record = references.get(ident, fallback(item))
         validate_record(ident, record)
         counts[record['status']] += 1
-        has_results = (root / 'data' / 'results' / f'{ident}.json').is_file()
+        has_results = ident in card_ctx['result_ids']
         for lang, ext in (('zh', ''), ('en', '.en')):
             path = root / f'benchmarks/{ident}{ext}.md'
             old = path.read_text(encoding='utf-8')
             nav = render_nav(item, lang, has_results=has_results)
-            new = render_note(old, record, lang, nav=nav)
+            new = render_note(
+                old,
+                record,
+                lang,
+                item=item,
+                has_results=has_results,
+                card_ctx=card_ctx,
+                nav=nav,
+            )
             if old != new:
                 if extract_evidence_blocks(old) != extract_evidence_blocks(new):
                     raise ValueError(f'{path.relative_to(root)}: evidence blocks changed during projection')

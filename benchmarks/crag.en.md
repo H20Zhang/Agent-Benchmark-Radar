@@ -11,14 +11,23 @@
 [中文](crag.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/crag.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2024-06†` |
+| **Core Focus** | A factual RAG benchmark spanning dynamic facts, long-tail entities, web search, and knowledge-graph retrieval. |
+| **Evaluation Facets** | `Relevance and recall` · `Live and evolving corpora` · `Web and live search` · `Answer quality` · `Retrieval quality` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2406.04744) · [💻 Code](https://github.com/facebookresearch/CRAG) · [📊 Results JSON](../data/results/crag.json) · [📚 Citations: 141](https://www.semanticscholar.org/paper/ec1bec009e68a4df478aaf11e3615e5587768990) |
+| **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) · [MERRIN](merrin.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-main sections 1–6; Appendix A.1–A.4 including prompts, construction, judge validation, latency; Tables 1–11; Table 5/Figure 2 visually verified
-
-[v1,2024-06-07](https://arxiv.org/pdf/2406.04744v1)
+- **Checked scope:** Main Sections 1–6, Appendices A.1–A.4 (prompts, construction, judge validation, latency), Tables 1–11; Table 5 and Figure 2 visually verified.
+- **Primary source:** [v1,2024-06-07](https://arxiv.org/pdf/2406.04744v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -26,19 +35,27 @@ main sections 1–6; Appendix A.1–A.4 including prompts, construction, judge v
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Compared with static, answerable-in-corpus tasks common in HotpotQA/KILT, CRAG adds freshness, long-tail entities, false premises and abstention with web and knowledge-graph evidence. Its contribution is an explicit answer-versus-error tradeoff rather than scale alone.
+- **Compared to prior benchmarks:** Relative to static, answerable-in-corpus tasks common in HotpotQA and KILT, CRAG introduces freshness, long-tail entities, false premises, and abstention across combined web and knowledge-graph sources.
+- **Measurement shift:** Its main contribution is making the answer-coverage versus error-risk tradeoff explicit rather than expanding scale alone.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-KG templates and human web questions yield 4409 cases across five domains, eight types, freshness/popularity slices. Frozen pages and 38 mock APIs support Task 1(five pages), Task 2(+KG), Task 3(50 pages+KG). Correctness, hallucination and abstention remain separate.
+CRAG targets time-sensitive fact retrieval, heterogeneous web/KG evidence synthesis, and abstention under explicit hallucination penalties as its measurement object.
+
+- **Measurement object & construction:** Knowledge-graph templates and human web questions produce 4,409 cases spanning five domains, eight question types, and freshness/popularity slices.
+- **Three-tier task design:** Frozen web pages and 38 mock APIs back Task 1 (five pages), Task 2 (adding KG), and Task 3 (50 pages plus KG), keeping correctness, hallucination, and abstention separate.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-Main results use 1,335 public test questions. GPT-4 Turbo receives at most 4,000 web-context tokens and 2,000 KG tokens, with Llama3-8B-Instruct for entity extraction. Automatic scoring first checks exact match, then averages GPT-3.5-turbo and Llama3-70B-Instruct judgments. Scorea is accuracy minus hallucination. Human Scoreh assigns 1 to perfect, 0.5 to acceptable, 0 to missing and −1 to incorrect answers. Commercial systems use human evaluation and should not be ranked directly against frozen-web automatic baselines.
+Interpreting CRAG scores requires keeping the public test denominator, context budgets, and automatic versus human scoring protocols distinct.
+
+- **Denominator & context controls:** Main automatic results cover 1,335 public test questions. GPT-4 Turbo receives at most 4,000 web-context tokens and 2,000 KG tokens, with Llama3-8B-Instruct performing entity extraction.
+- **Evaluation protocol & scoring:** Automatic grading checks exact match first and then averages GPT-3.5-turbo and Llama3-70B-Instruct judgments; `Scorea` equals accuracy minus hallucination, while human `Scoreh` scores perfect as 1, acceptable as 0.5, missing as 0, and incorrect as −1.
+- **Protocol separation:** Commercial systems rely on human evaluation and cannot be ranked directly against frozen-web automatic baselines.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -53,21 +70,22 @@ GPT-4 Turbo on 1,335 public test questions; the first three metrics are percenta
 | Task 2 | 41.3 | 25.1 | 33.6 | 16.2 |
 | Task 3 | 43.6 | 30.1 | 26.3 | 13.4 |
 
-Source: Table 5, section 5.1 · [Paper](https://arxiv.org/pdf/2406.04744v1)
+Source: Table 5, Section 5.1 · [Paper](https://arxiv.org/pdf/2406.04744v1)
 <!-- EVIDENCE:result-1:END -->
 
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-Retrieval makes GPT-4 Turbo answer more questions but also increases hallucinations. Task 3’s risk-sensitive score of 13.4 remains below the closed-book score of 20.0. Commercial systems use a different protocol.
+- **Coverage gains can degrade risk-sensitive performance:** Retrieval raises GPT-4 Turbo accuracy (33.5 to 43.6) but simultaneously inflates hallucination (13.5 to 30.1), leaving Task 3 `Scorea` (13.4) below the closed-book baseline (20.0).
+- **No cross-protocol pooling:** Commercial-system scores come from a separate human protocol and do not form a matched baseline comparison.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Commercial tests omit original query_time/frozen retrieval; do not rank directly against baselines. Mock APIs omit live navigation. Next: match time/source access and retain error/abstention outcomes.
-
-Table 5 reports Task 3 Scorea as 13.4, while the displayed accuracy minus hallucination, 43.6−30.1, equals 13.5. This is an unexplained display discrepancy; the reviewed source does not establish rounding as its cause. Preserve the reported value with attribution. Section 5.2 reverses former/latter wording in a sentence about automatic and human evaluation; Sections 4 and 5.1 and Appendix A.4 establish the actual settings.
+- **Limitations & confounders:** Commercial tests omit the original `query_time` and frozen retrieval snapshot, preventing direct ranking against baselines; mock APIs also do not capture live web navigation.
+- **Source discrepancies:** Table 5 reports Task 3 `Scorea` as 13.4 while displayed `43.6 − 30.1` equals 13.5, an unexplained display discrepancy not proven to be rounding; Section 5.2 reverses former/latter wording for automatic vs. human evaluation, whereas Sections 4, 5.1, and Appendix A.4 establish the actual settings.
+- **Remaining gap & next control:** Live navigation and timestamp-matched commercial controls remain unmeasured; next, match query time and source access while reporting accuracy, error, and abstention jointly.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [livebrowsecomp](livebrowsecomp.en.md) · [mtrag-un](mtrag-un.en.md)

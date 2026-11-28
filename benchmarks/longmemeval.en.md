@@ -11,6 +11,16 @@
 [中文](longmemeval.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/longmemeval.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🏛️ Foundation · `2024-10†` |
+| **Core Focus** | Evaluates sustained chat-assistant memory across extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention. |
+| **Evaluation Facets** | `Long-term recall` · `State update` · `Memory-driven action` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2410.10813) · [💻 Code](https://github.com/xiaowu0162/LongMemEval) · [📊 Results JSON](../data/results/longmemeval.json) · [📚 Citations: 585](https://www.semanticscholar.org/paper/fd48dc6b433cfcd220b6e769c6179d8ef6fcf862) |
+| **Related Benchmarks** | [LoCoMo](locomo.en.md) · [StateMemBench](statemembench.en.md) · [Beyond Goldfish Memory](beyond-goldfish-memory.en.md) · [membench (staleness)](membench-staleness.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -30,15 +40,20 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-Embed human-curated evidence sessions in timestamped user-assistant histories, then ask 500 questions covering extraction, cross-session synthesis, temporal reasoning, updates and abstention. The framework separates stored values, index keys, retrieval queries and reading. A round is one user message plus its assistant reply.
+LongMemEval embeds human-curated evidence sessions inside timestamped multi-session histories to separate indexing keys, retrieval queries, and reading strategies.
 
-Editorial placement: Relative to LoCoMo’s long-dialogue memory, LongMemEval focuses on retrieval representation, temporal reasoning, updates and abstention at different history scales. Its retrieval/reading comparisons are diagnostic, while aggregate QA alone cannot localize the failed component. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object & construction:** 500 questions test extraction, cross-session synthesis, temporal reasoning, knowledge updates, and abstention; the framework separates stored values, index keys, retrieval queries, and reading, where one round equals one user message plus its assistant reply.
+- **Compared to prior benchmarks:** Relative to LoCoMo’s long-dialogue memory, LongMemEval focuses on retrieval representation, temporal reasoning, updates, and abstention across distinct history scales; its retrieval/reading comparisons are diagnostic, though aggregate QA alone cannot localize which step failed (an evaluation-coordinate comparison, not a claim of direct dataset inheritance).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-S is about 115k tokens/question; M has 500 sessions/about 1.5M tokens. Main memory experiments use Stella V5 1.5B retrieval, Llama3.1 8B Instruct extraction, timestamp-ordered values, JSON and Chain-of-Note. Keys/extraction keep user-side messages; retrieved values retain their chosen granularity. Greedy generation, max 800 tokens. GPT-4o-2024-08-06 judges binary answer correctness with type-specific rubrics.
+The evaluation protocol specifies history scales, retrieval pipelines, and scoring controls:
+
+- **History scale:** LongMemEval-S averages about 115k tokens per question; LongMemEval-M spans 500 sessions (~1.5M tokens).
+- **Evaluation protocol & retrieval pipeline:** Main memory experiments use Stella V5 1.5B retrieval, Llama3.1 8B Instruct extraction, timestamp-ordered values, JSON, and Chain-of-Note; keys and extraction use user-side messages only, while retrieved values preserve their chosen granularity.
+- **Generation & judge settings:** Greedy generation is capped at 800 tokens, and GPT-4o-2024-08-06 judges binary correctness using type-specific rubrics.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -90,9 +105,9 @@ Locator: v2 Table 4, round values and K=V+fact · [Source](https://arxiv.org/htm
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-In these fixed cells, expanded keys improve recall and QA; visible evidence still does not guarantee correct reading. A strict recall failure may merely omit superseded facts although the updated answer is correct. The judge accepts off-by-one duration errors and answers containing old plus correct updated information, so the metric is not strict chronology or clean deletion. Oracle is a model-conditioned reference.
+Within these fixed cells, expanded keys improve recall and QA, yet visible evidence still does not guarantee reliable reading and metric/revision caveats constrain interpretation.
 
-v2 Table 9 Stella K=V retrieval cells differ from main Table 3/Table 10, despite related labels; use Table 3 explicitly and do not silently reconcile. Commercial pilot used 97 shortened 3–6-session histories in August 2024, excluded assistant-side recall/abstention and some temporal questions. It is neither 500-question S nor current product evaluation. Main prose/ontology framing is five abilities but seven question types; distinguish ability grouping from type labels.
-
-Next: Hold cleaned-data revision, reader and token budget fixed. Compare raw versus fact-expanded keys while preserving returned values, then supply evidence directly. Pair updates with StateMemBench and implicit-use probes with InMind; report question-type scores and cost separately.
+- **What the evidence supports & score boundary:** A strict recall failure may merely omit superseded facts while the updated answer is correct; because the judge tolerates off-by-one duration errors and answers retaining both old and updated facts, the metric is neither strict chronology nor clean deletion, and Oracle remains a model-conditioned reference.
+- **Table & dataset-revision caveats:** v2 Table 9 Stella `K=V` retrieval cells differ from main Table 3 / Table 10 despite related labels (Table 3 is used explicitly here). The August 2024 commercial pilot used 97 shortened 3–6-session histories excluding assistant-side recall, abstention, and some temporal items, so it is neither 500-question S nor a current product comparison. Separate September 2025 cleaned data from paper runs, and distinguish five ability groupings from seven question-type labels.
+- **Remaining gap & next control:** Hold cleaned-data revision, reader, and token budget fixed; compare raw versus fact-expanded keys with identical returned values and add direct-evidence controls; pair updates with StateMemBench and implicit-use probes with InMind while reporting per-type scores and cost separately.
 <!-- EVIDENCE:limitations:END -->

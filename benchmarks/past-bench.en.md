@@ -9,6 +9,16 @@
 [中文](past-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-04` |
+| **Core Focus** | Paired persistent-state benchmark that tests whether retained cross-episode experience causally improves later executable work. |
+| **Evaluation Facets** | `Long-term recall` · `Conversation and long histories` · `Databases and tables` · `Code and research workspaces` · `Retrieval quality` · `Execution success` · `Deterministic metric` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.04003) · [💻 Code](https://github.com/Gen-Verse/PAST-Bench) · [📚 Citations: 2](https://www.semanticscholar.org/paper/86174fa6cbc829c87d1dae781e1282a751e9f6b5) |
+| **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [Mem2ActBench](mem2actbench.en.md) · [WorldMemArena](worldmemarena.en.md) · [SCALE-QA](scale-qa.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,15 +34,21 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-Organize synthetic tasks into 26 families with cold, learn/update, evaluation and control episodes. Clear conversational context each episode; paired persistence-on exposes prior memory, skills, profiles and history, while off blocks that state. Prompts, tools, model, seeds and grading match within pairs. For example, retain a rule excluding observers from source-document sharing and test its use in a fresh session. Information-gathering families preseed evidence to isolate retrieval triggering.
+PAST-Bench uses paired persistence-on versus persistence-off executions to measure incremental task utility alongside pathway-alignment diagnostics.
 
-Editorial placement: Compared with retrospective QA such as LongMemEval, PAST pairs persistence-on/off task execution across procedural reuse, information gathering and updating. It targets incremental task utility, while mechanism-alignment scores do not establish necessity or causal contribution. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object:** Synthetic tasks are grouped into 26 families moving through cold, learn/update, evaluation, and control episodes; conversational context clears between episodes, while paired persistence-on exposes prior memory, skills, profiles, and history and persistence-off blocks them under matched prompts, tools, model, seeds, and grading.
+- **Task mechanisms:** For example, a family may teach a rule excluding observers from source-document sharing and test compliance in a fresh session, while information-gathering families preseed evidence to isolate retrieval triggering.
+- **Compared to prior benchmarks:** Relative to retrospective QA such as LongMemEval, PAST-Bench pairs persistence-on/off execution across procedural reuse, information gathering, and updating; this is an evaluation-coordinate comparison rather than dataset inheritance, and mechanism-alignment scores do not establish necessity or causal contribution.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-204 episodes: Memory 5 families/41 episodes, Procedural 8/64, Information Gathering 6/48, Update 7/51. Average evaluation episodes within families, families within capabilities, then equally over four capabilities; 204 is not the direct final-score denominator. Codex/GPT-5.4 and Claude Code/Opus 4.6 generated tasks, followed by author checks. Selected comparisons fix MiniMax-M2.7 and Hermes v2026.4.16;50 iterations or 300 seconds, crashes/timeouts score zero. MiniMax-M2.7 judges open-ended answers at temperature 0/max 8192 tokens.
+Scores aggregate hierarchically across four equally weighted capabilities, pairing a fixed backbone/runtime with an automated open-ended judge.
+
+- **Scale & aggregation:** 204 episodes across Memory (5 families/41 episodes), Procedural (8/64), Information Gathering (6/48), and Update (7/51); scores average evaluation episodes within families, families within capabilities, and then equally across the four capabilities, so 204 is not the direct final-score denominator.
+- **Evaluation protocol & runtime:** Tasks were generated with Codex/GPT-5.4 and Claude Code/Opus 4.6 and checked by authors; selected comparisons fix MiniMax-M2.7 and Hermes v2026.4.16 with a 50-iteration or 300-second limit (crashes and timeouts score zero).
+- **Scoring:** MiniMax-M2.7 judges open-ended answers at temperature 0 with an 8,192-token output cap.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -97,11 +113,9 @@ Locator: Table 8, blinded human audit · [Source](https://arxiv.org/html/2608.04
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-The paired toggle is a strong system-level control, explicitly not causal proof. Mech checks expected persistence paths and mixes keywords, entry counts, answer correctness, update signals and near/far task scores; it is neither independent of task performance nor proof of necessity, and may miss alternative valid paths. Hermes+ improves mean overall gap by only 0.02, below run variation, while update gains coexist with procedural regressions. Cold-start scores are not the persistence-off baseline. Isolated synthetic families do not establish long-term cross-family transfer, parameter modification or full recursive self-improvement.
+The paired persistence toggle offers a strong system-level control but explicitly does not constitute causal proof, and several adapter, metric, and variance caveats bound interpretation.
 
-Table 2 says 3-run means across models; Appendix D.5 explicitly identifies only the two MiniMax Hermes/Hermes+ configurations as having three independent runs. Selected variance table restricted to those. Framework rows are adapter-standardized, not default deployments. ZeroClaw uses Python zeroclaw-tools/LangGraph, not Rust executable; Agent-Zero receives 1200 seconds vs 300 for other frameworks. Table 4 full procedural delta of −0.02 differs focused Table 5’s +0.085; separate subsets/diagnostics, not interchangeable. Mech update-resistance signal can award artifact-change/addition credit; it is not strict proof all stale state was removed. No complete per-family control-bound acceptance formula is supplied in inspected metric appendix despite main requirement to clear control bounds; deployment-independent acceptance threshold not established.
-
-
-
-Next: Retain the paired toggle and additionally delete, replace or corrupt candidate artifacts, with equal-length irrelevant-state controls. Separate content necessity, valid alternative paths and lifecycle cost. Repeat on unseen families and report paired-gap distributions/intervals; combine with MemoryArena action dependencies and MemProbe state-maintenance diagnostics.
+- **Limitations & confounders:** Mech checks expected persistence paths while mixing keywords, entry counts, answer correctness, update signals, and near/far scores—neither independent of task scores nor proof of necessity, and prone to missing valid alternative paths; Hermes+ lifts mean overall gap by only 0.02 (within run variation) while pairing update gains with procedural regressions; cold-start scores are not the persistence-off baseline, and isolated synthetic families do not establish cross-family transfer, parameter self-modification, or recursive self-improvement.
+- **Adapter, metric & variance scope:** Table 2 describes 3-run means broadly, yet Appendix D.5 explicitly identifies three independent runs only for the two MiniMax Hermes/Hermes+ configurations. Framework rows use adapter-standardized setups (ZeroClaw runs Python zeroclaw-tools/LangGraph rather than the Rust executable; Agent-Zero receives 1,200 s vs. 300 s). Table 4’s full procedural delta (−0.02) and Table 5’s focused diagnostic (+0.085) are not interchangeable; Mech’s update-resistance signal can credit artifact edits/additions without proving full stale-state removal, and the metric appendix omits a complete per-family control-bound acceptance formula.
+- **Remaining gap & next control:** Keep the paired toggle while deleting, replacing, or corrupting candidate artifacts alongside equal-length irrelevant-state controls to separate content necessity, valid alternative paths, and lifecycle cost; repeat on unseen families with paired-gap intervals, and pair with MemoryArena and MemProbe diagnostics.
 <!-- EVIDENCE:limitations:END -->

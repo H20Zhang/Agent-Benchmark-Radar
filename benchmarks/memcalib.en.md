@@ -9,6 +9,15 @@
 [中文](memcalib.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-21` |
+| **Core Focus** | Tests whether each supplied memory proposition is ignored, used as bounded support, or allowed to control a response at its query-specific target level. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.24259) · [📦 Data](https://huggingface.co/datasets/ZiLaotou/MemCalib) · [🌐 Project](https://quark-medical.github.io/MemCalib-Project/) |
+| **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MPBench](mpbench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,16 +33,19 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-MemCalib assigns each proposition in supplied memory a target influence: Ignore leaves no atom-specific footprint, Bound provides local support and Control constrains a core conclusion. Models see natural memory paragraphs; a judge labels each atom’s realized influence in the response. Calibration means matching influence levels, not confidence probabilities. The separate MemCalib-RL method splits nine target/actual transitions into reward channels and redistributes credit using fixed-response token-likelihood changes after atom ablation; it is not a second benchmark.
+MemCalib decomposes supplied memory paragraphs into atomic propositions and grades query-conditioned bidirectional over-use and under-use errors across three influence tiers.
 
-Editorial placement: RPEval already grades Ignore/Support/Dominate preference use. MemCalib moves to propositions within composite blocks and broadens domains to health, assistance and coding-language tasks. Its addition is finer-grained influence and bidirectional errors, not the first selective-memory-use evaluation.
-Illustrative levels: an old food preference should be ignored for an unrelated technical question; relevant background may provide bounded support; an explicit language requirement may control the requested output. The target depends on the question rather than being a permanent property of the proposition.
+- **Measurement object & grading tiers:** Each proposition carries a query-dependent target—`Ignore` (no atom-specific footprint), `Bound` (local support), or `Control` (governs core conclusions)—for example, ignoring an old food preference on a technical query while letting an explicit language constraint control the output. Models read natural paragraphs and a judge labels realized influence per atom; here “calibration” means matching influence tiers rather than probability calibration, and `MemCalib-RL` is a separate credit-assignment training method rather than a second benchmark.
+- **Compared to prior benchmarks:** Relative to RPEval’s `Ignore/Support/Dominate` preference tiers, MemCalib refines the unit to propositions inside composite blocks, expands across health, general assistance, and coding-language domains, and separates over-use from under-use severity.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-There are 15,000 examples and 234,220 atoms: 7500 health examples and 3750 each in assistance/coding. Ignore accounts for 84.3% of atoms, with 6–63 atoms per example. The 13,500/1500 train/test split reserves another 1500 training examples for validation. SFT uses 12,000 examples; other methods share a 4000-example cold start and train on the remaining 8000. Testing uses non-thinking generation, temperature/top-p 1 and three seeds; DeepSeek-V4-Pro is the primary judge. Mapping A/B/C to 0/1/2, O and U sum over/under-use rank distances. SCS averages 2 raised to −(O+U); Exact requires no errors; sMOS/sMUS average 1 minus 2 raised to −O/−U. Scores are scaled to 0–100, so one rank error halves a sample’s SCS.
+Fifteen thousand examples (234,220 atoms) are graded with three-tier ordinal distances and exponential decay where a single one-tier error halves a sample’s SCS.
+
+- **Scale & splits:** 7,500 health examples plus 3,750 each in assistance and coding (84.3% `Ignore` atoms; 6–63 atoms/example); 13,500 train / 1,500 test split reserving 1,500 train items for validation (SFT trains on 12,000; other methods share a 4,000-example cold start plus 8,000 training examples).
+- **Evaluation protocol & scoring:** Non-thinking generation at temperature 1 / `top-p` 1 over 3 seeds with primary judge DeepSeek-V4-Pro; mapping A/B/C to 0/1/2, `O` and `U` sum over- and under-use distances, `SCS` averages `2^-(O+U)`, `Exact` requires zero errors, and `sMOS`/`sMUS` average `1 − 2^-O` and `1 − 2^-U` (all scaled 0–100).
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -102,11 +114,9 @@ Locator: Table 11, selected RPEval transfer results · [Source](https://arxiv.or
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-Scoring measures observable response footprint, not acceptance: explicitly correcting or warning about an atom counts as at least Bound. Rebutting an Ignore atom can therefore be over-use without false belief or unsafe action. Half the examples concern health and target levels are mainly model-generated/reviewed; scores certify neither clinical correctness nor executable code. Ablation likelihood is an attribution proxy; the human Top-3 measure requires only one relevant sentence among three, not 99% causal token-localization accuracy. The primary judge participates in construction review, SFT screening, rewards and evaluation; swapping to Qwen preserves rankings but lowers absolute scores.
+Footprint-based scoring, full-pipeline reuse of the primary judge, unmatched training compute, and currently inaccessible release endpoints limit external validity.
 
-MemCalib-RL Qwen3-8B SCS falls from 79.54 under DeepSeek-V4-Pro to 72.19 under Qwen3.8-Max; high rank correlation is not absolute score agreement. Training gains are compared with Cold-start, not an equal-cost no-training system, and full-parameter versus LoRA adaptation differs across model sizes. No matched end-to-end training-cost table is supplied. On 2026-09-30 the advertised GitHub repository returned 404 through web and API; the public Hugging Face README request returned 401 Unauthorized, and that route was stopped. These are current source-access observations, not proof the artifacts never existed.
-
-
-
-Next: Retain directional metrics and existing judge/localization ablations; add atom-count-stratified scores, ignore-all and oracle-relevant-atom controls, plus independent multi-annotator audits of Bound/Control and safety corrections. Match training compute before comparing algorithms and test utility in retrieval/action pipelines.
+- **Limitations & confounders:** Scoring tracks observable response footprints rather than endorsement—explicitly rebutting an `Ignore` atom counts as at least `Bound` (over-use) without false belief or unsafe action; half of examples are health-focused with model-generated/reviewed targets, certifying neither clinical truth nor executable code; ablation likelihood is a token-attribution proxy and human Top-3 requires only one relevant sentence among three rather than 99% causal localization.
+- **Judge, compute & access status:** DeepSeek-V4-Pro spans curation, SFT filtering, rewards, and testing, and swapping to Qwen3.8-Max drops Qwen3-8B MemCalib-RL SCS from 79.54 to 72.19 (rank correlation is not absolute agreement); training gains benchmark against Cold-start without an equal-compute cost table while mixing full-parameter and LoRA across sizes; on 2026-09-30 the advertised GitHub repo returned 404 and Hugging Face README returned 401 (recorded strictly as access status).
+- **Remaining gap & next control:** Keep bidirectional metrics and judge/localization ablations while adding atom-count stratification, ignore-all and oracle-relevant-atom controls, and independent multi-annotator audits of `Bound`/`Control` and safety rebuttals; match training compute before comparing algorithms and test end-to-end utility in retrieval/action pipelines.
 <!-- EVIDENCE:limitations:END -->

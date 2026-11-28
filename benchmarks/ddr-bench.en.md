@@ -9,32 +9,45 @@
 [中文](ddr-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2025-11-30†` |
+| **Core Focus** | Evaluates investigatory intelligence by giving an agent only an entity and database metadata, then requiring autonomous goal setting, exploration, and verifiable insight discovery. |
+| **Evaluation Facets** | `Text-to-SQL` · `Data code generation` · `Data understanding and exploration` · `Business semantics and delivery` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Answer quality` · `Trajectory quality` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.02039) · [💻 Code](https://github.com/thinkwee/DDR_Bench) · [📦 Data](https://huggingface.co/collections/thinkwee/ddrbench) · [📚 Citations: 2](https://www.semanticscholar.org/paper/20866ffa5645166cb9b7a1d9688ca816d6d15f51) |
+| **Related Benchmarks** | [DA-Code](da-code.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [Spider 2.0](spider-2.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
 Full substantive paper and appendix reading completed for the stated primary version; experiments were not independently reproduced.
 
-Read the complete 37-page v2 and Appendices A–I, including every checklist example, framework ablation, interaction/insight/time plot, checker prompt and provided trajectory excerpt. This is the May revision, not the February initial paper.
+- **Scope reviewed:** Read the complete 37-page v2 and Appendices A–I, including every checklist example, framework ablation, interaction/insight/time plot, checker prompt, and provided trajectory excerpt.
+- **Version note:** This reflects the May revision (v2) rather than the initial February release.
 
 [arXiv 2602.02039v2 · 2026-05-15](https://arxiv.org/pdf/2602.02039v2)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
-## What the method measures
+## Measurement object and method
 
-DDR begins with an entity and database rather than checklist questions. GPT-5-mini checks whether collected insights support hidden facts. Per-turn insights come from separate same-model calls outside the agent trace; final reports summarize the full trajectory.
+DDR starts from an entity and database without exposing checklist questions during exploration, then uses GPT-5-mini to verify whether collected insights support hidden facts. Per-turn insights are extracted by separate same-model calls outside the agent trace, while final reports summarize the complete trajectory.
 
 <!-- EDITORIAL-METHOD:START -->
-Agents receive an entity and database, choose their own questions and accumulate discoveries. Hidden factual checklists are used afterward to score coverage. An illustrative workflow explores a company’s financial records, proposes a trend or anomaly, queries and revises it, then records evidence-backed insights without being told every target question. Separate calls to the same model extract per-round insights, while a final report summarizes the trajectory. Scores therefore combine exploration, insight extraction and judging.
-
-Editorial placement: InsightBench also evaluates proactive insight discovery; DDR more explicitly pairs entity-started exploration with hidden-fact coverage and per-round analysis. It shifts from answering supplied questions to choosing investigations, while a finite checklist cannot exhaust valid discoveries.
+- **Measurement object:** Agents receive only an entity and database, decide what to query, and accumulate discoveries before hidden factual checklists score coverage. In an illustrative workflow, an agent inspects a company's financial records, proposes a trend or anomaly, queries and refines it, and records evidence-backed insights without being told the target questions.
+- **Coupled scoring pipeline:** Because separate same-model calls extract per-round insights and a final report summarizes the trace, reported scores jointly reflect exploration, insight extraction, and judge checking.
+- **Compared to prior benchmarks:** Relative to InsightBench, which also targets proactive insight discovery, DDR more explicitly pairs entity-started free exploration with hidden-fact coverage and per-round analysis. It shifts evaluation from answering supplied questions to choosing worthwhile investigations, though a finite checklist cannot exhaust all valid discoveries.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Experimental setup
+## Evaluation protocol and experimental setup
 
-There are 291 entities and 2,058 checklist items across MIMIC, GLOBEM and 10-K. ReAct uses SQL/Python interfaces and full history. Models normally self-terminate, but looping runs are forcibly stopped at 100 rounds and omitted from plots. Sampling and context caps are unspecified.
+- **Benchmark scale:** Covers 291 entities and 2,058 checklist items across MIMIC, GLOBEM, and 10-K.
+- **Protocol and controls:** ReAct runs use SQL/Python interfaces with full trajectory history. Models normally self-terminate, whereas looping runs are forcibly stopped at 100 rounds and omitted from plots.
+- **Unspecified parameters:** Sampling settings and context caps are not explicitly stated.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -53,11 +66,12 @@ Fact source: [Table 2, p. 6; Table 5, p. 11](https://arxiv.org/pdf/2602.02039v2)
 <!-- EVIDENCE:results:END -->
 
 <!-- EVIDENCE:limitations:START -->
-## Limits and interpretation
+## Limitations and interpretation boundary
 
-Checklist coverage does not measure all unsupported claims or exhaust valid discoveries. Explicit-query controls change the task, while training-generation comparisons remain confounded. The hallucination audit measures correct-but-unfaithful facts, not every factual error. Its table contains rates above 5%, contrary to the prose; contamination is not ruled out.
+- **Limitations and confounders:** Checklist coverage does not measure all unsupported claims or exhaust valid discoveries. Explicit-query controls alter the task itself, and cross-generation comparisons remain confounded.
+- **Audit scope and discrepancies:** The hallucination audit measures factually correct but unfaithful claims rather than all factual errors; its table contains rates above 5%, contradicting the prose summary, and contamination cannot be ruled out.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, compare free exploration, full checklists and partial checklists on identical entities/data/budgets. Vary insight extraction and judging separately, and have experts audit novel off-checklist findings and unsupported claims. Include forcibly stopped runs rather than analyzing only voluntarily terminated trajectories.
+- **Remaining gap and next control:** Next, compare free exploration, full checklists, and partial checklists on identical entities, data, and budgets. Vary insight extraction and judging independently, have domain experts audit novel off-checklist findings and unsupported claims, and retain forcibly stopped runs instead of analyzing only voluntarily terminated trajectories.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

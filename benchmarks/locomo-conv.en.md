@@ -9,6 +9,15 @@
 [中文](locomo-conv.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-03` |
+| **Core Focus** | Recasts LoCoMo into dialog, implicit, counterfactual, and composed queries while separating source-evidence recall from conversational response quality. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.03467) · [💻 Code](https://github.com/MiuLab/LoCoMo-Conv) · [📦 Data](https://github.com/MiuLab/LoCoMo-Conv/tree/main/data) |
+| **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MPBench](mpbench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -28,16 +37,19 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-LoCoMo-Conv directly inherits LoCoMo10 conversations, answers and evidence IDs, rewriting requests as explicit first-person dialogue, implicit situations, false premises and composed requests. Dialog/implicit each contain 1986 items; counterfactual excludes 446 unanswerable adversarial items, leaving 1540. The composed set contains 1069 source-QA pairs with overlapping but nonidentical evidence. Fixed history isolates changes in how retrieval targets are expressed.
+LoCoMo-Conv holds LoCoMo10 conversation histories fixed while rewriting user requests to separate query framing, source-snippet recall, and answer fact use.
 
-Genealogy: This is actual LoCoMo data reuse, not merely a conceptual comparison. Unlike LoCoMo-Plus’s latent-constraint consistency, it preserves specific answers/evidence IDs and separately measures source retrieval and fact use. Those scores are not interchangeable measures of dialogue quality.
-Illustrative rewrite: an explicit question about a previously mentioned hobby becomes a situation needing advice related to that hobby. History stays fixed, but the system must infer which personal fact the request needs.
+- **Measurement object & rewrites:** Inherits LoCoMo10 dialogues, gold answers, and evidence IDs, rewriting queries into explicit first-person dialogue (1,986), implicit situations (1,986), counterfactual false premises (1,540 after excluding 446 unanswerable adversarial items), and composed requests (1,069 source-QA pairs with overlapping but nonidentical evidence); for example, turning an explicit hobby question into a situational advice request where the system must infer which stored fact is needed.
+- **Compared to prior benchmarks:** Directly reuses LoCoMo data rather than offering a conceptual contrast only; unlike LoCoMo-Plus’s latent-constraint consistency, it retains exact answers and evidence IDs to measure source retrieval and fact use separately (not interchangeable dialogue-quality scores).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-Five systems share all-MiniLM-L6-v2 embeddings and gemma-4-31B-it, retrieving ten memory units; answers use temperature zero and at most 300 tokens. AnchorMem units are chunks averaging 12.8 turns, so text budgets differ. Memora’s default 0.4 threshold is disabled because it otherwise returns nothing for 42–71% of conversational queries. Retrieval recall uses verbatim substring or metadata dia_id coverage, not guaranteed answer preservation in a summary. Dialog/implicit score fact use at 0/0.5/1; counterfactual scores unaware/hedged/corrected; composed scores atomic-fact coverage. GPT-5.4-mini rewrites and primarily judges; Claude-Opus-4.7 handles three-dimensional quality comparisons.
+Five memory systems share one embedder and reader backbone, while memory-unit granularity and threshold adjustments leave effective text budgets unequal.
+
+- **Evaluation protocol & unit differences:** All five systems use `all-MiniLM-L6-v2` and `gemma-4-31B-it` retrieving top-10 units (temperature 0, max 300 output tokens); AnchorMem chunks average 12.8 turns (unequal text budgets), and Memora’s default 0.4 threshold is disabled because it otherwise returns nothing on 42–71% of conversational queries.
+- **Retrieval & response scoring:** Retrieval recall checks verbatim substrings or metadata `dia_id` coverage (not semantic preservation inside summaries); Dialog/Implicit score fact use at 0/0.5/1, counterfactuals score unaware/hedged/corrected, and composed queries score atomic-fact coverage; GPT-5.4-mini rewrites and primarily judges, while Claude-Opus-4.7 runs three-dimensional quality comparisons.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -110,11 +122,9 @@ Locator: Appendix G Tables 15 and 18, selected human diagnostics · [Source](htt
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-Silent-grounding analysis selects 332 implicit cases where oracle responses still omit the gold fact, then compares oracle, no-memory and three random nongold turns. It shows limits of explicit-fact scoring, not prevalence across all questions. Quality judging uses the memory available to each answer and rewards specific memory use, so information volume and judgment context can differ. supportive_memory is derived from successful CoT selections, not independent human-gold evidence. mem0–Memora differences also mix indexing, prompts and retained content, preventing compression-only attribution.
+Conditioned diagnostic subsets, unequal judge views, and numerical discrepancies between main tables and appendices bound attribution and reproducibility.
 
-Table 4 AnchorMem composed recall rises .279→.432, a 15.3-point change, whereas prose says 14.7. Appendix H Table 20 explicitly uses the original 300 composed clusters and reports much lower scores than Table 4; its claim of matching the main table within 0.4 points does not hold for those cells. Do not attach those SDs to the expanded main results. Appendix F says 1112 flips and 175–195 per system despite five evaluated systems; the totals do not reconcile. The scorer skips missing caches and assigns zero to empty gold sets; coverage and category composition need explicit audit when reproducing. Sparse human samples and source-sharing between rewrites limit broad causal or significance claims.
-
-
-
-Next: Retain existing rewriting, memory-off, random-memory and oracle controls on matched source questions/backbones/token budgets. Audit whether summaries preserve answer semantics separately from source-ID coverage. Use common evidence views for human quality comparisons, disclose completed row counts and keep the older 300-cluster variance study separate from expanded results.
+- **Limitations & confounders:** Silent-grounding analysis inspects only 332 implicit items where oracle still omits the gold fact (not full-set prevalence); quality judging grades each response against its own visible memory while rewarding specific memory use; `supportive_memory` derives from successful CoT selections rather than independent human gold; and mem0–Memora gaps mix indexing, prompts, and retained content rather than isolating compression.
+- **Discrepancies & scorer behavior:** Table 4 AnchorMem composed recall rises 0.279 → 0.432 (+15.3 pp) while prose states 14.7; Appendix H Table 20 uses the older 300 composed clusters with much lower scores (do not attach its 0.4-pp claim or SDs to the 1,069-cluster table); Appendix F’s 1,112 flips do not reconcile with 175–195 per system across five systems; the scorer skips missing caches and scores empty gold sets as zero; and small human samples plus shared source dialogues limit significance claims.
+- **Remaining gap & next control:** Keep rewriting, memory-off, random-memory, and oracle controls under matched source items, backbones, and token budgets; audit semantic answer preservation inside summaries separately from `dia_id` recall; use common evidence views for human quality ratings; disclose completed per-row counts; and separate the 300-cluster variance study from expanded results.
 <!-- EVIDENCE:limitations:END -->

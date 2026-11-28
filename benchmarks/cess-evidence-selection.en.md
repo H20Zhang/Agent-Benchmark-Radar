@@ -9,6 +9,15 @@
 [中文](cess-evidence-selection.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-30` |
+| **Core Focus** | Audits whether adaptively selected evidence represents a fixed document pool, separating pool-direction estimation from paired search-policy effects. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.39026v1) |
+| **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and release status
 
@@ -20,23 +29,19 @@ Review on 2026-10-02 (Asia/Shanghai) covered arXiv:2609.39026v1 Sections 1–6 a
 <!-- EVIDENCE:method:START -->
 ## What becomes measurable
 
-An agent may encounter supporting material first, pursue similar evidence and stop before finding counterevidence. Correct citations do not guarantee a representative sample.
+Even with accurate citations, an agent can encounter supporting material first and stop searching before reaching counterevidence, skewing its opened sample away from the full pool.
 
-CESS fixes a document pool and evidence-direction scores, then uses logged selection and continuation probabilities to correct a pool-average estimate. Shrinkage stabilizes short trajectories. The raw estimator's unbiasedness requires correct probabilities and positive support; practical shrinkage and clipping do not automatically retain it. Unreachable documents require interval treatment.
-
-The target is the pool's encoded evidence direction, not report accuracy or objective truth. Policy effects require a separate paired intervention crossing uniform/agent selection with fixed/adaptive stopping; differences between corrected estimates cannot replace policy effects. [Sections 2–3, Equations 1–10; Appendix B](https://arxiv.org/html/2609.39026v1)
-Before search, CESS predicts every candidate document’s evidence direction and averages those predictions. It corrects that average using observed prediction errors weighted by selection and continuation probabilities.
-
+- **Measurement object & estimator:** CESS fixes a candidate pool and evidence-direction scores: before search it averages predicted directions across all candidates, then adjusts that anchor using observed prediction errors weighted by logged selection and continuation probabilities, with shrinkage to damp short-trajectory variance.
+- **Statistical & causal bounds:** Raw unbiasedness demands accurate probabilities and positive support—practical clipping and shrinkage do not automatically retain it, and unreachable items require interval bounds. The target is the pool’s encoded average evidence direction (not report accuracy or objective truth); estimating search-policy effects requires a separate paired intervention crossing uniform/agent selection with fixed/adaptive stopping rather than subtracting corrected estimates. [Sections 2–3, Equations 1–10; Appendix B](https://arxiv.org/html/2609.39026v1)
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Labels, sampling and controls
 
-MS2 supplies outcome-direction information; PERSPECTRUM supplies support/undermine labels. Both aggregate equally across documents, without establishing evidence quality or effect magnitude.
+Public-agent runs substitute a fixed document pool for live search and specify exact clipping, shrinkage, and direction thresholds.
 
-The public-agent experiment uses Qwen2.5-32B-Instruct and replaces Open Deep Research's search tool with a fixed pool. Ranking branches share initial state, first query and sampling randomness; later queries may diverge. Cached responses fix repeated model inputs. Every trajectory completes four searches, so this experiment does not test early-stopping correction. Comparisons must fix pools, labels, probability logging and clipping/shrinkage order, preserving repeated-run dependence at question level. [Appendices A.1–A.2, D and F](https://arxiv.org/html/2609.39026v1)
-In both result tables, CESS uses the full-pool prediction mean as anchor and λ=0.5: clip the raw sequential estimate to [-1,1], then shrink toward that prediction. Direction categories use thresholds ±0.05 for positive, neutral and negative. The ten-round ordinary-shrinkage baseline moves toward the tuning-set mean with α=0.75, selected on separate five-round runs for 267 tuning questions and held fixed during ten-round evaluation.
-
+- **Evaluation protocol & labels:** MS2 provides outcome directions and PERSPECTRUM provides support/undermine labels, aggregated equally across documents (neither equals evidence quality or effect size). The public run pairs Qwen2.5-32B-Instruct with Open Deep Research on a fixed pool: ranking branches share initial state, first query, and sampling seeds, later queries may diverge, and response caching fixes repeated inputs. Every trajectory runs four searches (so early-stopping correction is untested here); valid comparisons must pin pools, labels, probability logging, clipping/shrinkage order, and question-level dependence. [Appendices A.1–A.2, D and F](https://arxiv.org/html/2609.39026v1)
+- **Shrinkage & threshold rules:** Both result tables anchor CESS to the full-pool prediction mean with λ=0.5—clipping raw sequential estimates to [-1, 1] before shrinking—and classify directions at ±0.05. The 10-round ordinary-shrinkage baseline shrinks toward the tuning-set mean with α=0.75 chosen on separate 5-round runs over 267 tuning questions and held fixed at evaluation.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -68,9 +73,9 @@ Ordinary shrinkage has lower error; CESS has lower sensitivity. Across Table 11'
 <!-- EVIDENCE:limitations:START -->
 ## Genealogy, reproduction gaps and next test
 
-Relative to DeepResearch Bench's report evaluation, this adds an upstream diagnostic of representation of a fixed pool. It complements ClaimProbe's writer-faithfulness audit without asserting direct derivation. `map_delta=early_signal`; one work does not revise a durable defining chain.
+CESS adds an upstream representativeness diagnostic for deep research, yet unverified release artifacts and error–stability trade-offs limit practical adoption.
 
-Known pools, correct probabilities and labels are required; prediction, shrinkage and clipping affect results. Appendix A.2 delegates split/tuning details to implementation, but implementation, exact tasks, prompts, predictor fitting and logs remain unverified. Token costs, latency and retries are incomplete. The formula-defined diagnostic is supported; an exactly reproducible experimental release is not confirmed.
-
-Next, publish fixed pools, labels and per-round probability logs; match prediction/tuning budgets; separately validate pool-estimation error and selection/stopping interventions on the same questions, reporting zero-probability coverage. Stable estimates must not be equated with correct reports. [Section 3; Appendices A.2, D and F–G](https://arxiv.org/html/2609.39026v1)
+- **Compared to prior benchmarks:** Compared to DeepResearch Bench’s report scoring, CESS adds an upstream check on fixed-pool representativeness and complements ClaimProbe’s writer-faithfulness audit without implying direct derivation; `map_delta=early_signal`, as a single study does not revise a durable defining chain.
+- **Limitations & reproduction gaps:** The method depends on known pools, valid probabilities, and labels while predictor, shrinkage, and clipping all shift estimates. Appendix A.2 defers split/tuning details to code, yet implementation, exact fixtures, prompts, predictor fits, logs, and token/latency/retry data remain unverified—confirming the formula diagnostic but not an exactly runnable package.
+- **Remaining gap & next control:** Publish fixed pools, labels, and per-round probability logs; match prediction and tuning budgets; validate pool-estimation error separately from selection/stopping interventions on identical questions while reporting zero-probability coverage; and avoid equating stable estimates with correct reports. [Section 3; Appendices A.2, D and F–G](https://arxiv.org/html/2609.39026v1)
 <!-- EVIDENCE:limitations:END -->

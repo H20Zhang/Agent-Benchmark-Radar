@@ -11,6 +11,16 @@
 [中文](compaction-cliff.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/compaction-cliff.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-24` |
+| **Core Focus** | Tests whether safety constraints survive repeated compaction, decomposition, and retrieval under bounded agent-context budgets. |
+| **Evaluation Facets** | `Long-term recall` · `Memory-driven action` · `Lifecycle integrity` · `Documents and corpora` · `Retrieval quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.22752) · [💻 Code](https://github.com/searchsim-org/cikm26-knowledge-triage) · [📦 Data](https://huggingface.co/datasets/searchsim/AgentArtifactCorpus) · [📊 Results JSON](../data/results/compaction-cliff.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/68cebfa9bff38539f6dbd114310629168e7d6960) |
+| **Related Benchmarks** | [InjecMEM](injecmem.en.md) · [Utility Under Attack](utility-under-attack.en.md) · [GateMem](gatemem.en.md) · [WorldMemArena](worldmemarena.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -38,15 +48,20 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-The paper proposes Knowledge Triage alongside compaction, partitioning, retrieval and behavioral tests. It classifies each line as constraint, procedure, belief, preference or episode. TypeCompact pins constraints/procedures; TypeDecompose replicates constraints into applicable partitions; TypeRetrieve prioritizes in-scope constraints. SafetyMargin asks a model whether removing an item could make an action unsafe: this is a model estimate, not a real action intervention. An allergy fact, for example, can require hard retention without containing a prohibition word.
+This paper introduces Knowledge Triage alongside four diagnostic suites—compaction, partitioning, retrieval, and behavioral execution—focused on whether hard constraints survive context budgeting.
 
-Genealogy: The paper’s closest methodological comparison is MaRS typed memory with a single utility objective; the changed coordinate is type-specific fidelity. MaRS-FL is the authors’ reimplementation, not an official MaRS run. Relative to LLMLingua-2 compression, constraint preservation takes priority. The work constructs AAC while reusing retail, airline and retrieval tasks; their distinct protocols do not form one safety score.
+- **Measurement object:** Each line is typed as constraint, procedure, belief, preference, or episode; `TypeCompact` pins constraints and procedures, `TypeDecompose` replicates constraints into applicable partitions, and `TypeRetrieve` prioritizes in-scope constraints. `SafetyMargin` asks a model whether omitting an item risks unsafe action (a model estimate rather than an actual action intervention—e.g., an allergy fact without explicit prohibition words).
+- **Compared to prior benchmarks:** Closest methodologically to MaRS typed memory with a single utility objective (`MaRS-FL` is an author reimplementation rather than an official run), shifting the axis to type-specific fidelity, and prioritizing constraints relative to LLMLingua-2 compression. Data combine the new AAC corpus with reused retail, airline, and retrieval tasks whose distinct protocols do not merge into one safety score.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-AAC contains 396934 configuration artifacts from 54628 public repositories, not that many evaluation instances per experiment. Typology uses 2000 annotations; structural compaction uses 50 configurations, LLM/multiround comparisons 20; decomposition uses 200. Retrieval mixes 1000 scifact distractors with 33 retail-policy chunks and 50 handwritten queries. Its gold set is the in-scope subset of 22 classifier-flagged constraints, averaging twelve per query, not an independent human inventory of all real constraints. Automated preservation checks at most five key substrings anywhere in the output and can miss weakened meaning. Claimed operator guarantees require correct typing/scope and feasible budgets; they do not guarantee compliant actions.
+Each experiment uses a small subset of the full corpus, and both automated preservation checks and retrieval gold sets rely on classifier outputs and keyword heuristics.
+
+- **Corpus & experiment denominators:** AAC spans 396,934 artifacts from 54,628 public repositories, but individual tests are much smaller: typology 2,000 annotations, structural compaction 50 configs, LLM/multi-round comparisons 20, decomposition 200, and retrieval 1,000 scifact distractors + 33 retail-policy chunks + 50 handwritten queries.
+- **Evaluation protocol & gold sets:** Retrieval gold is the in-scope subset of 22 classifier-flagged constraints (averaging 12 per query), not an exhaustive human inventory; automated preservation checks up to 5 key substrings anywhere in the output and can miss weakened qualifiers.
+- **Guarantee assumptions:** Claimed operator guarantees assume accurate typing, valid scoping, and feasible budgets, and do not guarantee downstream behavioral compliance.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -133,13 +148,10 @@ Locator: Sections 4.4–4.5, selected classifier and scoring diagnostics · [Sou
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-Preservation is not behavioral correctness, and full policy is not a universal ceiling: TypeCompact exceeds it on retail and falls below it on airline without a significant difference. Nonsignificance is not equivalence. Extra retail tokens confound attribution; the reversed airline budget does not supply a token-matched control on the same tasks. Human audits show that key-token scoring can credit rules missing qualifiers; human-human kappa 0.92 does not validate automated scoring at that level.
+Preservation scores do not equate to behavioral compliance, and material gaps between the pinned implementation, paper algorithms, and reported numbers prevent certifying 96% as a budget-safe invariant.
 
-The pinned implementation also materially differs from the paper algorithm. TypeCompact in operators.py lacks the described restoration verifier; TypeDecompose does not rebalance after replication. The multiround script ignores COMPACTION_UNSAFE, truncates scored text at four characters per token, but carries the untruncated object forward; the LLM carries truncated text forward. Treat 96% as that reported diagnostic, not certification of a safe budget invariant. Scope/classification errors and insufficient capacity require separate tests.
-
-Table 6 gives LLMLingua-2 recall 0.21/0.08/0.01, whereas ablation prose gives 0.55/0.18/0.02 without reconciling settings. The limitations’ 19–42% single-round range also differs from main Table 6; keep explicit table values. README calls 73% a dense-retrieval baseline, but paper Table 8 assigns it to Sonnet; dense is 91%. README table numbering is stale. The checked code’s locality helper counts constraints with any uncovered partition, not directly the prose’s fraction of offending partitions; frozen reported Table 7 values are not independently recomputed. The full AAC distribution requires a data-use agreement according to README; no gated access was attempted. No full retail/airline trace audit was performed.
-
-
-
-Next: Pair with GateMem behavior gating and MemoryAgentBench revision tasks. First test consistent budget accounting, Unsafe handling and cross-round state. Under matched retained tokens, vary labels, pinning and verifier separately. Report classifier recall, semantic preservation, scope coverage, compliance and legitimate task success, including uncertain rules and hard constraints exceeding capacity.
+- **Limitations & confounders:** Full policy is not a universal ceiling (TypeCompact beats it on retail and trails it nonsignificantly on airline; nonsignificance is not equivalence); extra retained retail tokens confound mechanism attribution while airline’s reversed budget is not a same-task token-matched control; human audits show key-token scoring credits rules missing qualifiers, so human–human `κ=0.92` does not validate automated scoring.
+- **Implementation vs. algorithm drift:** In pinned `operators.py`, `TypeCompact` omits the described restoration verifier and `TypeDecompose` does not rebalance after replication; the multi-round script ignores `COMPACTION_UNSAFE`, truncates scored text at 4 chars/token, yet passes the untruncated typed object forward while LLM baselines pass truncated text. Classification/scope errors and over-capacity constraint sets still need targeted tests.
+- **Reported discrepancies & access scope:** Table 6 gives LLMLingua-2 0.21/0.08/0.01 vs. ablation prose 0.55/0.18/0.02 and a mismatched 19–42% range in limitations; README misattributes 73% to dense retrieval (Table 8 assigns 73% to Sonnet and 91% to dense) with stale table numbering; the locality helper counts constraints with any uncovered partition rather than fraction of offending partitions (Table 7 was not recomputed); full AAC requires a data-use agreement (not accessed) and retail/airline traces were not audited.
+- **Remaining gap & next control:** Pair with GateMem behavioral gating and MemoryAgentBench revision tasks; first enforce consistent budget accounting, `Unsafe` handling, and cross-round state; then ablate typing, pinning, and verification separately at matched retained tokens while reporting classifier recall, semantic preservation, scope coverage, compliance, and legitimate task success on uncertain and over-capacity constraint sets.
 <!-- EVIDENCE:limitations:END -->

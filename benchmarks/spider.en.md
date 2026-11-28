@@ -11,6 +11,16 @@
 [中文](spider.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/spider.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🏛️ Foundation · `2018-10†` |
+| **Core Focus** | A foundational cross-domain text-to-SQL benchmark requiring generalization to unseen database schemas and complex multi-table SQL. |
+| **Evaluation Facets** | `Text-to-SQL` · `Data understanding and exploration` · `Databases and tables` · `Code and research workspaces` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/D18-1425/) · [📊 Results JSON](../data/results/spider.json) · [📚 Citations: 2,102](https://www.semanticscholar.org/paper/8e773b1840b894603c06b677a0f15ebcf0f26378) |
+| **Related Benchmarks** | [Spider 2.0](spider-2.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [WikiSQL](wikisql.en.md) · [DS-1000](ds-1000.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
@@ -24,19 +34,22 @@ Read all substantive v1 and EMNLP proceedings text, plus the complete one-page h
 <!-- EVIDENCE:method:START -->
 ## What the method measures
 
-Spider tests SQL structure on unseen multi-table schemas. SQLNet uses a sketch decoder; TypeSQL additionally uses database contents. Exact matching ignores literal values, so it does not establish autonomous value retrieval.
+Spider evaluates SQL structure generation on unseen multi-table schemas: SQLNet uses a sketch decoder while TypeSQL additionally uses database contents, and exact matching ignores literal values rather than testing autonomous value retrieval.
 
 <!-- EDITORIAL-METHOD:START -->
-Annotators construct questions and SQL around relational schemas, then paraphrase the questions, covering joins, nesting, grouping and set operations. Database-disjoint evaluation prevents simple reuse of training-database name mappings. An illustrative workflow supplies an employee–department schema and a counting question: identify the join key, grouping target and condition, then emit SQL. Component evaluation checks clauses such as SELECT and WHERE before whole-query matching. This measures schema-linked structure, while omission of literal values limits end-to-end execution claims. The version table establishes the need to pin the evaluation contract, not parser progress across revisions.
-
-Editorial placement: WikiSQL is the closest earlier single-table reference. Spider expands the coordinate to unseen multi-table schemas and compositional SQL, rather than introducing held-out tables for the first time. BIRD later emphasizes values and domain evidence. The useful distinction is single-table template generation versus relational composition on new schemas.
+- **Measurement object:** Annotators construct questions and SQL around relational schemas and paraphrase the questions, covering joins, nesting, grouping, and set operations; database-disjoint splitting prevents simple reuse of training-database name mappings.
+- **Workflow & scoring:** Given an employee–department schema and a counting question, a system must identify the join key, grouping target, and filter condition before emitting SQL. Component evaluation checks clauses such as SELECT and WHERE before whole-query matching, measuring schema-linked structure while leaving end-to-end literal execution unverified.
+- **Compared to prior benchmarks:** Compared to WikiSQL as the closest single-table precursor, Spider expands the coordinate to unseen multi-table schemas and compositional SQL (rather than introducing held-out tables for the first time), while BIRD later emphasizes values and domain evidence. The version table below establishes why the evaluation contract must be pinned, not parser progress across revisions.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-The v1 experiment adds six earlier datasets: 206 databases split 146/20/40 for train/dev/test. EMNLP instead uses 130/36/40. The paper adapts existing parsers; a comparable inference-token budget is unspecified.
+Experiments augment Spider with six earlier datasets under database-disjoint splits that vary across paper revisions.
+
+- **Evaluation protocol & controls:** The v1 release splits 206 databases 146/20/40 for train/dev/test, whereas the EMNLP proceedings version uses 130/36/40.
+- **Budget boundary:** The paper adapts existing parsers without specifying a comparable inference-token budget.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -59,9 +72,11 @@ Fact source: [v1 Table 2, p. 8; EMNLP Table 2, p. 3918; v5 Table 2, p. 8](https:
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-The header uses v1: SQLNet obtains 14.3% on development and 14.7% on test. EMNLP and v5 appear in the body only for version auditing. The v5 value of 12.4% must not be backdated or treated as a cross-version progress ranking. Normalized schemas and exclusion of ambiguous/outside-knowledge questions limit enterprise extrapolation.
+The header anchors to v1 (SQLNet 14.3% dev, 14.7% test), while EMNLP and v5 appear in the body solely for version auditing.
+
+- **Limitations & confounders:** The v5 figure of 12.4% must not be backdated or read as a cross-version progress ranking; normalized schemas and the exclusion of ambiguous or outside-knowledge questions also limit enterprise extrapolation.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, fix one version and question set, separately supply gold schema links, gold literal values and both, then report structural matching and execution consistency across multiple database instances. This separates schema linking, compositional decoding and accidental result equality instead of treating revision changes as progress.
+- **Remaining gap & next control:** Next, fix one version and question set, separately supply gold schema links, gold literal values, and both, then report structural matching alongside execution consistency across multiple database instances to separate schema linking, compositional decoding, and accidental result equality.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

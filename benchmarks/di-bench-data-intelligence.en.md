@@ -9,12 +9,21 @@
 [中文](di-bench-data-intelligence.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-09-04` |
+| **Core Focus** | Tests analytical computation with retrieved business rules using executable ground truth and a graph-based benchmark-generation protocol. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.05776) |
+| **Related Benchmarks** | [MLE-bench](mle-bench.en.md) · [Spider](spider.en.md) · [BIRD](bird.en.md) · [MLAgentBench](mlagentbench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
 Read the stated version’s complete main text and available appendices and checked the selected results; no independent experiment reproduction.
 
-Read all nineteen pages of v1, its limitations and Appendices A–L, including rule generation, graph sampling, validation prompt, human audit, ablations, all cases and pipeline pseudocode; visually checked Figure 2 and Tables 5, 11 and 13.
+- **Scope reviewed:** Read all 19 pages of v1, its limitations, and Appendices A–L covering rule generation, graph sampling, validation prompts, human audit, ablations, all cases, and pipeline pseudocode; visually checked Figure 2 and Tables 5, 11, and 13.
 
 [arXiv 2609.05776v1 · 2026-09-04](https://arxiv.org/pdf/2609.05776v1)
 <!-- EVIDENCE:reading:END -->
@@ -22,19 +31,24 @@ Read all nineteen pages of v1, its limitations and Appendices A–L, including r
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-DI-Bench is both a benchmark-generation method and a fixed task collection. A typed dependency graph links tables, metrics, rule documents and dimensions: schema/metric edges are extracted directly, while DeepSeek V3.2 identifies rule effects. Metric-centered subgraphs are selected using quality scores and Jaccard-distance MMR, with augmentation for rare task types. Reference answers come from SQL templates, human-verified rule modifications and analysis-specific post-processing; a model then generates questions backward, followed by programmatic filters and eight-dimensional LLM quality screening. The 731 tasks span nine analysis types, with 449 Brazilian e-commerce and 282 Czech banking tasks. Relational data are public, but each domain’s twenty-nine metrics and seventeen rule documents are synthetic, not actual enterprise policies.
+DI-Bench serves as both a benchmark-generation pipeline and a fixed task collection measuring whether agents can retrieve business rules from a separate corpus and compile them accurately into analytical queries.
+
+- **Dependency-graph synthesis:** A typed dependency graph links tables, metrics, rule documents, and dimensions (schema/metric edges extracted directly; rule impacts identified by DeepSeek V3.2). Metric-centered subgraphs are chosen via quality scores and Jaccard-distance MMR with rare-type augmentation; template SQL, human-verified rule edits, and post-processing yield reference answers, after which questions are back-generated and filtered programmatically plus via an eight-dimensional LLM screen.
+- **Scale and synthetic boundary:** The fixed suite contains 731 tasks across nine analysis types (449 Brazilian e-commerce, 282 Czech banking). Underlying relational data are public, whereas each domain's 29 metrics and 17 rule documents are synthetic rather than real enterprise policies.
 
 [Source](https://arxiv.org/pdf/2609.05776v1)
 
 <!-- EDITORIAL-METHOD:START -->
-Editorial placement: BIRD supplies knowledge that can assist SQL; DI-Bench explicitly retrieves rules from a separate corpus and applies them to computation, with a graph-based regeneration pipeline. It adds retrieval-to-rule-compilation coordination. Synthetic rules and the noted necessity-check conflict limit extrapolation to real enterprise knowledge governance.
+- **Compared to prior benchmarks:** Compared with BIRD, which provides external hints to aid SQL, DI-Bench requires discovering calculation-altering rules from a separate document store and supplies a graph-based regeneration pipeline. Synthetic rules and the necessity-check conflict below limit direct extrapolation to real enterprise knowledge governance.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Scoring and experimental conditions
+## Scoring and evaluation protocol
 
-Agents use native Amazon Bedrock Converse tool calls for SQL and knowledge retrieval, with schemas in the system prompt, at most twenty turns per task, temperature zero and 4,096 maximum output tokens. Answers are matched to execution-grounded references under task-specific tolerances without partial reasoning credit; knowledge tasks use their expected text or required information, while rankings and multi-row answers require complete matches. DeepSeek V3.2 screens task quality rather than judging main agent answers. Knowledge, Knowledge + Analytics and Knowledge + Analytics + Rule groups contain 137, 419 and 175 structurally different tasks. The matched ablation fixes metrics, dimensions, time windows, analysis types and answer formats while comparing retrieved rules, directly supplied rules and removal of rule adjustments. Repeated-run intervals and a complete numeric-tolerance specification are absent.
+- **Interface and decoding budget:** Agents use native Amazon Bedrock Converse tool calls for SQL and knowledge retrieval with schemas in the system prompt, capped at 20 turns per task, temperature 0, and 4,096 maximum output tokens.
+- **Grading contract:** Outputs are compared against execution-grounded references under task-specific tolerances without partial reasoning credit; knowledge items match expected text or required facts, while rankings and multi-row outputs require complete matches. DeepSeek V3.2 screens task quality rather than judging main agent outputs.
+- **Groups and matched ablation:** Knowledge (137), Knowledge + Analytics (419), and Knowledge + Analytics + Rule (175) groups differ structurally. The matched ablation fixes metrics, dimensions, time windows, analysis types, and answer formats across retrieved-rule, oracle-rule, and no-rule-adjustment conditions; repeated-run intervals and a complete numeric-tolerance list are not reported.
 
 [Source](https://arxiv.org/pdf/2609.05776v1)
 <!-- EVIDENCE:setup:END -->
@@ -84,11 +98,9 @@ Source location: Appendix C, Table 8, pp. 11–12; contrast Figure 3, p. 19 · [
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, source limitations and next experiment
 
-The approximately 82%→50%→32% cross-group decline combines different task structures and does not alone identify a retrieval effect. In the matched ablation, the four-model average moves from 32.5% with rules to 32.7% with oracle access and 52.9% without rule adjustments, locating a bottleneck beyond retrieval hits for these synthetic tasks. Execution ensures agreement with specified SQL, not automatically correct rule encoding. Shared generation and validation models can introduce bias; generator swaps and four-judge sensitivity checks reduce but do not eliminate that concern. The two-expert reference reports thirteen correct tasks out of fifteen, a small sample. The reduction from roughly 420 to 22 human construction hours is an author estimate, not a controlled timing experiment.
-
-Table 8 reports answer-changing rules for only 82% of the same 175 rule tasks, whereas Figure 3 says every rule-bearing task with an unchanged answer is rejected; this boundary is unexplained, so universal rule necessity is not established. Figure 2 gives DeepSeek/Qwen rule-group scores of 33/30%, while Table 5 gives 34.0/31.0%; this note retains Table 5 for the matched ablation. Table 11’s 99% is a dimension-averaged audit of twenty-five admitted tasks, not correctness over all 731; its Scope=99% also cannot be directly reconstructed from binary counts over twenty-five tasks. Case 2 describes suppressing fewer-than-three-seller results yet expects several HHI=1 categories, requiring inspection of the underlying rule and reference SQL.
-
-First reconcile the 175 tasks’ base/rule SQL, answer changes and labels with the 82% validity result and stronger filtering claim. Then freeze tasks over authorized real business documents, independently audit rule compilation, match retrieval/SQL budgets and repeat runs. Report retrieval recall, correct rule application and final-answer accuracy separately, with complete tolerances and per-task evidence.
+- **Limitations and confounders:** The rough 82% → 50% → 32% cross-group drop confounds task structure and does not isolate retrieval loss; in the matched ablation, four-model mean accuracy shifts from 32.5% (retrieve/apply) to 32.7% (oracle rule) versus 52.9% (no rule adjustment), pointing to bottlenecks beyond retrieval hits. Execution matching verifies agreement with specified SQL rather than guaranteed rule encoding, and shared generator/validator models can introduce bias (partially probed via generator swaps and four-judge checks). Two experts solving 13/15 tasks is a small reference, and the drop from ~420 to ~22 human hours is an author estimate rather than a timed control.
+- **Internal reporting discrepancies:** Table 8 finds answer-changing rules on only 82% of the 175 rule tasks despite Figure 3 stating that every unchanged-answer rule task is rejected, leaving universal rule necessity unestablished. Figure 2 prints 33/30% for DeepSeek/Qwen versus 34.0/31.0% in Table 5 (Table 5 governs the matched ablation here); Table 11's 99% is a dimension-averaged audit on 25 tasks rather than accuracy over all 731 (with Scope = 99% unreconstructible from 25 binary counts); Case 2 suppresses fewer-than-three-seller outputs while expecting multiple HHI = 1 categories.
+- **Remaining gap and next control:** Next, reconcile the 175 tasks' base/rule SQL, answer deltas, and labels against the 82% validity rate and filtering claim; then freeze tasks over authorized real business documents, independently verify rule compilation, match retrieval/SQL budgets across repeated runs, and report retrieval recall, rule-application accuracy, and final-answer accuracy separately with full tolerances.
 
 [Source](https://arxiv.org/pdf/2609.05776v1)
 <!-- EVIDENCE:limitations:END -->

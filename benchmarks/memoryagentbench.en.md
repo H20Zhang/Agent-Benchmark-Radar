@@ -11,6 +11,16 @@
 [中文](memoryagentbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/memoryagentbench.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · ↗ Transition · `2025-07†` |
+| **Core Focus** | Evaluates memory agents under incremental multi-turn interaction across retrieval, test-time learning, long-range understanding, and selective forgetting. |
+| **Evaluation Facets** | `Long-term recall` · `State update` · `Memory-driven action` · `Authority and governance` · `Retrieval quality` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2507.05257) · [💻 Code](https://github.com/HUST-AI-HYZ/MemoryAgentBench) · [📊 Results JSON](../data/results/memoryagentbench.json) · [📚 Citations: 207](https://www.semanticscholar.org/paper/dc7c687809737422a7e2ce870ad55746675d60f2) |
+| **Related Benchmarks** | [StructMemEval](structmemeval.en.md) · [LongMemEval](longmemeval.en.md) · [MemBench](membench.en.md) · [EAL-Bench](eal-bench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -28,15 +38,19 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-Convert source tasks into ordered chunks with memorization instructions, then evaluate retrieval, learning from examples, global understanding and conflict updates. FactConsolidation gives newer counterfactual facts larger serial numbers.
+MemoryAgentBench turns heterogeneous source tasks into ordered chunk streams to probe retrieval, test-time learning, long-range understanding, and conflict resolution in one suite.
 
-Editorial placement: Relative to conversational QA such as LongMemEval, MemoryAgentBench feeds incremental chunks and expands to retrieval, test-time learning, long-range understanding and selective forgetting. Different source tasks and metrics require subtask interpretation rather than a single memory-capacity claim. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object & construction:** Source tasks are converted into ordered chunks with memorization instructions covering retrieval, learning from examples, global understanding, and conflict updates; FactConsolidation assigns larger serial numbers to newer counterfactual facts.
+- **Compared to prior benchmarks:** Relative to conversational QA such as LongMemEval, MemoryAgentBench feeds incremental chunks across four heterogeneous memory competencies; because tasks and metrics differ, results require subtask-level interpretation rather than a single memory-capacity claim (an evaluation-coordinate comparison, not a claim of direct dataset inheritance).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-2,071 questions across heterogeneous tasks. Default RAG/backbone GPT-4o-mini; most synthetic QA/SF chunks 512, other tasks 4096; Mem0/Cognee/Zep/MIRIX always 4096. Usually top 10 retrieval. LME(S*) is 300 questions on 5 reconstructed histories, not original LongMemEval-S.
+The evaluation protocol specifies task volume, chunking granularities, and retrieval depth:
+
+- **Evaluation protocol & scale:** 2,071 questions span heterogeneous tasks with GPT-4o-mini as the default RAG/backbone; LME(S*) consists of 300 questions over 5 reconstructed histories rather than original LongMemEval-S.
+- **Chunking & retrieval settings:** Most synthetic QA and selective-forgetting tasks use 512-token chunks while other tasks use 4096; Mem0, Cognee, Zep, and MIRIX always use 4096, with top-10 retrieval as the standard setting.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -90,10 +104,9 @@ Locator: v4 Table 19 · [Source](https://arxiv.org/html/2507.05257v4)
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-Profiles differ across tasks and evidence budgets. Shared prompts do not establish architecture causality. Short-context solvability does not isolate failure mechanisms in long streams. Costs exclude indexing and assume historical caching prices.
+Performance profiles vary across tasks and evidence budgets; shared prompts and short-context solvability do not isolate architecture causality in long streams.
 
-Appendix H/Table 16 calls MCC Banking77 but reports 82.0 full-context, while Table 7 Banking77=93.0 and five-task mean=82.0; exclude unresolved zero-shot comparison. Table 16 calls all metrics accuracy; recommendation is Recall@5 per Appendix B.2.2. Summary prompt asks 1000–1200 words but maximum output budget Table 14 is 1200 tokens. Table 3 GPT-4o-mini duplicate overall 42.2/42.3; avoid overall. EventQA HippoRAG-v2 Table 3=67.6 but Table 9 top 10=67.4; use source-specific values.
-
-Next: Match backbone, chunking, retrieval and lifecycle compute; compare incremental versus deferred indexing. Audit stored obsolete facts separately from latest-answer accuracy; pair with MemProbe for preserve/update discrimination.
-The protocol ingests chunks before held-out QA; §3.2 permits structured RAG to build its structure after all chunks arrive. Selective forgetting scores latest-fact answers without verifying storage deletion.
+- **What the evidence supports & protocol boundary:** The protocol ingests chunks before held-out QA, yet §3.2 permits structured RAG to build its index after all chunks arrive; selective forgetting scores latest-fact answers without verifying storage deletion, and cost estimates exclude indexing while assuming historical caching prices.
+- **Table & metric ambiguities:** Appendix H / Table 16 labels the 82.0 five-task mean as Banking77 (Table 7 Banking77 is 93.0), so that unresolved zero-shot comparison is excluded here; recommendation is Recall@5 per Appendix B.2.2 rather than generic accuracy; the summary prompt requests 1000–1200 words against a 1200-token cap in Table 14; Table 3 duplicate overall scores (42.2 / 42.3) and EventQA HippoRAG-v2 (67.6 in Table 3 vs. 67.4 in Table 9) require source-specific reporting.
+- **Remaining gap & next control:** Match backbone, chunking, retrieval, and lifecycle compute to compare incremental versus deferred indexing; audit stored obsolete facts separately from latest-answer accuracy and pair with MemProbe for preserve/update discrimination.
 <!-- EVIDENCE:limitations:END -->

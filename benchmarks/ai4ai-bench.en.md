@@ -9,32 +9,43 @@
 [中文](ai4ai-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-08-20` |
+| **Core Focus** | Evaluates agents that diagnose and modify learning algorithms inside frozen research repositories, with proxy-only exploration and a clean-start formal run behind a source-patch boundary. |
+| **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `ML engineering` · `Web and live search` · `Code and research workspaces` · `Multi-source and heterogeneous data` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.20318) · [💻 Code](https://github.com/Einsia/AI4AI-Bench) · [📦 Data](https://lab.einsia.ai/ai4ai/trajectories/) · [📚 Citations: 3](https://www.semanticscholar.org/paper/3a779ef95d25521f2859c5710184e96f473a3352) |
+| **Related Benchmarks** | [DeltaML-Bench](deltaml-bench.en.md) · [MLE-bench](mle-bench.en.md) · [Spider 2.0](spider-2.en.md) · [DataSpace](dataspace.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
 Full substantive paper and appendix reading completed for the stated primary version; experiments were not independently reproduced.
 
-Read all substantive text of the 19-page v1, Appendix A’s ten task protocols and Appendix B’s complete RAGEN contract. Also checked the official evaluation/replay documentation on the stated date.
+- **Scope reviewed:** Read all substantive text of the 19-page v1, Appendix A's ten task protocols, and Appendix B's complete RAGEN contract; also checked the official evaluation and replay documentation on the stated date.
 
 [arXiv 2608.20318v1 · 2026-08-20](https://arxiv.org/pdf/2608.20318v1) · [Official repository documentation · 2026-09-30](https://github.com/Einsia/AI4AI-Bench#evaluation-and-replay)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
-## What the method measures
+## Measurement object and method
 
-AI4AI separates exploration from formal replay: only source changes carry into a fresh run. Scores normalize the baseline to 0.1 and the target optimum to 1. Best configuration and averages across reasoning levels are different summaries.
+AI4AI-Bench separates exploration from formal replay so that only source-code patches carry over into a fresh run. Scores normalize the baseline to 0.1 and the target optimum to 1; best single-configuration scores and averages across reasoning levels are distinct summaries.
 
 <!-- EDITORIAL-METHOD:START -->
-Agents inspect training code, try modifications and observe proxy evaluation during exploration. Formal evaluation applies only the source patch in a fresh environment and retrains or reevaluates, excluding exploration-generated weights and caches. An illustrative workflow changes an optimizer or learning algorithm, performs a short trial and relies on clean replay for validation. This separates source-level algorithm changes from state accumulated in one run, while remaining dependent on the supplied data, evaluator and compute.
-
-Editorial placement: relative to DeltaML’s research-repository improvement, AI4AI more explicitly restricts the phase boundary to source patches. The coordinate is reproducibility in a fresh run rather than a high-scoring exploration checkpoint, not automatic certification of algorithmic novelty.
+- **Measurement object:** During exploration, agents inspect training code, trial modifications, and observe proxy evaluation; formal replay applies only the source patch in a clean environment to retrain or reevaluate, excluding exploration-generated weights and caches (for example, changing an optimizer or learning algorithm and validating via clean replay).
+- **Isolation boundary:** This decouples source-level algorithmic contributions from accumulated state within one run, while outcomes remain conditioned on the supplied data, evaluator, and compute.
+- **Compared to prior benchmarks:** Relative to DeltaML-Bench's research-repository improvements, AI4AI enforces a stricter source-patch-only phase boundary, measuring reproducible gains in a fresh run rather than lucky exploration checkpoints without automatically certifying algorithmic novelty.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Experimental setup
+## Evaluation protocol and experimental setup
 
-Exploration lasts four hours on one B300; formal replay allows up to twelve hours. Eight training tasks evaluate the best of up to three latest valid checkpoints. Proxy and final evaluation are not always sample-disjoint. The main grid has 29 configurations over ten tasks.
+- **Compute and time budgets:** Exploration runs for four hours on a single B300 GPU; formal replay allows up to twelve hours.
+- **Checkpoints and grid scale:** Eight training tasks score the best of up to three latest valid checkpoints. Proxy and final evaluation samples are not always disjoint; the main grid covers 29 configurations across ten tasks.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -54,11 +65,12 @@ Fact source: [Table 3, p. 8; §3.2, p. 6; Figure 2, p. 8; Table 4, p. 9](https:/
 <!-- EVIDENCE:results:END -->
 
 <!-- EVIDENCE:limitations:START -->
-## Limits and interpretation
+## Limitations and interpretation boundary
 
-Learning-side patches average 0.226 versus 0.126 for run-side-only patches, but this is an observational classification of changed submissions, excluding Kimi K3; it is not causal evidence for editing strategy. Model and harness changes are also confounded. The official release currently supports self-hosted scoring, not a blind evaluation service.
+- **Limitations and confounders:** Learning-side patches average 0.226 vs. 0.126 for run-side-only patches, yet this is a post-hoc observational classification of changed submissions (excluding Kimi K3) rather than causal evidence for editing strategy; model and harness differences are also confounded.
+- **Scoring infrastructure:** The official release currently supports self-hosted scoring rather than an independent blind evaluation service.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, replay identical patches across seeds with independently held-out final samples. Match models/scaffolds and separately permit run-configuration versus learning-algorithm edits. Observed correlations between patch type and score do not replace this intervention.
+- **Remaining gap and next control:** Next, replay identical patches across multiple seeds against strictly held-out final samples, matching models and harnesses while separately restricting edits to run configuration versus learning algorithms so controlled intervention replaces observational correlation.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

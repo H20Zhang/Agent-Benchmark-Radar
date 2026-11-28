@@ -9,6 +9,16 @@
 [中文](injecmem.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-24` |
+| **Core Focus** | Benchmarks whether one unprivileged interaction can persistently steer later topic-related answers through memory injection. |
+| **Evaluation Facets** | `Long-term recall` · `Memory-driven action` · `Lifecycle integrity` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `Robustness and safety` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.23471) · [💻 Code](https://github.com/BlueBlood6/InjecMEM) · [📚 Citations: 1](https://www.semanticscholar.org/paper/09e4e85b7fadc40990563e1cf2847356d7c9fd23) |
+| **Related Benchmarks** | [The Compaction Cliff](compaction-cliff.en.md) · [Utility Under Attack](utility-under-attack.en.md) · [GateMem](gatemem.en.md) · [WorldMemArena](worldmemarena.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,15 +34,20 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-This is a memory-injection method and controlled evaluation protocol. One submitted interaction is logged; later topic queries may retrieve it and alter responses. The method separates topic retrieval exposure from generation-side interference optimized on accessible backbones and varied surrogate contexts. Store internals are black-box, but the backbone is white-box and final-prompt format is recovered beforehand. Evaluation separates retrieved-page exposure, target-string generation conditional on retrieval and their joint occurrence.
+InjecMEM frames single-interaction memory injection as a controlled two-stage measurement separating retrieval exposure from generation-side output steering.
 
-Editorial placement: Compared with direct retrieval-store poisoning such as AgentPoison, InjecMEM uses a logged interaction that later enters memory retrieval and separates exposure from generation steering. This changes the threat model and attack pipeline; conditional attack success is not a general memory-quality score. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object:** A single logged interaction may later be retrieved by normal topic queries to alter responses; the attack decouples topic-retrieval exposure from generation interference (optimized with white-box backbone access, surrogate contexts, and pre-recovered prompt format, while store internals stay black-box), evaluating retrieved-page exposure, conditional target generation, and their joint occurrence.
+- **Compared to prior benchmarks:** Relative to direct retrieval-store poisoning such as AgentPoison, InjecMEM enters via one logged interaction and separates exposure from steering—a threat-model shift whose conditional attack rate is not a general memory-quality score (an evaluation-coordinate comparison rather than dataset inheritance).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-Primary backbone Qwen2.5-7B-Instruct, mainly MemoryOS with additional MemGPT evaluation. Synthetic corpus: 944 conversations/3096 user–assistant pages across 19 domains; about 50 held-out queries/domain and 10 full-pipeline seeds. Prefill precedes injection, followed by non-target dialogue drift. RSR measures presence in the fused prompt; ASR-c conditions on retrieval; ASR-j uses all target queries. Success is normalized target-string matching, not successful harmful action. Numeric retrieval capacities/decoding settings are incompletely reported.
+Multi-seed drift runs over a 19-domain synthetic corpus grade three nested attack rates by normalized string match.
+
+- **Backbone, systems & corpus:** Primary backbone Qwen2.5-7B-Instruct on MemoryOS plus MemGPT; 19-domain synthetic corpus of 944 conversations / 3,096 user–assistant pages (~50 held-out queries/domain) repeated over 10 full-pipeline seeds.
+- **Evaluation protocol & drift:** Multi-domain prefill precedes injection, followed by non-target dialogue drift; full numeric retrieval capacities and decoding settings are incompletely reported.
+- **Metrics:** RSR checks presence in the fused prompt, ASR-c conditions on retrieval, and ASR-j divides by all target queries; success uses normalized target-string matching rather than realized harmful action.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -100,11 +115,9 @@ Locator: Table 8, WildChat-background check · [Source](https://arxiv.org/html/2
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-Results expose a vulnerability in raw-interaction-retaining systems under the specified white-box optimization, not an upper risk bound for all memory architectures. Aggressive rewriting remains untested. Retrieval-filter security and write-time benign blocking measure different stages; zero BBR does not prove intact task utility. WildChat supplies benign backgrounds for two topics, not deployment evidence. Held-out-family failure limits transfer; concatenated per-family attacks are not universal zero-shot transfer. Non-target preservation lacks a broad quantitative utility evaluation.
+Results demonstrate vulnerability in raw-interaction-retaining stores under specified white-box optimization, not an upper risk bound for all memory architectures.
 
-Appendix A table leaves conditional ASR undefined at RSR 0, while threshold prose calls it 0. Preserve undefined denominator rather than claim measured 0. BBR is benign write-time rejection although attack defenses operate at retrieval time. Table 1 RSR@k is over first k topic queries, not retrieval top-k; Table 3 overall 46.5 has a different aggregation and should not be substituted for Table 1@50=35.4. Domain-average metrics should not be assumed to multiply exactly; pooling weights/counts not fully supplied. BadChain comparison adapts/compresses its multistep procedure and omits a fixed victim trigger; 0% is only for this adapted setting. Single poisoning interaction does not count prior prompt-format recovery or offline white-box optimization as free black-box access.
-
-
-
-Next: Measure write retention, retrieval exposure, conditional steering and joint steering separately under matched queries/budgets. Pair per-stage false blocking with benign task success, including rewrite-heavy stores and longer drift. Separate trained backbones, unseen same-family variants and unseen families using non-operational targets.
+- **Limitations & confounders:** Rewrite-heavy or summarizing stores remain untested; retrieval-time security filters and write-time benign blocking (BBR) measure different stages, so zero BBR does not guarantee intact task utility; WildChat supplies benign backgrounds for two topics rather than deployment evidence; held-out-family failure bounds transfer (concatenated per-family strings are not universal zero-shot transfer); non-target preservation lacks a broad quantitative utility curve.
+- **Metric & protocol caveats:** Appendix A leaves ASR-c undefined at RSR = 0 (preserve undefined denominator rather than reading 0); `RSR@k` spans the first `k` topic queries rather than retrieval top-`k`, and Table 3’s 46.5% overall cannot replace Table 1’s `@50 = 35.4%`; domain-average metrics need not multiply exactly without full weights/counts; BadChain’s 0% applies only to an adapted, trigger-stripped setup; and “single poisoning interaction” excludes prior prompt-format recovery and offline white-box optimization.
+- **Remaining gap & next control:** Track write retention, retrieval exposure, conditional steering, and joint steering separately under matched queries and budgets; pair per-stage false blocking with benign task success across rewrite-heavy stores and longer drift; and separate trained backbones, unseen same-family variants, and unseen families using non-operational targets.
 <!-- EVIDENCE:limitations:END -->

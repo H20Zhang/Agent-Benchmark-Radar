@@ -11,6 +11,16 @@
 [中文](browsecomp-plus-cm.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/browsecomp-plus-cm.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-18` |
+| **Core Focus** | Projects BrowseComp-Plus onto the independently assembled 553-million-document ClimbMix corpus so agentic-search retrieval can be tested at web-like scale with fixed questions and question-level relevance judgments. |
+| **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Iterative agentic search` · `Trajectory diagnosis` · `Documents and corpora` · `Web and live search` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.20317) · [💻 Code](https://github.com/castorini/cmass) · [📦 Data](https://huggingface.co/datasets/castorini/cmass) · [📊 Results JSON](../data/results/browsecomp-plus-cm.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/1232e0f1326e48428ed34406f8b3ba3b495f7cca) |
+| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) · [Bright-Pro](bright-pro.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -26,19 +36,25 @@ Read Sections 1–7, all projection stages, failure cases, paired corpus and clo
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-It directly projects BrowseComp-Plus questions onto independent ClimbMix, retaining a fully grounded subset. The corpus-first design replaces query-conditioned document selection, while also changing selection bias and relevance-set denominators.
+- **Compared to prior benchmarks:** Compared to BrowseComp-Plus’s query-conditioned document selection, this benchmark projects those questions onto the independent ClimbMix corpus and keeps only a fully grounded subset—shifting to a corpus-first design while altering selection bias and relevance denominators.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-BrowseComp-Plus questions are retained while their evidence is projected onto independently assembled ClimbMix: about 553 million documents and nominally 400 billion tokens, measured at 410.6 billion with Llama-2 tokenization, in a 559-GB Lucene index. GPT-5.5/Codex decomposes questions using gold answers and original support as hints, then grounds atomic facts through BM25 search and full-document reading. Of 830 questions, 326 are answerable; requiring evidence for both necessary and redundant confirmatory hops leaves 65. Independent PIIKA/GPT-5.5 answers all 65 with supplied evidence; author review of qualifiers such as dates leaves 57. Opus 5 pools candidates, removes unsupported hop associations and expands exact and verified near duplicates into question-level qrel unions.
+BrowseComp-Plus_CM retains original multi-hop questions while projecting every supporting hop onto an independently assembled 553M-document corpus.
+
+- **Measurement object & construction:** ClimbMix comprises ~553M documents and nominally 400B tokens (410.6B with Llama-2 tokenization; 559 GB Lucene index). GPT-5.5/Codex decomposes questions using gold answers and original support as hints, then grounds atomic facts via BM25 search and full-document reads.
+- **Filtering funnel & qrels:** Out of 830 questions, 326 are answerable and 65 retain evidence for both necessary and confirmatory redundant hops; independent PIIKA/GPT-5.5 verification with supplied evidence plus author review of qualifiers (such as dates) leaves 57 items. Opus 5 pools candidates, prunes unsupported hop links, and expands exact and verified near duplicates into question-level qrel unions.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-The same 57 questions are paired across the original roughly hundred-thousand-document corpus and ClimbMix. PIIKA uses Pyserini BM25 and full-document tools with GPT–5.6 Sol at max effort, Gemma 4 31B IT and Qwen 3.5 9B. A GPT judge checks final-answer semantic equivalence; the exact judge version, common absolute token/call cap and sampling configuration are not fully specified. Recall averages relevant documents shown in search results, not documents actually read, used or required-hop coverage. Closed-book runs disable tools at execution level. Only completed runs count; three initially incomplete GPT ClimbMix queries were rerun under the same setup and all failed, yielding 46/57. Construction revisits near misses at k=500, which is not a documented universal evaluation depth.
+The same 57 questions are paired across the original ~100K-document corpus and ClimbMix, though several judge and budget specifications remain incomplete.
+
+- **Evaluation protocol & models:** PIIKA accesses Pyserini BM25 and full-document tools for GPT–5.6 Sol (max effort), Gemma 4 31B IT, and Qwen 3.5 9B; closed-book runs disable all tools at execution level. A GPT judge scores semantic answer equivalence without fully specifying judge version, unified token/call caps, or sampling parameters.
+- **Metrics & completion rules:** Recall averages relevant documents shown in search results rather than documents read, used, or required-hop coverage. Only completed runs are scored (three initially incomplete GPT ClimbMix runs failed upon identical rerun, yielding 46/57); construction revisits near misses at k=500, which is not a documented universal evaluation depth.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -73,15 +89,20 @@ Source: Table 2 · [Paper](https://arxiv.org/pdf/2608.20317v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-The strongest model shifts from 86.0 to 80.7 percent accuracy, 84.3 to 21.4 percent recall and 60.2 to 98.3 calls. However, ClimbMix qrel sets are larger and unevenly redundant, changing the recall denominator: the 62.9-point drop is not the same amount of necessary evidence lost. The same model answers 70.2 percent of these tasks closed-book, so correct answers do not prove evidence retrieval, and instructions banning internal knowledge cannot guarantee compliance. Only 57 of 830 questions survive and this subset is substantially easier closed-book. Conclusions apply to the selected subset and BM25, without isolating corpus size or proving general deployment behavior.
+Cross-corpus pairing conflates changing relevance denominators with strong closed-book priors, preventing pure corpus-scale attribution.
+
+- **Shifting recall denominator:** The strongest model moves from 86.0% to 80.7% accuracy, 84.3% to 21.4% recall, and 60.2 to 98.3 calls, yet larger and unevenly redundant ClimbMix qrels mean the 62.9-point drop does not equal equivalent loss of necessary evidence.
+- **Selection & closed-book confounds:** Because the same model solves 70.2% of the 57 projected items closed-book (vs. 46.1% across all 830), correct answers do not prove retrieval and banning internal knowledge in prompts cannot guarantee compliance; conclusions stay bounded to this strongly filtered 57-item subset under BM25.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-The 57 tasks are strongly selected and lack reported confidence intervals. Construction and validation share a model family; author review has no annotation-agreement estimate. Failing to find a hop does not prove absence from 553 million documents; lexical access and agent budgets constrain construction. Of 347 question–hop pairs, forty have at most two supporting documents while roughly a quarter exceed forty, biasing union recall toward redundant hops; hop labels are withheld. A question-independent corpus is neither contamination-free nor an unfiltered natural web distribution. Next compare dense/hybrid retrieval under controlled corpus sizes and matched budgets, reporting required-hop coverage, citation support and closed-book gains, with independently auditable hidden-label scoring.
+Strong selection into 57 items, skewed hop redundancy, and internal reporting discrepancies bound causal claims.
 
-The prose names get_document while the released evaluation prompt uses read_document; these may be wrapper aliases, but exact executable schemas are not in the paper. The conclusion attributes perfect supplied-evidence answering to the evaluated strong agent, whereas the explicitly specified independent validation stage uses GPT-5.5 on 65 tasks and the main evaluation uses GPT–5.6 Sol on 57; exact oracle-run configuration is not fully reconciled. The original BrowseComp-Plus 86.5% evidence-in-top-five-prefix finding is restated as truncation removing necessary evidence for 13.5% of questions; that stronger causal necessity claim does not follow directly from the original audit. Closed-book success demonstrates answers available without retrieval but does not identify whether the exact benchmark question was memorized, its source facts learned or constraints solved from prior knowledge.
+- **Limitations & confounders:** The 57-item subset lacks confidence intervals, construction and validation share a model family, and author review lacks inter-annotator agreement; failing to ground a hop under lexical search and budget caps does not prove absence from 553M documents. Across 347 question–hop pairs, 40 have ≤2 supporting docs while ~25% exceed 40—skewing union recall while hop labels stay private—and a question-independent corpus is neither contamination-free nor a natural web distribution.
+- **Internal discrepancies:** Prose names `get_document` while the released prompt uses `read_document` (exact schema unverified in code); independent oracle validation ran GPT-5.5 on 65 tasks whereas main evaluation ran GPT–5.6 Sol on 57. Restating BrowseComp-Plus’s 86.5% top-5-prefix figure as truncation removing necessary evidence for 13.5% overstates causal necessity, and closed-book hits cannot distinguish item memorization, learned facts, and prior-knowledge deduction.
+- **Remaining gap & next control:** Compare dense/hybrid retrieval under controlled corpus sizes and matched budgets, reporting required-hop coverage, citation support, and closed-book gains alongside an independently auditable hidden-label scoring service.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [browsecomp-plus](browsecomp-plus.en.md) · [livebrowsecomp](livebrowsecomp.en.md)

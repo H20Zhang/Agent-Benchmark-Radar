@@ -9,32 +9,44 @@
 [中文](dare-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-02-27†` |
+| **Core Focus** | Evaluates verifiable machine-learning modeling and instruction fidelity, including whether agents follow prescribed data-science processes rather than only obtain a plausible score. |
+| **Evaluation Facets** | `Data code generation` · `ML engineering` · `Documents and corpora` · `Code and research workspaces` · `Deterministic metric` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.24288) · [💻 Code](https://github.com/Snowflake-Labs/dare-bench) · [📚 Citations: 2](https://www.semanticscholar.org/paper/c3a6d001f6970d3c53c4d7b21a0218e727a38ac9) |
+| **Related Benchmarks** | [DA-Code](da-code.en.md) · [DDR-Bench](ddr-bench.en.md) · [DABstep](dabstep.en.md) · [DeltaML-Bench](deltaml-bench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
 Full substantive paper and appendix reading completed for the stated primary version; experiments were not independently reproduced.
 
-Read the full substantive 34-page v1 and Appendices A–M, including curation prompts, reference code, tool schemas, RL settings and rejection sampling. Checked the official released-subset counts and results.
+- **Scope reviewed:** Read the full substantive 34-page v1 and Appendices A–M, including curation prompts, reference code, tool schemas, RL settings, and rejection sampling; also checked the official released-subset counts and results.
 
 [arXiv 2602.24288v1 · 2026-02-27](https://arxiv.org/pdf/2602.24288v1) · [Official repository documentation · 2026-09-30](https://github.com/Snowflake-Labs/dare-bench#task-types)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
-## What the method measures
+## Measurement object and method
 
-DARE separates instruction fidelity, measured by exact reference predictions, from predictive modeling quality. Classification modeling uses macro-F1; regression and forecasting use clipped R². Exact outputs are a reproducibility proxy, not a direct audit of every intermediate operation.
+DARE separates instruction fidelity (IF), measured by exact reference predictions, from predictive modeling quality (MM), scored with macro-F1 for classification and clipped R² for regression and forecasting. Exact outputs serve as a reproducibility proxy and do not directly audit every intermediate step.
 
 <!-- EDITORIAL-METHOD:START -->
-Tasks provide data and instructions, separating reproduction of prescribed outputs from building a good predictor. In an illustrative workflow, the agent must use specified preprocessing, a model and a seed to generate predictions. Another algorithm may predict better yet fail instruction fidelity; the modeling-quality track instead evaluates predictive metrics. The GRPO variant trains with computable rewards, but gains require checking both fidelity and quality rather than merely executable code.
-
-Editorial placement: DS-1000 emphasizes tested code correctness and MLE-bench predictive outcomes. DARE separates following a prescribed analytical procedure from freely optimizing results. Better prediction therefore need not mean faithful execution of a request.
+- **Measurement object:** Each task pairs data with procedural instructions, separating reproduction of prescribed outputs (specified preprocessing, model, and random seed) from freely building a strong predictor. Another algorithm may score higher on test metrics yet still fail instruction fidelity, whereas the modeling track scores predictive quality directly.
+- **Training-signal scope:** The GRPO variant trains on computable rewards, so evaluating training gains requires checking both fidelity and modeling quality rather than executable code alone.
+- **Compared to prior benchmarks:** Relative to DS-1000's tested code correctness and MLE-bench's predictive outcomes, DARE explicitly splits procedural adherence from open-ended optimization, showing that stronger prediction does not imply faithful execution of user instructions.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
-## Experimental setup
+## Evaluation protocol and experimental setup
 
-The paper evaluates 352 test tasks, versus 324 in the public subset. Main runs allow five turns, 200 seconds per execution and three repeats. RL uses a GRPO variant without group normalization or KL regularization, with eight rollouts per question.
+- **Benchmark scale:** The paper evaluates 352 test tasks, compared with 324 tasks in the public subset.
+- **Protocol and budget:** Main evaluation runs allow up to five turns, 200 seconds per execution, and three repeats per task.
+- **RL configuration:** RL training uses a GRPO variant without group normalization or KL regularization, sampling eight rollouts per question.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -53,11 +65,12 @@ Fact source: [Table 5, p. 7; Table 6, p. 8; Table 6, p. 8; Table 13, pp. 17–18
 <!-- EVIDENCE:results:END -->
 
 <!-- EVIDENCE:limitations:START -->
-## Limits and interpretation
+## Limitations and interpretation boundary
 
-Section 4.3 misattributes the 69.81% classification-fidelity value to Claude; Table 5 assigns it to GPT-5. Appendix limits also conflict: a task prompt says ten minutes and a tool schema says three calls. Keep full-paper and public-subset results separate. A single overall winner would conceal different metric families.
+- **Limitations and confounders:** Section 4.3 misattributes the 69.81% classification-fidelity score to Claude, whereas Table 5 assigns it to GPT-5. Appendix limits also conflict: a task prompt states ten minutes while a tool schema specifies three calls.
+- **Scope separation:** Full-paper and public-subset results must stay separate; declaring a single overall winner conceals distinct metric families.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, audit intermediate operations on the same tasks while pinning libraries, seeds and hardware. Compare outcome-equivalent implementations with different procedures to determine whether exact matching penalizes instruction violations or immaterial numerical variation.
+- **Remaining gap and next control:** Next, add intermediate operation logging and process audits independent of exact final predictions while pinning libraries, seeds, and hardware. Compare outcome-equivalent implementations that follow different procedures to test whether exact matching penalizes instruction violations or immaterial numerical variation.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

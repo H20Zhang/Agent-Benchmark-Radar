@@ -9,14 +9,23 @@
 [中文](mc-search.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-02-22†` |
+| **Core Focus** | Benchmarks multimodal agentic RAG with long, stepwise search chains annotated for subquestions, retrieval modality, supporting evidence, and intermediate answers. |
+| **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Iterative agentic search` · `Multimodal retrieval` · `Trajectory diagnosis` · `Corpus state and feedback` · `Documents and corpora` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` · `Retrieval quality` · `Trajectory quality` · `Deterministic metric` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.00873) · [💻 Code](https://github.com/YennNing/MC-Search) · [📦 Data](https://huggingface.co/datasets/YennNing/MC-Search) · [📚 Citations: 9](https://www.semanticscholar.org/paper/45bce40ccf1997b960f08fc1f03d276ff3128c34) |
+| **Related Benchmarks** | [MERRIN](merrin.en.md) · [VisDocAgentBench](visdocagentbench.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [Bright-Pro](bright-pro.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-Read Sections 1–6 and ethics/reproducibility statements; appendices inspected: A–P, all examples, fixed-step baselines, verification, judge studies, training, soft HPS, top-k experiments, case studies, topology proof and prompts; visual checks: Equation 5 absolute-value RD and Table 4 counts verified on rendered pages 5 and 9. Not performed: No code/data or split verification; unresolved table inconsistencies retained
-
-[arXiv 2603.00873v1 — arXiv v1, 2026-03-01; PDF marked ICLR 2026](https://arxiv.org/pdf/2603.00873v1)
+- **Checked scope:** Main Sections 1–6, ethics/reproducibility statements, and Appendices A–P (examples, fixed-step baselines, verification, judge studies, training, soft HPS, top-k runs, topology proof, and prompts); Equation 5 RD and Table 4 counts visually checked on pages 5 and 9.
+- **Primary source:** [arXiv 2603.00873v1 — arXiv v1, 2026-03-01; PDF marked ICLR 2026](https://arxiv.org/pdf/2603.00873v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -24,19 +33,28 @@ Read Sections 1–6 and ethics/reproducibility statements; appendices inspected:
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Relative to text-only multi-hop QA, MC-Search crosses text and images and labels multiple path topologies. Modality choice and evidence paths become explicit measurements beyond final answers; training gains still require split and path-equivalence checks.
+- **Compared to prior benchmarks:** Relative to text-only multi-hop QA, MC-Search spans text and images across five explicit path topologies.
+- **Measurement shift:** Modality routing and hop-level evidence recovery become explicit scored targets beyond final answers, though reported training gains still need split and path-equivalence verification.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Approximately 21,000 questions are synthesized from Wikipedia text/image clusters across five structures: text-only, image-initiated, text-initiated, parallel image–text forks and multi-image forks. HAVE removes each evidence item and measures the answer-F1 drop, then checks whether intermediate entities guide later subquestions so navigational steps are retained. Qwen2.5-VL-7B filtering, Gemini-Pro shrinking/revision and Gemini-Flash rechecking yield 3,333 questions averaging 3.79 hops. Each agent iteration selects text-to-text, text-to-image or image-to-image retrieval, generates a sub-answer and chooses whether to continue. Search-Align turns verified chains into conversational process supervision for open-model fine-tuning.
+MC-Search defines multimodal retrieval planning, modality routing, and hop-level evidence recovery as its core measurement object.
+
+- **Measurement object & construction:** Roughly 21,000 questions are generated from Wikipedia text/image clusters across five topologies (text-only, image-initiated, text-initiated, parallel image–text forks, and multi-image forks).
+- **HAVE filtering & pruning:** HAVE removes each evidence step to check answer-F1 drops—retaining navigational steps whose entities feed downstream sub-questions—and `Qwen2.5-VL-7B`, Gemini-Pro, and Gemini-Flash filtering yields 3,333 items averaging 3.79 hops.
+- **Agent loop & supervision:** Each turn selects text-to-text, text-to-image, or image-to-image local retrieval, emits a sub-answer, and decides whether to stop; `Search-Align` converts verified chains into conversational process supervision for open models.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-The knowledge base contains 389,750 images and 784,473 text documents. Topology counts are 945 text-only, 1,306 image-initiated, 169 text-initiated, 680 parallel image–text and 233 multi-image. Main runs use top-one retrieval and shared prompts; exact maximum iterations and decoding values are not fully listed, while proprietary thinking budgets stay at defaults. Answer F1 is token overlap×100. HPS is the percentage of gold-step evidence recovered, deduplicated. RD is the absolute predicted-minus-gold step-count difference, distinct from signed ΔStep. Gemini-2.5-Pro judges accuracy, entities, coherence and alignment on 0–5 scales. Search-Align uses LlamaFactory on four A100s: InternVL trains one epoch at 1e-5, Qwen two at 1e-4. A validation split is mentioned, but train/evaluation sizes and leakage-control details are not specified.
+Interpreting Table 3 and Appendix Table 13 requires keeping corpus scale, topology counts, and under-specified train/validation split details explicit.
+
+- **Corpus & topologies:** The knowledge base holds 389,750 images and 784,473 texts; topology splits are 945 text-only, 1,306 image-initiated, 169 text-initiated, 680 parallel image–text, and 233 multi-image.
+- **Evaluation protocol & metrics:** Main runs use top-1 retrieval and shared prompts (exact max iterations and decoding parameters are not fully listed; proprietary thinking budgets remain default). Answer F1 is token overlap × 100; `HPS` is deduplicated gold-step evidence recovery × 100; `RD` is absolute predicted-minus-gold step difference (not signed `ΔStep`); and `Gemini-2.5-Pro` rates accuracy, entities, coherence, and alignment on 0–5 scales.
+- **Training & split gap:** `Search-Align` trains via LlamaFactory on four A100s (InternVL 1 epoch at `1e-5`, Qwen 2 epochs at `1e-4`), mentioning a validation split without disclosing exact train/eval counts or leakage controls.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -68,15 +86,16 @@ Source: Appendix J Table 13 · [Paper](https://arxiv.org/pdf/2603.00873v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-For image-initiated chains, Search-Align raises Qwen2.5-VL-7B F1 from 26.30 to 45.70 and HPS from 16.51 to 33.59 while reducing RD from 4.04 to 0.70. This supports gains in the reported setting, subject to unresolved train/validation split details. HPS is not general factual correctness: Gemini-Pro text-only HPS increases from 21.59 under exact matching to 41.26 at similarity threshold 0.85, showing sensitivity to gold-evidence identity. Training also does not improve every process metric: InternVL text-only HPS falls from 21.81 to 20.54 despite higher F1.
+- **Process-supervision gains remain split-contingent:** On image-initiated chains, `Search-Align` raises `Qwen2.5-VL-7B` Answer F1 (26.3 to 45.7) and HPS (16.51 to 33.59) while cutting RD (4.04 to 0.7), subject to undisclosed train/eval split isolation; fine-tuning also does not improve every process metric (InternVL text-only HPS drops from 21.81 to 20.54 despite higher F1).
+- **HPS is sensitive to exact-ID matching:** Relaxing `Gemini-2.5-Pro` text-only HPS from exact match (21.59) to similarity ≥ 0.85 (41.26) nearly doubles scores, indicating substantial sensitivity to gold-evidence identity rather than pure factual failure.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Filtering depends on a few model families and removes same-cluster alternative evidence to enforce unique chains, potentially penalizing valid open-search paths. HAVE thresholds, train/evaluation isolation and complete retrieval configuration require implementation verification. Human validation covers only 100 Gemini-Pro predictions, and cross-judge rescoring also uses that backbone, so neither establishes fairness across all generators. Next, publish explicit splits and alternative evidence sets, test cross-domain transfer at matched budgets, and add token, latency and human evidence-sufficiency measures.
-
-Table 4 InternVL image counts do not add: 977+7=984, whereas the overall numerator is 861. Several percentages also do not exactly match displayed fractions. Do not infer an overall image coverage rate from this inconsistent block. Qwen aligned Multi-Images Fork HPS is 38.01 in Table 3 but 41.20 in Table 14 for retrieval@1. Gemini-Flash strict-HPS values in Table 13 differ from Table 3; Gemini-Pro values match and are used in selected evidence. The paper calls Golden F1 an upper bound, but it is an oracle-information condition rather than a mathematical upper bound; some trained results exceed the displayed untrained Golden F1. The five-topology completeness proof is conditional on linear or single-fork graphs and treats text-only forks as reducible; it does not cover unrestricted agent DAGs. The text calls fixed two-hop baselines consistently better than single-hop and agentic generally stronger, but Table 5/6 contains counterexamples.
+- **Limitations & confounders:** Filtering relies on a few model families and removes same-cluster alternatives to enforce unique chains (penalizing valid equivalent paths); HAVE thresholds, split isolation, and full retrieval parameters need code verification; and human plus cross-judge audits cover only 100 Gemini-Pro predictions.
+- **Source discrepancies:** Table 4 InternVL image numerators sum to `977 + 7 = 984` vs. overall 861 with mismatched percentages; Qwen aligned multi-image top-1 HPS is 38.01 in Table 3 vs. 41.20 in Table 14; Gemini-Flash strict HPS conflicts between Table 13 and Table 3; Golden F1 is an oracle condition rather than a mathematical upper bound; the five-topology proof assumes linear or single-fork graphs; and Table 5/6 contain counterexamples to claims that fixed two-hop uniformly beats single-hop.
+- **Remaining gap & next control:** Explicit splits, alternative valid paths, and real compute costs remain unmeasured; next, publish train/eval splits and alternative evidence sets, evaluate cross-domain transfer under matched budgets, and add token, latency, and human sufficiency audits.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [merrin](merrin.en.md) · [visdocagentbench](visdocagentbench.en.md)

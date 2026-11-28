@@ -9,16 +9,24 @@
 [中文](multihop-rag.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/multihop-rag.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2024-01†` |
+| **Core Focus** | A RAG-specific benchmark requiring retrieval and reasoning over multiple pieces of supporting evidence. |
+| **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Corpus state and feedback` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2401.15391) · [💻 Code](https://github.com/yixuantt/MultiHop-RAG) · [📊 Results JSON](../data/results/multihop-rag.json) · [📚 Citations: 322](https://www.semanticscholar.org/paper/4e71624e90960cb003e311a0fe3b8be4c2863239) |
+| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [HotpotQA](hotpotqa.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [MuDABench](mudabench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-main sections 1–6 and limitations; Appendix A generation prompts, Appendix B examples; Tables 1–15; Tables 5–6/Figure 3 visually verified
-
-[v1,2024-01-27](https://arxiv.org/pdf/2401.15391v1)
-
-Additional official evaluator inspection: [2d0ecc32da99dc32bc60d76ba991a72af5a09d4b](https://github.com/yixuantt/MultiHop-RAG/blob/2d0ecc32da99dc32bc60d76ba991a72af5a09d4b/evaluate.py#L7-L56)
+- **Checked scope:** Main Sections 1–6 and limitations, Appendix A generation prompts, Appendix B examples, Tables 1–15; Tables 5–6 and Figure 3 visually verified.
+- **Primary source:** [v1,2024-01-27](https://arxiv.org/pdf/2401.15391v1)
+- **Official evaluator inspection:** [2d0ecc32da99dc32bc60d76ba991a72af5a09d4b](https://github.com/yixuantt/MultiHop-RAG/blob/2d0ecc32da99dc32bc60d76ba991a72af5a09d4b/evaluate.py#L7-L56)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -26,19 +34,27 @@ Additional official evaluator inspection: [2d0ecc32da99dc32bc60d76ba991a72af5a09
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Relative to HotpotQA’s Wikipedia multi-hop QA, this benchmark uses newer news and separates retrieval quality from generation with supplied evidence. It retains evidence composition while adding temporal and null-answer conditions; different corpora and denominators prevent direct predecessor score comparisons.
+- **Compared to prior benchmarks:** Relative to HotpotQA's Wikipedia multi-hop QA, MultiHop-RAG switches to newer news articles and explicitly separates retrieval quality from generation with supplied evidence.
+- **Measurement shift:** It keeps multi-document evidence composition while adding temporal and null-answer cases; different corpora and denominators prevent direct score comparisons against predecessors.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-From 609 news articles, extract facts and generate GPT-4 claims; shared entities/topics bridge 2–4 facts into questions, checked with UniEval/GPT-4. The 2556 questions include inference, comparison, time and 301 null cases.
+MultiHop-RAG sets cross-article multi-hop retrieval and evidence composition as its primary measurement object.
+
+- **Measurement object & construction:** Facts extracted from 609 news articles are rewritten into unambiguous GPT-4 claims, bridged via shared entities or topics across 2–4 pieces of evidence into questions, and checked with UniEval and GPT-4.
+- **Question mix:** The 2,556 questions span inference, comparison, temporal reasoning, and 301 null-answer cases.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-The 609 news articles date from 2023-09-26 to 2023-12-26. Of 2,556 questions, 301 are unanswerable; retrieval evaluation uses 2,255 non-null questions. LlamaIndex creates 256-token chunks. Ordinary retrieval selects top-K; reranking selects twenty cosine candidates before bge-reranker-large. Generation receives the top six voyage-02/reranker chunks, capped at 2,048 tokens. GPT-4 is cited as gpt-4-1106-preview; Mixtral is 8x7B-Instruct. The paper defines Hits@k as evidence coverage, but the earliest published evaluator counts query-level any-hit. Which implementation produced Table 5 remains unresolved.
+Interpreting Tables 5 and 6 requires preserving the news window, chunking and reranking pipeline, and the unresolved paper-versus-code metric discrepancy.
+
+- **Corpus & denominators:** The 609 news articles span 2023-09-26 to 2023-12-26. Of 2,556 questions, 301 are unanswerable, leaving 2,255 non-null questions for retrieval evaluation.
+- **Evaluation protocol & controls:** LlamaIndex creates 256-token chunks. Ordinary retrieval takes top-K chunks; reranking takes twenty cosine candidates before `bge-reranker-large`. Generation sees the top six `voyage-02`/reranker chunks capped at 2,048 tokens, using `gpt-4-1106-preview` and Mixtral `8x7B-Instruct`.
+- **Metric ambiguity:** The paper defines `Hits@k` as evidence coverage, whereas the earliest published evaluator counts query-level any-hit; which implementation produced Table 5 remains unresolved.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -64,23 +80,22 @@ Answer accuracy on a 0–1 scale; retrieved evidence uses all 2,556 questions wh
 | GPT-4 | 0.56 | 0.89 |
 | Mixtral-8x7B-Instruct | 0.32 | 0.36 |
 
-Source: Table 6, section 4.2 · [Paper](https://arxiv.org/pdf/2401.15391v1)
+Source: Table 6, Section 4.2 · [Paper](https://arxiv.org/pdf/2401.15391v1)
 <!-- EVIDENCE:result-2:END -->
 
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-Retrieval and evidence reasoning remain imperfect, but .56→.89 also changes sample composition; it is not a pure retrieval effect. Table 5 retains a paper-reported metric, not verified evidence coverage or complete-chain recovery.
+- **Unequal denominators prevent pure attribution:** Both retrieval and grounded reasoning show gaps, but 0.56 to 0.89 also changes sample composition (2,556 all-query vs. 2,255 non-null) and cannot be attributed solely to retrieval loss.
+- **Metric boundary:** Table 5 values remain paper-reported scores rather than verified evidence coverage or complete-chain recovery.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-At most four evidence pieces, short answers and generator-assisted validation; freshness is historical. Next: matched non-null questions and budgets for retrieval/oracle controls.
-
-All-query retrieved versus non-null oracle comparison is an explicit protocol asymmetry, not an error to hide. GPT-3.5 is named ChatGPT in Table 6; exact snapshot not clearly supplied.
-
-The earliest published [evaluator](https://github.com/yixuantt/MultiHop-RAG/blob/2d0ecc32da99dc32bc60d76ba991a72af5a09d4b/evaluate.py#L7-L56) (2024-03-15, 2d0ecc3) counts any gold-fact substring match as query success. The initial repository lacked this evaluator, so it cannot resolve Table 5 semantics. Generation grading, decoding and the complete answering prompt are also insufficiently specified.
+- **Limitations & confounders:** Questions cap at four evidence pieces with short answers and generator-assisted validation; news freshness is historical, and generation grading, decoding parameters, and complete answering prompts are insufficiently specified.
+- **Protocol asymmetry & source discrepancies:** Retrieved (2,556) versus gold-evidence (2,255) evaluation is an explicit asymmetry, and Table 6 labels GPT-3.5 as ChatGPT without a dated snapshot. The earliest published [evaluator](https://github.com/yixuantt/MultiHop-RAG/blob/2d0ecc32da99dc32bc60d76ba991a72af5a09d4b/evaluate.py#L7-L56) (2024-03-15, 2d0ecc3) counts any gold-fact substring match as query success, and because the initial repo lacked it, Table 5 semantics cannot be reconstructed.
+- **Remaining gap & next control:** Matched denominators and transparent grading remain unmeasured; next, run retrieval and oracle controls on identical non-null items under matched budgets.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [hotpotqa](hotpotqa.en.md) · [agenticragtracer](agenticragtracer.en.md)

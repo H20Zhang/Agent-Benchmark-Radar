@@ -9,6 +9,16 @@
 [中文](evomembench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-18†` |
+| **Core Focus** | Standardizes memory-system comparison across in-episode and cross-episode scope and across knowledge-oriented and execution-oriented content. |
+| **Evaluation Facets** | `Memory-driven action` · `Documents and corpora` · `Web and live search` · `Answer quality` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.18421) · [💻 Code](https://github.com/DSAIL-Memory/EvoMemBench) · [📚 Citations: 6](https://www.semanticscholar.org/paper/7fd669266b5a08fcfbf2a5838c68e14590ac9eb0) |
+| **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [AMA-Bench](ama-bench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [MemEvoBench](memevobench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -26,15 +36,22 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-EvoMemBench crosses within-episode versus cross-episode scope with knowledge versus execution demands, instantiated as six suites. Self-evolution means updating external memory, not training model parameters. Within an episode, updates follow each information block or interaction turn. Across episodes, tasks sharing a background run sequentially and write experience back; independent contexts reset memory. Transfer first builds source-environment memory, then freezes it on the target.
+EvoMemBench organizes six knowledge and execution suites along a unified memory-update schedule to separate within-episode retention/revision from cross-episode experience accumulation.
 
-Genealogy: Retention/revision directly reuse MemoryAgentBench retrieval and selective-forgetting tasks; tool tasks actually reconstruct BFCL; cross-episode knowledge derives from CL-Bench, with xbench, WebWalkerQA and ALFWorld also reused. The contribution is a unified update schedule across inherited tasks, not a new memory algorithm. For example, a later request refers to the directory just created without repeating its name, while preserving gold action order. Planning, tool use and evaluators remain involved, so failures cannot all be attributed to memory.
+- **Measurement object:** Crosses within-episode versus cross-episode scope with knowledge versus execution demands across six suites; “self-evolution” refers to updating external memory from observations rather than training model parameters. Within episodes, updates follow each block or turn; across episodes, tasks sharing a background run sequentially with experience write-back and reset on independent contexts; transfer freezes source-environment memory on a target environment.
+- **Compared to prior benchmarks:** Retention and revision directly reuse MemoryAgentBench retrieval and selective-forgetting tasks, tool tasks reconstruct BFCL, cross-episode knowledge derives from CL-Bench, and xbench, WebWalkerQA, and ALFWorld are also reused. The contribution is a unified update schedule across inherited tasks—for example, referring to a newly created directory implicitly while preserving gold action order—rather than a new memory algorithm.
+- **Attribution caveat:** Planning, tool use, and evaluators remain coupled to task outcomes, so failures cannot all be attributed to memory.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-The six reported pools total 5754 samples: InEp-Know 2800, InEp-Exec 800, CrossEp-Know 884, CrossEp-Tool 800, CrossEp-Web 270 and CrossEp-Emb 200. Fifteen memory methods share DeepSeek-V3.2. Gemini-3-Flash and GPT-5-mini are different-backbone long-context references, not controls isolating memory. Only applicable methods are evaluated, rather than a complete 15-by-6 matrix. Default embeddings are text-embedding-v4; retrieval uses ten units for knowledge and three for execution, without matching unit length or computation. InEp-Exec uses 16K/32K/64K/128K windows, preserving current input and memory while truncating early history. Knowledge uses answer accuracy; execution uses final-goal success. Progress separately averages passed checkpoints within each task and then across tasks. Token usage includes all input/output calls of both agent and memory module.
+The six suites span knowledge QA and multi-step execution under one primary backbone, while realized unit lengths, compute, and method coverage remain unmatched.
+
+- **Pool sizes:** Six reported pools total 5,754 samples: InEp-Know 2,800, InEp-Exec 800, CrossEp-Know 884, CrossEp-Tool 800, CrossEp-Web 270, and CrossEp-Emb 200.
+- **Evaluation protocol & models:** Fifteen memory methods share DeepSeek-V3.2; Gemini-3-Flash and GPT-5-mini serve only as different-backbone long-context references rather than memory-isolating controls, and each setting evaluates only applicable methods rather than a full 15×6 matrix.
+- **Retrieval & context windows:** Default embeddings use text-embedding-v4, retrieving 10 units for knowledge and 3 for execution without matching unit length or compute; InEp-Exec tests 16K/32K/64K/128K windows, retaining current input and memory while truncating earlier history.
+- **Scoring & cost:** Knowledge uses answer accuracy, execution uses final-goal success, and Progress separately averages passed checkpoints per task before averaging across tasks; token usage counts all input and output calls of both agent and memory module.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -123,11 +140,10 @@ Locator: Tables 4, 14, 15 and 16, selected 16K performance-cost controls · [Sou
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-Results support task-, budget- and representation-specific choices rather than one best system or a single memory-capability score. Procedural methods, retrieval and compression jointly change content, prompting and computation without component-level causal isolation. Transfer heatmaps contain positive and negative changes, but alignment with the target decision process is an interpretation rather than a directly manipulated mechanism. Repeated seeds, intervals and complete temperature/output limits are not supplied, so small differences do not establish stable rankings. There is no common human or oracle-memory ceiling; different-model long-context references are not ceilings either.
+Results support task-, budget-, and representation-specific choices rather than a single winning system or composite memory score.
 
-The paper’s sample totals describe pools, not independently verified completed runs. Most tool-use percentages move in two-point increments, but that alone cannot establish a 50-task denominator or contradict the stated 200 per domain. Table 5 Overall numerically matches an unweighted four-domain mean despite unequal domain sizes; this aggregation qualification is necessary. Current README names BFCL_v4_multi_turn_ours files whereas Appendix A describes BFCL-V3-MultiTurn. This is a provenance detail requiring implementation reconciliation, not proof that every paper score used BFCL v4.
-
-
-
-Next: Pair with MemoryAgentBench while holding tasks, backbone, prompts and visible tokens fixed; compare no update, raw-history retrieval and experience write-back. Repeat on difficulty groups defined in advance by another backbone, reporting common samples, seeds and cost. For transfer, retain no-memory, frozen source-memory and target-domain learning controls to separate generic context assistance from reusable experience.
+- **Limitations & confounders:** Procedural methods, retrieval, and compression jointly alter content, prompting, and computation without component-level causal isolation; transfer heatmaps show both positive and negative shifts, yet “alignment with the target decision process” remains an interpretation rather than a manipulated mechanism.
+- **Statistical & ceiling gaps:** Repeated seeds, confidence intervals, and full temperature/output caps are absent, so small differences cannot establish stable rankings; there is no common human or oracle-memory ceiling, and different-model long-context references are not ceilings either.
+- **Sample & provenance caveats:** Reported totals describe pools rather than independently verified completed runs; tool-use percentages often move in two-point steps, which alone neither proves a 50-task denominator nor refutes 200 per domain. Table 5 Overall numerically matches an unweighted four-domain mean despite unequal domain sizes, and README filenames cite `BFCL_v4_multi_turn_ours` while Appendix A describes `BFCL-V3-MultiTurn`—a provenance detail needing implementation reconciliation rather than retroactive re-labeling of paper scores.
+- **Remaining gap & next control:** Pair with MemoryAgentBench holding tasks, backbone, prompts, and visible tokens fixed to compare no update, raw-history retrieval, and experience write-back; rerun on difficulty groups pre-defined by another backbone with common samples, seeds, and costs; and include no-memory, frozen source-memory, and target-domain learning controls in transfer studies.
 <!-- EVIDENCE:limitations:END -->

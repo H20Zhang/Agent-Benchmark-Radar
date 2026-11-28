@@ -9,6 +9,16 @@
 [中文](rag-collapse.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-22` |
+| **Core Focus** | Diagnoses recursive retrieval feedback when model-authored sources displace independent evidence across rounds. |
+| **Evaluation Facets** | `Relevance and recall` · `Corpus state and feedback` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.22118) · [📚 Citations: 0](https://www.semanticscholar.org/paper/eba9ce0d2a0c0accc93c7518ead27c857f6ee44a) |
+| **Related Benchmarks** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [KBGym / Training a Knowledge Base](kbgym.en.md) · [MC-Search](mc-search.en.md) · [MultiHop-RAG](multihop-rag.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -24,19 +34,25 @@ Read Sections 1–17, all simulation definitions, metrics, results, mechanism an
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Unlike recursive-training collapse, this fixes weights and repeatedly feeds answer-derived articles into retrieved context. It adds longitudinal diversity feedback to single-answer evaluation, without equating simulated collapse with real-web or factual-quality degradation.
+- **Compared to prior benchmarks:** Compared to recursive-training model collapse, this protocol holds weights fixed and feeds answer-derived articles back into retrieval—extending single-turn QA evaluation to longitudinal diversity feedback without equating simulated collapse with real-web or factual degradation.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-The study tests whether repeated retrieval of self-authored articles reduces a fixed model’s answer diversity, without weight training. Each round generates ten answers, removes citations and expands selected answers into articles using the same model while preserving their substance. Replace All replaces every reference; Replace One replaces one original reference per round; Search adds one self-authored article to a pool retaining originals and retrieves ten chunks. Seed references are January 2026 ChatGPT or Google AI Overview citations, scraped to main text, URL-hidden and shuffled. There are 1,019 unique questions and 1,528 simulations, mainly entity comparisons and open-ended advice.
+RAG Collapse tests whether a weight-frozen model loses answer diversity when repeatedly retrieving articles expanded from its own outputs.
+
+- **Measurement object & feedback modes:** Each round generates 10 answers, strips citations, and expands selected answers into substance-preserving articles using the same model. Replace All swaps all references each round, Replace One swaps one original reference per round, and Search appends one self-authored article to a pool keeping originals and retrieves 10 chunks.
+- **Seed pool & scale:** Seed references scrape main text from January 2026 ChatGPT or Google AI Overview citations with URLs hidden and order shuffled; the study spans 1,019 unique questions and 1,528 simulations, primarily entity comparisons and open-ended advice.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-Caps are ten Replace All rounds, twenty Replace One and thirty Search rounds. The latter two author one article from one answer; Replace All uses ten. At least five references are required; replacement experiments retain at most ten longest sources and use model-selected relevant excerpts, while Search indexes full text with OpenAI vector stores’ default chunking, without exact chunker/embedding version specifications. Temperature remains default 1.0. Main comparisons use GPT-5.2 Chat, larger experiments GPT-5.2, and Gemini 3 Pro/Claude Sonnet 4.5 only Replace One. Most questions have one simulation. GPT-5.2 judges paraphrases, extracts entities and rates source quality; only ten of forty-five answer pairs are sampled each round. Entity collapse means identical entity sets across ten answers; editorial collapse means all ten sampled pairs are paraphrases. Large runs stop early after four consecutive rounds of one-hundred-percent same-answer rate.
+Feedback mechanisms differ in round caps, context units, and model coverage, while collapse relies on sampled pairwise LLM judging.
+
+- **Evaluation protocol & models:** Caps are 10 rounds for Replace All (10 articles/round), 20 for Replace One (1 article), and 30 for Search (1 article). Tasks require ≥5 references; replacement keeps ≤10 longest sources with model-selected excerpts, whereas Search indexes full text via OpenAI vector stores default chunking (exact chunker/embedding versions unspecified). Temperature stays 1.0; GPT-5.2 Chat runs main contrasts, GPT-5.2 runs larger Search sets, Gemini 3 Pro and Claude Sonnet 4.5 run Replace One only, mostly one simulation per question.
+- **Collapse metrics & early stopping:** GPT-5.2 judges paraphrases, extracts entities, and rates quality, sampling 10 of 45 answer pairs per round. Entity collapse requires identical entity sets across all 10 answers; editorial collapse requires all 10 sampled pairs to be paraphrases; large runs stop early after four consecutive 100%-same-answer rounds.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -70,15 +86,20 @@ Source: Table 3; Section 9.4 · [Paper](https://arxiv.org/pdf/2608.22118v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-The 79.6 percent, 1,216/1,528, is terminal collapse across heterogeneous simulations, not a unique-question rate, new-collapse rate above baseline or real-internet probability. Replace One reaches 22.8 percent entity collapse in round two after one self-authored article, showing risk under this intervention rather than inevitability from any single article. In 193 quality-matched references, self-authored citation rate is 38.2 versus 13.3 percent. The eight-quality-variable regression’s +0.26 self-authorship coefficient remains a conditional association, not exclusion of direct-answer, style or unmeasured-quality confounding.
+High terminal collapse and self-citation rates reveal closed-loop feedback risk without establishing real-web probabilities or pure causal attribution.
+
+- **Headline & single-article scope:** The 79.6% figure (1,216/1,528) aggregates terminal collapse across heterogeneous simulations—neither a unique-question rate, a net-over-baseline increase, nor a real-internet probability. Round-2 Replace One reaching 22.8% after one self-authored article demonstrates risk under this intervention rather than inevitability from any single article.
+- **Self-authorship association:** Across 193 quality-matched references, self-authored citation hits 38.2% vs. 13.3% for originals, yet the eight-variable regression’s +0.26 coefficient remains a conditional association subject to answer-directness, style, or unmeasured-quality confounds.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-The simulation continually adds derivatives of the same question without new human or independent information. Replacement forces self-authored content into context; Search competes within a finite pool. Marketing-related keywords and search/reference filters limit representativeness, and factual consensus can appropriately have low diversity. Real multi-turn agentic search, cross-model recursion and deduplication/diversity mitigations are untested, usually without repeated seeds. Next retain external information inflow, separately control style and answer content, blind humans to judge equivalence/factual quality, and repeat retrievers/seeds while reporting diversity and correctness together.
+Closed-pool injection, marketing-keyword sampling, and sampled-pair metrics limit external validity.
 
-The PDF margin date is August 22 while the title page says August 25; both belong to the reviewed v1. The phrase same-answer percentage 100% concerns ten sampled pairs out of forty-five, not proof that all ten answers are mutually equivalent or that the full output distribution is degenerate. Model comparison in Section 9.3 uses the 41 entity/45 editorial intersection, unlike full Table 3 group counts; initial references also differ across families. The claim seed contamination can only make effects conservative is an untested directional assumption, not demonstrated by a control varying seed self-authorship. AI-written source rates are GPTZero predictions with unknown error in this sample, not verified author provenance.
+- **Limitations & confounders:** Simulations add same-question derivatives without fresh human/independent inflow (replacement forces self-authored text into context; Search competes in a finite pool). Marketing-related queries and search/reference filters narrow representativeness, factual consensus legitimately lowers diversity, and real multi-turn search, cross-model recursion, deduplication mitigations, and repeated seeds remain largely untested.
+- **Definitions & date notes:** The PDF margin (Aug 22) and title page (Aug 25) both belong to v1. “100% same-answer” inspects 10 sampled pairs out of 45 rather than proving full-distribution degeneracy; Section 9.3’s cross-model comparison uses a 41-entity/45-editorial intersection with differing seed sources; claiming seed contamination is strictly conservative is untested, and AI-source shares rely on unverified GPTZero predictions.
+- **Remaining gap & next control:** Retain ongoing external human inflow, separate style from answer substance, use blinded humans for equivalence and factual audits, and repeat across retrievers and seeds while reporting diversity alongside correctness.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [snapshot-compatibility-audit](snapshot-compatibility-audit.en.md) · [kbgym](kbgym.en.md)

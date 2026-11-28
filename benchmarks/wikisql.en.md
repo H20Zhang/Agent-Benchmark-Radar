@@ -11,6 +11,16 @@
 [中文](wikisql.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/wikisql.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🧩 Precursor · `2017-08†` |
+| **Core Focus** | A large early benchmark for translating natural-language questions into executable SQL over individual Wikipedia tables. |
+| **Evaluation Facets** | `Text-to-SQL` · `Databases and tables` · `Answer quality` · `Execution success` · `Deterministic metric` · `Executable verification` · `Human evaluation` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/1709.00103) · [📊 Results JSON](../data/results/wikisql.json) · [📚 Citations: 1,617](https://www.semanticscholar.org/paper/cbd569036fc72ae7ff747350b91816440282596b) |
+| **Related Benchmarks** | [DS-1000](ds-1000.en.md) · [Spider](spider.en.md) · [DA-Code](da-code.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
@@ -24,19 +34,22 @@ Read all substantive main text and Appendices A–C of both v1 and v7, including
 <!-- EVIDENCE:method:START -->
 ## What the method measures
 
-WikiSQL holds out tables but restricts each query to one table. Seq2SQL separates aggregation and selection, then trains WHERE generation with execution rewards. That feedback is a training mechanism, not inference-time repair.
+WikiSQL holds out tables at test time while restricting every query to a single table; Seq2SQL separates aggregation and selection before training WHERE generation with execution rewards—a training mechanism rather than inference-time repair.
 
 <!-- EDITORIAL-METHOD:START -->
-Questions originate from SQL templates over Wikipedia HTML tables, followed by crowd paraphrasing and verification. Outputs are restricted to a selected column, optional aggregation and WHERE conditions, without joins. An illustrative input is an athlete table and a request for one country’s mean age; the output selects age, applies AVG and filters country. Seq2SQL restricts pointer outputs, predicts aggregation/selection separately and learns conditions with execution reward. Since reordering conditions need not change meaning, reward-based learning addresses a weakness of imitating only one reference sequence.
-
-Editorial placement: compared with generic sequence-to-sequence semantic parsing, WikiSQL combines larger table-disjoint evaluation with executable supervision. Spider extends the coordinate to multi-table and nested SQL. The contribution concerns training objectives and structured decoding, not an already interactive database agent.
+- **Measurement object:** Questions originate from SQL templates over Wikipedia HTML tables, followed by crowd paraphrasing and verification. Outputs are restricted to a selected column, optional aggregation, and WHERE conditions without joins (e.g., given an athlete table and a request for one country’s mean age, selecting age, applying AVG, and filtering by country).
+- **Structured decoding & reward:** Seq2SQL restricts pointer outputs, predicts aggregation and selection separately, and learns conditions with execution reward; because condition order need not change meaning, reward-based learning avoids overfitting to a single reference order.
+- **Compared to prior benchmarks:** Compared with generic sequence-to-sequence semantic parsing, WikiSQL combines larger table-disjoint evaluation with executable supervision, whereas Spider later extends the coordinate to multi-table and nested SQL. The contribution concerns training objectives and structured decoding, not an interactive database agent.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-The v7 dataset contains 80,654 examples over 24,241 tables. Training runs for at most 300 epochs with development-execution early stopping. Inference uses question and schema; table contents support training rewards and evaluation.
+The v7 release contains 80,654 examples across 24,241 tables under a table-disjoint split.
+
+- **Evaluation protocol & controls:** Training runs for at most 300 epochs with early stopping selected by development execution accuracy.
+- **Input & scoring boundary:** Inference uses only the question and schema, while table contents are used for training rewards and evaluation.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -56,9 +69,12 @@ Fact source: [Table 2, p. 7](https://arxiv.org/pdf/1709.00103v7)
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-The no-RL comparison supports a 2.3-point EX gain within v7, while the full baseline gap bundles changes. The header gives true v1 values, EX 60.3% and LF 49.2%, with 87,726 examples and a 100-epoch cap; the body uses v7’s 80,654 examples and 300-epoch cap. Keep them separate. LF can reject equivalent SQL; EX can accept accidental result agreement.
+The no-RL ablation supports a 2.3-point EX gain within v7, whereas broader comparisons and revision differences require careful separation.
+
+- **Limitations & confounders:** The full baseline gap bundles multiple architectural changes; LF can reject semantically equivalent SQL, while EX can accept accidental result agreement.
+- **Version separation:** The header reports true v1 values (EX 60.3%, LF 49.2%) with 87,726 examples and a 100-epoch cap, whereas the body reports v7’s 80,654 examples and 300-epoch cap; keep them separate.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, hold the pointer architecture and split fixed while changing only WHERE supervision, then perturb table contents to expose accidental result equality. Add join tasks separately to test transfer instead of extrapolating cross-database capability from single-table scores.
+- **Remaining gap & next control:** Next, hold the pointer architecture and split fixed while changing only WHERE supervision, and perturb table contents to expose accidental result equality. Add join tasks separately to test transfer rather than extrapolating cross-database capability from single-table scores.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

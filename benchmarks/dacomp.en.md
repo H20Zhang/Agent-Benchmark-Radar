@@ -9,6 +9,16 @@
 [中文](dacomp.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2025-12†` |
+| **Core Focus** | Benchmarks both repository-level data engineering and open-ended data analysis to cover a broader data-intelligence lifecycle. |
+| **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `Data engineering and warehouses` · `Business semantics and delivery` · `Code and research workspaces` · `Execution success` · `Executable verification` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2512.04324) · [💻 Code](https://github.com/ByteDance-Seed/DAComp) · [📚 Citations: 14](https://www.semanticscholar.org/paper/3225bcfaed8f408d32912f1bf143bbb7fb238f3e) |
+| **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Spider 2.0](spider-2.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [Data Exploration Benchmark](data-exploration-benchmark.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,27 +32,28 @@ Read the complete 41-page v1 main text and Appendices A–F, including metrics, 
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-DAComp divides 210 tasks into 30 architecture, 30 implementation, 50 evolution and 100 analysis tasks. Stages are evaluated independently rather than as one project lifecycle. Implementation/evolution use DuckDB checks on selected columns. Component Score (CS) evaluates components with gold upstream inputs, whereas Cascading Failure Score (CFS) propagates upstream failures. Architecture and analysis use hierarchical rubrics; analysis combines 60% rubric score with 40% GSB against five baseline reports.
+DAComp partitions 210 tasks into four independently evaluated stages—architecture (30), implementation (30), evolution (50), and analysis (100)—rather than chaining them into a single end-to-end project lifecycle.
+
+- **Measurement object:** Implementation and evolution run DuckDB checks on selected columns, contrasting Component Score (CS, evaluated with gold upstream inputs) against Cascading Failure Score (CFS, propagating upstream errors); architecture and analysis use hierarchical rubrics, with analysis combining 60% normalized rubric score and 40% GSB against five baseline reports.
+- **GSB relative scoring:** GSB (Good–Same–Bad) compares a candidate report against five supplied baselines on readability, analytical depth, and visualization criteria, defined in the main text as `max(0, G - B) / (G + S + B)`—a nonnegative relative-comparison score rather than factual accuracy. Although the appendix prompt outputs −10 to 10 scores for readability and depth, exact conversion thresholds into G/S/B are unspecified, so reproduction must pin the scorer (§2.2, Appendix A.3.2).
+- **Compared to prior benchmarks:** <!-- EDITORIAL-METHOD:START -->Compared to DA-Code’s unified data-science task suite, DAComp separates data engineering, analysis, and workflow evolution into distinct stage coordinates; stage success rates and soft scores must not be collapsed into undifferentiated data intelligence.<!-- EDITORIAL-METHOD:END -->
 
 [Source](https://arxiv.org/pdf/2512.04324v1)
-
-<!-- EDITORIAL-METHOD:START -->
-Editorial placement: DA-Code places diverse data-science tasks in one framework; DAComp separates engineering, analysis and subsequent workflow evolution. The new coordinate is stage-specific inputs, artifacts and adaptation. Stage success rates and soft scores should not be collapsed into undifferentiated data intelligence.
-<!-- EDITORIAL-METHOD:END -->
-GSB means Good–Same–Bad: the judge compares the candidate analysis with five supplied baseline reports under readability, analytical-depth and visualization-related criteria. The main text defines the score as max(0, number of Good judgments minus number of Bad judgments), divided by the total Good, Same and Bad judgments. It is a nonnegative relative-comparison score, not factual accuracy. DA combines 0.6 times the normalized hierarchical-rubric score with 0.4 times GSB. The appendix comparison prompt outputs −10 to 10 for readability and analytical depth, but the exact conversion thresholds and aggregation into G/S/B are not fully specified; reproduction must pin the scorer. See Section 2.2 and Appendix A.3.2.
-
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-Engineering tables display weighted component/cascading scores on 0–100. SR@8 uses eight attempts, but main-text and appendix success thresholds conflict. The main table labels the framework DE-Agent while the methods also discuss OpenHands CodeAct and multi-agent implementation, leaving mappings unclear. OpenHands allows 200 rounds, 120 seconds per action and termination after three repeated actions; complex implementation allows 50 steps per SQL agent and 100 validation steps. The custom analysis agent’s global cap is unreported. Gemini-2.5-Flash is the default report judge.
+Engineering and analysis tracks use separate harnesses and caps, with open discrepancies in framework naming and evolution success thresholds.
+
+- **Evaluation protocol & controls:** Engineering tables report weighted component/cascading scores on 0–100 alongside eight-attempt SR@8 (whose threshold conflicts between main text and appendix); Gemini-2.5-Flash is the default report judge.
+- **Harness mapping & caps:** The main table labels the harness DE-Agent while the text and appendix also reference OpenHands CodeAct and multi-agent setups, leaving mappings ambiguous; OpenHands allows 200 rounds, 120 seconds/action, and stops after three repeated actions, complex implementation allows 50 steps per SQL agent plus 100 validation steps, and the custom analysis agent’s global cap is unreported.
 
 [Source](https://arxiv.org/pdf/2512.04324v1)
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
-## Selected English DE results, Table 3
+## Selected English DE results (Table 3)
 
 English track: 30 implementation and 50 evolution tasks; engineering total also includes 30 architecture tasks. CS/CFS are weighted scores; SR@8 uses eight attempts, with a conflict between strict main-text success and Appendix CFS≥80. Do not call it strict perfect-task success.
 
@@ -51,11 +62,11 @@ English track: 30 implementation and 50 evolution tasks; engineering total also 
 | GPT-5 | 61.98 | 30.79 | 38.75 | 20.00 | 43.45 |
 | Qwen3-Coder | 54.21 | 23.64 | 27.12 | 12.00 | 32.80 |
 
-Source location: Table 3 PDFp6; §2.2; AppendixA.1 pp. 16–17; B.2 pp. 22–23 · [Source](https://arxiv.org/pdf/2512.04324v1)
+Source location: Table 3, PDF p. 6; §2.2; Appendix A.1, pp. 16–17; B.2, pp. 22–23 · [Source](https://arxiv.org/pdf/2512.04324v1)
 <!-- EVIDENCE:result-1:END -->
 
 <!-- EVIDENCE:result-2:START -->
-## English 100-task analysis track, Table 5
+## English 100-task analysis track (Table 5)
 
 100 English analysis tasks; 0.6 normalized rubric +0.4 GSB; Gemini-2.5-Flash judge; reported variability retained; not binary task accuracy.
 
@@ -65,17 +76,17 @@ Source location: Table 3 PDFp6; §2.2; AppendixA.1 pp. 16–17; B.2 pp. 22–23 
 | GPT-5 / DA-Agent | 50.84±3.12 |
 | Kimi-K2 / DA-Agent | 41.89±1.78 |
 
-Source location: §2.2,§3.1; Table 5 PDFp7; AppendixA.3/B.1 · [Source](https://arxiv.org/pdf/2512.04324v1)
+Source location: §2.2, §3.1; Table 5, PDF p. 7; Appendix A.3 / B.1 · [Source](https://arxiv.org/pdf/2512.04324v1)
 <!-- EVIDENCE:result-2:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, source limitations and next experiment
 
-CS exceeding CFS motivates dependency analysis, but stage scores use different measurements and cannot prove independent engineering/analysis abilities. The prose incorrectly associates 56.14 from a judge-validation table with the main results; the selected analysis score is Table 5’s 50.84±3.12.
+CS exceeding CFS motivates dependency-propagation diagnostics, but differing stage scales and main-text/appendix conflicts restrict direct cross-stage conclusions.
 
-Main-text evolution success requires every component correct, but the appendix permits CFS≥80. The SR@8 label is retained with that conflict. DuckDB checks selected columns, rounds numbers to two decimals and excludes time columns, not strict equality of every output.
-
-Harmonize success thresholds, framework mapping and budgets, then connect implementation, change and analysis. Switch between gold and actual upstream outputs to measure propagation and repair benefits.
+- **Limitations & confounders:** Stage scores measure different quantities and cannot prove independent engineering vs. analysis abilities; the prose also misassociates 56.14 from a judge-validation table with the main results, whereas Table 5 gives 50.84±3.12.
+- **Threshold & checker boundaries:** Main-text evolution success requires every component correct while the appendix allows CFS ≥ 80 (SR@8 is kept with this conflict noted); DuckDB checks only selected columns, rounds numbers to two decimals, and excludes time columns rather than verifying strict full-output equality.
+- **Remaining gap & next control:** Harmonize success thresholds, framework mappings, and budgets, then chain implementation, evolution, and analysis while toggling between gold and actual upstream outputs to measure error propagation and repair benefits.
 
 [Source](https://arxiv.org/pdf/2512.04324v1)
 <!-- EVIDENCE:limitations:END -->

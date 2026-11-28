@@ -11,6 +11,16 @@
 [中文](spider-2.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/spider-2.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · ↗ Transition · `2024-11†` |
+| **Core Focus** | Evaluates language models on realistic enterprise text-to-SQL workflows involving huge schemas, multiple SQL dialects, metadata, codebases, and cloud databases. |
+| **Evaluation Facets** | `Text-to-SQL` · `End-to-end analytics` · `Data understanding and exploration` · `Business semantics and delivery` · `Databases and tables` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2411.07763) · [📊 Results JSON](../data/results/spider-2.json) · [📚 Citations: 301](https://www.semanticscholar.org/paper/ab649ecce8e85a7ac00e1cce9c1e4b605c1d8d0a) |
+| **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Spider](spider.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [DataSpace](dataspace.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
@@ -24,19 +34,22 @@ Read the complete 45-page v1, including evaluation, annotation, databases, docum
 <!-- EVIDENCE:method:START -->
 ## What the method measures
 
-Spider 2.0 evaluates database workflows using code, documentation and execution feedback. Lite is a different SQL-output track. Focused judges check task-designated outputs rather than universal whole-table equality.
+Spider 2.0 evaluates enterprise database workflows using code, documentation, and execution feedback, whereas Lite is a separate SQL-output track; focused judges check task-designated outputs rather than universal whole-table equality.
 
 <!-- EDITORIAL-METHOD:START -->
-Tasks place natural-language requests inside workspaces containing databases, documentation and project files. An agent discovers schemas and dialect conventions, inspects values, edits SQL or project code, runs it and responds to errors before submitting the required artifact; Lite asks only for SQL. An illustrative workflow reads a metric definition, locates join keys, fixes a dialect error and produces the result file. Reference workflows distinguish generating one query from discovering the context needed to finish a task, while focused output checks can leave side effects or extraneous content unexamined.
-
-Editorial placement: this extends Spider/BIRD’s static question-plus-schema setting toward document use, project navigation and execution feedback. Different tracks and older benchmarks do not form a matched model-difficulty curve; the change in workflow requirements is the stronger comparison.
+- **Measurement object:** Tasks place natural-language requests inside workspaces containing databases, documentation, and project files; an agent must discover schemas and dialect conventions, inspect values, edit SQL or project code, iterate on errors, and submit the required artifact (while Lite asks only for SQL).
+- **Workflow & scoring boundary:** An illustrative workflow reads a metric definition, locates join keys, resolves a dialect error, and emits the result file. Reference workflows separate generating one query from discovering needed workspace context, though focused output checks can leave side effects or extraneous content unexamined.
+- **Compared to prior benchmarks:** Compared to the static question-plus-schema setting of Spider and BIRD, Spider 2.0 adds document use, project navigation, and execution feedback; separate tracks and older benchmarks do not form a matched model-difficulty curve, making the shift in workflow requirements the more informative comparison.
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-The original agent track reports 632 tasks; Lite has 547. The agent receives a heuristic 30-step request and stops after three repeated results or an action exceeding 120 seconds. Lite uses temperature 0 and 128K context; BigQuery value linking is omitted.
+The original agent track reports 632 tasks and Lite includes 547 tasks under distinct interaction and context limits.
+
+- **Evaluation protocol & controls:** The agent receives a heuristic 30-step prompt and stops after three repeated results or any single action exceeding 120 seconds.
+- **Lite track setup:** Lite runs at temperature 0 with a 128K context window and omits BigQuery value linking.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -57,9 +70,11 @@ Fact source: [Table 4, p. 7; C.1, p. 35; Table 4, p. 7; Tables 5/10, pp. 7/9; Ta
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-The 91.2/73.0/17.0 comparison combines earlier GPT-4 methods with Spider-Agent+o1-preview; it is not matched transfer. Table 4’s 17.01% conflicts with the conclusion’s 18.8% and cannot yield a consistent integer numerator over 632. Main-text temperature 0 conflicts with agent Appendix C.1’s 1.0/top-p 0.9. Preserve these unresolved discrepancies.
+Cross-benchmark comparisons and internal reporting in v1 contain unresolved discrepancies that must be preserved rather than smoothed over.
+
+- **Limitations & confounders:** The 91.2 / 73.0 / 17.0 comparison mixes earlier GPT-4 methods with Spider-Agent + o1-preview rather than forming a matched transfer experiment; Table 4’s 17.01% conflicts with the conclusion’s 18.8% and cannot yield a consistent integer numerator over 632 tasks; main-text temperature 0 also conflicts with agent Appendix C.1’s temperature 1.0 and top-p 0.9.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, fix model and budget within the agent track, separately supply the correct files, relevant documentation or reference plan, and classify discovery, execution and artifact failures. A plan’s benefit may come from privileged decomposition rather than transferable planning ability.
+- **Remaining gap & next control:** Next, fix model and budget within the agent track, separately supply gold files, relevant documentation, or a reference plan, and classify discovery, execution, and artifact failures; a plan’s gain may reflect privileged decomposition rather than transferable planning ability.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

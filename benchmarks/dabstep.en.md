@@ -11,6 +11,16 @@
 [中文](dabstep.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/dabstep.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · ↗ Transition · `2025-06-30†` |
+| **Core Focus** | Evaluates realistic multi-step financial-data analysis that combines code-based processing with contextual reasoning over transaction data and heterogeneous documentation. |
+| **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `Documents and corpora` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.23719) · [📦 Data](https://huggingface.co/datasets/adyen/DABstep) · [🏆 Leaderboard](https://huggingface.co/spaces/adyen/DABstep) · [📊 Results JSON](../data/results/dabstep.json) · [📚 Citations: 43](https://www.semanticscholar.org/paper/7706de6db48c21e19895fb2907359aeb2c450476) |
+| **Related Benchmarks** | [Spider 2.0](spider-2.en.md) · [DataSciBench](datascibench.en.md) · [KramaBench](kramabench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,19 +34,21 @@ This review read the complete extracted Sections 1–5 and Appendices A.1–A.4,
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-DABstep v1 contains 450 tasks: 72 Easy and 378 Hard. Anonymized Adyen queries are expanded from 95 core questions, with the Hard instances derived from 23 core questions. Agents combine payment tables, fee and merchant JSON, category and country mappings, and a rule manual in an isolated Python environment to produce short answers. A lightweight tool wrapper normally uses ReAct prompting; o4-mini, o3-mini, o1, R1 and Gemini 2.5 Pro use a reasoning-oriented prompt. Table 1 reports a maximum of ten steps, without a common token cap, time limit or repetition budget.
+DABstep v1 compiles 450 multi-step financial analysis tasks (72 Easy, 378 Hard) from anonymized Adyen queries, asking agents to combine tables, JSON files, and a rule manual inside isolated Python to produce a short final answer.
+
+- **Measurement object:** The 450 tasks expand from 95 core questions (with Hard instances parameterized from 23 core questions) over payment tables, fee and merchant JSON, category/country mappings, and documentation; a lightweight tool wrapper uses ReAct prompting for standard models and a reasoning prompt for o4-mini, o3-mini, o1, R1, and Gemini 2.5 Pro, with a 10-step cap in Table 1 and no common token, time, or repeat budget.
+- **Compared to prior benchmarks:** <!-- EDITORIAL-METHOD:START -->Compared to WikiSQL and Spider’s single-query outputs, DABstep requires multi-step financial analysis over business data and rules; compared with DA-Code’s heterogeneous artifact scoring, it keeps a more explicit final-answer target, though final-answer correctness does not certify every intermediate reasoning step.<!-- EDITORIAL-METHOD:END -->
 
 [Source](https://arxiv.org/pdf/2506.23719v1)
-
-<!-- EDITORIAL-METHOD:START -->
-Editorial placement: WikiSQL/Spider primarily produce queries; DABstep requires multi-step financial analysis over business data and documentation. Compared with DA-Code’s heterogeneous artifact scoring, it retains a more explicit final-answer target. Tool composition and business rules enter the task without final correctness certifying every reasoning step.
-<!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-The metric is binary final-answer accuracy on the hidden test set, reported separately for Easy and Hard. A deterministic, type-aware scorer normalizes numbers, lists and strings without an LLM judge. Its numeric tolerance differs between the prose and pseudocode, making a pinned scorer implementation important. On 75 model answers checked by two annotators, the scorer matched every final human label; this small validation study is not agent task accuracy.
+Official evaluation uses deterministic binary final-answer accuracy on the hidden test set, scored separately for Easy and Hard.
+
+- **Evaluation protocol & controls:** A deterministic, type-aware scorer normalizes numbers, lists, and strings without an LLM judge; because numeric tolerance differs between prose and pseudocode, reproduction must pin the scorer code revision.
+- **Scorer validation boundary:** Across 75 model answers reviewed by two annotators, the automated scorer agreed with every final human label, which validates scorer consistency on a small sample rather than measuring agent task accuracy.
 
 [Source](https://arxiv.org/pdf/2506.23719v1)
 <!-- EVIDENCE:setup:END -->
@@ -58,11 +70,11 @@ Source location: Table 1, PDF p. 3; sections 3.1–4.1, pp. 5–7; Appendix A.2,
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, source limitations and next experiment
 
-o4-mini leads Hard while GPT 4.1 leads Easy; their best scores cannot be combined into one system result. Parameterized instances are not 450 independent workflows, so core-question-level splits would better test generalization. The appendix shows Claude 3.7 Sonnet reading the manual, repairing a JSON-structure mistake and producing a correctly formatted list, yet omitting monthly fraud statistics required to filter fees. This illustrates a difference between executable code and complete business-rule application, but is not a quantitative causal attribution.
+Different models lead Hard and Easy, while parameterized task families and omitted business rules constrain direct generalization claims.
 
-Numeric tolerance is illustrated as 1e-4 in the prose but 1e-2 in Algorithm 1; reproduction must pin scorer code. Historical cost timestamps are also inconsistent and are not treated as current prices.
-
-Split by core question, hold prompts and the ten-step budget fixed, and compare raw manuals, explicit structured rules and gold intermediate statistics. Separately report omitted rules, data-processing errors, formatting errors and execution cost.
+- **Limitations & confounders:** o4-mini leads Hard while GPT 4.1 leads Easy, so their best scores cannot be combined into one system result; 450 parameterized instances are not 450 independent workflows (making core-question splits a stronger generalization test); an appendix trace of Claude 3.7 Sonnet reads the manual, fixes JSON errors, and formats a valid list yet omits monthly fraud statistics for fee filtering—illustrating executable code vs. rule completeness without providing quantitative causal attribution.
+- **Tolerance & cost boundaries:** Numeric tolerance is illustrated as 1e-4 in prose versus 1e-2 in Algorithm 1 (requiring pinned scorer code), and inconsistent historical cost timestamps are not treated as current pricing.
+- **Remaining gap & next control:** Split by core question, hold prompts and the 10-step budget fixed, compare raw manuals against explicit structured rules and gold intermediate statistics, and separately report omitted rules, data-processing errors, formatting errors, and execution cost.
 
 [Source](https://arxiv.org/pdf/2506.23719v1)
 <!-- EVIDENCE:limitations:END -->

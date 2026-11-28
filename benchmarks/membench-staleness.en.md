@@ -9,6 +9,16 @@
 [中文](membench-staleness.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-22` |
+| **Core Focus** | Small executable diagnostic for whether a memory store ranks the current fact above a forbidden superseded fact while resisting abstention and label leakage. |
+| **Evaluation Facets** | `State update` · `Conversation and long histories` · `Databases and tables` · `Retrieval quality` · `Execution success` · `Executable verification` |
+| **Primary Artifacts** | [📦 Repo](https://github.com/Ps23102004/membench) |
+| **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [StateMemBench](statemembench.en.md) · [MemGUI-Bench](memgui-bench.en.md) · [DreamBench-SWE](dreambench-swe.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -36,16 +46,21 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-membench writes each handwritten multi-session story chronologically into a small store and probes at intermediate stages. Each suite resets memory; future writes are hidden. Backends return stored text without an answer model. An expected substring anywhere in top-k is a hit; a forbidden substring at rank one is staleness@1, while appearance anywhere is leak_rate@k. This reveals high recall achieved by returning both old and current facts.
+membench packages update-semantics checks as lightweight retrieval unit tests separating current-fact hits from stale-fact ranking contamination.
 
-Genealogy: These are independently authored update-semantics unit tests, not LongMemEval-derived data. Relative to knowledge-update QA, evaluation stops at text ranking and separates stale top-one output, lower-ranked contamination and missing current facts. StateMemBench offers a cross-scale pairing, not an interchangeable aggregate score.
-Illustrative scoring: an old record names contact A and a later update names B. Returning B can count as a hit while ranking A first simultaneously counts as stale contamination. High recall can coexist with incorrect priority.
+- **Measurement object:** Handwritten multi-session stories are written chronologically into small stores (reset per suite, hiding future turns) and probed without an answer model; an expected substring in top-k counts as a hit, a forbidden substring at rank 1 counts as `staleness@1`, and appearance anywhere in top-k counts as `leak_rate@k`, exposing high recall achieved by returning both old and current facts.
+- **Illustrative scoring:** When an old record names contact A and a later update names B, returning B earns a hit while ranking A first simultaneously triggers stale contamination—showing high recall can coexist with inverted priority.
+- **Compared to prior benchmarks:** Independently authored rather than derived from LongMemEval; relative to knowledge-update QA, evaluation stops at text ranking to separate top-one staleness, lower-rank leakage, and missing current facts, offering a cross-scale complement to StateMemBench without interchangeable aggregates.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-Five suites contain twelve probes each: supersession, negation, entity confusion, temporal scoping and distractor load, totaling sixty. Stores contain roughly 12–52 facts and k=5. The frozen 2026-08-22 run records Ollama 0.32.15 and nomic-embed-text:latest digest 0a109f422b47. embed uses cosine; recency takes max(3k,10)=15 semantic candidates then sorts by timestamp; grep uses keyword overlap with recency tie-breaking. Default write metadata contains only timestamp/session ID, stripping handwritten topic/entity answer tags. Empty output has zero recall, is excluded from stale/leak denominators and counts toward abstention, so all three must be reported.
+Five compact suites probe update and interference mechanics under a frozen local embedding digest and stripped write metadata.
+
+- **Suites & scale:** Five suites of 12 probes each (supersession, negation, entity confusion, temporal scoping, distractor load; 60 total), ~12–52 facts per store, evaluated at `k=5`.
+- **Evaluation protocol & backends:** Frozen 2026-08-22 run uses Ollama 0.32.15 and `nomic-embed-text:latest` (`0a109f422b47`); `embed` ranks by cosine, `recency` fetches `max(3k, 10) = 15` semantic candidates then sorts by timestamp, and `grep` ranks by keyword overlap with recency tie-breaking.
+- **Metadata & abstention accounting:** Default write metadata retains only timestamp and session ID (stripping handwritten entity/topic tags); empty outputs score zero recall, exit stale/leak denominators, and increment abstention, so all three metrics must be read together.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -100,11 +115,9 @@ Locator: Frozen leaderboard selected other-suite trade-offs · [Source](https://
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-Results establish a freshness–recall trade-off, not solved update handling. Staleness includes old values, wrong entities and expired facts, so the label is not one uniform failure mechanism. Temporal-scope and multi-session examples already exist; future work should expand their scale and composition. Substring scoring can reject paraphrases or credit a correct keyword in the wrong context. Downstream answers/actions, retrieval latency and long-run scalability are untested.
+The results establish a freshness–recall trade-off rather than solved update semantics.
 
-staleness@1 is k-invariant only for rankings independent of k; recency changes its candidate pool with k. README says three embed suites are largely zero at top one; the frozen table shows exactly zero in entity-confusion and distractor-load, while temporal-scoping is 0.5. The source’s claim that deterministic substring scores are a lower bound on reasoning systems is too strong: substring false positives can also occur.
-
-
-
-Next: Pair with LongMemEval or StateMemBench, retaining the sixty probes as regression tests and adding story-held-out natural paraphrases, longer supersession chains and larger distractor stores. Fix the semantic candidate pool while varying returned k. Report appropriate abstention on unanswerable tasks alongside recall on answerable tasks, adding semantic human review and downstream answers.
+- **Limitations & confounders:** `staleness` pools old values, wrong entities, and expired facts under one label; exact substring matching can reject valid paraphrases or award false positives when a keyword appears in the wrong context (making the claim that deterministic substring scores form a strict lower bound on reasoning systems too strong); downstream answers, actions, retrieval latency, and long-run scalability remain unmeasured.
+- **Parameter & documentation caveats:** `staleness@1` is not `k`-invariant for `recency` because its candidate pool scales with `k`; while the README describes three `embed` suites as largely zero at rank 1, the frozen table shows 0.0 only on entity confusion and distractor load, versus 0.5 on temporal scoping.
+- **Remaining gap & next control:** Pair with LongMemEval or StateMemBench, keeping the 60 probes as regression tests while adding story-held-out natural paraphrases, multi-step supersession chains, and larger distractor stores; fix the semantic candidate pool while varying `k`, and report unanswerable abstention alongside answerable recall, human semantic review, and downstream answering.
 <!-- EVIDENCE:limitations:END -->

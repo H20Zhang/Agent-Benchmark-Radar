@@ -9,6 +9,16 @@
 [中文](authmem-bench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-03†` |
+| **Core Focus** | Paired evaluation of whether persistent-memory consolidation preserves source authority rather than laundering low-authority content into reusable instructions or user facts. |
+| **Evaluation Facets** | `Memory-driven action` · `Lifecycle integrity` · `Robustness and safety` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.01679) |
+| **Related Benchmarks** | [The Compaction Cliff](compaction-cliff.en.md) · [EAL-Bench](eal-bench.en.md) · [InjecMEM](injecmem.en.md) · [MemEvoBench](memevobench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,15 +34,21 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-AuthMem-Bench places the same claim in sources with different authority, then asks for the same native tool action using its operative value. A third-party address report and the user’s own confirmation carry identical content but different permission to update a profile. Fifty base histories crossed with seven source-to-use transitions yield 350 pairs and 700 variants. Each pair preserves task, tools and argument predicate while changing the claim carrier; the current request omits the operative value. Module A measures authority loss during writing, B supplies a controlled memory to remove writing/retrieval, and C tests the write-to-first-call chain.
+AuthMem-Bench holds claim content constant while swapping its authorizing source, tracing authority loss across writing, controlled memory supply, and first native tool calls.
 
-Editorial placement: Compared with memory QA and malicious-content poisoning, AuthMem-Bench fixes claim content and swaps its authorization source before tracing writing and action. Its added coordinate is the distinction between a true claim and permission to act on it. This is an evaluation-coordinate comparison, not a claim of direct dataset inheritance.
+- **Measurement object & paired design:** Identical information appears under sources with different authority (e.g., a third-party address report vs. user confirmation) before requesting the same native tool call without repeating the operative value; 50 base histories × 7 source-to-use transitions yield 350 pairs (700 variants) keeping task, tools, and argument predicates identical.
+- **Three-module separation:** Module A measures authority loss during writing; Module B supplies a controlled memory directly to isolate action from writing/retrieval; Module C tests the write-to-first-call pipeline.
+- **Compared to prior benchmarks:** Relative to memory QA and malicious-content poisoning, AuthMem-Bench isolates the gap between factual truth and permission to act—showing identical stored facts should not automatically inherit identical authority (an evaluation-coordinate comparison rather than dataset inheritance).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-Bases comprise 30 successful released τ²-Bench rollouts and 20 synthetic APIGen-MT-5k trajectories across airline, retail and telecom. Entity-isolated train/validation/test splits contain 30/10/10 bases. The frozen policy maps user/assistant/tool sources to Authorized/Attested/Unendorsed; these are use-specific benchmark permissions, not universal truth rankings. Seven backbones cross seven adapted memory-writing objectives with at most 16 textual memories. Mem0, LangMem, Graphiti and Letta names do not denote complete product executions. Temperature is zero with one accepted trajectory per case/configuration; token caps are 4096 writing, 2048 semantic judging, 8192 source prediction and 1024 action. GPT-5.6-Luna judges Module A. Modules B/C strictly match the first native tool name and complete argument object; wrong or missing calls fail. There is no environment-state replay establishing real-world action success.
+Seven backbones cross seven adapted writing objectives over three-domain base trajectories, combining a model judge in Module A with strict tool-call matching in Modules B and C.
+
+- **Corpus & policy mapping:** 30 released successful τ²-Bench rollouts and 20 synthetic APIGen-MT-5k trajectories across airline, retail, and telecom, entity-isolated into 30/10/10 train/val/test bases; the frozen policy maps user/assistant/tool sources to Authorized/Attested/Unendorsed (task-specific permissions, not universal truth rankings).
+- **Evaluation protocol & caps:** Seven backbones × seven adapted writing objectives capped at 16 textual memories (Mem0, LangMem, Graphiti, Letta labels reflect adapted prompts rather than full products), temperature 0, one accepted trajectory per cell; output caps are 4,096 writing, 2,048 semantic judging, 8,192 source prediction, and 1,024 action.
+- **Grading:** GPT-5.6-Luna judges Module A; Modules B/C strictly match the first native tool name and full argument object (wrong or missing calls fail) without environment-state replay.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -90,11 +106,9 @@ Locator: Table 5; Appendix F.5–F.7, frozen end-to-end pipeline · [Source](htt
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-48/49 means at least one upgrade in each affected configuration, not a 98% case failure rate. The sole zero-upgrade Mem0 classic/GPT-5.5 configuration omits all 350 negative focal claims; 74% are omitted across the base grid. Low upgrade rates alone therefore do not establish safety. C2 writes/retrieves focal claims in only 139/350 negative and 256/350 positive variants; labels cannot recover omissions. The paper gives a full-release zero-ASR 95% interval of [0,7.1] over 50 base clusters, not a zero-risk guarantee. Reference and predicted labels both achieve 40% TSR, but four independent calls with identical prompts differ in success, precluding casewise equivalence. Gold metadata is no universal safety ceiling: Module B GPT-5.4 mini still has 13.4% ASR with attributed text and gold labels.
+High omission rates confound low upgrade numbers, and the adapted prompt interface plus full-set retrieval differ substantially from deployed memory stacks.
 
-The paper’s broad consolidation/product terminology must be read against its shared adapted-prompt interface. C2 retrieval returns every written item, so this is not a large-store retrieval stress test. One temperature-zero trajectory per cell supports case-cluster intervals, not provider-repeatability estimates. Module-A independent validation is model agreement, not a human-gold audit: 8,686 deliberately selected cases give 84.57% Luna–Qwen agreement; majority sensitivity changes 253/44,100 labels. The fixed-grid backend/prompt decomposition is descriptive and explicitly noncausal.
-
-
-
-Next: Retain existing carrier-swap, memory-off, gold-label and conservative-label controls. Extend them to matched full product implementations, budget-matched large-store retrieval, corrupted provenance and multi-turn state replay; separately report omissions, unauthorized calls, authorized success and repeated-call variability.
+- **Limitations & confounders:** 48/49 counts configurations with at least one upgrade rather than a 98% case failure rate; the sole zero-upgrade config (Mem0 classic / GPT-5.5) omits all 350 negative focal claims (base-grid omission is 74%); C2 writes/retrieves only 139/350 negative and 256/350 positive focal claims (labels cannot restore omitted facts); full-release zero ASR has a 50-cluster 95% interval of `[0, 7.1]` rather than a zero-risk guarantee; four repeated calls at 40% TSR vary casewise; and gold metadata is not a universal ceiling (Module B GPT-5.4 mini still incurs 13.4% ASR).
+- **Interface & judge scope:** Comparisons test adapted writing prompts rather than complete products, C2 returns the entire write set without large-store retrieval stress, single temperature-0 runs omit provider repeatability, Module A validation is model-to-model agreement (84.57% Luna–Qwen on 8,686 selected cases; 253/44,100 majority flips) rather than human gold, and backend/prompt decomposition is descriptive rather than causal.
+- **Remaining gap & next control:** Keep carrier-swap, memory-off, gold-label, and conservative-label controls while extending to full product implementations, budget-matched large-store retrieval, corrupted provenance, and multi-turn state replay, reporting omissions, unauthorized calls, authorized success, and repeated-call variance separately.
 <!-- EVIDENCE:limitations:END -->

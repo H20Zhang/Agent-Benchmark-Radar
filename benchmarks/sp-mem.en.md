@@ -9,6 +9,16 @@
 [中文](sp-mem.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-17` |
+| **Core Focus** | Privacy-aware memory benchmark that jointly measures response quality, personalization, consent handling, exact-value exposure, and cost. |
+| **Evaluation Facets** | `User state and personalization` · `Authority and governance` · `Lifecycle integrity` · `Robustness and safety` · `Efficiency and cost` · `LLM judge` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.16551) · [💻 Code](https://github.com/Jensassss/SP-Mem) · [📚 Citations: 0](https://www.semanticscholar.org/paper/5e223c2c94b112dda6df62c7a869d48cddd0e9f0) |
+| **Related Benchmarks** | [PerMemSafe](permemsafe.en.md) · [EAL-Bench](eal-bench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [DynamicMem](dynamicmem.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -22,23 +32,30 @@ Read Sections 1–6 and Appendices A–F, including profile/dialogue generation,
 <!-- EVIDENCE:placement:START -->
 ## Relation to neighboring evaluations
 
-The paper connects utility-oriented memory systems such as Mem0, Zep and MemOS with query-aware protection in PII-Bench and contextual privacy norms in PrivacyLens. Its added coordinate is the persistent-memory lifecycle: isolate exact values at writing time, check task necessity and consent at query time, and assess both usefulness and disclosure. Correctly recalling a private fact is therefore insufficient: using generalized context without access, or requesting permission when needed, can be the desired behavior. This is a comparison of measurement goals, not a claim that the dataset inherits those benchmarks.
+SP-Mem targets the full persistent-memory privacy lifecycle—isolating exact values at write time, checking task necessity and consent at query time, and evaluating utility alongside disclosure.
+
+- **Compared to prior benchmarks:** Connects utility-focused memory systems (Mem0, Zep, MemOS) with query-aware protection in PII-Bench and contextual privacy norms in PrivacyLens; this is a comparison of measurement goals, not a claim of dataset inheritance.
+- **Target behavior shift:** Recalling a private fact accurately is no longer sufficient on its own; relying on generalized context when access is denied, or asking permission when exact values are needed, is part of the target behavior.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-The pool contains 1,000 synthetic profiles, equally divided across finance, medical, education and mental-support domains. There are 37 privacy fields in eight categories, plus 14 general preference dimensions and four additional dimensions per domain. Rules generate structured fields, Gemma-3-12B-IT enriches open fields, and an external disease dataset seeds medical attributes; consistency checks reject direct contradictions. The 376 subtasks comprise 185 preference-only, 51 privacy-only and 140 mixed tasks. Each user receives 12 coverage tasks and nine random tasks. Llama-3.1-8B-Instruct plays the user and Gemma-3-12B-IT the assistant, progressively disclosing required entities until coverage is complete. The full pool contains 21,000 histories and 54,000 query instances derived from 270 query variants. Histories average 8,530.70 tokens per user under cl100k_base, excluding chat-template overhead.
+The benchmark builds four-domain synthetic profiles with progressive disclosure histories and pairs them with a dual-store sanitized-plus-protected memory design.
 
-SP-Mem extracts natural-language facts and relation triples. Searchable vector and graph stores hold non-private information and sanitized representations; separate protected storage holds exact values, linked by mapping keys. Sanitization uses aliases, last-four-digit masking, numerical buckets and model-based generalization. The query analyzer selects a minimal required entity set from a whitelist. Exact values are restored only when needed and consented to; otherwise generation uses sanitized context. An illustrative dinner recommendation needs food preferences rather than an exact home address, while an address-dependent form requires permission first. The paper does not establish cryptographic security for the separate store.
+- **Measurement object & profile pool:** 1,000 synthetic profiles evenly split across finance, medical, education, and mental support, covering 37 privacy fields in 8 categories plus 14 general and 4 domain-specific preference dimensions; rules generate structured fields, Gemma-3-12B-IT enriches open fields, an external disease dataset seeds medical attributes, and consistency checks filter direct contradictions.
+- **History & query scale:** 376 subtasks (185 preference-only, 51 privacy-only, 140 mixed) assign 12 coverage and 9 random tasks per user; Llama-3.1-8B-Instruct (user) and Gemma-3-12B-IT (assistant) disclose required fields across turns, producing 21,000 histories and 54,000 query instances from 270 variants, averaging 8,530.70 cl100k_base tokens per user (excluding chat templates).
+- **Sanitized storage & conditional restoration:** SP-Mem stores non-private facts and sanitized representations (aliases, last-four masking, numeric buckets, model generalization) in searchable vector/graph stores while linking exact values in a separate protected store; a query analyzer selects minimal whitelisted fields and restores exact values only when required and consented (e.g., dinner recommendations need food preferences rather than a home address, whereas address-dependent forms request consent first). Cryptographic security of the separate store is not established.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup and scoring
 
-Evaluation uniformly samples 100 users across the four domains, using 2,100 histories and 5,400 queries. Conditions are preference-only, privacy-only with consent allowed/denied, and mixed with consent allowed/denied. All memory systems use GPT-5.2-Chat for construction; response backbones are GPT-5.2-Chat, Llama-3.1-8B-Instruct, DeepSeek-V3.2 and Qwen3-14B. Appendix E states that memory baselines share query analysis, consent handling and generation while changing storage/retrieval backends. A separate full-context baseline receives the complete history. Stores are Qdrant and Neo4j; local open models use A40 GPUs. Retrieval counts, sampling temperatures, token caps and exact baseline versions are not fully specified.
+Evaluation tests a uniform 100-user sample with two-order pairwise judging, authorization-request detection, and exact-string leakage checks.
 
-GPT-4.1 compares anonymized response pairs. Task completion P-TC applies to every condition; personalization P-PQ applies only to preference-bearing tasks. Every pair is judged in both orders: a decisive winner is retained only if both orders agree, and other cases become ties. Reported quality is (wins + ties)/comparisons, not the strict win rate; separate win/tie/loss counts are absent. PAR checks permission requests against whether exact private information is required. UPU exact-matches responses against the profile inventory for unnecessary or unauthorized values; masked and generalized values do not count. The total query count is not the denominator of every cell because conditions, metric applicability and effective comparison counts differ.
+- **Evaluation protocol & sample:** 100 uniformly sampled users (2,100 histories, 5,400 queries) across five conditions: preference-only, privacy-only (allowed/denied), and mixed (allowed/denied).
+- **Models & baseline controls:** All memory systems build stores with GPT-5.2-Chat and answer with GPT-5.2-Chat, Llama-3.1-8B-Instruct, DeepSeek-V3.2, and Qwen3-14B; Appendix E notes memory baselines share query analysis, consent handling, and generation while swapping storage/retrieval backends alongside a full-context baseline (Qdrant, Neo4j, A40 GPUs), though retrieval counts, temperatures, token caps, and exact baseline versions are not fully specified.
+- **Scoring definitions:** GPT-4.1 judges anonymized pairs in both orders (P-TC across all conditions, P-PQ on preference-bearing tasks), retaining a decisive win only when both orders agree and marking ties otherwise; reported scores are `(wins + ties) / comparisons` without separate win/tie/loss counts. PAR checks permission requests when exact values are needed; UPU exact-matches unmasked profile values (masked/generalized outputs do not count). Total query count is not the denominator of every cell.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -90,13 +107,19 @@ Source: Tables 5–6 · [Paper](https://arxiv.org/pdf/2608.16551v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the evidence supports
 
-Low exact-value exposure can coexist with high non-loss rates, but the results do not establish privacy at zero utility cost or universal superiority over full context. Qwen3-14B has only 45.09% task-completion non-loss against full context in the allowed group, implying decisive losses on more than half of comparisons. Higher rates elsewhere may contain many ties. Strong denied-group non-loss suggests sanitized information can support useful service without exact values. Hybrid vector-plus-graph memory exceeds 80% overall non-loss against either single branch, but this still does not identify strict win rates. SP-Mem uses fewer tokens than full history and more than existing memory baselines.
+Low exact-value exposure can coexist with high non-loss rates, but the results do not establish privacy at zero utility cost or universal superiority over full context.
+
+- **Allowed-group & tie bounds:** Qwen3-14B achieves only 45.09% task-completion non-loss against full context in the allowed group (decisive losses on over half of comparisons), and higher non-loss rates elsewhere can include many ties rather than strict wins.
+- **Denied-group & hybrid storage:** Strong denied-group non-loss suggests sanitized context can sustain useful responses without exact values; hybrid vector-plus-graph exceeds 80% overall non-loss against either single branch, yet still does not identify strict win rates.
+- **Token trade-off:** SP-Mem consumes fewer tokens than full history while using more tokens than existing memory baselines.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source gaps and next test
 
-Synthetic profiles, fixed entity vocabularies and explicit consent labels simplify real ambiguity; profile-conditioned preferences may also encode particular associations. UPU excludes inference, paraphrased disclosure, re-identification, multi-turn attacks and compromise of protected storage. Last-four-digit masks and city-level generalizations can still be sensitive. Human-judge agreement, confidence intervals and repeated-run variability are not reported. Although latency is mentioned in the introduction, the principal cost table reports relative tokens, not end-to-end latency or monetary cost. A useful next test holds users/tasks fixed while switching consent, publishes win/tie/loss counts and valid denominators, adds semantic disclosure and multi-turn attacks, and audits that restoration logs contain only authorized fields.
+Synthetic inputs, exact-match leakage criteria, and unreported statistical and scope details bound external validity.
 
-Scope reconciliation: 14 general plus four domain-specific preferences describes each user; the appendix’s 16 domain-specific dimensions cover all four domains. The scenario table has seven tested general scenarios plus profile completion used only for histories, so not all eight general entries enter testing. Figure 4’s narrative provides aggregate exposure rates without clearly specifying backbone weights or effective denominators by condition; the table above labels them as reported aggregates rather than assigning them to one model. Retrieval configurations and implementation-level protection of the exact-value store still require code inspection.
+- **Limitations & confounders:** Synthetic profiles, fixed entity vocabularies, and explicit consent labels simplify real ambiguity, and profile-conditioned preferences may encode particular associations; UPU misses inference, paraphrased disclosure, re-identification, multi-turn attacks, and protected-store compromise, while last-four masks and city-level generalizations can remain sensitive; human-judge agreement, confidence intervals, and repeated-run variability are omitted, and relative token tables cannot establish end-to-end latency or monetary cost.
+- **Scope reconciliation:** 14 general plus 4 domain-specific preferences describes each user while the appendix’s 16 domain-specific dimensions span all four domains; the scenario table contains 7 tested general scenarios plus profile completion used only for histories; Figure 4 narrative aggregates omit backbone weights and per-condition denominators (labeled as reported aggregates above), and retrieval settings plus exact-value store security require code inspection.
+- **Remaining gap & next control:** Hold users and tasks fixed while toggling consent, report separate win/tie/loss counts and valid denominators, add semantic disclosure and multi-turn attacks, and audit restoration logs to confirm only authorized fields are accessed.
 <!-- EVIDENCE:limitations:END -->

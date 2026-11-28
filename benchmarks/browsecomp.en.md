@@ -11,14 +11,23 @@
 [中文](browsecomp.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/browsecomp.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2025-04†` |
+| **Core Focus** | Benchmarks browsing agents on hard-to-find questions that require persistent web navigation and creative information seeking. |
+| **Evaluation Facets** | `Iterative agentic search` · `Live and evolving corpora` · `Web and live search` · `Code and research workspaces` · `Answer quality` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2504.12516) · [💻 Code](https://github.com/openai/simple-evals) · [📊 Results JSON](../data/results/browsecomp.json) · [📚 Citations: 572](https://www.semanticscholar.org/paper/41d1ea36a9af136efc42f3c85516d00cc1d13458) |
+| **Related Benchmarks** | [LiveBrowseComp](livebrowsecomp.en.md) · [LoHoSearch](lohosearch.en.md) · [BrowseComp-Plus](browsecomp-plus.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-main sections 1–5; Appendices A–B prediction/grading prompts; Tables 1–3 and Figures 1–5; Table 3/Figure 4 visually verified
-
-[arXiv v1 (2025-04-16) — v1,2025-04-16; separate from 2025-04-10 launch article](https://arxiv.org/pdf/2504.12516v1)
+- **Checked scope:** Main Sections 1–5, Appendices A–B (prediction and grading prompts), Tables 1–3, and Figures 1–5; Table 3 and Figure 4 visually verified.
+- **Primary source:** [arXiv v1 (2025-04-16) — v1,2025-04-16; separate from 2025-04-10 launch article](https://arxiv.org/pdf/2504.12516v1)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -26,19 +35,27 @@ main sections 1–5; Appendices A–B prediction/grading prompts; Tables 1–3 a
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Compared with HotpotQA’s fixed encyclopedic evidence, BrowseComp emphasizes locating obscure facts through sustained web search. Short answers simplify grading but leave corpus and evidence-use attribution uncontrolled; BrowseComp-Plus subsequently freezes that interface.
+- **Compared to prior benchmarks:** Relative to HotpotQA's fixed encyclopedic evidence, BrowseComp places difficulty squarely on locating obscure facts via sustained open-web search.
+- **Measurement shift:** Short answers simplify grading but leave corpus state and step-by-step evidence attribution uncontrolled; BrowseComp-Plus later freezes that corpus interface.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Humans invert stable facts into difficult multi-constraint questions, screened with models, simple searches and some human attempts. A grader checks short-answer equivalence, not evidence trajectories.
+BrowseComp defines persistent multi-constraint search for hard-to-find open-web facts as its primary measurement object.
+
+- **Measurement object & construction:** Humans start from stable facts and invert them into multi-constraint questions, screened against models, five simple searches, and partial human attempts.
+- **Scoring scope:** An automatic grader checks short-answer semantic equivalence without inspecting the intermediate search trajectory or cited evidence chain.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-There are 1,266 questions. Table models are GPT-4o-2024-08-06, gpt-4o-search-preview-2025-03-11 and o1-2024-12-17 at medium effort. Deep Research is trained on similar tasks; the paper does not give a comparable absolute tool/token budget or a clear exact final-grader model. Parallel experiments sample up to 64 runs per question and select by confidence; this best-of-N is not oracle pass@N.
+Interpreting Tables 2 and 3 requires tracking the exact model snapshots, undisclosed budgets, and parallel-sampling protocol.
+
+- **Evaluation protocol & model snapshots:** The suite has 1,266 questions; tabulated baselines use `GPT-4o-2024-08-06`, `gpt-4o-search-preview-2025-03-11`, and `o1-2024-12-17` at medium effort.
+- **Undisclosed parameters:** Deep Research was trained on similar tasks, and the paper omits both a comparable absolute tool/token budget and the exact model snapshot used as final grader.
+- **Parallel sampling note:** Parallel runs sample up to 64 attempts per question and pick by confidence; this best-of-N selection is not oracle pass@N.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -73,15 +90,16 @@ Source: Table 2 · [Paper](https://arxiv.org/pdf/2504.12516v1)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-Human 29.2% is reported solved, not reference-graded accuracy. Models differ in training/version/tools, preventing a pure browsing-tool causal claim.
+- **Separate self-reported completion from reference accuracy:** Human 29.2% (367/1,255) is self-reported solving, not reference-graded accuracy across the full pool (317/367 matched references among solved attempts).
+- **Confounded browsing contrast:** Because model versions, specialized training, and tool access all vary across Table 3 rows, the table cannot isolate the causal contribution of browsing alone.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Answer uniqueness is not exhaustive; screening is model-dependent. Parallel voting spends more resources. Next: fixed versions/budgets and complete evidence verification.
-
-§4.5 states 14% zero-success tasks but later mentions 118 of 1287 zero-pass tasks before 21 removals; denominators/versions are not reconciled. Exact calibration-error definition and absolute browsing-compute budget absent; do not invent them.
+- **Limitations & confounders:** Answer uniqueness is not exhaustively proven, difficulty screening is model-dependent, and parallel voting expands compute well beyond single-run capability.
+- **Source discrepancies:** Section 4.5 reports 14% zero-success tasks whereas later text cites 118 zero-pass tasks out of 1,287 prior to 21 removals, leaving versions and denominators unreconciled; exact calibration-error definitions and absolute browsing budgets are also absent.
+- **Remaining gap & next control:** Fixed-corpus reproducibility and trajectory-level evidence verification remain unmeasured; next, pin model versions and budgets and verify complete evidence chains.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [browsecomp-plus](browsecomp-plus.en.md) · [livebrowsecomp](livebrowsecomp.en.md)

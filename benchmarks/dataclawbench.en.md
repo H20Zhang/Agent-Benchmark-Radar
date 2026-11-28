@@ -9,6 +9,16 @@
 [中文](dataclawbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-05-04†` |
+| **Core Focus** | Evaluates exploratory financial analysis when agents receive little prior guidance and must find, understand, and reason across unfamiliar noisy data before producing verifiable conclusions. |
+| **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Efficiency and cost` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.02503) · [💻 Code](https://github.com/GTML-LAB-sysu/DataClaw) · [📦 Data](https://huggingface.co/datasets/GTML-LAB/DataClaw) · [📚 Citations: 0](https://www.semanticscholar.org/paper/52d44ba95a8044cfb8f1f798c63deabefef06855) |
+| **Related Benchmarks** | [DataSpace](dataspace.en.md) · [DSAgentBench](dsagentbench.en.md) · [Data Exploration Benchmark](data-exploration-benchmark.en.md) · [AgenticDataBench](agenticdatabench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,19 +32,21 @@ Read all 25 pages of v3 and Appendices A–F, including configurations, category
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-DataClawBench v3 provides approximately 2.06 million enterprise, industry and policy records in eighteen files, preserving missingness, naming and unit inconsistencies. Its 492 tasks comprise 131 easy, 286 medium and 75 hard tasks without task-specific source hints, complete schemas or noise descriptions. Experts and agents establish reference answers and milestones in a cleaned environment. Eight models use OpenClaw with read-only Docker workspaces and 1,200 seconds per task; only International Comparison tasks permit web search.
+DataClawBench v3 packages roughly 2.06 million enterprise, industry, and policy records into 18 noisy files (retaining missing values, alias drift, and unit inconsistencies) to evaluate both final answers and intermediate milestones across 492 tasks.
+
+- **Measurement object:** The 492 tasks span 131 easy, 286 medium, and 75 hard tasks without task-specific source hints, complete schemas, or noise notes, with reference answers and milestones built by experts and agents in a cleaned workspace; eight models run under OpenClaw in read-only Docker workspaces with 1,200 seconds per task (web search is permitted only on International Comparison tasks).
+- **Compared to prior benchmarks:** <!-- EDITORIAL-METHOD:START -->Compared to DA-Code and DataSciBench’s focus on final artifacts, DataClawBench adds milestone tracking and time discounting to diagnose how far failed runs progress; however, process metrics computed over disjoint correct/incorrect subsets cannot replace accuracy or serve as paired cross-model comparisons.<!-- EDITORIAL-METHOD:END -->
 
 [Source](https://arxiv.org/pdf/2605.02503v3)
-
-<!-- EDITORIAL-METHOD:START -->
-Editorial placement: DA-Code/DataSciBench center final artifacts; DataClawBench additionally uses milestones and time discounting to describe progress. It diagnoses how far failed runs get, but process scores on separate correct/incorrect subsets cannot replace accuracy or be treated as paired comparisons across models.
-<!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-GLM-5 grades Acc against reference answers, averaging sub-question scores for multi-part tasks; it is not necessarily binary whole-task accuracy. EE, computed only on correct tasks, divides reference steps by agent steps. GPR, computed only on incorrect tasks, measures milestone achievement, including upstream achievements inferred from correct downstream results. TPE discounts first-achievement times with γ=0.9 over achieved milestones only, so it does not measure completeness alone. Provider defaults and maximum contexts vary; GPT-5.4 thinking is off while Claude and Gemini use high effort, preventing matched-compute interpretation.
+The four official metrics operate over different task populations (all, correct, and incorrect subsets), while reasoning effort is unmatched across models.
+
+- **Evaluation protocol & controls:** GLM-5 grades Acc against references by averaging sub-question scores (not necessarily binary whole-task accuracy); EE divides reference steps by agent steps on correct tasks only; GPR measures milestone achievement on incorrect tasks only (allowing the judge to infer upstream milestones from correct downstream results); TPE discounts first-achievement times with γ = 0.9 over achieved milestones only, so it does not measure completeness alone.
+- **Compute boundary:** Provider defaults and maximum context windows vary, with GPT-5.4 thinking turned off while Claude and Gemini run at high reasoning effort, preventing matched-compute interpretation.
 
 [Source](https://arxiv.org/pdf/2605.02503v3)
 <!-- EVIDENCE:setup:END -->
@@ -56,11 +68,11 @@ Source location: Tables 4–5, p. 6; equations 1–2, p. 3; Appendix A Table 7, 
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, source limitations and next experiment
 
-GPT-5.4 has high EE and TPE but low Acc and GPR, illustrating that quick termination or a few early achievements can appear efficient. Models have different failed-task subsets, so GPR is not a paired same-task comparison. The environment intervention reruns only thirty previously failed tasks and bundles noise removal with source pruning, leaving separate causal contributions unidentified.
+Conditional subset denominators, a small bundled intervention, and internal reporting conflicts mean process metrics must never be read apart from accuracy.
 
-Section 3.2 mentions deterministic evaluation, but actual outcomes and milestones are judged by GLM-5. Table 16 lists 3,934 total tasks although eight rows of 492 imply 3,936. Case 2 claims that changing a shared denominator changes rankings after per-indicator min-max normalization; a common positive scaling factor would cancel under standard min-max, so that causal explanation requires code inspection rather than repetition.
-
-Match reasoning effort and budgets, independently intervene on noise, source selection and schema guidance over identical tasks, and repeat runs. Blind-review both correct and incorrect trajectories, measuring exact final outputs, milestone recall and falsely inferred progress.
+- **Limitations & confounders:** GPT-5.4 posts high EE and TPE alongside low Acc and GPR, showing that early stopping or a few quick early milestones can appear efficient; because models fail on different subsets, GPR is not a paired comparison; the environment intervention reruns only 30 previously failed tasks and bundles noise removal with source pruning, leaving individual causal contributions unidentified.
+- **Reporting discrepancies:** Section 3.2 mentions deterministic evaluation whereas actual outcomes and milestones are judged by GLM-5; Table 16 prints 3,934 total tasks even though eight rows of 492 sum to 3,936; Case 2 claims a shared-denominator shift changes rankings after per-indicator min-max normalization, yet a common positive scaling factor cancels under standard min-max, requiring code inspection before repeating that causal claim.
+- **Remaining gap & next control:** Match reasoning effort and budgets, independently intervene on noise, source selection, and schema guidance over identical tasks with repeated runs, and blind-review both correct and incorrect trajectories for exact outputs, milestone recall, and falsely inferred progress.
 
 [Source](https://arxiv.org/pdf/2605.02503v3)
 <!-- EVIDENCE:limitations:END -->

@@ -9,22 +9,33 @@
 [中文](beir.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/beir.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🏛️ Foundation · `2021-04†` |
+| **Core Focus** | A heterogeneous benchmark for zero-shot information retrieval generalization across diverse domains and retrieval tasks. |
+| **Evaluation Facets** | `Relevance and recall` · `Reliability and robustness` · `Documents and corpora` · `Multi-source and heterogeneous data` · `Retrieval quality` · `Robustness and safety` · `Deterministic metric` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2104.08663) · [💻 Code](https://github.com/beir-cellar/beir) · [📊 Results JSON](../data/results/beir.json) · [📚 Citations: 1,989](https://www.semanticscholar.org/paper/807600ef43073cd9c59d4208ee710e90cf14efa8) |
+| **Related Benchmarks** | [BRIGHT](bright.en.md) · [Bright-Pro](bright-pro.en.md) · [HotpotQA](hotpotqa.en.md) · [EnterpriseRAG-Bench](enterpriserag-bench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
 Reviewed the stated primary-paper version, method, setup, key results and limitations; no independent experiment reproduction.
 
-v4 main Sections 1–7 plus appendix dataset/model/corpus inventories and experimental settings; key Tables 3, 9, 10 and Figures 3–4 checked in the PDF.
-
-[arXiv:2104.08663v4](https://arxiv.org/pdf/2104.08663v4)
-
-The tables reorganize selected sourced facts. The title-level historical reference may use a different version, split or model; do not pool scores across those settings.
+- **Checked scope:** v4 main Sections 1–7 plus appendix dataset, model, corpus inventories, and experimental settings; key Tables 3, 9, 10 and Figures 3–4 checked in the PDF.
+- **Primary source:** [arXiv:2104.08663v4](https://arxiv.org/pdf/2104.08663v4)
+- **Scope note:** The tables reorganize selected sourced facts. The title-level historical reference may use a different version, split, or model; do not pool scores across those settings.
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Measurement, method and comparison
 
-Corpus, queries and relevance labels form one retrieval interface across 18 English evaluation datasets. MS MARCO is the in-domain reference. nDCG@10 accommodates binary/graded relevance; retrieval, reranking and adaptation retain distinct resource settings.
+BEIR targets zero-shot out-of-domain retrieval ranking while making resource costs and relevance-judgment bias explicit.
+
+- **Measurement object & construction:** Corpora, queries, and relevance labels are normalized into a unified retrieval interface across 18 English evaluation datasets, keeping MS MARCO as the in-domain reference.
+- **Metrics & regimes:** nDCG@10 accommodates both binary and graded relevance, while first-stage retrieval, reranking, and domain adaptation retain distinct resource regimes.
 
 [Primary source](https://arxiv.org/pdf/2104.08663v4)
 <!-- EVIDENCE:method:END -->
@@ -32,7 +43,11 @@ Corpus, queries and relevance labels form one retrieval interface across 18 Engl
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and denominators
 
-Main metric is nDCG@10 (0–1), computed with pytrec_eval and no LLM judge. MS MARCO is the in-domain reference; out-of-domain retrieval uses each dataset's relevance judgments. BM25 uses Anserini k=0.9, b=0.4; TAS-B is MS-MARCO-trained DistilBERT; BM25+CE reranks the first 100 hits with MiniLM-L6. Most neural inputs use the first 512 wordpieces; ColBERT has a separate length-300 setting. Hardware, corpus and truncation belong with the scores.
+Reproducing or interpreting BEIR scores requires holding the evaluation protocol, truncation rules, and hardware context alongside accuracy.
+
+- **Evaluation protocol & scoring:** The primary metric is nDCG@10 (0–1), computed via `pytrec_eval` with no LLM judge. MS MARCO serves as the in-domain reference; out-of-domain tasks use each dataset's relevance judgments.
+- **Representative baselines:** BM25 uses Anserini `k=0.9`, `b=0.4`; TAS-B is MS-MARCO-trained DistilBERT; BM25+CE reranks the top 100 hits with MiniLM-L6.
+- **Truncation & controls:** Most neural inputs truncate at 512 wordpieces, while ColBERT uses a separate length-300 setting; hardware, corpus, and truncation belong with the scores.
 
 [Setup source](https://arxiv.org/pdf/2104.08663v4)
 <!-- EVIDENCE:setup:END -->
@@ -48,9 +63,9 @@ Selected datasets from Table 2, nDCG@10 on 0–1; compare within rows rather tha
 | BioASQ test | 0.465 | 0.383 | 0.523 |
 | Touché-2020 test | 0.367 | 0.162 | 0.271 |
 
-TAS-B beats BM25 on in-domain MS MARCO but reverses on these two out-of-domain examples. Transfer needs testing; this is not a universal claim against dense retrieval.
+- **Takeaway:** TAS-B beats BM25 on in-domain MS MARCO but reverses on these two out-of-domain examples; transfer must be tested empirically rather than assuming dense retrieval always loses.
 
-Fact source: Table 2, section5 · [Source](https://arxiv.org/pdf/2104.08663v4)
+Fact source: Table 2, Section 5 · [Source](https://arxiv.org/pdf/2104.08663v4)
 <!-- EVIDENCE:result-1:END -->
 
 <!-- EVIDENCE:result-2:START -->
@@ -64,9 +79,9 @@ One million DBpedia documents, Xeon 8168 / 8 CPU cores and V100 GPU; dense retri
 | TAS-B | 125 | 14 | 3 |
 | BM25+CE | 6100 | 450 | 0.4 |
 
-Latency/index size are not wholly unmeasured gaps. They still need revalidation with modern hardware, indexing and workloads.
+- **Takeaway:** Latency and index size are not wholly unmeasured gaps, though they require revalidation under modern hardware, indexing libraries, and production workloads.
 
-Fact source: Table 3, section5.1 · [Source](https://arxiv.org/pdf/2104.08663v4)
+Fact source: Table 3, Section 5.1 · [Source](https://arxiv.org/pdf/2104.08663v4)
 <!-- EVIDENCE:result-2:END -->
 
 <!-- EVIDENCE:result-3:START -->
@@ -79,15 +94,17 @@ TREC-COVID with 980 added human query-document judgments; judgment sets change o
 | BM25 | 0.656 | 0.668 |
 | ANCE | 0.654 | 0.735 |
 
-ANCE moves from just below BM25 to above it, demonstrating sensitivity to lexical annotation-pool bias. The expanded judgments are not exhaustive ground truth for every unjudged relevant document.
+- **Takeaway:** ANCE moves from slightly below BM25 to clearly above it, exposing sensitivity to lexical annotation-pool bias; even expanded judgments remain non-exhaustive over unjudged documents.
 
-Fact source: Table 4, section6 · [Source](https://arxiv.org/pdf/2104.08663v4)
+Fact source: Table 4, Section 6 · [Source](https://arxiv.org/pdf/2104.08663v4)
 <!-- EVIDENCE:result-3:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limitations, remaining gaps and next experiment
 
-These are retrieval-ranking results, not direct evidence of multi-step search or final RAG answer quality. Text says docT5query beats BM25 on 11/18 while Figure 3 shows 12/18; no reconciliation is invented. Compared with single-dataset optimization, BEIR foregrounds domains, resources and judgments. Next, fix corpus/truncation/hardware/judgments, match cost and expand relevance assessment.
+- **Limitations & confounders:** These are single-turn retrieval-ranking results and do not directly establish multi-step search performance or final RAG answer quality.
+- **Source discrepancy:** The prose states docT5query beats BM25 on 11/18 datasets while Figure 3 shows 12/18; no reconciliation is invented.
+- **Compared to prior benchmarks & next control:** Relative to single-dataset optimization, BEIR foregrounds domain transfer, resources, and judgment bias. Next, fix corpus, truncation, hardware, and judgment sets for cost-matched comparisons with expanded relevance assessment.
 
 [Primary evidence](https://arxiv.org/pdf/2104.08663v4)
 <!-- EVIDENCE:limitations:END -->

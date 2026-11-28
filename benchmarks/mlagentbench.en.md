@@ -9,6 +9,16 @@
 [中文](mlagentbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · ↗ Transition · `2023-10†` |
+| **Core Focus** | Benchmarks agents that iteratively design, execute, inspect, and improve machine-learning experiments rather than merely generating code once. |
+| **Evaluation Facets** | `ML engineering` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2310.03302) · [💻 Code](https://github.com/snap-stanford/MLAgentBench) · [📚 Citations: 322](https://www.semanticscholar.org/paper/b8ee0b5322382807e687c95cc87b059d3f348495) |
+| **Related Benchmarks** | [DSGym](dsgym.en.md) · [TML-Bench](tml-bench.en.md) · [DA-Code](da-code.en.md) · [MLE-Dojo](mle-dojo.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and versions
 
@@ -22,19 +32,21 @@ Read all substantive text of the 39-page v2 and Appendices A–F, including the 
 <!-- EVIDENCE:method:START -->
 ## What the method measures
 
-MLAgentBench asks an agent to improve a supplied ML task baseline through code, experiments and recorded research steps. The paper agent combines recent history, planning and fact checking; the scaffold comparison does not isolate any one component.
+MLAgentBench asks an agent to improve supplied ML baselines through code edits, experiments, and a research log; because the paper agent bundles recent history, planning, and fact checking, scaffold comparisons do not isolate any single component.
 
 <!-- EDITORIAL-METHOD:START -->
-Agents receive a task description, training/evaluation code and data, modify modeling or preprocessing in a workspace, run experiments and retain observations in a research log. An illustrative workflow inspects a classifier baseline, changes a permitted module, trains a candidate, reads validation feedback and delivers code. Success is improvement relative to each task’s own baseline, so equal relative thresholds need not imply equal difficulty. Planning, history retrieval and fact checking jointly alter behavior; a whole-scaffold score difference is not a standalone memory benefit.
-
-Editorial placement: compared with DS-1000 snippets, MLAgentBench adds experimental choices and feedback loops. MLE-bench uses broader competitions and medal thresholds. Improving a supplied baseline and reaching historical competition tiers are separate evaluation coordinates.
+- **Measurement object:** Agents receive a task description, training/evaluation code, and data, modify modeling or preprocessing inside a workspace, execute experiments, and record observations in a research log (e.g., inspecting a classifier baseline, modifying a module, training a candidate, reading validation output, and delivering code).
+- **Scoring & attribution boundary:** Success is defined relative to each task’s own baseline, so identical relative thresholds do not imply uniform difficulty; because planning, history retrieval, and fact checking change behavior together, whole-scaffold gains cannot be labeled a standalone memory benefit.
+- **Compared to prior benchmarks:** Compared with DS-1000’s isolated code snippets, MLAgentBench adds experimental choices and iterative feedback, whereas MLE-bench covers broader competitions and medal thresholds—keeping “improving a supplied baseline” separate from “reaching historical competition tiers.”
 <!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental setup
 
-V2 averages success across 13 tasks with eight trials each. Success requires at least 10% baseline improvement; some baselines are trivial predictions. The selected comparisons share a 50-action, five-hour cap. GPT-4 elsewhere receives only 30 actions.
+V2 averages success across 13 ML tasks with 8 trials per task, under task-specific baselines and explicit action/time caps.
+
+- **Evaluation protocol & controls:** Success requires at least a 10% improvement over each task’s baseline (some of which are trivial predictors); the matched scaffold comparisons below share a 50-action, 5-hour cap, whereas GPT-4 elsewhere receives only 30 actions.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:results:START -->
@@ -55,9 +67,11 @@ Fact source: [Table 3, p. 7; Table 5, p. 15; Table 5, p. 15](https://arxiv.org/p
 <!-- EVIDENCE:limitations:START -->
 ## Limits and interpretation
 
-The 37.5% Opus result is from the April 2024 revision, not the 2023 release. Average improvement excludes invalid submissions, unlike success. The appendix CIFAR-10 trace exposes test accuracy, so uniform hidden-score isolation cannot be assumed. Baseline choice and task-specific evaluation limit comparisons with Kaggle medal benchmarks.
+Revision provenance, mismatched metric denominators, and uneven test-score isolation bound how v2 results can be interpreted or compared across benchmarks.
+
+- **Limitations & confounders:** The 37.5% Opus score comes from the April 2024 v2 revision rather than the 2023 release; average improvement excludes invalid submissions (unlike success); the appendix CIFAR-10 trace exposes test accuracy rather than guaranteeing hidden-test isolation; baseline strength and per-task evaluation also limit direct comparison with Kaggle medal benchmarks.
 
 <!-- EDITORIAL-NEXT:START -->
-Next, hold model, action cap and baselines fixed while separately removing log retrieval, planning and fact checking. Report valid-submission rate and compute cost over all attempts alongside success; small task coverage and weak baselines are important alternative explanations for aggregate gains.
+- **Remaining gap & next control:** Next, hold model, action cap, and baselines fixed while separately removing log retrieval, planning, and fact checking, reporting valid-submission rate and compute cost across all attempts alongside success—since small task coverage and weak baselines remain key alternative explanations.
 <!-- EDITORIAL-NEXT:END -->
 <!-- EVIDENCE:limitations:END -->

@@ -9,6 +9,16 @@
 [中文](agent-memory-bakeoff.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/agent-memory-bakeoff.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-21` |
+| **Core Focus** | Component-level benchmark for cross-vocabulary retrieval from synthetic organizational memories, with a controlled write-time enrichment intervention. |
+| **Evaluation Facets** | `Long-term recall` · `Structured memory` · `Documents and corpora` · `Code and research workspaces` · `Retrieval quality` · `Deterministic metric` |
+| **Primary Artifacts** | [📦 Repo](https://github.com/JaysonRawlins/agent-memory-bakeoff) · [📊 Results JSON](../data/results/agent-memory-bakeoff.json) |
+| **Related Benchmarks** | [MEMPROBE](memprobe.en.md) · [WorldMemArena](worldmemarena.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [ImplicitMemBench](implicitmembench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -34,16 +44,21 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-Agent Memory Bakeoff is a retrieval-component experiment. A fictional operations scenario yields one to three sibling memories; plain and enriched indexes differ only by two or three future-search phrases and a symptom description. BM25, vector and fused retrieval use the same documents and queries. It directly varies write representation without an answer model, measuring accessibility rather than answer or action quality.
+Agent Memory Bakeoff is a retrieval-component benchmark testing whether write-time index enrichment bridges vocabulary shifts without an answer model.
 
-Genealogy: This is a synthetic public check motivated by the author’s private memory system, not data derived from LoCoMo or LongMemEval. Relative to those downstream QA benchmarks, the changed coordinate is the stopping point: retrieving any sibling from the right scenario is sufficient. Claims about private blind evaluation and latency lack public traces here and are not verified public-benchmark results.
-Illustrative query shift: a document records a fault under an internal cache-module name, while a later query only describes seeing stale values after an update. Enrichment adds symptom language at writing time; scoring checks retrieval of a same-scenario document, not repair success.
+- **Measurement object:** Each fictional operations scenario generates 1–3 sibling memories indexed in plain and enriched forms (adding 2–3 future-search phrases and a symptom line); BM25, dense vector, and fused retrieval share identical documents and queries, measuring accessibility rather than downstream answer or repair quality.
+- **Illustrative query shift:** A document records a fault under an internal cache-module name while a later query describes seeing stale values after an update; enrichment adds symptom phrasing at write time, and scoring checks only whether a same-scenario document is retrieved.
+- **Compared to prior benchmarks:** Built as a public synthetic check motivated by the author’s private system rather than derived from LoCoMo or LongMemEval; relative to downstream QA benchmarks, evaluation stops at retrieving any same-scenario sibling, and private blind-eval/latency claims lack public traces here.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-The pinned data contain 225 scenarios, 497 documents and 390 queries from 130 scenarios, with one identifier, conceptual and symptom query each. claude-haiku-4-5 generates documents, enrichment and queries. Queries see hidden scenarios but not document text/search phrases, reducing direct copying without eliminating shared-model or scenario dependence. BM25 uses bm25s defaults and English stopwords; local nomic-embed-text supplies cosine vectors. Hybrid scores use per-query min-max normalization, then α times BM25 plus 1−α times vector. α is swept from 0.1 to 0.9 without a separate tuning set. MRR uses the first sibling hit within ten; Recall@1/@5 is query-level any-gold-hit rate, not coverage of every relevant document.
+The pinned commit pairs synthetic operations records with three query buckets and sweeps hybrid fusion weights directly on the evaluation set.
+
+- **Corpus & generation:** 225 scenarios, 497 documents, and 390 queries from 130 scenarios (one identifier, conceptual, and symptom query each); `claude-haiku-4-5` generates documents, enrichments, and queries, with queries seeing hidden scenarios but not document text or search phrases (reducing copying while retaining shared-model and scenario dependence).
+- **Evaluation protocol & retrievers:** BM25 uses `bm25s` defaults and English stopwords; local `nomic-embed-text` provides cosine vectors; hybrid scores apply per-query min-max normalization and blend `α` BM25 + `(1−α)` vector across `α ∈ [0.1, 0.9]` with no held-out tuning split.
+- **Scoring definitions:** MRR uses the first same-scenario hit within top 10, while Recall@1/@5 measure query-level any-gold-hit rate rather than full relevant-document coverage.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -82,11 +97,9 @@ Locator: README Results, selected enrichment-versus-fusion contrasts · [Source]
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-This supports write-enrichment gains for BM25 on this synthetic corpus, not universal redundancy of embeddings. Enrichment and queries deliberately use symptom vocabulary, and all scenario siblings are gold without human verification that each answers every query. The released data are fixed; regeneration is not deterministic. No stable embedding digest, raw full retrieval matrix, uncertainty intervals or public latency table are supplied, so private-system cost claims cannot become quantitative conclusions here.
+Results support BM25 write-enrichment gains on this synthetic corpus, not universal redundancy of embeddings or verified private-system cost claims.
 
-README says the entire gain is concentrated in symptoms, but conceptual Recall@5 also rises from 79.2% to 86.2%, while identifier recall falls from 100% to 99.2%. Queries are blind to document text, not statistically independent: each three-query cluster shares one scenario and the generation model. The retrieval cache is keyed by file name and row count rather than corpus content hash; unchanged row counts after edits can reuse stale vectors unless caches are cleared.
-
-
-
-Next: Pair with LongMemEval or InMind using natural, scenario-held-out queries. Compare write expansion, query expansion and reranking under matched extra-token budgets, then measure answer utility and erroneous enrichment. Bootstrap scenarios rather than individual queries, tune α separately, and retain model digests plus full rankings.
+- **Limitations & confounders:** Both enrichments and queries deliberately emphasize symptom vocabulary, all scenario siblings count as gold without human verification that each answers every query, regeneration is nondeterministic, and no stable embedding digest, full raw retrieval matrix, confidence intervals, or public latency table are supplied.
+- **Narrative & caching caveats:** Although the README claims gains concentrate entirely in symptoms, conceptual Recall@5 also climbs from 79.2% to 86.2% while identifier recall dips from 100% to 99.2%; blind queries are hidden from document text rather than statistically independent (three queries share each scenario and generator), and the vector cache keys on filename and row count rather than content hash, risking stale vectors after same-length edits.
+- **Remaining gap & next control:** Pair with LongMemEval or InMind on natural, scenario-held-out queries; compare write expansion, query expansion, and reranking under matched extra-token budgets alongside downstream answer utility and erroneous enrichment; cluster-bootstrap by scenario, tune `α` on a separate split, and store model digests with full rankings.
 <!-- EVIDENCE:limitations:END -->

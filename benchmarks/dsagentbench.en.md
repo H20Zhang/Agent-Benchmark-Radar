@@ -9,6 +9,16 @@
 [中文](dsagentbench.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-data) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/dsagentbench.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Data Agents · 🔭 Frontier · `2026-08†` |
+| **Core Focus** | Evaluates agents on complete data-science workflows inside real computer environments using notebooks, IDEs, terminals, browsers, and databases. |
+| **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `Web and live search` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Execution success` · `Executable verification` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.10366) · [💻 Code](https://github.com/vis-nlp/DSAgentBench) · [📊 Results JSON](../data/results/dsagentbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/17d10be4ee45da17329d978cd9836467338ec0d4) |
+| **Related Benchmarks** | [DataSpace](dataspace.en.md) · [DataClawBench](dataclawbench.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [KramaBench](kramabench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -22,19 +32,21 @@ Read the complete 23-page main text, limitations and Appendices A–D, covering 
 <!-- EVIDENCE:method:START -->
 ## Method and measurement target
 
-DSAgentBench contains 275 human-authored tasks on an OSWorld-based Ubuntu desktop, covering acquisition, exploration, features, modeling, evaluation and visualization. Agents use 1920×1080 screenshots or screenshots plus accessibility trees and operate editors, notebooks, terminals and browsers through PyAutoGUI. Command-line work is reached through desktop interaction. Only 56.7% of tasks are multi-stage; not every task spans the full lifecycle.
+DSAgentBench builds 275 human-authored data-science tasks on an OSWorld-based Ubuntu desktop, evaluating agents that operate real tools entirely through a graphical interface.
+
+- **Measurement object:** Tasks span acquisition, exploration, feature engineering, modeling, evaluation, and visualization; agents observe 1920×1080 screenshots (or screenshots plus accessibility trees) and control editors, notebooks, terminals, and browsers via PyAutoGUI, reaching the command line through desktop actions. Only 56.7% of tasks are multi-stage, so not every task covers the full lifecycle.
+- **Compared to prior benchmarks:** <!-- EDITORIAL-METHOD:START -->Compared to DA-Code’s direct executable data-science tools, DSAgentBench requires GUI grounding and interaction recovery across desktop applications; GUI task success is not interchangeable with pure analytical reasoning, and only part of the suite spans multiple lifecycle stages.<!-- EDITORIAL-METHOD:END -->
 
 [Source](https://arxiv.org/pdf/2608.10366v1)
-
-<!-- EDITORIAL-METHOD:START -->
-Editorial placement: DA-Code exposes executable data-science tools; DSAgentBench reaches editors, terminals and browsers through a graphical desktop. It adds UI grounding and interaction recovery to analytical quality. GUI success is not pure analysis capability, and only some tasks span multiple lifecycle stages.
-<!-- EDITORIAL-METHOD:END -->
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Scoring and experimental conditions
 
-Main runs permit fifteen interaction steps and 1,800 seconds, with temperature 0.1, top-p 0.9, at most 2,000 output tokens per call and a two-second post-action delay. Task evaluators check artifacts, execution and numeric/visual requirements to produce 0–1 scores; scores ≥0.95 count as success, while average score is separate. Approximately 10% of tasks add a visual judge after deterministic checks: usually GPT-4o, replaced by Gemini-2.5-Pro for GPT-4o outputs. Open models are evaluated only on screenshots, without accessibility-tree support.
+Main runs fix step, wall-clock, and decoding caps, combining deterministic task checks with selective visual judging on roughly 10% of tasks.
+
+- **Evaluation protocol & controls:** Main runs permit 15 interaction steps and 1,800 seconds at temperature 0.1, top-p 0.9, at most 2,000 output tokens per call, and a 2-second post-action delay; open models are tested on screenshots only without accessibility-tree support.
+- **Threshold & visual judge:** Evaluators verify files, execution, and numeric/visual requirements to assign 0–1 scores, counting scores ≥ 0.95 as task success (reporting average score separately); roughly 10% of tasks add a visual judge after deterministic gates (GPT-4o by default, or Gemini-2.5-Pro when grading GPT-4o outputs).
 
 [Source](https://arxiv.org/pdf/2608.10366v1)
 <!-- EVIDENCE:setup:END -->
@@ -69,11 +81,11 @@ Source location: Section 5.4 and Table 11, pp. 8, 15 · [Source](https://arxiv.o
 <!-- EVIDENCE:limitations:START -->
 ## Interpretation, source limitations and next experiment
 
-Accessibility metadata helps systems differently, so UI grounding and analytical reasoning should not be collapsed into general data-science ability. GPT-4o gains little from fifteen to fifty steps, but that single-model ablation does not establish budget independence for all agents. Error analysis samples 604 closed-source and 150 open-source runs; limited reruns do not provide variance estimates for every configuration.
+Observation-interface effects, a single-model budget test, and internal reporting discrepancies bound what can be extrapolated from these scores.
 
-The abstract calls evaluation deterministic, but the main text says roughly 10% of tasks use visual LLM judging after deterministic gates. Appendix Table 15 labels average score as percent although its cells use 0–1. The example JEDI prompt still says 100 steps, unlike the main 15-step experiment; actual budgets require runtime configuration, not template inference. The paper’s characterization of DA-Code/MLAgentBench as only static execution is too broad and is not adopted.
-
-Hold data tasks fixed while comparing GUI, terminal API and typed data-tool interfaces under matched wall-clock and model-call budgets. Inject interaction errors at identical intermediate states and separately measure grounding, analysis and recovery.
+- **Limitations & confounders:** Accessibility metadata aids models unevenly, so UI grounding and analytical reasoning should not be collapsed into general data-science ability; GPT-4o’s small gain from 15 to 50 steps tests only one model and does not prove general budget independence; error analysis samples 604 closed-source and 150 open-source runs, and limited reruns leave variance unreported for many configurations.
+- **Reporting discrepancies:** The abstract calls evaluation deterministic whereas the main text notes ~10% of tasks use visual LLM judging after deterministic gates; Appendix Table 15 labels average score in percent while listing 0–1 values; the example JEDI prompt mentions 100 steps versus 15 in the main experiment (requiring runtime configs rather than templates to confirm budgets); the paper’s claim that DA-Code/MLAgentBench perform only static execution is overbroad and not adopted here.
+- **Remaining gap & next control:** Hold data tasks fixed while comparing GUI, terminal API, and typed data-tool interfaces under matched wall-clock and model-call budgets, injecting interaction errors at identical intermediate states to separate grounding, analysis, and recovery.
 
 [Source](https://arxiv.org/pdf/2608.10366v1)
 <!-- EVIDENCE:limitations:END -->

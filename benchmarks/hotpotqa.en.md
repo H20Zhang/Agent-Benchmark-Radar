@@ -9,14 +9,23 @@
 [中文](hotpotqa.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-rag) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/hotpotqa.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | RAG / Agentic Retrieval · 🧩 Precursor · `2018-10†` |
+| **Core Focus** | A foundational multi-hop QA benchmark requiring evidence retrieval and reasoning across multiple supporting documents. |
+| **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/D18-1259/) · [📊 Results JSON](../data/results/hotpotqa.json) · [📚 Citations: 5,282](https://www.semanticscholar.org/paper/22655979df781d222eaf812b0d325fa9adf11594) |
+| **Related Benchmarks** | [MultiHop-RAG](multihop-rag.en.md) · [BEIR](beir.en.md) · [KILT](kilt.en.md) · [MC-Search](mc-search.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
 Reviewed the stated primary paper in full for methods, experimental setup, results and limitations; no independent reproduction.
 
-main sections 1–7; Appendices A–C; Tables 1–9; Table 4–7 PDF rendering verified
-
-[EMNLP 2018 — EMNLP 2018 camera-ready](https://aclanthology.org/D18-1259.pdf)
+- **Checked scope:** Main Sections 1–7, Appendices A–C, Tables 1–9; Tables 4–7 verified via PDF rendering.
+- **Primary source:** [EMNLP 2018 — EMNLP 2018 camera-ready](https://aclanthology.org/D18-1259.pdf)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:placement:START -->
@@ -24,19 +33,27 @@ main sections 1–7; Appendices A–C; Tables 1–9; Table 4–7 PDF rendering v
 
 The following is an editorial protocol comparison, not an assertion of direct inheritance unless stated.
 
-Compared with earlier single-passage or single-hop QA, HotpotQA requires cross-paragraph composition and supporting-sentence annotation. The measurement shifts from answer-only correctness to joint answer/evidence correctness, while stopping short of autonomous open-web research.
+- **Compared to prior benchmarks:** Relative to earlier single-passage or single-hop QA, HotpotQA requires cross-paragraph composition alongside explicit supporting-sentence annotation.
+- **Measurement shift:** The evaluation target moves from answer-only correctness to joint answer-and-evidence correctness, while stopping short of autonomous open-web research.
 <!-- EVIDENCE:placement:END -->
 
 <!-- EVIDENCE:method:START -->
 ## Task and evidence construction
 
-Sample hyperlink-connected paragraphs and comparable entities; crowdworkers supply questions, answers and supporting sentences. Three-fold model filtering separates medium/hard questions; development/test contain hard questions. The baseline jointly predicts answers and support.
+HotpotQA defines multi-hop evidence composition and sentence-level provenance as its joint measurement object.
+
+- **Measurement object & construction:** Hyperlink-connected paragraphs supply bridge entities and comparable-entity lists supply comparison pairs; crowdworkers write questions, answers, and supporting sentences.
+- **Filtering & baseline:** Three-fold model filtering separates medium and hard items so development and test splits retain hard questions; the baseline jointly predicts answers and supporting facts.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Conditions needed to interpret the results
 
-The corpus contains first paragraphs from English Wikipedia dated 2017-10-01. Training has 90,564 questions and development 7,405; the two test settings have separate sets of 7,405. Distractor supplies two gold and eight tf-idf distractor paragraphs. Fullwiki starts with at most 5,000 inverted-index candidates from roughly five million pages, then selects ten by bigram tf-idf. The baseline is an RNN reader with character representations, self-attention and bidirectional attention, jointly predicting supporting sentences and yes/no/span answers. Joint scoring multiplies answer and support precision/recall before computing per-example F1 and averaging.
+Reproducing or interpreting these scores requires keeping the corpus snapshot, retrieval setting, and joint scoring protocol intact.
+
+- **Corpus & splits:** First paragraphs from English Wikipedia dated 2017-10-01, with 90,564 training and 7,405 development questions; the two test settings use separate sets of 7,405 questions each.
+- **Evaluation protocol & controls:** Distractor supplies two gold and eight tf-idf distractor paragraphs. Fullwiki retrieves at most 5,000 inverted-index candidates from roughly five million pages and selects the top ten via bigram tf-idf.
+- **Model & joint scoring:** The baseline RNN reader uses character representations, self-attention, and bidirectional attention to jointly predict supporting sentences and yes/no/span answers. Joint scoring multiplies answer and support precision/recall before computing per-example F1 and averaging.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -49,7 +66,7 @@ The same 7,405 development questions, in percent; answer, supporting-fact and jo
 | Distractor dev | 44.44 | 58.28 | 66.66 | 40.86 |
 | Fullwiki dev | 24.68 | 34.36 | 40.98 | 17.73 |
 
-Source: Table 4, section 5.2 · [Paper](https://aclanthology.org/D18-1259.pdf)
+Source: Table 4, Section 5.2 · [Paper](https://aclanthology.org/D18-1259.pdf)
 <!-- EVIDENCE:result-1:END -->
 
 <!-- EVIDENCE:result-2:START -->
@@ -70,15 +87,16 @@ Source: Table 7 · [Paper](https://aclanthology.org/D18-1259.pdf)
 <!-- EVIDENCE:interpretation:START -->
 ## What the comparisons establish
 
-Answer and evidence correctness differ: distractor-development answer F1 is 58.28 versus joint 40.86. Test settings use different samples; development is the cleaner paired comparison.
+- **Answer and evidence correctness diverge:** On distractor development, answer F1 reaches 58.28 whereas joint F1 drops to 40.86, showing that correct answers frequently lack complete supporting chains.
+- **Comparison boundary:** Because the two test settings use separate samples, their difference cannot be treated as a paired per-item intervention; the shared development split gives the cleaner comparison.
 <!-- EVIDENCE:interpretation:END -->
 
 <!-- EVIDENCE:limitations:START -->
 ## Limits, source discrepancies and next test
 
-Model filtering, first-paragraph corpora and 100-example manual analysis limit generality; 6% were single-hop, 2% unanswerable. Next: fixed-reader, budget-matched iterative retrieval.
-
-No substantive numeric inconsistency found in selected rows. Appendix C truncates missing paragraph ranks at candidate-count+1; mean rank is optimistic, not an unrestricted corpus rank.
+- **Limitations & confounders:** Model-based difficulty filtering, first-paragraph-only corpora, and a 100-example manual analysis (finding 6% single-hop and 2% unanswerable items) limit external generalization.
+- **Source & metric note:** No substantive numeric inconsistency was found in the selected rows; however, Appendix C truncates missing paragraph ranks at candidate-count + 1, making mean rank an optimistic bound rather than an unrestricted corpus rank.
+- **Remaining gap & next control:** The protocol does not evaluate autonomous iterative search; the next control should fix the reader and candidate budget while comparing iterative multi-hop retrieval strategies.
 <!-- EVIDENCE:limitations:END -->
 
 Related benchmarks: [multihop-rag](multihop-rag.en.md) · [browsecomp-plus](browsecomp-plus.en.md)

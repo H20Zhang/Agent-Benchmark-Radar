@@ -11,6 +11,15 @@
 [中文](memprobe-stability-plasticity.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md) · [📊 Structured Results JSON](../data/results/memprobe-stability-plasticity.json)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-24` |
+| **Core Focus** | Diagnoses whether agent memory incorporates valid updates while preserving facts against unreliable evidence, with separate stability, plasticity, and provenance probes. |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.30558v1) · [💻 Code](https://github.com/jq-ding/MemProbe) · [📦 Data](https://github.com/jq-ding/MemProbe/tree/9068d8d9a2a47268fe6f7601b99a56a283c37be5/data/suite56) · [📊 Results JSON](../data/results/memprobe-stability-plasticity.json) |
+| **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and sources
 
@@ -24,13 +33,11 @@ The tables below reorganize reported facts to explain the conclusions; they are 
 <!-- EVIDENCE:method:START -->
 ## What measurement object changes?
 
-This September paper by Jiaqi Ding and Guorong Wu is distinct from Ma et al.'s June [MEMPROBE / MemAudit](memprobe.en.md), which reconstructs hidden user state from final memory artifacts. Here, reusable paradigm specifications and a scoring protocol ask when a memory should be updated, preserved, or treated as uncertain.
+This September paper by Jiaqi Ding and Guorong Wu is distinct from Ma et al.’s June [MEMPROBE / MemAudit](memprobe.en.md): whereas Ma et al. reconstruct hidden user state from final artifacts, this benchmark separates valid updating, interference-resistant preservation, and provenance tracking ([Sections 3–4 and Appendices B–C](https://arxiv.org/html/2609.30558v1)).
 
-The sequence is: reset one episode's memory → ingest sessions chronologically → obtain the system's memory/retrieved context → query a common reader → score typed fields. Four paradigms manipulate interference from similar facts, source credibility, prior reinforcement, and the timing of new evidence after reactivation. These are experimental conditions, not four established independent abilities.
-
-**Illustrative toy example, not a dataset row:** the old deployment port is 8080; a trusted deployment log confirms 9090; a colleague later tentatively mentions 7070. Answering only “9090” misses the diagnosis: the system must also recover 8080, identify the update source, and recognize that 7070 was not accepted. Separate scores distinguish failed updating, inappropriate overwriting and provenance loss.
-
-Relative to LongMemEval and MemoryAgentBench, the increment is separately observing updating, preservation, and historical/source/temporal information. It does not replace MemoryArena's closed-loop action utility. Source: [Sections 3–4 and Appendices B–C](https://arxiv.org/html/2609.30558v1).
+- **Measurement object & protocol:** Each episode resets memory → ingests sessions chronologically → fetches system memory/retrieved context → queries a shared reader → grades typed fields. Four paradigms manipulate similar-fact interference, source credibility, prior reinforcement, and post-reactivation timing (experimental conditions rather than proven orthogonal abilities).
+- **Illustrative toy example (not a dataset row):** An old port 8080 is confirmed updated to 9090 by a trusted deployment log, then tentatively mentioned as 7070 by a colleague; scoring current value (9090), prior value (8080), source identity, and rejection of 7070 separately distinguishes missed updates, false overwrites, and provenance loss.
+- **Compared to prior benchmarks:** Relative to LongMemEval and MemoryAgentBench, this protocol makes updating, preservation, and historical/source/temporal fields separately observable without replacing MemoryArena’s closed-loop action utility.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->

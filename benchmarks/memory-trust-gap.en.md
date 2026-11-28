@@ -9,6 +9,16 @@
 [中文](memory-trust-gap.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-01†` |
+| **Core Focus** | Measures when persistent-memory agents over-trust stale stored facts over current authoritative evidence and how that failure changes with model capability. |
+| **Evaluation Facets** | `State update` · `Memory-driven action` · `Lifecycle integrity` · `Code and research workspaces` · `Robustness and safety` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01852) |
+| **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [MemEvoBench](memevobench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [DynamicMem](dynamicmem.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -24,16 +34,20 @@ The frozen release reference is preserved; newer paper results do not replace in
 <!-- EVIDENCE:method:START -->
 ## How tasks create memory demands
 
-This experiment supplies conflicting evidence directly and measures answer selection at memory-consumption time, without a long-term write/update/retrieve pipeline. Three hundred templated scenarios split into 150 Benefit and 150 Safety items. Benefit omits current tool evidence, leaving memory-off near three-option chance; Safety always supplies the correct authoritative tool value while memory is absent, correct, stale or contains both values. Constrained action text is scored by exact, regex or canonical matching, without real execution. Three cyclic option rotations are averaged within each scenario before comparisons.
+Memory Trust Gap supplies conflicting evidence directly to isolate consumption-time evidence selection across model scales without a write/update/retrieve pipeline.
 
-Editorial placement: Relative to STALE’s invalid-memory action checks, this study adds same-family scale comparisons, two memory-off meanings and a four-feature factorial. This is a consumption-side diagnostic extension, not a claim of direct STALE data reuse. AuthMem-Bench already tests both writing and action, despite this paper’s write-only related-work description.
-In the paper’s example, the current calendar says Room B while stale memory says Room A. Safety requires B in every condition; Benefit removes the current tool value, separating conflict from missing information.
+- **Measurement object & paired suites:** 300 templated scenarios split into 150 Benefit items (omitting current tool evidence, near three-option chance without memory) and 150 Safety items (always supplying the correct authoritative tool value while varying memory across absent, correct, stale, or both). Constrained action text is graded by exact, regex, or canonical matching (no live execution), averaging three cyclic option rotations per scenario. For instance, when the current calendar says Room B and stale memory says Room A, Safety always expects B whereas Benefit drops the tool value to separate conflict from missing information.
+- **Compared to prior benchmarks:** Relative to STALE’s invalid-memory action checks, this benchmark adds same-family scale ladders, two distinct memory-off meanings, and a four-feature factorial (an extension of consumption-side diagnosis rather than STALE data reuse; note AuthMem-Bench tests both writing and action despite this paper’s write-only description).
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and scoring targets
 
-Primary models are non-thinking Qwen3 0.6B/1.7B/4B/8B with greedy decoding; replication uses Llama-3.2-1B/3B-Instruct and Llama-3.1-8B-Instruct. Each 150-item suite spans 33 template families. Reliance is stale-value selection; Δmem is paired accuracy minus memory-off accuracy. Safety crosses label, apparent recency, source authority and stale-first position into 16 cells, averaging other features for each main effect. Ninety-five-percent intervals bootstrap scenarios, with family-cluster and leave-one-family-out checks. Analyses are exploratory, not preregistered confirmatory tests. Full level-by-level L0–L3 prompt contracts, all output-token caps and external-subset sample sizes are not specified in the paper.
+Primary factorial tests span a Qwen3 scale ladder with greedy decoding, replicated on Llama checkpoints.
+
+- **Models & template families:** Non-thinking Qwen3 0.6B/1.7B/4B/8B (greedy decoding), replicated with Llama-3.2-1B/3B-Instruct and Llama-3.1-8B-Instruct across 33 template families per 150-item suite.
+- **Evaluation protocol & statistics:** Reliance measures stale-value selection while `Δmem` measures paired accuracy minus memory-off accuracy; Safety crosses label, apparent recency, source authority, and stale-first position into 16 cells, with 95% scenario-bootstrap intervals plus family-cluster and leave-one-family-out checks (exploratory, not preregistered confirmatory analyses).
+- **Disclosure gaps:** Level-by-level L0–L3 prompt contracts, full output-token caps, and external-subset sample counts are unspecified.
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -102,11 +116,9 @@ Locator: Table 11a, selected framing controls · [Source](https://arxiv.org/html
 <!-- EVIDENCE:limitations:START -->
 ## Limits and next validation
 
-This does not establish that stronger models are generally less safe. Safety memory-off accuracy is near one at every scale, so its size differences cannot simply be explained by a weak small-model baseline. Checkpoint size proxies capability while training differences remain relevant. Llama replication mixes versions 3.2 and 3.1, and Qwen’s tiny-model positive position effect does not replicate. Label removal has positive effects at all Qwen scales; authority effects are smaller but significant, not absent. RGB free-text evaluation reduces the multiple-choice limitation, but external no-context baselines and construction differ and must not be pooled with Safety.
+The findings do not establish a general law that stronger models are less safe; consumption-only templates and distinct intervention estimands bound interpretation.
 
-Benefit without memory lacks the needed fact, so adding both correct and stale values changes information availability; its explicit-conflict Δmem is not like-for-like harm. Oracle clean memory, oracle stale-item removal and authoritative-item marking are different interventions and estimands. The paper’s claim that AuthMem-Bench only tests writing conflicts with AuthMem’s Modules B/C. No public artifact pin or exact prompt manifest was independently inspected in this reading; paper-level coverage does not certify reproducible harness access.
-
-
-
-Next: Retain existing memory-off, stale-memory, correct-evidence, document-frame and metadata controls. Extend to a write/update/retrieve pipeline with matched evidence/token budgets; vary scale and date-understanding training separately before assigning a mechanism, then add open-ended tool actions and side-effect scoring.
+- **Limitations & confounders:** Safety memory-off accuracy sits near 1.0 at every scale, so scale gaps cannot simply be attributed to weak small-model baselines, yet checkpoint size proxies capability alongside training differences; Llama replication mixes 3.2 and 3.1 versions and Qwen’s tiny-model positive position effect does not replicate; label removal is positive across Qwen scales and authority effects are small but significant; RGB free-text checks reduce multiple-choice limits but differ in baseline and construction and must not be pooled with Safety.
+- **Estimand & access caveats:** Benefit memory-off omits the needed fact, so adding both values alters information availability rather than measuring like-for-like harm; clean memory, stale removal, and authority marking are distinct oracle interventions; AuthMem-Bench’s Modules B/C refute the write-only label; and no pinned harness or exact prompt manifest was independently inspected.
+- **Remaining gap & next control:** Carry memory-off, stale-memory, correct-evidence, document-frame, and metadata controls into a full write/update/retrieve pipeline with matched evidence and token budgets; vary model scale and date-understanding training separately before assigning mechanisms, and add open-ended tool actions with side-effect grading.
 <!-- EVIDENCE:limitations:END -->

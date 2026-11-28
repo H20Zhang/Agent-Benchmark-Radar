@@ -9,6 +9,16 @@
 [中文](memprobe.md) · **English** &nbsp;|&nbsp; [🏠 Home](../README.en.md#registry-memory) · [📚 Library](../library/README.en.md) · [🧭 By Facet](../library/by-facet.en.md)
 <!-- NOTE-NAV:END -->
 
+<!-- BENCHMARK-CARD:START -->
+| At a Glance | Specification |
+| --- | --- |
+| **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-06-23†` |
+| **Core Focus** | Audits the final memory artifact left after ordinary assistance by reconstructing a simulated user's hidden structured state. |
+| **Evaluation Facets** | `Long-term recall` · `Structured memory` · `Memory-driven action` · `User state and personalization` · `Code and research workspaces` · `Retrieval quality` |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.24595) · [💻 Code](https://github.com/sora1998/MemProbe) · [📚 Citations: 2](https://www.semanticscholar.org/paper/dcbc83076a37f6200d84d8815b7a6ba0aa309ef4) |
+| **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [ImplicitMemBench](implicitmembench.en.md) · [WorldMemArena](worldmemarena.en.md) · [Agent Memory Bakeoff](agent-memory-bakeoff.en.md) |
+<!-- BENCHMARK-CARD:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 
@@ -16,7 +26,9 @@ Reviewed the stated primary-paper version, method, setup, key results and limita
 
 Paper v2 substantive main text and Appendices A–K, including PDF prompts/cases; official reproduction and result documentation also checked.
 
-[arXiv:2606.24595v2](https://arxiv.org/html/2606.24595v2) · [main@2026-09-30](https://github.com/sora1998/MEMAUDIT-bench/blob/main/docs/reproduction.md) · [main@2026-09-30](https://github.com/sora1998/MEMAUDIT-bench)
+- [arXiv:2606.24595v2](https://arxiv.org/html/2606.24595v2)
+- [main@2026-09-30 (reproduction guide)](https://github.com/sora1998/MEMAUDIT-bench/blob/main/docs/reproduction.md)
+- [main@2026-09-30 (official repo)](https://github.com/sora1998/MEMAUDIT-bench)
 
 The tables reorganize selected sourced facts. The title-level historical reference may use a different version, split or model; do not pool scores across those settings.
 <!-- EVIDENCE:reading:END -->
@@ -24,17 +36,20 @@ The tables reorganize selected sourced facts. The title-level historical referen
 <!-- EVIDENCE:method:START -->
 ## Measurement, method and comparison
 
-MEMPROBE is the June benchmark name; the September v2 paper is titled MemAudit. It is distinct from the other September MemProbe stability–plasticity paper. An agent first assists a simulated user with ordinary tasks. Its final memory is then frozen and probed for hidden structured user state through full-store access or top-5 retrieval per target, separating immediate assistance from what can later be reconstructed.
+MEMPROBE (renamed MemAudit in September v2) freezes an agent’s post-interaction memory store to audit what user state can be reconstructed, separating immediate assistance from durable memory ([Primary source](https://arxiv.org/html/2606.24595v2)).
 
-[Primary source](https://arxiv.org/html/2606.24595v2)
+- **Identity distinction:** MEMPROBE is the June benchmark name and MemAudit is the September v2 title; it is distinct from the separate September MemProbe stability–plasticity paper.
+- **Measurement object & construction:** An agent first assists a simulated user on ordinary tasks; its final memory is then frozen and probed for hidden structured user state via either full-store access or top-5 retrieval per target.
+- **Compared to prior benchmarks:** Relative to downstream-success evaluations alone, this benchmark adds post-hoc auditing of the resulting memory artifact.
 <!-- EVIDENCE:method:END -->
 
 <!-- EVIDENCE:setup:START -->
 ## Experimental settings and denominators
 
-There are 50 simulated users with 31 targets each, 1,550 targets in total, and a 25-turn interaction cap. Reconstruction reading/judging uses GPT-5.4-mini. B averages within categories then equally across five categories; it is not pooled binary accuracy over all targets. SD is across-user standard deviation, not a confidence interval. The published Mem-T condition is memt_memonly: Mem-T-4B handles memory while the shared backbone provides final answers.
+The evaluation protocol specifies user targets, metric aggregation, and Mem-T execution controls ([Setup source](https://arxiv.org/html/2606.24595v2)):
 
-[Setup source](https://arxiv.org/html/2606.24595v2)
+- **Scale & denominators:** 50 simulated users with 31 targets each (1,550 targets total) under a 25-turn interaction cap, using GPT-5.4-mini for reconstruction reading and judging.
+- **Evaluation protocol & metric definitions:** `B` averages within each category and then equally across five categories (not pooled binary accuracy), and `SD` is across-user standard deviation rather than a confidence interval; the published Mem-T condition is `memt_memonly` (Mem-T-4B manages memory while the shared backbone produces final answers).
 <!-- EVIDENCE:setup:END -->
 
 <!-- EVIDENCE:result-1:START -->
@@ -70,9 +85,11 @@ Fact source: v2 Table 2 · [Source](https://arxiv.org/html/2606.24595v2)
 <!-- EVIDENCE:limitations:START -->
 ## Limitations, remaining gaps and next experiment
 
-Recovery is rubric-scored reconstruction, not direct pure storage fidelity. Synthetic users, disclosable-trait selection and diverging trajectories limit generalization and attribution. Mem-T full-store access overflows context and is not a fair worst-memory ranking: v2 reports 0.130±0.251, while the README gives 0.131±0.251, an unresolved source discrepancy. Mem-T can use up to six ReAct search steps rather than one nearest-neighbor pool. The official guide distinguishes the current main simulator from archived paper-v1 artifacts; a new main run is not an original-experiment replay. Compared with downstream success alone, the contribution is memory-artifact auditing. Next, fix transcripts/store/read budget and pair recovery with later personalization. Keep the title's initial-release reference separate from these v2 results.
+Recovery measures rubric-scored reconstruction rather than direct pure storage fidelity, and simulator/version differences bound cross-system rankings ([Primary evidence](https://arxiv.org/html/2606.24595v2)).
 
-[Primary evidence](https://arxiv.org/html/2606.24595v2)
+- **What the evidence supports & score boundary:** Synthetic users, disclosable-trait filtering, and diverging trajectories limit generalization and causal attribution; keep the initial-release banner separate from these v2 results.
+- **System & version caveats:** Mem-T full-store access overflows context and cannot fairly be ranked “worst memory” (v2 reports `0.130 ± 0.251` while the README lists `0.131 ± 0.251`, an unresolved discrepancy), and Mem-T can invoke up to six ReAct search steps rather than one nearest-neighbor pool; the official guide distinguishes the current `main` simulator from archived `paper-v1` artifacts, so new `main` runs are not original-experiment replays.
+- **Remaining gap & next control:** Fix transcripts, store, and read budget, and pair memory-artifact recovery with downstream personalization utility.
 <!-- EVIDENCE:limitations:END -->
 
 <!-- RESEARCH-DECISION:START -->
