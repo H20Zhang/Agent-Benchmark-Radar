@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-24` |
 | **Core Focus** | Tests whether safety constraints survive repeated compaction, decomposition, and retrieval under bounded agent-context budgets. |
 | **Evaluation Facets** | `Long-term recall` · `Memory-driven action` · `Lifecycle integrity` · `Documents and corpora` · `Retrieval quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.22752) · [💻 Code](https://github.com/searchsim-org/cikm26-knowledge-triage) · [📦 Data](https://huggingface.co/datasets/searchsim/AgentArtifactCorpus) · [📊 Results JSON](../data/results/compaction-cliff.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/68cebfa9bff38539f6dbd114310629168e7d6960) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.22752) · [💻 Code](https://github.com/searchsim-org/cikm26-knowledge-triage) · [📦 Data](https://huggingface.co/datasets/searchsim/AgentArtifactCorpus) · [📊 Results JSON](../data/results/compaction-cliff.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/68cebfa9bff38539f6dbd114310629168e7d6960) |
 | **Related Benchmarks** | [InjecMEM](injecmem.en.md) · [Utility Under Attack](utility-under-attack.en.md) · [GateMem](gatemem.en.md) · [WorldMemArena](worldmemarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

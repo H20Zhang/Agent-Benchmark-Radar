@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-08†` |
 | **Core Focus** | Evaluates agents on complete data-science workflows inside real computer environments using notebooks, IDEs, terminals, browsers, and databases. |
 | **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `Web and live search` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.10366) · [💻 Code](https://github.com/vis-nlp/DSAgentBench) · [📊 Results JSON](../data/results/dsagentbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/17d10be4ee45da17329d978cd9836467338ec0d4) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.10366) · [💻 Code](https://github.com/vis-nlp/DSAgentBench) · [📊 Results JSON](../data/results/dsagentbench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/17d10be4ee45da17329d978cd9836467338ec0d4) |
 | **Related Benchmarks** | [DataSpace](dataspace.en.md) · [DataClawBench](dataclawbench.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [KramaBench](kramabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

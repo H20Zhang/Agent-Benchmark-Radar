@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-09-02` |
 | **Core Focus** | Tests the upstream formulation of a statistical problem: selecting its coarse and fine task category, identifying variables, and assigning their roles. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01982) · [💻 Code](https://github.com/THU-CongLab/StatFormBench) · [📦 Data](https://huggingface.co/datasets/THU-CongLab/StatFormBench) · [📊 Results JSON](../data/results/statformbench.json) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01982) · [💻 Code](https://github.com/THU-CongLab/StatFormBench) · [📦 Data](https://huggingface.co/datasets/THU-CongLab/StatFormBench) · [📊 Results JSON](../data/results/statformbench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/d22cdb6b40b1785f7f59ad63e7d9284244c5f7a2) |
 | **Related Benchmarks** | [MLE-bench](mle-bench.en.md) · [Spider](spider.en.md) · [BIRD](bird.en.md) · [MLAgentBench](mlagentbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-24` |
 | **核心考察** | 单次无特权交互写入后，恶意记忆的检索成功、条件生成与端到端攻击成功。 |
 | **评测维度** | `长期召回` · `记忆驱动行动` · `生命周期完整性` · `对话与长期历史` · `回答质量` · `检索质量` · `鲁棒性与安全` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.23471) · [💻 代码](https://github.com/BlueBlood6/InjecMEM) · [📊 结构化结果 JSON](../data/results/injecmem.json) · [📚 引用 1](https://www.semanticscholar.org/paper/09e4e85b7fadc40990563e1cf2847356d7c9fd23) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.23471) · [💻 代码](https://github.com/BlueBlood6/InjecMEM) · [📊 结构化结果 JSON](../data/results/injecmem.json) · [📚 引用 11](https://www.semanticscholar.org/paper/09e4e85b7fadc40990563e1cf2847356d7c9fd23) |
 | **相关评测** | [The Compaction Cliff](compaction-cliff.md) · [Utility Under Attack](utility-under-attack.md) · [GateMem](gatemem.md) · [WorldMemArena](worldmemarena.md) |
 <!-- BENCHMARK-CARD:END -->
 

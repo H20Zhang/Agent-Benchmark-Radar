@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-09-26` |
 | **核心考察** | 在合成多会话历史中，根据反复出现的背景图像与环境声音线索回忆、归纳、个性化推荐，并在证据不足时拒答。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.32574v1) · [💻 代码](https://github.com/yulinlp/CUE-MEM) · [📦 数据](https://huggingface.co/datasets/Kkryptonite/CUE-Mem) · [📊 结构化结果 JSON](../data/results/cue-mem.json) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.32574v1) · [💻 代码](https://github.com/yulinlp/CUE-MEM) · [📦 数据](https://huggingface.co/datasets/Kkryptonite/CUE-Mem) · [📊 结构化结果 JSON](../data/results/cue-mem.json) · [📚 引用 0](https://www.semanticscholar.org/paper/a1d45498e894675aa8665b80ceb3145c88a89e36) |
 | **相关评测** | [LongMemEval](longmemeval.md) · [DreamBench-SWE](dreambench-swe.md) · [GroupMemBench](groupmembench.md) · [MEMLENS](memlens.md) |
 <!-- BENCHMARK-CARD:END -->
 

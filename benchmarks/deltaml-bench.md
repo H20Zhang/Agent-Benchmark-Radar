@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-08-20` |
 | **核心考察** | 在真实研究仓库中修复训练管线、迭代机器学习实验、提高论文基线，并检查是否利用评测规则漏洞取巧。 |
 | **评测维度** | `端到端分析` · `ML Engineering` · `文档与语料库` · `数据库与表格` · `代码与研究仓库` · `执行成功` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.19653) · [💻 代码](https://github.com/AlgorithmicResearchGroup/deltaml-bench-vivaria) · [📊 结构化结果 JSON](../data/results/deltaml-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/99baa4801ba4f9018a98382c1d6a154ac66ea6a9) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.19653) · [💻 代码](https://github.com/AlgorithmicResearchGroup/deltaml-bench-vivaria) · [📊 结构化结果 JSON](../data/results/deltaml-bench.json) · [📚 引用 3](https://www.semanticscholar.org/paper/99baa4801ba4f9018a98382c1d6a154ac66ea6a9) |
 | **相关评测** | [AI4AI-Bench](ai4ai-bench.md) · [MLE-bench](mle-bench.md) · [CausalDS](causalds.md) · [TML-Bench](tml-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

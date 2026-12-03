@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2025-10†` |
 | **Core Focus** | Decomposes agentic RAG into intermediate capabilities and evaluates those capabilities independently of final-answer quality. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Iterative agentic search` · `Answer quality` · `Retrieval quality` · `Trajectory quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2510.13910) · [📊 Results JSON](../data/results/ragcap-bench.json) · [📚 Citations: 5](https://www.semanticscholar.org/paper/b8aa4af01192f66c0757553dec657f457d455ab6) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2510.13910) · [📊 Results JSON](../data/results/ragcap-bench.json) · [📚 Citations: 6](https://www.semanticscholar.org/paper/b8aa4af01192f66c0757553dec657f457d455ab6) |
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

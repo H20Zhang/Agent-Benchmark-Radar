@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-03†` |
 | **核心考察** | 跨多个 DBMS 完成数据集成、转换、分析和可执行核验。 |
 | **评测维度** | `Text-to-SQL` · `数据代码生成` · `端到端分析` · `数据理解与探索` · `数据工程与 Warehouse` · `数据库与表格` · `多源与异构数据` · `回答质量` · `执行成功` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.20576) · [💻 代码](https://github.com/ucbepic/DataAgentBench) · [📊 结构化结果 JSON](../data/results/data-agent-benchmark.json) · [📚 引用 10](https://www.semanticscholar.org/paper/69ddb757f0bd296a99c4cb121780873a174a5377) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.20576) · [💻 代码](https://github.com/ucbepic/DataAgentBench) · [📊 结构化结果 JSON](../data/results/data-agent-benchmark.json) · [📚 引用 22](https://www.semanticscholar.org/paper/69ddb757f0bd296a99c4cb121780873a174a5377) |
 | **相关评测** | [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [KramaBench](kramabench.md) · [DA-Code](da-code.md) · [DataSpace](dataspace.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🏛️ 基石 (Foundation) · `2023-09†` |
 | **核心考察** | RAG 面对噪声、不可回答问题、信息整合和反事实材料时的表现。 |
 | **评测维度** | `相关性与召回` · `可靠性与鲁棒性` · `回答质量` · `检索质量` · `鲁棒性与安全` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2309.01431) · [📊 结构化结果 JSON](../data/results/rgb.json) · [📚 引用 645](https://www.semanticscholar.org/paper/28e2ecb4183ebc0eec504b12dddc677f8aef8745) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2309.01431) · [📊 结构化结果 JSON](../data/results/rgb.json) · [📚 引用 784](https://www.semanticscholar.org/paper/28e2ecb4183ebc0eec504b12dddc677f8aef8745) |
 | **相关评测** | [T²-RAGBench](t2-ragbench.md) · [LeakDojo](leakdojo.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [BEIR](beir.md) |
 <!-- BENCHMARK-CARD:END -->
 

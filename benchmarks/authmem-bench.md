@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-03†` |
 | **核心考察** | 固定记忆内容、只改变来源权威，测持久记忆整合是否把低权限内容变成可复用的用户事实或指令。 |
 | **评测维度** | `记忆驱动行动` · `生命周期完整性` · `鲁棒性与安全` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.01679) · [📊 结构化结果 JSON](../data/results/authmem-bench.json) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.01679) · [📊 结构化结果 JSON](../data/results/authmem-bench.json) · [📚 引用 17](https://www.semanticscholar.org/paper/894ed3025871787dda5e5128720784e68aa43bd0) |
 | **相关评测** | [The Compaction Cliff](compaction-cliff.md) · [EAL-Bench](eal-bench.md) · [InjecMEM](injecmem.md) · [MemEvoBench](memevobench.md) |
 <!-- BENCHMARK-CARD:END -->
 

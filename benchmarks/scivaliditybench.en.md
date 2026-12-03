@@ -16,7 +16,7 @@
 | --- | --- |
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-10-26` |
 | **Core Focus** | Tests whether remembered scientific facts remain admissible for decisions under selection, stopping, definition, absence and sunk-cost constraints. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.34767v1) · [💻 Code](https://github.com/SciValidityBench/SciValidityBench) · [📊 Results JSON](../data/results/scivaliditybench.json) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.34767v1) · [💻 Code](https://github.com/SciValidityBench/SciValidityBench) · [📊 Results JSON](../data/results/scivaliditybench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/7db4eaf212a55a51ddfe7ed2d4bdfa56e00ec4f8) |
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MPBench](mpbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

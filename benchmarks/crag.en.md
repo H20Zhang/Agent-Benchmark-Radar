@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2024-06†` |
 | **Core Focus** | A factual RAG benchmark spanning dynamic facts, long-tail entities, web search, and knowledge-graph retrieval. |
 | **Evaluation Facets** | `Relevance and recall` · `Live and evolving corpora` · `Web and live search` · `Answer quality` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2406.04744) · [💻 Code](https://github.com/facebookresearch/CRAG) · [📊 Results JSON](../data/results/crag.json) · [📚 Citations: 141](https://www.semanticscholar.org/paper/ec1bec009e68a4df478aaf11e3615e5587768990) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2406.04744) · [💻 Code](https://github.com/facebookresearch/CRAG) · [📊 Results JSON](../data/results/crag.json) · [📚 Citations: 178](https://www.semanticscholar.org/paper/ec1bec009e68a4df478aaf11e3615e5587768990) |
 | **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) · [MERRIN](merrin.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

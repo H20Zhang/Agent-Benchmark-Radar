@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · ↗ 过渡 (Transition) · `2025-06†` |
 | **核心考察** | 事实记忆与反思记忆、参与者与观察者场景，以及效果、效率和容量。 |
 | **评测维度** | `记忆驱动行动` · `回答质量` · `效率与成本` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.21605) · [💻 代码](https://github.com/import-myself/Membench) · [📊 结构化结果 JSON](../data/results/membench.json) · [📚 引用 83](https://www.semanticscholar.org/paper/ccdd3d4ba73aa28c538960f8ac91deba61cd670f) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.21605) · [💻 代码](https://github.com/import-myself/Membench) · [📊 结构化结果 JSON](../data/results/membench.json) · [📚 引用 106](https://www.semanticscholar.org/paper/ccdd3d4ba73aa28c538960f8ac91deba61cd670f) |
 | **相关评测** | [MemoryAgentBench](memoryagentbench.md) · [StructMemEval](structmemeval.md) · [EvoMemBench](evomembench.md) · [LongMemEval](longmemeval.md) |
 <!-- BENCHMARK-CARD:END -->
 

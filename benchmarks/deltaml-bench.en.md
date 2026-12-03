@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-08-20` |
 | **Core Focus** | Evaluates machine-learning agents that must improve published baselines inside imperfect research repositories under long compute budgets and explicit anti-gaming checks. |
 | **Evaluation Facets** | `End-to-end analytics` · `ML engineering` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.19653) · [💻 Code](https://github.com/AlgorithmicResearchGroup/deltaml-bench-vivaria) · [📊 Results JSON](../data/results/deltaml-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/99baa4801ba4f9018a98382c1d6a154ac66ea6a9) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.19653) · [💻 Code](https://github.com/AlgorithmicResearchGroup/deltaml-bench-vivaria) · [📊 Results JSON](../data/results/deltaml-bench.json) · [📚 Citations: 3](https://www.semanticscholar.org/paper/99baa4801ba4f9018a98382c1d6a154ac66ea6a9) |
 | **Related Benchmarks** | [AI4AI-Bench](ai4ai-bench.en.md) · [MLE-bench](mle-bench.en.md) · [CausalDS](causalds.en.md) · [TML-Bench](tml-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

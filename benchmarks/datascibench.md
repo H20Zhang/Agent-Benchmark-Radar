@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · ↗ 过渡 (Transition) · `2025-02†` |
 | **核心考察** | 覆盖多类数据科学任务，并为不同任务配置程序化指标和人工核验答案。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `代码与研究仓库` · `多源与异构数据` · `回答质量` · `执行成功` · `可执行验证` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2502.13897) · [💻 代码](https://github.com/THUDM/DataSciBench) · [📊 结构化结果 JSON](../data/results/datascibench.json) · [📚 引用 58](https://www.semanticscholar.org/paper/c4c9f7a2e76a1edfb4ab39eb78b99ff72763111c) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2502.13897) · [💻 代码](https://github.com/THUDM/DataSciBench) · [📊 结构化结果 JSON](../data/results/datascibench.json) · [📚 引用 80](https://www.semanticscholar.org/paper/c4c9f7a2e76a1edfb4ab39eb78b99ff72763111c) |
 | **相关评测** | [KramaBench](kramabench.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [DA-Code](da-code.md) · [DABstep](dabstep.md) |
 <!-- BENCHMARK-CARD:END -->
 

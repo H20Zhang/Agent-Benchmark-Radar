@@ -16,7 +16,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2025-08-06` |
 | **Core Focus** | Tests broad research as structured claim discovery, scoring precision, recall, and F1 separately from the writing quality of a long report. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2508.04183) · [💻 Code](https://github.com/microsoft/LiveDRBench) · [📦 Data](https://huggingface.co/datasets/microsoft/LiveDRBench) · [📊 Results JSON](../data/results/livedrbench.json) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2508.04183) · [💻 Code](https://github.com/microsoft/LiveDRBench) · [📦 Data](https://huggingface.co/datasets/microsoft/LiveDRBench) · [📊 Results JSON](../data/results/livedrbench.json) · [📚 Citations: 31](https://www.semanticscholar.org/paper/c025deaa6087ba2ee3a8d18ab94a047d233ef6e0) |
 | **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

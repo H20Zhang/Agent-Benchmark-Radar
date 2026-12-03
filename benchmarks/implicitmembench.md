@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-04-09†` |
 | **核心考察** | 干扰之后，模型能否在首次尝试中自动表现出已学程序、启动效应或条件联结。 |
 | **评测维度** | `长期召回` · `用户状态与个性化` · `代码与研究仓库` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.1301/) · [💻 代码](https://github.com/qinchonghanzuibang/ImplicitMemBench) · [📦 数据](https://huggingface.co/datasets/J017athan/ImplicitMemBench) · [📊 结构化结果 JSON](../data/results/implicitmembench.json) · [📚 引用 3](https://www.semanticscholar.org/paper/86a759efe844ee45c11a69226b1478fee2bf1238) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.1301/) · [💻 代码](https://github.com/qinchonghanzuibang/ImplicitMemBench) · [📦 数据](https://huggingface.co/datasets/J017athan/ImplicitMemBench) · [📊 结构化结果 JSON](../data/results/implicitmembench.json) · [📚 引用 4](https://www.semanticscholar.org/paper/86a759efe844ee45c11a69226b1478fee2bf1238) |
 | **相关评测** | [MemoryArena](memoryarena.md) · [InMind](inmind.md) · [LoCoMo-Plus](locomo-plus.md) · [MEMPROBE](memprobe.md) |
 <!-- BENCHMARK-CARD:END -->
 

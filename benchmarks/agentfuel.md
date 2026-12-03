@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-03-12†` |
 | **核心考察** | 面向具体领域的时序对话智能体功能测试，重点覆盖有状态与事故型查询。 |
 | **评测维度** | `端到端分析` · `对话与长期历史` · `代码与研究仓库` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.12483) · [📦 数据](https://huggingface.co/datasets/RockfishData/TimeSeriesAgentEvals) · [📊 结构化结果 JSON](../data/results/agentfuel.json) · [📚 引用 1](https://www.semanticscholar.org/paper/310cc57e018fec7b41ac9ffa95ef04fe7bea432b) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.12483) · [📦 数据](https://huggingface.co/datasets/RockfishData/TimeSeriesAgentEvals) · [📊 结构化结果 JSON](../data/results/agentfuel.json) · [📚 引用 2](https://www.semanticscholar.org/paper/310cc57e018fec7b41ac9ffa95ef04fe7bea432b) |
 | **相关评测** | [DSAEval](dsaeval.md) · [Spider 2.0](spider-2.md) · [DAComp](dacomp.md) · [DataSpace](dataspace.md) |
 <!-- BENCHMARK-CARD:END -->
 

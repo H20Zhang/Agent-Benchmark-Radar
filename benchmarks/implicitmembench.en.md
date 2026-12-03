@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-04-09†` |
 | **Core Focus** | Evaluates whether learned procedures, priming, and conditioned associations automatically alter an agent's first behavior without an explicit recall request. |
 | **Evaluation Facets** | `Long-term recall` · `User state and personalization` · `Code and research workspaces` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1301/) · [💻 Code](https://github.com/qinchonghanzuibang/ImplicitMemBench) · [📦 Data](https://huggingface.co/datasets/J017athan/ImplicitMemBench) · [📊 Results JSON](../data/results/implicitmembench.json) · [📚 Citations: 3](https://www.semanticscholar.org/paper/86a759efe844ee45c11a69226b1478fee2bf1238) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1301/) · [💻 Code](https://github.com/qinchonghanzuibang/ImplicitMemBench) · [📦 Data](https://huggingface.co/datasets/J017athan/ImplicitMemBench) · [📊 Results JSON](../data/results/implicitmembench.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/86a759efe844ee45c11a69226b1478fee2bf1238) |
 | **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [InMind](inmind.en.md) · [LoCoMo-Plus](locomo-plus.en.md) · [MEMPROBE](memprobe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

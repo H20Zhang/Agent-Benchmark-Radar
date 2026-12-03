@@ -16,7 +16,7 @@
 | --- | --- |
 | **领域与演进阶段** | RAG / Agentic Retrieval · ↗ 过渡 (Transition) · `2025-08-06` |
 | **核心考察** | 把广泛研究表示为结构化主张发现，以精确率、召回率和 F1 评分，而非评价长报告文风。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2508.04183) · [💻 代码](https://github.com/microsoft/LiveDRBench) · [📦 数据](https://huggingface.co/datasets/microsoft/LiveDRBench) · [📊 结构化结果 JSON](../data/results/livedrbench.json) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2508.04183) · [💻 代码](https://github.com/microsoft/LiveDRBench) · [📦 数据](https://huggingface.co/datasets/microsoft/LiveDRBench) · [📊 结构化结果 JSON](../data/results/livedrbench.json) · [📚 引用 31](https://www.semanticscholar.org/paper/c025deaa6087ba2ee3a8d18ab94a047d233ef6e0) |
 | **相关评测** | [BEIR](beir.md) · [KILT](kilt.md) · [RGB](rgb.md) · [BRIGHT](bright.md) |
 <!-- BENCHMARK-CARD:END -->
 

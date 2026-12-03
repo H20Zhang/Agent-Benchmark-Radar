@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-09-02` |
 | **核心考察** | 在执行分析之前，测统计问题的粗细类别选择、相关变量识别及变量角色分配。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.01982) · [💻 代码](https://github.com/THU-CongLab/StatFormBench) · [📦 数据](https://huggingface.co/datasets/THU-CongLab/StatFormBench) · [📊 结构化结果 JSON](../data/results/statformbench.json) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.01982) · [💻 代码](https://github.com/THU-CongLab/StatFormBench) · [📦 数据](https://huggingface.co/datasets/THU-CongLab/StatFormBench) · [📊 结构化结果 JSON](../data/results/statformbench.json) · [📚 引用 2](https://www.semanticscholar.org/paper/d22cdb6b40b1785f7f59ad63e7d9284244c5f7a2) |
 | **相关评测** | [MLE-bench](mle-bench.md) · [Spider](spider.md) · [BIRD](bird.md) · [MLAgentBench](mlagentbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

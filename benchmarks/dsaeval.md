@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-01-20†` |
 | **核心考察** | 在表格、图像与文本数据上进行连续多轮数据科学项目，并综合评价推理、代码和结果。 |
 | **评测维度** | `端到端分析` · `对话与长期历史` · `文档与语料库` · `数据库与表格` · `代码与研究仓库` · `多模态与 GUI` · `多源与异构数据` · `回答质量` · `执行成功` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2601.13591) · [💻 代码](https://github.com/AMA-CMFAI/DSAEval) · [📊 结构化结果 JSON](../data/results/dsaeval.json) · [📚 引用 5](https://www.semanticscholar.org/paper/4085251a5d889f7673af3bcfe0df3d35d462bbe3) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2601.13591) · [💻 代码](https://github.com/AMA-CMFAI/DSAEval) · [📊 结构化结果 JSON](../data/results/dsaeval.json) · [📚 引用 10](https://www.semanticscholar.org/paper/4085251a5d889f7673af3bcfe0df3d35d462bbe3) |
 | **相关评测** | [KramaBench](kramabench.md) · [FDABench](fdabench.md) · [DataSpace](dataspace.md) · [DataSciBench](datascibench.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-09-04` |
 | **Core Focus** | Tests analytical computation with retrieved business rules using executable ground truth and a graph-based benchmark-generation protocol. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.05776) · [📊 Results JSON](../data/results/di-bench-data-intelligence.json) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.05776) · [📊 Results JSON](../data/results/di-bench-data-intelligence.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/0084cc83e9952d6943a963e780e949f90821bb3f) |
 | **Related Benchmarks** | [MLE-bench](mle-bench.en.md) · [Spider](spider.en.md) · [BIRD](bird.en.md) · [MLAgentBench](mlagentbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -16,7 +16,7 @@
 | --- | --- |
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-09-24` |
 | **核心考察** | 诊断记忆能否接受有效更新、抵抗不可靠证据的覆盖，并分别保留历史、来源与时间信息。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.30558v1) · [💻 代码](https://github.com/jq-ding/MemProbe) · [📦 数据](https://github.com/jq-ding/MemProbe/tree/9068d8d9a2a47268fe6f7601b99a56a283c37be5/data/suite56) · [📊 结构化结果 JSON](../data/results/memprobe-stability-plasticity.json) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.30558v1) · [💻 代码](https://github.com/jq-ding/MemProbe) · [📦 数据](https://github.com/jq-ding/MemProbe/tree/9068d8d9a2a47268fe6f7601b99a56a283c37be5/data/suite56) · [📊 结构化结果 JSON](../data/results/memprobe-stability-plasticity.json) · [📚 引用 1](https://www.semanticscholar.org/paper/7cb608c57fcf2c907e94cb2730f8a69b407f3a8a) |
 | **相关评测** | [EAL-Bench](eal-bench.md) · [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) · [MemoryAgentBench](memoryagentbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

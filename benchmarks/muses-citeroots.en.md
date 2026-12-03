@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-31` |
 | **Core Focus** | Tests prospective literature retrieval from an author’s prior work, separating later citations, unfamiliar sources, rhetorical roots and author-endorsed inspiration. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.00313) · [📊 Results JSON](../data/results/muses-citeroots.json) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.00313) · [📊 Results JSON](../data/results/muses-citeroots.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/48db3a0d3112b6bca44d34bf2659d221c8da530d) |
 | **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

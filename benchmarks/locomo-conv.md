@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-09-03` |
 | **核心考察** | 保留 LoCoMo 的历史和证据，将问题改为对话、隐式、反事实及组合查询，分别测检索与回答。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.03467) · [💻 代码](https://github.com/MiuLab/LoCoMo-Conv) · [📦 数据](https://github.com/MiuLab/LoCoMo-Conv/tree/main/data) · [📊 结构化结果 JSON](../data/results/locomo-conv.json) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.03467) · [💻 代码](https://github.com/MiuLab/LoCoMo-Conv) · [📦 数据](https://github.com/MiuLab/LoCoMo-Conv/tree/main/data) · [📊 结构化结果 JSON](../data/results/locomo-conv.json) · [📚 引用 5](https://www.semanticscholar.org/paper/c8f255f5fc741dc8e619b32d45a370be073e600f) |
 | **相关评测** | [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) · [MemoryAgentBench](memoryagentbench.md) · [MPBench](mpbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

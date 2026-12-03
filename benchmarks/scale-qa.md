@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-26` |
 | **核心考察** | 在无显式边界的交错长对话中，能否正确重建对当前任务有效的情节、状态覆盖、跨段联系和局部约束。 |
 | **评测维度** | `长期召回` · `对话与长期历史` · `代码与研究仓库` · `回答质量` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.25655) · [💻 代码](https://github.com/LordTARN1SHED/SCALE-QA) · [📊 结构化结果 JSON](../data/results/scale-qa.json) · [📚 引用 0](https://www.semanticscholar.org/paper/c73b59d446d064835acc4f499b12ae0b33c647de) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.25655) · [💻 代码](https://github.com/LordTARN1SHED/SCALE-QA) · [📊 结构化结果 JSON](../data/results/scale-qa.json) · [📚 引用 1](https://www.semanticscholar.org/paper/c73b59d446d064835acc4f499b12ae0b33c647de) |
 | **相关评测** | [WorldMemArena](worldmemarena.md) · [BEAM](beam.md) · [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-02†` |
 | **Core Focus** | Diagnoses multi-step agentic RAG by providing hop-aware intermediate validation rather than only final questions and answers. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Iterative agentic search` · `Trajectory diagnosis` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.19127) · [💻 Code](https://github.com/YqjMartin/AgenticRAGTracer) · [📊 Results JSON](../data/results/agenticragtracer.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/7ed984c9a29d00ef01dc8311601c7df7b0055949) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.19127) · [💻 Code](https://github.com/YqjMartin/AgenticRAGTracer) · [📊 Results JSON](../data/results/agenticragtracer.json) · [📚 Citations: 11](https://www.semanticscholar.org/paper/7ed984c9a29d00ef01dc8311601c7df7b0055949) |
 | **Related Benchmarks** | [SearchAuditBench](searchauditbench.en.md) · [VAKRA](vakra.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [MC-Search](mc-search.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

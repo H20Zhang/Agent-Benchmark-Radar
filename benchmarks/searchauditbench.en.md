@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-05†` |
 | **Core Focus** | Expert-annotated failed search trajectories for critical-step localization, root-cause diagnosis, and repair suggestions graded against expert rubrics, not search re-execution. |
 | **Evaluation Facets** | `Trajectory diagnosis` · `Offline execution traces` · `Trajectory quality` · `Deterministic metric` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.05212) · [💻 Code](https://github.com/lzzzx666/SearchAuditor) · [📊 Results JSON](../data/results/searchauditbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/b1c420e524ff84330896886bf30bb369c8239c0b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.05212) · [💻 Code](https://github.com/lzzzx666/SearchAuditor) · [📊 Results JSON](../data/results/searchauditbench.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/b1c420e524ff84330896886bf30bb369c8239c0b) |
 | **Related Benchmarks** | [AgenticRAGTracer](agenticragtracer.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [VAKRA](vakra.en.md) · [GISA](gisa.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

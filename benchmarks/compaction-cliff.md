@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-24` |
 | **核心考察** | 反复压缩、分解与检索中的安全约束精确保留及下游行动遵从。 |
 | **评测维度** | `长期召回` · `记忆驱动行动` · `生命周期完整性` · `文档与语料库` · `检索质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.22752) · [💻 代码](https://github.com/searchsim-org/cikm26-knowledge-triage) · [📦 数据](https://huggingface.co/datasets/searchsim/AgentArtifactCorpus) · [📊 结构化结果 JSON](../data/results/compaction-cliff.json) · [📚 引用 0](https://www.semanticscholar.org/paper/68cebfa9bff38539f6dbd114310629168e7d6960) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.22752) · [💻 代码](https://github.com/searchsim-org/cikm26-knowledge-triage) · [📦 数据](https://huggingface.co/datasets/searchsim/AgentArtifactCorpus) · [📊 结构化结果 JSON](../data/results/compaction-cliff.json) · [📚 引用 4](https://www.semanticscholar.org/paper/68cebfa9bff38539f6dbd114310629168e7d6960) |
 | **相关评测** | [InjecMEM](injecmem.md) · [Utility Under Attack](utility-under-attack.md) · [GateMem](gatemem.md) · [WorldMemArena](worldmemarena.md) |
 <!-- BENCHMARK-CARD:END -->
 

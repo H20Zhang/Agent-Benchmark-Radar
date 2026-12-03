@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · ↗ 过渡 (Transition) · `2025-06-30†` |
 | **核心考察** | 结合交易数据、业务文档与领域规则完成多步金融分析。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `文档与语料库` · `代码与研究仓库` · `多源与异构数据` · `回答质量` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.23719) · [📦 数据](https://huggingface.co/datasets/adyen/DABstep) · [🏆 榜单](https://huggingface.co/spaces/adyen/DABstep) · [📊 结构化结果 JSON](../data/results/dabstep.json) · [📚 引用 43](https://www.semanticscholar.org/paper/7706de6db48c21e19895fb2907359aeb2c450476) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.23719) · [📦 数据](https://huggingface.co/datasets/adyen/DABstep) · [🏆 榜单](https://huggingface.co/spaces/adyen/DABstep) · [📊 结构化结果 JSON](../data/results/dabstep.json) · [📚 引用 59](https://www.semanticscholar.org/paper/7706de6db48c21e19895fb2907359aeb2c450476) |
 | **相关评测** | [Spider 2.0](spider-2.md) · [DataSciBench](datascibench.md) · [KramaBench](kramabench.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) |
 <!-- BENCHMARK-CARD:END -->
 

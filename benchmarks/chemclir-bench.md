@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-09-19` |
 | **核心考察** | 在化学专利中，按查询与目标语言、原生或翻译查询及排名深度，诊断跨语言检索。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.23231) · [💻 代码](https://github.com/MohammadKhodadad/Multi-Lingual-QAC) · [📦 数据](https://huggingface.co/datasets/MehdiAstaraki/multilingual_GP) · [📊 结构化结果 JSON](../data/results/chemclir-bench.json) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.23231) · [💻 代码](https://github.com/MohammadKhodadad/Multi-Lingual-QAC) · [📦 数据](https://huggingface.co/datasets/MehdiAstaraki/multilingual_GP) · [📊 结构化结果 JSON](../data/results/chemclir-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/9effcd489f6077088846a56dd3d6621e5585c70a) |
 | **相关评测** | [BEIR](beir.md) · [KILT](kilt.md) · [RGB](rgb.md) · [BRIGHT](bright.md) |
 <!-- BENCHMARK-CARD:END -->
 

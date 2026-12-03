@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-07` |
 | **核心考察** | 评估学术综述的文献覆盖、分类体系、论断、引用、论述组织和最终呈现质量。 |
 | **评测维度** | `轨迹诊断` · `文档与语料库` · `数据库与表格` · `代码与研究仓库` · `回答质量` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.18034) · [💻 代码](https://github.com/ZhikaiXu24/DAS) · [📦 数据](https://huggingface.co/datasets/ZhikaiXu24/DAS-Bench) · [📊 结构化结果 JSON](../data/results/das-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/7501a0a02474c5bff9be48510878ed1560ad4ca8) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.18034) · [💻 代码](https://github.com/ZhikaiXu24/DAS) · [📦 数据](https://huggingface.co/datasets/ZhikaiXu24/DAS-Bench) · [📊 结构化结果 JSON](../data/results/das-bench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/7501a0a02474c5bff9be48510878ed1560ad4ca8) |
 | **相关评测** | [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [GISA](gisa.md) · [MC-Search](mc-search.md) · [ClaimProbe](claimprobe.md) |
 <!-- BENCHMARK-CARD:END -->
 

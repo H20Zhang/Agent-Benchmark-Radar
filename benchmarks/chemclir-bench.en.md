@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-19` |
 | **Core Focus** | Tests chemical-patent retrieval across query and document languages, with language-pair, query-origin, ranking-depth, and recoverability diagnostics. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.23231) · [💻 Code](https://github.com/MohammadKhodadad/Multi-Lingual-QAC) · [📦 Data](https://huggingface.co/datasets/MehdiAstaraki/multilingual_GP) · [📊 Results JSON](../data/results/chemclir-bench.json) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.23231) · [💻 Code](https://github.com/MohammadKhodadad/Multi-Lingual-QAC) · [📦 Data](https://huggingface.co/datasets/MehdiAstaraki/multilingual_GP) · [📊 Results JSON](../data/results/chemclir-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/9effcd489f6077088846a56dd3d6621e5585c70a) |
 | **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

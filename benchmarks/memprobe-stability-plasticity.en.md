@@ -16,7 +16,7 @@
 | --- | --- |
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-24` |
 | **Core Focus** | Diagnoses whether agent memory incorporates valid updates while preserving facts against unreliable evidence, with separate stability, plasticity, and provenance probes. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.30558v1) · [💻 Code](https://github.com/jq-ding/MemProbe) · [📦 Data](https://github.com/jq-ding/MemProbe/tree/9068d8d9a2a47268fe6f7601b99a56a283c37be5/data/suite56) · [📊 Results JSON](../data/results/memprobe-stability-plasticity.json) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.30558v1) · [💻 Code](https://github.com/jq-ding/MemProbe) · [📦 Data](https://github.com/jq-ding/MemProbe/tree/9068d8d9a2a47268fe6f7601b99a56a283c37be5/data/suite56) · [📊 Results JSON](../data/results/memprobe-stability-plasticity.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/7cb608c57fcf2c907e94cb2730f8a69b407f3a8a) |
 | **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

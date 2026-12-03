@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-01-07` |
 | **Core Focus** | Evaluates multimodal long-term conversational memory across extraction and test-time adaptation, reasoning, and memory knowledge management. |
 | **Evaluation Facets** | `Structured memory` · `Multimodal memory` · `Memory-driven action` · `Conversation and long histories` · `Multimodal and GUI` · `Answer quality` · `Efficiency and cost` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1892/) · [💻 Code](https://github.com/YuanchenBei/Mem-Gallery) · [📊 Results JSON](../data/results/mem-gallery.json) · [📚 Citations: 35](https://www.semanticscholar.org/paper/c69c7ab705735b24903511d62fad8110699f708a) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1892/) · [💻 Code](https://github.com/YuanchenBei/Mem-Gallery) · [📊 Results JSON](../data/results/mem-gallery.json) · [📚 Citations: 67](https://www.semanticscholar.org/paper/c69c7ab705735b24903511d62fad8110699f708a) |
 | **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [MemEye](memeye.en.md) · [MEMLENS](memlens.en.md) · [LoCoMo](locomo.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-04-19†` |
 | **核心考察** | 考察大规模财务文档集合中的信息抽取、跨文档聚合和定量分析。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `多模态检索` · `文档与语料库` · `代码与研究仓库` · `回答质量` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.findings-acl.341/) · [💻 代码](https://github.com/Zhanli-Li/MuDABench) · [📦 数据](https://huggingface.co/datasets/Zhanli-Li/MuDABench) · [📊 结构化结果 JSON](../data/results/mudabench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/3f1e7620f1c192a1c730660100634772e59cfa54) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.findings-acl.341/) · [💻 代码](https://github.com/Zhanli-Li/MuDABench) · [📦 数据](https://huggingface.co/datasets/Zhanli-Li/MuDABench) · [📊 结构化结果 JSON](../data/results/mudabench.json) · [📚 引用 2](https://www.semanticscholar.org/paper/3f1e7620f1c192a1c730660100634772e59cfa54) |
 | **相关评测** | [MC-Search](mc-search.md) · [MERRIN](merrin.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [Bright-Pro](bright-pro.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-01-20†` |
 | **Core Focus** | Evaluates agents on cumulative multi-query data-science projects over tabular, image, and text data, scoring reasoning, code, and results. |
 | **Evaluation Facets** | `End-to-end analytics` · `Conversation and long histories` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.13591) · [💻 Code](https://github.com/AMA-CMFAI/DSAEval) · [📊 Results JSON](../data/results/dsaeval.json) · [📚 Citations: 5](https://www.semanticscholar.org/paper/4085251a5d889f7673af3bcfe0df3d35d462bbe3) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.13591) · [💻 Code](https://github.com/AMA-CMFAI/DSAEval) · [📊 Results JSON](../data/results/dsaeval.json) · [📚 Citations: 10](https://www.semanticscholar.org/paper/4085251a5d889f7673af3bcfe0df3d35d462bbe3) |
 | **Related Benchmarks** | [KramaBench](kramabench.en.md) · [FDABench](fdabench.en.md) · [DataSpace](dataspace.en.md) · [DataSciBench](datascibench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

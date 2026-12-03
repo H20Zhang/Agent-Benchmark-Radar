@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-07†` |
 | **Core Focus** | Benchmarks data agents across realistic data-science workflows using a skill taxonomy to quantify fine-grained coverage. |
 | **Evaluation Facets** | `End-to-end analytics` · `Business semantics and delivery` · `Trajectory quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.01647) · [📊 Results JSON](../data/results/agenticdatabench.json) · [📚 Citations: 5](https://www.semanticscholar.org/paper/737422a2cb857d6f59da6d51036d7ec14fc73fe6) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.01647) · [📊 Results JSON](../data/results/agenticdatabench.json) · [📚 Citations: 11](https://www.semanticscholar.org/paper/737422a2cb857d6f59da6d51036d7ec14fc73fe6) |
 | **Related Benchmarks** | [Data Exploration Benchmark](data-exploration-benchmark.en.md) · [DataClawBench](dataclawbench.en.md) · [DSGym](dsgym.en.md) · [StatABench](statabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

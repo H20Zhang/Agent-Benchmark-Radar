@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · ↗ 过渡 (Transition) · `2024-06†` |
 | **核心考察** | 动态事实、长尾实体，以及网页和知识图谱上的事实型 RAG。 |
 | **评测维度** | `相关性与召回` · `实时与变化语料` · `网页与实时搜索` · `回答质量` · `检索质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2406.04744) · [💻 代码](https://github.com/facebookresearch/CRAG) · [📊 结构化结果 JSON](../data/results/crag.json) · [📚 引用 141](https://www.semanticscholar.org/paper/ec1bec009e68a4df478aaf11e3615e5587768990) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2406.04744) · [💻 代码](https://github.com/facebookresearch/CRAG) · [📊 结构化结果 JSON](../data/results/crag.json) · [📚 引用 178](https://www.semanticscholar.org/paper/ec1bec009e68a4df478aaf11e3615e5587768990) |
 | **相关评测** | [BrowseComp-Plus](browsecomp-plus.md) · [LiveBrowseComp](livebrowsecomp.md) · [MERRIN](merrin.md) · [EvoBrowseComp](evobrowsecomp.md) |
 <!-- BENCHMARK-CARD:END -->
 

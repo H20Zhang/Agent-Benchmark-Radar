@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-08†` |
 | **核心考察** | 在混合数据库、文件、文档和多媒体的工作区中完成可验证分析。 |
 | **评测维度** | `Text-to-SQL` · `端到端分析` · `数据理解与探索` · `文档与语料库` · `数据库与表格` · `代码与研究仓库` · `多模态与 GUI` · `多源与异构数据` · `回答质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.03451) · [📊 结构化结果 JSON](../data/results/dataspace.json) · [📚 引用 1](https://www.semanticscholar.org/paper/9dc03f271a472e95ebd42d29e414e859a7235cb0) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.03451) · [📊 结构化结果 JSON](../data/results/dataspace.json) · [📚 引用 5](https://www.semanticscholar.org/paper/9dc03f271a472e95ebd42d29e414e859a7235cb0) |
 | **相关评测** | [DSAgentBench](dsagentbench.md) · [DataClawBench](dataclawbench.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [FDABench](fdabench.md) |
 <!-- BENCHMARK-CARD:END -->
 

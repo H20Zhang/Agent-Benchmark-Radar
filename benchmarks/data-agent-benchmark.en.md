@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-03†` |
 | **Core Focus** | Evaluates enterprise data agents on questions requiring integration, transformation, and analysis across multiple heterogeneous database systems. |
 | **Evaluation Facets** | `Text-to-SQL` · `Data code generation` · `End-to-end analytics` · `Data understanding and exploration` · `Data engineering and warehouses` · `Databases and tables` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.20576) · [💻 Code](https://github.com/ucbepic/DataAgentBench) · [📊 Results JSON](../data/results/data-agent-benchmark.json) · [📚 Citations: 10](https://www.semanticscholar.org/paper/69ddb757f0bd296a99c4cb121780873a174a5377) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.20576) · [💻 Code](https://github.com/ucbepic/DataAgentBench) · [📊 Results JSON](../data/results/data-agent-benchmark.json) · [📚 Citations: 22](https://www.semanticscholar.org/paper/69ddb757f0bd296a99c4cb121780873a174a5377) |
 | **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [KramaBench](kramabench.en.md) · [DA-Code](da-code.en.md) · [DataSpace](dataspace.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🏛️ 基石 (Foundation) · `2024-02-27` |
 | **核心考察** | 超长多会话对话中的 QA、事件总结和多模态对话生成。 |
 | **评测维度** | `长期召回` · `多模态记忆` · `对话与长期历史` · `多模态与 GUI` · `回答质量` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2024.acl-long.747/) · [💻 代码](https://github.com/snap-research/locomo) · [📊 结构化结果 JSON](../data/results/locomo.json) · [📚 引用 794](https://www.semanticscholar.org/paper/0bf3a1867f7245b8a702093901c66b08b518eafc) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2024.acl-long.747/) · [💻 代码](https://github.com/snap-research/locomo) · [📊 结构化结果 JSON](../data/results/locomo.json) · [📚 引用 1,233](https://www.semanticscholar.org/paper/0bf3a1867f7245b8a702093901c66b08b518eafc) |
 | **相关评测** | [LongMemEval](longmemeval.md) · [Beyond Goldfish Memory](beyond-goldfish-memory.md) · [WorldMemArena](worldmemarena.md) · [LongMemEval-V2](longmemeval-v2.md) |
 <!-- BENCHMARK-CARD:END -->
 

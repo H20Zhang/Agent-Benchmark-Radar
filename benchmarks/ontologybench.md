@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-09-08` |
 | **核心考察** | 测稠密检索能否满足本体定义的概念、关系及表型合取约束，而不只是找到语义相似文本。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.08174) · [💻 代码](https://github.com/cindyzhangxy/OntologyBench) · [📦 数据](https://huggingface.co/datasets/cxyzhang/OntologyBench) · [📊 结构化结果 JSON](../data/results/ontologybench.json) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.08174) · [💻 代码](https://github.com/cindyzhangxy/OntologyBench) · [📦 数据](https://huggingface.co/datasets/cxyzhang/OntologyBench) · [📊 结构化结果 JSON](../data/results/ontologybench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/1a2f185b8dc6fc634d02effac33863fe191753b8) |
 | **相关评测** | [Q2D-Web](q2d-web.md) · [BRIGHT](bright.md) · [BEIR](beir.md) · [KILT](kilt.md) |
 <!-- BENCHMARK-CARD:END -->
 

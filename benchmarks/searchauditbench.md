@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-05†` |
 | **核心考察** | 考察审计模型能否在超长失败搜索轨迹中定位错误、归因根因，并提出通过专家准则判分的修复建议；不等同于重跑搜索成功。 |
 | **评测维度** | `轨迹诊断` · `离线执行轨迹` · `轨迹质量` · `确定性指标` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.05212) · [💻 代码](https://github.com/lzzzx666/SearchAuditor) · [📊 结构化结果 JSON](../data/results/searchauditbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/b1c420e524ff84330896886bf30bb369c8239c0b) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.05212) · [💻 代码](https://github.com/lzzzx666/SearchAuditor) · [📊 结构化结果 JSON](../data/results/searchauditbench.json) · [📚 引用 4](https://www.semanticscholar.org/paper/b1c420e524ff84330896886bf30bb369c8239c0b) |
 | **相关评测** | [AgenticRAGTracer](agenticragtracer.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [VAKRA](vakra.md) · [GISA](gisa.md) |
 <!-- BENCHMARK-CARD:END -->
 

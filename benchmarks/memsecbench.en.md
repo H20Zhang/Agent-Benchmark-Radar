@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07-29` |
 | **Core Focus** | Tracks malicious memory from task-mediated writing through persistence and external consequences to selective repair with benign-memory preservation. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.27080) · [📊 Results JSON](../data/results/memsecbench.json) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.27080) · [📊 Results JSON](../data/results/memsecbench.json) · [📚 Citations: 11](https://www.semanticscholar.org/paper/a16e106dd79803239ff4ca202ef947a93844af7c) |
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MPBench](mpbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

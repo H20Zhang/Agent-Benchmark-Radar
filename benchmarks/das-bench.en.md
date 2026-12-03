@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-07` |
 | **Core Focus** | Academic-survey benchmark and evaluator that score literature coverage, taxonomy, claims, citations, discourse, and rendered artifact quality. |
 | **Evaluation Facets** | `Trajectory diagnosis` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Answer quality` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.18034) · [💻 Code](https://github.com/ZhikaiXu24/DAS) · [📦 Data](https://huggingface.co/datasets/ZhikaiXu24/DAS-Bench) · [📊 Results JSON](../data/results/das-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/7501a0a02474c5bff9be48510878ed1560ad4ca8) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.18034) · [💻 Code](https://github.com/ZhikaiXu24/DAS) · [📦 Data](https://huggingface.co/datasets/ZhikaiXu24/DAS-Bench) · [📊 Results JSON](../data/results/das-bench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/7501a0a02474c5bff9be48510878ed1560ad4ca8) |
 | **Related Benchmarks** | [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [GISA](gisa.en.md) · [MC-Search](mc-search.en.md) · [ClaimProbe](claimprobe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-26` |
 | **Core Focus** | Evaluates whether memory systems reconstruct the causally relevant earlier episode from flat, unsegmented, mixed-topic conversational threads when a later task decision depends on dormant local constraints. |
 | **Evaluation Facets** | `Long-term recall` · `Conversation and long histories` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.25655) · [💻 Code](https://github.com/LordTARN1SHED/SCALE-QA) · [📊 Results JSON](../data/results/scale-qa.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c73b59d446d064835acc4f499b12ae0b33c647de) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.25655) · [💻 Code](https://github.com/LordTARN1SHED/SCALE-QA) · [📊 Results JSON](../data/results/scale-qa.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/c73b59d446d064835acc4f499b12ae0b33c647de) |
 | **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [BEAM](beam.en.md) · [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

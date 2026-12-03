@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2024-01†` |
 | **Core Focus** | Provides fine-grained manual annotations of hallucinations in naturally generated RAG responses for evaluating grounding and hallucination detection. |
 | **Evaluation Facets** | `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2401.00396) · [📊 Results JSON](../data/results/ragtruth.json) · [📚 Citations: 370](https://www.semanticscholar.org/paper/cfce709a65f90312d2bdc1a6cf0380c19becf694) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2401.00396) · [📊 Results JSON](../data/results/ragtruth.json) · [📚 Citations: 547](https://www.semanticscholar.org/paper/cfce709a65f90312d2bdc1a6cf0380c19becf694) |
 | **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [DAS-Bench / DAS-Eval](das-bench.en.md) · [DeepResearch Bench](deepresearch-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

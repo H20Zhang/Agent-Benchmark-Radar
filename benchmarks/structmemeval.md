@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-02†` |
 | **核心考察** | 智能体能否维护账本、列表、树等符合任务需要的记忆结构。 |
 | **评测维度** | `状态更新` · `结构化记忆` · `记忆驱动行动` · `执行成功` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.11243) · [📊 结构化结果 JSON](../data/results/structmemeval.json) · [📚 引用 9](https://www.semanticscholar.org/paper/2891780dd30f854b2ae3d9124d64ad729f71d068) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.11243) · [📊 结构化结果 JSON](../data/results/structmemeval.json) · [📚 引用 14](https://www.semanticscholar.org/paper/2891780dd30f854b2ae3d9124d64ad729f71d068) |
 | **相关评测** | [MemoryAgentBench](memoryagentbench.md) · [MemBench](membench.md) · [EAL-Bench](eal-bench.md) · [MemGUI-Bench](memgui-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

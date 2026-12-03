@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-09-21` |
 | **核心考察** | 在模拟工作应用中，以冻结记忆、历史依赖对照和逐题状态重置，测任务行动、总成本与延迟。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.24971) · [💻 代码](https://github.com/mem0ai/dolphinbench) · [🌐 项目](https://dolphinbench.ai) · [📊 结构化结果 JSON](../data/results/dolphinbench.json) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.24971) · [💻 代码](https://github.com/mem0ai/dolphinbench) · [🌐 项目](https://dolphinbench.ai) · [📊 结构化结果 JSON](../data/results/dolphinbench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/4d74c690402ae6760a64a879f980124ca014412f) |
 | **相关评测** | [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) · [MemoryAgentBench](memoryagentbench.md) · [MPBench](mpbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

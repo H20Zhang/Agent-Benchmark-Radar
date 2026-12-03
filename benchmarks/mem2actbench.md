@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-07†` |
 | **核心考察** | 长期记忆是否会影响工具选择和参数填写。 |
 | **评测维度** | `记忆驱动行动` · `用户状态与个性化` · `对话与长期历史` · `代码与研究仓库` · `多模态与 GUI` · `回答质量` · `轨迹质量` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.370/) · [💻 代码](https://github.com/Cantaloupe-M/Mem2ActBench) · [📊 结构化结果 JSON](../data/results/mem2actbench.json) · [📚 引用 26](https://www.semanticscholar.org/paper/c8e2417a59515b4f74dec06f631cc0a2280cbf60) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.370/) · [💻 代码](https://github.com/Cantaloupe-M/Mem2ActBench) · [📊 结构化结果 JSON](../data/results/mem2actbench.json) · [📚 引用 54](https://www.semanticscholar.org/paper/c8e2417a59515b4f74dec06f631cc0a2280cbf60) |
 | **相关评测** | [MemoryArena](memoryarena.md) · [PAST-Bench](past-bench.md) · [DynamicMem](dynamicmem.md) · [GroupMemBench](groupmembench.md) |
 <!-- BENCHMARK-CARD:END -->
 

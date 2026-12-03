@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-03†` |
 | **Core Focus** | Evaluates long-horizon multi-source memory spanning declarative and non-declarative information such as habits and procedures. |
 | **Evaluation Facets** | `Long-term recall` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.03781) · [💻 Code](https://github.com/1754955896/LifeBench) · [📊 Results JSON](../data/results/lifebench.json) · [📚 Citations: 7](https://www.semanticscholar.org/paper/33284572e05aa5a0426c54312abdbc26738a0255) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.03781) · [💻 Code](https://github.com/1754955896/LifeBench) · [📊 Results JSON](../data/results/lifebench.json) · [📚 Citations: 12](https://www.semanticscholar.org/paper/33284572e05aa5a0426c54312abdbc26738a0255) |
 | **Related Benchmarks** | [LongMemEval-V2](longmemeval-v2.en.md) · [CAME-Bench](came-bench.en.md) · [MEMLENS](memlens.en.md) · [WorldMemArena](worldmemarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

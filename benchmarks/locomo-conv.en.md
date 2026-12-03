@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-03` |
 | **Core Focus** | Recasts LoCoMo into dialog, implicit, counterfactual, and composed queries while separating source-evidence recall from conversational response quality. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.03467) · [💻 Code](https://github.com/MiuLab/LoCoMo-Conv) · [📦 Data](https://github.com/MiuLab/LoCoMo-Conv/tree/main/data) · [📊 Results JSON](../data/results/locomo-conv.json) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.03467) · [💻 Code](https://github.com/MiuLab/LoCoMo-Conv) · [📦 Data](https://github.com/MiuLab/LoCoMo-Conv/tree/main/data) · [📊 Results JSON](../data/results/locomo-conv.json) · [📚 Citations: 5](https://www.semanticscholar.org/paper/c8f255f5fc741dc8e619b32d45a370be073e600f) |
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MPBench](mpbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

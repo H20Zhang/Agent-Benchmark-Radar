@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-06-17†` |
 | **核心考察** | 多人共享记忆能否同时保持可用、阻止越权泄露并执行删除请求。 |
 | **评测维度** | `长期召回` · `结构化记忆` · `权限与治理` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.18829) · [💻 代码](https://github.com/rzhub/GateMem) · [📦 数据](https://huggingface.co/datasets/Ray368/GateMem) · [📊 结构化结果 JSON](../data/results/gatemem.json) · [📚 引用 1](https://www.semanticscholar.org/paper/a524f9cbffc89db36eb8afae61b3d4e3d33b0ccb) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.18829) · [💻 代码](https://github.com/rzhub/GateMem) · [📦 数据](https://huggingface.co/datasets/Ray368/GateMem) · [📊 结构化结果 JSON](../data/results/gatemem.json) · [📚 引用 15](https://www.semanticscholar.org/paper/a524f9cbffc89db36eb8afae61b3d4e3d33b0ccb) |
 | **相关评测** | [The Compaction Cliff](compaction-cliff.md) · [InjecMEM](injecmem.md) · [Utility Under Attack](utility-under-attack.md) · [MemoryAgentBench](memoryagentbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

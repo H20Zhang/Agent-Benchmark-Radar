@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2025-10†` |
 | **核心考察** | 分别评测 Agentic RAG 中的规划、检索和中间推理能力。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `迭代式搜索` · `回答质量` · `检索质量` · `轨迹质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2510.13910) · [📊 结构化结果 JSON](../data/results/ragcap-bench.json) · [📚 引用 5](https://www.semanticscholar.org/paper/b8aa4af01192f66c0757553dec657f457d455ab6) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2510.13910) · [📊 结构化结果 JSON](../data/results/ragcap-bench.json) · [📚 引用 6](https://www.semanticscholar.org/paper/b8aa4af01192f66c0757553dec657f457d455ab6) |
 | **相关评测** | [MC-Search](mc-search.md) · [MERRIN](merrin.md) · [AgenticRAGTracer](agenticragtracer.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) |
 <!-- BENCHMARK-CARD:END -->
 

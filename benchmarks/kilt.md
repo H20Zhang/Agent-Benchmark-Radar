@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🏛️ 基石 (Foundation) · `2020-09†` |
 | **核心考察** | 在同一份 Wikipedia 快照上评测多种知识密集任务，同时检查答案和证据来源。 |
 | **评测维度** | `相关性与召回` · `实时与变化语料` · `回答质量` · `检索质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2009.02252) · [💻 代码](https://github.com/facebookresearch/KILT) · [📊 结构化结果 JSON](../data/results/kilt.json) · [📚 引用 851](https://www.semanticscholar.org/paper/3af229f3da1bd24378fd8d76c88fd393b4464058) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2009.02252) · [💻 代码](https://github.com/facebookresearch/KILT) · [📊 结构化结果 JSON](../data/results/kilt.json) · [📚 引用 969](https://www.semanticscholar.org/paper/3af229f3da1bd24378fd8d76c88fd393b4464058) |
 | **相关评测** | [HotpotQA](hotpotqa.md) · [BEIR](beir.md) · [BrowseComp-Plus](browsecomp-plus.md) · [CRAG](crag.md) |
 <!-- BENCHMARK-CARD:END -->
 

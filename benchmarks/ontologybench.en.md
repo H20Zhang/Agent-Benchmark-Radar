@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-08` |
 | **Core Focus** | Tests whether dense retrieval satisfies ontology-defined concepts, relations and conjunctive phenotype constraints rather than semantic similarity alone. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.08174) · [💻 Code](https://github.com/cindyzhangxy/OntologyBench) · [📦 Data](https://huggingface.co/datasets/cxyzhang/OntologyBench) · [📊 Results JSON](../data/results/ontologybench.json) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.08174) · [💻 Code](https://github.com/cindyzhangxy/OntologyBench) · [📦 Data](https://huggingface.co/datasets/cxyzhang/OntologyBench) · [📊 Results JSON](../data/results/ontologybench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/1a2f185b8dc6fc634d02effac33863fe191753b8) |
 | **Related Benchmarks** | [Q2D-Web](q2d-web.en.md) · [BRIGHT](bright.en.md) · [BEIR](beir.en.md) · [KILT](kilt.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

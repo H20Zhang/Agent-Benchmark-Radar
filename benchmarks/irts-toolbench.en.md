@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-06-13†` |
 | **Core Focus** | Evaluates tool-grounded question answering over irregularly sampled time series with asynchronous observations, informative observation gaps, and varying frequencies. |
 | **Evaluation Facets** | `End-to-end analytics` · `Answer quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.15107) · [💻 Code](https://github.com/SanhornC/IRTS-ToolBench) · [📊 Results JSON](../data/results/irts-toolbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/db7f79b56c8dbb846510867063c07a20bdd29b23) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.15107) · [💻 Code](https://github.com/SanhornC/IRTS-ToolBench) · [📊 Results JSON](../data/results/irts-toolbench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/db7f79b56c8dbb846510867063c07a20bdd29b23) |
 | **Related Benchmarks** | [DA-Code](da-code.en.md) · [DataClawBench](dataclawbench.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [StatABench](statabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

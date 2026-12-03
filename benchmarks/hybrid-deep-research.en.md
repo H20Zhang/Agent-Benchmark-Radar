@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-06` |
 | **Core Focus** | Tests whether agents preserve entities, filters and candidate sets while composing SQL database queries with web evidence. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.09410) · [💻 Code](https://github.com/Snowflake-AI-Research/HybridDeepResearch) · [📦 Data](https://huggingface.co/datasets/Snowflake/HybridDeepResearch) · [📊 Results JSON](../data/results/hybrid-deep-research.json) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.09410) · [💻 Code](https://github.com/Snowflake-AI-Research/HybridDeepResearch) · [📦 Data](https://huggingface.co/datasets/Snowflake/HybridDeepResearch) · [📊 Results JSON](../data/results/hybrid-deep-research.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/a4e6a6812edb04784b020292a6fbdf4a4a1e5c8c) |
 | **Related Benchmarks** | [DataClawBench](dataclawbench.en.md) · [MLE-bench](mle-bench.en.md) · [Spider](spider.en.md) · [BIRD](bird.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-03-12†` |
 | **Core Focus** | Introduces customizable end-to-end functional evaluations for conversational time-series agents, emphasizing domain-specific, stateful, and incident-specific queries. |
 | **Evaluation Facets** | `End-to-end analytics` · `Conversation and long histories` · `Code and research workspaces` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.12483) · [📦 Data](https://huggingface.co/datasets/RockfishData/TimeSeriesAgentEvals) · [📊 Results JSON](../data/results/agentfuel.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/310cc57e018fec7b41ac9ffa95ef04fe7bea432b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.12483) · [📦 Data](https://huggingface.co/datasets/RockfishData/TimeSeriesAgentEvals) · [📊 Results JSON](../data/results/agentfuel.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/310cc57e018fec7b41ac9ffa95ef04fe7bea432b) |
 | **Related Benchmarks** | [DSAEval](dsaeval.en.md) · [Spider 2.0](spider-2.en.md) · [DAComp](dacomp.en.md) · [DataSpace](dataspace.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
