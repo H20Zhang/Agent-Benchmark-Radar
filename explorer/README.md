@@ -4,6 +4,9 @@ Zero-build, zero-dependency, bilingual (**English / 简体中文**), Light/Dark 
 
 零构建、零外部依赖、支持 **English / 简体中文** 与浅色/深色主题自适应的 **Agent Benchmark Radar** 静态交互式评测浏览器。
 
+- **Live Web App (English):** https://h20zhang.github.io/Agent-Benchmark-Radar/
+- **在线交互网页（简体中文）：** https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh
+
 ---
 
 ## Quick Local Preview / 一行命令本地预览

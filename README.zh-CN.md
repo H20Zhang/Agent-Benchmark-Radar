@@ -13,6 +13,7 @@
 </picture>
 
 [![English](https://img.shields.io/badge/Language-English-0F172A?style=flat-square&labelColor=334155)](README.md)
+[![Live Explorer](https://img.shields.io/badge/Live%20Web-Explorer-0EA5E9?style=flat-square&labelColor=1E293B)](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh)
 [![Benchmarks](https://img.shields.io/badge/Benchmarks-153-4F46E5?style=flat-square&labelColor=1E293B)](#all-benchmarks)
 [![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-2026--11--17-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.md)
 [![Validate](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml/badge.svg)](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml)
@@ -22,7 +23,7 @@
 **哪些 LLM Agent 基准已经饱和、哪些仍待攻克？** 按饱和度、发布时间与模型 × 基准 SOTA，一站追踪三大领域 153 个评测基准。
 
 **视图切换：** **🎯 按饱和度分组** · [🔥 前沿未解 <50% (46)](views/frontier.zh-CN.md) · [📅 按时间倒序 (153)](library/timeline.md) · [📈 按热度/引用排序](views/most-tested.zh-CN.md) · [⚙️ 开源可执行 (24)](library/by-facet.md)<br />
-**矩阵与工具：** [🧩 模型 × 基准 SOTA](matrix/model-x-benchmark.zh-CN.md) · [🔬 论文方法图谱](matrix/method-adoption.zh-CN.md) · [🔭 研究空缺与全景](docs/opportunities.md) · [🧭 交互看板](explorer/README.md)<br />
+**矩阵与工具：** [🧩 模型 × 基准 SOTA](matrix/model-x-benchmark.zh-CN.md) · [🔬 论文方法图谱](matrix/method-adoption.zh-CN.md) · [🔭 研究空缺与全景](docs/opportunities.md) · [🌐 在线交互网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh)<br />
 **本页直达：** [🟣 Agent Memory (57)](#registry-memory) · [🟢 RAG / Agentic Retrieval (56)](#registry-rag) · [🟠 Data Agents (40)](#registry-data)
 
 </div>
@@ -313,7 +314,7 @@
 | [**📈 按评测热度与引用排序**](views/most-tested.zh-CN.md) | Top 50 评测最热 + Top 50 最高引用 | 预排序对比社区最常评测的活跃基准与学术高引经典基石 |
 | [**模型 × 基准 SOTA 矩阵**](matrix/model-x-benchmark.zh-CN.md) | 80 基准 × 8 模型族 · 102 独立模型 | 按三领域展开完整模型家族 SOTA 矩阵与单模型评测覆盖排行，每格直达原论文出处 |
 | [**论文方法采用与进展图谱**](matrix/method-adoption.zh-CN.md) | 150 基准 · 1247 条成绩 · 383 种方法 | 追踪跨基准论文方法覆盖广度，以及全部 150 个基准的首发基线、最佳记录与独立图表 |
-| [**零构建交互式评测看板**](explorer/README.md) | 本地 / GitHub Pages 零依赖 Web 看板 | 即时多维搜索筛选、交互式 SOTA 热力矩阵、单基准柱状图可视化与详情抽屉 |
+| [**🌐 在线交互网页（GitHub Pages）**](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) | 零构建静态 Web 看板（[离线运行说明](explorer/README.md)） | 自由搜索、多维饱和度筛选、交互式 Model × Benchmark 热力图与单基准成绩可视化 |
 | [**按研究问题选评测**](library/evaluation-recipes.md) | 15 个评测组合 | 按研究主张给出 Core 与 Complement 组合、适用边界及下一步验证 |
 | [**多维标签与可执行索引**](library/by-facet.md) | 131 项已标注 · 24 项开源可执行 | 按验证方式、评测环境、评测目标与领域能力交叉检索 |
 | [**研究空缺、前沿迁移与谱系**](docs/opportunities.md) | 6 项空缺 · 3 项迁移 · 3 领域谱系 | 梳理尚未被充分评测的问题坐标、结构性变化与演进脉络 |
@@ -327,6 +328,6 @@
 
 ---
 
-README 现为主阅读入口；独立网站已停用。 [收录规则](CURATION.md) · [日期与证据规范](SCHEMA.md) · [贡献指南](CONTRIBUTING.md) · [维护说明](docs/README_PUBLICATION.md)
+README 为主注册表入口，同时提供[在线交互网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh)（零构建 GitHub Pages）。 [收录规则](CURATION.md) · [日期与证据规范](SCHEMA.md) · [贡献指南](CONTRIBUTING.md) · [维护说明](docs/README_PUBLICATION.md)
 
 [回到顶部](#top)

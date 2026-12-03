@@ -130,8 +130,6 @@ def validate_timeline(tl_zh, tl_en, records):
         def fail(message, _filename=filename):
             errors.append(f'{_filename}: {message}')
 
-        if 'h20zhang.github.io/Agent-Benchmark-Radar' in text:
-            fail('retired website link returned')
         ids = ANCHOR.findall(text)
         if len(ids) != len(set(ids)):
             fail('duplicate local anchors')
@@ -189,8 +187,6 @@ def validate(zh, en, records):
         def fail(message, _filename=filename):
             errors.append(f'{_filename}: {message}')
 
-        if 'h20zhang.github.io/Agent-Benchmark-Radar' in text:
-            fail('retired website link returned')
         for word in ('## 最新条目深读', '## Three Areas', '## 三个方向的演化'):
             if word in text:
                 fail('retired reader surface returned: ' + word)

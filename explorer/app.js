@@ -849,8 +849,18 @@ function stageLabel(role) {
   return t(`stages.${role || 'frontier'}`);
 }
 
+const GITHUB_BLOB_BASE = 'https://github.com/H20Zhang/Agent-Benchmark-Radar/blob/main/';
+
+function repoDocHref(relPath) {
+  const host = typeof window !== 'undefined' && window.location ? window.location.hostname : '';
+  if (host.endsWith('github.io')) {
+    return `${GITHUB_BLOB_BASE}${relPath}`;
+  }
+  return `../${relPath}`;
+}
+
 function notePath(id, lang = state.lang) {
-  return `../benchmarks/${encodeURIComponent(id)}${lang === 'en' ? '.en' : ''}.md`;
+  return repoDocHref(`benchmarks/${encodeURIComponent(id)}${lang === 'en' ? '.en' : ''}.md`);
 }
 
 function rawResultPath(id) {
@@ -1167,7 +1177,7 @@ function setLang(lang, updateUrl = true) {
 
   const readmeLink = document.getElementById('readme-link');
   if (readmeLink) {
-    readmeLink.href = state.lang === 'zh' ? '../README.zh-CN.md' : '../README.md';
+    readmeLink.href = repoDocHref(state.lang === 'zh' ? 'README.zh-CN.md' : 'README.md');
   }
 
   applyStaticI18n();

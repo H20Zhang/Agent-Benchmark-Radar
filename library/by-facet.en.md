@@ -2,7 +2,7 @@
 # Multi-Dimension Facet & Executable Index
 
 **Views:** [🎯 By Saturation](../README.md) · [🔥 Frontier <50% (46)](../views/frontier.md) · [📅 By Time (153)](../library/timeline.en.md) · [📈 Most Tested & Cited](../views/most-tested.md) · **⚙️ Open & Executable (24)**<br />
-**Matrices & Tools:** [🧩 Model × Benchmark](../matrix/model-x-benchmark.md) · [🔬 Method Adoption](../matrix/method-adoption.md) · [🔭 Opportunities](../docs/opportunities.en.md) · [🧭 Explorer](../explorer/README.md) · [简体中文](by-facet.md)
+**Matrices & Tools:** [🧩 Model × Benchmark](../matrix/model-x-benchmark.md) · [🔬 Method Adoption](../matrix/method-adoption.md) · [🔭 Opportunities](../docs/opportunities.en.md) · [🌐 Live Web Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](by-facet.md)
 
 > [!NOTE]
 > **131 / 153** benchmarks currently carry structured facet annotations (22 remaining records await facet tagging and are listed in the main README). Facets narrow candidate selection and do not replace protocol review.

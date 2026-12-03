@@ -2,7 +2,7 @@
 # 🔥 前沿未解基准（饱和度 <50% · 共 46 项）
 
 **视图切换：** [🎯 按饱和度分组](../README.zh-CN.md) · **🔥 前沿未解 <50% (46)** · [📅 按时间倒序 (153)](../library/timeline.md) · [📈 按热度/引用排序](../views/most-tested.zh-CN.md) · [⚙️ 开源可执行 (24)](../library/by-facet.md)<br />
-**矩阵与工具：** [🧩 模型 × 基准 SOTA](../matrix/model-x-benchmark.zh-CN.md) · [🔬 论文方法图谱](../matrix/method-adoption.zh-CN.md) · [🔭 研究空缺与全景](../docs/opportunities.md) · [🧭 交互看板](../explorer/README.md) · [English](frontier.md)
+**矩阵与工具：** [🧩 模型 × 基准 SOTA](../matrix/model-x-benchmark.zh-CN.md) · [🔬 论文方法图谱](../matrix/method-adoption.zh-CN.md) · [🔭 研究空缺与全景](../docs/opportunities.md) · [🌐 在线交互网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](frontier.md)
 
 🟣 12 Agent Memory · 🟢 20 RAG / Agentic Retrieval · 🟠 14 Data Agents · **24** 🆕 近 6 月新发 · **34** 💻 开源代码
 

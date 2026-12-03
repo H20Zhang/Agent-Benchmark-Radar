@@ -1,10 +1,74 @@
-name: Website retired — README is primary
+name: Deploy Zero-Build Explorer to GitHub Pages
+
 on:
+  push:
+    branches: [main]
+    paths:
+      - explorer/**
+      - data/**
+      - assets/**
+      - exports/**
+      - llms.txt
+      - .github/workflows/pages.yml
   workflow_dispatch:
+
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  notice:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'Website publication is disabled. Existing URLs only redirect to the GitHub README. See docs/README_PUBLICATION.md.'
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble zero-build static site artifact
+        shell: bash
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp -R explorer data assets exports _site/
+          cp llms.txt _site/llms.txt
+          touch _site/.nojekyll
+          cat <<'EOF' > _site/index.html
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Agent Benchmark Radar — Interactive Explorer</title>
+            <meta name="description" content="Which LLM Agent benchmarks are saturated — and which are still unsolved? Track 153+ Memory, RAG & Data Agent benchmarks with live saturation bars, Model x Benchmark SOTA & method adoption." />
+            <script>
+              (function () {
+                var target = './explorer/' + (window.location.search || '') + (window.location.hash || '');
+                window.location.replace(target);
+              })();
+            </script>
+            <meta http-equiv="refresh" content="0;url=explorer/" />
+          </head>
+          <body>
+            <p>Redirecting to <a href="./explorer/">Agent Benchmark Radar Explorer</a>…</p>
+          </body>
+          </html>
+          EOF
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

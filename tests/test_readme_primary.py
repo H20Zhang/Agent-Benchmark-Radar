@@ -114,7 +114,6 @@ class ReadmePrimary(unittest.TestCase):
             self.assertNotIn("```mermaid", text)
             self.assertNotIn("RESULT-SNAPSHOTS:START", text)
             self.assertNotIn("TABLE-FIRST:RECENT:START", text)
-            self.assertNotIn("h20zhang.github.io/Agent-Benchmark-Radar", text)
 
     def test_both_languages_keep_the_same_month_jumps(self):
         tl_zh_path = ROOT / "library/timeline.md"

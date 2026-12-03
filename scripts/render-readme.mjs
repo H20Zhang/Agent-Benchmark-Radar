@@ -293,6 +293,8 @@ function identity(x,lang,prefix='') { return `[${clean(x.name)}](${note(x,lang,p
 function pictureWithPrefix(name,lang,alt,prefix='') {
   return `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="${prefix}assets/${name}-${lang}-dark.svg" />\n  <source media="(prefers-color-scheme: light)" srcset="${prefix}assets/${name}-${lang}-light.svg" />\n  <img alt="${alt}" src="${prefix}assets/${name}-${lang}-light.svg" width="100%" />\n</picture>`;
 }
+const LIVE_EXPLORER_URL='https://h20zhang.github.io/Agent-Benchmark-Radar/';
+const liveExplorerHref=(lang)=>lang==='zh'?`${LIVE_EXPLORER_URL}?lang=zh`:LIVE_EXPLORER_URL;
 function viewSwitcher(lang,active,prefix='',langSwitch='') {
   const zh=lang==='zh';
   const frontierCount=records.filter(x=>getSaturationTier(evalBenchmarks[x.id])==='frontier').length;
@@ -308,12 +310,9 @@ function viewSwitcher(lang,active,prefix='',langSwitch='') {
     item('model-matrix',zh?'🧩 模型 × 基准 SOTA':'🧩 Model × Benchmark',modelMatrixFile(lang,prefix)),
     item('method-adoption',zh?'🔬 论文方法图谱':'🔬 Method Adoption',adoptionFile(lang,prefix)),
     item('opportunities',zh?'🔭 研究空缺与全景':'🔭 Opportunities',oppFile(lang,prefix)),
-    `[🧭 ${zh?'交互看板':'Explorer'}](${prefix}explorer/README.md)`,
+    `[🌐 ${zh?'在线交互网页':'Live Web Explorer'}](${liveExplorerHref(lang)})`,
     ...(langSwitch?[langSwitch]:[]),
   ].join(' · ');
-  if(prefix==='') {
-    return `${zh?'**视图切换：**':'**Views:**'} ${row1}<br />\n${zh?'**矩阵与工具：**':'**Matrices & Tools:**'} ${row2}`;
-  }
   return `${zh?'**视图切换：**':'**Views:**'} ${row1}<br />\n${zh?'**矩阵与工具：**':'**Matrices & Tools:**'} ${row2}`;
 }
 function intro(lang) {
@@ -325,6 +324,7 @@ function intro(lang) {
   const langBadge=zh
     ? `[![English](https://img.shields.io/badge/Language-English-0F172A?style=flat-square&labelColor=334155)](README.md)`
     : `[![简体中文](https://img.shields.io/badge/Language-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0F172A?style=flat-square&labelColor=334155)](README.zh-CN.md)`;
+  const webBadge=`[![Live Explorer](https://img.shields.io/badge/Live%20Web-Explorer-0EA5E9?style=flat-square&labelColor=1E293B)](${liveExplorerHref(lang)})`;
   const countBadge=`[![Benchmarks](https://img.shields.io/badge/Benchmarks-${records.length}-4F46E5?style=flat-square&labelColor=1E293B)](#all-benchmarks)`;
   const scanBadgeMd=`[![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-${scanBadge}-0D9488?style=flat-square&labelColor=1E293B)](${timelineFile(lang)})`;
   const ciBadge=`[![Validate](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml/badge.svg)](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml)`;
@@ -350,6 +350,7 @@ ${topLangBar}
 ${pictureWithPrefix('hero',lang,heroAlt)}
 
 ${langBadge}
+${webBadge}
 ${countBadge}
 ${scanBadgeMd}
 ${ciBadge}
@@ -434,7 +435,7 @@ function further(lang) {
         `| [**📈 按评测热度与引用排序**](${mostTestedFile('zh')}) | Top 50 评测最热 + Top 50 最高引用 | 预排序对比社区最常评测的活跃基准与学术高引经典基石 |`,
         `| [**模型 × 基准 SOTA 矩阵**](${modelMatrixFile('zh')}) | ${withGroupCount} 基准 × ${matrixGroups.length} 模型族 · ${evalTotals.unique_models} 独立模型 | 按三领域展开完整模型家族 SOTA 矩阵与单模型评测覆盖排行，每格直达原论文出处 |`,
         `| [**论文方法采用与进展图谱**](${adoptionFile('zh')}) | ${evalTotals.benchmarks_with_results} 基准 · ${evalTotals.total_entries} 条成绩 · ${evalTotals.unique_methods} 种方法 | 追踪跨基准论文方法覆盖广度，以及全部 ${evalTotals.benchmarks_with_results} 个基准的首发基线、最佳记录与独立图表 |`,
-        `| [**零构建交互式评测看板**](explorer/README.md) | 本地 / GitHub Pages 零依赖 Web 看板 | 即时多维搜索筛选、交互式 SOTA 热力矩阵、单基准柱状图可视化与详情抽屉 |`,
+        `| [**🌐 在线交互网页（GitHub Pages）**](${liveExplorerHref('zh')}) | 零构建静态 Web 看板（[离线运行说明](explorer/README.md)） | 自由搜索、多维饱和度筛选、交互式 Model × Benchmark 热力图与单基准成绩可视化 |`,
         `| [**按研究问题选评测**](library/evaluation-recipes.md) | ${recipes.length} 个评测组合 | 按研究主张给出 Core 与 Complement 组合、适用边界及下一步验证 |`,
         `| [**多维标签与可执行索引**](library/by-facet.md) | ${facetedRecords.length} 项已标注 · ${openExecutableRecords.length} 项开源可执行 | 按验证方式、评测环境、评测目标与领域能力交叉检索 |`,
         `| [**研究空缺、前沿迁移与谱系**](docs/opportunities.md) | ${opportunities.length} 项空缺 · ${frontierShifts.length} 项迁移 · 3 领域谱系 | 梳理尚未被充分评测的问题坐标、结构性变化与演进脉络 |`,
@@ -450,7 +451,7 @@ function further(lang) {
         `| [**📈 Most Tested & Most Cited**](${mostTestedFile('en')}) | Top 50 evaluated + Top 50 cited | Pre-sorted views ranking community evaluation activity and citation landmarks |`,
         `| [**Model × Benchmark SOTA Matrix**](${modelMatrixFile('en')}) | ${withGroupCount} benchmarks × ${matrixGroups.length} model families · ${evalTotals.unique_models} models | Full three-domain model-family SOTA matrices and individual model coverage leaderboard with primary sources |`,
         `| [**Paper / Method Adoption & Progress**](${adoptionFile('en')}) | ${evalTotals.benchmarks_with_results} benchmarks · ${evalTotals.total_entries} recorded results · ${evalTotals.unique_methods} methods | Cross-benchmark method adoption atlas plus per-benchmark launch baselines, best scores, and charts |`,
-        `| [**Interactive Zero-Build Explorer**](explorer/README.md) | Local / GitHub Pages zero-dependency web app | Interactive search, multi-facet filters, clickable SOTA matrix, and per-benchmark score visualizer |`,
+        `| [**🌐 Live Web Explorer (GitHub Pages)**](${liveExplorerHref('en')}) | Zero-build static web app ([local guide](explorer/README.md)) | Free-form search, saturation filters, interactive SOTA matrix, and per-benchmark score visualizer |`,
         `| [**Evaluation recipes**](library/evaluation-recipes.en.md) | ${recipes.length} suites | Core and Complement suites by research claim, with claim boundaries and next validations |`,
         `| [**Multi-dimension facet index**](library/by-facet.en.md) | ${facetedRecords.length} tagged · ${openExecutableRecords.length} open & executable | Cross-slice by evaluator type, environment, objective, and domain capabilities |`,
         `| [**Opportunities, shifts & genealogy**](docs/opportunities.en.md) | ${opportunities.length} gaps · ${frontierShifts.length} shifts · 3-area atlas | Open evaluation coordinates, structural frontier shifts, and foundation-to-frontier lineage |`,
@@ -484,7 +485,7 @@ ${familyLine}
 
 ---
 
-${zh?'README 现为主阅读入口；独立网站已停用。':'The README is the primary reading surface; the standalone website is retired.'} ${governanceLinks}
+${zh?`README 为主注册表入口，同时提供[在线交互网页](${liveExplorerHref('zh')})（零构建 GitHub Pages）。`:`The README is the primary registry surface, paired with the [Live Web Explorer](${liveExplorerHref('en')}) (zero-build GitHub Pages).`} ${governanceLinks}
 
 ${back(lang)}`;
 }

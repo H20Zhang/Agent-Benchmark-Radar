@@ -13,6 +13,7 @@
 </picture>
 
 [![简体中文](https://img.shields.io/badge/Language-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0F172A?style=flat-square&labelColor=334155)](README.zh-CN.md)
+[![Live Explorer](https://img.shields.io/badge/Live%20Web-Explorer-0EA5E9?style=flat-square&labelColor=1E293B)](https://h20zhang.github.io/Agent-Benchmark-Radar/)
 [![Benchmarks](https://img.shields.io/badge/Benchmarks-153-4F46E5?style=flat-square&labelColor=1E293B)](#all-benchmarks)
 [![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-2026--11--17-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.en.md)
 [![Validate](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml/badge.svg)](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml)
@@ -22,7 +23,7 @@
 **Which LLM Agent benchmarks are saturated — and which are still unsolved?** Track 153 benchmarks across Memory, RAG & Data Agents by saturation, release time, and Model × Benchmark SOTA.
 
 **Views:** **🎯 By Saturation** · [🔥 Frontier <50% (46)](views/frontier.md) · [📅 By Time (153)](library/timeline.en.md) · [📈 Most Tested & Cited](views/most-tested.md) · [⚙️ Open & Executable (24)](library/by-facet.en.md)<br />
-**Matrices & Tools:** [🧩 Model × Benchmark](matrix/model-x-benchmark.md) · [🔬 Method Adoption](matrix/method-adoption.md) · [🔭 Opportunities](docs/opportunities.en.md) · [🧭 Explorer](explorer/README.md)<br />
+**Matrices & Tools:** [🧩 Model × Benchmark](matrix/model-x-benchmark.md) · [🔬 Method Adoption](matrix/method-adoption.md) · [🔭 Opportunities](docs/opportunities.en.md) · [🌐 Live Web Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/)<br />
 **Jump on page:** [🟣 Agent Memory (57)](#registry-memory) · [🟢 RAG / Agentic Retrieval (56)](#registry-rag) · [🟠 Data Agents (40)](#registry-data)
 
 </div>
@@ -313,7 +314,7 @@
 | [**📈 Most Tested & Most Cited**](views/most-tested.md) | Top 50 evaluated + Top 50 cited | Pre-sorted views ranking community evaluation activity and citation landmarks |
 | [**Model × Benchmark SOTA Matrix**](matrix/model-x-benchmark.md) | 80 benchmarks × 8 model families · 102 models | Full three-domain model-family SOTA matrices and individual model coverage leaderboard with primary sources |
 | [**Paper / Method Adoption & Progress**](matrix/method-adoption.md) | 150 benchmarks · 1247 recorded results · 383 methods | Cross-benchmark method adoption atlas plus per-benchmark launch baselines, best scores, and charts |
-| [**Interactive Zero-Build Explorer**](explorer/README.md) | Local / GitHub Pages zero-dependency web app | Interactive search, multi-facet filters, clickable SOTA matrix, and per-benchmark score visualizer |
+| [**🌐 Live Web Explorer (GitHub Pages)**](https://h20zhang.github.io/Agent-Benchmark-Radar/) | Zero-build static web app ([local guide](explorer/README.md)) | Free-form search, saturation filters, interactive SOTA matrix, and per-benchmark score visualizer |
 | [**Evaluation recipes**](library/evaluation-recipes.en.md) | 15 suites | Core and Complement suites by research claim, with claim boundaries and next validations |
 | [**Multi-dimension facet index**](library/by-facet.en.md) | 131 tagged · 24 open & executable | Cross-slice by evaluator type, environment, objective, and domain capabilities |
 | [**Opportunities, shifts & genealogy**](docs/opportunities.en.md) | 6 gaps · 3 shifts · 3-area atlas | Open evaluation coordinates, structural frontier shifts, and foundation-to-frontier lineage |
@@ -327,6 +328,6 @@
 
 ---
 
-The README is the primary reading surface; the standalone website is retired. [Curation](CURATION.md) · [Schema](SCHEMA.md) · [Contributing](CONTRIBUTING.md) · [Maintenance](docs/README_PUBLICATION.md)
+The README is the primary registry surface, paired with the [Live Web Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) (zero-build GitHub Pages). [Curation](CURATION.md) · [Schema](SCHEMA.md) · [Contributing](CONTRIBUTING.md) · [Maintenance](docs/README_PUBLICATION.md)
 
 [Back to top](#top)

@@ -15,15 +15,16 @@ STANDALONE_LIB_MODULES = (
 
 
 class WebPublicationContractTest(unittest.TestCase):
-    def test_pages_workflow_cannot_republish_the_app(self):
+    def test_pages_workflow_deploys_zero_build_explorer_only(self):
         text = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
         self.assertIn("workflow_dispatch", text)
+        self.assertIn("actions/deploy-pages", text)
+        self.assertIn("cp -R explorer data assets exports _site/", text)
         for forbidden in (
-            "  push:",
             "withastro/action",
-            "actions/deploy-pages",
-            "pages: write",
-            "contents: write",
+            "npm run build",
+            "npm ci",
+            "web/",
         ):
             self.assertNotIn(forbidden, text)
 
@@ -37,7 +38,7 @@ class WebPublicationContractTest(unittest.TestCase):
     def test_readmes_are_self_contained_primary_reading_surfaces(self):
         for readme_name, suffix in (("README.zh-CN.md", ""), ("README.md", ".en")):
             text = (ROOT / readme_name).read_text(encoding="utf-8")
-            self.assertNotIn(SITE_URL, text)
+            self.assertIn(SITE_URL, text)
             for area in ("agent-memory", "rag", "data-agent"):
                 self.assertIn(f"TABLE-FIRST:AREA:{area}:START", text)
             self.assertIn(f"benchmarks/locomo{suffix}.md", text)

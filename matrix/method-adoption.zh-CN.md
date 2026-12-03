@@ -2,7 +2,7 @@
 # 论文方法采用图谱与基准进展总览
 
 **视图切换：** [🎯 按饱和度分组](../README.zh-CN.md) · [🔥 前沿未解 <50% (46)](../views/frontier.zh-CN.md) · [📅 按时间倒序 (153)](../library/timeline.md) · [📈 按热度/引用排序](../views/most-tested.zh-CN.md) · [⚙️ 开源可执行 (24)](../library/by-facet.md)<br />
-**矩阵与工具：** [🧩 模型 × 基准 SOTA](../matrix/model-x-benchmark.zh-CN.md) · **🔬 论文方法图谱** · [🔭 研究空缺与全景](../docs/opportunities.md) · [🧭 交互看板](../explorer/README.md) · [English](method-adoption.md)
+**矩阵与工具：** [🧩 模型 × 基准 SOTA](../matrix/model-x-benchmark.zh-CN.md) · **🔬 论文方法图谱** · [🔭 研究空缺与全景](../docs/opportunities.md) · [🌐 在线交互网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](method-adoption.md)
 
 > [!NOTE]
 > **范围与证据边界：** 本页基于 `data/eval-summary.json` 汇总 **150 / 153** 个含结构化结果基准上的 **1247** 条评测记录与 **383** 种方法/框架。所有成绩均保留原生主轨道指标（`↓` 表示越低越好）并直达原始论文、官方榜单或第三方复现出处；覆盖基准数反映收录广度而非综合排名。

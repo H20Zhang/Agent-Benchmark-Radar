@@ -2,7 +2,7 @@
 # 多维标签与可执行索引
 
 **视图切换：** [🎯 按饱和度分组](../README.zh-CN.md) · [🔥 前沿未解 <50% (46)](../views/frontier.zh-CN.md) · [📅 按时间倒序 (153)](../library/timeline.md) · [📈 按热度/引用排序](../views/most-tested.zh-CN.md) · **⚙️ 开源可执行 (24)**<br />
-**矩阵与工具：** [🧩 模型 × 基准 SOTA](../matrix/model-x-benchmark.zh-CN.md) · [🔬 论文方法图谱](../matrix/method-adoption.zh-CN.md) · [🔭 研究空缺与全景](../docs/opportunities.md) · [🧭 交互看板](../explorer/README.md) · [English](by-facet.en.md)
+**矩阵与工具：** [🧩 模型 × 基准 SOTA](../matrix/model-x-benchmark.zh-CN.md) · [🔬 论文方法图谱](../matrix/method-adoption.zh-CN.md) · [🔭 研究空缺与全景](../docs/opportunities.md) · [🌐 在线交互网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](by-facet.en.md)
 
 > [!NOTE]
 > 当前已有 **131 / 153** 个基准完成多维标签标注（其余 22 项待补充标注，仍可在主 README 完整列表中浏览）。标签用于快速缩小候选集合，不替代对原始协议的核对。
