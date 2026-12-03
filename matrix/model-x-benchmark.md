@@ -1,7 +1,8 @@
 <a id="top"></a>
 # Model × Benchmark SOTA Matrix
 
-[Back to main README](../README.md#flagship-overview) · [简体中文](model-x-benchmark.zh-CN.md) · [Last 6m Timeline](../library/timeline.en.md) · [Method Adoption](method-adoption.md) · [Result Sources](../library/results.en.md) · [Facet Index](../library/by-facet.en.md) · [Interactive Explorer](../explorer/README.md)
+**Views:** [🎯 By Saturation](../README.md) · [🔥 Frontier <50% (46)](../views/frontier.md) · [📅 By Time (153)](../library/timeline.en.md) · [📈 Most Tested & Cited](../views/most-tested.md) · [⚙️ Open & Executable (24)](../library/by-facet.en.md)<br />
+**Matrices & Tools:** **🧩 Model × Benchmark** · [🔬 Method Adoption](../matrix/method-adoption.md) · [🔭 Opportunities](../docs/opportunities.en.md) · [🧭 Explorer](../explorer/README.md) · [简体中文](model-x-benchmark.zh-CN.md)
 
 > [!NOTE]
 > **Comparability rules:** Each cell shows the **highest recorded score using that backbone model family** on the benchmark's primary comparable track and native metric (`↓` marks lower-is-better). `—` means not yet recorded (never zero). Click any method or model label to verify the primary source paper or official board; scores are never averaged across incompatible protocols.

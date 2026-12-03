@@ -1,7 +1,8 @@
 <a id="top"></a>
 # Research Opportunities, Frontier Shifts & Genealogy Atlas
 
-[Back to main README](../README.md#evaluation-frontiers) · [中文](opportunities.md) · [Last 6m Timeline](../library/timeline.en.md) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Reading guide](reading-guide.en.md) · [Evaluation recipes](../library/evaluation-recipes.en.md) · [Facet index](../library/by-facet.en.md)
+**Views:** [🎯 By Saturation](../README.md) · [🔥 Frontier <50% (46)](../views/frontier.md) · [📅 By Time (153)](../library/timeline.en.md) · [📈 Most Tested & Cited](../views/most-tested.md) · [⚙️ Open & Executable (24)](../library/by-facet.en.md)<br />
+**Matrices & Tools:** [🧩 Model × Benchmark](../matrix/model-x-benchmark.md) · [🔬 Method Adoption](../matrix/method-adoption.md) · **🔭 Opportunities** · [🧭 Explorer](../explorer/README.md) · [简体中文](opportunities.md)
 
 [Frontier Shifts (3)](#frontier-shifts) · [Open Research Opportunities (6)](#open-opportunities) · [Three-Domain Genealogy Atlas (3)](#genealogy-atlas)
 

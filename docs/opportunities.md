@@ -1,7 +1,8 @@
 <a id="top"></a>
 # 研究空缺、前沿迁移与评测谱系
 
-[返回主入口](../README.zh-CN.md#evaluation-frontiers) · [English](opportunities.en.md) · [近 6 月时间轴](../library/timeline.md) · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [论文方法图谱](../matrix/method-adoption.zh-CN.md) · [编辑阅读指南](reading-guide.md) · [评测组合](../library/evaluation-recipes.md) · [多维标签索引](../library/by-facet.md)
+**视图切换：** [🎯 按饱和度分组](../README.zh-CN.md) · [🔥 前沿未解 <50% (46)](../views/frontier.zh-CN.md) · [📅 按时间倒序 (153)](../library/timeline.md) · [📈 按热度/引用排序](../views/most-tested.zh-CN.md) · [⚙️ 开源可执行 (24)](../library/by-facet.md)<br />
+**矩阵与工具：** [🧩 模型 × 基准 SOTA](../matrix/model-x-benchmark.zh-CN.md) · [🔬 论文方法图谱](../matrix/method-adoption.zh-CN.md) · **🔭 研究空缺与全景** · [🧭 交互看板](../explorer/README.md) · [English](opportunities.en.md)
 
 [前沿结构迁移 (3)](#frontier-shifts) · [开放研究空缺 (6)](#open-opportunities) · [三领域演进谱系 (3)](#genealogy-atlas)
 

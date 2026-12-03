@@ -21,8 +21,9 @@
 
 按**饱和度**与**发布时间**快速定位 Agent 评测基准，直达论文、代码、成绩进展与双语解读。
 
-**🎯 按饱和度（当前页）** · [📅 按时间（全部 153 项）](library/timeline.md) · [🧩 模型 × 基准矩阵](matrix/model-x-benchmark.zh-CN.md) · [🔬 论文方法图谱](matrix/method-adoption.zh-CN.md) · [🧭 交互看板](explorer/README.md)<br />
-[🟣 Agent Memory (57)](#registry-memory) · [🟢 RAG / Agentic Retrieval (56)](#registry-rag) · [🟠 Data Agents (40)](#registry-data) · [多维标签](library/by-facet.md) · [研究空缺](docs/opportunities.md)
+**视图切换：** **🎯 按饱和度分组** · [🔥 前沿未解 <50% (46)](views/frontier.zh-CN.md) · [📅 按时间倒序 (153)](library/timeline.md) · [📈 按热度/引用排序](views/most-tested.zh-CN.md) · [⚙️ 开源可执行 (24)](library/by-facet.md)<br />
+**矩阵与工具：** [🧩 模型 × 基准 SOTA](matrix/model-x-benchmark.zh-CN.md) · [🔬 论文方法图谱](matrix/method-adoption.zh-CN.md) · [🔭 研究空缺与全景](docs/opportunities.md) · [🧭 交互看板](explorer/README.md)<br />
+**本页直达：** [🟣 Agent Memory (57)](#registry-memory) · [🟢 RAG / Agentic Retrieval (56)](#registry-rag) · [🟠 Data Agents (40)](#registry-data)
 
 </div>
 
@@ -307,7 +308,9 @@
 
 | 阅读与导出入口 | 覆盖范围 | 说明 |
 |---|---|---|
-| [**按发布时间浏览全部基准**](library/timeline.md) | 全部 153 项（近 6 月按月 + 历史按年） | 与首页完全一致的 6 列饱和度评分表，一键在「按饱和度」与「按时间」间切换 |
+| [**🔥 前沿未解（<50% 饱和度）**](views/frontier.zh-CN.md) | 46 个基准 | 预过滤全部低饱和前沿难题，按最难优先排序（2% → 47%），一眼锁定高空间研究方向 |
+| [**📅 按发布时间浏览全部基准**](library/timeline.md) | 全部 153 项（近 6 月按月 + 历史按年） | 与首页完全一致的 6 列饱和度评分表，一键在「按饱和度」与「按时间」间切换 |
+| [**📈 按评测热度与引用排序**](views/most-tested.zh-CN.md) | Top 50 评测最热 + Top 50 最高引用 | 预排序对比社区最常评测的活跃基准与学术高引经典基石 |
 | [**模型 × 基准 SOTA 矩阵**](matrix/model-x-benchmark.zh-CN.md) | 80 基准 × 8 模型族 · 102 独立模型 | 按三领域展开完整模型家族 SOTA 矩阵与单模型评测覆盖排行，每格直达原论文出处 |
 | [**论文方法采用与进展图谱**](matrix/method-adoption.zh-CN.md) | 150 基准 · 1247 条成绩 · 383 种方法 | 追踪跨基准论文方法覆盖广度，以及全部 150 个基准的首发基线、最佳记录与独立图表 |
 | [**零构建交互式评测看板**](explorer/README.md) | 本地 / GitHub Pages 零依赖 Web 看板 | 即时多维搜索筛选、交互式 SOTA 热力矩阵、单基准柱状图可视化与详情抽屉 |

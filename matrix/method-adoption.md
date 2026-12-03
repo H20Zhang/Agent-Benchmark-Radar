@@ -1,7 +1,8 @@
 <a id="top"></a>
 # Paper / Method Adoption Atlas & Benchmark Progress
 
-[Back to main README](../README.md#flagship-overview) · [简体中文](method-adoption.zh-CN.md) · [Last 6m Timeline](../library/timeline.en.md) · [Model × Benchmark](model-x-benchmark.md) · [Result Sources](../library/results.en.md) · [Facet Index](../library/by-facet.en.md) · [Interactive Explorer](../explorer/README.md)
+**Views:** [🎯 By Saturation](../README.md) · [🔥 Frontier <50% (46)](../views/frontier.md) · [📅 By Time (153)](../library/timeline.en.md) · [📈 Most Tested & Cited](../views/most-tested.md) · [⚙️ Open & Executable (24)](../library/by-facet.en.md)<br />
+**Matrices & Tools:** [🧩 Model × Benchmark](../matrix/model-x-benchmark.md) · **🔬 Method Adoption** · [🔭 Opportunities](../docs/opportunities.en.md) · [🧭 Explorer](../explorer/README.md) · [简体中文](method-adoption.zh-CN.md)
 
 > [!NOTE]
 > **Scope & evidence boundaries:** Aggregated from `data/eval-summary.json` across **150 / 153** benchmarks with structured results, **1247** recorded entries, and **383** distinct methods/frameworks. Every score retains its native primary-track metric (`↓` = lower is better) and links directly to its original paper, leaderboard, or audit source; adoption count reflects coverage breadth, not quality rank.

@@ -1,7 +1,8 @@
 <a id="top"></a>
 # 按发布时间浏览全部基准（153 项）
 
-[🎯 按饱和度（主页）](../README.zh-CN.md#all-benchmarks) · **📅 按时间（全部 153 项）** · [English](timeline.en.md) · [🧩 模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [🔬 论文方法图谱](../matrix/method-adoption.zh-CN.md) · [多维标签索引](by-facet.md) · [🧭 交互看板](../explorer/README.md)
+**视图切换：** [🎯 按饱和度分组](../README.zh-CN.md) · [🔥 前沿未解 <50% (46)](../views/frontier.zh-CN.md) · **📅 按时间倒序 (153)** · [📈 按热度/引用排序](../views/most-tested.zh-CN.md) · [⚙️ 开源可执行 (24)](../library/by-facet.md)<br />
+**矩阵与工具：** [🧩 模型 × 基准 SOTA](../matrix/model-x-benchmark.zh-CN.md) · [🔬 论文方法图谱](../matrix/method-adoption.zh-CN.md) · [🔭 研究空缺与全景](../docs/opportunities.md) · [🧭 交互看板](../explorer/README.md) · [English](timeline.en.md)
 
 [近六个月 (80)](#recent-6m) · [2026-11](#month-2026-11) · [2026-10](#month-2026-10) · [2026-09](#month-2026-09) · [2026-08](#month-2026-08) · [2026-07](#month-2026-07) · [2026-06](#month-2026-06) · [2026-05](#month-2026-05) · [更早归档 (73)](#earlier-archive) · [2026](#year-2026) · [2025](#year-2025) · [2024](#year-2024) · [2023](#year-2023) · [2022 及更早](#year-legacy)
 

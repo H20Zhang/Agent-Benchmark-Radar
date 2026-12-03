@@ -21,8 +21,9 @@
 
 Track agent benchmarks by **saturation** and **release time**, with direct links to papers, code, SOTA progress, and bilingual notes.
 
-**🎯 By Saturation (Current)** · [📅 By Time (All 153)](library/timeline.en.md) · [🧩 Model × Benchmark](matrix/model-x-benchmark.md) · [🔬 Method Adoption](matrix/method-adoption.md) · [🧭 Explorer](explorer/README.md)<br />
-[🟣 Agent Memory (57)](#registry-memory) · [🟢 RAG / Agentic Retrieval (56)](#registry-rag) · [🟠 Data Agents (40)](#registry-data) · [Facets](library/by-facet.en.md) · [Opportunities](docs/opportunities.en.md)
+**Views:** **🎯 By Saturation** · [🔥 Frontier <50% (46)](views/frontier.md) · [📅 By Time (153)](library/timeline.en.md) · [📈 Most Tested & Cited](views/most-tested.md) · [⚙️ Open & Executable (24)](library/by-facet.en.md)<br />
+**Matrices & Tools:** [🧩 Model × Benchmark](matrix/model-x-benchmark.md) · [🔬 Method Adoption](matrix/method-adoption.md) · [🔭 Opportunities](docs/opportunities.en.md) · [🧭 Explorer](explorer/README.md)<br />
+**Jump on page:** [🟣 Agent Memory (57)](#registry-memory) · [🟢 RAG / Agentic Retrieval (56)](#registry-rag) · [🟠 Data Agents (40)](#registry-data)
 
 </div>
 
@@ -307,7 +308,9 @@ Track agent benchmarks by **saturation** and **release time**, with direct links
 
 | Surface | Coverage | Purpose |
 |---|---|---|
-| [**All Benchmarks by Release Time**](library/timeline.en.md) | All 153 benchmarks (80 recent by month + 73 earlier by year) | Identical 6-column saturation scorecard sorted newest-first — one click between By Saturation and By Time |
+| [**🔥 Frontier Unsolved (<50%)**](views/frontier.md) | 46 benchmarks | Pre-filtered open-headroom benchmarks sorted hardest-first (2% → 47%) across all three domains |
+| [**📅 All Benchmarks by Release Time**](library/timeline.en.md) | All 153 benchmarks (80 recent by month + 73 earlier by year) | Identical 6-column saturation scorecard sorted newest-first — one click between By Saturation and By Time |
+| [**📈 Most Tested & Most Cited**](views/most-tested.md) | Top 50 evaluated + Top 50 cited | Pre-sorted views ranking community evaluation activity and citation landmarks |
 | [**Model × Benchmark SOTA Matrix**](matrix/model-x-benchmark.md) | 80 benchmarks × 8 model families · 102 models | Full three-domain model-family SOTA matrices and individual model coverage leaderboard with primary sources |
 | [**Paper / Method Adoption & Progress**](matrix/method-adoption.md) | 150 benchmarks · 1247 recorded results · 383 methods | Cross-benchmark method adoption atlas plus per-benchmark launch baselines, best scores, and charts |
 | [**Interactive Zero-Build Explorer**](explorer/README.md) | Local / GitHub Pages zero-dependency web app | Interactive search, multi-facet filters, clickable SOTA matrix, and per-benchmark score visualizer |

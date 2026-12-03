@@ -291,6 +291,10 @@ class EvalV4ContractTests(unittest.TestCase):
             "matrix/model-x-benchmark.zh-CN.md",
             "matrix/method-adoption.md",
             "matrix/method-adoption.zh-CN.md",
+            "views/frontier.md",
+            "views/frontier.zh-CN.md",
+            "views/most-tested.md",
+            "views/most-tested.zh-CN.md",
         )
         for rel in matrix_pages:
             page = ROOT / rel
@@ -316,6 +320,18 @@ class EvalV4ContractTests(unittest.TestCase):
                         continue
                     resolved = (page.parent / asset_ref).resolve()
                     self.assertTrue(resolved.is_file(), f"Broken embedded image {asset_ref} in {rel}")
+
+        # Verify pre-filtered Frontier view matches eval-summary frontier tier count and ascending saturation order
+        summary = json.loads((ROOT / "data/eval-summary.json").read_text(encoding="utf-8"))
+        bms = summary["benchmarks"]
+        expected_frontier = {bid for bid, b in bms.items() if b.get("saturation_tier") == "frontier"}
+        bm_id_re = re.compile(r"<!--\s*benchmark-id:([a-z0-9-]+)\s*-->")
+        for rel in ("views/frontier.md", "views/frontier.zh-CN.md"):
+            found = bm_id_re.findall((ROOT / rel).read_text(encoding="utf-8"))
+            self.assertEqual(len(found), len(set(found)), f"Duplicate IDs in {rel}")
+            self.assertEqual(set(found), expected_frontier, f"Frontier filter mismatch in {rel}")
+            sats = [float(bms[bid]["saturation_pct"]) for bid in found]
+            self.assertEqual(sats, sorted(sats), f"Frontier view not sorted lowest-saturation-first in {rel}")
 
     def test_timeline_pages_exist_pure_lf_and_valid_recent_blocks(self) -> None:
         if str(ROOT / "scripts") not in sys.path:

@@ -60,6 +60,7 @@ jobs:
             assets/charts/
             library/
             matrix/
+            views/
             docs/opportunities*.md
             exports/
             llms.txt
