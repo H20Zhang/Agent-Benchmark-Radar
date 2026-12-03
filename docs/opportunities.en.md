@@ -9,6 +9,12 @@
 > Generated from structured editorial data (`data/frontier_shifts.json`, `data/opportunities.json`, `data/genealogy.json`) to help researchers locate under-covered evaluation coordinates. Each entry carries a verification date and linked benchmarks and is not a quality ranking.
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/overview-en-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/overview-en-light.svg" />
+  <img alt="Agent Benchmark Radar domain balance, yearly release cadence, and evidence coverage overview" src="../assets/overview-en-light.svg" width="100%" />
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/landscape-en-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/landscape-en-light.svg" />
   <img alt="Agent Benchmark Radar three-domain evolution landscape (153 benchmarks across foundation, transition, and frontier stages)" src="../assets/landscape-en-light.svg" width="100%" />

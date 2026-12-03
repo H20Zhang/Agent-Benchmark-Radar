@@ -19,53 +19,20 @@
 [![Exports](https://img.shields.io/badge/Exports-BibTeX%20%7C%20CSV%20%7C%20llms.txt-D97706?style=flat-square&labelColor=1E293B)](exports/benchmarks.bib)
 [![Contributing](https://img.shields.io/badge/Contributing-PRs%20Welcome-0284C7?style=flat-square&labelColor=1E293B)](CONTRIBUTING.md)
 
-Track agent benchmarks by saturation, domain, and release date, with direct links to papers, code, scores, and bilingual notes.
+Track agent benchmarks by **saturation** and **release time**, with direct links to papers, code, SOTA progress, and bilingual notes.
 
-**153 benchmarks** · Discovery scan **2026-11-17**
-
-[🟣 Agent Memory (57)](#registry-memory) · [🟢 RAG / Agentic Retrieval (56)](#registry-rag) · [🟠 Data Agents (40)](#registry-data)<br />
-[Last 6m Timeline (80)](library/timeline.en.md) · [Model × Benchmark](matrix/model-x-benchmark.md) · [Method Adoption](matrix/method-adoption.md) · [Facet Index](library/by-facet.en.md) · [Opportunities](docs/opportunities.en.md) · [Interactive Explorer](explorer/README.md)
+**🎯 By Saturation (Current)** · [📅 By Time (All 153)](library/timeline.en.md) · [🧩 Model × Benchmark](matrix/model-x-benchmark.md) · [🔬 Method Adoption](matrix/method-adoption.md) · [🧭 Explorer](explorer/README.md)<br />
+[🟣 Agent Memory (57)](#registry-memory) · [🟢 RAG / Agentic Retrieval (56)](#registry-rag) · [🟠 Data Agents (40)](#registry-data) · [Facets](library/by-facet.en.md) · [Opportunities](docs/opportunities.en.md)
 
 </div>
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/overview-en-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/overview-en-light.svg" />
-  <img alt="Agent Benchmark Radar domain balance, yearly release cadence, and evidence coverage overview" src="assets/overview-en-light.svg" width="100%" />
-</picture>
-
-</div>
-
-Names open bilingual reading notes; saturation bars track each benchmark's primary comparable metric.
 
 <!-- ONBOARDING:END -->
 
 <a id="flagship-overview"></a>
-## Model × Flagship Benchmark SOTA
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/model-matrix-en-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/model-matrix-en-light.svg" />
-  <img alt="Agent Benchmark Radar model family by flagship benchmark SOTA heatmap" src="assets/model-matrix-en-light.svg" width="100%" />
-</picture>
+<a id="release-timeline"></a><a id="timeline"></a><a id="latest"></a><a id="periods"></a>
 
-[Full Model × Benchmark Matrix (80 × 8) →](matrix/model-x-benchmark.md) · [Paper / Method Adoption & Progress →](matrix/method-adoption.md) · [Launch Interactive Explorer →](explorer/README.md)
-
-<a id="release-timeline"></a>
-<a id="timeline"></a><a id="latest"></a><a id="periods"></a>
-## Recent 6-Month Radar
-
-**2026-05-17 — 2026-11-17** · 80 records (marked 🆕 in the saturation tables below).
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/latest-radar-en-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/latest-radar-en-light.svg" />
-  <img alt="Last six months release radar (2026-05-17 — 2026-11-17, 80 records)" src="assets/latest-radar-en-light.svg" width="100%" />
-</picture>
-
-[Open Full 6-Month Monthly Scorecard (80 records by month) →](library/timeline.en.md)
+**Last 6 months** (2026-05-17 — 2026-11-17, scan **2026-11-17**): **80** recent benchmarks (marked 🆕 below) · [📅 Switch to By Time (all 153) →](library/timeline.en.md) · [🧩 Model × Benchmark SOTA Heatmap →](matrix/model-x-benchmark.md)
 
 <a id="field-map"></a><a id="all-benchmarks"></a>
 ## Benchmark Saturation & Progress Registry
@@ -340,7 +307,7 @@ Names open bilingual reading notes; saturation bars track each benchmark's prima
 
 | Surface | Coverage | Purpose |
 |---|---|---|
-| [**Last 6-Month Monthly Timeline**](library/timeline.en.md) | Last 6 months · 80 benchmarks | Month-by-month 6-column saturation scorecard covering all recent benchmarks |
+| [**All Benchmarks by Release Time**](library/timeline.en.md) | All 153 benchmarks (80 recent by month + 73 earlier by year) | Identical 6-column saturation scorecard sorted newest-first — one click between By Saturation and By Time |
 | [**Model × Benchmark SOTA Matrix**](matrix/model-x-benchmark.md) | 80 benchmarks × 8 model families · 102 models | Full three-domain model-family SOTA matrices and individual model coverage leaderboard with primary sources |
 | [**Paper / Method Adoption & Progress**](matrix/method-adoption.md) | 150 benchmarks · 1247 recorded results · 383 methods | Cross-benchmark method adoption atlas plus per-benchmark launch baselines, best scores, and charts |
 | [**Interactive Zero-Build Explorer**](explorer/README.md) | Local / GitHub Pages zero-dependency web app | Interactive search, multi-facet filters, clickable SOTA matrix, and per-benchmark score visualizer |

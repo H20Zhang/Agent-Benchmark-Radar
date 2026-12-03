@@ -128,6 +128,12 @@ class ReadmePrimary(unittest.TestCase):
         self.assertTrue(z)
         self.assertEqual(z, e)
         self.assertEqual([], validate_timeline(tl_zh, tl_en, self.records))
+        # Full By-Time timeline must contain every canonical benchmark exactly once
+        all_ids = {r["id"] for r in self.records}
+        for label, text in (("library/timeline.md", tl_zh), ("library/timeline.en.md", tl_en)):
+            found = ID.findall(text)
+            self.assertEqual(len(found), len(set(found)), f"Duplicate benchmark IDs in {label}")
+            self.assertEqual(set(found), all_ids, f"Incomplete By-Time archive in {label}")
 
     def test_repo_is_not_mislabeled_as_paper(self):
         self.assertNotRegex(self.zh, r"\[论文\]\(https://github.com/[^)]+(?<!\.pdf)\)")
@@ -145,15 +151,13 @@ class ReadmePrimary(unittest.TestCase):
             "progress-dumbbell",
             "method-adoption",
         )
-        root_suites = (
-            "hero",
-            "overview",
-            "model-matrix",
-            "latest-radar",
-        )
+        root_suites = ("hero",)
         hub_only_suites = (
+            "overview",
+            "latest-radar",
             "landscape",
             "taxonomy-matrix",
+            "model-matrix",
             "progress-dumbbell",
             "method-adoption",
         )
@@ -230,6 +234,13 @@ class ReadmePrimary(unittest.TestCase):
                 facet_page.read_text(encoding="utf-8"),
                 f"library/by-facet{suffix}.md",
                 "taxonomy-matrix",
+                lang,
+                "../",
+            )
+            assert_picture_embed(
+                opp_page.read_text(encoding="utf-8"),
+                f"docs/opportunities{suffix}.md",
+                "overview",
                 lang,
                 "../",
             )

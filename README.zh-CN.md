@@ -19,53 +19,20 @@
 [![Exports](https://img.shields.io/badge/Exports-BibTeX%20%7C%20CSV%20%7C%20llms.txt-D97706?style=flat-square&labelColor=1E293B)](exports/benchmarks.bib)
 [![Contributing](https://img.shields.io/badge/Contributing-PRs%20Welcome-0284C7?style=flat-square&labelColor=1E293B)](CONTRIBUTING.md)
 
-按饱和度、领域与发布时间追踪 Agent 评测基准，直达论文、代码、成绩进展与双语解读。
+按**饱和度**与**发布时间**快速定位 Agent 评测基准，直达论文、代码、成绩进展与双语解读。
 
-**153 个基准** · 发现扫描 **2026-11-17**
-
-[🟣 Agent Memory (57)](#registry-memory) · [🟢 RAG / Agentic Retrieval (56)](#registry-rag) · [🟠 Data Agents (40)](#registry-data)<br />
-[近 6 月时间轴 (80)](library/timeline.md) · [模型 × 基准矩阵](matrix/model-x-benchmark.zh-CN.md) · [论文方法图谱](matrix/method-adoption.zh-CN.md) · [多维标签索引](library/by-facet.md) · [研究空缺与谱系](docs/opportunities.md) · [交互式看板](explorer/README.md)
+**🎯 按饱和度（当前页）** · [📅 按时间（全部 153 项）](library/timeline.md) · [🧩 模型 × 基准矩阵](matrix/model-x-benchmark.zh-CN.md) · [🔬 论文方法图谱](matrix/method-adoption.zh-CN.md) · [🧭 交互看板](explorer/README.md)<br />
+[🟣 Agent Memory (57)](#registry-memory) · [🟢 RAG / Agentic Retrieval (56)](#registry-rag) · [🟠 Data Agents (40)](#registry-data) · [多维标签](library/by-facet.md) · [研究空缺](docs/opportunities.md)
 
 </div>
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/overview-zh-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/overview-zh-light.svg" />
-  <img alt="Agent Benchmark Radar 领域分布、年度月度发布节奏与证据覆盖概览" src="assets/overview-zh-light.svg" width="100%" />
-</picture>
-
-</div>
-
-名称直达双语解读；饱和度条按各基准主可比轨道的原生指标计算。
 
 <!-- ONBOARDING:END -->
 
 <a id="flagship-overview"></a>
-## 模型 × 旗舰基准 SOTA 热力图
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/model-matrix-zh-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/model-matrix-zh-light.svg" />
-  <img alt="Agent Benchmark Radar 模型家族 × 旗舰基准 SOTA 热力矩阵" src="assets/model-matrix-zh-light.svg" width="100%" />
-</picture>
+<a id="release-timeline"></a><a id="timeline"></a><a id="latest"></a><a id="periods"></a>
 
-[完整模型 × 基准矩阵 (80 × 8) →](matrix/model-x-benchmark.zh-CN.md) · [论文方法采用与进展 →](matrix/method-adoption.zh-CN.md) · [启动交互式看板 →](explorer/README.md)
-
-<a id="release-timeline"></a>
-<a id="timeline"></a><a id="latest"></a><a id="periods"></a>
-## 近六个月前沿雷达
-
-**2026-05-17 — 2026-11-17** · 80 项（在下文饱和度总表中均标记为 🆕）。
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/latest-radar-zh-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/latest-radar-zh-light.svg" />
-  <img alt="最近六个月发布雷达（2026-05-17 — 2026-11-17，共 80 项）" src="assets/latest-radar-zh-light.svg" width="100%" />
-</picture>
-
-[打开近六个月按月完整评分表（共 80 项）→](library/timeline.md)
+**近六个月**（2026-05-17 — 2026-11-17，扫描 **2026-11-17**）：共 **80** 项新基准（下表标 🆕） · [📅 切到按时间总表（全部 153 项）→](library/timeline.md) · [🧩 查看模型 × 基准 SOTA 热力图 →](matrix/model-x-benchmark.zh-CN.md)
 
 <a id="field-map"></a><a id="all-benchmarks"></a>
 ## 全量 Benchmark 饱和度与进展总表
@@ -340,7 +307,7 @@
 
 | 阅读与导出入口 | 覆盖范围 | 说明 |
 |---|---|---|
-| [**近六个月按月发布时间轴**](library/timeline.md) | 近 6 个月 · 80 个基准 | 按月份分组展示近六个月全部基准的 6 列饱和度与进展评分表 |
+| [**按发布时间浏览全部基准**](library/timeline.md) | 全部 153 项（近 6 月按月 + 历史按年） | 与首页完全一致的 6 列饱和度评分表，一键在「按饱和度」与「按时间」间切换 |
 | [**模型 × 基准 SOTA 矩阵**](matrix/model-x-benchmark.zh-CN.md) | 80 基准 × 8 模型族 · 102 独立模型 | 按三领域展开完整模型家族 SOTA 矩阵与单模型评测覆盖排行，每格直达原论文出处 |
 | [**论文方法采用与进展图谱**](matrix/method-adoption.zh-CN.md) | 150 基准 · 1247 条成绩 · 383 种方法 | 追踪跨基准论文方法覆盖广度，以及全部 150 个基准的首发基线、最佳记录与独立图表 |
 | [**零构建交互式评测看板**](explorer/README.md) | 本地 / GitHub Pages 零依赖 Web 看板 | 即时多维搜索筛选、交互式 SOTA 热力矩阵、单基准柱状图可视化与详情抽屉 |
