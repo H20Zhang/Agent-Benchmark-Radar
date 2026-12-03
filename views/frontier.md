@@ -1,8 +1,9 @@
 <a id="top"></a>
 # 🔥 Frontier Unsolved Benchmarks (<50% Saturation · 46)
 
-**Views:** [🎯 By Saturation](../README.md) · **🔥 Frontier <50% (46)** · [📅 By Time (153)](../library/timeline.en.md) · [📈 Most Tested & Cited](../views/most-tested.md) · [⚙️ Open & Executable (24)](../library/by-facet.en.md)<br />
-**Matrices & Tools:** [🧩 Model × Benchmark](../matrix/model-x-benchmark.md) · [🔬 Method Adoption](../matrix/method-adoption.md) · [🔭 Opportunities](../docs/opportunities.en.md) · [🌐 Live Web Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](frontier.zh-CN.md)
+| 🎯 Views | 🧩 Matrices & Web |
+|---|---|
+| [🎯 By Saturation](../README.md) · **🔥 Frontier <50% (46)** · [📅 By Time (153)](../library/timeline.en.md) · [📈 Most Tested](../views/most-tested.md) · [⚙️ Executable (24)](../library/by-facet.en.md) | [🧩 Model × Benchmark](../matrix/model-x-benchmark.md) · [🔬 Method Adoption](../matrix/method-adoption.md) · [🔭 Opportunities](../docs/opportunities.en.md) · [🌐 Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](frontier.zh-CN.md) |
 
 🟣 12 Agent Memory · 🟢 20 RAG / Agentic Retrieval · 🟠 14 Data Agents · **24** 🆕 last 6m · **34** 💻 with code
 

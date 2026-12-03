@@ -4,7 +4,7 @@
 
 <div align="center">
 
-[English](README.md) · **简体中文**
+[English](README.md) · **简体中文** · **[🌐 在线交互网页 ↗](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-zh-dark.svg" />
@@ -12,21 +12,19 @@
   <img alt="Agent Benchmark Radar 双语实证评测雷达（153 个基准，发现扫描 2026-11-17）" src="assets/hero-zh-light.svg" width="100%" />
 </picture>
 
-[![English](https://img.shields.io/badge/Language-English-0F172A?style=flat-square&labelColor=334155)](README.md)
 [![Live Explorer](https://img.shields.io/badge/Live%20Web-Explorer-0EA5E9?style=flat-square&labelColor=1E293B)](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh)
 [![Benchmarks](https://img.shields.io/badge/Benchmarks-153-4F46E5?style=flat-square&labelColor=1E293B)](#all-benchmarks)
 [![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-2026--11--17-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.md)
 [![Validate](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml/badge.svg)](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml)
 [![Exports](https://img.shields.io/badge/Exports-BibTeX%20%7C%20CSV%20%7C%20llms.txt-D97706?style=flat-square&labelColor=1E293B)](exports/benchmarks.bib)
-[![Contributing](https://img.shields.io/badge/Contributing-PRs%20Welcome-0284C7?style=flat-square&labelColor=1E293B)](CONTRIBUTING.md)
 
-**哪些 LLM Agent 基准已经饱和、哪些仍待攻克？** 按饱和度、发布时间与模型 × 基准 SOTA，一站追踪三大领域 153 个评测基准。
-
-**视图切换：** **🎯 按饱和度分组** · [🔥 前沿未解 <50% (46)](views/frontier.zh-CN.md) · [📅 按时间倒序 (153)](library/timeline.md) · [📈 按热度/引用排序](views/most-tested.zh-CN.md) · [⚙️ 开源可执行 (24)](library/by-facet.md)<br />
-**矩阵与工具：** [🧩 模型 × 基准 SOTA](matrix/model-x-benchmark.zh-CN.md) · [🔬 论文方法图谱](matrix/method-adoption.zh-CN.md) · [🔭 研究空缺与全景](docs/opportunities.md) · [🌐 在线交互网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh)<br />
-**本页直达：** [🟣 Agent Memory (57)](#registry-memory) · [🟢 RAG / Agentic Retrieval (56)](#registry-rag) · [🟠 Data Agents (40)](#registry-data)
+**哪些 LLM Agent 基准已经饱和、哪些仍待攻克？**
 
 </div>
+
+| 🎯 视图切换 | 🧩 矩阵与网页 | 🧭 领域直达 |
+|---|---|---|
+| **🎯 按饱和度** · [🔥 前沿 <50% (46)](views/frontier.zh-CN.md) · [📅 按时间 (153)](library/timeline.md) · [📈 热度/引用](views/most-tested.zh-CN.md) · [⚙️ 可执行 (24)](library/by-facet.md) | [🧩 模型 × 基准](matrix/model-x-benchmark.zh-CN.md) · [🔬 方法图谱](matrix/method-adoption.zh-CN.md) · [🔭 研究空缺](docs/opportunities.md) · [🌐 在线网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) | [🟣 记忆 (57)](#registry-memory) · [🟢 检索 (56)](#registry-rag) · [🟠 数据 (40)](#registry-data) |
 
 <!-- ONBOARDING:END -->
 
@@ -34,12 +32,10 @@
 
 <a id="release-timeline"></a><a id="timeline"></a><a id="latest"></a><a id="periods"></a>
 
-**近六个月**（2026-05-17 — 2026-11-17，扫描 **2026-11-17**）：共 **80** 项新基准（下表标 🆕） · [📅 切到按时间总表（全部 153 项）→](library/timeline.md) · [🧩 查看模型 × 基准 SOTA 热力图 →](matrix/model-x-benchmark.zh-CN.md)
-
 <a id="field-map"></a><a id="all-benchmarks"></a>
 ## 全量 Benchmark 饱和度与进展总表
 
-**153 个基准** — 🔵 **46** 前沿未解（<50%） · 🟡 **62** 活跃攻坚（50–80%） · 🔴 **36** 近饱和（≥80%） · ⚪ **9** 无界/纯协议
+**153 个基准** · 🔵 **46** 前沿（<50%） · 🟡 **62** 攻坚（50–80%） · 🔴 **36** 近饱和（≥80%） · ⚪ **9** 无界 · 扫描 **2026-11-17**（2026-05-17 — 2026-11-17：80 🆕）
 
 <!-- CITATION-META:START -->
 

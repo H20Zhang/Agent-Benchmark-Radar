@@ -1,8 +1,9 @@
 <a id="top"></a>
 # All Benchmarks by Release Time (153)
 
-**Views:** [🎯 By Saturation](../README.md) · [🔥 Frontier <50% (46)](../views/frontier.md) · **📅 By Time (153)** · [📈 Most Tested & Cited](../views/most-tested.md) · [⚙️ Open & Executable (24)](../library/by-facet.en.md)<br />
-**Matrices & Tools:** [🧩 Model × Benchmark](../matrix/model-x-benchmark.md) · [🔬 Method Adoption](../matrix/method-adoption.md) · [🔭 Opportunities](../docs/opportunities.en.md) · [🌐 Live Web Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](timeline.md)
+| 🎯 Views | 🧩 Matrices & Web |
+|---|---|
+| [🎯 By Saturation](../README.md) · [🔥 Frontier <50% (46)](../views/frontier.md) · **📅 By Time (153)** · [📈 Most Tested](../views/most-tested.md) · [⚙️ Executable (24)](../library/by-facet.en.md) | [🧩 Model × Benchmark](../matrix/model-x-benchmark.md) · [🔬 Method Adoption](../matrix/method-adoption.md) · [🔭 Opportunities](../docs/opportunities.en.md) · [🌐 Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](timeline.md) |
 
 [Last 6 Months (80)](#recent-6m) · [2026-11](#month-2026-11) · [2026-10](#month-2026-10) · [2026-09](#month-2026-09) · [2026-08](#month-2026-08) · [2026-07](#month-2026-07) · [2026-06](#month-2026-06) · [2026-05](#month-2026-05) · [Earlier Archive (73)](#earlier-archive) · [2026](#year-2026) · [2025](#year-2025) · [2024](#year-2024) · [2023](#year-2023) · [2022 & Earlier](#year-legacy)
 

@@ -1,8 +1,9 @@
 <a id="top"></a>
 # Model × Benchmark SOTA Matrix
 
-**Views:** [🎯 By Saturation](../README.md) · [🔥 Frontier <50% (46)](../views/frontier.md) · [📅 By Time (153)](../library/timeline.en.md) · [📈 Most Tested & Cited](../views/most-tested.md) · [⚙️ Open & Executable (24)](../library/by-facet.en.md)<br />
-**Matrices & Tools:** **🧩 Model × Benchmark** · [🔬 Method Adoption](../matrix/method-adoption.md) · [🔭 Opportunities](../docs/opportunities.en.md) · [🌐 Live Web Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](model-x-benchmark.zh-CN.md)
+| 🎯 Views | 🧩 Matrices & Web |
+|---|---|
+| [🎯 By Saturation](../README.md) · [🔥 Frontier <50% (46)](../views/frontier.md) · [📅 By Time (153)](../library/timeline.en.md) · [📈 Most Tested](../views/most-tested.md) · [⚙️ Executable (24)](../library/by-facet.en.md) | **🧩 Model × Benchmark** · [🔬 Method Adoption](../matrix/method-adoption.md) · [🔭 Opportunities](../docs/opportunities.en.md) · [🌐 Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](model-x-benchmark.zh-CN.md) |
 
 > [!NOTE]
 > **Comparability rules:** Each cell shows the **highest recorded score using that backbone model family** on the benchmark's primary comparable track and native metric (`↓` marks lower-is-better). `—` means not yet recorded (never zero). Click any method or model label to verify the primary source paper or official board; scores are never averaged across incompatible protocols.

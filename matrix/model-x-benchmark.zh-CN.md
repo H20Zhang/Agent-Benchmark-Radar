@@ -1,8 +1,9 @@
 <a id="top"></a>
 # 模型 × 基准 SOTA 矩阵
 
-**视图切换：** [🎯 按饱和度分组](../README.zh-CN.md) · [🔥 前沿未解 <50% (46)](../views/frontier.zh-CN.md) · [📅 按时间倒序 (153)](../library/timeline.md) · [📈 按热度/引用排序](../views/most-tested.zh-CN.md) · [⚙️ 开源可执行 (24)](../library/by-facet.md)<br />
-**矩阵与工具：** **🧩 模型 × 基准 SOTA** · [🔬 论文方法图谱](../matrix/method-adoption.zh-CN.md) · [🔭 研究空缺与全景](../docs/opportunities.md) · [🌐 在线交互网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](model-x-benchmark.md)
+| 🎯 视图切换 | 🧩 矩阵与网页 |
+|---|---|
+| [🎯 按饱和度](../README.zh-CN.md) · [🔥 前沿 <50% (46)](../views/frontier.zh-CN.md) · [📅 按时间 (153)](../library/timeline.md) · [📈 热度/引用](../views/most-tested.zh-CN.md) · [⚙️ 可执行 (24)](../library/by-facet.md) | **🧩 模型 × 基准** · [🔬 方法图谱](../matrix/method-adoption.zh-CN.md) · [🔭 研究空缺](../docs/opportunities.md) · [🌐 在线网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](model-x-benchmark.md) |
 
 > [!NOTE]
 > **可比性说明：** 每个单元格展示该基准主可比轨道原生指标下、**对应底座模型家族的已记录最高成绩**（`↓` 表示越低越好）。`—` 表示暂未录入可比记录（绝不代表零分）。点击任意方法或模型标签即可核验原始论文或官方榜单；不同协议与指标不做跨行平均。

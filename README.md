@@ -4,7 +4,7 @@
 
 <div align="center">
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · **[🌐 Live Web Explorer ↗](https://h20zhang.github.io/Agent-Benchmark-Radar/)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-en-dark.svg" />
@@ -12,21 +12,19 @@
   <img alt="Agent Benchmark Radar bilingual evidence-first registry (153 benchmarks, discovery scan 2026-11-17)" src="assets/hero-en-light.svg" width="100%" />
 </picture>
 
-[![简体中文](https://img.shields.io/badge/Language-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0F172A?style=flat-square&labelColor=334155)](README.zh-CN.md)
 [![Live Explorer](https://img.shields.io/badge/Live%20Web-Explorer-0EA5E9?style=flat-square&labelColor=1E293B)](https://h20zhang.github.io/Agent-Benchmark-Radar/)
 [![Benchmarks](https://img.shields.io/badge/Benchmarks-153-4F46E5?style=flat-square&labelColor=1E293B)](#all-benchmarks)
 [![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-2026--11--17-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.en.md)
 [![Validate](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml/badge.svg)](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml)
 [![Exports](https://img.shields.io/badge/Exports-BibTeX%20%7C%20CSV%20%7C%20llms.txt-D97706?style=flat-square&labelColor=1E293B)](exports/benchmarks.bib)
-[![Contributing](https://img.shields.io/badge/Contributing-PRs%20Welcome-0284C7?style=flat-square&labelColor=1E293B)](CONTRIBUTING.md)
 
-**Which LLM Agent benchmarks are saturated — and which are still unsolved?** Track 153 benchmarks across Memory, RAG & Data Agents by saturation, release time, and Model × Benchmark SOTA.
-
-**Views:** **🎯 By Saturation** · [🔥 Frontier <50% (46)](views/frontier.md) · [📅 By Time (153)](library/timeline.en.md) · [📈 Most Tested & Cited](views/most-tested.md) · [⚙️ Open & Executable (24)](library/by-facet.en.md)<br />
-**Matrices & Tools:** [🧩 Model × Benchmark](matrix/model-x-benchmark.md) · [🔬 Method Adoption](matrix/method-adoption.md) · [🔭 Opportunities](docs/opportunities.en.md) · [🌐 Live Web Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/)<br />
-**Jump on page:** [🟣 Agent Memory (57)](#registry-memory) · [🟢 RAG / Agentic Retrieval (56)](#registry-rag) · [🟠 Data Agents (40)](#registry-data)
+**Which LLM Agent benchmarks are saturated — and which are still unsolved?**
 
 </div>
+
+| 🎯 Views | 🧩 Matrices & Web | 🧭 Domains |
+|---|---|---|
+| **🎯 By Saturation** · [🔥 Frontier <50% (46)](views/frontier.md) · [📅 By Time (153)](library/timeline.en.md) · [📈 Most Tested](views/most-tested.md) · [⚙️ Executable (24)](library/by-facet.en.md) | [🧩 Model × Benchmark](matrix/model-x-benchmark.md) · [🔬 Method Adoption](matrix/method-adoption.md) · [🔭 Opportunities](docs/opportunities.en.md) · [🌐 Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) | [🟣 Memory (57)](#registry-memory) · [🟢 RAG (56)](#registry-rag) · [🟠 Data (40)](#registry-data) |
 
 <!-- ONBOARDING:END -->
 
@@ -34,12 +32,10 @@
 
 <a id="release-timeline"></a><a id="timeline"></a><a id="latest"></a><a id="periods"></a>
 
-**Last 6 months** (2026-05-17 — 2026-11-17, scan **2026-11-17**): **80** recent benchmarks (marked 🆕 below) · [📅 Switch to By Time (all 153) →](library/timeline.en.md) · [🧩 Model × Benchmark SOTA Heatmap →](matrix/model-x-benchmark.md)
-
 <a id="field-map"></a><a id="all-benchmarks"></a>
 ## Benchmark Saturation & Progress Registry
 
-**153 benchmarks** — 🔵 **46** Frontier (<50%) · 🟡 **62** Active Climb (50–80%) · 🔴 **36** Near-Saturated (≥80%) · ⚪ **9** Unbounded / Protocol
+**153 benchmarks** · 🔵 **46** Frontier (<50%) · 🟡 **62** Climb (50–80%) · 🔴 **36** Saturated (≥80%) · ⚪ **9** Unbounded · Scan **2026-11-17** (2026-05-17 — 2026-11-17: 80 🆕)
 
 <!-- CITATION-META:START -->
 
