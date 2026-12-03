@@ -19,7 +19,7 @@
 [![Exports](https://img.shields.io/badge/Exports-BibTeX%20%7C%20CSV%20%7C%20llms.txt-D97706?style=flat-square&labelColor=1E293B)](exports/benchmarks.bib)
 [![Contributing](https://img.shields.io/badge/Contributing-PRs%20Welcome-0284C7?style=flat-square&labelColor=1E293B)](CONTRIBUTING.md)
 
-Track agent benchmarks by **saturation** and **release time**, with direct links to papers, code, SOTA progress, and bilingual notes.
+**Which LLM Agent benchmarks are saturated — and which are still unsolved?** Track 153 benchmarks across Memory, RAG & Data Agents by saturation, release time, and Model × Benchmark SOTA.
 
 **Views:** **🎯 By Saturation** · [🔥 Frontier <50% (46)](views/frontier.md) · [📅 By Time (153)](library/timeline.en.md) · [📈 Most Tested & Cited](views/most-tested.md) · [⚙️ Open & Executable (24)](library/by-facet.en.md)<br />
 **Matrices & Tools:** [🧩 Model × Benchmark](matrix/model-x-benchmark.md) · [🔬 Method Adoption](matrix/method-adoption.md) · [🔭 Opportunities](docs/opportunities.en.md) · [🧭 Explorer](explorer/README.md)<br />

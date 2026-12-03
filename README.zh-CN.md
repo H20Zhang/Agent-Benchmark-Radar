@@ -19,7 +19,7 @@
 [![Exports](https://img.shields.io/badge/Exports-BibTeX%20%7C%20CSV%20%7C%20llms.txt-D97706?style=flat-square&labelColor=1E293B)](exports/benchmarks.bib)
 [![Contributing](https://img.shields.io/badge/Contributing-PRs%20Welcome-0284C7?style=flat-square&labelColor=1E293B)](CONTRIBUTING.md)
 
-按**饱和度**与**发布时间**快速定位 Agent 评测基准，直达论文、代码、成绩进展与双语解读。
+**哪些 LLM Agent 基准已经饱和、哪些仍待攻克？** 按饱和度、发布时间与模型 × 基准 SOTA，一站追踪三大领域 153 个评测基准。
 
 **视图切换：** **🎯 按饱和度分组** · [🔥 前沿未解 <50% (46)](views/frontier.zh-CN.md) · [📅 按时间倒序 (153)](library/timeline.md) · [📈 按热度/引用排序](views/most-tested.zh-CN.md) · [⚙️ 开源可执行 (24)](library/by-facet.md)<br />
 **矩阵与工具：** [🧩 模型 × 基准 SOTA](matrix/model-x-benchmark.zh-CN.md) · [🔬 论文方法图谱](matrix/method-adoption.zh-CN.md) · [🔭 研究空缺与全景](docs/opportunities.md) · [🧭 交互看板](explorer/README.md)<br />

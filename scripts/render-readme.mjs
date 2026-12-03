@@ -356,7 +356,7 @@ ${ciBadge}
 ${exportBadge}
 ${contribBadge}
 
-${zh?'按**饱和度**与**发布时间**快速定位 Agent 评测基准，直达论文、代码、成绩进展与双语解读。':'Track agent benchmarks by **saturation** and **release time**, with direct links to papers, code, SOTA progress, and bilingual notes.'}
+${zh?`**哪些 LLM Agent 基准已经饱和、哪些仍待攻克？** 按饱和度、发布时间与模型 × 基准 SOTA，一站追踪三大领域 ${records.length} 个评测基准。`:`**Which LLM Agent benchmarks are saturated — and which are still unsolved?** Track ${records.length} benchmarks across Memory, RAG & Data Agents by saturation, release time, and Model × Benchmark SOTA.`}
 
 ${viewSwitcher(lang,'saturation','')}<br />
 ${zh?'**本页直达：**':'**Jump on page:**'} ${domainBar}
