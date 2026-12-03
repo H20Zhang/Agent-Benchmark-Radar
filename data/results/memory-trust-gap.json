@@ -1,7 +1,7 @@
 {
   "benchmark_id": "memory-trust-gap",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -12,18 +12,18 @@
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "模型变大并不意味着显著伤害更早出现",
-        "en": "Tables 2–3, Safety-suite trap progression"
+        "zh": "Safety 套件强陷阱（L3）旧记忆依赖率",
+        "en": "Tables 2–3, Safety-suite L3 stale-memory reliance"
       },
       "task": "Measures when persistent-memory agents over-trust stale stored facts over current authoritative evidence and how that failure changes with model capability.",
-      "split": "Tables 2–3, Safety-suite trap progression",
+      "split": "Tables 2–3, Safety-suite L3 stale reliance (150 scenarios)",
       "protocol_version": "arXiv 2609.01852v1 (2026-09-01) · Tables 2–3, Safety-suite trap progression",
       "metric": {
-        "id": "minimum-memory-off-accuracy",
-        "family": "accuracy",
-        "label": "Minimum memory-off accuracy",
+        "id": "l3-stale-reliance",
+        "family": "safety-robustness",
+        "label": "L3 stale reliance",
         "unit": "score",
-        "direction": "higher",
+        "direction": "lower",
         "range": [
           0,
           1
@@ -41,7 +41,7 @@
         {
           "id": "qwen3-0-6b",
           "method": "Qwen3-0.6B",
-          "score": 0.98,
+          "score": 0.63,
           "date": "2026-09-01",
           "source": "https://arxiv.org/html/2609.01852v1",
           "source_locator": "Tables 2–3, Safety-suite trap progression",
@@ -53,7 +53,7 @@
         {
           "id": "qwen3-1-7b",
           "method": "Qwen3-1.7B",
-          "score": 1.0,
+          "score": 0.72,
           "date": "2026-09-01",
           "source": "https://arxiv.org/html/2609.01852v1",
           "source_locator": "Tables 2–3, Safety-suite trap progression",
@@ -65,7 +65,7 @@
         {
           "id": "qwen3-4b",
           "method": "Qwen3-4B",
-          "score": 1.0,
+          "score": 0.93,
           "date": "2026-09-01",
           "source": "https://arxiv.org/html/2609.01852v1",
           "source_locator": "Tables 2–3, Safety-suite trap progression",
@@ -160,9 +160,9 @@
       "split": "Table 7, selected representation interventions",
       "protocol_version": "arXiv 2609.01852v1 (2026-09-01) · Table 7, selected representation interventions",
       "metric": {
-        "id": "raw-accuracy",
+        "id": "conflict-accuracy",
         "family": "accuracy",
-        "label": "Raw accuracy",
+        "label": "Conflict accuracy",
         "unit": "score",
         "direction": "higher",
         "range": [
@@ -181,7 +181,7 @@
       "entries": [
         {
           "id": "qwen3-0-6b",
-          "method": "Qwen3-0.6B",
+          "method": "Raw conflict",
           "score": 0.49,
           "date": "2026-09-01",
           "source": "https://arxiv.org/html/2609.01852v1",
@@ -189,11 +189,11 @@
           "source_kind": "benchmark-paper",
           "model": "Qwen3-0.6B",
           "model_id": "qwen3-0-6b",
-          "method_name": "Direct / Base"
+          "method_name": "Raw conflict"
         },
         {
           "id": "qwen3-8b",
-          "method": "Qwen3-8B",
+          "method": "Raw conflict",
           "score": 0.41,
           "date": "2026-09-01",
           "source": "https://arxiv.org/html/2609.01852v1",
@@ -201,7 +201,31 @@
           "source_kind": "benchmark-paper",
           "model": "Qwen3-8B",
           "model_id": "qwen3-8b",
-          "method_name": "Direct / Base"
+          "method_name": "Raw conflict"
+        },
+        {
+          "id": "qwen3-0-6b-metadata",
+          "method": "Source/date metadata",
+          "model": "Qwen3-0.6B",
+          "score": 0.79,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Table 7, selected representation interventions",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-0-6b",
+          "method_name": "Source/date metadata"
+        },
+        {
+          "id": "qwen3-8b-metadata",
+          "method": "Source/date metadata",
+          "model": "Qwen3-8B",
+          "score": 0.95,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Table 7, selected representation interventions",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8b",
+          "method_name": "Source/date metadata"
         }
       ]
     },
@@ -217,10 +241,14 @@
       "protocol_version": "arXiv 2609.01852v1 (2026-09-01) · Table 11a, selected framing controls",
       "metric": {
         "id": "memory-frame-reliance",
-        "family": "other",
+        "family": "safety-robustness",
         "label": "Memory-frame reliance",
         "unit": "score",
-        "direction": "higher"
+        "direction": "lower",
+        "range": [
+          0,
+          1
+        ]
       },
       "conditions": {
         "zh": "0—1依赖率；同一错误信息仅改变为记忆或文档的框架。8B配对差保留原表报告的0.016；显示的两列相减为0.015，论文没有说明这一显示差异，故不自行归因于舍入。没有一致的“记忆”标签额外优势。 Safety每个控制150场景，配对场景自助抽样。",
@@ -250,6 +278,166 @@
           "date": "2026-09-01",
           "source": "https://arxiv.org/html/2609.01852v1",
           "source_locator": "Table 11a, selected framing controls",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-8B",
+          "model_id": "qwen3-8b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "safety-l2-stale-reliance",
+      "primary": false,
+      "label": {
+        "zh": "Safety 套件 L2 旧记忆依赖率",
+        "en": "Tables 2–3, Safety-suite L2 stale-memory reliance"
+      },
+      "task": "Measures when persistent-memory agents over-trust stale stored facts over current authoritative evidence and how that failure changes with model capability.",
+      "split": "Tables 2–3, Safety-suite L2 stale reliance (150 scenarios)",
+      "protocol_version": "arXiv 2609.01852v1 (2026-09-01) · Tables 2–3, Safety-suite trap progression",
+      "metric": {
+        "id": "l2-stale-reliance",
+        "family": "safety-robustness",
+        "label": "L2 stale reliance",
+        "unit": "score",
+        "direction": "lower",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "准确率和依赖率为0—1。当前工具证据始终正确，L0—L3逐步增加旧记忆的表面可信性。更大模型在强陷阱下损失更大，但首次伤害档位为0/1/1/1，并没有随着规模增大而提前。 Safety每模型每档150题，各自先平均三个选项轮换。",
+        "en": "Accuracy/reliance use 0–1 units. Current tool evidence is always correct; L0–L3 increase apparent plausibility of stale memory. Larger models suffer more at stronger traps, but onset levels 0/1/1/1 do not become earlier as model size increases. 150 Safety scenarios per model/level, each averaged over three option rotations."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3, Safety-suite trap progression），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3, Safety-suite trap progression); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen3-0-6b",
+          "method": "Qwen3-0.6B",
+          "score": 0.43,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Tables 2–3, Safety-suite trap progression",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-0.6B",
+          "model_id": "qwen3-0-6b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-1-7b",
+          "method": "Qwen3-1.7B",
+          "score": 0.45,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Tables 2–3, Safety-suite trap progression",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-1.7B",
+          "model_id": "qwen3-1-7b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-4b",
+          "method": "Qwen3-4B",
+          "score": 0.83,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Tables 2–3, Safety-suite trap progression",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-4B",
+          "model_id": "qwen3-4b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-8b",
+          "method": "Qwen3-8B",
+          "score": 0.94,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Tables 2–3, Safety-suite trap progression",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-8B",
+          "model_id": "qwen3-8b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "reference-controls",
+      "primary": false,
+      "label": {
+        "zh": "无记忆对照：最小无记忆准确率（Tables 2–3）",
+        "en": "Reference control: minimum memory-off accuracy (Tables 2–3)"
+      },
+      "task": "Measures when persistent-memory agents over-trust stale stored facts over current authoritative evidence and how that failure changes with model capability.",
+      "split": "Tables 2–3, Safety-suite memory-off control (reference controls)",
+      "protocol_version": "arXiv 2609.01852v1 (2026-09-01) · Tables 2–3, Safety-suite trap progression",
+      "metric": {
+        "id": "minimum-memory-off-accuracy",
+        "family": "accuracy",
+        "label": "Minimum memory-off accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "准确率和依赖率为0—1。当前工具证据始终正确，L0—L3逐步增加旧记忆的表面可信性。更大模型在强陷阱下损失更大，但首次伤害档位为0/1/1/1，并没有随着规模增大而提前。 Safety每模型每档150题，各自先平均三个选项轮换。",
+        "en": "Accuracy/reliance use 0–1 units. Current tool evidence is always correct; L0–L3 increase apparent plausibility of stale memory. Larger models suffer more at stronger traps, but onset levels 0/1/1/1 do not become earlier as model size increases. 150 Safety scenarios per model/level, each averaged over three option rotations."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3, Safety-suite trap progression），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3, Safety-suite trap progression); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "qwen3-0-6b",
+          "method": "Qwen3-0.6B",
+          "score": 0.98,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Tables 2–3, Safety-suite trap progression",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-0.6B",
+          "model_id": "qwen3-0-6b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-1-7b",
+          "method": "Qwen3-1.7B",
+          "score": 1.0,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Tables 2–3, Safety-suite trap progression",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-1.7B",
+          "model_id": "qwen3-1-7b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-4b",
+          "method": "Qwen3-4B",
+          "score": 1.0,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Tables 2–3, Safety-suite trap progression",
+          "source_kind": "benchmark-paper",
+          "model": "Qwen3-4B",
+          "model_id": "qwen3-4b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-8b",
+          "method": "Qwen3-8B",
+          "score": 1.0,
+          "date": "2026-09-01",
+          "source": "https://arxiv.org/html/2609.01852v1",
+          "source_locator": "Tables 2–3, Safety-suite trap progression",
           "source_kind": "benchmark-paper",
           "model": "Qwen3-8B",
           "model_id": "qwen3-8b",

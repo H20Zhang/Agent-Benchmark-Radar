@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-07-21` |
 | **核心考察** | 跨异构事件流的来源连接、因果融合、冲突裁决与溯源记忆基准。 |
 | **评测维度** | `长期召回` · `生命周期完整性` · `代码与研究仓库` · `多源与异构数据` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.18704) · [📦 数据](https://github.com/Darwin-Agent/Mi-Memory/tree/master/MemFuse/MemFuseBench) · [📊 结构化结果 JSON](../data/results/memfusebench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/660441819b931d4b953873222bdc9c34c7641a9b) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.18704) · [📦 数据](https://github.com/Darwin-Agent/Mi-Memory/tree/master/MemFuse/MemFuseBench) · [📊 结构化结果 JSON](../data/results/memfusebench.json) · [📚 引用 0](https://openalex.org/W7203945735) |
 | **相关评测** | [WorldMemArena](worldmemarena.md) · [The Compaction Cliff](compaction-cliff.md) · [Utility Under Attack](utility-under-attack.md) · [PerMemSafe](permemsafe.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="MemFuseBench 主轨道成绩对比图（Overall checklist score）" src="../assets/charts/memfusebench-light.svg" width="100%" />
 </picture>
 
-<sub>Overall checklist score · 9 条已记录结果 · 已记录最佳：0.5223（Long context） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memfusebench.json)</sub>
+<sub>Overall checklist score · 9 条已记录结果 · 2 个骨干模型 · 已记录最佳：0.5223（Long-Context / GPT-4.1-mini） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memfusebench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

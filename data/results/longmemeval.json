@@ -1,14 +1,14 @@
 {
   "benchmark_id": "longmemeval",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-09-02",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "hindsight-author-snapshot-overall",
       "primary": true,
       "label": {
-        "zh": "LongMemEval-S · Author-maintained Overall",
-        "en": "LongMemEval-S · Author-maintained overall"
+        "zh": "LongMemEval-S · Hindsight / Supermemory 对比轨道",
+        "en": "LongMemEval-S · Hindsight / Supermemory comparison"
       },
       "task": "Long-term conversational memory QA across 500 LongMemEval-S questions",
       "split": "LongMemEval-S · 500 questions",
@@ -27,93 +27,399 @@
       "entries": [
         {
           "id": "hindsight-gemini3",
-          "method": "Hindsight · Gemini-3",
+          "method": "Hindsight",
+          "model": "Gemini 3 Pro",
           "score": 91.4,
-          "date": "2026-09-02",
-          "source": "https://github.com/vectorize-io/hindsight-benchmarks/blob/55c51f1d6e2477ee69c0a730a80b96a1596ff475/README.md",
-          "model_id": "gemini-3",
+          "date": "2025-12-14",
+          "source": "https://arxiv.org/abs/2512.12818",
+          "conditions": "Gemini 3 Pro final answerer; gpt-oss-120b memory and judge",
+          "model_id": "gemini-3-pro",
           "method_name": "Hindsight",
-          "source_kind": "third-party-audit"
+          "source_kind": "method-paper"
         },
         {
           "id": "hindsight-oss120b",
-          "method": "Hindsight · OSS-120B",
+          "method": "Hindsight",
+          "model": "gpt-oss-120b",
           "score": 89.0,
-          "date": "2026-09-02",
-          "source": "https://github.com/vectorize-io/hindsight-benchmarks/blob/55c51f1d6e2477ee69c0a730a80b96a1596ff475/README.md",
+          "date": "2025-12-14",
+          "source": "https://arxiv.org/abs/2512.12818",
+          "conditions": "gpt-oss-120b memory, answerer, and judge",
           "model_id": "gpt-oss-120b",
           "method_name": "Hindsight",
-          "source_kind": "third-party-audit"
+          "source_kind": "method-paper"
         },
         {
           "id": "supermemory-gemini3",
-          "method": "Supermemory · Gemini-3",
+          "method": "Supermemory",
+          "model": "Gemini 3 Pro",
           "score": 85.2,
-          "date": "2026-09-02",
+          "date": "2025-12-14",
           "source": "https://github.com/vectorize-io/hindsight-benchmarks/blob/55c51f1d6e2477ee69c0a730a80b96a1596ff475/README.md",
-          "model_id": "gemini-3",
+          "conditions": "Gemini 3 Pro backbone; Supermemory published GPT-4o judge setup",
+          "model_id": "gemini-3-pro",
           "method_name": "Supermemory",
           "source_kind": "third-party-audit"
         },
         {
           "id": "supermemory-gpt5",
-          "method": "Supermemory · GPT-5",
+          "method": "Supermemory",
+          "model": "GPT-5",
           "score": 84.6,
-          "date": "2026-09-02",
+          "date": "2025-12-14",
           "source": "https://github.com/vectorize-io/hindsight-benchmarks/blob/55c51f1d6e2477ee69c0a730a80b96a1596ff475/README.md",
+          "conditions": "GPT-5 backbone; Supermemory published GPT-4o judge setup",
           "model_id": "gpt-5",
           "method_name": "Supermemory",
           "source_kind": "third-party-audit"
         },
         {
           "id": "hindsight-oss20b",
-          "method": "Hindsight · OSS-20B",
+          "method": "Hindsight",
+          "model": "gpt-oss-20b",
           "score": 83.6,
-          "date": "2026-09-02",
-          "source": "https://github.com/vectorize-io/hindsight-benchmarks/blob/55c51f1d6e2477ee69c0a730a80b96a1596ff475/README.md",
+          "date": "2025-12-14",
+          "source": "https://arxiv.org/abs/2512.12818",
+          "conditions": "gpt-oss-20b memory/answerer; gpt-oss-120b judge",
           "model_id": "gpt-oss-20b",
           "method_name": "Hindsight",
-          "source_kind": "third-party-audit"
+          "source_kind": "method-paper"
         },
         {
           "id": "supermemory-gpt4o",
-          "method": "Supermemory · GPT-4o",
+          "method": "Supermemory",
+          "model": "GPT-4o",
           "score": 81.6,
-          "date": "2026-09-02",
+          "date": "2025-12-14",
           "source": "https://github.com/vectorize-io/hindsight-benchmarks/blob/55c51f1d6e2477ee69c0a730a80b96a1596ff475/README.md",
+          "conditions": "GPT-4o backbone; Supermemory published GPT-4o judge setup",
           "model_id": "gpt-4o",
           "method_name": "Supermemory",
           "source_kind": "third-party-audit"
         },
         {
           "id": "zep-gpt4o",
-          "method": "Zep · GPT-4o",
+          "method": "Zep",
+          "model": "GPT-4o",
           "score": 71.2,
-          "date": "2026-09-02",
-          "source": "https://github.com/vectorize-io/hindsight-benchmarks/blob/55c51f1d6e2477ee69c0a730a80b96a1596ff475/README.md",
+          "date": "2025-01-20",
+          "source": "https://arxiv.org/abs/2501.13956",
+          "conditions": "GPT-4o backbone; GPT-4o judge",
           "model_id": "gpt-4o",
           "method_name": "Zep",
-          "source_kind": "third-party-audit"
+          "source_kind": "method-paper"
         },
         {
           "id": "full-context-gpt4o",
-          "method": "Full-context · GPT-4o",
+          "method": "Full Context",
+          "model": "GPT-4o",
           "score": 60.2,
-          "date": "2026-09-02",
-          "source": "https://github.com/vectorize-io/hindsight-benchmarks/blob/55c51f1d6e2477ee69c0a730a80b96a1596ff475/README.md",
+          "date": "2025-03-04",
+          "source": "https://arxiv.org/abs/2410.10813",
+          "conditions": "GPT-4o answerer and judge",
           "model_id": "gpt-4o",
-          "method_name": "Full-context",
-          "source_kind": "third-party-audit"
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "full-context-oss20b",
-          "method": "Full-context · OSS-20B",
+          "method": "Full Context",
+          "model": "gpt-oss-20b",
           "score": 39.0,
-          "date": "2026-09-02",
-          "source": "https://github.com/vectorize-io/hindsight-benchmarks/blob/55c51f1d6e2477ee69c0a730a80b96a1596ff475/README.md",
+          "date": "2025-12-14",
+          "source": "https://arxiv.org/abs/2512.12818",
+          "conditions": "gpt-oss-20b full-context baseline; gpt-oss-120b judge",
           "model_id": "gpt-oss-20b",
-          "method_name": "Full-context",
+          "method_name": "Full Context",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "amb-live-2026-11-gemini31pro",
+      "primary": false,
+      "label": {
+        "zh": "LongMemEval-S · AMB 第三方评测（2026-11 · Gemini 3.1 Pro）",
+        "en": "LongMemEval-S · AMB third-party run (2026-11 · Gemini 3.1 Pro)"
+      },
+      "task": "Long-term conversational memory QA across 500 LongMemEval-S questions",
+      "split": "LongMemEval-S · 500 questions",
+      "protocol_version": "third-party-amb-2026-11-24-gemini31pro-gemini25flashlite-judge",
+      "metric": {
+        "id": "overall-accuracy",
+        "family": "task-success",
+        "label": "Overall accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "hindsight-gemini31pro",
+          "method": "Hindsight",
+          "model": "Gemini 3.1 Pro",
+          "score": 94.6,
+          "date": "2026-11-24",
+          "source": "https://github.com/hindsightai/hindsight-benchmarks/blob/254f8ca48e3d2b4cbb5d5ac73d567044459a7278/visualizer/lib/benchmarks.json",
+          "conditions": "AMB commit 9905feb; Gemini 3.1 Pro answerer; Gemini 2.5 Flash-Lite judge",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Hindsight",
           "source_kind": "third-party-audit"
+        },
+        {
+          "id": "hybrid-search-gemini31pro",
+          "method": "Hybrid Search",
+          "model": "Gemini 3.1 Pro",
+          "score": 74.0,
+          "date": "2026-11-24",
+          "source": "https://github.com/hindsightai/hindsight-benchmarks/blob/254f8ca48e3d2b4cbb5d5ac73d567044459a7278/visualizer/lib/benchmarks.json",
+          "conditions": "AMB commit 9905feb; Gemini 3.1 Pro answerer; Gemini 2.5 Flash-Lite judge",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Hybrid Search",
+          "source_kind": "third-party-audit"
+        }
+      ]
+    },
+    {
+      "track_id": "academic-method-papers-longmemeval-s",
+      "primary": false,
+      "label": {
+        "zh": "LongMemEval-S · 学术方法论文（GPT-4o / GPT-4o-mini 裁判）",
+        "en": "LongMemEval-S · academic method papers (GPT-4o / GPT-4o-mini judge)"
+      },
+      "task": "Long-term conversational memory QA across 500 LongMemEval-S questions",
+      "split": "LongMemEval-S · 500 questions",
+      "protocol_version": "academic-method-papers-2025-2026",
+      "metric": {
+        "id": "overall-accuracy",
+        "family": "task-success",
+        "label": "Overall accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "smartsearch-indexfree-41mini",
+          "method": "SmartSearch (index-free)",
+          "model": "GPT-4.1-mini",
+          "score": 88.4,
+          "date": "2026-03-16",
+          "source": "https://arxiv.org/abs/2603.15599",
+          "conditions": "GPT-4.1-mini answerer; GPT-4o-mini judge; ~3.4k tokens",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "SmartSearch (index-free)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "smartsearch-indexed-41mini",
+          "method": "SmartSearch (indexed)",
+          "model": "GPT-4.1-mini",
+          "score": 87.6,
+          "date": "2026-03-16",
+          "source": "https://arxiv.org/abs/2603.15599",
+          "conditions": "GPT-4.1-mini answerer; GPT-4o-mini judge; ~3.4k tokens",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "SmartSearch (indexed)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "memora-p-41mini",
+          "method": "Memora (P)",
+          "model": "GPT-4.1-mini",
+          "score": 87.4,
+          "date": "2026-07-02",
+          "source": "https://arxiv.org/abs/2602.03315",
+          "conditions": "Policy retriever; GPT-4.1-mini backbone; GPT-4o-mini judge",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Memora (P)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "emem-g-41mini",
+          "method": "EMem-G",
+          "model": "GPT-4.1-mini",
+          "score": 84.9,
+          "date": "2025-12-11",
+          "source": "https://arxiv.org/abs/2511.17208",
+          "conditions": "GPT-4.1-mini backbone; GPT-4o-mini judge",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "EMem-G",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "evermemos-41mini",
+          "method": "EverMemOS",
+          "model": "GPT-4.1-mini",
+          "score": 83.0,
+          "date": "2026-01-09",
+          "source": "https://arxiv.org/abs/2601.02163",
+          "conditions": "GPT-4.1-mini backbone; ~2.8k tokens",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "EverMemOS",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "timem-gpt4o",
+          "method": "TiMem",
+          "model": "GPT-4o",
+          "score": 78.96,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/abs/2601.02845",
+          "conditions": "GPT-4o-2024-11-20 answerer; official LongMemEval-S judge prompt",
+          "model_id": "gpt-4o",
+          "method_name": "TiMem",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "emem-g-4omini",
+          "method": "EMem-G",
+          "model": "GPT-4o-mini",
+          "score": 77.9,
+          "date": "2025-12-11",
+          "source": "https://arxiv.org/abs/2511.17208",
+          "conditions": "GPT-4o-mini backbone and judge",
+          "model_id": "gpt-4o-mini",
+          "method_name": "EMem-G",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "memos-41mini",
+          "method": "MemOS",
+          "model": "GPT-4.1-mini",
+          "score": 77.8,
+          "date": "2026-01-09",
+          "source": "https://arxiv.org/abs/2601.02163",
+          "conditions": "EverMemOS Table 2 / SmartSearch Table 7; GPT-4.1-mini",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "MemOS",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "timem-4omini",
+          "method": "TiMem",
+          "model": "GPT-4o-mini",
+          "score": 76.88,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/abs/2601.02845",
+          "conditions": "GPT-4o-mini-2024-07-18 answerer",
+          "model_id": "gpt-4o-mini",
+          "method_name": "TiMem",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "com-qwen3-32b",
+          "method": "Chain-of-Memory (CoM)",
+          "model": "Qwen3-32B",
+          "score": 76.4,
+          "date": "2026-04-24",
+          "source": "https://arxiv.org/abs/2601.14287",
+          "conditions": "Qwen3-32B open-weights backbone",
+          "model_id": "qwen3-32b",
+          "method_name": "Chain-of-Memory (CoM)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "nemori-41mini",
+          "method": "Nemori",
+          "model": "GPT-4.1-mini",
+          "score": 74.6,
+          "date": "2026-04-16",
+          "source": "https://arxiv.org/abs/2508.03341",
+          "conditions": "GPT-4.1-mini backbone; GPT-4o-mini judge",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Nemori",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "licomemory-4omini",
+          "method": "LiCoMemory",
+          "model": "GPT-4o-mini",
+          "score": 73.8,
+          "date": "2026-01-06",
+          "source": "https://arxiv.org/abs/2511.01448",
+          "conditions": "GPT-4o-mini backbone",
+          "model_id": "gpt-4o-mini",
+          "method_name": "LiCoMemory",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "memos-gpt4o",
+          "method": "MemOS",
+          "model": "GPT-4o",
+          "score": 73.07,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/abs/2601.02845",
+          "conditions": "TiMem Table 2 baseline; GPT-4o answerer",
+          "model_id": "gpt-4o",
+          "method_name": "MemOS",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mem0-gpt4o",
+          "method": "Mem0",
+          "model": "GPT-4o",
+          "score": 67.56,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/abs/2601.02845",
+          "conditions": "TiMem Table 2 baseline; GPT-4o answerer",
+          "model_id": "gpt-4o",
+          "method_name": "Mem0",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "full-context-41mini",
+          "method": "Full Context",
+          "model": "GPT-4.1-mini",
+          "score": 65.6,
+          "date": "2025-12-11",
+          "source": "https://arxiv.org/abs/2511.17208",
+          "conditions": "Full ~115K history; GPT-4.1-mini",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Full Context",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "amem-gpt4o",
+          "method": "A-MEM",
+          "model": "GPT-4o",
+          "score": 63.4,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/abs/2601.02845",
+          "conditions": "TiMem Table 2 baseline; GPT-4o answerer",
+          "model_id": "gpt-4o",
+          "method_name": "A-MEM",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "memoryos-gpt4o",
+          "method": "MemoryOS",
+          "model": "GPT-4o",
+          "score": 61.2,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/abs/2601.02845",
+          "conditions": "TiMem Table 2 baseline; GPT-4o answerer",
+          "model_id": "gpt-4o",
+          "method_name": "MemoryOS",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "full-context-4omini",
+          "method": "Full Context",
+          "model": "GPT-4o-mini",
+          "score": 55.4,
+          "date": "2025-01-20",
+          "source": "https://arxiv.org/abs/2501.13956",
+          "conditions": "Zep paper baseline; GPT-4o-mini full context",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Full Context",
+          "source_kind": "method-paper"
         }
       ]
     }

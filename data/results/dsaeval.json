@@ -1,23 +1,23 @@
 {
   "benchmark_id": "dsaeval",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全持久化多轮 Notebook 代理框架并保留各轨道的原始口径、分母与实验条件；0–10 双评审量表分不可直接等同于二元执行成功率。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, replacing the split label 'overall' with the persistent notebook agent scaffold while preserving per-track protocols, denominators, and experimental conditions. 0–10 dual-judge rubric points are not binary execution-success percentages."
   },
   "tracks": [
     {
       "track_id": "note-results",
       "primary": true,
       "label": {
-        "zh": "精选定量证据 · 平均总分（0–10）",
-        "en": "Selected quantitative evidence · Mean overall score (0–10)"
+        "zh": "全部 641 题 · 平均总分（0–10）",
+        "en": "All 641 tasks · Mean overall score (0–10)"
       },
       "task": "Evaluates agents on cumulative multi-query data-science projects over tabular, image, and text data, scoring reasoning, code, and results.",
       "split": "641 assigned tasks; missing-output policy unclear",
-      "protocol_version": "arXiv 2601.13591v3 · 2026-09-07 · §5, p7; Table 2, p6; §4.1, p7",
+      "protocol_version": "arXiv 2601.13591v3 · 2026-09-07 · §5, p. 7",
       "metric": {
         "id": "mean-overall-score-010",
         "family": "quality",
@@ -30,37 +30,119 @@
         ]
       },
       "conditions": {
-        "zh": "v3 双评审协议，分数范围 0–10。CV 行在同一模型下比较关闭／启用图像观察，论文未明确这些类别的样本数。",
-        "en": "V3 dual-judge protocol; scores range 0–10. CV rows compare the same model with plot observations disabled/enabled. Their category sample counts are not explicitly reported."
+        "zh": "v3 双评审协议（Claude-Haiku-4.5 与 GPT-5.1 均值），推理／代码／结果权重 0.3／0.3／0.4，分数范围 0–10；每会话最多 20 轮、单轮限时 1 小时。",
+        "en": "V3 dual-judge protocol (mean of Claude-Haiku-4.5 and GPT-5.1), weighting reasoning/code/results 0.3/0.3/0.4 on a 0–10 rubric scale; persistent notebook sessions up to 20 turns with 1-hour iteration timeout."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（§5, p7; Table 2, p6; §4.1, p7），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (§5, p7; Table 2, p6; §4.1, p7); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（§5, p. 7），严格保留原表口径与条件。",
+        "en": "Extracted verbatim from the source-reviewed primary paper (§5, p. 7); preserves reported conditions."
       },
       "entries": [
         {
           "id": "claude",
-          "method": "Claude-Sonnet-4.5 · overall",
+          "method": "DSAEval notebook agent",
+          "model": "Claude-Sonnet-4.5",
           "score": 8.164,
-          "date": "2026-01-20",
+          "date": "2026-09-07",
           "source": "https://arxiv.org/pdf/2601.13591v3",
           "source_locator": "§5, p. 7",
           "source_kind": "benchmark-paper",
-          "conditions": "Reported main value; dual judges",
+          "conditions": "Reported main value; dual judges; ≤20 turns/session",
           "model_id": "claude-sonnet-4-5",
-          "method_name": "overall"
+          "method_name": "DSAEval notebook agent"
         },
         {
           "id": "mimo",
-          "method": "MiMo-V2-Pro · overall",
+          "method": "DSAEval notebook agent",
+          "model": "MiMo-V2-Pro",
           "score": 7.912,
-          "date": "2026-01-20",
+          "date": "2026-09-07",
           "source": "https://arxiv.org/pdf/2601.13591v3",
           "source_locator": "§5, p. 7",
           "source_kind": "benchmark-paper",
-          "conditions": "Same session budget; dual judges",
+          "conditions": "Same session budget; dual judges; ≤20 turns/session",
           "model_id": "mimo-v2-pro",
-          "method_name": "overall"
+          "method_name": "DSAEval notebook agent"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-cv-modality",
+      "primary": false,
+      "label": {
+        "zh": "CV 子集 · 文本 vs 多模态观察（0–10）",
+        "en": "CV subset · Text vs. multimodal plot observation (0–10)"
+      },
+      "task": "Within-model modality ablation on the DSAEval CV subset comparing text-only vs. visual plot observations.",
+      "split": "CV subset (paired task count unspecified)",
+      "protocol_version": "arXiv 2601.13591v3 · 2026-09-07 · Table 2, p. 6; §4.1, p. 7",
+      "metric": {
+        "id": "mean-overall-score-010",
+        "family": "quality",
+        "label": "Mean overall score (0–10)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          10
+        ]
+      },
+      "conditions": {
+        "zh": "CV 子集同模型开关视觉图像观察对照；样本数未明确给出；10,000 次配对自助重采样 90% CI 含零或贴近零。",
+        "en": "Within-model CV subset ablation toggling visual plot observations; paired task count unspecified; 10,000-resample 90% bootstrap CIs include or touch zero."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-nano-multimodal",
+          "method": "DSAEval notebook agent (multimodal)",
+          "model": "GPT-5-nano",
+          "score": 5.88,
+          "date": "2026-09-07",
+          "source": "https://arxiv.org/pdf/2601.13591v3",
+          "source_locator": "Table 2, p. 6; §4.1, p. 7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Plot observations enabled (+6.33% vs text-only; 90% CI [-0.3, 0.9])",
+          "model_id": "gpt-5-nano",
+          "method_name": "DSAEval notebook agent (multimodal)"
+        },
+        {
+          "id": "gpt-5-nano-text",
+          "method": "DSAEval notebook agent (text-only)",
+          "model": "GPT-5-nano",
+          "score": 5.53,
+          "date": "2026-09-07",
+          "source": "https://arxiv.org/pdf/2601.13591v3",
+          "source_locator": "Table 2, p. 6; §4.1, p. 7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Plot observations disabled",
+          "model_id": "gpt-5-nano",
+          "method_name": "DSAEval notebook agent (text-only)"
+        },
+        {
+          "id": "qwen3-vl-30b-multimodal",
+          "method": "DSAEval notebook agent (multimodal)",
+          "model": "Qwen3-VL-30B",
+          "score": 4.53,
+          "date": "2026-09-07",
+          "source": "https://arxiv.org/pdf/2601.13591v3",
+          "source_locator": "Table 2, p. 6; §4.1, p. 7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Plot observations enabled (+11.30% vs text-only; 90% CI [0.0, 0.9])",
+          "model_id": "qwen3-vl-30b",
+          "method_name": "DSAEval notebook agent (multimodal)"
+        },
+        {
+          "id": "qwen3-vl-30b-text",
+          "method": "DSAEval notebook agent (text-only)",
+          "model": "Qwen3-VL-30B",
+          "score": 4.07,
+          "date": "2026-09-07",
+          "source": "https://arxiv.org/pdf/2601.13591v3",
+          "source_locator": "Table 2, p. 6; §4.1, p. 7",
+          "source_kind": "benchmark-paper",
+          "conditions": "Plot observations disabled",
+          "model_id": "qwen3-vl-30b",
+          "method_name": "DSAEval notebook agent (text-only)"
         }
       ]
     }

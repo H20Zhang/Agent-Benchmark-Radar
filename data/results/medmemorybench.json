@@ -1,7 +1,7 @@
 {
   "benchmark_id": "medmemorybench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -20,7 +20,7 @@
       "protocol_version": "arXiv v1 / 2026-05-12 · Table 2, p.7; Table 2, p.7; Appendix D.2, p.25",
       "metric": {
         "id": "reported-avg-efficient",
-        "family": "other",
+        "family": "accuracy",
         "label": "Reported Avg. (%), Efficient",
         "unit": "%",
         "direction": "higher",
@@ -47,8 +47,9 @@
           "source_locator": "Table 2, p.7",
           "source_kind": "benchmark-paper",
           "conditions": "Raw history; 128K context window; GPT-5.1; Claude-4-Sonnet judge where needed",
-          "model_id": null,
-          "method_name": "Long-Context"
+          "model_id": "gpt-5-1",
+          "method_name": "Long-Context",
+          "model": "GPT-5.1"
         },
         {
           "id": "letta",
@@ -59,8 +60,9 @@
           "source_locator": "Table 2, p.7",
           "source_kind": "benchmark-paper",
           "conditions": "Core memory plus retrieved memory; GPT-5.1; Claude-4-Sonnet judge where needed",
-          "model_id": null,
-          "method_name": "Letta"
+          "model_id": "gpt-5-1",
+          "method_name": "Letta",
+          "model": "GPT-5.1"
         },
         {
           "id": "amem",
@@ -71,8 +73,9 @@
           "source_locator": "Table 2, p.7",
           "source_kind": "benchmark-paper",
           "conditions": "Stored memory entries; GPT-5.1; Claude-4-Sonnet judge where needed",
-          "model_id": null,
-          "method_name": "A-Mem"
+          "model_id": "gpt-5-1",
+          "method_name": "A-Mem",
+          "model": "GPT-5.1"
         },
         {
           "id": "embed",
@@ -83,8 +86,9 @@
           "source_locator": "Table 2, p.7",
           "source_kind": "benchmark-paper",
           "conditions": "Dense retrieval; BGE-small-v1.5; GPT-5.1; Claude-4-Sonnet judge where needed",
-          "model_id": null,
-          "method_name": "Embedding"
+          "model_id": "gpt-5-1",
+          "method_name": "Embedding",
+          "model": "GPT-5.1"
         }
       ]
     },
@@ -99,11 +103,15 @@
       "split": "1,939 queries; six task-type accuracies averaged",
       "protocol_version": "arXiv v1 / 2026-05-12 · Table 2, p.7; Table 2, p.7; Appendix D.2, p.25",
       "metric": {
-        "id": "mixed",
-        "family": "other",
-        "label": "Mixed",
-        "unit": "score",
-        "direction": "higher"
+        "id": "reported-avg-mixed",
+        "family": "accuracy",
+        "label": "Reported Avg. (%), Mixed",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "以下摘选表 2 比较，保留原文数值。精简与混合共享临床问题，但辅助历史和检查点位置可能不同。记忆单元及持久核心记忆不同，默认前五条不等于相同词元暴露。",
@@ -123,8 +131,9 @@
           "source_locator": "Table 2, p.7",
           "source_kind": "benchmark-paper",
           "conditions": "Raw history; 128K context window; GPT-5.1; Claude-4-Sonnet judge where needed",
-          "model_id": null,
-          "method_name": "Long-Context"
+          "model_id": "gpt-5-1",
+          "method_name": "Long-Context",
+          "model": "GPT-5.1"
         },
         {
           "id": "letta",
@@ -135,8 +144,9 @@
           "source_locator": "Table 2, p.7",
           "source_kind": "benchmark-paper",
           "conditions": "Core memory plus retrieved memory; GPT-5.1; Claude-4-Sonnet judge where needed",
-          "model_id": null,
-          "method_name": "Letta"
+          "model_id": "gpt-5-1",
+          "method_name": "Letta",
+          "model": "GPT-5.1"
         },
         {
           "id": "amem",
@@ -147,8 +157,9 @@
           "source_locator": "Table 2, p.7",
           "source_kind": "benchmark-paper",
           "conditions": "Stored memory entries; GPT-5.1; Claude-4-Sonnet judge where needed",
-          "model_id": null,
-          "method_name": "A-Mem"
+          "model_id": "gpt-5-1",
+          "method_name": "A-Mem",
+          "model": "GPT-5.1"
         },
         {
           "id": "embed",
@@ -159,8 +170,9 @@
           "source_locator": "Table 2, p.7",
           "source_kind": "benchmark-paper",
           "conditions": "Dense retrieval; BGE-small-v1.5; GPT-5.1; Claude-4-Sonnet judge where needed",
-          "model_id": null,
-          "method_name": "Embedding"
+          "model_id": "gpt-5-1",
+          "method_name": "Embedding",
+          "model": "GPT-5.1"
         }
       ]
     },
@@ -196,15 +208,16 @@
       "entries": [
         {
           "id": "amem-mcd",
-          "method": "A-Mem / MCD",
+          "method": "A-Mem",
           "score": 31.93,
           "date": "2026-05-12",
           "source": "https://arxiv.org/pdf/2605.11814v1",
           "source_locator": "Table 2, p.7; Appendix D.2, p.25",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-5.1; top-5 default; three judge thresholds plus correct conclusion",
-          "model_id": null,
-          "method_name": "A-Mem / MCD"
+          "model_id": "gpt-5-1",
+          "method_name": "A-Mem",
+          "model": "GPT-5.1"
         }
       ]
     },
@@ -219,11 +232,15 @@
       "split": "191 multi-hop clinical deduction questions",
       "protocol_version": "arXiv v1 / 2026-05-12 · Table 2, p.7; Table 2, p.7; Appendix D.2, p.25",
       "metric": {
-        "id": "mixed",
-        "family": "other",
-        "label": "Mixed",
-        "unit": "score",
-        "direction": "higher"
+        "id": "accuracy-mixed",
+        "family": "accuracy",
+        "label": "Accuracy (%), Mixed",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "以下摘选表 2 比较，保留原文数值。精简与混合共享临床问题，但辅助历史和检查点位置可能不同。记忆单元及持久核心记忆不同，默认前五条不等于相同词元暴露。",
@@ -236,15 +253,16 @@
       "entries": [
         {
           "id": "amem-mcd",
-          "method": "A-Mem / MCD",
+          "method": "A-Mem",
           "score": 10.8,
           "date": "2026-05-12",
           "source": "https://arxiv.org/pdf/2605.11814v1",
           "source_locator": "Table 2, p.7; Appendix D.2, p.25",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-5.1; top-5 default; three judge thresholds plus correct conclusion",
-          "model_id": null,
-          "method_name": "A-Mem / MCD"
+          "model_id": "gpt-5-1",
+          "method_name": "A-Mem",
+          "model": "GPT-5.1"
         }
       ]
     }

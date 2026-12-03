@@ -1,19 +1,19 @@
 {
   "benchmark_id": "cess-evidence-selection",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-10-02",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全轨道一 Open Deep Research + Qwen2.5-32B-Instruct 轨迹模型归因（轨道二为多模型/多控制器聚合，保留未归属）；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, backfilling Open Deep Research + Qwen2.5-32B-Instruct on Track 1 (Track 2 aggregates across multiple models/controllers and stays unattributed)."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "两次选择下的候选池估计",
-        "en": "Pool estimation after two selections"
+        "zh": "两次选择下的候选池估计（Open Deep Research + Qwen2.5-32B-Instruct）",
+        "en": "Pool estimation after two selections (Open Deep Research + Qwen2.5-32B-Instruct)"
       },
       "task": "Audits whether adaptively selected evidence represents a fixed document pool, separating pool-direction estimation from paired search-policy effects.",
       "split": "Table 3; Appendix D",
@@ -26,35 +26,37 @@
         "direction": "lower"
       },
       "conditions": {
-        "zh": "36个PERSPECTRUM任务、两种排序、三个配对种子，共216条四次搜索轨迹；本表评价前两次选择。MAE与排序敏感度无量纲，方向错误为比例；均越低越好。",
-        "en": "36 PERSPECTRUM tasks, two rankings and three paired seeds yield 216 four-search trajectories; this table evaluates their first two selections. MAE and sensitivity are dimensionless; direction error is a fraction. Lower is better for all columns."
+        "zh": "36个PERSPECTRUM任务、Open Deep Research + Qwen2.5-32B-Instruct、两种排序、三个配对种子，共216条四次搜索轨迹；本表评价前两次选择。MAE无量纲，越低越好。",
+        "en": "36 PERSPECTRUM tasks using Open Deep Research + Qwen2.5-32B-Instruct across two rankings and three paired seeds (216 four-search trajectories); evaluates first two selections. Dimensionless MAE; lower is better."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 3; Appendix D），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3; Appendix D); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3; Appendix D）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3; Appendix D)."
       },
       "entries": [
         {
-          "id": "opened",
-          "method": "Opened Mean",
-          "score": 0.5727,
-          "date": "2026-09-30",
-          "source": "https://arxiv.org/html/2609.39026v1",
-          "source_locator": "Table 3; Appendix D",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Opened Mean"
-        },
-        {
           "id": "cess",
           "method": "CESS",
+          "model": "Qwen2.5-32B-Instruct",
           "score": 0.2287,
           "date": "2026-09-30",
           "source": "https://arxiv.org/html/2609.39026v1",
           "source_locator": "Table 3; Appendix D",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "CESS"
+          "model_id": "qwen2-5-32b",
+          "method_name": "CESS",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "opened",
+          "method": "Opened Mean",
+          "model": "Qwen2.5-32B-Instruct",
+          "score": 0.5727,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2609.39026v1",
+          "source_locator": "Table 3; Appendix D",
+          "model_id": "qwen2-5-32b",
+          "method_name": "Opened Mean",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -62,8 +64,8 @@
       "track_id": "note-result-2",
       "primary": false,
       "label": {
-        "zh": "更强基线揭示误差与稳定性的取舍",
-        "en": "A stronger baseline exposes the error–stability trade-off"
+        "zh": "更强基线揭示误差与稳定性的取舍（多模型聚合）",
+        "en": "A stronger baseline exposes the error–stability trade-off (multi-model aggregate)"
       },
       "task": "Audits whether adaptively selected evidence represents a fixed document pool, separating pool-direction estimation from paired search-policy effects.",
       "split": "Appendix F, Table 8 and Equation 16; Appendix G, Table 11",
@@ -76,12 +78,12 @@
         "direction": "lower"
       },
       "conditions": {
-        "zh": "另一组最长十轮的PERSPECTRUM实验：267个调参问题、36个评估问题，汇总论文指定模型、控制器和停止条件。排序敏感度S先平均重复运行再比较排序，不能与上一表直接比较；各列均越低越好。",
-        "en": "A separate PERSPECTRUM experiment allows up to ten rounds: 267 tuning questions and 36 evaluation questions, aggregated across the paper's models, controllers and stopping conditions. Sensitivity S averages repetitions before contrasting rankings and cannot be compared directly with the preceding table. Lower is better for every column."
+        "zh": "另一组最长十轮的PERSPECTRUM实验：267个调参问题、36个评估问题，汇总论文指定多模型、多控制器和停止条件；越低越好。",
+        "en": "Separate up-to-10-round PERSPECTRUM experiment (267 tuning, 36 evaluation questions) aggregated across multiple models, controllers, and stopping conditions; lower is better."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Appendix F, Table 8 and Equation 16; Appendix G, Table 11），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix F, Table 8 and Equation 16; Appendix G, Table 11); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Appendix F, Table 8; Appendix G, Table 11）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix F, Table 8; Appendix G, Table 11)."
       },
       "entries": [
         {
@@ -91,9 +93,9 @@
           "date": "2026-09-30",
           "source": "https://arxiv.org/html/2609.39026v1",
           "source_locator": "Appendix F, Table 8 and Equation 16; Appendix G, Table 11",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Opened Mean shrunk to Tuning Mean"
+          "method_name": "Opened Mean shrunk to Tuning Mean",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "cess",
@@ -102,9 +104,9 @@
           "date": "2026-09-30",
           "source": "https://arxiv.org/html/2609.39026v1",
           "source_locator": "Appendix F, Table 8 and Equation 16; Appendix G, Table 11",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "CESS"
+          "method_name": "CESS",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

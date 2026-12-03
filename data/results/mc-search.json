@@ -1,19 +1,19 @@
 {
   "benchmark_id": "mc-search",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全轨道一 Qwen2.5-VL-7B 与轨道二 Gemini 2.5 Pro 骨干模型并显式标注 0–100 指标区间；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, backfilling Qwen2.5-VL-7B on Track 1 and Gemini 2.5 Pro on Track 2 with explicit 0–100 metric ranges."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "图像起始链的过程监督结果",
-        "en": "Process supervision on image-initiated chains"
+        "zh": "图像起始链的过程监督结果（Qwen2.5-VL-7B）",
+        "en": "Process supervision on image-initiated chains (Qwen2.5-VL-7B)"
       },
       "task": "Benchmarks multimodal agentic RAG with long, stepwise search chains annotated for subquestions, retrieval modality, supporting evidence, and intermediate answers.",
       "split": "Table 3; Appendix I",
@@ -23,38 +23,44 @@
         "family": "quality",
         "label": "Answer F1",
         "unit": "F1",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
-        "zh": "图像起始链类别共1306题；具体训练/验证分母未给出。top-1；F1/HPS为0–100分，RD为平均绝对步数差。结果是原表报告，不宣称已核验无泄漏。",
-        "en": "The image-initiated category contains 1,306 questions, but exact train/validation denominators are unspecified. Retrieval is top one; F1/HPS use 0–100 scales and RD is mean absolute step-count difference. These are reported results without independently verified leakage control."
+        "zh": "Qwen2.5-VL-7B，图像起始链类别共1306题，具体训练/验证分母未给出；top-1 检索；F1/HPS 为 0–100 分。结果是原表报告，不宣称已核验无泄漏。",
+        "en": "Qwen2.5-VL-7B on image-initiated chains (1,306 total questions; exact train/validation split denominators unspecified); top-1 retrieval; F1/HPS use 0–100 scales. Reported without independently verified leakage control."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 3; Appendix I），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3; Appendix I); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3; Appendix I）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3; Appendix I)."
       },
       "entries": [
         {
-          "id": "base",
-          "method": "Base",
+          "id": "qwen2-5-vl-7b-base",
+          "method": "Direct / Base",
+          "model": "Qwen2.5-VL-7B",
           "score": 26.3,
           "date": "2026-02-22",
           "source": "https://arxiv.org/pdf/2603.00873v1",
           "source_locator": "Table 3; Appendix I",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Base"
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "search-align",
+          "id": "qwen2-5-vl-7b-search-align",
           "method": "Search-Align",
+          "model": "Qwen2.5-VL-7B",
           "score": 45.7,
           "date": "2026-02-22",
           "source": "https://arxiv.org/pdf/2603.00873v1",
           "source_locator": "Table 3; Appendix I",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Search-Align"
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "Search-Align",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -62,49 +68,55 @@
       "track_id": "note-result-2",
       "primary": false,
       "label": {
-        "zh": "严格证据身份与语义匹配",
-        "en": "Exact evidence identity versus semantic matching"
+        "zh": "严格证据身份与语义匹配（Gemini 2.5 Pro 文本链 HPS）",
+        "en": "Exact evidence identity vs. semantic matching (Gemini 2.5 Pro text-only HPS)"
       },
       "task": "Benchmarks multimodal agentic RAG with long, stepwise search chains annotated for subquestions, retrieval modality, supporting evidence, and intermediate answers.",
       "split": "Appendix J Table 13",
       "protocol_version": "arXiv 2603.00873v1 · Appendix J Table 13",
       "metric": {
         "id": "hps",
-        "family": "other",
+        "family": "ranking",
         "label": "HPS",
-        "unit": "score",
-        "direction": "higher"
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
-        "zh": "纯文本类别945题，表中具体评测子集规模未重述；HPS为找回标准步骤证据比例×100，软匹配阈值降低会提高得分，不等于新增真实检索能力。",
-        "en": "The text-only category has 945 questions; the precise evaluated subset size is not restated in the table. HPS is gold-step evidence recovery×100. Relaxing the similarity threshold raises the metric without creating new retrieval capability."
+        "zh": "Gemini-2.5-Pro，纯文本类别945题（具体评测子集规模未重述）；HPS为找回标准步骤证据比例×100，软匹配阈值降低会提高得分。",
+        "en": "Gemini-2.5-Pro on text-only chains (945 questions; evaluated subset size not restated); HPS is gold-step evidence recovery×100. Relaxing the similarity threshold raises the metric without adding retrieval capability."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Appendix J Table 13），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix J Table 13); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Appendix J Table 13）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix J Table 13)."
       },
       "entries": [
         {
-          "id": "exact-match",
-          "method": "Exact match",
+          "id": "gemini-2-5-pro-exact-match",
+          "method": "Agentic Multimodal RAG (exact match HPS)",
+          "model": "Gemini 2.5 Pro",
           "score": 21.59,
           "date": "2026-02-22",
           "source": "https://arxiv.org/pdf/2603.00873v1",
           "source_locator": "Appendix J Table 13",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Exact match"
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Agentic Multimodal RAG (exact match HPS)",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "similarity-at-least-0-85",
-          "method": "Similarity at least 0.85",
+          "id": "gemini-2-5-pro-sim-085",
+          "method": "Agentic Multimodal RAG (sim >= 0.85 HPS)",
+          "model": "Gemini 2.5 Pro",
           "score": 41.26,
           "date": "2026-02-22",
           "source": "https://arxiv.org/pdf/2603.00873v1",
           "source_locator": "Appendix J Table 13",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Similarity at least 0.85"
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Agentic Multimodal RAG (sim >= 0.85 HPS)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

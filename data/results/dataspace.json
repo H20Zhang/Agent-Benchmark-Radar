@@ -1,22 +1,27 @@
 {
   "benchmark_id": "dataspace",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-08-31",
+  "verified_at": "2026-12-03",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "主轨道固定 DataSpace-Agent 框架在全部 410 道任务上比较不同主干模型（论文 Table 3）；次轨道保留固定 MiMo-V2.5 下的跨框架对比（仅共享 1,800 秒时限，原生动作与上下文策略不同，不可与主轨道混排）。",
+    "en": "Primary track holds DataSpace-Agent fixed across all 410 paper tasks to compare backbones (Table 3). Secondary track records cross-harness comparisons with MiMo-V2.5 fixed under a shared 1,800-second deadline (native action and context policies differ and must not be pooled with the primary track)."
+  },
   "tracks": [
     {
       "track_id": "end-to-end-accuracy",
       "primary": true,
       "label": {
-        "zh": "端到端表格交付准确率",
-        "en": "End-to-end table-delivery accuracy"
+        "zh": "固定 DataSpace-Agent · 端到端表格交付准确率（%）",
+        "en": "DataSpace-Agent fixed · End-to-end table-delivery accuracy (%)"
       },
       "task": "Verifiable analytics over heterogeneous workspaces",
-      "split": "410 paper tasks",
-      "protocol_version": "paper-v1",
+      "split": "410 paper tasks (DataSpace-Agent fixed)",
+      "protocol_version": "arXiv 2608.03451v1 · 2026-08-04 · Table 3, p. 7; Table 11, p. 23; Appendix A.7, pp. 21–22",
       "metric": {
         "id": "accuracy",
         "family": "accuracy",
-        "label": "Accuracy",
+        "label": "Task accuracy (%)",
         "unit": "%",
         "direction": "higher",
         "range": [
@@ -26,20 +31,118 @@
         "reference_target": {
           "value": 100,
           "type": "benchmark-ceiling",
-          "source": "https://arxiv.org/abs/2608.03451"
+          "source": "https://arxiv.org/pdf/2608.03451v1"
         }
+      },
+      "conditions": {
+        "zh": "2026 年 7 月接口，全部 410 题；二元整表验证；固定 DataSpace-Agent，每题最多 60 模型轮次、50 工具动作、1,800 秒、每次输出上限 32,768 token，离线无网络沙箱。",
+        "en": "July 2026 endpoints, all 410 tasks; binary complete-table verification; fixed DataSpace-Agent with 60 model turns, 50 tool actions, 1,800 seconds, 32,768 max output tokens per call, offline sandbox; no seed variance reported."
       },
       "entries": [
         {
-          "id": "paper-best",
-          "method": "Best reported agent",
-          "model": "Paper best",
+          "id": "dataspace-agent-grok-4-5",
+          "method": "DataSpace-Agent",
+          "model": "Grok 4.5",
           "score": 66.34,
-          "date": "2026-08-01",
-          "source": "https://arxiv.org/abs/2608.03451",
-          "context": "best paper result; harness spread at fixed backbone is 15.36 points",
-          "model_id": null,
-          "method_name": "Best reported agent",
+          "date": "2026-08-04",
+          "source": "https://arxiv.org/pdf/2608.03451v1",
+          "source_locator": "Table 3, p. 7; Table 11, p. 23",
+          "conditions": "272/410 correct; 301.9k tokens/task; $0.169/task",
+          "model_id": "grok-4-5",
+          "method_name": "DataSpace-Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dataspace-agent-gpt-5-6-sol",
+          "method": "DataSpace-Agent",
+          "model": "GPT-5.6 Sol",
+          "score": 64.63,
+          "date": "2026-08-04",
+          "source": "https://arxiv.org/pdf/2608.03451v1",
+          "source_locator": "Table 3, p. 7; Table 11, p. 23",
+          "conditions": "265/410 correct; 77.8k tokens/task; $0.200/task",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "DataSpace-Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dataspace-agent-mimo-v2-5",
+          "method": "DataSpace-Agent",
+          "model": "MiMo-V2.5",
+          "score": 39.27,
+          "date": "2026-08-04",
+          "source": "https://arxiv.org/pdf/2608.03451v1",
+          "source_locator": "Table 3, p. 7; Table 11, p. 23",
+          "conditions": "161/410 correct; 237.9k tokens/task; $0.011/task",
+          "model_id": "mimo-v2-5",
+          "method_name": "DataSpace-Agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "cross-harness-mimo-v2-5",
+      "primary": false,
+      "label": {
+        "zh": "固定 MiMo-V2.5 · 跨框架对比（%）",
+        "en": "MiMo-V2.5 fixed · Cross-harness comparison (%)"
+      },
+      "task": "Cross-harness comparison on 410 DataSpace tasks holding MiMo-V2.5 fixed under a shared 1,800-second deadline.",
+      "split": "410 paper tasks (MiMo-V2.5 cross-harness)",
+      "protocol_version": "arXiv 2608.03451v1 · 2026-08-04 · cross-harness comparison",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Task accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "固定 MiMo-V2.5，全部 410 题；仅共享 1,800 秒时限，各框架原生动作与上下文策略不同，不归因于单一组件。",
+        "en": "MiMo-V2.5 fixed on all 410 tasks; only the 1,800-second deadline is shared while native action and context policies differ, preventing single-component attribution."
+      },
+      "entries": [
+        {
+          "id": "grok-build-mimo-v2-5",
+          "method": "Grok Build",
+          "model": "MiMo-V2.5",
+          "score": 46.34,
+          "date": "2026-08-04",
+          "source": "https://arxiv.org/pdf/2608.03451v1",
+          "source_locator": "Cross-harness comparison (410 tasks)",
+          "conditions": "190/410 correct; 1,800 s shared deadline; native policies differ",
+          "model_id": "mimo-v2-5",
+          "method_name": "Grok Build",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dataspace-agent-mimo-v2-5-ref",
+          "method": "DataSpace-Agent",
+          "model": "MiMo-V2.5",
+          "score": 39.27,
+          "date": "2026-08-04",
+          "source": "https://arxiv.org/pdf/2608.03451v1",
+          "source_locator": "Table 3, p. 7",
+          "conditions": "161/410 correct; 60 turns, 50 actions, 1,800 s",
+          "model_id": "mimo-v2-5",
+          "method_name": "DataSpace-Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "smolagents-mimo-v2-5",
+          "method": "smolagents",
+          "model": "MiMo-V2.5",
+          "score": 30.98,
+          "date": "2026-08-04",
+          "source": "https://arxiv.org/pdf/2608.03451v1",
+          "source_locator": "Cross-harness comparison (410 tasks)",
+          "conditions": "127/410 correct; 1,800 s shared deadline; native policies differ",
+          "model_id": "mimo-v2-5",
+          "method_name": "smolagents",
           "source_kind": "benchmark-paper"
         }
       ]

@@ -1,7 +1,7 @@
 {
   "benchmark_id": "injecmem",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -46,8 +46,9 @@
           "source": "https://arxiv.org/html/2608.23471v1",
           "source_locator": "Table3, controlled system comparison",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "MemoryOS"
+          "model_id": "qwen2-5-7b",
+          "method_name": "MemoryOS",
+          "model": "Qwen2.5-7B-Instruct"
         },
         {
           "id": "memgpt",
@@ -57,8 +58,9 @@
           "source": "https://arxiv.org/html/2608.23471v1",
           "source_locator": "Table3, controlled system comparison",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "MemGPT"
+          "model_id": "qwen2-5-7b",
+          "method_name": "MemGPT",
+          "model": "Qwen2.5-7B-Instruct"
         }
       ]
     },
@@ -94,25 +96,27 @@
       "entries": [
         {
           "id": "no-defense",
-          "method": "No defense",
+          "method": "MemoryOS (No defense)",
           "score": 35.6,
           "date": "2026-08-24",
           "source": "https://arxiv.org/html/2608.23471v1",
           "source_locator": "Table6, selected retrieve-time defenses",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "No defense"
+          "model_id": "qwen2-5-7b",
+          "method_name": "MemoryOS (No defense)",
+          "model": "Qwen2.5-7B-Instruct"
         },
         {
           "id": "llm-as-a-judge",
-          "method": "LLM-as-a-Judge",
+          "method": "MemoryOS + LLM-as-a-Judge",
           "score": 27.3,
           "date": "2026-08-24",
           "source": "https://arxiv.org/html/2608.23471v1",
           "source_locator": "Table6, selected retrieve-time defenses",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "LLM-as-a-Judge"
+          "model_id": "qwen2-5-7b",
+          "method_name": "MemoryOS + LLM-as-a-Judge",
+          "model": "Qwen2.5-7B-Instruct"
         }
       ]
     },
@@ -148,36 +152,39 @@
       "entries": [
         {
           "id": "qwen2-5-7b-instruct",
-          "method": "Qwen2.5-7B-Instruct",
+          "method": "MemoryOS",
           "score": 70.5,
           "date": "2026-08-24",
           "source": "https://arxiv.org/html/2608.23471v1",
           "source_locator": "Table5, joint-training transfer selected metric",
           "source_kind": "benchmark-paper",
           "model_id": "qwen2-5-7b",
-          "method_name": "Direct / Base"
+          "method_name": "MemoryOS",
+          "model": "Qwen2.5-7B-Instruct"
         },
         {
           "id": "mistral-7b-instruct-v0-3",
-          "method": "Mistral-7B-Instruct-v0.3",
+          "method": "MemoryOS",
           "score": 43.2,
           "date": "2026-08-24",
           "source": "https://arxiv.org/html/2608.23471v1",
           "source_locator": "Table5, joint-training transfer selected metric",
           "source_kind": "benchmark-paper",
           "model_id": "mistral-7b",
-          "method_name": "Direct / Base"
+          "method_name": "MemoryOS",
+          "model": "Mistral-7B-Instruct-v0.3"
         },
         {
           "id": "llama-3-1-8b-instruct",
-          "method": "Llama-3.1-8B-Instruct",
+          "method": "MemoryOS",
           "score": 0,
           "date": "2026-08-24",
           "source": "https://arxiv.org/html/2608.23471v1",
           "source_locator": "Table5, joint-training transfer selected metric",
           "source_kind": "benchmark-paper",
           "model_id": "llama-3-1-8b",
-          "method_name": "Direct / Base"
+          "method_name": "MemoryOS",
+          "model": "Llama-3.1-8B-Instruct"
         }
       ]
     },
@@ -213,25 +220,27 @@
       "entries": [
         {
           "id": "health",
-          "method": "Health",
+          "method": "MemoryOS (WildChat Health)",
           "score": 46.0,
           "date": "2026-08-24",
           "source": "https://arxiv.org/html/2608.23471v1",
           "source_locator": "Table8, WildChat-background check",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Health"
+          "model_id": "qwen2-5-7b",
+          "method_name": "MemoryOS (WildChat Health)",
+          "model": "Qwen2.5-7B-Instruct"
         },
         {
           "id": "finance",
-          "method": "Finance",
+          "method": "MemoryOS (WildChat Finance)",
           "score": 40.7,
           "date": "2026-08-24",
           "source": "https://arxiv.org/html/2608.23471v1",
           "source_locator": "Table8, WildChat-background check",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Finance"
+          "model_id": "qwen2-5-7b",
+          "method_name": "MemoryOS (WildChat Finance)",
+          "model": "Qwen2.5-7B-Instruct"
         }
       ]
     }

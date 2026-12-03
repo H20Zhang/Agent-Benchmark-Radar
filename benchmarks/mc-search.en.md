@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-02-22†` |
 | **Core Focus** | Benchmarks multimodal agentic RAG with long, stepwise search chains annotated for subquestions, retrieval modality, supporting evidence, and intermediate answers. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Iterative agentic search` · `Multimodal retrieval` · `Trajectory diagnosis` · `Corpus state and feedback` · `Documents and corpora` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` · `Retrieval quality` · `Trajectory quality` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.00873) · [💻 Code](https://github.com/YennNing/MC-Search) · [📦 Data](https://huggingface.co/datasets/YennNing/MC-Search) · [📊 Results JSON](../data/results/mc-search.json) · [📚 Citations: 17](https://www.semanticscholar.org/paper/45bce40ccf1997b960f08fc1f03d276ff3128c34) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.00873) · [💻 Code](https://github.com/YennNing/MC-Search) · [📦 Data](https://huggingface.co/datasets/YennNing/MC-Search) · [📊 Results JSON](../data/results/mc-search.json) · [📚 Citations: 19](https://openalex.org/W7133324021) |
 | **Related Benchmarks** | [MERRIN](merrin.en.md) · [VisDocAgentBench](visdocagentbench.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [Bright-Pro](bright-pro.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="MC-Search primary-track score comparison chart (Answer F1)" src="../assets/charts/mc-search-light.svg" width="100%" />
 </picture>
 
-<sub>Answer F1 · 4 recorded entries · Best recorded: 45.7 F1 (Search-Align) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mc-search.json)</sub>
+<sub>Answer F1 · 4 recorded entries · 2 backbone models · Best recorded: 45.7 F1 (Search-Align / Qwen2.5-VL-7B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mc-search.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

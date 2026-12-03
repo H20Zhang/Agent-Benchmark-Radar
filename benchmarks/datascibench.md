@@ -28,7 +28,7 @@
   <img alt="DataSciBench 主轨道成绩对比图（Pass@1）" src="../assets/charts/datascibench-light.svg" width="100%" />
 </picture>
 
-<sub>Pass@1 (%) · 10 条已记录结果 · 6 个骨干模型 · 已记录最佳：19.82%（直连 · GPT-4o） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/datascibench.json)</sub>
+<sub>Pass@1 (%) · 19 条已记录结果 · 10 个骨干模型 · 已记录最佳：19.82%（直连 · GPT-4o） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/datascibench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

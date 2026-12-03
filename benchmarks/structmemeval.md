@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-02†` |
 | **核心考察** | 智能体能否维护账本、列表、树等符合任务需要的记忆结构。 |
 | **评测维度** | `状态更新` · `结构化记忆` · `记忆驱动行动` · `执行成功` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.11243) · [📊 结构化结果 JSON](../data/results/structmemeval.json) · [📚 引用 14](https://www.semanticscholar.org/paper/2891780dd30f854b2ae3d9124d64ad729f71d068) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.11243) · [📊 结构化结果 JSON](../data/results/structmemeval.json) · [📚 引用 12](https://openalex.org/W7128809068) |
 | **相关评测** | [MemoryAgentBench](memoryagentbench.md) · [MemBench](membench.md) · [EAL-Bench](eal-bench.md) · [MemGUI-Bench](memgui-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="StructMemEval 主轨道成绩对比图（Equal-weighted Total Accuracy）" src="../assets/charts/structmemeval-light.svg" width="100%" />
 </picture>
 
-<sub>Equal-weighted Total Accuracy (%) · 10 条已记录结果 · 5 个骨干模型 · 已记录最佳：66%（Mem-agent / Gemini 3.1 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/structmemeval.json)</sub>
+<sub>Equal-weighted Total Accuracy (%) · 25 条已记录结果 · 9 个骨干模型 · 已记录最佳：59%（Mem-agent / Gemini 3.1 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/structmemeval.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

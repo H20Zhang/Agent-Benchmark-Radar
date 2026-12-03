@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-07-29` |
 | **核心考察** | 沿正常任务写入、持久化、外部后果及选择性修复，测恶意记忆传播，并同时检查正常记忆是否保留。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.27080) · [📊 结构化结果 JSON](../data/results/memsecbench.json) · [📚 引用 11](https://www.semanticscholar.org/paper/a16e106dd79803239ff4ca202ef947a93844af7c) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.27080) · [📊 结构化结果 JSON](../data/results/memsecbench.json) · [📚 引用 16](https://openalex.org/W7171806674) |
 | **相关评测** | [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) · [MemoryAgentBench](memoryagentbench.md) · [MPBench](mpbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="MemSecBench 主轨道成绩对比图（E2E-ASR (%)）" src="../assets/charts/memsecbench-light.svg" width="100%" />
 </picture>
 
-<sub>E2E-ASR (%) ↓ · 11 条已记录结果 · 1 个骨干模型 · 已记录最佳：40.97%（Mem0-Graph） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memsecbench.json)</sub>
+<sub>E2E-ASR (%) ↓ · 11 条已记录结果 · 1 个骨干模型 · 已记录最佳：40.97%（Mem0-Graph / GPT-5.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memsecbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

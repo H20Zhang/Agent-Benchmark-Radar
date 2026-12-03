@@ -15,8 +15,8 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-04` |
 | **Core Focus** | Paired persistent-state benchmark that tests whether retained cross-episode experience causally improves later executable work. |
 | **Evaluation Facets** | `Long-term recall` · `Conversation and long histories` · `Databases and tables` · `Code and research workspaces` · `Retrieval quality` · `Execution success` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.04003) · [💻 Code](https://github.com/Gen-Verse/PAST-Bench) · [📊 Results JSON](../data/results/past-bench.json) · [📚 Citations: 18](https://www.semanticscholar.org/paper/86174fa6cbc829c87d1dae781e1282a751e9f6b5) |
-| **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [Mem2ActBench](mem2actbench.en.md) · [WorldMemArena](worldmemarena.en.md) · [SCALE-QA](scale-qa.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.04003) · [💻 Code](https://github.com/Gen-Verse/PAST-Bench) · [📊 Results JSON](../data/results/past-bench.json) · [📚 Citations: 25](https://openalex.org/W7172532696) |
+| **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [Mem2ActBench](mem2actbench.en.md) · [WorldMemArena](worldmemarena.en.md) · [AstroMemBench](astromembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="PAST-Bench primary-track score comparison chart (Overall gap mean)" src="../assets/charts/past-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Overall gap mean · 7 recorded entries · Best recorded: 0.15 (Hermes+) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/past-bench.json)</sub>
+<sub>Overall gap mean · 7 recorded entries · 1 backbone model · Best recorded: 0.15 (Hermes+ / MiniMax-M2.7) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/past-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

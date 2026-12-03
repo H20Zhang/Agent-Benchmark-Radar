@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🏛️ 基石 (Foundation) · `2021-04†` |
 | **核心考察** | 检索器在不同领域和任务上的零样本泛化。 |
 | **评测维度** | `相关性与召回` · `可靠性与鲁棒性` · `文档与语料库` · `多源与异构数据` · `检索质量` · `鲁棒性与安全` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2104.08663) · [💻 代码](https://github.com/beir-cellar/beir) · [📊 结构化结果 JSON](../data/results/beir.json) · [📚 引用 2,385](https://www.semanticscholar.org/paper/807600ef43073cd9c59d4208ee710e90cf14efa8) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2104.08663) · [💻 代码](https://github.com/beir-cellar/beir) · [📊 结构化结果 JSON](../data/results/beir.json) · [📚 引用 1,260](https://openalex.org/W3153833878) |
 | **相关评测** | [BRIGHT](bright.md) · [Bright-Pro](bright-pro.md) · [HotpotQA](hotpotqa.md) · [EnterpriseRAG-Bench](enterpriserag-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="BEIR 主轨道成绩对比图（nDCG@10）" src="../assets/charts/beir-light.svg" width="100%" />
 </picture>
 
-<sub>nDCG@10 · 4 条已记录结果 · 已记录最佳：0.656（BM25） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/beir.json)</sub>
+<sub>nDCG@10 · 16 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.6265（NV-Embed-v2） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/beir.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

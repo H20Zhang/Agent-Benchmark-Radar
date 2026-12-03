@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-20` |
 | **Core Focus** | Isolates state tracking under cross-session revisions by scoring whether an answer uses the currently operative state, a superseded state, or fails for another reason. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.19652) · [📊 Results JSON](../data/results/statemembench.json) · [📚 Citations: 10](https://www.semanticscholar.org/paper/98c0706a65d781a3b7b726811151d0176e1cefb6) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.19652) · [📊 Results JSON](../data/results/statemembench.json) · [📚 Citations: 16](https://openalex.org/W7203859371) |
 | **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [membench (staleness)](membench-staleness.en.md) · [LongMemEval-V2](longmemeval-v2.en.md) · [MEMLENS](memlens.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,10 +25,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/statemembench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/statemembench-light.svg" />
-  <img alt="StateMemBench primary-track score comparison chart (State score)" src="../assets/charts/statemembench-light.svg" width="100%" />
+  <img alt="StateMemBench primary-track score comparison chart (State accuracy)" src="../assets/charts/statemembench-light.svg" width="100%" />
 </picture>
 
-<sub>State score (%) · 2 recorded entries · 1 backbone model · Best recorded: 36.3% (StateMem / DeepSeek) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/statemembench.json)</sub>
+<sub>State accuracy (%) · 11 recorded entries · 2 backbone models · Best recorded: 37.3% (StateMem (w/o dependency propagation) / DeepSeek-V4-Flash) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/statemembench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-31` |
 | **核心考察** | 从作者已有工作出发检索未来可能引用或受启发的文献，并区分引用、陌生来源、修辞性根源与作者认可的启发。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.00313) · [📊 结构化结果 JSON](../data/results/muses-citeroots.json) · [📚 引用 1](https://www.semanticscholar.org/paper/48db3a0d3112b6bca44d34bf2659d221c8da530d) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.00313) · [📊 结构化结果 JSON](../data/results/muses-citeroots.json) · [📚 引用 1](https://openalex.org/W7206151925) |
 | **相关评测** | [BEIR](beir.md) · [KILT](kilt.md) · [RGB](rgb.md) · [BRIGHT](bright.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="MUSES / CiteRoots 主轨道成绩对比图（CiteNext Hit@100）" src="../assets/charts/muses-citeroots-light.svg" width="100%" />
 </picture>
 
-<sub>CiteNext Hit@100 · 6 条已记录结果 · 已记录最佳：0.534 Hit@100（MC-SPECTER2 K=16） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/muses-citeroots.json)</sub>
+<sub>CiteNext Hit@100 · 6 条已记录结果 · 已记录最佳：0.534 Hit@100（MC-SPECTER2 K=16 / specter2_base） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/muses-citeroots.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

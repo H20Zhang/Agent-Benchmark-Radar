@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-05-12†` |
 | **核心考察** | 在持续增长的医疗对话中追踪病情、时间变化和复杂临床信息，并观察记忆饱和。 |
 | **评测维度** | `状态更新` · `对话与长期历史` · `回答质量` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.11814) · [💻 代码](https://github.com/AQ-MedAI/MedMemoryBench) · [📦 数据](https://huggingface.co/datasets/Cyan27/MedMemoryBench) · [📊 结构化结果 JSON](../data/results/medmemorybench.json) · [📚 引用 5](https://www.semanticscholar.org/paper/96cb8f53fbe9c1a06e107998c686d84ed7d2fe82) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.11814) · [💻 代码](https://github.com/AQ-MedAI/MedMemoryBench) · [📦 数据](https://huggingface.co/datasets/Cyan27/MedMemoryBench) · [📊 结构化结果 JSON](../data/results/medmemorybench.json) · [📚 引用 7](https://openalex.org/W7161041920) |
 | **相关评测** | [GroupMemBench](groupmembench.md) · [LongMemEval](longmemeval.md) · [MEMLENS](memlens.md) · [StateMemBench](statemembench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="MedMemoryBench 主轨道成绩对比图（Reported Avg. (%), Efficient）" src="../assets/charts/medmemorybench-light.svg" width="100%" />
 </picture>
 
-<sub>Reported Avg. (%), Efficient · 10 条已记录结果 · 已记录最佳：51.58%（Long-Context） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/medmemorybench.json)</sub>
+<sub>Reported Avg. (%), Efficient · 10 条已记录结果 · 1 个骨干模型 · 已记录最佳：51.58%（Long-Context / GPT-5.1） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/medmemorybench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

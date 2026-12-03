@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-11-10` |
 | **Core Focus** | Generates data-agent benchmarks by simulating business events, materializing databases and documents, and checking executable gold programs against provenance logs. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.14765v1) · [📊 Results JSON](../data/results/synthcorp.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/b62e9c47bb960b28c1c728de6334826f9402cf06) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.14765v1) · [📊 Results JSON](../data/results/synthcorp.json) · [📚 Citations: 0](https://openalex.org/W7225984305) |
 | **Related Benchmarks** | [Spider](spider.en.md) · [KramaBench](kramabench.en.md) · [MLE-bench](mle-bench.en.md) · [BIRD](bird.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="SynthCorp primary-track score comparison chart (Execution accuracy (%))" src="../assets/charts/synthcorp-light.svg" width="100%" />
 </picture>
 
-<sub>Execution accuracy (%) · 3 recorded entries · Best recorded: 88.8% (S4) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/synthcorp.json)</sub>
+<sub>Execution accuracy (%) · 3 recorded entries · 1 backbone model · Best recorded: 88.8% (S4 (files + CLI) / Claude Opus 5.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/synthcorp.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

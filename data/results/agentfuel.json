@@ -1,23 +1,23 @@
 {
   "benchmark_id": "agentfuel",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "原论文正文的 73%／34%／10% 为三领域、六种配置汇总后的查询类别均值（各配置无数值明细表），且三类查询分母不同，故按查询类别拆分为独立轨道，避免将查询类别误作方法名或混排。",
+    "en": "The paper reports 73% / 34% / 10% as query-category aggregates pooled across three domains and six evaluated configurations (Databricks Genie, Snowflake Cortex Analyst, Nao / GPT-4.1, and PandasAI with o4-mini-2025-04-16, Claude Sonnet 4.6, and Claude Opus 4.6) with distinct category denominators. Each query category is therefore separated onto its own track rather than encoding splits as method names."
   },
   "tracks": [
     {
-      "track_id": "note-result-1",
+      "track_id": "stateful-no-incident",
       "primary": true,
       "label": {
-        "zh": "查询类别间的差距",
-        "en": "Differences across query categories"
+        "zh": "有状态（非事件）查询 · 准确率（%）",
+        "en": "Stateful (no incident) queries · Accuracy (%)"
       },
-      "task": "Introduces customizable end-to-end functional evaluations for conversational time-series agents, emphasizing domain-specific, stateful, and incident-specific queries.",
-      "split": "§5.1–5.2,pp7–8;Figures6–8,p9",
-      "protocol_version": "arXiv:2603.12483v1 · §5.1–5.2,pp7–8;Figures6–8,p9",
+      "task": "Single-turn temporal-state analytics requiring event ordering or state-machine logic over synthetic time series.",
+      "split": "Stateful (no incident) queries; 24 design questions × 6 configs × 3 runs",
+      "protocol_version": "arXiv:2603.12483v1 · §5.1–5.2, pp. 7–8; Figures 6–8, p. 9",
       "metric": {
         "id": "accuracy",
         "family": "accuracy",
@@ -30,46 +30,101 @@
         ]
       },
       "conditions": {
-        "zh": "三领域、六配置的查询类别汇总；每题每配置3次运行，类别分母不同，不是单个模型的分数。",
-        "en": "Pooled query-category results across three domains and six configurations; three runs per question/configuration, with different category denominators rather than one model's scores."
-      },
-      "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（§5.1–5.2,pp7–8;Figures6–8,p9），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (§5.1–5.2,pp7–8;Figures6–8,p9); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "三领域（电商、IoT、电信）、六配置汇总均值，每题每配置运行 3 次，人工对照参考答案核验；论文未披露聚合加权公式与各配置精确数值表。",
+        "en": "Pooled across 3 domains (e-commerce, IoT, telecom) and 6 configurations (3 runs each), manually verified against reference answers; exact weighting formula and per-configuration numeric tables are not reported."
       },
       "entries": [
         {
-          "id": "stateless",
-          "method": "Stateless",
-          "score": 73,
-          "date": "2026-03-12",
-          "source": "https://arxiv.org/pdf/2603.12483v1",
-          "source_locator": "§5.1–5.2,pp7–8;Figures6–8,p9",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Stateless"
-        },
-        {
-          "id": "stateful-no-incident",
-          "method": "Stateful (no incident)",
+          "id": "pooled-6-configs-stateful",
+          "method": "6-config pooled average (Genie / Cortex / Nao / PandasAI)",
           "score": 34,
           "date": "2026-03-12",
           "source": "https://arxiv.org/pdf/2603.12483v1",
-          "source_locator": "§5.1–5.2,pp7–8;Figures6–8,p9",
+          "source_locator": "§5.1–5.2, pp. 7–8; Figures 6–8, p. 9",
           "source_kind": "benchmark-paper",
+          "conditions": "Pooled over Databricks Genie, Snowflake Cortex Analyst, Nao (GPT-4.1), and PandasAI (o4-mini-2025-04-16, Claude Sonnet 4.6, Claude Opus 4.6)",
           "model_id": null,
-          "method_name": "Stateful (no incident)"
-        },
+          "method_name": "6-config pooled average (Genie / Cortex / Nao / PandasAI)"
+        }
+      ]
+    },
+    {
+      "track_id": "incident-specific",
+      "primary": false,
+      "label": {
+        "zh": "事件相关查询 · 准确率（%）",
+        "en": "Incident-specific queries · Accuracy (%)"
+      },
+      "task": "Single-turn incident-window analytics requiring anomaly or outage window identification over synthetic time series.",
+      "split": "Incident-specific queries; 12 design questions × 6 configs × 3 runs",
+      "protocol_version": "arXiv:2603.12483v1 · §5.1–5.2, pp. 7–8; Figures 6–8, p. 9",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "三领域、六配置汇总均值，每题每配置运行 3 次；事件相关查询分母与无状态／有状态查询不同。",
+        "en": "Pooled across 3 domains and 6 configurations (3 runs each); distinct category denominator from stateless and non-incident stateful queries."
+      },
+      "entries": [
         {
-          "id": "incident-specific",
-          "method": "Incident-specific",
+          "id": "pooled-6-configs-incident",
+          "method": "6-config pooled average (Genie / Cortex / Nao / PandasAI)",
           "score": 10,
           "date": "2026-03-12",
           "source": "https://arxiv.org/pdf/2603.12483v1",
-          "source_locator": "§5.1–5.2,pp7–8;Figures6–8,p9",
+          "source_locator": "§5.1–5.2, pp. 7–8; Figures 6–8, p. 9",
           "source_kind": "benchmark-paper",
+          "conditions": "Pooled over Databricks Genie, Snowflake Cortex Analyst, Nao (GPT-4.1), and PandasAI (o4-mini-2025-04-16, Claude Sonnet 4.6, Claude Opus 4.6)",
           "model_id": null,
-          "method_name": "Incident-specific"
+          "method_name": "6-config pooled average (Genie / Cortex / Nao / PandasAI)"
+        }
+      ]
+    },
+    {
+      "track_id": "stateless-control",
+      "primary": false,
+      "label": {
+        "zh": "无状态查询对照 · 准确率（%）",
+        "en": "Stateless queries control · Accuracy (%)"
+      },
+      "task": "Single-turn stateless aggregation queries over synthetic time series serving as the baseline control category.",
+      "split": "Stateless queries; 36 design questions × 6 configs × 3 runs",
+      "protocol_version": "arXiv:2603.12483v1 · §5.1–5.2, pp. 7–8; Figures 6–8, p. 9",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "三领域、六配置汇总均值，每题每配置运行 3 次；无状态查询作为简单基线对照单列，避免遮蔽核心有状态与事件查询上的低准确率。",
+        "en": "Pooled across 3 domains and 6 configurations (3 runs each); kept as a non-primary control track so simple stateless queries do not mask low accuracy on AgentFuel's core stateful and incident queries."
+      },
+      "entries": [
+        {
+          "id": "pooled-6-configs-stateless",
+          "method": "6-config pooled average (Genie / Cortex / Nao / PandasAI)",
+          "score": 73,
+          "date": "2026-03-12",
+          "source": "https://arxiv.org/pdf/2603.12483v1",
+          "source_locator": "§5.1–5.2, pp. 7–8; Figures 6–8, p. 9",
+          "source_kind": "benchmark-paper",
+          "conditions": "Pooled over Databricks Genie, Snowflake Cortex Analyst, Nao (GPT-4.1), and PandasAI (o4-mini-2025-04-16, Claude Sonnet 4.6, Claude Opus 4.6)",
+          "model_id": null,
+          "method_name": "6-config pooled average (Genie / Cortex / Nao / PandasAI)"
         }
       ]
     }

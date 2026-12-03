@@ -22,10 +22,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/ontologybench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/ontologybench-light.svg" />
-  <img alt="OntologyBench 主轨道成绩对比图（Phenotype-definition nDCG@10）" src="../assets/charts/ontologybench-light.svg" width="100%" />
+  <img alt="OntologyBench 主轨道成绩对比图（Triplet-disease nDCG@10）" src="../assets/charts/ontologybench-light.svg" width="100%" />
 </picture>
 
-<sub>Phenotype-definition nDCG@10 · 7 条已记录结果 · 3 个骨干模型 · 已记录最佳：0.864 nDCG@10（Grounding-only fine-tuning） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/ontologybench.json)</sub>
+<sub>Triplet-disease nDCG@10 · 13 条已记录结果 · 2 个骨干模型 · 已记录最佳：0.315 nDCG@10（Top-50 LLM Reranker / Qwen3.6-27B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/ontologybench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

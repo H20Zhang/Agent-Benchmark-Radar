@@ -18,7 +18,7 @@
 | **核心考察** | 跨多个 DBMS 完成数据集成、转换、分析和可执行核验。 |
 | **评测维度** | `Text-to-SQL` · `数据代码生成` · `端到端分析` · `数据理解与探索` · `数据工程与 Warehouse` · `数据库与表格` · `多源与异构数据` · `回答质量` · `执行成功` · `可执行验证` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2603.20576) · [💻 代码](https://github.com/ucbepic/DataAgentBench) · [📊 结构化结果 JSON](../data/results/data-agent-benchmark.json) · [📚 引用 22](https://www.semanticscholar.org/paper/69ddb757f0bd296a99c4cb121780873a174a5377) |
-| **相关评测** | [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [KramaBench](kramabench.md) · [DA-Code](da-code.md) · [DataSpace](dataspace.md) |
+| **相关评测** | [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [KramaBench](kramabench.md) · [DA-Code](da-code.md) · [DataTrace](datatrace.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -28,7 +28,7 @@
   <img alt="Data Agent Benchmark (DAB) 主轨道成绩对比图（Pass@1）" src="../assets/charts/data-agent-benchmark-light.svg" width="100%" />
 </picture>
 
-<sub>Pass@1 (%) · 35 条已记录结果 · 16 个骨干模型 · 已记录最佳：87.9%（Camber · tuned · hints · n=5 / Claude Opus 5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/data-agent-benchmark.json)</sub>
+<sub>Pass@1 (%) · 59 条已记录结果 · 24 个骨干模型 · 已记录最佳：99.17%（DataGallery + semantic layer · tuned · hints · n=5 / Qwen3.8-Max） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/data-agent-benchmark.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

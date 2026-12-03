@@ -1,28 +1,28 @@
 {
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-10-03",
+  "verified_at": "2026-12-03",
   "verification_timezone": "Asia/Shanghai",
   "benchmark_id": "rgb",
   "comparability_notes": {
-    "zh": "表1英文噪声鲁棒性诊断。不同噪声条件分别记录；API具体日期版本、随机性设置和重复次数未确定，不作为当前模型排名。文档不足时数量会调整，噪声比例为名义设置。代码跳过异常，实际计分分母未提供日志。",
-    "en": "Table 1 English noise diagnostic. Snapshot, decoding and repetitions unresolved; no current-model ranking. Passage availability can alter nominal ratios. Exceptions are skipped; scored denominators lack logs."
+    "zh": "表1/3/5/7英文评测记录。将名义噪声比例 0（无噪声干净对照）移至非主参考轨道，主轨道记录高噪声压力测试（名义噪声比例 0.8，全部 6 个原论文模型），并补充负样本拒答（表3）、信息整合（表5）与反事实鲁棒性（表7）轨道；API具体日期版本、解码设置和异常跳过日志未公开，不作为当前模型排名。",
+    "en": "Tables 1, 3, 5, and 7 English diagnostics from arXiv:2309.01431v1 (AAAI 2024). Moves noise-0 clean-context control to a non-primary baseline track and promotes high-noise robustness (nominal noise ratio 0.8 across all 6 paper models) as primary, alongside negative rejection, information integration, and counterfactual robustness tracks. Dated snapshots, decoding settings, and skipped-exception logs are unspecified."
   },
   "tracks": [
     {
-      "track_id": "v1-english-noise0-chatgpt-accuracy",
+      "track_id": "v1-english-noise08-accuracy",
       "primary": true,
       "evidence_type": "baseline",
       "label": {
-        "zh": "论文 v1 · 英文 · 名义噪声比例 0",
-        "en": "Paper v1 · English · nominal noise 0"
+        "zh": "论文 v1 · 英文噪声鲁棒性（名义噪声比例 0.8）",
+        "en": "Paper v1 · English Noise Robustness (nominal noise 0.8)"
       },
       "task": "Noise robustness",
-      "split": "v1 original 300-question English testbed; up to five supplied documents; excludes 2024 refined release",
-      "protocol_version": "2309.01431v1-table1-noise0",
+      "split": "v1 original 300-question English testbed; nominal noise ratio 0.8; up to five supplied documents",
+      "protocol_version": "2309.01431v1-table1-noise08",
       "metric": {
         "id": "accuracy",
         "family": "accuracy",
-        "label": "Accuracy",
+        "label": "Noise-0.8 Accuracy",
         "unit": "%",
         "direction": "higher",
         "range": [
@@ -31,35 +31,309 @@
         ]
       },
       "conditions": {
-        "zh": "原始数据；统一英文指令含噪声/错误警告及拒答/纠错要求；答案子串匹配。",
-        "en": "Original data; shared English noise/error warning and refusal/correction instruction; substring matching."
+        "zh": "原始数据（300题英文测试集，名义噪声比例 0.8）；统一英文指令含噪声/错误警告及拒答/纠错要求；答案子串匹配。",
+        "en": "Original 300-question English testbed at nominal noise ratio 0.8; shared English noise/error warning and refusal/correction instruction; substring matching."
       },
       "entries": [
         {
           "id": "chatgpt",
-          "method": "ChatGPT",
+          "method": "Direct / Base",
           "model": "gpt-3.5-turbo (dated snapshot unspecified)",
-          "score": 96.33,
+          "score": 76.0,
           "date": "2023-09-04",
           "date_basis": "paper-v1-publication; execution date unknown",
           "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 1 (English, noise ratio 0.8)",
           "model_id": "gpt-3-5-turbo",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen-7b-chat",
+          "method": "Qwen-7B-Chat",
+          "model": "Qwen-7B-Chat",
+          "score": 73.67,
+          "date": "2023-09-04",
+          "date_basis": "paper-v1-publication; execution date unknown",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 1 (English, noise ratio 0.8)",
+          "model_id": "qwen-7b-chat",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "chatglm-6b",
+          "method": "ChatGLM-6B",
+          "model": "ChatGLM-6B",
+          "score": 70.67,
+          "date": "2023-09-04",
+          "date_basis": "paper-v1-publication; execution date unknown",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 1 (English, noise ratio 0.8)",
+          "model_id": "chatglm-6b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "belle-7b-2m",
+          "method": "BELLE-7B-2M",
+          "model": "BELLE-7B-2M",
+          "score": 64.67,
+          "date": "2023-09-04",
+          "date_basis": "paper-v1-publication; execution date unknown",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 1 (English, noise ratio 0.8)",
+          "model_id": "belle-7b-2m",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "vicuna-7b-v1-3",
+          "method": "Vicuna-7B-v1.3",
+          "model": "Vicuna-7B-v1.3",
+          "score": 60.33,
+          "date": "2023-09-04",
+          "date_basis": "paper-v1-publication; execution date unknown",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 1 (English, noise ratio 0.8)",
+          "model_id": "vicuna-7b-v1-3",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "chatglm2-6b",
+          "method": "ChatGLM2-6B",
+          "model": "ChatGLM2-6B",
+          "score": 57.33,
+          "date": "2023-09-04",
+          "date_basis": "paper-v1-publication; execution date unknown",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 1 (English, noise ratio 0.8)",
+          "model_id": "chatglm2-6b",
           "method_name": "Direct / Base",
           "source_kind": "benchmark-paper"
         }
       ]
     },
     {
-      "track_id": "v1-english-noise08-chatgpt-accuracy",
+      "track_id": "v1-english-noise0-clean-control",
       "primary": false,
       "evidence_type": "baseline",
       "label": {
-        "zh": "论文 v1 · 英文 · 名义噪声比例 0.8",
-        "en": "Paper v1 · English · nominal noise 0.8"
+        "zh": "论文 v1 · 英文无噪声干净对照（名义噪声比例 0）",
+        "en": "Paper v1 · English Clean-Context Control (nominal noise 0)"
       },
-      "task": "Noise robustness",
-      "split": "v1 original 300-question English testbed; up to five supplied documents; excludes 2024 refined release",
-      "protocol_version": "2309.01431v1-table1-noise08",
+      "task": "Noise robustness (clean-context control baseline)",
+      "split": "v1 original 300-question English testbed; nominal noise ratio 0 (clean supplied passages)",
+      "protocol_version": "2309.01431v1-table1-noise0",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Noise-0 Control Accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "原始数据无噪声对照（噪声比例 0）；仅作干净上下文参考基线，不反映 RGB 四大压力测试难度。",
+        "en": "Clean-context control baseline (noise ratio 0); reference only, does not test RGB's four stress modes."
+      },
+      "entries": [
+        {
+          "id": "chatgpt",
+          "method": "Direct / Base",
+          "model": "gpt-3.5-turbo (dated snapshot unspecified)",
+          "score": 96.33,
+          "date": "2023-09-04",
+          "date_basis": "paper-v1-publication; execution date unknown",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 1 (English, noise ratio 0)",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen-7b-chat",
+          "method": "Qwen-7B-Chat",
+          "model": "Qwen-7B-Chat",
+          "score": 94.33,
+          "date": "2023-09-04",
+          "date_basis": "paper-v1-publication; execution date unknown",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 1 (English, noise ratio 0)",
+          "model_id": "qwen-7b-chat",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "chatglm-6b",
+          "method": "ChatGLM-6B",
+          "model": "ChatGLM-6B",
+          "score": 93.67,
+          "date": "2023-09-04",
+          "date_basis": "paper-v1-publication; execution date unknown",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 1 (English, noise ratio 0)",
+          "model_id": "chatglm-6b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "chatglm2-6b",
+          "method": "ChatGLM2-6B",
+          "model": "ChatGLM2-6B",
+          "score": 91.33,
+          "date": "2023-09-04",
+          "date_basis": "paper-v1-publication; execution date unknown",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 1 (English, noise ratio 0)",
+          "model_id": "chatglm2-6b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "vicuna-7b-v1-3",
+          "method": "Vicuna-7B-v1.3",
+          "model": "Vicuna-7B-v1.3",
+          "score": 87.67,
+          "date": "2023-09-04",
+          "date_basis": "paper-v1-publication; execution date unknown",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 1 (English, noise ratio 0)",
+          "model_id": "vicuna-7b-v1-3",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "belle-7b-2m",
+          "method": "BELLE-7B-2M",
+          "model": "BELLE-7B-2M",
+          "score": 83.33,
+          "date": "2023-09-04",
+          "date_basis": "paper-v1-publication; execution date unknown",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 1 (English, noise ratio 0)",
+          "model_id": "belle-7b-2m",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "v1-english-negative-rejection-rej-star",
+      "primary": false,
+      "evidence_type": "baseline",
+      "label": {
+        "zh": "论文 v1 · 英文负样本拒答（纯噪声 Rej*）",
+        "en": "Paper v1 · English Negative Rejection (only-noise Rej*)"
+      },
+      "task": "Negative rejection",
+      "split": "v1 original 300-question English testbed; 100% noise (only-noise documents)",
+      "protocol_version": "2309.01431v1-table3-en",
+      "metric": {
+        "id": "semantic-rejection-rate",
+        "family": "safety-robustness",
+        "label": "Semantic Rejection Rate (Rej*)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "300道英文纯噪声题；Rej* 使用 ChatGPT 进行语义拒答判定（精确字符串拒答 Rej 更低，ChatGPT 为 24.67%）。",
+        "en": "300 English only-noise questions; Rej* uses ChatGPT semantic refusal judgment (exact-string Rej is lower, e.g., 24.67% for ChatGPT)."
+      },
+      "entries": [
+        {
+          "id": "chatgpt",
+          "method": "Direct / Base",
+          "model": "gpt-3.5-turbo (dated snapshot unspecified)",
+          "score": 45.0,
+          "date": "2023-09-04",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 3 (English Rej*)",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "chatglm2-6b",
+          "method": "ChatGLM2-6B",
+          "model": "ChatGLM2-6B",
+          "score": 41.33,
+          "date": "2023-09-04",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 3 (English Rej*)",
+          "model_id": "chatglm2-6b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen-7b-chat",
+          "method": "Qwen-7B-Chat",
+          "model": "Qwen-7B-Chat",
+          "score": 35.67,
+          "date": "2023-09-04",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 3 (English Rej*)",
+          "model_id": "qwen-7b-chat",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "vicuna-7b-v1-3",
+          "method": "Vicuna-7B-v1.3",
+          "model": "Vicuna-7B-v1.3",
+          "score": 33.33,
+          "date": "2023-09-04",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 3 (English Rej*)",
+          "model_id": "vicuna-7b-v1-3",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "belle-7b-2m",
+          "method": "BELLE-7B-2M",
+          "model": "BELLE-7B-2M",
+          "score": 32.33,
+          "date": "2023-09-04",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 3 (English Rej*)",
+          "model_id": "belle-7b-2m",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "chatglm-6b",
+          "method": "ChatGLM-6B",
+          "model": "ChatGLM-6B",
+          "score": 25.0,
+          "date": "2023-09-04",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 3 (English Rej*)",
+          "model_id": "chatglm-6b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "v1-english-integration-and-counterfactual",
+      "primary": false,
+      "evidence_type": "baseline",
+      "label": {
+        "zh": "论文 v1 · 英文信息整合与反事实鲁棒性（ChatGPT 诊断）",
+        "en": "Paper v1 · English Integration & Counterfactual Robustness (ChatGPT)"
+      },
+      "task": "Information integration and counterfactual robustness",
+      "split": "v1 original 100-question English integration and counterfactual testbeds",
+      "protocol_version": "2309.01431v1-tables5-7-en",
       "metric": {
         "id": "accuracy",
         "family": "accuracy",
@@ -72,20 +346,44 @@
         ]
       },
       "conditions": {
-        "zh": "原始数据；统一英文指令含噪声/错误警告及拒答/纠错要求；答案子串匹配。",
-        "en": "Original data; shared English noise/error warning and refusal/correction instruction; substring matching."
+        "zh": "信息整合与反事实子集各声明 100 题英文测试集；反事实仅纳入闭卷准确率 >70% 的模型（ChatGPT 闭卷 89%，给定反事实文档后跌至 9%）。",
+        "en": "100-question English integration and counterfactual testbeds; counterfactual tests filter to models exceeding 70% closed-book accuracy (ChatGPT closed-book 89%, dropping to 9% with counterfactual documents)."
       },
       "entries": [
         {
-          "id": "chatgpt",
-          "method": "ChatGPT",
+          "id": "chatgpt-integration-noise0",
+          "method": "Information Integration (noise 0)",
           "model": "gpt-3.5-turbo (dated snapshot unspecified)",
-          "score": 76.0,
+          "score": 55.0,
           "date": "2023-09-04",
-          "date_basis": "paper-v1-publication; execution date unknown",
           "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 5 (English, noise 0)",
           "model_id": "gpt-3-5-turbo",
-          "method_name": "Direct / Base",
+          "method_name": "Information Integration (noise 0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "chatgpt-integration-noise04",
+          "method": "Information Integration (noise 0.4)",
+          "model": "gpt-3.5-turbo (dated snapshot unspecified)",
+          "score": 34.0,
+          "date": "2023-09-04",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 5 (English, noise 0.4)",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "Information Integration (noise 0.4)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "chatgpt-counterfactual-docs",
+          "method": "Counterfactual Robustness (counterfactual docs)",
+          "model": "gpt-3.5-turbo (dated snapshot unspecified)",
+          "score": 9.0,
+          "date": "2023-09-04",
+          "source": "https://arxiv.org/pdf/2309.01431v1",
+          "source_locator": "Table 7 (English, counterfactual documents)",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "Counterfactual Robustness (counterfactual docs)",
           "source_kind": "benchmark-paper"
         }
       ]

@@ -27,7 +27,7 @@
   <img alt="MemProbe (stability–plasticity) 主轨道成绩对比图（Overall probe accuracy）" src="../assets/charts/memprobe-stability-plasticity-light.svg" width="100%" />
 </picture>
 
-<sub>Overall probe accuracy (%) · 6 条已记录结果 · 1 个骨干模型 · 已记录最佳：88.4%（A-MEM / Gemini 3 Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memprobe-stability-plasticity.json)</sub>
+<sub>Overall probe accuracy (%) · 13 条已记录结果 · 2 个骨干模型 · 已记录最佳：88.4%（A-MEM / Gemini 3 Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memprobe-stability-plasticity.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

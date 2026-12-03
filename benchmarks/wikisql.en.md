@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🧩 Precursor · `2017-08†` |
 | **Core Focus** | A large early benchmark for translating natural-language questions into executable SQL over individual Wikipedia tables. |
 | **Evaluation Facets** | `Text-to-SQL` · `Databases and tables` · `Answer quality` · `Execution success` · `Deterministic metric` · `Executable verification` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/1709.00103) · [📊 Results JSON](../data/results/wikisql.json) · [📚 Citations: 1,771](https://www.semanticscholar.org/paper/cbd569036fc72ae7ff747350b91816440282596b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/1709.00103) · [📊 Results JSON](../data/results/wikisql.json) · [📚 Citations: 1,966](https://openalex.org/W2751448157) |
 | **Related Benchmarks** | [DS-1000](ds-1000.en.md) · [Spider](spider.en.md) · [DA-Code](da-code.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="WikiSQL primary-track score comparison chart (Test execution accuracy)" src="../assets/charts/wikisql-light.svg" width="100%" />
 </picture>
 
-<sub>Test execution accuracy (%) · 10 recorded entries · Best recorded: 93% (SeaD + Execution-Guided Decoding) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/wikisql.json)</sub>
+<sub>Test execution accuracy (%) · 10 recorded entries · Best recorded: 93% (SeaD + Execution-Guided Decoding / BART-large) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/wikisql.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

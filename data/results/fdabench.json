@@ -1,23 +1,23 @@
 {
   "benchmark_id": "fdabench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表（v3 Table 6 与 Table 10），保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note (v3 Table 6 and Table 10), preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "GPT-5 固定的选定工作流结果（v3 Table 6）",
-        "en": "Selected workflows with GPT-5 fixed (v3 Table 6)"
+        "zh": "固定 GPT-5 的工作流对比 · 报告质量 RS（0–1）",
+        "en": "Selected workflows with GPT-5 fixed · Report score RS (0–1)"
       },
       "task": "Evaluates data agents on analytical queries over heterogeneous structured, unstructured, web, and multimodal data.",
-      "split": "Main§4.3,§5.1,§5.3/Table6 PDFp8;technical report§1,§6,§9",
-      "protocol_version": "arXiv 2509.02473v3 · 2026-08-15 · Main§4.3,§5.1,§5.3/Table6 PDFp8;technical report§1,§6,§9",
+      "split": "668 report tasks (v3 Table 6)",
+      "protocol_version": "arXiv 2509.02473v3 · 2026-08-15 · Main §4.3, §5.1, §5.3 / Table 6, p. 8; technical report §1, §6, §9",
       "metric": {
         "id": "rs-01",
         "family": "other",
@@ -30,44 +30,117 @@
         ]
       },
       "conditions": {
-        "zh": "v3，固定 GPT-5；EX 对应 1,339 道选择题，RS 对应 668 份报告，TOS 为工具／结构分数；并非等 token 预算；Cost 是报告的资源结果。",
-        "en": "V3 with GPT-5 fixed; EX covers 1,339 choice tasks, RS covers 668 reports, and TOS is a tool/structure score; token budgets are not equalized; Cost is a reported resource outcome."
+        "zh": "v3，固定 GPT-5；RS 对应 668 份报告（Gemini-3-Flash-preview 评审，temperature=0）；并非等 token 预算。",
+        "en": "V3 with GPT-5 fixed; RS covers 668 report tasks (Gemini-3-Flash-preview judge at temperature 0); token budgets are not equalized across workflows."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Main§4.3,§5.1,§5.3/Table6 PDFp8;technical report§1,§6,§9），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Main§4.3,§5.1,§5.3/Table6 PDFp8;technical report§1,§6,§9); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（v3 Table 6, p. 8），严格保留原表口径与条件。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (v3 Table 6, p. 8); preserves reported conditions."
       },
       "entries": [
         {
-          "id": "gpt-5-reflection",
-          "method": "GPT-5 / Reflection",
-          "score": 0.418,
-          "date": "2025-09-01",
+          "id": "gpt-5-tool-use",
+          "method": "Tool-use",
+          "model": "GPT-5",
+          "score": 0.45,
+          "date": "2026-08-15",
           "source": "https://arxiv.org/pdf/2509.02473v3",
-          "source_locator": "Main§4.3,§5.1,§5.3/Table6 PDFp8;technical report§1,§6,§9",
+          "source_locator": "Main §4.3, §5.1, §5.3 / Table 6, p. 8",
           "source_kind": "benchmark-paper",
+          "conditions": "EX 0.536, TOS 0.392, mean 2,587 tokens",
+          "model_id": "gpt-5",
+          "method_name": "Tool-use"
+        },
+        {
+          "id": "gpt-5-reflection",
+          "method": "Reflection",
+          "model": "GPT-5",
+          "score": 0.418,
+          "date": "2026-08-15",
+          "source": "https://arxiv.org/pdf/2509.02473v3",
+          "source_locator": "Main §4.3, §5.1, §5.3 / Table 6, p. 8",
+          "source_kind": "benchmark-paper",
+          "conditions": "EX 0.628, TOS 0.331, mean 12,331 tokens",
           "model_id": "gpt-5",
           "method_name": "Reflection"
         },
         {
           "id": "gpt-5-planning",
-          "method": "GPT-5 / Planning",
+          "method": "Planning",
+          "model": "GPT-5",
           "score": 0.409,
-          "date": "2025-09-01",
+          "date": "2026-08-15",
           "source": "https://arxiv.org/pdf/2509.02473v3",
-          "source_locator": "Main§4.3,§5.1,§5.3/Table6 PDFp8;technical report§1,§6,§9",
+          "source_locator": "Main §4.3, §5.1, §5.3 / Table 6, p. 8",
           "source_kind": "benchmark-paper",
+          "conditions": "EX 0.610, TOS 0.412, mean 4,430 tokens",
+          "model_id": "gpt-5",
+          "method_name": "Planning"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-ex",
+      "primary": false,
+      "label": {
+        "zh": "固定 GPT-5 的工作流对比 · 选择题准确率 EX（0–1）",
+        "en": "Selected workflows with GPT-5 fixed · Choice accuracy EX (0–1)"
+      },
+      "task": "Evaluates choice-question exact accuracy (EX) over 1,339 single- and multiple-choice heterogeneous analytics tasks.",
+      "split": "1,339 choice tasks (v3 Table 6)",
+      "protocol_version": "arXiv 2509.02473v3 · 2026-08-15 · Main §4.3, §5.1, §5.3 / Table 6, p. 8",
+      "metric": {
+        "id": "ex-01",
+        "family": "accuracy",
+        "label": "EX (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "v3，固定 GPT-5；EX 对应 1,339 道单选与多选题；token 预算未配平。",
+        "en": "V3 with GPT-5 fixed; EX covers 1,339 single- and multiple-choice tasks; token budgets are not equalized."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-reflection-ex",
+          "method": "Reflection",
+          "model": "GPT-5",
+          "score": 0.628,
+          "date": "2026-08-15",
+          "source": "https://arxiv.org/pdf/2509.02473v3",
+          "source_locator": "Main §4.3, §5.1, §5.3 / Table 6, p. 8",
+          "source_kind": "benchmark-paper",
+          "conditions": "RS 0.418, TOS 0.331, mean 12,331 tokens",
+          "model_id": "gpt-5",
+          "method_name": "Reflection"
+        },
+        {
+          "id": "gpt-5-planning-ex",
+          "method": "Planning",
+          "model": "GPT-5",
+          "score": 0.61,
+          "date": "2026-08-15",
+          "source": "https://arxiv.org/pdf/2509.02473v3",
+          "source_locator": "Main §4.3, §5.1, §5.3 / Table 6, p. 8",
+          "source_kind": "benchmark-paper",
+          "conditions": "RS 0.409, TOS 0.412, mean 4,430 tokens",
           "model_id": "gpt-5",
           "method_name": "Planning"
         },
         {
-          "id": "gpt-5-tool-use",
-          "method": "GPT-5 / Tool-use",
-          "score": 0.45,
-          "date": "2025-09-01",
+          "id": "gpt-5-tool-use-ex",
+          "method": "Tool-use",
+          "model": "GPT-5",
+          "score": 0.536,
+          "date": "2026-08-15",
           "source": "https://arxiv.org/pdf/2509.02473v3",
-          "source_locator": "Main§4.3,§5.1,§5.3/Table6 PDFp8;technical report§1,§6,§9",
+          "source_locator": "Main §4.3, §5.1, §5.3 / Table 6, p. 8",
           "source_kind": "benchmark-paper",
+          "conditions": "RS 0.450, TOS 0.392, mean 2,587 tokens",
           "model_id": "gpt-5",
           "method_name": "Tool-use"
         }
@@ -80,9 +153,9 @@
         "zh": "报告评分的一致性样本（v3 Table 10）",
         "en": "Report-grading agreement sample (v3 Table 10)"
       },
-      "task": "Evaluates data agents on analytical queries over heterogeneous structured, unstructured, web, and multimodal data.",
-      "split": "Main§5.5,Table10 PDFp9;technical report§5 gives per-dimension detail",
-      "protocol_version": "arXiv 2509.02473v3 · 2026-08-15 · Main§5.5,Table10 PDFp9;technical report§5 gives per-dimension detail",
+      "task": "Inter-rater and human–LLM agreement audit for report grading.",
+      "split": "200 sampled tasks across types (v3 Table 10)",
+      "protocol_version": "arXiv 2509.02473v3 · 2026-08-15 · Main §5.5, Table 10, p. 9; technical report §5",
       "metric": {
         "id": "krippendorff-alpha",
         "family": "other",
@@ -94,19 +167,16 @@
         "zh": "跨类型抽样 200 题、三个独立专家；报告子集数未披露；一致性系数不是任务正确率。",
         "en": "200 sampled tasks across types and three independent experts; report-subset size unspecified; agreement coefficients are not task accuracy."
       },
-      "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Main§5.5,Table10 PDFp9;technical report§5 gives per-dimension detail），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Main§5.5,Table10 PDFp9;technical report§5 gives per-dimension detail); preserves reported conditions without cross-protocol or cross-dataset ranking."
-      },
       "entries": [
         {
           "id": "report-human-vs-human",
           "method": "Report: Human vs Human",
           "score": 0.81,
-          "date": "2025-09-01",
+          "date": "2026-08-15",
           "source": "https://arxiv.org/pdf/2509.02473v3",
-          "source_locator": "Main§5.5,Table10 PDFp9;technical report§5 gives per-dimension detail",
+          "source_locator": "Main §5.5, Table 10, p. 9",
           "source_kind": "benchmark-paper",
+          "conditions": "ICC(A,1) 0.84, Kendall tau-b 0.95",
           "model_id": null,
           "method_name": "Report: Human vs Human"
         },
@@ -114,10 +184,11 @@
           "id": "report-human-vs-llm",
           "method": "Report: Human vs LLM",
           "score": 0.76,
-          "date": "2025-09-01",
+          "date": "2026-08-15",
           "source": "https://arxiv.org/pdf/2509.02473v3",
-          "source_locator": "Main§5.5,Table10 PDFp9;technical report§5 gives per-dimension detail",
+          "source_locator": "Main §5.5, Table 10, p. 9",
           "source_kind": "benchmark-paper",
+          "conditions": "ICC(A,1) 0.79, Kendall tau-b 0.92; Gemini-3-Flash-preview judge",
           "model_id": null,
           "method_name": "Report: Human vs LLM"
         }

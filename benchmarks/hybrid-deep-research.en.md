@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-06` |
 | **Core Focus** | Tests whether agents preserve entities, filters and candidate sets while composing SQL database queries with web evidence. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.09410) · [💻 Code](https://github.com/Snowflake-AI-Research/HybridDeepResearch) · [📦 Data](https://huggingface.co/datasets/Snowflake/HybridDeepResearch) · [📊 Results JSON](../data/results/hybrid-deep-research.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/a4e6a6812edb04784b020292a6fbdf4a4a1e5c8c) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.09410) · [💻 Code](https://github.com/Snowflake-AI-Research/HybridDeepResearch) · [📦 Data](https://huggingface.co/datasets/Snowflake/HybridDeepResearch) · [📊 Results JSON](../data/results/hybrid-deep-research.json) · [📚 Citations: 1](https://openalex.org/W7212185320) |
 | **Related Benchmarks** | [DataClawBench](dataclawbench.en.md) · [MLE-bench](mle-bench.en.md) · [Spider](spider.en.md) · [BIRD](bird.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="HybridDeepResearch primary-track score comparison chart (Avg@8 (%))" src="../assets/charts/hybrid-deep-research-light.svg" width="100%" />
 </picture>
 
-<sub>Avg@8 (%) · 7 recorded entries · 3 backbone models · Best recorded: 32.76% (MiroFlow) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/hybrid-deep-research.json)</sub>
+<sub>Avg@8 (%) · 9 recorded entries · 4 backbone models · Best recorded: 32.76% (MiroFlow + Corpus Search / Qwen3.5-397B-A17B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/hybrid-deep-research.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

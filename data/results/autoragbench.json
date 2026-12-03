@@ -1,0 +1,228 @@
+{
+  "benchmark_id": "autoragbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-03",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 AutoRAGBench 原文表 II（9 项 RAG 系统自主开发任务 × 5 个留出回答模型均值，×100）；Human-SOTA (composite) 归入非主轨道参考基线。",
+    "en": "Extracted from AutoRAGBench Table II (9 autonomous RAG engineering tasks averaged over 5 held-out answering models, ×100); Human-SOTA (composite) is isolated in a non-primary reference track."
+  },
+  "tracks": [
+    {
+      "track_id": "avg-9tasks-table2",
+      "primary": true,
+      "label": {
+        "zh": "主表 · 9 任务平均准确率（×100）",
+        "en": "Main Table II · 9-Task Average Accuracy (×100)"
+      },
+      "task": "Autonomous from-scratch RAG system development across 9 retrieval tasks (6h, 1×H800).",
+      "split": "9 tasks × 5 held-out answering models (Table II)",
+      "protocol_version": "arXiv:2611.25582v1 · Table II",
+      "metric": {
+        "id": "avg-answer-accuracy",
+        "family": "accuracy",
+        "label": "Avg Accuracy (×100)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表II：AutoRAGBench 全部 9 项 RAG 系统自主开发任务（每题隔离容器、单张 H800 GPU、6 小时上限、无起始代码），提交的 RAG 系统在 5 个留出回答模型上评估并取 9 项主指标 ×100 的均值（Avg）。",
+        "en": "Table II: all 9 AutoRAGBench autonomous RAG system development tasks (isolated container, single H800 GPU, 6-hour budget, from scratch with no starter code); Avg is the mean of primary metrics ×100 across 9 tasks averaged over 5 held-out answering models."
+      },
+      "comparability_notes": {
+        "zh": "包含全部 9 个自主编码代理配置及 3 个静态 RAG 参考系统（Reference RAG / Naive BM25 / Closed-book）。",
+        "en": "Includes all 9 autonomous coding-agent configurations plus static RAG baselines (Reference RAG, Naive BM25, Closed-book)."
+      },
+      "entries": [
+        {
+          "id": "ar-1",
+          "method": "Codex CLI · GPT-6.1 Sol",
+          "method_name": "Codex CLI",
+          "model": "GPT-6.1 Sol",
+          "score": 56.08,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25582v1",
+          "source_locator": "Table II",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol"
+        },
+        {
+          "id": "ar-2",
+          "method": "Codex CLI · GPT-6 Sol",
+          "method_name": "Codex CLI",
+          "model": "GPT-6 Sol",
+          "score": 54.1,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25582v1",
+          "source_locator": "Table II",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-sol"
+        },
+        {
+          "id": "ar-3",
+          "method": "Codex CLI · GPT-5.6 Sol",
+          "method_name": "Codex CLI",
+          "model": "GPT-5.6 Sol",
+          "score": 51.21,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25582v1",
+          "source_locator": "Table II",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol"
+        },
+        {
+          "id": "ar-4",
+          "method": "Claude Code · GLM-5.3",
+          "method_name": "Claude Code",
+          "model": "GLM-5.3",
+          "score": 50.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25582v1",
+          "source_locator": "Table II",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3"
+        },
+        {
+          "id": "ar-5",
+          "method": "Claude Code · GLM-5.3-Flash",
+          "method_name": "Claude Code",
+          "model": "GLM-5.3-Flash",
+          "score": 49.71,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25582v1",
+          "source_locator": "Table II",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash"
+        },
+        {
+          "id": "ar-6",
+          "method": "DeepSeek Harness · DeepSeek V4.1 Flash",
+          "method_name": "DeepSeek Harness",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 49.41,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25582v1",
+          "source_locator": "Table II",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash"
+        },
+        {
+          "id": "ar-7",
+          "method": "OpenCode · Gemini 3.8 Flash",
+          "method_name": "OpenCode",
+          "model": "Gemini 3.8 Flash",
+          "score": 48.32,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25582v1",
+          "source_locator": "Table II",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash"
+        },
+        {
+          "id": "ar-8",
+          "method": "Reference RAG (Hybrid + Rerank)",
+          "method_name": "Reference RAG (Hybrid + Rerank)",
+          "score": 46.42,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25582v1",
+          "source_locator": "Table II",
+          "source_kind": "benchmark-paper",
+          "model_id": null
+        },
+        {
+          "id": "ar-9",
+          "method": "Claude Code · Qwen3.8 Flash",
+          "method_name": "Claude Code",
+          "model": "Qwen3.8 Flash",
+          "score": 45.95,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25582v1",
+          "source_locator": "Table II",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-flash"
+        },
+        {
+          "id": "ar-10",
+          "method": "Codex CLI · GPT-5.6 Luna",
+          "method_name": "Codex CLI",
+          "model": "GPT-5.6 Luna",
+          "score": 45.61,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25582v1",
+          "source_locator": "Table II",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna"
+        },
+        {
+          "id": "ar-11",
+          "method": "Naive BM25 RAG",
+          "method_name": "Naive BM25 RAG",
+          "score": 36.66,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25582v1",
+          "source_locator": "Table II",
+          "source_kind": "benchmark-paper",
+          "model_id": null
+        },
+        {
+          "id": "ar-12",
+          "method": "Closed-book",
+          "method_name": "Closed-book",
+          "score": 25.3,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25582v1",
+          "source_locator": "Table II",
+          "source_kind": "benchmark-paper",
+          "model_id": null
+        }
+      ]
+    },
+    {
+      "track_id": "human-sota-reference",
+      "primary": false,
+      "label": {
+        "zh": "参考基线 · Human-SOTA (composite)",
+        "en": "Reference Baseline · Human-SOTA (composite)"
+      },
+      "task": "Composite literature Human-SOTA reference across the 9 AutoRAGBench tasks.",
+      "split": "9 tasks × 5 held-out answering models (Table II)",
+      "protocol_version": "arXiv:2611.25582v1 · Table II",
+      "metric": {
+        "id": "avg-answer-accuracy",
+        "family": "accuracy",
+        "label": "Avg Accuracy (×100)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "人工设计文献 SOTA 组合基线，仅作对照参考。",
+        "en": "Composite human-designed literature baseline kept separate as reference."
+      },
+      "comparability_notes": {
+        "zh": "非自主代理参考线，不计入主轨道自动化系统排名。",
+        "en": "Non-autonomous human composite reference; excluded from primary autonomous-agent track."
+      },
+      "entries": [
+        {
+          "id": "ar-human-sota",
+          "method": "Human-SOTA (composite)",
+          "method_name": "Human-SOTA (composite)",
+          "score": 44.43,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25582v1",
+          "source_locator": "Table II",
+          "source_kind": "benchmark-paper",
+          "model_id": null
+        }
+      ]
+    }
+  ]
+}

@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-10` |
 | **Core Focus** | Tests long-horizon multimodal research with final-answer accuracy and explicitly dependency-conditioned intermediate-conclusion coverage. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.11318) · [💻 Code](https://github.com/minghaoguo20/Mr-LHDR) · [📦 Data](https://huggingface.co/datasets/Henryeahhh/Mr-LHDR) · [📊 Results JSON](../data/results/mr-lhdr.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/b3756de559be1c40f7a91d5c83e63eff187e45e8) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.11318) · [💻 Code](https://github.com/minghaoguo20/Mr-LHDR) · [📦 Data](https://huggingface.co/datasets/Henryeahhh/Mr-LHDR) · [📊 Results JSON](../data/results/mr-lhdr.json) · [📚 Citations: 0](https://openalex.org/W7212195672) |
 | **Related Benchmarks** | [LoHoSearch](lohosearch.en.md) · [BrowseComp](browsecomp.en.md) · [GISA](gisa.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="Mr.LHDR primary-track score comparison chart (OA percent)" src="../assets/charts/mr-lhdr-light.svg" width="100%" />
 </picture>
 
-<sub>OA percent (%) · 6 recorded entries · 3 backbone models · Best recorded: 43.1% (search+image / GPT-5.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mr-lhdr.json)</sub>
+<sub>OA percent (%) · 6 recorded entries · 4 backbone models · Best recorded: 43.1% (search+image / GPT-5.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mr-lhdr.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

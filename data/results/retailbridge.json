@@ -1,11 +1,11 @@
 {
   "benchmark_id": "retailbridge",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-11-17",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全共享 gpt-oss-120b 骨干模型并增补语义评审准确率轨道；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, backfilling the shared gpt-oss-120b backbone and adding the Table 2 semantic Judge accuracy track."
   },
   "tracks": [
     {
@@ -30,35 +30,93 @@
         ]
       },
       "conditions": {
-        "zh": "表2：共享GPT-oss-120B基础模型，全部1,680题；平均字符串包含准确率、语义评审准确率与每题API调用次数。",
-        "en": "Table 2: shared GPT-oss-120B backbone, all 1,680 questions; average string-containment accuracy, semantic-judge accuracy and API calls per query."
+        "zh": "表2：共享GPT-oss-120B基础模型、Qwen3-Embedding-8B 嵌入器与共享 Top-10 检索，全部1,680题；字符串包含准确率。",
+        "en": "Table 2: shared GPT-oss-120B backbone, Qwen3-Embedding-8B embedder, and shared top-10 retrieval across all 1,680 questions; average string-containment accuracy."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 2; Appendix D.2–D.3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2; Appendix D.2–D.3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2; Appendix D.2–D.3）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2; Appendix D.2–D.3)."
       },
       "entries": [
         {
           "id": "retailrag",
           "method": "RetailRAG",
+          "model": "gpt-oss-120b",
           "score": 0.298,
           "date": "2026-10-18",
           "source": "https://arxiv.org/html/2610.25096v1",
           "source_locator": "Table 2; Appendix D.2–D.3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "RetailRAG"
+          "model_id": "gpt-oss-120b",
+          "method_name": "RetailRAG",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "hetarag",
           "method": "HetaRAG",
+          "model": "gpt-oss-120b",
           "score": 0.149,
           "date": "2026-10-18",
           "source": "https://arxiv.org/html/2610.25096v1",
           "source_locator": "Table 2; Appendix D.2–D.3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "HetaRAG"
+          "model_id": "gpt-oss-120b",
+          "method_name": "HetaRAG",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "judge-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "语义评审准确率（Qwen3.6-Plus 裁判）",
+        "en": "Semantic Judge accuracy (Qwen3.6-Plus judge)"
+      },
+      "task": "Tests source routing and evidence chaining across simulated retail tables and text, separating reasoning depth, source multiplicity and evidence modality.",
+      "split": "Table 2 · Semantic Judge accuracy",
+      "protocol_version": "arXiv:2610.25096v1 · Table 2",
+      "metric": {
+        "id": "judge-accuracy",
+        "family": "accuracy",
+        "label": "Judge accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表2：共享GPT-oss-120B基础模型，全部1,680题，Qwen3.6-Plus 语义等价裁判；与字符串包含准确率口径不同，不可替代后者。",
+        "en": "Table 2: shared GPT-oss-120B backbone across all 1,680 questions with Qwen3.6-Plus semantic equivalence judge; distinct from string containment accuracy."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2)."
+      },
+      "entries": [
+        {
+          "id": "retailrag",
+          "method": "RetailRAG",
+          "model": "gpt-oss-120b",
+          "score": 0.429,
+          "date": "2026-10-18",
+          "source": "https://arxiv.org/html/2610.25096v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-oss-120b",
+          "method_name": "RetailRAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hetarag",
+          "method": "HetaRAG",
+          "model": "gpt-oss-120b",
+          "score": 0.293,
+          "date": "2026-10-18",
+          "source": "https://arxiv.org/html/2610.25096v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-oss-120b",
+          "method_name": "HetaRAG",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

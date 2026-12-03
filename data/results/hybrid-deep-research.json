@@ -1,22 +1,22 @@
 {
   "benchmark_id": "hybrid-deep-research",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全主轨道与超时轨道固定的 Qwen3.5-397B-A17B(-FP8) 主干模型及困难子集的 smolagents + Corpus Search 框架，保留各轨道的原始口径、分母与实验条件。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, backfilling the fixed Qwen3.5-397B-A17B(-FP8) backbone on full-set and timeout tracks and the smolagents + Corpus Search scaffold on the hard-subset track while preserving per-track protocols and denominators."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "固定主干与索引：至少一次成功与平均成功分开看",
-        "en": "Fixed backbone and index: at-least-once versus average success"
+        "zh": "全量 380 题（固定 Qwen3.5-397B + Corpus Search）· Avg@8（%）",
+        "en": "All 380 tasks (Qwen3.5-397B + Corpus Search) · Avg@8 (%)"
       },
       "task": "Tests whether agents preserve entities, filters and candidate sets while composing SQL database queries with web evidence.",
-      "split": "Table 1, p. 7; Sections 6.1–6.2",
+      "split": "All 380 tasks (8 trials/task; Corpus Search)",
       "protocol_version": "arXiv 2609.09410v1 · 2026-09-08 · Table 1, p. 7; Sections 6.1–6.2",
       "metric": {
         "id": "avg-8",
@@ -30,35 +30,93 @@
         ]
       },
       "conditions": {
-        "zh": "全量 380 题，每题八次；Qwen3.5-397B-A17B-FP8，Corpus Search；每题 300 轮／3,600 秒上限，实际消耗未配平。",
-        "en": "All 380 tasks, eight trials each; Qwen3.5-397B-A17B-FP8 with Corpus Search; 300-turn/3,600-second task caps, without matched realized cost."
+        "zh": "全量 380 题，每题八次；固定 Qwen3.5-397B-A17B-FP8 与 Corpus Search；每题 300 轮／3,600 秒上限，实际消耗未配平。",
+        "en": "All 380 tasks, eight trials each; fixed Qwen3.5-397B-A17B-FP8 with Corpus Search; 300-turn / 3,600-second task caps, without matched realized cost."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p. 7; Sections 6.1–6.2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p. 7; Sections 6.1–6.2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p. 7; Sections 6.1–6.2），严格保留原表口径与条件。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p. 7; Sections 6.1–6.2); preserves reported conditions."
       },
       "entries": [
         {
-          "id": "smolagents",
-          "method": "smolagents",
-          "score": 32.43,
-          "date": "2026-06-01",
+          "id": "miroflow",
+          "method": "MiroFlow + Corpus Search",
+          "model": "Qwen3.5-397B-A17B-FP8",
+          "score": 32.76,
+          "date": "2026-09-08",
           "source": "https://arxiv.org/pdf/2609.09410v1",
           "source_locator": "Table 1, p. 7; Sections 6.1–6.2",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "smolagents"
+          "conditions": "Pass@8 63.42%; 300 turns / 3,600 s cap",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "MiroFlow + Corpus Search"
         },
         {
-          "id": "miroflow",
-          "method": "MiroFlow",
-          "score": 32.76,
-          "date": "2026-06-01",
+          "id": "smolagents",
+          "method": "smolagents + Corpus Search",
+          "model": "Qwen3.5-397B-A17B-FP8",
+          "score": 32.43,
+          "date": "2026-09-08",
           "source": "https://arxiv.org/pdf/2609.09410v1",
           "source_locator": "Table 1, p. 7; Sections 6.1–6.2",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "MiroFlow"
+          "conditions": "Pass@8 56.58%; 300 turns / 3,600 s cap",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "smolagents + Corpus Search"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-1-pass8",
+      "primary": false,
+      "label": {
+        "zh": "全量 380 题（固定 Qwen3.5-397B + Corpus Search）· Pass@8（%）",
+        "en": "All 380 tasks (Qwen3.5-397B + Corpus Search) · Pass@8 (%)"
+      },
+      "task": "At-least-once task success across 8 trials on all 380 HybridDeepResearch tasks.",
+      "split": "All 380 tasks (8 trials/task; Corpus Search; Pass@8)",
+      "protocol_version": "arXiv 2609.09410v1 · 2026-09-08 · Table 1, p. 7; Sections 6.1–6.2",
+      "metric": {
+        "id": "pass-8",
+        "family": "pass-at-k",
+        "label": "Pass@8 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "全量 380 题，每题八次；固定 Qwen3.5-397B-A17B-FP8 与 Corpus Search；Pass@8 衡量至少一次成功比例。",
+        "en": "All 380 tasks, eight trials each; fixed Qwen3.5-397B-A17B-FP8 with Corpus Search; Pass@8 measures at-least-once success."
+      },
+      "entries": [
+        {
+          "id": "miroflow-pass8",
+          "method": "MiroFlow + Corpus Search",
+          "model": "Qwen3.5-397B-A17B-FP8",
+          "score": 63.42,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.09410v1",
+          "source_locator": "Table 1, p. 7; Sections 6.1–6.2",
+          "source_kind": "benchmark-paper",
+          "conditions": "Avg@8 32.76%; 300 turns / 3,600 s cap",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "MiroFlow + Corpus Search"
+        },
+        {
+          "id": "smolagents-pass8",
+          "method": "smolagents + Corpus Search",
+          "model": "Qwen3.5-397B-A17B-FP8",
+          "score": 56.58,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.09410v1",
+          "source_locator": "Table 1, p. 7; Sections 6.1–6.2",
+          "source_kind": "benchmark-paper",
+          "conditions": "Avg@8 32.43%; 300 turns / 3,600 s cap",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "smolagents + Corpus Search"
         }
       ]
     },
@@ -66,11 +124,11 @@
       "track_id": "note-result-2",
       "primary": false,
       "label": {
-        "zh": "困难子集的选取模型结果",
-        "en": "Selected hard-subset model results"
+        "zh": "困难子集 120 题（smolagents + Corpus Search）· Avg@8（%）",
+        "en": "Hard-120 subset (smolagents + Corpus Search) · Avg@8 (%)"
       },
       "task": "Tests whether agents preserve entities, filters and candidate sets while composing SQL database queries with web evidence.",
-      "split": "Table 3, p. 8; Appendix E",
+      "split": "Hard-120 subset (40 per type × 8 trials; smolagents + Corpus Search)",
       "protocol_version": "arXiv 2609.09410v1 · 2026-09-08 · Table 3, p. 8; Appendix E",
       "metric": {
         "id": "avg-8",
@@ -88,45 +146,48 @@
         "en": "Hard subset of 120 tasks, forty per type and eight trials per task; smolagents + Corpus Search throughout; GLM uses maximum reasoning and proprietary models medium effort, not matched reasoning budgets."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p. 8; Appendix E），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p. 8; Appendix E); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p. 8; Appendix E），严格保留原表口径与条件。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p. 8; Appendix E); preserves reported conditions."
       },
       "entries": [
         {
-          "id": "glm-5-2-fp4",
-          "method": "GLM-5.2-FP4",
-          "score": 25.0,
-          "date": "2026-06-01",
-          "source": "https://arxiv.org/pdf/2609.09410v1",
-          "source_locator": "Table 3, p. 8; Appendix E",
-          "source_kind": "benchmark-paper",
-          "model": "GLM-5.2-FP4",
-          "model_id": "glm-5-2",
-          "method_name": "Direct / Base"
-        },
-        {
           "id": "claude-sonnet-4-6",
-          "method": "Claude-Sonnet-4.6",
+          "method": "smolagents + Corpus Search",
+          "model": "Claude-Sonnet-4.6",
           "score": 28.12,
-          "date": "2026-06-01",
+          "date": "2026-09-08",
           "source": "https://arxiv.org/pdf/2609.09410v1",
           "source_locator": "Table 3, p. 8; Appendix E",
           "source_kind": "benchmark-paper",
-          "model": "Claude-Sonnet-4.6",
+          "conditions": "Medium reasoning effort; Pass@8 52.50%",
           "model_id": "claude-sonnet-4-6",
-          "method_name": "Direct / Base"
+          "method_name": "smolagents + Corpus Search"
         },
         {
           "id": "gpt-5",
-          "method": "GPT-5",
+          "method": "smolagents + Corpus Search",
+          "model": "GPT-5",
           "score": 27.4,
-          "date": "2026-06-01",
+          "date": "2026-09-08",
           "source": "https://arxiv.org/pdf/2609.09410v1",
           "source_locator": "Table 3, p. 8; Appendix E",
           "source_kind": "benchmark-paper",
-          "model": "GPT-5",
+          "conditions": "Medium reasoning effort; Pass@8 54.17%",
           "model_id": "gpt-5",
-          "method_name": "Direct / Base"
+          "method_name": "smolagents + Corpus Search"
+        },
+        {
+          "id": "glm-5-2-fp4",
+          "method": "smolagents + Corpus Search",
+          "model": "GLM-5.2-FP4",
+          "score": 25.0,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.09410v1",
+          "source_locator": "Table 3, p. 8; Appendix E",
+          "source_kind": "benchmark-paper",
+          "conditions": "Max reasoning effort; Pass@8 50.83%",
+          "model_id": "glm-5-2",
+          "method_name": "smolagents + Corpus Search"
         }
       ]
     },
@@ -134,12 +195,12 @@
       "track_id": "note-result-3",
       "primary": false,
       "label": {
-        "zh": "多代理的运行代价：完成轨迹均值与全部尝试的超时",
-        "en": "Scaffold cost: completed-trajectory means and all-attempt timeouts"
+        "zh": "困难子集 120 题（Qwen3.5-397B）· 全尝试超时率（%）",
+        "en": "Hard-120 subset (Qwen3.5-397B) · All-attempt timeout (%)"
       },
-      "task": "Tests whether agents preserve entities, filters and candidate sets while composing SQL database queries with web evidence.",
-      "split": "Appendix G.1, Table 5 and adjacent completion counts, p. 18",
-      "protocol_version": "arXiv 2609.09410v1 · 2026-09-08 · Appendix G.1, Table 5 and adjacent completion counts, p. 18",
+      "task": "Scaffold execution-reliability and timeout comparison on Hard-120 (960 attempts per scaffold).",
+      "split": "Hard-120 subset (960 attempts/scaffold; Corpus Search)",
+      "protocol_version": "arXiv 2609.09410v1 · 2026-09-08 · Appendix G.1, Table 5, p. 18",
       "metric": {
         "id": "timeout",
         "family": "error",
@@ -152,35 +213,35 @@
         ]
       },
       "conditions": {
-        "zh": "仅困难 120 题 × 八次，共每框架 960 次；Qwen3.5-397B-A17B、Corpus Search。调用和 token 均值只统计在一小时内完成的轨迹，超时率则以全部 960 次为分母；不是上表全量 380 题的费用统计。",
-        "en": "Hard-120 only, eight trials per task, totaling 960 attempts per scaffold; Qwen3.5-397B-A17B with Corpus Search. Calls and tokens average only trajectories completed within one hour; timeout rates use all 960 attempts. These are not cost statistics for the full-380 comparison above."
-      },
-      "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Appendix G.1, Table 5 and adjacent completion counts, p. 18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix G.1, Table 5 and adjacent completion counts, p. 18); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "仅困难 120 题 × 八次，共每框架 960 次；Qwen3.5-397B-A17B、Corpus Search。超时率以全部 960 次为分母；不是全量 380 题的费用统计。",
+        "en": "Hard-120 only, eight trials per task (960 attempts/scaffold); Qwen3.5-397B-A17B with Corpus Search. Timeout rates use all 960 attempts."
       },
       "entries": [
         {
           "id": "smolagents-800-960",
-          "method": "smolagents · 800/960",
+          "method": "smolagents + Corpus Search",
+          "model": "Qwen3.5-397B-A17B",
           "score": 16.7,
-          "date": "2026-06-01",
+          "date": "2026-09-08",
           "source": "https://arxiv.org/pdf/2609.09410v1",
-          "source_locator": "Appendix G.1, Table 5 and adjacent completion counts, p. 18",
+          "source_locator": "Appendix G.1, Table 5, p. 18",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "smolagents · 800/960"
+          "conditions": "800/960 completed within 1 h; 52.5 model calls, 78.1 tool calls",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "smolagents + Corpus Search"
         },
         {
           "id": "miroflow-564-960",
-          "method": "MiroFlow · 564/960",
+          "method": "MiroFlow + Corpus Search",
+          "model": "Qwen3.5-397B-A17B",
           "score": 41.3,
-          "date": "2026-06-01",
+          "date": "2026-09-08",
           "source": "https://arxiv.org/pdf/2609.09410v1",
-          "source_locator": "Appendix G.1, Table 5 and adjacent completion counts, p. 18",
+          "source_locator": "Appendix G.1, Table 5, p. 18",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "MiroFlow · 564/960"
+          "conditions": "564/960 completed within 1 h; 120.1 model calls, 210.0 tool calls",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "MiroFlow + Corpus Search"
         }
       ]
     }

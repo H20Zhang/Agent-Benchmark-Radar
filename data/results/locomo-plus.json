@@ -1,57 +1,13 @@
 {
   "benchmark_id": "locomo-plus",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
     "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
   },
   "tracks": [
-    {
-      "track_id": "note-results-reported-factual-average",
-      "primary": false,
-      "label": {
-        "zh": "LoCoMo · 原文事实型平均分（%）",
-        "en": "LoCoMo · Reported factual average (%)"
-      },
-      "task": "Evaluates cognitive memory where agents must retain and apply latent user constraints even when later cues are semantically disconnected.",
-      "split": "LoCoMo; aggregate denominator/weights not specified",
-      "protocol_version": "ACL 2026 / 2026-07 / 2026.acl-long.1150 · Table 1, p.25090 (PDF p.6)",
-      "metric": {
-        "id": "reported-factual-average",
-        "family": "other",
-        "label": "Reported factual average (%)",
-        "unit": "%",
-        "direction": "higher",
-        "range": [
-          0,
-          100
-        ]
-      },
-      "conditions": {
-        "zh": "以下摘选原文百分比分数。认知成绩来自最终认知集合上的二值记忆意识判断，论文未明确给出该集合的数值规模。事实平均分沿用论文对不同评分任务的汇总，不假定它是五类任务的宏平均。",
-        "en": "Selected reported percentages. Cognitive scores use binary memory-awareness judgments over the final cognitive set, whose size is not numerically specified in the paper. The factual average is the paper’s reported aggregate across differently graded task types, not assumed to be a five-category macro-average."
-      },
-      "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p.25090 (PDF p.6)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p.25090 (PDF p.6)); preserves reported conditions without cross-protocol or cross-dataset ranking."
-      },
-      "entries": [
-        {
-          "id": "gemini-factual",
-          "method": "gemini-2.5-pro / factual",
-          "score": 71.78,
-          "date": "2026-02-11",
-          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
-          "source_locator": "Table 1, p.25090 (PDF p.6)",
-          "source_kind": "benchmark-paper",
-          "conditions": "Full context; Gemini-2.5-Flash judge; task-specific labels",
-          "model_id": "gemini-2-5-pro",
-          "method_name": "factual"
-        }
-      ]
-    },
     {
       "track_id": "note-results-binary-memory-awareness-succ",
       "primary": true,
@@ -83,40 +39,361 @@
       },
       "entries": [
         {
-          "id": "gemini-cognitive",
-          "method": "gemini-2.5-pro / cognitive",
+          "id": "gemini-2-5-pro-full",
+          "method": "Full Context",
+          "model": "Gemini 2.5 Pro",
           "score": 26.06,
           "date": "2026-02-11",
           "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
           "source_locator": "Table 1, p.25090 (PDF p.6)",
-          "source_kind": "benchmark-paper",
-          "conditions": "Full context; main judge; no task-type disclosure",
+          "conditions": "Full context; Gemini-2.5-Flash judge; no task-type disclosure",
           "model_id": "gemini-2-5-pro",
-          "method_name": "cognitive"
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "gpt-cognitive",
-          "method": "gpt-4o / cognitive",
+          "id": "gemini-2-5-flash-full",
+          "method": "Full Context",
+          "model": "Gemini 2.5 Flash",
+          "score": 24.67,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Full context; same main judge",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt-4o-full",
+          "method": "Full Context",
+          "model": "GPT-4o",
           "score": 21.05,
           "date": "2026-02-11",
           "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
           "source_locator": "Table 1, p.25090 (PDF p.6)",
-          "source_kind": "benchmark-paper",
           "conditions": "Full context; same main judge",
           "model_id": "gpt-4o",
-          "method_name": "cognitive"
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "amem-cognitive",
-          "method": "A-Mem / GPT-4o / cognitive",
+          "id": "qwen2-5-14b-full",
+          "method": "Full Context",
+          "model": "Qwen2.5-14B",
+          "score": 19.24,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Full context; same main judge",
+          "model_id": "qwen2-5-14b",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-14b-full",
+          "method": "Full Context",
+          "model": "Qwen3-14B",
+          "score": 19.09,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Full context; same main judge",
+          "model_id": "qwen3-14b",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt-4-1-full",
+          "method": "Full Context",
+          "model": "GPT-4.1",
+          "score": 18.63,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Full context; same main judge",
+          "model_id": "gpt-4-1",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-8b-full",
+          "method": "Full Context",
+          "model": "Qwen3-8B",
+          "score": 17.68,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Full context; same main judge",
+          "model_id": "qwen3-8b",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "amem-gpt4o",
+          "method": "A-Mem",
+          "model": "GPT-4o",
           "score": 17.2,
           "date": "2026-02-11",
           "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
           "source_locator": "Table 1, p.25090 (PDF p.6)",
-          "source_kind": "benchmark-paper",
-          "conditions": "Structured memory; exact retrieval/token budget unstated",
+          "conditions": "Structured memory; GPT-4o answerer",
           "model_id": "gpt-4o",
-          "method_name": "A-Mem · cognitive"
+          "method_name": "A-Mem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem0-gpt4o",
+          "method": "Mem0",
+          "model": "GPT-4o",
+          "score": 15.8,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Memory system; GPT-4o answerer",
+          "model_id": "gpt-4o",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-4b-full",
+          "method": "Full Context",
+          "model": "Qwen3-4B",
+          "score": 15.7,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Full context; same main judge",
+          "model_id": "qwen3-4b",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rag-emb-large-gpt4o",
+          "method": "Text-embedding-large RAG",
+          "model": "GPT-4o",
+          "score": 15.55,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Top-5 retrieval; GPT-4o answerer",
+          "model_id": "gpt-4o",
+          "method_name": "Text-embedding-large RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "secom-gpt4o",
+          "method": "SeCom",
+          "model": "GPT-4o",
+          "score": 14.9,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Memory system; GPT-4o answerer",
+          "model_id": "gpt-4o",
+          "method_name": "SeCom",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt-5-nano-full",
+          "method": "Full Context",
+          "model": "GPT-5-nano",
+          "score": 14.84,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Full context; same main judge",
+          "model_id": "gpt-5-nano",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rag-ada002-gpt4o",
+          "method": "Text-ada-embedding-002 RAG",
+          "model": "GPT-4o",
+          "score": 13.91,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Top-5 retrieval; GPT-4o answerer",
+          "model_id": "gpt-4o",
+          "method_name": "Text-ada-embedding-002 RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rag-emb-small-gpt4o",
+          "method": "Text-embedding-small RAG",
+          "model": "GPT-4o",
+          "score": 12.29,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Top-5 retrieval; GPT-4o answerer",
+          "model_id": "gpt-4o",
+          "method_name": "Text-embedding-small RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen2-5-3b-full",
+          "method": "Full Context",
+          "model": "Qwen2.5-3B-Instruct",
+          "score": 10.82,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Full context; same main judge",
+          "model_id": "qwen2-5-3b",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen2-5-7b-full",
+          "method": "Full Context",
+          "model": "Qwen2.5-7B",
+          "score": 9.57,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Full context; same main judge",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "note-results-reported-factual-average",
+      "primary": false,
+      "label": {
+        "zh": "LoCoMo · 原文事实型平均分（%）",
+        "en": "LoCoMo · Reported factual average (%)"
+      },
+      "task": "Evaluates cognitive memory where agents must retain and apply latent user constraints even when later cues are semantically disconnected.",
+      "split": "LoCoMo; aggregate denominator/weights not specified",
+      "protocol_version": "ACL 2026 / 2026-07 / 2026.acl-long.1150 · Table 1, p.25090 (PDF p.6)",
+      "metric": {
+        "id": "reported-factual-average",
+        "family": "other",
+        "label": "Reported factual average (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "以下摘选原文百分比分数。认知成绩来自最终认知集合上的二值记忆意识判断，论文未明确给出该集合的数值规模。事实平均分沿用论文对不同评分任务的汇总，不假定它是五类任务的宏平均。",
+        "en": "Selected reported percentages. Cognitive scores use binary memory-awareness judgments over the final cognitive set, whose size is not numerically specified in the paper. The factual average is the paper’s reported aggregate across differently graded task types, not assumed to be a five-category macro-average."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1, p.25090 (PDF p.6)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1, p.25090 (PDF p.6)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gemini-2-5-pro-factual",
+          "method": "Full Context",
+          "model": "Gemini 2.5 Pro",
+          "score": 71.78,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Full context; Gemini-2.5-Flash judge; task-specific labels",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemini-2-5-flash-factual",
+          "method": "Full Context",
+          "model": "Gemini 2.5 Flash",
+          "score": 69.25,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Full context; Gemini-2.5-Flash judge",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen2-5-14b-factual",
+          "method": "Full Context",
+          "model": "Qwen2.5-14B",
+          "score": 63.45,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Full context; Gemini-2.5-Flash judge",
+          "model_id": "qwen2-5-14b",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt-4o-factual",
+          "method": "Full Context",
+          "model": "GPT-4o",
+          "score": 62.99,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Full context; Gemini-2.5-Flash judge",
+          "model_id": "gpt-4o",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt-4-1-factual",
+          "method": "Full Context",
+          "model": "GPT-4.1",
+          "score": 62.21,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Full context; Gemini-2.5-Flash judge",
+          "model_id": "gpt-4-1",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "amem-gpt4o-factual",
+          "method": "A-Mem",
+          "model": "GPT-4o",
+          "score": 59.64,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Structured memory; GPT-4o answerer",
+          "model_id": "gpt-4o",
+          "method_name": "A-Mem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "secom-gpt4o-factual",
+          "method": "SeCom",
+          "model": "GPT-4o",
+          "score": 57.53,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Memory system; GPT-4o answerer",
+          "model_id": "gpt-4o",
+          "method_name": "SeCom",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem0-gpt4o-factual",
+          "method": "Mem0",
+          "model": "GPT-4o",
+          "score": 57.24,
+          "date": "2026-02-11",
+          "source": "https://aclanthology.org/2026.acl-long.1150.pdf",
+          "source_locator": "Table 1, p.25090 (PDF p.6)",
+          "conditions": "Memory system; GPT-4o answerer",
+          "model_id": "gpt-4o",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

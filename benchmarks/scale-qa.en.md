@@ -21,6 +21,16 @@
 | **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [BEAM](beam.en.md) · [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/scale-qa-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/scale-qa-light.svg" />
+  <img alt="SCALE-QA primary-track score comparison chart (Accuracy)" src="../assets/charts/scale-qa-light.svg" width="100%" />
+</picture>
+
+<sub>Accuracy (%) · 9 recorded entries · 3 backbone models · Best recorded: 80.2% (TSIM / Gemini 2.5 Flash) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/scale-qa.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 

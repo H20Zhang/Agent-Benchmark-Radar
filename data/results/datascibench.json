@@ -1,7 +1,7 @@
 {
   "benchmark_id": "datascibench",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-09-02",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "official-overall-pass1",
@@ -146,6 +146,130 @@
           "date": "2026-09-02",
           "source": "https://github.com/THUDM/DataSciBench/blob/84ef3d4d94d7362a5149cf14a73dc168fc4f2f33/evaluation_results/final_results.csv",
           "model_id": "deepseek-coder-6-7b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "curated-prompts-success-rate",
+      "primary": false,
+      "label": {
+        "zh": "完整精选集 · Success Rate（论文表 2 与后续评测）",
+        "en": "Full curated prompts · Success Rate (Paper Table 2 & follow-ups)"
+      },
+      "task": "End-to-end data-science problem solving over all curated prompts (collected + BigCodeBench sources)",
+      "split": "DataSciBench full curated prompt suite (arXiv:2502.13897 Table 2 & arXiv:2510.16872 Table 1)",
+      "protocol_version": "datascibench-table2-curated-prompts-sr",
+      "metric": {
+        "id": "success-rate",
+        "family": "task-success",
+        "label": "Success Rate",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "gpt-4o-2024-05-13",
+          "method": "GPT-4o-2024-05-13",
+          "score": 66.31,
+          "date": "2025-02-19",
+          "source": "https://arxiv.org/abs/2502.13897",
+          "source_locator": "Table 2",
+          "model_id": "gpt-4o",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deepanalyze-8b",
+          "method": "DeepAnalyze-8B",
+          "model": "DeepAnalyze-8B",
+          "score": 59.91,
+          "date": "2025-10-19",
+          "source": "https://arxiv.org/abs/2510.16872",
+          "source_locator": "Table 1",
+          "model_id": "deepanalyze-8b",
+          "method_name": "Direct / Base",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "gpt-4-turbo",
+          "method": "GPT-4-Turbo",
+          "score": 51.93,
+          "date": "2025-02-19",
+          "source": "https://arxiv.org/abs/2502.13897",
+          "source_locator": "Table 2",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt-4o-mini",
+          "method": "GPT-4o-mini",
+          "score": 50.63,
+          "date": "2025-02-19",
+          "source": "https://arxiv.org/abs/2502.13897",
+          "source_locator": "Table 2",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "claude-3-5-sonnet-20240620",
+          "method": "Claude-3.5-Sonnet-20240620",
+          "score": 47.48,
+          "date": "2025-02-19",
+          "source": "https://arxiv.org/abs/2502.13897",
+          "source_locator": "Table 2",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen2-5-coder-7b",
+          "method": "Qwen2.5-Coder-7B-Instruct",
+          "score": 45.18,
+          "date": "2025-10-19",
+          "source": "https://arxiv.org/abs/2510.16872",
+          "source_locator": "Table 1",
+          "model_id": "qwen2-5-coder-7b",
+          "method_name": "Direct / Base",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "qwen2-5-7b",
+          "method": "Qwen2.5-7B-Instruct",
+          "score": 43.83,
+          "date": "2025-02-19",
+          "source": "https://arxiv.org/abs/2502.13897",
+          "source_locator": "Table 2",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deepseek-coder-6-7b",
+          "method": "DeepSeek-Coder-6.7B-Instruct",
+          "score": 37.03,
+          "date": "2025-10-19",
+          "source": "https://arxiv.org/abs/2510.16872",
+          "source_locator": "Table 1",
+          "model_id": "deepseek-coder-6-7b",
+          "method_name": "Direct / Base",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "o1-mini",
+          "method": "o1-mini",
+          "score": 29.77,
+          "date": "2025-02-19",
+          "source": "https://arxiv.org/abs/2502.13897",
+          "source_locator": "Table 2",
+          "model_id": "o1-mini",
           "method_name": "Direct / Base",
           "source_kind": "benchmark-paper"
         }

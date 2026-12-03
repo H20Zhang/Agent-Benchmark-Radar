@@ -1,0 +1,236 @@
+{
+  "benchmark_id": "drbench-pro",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-03",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 DRBench Pro 原文表 2（144 案例、44,102 条评分标准，Gemini 2.5 Pro 评审）；包含商业 Deep Research 系统、原生联网搜索 LLM 与共享本地研究框架三组。",
+    "en": "Extracted from DRBench Pro Table 2 (144 cases, 44,102 rubrics, Gemini 2.5 Pro judge); spans commercial deep research systems, native search LLMs, and a shared local research framework."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-coverage-table2",
+      "primary": true,
+      "label": {
+        "zh": "主表 · Overall Coverage (%)",
+        "en": "Main Table 2 · Overall Coverage (%)"
+      },
+      "task": "Knowledge-centric professional deep research across 144 cases and 24 domains.",
+      "split": "Full 144 cases (Table 2)",
+      "protocol_version": "arXiv:2611.34852v1 · Table 2",
+      "metric": {
+        "id": "overall-coverage",
+        "family": "score",
+        "label": "Overall Coverage (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：DRBench Pro 全部 144 个案例（24 个领域、44,102 条评分标准），统一使用 Gemini 2.5 Pro 作为三档评审模型（0/0.5/1）；指标为整体知识覆盖率（Overall Coverage，广度 Breadth 与深度 Depth 的几何均值，%）。",
+        "en": "Table 2: all 144 DRBench Pro cases across 24 domains (44,102 rubrics), judged by Gemini 2.5 Pro on a three-tier 0/0.5/1 rubric scale; reports Overall Coverage (geometric mean of Breadth and Depth, %)."
+      },
+      "comparability_notes": {
+        "zh": "16 个受测代理共享全部 144 个案例与 Gemini 2.5 Pro 三档评审口径；三类架构的搜索工具与调用预算未完全对齐。",
+        "en": "All 16 agents share the 144 cases and Gemini 2.5 Pro three-tier rubric judge; search backends and budgets differ across commercial vs. local groups."
+      },
+      "entries": [
+        {
+          "id": "dr-1",
+          "method": "Native Search · Claude Opus 5",
+          "method_name": "Native Search",
+          "model": "Claude Opus 5",
+          "score": 57.04,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5"
+        },
+        {
+          "id": "dr-2",
+          "method": "Native Search · Grok 4.5",
+          "method_name": "Native Search",
+          "model": "Grok 4.5",
+          "score": 50.98,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "grok-4-5"
+        },
+        {
+          "id": "dr-3",
+          "method": "o3 Deep Research",
+          "method_name": "Deep Research",
+          "model": "o3",
+          "score": 49.45,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "o3"
+        },
+        {
+          "id": "dr-4",
+          "method": "Local Research Framework · Qwen3.8 Max",
+          "method_name": "Local Research Framework · Qwen3.8 Max",
+          "model": "Qwen3.8 Max",
+          "score": 47.94,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null
+        },
+        {
+          "id": "dr-5",
+          "method": "Native Search · GPT-5.6 Sol",
+          "method_name": "Native Search",
+          "model": "GPT-5.6 Sol",
+          "score": 47.8,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol"
+        },
+        {
+          "id": "dr-6",
+          "method": "Perplexity Sonar Deep Research",
+          "method_name": "Perplexity Sonar Deep Research",
+          "model": "Perplexity Sonar",
+          "score": 46.06,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null
+        },
+        {
+          "id": "dr-7",
+          "method": "Native Search · Gemini 3.1 Pro Preview",
+          "method_name": "Native Search",
+          "model": "Gemini 3.1 Pro Preview",
+          "score": 45.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro"
+        },
+        {
+          "id": "dr-8",
+          "method": "Local Research Framework · MiniMax M3",
+          "method_name": "Local Research Framework",
+          "model": "MiniMax M3",
+          "score": 45.34,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3"
+        },
+        {
+          "id": "dr-9",
+          "method": "Local Research Framework · GLM 5.2",
+          "method_name": "Local Research Framework",
+          "model": "GLM 5.2",
+          "score": 45.34,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-2"
+        },
+        {
+          "id": "dr-10",
+          "method": "Native Search · Sonar Reasoning Pro",
+          "method_name": "Native Search · Sonar Reasoning Pro",
+          "model": "Sonar Reasoning Pro",
+          "score": 44.76,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null
+        },
+        {
+          "id": "dr-11",
+          "method": "Local Research Framework · DeepSeek V4 Flash",
+          "method_name": "Local Research Framework",
+          "model": "DeepSeek V4 Flash",
+          "score": 42.63,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash"
+        },
+        {
+          "id": "dr-12",
+          "method": "Local Research Framework · DeepSeek V4 Pro",
+          "method_name": "Local Research Framework",
+          "model": "DeepSeek V4 Pro",
+          "score": 39.22,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro"
+        },
+        {
+          "id": "dr-13",
+          "method": "Native Search · Qwen3.8 Max",
+          "method_name": "Native Search · Qwen3.8 Max",
+          "model": "Qwen3.8 Max",
+          "score": 36.53,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null
+        },
+        {
+          "id": "dr-14",
+          "method": "Local Research Framework · Qwen3.7 Plus",
+          "method_name": "Local Research Framework",
+          "model": "Qwen3.7 Plus",
+          "score": 36.1,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-7-plus"
+        },
+        {
+          "id": "dr-15",
+          "method": "Qwen Deep Research",
+          "method_name": "Qwen Deep Research",
+          "model": "Qwen Deep Research",
+          "score": 35.16,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null
+        },
+        {
+          "id": "dr-16",
+          "method": "Local Research Framework · Gemma 4 31B",
+          "method_name": "Local Research Framework",
+          "model": "Gemma 4 31B",
+          "score": 32.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-31b"
+        }
+      ]
+    }
+  ]
+}

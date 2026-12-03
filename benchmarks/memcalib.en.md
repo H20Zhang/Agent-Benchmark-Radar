@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-21` |
 | **Core Focus** | Tests whether each supplied memory proposition is ignored, used as bounded support, or allowed to control a response at its query-specific target level. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.24259) · [📦 Data](https://huggingface.co/datasets/ZiLaotou/MemCalib) · [🌐 Project](https://quark-medical.github.io/MemCalib-Project/) · [📊 Results JSON](../data/results/memcalib.json) · [📚 Citations: 3](https://www.semanticscholar.org/paper/75e5962fc293704efa13f2a16c27176b0dc4455c) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.24259) · [📦 Data](https://huggingface.co/datasets/ZiLaotou/MemCalib) · [🌐 Project](https://quark-medical.github.io/MemCalib-Project/) · [📊 Results JSON](../data/results/memcalib.json) · [📚 Citations: 5](https://openalex.org/W7214026958) |
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MPBench](mpbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="MemCalib primary-track score comparison chart (SCS mean)" src="../assets/charts/memcalib-light.svg" width="100%" />
 </picture>
 
-<sub>SCS mean · 11 recorded entries · 3 backbone models · Best recorded: 46.25 (Direct · GPT-5.6 Sol) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memcalib.json)</sub>
+<sub>SCS mean · 24 recorded entries · 10 backbone models · Best recorded: 46.25 (Direct · GPT-5.6 Sol) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memcalib.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

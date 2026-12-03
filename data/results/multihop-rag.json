@@ -1,11 +1,11 @@
 {
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-10-03",
+  "verified_at": "2026-12-03",
   "verification_timezone": "Asia/Shanghai",
   "benchmark_id": "multihop-rag",
   "comparability_notes": {
-    "zh": "论文表5报告值。论文定义为证据覆盖比例，但官方代码按查询统计任一命中；对应表5的实现尚未确认。重排额外计算单列。",
-    "en": "Paper Table 5 values. Paper defines evidence coverage; official code uses query-level any-hit. Table provenance unresolved. Reranking compute differs."
+    "zh": "保留表5检索结果主轨道，并补录表6端到端生成准确率（2,556全题检索证据）与标准证据 oracle（2,255非空题，分母不等故单列轨道）；表5论文定义与官方代码口径差异尚未确认。",
+    "en": "Preserves Table 5 retrieval tracks as primary and adds Table 6 generation accuracy tracks for retrieved evidence (all 2,556 queries) and gold oracle evidence (2,255 non-null queries, separated due to unequal denominators and oracle status)."
   },
   "tracks": [
     {
@@ -43,6 +43,7 @@
           "date": "2024-01-27",
           "date_basis": "paper-v1-publication; execution date unknown",
           "source": "https://arxiv.org/pdf/2401.15391v1",
+          "source_locator": "Table 5",
           "model_id": null,
           "method_name": "voyage-02",
           "source_kind": "benchmark-paper"
@@ -84,8 +85,115 @@
           "date": "2024-01-27",
           "date_basis": "paper-v1-publication; execution date unknown",
           "source": "https://arxiv.org/pdf/2401.15391v1",
+          "source_locator": "Table 5",
           "model_id": null,
           "method_name": "voyage-02 + bge-reranker-large",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "v1-generation-retrieved-accuracy",
+      "primary": false,
+      "evidence_type": "baseline",
+      "label": {
+        "zh": "论文 v1 · 检索证据端到端回答准确率（全 2,556 题）",
+        "en": "Paper v1 · End-to-end RAG answer accuracy (all 2,556 queries)"
+      },
+      "task": "Multi-hop evidence retrieval and answer generation",
+      "split": "Table 6 · Retrieved chunks (all 2,556 queries including 301 null)",
+      "protocol_version": "2401.15391v1-table6-retrieved",
+      "metric": {
+        "id": "answer-accuracy",
+        "family": "accuracy",
+        "label": "Answer accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "全部 2,556 题（含 301 不可答题），提供 voyage-02 + bge-reranker-large 检索前 6 块（上限 2,048 token）；GPT-4 为 gpt-4-1106-preview。",
+        "en": "All 2,556 queries (including 301 null queries) using top-6 voyage-02 + bge-reranker-large chunks (2,048-token cap); GPT-4 refers to gpt-4-1106-preview."
+      },
+      "entries": [
+        {
+          "id": "gpt-4-turbo-rag",
+          "method": "voyage-02 + bge-reranker-large RAG",
+          "model": "gpt-4-1106-preview",
+          "score": 0.56,
+          "date": "2024-01-27",
+          "source": "https://arxiv.org/pdf/2401.15391v1",
+          "source_locator": "Table 6, Section 4.2",
+          "model_id": "gpt-4-turbo",
+          "method_name": "voyage-02 + bge-reranker-large RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mixtral-8x7b-rag",
+          "method": "voyage-02 + bge-reranker-large RAG",
+          "model": "Mixtral-8x7B-Instruct",
+          "score": 0.32,
+          "date": "2024-01-27",
+          "source": "https://arxiv.org/pdf/2401.15391v1",
+          "source_locator": "Table 6, Section 4.2",
+          "model_id": "mixtral-8x7b",
+          "method_name": "voyage-02 + bge-reranker-large RAG",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "v1-generation-gold-oracle-accuracy",
+      "primary": false,
+      "evidence_type": "baseline",
+      "label": {
+        "zh": "论文 v1 · 标准证据 Oracle 回答准确率（2,255 非空题）",
+        "en": "Paper v1 · Gold-evidence oracle answer accuracy (2,255 non-null queries)"
+      },
+      "task": "Multi-hop answer generation with gold oracle evidence",
+      "split": "Table 6 · Gold oracle chunks (2,255 non-null queries)",
+      "protocol_version": "2401.15391v1-table6-gold",
+      "metric": {
+        "id": "answer-accuracy",
+        "family": "accuracy",
+        "label": "Oracle answer accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "仅 2,255 道非空题且直接供给标准证据（oracle），分母与检索轨道（2,556 题）不等，不能直接相减作为纯检索损失估计。",
+        "en": "Only 2,255 non-null queries with direct gold oracle evidence; denominator differs from retrieved track (2,556 queries) so the gap is not a pure retrieval-loss estimate."
+      },
+      "entries": [
+        {
+          "id": "gpt-4-turbo-oracle",
+          "method": "Oracle (gold chunks)",
+          "model": "gpt-4-1106-preview",
+          "score": 0.89,
+          "date": "2024-01-27",
+          "source": "https://arxiv.org/pdf/2401.15391v1",
+          "source_locator": "Table 6, Section 4.2",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Oracle (gold chunks)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mixtral-8x7b-oracle",
+          "method": "Oracle (gold chunks)",
+          "model": "Mixtral-8x7B-Instruct",
+          "score": 0.36,
+          "date": "2024-01-27",
+          "source": "https://arxiv.org/pdf/2401.15391v1",
+          "source_locator": "Table 6, Section 4.2",
+          "model_id": "mixtral-8x7b",
+          "method_name": "Oracle (gold chunks)",
           "source_kind": "benchmark-paper"
         }
       ]

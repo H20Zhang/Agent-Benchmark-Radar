@@ -22,10 +22,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/chemclir-bench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/chemclir-bench-light.svg" />
-  <img alt="ChemCLIR-Bench 主轨道成绩对比图（Google same R@10）" src="../assets/charts/chemclir-bench-light.svg" width="100%" />
+  <img alt="ChemCLIR-Bench 主轨道成绩对比图（Google cross R@10）" src="../assets/charts/chemclir-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Google same R@10 · 3 条已记录结果 · 已记录最佳：0.74（embeddinggemma） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/chemclir-bench.json)</sub>
+<sub>Google cross R@10 · 9 条已记录结果 · 已记录最佳：0.54 R@10（EmbeddingGemma） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/chemclir-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

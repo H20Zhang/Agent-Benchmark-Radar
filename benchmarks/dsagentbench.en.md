@@ -19,6 +19,16 @@
 | **Related Benchmarks** | [DataSpace](dataspace.en.md) · [DataClawBench](dataclawbench.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [KramaBench](kramabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/dsagentbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/dsagentbench-light.svg" />
+  <img alt="DSAgentBench primary-track score comparison chart (Task success (%))" src="../assets/charts/dsagentbench-light.svg" width="100%" />
+</picture>
+
+<sub>Task success (%) · 8 recorded entries · 3 backbone models · Best recorded: 56.7% (OSWorld GUI agent (Screenshot + A11y) / Claude Sonnet 4.6) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dsagentbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version
 

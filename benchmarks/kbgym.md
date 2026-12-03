@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-22` |
 | **核心考察** | 监督式知识库编辑在冻结后对覆盖分层问题的准确率与行动成本。 |
 | **评测维度** | `语料状态与反馈` · `文档与语料库` · `回答质量` · `效率与成本` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.21829) · [📊 结构化结果 JSON](../data/results/kbgym.json) · [📚 引用 0](https://www.semanticscholar.org/paper/bdbd0b93dfc71b7bee33381d78350cc841877643) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.21829) · [📊 结构化结果 JSON](../data/results/kbgym.json) · [📚 引用 0](https://openalex.org/W7204162127) |
 | **相关评测** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [RAG Collapse](rag-collapse.md) · [AgenticRAGTracer](agenticragtracer.md) · [SearchAuditBench](searchauditbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -23,10 +23,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/kbgym-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/kbgym-light.svg" />
-  <img alt="KBGym / Training a Knowledge Base 主轨道成绩对比图（Flat F1）" src="../assets/charts/kbgym-light.svg" width="100%" />
+  <img alt="KBGym / Training a Knowledge Base 主轨道成绩对比图（Overall F1）" src="../assets/charts/kbgym-light.svg" width="100%" />
 </picture>
 
-<sub>Flat F1 · 7 条已记录结果 · 已记录最佳：0.833 F1（Neither key seen） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/kbgym.json)</sub>
+<sub>Overall F1 · 14 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.908 F1（HippoRAG2-style B3 / GPT-5-mini） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/kbgym.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

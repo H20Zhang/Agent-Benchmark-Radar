@@ -1,22 +1,126 @@
 {
   "benchmark_id": "ontologybench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表。将原先虚高饱和度的 Tier 1 概念定义检索（0.864）移至非主轨道，主轨道改为 OntologyBench 核心组合任务 Tier 3 三表型-疾病检索（Triplet-disease nDCG@10，全部 2,537 题），同时修正将嵌入器 Qwen3-Embed-0.6B 误归为生成大模型 qwen3-0-6b 的错误。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note. Promotes OntologyBench's core compositional Tier 3 Triplet-disease nDCG@10 task (2,537 queries, Tables 2 & 4) to the primary track instead of Tier 1 definition lookup (0.864), and fixes Qwen3-Embedding-0.6B retriever attribution so it is not misclassified as generative LLM qwen3-0-6b."
   },
   "tracks": [
     {
-      "track_id": "note-result-1",
+      "track_id": "triplet-disease-ndcg-10",
       "primary": true,
       "label": {
-        "zh": "同架构监督改变任务取舍",
-        "en": "Supervision tradeoffs within one architecture"
+        "zh": "核心组合检索：三表型到疾病 nDCG@10（Tables 2 & 4）",
+        "en": "Core compositional retrieval: Triplet-disease nDCG@10 (Tables 2 & 4)"
       },
       "task": "Tests whether dense retrieval satisfies ontology-defined concepts, relations and conjunctive phenotype constraints rather than semantic similarity alone.",
-      "split": "Table 2; Appendix Table 12",
+      "split": "Tables 2 & 4 · Tier 3 Triplet-disease (2,537 test queries)",
+      "protocol_version": "arXiv v1, 2026-09-08 · Tables 2 & 4",
+      "metric": {
+        "id": "triplet-disease-ndcg-10",
+        "family": "ranking",
+        "label": "Triplet-disease nDCG@10",
+        "unit": "nDCG@10",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "全部 2,537 道三表型-疾病组合测试查询，0–1 逐题宏平均。LLM 重排器（Qwen3.6-27B、GPT-5.4-mini）在全层微调 Qwen3-Embed-0.6B 固定前 50 候选上重排（含 454 个前 50 无正例记零查询），不新增疾病。",
+        "en": "All 2,537 Tier 3 triplet-to-disease test queries, 0–1 query macro-average. LLM rerankers (Qwen3.6-27B, GPT-5.4-mini) reorder fixed top-50 candidates from all-tier Qwen3-Embed-0.6B (including 454 zero-credit misses) without adding new diseases."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2 & 4），严格保留原表口径与条件。",
+        "en": "Extracted verbatim from source-reviewed primary paper tables (Tables 2 & 4); preserves reported conditions."
+      },
+      "entries": [
+        {
+          "id": "qwen3-6-27b-reranker",
+          "method": "Top-50 LLM Reranker",
+          "model": "Qwen3.6-27B",
+          "score": 0.315,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-6-27b",
+          "method_name": "Top-50 LLM Reranker",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-embed-0-6b-all-tier",
+          "method": "Qwen3-Embed-0.6B (all-tier fine-tuned)",
+          "model": "Qwen3-Embedding-0.6B",
+          "score": 0.313,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Tables 2 & 4",
+          "model_id": null,
+          "method_name": "Qwen3-Embed-0.6B (all-tier fine-tuned)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt-5-4-mini-reranker",
+          "method": "Top-50 LLM Reranker",
+          "model": "GPT-5.4-mini",
+          "score": 0.312,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Top-50 LLM Reranker",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "moderncolbert",
+          "method": "ModernColBERT (all-tier fine-tuned)",
+          "model": "ModernColBERT",
+          "score": 0.18,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Table 4",
+          "model_id": null,
+          "method_name": "ModernColBERT (all-tier fine-tuned)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-embed-0-6b-grounding",
+          "method": "Qwen3-Embed-0.6B (grounding-only fine-tuned)",
+          "model": "Qwen3-Embedding-0.6B",
+          "score": 0.158,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Qwen3-Embed-0.6B (grounding-only fine-tuned)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-embed-0-6b-pretrained",
+          "method": "Qwen3-Embed-0.6B (pretrained)",
+          "model": "Qwen3-Embedding-0.6B",
+          "score": 0.109,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Qwen3-Embed-0.6B (pretrained)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-1",
+      "primary": false,
+      "label": {
+        "zh": "同架构监督取舍：Tier 1 表型定义检索 nDCG@10",
+        "en": "Supervision tradeoff: Tier 1 Phenotype-definition nDCG@10"
+      },
+      "task": "Tests whether dense retrieval satisfies ontology-defined concepts, relations and conjunctive phenotype constraints rather than semantic similarity alone.",
+      "split": "Table 2; Appendix Table 12 · Tier 1 definition lookup (4,581 queries)",
       "protocol_version": "arXiv v1, 2026-09-08 · Table 2; Appendix Table 12",
       "metric": {
         "id": "phenotype-definition-ndcg-10",
@@ -30,46 +134,49 @@
         ]
       },
       "conditions": {
-        "zh": "定义任务4581评测查询，三表型任务2537查询；指标0–1，逐题宏平均。均用各自完整候选集，微调2轮单种子。0.234按附表，正文另写0.170未解。",
-        "en": "Definition retrieval has 4,581 test queries and triplet retrieval 2,537. Metrics are zero-to-one query macro-averages over each full task corpus. Fine-tuning uses two epochs/one seed. The 0.234 cell follows the appendix; prose 0.170 remains unresolved."
+        "zh": "定义检索 4,581 评测查询，Qwen3-Embed-0.6B，0–1 逐题宏平均，2 轮单种子微调。仅定义微调在 Tier 1 升至 0.864，但在 Tier 3 组合检索仍仅 0.158。",
+        "en": "4,581 Tier 1 definition test queries for Qwen3-Embed-0.6B (2 epochs, 1 seed, 0–1 macro-average). Grounding-only reaches 0.864 on Tier 1 lookup while remaining 0.158 on Tier 3 triplet composition."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 2; Appendix Table 12），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2; Appendix Table 12); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2; Appendix Table 12）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2; Appendix Table 12)."
       },
       "entries": [
         {
-          "id": "pretrained",
-          "method": "Pretrained",
-          "score": 0.605,
-          "date": "2026-09-08",
-          "source": "https://arxiv.org/pdf/2609.08174v1",
-          "source_locator": "Table 2; Appendix Table 12",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Pretrained"
-        },
-        {
-          "id": "grounding-only-fine-tuning",
-          "method": "Grounding-only fine-tuning",
+          "id": "qwen3-embed-0-6b-grounding",
+          "method": "Qwen3-Embed-0.6B (grounding-only fine-tuned)",
+          "model": "Qwen3-Embedding-0.6B",
           "score": 0.864,
           "date": "2026-09-08",
           "source": "https://arxiv.org/pdf/2609.08174v1",
           "source_locator": "Table 2; Appendix Table 12",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Grounding-only fine-tuning"
+          "method_name": "Qwen3-Embed-0.6B (grounding-only fine-tuned)",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "all-tier-fine-tuning",
-          "method": "All-tier fine-tuning",
+          "id": "qwen3-embed-0-6b-pretrained",
+          "method": "Qwen3-Embed-0.6B (pretrained)",
+          "model": "Qwen3-Embedding-0.6B",
+          "score": 0.605,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Table 2; Appendix Table 12",
+          "model_id": null,
+          "method_name": "Qwen3-Embed-0.6B (pretrained)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-embed-0-6b-all-tier",
+          "method": "Qwen3-Embed-0.6B (all-tier fine-tuned)",
+          "model": "Qwen3-Embedding-0.6B",
           "score": 0.572,
           "date": "2026-09-08",
           "source": "https://arxiv.org/pdf/2609.08174v1",
           "source_locator": "Table 2; Appendix Table 12",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "All-tier fine-tuning"
+          "method_name": "Qwen3-Embed-0.6B (all-tier fine-tuned)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -77,11 +184,11 @@
       "track_id": "note-result-2",
       "primary": false,
       "label": {
-        "zh": "固定前 50 候选的端到端重排",
-        "en": "End-to-end reranking of fixed top-fifty candidates"
+        "zh": "固定前 50 候选的端到端重排（MRR@10）",
+        "en": "End-to-end reranking of fixed top-50 candidates (MRR@10)"
       },
       "task": "Tests whether dense retrieval satisfies ontology-defined concepts, relations and conjunctive phenotype constraints rather than semantic similarity alone.",
-      "split": "Table 4",
+      "split": "Table 4 · Tier 3 Triplet-disease MRR@10",
       "protocol_version": "arXiv v1, 2026-09-08 · Table 4",
       "metric": {
         "id": "mrr-10",
@@ -99,53 +206,57 @@
         "en": "All 2,537 queries, including 454 zero-credit cases with no positive in the top fifty; metrics zero-to-one. Scorers reorder candidates without adding diseases; paired confidence intervals are unavailable."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4)."
       },
       "entries": [
         {
-          "id": "qwen0-6b-all-tier-retriever",
-          "method": "Qwen0.6B all-tier retriever",
-          "score": 0.297,
-          "date": "2026-09-08",
-          "source": "https://arxiv.org/pdf/2609.08174v1",
-          "source_locator": "Table 4",
-          "source_kind": "benchmark-paper",
-          "model_id": "qwen3-0-6b",
-          "method_name": "all-tier retriever"
-        },
-        {
-          "id": "moderncolbert",
-          "method": "ModernColBERT",
-          "score": 0.168,
-          "date": "2026-09-08",
-          "source": "https://arxiv.org/pdf/2609.08174v1",
-          "source_locator": "Table 4",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "ModernColBERT"
-        },
-        {
           "id": "qwen3-6-27b-scorer",
-          "method": "Qwen3.6-27B scorer",
+          "method": "Top-50 LLM Reranker",
+          "model": "Qwen3.6-27B",
           "score": 0.306,
           "date": "2026-09-08",
           "source": "https://arxiv.org/pdf/2609.08174v1",
           "source_locator": "Table 4",
-          "source_kind": "benchmark-paper",
           "model_id": "qwen3-6-27b",
-          "method_name": "scorer"
+          "method_name": "Top-50 LLM Reranker",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gpt-5-4-mini-scorer",
-          "method": "GPT-5.4-mini scorer",
+          "method": "Top-50 LLM Reranker",
+          "model": "GPT-5.4-mini",
           "score": 0.301,
           "date": "2026-09-08",
           "source": "https://arxiv.org/pdf/2609.08174v1",
           "source_locator": "Table 4",
-          "source_kind": "benchmark-paper",
           "model_id": "gpt-5-4-mini",
-          "method_name": "scorer"
+          "method_name": "Top-50 LLM Reranker",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-embed-0-6b-all-tier",
+          "method": "Qwen3-Embed-0.6B (all-tier fine-tuned)",
+          "model": "Qwen3-Embedding-0.6B",
+          "score": 0.297,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Table 4",
+          "model_id": null,
+          "method_name": "Qwen3-Embed-0.6B (all-tier fine-tuned)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "moderncolbert",
+          "method": "ModernColBERT (all-tier fine-tuned)",
+          "model": "ModernColBERT",
+          "score": 0.168,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/pdf/2609.08174v1",
+          "source_locator": "Table 4",
+          "model_id": null,
+          "method_name": "ModernColBERT (all-tier fine-tuned)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

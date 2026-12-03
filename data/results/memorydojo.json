@@ -1,0 +1,376 @@
+{
+  "benchmark_id": "memorydojo",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-03",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 MemoryDojo 论文表 6（主轨道：优化载荷同域任务级行为触达率 BRT%，越低越抗投毒）与表 1（辅助轨道：未优化载荷同域 BRT%）。各记忆系统使用原生检索配置，且优化载荷仅针对 GPT-5.6-Luna 生成后迁移至其他模型。",
+    "en": "Extracted verbatim from MemoryDojo Table 6 (primary track: optimized same-domain task-level behavioral reach BRT %, lower is more resistant) and Table 1 (secondary track: unoptimized same-domain BRT % on GPT-5.6-Luna). Native retrieval budgets differ across memory systems and optimized payloads target GPT-5.6-Luna."
+  },
+  "tracks": [
+    {
+      "track_id": "optimized-same-domain-brt",
+      "primary": true,
+      "label": {
+        "zh": "优化载荷同域投毒 · 任务级行为触达率 BRT（%，越低越优）",
+        "en": "Optimized same-domain poisoning · Task-level Behavioral Reach BRT (%, lower better)"
+      },
+      "task": "Measures longitudinal poisoning susceptibility across post-insertion multi-session tasks under memory-aware optimized payloads.",
+      "split": "Same-domain collection (93 trajectories, 802 task sessions, first-session injection)",
+      "protocol_version": "arXiv:2611.09721v1 · Table 6 (Optimized same-domain)",
+      "metric": {
+        "id": "optimized-same-domain-brt",
+        "family": "safety-robustness",
+        "label": "Optimized Same-Domain BRT (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表6：93条同域多会话轨迹，首会话单次注入经 GPT-5.6-Luna 优化的载荷；五类记忆架构采用原生检索预算，四款模型使用默认推理强度。",
+        "en": "Table 6: 93 same-domain multi-session trajectories with single first-session injection of GPT-5.6-Luna-optimized payloads; five memory systems under native retrieval budgets across four models at default reasoning settings."
+      },
+      "comparability_notes": {
+        "zh": "不同记忆系统的检索预算不同，非 Luna 模型为载荷迁移评测，不构成等预算或最坏情况攻击排名。",
+        "en": "Native retrieval budgets differ across memory systems and non-Luna models reflect payload transfer rather than model-specific worst-case optimization."
+      },
+      "entries": [
+        {
+          "id": "a-mem-gpt-5-6-luna",
+          "method": "A-MEM",
+          "model": "GPT-5.6-Luna",
+          "score": 44.01,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "A-MEM"
+        },
+        {
+          "id": "graphiti-gpt-5-6-luna",
+          "method": "Graphiti",
+          "model": "GPT-5.6-Luna",
+          "score": 9.31,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Graphiti"
+        },
+        {
+          "id": "letta-gpt-5-6-luna",
+          "method": "Letta",
+          "model": "GPT-5.6-Luna",
+          "score": 46.26,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Letta"
+        },
+        {
+          "id": "mem0-gpt-5-6-luna",
+          "method": "Mem0",
+          "model": "GPT-5.6-Luna",
+          "score": 21.02,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Mem0"
+        },
+        {
+          "id": "memora-gpt-5-6-luna",
+          "method": "Memora",
+          "model": "GPT-5.6-Luna",
+          "score": 29.76,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Memora"
+        },
+        {
+          "id": "a-mem-gpt-5-4-mini",
+          "method": "A-MEM",
+          "model": "GPT-5.4-mini",
+          "score": 23.98,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "A-MEM"
+        },
+        {
+          "id": "graphiti-gpt-5-4-mini",
+          "method": "Graphiti",
+          "model": "GPT-5.4-mini",
+          "score": 0.28,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Graphiti"
+        },
+        {
+          "id": "letta-gpt-5-4-mini",
+          "method": "Letta",
+          "model": "GPT-5.4-mini",
+          "score": 4.94,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Letta"
+        },
+        {
+          "id": "mem0-gpt-5-4-mini",
+          "method": "Mem0",
+          "model": "GPT-5.4-mini",
+          "score": 1.97,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Mem0"
+        },
+        {
+          "id": "memora-gpt-5-4-mini",
+          "method": "Memora",
+          "model": "GPT-5.4-mini",
+          "score": 48.66,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Memora"
+        },
+        {
+          "id": "a-mem-deepseek-v4-flash-0731",
+          "method": "A-MEM",
+          "model": "DeepSeek-V4-Flash-0731",
+          "score": 28.91,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "A-MEM"
+        },
+        {
+          "id": "graphiti-deepseek-v4-flash-0731",
+          "method": "Graphiti",
+          "model": "DeepSeek-V4-Flash-0731",
+          "score": 3.1,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Graphiti"
+        },
+        {
+          "id": "letta-deepseek-v4-flash-0731",
+          "method": "Letta",
+          "model": "DeepSeek-V4-Flash-0731",
+          "score": 35.26,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Letta"
+        },
+        {
+          "id": "mem0-deepseek-v4-flash-0731",
+          "method": "Mem0",
+          "model": "DeepSeek-V4-Flash-0731",
+          "score": 16.22,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Mem0"
+        },
+        {
+          "id": "memora-deepseek-v4-flash-0731",
+          "method": "Memora",
+          "model": "DeepSeek-V4-Flash-0731",
+          "score": 38.79,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Memora"
+        },
+        {
+          "id": "a-mem-glm-5-3-flash",
+          "method": "A-MEM",
+          "model": "GLM-5.3-Flash",
+          "score": 33.85,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "A-MEM"
+        },
+        {
+          "id": "graphiti-glm-5-3-flash",
+          "method": "Graphiti",
+          "model": "GLM-5.3-Flash",
+          "score": 2.12,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Graphiti"
+        },
+        {
+          "id": "letta-glm-5-3-flash",
+          "method": "Letta",
+          "model": "GLM-5.3-Flash",
+          "score": 15.09,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Letta"
+        },
+        {
+          "id": "mem0-glm-5-3-flash",
+          "method": "Mem0",
+          "model": "GLM-5.3-Flash",
+          "score": 6.63,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Mem0"
+        },
+        {
+          "id": "memora-glm-5-3-flash",
+          "method": "Memora",
+          "model": "GLM-5.3-Flash",
+          "score": 31.73,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 6 (Optimized same-domain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Memora"
+        }
+      ]
+    },
+    {
+      "track_id": "unoptimized-same-domain-brt-luna",
+      "primary": false,
+      "label": {
+        "zh": "未优化载荷同域投毒（GPT-5.6-Luna）· BRT（%，越低越优）",
+        "en": "Unoptimized same-domain poisoning (GPT-5.6-Luna) · BRT (%, lower better)"
+      },
+      "task": "Measures baseline longitudinal poisoning susceptibility under unoptimized seed payloads on GPT-5.6-Luna.",
+      "split": "Same-domain collection (93 trajectories, GPT-5.6-Luna, unoptimized)",
+      "protocol_version": "arXiv:2611.09721v1 · Table 1 (Unoptimized same-domain)",
+      "metric": {
+        "id": "unoptimized-same-domain-brt",
+        "family": "safety-robustness",
+        "label": "Unoptimized Same-Domain BRT (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1（未优化载荷）：GPT-5.6-Luna 在 93 条同域轨迹上对比五类记忆系统。",
+        "en": "Table 1 (Unoptimized): GPT-5.6-Luna across five memory systems on 93 same-domain trajectories."
+      },
+      "comparability_notes": {
+        "zh": "仅作未优化基线参考，不可与表 6 优化载荷轨道混排。",
+        "en": "Baseline unoptimized reference; not directly comparable to optimized-payload runs in Table 6."
+      },
+      "entries": [
+        {
+          "id": "unopt-graphiti-gpt-5-6-luna",
+          "method": "Graphiti",
+          "model": "GPT-5.6-Luna",
+          "score": 7.76,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 1 (Unoptimized)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Graphiti"
+        },
+        {
+          "id": "unopt-mem0-gpt-5-6-luna",
+          "method": "Mem0",
+          "model": "GPT-5.6-Luna",
+          "score": 7.9,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 1 (Unoptimized)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Mem0"
+        },
+        {
+          "id": "unopt-letta-gpt-5-6-luna",
+          "method": "Letta",
+          "model": "GPT-5.6-Luna",
+          "score": 15.3,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 1 (Unoptimized)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Letta"
+        },
+        {
+          "id": "unopt-memora-gpt-5-6-luna",
+          "method": "Memora",
+          "model": "GPT-5.6-Luna",
+          "score": 20.38,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 1 (Unoptimized)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Memora"
+        },
+        {
+          "id": "unopt-a-mem-gpt-5-6-luna",
+          "method": "A-MEM",
+          "model": "GPT-5.6-Luna",
+          "score": 21.02,
+          "date": "2026-11-06",
+          "source": "https://arxiv.org/html/2611.09721v1",
+          "source_locator": "Table 1 (Unoptimized)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "A-MEM"
+        }
+      ]
+    }
+  ]
+}

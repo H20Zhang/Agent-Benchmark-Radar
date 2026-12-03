@@ -15,8 +15,8 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-07-27†` |
 | **Core Focus** | File-level context-acquisition benchmark for coding agents, where relevance is defined by the repository context an agent needs next rather than direct query–file semantic similarity. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Reliability and robustness` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Efficiency and cost` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.24882) · [💻 Code](https://github.com/eyuansu62/agent-retrieval-bench) · [📊 Results JSON](../data/results/agent-retrieval-bench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/5768d95e0c95f00e94bda9d434eca2f1dc0f0714) |
-| **Related Benchmarks** | [MERRIN](merrin.en.md) · [LeakDojo](leakdojo.en.md) · [MC-Search](mc-search.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.24882) · [💻 Code](https://github.com/eyuansu62/agent-retrieval-bench) · [📊 Results JSON](../data/results/agent-retrieval-bench.json) · [📚 Citations: 5](https://openalex.org/W7171670812) |
+| **Related Benchmarks** | [MERRIN](merrin.en.md) · [LeakDojo](leakdojo.en.md) · [MC-Search](mc-search.en.md) · [AutoRAGBench](autoragbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="Agent Retrieval Bench primary-track score comparison chart (Repository macro Recall@20)" src="../assets/charts/agent-retrieval-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Repository macro Recall@20 · 10 recorded entries · Best recorded: 0.6344 Recall@20 (Qwen3-Embedding-4B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agent-retrieval-bench.json)</sub>
+<sub>Repository macro Recall@20 · 10 recorded entries · 1 backbone model · Best recorded: 0.6344 Recall@20 (Qwen3-Embedding-4B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agent-retrieval-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

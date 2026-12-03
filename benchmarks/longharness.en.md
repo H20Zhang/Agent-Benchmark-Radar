@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-29` |
 | **Core Focus** | Tests adaptive evidence search, verification and computation reuse across four long-context tasks, reporting exact answers alongside harness resource use. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.38137v1) · [💻 Code](https://github.com/StringNLPLAB/longharness) · [📦 Data](https://huggingface.co/datasets/StringNLP/longharness) · [📊 Results JSON](../data/results/longharness.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/9f896b998660b0962d4f14b671dbe3959fff4911) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.38137v1) · [💻 Code](https://github.com/StringNLPLAB/longharness) · [📦 Data](https://huggingface.co/datasets/StringNLP/longharness) · [📊 Results JSON](../data/results/longharness.json) · [📚 Citations: 0](https://openalex.org/W7214918558) |
 | **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="LongHarness Bench primary-track score comparison chart (Macro accuracy (%))" src="../assets/charts/longharness-light.svg" width="100%" />
 </picture>
 
-<sub>Macro accuracy (%) · 3 recorded entries · Best recorded: 68% (mini-swe-agent) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/longharness.json)</sub>
+<sub>Macro accuracy (%) · 6 recorded entries · 1 backbone model · Best recorded: 68% (mini-swe-agent / GPT-5.6 Sol) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/longharness.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

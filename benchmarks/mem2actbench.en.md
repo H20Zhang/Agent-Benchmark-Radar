@@ -23,10 +23,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mem2actbench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mem2actbench-light.svg" />
-  <img alt="Mem2ActBench primary-track score comparison chart (Qwen2.5-7B argument F1)" src="../assets/charts/mem2actbench-light.svg" width="100%" />
+  <img alt="Mem2ActBench primary-track score comparison chart (Argument F1)" src="../assets/charts/mem2actbench-light.svg" width="100%" />
 </picture>
 
-<sub>Qwen2.5-7B argument F1 · 10 recorded entries · Best recorded: 30.99 F1 (A-mem) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mem2actbench.json)</sub>
+<sub>Argument F1 · 16 recorded entries · 3 backbone models · Best recorded: 35.93 F1 (A-Mem / Qwen2.5-72B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mem2actbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

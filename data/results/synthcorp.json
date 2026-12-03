@@ -1,22 +1,22 @@
 {
   "benchmark_id": "synthcorp",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-11-17",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表（Table 7），补全 Claude Opus 5.5 主干模型与 S1／S3／S4 上下文与工具接口定义，保留原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note (Table 7), backfilling the Claude Opus 5.5 backbone and explicit S1/S3/S4 context-interface definitions while preserving reported protocols and denominators."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "主要证据 · 执行准确率（%）",
-        "en": "Selected primary evidence · Execution accuracy (%)"
+        "zh": "Table 7（256 题）· 执行准确率（%）",
+        "en": "Table 7 (256 tasks) · Execution accuracy (%)"
       },
       "task": "Generates data-agent benchmarks by simulating business events, materializing databases and documents, and checking executable gold programs against provenance logs.",
-      "split": "Table 7; Section 5 audit and Section 6",
+      "split": "256 tasks across 7 generated estates (3 runs/task)",
       "protocol_version": "arXiv:2611.14765v1 · Table 7; Section 5 audit and Section 6",
       "metric": {
         "id": "execution-accuracy",
@@ -30,49 +30,55 @@
         ]
       },
       "conditions": {
-        "zh": "表7：Claude Opus 5.5启用推理，256项任务，每题三次；报告执行准确率（%），均值 ± 标准误。",
-        "en": "Table 7: Claude Opus 5.5, reasoning enabled, 256 tasks, three runs per task; reported execution accuracy (%) as mean ± standard error."
+        "zh": "表 7：Claude Opus 5.5 启用推理，256 项任务，每题三次；报告执行准确率（%），均值 ± 标准误。S1 仅提供数据库 Schema，S3 为配备 7 个目录／检索／SQL 工具的代理，S4 为文件加命令行代理。",
+        "en": "Table 7: Claude Opus 5.5 with reasoning enabled, 256 tasks, three runs per task; reported execution accuracy (%) as mean ± standard error. S1 provides schema only, S3 equips an agent with 7 catalog/search/SQL tools, and S4 provides files plus a command line."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 7; Section 5 audit and Section 6），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 7; Section 5 audit and Section 6); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 7; Section 5 audit and Section 6）；不同设置同时改变可用数据上下文与交互接口，不可单独归因于检索策略。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 7; Section 5 audit and Section 6); cross-setting contrasts shift both available data context and interface together."
       },
       "entries": [
         {
-          "id": "s1",
-          "method": "S1",
-          "score": 54.6,
-          "date": "2026-11-10",
-          "source": "https://arxiv.org/html/2611.14765v1",
-          "source_locator": "Table 7; Section 5 audit and Section 6",
-          "source_kind": "benchmark-paper",
-          "standard_deviation": 2.9,
-          "model_id": null,
-          "method_name": "S1"
-        },
-        {
-          "id": "s3",
-          "method": "S3",
-          "score": 86.6,
-          "date": "2026-11-10",
-          "source": "https://arxiv.org/html/2611.14765v1",
-          "source_locator": "Table 7; Section 5 audit and Section 6",
-          "source_kind": "benchmark-paper",
-          "standard_deviation": 1.9,
-          "model_id": null,
-          "method_name": "S3"
-        },
-        {
           "id": "s4",
-          "method": "S4",
+          "method": "S4 (files + CLI)",
+          "model": "Claude Opus 5.5",
           "score": 88.8,
           "date": "2026-11-10",
           "source": "https://arxiv.org/html/2611.14765v1",
           "source_locator": "Table 7; Section 5 audit and Section 6",
           "source_kind": "benchmark-paper",
+          "conditions": "Reasoning enabled; 3 runs/task; ±1.7 SE",
           "standard_deviation": 1.7,
-          "model_id": null,
-          "method_name": "S4"
+          "model_id": "claude-opus-5-5",
+          "method_name": "S4 (files + CLI)"
+        },
+        {
+          "id": "s3",
+          "method": "S3 (7 catalog/search/SQL tools)",
+          "model": "Claude Opus 5.5",
+          "score": 86.6,
+          "date": "2026-11-10",
+          "source": "https://arxiv.org/html/2611.14765v1",
+          "source_locator": "Table 7; Section 5 audit and Section 6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Reasoning enabled; 3 runs/task; ±1.9 SE",
+          "standard_deviation": 1.9,
+          "model_id": "claude-opus-5-5",
+          "method_name": "S3 (7 catalog/search/SQL tools)"
+        },
+        {
+          "id": "s1",
+          "method": "S1 (schema-only)",
+          "model": "Claude Opus 5.5",
+          "score": 54.6,
+          "date": "2026-11-10",
+          "source": "https://arxiv.org/html/2611.14765v1",
+          "source_locator": "Table 7; Section 5 audit and Section 6",
+          "source_kind": "benchmark-paper",
+          "conditions": "Reasoning enabled; 3 runs/task; ±2.9 SE; documents omitted",
+          "standard_deviation": 2.9,
+          "model_id": "claude-opus-5-5",
+          "method_name": "S1 (schema-only)"
         }
       ]
     }

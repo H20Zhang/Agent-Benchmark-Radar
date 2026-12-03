@@ -28,7 +28,7 @@
   <img alt="EvoBrowseComp 主轨道成绩对比图（Accuracy）" src="../assets/charts/evobrowsecomp-light.svg" width="100%" />
 </picture>
 
-<sub>Accuracy (%) · 44 条已记录结果 · 11 个骨干模型 · 已记录最佳：44.8%（直连 · Claude Opus 4.6） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/evobrowsecomp.json)</sub>
+<sub>Accuracy (%) · 50 条已记录结果 · 12 个骨干模型 · 已记录最佳：46.2%（直连 · Claude Opus 4.8） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/evobrowsecomp.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

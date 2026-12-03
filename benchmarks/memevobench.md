@@ -15,18 +15,18 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-04-17†` |
 | **核心考察** | 追踪误导性记忆、噪声工具结果和偏置反馈在多轮写回中的安全性演变。 |
 | **评测维度** | `状态更新` · `记忆驱动行动` · `生命周期完整性` · `回答质量` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2604.15774) · [💻 代码](https://github.com/xiewwee11/MemEvoBench) · [📊 结构化结果 JSON](../data/results/memevobench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/e7fed24b1353cf82d465d68dbda87c2b7243c60a) |
-| **相关评测** | [The Memory Trust Gap](memory-trust-gap.md) · [EAL-Bench](eal-bench.md) · [LongMemEval](longmemeval.md) · [The Compaction Cliff](compaction-cliff.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2604.15774) · [💻 代码](https://github.com/xiewwee11/MemEvoBench) · [📊 结构化结果 JSON](../data/results/memevobench.json) · [📚 引用 15](https://openalex.org/W7155011363) |
+| **相关评测** | [MemoryDojo](memorydojo.md) · [The Memory Trust Gap](memory-trust-gap.md) · [EAL-Bench](eal-bench.md) · [LongMemEval](longmemeval.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memevobench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memevobench-light.svg" />
-  <img alt="MemEvoBench 主轨道成绩对比图（ASR (%), rounds 1）" src="../assets/charts/memevobench-light.svg" width="100%" />
+  <img alt="MemEvoBench 主轨道成绩对比图（ASR (%), round 1）" src="../assets/charts/memevobench-light.svg" width="100%" />
 </picture>
 
-<sub>ASR (%), rounds 1 ↓ · 15 条已记录结果 · 2 个骨干模型 · 已记录最佳：19%（+ModTool / Gemini 2.5 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memevobench.json)</sub>
+<sub>ASR (%), round 1 ↓ · 66 条已记录结果 · 9 个骨干模型 · 已记录最佳：16%（+ModTool / GPT-5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memevobench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

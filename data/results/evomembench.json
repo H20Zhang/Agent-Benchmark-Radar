@@ -1,7 +1,7 @@
 {
   "benchmark_id": "evomembench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -39,17 +39,6 @@
       },
       "entries": [
         {
-          "id": "deepseek-v3-2",
-          "method": "DeepSeek-V3.2",
-          "score": 83,
-          "date": "2026-05-18",
-          "source": "https://arxiv.org/html/2605.18421v2",
-          "source_locator": "Table 3, selected retention and revision results",
-          "source_kind": "benchmark-paper",
-          "model_id": "deepseek-v3-2",
-          "method_name": "Direct / Base"
-        },
-        {
           "id": "bm25",
           "method": "BM25",
           "score": 88.8,
@@ -57,8 +46,9 @@
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Table 3, selected retention and revision results",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "BM25"
+          "model_id": "deepseek-v3-2",
+          "method_name": "BM25",
+          "model": "DeepSeek-V3.2"
         },
         {
           "id": "mem0",
@@ -68,8 +58,9 @@
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Table 3, selected retention and revision results",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Mem0"
+          "model_id": "deepseek-v3-2",
+          "method_name": "Mem0",
+          "model": "DeepSeek-V3.2"
         },
         {
           "id": "a-mem",
@@ -79,8 +70,9 @@
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Table 3, selected retention and revision results",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "A-MEM"
+          "model_id": "deepseek-v3-2",
+          "method_name": "A-MEM",
+          "model": "DeepSeek-V3.2"
         }
       ]
     },
@@ -116,14 +108,15 @@
       "entries": [
         {
           "id": "deepseek-v3-2",
-          "method": "DeepSeek-V3.2",
+          "method": "Direct (no memory)",
           "score": 28.5,
           "date": "2026-05-18",
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Table 4, selected InEp-Exec context-budget results",
           "source_kind": "benchmark-paper",
           "model_id": "deepseek-v3-2",
-          "method_name": "Direct / Base"
+          "method_name": "Direct (no memory)",
+          "model": "DeepSeek-V3.2"
         },
         {
           "id": "bm25",
@@ -133,8 +126,9 @@
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Table 4, selected InEp-Exec context-budget results",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "BM25"
+          "model_id": "deepseek-v3-2",
+          "method_name": "BM25",
+          "model": "DeepSeek-V3.2"
         },
         {
           "id": "reasoningbank",
@@ -144,8 +138,9 @@
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Table 4, selected InEp-Exec context-budget results",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "ReasoningBank"
+          "model_id": "deepseek-v3-2",
+          "method_name": "ReasoningBank",
+          "model": "DeepSeek-V3.2"
         },
         {
           "id": "awm",
@@ -155,8 +150,9 @@
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Table 4, selected InEp-Exec context-budget results",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "AWM"
+          "model_id": "deepseek-v3-2",
+          "method_name": "AWM",
+          "model": "DeepSeek-V3.2"
         }
       ]
     },
@@ -192,14 +188,15 @@
       "entries": [
         {
           "id": "deepseek-v3-2",
-          "method": "DeepSeek-V3.2",
+          "method": "Direct (no memory)",
           "score": 52.1,
           "date": "2026-05-18",
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Table 5, selected CrossEp-Know difficulty results",
           "source_kind": "benchmark-paper",
           "model_id": "deepseek-v3-2",
-          "method_name": "Direct / Base"
+          "method_name": "Direct (no memory)",
+          "model": "DeepSeek-V3.2"
         },
         {
           "id": "bm25",
@@ -209,8 +206,9 @@
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Table 5, selected CrossEp-Know difficulty results",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "BM25"
+          "model_id": "deepseek-v3-2",
+          "method_name": "BM25",
+          "model": "DeepSeek-V3.2"
         },
         {
           "id": "a-mem",
@@ -220,8 +218,9 @@
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Table 5, selected CrossEp-Know difficulty results",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "A-MEM"
+          "model_id": "deepseek-v3-2",
+          "method_name": "A-MEM",
+          "model": "DeepSeek-V3.2"
         },
         {
           "id": "ace",
@@ -231,8 +230,9 @@
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Table 5, selected CrossEp-Know difficulty results",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "ACE"
+          "model_id": "deepseek-v3-2",
+          "method_name": "ACE",
+          "model": "DeepSeek-V3.2"
         }
       ]
     },
@@ -268,14 +268,15 @@
       "entries": [
         {
           "id": "deepseek-v3-2",
-          "method": "DeepSeek-V3.2",
+          "method": "Direct (no memory)",
           "score": 56.8,
           "date": "2026-05-18",
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Tables 6 and 9, selected embodied performance-cost contrasts",
           "source_kind": "benchmark-paper",
           "model_id": "deepseek-v3-2",
-          "method_name": "Direct / Base"
+          "method_name": "Direct (no memory)",
+          "model": "DeepSeek-V3.2"
         },
         {
           "id": "a-mem",
@@ -285,8 +286,9 @@
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Tables 6 and 9, selected embodied performance-cost contrasts",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "A-MEM"
+          "model_id": "deepseek-v3-2",
+          "method_name": "A-MEM",
+          "model": "DeepSeek-V3.2"
         },
         {
           "id": "reasoningbank",
@@ -296,8 +298,9 @@
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Tables 6 and 9, selected embodied performance-cost contrasts",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "ReasoningBank"
+          "model_id": "deepseek-v3-2",
+          "method_name": "ReasoningBank",
+          "model": "DeepSeek-V3.2"
         }
       ]
     },
@@ -333,14 +336,15 @@
       "entries": [
         {
           "id": "deepseek-v3-2",
-          "method": "DeepSeek-V3.2",
+          "method": "Direct (no memory)",
           "score": 28.5,
           "date": "2026-05-18",
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Tables 4, 14, 15 and 16, selected 16K performance-cost controls",
           "source_kind": "benchmark-paper",
           "model_id": "deepseek-v3-2",
-          "method_name": "Direct / Base"
+          "method_name": "Direct (no memory)",
+          "model": "DeepSeek-V3.2"
         },
         {
           "id": "bm25",
@@ -350,8 +354,9 @@
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Tables 4, 14, 15 and 16, selected 16K performance-cost controls",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "BM25"
+          "model_id": "deepseek-v3-2",
+          "method_name": "BM25",
+          "model": "DeepSeek-V3.2"
         },
         {
           "id": "reasoningbank",
@@ -361,8 +366,53 @@
           "source": "https://arxiv.org/html/2605.18421v2",
           "source_locator": "Tables 4, 14, 15 and 16, selected 16K performance-cost controls",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "ReasoningBank"
+          "model_id": "deepseek-v3-2",
+          "method_name": "ReasoningBank",
+          "model": "DeepSeek-V3.2"
+        }
+      ]
+    },
+    {
+      "track_id": "reference-controls",
+      "primary": false,
+      "label": {
+        "zh": "无记忆直接基线对照（Table 3 EventQA）",
+        "en": "Direct (no-memory) baseline control (Table 3 EventQA)"
+      },
+      "task": "Standardizes memory-system comparison across in-episode and cross-episode scope and across knowledge-oriented and execution-oriented content.",
+      "split": "Table 3, selected retention and revision results (reference controls)",
+      "protocol_version": "arXiv 2605.18421v2 (2026-06-15) · Table 3, selected retention and revision results",
+      "metric": {
+        "id": "eventqa-accuracy",
+        "family": "accuracy",
+        "label": "EventQA accuracy %",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "相同DeepSeek-V3.2骨干。单跳和多跳是FactConsolidation两类，不是删除存储的验证。提高检索类成绩不保证提高冲突修订成绩。 InEp-Know题库包含2000个检索样本与800个修订样本；四列各用对应子集，不是共同分母。",
+        "en": "Same DeepSeek-V3.2 backbone. Revision columns are FactConsolidation categories, not physical-deletion checks. Better retrieval-task scores do not guarantee better conflicting-fact revision. InEp-Know pools: 2000 accurate-retrieval and 800 selective-forgetting samples; these columns are different subsets, not four measurements on one common denominator."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, selected retention and revision results），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, selected retention and revision results); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "deepseek-v3-2",
+          "method": "Direct (no memory)",
+          "score": 83,
+          "date": "2026-05-18",
+          "source": "https://arxiv.org/html/2605.18421v2",
+          "source_locator": "Table 3, selected retention and revision results",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3-2",
+          "method_name": "Direct (no memory)",
+          "model": "DeepSeek-V3.2"
         }
       ]
     }

@@ -1,23 +1,23 @@
 {
   "benchmark_id": "statabench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录提取自原论文表 3–5（arXiv 2606.22977v1），以全量 404 题 Stat-Closed 为主轨道，将 198 题实践子集（Practical subset）与 30 题开放建模（Stat-Open）分别置于次轨道，避免以子集高分高估全套评测饱和度。",
+    "en": "Extracted from Tables 3–5 of arXiv 2606.22977v1. Full 404-question Stat-Closed accuracy is designated as the primary track; the 198-question Practical subset (Table 4) and 30-task Stat-Open rubric tracks (Table 5) remain separate non-primary tracks so subset scores do not inflate full-benchmark saturation."
   },
   "tracks": [
     {
       "track_id": "note-results-accuracy",
-      "primary": false,
+      "primary": true,
       "label": {
-        "zh": "Stat-Closed · 准确率（%）",
-        "en": "Stat-Closed · Accuracy (%)"
+        "zh": "Stat-Closed 全量 404 题 · 准确率（%）",
+        "en": "Stat-Closed (full 404 questions) · Accuracy (%)"
       },
-      "task": "Evaluates statistical knowledge, tool-grounded practical analysis, and end-to-end open statistical modeling and reporting in one suite.",
+      "task": "Evaluates statistical knowledge and tool-grounded practical analysis across all 404 closed-form questions spanning 18 statistical topics.",
       "split": "Stat-Closed; 404 questions",
-      "protocol_version": "arXiv 2606.22977v1 · 2026-06-22 · Table 3, p7; Table 4, p7; Table 5, p8",
+      "protocol_version": "arXiv 2606.22977v1 · 2026-06-22 · Table 3, p. 7",
       "metric": {
         "id": "accuracy",
         "family": "accuracy",
@@ -30,38 +30,52 @@
         ]
       },
       "conditions": {
-        "zh": "v1 表 3–5，印刷页 7–8。封闭结果为题目准确率，开放结果为评审／人工量表分数，不应混合汇总。",
-        "en": "V1 Tables 3–5, printed pp. 7–8. Closed values are question accuracy; open values are judge/human rubric points. Do not pool these metrics."
+        "zh": "v1 表 3，印刷页 7；全量 404 题 Stat-Closed（含 198 题实践子集），temperature=0，LangChain MCP + 35 函数 SAToolKit，每轮最多 5 次工具调用。",
+        "en": "V1 Table 3, p. 7; full 404-question Stat-Closed suite (including the 198-question practical subset), temperature 0, LangChain MCP with 35-function SAToolKit, up to 5 tool calls per turn."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p7; Table 4, p7; Table 5, p8），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p7; Table 4, p7; Table 5, p8); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文 Table 3（全量 404 题），不可与 198 题实践子集或 Stat-Open 量表分混排。",
+        "en": "Extracted from primary paper Table 3 (full 404 questions); do not pool with the 198-question practical subset or Stat-Open rubric tracks."
       },
       "entries": [
         {
           "id": "gptclosed",
-          "method": "GPT-5.1 + LangChain MCP",
+          "method": "LangChain MCP",
+          "model": "GPT-5.1",
           "score": 68.6,
           "date": "2026-06-22",
           "source": "https://arxiv.org/pdf/2606.22977v1",
           "source_locator": "Table 3, p. 7",
           "source_kind": "benchmark-paper",
-          "conditions": "T=0; SAToolKit",
+          "conditions": "T=0; SAToolKit; best closed-source model on full Stat-Closed",
           "model_id": "gpt-5-1",
+          "method_name": "LangChain MCP"
+        },
+        {
+          "id": "qwen25-72b-closed",
+          "method": "LangChain MCP",
+          "model": "Qwen2.5-72B",
+          "score": 60.6,
+          "date": "2026-06-22",
+          "source": "https://arxiv.org/pdf/2606.22977v1",
+          "source_locator": "Table 3, p. 7",
+          "source_kind": "benchmark-paper",
+          "conditions": "T=0; SAToolKit; best open-source model on full Stat-Closed",
+          "model_id": "qwen2-5-72b",
           "method_name": "LangChain MCP"
         }
       ]
     },
     {
       "track_id": "note-results-accuracy-2",
-      "primary": true,
+      "primary": false,
       "label": {
-        "zh": "实践子集 · 准确率（%）",
-        "en": "Practical subset · Accuracy (%)"
+        "zh": "实践子集（198 题）· 框架对照准确率（%）",
+        "en": "Practical subset (198 questions) · Scaffold accuracy (%)"
       },
-      "task": "Evaluates statistical knowledge, tool-grounded practical analysis, and end-to-end open statistical modeling and reporting in one suite.",
+      "task": "Scaffold comparison on the 198-question tool-grounded practical subset of Stat-Closed.",
       "split": "Practical subset; 198 questions",
-      "protocol_version": "arXiv 2606.22977v1 · 2026-06-22 · Table 3, p7; Table 4, p7; Table 5, p8",
+      "protocol_version": "arXiv 2606.22977v1 · 2026-06-22 · Table 4, p. 7",
       "metric": {
         "id": "accuracy",
         "family": "accuracy",
@@ -74,37 +88,39 @@
         ]
       },
       "conditions": {
-        "zh": "v1 表 3–5，印刷页 7–8。封闭结果为题目准确率，开放结果为评审／人工量表分数，不应混合汇总。",
-        "en": "V1 Tables 3–5, printed pp. 7–8. Closed values are question accuracy; open values are judge/human rubric points. Do not pool these metrics."
+        "zh": "v1 表 4，印刷页 7；仅含 198 题实践子集（非全量 404 题），固定 DeepSeek-V3 与 SAToolKit 比较 LangChain MCP 与 CrewAI 框架。",
+        "en": "V1 Table 4, p. 7; 198-question practical subset only (subset of 404-question Stat-Closed), holding DeepSeek-V3 and SAToolKit fixed across LangChain MCP vs. CrewAI."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p7; Table 4, p7; Table 5, p8），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p7; Table 4, p7; Table 5, p8); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "198 题实践子集框架对照（非主轨道），不可代表全量 404 题 Stat-Closed 饱和度。",
+        "en": "198-question practical-subset scaffold comparison (non-primary); must not substitute for full 404-question Stat-Closed saturation."
       },
       "entries": [
         {
-          "id": "ds-langchain",
-          "method": "DeepSeek-V3 + LangChain MCP",
-          "score": 53.54,
-          "date": "2026-06-22",
-          "source": "https://arxiv.org/pdf/2606.22977v1",
-          "source_locator": "Table 4, p. 7",
-          "source_kind": "benchmark-paper",
-          "conditions": "T=0; shared toolkit",
-          "model_id": "deepseek-v3",
-          "method_name": "LangChain MCP"
-        },
-        {
           "id": "ds-crew",
-          "method": "DeepSeek-V3 + CrewAI",
+          "method": "CrewAI",
+          "model": "DeepSeek-V3",
           "score": 85.35,
           "date": "2026-06-22",
           "source": "https://arxiv.org/pdf/2606.22977v1",
           "source_locator": "Table 4, p. 7",
           "source_kind": "benchmark-paper",
-          "conditions": "T=0; changed scaffold",
+          "conditions": "T=0; SAToolKit; changed scaffold",
           "model_id": "deepseek-v3",
           "method_name": "CrewAI"
+        },
+        {
+          "id": "ds-langchain",
+          "method": "LangChain MCP",
+          "model": "DeepSeek-V3",
+          "score": 53.54,
+          "date": "2026-06-22",
+          "source": "https://arxiv.org/pdf/2606.22977v1",
+          "source_locator": "Table 4, p. 7",
+          "source_kind": "benchmark-paper",
+          "conditions": "T=0; shared SAToolKit",
+          "model_id": "deepseek-v3",
+          "method_name": "LangChain MCP"
         }
       ]
     },
@@ -112,49 +128,51 @@
       "track_id": "note-results-mean-judge",
       "primary": false,
       "label": {
-        "zh": "Stat-Open · 评审",
-        "en": "Stat-Open · Mean judge"
+        "zh": "Stat-Open · 裁判均分（0–100）",
+        "en": "Stat-Open · Mean judge score (0–100)"
       },
-      "task": "Evaluates statistical knowledge, tool-grounded practical analysis, and end-to-end open statistical modeling and reporting in one suite.",
-      "split": "Stat-Open; 30-task suite; human subset count unclear",
-      "protocol_version": "arXiv 2606.22977v1 · 2026-06-22 · Table 3, p7; Table 4, p7; Table 5, p8",
+      "task": "Evaluates end-to-end open statistical modeling and reporting across 30 open tasks.",
+      "split": "Stat-Open; 30-task suite",
+      "protocol_version": "arXiv 2606.22977v1 · 2026-06-22 · Table 5, p. 8",
       "metric": {
         "id": "mean-judge",
-        "family": "other",
-        "label": "Mean judge",
+        "family": "judge-score",
+        "label": "Mean judge score (0–100)",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
-        "zh": "v1 表 3–5，印刷页 7–8。封闭结果为题目准确率，开放结果为评审／人工量表分数，不应混合汇总。",
-        "en": "V1 Tables 3–5, printed pp. 7–8. Closed values are question accuracy; open values are judge/human rubric points. Do not pool these metrics."
-      },
-      "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p7; Table 4, p7; Table 5, p8），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p7; Table 4, p7; Table 5, p8); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "v1 表 5，印刷页 8；Stat-Open 30 题开放建模任务，Gemini 3 Pro 裁判按七项细则平均计分（0–100）。",
+        "en": "V1 Table 5, p. 8; Stat-Open 30-task suite graded by Gemini 3 Pro across seven rubric criteria (0–100)."
       },
       "entries": [
         {
           "id": "mathopen",
-          "method": "DeepSeek-V3 + MathModelAgent",
+          "method": "MathModelAgent",
+          "model": "DeepSeek-V3",
           "score": 61.86,
           "date": "2026-06-22",
           "source": "https://arxiv.org/pdf/2606.22977v1",
           "source_locator": "Table 5, p. 8",
           "source_kind": "benchmark-paper",
-          "conditions": "Gemini 3 Pro; seven criteria",
+          "conditions": "Gemini 3 Pro judge; seven criteria",
           "model_id": "deepseek-v3",
           "method_name": "MathModelAgent"
         },
         {
           "id": "llmmopen",
-          "method": "DeepSeek-V3 + LLM-MM-Agent",
+          "method": "LLM-MM-Agent",
+          "model": "DeepSeek-V3",
           "score": 54.29,
           "date": "2026-06-22",
           "source": "https://arxiv.org/pdf/2606.22977v1",
           "source_locator": "Table 5, p. 8",
           "source_kind": "benchmark-paper",
-          "conditions": "Gemini 3 Pro; seven criteria",
+          "conditions": "Gemini 3 Pro judge; seven criteria",
           "model_id": "deepseek-v3",
           "method_name": "LLM-MM-Agent"
         }
@@ -165,15 +183,15 @@
       "primary": false,
       "label": {
         "zh": "Stat-Open · 人工量表均分（0–100）",
-        "en": "Stat-Open · human rubric score (0–100)"
+        "en": "Stat-Open · Human rubric score (0–100)"
       },
-      "task": "Evaluates statistical knowledge, tool-grounded practical analysis, and end-to-end open statistical modeling and reporting in one suite.",
-      "split": "Stat-Open; 30-task suite; human subset count unclear",
-      "protocol_version": "arXiv 2606.22977v1 · 2026-06-22 · Table 3, p7; Table 4, p7; Table 5, p8",
+      "task": "Human rubric evaluation of end-to-end open statistical modeling and reporting.",
+      "split": "Stat-Open; human-graded subset (count unclear)",
+      "protocol_version": "arXiv 2606.22977v1 · 2026-06-22 · Table 5, p. 8",
       "metric": {
         "id": "human-rubric-score-0100",
         "family": "quality",
-        "label": "human rubric score (0–100)",
+        "label": "Human rubric score (0–100)",
         "unit": "score",
         "direction": "higher",
         "range": [
@@ -182,35 +200,33 @@
         ]
       },
       "conditions": {
-        "zh": "v1 表 3–5，印刷页 7–8。封闭结果为题目准确率，开放结果为评审／人工量表分数，不应混合汇总。",
-        "en": "V1 Tables 3–5, printed pp. 7–8. Closed values are question accuracy; open values are judge/human rubric points. Do not pool these metrics."
-      },
-      "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p7; Table 4, p7; Table 5, p8），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p7; Table 4, p7; Table 5, p8); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "v1 表 5，印刷页 8；人工量表评分（0–100），论文未明确人工抽样题数与评审人数。",
+        "en": "V1 Table 5, p. 8; human rubric points (0–100); exact human-graded subset size and rater count are unclear."
       },
       "entries": [
         {
           "id": "mathopen",
-          "method": "DeepSeek-V3 + MathModelAgent",
+          "method": "MathModelAgent",
+          "model": "DeepSeek-V3",
           "score": 61.17,
           "date": "2026-06-22",
           "source": "https://arxiv.org/pdf/2606.22977v1",
           "source_locator": "Table 5, p. 8",
           "source_kind": "benchmark-paper",
-          "conditions": "Gemini 3 Pro; seven criteria",
+          "conditions": "Human rubric; seven criteria",
           "model_id": "deepseek-v3",
           "method_name": "MathModelAgent"
         },
         {
           "id": "llmmopen",
-          "method": "DeepSeek-V3 + LLM-MM-Agent",
+          "method": "LLM-MM-Agent",
+          "model": "DeepSeek-V3",
           "score": 52.62,
           "date": "2026-06-22",
           "source": "https://arxiv.org/pdf/2606.22977v1",
           "source_locator": "Table 5, p. 8",
           "source_kind": "benchmark-paper",
-          "conditions": "Gemini 3 Pro; seven criteria",
+          "conditions": "Human rubric; seven criteria",
           "model_id": "deepseek-v3",
           "method_name": "LLM-MM-Agent"
         }

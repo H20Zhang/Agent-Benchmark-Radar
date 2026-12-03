@@ -15,8 +15,8 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-06-22†` |
 | **Core Focus** | Evaluates whether personal-assistant memory infers and updates attributes, habits, and preferences from months of distributed multi-application behavior. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `User state and personalization` · `Robustness and safety` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.22877) · [💻 Code](https://github.com/wenyaxie023/DynamicMem) · [📦 Data](https://huggingface.co/datasets/xiewenya/dynamicmem) · [📊 Results JSON](../data/results/dynamicmem.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/3ec6edd820d52abe3b15a6f25624be0997d2d39c) |
-| **Related Benchmarks** | [Mem2ActBench](mem2actbench.en.md) · [MemoryArena](memoryarena.en.md) · [PerMemSafe](permemsafe.en.md) · [EAL-Bench](eal-bench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.22877) · [💻 Code](https://github.com/wenyaxie023/DynamicMem) · [📦 Data](https://huggingface.co/datasets/xiewenya/dynamicmem) · [📊 Results JSON](../data/results/dynamicmem.json) · [📚 Citations: 11](https://openalex.org/W7165636227) |
+| **Related Benchmarks** | [Mem2ActBench](mem2actbench.en.md) · [MemoryArena](memoryarena.en.md) · [MemoryDojo](memorydojo.en.md) · [PerMemSafe](permemsafe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="DynamicMem primary-track score comparison chart (Habit State Completion score)" src="../assets/charts/dynamicmem-light.svg" width="100%" />
 </picture>
 
-<sub>Habit State Completion score · 10 recorded entries · Best recorded: 56.9 (A-Mem) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dynamicmem.json)</sub>
+<sub>Habit State Completion score · 10 recorded entries · 1 backbone model · Best recorded: 56.9 (A-Mem / GPT-5-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dynamicmem.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

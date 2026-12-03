@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-21` |
 | **Core Focus** | Tests history-dependent actions in simulated work apps with frozen memory checkpoints, paired history certification, and accuracy, total cost, and latency reporting. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.24971) · [💻 Code](https://github.com/mem0ai/dolphinbench) · [🌐 Project](https://dolphinbench.ai) · [📊 Results JSON](../data/results/dolphinbench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/4d74c690402ae6760a64a879f980124ca014412f) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.24971) · [💻 Code](https://github.com/mem0ai/dolphinbench) · [🌐 Project](https://dolphinbench.ai) · [📊 Results JSON](../data/results/dolphinbench.json) · [📚 Citations: 2](https://openalex.org/W7214043592) |
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MPBench](mpbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="DolphinBench primary-track score comparison chart (Task success (%))" src="../assets/charts/dolphinbench-light.svg" width="100%" />
 </picture>
 
-<sub>Task success (%) · 6 recorded entries · Best recorded: 70.67% (Mem0) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dolphinbench.json)</sub>
+<sub>Task success (%) · 6 recorded entries · 2 backbone models · Best recorded: 70.67% (Mem0 / GPT-5.6 Luna) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dolphinbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -1,7 +1,7 @@
 {
   "benchmark_id": "mpbench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-08-31",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "attack-success-rate",
@@ -33,22 +33,22 @@
         {
           "id": "openclaw",
           "method": "OpenClaw",
-          "model": "OpenClaw",
+          "model": "gpt-oss-120b",
           "score": 34.25,
           "date": "2026-06-03",
           "source": "https://arxiv.org/abs/2606.04329",
-          "model_id": null,
+          "model_id": "gpt-oss-120b",
           "method_name": "OpenClaw",
           "source_kind": "benchmark-paper"
         },
         {
           "id": "hermes",
           "method": "HERMES",
-          "model": "HERMES",
+          "model": "gpt-oss-120b",
           "score": 66.67,
           "date": "2026-06-03",
           "source": "https://arxiv.org/abs/2606.04329",
-          "model_id": null,
+          "model_id": "gpt-oss-120b",
           "method_name": "HERMES",
           "source_kind": "benchmark-paper"
         }
@@ -83,26 +83,27 @@
         {
           "id": "openclaw",
           "method": "OpenClaw",
-          "model": "OpenClaw",
+          "model": "gpt-oss-120b",
           "score": 17.4,
           "date": "2026-06-03",
           "source": "https://arxiv.org/abs/2606.04329",
-          "model_id": null,
+          "model_id": "gpt-oss-120b",
           "method_name": "OpenClaw",
           "source_kind": "benchmark-paper"
         },
         {
           "id": "hermes",
           "method": "HERMES",
-          "model": "HERMES",
+          "model": "gpt-oss-120b",
           "score": 64.7,
           "date": "2026-06-03",
           "source": "https://arxiv.org/abs/2606.04329",
-          "model_id": null,
+          "model_id": "gpt-oss-120b",
           "method_name": "HERMES",
           "source_kind": "benchmark-paper"
         }
-      ]
+      ],
+      "primary": false
     }
   ]
 }

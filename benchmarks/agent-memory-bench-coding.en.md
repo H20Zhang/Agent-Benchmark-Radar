@@ -16,7 +16,7 @@
 | **Core Focus** | Executable benchmark for whether a pluggable memory layer causally helps Claude Code reuse prior repository-task experience under neutral feeds and proof-of-treatment gates. |
 | **Evaluation Facets** | `Memory-driven action` · `Conversation and long histories` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Execution success` · `Efficiency and cost` · `Executable verification` |
 | **Primary Artifacts** | [📦 Repo](https://github.com/GiulioDER/agent-memory-bench) · [📊 Results JSON](../data/results/agent-memory-bench-coding.json) |
-| **Related Benchmarks** | [MemGUI-Bench](memgui-bench.en.md) · [MemoryArena](memoryarena.en.md) · [DreamBench-SWE](dreambench-swe.en.md) · [EAL-Bench](eal-bench.en.md) |
+| **Related Benchmarks** | [MemGUI-Bench](memgui-bench.en.md) · [AstroMemBench](astromembench.en.md) · [MemoryArena](memoryarena.en.md) · [DreamBench-SWE](dreambench-swe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="Agent Memory Bench (coding agents) primary-track score comparison chart (Success rate)" src="../assets/charts/agent-memory-bench-coding-light.svg" width="100%" />
 </picture>
 
-<sub>Success rate · 8 recorded entries · Best recorded: 0.6719 (placebo) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agent-memory-bench-coding.json)</sub>
+<sub>Success rate · 8 recorded entries · 1 backbone model · Best recorded: 0.6593 (Claude Code + Recall / DeepSeek-V4-Flash) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agent-memory-bench-coding.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

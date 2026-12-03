@@ -1,7 +1,7 @@
 {
   "benchmark_id": "evobrowsecomp",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-03",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "v1-table-2-english-tools-accuracy",
@@ -15,10 +15,10 @@
         "en": "Answer complex English questions containing post-2026 knowledge through multi-turn web search and page visits"
       },
       "split": {
-        "zh": "EvoBrowseComp-EN v1：400 题；Search+Visit 工具；128K 最大上下文、最多 40 次工具调用、最大 thinking mode；GLM-5-Chat judge；三次运行均值",
-        "en": "EvoBrowseComp-EN v1: 400 questions; Search+Visit tools; 128K max context, at most 40 tool calls, maximum thinking mode; GLM-5-Chat judge; mean over three runs"
+        "zh": "EvoBrowseComp-EN：400 题；Search+Visit 工具；128K 最大上下文、最多 40 次工具调用、最大 thinking mode；GLM-5-Chat judge；三次运行均值（含 v1 Table 2 与 v2 Table 3 的 Claude-Opus-4.8 更新）",
+        "en": "EvoBrowseComp-EN: 400 questions; Search+Visit tools; 128K max context, at most 40 tool calls, maximum thinking mode; GLM-5-Chat judge; mean over three runs (includes v1 Table 2 and v2 Table 3 Claude-Opus-4.8 update)"
       },
-      "protocol_version": "arxiv-v1-table-2-en-tools-128k-40calls-glm5judge-3run",
+      "protocol_version": "arxiv-v2-table-3-en-tools-128k-40calls-glm5judge-3run",
       "metric": {
         "id": "accuracy",
         "family": "accuracy",
@@ -31,6 +31,17 @@
         ]
       },
       "entries": [
+        {
+          "id": "claude-opus-4-8",
+          "method": "Claude Opus 4.8",
+          "model": "Claude Opus 4.8",
+          "score": 46.2,
+          "date": "2026-08-30",
+          "source": "https://arxiv.org/pdf/2606.13120v2",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
         {
           "id": "claude-opus-4-6",
           "method": "Claude Opus 4.6",
@@ -156,6 +167,7 @@
     },
     {
       "track_id": "v1-table-2-chinese-tools-accuracy",
+      "primary": false,
       "label": {
         "zh": "中文 · 使用网页工具 · Accuracy",
         "en": "Chinese · web tools enabled · Accuracy"
@@ -165,10 +177,10 @@
         "en": "Answer complex Chinese questions containing post-2026 knowledge through multi-turn web search and page visits"
       },
       "split": {
-        "zh": "EvoBrowseComp-ZH v1：400 题；与英文轨道相同的 128K、40 次工具调用、最大 thinking mode 与 GLM-5-Chat judge 协议；三次运行均值",
-        "en": "EvoBrowseComp-ZH v1: 400 questions; same 128K, 40-tool-call, maximum-thinking and GLM-5-Chat judge protocol as the English track; mean over three runs"
+        "zh": "EvoBrowseComp-ZH：400 题；与英文轨道相同的 128K、40 次工具调用、最大 thinking mode 与 GLM-5-Chat judge 协议；三次运行均值（含 v2 Table 3 的 Claude-Opus-4.8 更新）",
+        "en": "EvoBrowseComp-ZH: 400 questions; same 128K, 40-tool-call, maximum-thinking and GLM-5-Chat judge protocol as the English track; mean over three runs (includes v2 Table 3 Claude-Opus-4.8 update)"
       },
-      "protocol_version": "arxiv-v1-table-2-zh-tools-128k-40calls-glm5judge-3run",
+      "protocol_version": "arxiv-v2-table-3-zh-tools-128k-40calls-glm5judge-3run",
       "metric": {
         "id": "accuracy",
         "family": "accuracy",
@@ -181,6 +193,17 @@
         ]
       },
       "entries": [
+        {
+          "id": "claude-opus-4-8",
+          "method": "Claude Opus 4.8",
+          "model": "Claude Opus 4.8",
+          "score": 38.3,
+          "date": "2026-08-30",
+          "source": "https://arxiv.org/pdf/2606.13120v2",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
         {
           "id": "claude-opus-4-6",
           "method": "Claude Opus 4.6",
@@ -306,6 +329,7 @@
     },
     {
       "track_id": "v1-table-2-english-no-tools-accuracy",
+      "primary": false,
       "label": {
         "zh": "英文 · 无网页工具 · Accuracy",
         "en": "English · no web tools · Accuracy"
@@ -315,10 +339,10 @@
         "en": "Answer the same fresh-knowledge questions from parametric knowledge only, with web search and visit tools disabled"
       },
       "split": {
-        "zh": "EvoBrowseComp-EN v1：400 题；无工具对照；GLM-5-Chat judge；三次运行均值",
-        "en": "EvoBrowseComp-EN v1: 400 questions; tool-free control; GLM-5-Chat judge; mean over three runs"
+        "zh": "EvoBrowseComp-EN：400 题；无工具对照；GLM-5-Chat judge；三次运行均值",
+        "en": "EvoBrowseComp-EN: 400 questions; tool-free control; GLM-5-Chat judge; mean over three runs"
       },
-      "protocol_version": "arxiv-v1-table-2-en-no-tools-glm5judge-3run",
+      "protocol_version": "arxiv-v2-table-3-en-no-tools-glm5judge-3run",
       "metric": {
         "id": "accuracy",
         "family": "accuracy",
@@ -331,6 +355,17 @@
         ]
       },
       "entries": [
+        {
+          "id": "claude-opus-4-8",
+          "method": "Claude Opus 4.8",
+          "model": "Claude Opus 4.8",
+          "score": 9.0,
+          "date": "2026-08-30",
+          "source": "https://arxiv.org/pdf/2606.13120v2",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
         {
           "id": "deepseek-v3-2",
           "method": "DeepSeek-V3.2",
@@ -456,6 +491,7 @@
     },
     {
       "track_id": "v1-table-2-chinese-no-tools-accuracy",
+      "primary": false,
       "label": {
         "zh": "中文 · 无网页工具 · Accuracy",
         "en": "Chinese · no web tools · Accuracy"
@@ -465,10 +501,10 @@
         "en": "Answer the same Chinese fresh-knowledge questions from parametric knowledge only, with web tools disabled"
       },
       "split": {
-        "zh": "EvoBrowseComp-ZH v1：400 题；无工具对照；GLM-5-Chat judge；三次运行均值",
-        "en": "EvoBrowseComp-ZH v1: 400 questions; tool-free control; GLM-5-Chat judge; mean over three runs"
+        "zh": "EvoBrowseComp-ZH：400 题；无工具对照；GLM-5-Chat judge；三次运行均值",
+        "en": "EvoBrowseComp-ZH: 400 questions; tool-free control; GLM-5-Chat judge; mean over three runs"
       },
-      "protocol_version": "arxiv-v1-table-2-zh-no-tools-glm5judge-3run",
+      "protocol_version": "arxiv-v2-table-3-zh-no-tools-glm5judge-3run",
       "metric": {
         "id": "accuracy",
         "family": "accuracy",
@@ -481,6 +517,17 @@
         ]
       },
       "entries": [
+        {
+          "id": "claude-opus-4-8",
+          "method": "Claude Opus 4.8",
+          "model": "Claude Opus 4.8",
+          "score": 14.0,
+          "date": "2026-08-30",
+          "source": "https://arxiv.org/pdf/2606.13120v2",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
         {
           "id": "deepseek-v3-2",
           "method": "DeepSeek-V3.2",
@@ -600,6 +647,58 @@
           "source": "https://arxiv.org/abs/2606.13120",
           "model_id": "qwen3-5-35b-a3b",
           "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "v2-table-5-deepseek-v4-flash-reasoning-effort-en",
+      "primary": false,
+      "label": {
+        "zh": "英文 · DeepSeek-V4-Flash 推理深度消融 · Accuracy",
+        "en": "English · DeepSeek-V4-Flash reasoning-effort ablation · Accuracy"
+      },
+      "task": {
+        "zh": "在固定 40 次工具调用上限下比较 DeepSeek-V4-Flash 的 High 与 Max 推理深度对准确率的影响",
+        "en": "Compare High vs. Max reasoning effort for DeepSeek-V4-Flash under the fixed 40-call budget"
+      },
+      "split": {
+        "zh": "EvoBrowseComp-EN v2：400 题；40 次工具调用上限；论文 v2 Table 5",
+        "en": "EvoBrowseComp-EN v2: 400 questions; 40-call cap; paper v2 Table 5"
+      },
+      "protocol_version": "arxiv-v2-table-5-ds-v4-flash-effort-en",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "deepseek-v4-flash-high",
+          "method": "DeepSeek-V4-Flash (high)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 34.5,
+          "date": "2026-08-30",
+          "source": "https://arxiv.org/pdf/2606.13120v2",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Direct (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deepseek-v4-flash-max",
+          "method": "DeepSeek-V4-Flash (max)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 16.5,
+          "date": "2026-08-30",
+          "source": "https://arxiv.org/pdf/2606.13120v2",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Direct (max)",
           "source_kind": "benchmark-paper"
         }
       ]

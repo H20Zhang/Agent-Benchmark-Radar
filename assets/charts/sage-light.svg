@@ -21,9 +21,9 @@
     <rect x="300.0" y="131" width="214.5" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
   </g>
   <g font-size="11.2">
-    <text x="18" y="83" fill="#0F172A" font-weight="700">BM25</text>
-    <text x="18" y="113" fill="#475569" font-weight="600">gte-Qwen2-7B-instruct</text>
-    <text x="18" y="143" fill="#475569" font-weight="600">ReasonIR</text>
+    <text x="18" y="83" fill="#0F172A" font-weight="700">BM25<tspan fill="#64748B" font-weight="400" font-size="10.4"> · DR Tulu</tspan></text>
+    <text x="18" y="113" fill="#475569" font-weight="600">gte-Qwen2-7B-instruct<tspan fill="#64748B" font-weight="400" font-size="10.4"> · DR Tulu</tspan></text>
+    <text x="18" y="143" fill="#475569" font-weight="600">ReasonIR<tspan fill="#64748B" font-weight="400" font-size="10.4"> · DR Tulu</tspan></text>
   </g>
   <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
     <text x="782.0" y="25.3" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">3 recorded</text>
@@ -35,5 +35,5 @@
     <g fill="#64748B" font-size="9.2" font-weight="500"><text x="300.0" y="164.5" text-anchor="start">0%</text><text x="517.5" y="164.5" text-anchor="middle">50%</text><text x="735.0" y="164.5" text-anchor="end">100%</text></g>
   </g>
   <line x1="18" y1="171" x2="822" y2="171" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="18" y="187" fill="#64748B" font-size="9.8" font-weight="500">Paper snapshot · Table 2, corpus-search block · Not an exhaustive leaderboard</text>
+  <text x="18" y="187" fill="#64748B" font-size="9.8" font-weight="500">Paper snapshot · Table 2, corpus-search block · Short-form (600 queries) · Not an exhaustive leaderboard</text>
 </svg>

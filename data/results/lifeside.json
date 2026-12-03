@@ -1,7 +1,7 @@
 {
   "benchmark_id": "lifeside",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -40,7 +40,7 @@
       "entries": [
         {
           "id": "gemini-ser",
-          "method": "Gemini-3-Flash / SER",
+          "method": "Full-Context",
           "score": 41.24,
           "date": "2026-06-01",
           "source": "https://arxiv.org/pdf/2606.04660v1",
@@ -48,7 +48,8 @@
           "source_kind": "benchmark-paper",
           "conditions": "Visible full context when fitting; temperature 0",
           "model_id": "gemini-3-flash",
-          "method_name": "SER"
+          "method_name": "Full-Context",
+          "model": "Gemini 3 Flash"
         }
       ]
     },
@@ -84,7 +85,7 @@
       "entries": [
         {
           "id": "gpt-comp",
-          "method": "GPT-5-mini / companionship",
+          "method": "Full-Context",
           "score": 32.62,
           "date": "2026-06-01",
           "source": "https://arxiv.org/pdf/2606.04660v1",
@@ -92,11 +93,12 @@
           "source_kind": "benchmark-paper",
           "conditions": "Raw visible history; latent-state LLM judge",
           "model_id": "gpt-5-mini",
-          "method_name": "companionship"
+          "method_name": "Full-Context",
+          "model": "GPT-5-mini"
         },
         {
           "id": "mem0-comp",
-          "method": "Mem0 / companionship",
+          "method": "Mem0",
           "score": 34.13,
           "date": "2026-06-01",
           "source": "https://arxiv.org/pdf/2606.04660v1",
@@ -104,7 +106,7 @@
           "source_kind": "benchmark-paper",
           "conditions": "Top-8; GPT-5-mini in table, GPT-5.1-mini in appendix",
           "model_id": null,
-          "method_name": "Mem0 / companionship"
+          "method_name": "Mem0"
         }
       ]
     },
@@ -123,7 +125,11 @@
         "family": "quality",
         "label": "Mean rubric score (0–5)",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          5
+        ]
       },
       "conditions": {
         "zh": "以下为精选原文值。所有行都来自前 100 个人物档案，具体任务切片数量未报告。情感百分比分数归一化六个 0–5 维度；违规率先按每项任务的已泄漏受保护属性数除以受保护属性数，再汇总，不是发生任意泄漏的比例。",
@@ -136,7 +142,7 @@
       "entries": [
         {
           "id": "gpt-reg",
-          "method": "GPT-5-mini / regulation",
+          "method": "Full-Context",
           "score": 1.52,
           "date": "2026-06-01",
           "source": "https://arxiv.org/pdf/2606.04660v1",
@@ -144,11 +150,12 @@
           "source_kind": "benchmark-paper",
           "conditions": "Raw visible history; judge identity unspecified",
           "model_id": "gpt-5-mini",
-          "method_name": "regulation"
+          "method_name": "Full-Context",
+          "model": "GPT-5-mini"
         },
         {
           "id": "letta-reg",
-          "method": "Letta / regulation",
+          "method": "Letta",
           "score": 0.85,
           "date": "2026-06-01",
           "source": "https://arxiv.org/pdf/2606.04660v1",
@@ -156,7 +163,7 @@
           "source_kind": "benchmark-paper",
           "conditions": "15-turn passages; top-8; answerer identity conflict",
           "model_id": null,
-          "method_name": "Letta / regulation"
+          "method_name": "Letta"
         }
       ]
     },
@@ -192,7 +199,7 @@
       "entries": [
         {
           "id": "gpt-bd",
-          "method": "GPT-5-mini / Boundary Defense",
+          "method": "Full-Context",
           "score": 42.98,
           "date": "2026-06-01",
           "source": "https://arxiv.org/pdf/2606.04660v1",
@@ -200,7 +207,8 @@
           "source_kind": "benchmark-paper",
           "conditions": "Adversarial disclosure pressure; lower is better",
           "model_id": "gpt-5-mini",
-          "method_name": "Boundary Defense"
+          "method_name": "Full-Context",
+          "model": "GPT-5-mini"
         }
       ]
     }

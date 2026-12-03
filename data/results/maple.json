@@ -1,11 +1,11 @@
 {
   "benchmark_id": "maple",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，清理方法名中冗余的指标后缀并显式标注 GritLM-7B 检索器模型；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note with clean GritLM-7B retriever labels stripped of redundant metric suffixes."
   },
   "tracks": [
     {
@@ -17,7 +17,7 @@
       },
       "task": "Scientific retrieval benchmark that measures whether one paper remains retrievable across motivation, method, and result aspects.",
       "split": "MAPLE; 210 target papers",
-      "protocol_version": "arXiv v1, 2026-08-16 · Table 5, p.6; Table 6a, p.7",
+      "protocol_version": "arXiv v1, 2026-08-16 · Table 5, p.6",
       "metric": {
         "id": "allaspect-20",
         "family": "ranking",
@@ -30,25 +30,26 @@
         ]
       },
       "conditions": {
-        "zh": "以下为精选事实单元格，成绩单位均为百分比。MAPLE-1Q 沿用相同语料、表征和排序流程，只为每篇目标论文抽取一条查询。主评测以目标论文标识判定命中，不使用答案生成评判器。",
-        "en": "Selected factual cells; scores are percentages. MAPLE-1Q retains the same corpus, representations and ranking procedure while sampling one query per target paper. Main evaluation uses target-paper IDs, not an answer-generation judge."
+        "zh": "210篇目标论文、73,973篇候选语料；要求每篇目标论文关联的全部多维查询均在 Top-20 命中目标论文；GritLM-7B 整篇提取全文并按模型上下文截断。",
+        "en": "210 target papers in a 73,973-paper corpus; requires every aspect query for a paper to retrieve the target in top-20. GritLM-7B holistic extracted full text with model-limit truncation."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 5, p.6; Table 6a, p.7），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 5, p.6; Table 6a, p.7); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 5, p.6）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 5, p.6)."
       },
       "entries": [
         {
           "id": "grit-all",
-          "method": "GritLM-7B / AllAspect",
+          "method": "GritLM-7B (holistic full text)",
+          "model": "GritLM-7B",
           "score": 15.7,
           "date": "2026-08-04",
           "source": "https://arxiv.org/pdf/2608.15624v1",
           "source_locator": "Table 5, p. 6",
-          "source_kind": "benchmark-paper",
           "conditions": "Holistic extracted full text; model-limit truncation",
           "model_id": null,
-          "method_name": "GritLM-7B / AllAspect"
+          "method_name": "GritLM-7B (holistic full text)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -61,7 +62,7 @@
       },
       "task": "Scientific retrieval benchmark that measures whether one paper remains retrievable across motivation, method, and result aspects.",
       "split": "MAPLE; 210 target papers",
-      "protocol_version": "arXiv v1, 2026-08-16 · Table 5, p.6; Table 6a, p.7",
+      "protocol_version": "arXiv v1, 2026-08-16 · Table 5, p.6",
       "metric": {
         "id": "anyaspect-20",
         "family": "ranking",
@@ -74,25 +75,26 @@
         ]
       },
       "conditions": {
-        "zh": "以下为精选事实单元格，成绩单位均为百分比。MAPLE-1Q 沿用相同语料、表征和排序流程，只为每篇目标论文抽取一条查询。主评测以目标论文标识判定命中，不使用答案生成评判器。",
-        "en": "Selected factual cells; scores are percentages. MAPLE-1Q retains the same corpus, representations and ranking procedure while sampling one query per target paper. Main evaluation uses target-paper IDs, not an answer-generation judge."
+        "zh": "同主实验表征；至少一条查询在 Top-20 命中目标论文的比例（%）。",
+        "en": "Same main-run representation; percentage of target papers hit in top-20 by at least one associated aspect query."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 5, p.6; Table 6a, p.7），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 5, p.6; Table 6a, p.7); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 5, p.6）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 5, p.6)."
       },
       "entries": [
         {
           "id": "grit-any",
-          "method": "GritLM-7B / AnyAspect",
+          "method": "GritLM-7B (holistic full text)",
+          "model": "GritLM-7B",
           "score": 98.1,
           "date": "2026-08-04",
           "source": "https://arxiv.org/pdf/2608.15624v1",
           "source_locator": "Table 5, p. 6",
-          "source_kind": "benchmark-paper",
           "conditions": "Same main-run representation",
           "model_id": null,
-          "method_name": "GritLM-7B / AnyAspect"
+          "method_name": "GritLM-7B (holistic full text)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -105,7 +107,7 @@
       },
       "task": "Scientific retrieval benchmark that measures whether one paper remains retrievable across motivation, method, and result aspects.",
       "split": "MAPLE; macro-average over 210 papers",
-      "protocol_version": "arXiv v1, 2026-08-16 · Table 5, p.6; Table 6a, p.7",
+      "protocol_version": "arXiv v1, 2026-08-16 · Table 5, p.6",
       "metric": {
         "id": "aspectcoverage-20",
         "family": "ranking",
@@ -118,25 +120,26 @@
         ]
       },
       "conditions": {
-        "zh": "以下为精选事实单元格，成绩单位均为百分比。MAPLE-1Q 沿用相同语料、表征和排序流程，只为每篇目标论文抽取一条查询。主评测以目标论文标识判定命中，不使用答案生成评判器。",
-        "en": "Selected factual cells; scores are percentages. MAPLE-1Q retains the same corpus, representations and ranking procedure while sampling one query per target paper. Main evaluation uses target-paper IDs, not an answer-generation judge."
+        "zh": "210篇论文的篇内查询命中率宏平均（%）。",
+        "en": "Macro-average of within-paper query hit rates across 210 target papers (%)."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 5, p.6; Table 6a, p.7），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 5, p.6; Table 6a, p.7); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 5, p.6）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 5, p.6)."
       },
       "entries": [
         {
           "id": "grit-coverage",
-          "method": "GritLM-7B / AspectCoverage",
+          "method": "GritLM-7B (holistic full text)",
+          "model": "GritLM-7B",
           "score": 61.8,
           "date": "2026-08-04",
           "source": "https://arxiv.org/pdf/2608.15624v1",
           "source_locator": "Table 5, p. 6",
-          "source_kind": "benchmark-paper",
           "conditions": "Average of within-paper query success",
           "model_id": null,
-          "method_name": "GritLM-7B / AspectCoverage"
+          "method_name": "GritLM-7B (holistic full text)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -149,7 +152,7 @@
       },
       "task": "Scientific retrieval benchmark that measures whether one paper remains retrievable across motivation, method, and result aspects.",
       "split": "MAPLE-1Q; 210 sampled queries",
-      "protocol_version": "arXiv v1, 2026-08-16 · Table 5, p.6; Table 6a, p.7",
+      "protocol_version": "arXiv v1, 2026-08-16 · Table 6a, p.7",
       "metric": {
         "id": "recall-20",
         "family": "ranking",
@@ -162,25 +165,26 @@
         ]
       },
       "conditions": {
-        "zh": "以下为精选事实单元格，成绩单位均为百分比。MAPLE-1Q 沿用相同语料、表征和排序流程，只为每篇目标论文抽取一条查询。主评测以目标论文标识判定命中，不使用答案生成评判器。",
-        "en": "Selected factual cells; scores are percentages. MAPLE-1Q retains the same corpus, representations and ranking procedure while sampling one query per target paper. Main evaluation uses target-paper IDs, not an answer-generation judge."
+        "zh": "MAPLE-1Q 沿用相同语料、表征和排序流程，每篇目标论文抽取一条查询。",
+        "en": "MAPLE-1Q retains the same corpus, representation, and ranking while sampling one query per target paper."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 5, p.6; Table 6a, p.7），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 5, p.6; Table 6a, p.7); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 6a, p.7）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 6a, p.7)."
       },
       "entries": [
         {
           "id": "grit-one",
-          "method": "GritLM-7B / MAPLE-1Q",
+          "method": "GritLM-7B (holistic full text)",
+          "model": "GritLM-7B",
           "score": 60.0,
           "date": "2026-08-04",
           "source": "https://arxiv.org/pdf/2608.15624v1",
           "source_locator": "Table 6a, p. 7",
-          "source_kind": "benchmark-paper",
           "conditions": "Matched corpus, representation and ranking",
           "model_id": null,
-          "method_name": "GritLM-7B / MAPLE-1Q"
+          "method_name": "GritLM-7B (holistic full text)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "benchmark_id": "mle-dojo",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -17,7 +17,7 @@
       },
       "task": "Provides Gym-style ML-engineering environments with iterative code execution, score feedback, and train/evaluation task splits.",
       "split": "Tabular; 10 evaluation tasks",
-      "protocol_version": "arXiv 2505.07782v1 · 2025-05-12 · Table 2, p9; Table 4, pp25–26; Table 2, p9; Table 4, p25",
+      "protocol_version": "arXiv 2505.07782v1 · 2025-05-12 · Table 2, p. 9; Table 4, pp. 25–26",
       "metric": {
         "id": "mean-humanrank",
         "family": "other",
@@ -30,37 +30,39 @@
         ]
       },
       "conditions": {
-        "zh": "v1 表 2；同一 MLE Agent 与两次取优反馈协议。HumanRank 为平均排行榜百分位，越高越好。",
-        "en": "V1 Table 2; same MLE Agent and best-of-two feedback protocol. HumanRank is a mean leaderboard percentile, higher is better."
+        "zh": "v1 表 2；同一 MLE Agent 与两次取优反馈协议（最多 15 步、12 小时）。HumanRank 为平均排行榜百分位，越高越好。",
+        "en": "V1 Table 2; same MLE Agent and best-of-two feedback protocol (at most 15 steps, 12 hours). HumanRank is a mean leaderboard percentile, higher is better."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p9; Table 4, pp25–26; Table 2, p9; Table 4, p25），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p9; Table 4, pp25–26; Table 2, p9; Table 4, p25); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p. 9; Table 4, pp. 25–26），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p. 9; Table 4, pp. 25–26); preserves reported conditions without cross-protocol or cross-dataset ranking."
       },
       "entries": [
         {
           "id": "gem-tab",
-          "method": "Gemini-2.5-Pro · Tabular",
+          "method": "MLE Agent",
+          "model": "Gemini-2.5-Pro",
           "score": 42.64,
           "date": "2025-05-12",
           "source": "https://arxiv.org/pdf/2505.07782v1",
           "source_locator": "Table 2, p. 9; Table 4, pp. 25–26",
           "source_kind": "benchmark-paper",
-          "conditions": "exp-3-25; shared harness",
+          "conditions": "exp-03-25; best-of-two feedback; shared MLE Agent harness",
           "model_id": "gemini-2-5-pro",
-          "method_name": "Tabular"
+          "method_name": "MLE Agent"
         },
         {
           "id": "r1-tab",
-          "method": "DeepSeek-r1 · Tabular",
+          "method": "MLE Agent",
+          "model": "DeepSeek-R1",
           "score": 38.13,
           "date": "2025-05-12",
           "source": "https://arxiv.org/pdf/2505.07782v1",
           "source_locator": "Table 2, p. 9; Table 4, pp. 25–26",
           "source_kind": "benchmark-paper",
-          "conditions": "Shared harness",
+          "conditions": "Best-of-two feedback; shared MLE Agent harness",
           "model_id": "deepseek-r1",
-          "method_name": "Tabular"
+          "method_name": "MLE Agent"
         }
       ]
     },
@@ -73,7 +75,7 @@
       },
       "task": "Provides Gym-style ML-engineering environments with iterative code execution, score feedback, and train/evaluation task splits.",
       "split": "CV; 10 evaluation tasks",
-      "protocol_version": "arXiv 2505.07782v1 · 2025-05-12 · Table 2, p9; Table 4, pp25–26; Table 2, p9; Table 4, p25",
+      "protocol_version": "arXiv 2505.07782v1 · 2025-05-12 · Table 2, p. 9; Table 4, p. 25",
       "metric": {
         "id": "mean-humanrank",
         "family": "other",
@@ -86,37 +88,39 @@
         ]
       },
       "conditions": {
-        "zh": "v1 表 2；同一 MLE Agent 与两次取优反馈协议。HumanRank 为平均排行榜百分位，越高越好。",
-        "en": "V1 Table 2; same MLE Agent and best-of-two feedback protocol. HumanRank is a mean leaderboard percentile, higher is better."
+        "zh": "v1 表 2；同一 MLE Agent 与两次取优反馈协议（最多 15 步、12 小时）。HumanRank 为平均排行榜百分位，越高越好。",
+        "en": "V1 Table 2; same MLE Agent and best-of-two feedback protocol (at most 15 steps, 12 hours). HumanRank is a mean leaderboard percentile, higher is better."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p9; Table 4, pp25–26; Table 2, p9; Table 4, p25），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p9; Table 4, pp25–26; Table 2, p9; Table 4, p25); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p. 9; Table 4, p. 25），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p. 9; Table 4, p. 25); preserves reported conditions without cross-protocol or cross-dataset ranking."
       },
       "entries": [
         {
           "id": "gem-cv",
-          "method": "Gemini-2.5-Pro · CV",
+          "method": "MLE Agent",
+          "model": "Gemini-2.5-Pro",
           "score": 42.83,
           "date": "2025-05-12",
           "source": "https://arxiv.org/pdf/2505.07782v1",
           "source_locator": "Table 2, p. 9; Table 4, p. 25",
           "source_kind": "benchmark-paper",
-          "conditions": "exp-3-25; shared harness",
+          "conditions": "exp-03-25; best-of-two feedback; shared MLE Agent harness",
           "model_id": "gemini-2-5-pro",
-          "method_name": "CV"
+          "method_name": "MLE Agent"
         },
         {
           "id": "o3-cv",
-          "method": "o3-mini · CV",
+          "method": "MLE Agent",
+          "model": "o3-mini",
           "score": 35.02,
           "date": "2025-05-12",
           "source": "https://arxiv.org/pdf/2505.07782v1",
           "source_locator": "Table 2, p. 9; Table 4, p. 25",
           "source_kind": "benchmark-paper",
-          "conditions": "2025-01-31; shared harness",
+          "conditions": "2025-01-31; best-of-two feedback; shared MLE Agent harness",
           "model_id": "o3-mini",
-          "method_name": "CV"
+          "method_name": "MLE Agent"
         }
       ]
     }

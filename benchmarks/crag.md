@@ -28,7 +28,7 @@
   <img alt="CRAG 主轨道成绩对比图（CRAG Score）" src="../assets/charts/crag-light.svg" width="100%" />
 </picture>
 
-<sub>CRAG Score · 6 条已记录结果 · 已记录最佳：0.309（db3） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/crag.json)</sub>
+<sub>CRAG Score · 10 条已记录结果 · 2 个骨干模型 · 已记录最佳：0.309（db3 / Llama 3 8B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/crag.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

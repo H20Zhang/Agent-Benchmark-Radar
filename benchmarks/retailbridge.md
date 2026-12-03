@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-10-18` |
 | **核心考察** | 测试模拟零售数据库与文本之间的来源路由和证据串联，分开观察推理深度、多源性与证据模态。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.25096v1) · [💻 代码](https://github.com/DISL-Lab/RetailBridge) · [📦 数据](https://github.com/DISL-Lab/RetailBridge/tree/main/data/benchmark) · [📊 结构化结果 JSON](../data/results/retailbridge.json) · [📚 引用 0](https://www.semanticscholar.org/paper/c1a84cd1dc87dc9562f54b8033f51a58e67c02ab) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.25096v1) · [💻 代码](https://github.com/DISL-Lab/RetailBridge) · [📦 数据](https://github.com/DISL-Lab/RetailBridge/tree/main/data/benchmark) · [📊 结构化结果 JSON](../data/results/retailbridge.json) · [📚 引用 0](https://openalex.org/W7223019397) |
 | **相关评测** | [BEIR](beir.md) · [KILT](kilt.md) · [RGB](rgb.md) · [BRIGHT](bright.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="RetailBridge 主轨道成绩对比图（Containment accuracy）" src="../assets/charts/retailbridge-light.svg" width="100%" />
 </picture>
 
-<sub>Containment accuracy · 2 条已记录结果 · 已记录最佳：0.298（RetailRAG） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/retailbridge.json)</sub>
+<sub>Containment accuracy · 4 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.298（RetailRAG / gpt-oss-120b） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/retailbridge.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

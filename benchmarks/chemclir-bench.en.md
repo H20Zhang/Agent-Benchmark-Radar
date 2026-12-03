@@ -22,10 +22,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/chemclir-bench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/chemclir-bench-light.svg" />
-  <img alt="ChemCLIR-Bench primary-track score comparison chart (Google same R@10)" src="../assets/charts/chemclir-bench-light.svg" width="100%" />
+  <img alt="ChemCLIR-Bench primary-track score comparison chart (Google cross R@10)" src="../assets/charts/chemclir-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Google same R@10 · 3 recorded entries · Best recorded: 0.74 (embeddinggemma) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/chemclir-bench.json)</sub>
+<sub>Google cross R@10 · 9 recorded entries · Best recorded: 0.54 R@10 (EmbeddingGemma) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/chemclir-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

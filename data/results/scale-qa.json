@@ -1,18 +1,18 @@
 {
   "benchmark_id": "scale-qa",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-08-31",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "128k-full-context-accuracy",
       "primary": true,
       "label": {
-        "zh": "128K Full Context 准确率",
-        "en": "128K Full Context accuracy"
+        "zh": "128K 主评测（3,000 题）准确率",
+        "en": "128K main evaluation (3,000 questions) accuracy"
       },
-      "task": "Operative-episode reconstruction at 128K context",
-      "split": "paper evaluation",
-      "protocol_version": "paper-v1",
+      "task": "Operative-episode reconstruction from unsegmented mixed-topic dialogue at 128K context target",
+      "split": "Full 3,000 four-choice questions (4 runtime batches with persistent writeback)",
+      "protocol_version": "paper-v1-tables-2-and-29",
       "metric": {
         "id": "accuracy",
         "family": "accuracy",
@@ -31,6 +31,84 @@
       },
       "entries": [
         {
+          "id": "tsim-gemini25-flash",
+          "method": "TSIM",
+          "model": "Gemini 2.5 Flash",
+          "score": 80.2,
+          "date": "2026-08-26",
+          "source": "https://arxiv.org/abs/2608.25655",
+          "source_locator": "Tables 2 & 29",
+          "conditions": "128K target; 1,275.3 mean context tokens",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "TSIM",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgpt-gemini25-flash",
+          "method": "MemGPT",
+          "model": "Gemini 2.5 Flash",
+          "score": 74.6,
+          "date": "2026-08-26",
+          "source": "https://arxiv.org/abs/2608.25655",
+          "source_locator": "Tables 2 & 29",
+          "conditions": "128K target; 2,349.6 mean context tokens",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "MemGPT",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tsim-gpt4o-mini",
+          "method": "TSIM",
+          "model": "GPT-4o-mini",
+          "score": 73.8,
+          "date": "2026-08-26",
+          "source": "https://arxiv.org/abs/2608.25655",
+          "source_locator": "Tables 2 & 29",
+          "conditions": "128K target; 1,043.6 mean context tokens",
+          "model_id": "gpt-4o-mini",
+          "method_name": "TSIM",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tsim-gemma2-9b",
+          "method": "TSIM",
+          "model": "Gemma-2-9B",
+          "score": 69.6,
+          "date": "2026-08-26",
+          "source": "https://arxiv.org/abs/2608.25655",
+          "source_locator": "Tables 2 & 29",
+          "conditions": "128K target; 1,060.8 mean context tokens",
+          "model_id": "gemma-2-9b",
+          "method_name": "TSIM",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgpt-gemma2-9b",
+          "method": "MemGPT",
+          "model": "Gemma-2-9B",
+          "score": 60.1,
+          "date": "2026-08-26",
+          "source": "https://arxiv.org/abs/2608.25655",
+          "source_locator": "Tables 2 & 29",
+          "conditions": "128K target; 2,301.9 mean context tokens",
+          "model_id": "gemma-2-9b",
+          "method_name": "MemGPT",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hybrid-rerank-gpt4o-mini",
+          "method": "Tuned Hybrid-Rerank",
+          "model": "GPT-4o-mini",
+          "score": 56.2,
+          "date": "2026-08-26",
+          "source": "https://arxiv.org/abs/2608.25655",
+          "source_locator": "Tables 2 & 29",
+          "conditions": "128K target; BM25+BGE rerank+HyDE+RRF+MMR; 3,004.2 mean tokens",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Tuned Hybrid-Rerank",
+          "source_kind": "benchmark-paper"
+        },
+        {
           "id": "gpt-4o-mini-full-context",
           "method": "Full Context",
           "model": "GPT-4o-mini",
@@ -42,8 +120,57 @@
           "method_name": "Full Context",
           "source_kind": "benchmark-paper"
         }
-      ],
-      "evidence_type": "baseline"
+      ]
+    },
+    {
+      "track_id": "1m-diagnostic-400q-gemini25flash",
+      "primary": false,
+      "label": {
+        "zh": "1M 上下文诊断子集（400 题 · Gemini 2.5 Flash）",
+        "en": "1M context diagnostic subset (400 questions · Gemini 2.5 Flash)"
+      },
+      "task": "Operative-episode reconstruction at 1M token packing target",
+      "split": "Stratified 400-question subset (distinct from full 3,000-question main evaluation)",
+      "protocol_version": "paper-v1-section-6.4-figure-5",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "tsim-1m-gemini25-flash",
+          "method": "TSIM",
+          "model": "Gemini 2.5 Flash",
+          "score": 96.5,
+          "date": "2026-08-26",
+          "source": "https://arxiv.org/abs/2608.25655",
+          "source_locator": "Section 6.4; Figure 5",
+          "conditions": "1M target; ~1.3k selected tokens; 2.16s serial latency",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "TSIM",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "full-context-1m-gemini25-flash",
+          "method": "Full Context",
+          "model": "Gemini 2.5 Flash",
+          "score": 87.2,
+          "date": "2026-08-26",
+          "source": "https://arxiv.org/abs/2608.25655",
+          "source_locator": "Section 6.4; Figure 5",
+          "conditions": "1.05M mean input tokens; 23.87s serial latency",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        }
+      ]
     }
   ]
 }

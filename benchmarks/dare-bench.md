@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-02-27†` |
 | **核心考察** | 用可验证真值同时评估机器学习建模效果与对指定数据科学流程的遵循。 |
 | **评测维度** | `数据代码生成` · `ML Engineering` · `文档与语料库` · `代码与研究仓库` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.24288) · [💻 代码](https://github.com/Snowflake-Labs/dare-bench) · [📊 结构化结果 JSON](../data/results/dare-bench.json) · [📚 引用 5](https://www.semanticscholar.org/paper/c3a6d001f6970d3c53c4d7b21a0218e727a38ac9) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.24288) · [💻 代码](https://github.com/Snowflake-Labs/dare-bench) · [📊 结构化结果 JSON](../data/results/dare-bench.json) · [📚 引用 5](https://openalex.org/W7133198560) |
 | **相关评测** | [DA-Code](da-code.md) · [DDR-Bench](ddr-bench.md) · [DABstep](dabstep.md) · [DeltaML-Bench](deltaml-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -23,10 +23,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/dare-bench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/dare-bench-light.svg" />
-  <img alt="DARE-bench 主轨道成绩对比图（IF (%)）" src="../assets/charts/dare-bench-light.svg" width="100%" />
+  <img alt="DARE-bench 主轨道成绩对比图（IF accuracy (%)）" src="../assets/charts/dare-bench-light.svg" width="100%" />
 </picture>
 
-<sub>IF (%) · 6 条已记录结果 · 3 个骨干模型 · 已记录最佳：38.96%（RL / Qwen3-4B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/dare-bench.json)</sub>
+<sub>IF accuracy (%) · 6 条已记录结果 · 3 个骨干模型 · 已记录最佳：69.81%（DARE-bench agent / GPT-5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/dare-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

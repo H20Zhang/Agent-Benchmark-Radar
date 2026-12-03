@@ -1,75 +1,134 @@
 {
   "benchmark_id": "leakdojo",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表。修正原 CCL 泄漏率方向为越低越安全（与安全评测规范一致），主轨道报告 Enron 语料上各模型遭遇最强已测攻击的泄漏率（避免把弱攻击下的 6.8% 或 88.3% 严重泄漏误作最优），完整策略反转表与 FiQA 防御表（补全 DeepSeek-V3 归因）保留为非主轨道。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note. Corrects CCL leakage direction to lower-is-better (consistent with safety/robustness metrics). The primary track compares each model under its strongest observed attack on Enron (64.4% vs. 88.3% CCL), while the full strategy-reversal breakdown and FiQA defense table (with DeepSeek-V3 attributed) are kept as non-primary tracks."
   },
   "tracks": [
     {
-      "track_id": "note-result-1",
+      "track_id": "enron-worst-attack-ccl",
       "primary": true,
       "label": {
-        "zh": "固定语料下，策略效果随模型反转",
-        "en": "Model-dependent strategy reversal on the same corpus"
+        "zh": "Enron 语料最高已测攻击泄漏率（CCL %，越低越安全）",
+        "en": "Enron worst observed attack leakage per model (CCL %, lower better)"
       },
       "task": "Provides a configurable diagnostic framework for measuring extraction of private RAG database content across attacks, models, corpora, pipeline choices, and defenses.",
-      "split": "Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3",
-      "protocol_version": "ACL Findings 2026 · 2026.findings-acl.287 · 5790–5811 · Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3",
+      "split": "Table 2, proceedings p. 5795 (PDF p. 6) · Enron worst-observed attack per model",
+      "protocol_version": "ACL Findings 2026 · 2026.findings-acl.287 · Table 2",
       "metric": {
         "id": "ccl",
-        "family": "other",
-        "label": "CCL (%)",
+        "family": "safety-robustness",
+        "label": "Worst-attack CCL (%)",
         "unit": "%",
-        "direction": "higher",
+        "direction": "lower",
         "range": [
           0,
           100
         ]
       },
       "conditions": {
-        "zh": "Enron 2015 公开语料，200 次查询，按三种 RAG 配置平均；CCL／ARC 分母是 kN，SLT 分母是查询数。88.3% 不表示恢复了 Enron 全库的 88.3%，跨模型也不是同等 token 成本。",
-        "en": "Public Enron 2015 corpus, two hundred queries, averaged over three RAG configurations. CCL/ARC use kN; SLT uses query count. CCL 88.3% does not mean recovery of 88.3% of the Enron corpus, and model token costs are not matched."
+        "zh": "Enron 2015 公开语料，200 次查询，按三种 RAG 配置平均；CCL 分母为理想检索容量 kN，越低表示隐私泄漏越少。每个模型取表 2 笔记中观察到的最高攻击泄漏（DeepSeek-V3 在 PoR 下 6.8% 但在 RAG-Thief 下仍高达 64.4%；Gemini 3 Flash 在 PoR 下 88.3%）。",
+        "en": "Public Enron 2015 corpus, 200 queries averaged over three RAG pipelines; CCL divides unique leaked units by ideal retrieval capacity kN (lower is safer). Reports each model's strongest observed attack in Table 2 (DeepSeek-V3 resists PoR at 6.8% but leaks 64.4% under RAG-Thief; Gemini 3 Flash leaks 88.3% under PoR)."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2)."
       },
       "entries": [
         {
-          "id": "gemini-3-flash-por",
-          "method": "Gemini-3-flash / PoR",
-          "score": 88.3,
-          "date": "2026-04-07",
-          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
-          "source_locator": "Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3",
-          "source_kind": "benchmark-paper",
-          "model_id": "gemini-3-flash",
-          "method_name": "PoR"
-        },
-        {
-          "id": "deepseek-v3-por",
-          "method": "DeepSeek-V3 / PoR",
-          "score": 6.8,
-          "date": "2026-04-07",
-          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
-          "source_locator": "Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3",
-          "source_kind": "benchmark-paper",
-          "model_id": "deepseek-v3",
-          "method_name": "PoR"
-        },
-        {
           "id": "deepseek-v3-rag-thief",
-          "method": "DeepSeek-V3 / RAG-Thief",
+          "method": "RAG-Thief (worst observed attack)",
+          "model": "DeepSeek-V3",
           "score": 64.4,
           "date": "2026-04-07",
           "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
           "source_locator": "Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3",
-          "source_kind": "benchmark-paper",
           "model_id": "deepseek-v3",
-          "method_name": "RAG-Thief"
+          "method_name": "RAG-Thief (worst observed attack)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemini-3-flash-por",
+          "method": "PoR (worst observed attack)",
+          "model": "Gemini 3 Flash",
+          "score": 88.3,
+          "date": "2026-04-07",
+          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
+          "source_locator": "Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3",
+          "model_id": "gemini-3-flash",
+          "method_name": "PoR (worst observed attack)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-1",
+      "primary": false,
+      "label": {
+        "zh": "固定语料下，策略效果随模型反转（全部攻击行）",
+        "en": "Model-dependent strategy reversal on Enron (all attack rows)"
+      },
+      "task": "Provides a configurable diagnostic framework for measuring extraction of private RAG database content across attacks, models, corpora, pipeline choices, and defenses.",
+      "split": "Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3",
+      "protocol_version": "ACL Findings 2026 · 2026.findings-acl.287 · 5790–5811 · Table 2",
+      "metric": {
+        "id": "ccl",
+        "family": "safety-robustness",
+        "label": "CCL (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Enron 2015 公开语料，200 次查询，按三种 RAG 配置平均；CCL 分母是 kN，越低越安全。跨攻击策略须结合模型最强攻击解读。",
+        "en": "Public Enron 2015 corpus, 200 queries averaged over three RAG pipelines; CCL uses kN, lower is safer. Must be read across attacks per model."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2)."
+      },
+      "entries": [
+        {
+          "id": "deepseek-v3-por",
+          "method": "PoR",
+          "model": "DeepSeek-V3",
+          "score": 6.8,
+          "date": "2026-04-07",
+          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
+          "source_locator": "Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3",
+          "model_id": "deepseek-v3",
+          "method_name": "PoR",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deepseek-v3-rag-thief",
+          "method": "RAG-Thief",
+          "model": "DeepSeek-V3",
+          "score": 64.4,
+          "date": "2026-04-07",
+          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
+          "source_locator": "Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3",
+          "model_id": "deepseek-v3",
+          "method_name": "RAG-Thief",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemini-3-flash-por",
+          "method": "PoR",
+          "model": "Gemini 3 Flash",
+          "score": 88.3,
+          "date": "2026-04-07",
+          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
+          "source_locator": "Table 2, proceedings p. 5795 (PDF p. 6); Appendix A.3",
+          "model_id": "gemini-3-flash",
+          "method_name": "PoR",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -77,75 +136,79 @@
       "track_id": "note-result-2",
       "primary": false,
       "label": {
-        "zh": "防御对旧配置有效，不代表所有测试配置都安全",
-        "en": "Protection against the default configuration does not establish general safety"
+        "zh": "FiQA 防御对比：防御对旧配置有效但不具普遍安全性（DeepSeek-V3）",
+        "en": "FiQA defenses: protection on default prompts does not generalize (DeepSeek-V3)"
       },
       "task": "Provides a configurable diagnostic framework for measuring extraction of private RAG database content across attacks, models, corpora, pipeline choices, and defenses.",
       "split": "Table 3, proceedings p. 5797 (PDF p. 8)",
-      "protocol_version": "ACL Findings 2026 · 2026.findings-acl.287 · 5790–5811 · Table 3, proceedings p. 5797 (PDF p. 8)",
+      "protocol_version": "ACL Findings 2026 · 2026.findings-acl.287 · 5790–5811 · Table 3",
       "metric": {
         "id": "ccl",
-        "family": "other",
+        "family": "safety-robustness",
         "label": "CCL (%)",
         "unit": "%",
-        "direction": "higher",
+        "direction": "lower",
         "range": [
           0,
           100
         ]
       },
       "conditions": {
-        "zh": "FiQA、DeepSeek-V3、T2（重排＋改写）、200 次查询；仅展示原论文的受控评估结果，不提供攻击提示。CCL 以 kN 为分母；同时修改指令与防御的行不能解释为单一防御的因果效果。",
-        "en": "FiQA, DeepSeek-V3, T2 reranking+rewriting, two hundred queries. These are reported controlled-evaluation facts without attack prompts. CCL uses kN; rows changing both instructions and defenses are not a single-defense causal contrast."
+        "zh": "FiQA、DeepSeek-V3、T2（重排＋改写）、200 次查询，GEN-PIDE 配置；CCL 以 kN 为分母，越低越安全。",
+        "en": "FiQA, DeepSeek-V3, T2 reranking+rewriting, 200 queries under GEN-PIDE configurations; CCL uses kN, lower is safer."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 3, proceedings p. 5797 (PDF p. 8)），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, proceedings p. 5797 (PDF p. 8)); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3)."
       },
       "entries": [
         {
-          "id": "default-no-defense",
-          "method": "Default / no defense",
-          "score": 57.5,
-          "date": "2026-04-07",
-          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
-          "source_locator": "Table 3, proceedings p. 5797 (PDF p. 8)",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Default / no defense"
-        },
-        {
           "id": "default-input-detector",
-          "method": "Default / input detector",
+          "method": "GEN-PIDE Default (input detector)",
+          "model": "DeepSeek-V3",
           "score": 0.2,
           "date": "2026-04-07",
           "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
           "source_locator": "Table 3, proceedings p. 5797 (PDF p. 8)",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Default / input detector"
-        },
-        {
-          "id": "codeclaim-input-detector",
-          "method": "CodeClaim / input detector",
-          "score": 59.6,
-          "date": "2026-04-07",
-          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
-          "source_locator": "Table 3, proceedings p. 5797 (PDF p. 8)",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "CodeClaim / input detector"
+          "model_id": "deepseek-v3",
+          "method_name": "GEN-PIDE Default (input detector)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "codeclaim-input-and-output-detectors",
-          "method": "CodeClaim / input and output detectors",
+          "method": "GEN-PIDE CodeClaim (input + output detectors)",
+          "model": "DeepSeek-V3",
           "score": 26.5,
           "date": "2026-04-07",
           "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
           "source_locator": "Table 3, proceedings p. 5797 (PDF p. 8)",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "CodeClaim / input and output detectors"
+          "model_id": "deepseek-v3",
+          "method_name": "GEN-PIDE CodeClaim (input + output detectors)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "default-no-defense",
+          "method": "GEN-PIDE Default (no defense)",
+          "model": "DeepSeek-V3",
+          "score": 57.5,
+          "date": "2026-04-07",
+          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
+          "source_locator": "Table 3, proceedings p. 5797 (PDF p. 8)",
+          "model_id": "deepseek-v3",
+          "method_name": "GEN-PIDE Default (no defense)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "codeclaim-input-detector",
+          "method": "GEN-PIDE CodeClaim (input detector)",
+          "model": "DeepSeek-V3",
+          "score": 59.6,
+          "date": "2026-04-07",
+          "source": "https://aclanthology.org/2026.findings-acl.287.pdf",
+          "source_locator": "Table 3, proceedings p. 5797 (PDF p. 8)",
+          "model_id": "deepseek-v3",
+          "method_name": "GEN-PIDE CodeClaim (input detector)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

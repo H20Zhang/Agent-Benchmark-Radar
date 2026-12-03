@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-07-14` |
 | **核心考察** | 在实时网页上兼顾广度与深度地搜集记录，使用分层任务和无需穷举标准答案的逐条核验。 |
 | **评测维度** | `实时与变化语料` · `网页与实时搜索` · `代码与研究仓库` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.14747) · [💻 代码](https://github.com/perplexityai/wandr) · [📊 结构化结果 JSON](../data/results/wandr.json) · [📚 引用 1](https://www.semanticscholar.org/paper/d8c31710779e097a4aecedee399ad29f3e511334) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.14747) · [💻 代码](https://github.com/perplexityai/wandr) · [📊 结构化结果 JSON](../data/results/wandr.json) · [📚 引用 1](https://openalex.org/W7203679213) |
 | **相关评测** | [LoHoSearch](lohosearch.md) · [LiveBrowseComp](livebrowsecomp.md) · [BrowseComp-Plus](browsecomp-plus.md) · [MERRIN](merrin.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="WANDR 主轨道成绩对比图（Soft F1 (0–1)）" src="../assets/charts/wandr-light.svg" width="100%" />
 </picture>
 
-<sub>Soft F1 (0–1) · 7 条已记录结果 · 2 个骨干模型 · 已记录最佳：0.363 F1（Perplexity · high · Search as Code / GPT-5.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/wandr.json)</sub>
+<sub>Soft F1 (0–1) · 10 条已记录结果 · 2 个骨干模型 · 已记录最佳：0.363 F1（Perplexity Search as Code (high) / GPT-5.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/wandr.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

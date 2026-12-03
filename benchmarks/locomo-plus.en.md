@@ -26,7 +26,7 @@
   <img alt="LoCoMo-Plus primary-track score comparison chart (Binary memory-awareness success (%))" src="../assets/charts/locomo-plus-light.svg" width="100%" />
 </picture>
 
-<sub>Binary memory-awareness success (%) · 4 recorded entries · 2 backbone models · Best recorded: 26.06% (cognitive / Gemini 2.5 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/locomo-plus.json)</sub>
+<sub>Binary memory-awareness success (%) · 25 recorded entries · 11 backbone models · Best recorded: 26.06% (Full Context / Gemini 2.5 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/locomo-plus.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

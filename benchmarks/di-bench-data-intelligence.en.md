@@ -25,7 +25,7 @@
   <img alt="DI-Bench (Data Intelligence) primary-track score comparison chart (Overall accuracy (%))" src="../assets/charts/di-bench-data-intelligence-light.svg" width="100%" />
 </picture>
 
-<sub>Overall accuracy (%) · 9 recorded entries · 3 backbone models · Best recorded: 57.9% (Direct · Claude Opus 4.6) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/di-bench-data-intelligence.json)</sub>
+<sub>Overall accuracy (%) · 9 recorded entries · 3 backbone models · Best recorded: 57.9% (Bedrock Converse tool-use / Claude Opus 4.6) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/di-bench-data-intelligence.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

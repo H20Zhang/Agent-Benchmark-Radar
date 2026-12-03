@@ -28,7 +28,7 @@
   <img alt="EvoBrowseComp primary-track score comparison chart (Accuracy)" src="../assets/charts/evobrowsecomp-light.svg" width="100%" />
 </picture>
 
-<sub>Accuracy (%) · 44 recorded entries · 11 backbone models · Best recorded: 44.8% (Direct · Claude Opus 4.6) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/evobrowsecomp.json)</sub>
+<sub>Accuracy (%) · 50 recorded entries · 12 backbone models · Best recorded: 46.2% (Direct · Claude Opus 4.8) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/evobrowsecomp.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

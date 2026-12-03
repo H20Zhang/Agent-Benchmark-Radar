@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="197" viewBox="0 0 840 197" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-scholarquest-dark-title chart-scholarquest-dark-desc">
-  <title id="chart-scholarquest-dark-title">ScholarQuest — Overall R@100 (0–1)</title>
+  <title id="chart-scholarquest-dark-title">ScholarQuest — Overall R@100 (0–1) (R@100)</title>
   <desc id="chart-scholarquest-dark-desc">3 recorded entries (higher is better), showing top 3. Paper snapshot; not an exhaustive leaderboard.</desc>
   <rect x="0.5" y="0.5" width="839" height="196" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <text x="18" y="27" fill="#F0F6FC" font-size="14" font-weight="700">ScholarQuest<tspan fill="#94A3B8" font-size="12" font-weight="500"> · Overall R@100 (0–1)</tspan></text>
+  <text x="18" y="27" fill="#F0F6FC" font-size="14" font-weight="700">ScholarQuest<tspan fill="#94A3B8" font-size="12" font-weight="500"> · Overall R@100 (0–1) (R@100)</tspan></text>
   <rect x="619" y="12" width="115" height="20" rx="10" fill="#022C22" stroke="#065F46" stroke-width="1"/>
   <text x="676.5" y="25.3" fill="#6EE7B7" font-size="10" font-weight="700" text-anchor="middle">Higher is better ↑</text>
   <rect x="742" y="12" width="80" height="20" rx="10" fill="#21262D" stroke="#30363D" stroke-width="1"/>
@@ -23,7 +23,7 @@
   <g font-size="11.2">
     <text x="18" y="83" fill="#F0F6FC" font-weight="700">PaperScout</text>
     <text x="18" y="113" fill="#94A3B8" font-weight="600">PaSa</text>
-    <text x="18" y="143" fill="#94A3B8" font-weight="600">Hybrid Retrieval</text>
+    <text x="18" y="143" fill="#94A3B8" font-weight="600">Hybrid Retrieval (BGE-M3 + BM25 RRF)</text>
   </g>
   <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
     <text x="782.0" y="25.3" fill="#C9D1D9" font-size="10" font-weight="600" text-anchor="middle">3 recorded</text>

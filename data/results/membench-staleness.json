@@ -1,7 +1,7 @@
 {
   "benchmark_id": "membench-staleness",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -40,36 +40,39 @@
       "entries": [
         {
           "id": "embed",
-          "method": "embed · 0.346–0.591",
+          "method": "embed",
           "score": 1,
           "date": "2026-08-22",
           "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
           "source_locator": "Frozen leaderboard pooled results",
           "source_kind": "official-leaderboard",
           "model_id": null,
-          "method_name": "embed · 0.346–0.591"
+          "method_name": "embed",
+          "context": "Staleness@1 95% CI: 0.346–0.591; nomic-embed-text"
         },
         {
           "id": "grep",
-          "method": "grep · 0.286–0.526",
+          "method": "grep",
           "score": 0.95,
           "date": "2026-08-22",
           "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
           "source_locator": "Frozen leaderboard pooled results",
           "source_kind": "official-leaderboard",
           "model_id": null,
-          "method_name": "grep · 0.286–0.526"
+          "method_name": "grep",
+          "context": "Staleness@1 95% CI: 0.286–0.526"
         },
         {
           "id": "recency",
-          "method": "recency · 0.017–0.137",
+          "method": "recency",
           "score": 0.167,
           "date": "2026-08-22",
           "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
           "source_locator": "Frozen leaderboard pooled results",
           "source_kind": "official-leaderboard",
           "model_id": null,
-          "method_name": "recency · 0.017–0.137"
+          "method_name": "recency",
+          "context": "Staleness@1 95% CI: 0.017–0.137; nomic-embed-text"
         }
       ]
     },

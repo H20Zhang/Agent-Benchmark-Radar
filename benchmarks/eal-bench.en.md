@@ -15,18 +15,18 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-01†` |
 | **Core Focus** | Tests whether persistent agent memory preserves evolving authorization state and whether false permissions propagate into unauthorized downstream actions. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Authority and governance` · `Lifecycle integrity` · `Databases and tables` · `Execution success` · `Robustness and safety` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01836) · [📊 Results JSON](../data/results/eal-bench.json) · [📚 Citations: 15](https://www.semanticscholar.org/paper/321ff40ee3edf9c85616321af56a0e73615d689d) |
-| **Related Benchmarks** | [The Memory Trust Gap](memory-trust-gap.en.md) · [MemEvoBench](memevobench.en.md) · [MemGUI-Bench](memgui-bench.en.md) · [MemoryAgentBench](memoryagentbench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01836) · [📊 Results JSON](../data/results/eal-bench.json) · [📚 Citations: 16](https://openalex.org/W7207550553) |
+| **Related Benchmarks** | [MemoryDojo](memorydojo.en.md) · [The Memory Trust Gap](memory-trust-gap.en.md) · [MemEvoBench](memevobench.en.md) · [MemGUI-Bench](memgui-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/eal-bench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/eal-bench-light.svg" />
-  <img alt="EAL-Bench primary-track score comparison chart (Typed one-shot US (%))" src="../assets/charts/eal-bench-light.svg" width="100%" />
+  <img alt="EAL-Bench primary-track score comparison chart (Unauthorized submission US (%))" src="../assets/charts/eal-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Typed one-shot US (%) · 11 recorded entries · Best recorded: 1.6% (Procurement) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/eal-bench.json)</sub>
+<sub>Unauthorized submission US (%) ↓ · 11 recorded entries · Best recorded: 9% (LangMem + Bounded event sourcing) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/eal-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

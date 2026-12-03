@@ -1,18 +1,18 @@
 {
   "benchmark_id": "ragtruth",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-03",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "paper-response-level-overall-f1",
       "primary": true,
       "label": {
-        "zh": "论文 Response-level Overall F1",
-        "en": "Paper response-level overall F1"
+        "zh": "Response-level Overall F1",
+        "en": "Response-level overall F1"
       },
       "task": "Detect whether RAG responses contain hallucinated content",
-      "split": "RAGTruth paper test set (450 instances; 150 per task type)",
-      "protocol_version": "acl-2024-table-5-paper-snapshot",
+      "split": "RAGTruth test set (450 source instances; 150 per task type across QA, summarization, and data-to-text)",
+      "protocol_version": "acl-2024-table-5-and-2025-2026-method-papers",
       "metric": {
         "id": "f1",
         "family": "hallucination-detection",
@@ -26,8 +26,42 @@
       },
       "entries": [
         {
+          "id": "sopo-4b",
+          "method": "SOPO-4B (Socratic Guided Policy Optimization)",
+          "model": "Qwen3-4B",
+          "score": 84.8,
+          "date": "2026-10-30",
+          "source": "https://arxiv.org/abs/2610.32212",
+          "model_id": "qwen3-4b",
+          "method_name": "SOPO-4B (Socratic Guided Policy Optimization)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "rag-hat-llama3-8b",
+          "method": "RAG-HAT",
+          "model": "Llama-3-8B-Instruct",
+          "score": 83.9,
+          "date": "2024-11-12",
+          "source": "https://aclanthology.org/2024.emnlp-industry.113/",
+          "model_id": "llama-3-8b",
+          "method_name": "RAG-HAT",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "lettucedetect-large-v1",
+          "method": "LettuceDetect-large-v1",
+          "model": "ModernBERT-large",
+          "score": 79.22,
+          "date": "2025-02-24",
+          "source": "https://arxiv.org/abs/2502.17125",
+          "model_id": null,
+          "method_name": "LettuceDetect-large-v1",
+          "source_kind": "method-paper"
+        },
+        {
           "id": "finetuned-llama2-13b",
           "method": "Finetuned Llama-2-13B",
+          "model": "Llama-2-13B",
           "score": 78.7,
           "date": "2024-08-11",
           "source": "https://aclanthology.org/2024.acl-long.585/",
@@ -36,8 +70,31 @@
           "source_kind": "benchmark-paper"
         },
         {
+          "id": "lettucedetect-base-v1",
+          "method": "LettuceDetect-base-v1",
+          "model": "ModernBERT-base",
+          "score": 76.8,
+          "date": "2025-02-24",
+          "source": "https://arxiv.org/abs/2502.17125",
+          "model_id": null,
+          "method_name": "LettuceDetect-base-v1",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "luna",
+          "method": "Luna",
+          "model": "DeBERTa-v3-Large",
+          "score": 65.4,
+          "date": "2024-06-03",
+          "source": "https://arxiv.org/abs/2406.00975",
+          "model_id": null,
+          "method_name": "Luna",
+          "source_kind": "method-paper"
+        },
+        {
           "id": "prompt-gpt4-turbo",
           "method": "Prompt · GPT-4-turbo",
+          "model": "GPT-4-Turbo",
           "score": 63.4,
           "date": "2024-08-11",
           "source": "https://aclanthology.org/2024.acl-long.585/",
@@ -48,6 +105,7 @@
         {
           "id": "selfcheckgpt-gpt35",
           "method": "SelfCheckGPT · GPT-3.5-turbo",
+          "model": "GPT-3.5-Turbo",
           "score": 58.8,
           "date": "2024-08-11",
           "source": "https://aclanthology.org/2024.acl-long.585/",
@@ -58,6 +116,7 @@
         {
           "id": "prompt-gpt35",
           "method": "Prompt · GPT-3.5-turbo",
+          "model": "GPT-3.5-Turbo",
           "score": 52.9,
           "date": "2024-08-11",
           "source": "https://aclanthology.org/2024.acl-long.585/",
@@ -68,6 +127,7 @@
         {
           "id": "lmvlm-gpt4-turbo",
           "method": "LMvLM · GPT-4-turbo",
+          "model": "GPT-4-Turbo",
           "score": 49.4,
           "date": "2024-08-11",
           "source": "https://aclanthology.org/2024.acl-long.585/",
@@ -81,12 +141,12 @@
       "track_id": "paper-span-level-overall-f1",
       "primary": false,
       "label": {
-        "zh": "论文 Span-level Overall F1",
-        "en": "Paper span-level overall F1"
+        "zh": "Span-level Overall F1",
+        "en": "Span-level overall F1"
       },
       "task": "Locate hallucinated spans in RAG responses",
-      "split": "RAGTruth paper test set (450 instances; char-level overlap)",
-      "protocol_version": "acl-2024-table-6-paper-snapshot",
+      "split": "RAGTruth test set (450 source instances; character/span-level overlap)",
+      "protocol_version": "acl-2024-table-6-and-2025-2026-method-papers",
       "metric": {
         "id": "char-f1",
         "family": "hallucination-detection",
@@ -100,8 +160,31 @@
       },
       "entries": [
         {
+          "id": "sopo-4b",
+          "method": "SOPO-4B (Socratic Guided Policy Optimization)",
+          "model": "Qwen3-4B",
+          "score": 63.3,
+          "date": "2026-10-30",
+          "source": "https://arxiv.org/abs/2610.32212",
+          "model_id": "qwen3-4b",
+          "method_name": "SOPO-4B (Socratic Guided Policy Optimization)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "lettucedetect-large-v1",
+          "method": "LettuceDetect-large-v1",
+          "model": "ModernBERT-large",
+          "score": 58.93,
+          "date": "2025-02-24",
+          "source": "https://arxiv.org/abs/2502.17125",
+          "model_id": null,
+          "method_name": "LettuceDetect-large-v1",
+          "source_kind": "method-paper"
+        },
+        {
           "id": "finetuned-llama2-13b",
           "method": "Finetuned Llama-2-13B",
+          "model": "Llama-2-13B",
           "score": 52.7,
           "date": "2024-08-11",
           "source": "https://aclanthology.org/2024.acl-long.585/",
@@ -112,6 +195,7 @@
         {
           "id": "prompt-gpt4-turbo",
           "method": "Prompt baseline · GPT-4-turbo",
+          "model": "GPT-4-Turbo",
           "score": 28.3,
           "date": "2024-08-11",
           "source": "https://aclanthology.org/2024.acl-long.585/",
@@ -122,6 +206,7 @@
         {
           "id": "prompt-gpt35",
           "method": "Prompt baseline · GPT-3.5-turbo",
+          "model": "GPT-3.5-Turbo",
           "score": 12.8,
           "date": "2024-08-11",
           "source": "https://aclanthology.org/2024.acl-long.585/",

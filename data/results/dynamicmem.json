@@ -1,7 +1,7 @@
 {
   "benchmark_id": "dynamicmem",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -23,7 +23,11 @@
         "family": "task-success",
         "label": "Habit State Completion score",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "0–100分；每字段s=0.8×Core+0.2×Detail/2，Core∈{0,1}、Detail∈{0,1,2}。同一记忆库但查询不同，不能断言检索内容相同。 跨五个检查点；总计1824个状态补全问题、1810个服务问题。表未单列习惯类别的评分字段数。",
@@ -42,8 +46,9 @@
           "source": "https://arxiv.org/html/2606.22877v1",
           "source_locator": "Table2, selected systems; §4.3 scoring",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Vanilla RAG"
+          "model_id": "gpt-5-mini",
+          "method_name": "Vanilla RAG",
+          "model": "GPT-5-mini"
         },
         {
           "id": "a-mem",
@@ -53,8 +58,9 @@
           "source": "https://arxiv.org/html/2606.22877v1",
           "source_locator": "Table2, selected systems; §4.3 scoring",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "A-Mem"
+          "model_id": "gpt-5-mini",
+          "method_name": "A-Mem",
+          "model": "GPT-5-mini"
         },
         {
           "id": "memoryos",
@@ -64,8 +70,9 @@
           "source": "https://arxiv.org/html/2606.22877v1",
           "source_locator": "Table2, selected systems; §4.3 scoring",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "MemoryOS"
+          "model_id": "gpt-5-mini",
+          "method_name": "MemoryOS",
+          "model": "GPT-5-mini"
         }
       ]
     },
@@ -103,8 +110,9 @@
           "source": "https://arxiv.org/html/2606.22877v1",
           "source_locator": "§5.1 Finding1, explicit reportedC5−C1changes",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Vanilla RAG"
+          "model_id": "gpt-5-mini",
+          "method_name": "Vanilla RAG",
+          "model": "GPT-5-mini"
         },
         {
           "id": "a-mem",
@@ -114,8 +122,9 @@
           "source": "https://arxiv.org/html/2606.22877v1",
           "source_locator": "§5.1 Finding1, explicit reportedC5−C1changes",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "A-Mem"
+          "model_id": "gpt-5-mini",
+          "method_name": "A-Mem",
+          "model": "GPT-5-mini"
         },
         {
           "id": "simplemem",
@@ -125,8 +134,9 @@
           "source": "https://arxiv.org/html/2606.22877v1",
           "source_locator": "§5.1 Finding1, explicit reportedC5−C1changes",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "SimpleMem"
+          "model_id": "gpt-5-mini",
+          "method_name": "SimpleMem",
+          "model": "GPT-5-mini"
         }
       ]
     },
@@ -142,10 +152,10 @@
       "protocol_version": "arXiv2606.22877v1 (2026-06-22) · AppendixI, measured answer-context budget",
       "metric": {
         "id": "sc-context-thousand-tokens",
-        "family": "other",
+        "family": "efficiency",
         "label": "SC context (thousand tokens)",
         "unit": "score",
-        "direction": "higher"
+        "direction": "lower"
       },
       "conditions": {
         "zh": "回答器GPT-5-mini一致，但输入预算不等；不含统一化写入成本。 每次查询实际返回的记忆上下文平均长度。",
@@ -164,8 +174,9 @@
           "source": "https://arxiv.org/html/2606.22877v1",
           "source_locator": "AppendixI, measured answer-context budget",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Vanilla RAG"
+          "model_id": "gpt-5-mini",
+          "method_name": "Vanilla RAG",
+          "model": "GPT-5-mini"
         },
         {
           "id": "a-mem",
@@ -175,8 +186,9 @@
           "source": "https://arxiv.org/html/2606.22877v1",
           "source_locator": "AppendixI, measured answer-context budget",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "A-Mem"
+          "model_id": "gpt-5-mini",
+          "method_name": "A-Mem",
+          "model": "GPT-5-mini"
         },
         {
           "id": "simplemem",
@@ -186,8 +198,9 @@
           "source": "https://arxiv.org/html/2606.22877v1",
           "source_locator": "AppendixI, measured answer-context budget",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "SimpleMem"
+          "model_id": "gpt-5-mini",
+          "method_name": "SimpleMem",
+          "model": "GPT-5-mini"
         }
       ]
     },

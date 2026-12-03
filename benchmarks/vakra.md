@@ -15,8 +15,8 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08†` |
 | **核心考察** | 组合调用 API、检索文档、完成多跳推理，并遵守工具策略。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `文档与语料库` · `数据库与表格` · `多源与异构数据` · `检索质量` · `执行成功` · `轨迹质量` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.12282) · [💻 代码](https://github.com/IBM/VAKRA) · [📦 数据](https://huggingface.co/datasets/ibm-research/VAKRA) · [📊 结构化结果 JSON](../data/results/vakra.json) · [📚 引用 0](https://www.semanticscholar.org/paper/550f6ebd4d60d5e5bb1be68330362c4314971dcd) |
-| **相关评测** | [AgenticRAGTracer](agenticragtracer.md) · [T²-RAGBench](t2-ragbench.md) · [SearchAuditBench](searchauditbench.md) · [BRIGHT](bright.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.12282) · [💻 代码](https://github.com/IBM/VAKRA) · [📦 数据](https://huggingface.co/datasets/ibm-research/VAKRA) · [📊 结构化结果 JSON](../data/results/vakra.json) · [📚 引用 0](https://openalex.org/W7202344962) |
+| **相关评测** | [AgenticRAGTracer](agenticragtracer.md) · [T²-RAGBench](t2-ragbench.md) · [AutoRAGBench](autoragbench.md) · [SearchAuditBench](searchauditbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="VAKRA 主轨道成绩对比图（SEL (%)）" src="../assets/charts/vakra-light.svg" width="100%" />
 </picture>
 
-<sub>SEL (%) · 5 条已记录结果 · 3 个骨干模型 · 已记录最佳：51%（直连 · GPT-5.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/vakra.json)</sub>
+<sub>SEL (%) · 8 条已记录结果 · 3 个骨干模型 · 已记录最佳：51%（LangGraph ReAct (MCP) / GPT-5.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/vakra.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

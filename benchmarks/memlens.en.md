@@ -15,8 +15,8 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-14†` |
 | **Core Focus** | Compares long-context vision-language models and memory-augmented agents on multimodal multi-session memory under controlled context lengths. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Multimodal memory` · `Memory-driven action` · `Conversation and long histories` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.14906) · [💻 Code](https://github.com/xrenaf/MEMLENS) · [📦 Data](https://huggingface.co/datasets/xiyuRenBill/MEMLENS) · [📊 Results JSON](../data/results/memlens.json) · [📚 Citations: 12](https://www.semanticscholar.org/paper/c868704871d238746bbb3b6c3b5549979558d41b) |
-| **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [LongMemEval](longmemeval.en.md) · [LongMemEval-V2](longmemeval-v2.en.md) · [LoCoMo](locomo.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.14906) · [💻 Code](https://github.com/xrenaf/MEMLENS) · [📦 Data](https://huggingface.co/datasets/xiyuRenBill/MEMLENS) · [📊 Results JSON](../data/results/memlens.json) · [📚 Citations: 26](https://openalex.org/W7161287275) |
+| **Related Benchmarks** | [AstroMemBench](astromembench.en.md) · [WorldMemArena](worldmemarena.en.md) · [LongMemEval](longmemeval.en.md) · [LongMemEval-V2](longmemeval-v2.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="MEMLENS primary-track score comparison chart (Reported overall accuracy (%), 32K)" src="../assets/charts/memlens-light.svg" width="100%" />
 </picture>
 
-<sub>Reported overall accuracy (%), 32K · 10 recorded entries · 4 backbone models · Best recorded: 50.77% ((I) · direct / Qwen3-VL-8B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memlens.json)</sub>
+<sub>Reported overall accuracy (%), 32K · 44 recorded entries · 17 backbone models · Best recorded: 58.68% (Direct · Qwen3.5-122B-A10B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memlens.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-02†` |
 | **核心考察** | 真实和可扩展合成的智能体—环境轨迹上的长程记忆。 |
 | **评测维度** | `长期召回` · `记忆驱动行动` · `对话与长期历史` · `回答质量` · `检索质量` · `轨迹质量` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.22769) · [📊 结构化结果 JSON](../data/results/ama-bench.json) · [📚 引用 71](https://www.semanticscholar.org/paper/9fadf4b306ecf6195cd23e59e140afbc95f9334b) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.22769) · [📊 结构化结果 JSON](../data/results/ama-bench.json) · [📚 引用 78](https://openalex.org/W7131825876) |
 | **相关评测** | [Beyond Goldfish Memory](beyond-goldfish-memory.md) · [LongMemEval](longmemeval.md) · [MemoryArena](memoryarena.md) · [WorldMemArena](worldmemarena.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="AMA-Bench 主轨道成绩对比图（Average Accuracy）" src="../assets/charts/ama-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Average Accuracy (%) · 28 条已记录结果 · 1 个骨干模型 · 已记录最佳：57.22%（AMA-Agent / Qwen3-32B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/ama-bench.json)</sub>
+<sub>Average Accuracy (%) · 54 条已记录结果 · 8 个骨干模型 · 已记录最佳：69.75%（starhop / Qwen3-32B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/ama-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

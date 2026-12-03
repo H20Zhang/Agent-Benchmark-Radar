@@ -25,7 +25,7 @@
   <img alt="LoCoMo-Conv 主轨道成绩对比图（Dialog recall）" src="../assets/charts/locomo-conv-light.svg" width="100%" />
 </picture>
 
-<sub>Dialog recall · 15 条已记录结果 · 已记录最佳：0.659（AnchorMem） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/locomo-conv.json)</sub>
+<sub>Dialog recall · 15 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.659（AnchorMem / Gemma 4 31B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/locomo-conv.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

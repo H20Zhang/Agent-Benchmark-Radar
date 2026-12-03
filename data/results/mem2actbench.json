@@ -1,7 +1,7 @@
 {
   "benchmark_id": "mem2actbench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -16,14 +16,18 @@
         "en": "Main results compare arguments, not successful execution"
       },
       "task": "Evaluates whether long-term memory is proactively used for tool selection and parameter grounding during tool-based assistant actions.",
-      "split": "ACL final Table3, selected parameter metric",
+      "split": "ACL final Table 3, 400 tasks (Qwen2.5-7B / 32B / 72B)",
       "protocol_version": "ACL 2026 · ACL final Table3, selected parameter metric",
       "metric": {
-        "id": "qwen2-5-7b-argument-f1",
+        "id": "argument-f1",
         "family": "quality",
-        "label": "Qwen2.5-7B argument F1",
+        "label": "Argument F1",
         "unit": "F1",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "论文报告的参数F1，0–100；不是执行成功率。直接提供正确工具，同列骨干一致；索引和检索实现不同。 400题，历史为429个含所需证据的会话；F1的微/宏汇总实现未在论文中明确。",
@@ -35,36 +39,111 @@
       },
       "entries": [
         {
-          "id": "a-mem",
-          "method": "A-mem",
+          "id": "a-mem-qwen2-5-7b",
+          "method": "A-Mem",
+          "model": "Qwen2.5-7B",
           "score": 30.99,
           "date": "2026-07-01",
           "source": "https://aclanthology.org/2026.acl-long.370.pdf",
-          "source_locator": "ACL final Table3, selected parameter metric",
+          "source_locator": "ACL final Table 3, selected parameter metric",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "A-mem"
+          "model_id": "qwen2-5-7b",
+          "method_name": "A-Mem"
         },
         {
-          "id": "ltmemory",
+          "id": "ltmemory-qwen2-5-7b",
           "method": "LTMemory",
+          "model": "Qwen2.5-7B",
           "score": 26.71,
           "date": "2026-07-01",
           "source": "https://aclanthology.org/2026.acl-long.370.pdf",
-          "source_locator": "ACL final Table3, selected parameter metric",
+          "source_locator": "ACL final Table 3, selected parameter metric",
           "source_kind": "benchmark-paper",
-          "model_id": null,
+          "model_id": "qwen2-5-7b",
           "method_name": "LTMemory"
         },
         {
-          "id": "mem0",
+          "id": "mem0-qwen2-5-7b",
           "method": "Mem0",
+          "model": "Qwen2.5-7B",
           "score": 14.21,
           "date": "2026-07-01",
           "source": "https://aclanthology.org/2026.acl-long.370.pdf",
-          "source_locator": "ACL final Table3, selected parameter metric",
+          "source_locator": "ACL final Table 3, selected parameter metric",
           "source_kind": "benchmark-paper",
-          "model_id": null,
+          "model_id": "qwen2-5-7b",
+          "method_name": "Mem0"
+        },
+        {
+          "id": "a-mem-qwen2-5-32b",
+          "method": "A-Mem",
+          "model": "Qwen2.5-32B",
+          "score": 33.72,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table 3, selected parameter metric",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-32b",
+          "method_name": "A-Mem"
+        },
+        {
+          "id": "ltmemory-qwen2-5-32b",
+          "method": "LTMemory",
+          "model": "Qwen2.5-32B",
+          "score": 33.87,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table 3, selected parameter metric",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-32b",
+          "method_name": "LTMemory"
+        },
+        {
+          "id": "mem0-qwen2-5-32b",
+          "method": "Mem0",
+          "model": "Qwen2.5-32B",
+          "score": 24.52,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table 3, selected parameter metric",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-32b",
+          "method_name": "Mem0"
+        },
+        {
+          "id": "a-mem-qwen2-5-72b",
+          "method": "A-Mem",
+          "model": "Qwen2.5-72B",
+          "score": 35.93,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table 3, selected parameter metric",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-72b",
+          "method_name": "A-Mem"
+        },
+        {
+          "id": "ltmemory-qwen2-5-72b",
+          "method": "LTMemory",
+          "model": "Qwen2.5-72B",
+          "score": 35.32,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table 3, selected parameter metric",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-72b",
+          "method_name": "LTMemory"
+        },
+        {
+          "id": "mem0-qwen2-5-72b",
+          "method": "Mem0",
+          "model": "Qwen2.5-72B",
+          "score": 28.95,
+          "date": "2026-07-01",
+          "source": "https://aclanthology.org/2026.acl-long.370.pdf",
+          "source_locator": "ACL final Table 3, selected parameter metric",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-72b",
           "method_name": "Mem0"
         }
       ]
@@ -84,7 +163,11 @@
         "family": "quality",
         "label": "Argument F1",
         "unit": "F1",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "参数F1和一元词重合度，0–100。Qwen2.5-72B-Instruct。澄清条件由理想用户提供历史片段，改变轮次与信息访问，不是直接可比条件或硬上限。 独立200题子集。",
@@ -97,47 +180,51 @@
       "entries": [
         {
           "id": "baseline",
-          "method": "LTMemory baseline",
+          "method": "LTMemory",
           "score": 29.24,
           "date": "2026-07-01",
           "source": "https://aclanthology.org/2026.acl-long.370.pdf",
           "source_locator": "ACL final Table6, §5.6",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "LTMemory baseline"
+          "model_id": "qwen2-5-72b",
+          "method_name": "LTMemory",
+          "model": "Qwen2.5-72B"
         },
         {
           "id": "query-expansion",
-          "method": "Query expansion",
+          "method": "LTMemory + Query expansion",
           "score": 32.42,
           "date": "2026-07-01",
           "source": "https://aclanthology.org/2026.acl-long.370.pdf",
           "source_locator": "ACL final Table6, §5.6",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Query expansion"
+          "model_id": "qwen2-5-72b",
+          "method_name": "LTMemory + Query expansion",
+          "model": "Qwen2.5-72B"
         },
         {
           "id": "self-refine",
-          "method": "Self-refine",
+          "method": "LTMemory + Self-refine",
           "score": 29.68,
           "date": "2026-07-01",
           "source": "https://aclanthology.org/2026.acl-long.370.pdf",
           "source_locator": "ACL final Table6, §5.6",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Self-refine"
+          "model_id": "qwen2-5-72b",
+          "method_name": "LTMemory + Self-refine",
+          "model": "Qwen2.5-72B"
         },
         {
           "id": "interactive-clarification",
-          "method": "Interactive clarification",
+          "method": "LTMemory + Clarification (oracle user)",
           "score": 48.68,
           "date": "2026-07-01",
           "source": "https://aclanthology.org/2026.acl-long.370.pdf",
           "source_locator": "ACL final Table6, §5.6",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Interactive clarification"
+          "model_id": "qwen2-5-72b",
+          "method_name": "LTMemory + Clarification (oracle user)",
+          "model": "Qwen2.5-72B"
         }
       ]
     },

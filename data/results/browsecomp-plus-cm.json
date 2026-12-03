@@ -1,18 +1,22 @@
 {
   "benchmark_id": "browsecomp-plus-cm",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-08-31",
+  "verified_at": "2026-12-03",
+  "comparability_notes": {
+    "zh": "主轨道仅保留在独立的 553M 文档 ClimbMix 语料上的 Evidence Recall（反映 BrowseComp-Plus_CM 的真实检索难度，GPT-5.6 Sol 为 21.4%）。原 100K 查询构建语料（Query-built BrowseComp-Plus，84.3%）对照、回答准确率轨道及无工具闭卷对照分别记录在独立非主轨道中，避免旧语料分数虚高饱和度。",
+    "en": "The primary track isolates Evidence Recall on the independent 553M-document ClimbMix corpus (21.4% for GPT-5.6 Sol), reflecting the true retrieval difficulty of BrowseComp-Plus_CM. The paired query-built BrowseComp-Plus control (84.3%), answer-accuracy tracks, and closed-book controls are separated into non-primary tracks so the smaller query-built corpus does not inflate saturation."
+  },
   "tracks": [
     {
-      "track_id": "evidence-recall",
+      "track_id": "climbmix-553m-evidence-recall",
       "primary": true,
       "label": {
-        "zh": "跨语料 Evidence Recall",
-        "en": "Cross-corpus evidence recall"
+        "zh": "ClimbMix 553M 独立语料 · Evidence Recall",
+        "en": "ClimbMix 553M independent corpus · Evidence recall"
       },
-      "task": "Evidence discovery for the same 57 multi-hop questions",
-      "split": "57 projection-survivor questions",
-      "protocol_version": "paper-v1-bm25",
+      "task": "Evidence discovery over the independent 553M-document ClimbMix corpus",
+      "split": "57 projection-survivor questions on ClimbMix (553M docs); PIIKA + Pyserini BM25",
+      "protocol_version": "paper-v1-climbmix-553m-bm25",
       "metric": {
         "id": "evidence-recall",
         "family": "recall",
@@ -31,40 +35,41 @@
       },
       "entries": [
         {
-          "id": "query-built",
-          "method": "Query-built corpus",
-          "model": "GPT-5.6 Sol",
-          "score": 84.3,
-          "date": "2026-08-18",
-          "source": "https://arxiv.org/abs/2608.20317",
-          "budget": "mean 60.2 retrieval calls",
-          "model_id": "gpt-5-6-sol",
-          "method_name": "Query-built corpus",
-          "source_kind": "benchmark-paper"
-        },
-        {
-          "id": "independent-553m",
-          "method": "Independent 553M-document corpus",
+          "id": "gpt-5-6-sol",
+          "method": "PIIKA + Pyserini BM25",
           "model": "GPT-5.6 Sol",
           "score": 21.4,
           "date": "2026-08-18",
           "source": "https://arxiv.org/abs/2608.20317",
           "budget": "mean 98.3 retrieval calls",
           "model_id": "gpt-5-6-sol",
-          "method_name": "Independent 553M-document corpus",
+          "method_name": "PIIKA + Pyserini BM25",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemma-4-31b",
+          "method": "PIIKA + Pyserini BM25",
+          "model": "Gemma 4 31B IT",
+          "score": 2.8,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/abs/2608.20317",
+          "budget": "mean 23.4 retrieval calls",
+          "model_id": "gemma-4-31b",
+          "method_name": "PIIKA + Pyserini BM25",
           "source_kind": "benchmark-paper"
         }
       ]
     },
     {
-      "track_id": "answer-accuracy",
+      "track_id": "climbmix-553m-answer-accuracy",
+      "primary": false,
       "label": {
-        "zh": "跨语料回答准确率",
-        "en": "Cross-corpus answer accuracy"
+        "zh": "ClimbMix 553M 独立语料 · 回答准确率",
+        "en": "ClimbMix 553M independent corpus · Answer accuracy"
       },
-      "task": "Final-answer accuracy for the same 57 questions",
-      "split": "57 projection-survivor questions",
-      "protocol_version": "paper-v1-bm25",
+      "task": "Final-answer accuracy over the independent 553M-document ClimbMix corpus",
+      "split": "57 projection-survivor questions on ClimbMix (553M docs); PIIKA + Pyserini BM25",
+      "protocol_version": "paper-v1-climbmix-553m-bm25",
       "metric": {
         "id": "answer-accuracy",
         "family": "accuracy",
@@ -83,25 +88,186 @@
       },
       "entries": [
         {
-          "id": "query-built",
-          "method": "Query-built corpus",
-          "model": "GPT-5.6 Sol",
-          "score": 86,
-          "date": "2026-08-18",
-          "source": "https://arxiv.org/abs/2608.20317",
-          "model_id": "gpt-5-6-sol",
-          "method_name": "Query-built corpus",
-          "source_kind": "benchmark-paper"
-        },
-        {
-          "id": "independent-553m",
-          "method": "Independent 553M-document corpus",
+          "id": "gpt-5-6-sol",
+          "method": "PIIKA + Pyserini BM25",
           "model": "GPT-5.6 Sol",
           "score": 80.7,
           "date": "2026-08-18",
           "source": "https://arxiv.org/abs/2608.20317",
           "model_id": "gpt-5-6-sol",
-          "method_name": "Independent 553M-document corpus",
+          "method_name": "PIIKA + Pyserini BM25",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemma-4-31b",
+          "method": "PIIKA + Pyserini BM25",
+          "model": "Gemma 4 31B IT",
+          "score": 15.8,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/abs/2608.20317",
+          "model_id": "gemma-4-31b",
+          "method_name": "PIIKA + Pyserini BM25",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "query-built-control-evidence-recall",
+      "primary": false,
+      "label": {
+        "zh": "查询构建语料对照（原 BrowseComp-Plus 57 题）· Evidence Recall",
+        "en": "Query-built corpus control (original BrowseComp-Plus, 57 items) · Evidence recall"
+      },
+      "task": "Paired evidence-discovery control on the original 100K query-built BrowseComp-Plus corpus",
+      "split": "57 projection-survivor questions on original query-built BrowseComp-Plus corpus",
+      "protocol_version": "paper-v1-query-built-control-bm25",
+      "metric": {
+        "id": "evidence-recall",
+        "family": "recall",
+        "label": "Evidence recall",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "reference_target": {
+          "value": 100,
+          "type": "metric-ceiling",
+          "source": "https://arxiv.org/abs/2608.20317"
+        }
+      },
+      "entries": [
+        {
+          "id": "gpt-5-6-sol",
+          "method": "PIIKA + Pyserini BM25 (query-built control)",
+          "model": "GPT-5.6 Sol",
+          "score": 84.3,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/abs/2608.20317",
+          "budget": "mean 60.2 retrieval calls",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "PIIKA + Pyserini BM25 (query-built control)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemma-4-31b",
+          "method": "PIIKA + Pyserini BM25 (query-built control)",
+          "model": "Gemma 4 31B IT",
+          "score": 24.9,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/abs/2608.20317",
+          "budget": "mean 24.5 retrieval calls",
+          "model_id": "gemma-4-31b",
+          "method_name": "PIIKA + Pyserini BM25 (query-built control)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "query-built-control-answer-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "查询构建语料对照（原 BrowseComp-Plus 57 题）· 回答准确率",
+        "en": "Query-built corpus control (original BrowseComp-Plus, 57 items) · Answer accuracy"
+      },
+      "task": "Paired final-answer accuracy control on the original 100K query-built BrowseComp-Plus corpus",
+      "split": "57 projection-survivor questions on original query-built BrowseComp-Plus corpus",
+      "protocol_version": "paper-v1-query-built-control-bm25",
+      "metric": {
+        "id": "answer-accuracy",
+        "family": "accuracy",
+        "label": "Answer accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "reference_target": {
+          "value": 100,
+          "type": "metric-ceiling",
+          "source": "https://arxiv.org/abs/2608.20317"
+        }
+      },
+      "entries": [
+        {
+          "id": "gpt-5-6-sol",
+          "method": "PIIKA + Pyserini BM25 (query-built control)",
+          "model": "GPT-5.6 Sol",
+          "score": 86.0,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/abs/2608.20317",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "PIIKA + Pyserini BM25 (query-built control)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemma-4-31b",
+          "method": "PIIKA + Pyserini BM25 (query-built control)",
+          "model": "Gemma 4 31B IT",
+          "score": 26.3,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/abs/2608.20317",
+          "model_id": "gemma-4-31b",
+          "method_name": "PIIKA + Pyserini BM25 (query-built control)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "closed-book-57-answer-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "无工具闭卷对照（57 题投影子集）· 回答准确率",
+        "en": "Closed-book control (57 projected items, no tools) · Answer accuracy"
+      },
+      "task": "Parametric-only closed-book answering on the 57 projected items with all retrieval tools disabled",
+      "split": "57 projection-survivor questions; tools disabled (Table 2)",
+      "protocol_version": "paper-v1-table2-closed-book-57",
+      "metric": {
+        "id": "answer-accuracy",
+        "family": "accuracy",
+        "label": "Answer accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "gpt-5-6-sol",
+          "method": "Closed-book (no tools)",
+          "model": "GPT-5.6 Sol",
+          "score": 70.2,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/abs/2608.20317",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Closed-book (no tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemma-4-31b",
+          "method": "Closed-book (no tools)",
+          "model": "Gemma 4 31B IT",
+          "score": 1.8,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/abs/2608.20317",
+          "model_id": "gemma-4-31b",
+          "method_name": "Closed-book (no tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-5-9b",
+          "method": "Closed-book (no tools)",
+          "model": "Qwen3.5-9B",
+          "score": 0.0,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/abs/2608.20317",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Closed-book (no tools)",
           "source_kind": "benchmark-paper"
         }
       ]

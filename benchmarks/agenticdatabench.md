@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-07†` |
 | **核心考察** | 用细粒度技能分类检查真实数据科学工作流的覆盖情况。 |
 | **评测维度** | `端到端分析` · `业务语义与交付` · `轨迹质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.01647) · [📊 结构化结果 JSON](../data/results/agenticdatabench.json) · [📚 引用 11](https://www.semanticscholar.org/paper/737422a2cb857d6f59da6d51036d7ec14fc73fe6) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.01647) · [📊 结构化结果 JSON](../data/results/agenticdatabench.json) · [📚 引用 10](https://openalex.org/W7167280388) |
 | **相关评测** | [Data Exploration Benchmark](data-exploration-benchmark.md) · [DataClawBench](dataclawbench.md) · [DSGym](dsgym.md) · [StatABench](statabench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -23,10 +23,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agenticdatabench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agenticdatabench-light.svg" />
-  <img alt="AgenticDataBench 主轨道成绩对比图（Overall accuracy）" src="../assets/charts/agenticdatabench-light.svg" width="100%" />
+  <img alt="AgenticDataBench 主轨道成绩对比图（TestSet accuracy）" src="../assets/charts/agenticdatabench-light.svg" width="100%" />
 </picture>
 
-<sub>Overall accuracy (%) · 12 条已记录结果 · 3 个骨干模型 · 已记录最佳：49.39%（Codex / Kimi-K2.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/agenticdatabench.json)</sub>
+<sub>TestSet accuracy (%) · 41 条已记录结果 · 5 个骨干模型 · 已记录最佳：48.29%（AiWork / GLM-5.3-Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/agenticdatabench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

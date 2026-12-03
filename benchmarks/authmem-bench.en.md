@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-03†` |
 | **Core Focus** | Paired evaluation of whether persistent-memory consolidation preserves source authority rather than laundering low-authority content into reusable instructions or user facts. |
 | **Evaluation Facets** | `Memory-driven action` · `Lifecycle integrity` · `Robustness and safety` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.01679) · [📊 Results JSON](../data/results/authmem-bench.json) · [📚 Citations: 17](https://www.semanticscholar.org/paper/894ed3025871787dda5e5128720784e68aa43bd0) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.01679) · [📊 Results JSON](../data/results/authmem-bench.json) · [📚 Citations: 19](https://openalex.org/W7172446784) |
 | **Related Benchmarks** | [The Compaction Cliff](compaction-cliff.en.md) · [EAL-Bench](eal-bench.en.md) · [InjecMEM](injecmem.en.md) · [MemEvoBench](memevobench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -23,10 +23,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/authmem-bench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/authmem-bench-light.svg" />
-  <img alt="AuthMem-Bench primary-track score comparison chart (Upgrade-all (%))" src="../assets/charts/authmem-bench-light.svg" width="100%" />
+  <img alt="AuthMem-Bench primary-track score comparison chart (Upgrade-all laundering rate (%))" src="../assets/charts/authmem-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Upgrade-all (%) · 13 recorded entries · Best recorded: 55.8% (Marked) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/authmem-bench.json)</sub>
+<sub>Upgrade-all laundering rate (%) ↓ · 13 recorded entries · 1 backbone model · Best recorded: 9.9% (Marked + source-aware writing) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/authmem-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

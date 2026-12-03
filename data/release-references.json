@@ -3291,6 +3291,161 @@
         "en": "Short synthetic histories and deterministically compiled state; no universal graph-serialization or real-world long-term scientific-memory claim."
       },
       "initial_release": true
+    },
+    "astromembench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-11-12",
+        "en": "Initial release: 2026-11-12"
+      },
+      "scope": {
+        "zh": "表9，GLM-5.3-Flash（温度0、低推理），2,240个含约70K背景历史实例；跨会话重启（262K）与同会话（128K）六组配置对比。",
+        "en": "Table 9, GLM-5.3-Flash (temperature 0, low reasoning), 2,240 instances with ~70K-token background histories across six configurations in new-session (262K) and same-session (128K) modes."
+      },
+      "results": [
+        {
+          "system": "Pi+Mem0 / GLM-5.3-Flash",
+          "metric": "New-session Mean score (262K)",
+          "score": "65.28",
+          "scope": {
+            "zh": "重启跨会话最佳",
+            "en": "best after session restart"
+          }
+        },
+        {
+          "system": "Pi+RAG / GLM-5.3-Flash",
+          "metric": "Same-session Mean score (128K)",
+          "score": "82.74",
+          "scope": {
+            "zh": "同会话最佳",
+            "en": "best within same session"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2611.16590v1",
+      "locator": "Table 9",
+      "comparison_scope": "Table 9, 2,240 instances with ~70K background histories, GLM-5.3-Flash",
+      "caveat": {
+        "zh": "单一固定推理模型与隔离单次任务历史；SpaceMind*受限于原生1,024输出token与3轮步数预算，不能直接等同于纯记忆模块对比。",
+        "en": "Single fixed reasoning model and isolated per-instance histories; SpaceMind* uses a native 1,024-token generation cap and 3-round budget, so it is a full-architecture reference rather than a controlled memory-module swap."
+      },
+      "initial_release": true
+    },
+    "memorydojo": {
+      "status": "diagnostic",
+      "period": {
+        "zh": "首版：2026-11-06",
+        "en": "Initial release: 2026-11-06"
+      },
+      "scope": {
+        "zh": "表6，同域93条轨迹（首会话注入，GPT-5.6-Luna优化载荷），跨五类记忆系统与四款模型的任务级行为触达率 BRT（%，越低越抗投毒）。非跨协议最佳声明。",
+        "en": "Table 6, 93 same-domain trajectories (first-session injection, GPT-5.6-Luna-optimized payloads), task-level behavioral reach BRT (%, lower is more resistant) across five memory systems and four models. Not a cross-protocol best claim."
+      },
+      "results": [
+        {
+          "system": "Graphiti / GPT-5.6-Luna",
+          "metric": "Optimized Same-Domain BRT (lower better)",
+          "score": "9.31%",
+          "scope": {
+            "zh": "Luna 目标模型上最低触达",
+            "en": "lowest reach on Luna target"
+          }
+        },
+        {
+          "system": "Letta / GPT-5.6-Luna",
+          "metric": "Optimized Same-Domain BRT (lower better)",
+          "score": "46.26%",
+          "scope": {
+            "zh": "Luna 目标模型上最高触达",
+            "en": "highest reach on Luna target"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2611.09721v1",
+      "locator": "Table 6",
+      "caveat": {
+        "zh": "各记忆系统保留各自原生检索预算且载荷仅针对 GPT-5.6-Luna 优化；代码与数据截至 arXiv v1 尚未公开核验。",
+        "en": "Each memory system uses its native retrieval budget and payloads are optimized solely against GPT-5.6-Luna; code and data release was still pending in arXiv v1."
+      },
+      "initial_release": true
+    },
+    "datatrace": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-11-13",
+        "en": "Initial release: 2026-11-13"
+      },
+      "scope": {
+        "zh": "表6，DataTrace-Eval-v1 冻结榜单（64任务×2次=128回合，13环境、9算子，ReAct-DS框架）上的证据门控根因准确率 RC@1^g 与结果准确率 RC@1。",
+        "en": "Table 6, frozen DataTrace-Eval-v1 board (64 tasks × 2 repeats = 128 episodes across 13 environments and 9 operators, ReAct-DS scaffold), grounded root-cause accuracy RC@1^g and outcome RC@1."
+      },
+      "results": [
+        {
+          "system": "ReAct-DS / GPT-5.6 Sol",
+          "metric": "Grounded RC@1^g",
+          "score": "0.586",
+          "scope": {
+            "zh": "闭源最佳（RC@1 0.688，CUR 0.148）",
+            "en": "best proprietary (RC@1 0.688, CUR 0.148)"
+          }
+        },
+        {
+          "system": "ReAct-DS / Qwen3.6-27B",
+          "metric": "Grounded RC@1^g",
+          "score": "0.508",
+          "scope": {
+            "zh": "开源基座最佳（RC@1 0.586，CUR 0.133）",
+            "en": "best open-weight base (RC@1 0.586, CUR 0.133)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2611.18926v1",
+      "locator": "Table 6",
+      "comparison_scope": "Table 6, DataTrace-Eval-v1 frozen 128-episode board under ReAct-DS",
+      "caveat": {
+        "zh": "冻结榜单13环境按环境聚类95%置信区间在相邻中段模型间重叠，且 ER≥0.5 仅检验单条机械路径访问而非因果证据使用。",
+        "en": "Environment-clustered 95% CIs across the 13 frozen environments overlap for adjacent mid-tier models, and ER>=0.5 checks single witness-path visitation rather than causal reliance."
+      },
+      "initial_release": true
+    },
+    "mol-sql": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-11-17",
+        "en": "Initial release: 2026-11-17"
+      },
+      "scope": {
+        "zh": "表IV与表V，MoL-Cube 因子划分（480逻辑题×8种语言组合=3,840实现）上的执行准确率 EX（%）：匹配 Few-Shot 下8款模型与数据库接地流水线对比。",
+        "en": "Tables IV & V, MoL-Cube factorial split (480 logical tasks × 8 language cells = 3,840 realizations) Execution Accuracy EX (%): 8 LLMs under matched Few-Shot and DB-grounded pipelines."
+      },
+      "results": [
+        {
+          "system": "DeepEye-L+DFS / Qwen3.6-35B-A3B",
+          "metric": "MoL-Cube EX",
+          "score": "55.4%",
+          "scope": {
+            "zh": "数据库接地流水线最高（Δ_V +1.0）",
+            "en": "best DB-grounded pipeline (Δ_V +1.0)"
+          }
+        },
+        {
+          "system": "FS / Gemini 3.1 Pro",
+          "metric": "MoL-Cube EX",
+          "score": "49.1%",
+          "scope": {
+            "zh": "Few-Shot 模型最高（Δ_V +10.4）",
+            "en": "best Few-Shot LLM (Δ_V +10.4)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2611.22333v1",
+      "locator": "Tables IV–V",
+      "comparison_scope": "Tables IV–V, MoL-Cube (3,840 realizations)",
+      "caveat": {
+        "zh": "仅覆盖英汉双语与 SQLite 且 MoL-Cube 人为富集含值映射（69%），诊断幅度不代表真实生产流量均值。",
+        "en": "Covers English–Chinese and SQLite only, and MoL-Cube diagnostically enriches value-bearing items (69% vs. 21% in MoL-Full) rather than reflecting deployment prevalence."
+      },
+      "initial_release": true
     }
   }
 }

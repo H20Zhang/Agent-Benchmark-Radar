@@ -16,7 +16,7 @@
 | **Core Focus** | Evaluates short-term retention and cross-session experience reuse through executable mobile GUI tasks spanning steps, applications, and repeated attempts. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Conversation and long histories` · `Databases and tables` · `Multimodal and GUI` · `Execution success` · `Trajectory quality` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.06075) · [💻 Code](https://github.com/lgy0404/MemGUI-Bench) · [📦 Data](https://huggingface.co/datasets/lgy0404/MemGUI-Bench) · [📊 Results JSON](../data/results/memgui-bench.json) · [📚 Citations: 27](https://www.semanticscholar.org/paper/5b037191c54cab52e9df3aadba62c140fdf4a51d) |
-| **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [Agent Memory Bench (coding agents)](agent-memory-bench-coding.en.md) · [MEMLENS](memlens.en.md) · [MemoryArena](memoryarena.en.md) |
+| **Related Benchmarks** | [AstroMemBench](astromembench.en.md) · [MemoryDojo](memorydojo.en.md) · [EAL-Bench](eal-bench.en.md) · [Agent Memory Bench (coding agents)](agent-memory-bench-coding.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="MemGUI-Bench primary-track score comparison chart (SR@1 (%))" src="../assets/charts/memgui-bench-light.svg" width="100%" />
 </picture>
 
-<sub>SR@1 (%) · 10 recorded entries · Best recorded: 32.8% (M3A) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memgui-bench.json)</sub>
+<sub>SR@1 (%) · 10 recorded entries · 1 backbone model · Best recorded: 32.8% (M3A / Gemini 2.5 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memgui-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

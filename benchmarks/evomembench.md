@@ -15,8 +15,8 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-05-18†` |
 | **核心考察** | 在回合内与跨回合、知识型与执行型两条轴上统一比较记忆系统。 |
 | **评测维度** | `记忆驱动行动` · `文档与语料库` · `网页与实时搜索` · `回答质量` · `执行成功` · `轨迹质量` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.18421) · [💻 代码](https://github.com/DSAIL-Memory/EvoMemBench) · [📊 结构化结果 JSON](../data/results/evomembench.json) · [📚 引用 23](https://www.semanticscholar.org/paper/7fd669266b5a08fcfbf2a5838c68e14590ac9eb0) |
-| **相关评测** | [MemoryArena](memoryarena.md) · [AMA-Bench](ama-bench.md) · [The Compaction Cliff](compaction-cliff.md) · [MemEvoBench](memevobench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.18421) · [💻 代码](https://github.com/DSAIL-Memory/EvoMemBench) · [📊 结构化结果 JSON](../data/results/evomembench.json) · [📚 引用 27](https://openalex.org/W7161724420) |
+| **相关评测** | [MemoryArena](memoryarena.md) · [AstroMemBench](astromembench.md) · [AMA-Bench](ama-bench.md) · [The Compaction Cliff](compaction-cliff.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="EvoMemBench 主轨道成绩对比图（EventQA accuracy %）" src="../assets/charts/evomembench-light.svg" width="100%" />
 </picture>
 
-<sub>EventQA accuracy % · 18 条已记录结果 · 1 个骨干模型 · 已记录最佳：91.2%（A-MEM） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/evomembench.json)</sub>
+<sub>EventQA accuracy % · 18 条已记录结果 · 1 个骨干模型 · 已记录最佳：91.2%（A-MEM / DeepSeek-V3.2） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/evomembench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

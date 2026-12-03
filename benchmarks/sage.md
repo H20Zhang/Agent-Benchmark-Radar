@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-02-05†` |
 | **核心考察** | 考察深度研究智能体在受控科学论文库中的定向找文与开放式文献搜集。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `文档与语料库` · `代码与研究仓库` · `检索质量` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.05975) · [💻 代码](https://github.com/HughieHu/Sage) · [📊 结构化结果 JSON](../data/results/sage.json) · [📚 引用 9](https://www.semanticscholar.org/paper/9ca391c5c9e7a7f482408a405f1eeea7dd2c02b7) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.05975) · [💻 代码](https://github.com/HughieHu/Sage) · [📊 结构化结果 JSON](../data/results/sage.json) · [📚 引用 22](https://openalex.org/W7127882076) |
 | **相关评测** | [Bright-Pro](bright-pro.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [MC-Search](mc-search.md) · [MERRIN](merrin.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="SAGE 主轨道成绩对比图（Short EM）" src="../assets/charts/sage-light.svg" width="100%" />
 </picture>
 
-<sub>Short EM (%) · 5 条已记录结果 · 已记录最佳：81.2%（BM25） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/sage.json)</sub>
+<sub>Short EM (%) · 8 条已记录结果 · 1 个骨干模型 · 已记录最佳：81.2%（BM25 / DR Tulu） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/sage.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

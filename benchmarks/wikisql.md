@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🧩 先驱 (Precursor) · `2017-08†` |
 | **核心考察** | 根据自然语言问题，在单个 Wikipedia 表格上生成可执行 SQL。 |
 | **评测维度** | `Text-to-SQL` · `数据库与表格` · `回答质量` · `执行成功` · `确定性指标` · `可执行验证` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/1709.00103) · [📊 结构化结果 JSON](../data/results/wikisql.json) · [📚 引用 1,771](https://www.semanticscholar.org/paper/cbd569036fc72ae7ff747350b91816440282596b) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/1709.00103) · [📊 结构化结果 JSON](../data/results/wikisql.json) · [📚 引用 1,966](https://openalex.org/W2751448157) |
 | **相关评测** | [DS-1000](ds-1000.md) · [Spider](spider.md) · [DA-Code](da-code.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="WikiSQL 主轨道成绩对比图（Test execution accuracy）" src="../assets/charts/wikisql-light.svg" width="100%" />
 </picture>
 
-<sub>Test execution accuracy (%) · 10 条已记录结果 · 已记录最佳：93%（SeaD + Execution-Guided Decoding） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/wikisql.json)</sub>
+<sub>Test execution accuracy (%) · 10 条已记录结果 · 已记录最佳：93%（SeaD + Execution-Guided Decoding / BART-large） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/wikisql.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

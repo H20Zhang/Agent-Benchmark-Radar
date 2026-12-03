@@ -26,7 +26,7 @@
   <img alt="DSAEval primary-track score comparison chart (Mean overall score (0–10))" src="../assets/charts/dsaeval-light.svg" width="100%" />
 </picture>
 
-<sub>Mean overall score (0–10) · 2 recorded entries · 2 backbone models · Best recorded: 8.164 (overall / Claude Sonnet 4.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dsaeval.json)</sub>
+<sub>Mean overall score (0–10) · 6 recorded entries · 4 backbone models · Best recorded: 8.164 (DSAEval notebook agent / Claude Sonnet 4.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dsaeval.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

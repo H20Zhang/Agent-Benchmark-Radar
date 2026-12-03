@@ -28,7 +28,7 @@
   <img alt="DA-Code primary-track score comparison chart (Mixed Total score)" src="../assets/charts/da-code-light.svg" width="100%" />
 </picture>
 
-<sub>Mixed Total score · 7 recorded entries · 7 backbone models · Best recorded: 30.5 (DA-Agent / GPT-4) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/da-code.json)</sub>
+<sub>Mixed Total score · 19 recorded entries · 9 backbone models · Best recorded: 52.9 (RADAR / DeepSeek-V4-Flash) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/da-code.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-03-05†` |
 | **Core Focus** | Evaluates whether coding agents can reliably produce valid, competitive tabular-ML submissions under fixed wall-clock budgets and hidden labels. |
 | **Evaluation Facets** | `End-to-end analytics` · `ML engineering` · `Business semantics and delivery` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.05764) · [💻 Code](https://github.com/MykolaPinchuk/TML-bench) · [📊 Results JSON](../data/results/tml-bench.json) · [📚 Citations: 3](https://www.semanticscholar.org/paper/83d1649c2fb9e8ea0d8d6e2eb4071a6aeceb6163) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.05764) · [💻 Code](https://github.com/MykolaPinchuk/TML-bench) · [📊 Results JSON](../data/results/tml-bench.json) · [📚 Citations: 4](https://openalex.org/W7134250124) |
 | **Related Benchmarks** | [DSGym](dsgym.en.md) · [DeltaML-Bench](deltaml-bench.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [DA-Code](da-code.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="TML-Bench primary-track score comparison chart (RMSE)" src="../assets/charts/tml-bench-light.svg" width="100%" />
 </picture>
 
-<sub>RMSE ↓ · 4 recorded entries · 2 backbone models · Best recorded: 0.0655 RMSE (1200 s / MiniMax-M2.1) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/tml-bench.json)</sub>
+<sub>RMSE ↓ · 4 recorded entries · 2 backbone models · Best recorded: 0.0655 RMSE (Kilo Code (1200 s, XGBoost prompt) / MiniMax-M2.1) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/tml-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -1,7 +1,7 @@
 {
   "benchmark_id": "memfusebench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -46,8 +46,9 @@
           "source": "https://arxiv.org/pdf/2608.18704v1",
           "source_locator": "Table 2, GPT-4.1 Mini block",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Naive RAG"
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Naive RAG",
+          "model": "GPT-4.1-mini"
         },
         {
           "id": "evermemos",
@@ -57,8 +58,9 @@
           "source": "https://arxiv.org/pdf/2608.18704v1",
           "source_locator": "Table 2, GPT-4.1 Mini block",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "EverMemOS"
+          "model_id": "gpt-4-1-mini",
+          "method_name": "EverMemOS",
+          "model": "GPT-4.1-mini"
         },
         {
           "id": "memfuse",
@@ -68,19 +70,21 @@
           "source": "https://arxiv.org/pdf/2608.18704v1",
           "source_locator": "Table 2, GPT-4.1 Mini block",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "MemFuse"
+          "model_id": "gpt-4-1-mini",
+          "method_name": "MemFuse",
+          "model": "GPT-4.1-mini"
         },
         {
           "id": "long-context",
-          "method": "Long context",
+          "method": "Long-Context",
           "score": 0.5223,
           "date": "2026-07-21",
           "source": "https://arxiv.org/pdf/2608.18704v1",
           "source_locator": "Table 2, GPT-4.1 Mini block",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Long context"
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Long-Context",
+          "model": "GPT-4.1-mini"
         }
       ]
     },
@@ -99,7 +103,11 @@
         "family": "quality",
         "label": "Overall checklist score",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
       },
       "conditions": {
         "zh": "同357题，Gemini3.1 Flash Lite，最终20条，GPT-4.1 Mini裁判；0–1逐题覆盖均值。单项删组件，不保证调用/token成本相同；无区间。",
@@ -118,52 +126,57 @@
           "source": "https://arxiv.org/pdf/2608.18704v1",
           "source_locator": "Figure 4 and ablation discussion",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "MemFuse"
+          "model_id": "gemini-3-1-flash-lite",
+          "method_name": "MemFuse",
+          "model": "Gemini 3.1 Flash-Lite"
         },
         {
           "id": "without-agentic-retrieval",
-          "method": "Without agentic retrieval",
+          "method": "MemFuse (w/o agentic retrieval)",
           "score": 0.3662,
           "date": "2026-07-21",
           "source": "https://arxiv.org/pdf/2608.18704v1",
           "source_locator": "Figure 4 and ablation discussion",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Without agentic retrieval"
+          "model_id": "gemini-3-1-flash-lite",
+          "method_name": "MemFuse (w/o agentic retrieval)",
+          "model": "Gemini 3.1 Flash-Lite"
         },
         {
           "id": "without-retrieval-constraints",
-          "method": "Without retrieval constraints",
+          "method": "MemFuse (w/o retrieval constraints)",
           "score": 0.4185,
           "date": "2026-07-21",
           "source": "https://arxiv.org/pdf/2608.18704v1",
           "source_locator": "Figure 4 and ablation discussion",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Without retrieval constraints"
+          "model_id": "gemini-3-1-flash-lite",
+          "method_name": "MemFuse (w/o retrieval constraints)",
+          "model": "Gemini 3.1 Flash-Lite"
         },
         {
           "id": "without-graph",
-          "method": "Without graph",
+          "method": "MemFuse (w/o graph)",
           "score": 0.4514,
           "date": "2026-07-21",
           "source": "https://arxiv.org/pdf/2608.18704v1",
           "source_locator": "Figure 4 and ablation discussion",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Without graph"
+          "model_id": "gemini-3-1-flash-lite",
+          "method_name": "MemFuse (w/o graph)",
+          "model": "Gemini 3.1 Flash-Lite"
         },
         {
           "id": "without-fused-memory",
-          "method": "Without fused memory",
+          "method": "MemFuse (w/o fused memory)",
           "score": 0.4618,
           "date": "2026-07-21",
           "source": "https://arxiv.org/pdf/2608.18704v1",
           "source_locator": "Figure 4 and ablation discussion",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Without fused memory"
+          "model_id": "gemini-3-1-flash-lite",
+          "method_name": "MemFuse (w/o fused memory)",
+          "model": "Gemini 3.1 Flash-Lite"
         }
       ]
     }

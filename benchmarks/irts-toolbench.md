@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-06-13†` |
 | **核心考察** | 在异步、缺失且采样频率不一的非规则时间序列上选择工具并完成可核验问答。 |
 | **评测维度** | `端到端分析` · `回答质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.15107) · [💻 代码](https://github.com/SanhornC/IRTS-ToolBench) · [📊 结构化结果 JSON](../data/results/irts-toolbench.json) · [📚 引用 2](https://www.semanticscholar.org/paper/db7f79b56c8dbb846510867063c07a20bdd29b23) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.15107) · [💻 代码](https://github.com/SanhornC/IRTS-ToolBench) · [📊 结构化结果 JSON](../data/results/irts-toolbench.json) · [📚 引用 2](https://openalex.org/W7164939494) |
 | **相关评测** | [DA-Code](da-code.md) · [DataClawBench](dataclawbench.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [StatABench](statabench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="IRTS-ToolBench 主轨道成绩对比图（Overall accuracy (%)）" src="../assets/charts/irts-toolbench-light.svg" width="100%" />
 </picture>
 
-<sub>Overall accuracy (%) · 4 条已记录结果 · 2 个骨干模型 · 已记录最佳：78.59%（Without tools / Qwen3.6-27B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/irts-toolbench.json)</sub>
+<sub>Overall accuracy (%) · 4 条已记录结果 · 2 个骨干模型 · 已记录最佳：78.59%（Zero-shot without tools / Qwen3.6-27B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/irts-toolbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

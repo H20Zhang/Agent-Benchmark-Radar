@@ -1,23 +1,23 @@
 {
   "benchmark_id": "dataclawbench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全 OpenClaw 运行框架并保留原始口径、分母与推理强度差异；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, backfilling the OpenClaw harness while preserving per-track protocols, denominators, and unmatched reasoning-effort settings."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "结果与过程的不同测量对象（选取结果）",
-        "en": "Selected outcome and process measures with different populations"
+        "zh": "v3 全部 492 题（OpenClaw）· 准确率（%）",
+        "en": "All 492 v3 tasks (OpenClaw) · Acc (%)"
       },
       "task": "Evaluates exploratory financial analysis when agents receive little prior guidance and must find, understand, and reason across unfamiliar noisy data before producing verifiable conclusions.",
-      "split": "Tables 4–5, p. 6; equations 1–2, p. 3; Appendix A Table 7, p. 12; Appendix E, pp. 20–21",
-      "protocol_version": "arXiv 2605.02503v3 · 2026-05-27 · Tables 4–5, p. 6; equations 1–2, p. 3; Appendix A Table 7, p. 12; Appendix E, pp. 20–21",
+      "split": "All 492 v3 tasks (131 easy, 286 medium, 75 hard)",
+      "protocol_version": "arXiv 2605.02503v3 · 2026-05-27 · Tables 4–5, p. 6; Appendix A Table 7, p. 12; Appendix E, pp. 20–21",
       "metric": {
         "id": "acc",
         "family": "accuracy",
@@ -30,49 +30,52 @@
         ]
       },
       "conditions": {
-        "zh": "v3 全部 492 题；Acc 对题内分项先平均；EE 只在该模型答对题上算，GPR/TPE 只在其答错题上算，具体子集数量未单独给出；GLM-5 裁判、γ=0.9、OpenClaw 每题1,200秒；不同模型推理设置不相同。",
-        "en": "All 492 v3 tasks; Acc averages within-task parts; EE uses each model’s correct tasks, while GPR/TPE use its incorrect tasks, whose exact counts are not separately given; GLM-5 judge, γ=0.9, OpenClaw with 1,200 seconds per task; reasoning settings differ by model."
+        "zh": "v3 全部 492 题；Acc 由 GLM-5 裁判按题内子项平均；统一运行于 OpenClaw 只读 Docker 工作区（每题 1,200 秒）；不同模型推理强度未配平（GPT-5.4 关闭思考，Claude 与 Gemini 为高推理档）。",
+        "en": "All 492 v3 tasks; Acc averages within-task sub-question scores judged by GLM-5; run under OpenClaw in read-only Docker workspaces (1,200 s/task); reasoning settings differ across models (GPT-5.4 thinking off vs. Claude/Gemini high reasoning effort)."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Tables 4–5, p. 6; equations 1–2, p. 3; Appendix A Table 7, p. 12; Appendix E, pp. 20–21），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 4–5, p. 6; equations 1–2, p. 3; Appendix A Table 7, p. 12; Appendix E, pp. 20–21); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 4–5, p. 6; Appendix A Table 7, p. 12），严格保留原表口径与条件。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 4–5, p. 6; Appendix A Table 7, p. 12); preserves reported conditions."
       },
       "entries": [
         {
           "id": "claude-opus-4-6",
-          "method": "Claude Opus 4.6",
-          "score": 63.4,
-          "date": "2026-05-04",
-          "source": "https://arxiv.org/pdf/2605.02503v3",
-          "source_locator": "Tables 4–5, p. 6; equations 1–2, p. 3; Appendix A Table 7, p. 12; Appendix E, pp. 20–21",
-          "source_kind": "benchmark-paper",
+          "method": "OpenClaw",
           "model": "Claude Opus 4.6",
+          "score": 63.4,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/pdf/2605.02503v3",
+          "source_locator": "Tables 4–5, p. 6; Appendix A Table 7, p. 12",
+          "source_kind": "benchmark-paper",
+          "conditions": "OpenClaw (1,200 s/task); high reasoning effort; EE 0.42, GPR 45.1%, TPE 0.59",
           "model_id": "claude-opus-4-6",
-          "method_name": "Direct / Base"
+          "method_name": "OpenClaw"
         },
         {
           "id": "gemini-3-1-pro-preview",
-          "method": "Gemini 3.1 Pro Preview",
-          "score": 45.8,
-          "date": "2026-05-04",
-          "source": "https://arxiv.org/pdf/2605.02503v3",
-          "source_locator": "Tables 4–5, p. 6; equations 1–2, p. 3; Appendix A Table 7, p. 12; Appendix E, pp. 20–21",
-          "source_kind": "benchmark-paper",
+          "method": "OpenClaw",
           "model": "Gemini 3.1 Pro Preview",
+          "score": 45.8,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/pdf/2605.02503v3",
+          "source_locator": "Tables 4–5, p. 6; Appendix A Table 7, p. 12",
+          "source_kind": "benchmark-paper",
+          "conditions": "OpenClaw (1,200 s/task); high reasoning effort; EE 0.32, GPR 33.6%, TPE 0.41",
           "model_id": "gemini-3-1-pro",
-          "method_name": "Direct / Base"
+          "method_name": "OpenClaw"
         },
         {
           "id": "gpt-5-4",
-          "method": "GPT-5.4",
-          "score": 23.4,
-          "date": "2026-05-04",
-          "source": "https://arxiv.org/pdf/2605.02503v3",
-          "source_locator": "Tables 4–5, p. 6; equations 1–2, p. 3; Appendix A Table 7, p. 12; Appendix E, pp. 20–21",
-          "source_kind": "benchmark-paper",
+          "method": "OpenClaw",
           "model": "GPT-5.4",
+          "score": 23.4,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/pdf/2605.02503v3",
+          "source_locator": "Tables 4–5, p. 6; Appendix A Table 7, p. 12",
+          "source_kind": "benchmark-paper",
+          "conditions": "OpenClaw (1,200 s/task); thinking disabled; EE 0.46, GPR 18.5%, TPE 0.75",
           "model_id": "gpt-5-4",
-          "method_name": "Direct / Base"
+          "method_name": "OpenClaw"
         }
       ]
     }

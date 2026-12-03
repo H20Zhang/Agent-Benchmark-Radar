@@ -23,10 +23,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/lit-ragbench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/lit-ragbench-light.svg" />
-  <img alt="LIT-RAGBench primary-track score comparison chart (Abstention accuracy)" src="../assets/charts/lit-ragbench-light.svg" width="100%" />
+  <img alt="LIT-RAGBench primary-track score comparison chart (Main mean accuracy)" src="../assets/charts/lit-ragbench-light.svg" width="100%" />
 </picture>
 
-<sub>Abstention accuracy · 5 recorded entries · 3 backbone models · Best recorded: 0.967 (Direct · Claude Sonnet 4) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/lit-ragbench.json)</sub>
+<sub>Main mean accuracy · 8 recorded entries · 3 backbone models · Best recorded: 0.839 (Direct · o4-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/lit-ragbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

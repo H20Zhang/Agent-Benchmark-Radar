@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-07-14†` |
 | **核心考察** | 在持续进行其他活动时，智能体能否保留延迟意图，并在正确线索或状态出现时执行。 |
 | **评测维度** | `长期召回` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.12385) · [📊 结构化结果 JSON](../data/results/pm-bench.json) · [📚 引用 9](https://www.semanticscholar.org/paper/94664cfa4222d559cd73a0fc936a1ec1adbd8677) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.12385) · [📊 结构化结果 JSON](../data/results/pm-bench.json) · [📚 引用 12](https://openalex.org/W7168413016) |
 | **相关评测** | [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) · [AMA-Bench](ama-bench.md) · [The Compaction Cliff](compaction-cliff.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="PM-Bench 主轨道成绩对比图（Macro Set-F1 (%)）" src="../assets/charts/pm-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Macro Set-F1 (%) · 12 条已记录结果 · 3 个骨干模型 · 已记录最佳：65.1%（Heartbeat (optional)） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/pm-bench.json)</sub>
+<sub>Macro Set-F1 (%) · 21 条已记录结果 · 3 个骨干模型 · 已记录最佳：65.1%（Heartbeat (optional)） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/pm-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -1,7 +1,11 @@
 {
   "benchmark_id": "crag",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-09-02",
+  "verified_at": "2026-12-03",
+  "comparability_notes": {
+    "zh": "KDD Cup 2024 CRAG Score = 准确率 − 幻觉率，理论值域为 [-1, 1]，其中 0.0 代表全部拒答（\"I don't know\"）的零净效用基线，1.0 代表 100% 正确。为避免按 [-1, 1] 线性映射把 0.0 拒答基线虚算成 50% 饱和度（从而把 0.309 虚高为 65.45%），此处省略对称负区间 range，使净进展诚实反映为 30.9%（frontier）。原论文 Table 5 的公开测试集准确率保留在独立非主轨道中。",
+    "en": "The KDD Cup 2024 CRAG Score (= accuracy − hallucination) theoretically spans [-1, 1], where 0.0 is the trivial abstention floor ('I don't know') and 1.0 is perfection. Range is omitted on the signed CRAG Score tracks so [-1, 1] normalization does not map trivial 0.0 abstention to 50% saturation (which previously inflated 0.309 to 65.45%), letting net utility above abstention register honestly at 30.9% (frontier). Paper Table 5 public-test accuracy is kept on a separate non-primary track."
+  },
   "tracks": [
     {
       "track_id": "kdd-cup-final-end-to-end",
@@ -18,36 +22,39 @@
         "family": "task-success",
         "label": "CRAG Score",
         "unit": "",
-        "direction": "higher",
-        "range": [
-          -1,
-          1
-        ]
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "CRAG Score = Accuracy − Hallucination（理论范围 [-1, 1]，0.0 为全部拒答基线，1.0 为满分）；冠军 db3 与亚军 APEX 的骨干模型分别核验自 arXiv:2410.00005 与 arXiv:2409.15337。",
+        "en": "CRAG Score = Accuracy − Hallucination (theoretical bounds [-1, 1], with 0.0 as trivial abstention and 1.0 as perfect); db3 and APEX backbones verified from arXiv:2410.00005 and arXiv:2409.15337."
       },
       "entries": [
         {
           "id": "db3",
           "method": "db3",
+          "model": "Llama-3-8B-Instruct",
           "score": 0.309,
           "date": "2024-06-26",
           "source": "https://www.aicrowd.com/challenges/meta-comprehensive-rag-benchmark-kdd-cup-2024/problems/meta-kdd-cup-24-crag-end-to-end-retrieval-augmented-generation/leaderboards?challenge_round_id=1360",
-          "model_id": null,
+          "model_id": "llama-3-8b",
           "method_name": "db3",
           "source_kind": "official-leaderboard"
         },
         {
           "id": "apex",
           "method": "APEX",
+          "model": "Llama-3-8B-Instruct",
           "score": 0.289,
           "date": "2024-06-26",
           "source": "https://www.aicrowd.com/challenges/meta-comprehensive-rag-benchmark-kdd-cup-2024/problems/meta-kdd-cup-24-crag-end-to-end-retrieval-augmented-generation/leaderboards?challenge_round_id=1360",
-          "model_id": null,
+          "model_id": "llama-3-8b",
           "method_name": "APEX",
           "source_kind": "official-leaderboard"
         },
         {
           "id": "dragonrangers",
           "method": "dRAGonRAnGers",
+          "model": "dRAGonRAnGers",
           "score": 0.205,
           "date": "2024-06-26",
           "source": "https://www.aicrowd.com/challenges/meta-comprehensive-rag-benchmark-kdd-cup-2024/problems/meta-kdd-cup-24-crag-end-to-end-retrieval-augmented-generation/leaderboards?challenge_round_id=1360",
@@ -72,42 +79,109 @@
         "family": "task-success",
         "label": "CRAG Score",
         "unit": "",
-        "direction": "higher",
-        "range": [
-          -1,
-          1
-        ]
+        "direction": "higher"
       },
       "entries": [
         {
           "id": "db3",
           "method": "db3",
+          "model": "Llama-3-8B-Instruct",
           "score": 0.297,
           "date": "2024-06-26",
           "source": "https://www.aicrowd.com/challenges/meta-comprehensive-rag-benchmark-kdd-cup-2024/problems/meta-kdd-cup-24-crag-knowledge-graph-and-web-retrieval/leaderboards?challenge_leaderboard_extra_id=1375&challenge_round_id=1359&post_challenge=false",
-          "model_id": null,
+          "model_id": "llama-3-8b",
           "method_name": "db3",
           "source_kind": "official-leaderboard"
         },
         {
           "id": "apex",
           "method": "APEX",
+          "model": "Llama-3-8B-Instruct",
           "score": 0.278,
           "date": "2024-06-26",
           "source": "https://www.aicrowd.com/challenges/meta-comprehensive-rag-benchmark-kdd-cup-2024/problems/meta-kdd-cup-24-crag-knowledge-graph-and-web-retrieval/leaderboards?challenge_leaderboard_extra_id=1375&challenge_round_id=1359&post_challenge=false",
-          "model_id": null,
+          "model_id": "llama-3-8b",
           "method_name": "APEX",
           "source_kind": "official-leaderboard"
         },
         {
           "id": "dragonrangers",
           "method": "dRAGonRAnGers",
+          "model": "dRAGonRAnGers",
           "score": 0.199,
           "date": "2024-06-26",
           "source": "https://www.aicrowd.com/challenges/meta-comprehensive-rag-benchmark-kdd-cup-2024/problems/meta-kdd-cup-24-crag-knowledge-graph-and-web-retrieval/leaderboards?challenge_leaderboard_extra_id=1375&challenge_round_id=1359&post_challenge=false",
           "model_id": null,
           "method_name": "dRAGonRAnGers",
           "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table-5-gpt4-turbo-public-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "原论文 Table 5 · GPT-4-Turbo 公开测试集准确率",
+        "en": "Paper Table 5 · GPT-4-Turbo public test accuracy"
+      },
+      "task": "Automatic-evaluation answer accuracy across CRAG Task 1/2/3 and LLM-only baselines",
+      "split": "1,335 public test questions; GPT-4 Turbo with 4,000 web tokens and 2,000 KG tokens (Table 5)",
+      "protocol_version": "arxiv-2406.04744v1-table-5-auto-eval",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "gpt4-turbo-task3",
+          "method": "Task 3 RAG (50 pages + KG)",
+          "model": "GPT-4-Turbo",
+          "score": 43.6,
+          "date": "2024-06-07",
+          "source": "https://arxiv.org/pdf/2406.04744v1",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Task 3 RAG (50 pages + KG)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt4-turbo-task2",
+          "method": "Task 2 RAG (5 pages + KG)",
+          "model": "GPT-4-Turbo",
+          "score": 41.3,
+          "date": "2024-06-07",
+          "source": "https://arxiv.org/pdf/2406.04744v1",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Task 2 RAG (5 pages + KG)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt4-turbo-task1",
+          "method": "Task 1 RAG (5 pages)",
+          "model": "GPT-4-Turbo",
+          "score": 35.9,
+          "date": "2024-06-07",
+          "source": "https://arxiv.org/pdf/2406.04744v1",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Task 1 RAG (5 pages)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt4-turbo-llm-only",
+          "method": "LLM-only (no retrieval)",
+          "model": "GPT-4-Turbo",
+          "score": 33.5,
+          "date": "2024-06-07",
+          "source": "https://arxiv.org/pdf/2406.04744v1",
+          "model_id": "gpt-4-turbo",
+          "method_name": "LLM-only (no retrieval)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

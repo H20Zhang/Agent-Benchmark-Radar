@@ -1,18 +1,310 @@
 {
   "benchmark_id": "memoryagentbench",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-09-02",
+  "verified_at": "2026-12-03",
+  "comparability_notes": {
+    "zh": "主轨道记录论文 v4 表 3 的四项核心能力（AR、TTL、LRU、SF）综合总分；FactConsolidation 仅为冲突消解（SF）子集，单跳高分（0.92）不代表全套件饱和。",
+    "en": "The primary track reports the 4-competency overall score (AR, TTL, LRU, SF) from v4 Table 3; FactConsolidation tracks measure only the Selective Forgetting sub-split and do not indicate full-suite saturation."
+  },
   "tracks": [
     {
-      "track_id": "factconsolidation-sh-gpt5mini",
+      "track_id": "paper-v4-overall-4-competencies",
       "primary": true,
       "label": {
-        "zh": "FactConsolidation · Single-hop · GPT-5-mini",
-        "en": "FactConsolidation · Single-hop · GPT-5-mini"
+        "zh": "全套件 4 能力综合总分（v4 Table 3）",
+        "en": "Full 4-competency overall score (v4 Table 3)"
       },
-      "task": "Memory consolidation and outdated-fact handling",
-      "split": "FactConsolidation single-hop; average across four context sizes",
-      "protocol_version": "MemoryAgentBench Substring Exact Match; GPT-5-mini backbone; verified result snapshot 2026-09-02",
+      "task": "Incremental multi-turn memory across Accurate Retrieval (AR), Test-Time Learning (TTL), Long-Range Understanding (LRU), and Selective Forgetting (SF)",
+      "split": "Full MemoryAgentBench (2,071 questions across 4 competencies; macro-average of AR, TTL, LRU, SF)",
+      "protocol_version": "arXiv:2507.05257v4 Table 3 (2026-06-28); RAG/Memory agents use GPT-4o-mini unless noted",
+      "metric": {
+        "id": "overall-score",
+        "family": "accuracy",
+        "label": "Overall Score",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "lc-gpt5-mini",
+          "method": "Long Context (400K)",
+          "model": "GPT-5-mini",
+          "score": 60.6,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-5-mini",
+          "method_name": "Long Context (400K)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lc-claude37",
+          "method": "Long Context (200K)",
+          "model": "Claude 3.7 Sonnet",
+          "score": 49.6,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "Long Context (200K)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lc-gpt4o",
+          "method": "Long Context (128K)",
+          "model": "GPT-4o",
+          "score": 48.8,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o",
+          "method_name": "Long Context (128K)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lc-gpt41-mini",
+          "method": "Long Context (1M)",
+          "model": "GPT-4.1-mini",
+          "score": 46.9,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Long Context (1M)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lc-gemini20-flash",
+          "method": "Long Context (1M)",
+          "model": "Gemini 2.0 Flash",
+          "score": 42.4,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gemini-2-0-flash",
+          "method_name": "Long Context (1M)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lc-gpt4o-mini",
+          "method": "Long Context (128K)",
+          "model": "GPT-4o-mini",
+          "score": 42.2,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Long Context (128K)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hipporag-v2",
+          "method": "HippoRAG-v2",
+          "model": "GPT-4o-mini",
+          "score": 41.6,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "HippoRAG-v2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bm25",
+          "method": "BM25",
+          "model": "GPT-4o-mini",
+          "score": 41.5,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "BM25",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-emb-4b",
+          "method": "Qwen3-Embedding-4B RAG",
+          "model": "GPT-4o-mini",
+          "score": 38.2,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Qwen3-Embedding-4B RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "text-embed-3-large",
+          "method": "Text-Embed-3-Large RAG",
+          "model": "GPT-4o-mini",
+          "score": 38.0,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Text-Embed-3-Large RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mirix-41mini",
+          "method": "MIRIX",
+          "model": "GPT-4.1-mini",
+          "score": 37.7,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "MIRIX",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "text-embed-3-small",
+          "method": "Text-Embed-3-Small RAG",
+          "model": "GPT-4o-mini",
+          "score": 37.1,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Text-Embed-3-Small RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memorag",
+          "method": "MemoRAG",
+          "model": "GPT-4o-mini",
+          "score": 30.9,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "MemoRAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "contriever",
+          "method": "Contriever RAG",
+          "model": "GPT-4o-mini",
+          "score": 29.8,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Contriever RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgpt",
+          "method": "MemGPT",
+          "model": "GPT-4o-mini",
+          "score": 28.3,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "MemGPT",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "raptor",
+          "method": "RAPTOR",
+          "model": "GPT-4o-mini",
+          "score": 27.0,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "RAPTOR",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mirix-4omini",
+          "method": "MIRIX",
+          "model": "GPT-4o-mini",
+          "score": 26.2,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "MIRIX",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "zep",
+          "method": "Zep",
+          "model": "GPT-4o-mini",
+          "score": 24.0,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Zep",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "graphrag",
+          "method": "GraphRAG",
+          "model": "GPT-4o-mini",
+          "score": 23.4,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "GraphRAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem0",
+          "method": "Mem0",
+          "model": "GPT-4o-mini",
+          "score": 21.1,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cognee",
+          "method": "Cognee",
+          "model": "GPT-4o-mini",
+          "score": 20.6,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Cognee",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "self-rag",
+          "method": "Self-RAG",
+          "model": "GPT-4o-mini",
+          "score": 18.7,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/abs/2507.05257",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Self-RAG",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "factconsolidation-sh-gpt5mini",
+      "primary": false,
+      "label": {
+        "zh": "FactConsolidation 子集 · Single-hop · GPT-5-mini",
+        "en": "FactConsolidation sub-split · Single-hop · GPT-5-mini"
+      },
+      "task": "Memory consolidation and outdated-fact handling (Selective Forgetting sub-split only)",
+      "split": "FactConsolidation single-hop; average across four context sizes (chunk size 4096)",
+      "protocol_version": "MemoryAgentBench FactConsolidation-SH Substring Exact Match; GPT-5-mini backbone",
       "metric": {
         "id": "substring-exact-match",
         "family": "accuracy",
@@ -30,8 +322,8 @@
           "method": "MindMemOS-MindVanilla + Dreaming",
           "model": "GPT-5-mini",
           "score": 0.92,
-          "date": "2026-09-02",
-          "source": "https://github.com/mindscale-noah/MindMemOS",
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/abs/2608.12428",
           "model_id": "gpt-5-mini",
           "method_name": "MindMemOS-MindVanilla + Dreaming",
           "source_kind": "method-paper"
@@ -41,8 +333,8 @@
           "method": "MindMemOS-MindVanilla",
           "model": "GPT-5-mini",
           "score": 0.9,
-          "date": "2026-09-02",
-          "source": "https://github.com/mindscale-noah/MindMemOS",
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/abs/2608.12428",
           "model_id": "gpt-5-mini",
           "method_name": "MindMemOS-MindVanilla",
           "source_kind": "method-paper"
@@ -62,13 +354,14 @@
     },
     {
       "track_id": "factconsolidation-mh-gpt5mini",
+      "primary": false,
       "label": {
-        "zh": "FactConsolidation · Multi-hop · GPT-5-mini",
-        "en": "FactConsolidation · Multi-hop · GPT-5-mini"
+        "zh": "FactConsolidation 子集 · Multi-hop · GPT-5-mini",
+        "en": "FactConsolidation sub-split · Multi-hop · GPT-5-mini"
       },
-      "task": "Multi-hop memory consolidation and outdated-fact handling",
-      "split": "FactConsolidation multi-hop; average across four context sizes",
-      "protocol_version": "MemoryAgentBench Substring Exact Match; GPT-5-mini backbone; verified result snapshot 2026-09-02",
+      "task": "Multi-hop memory consolidation and outdated-fact handling (Selective Forgetting sub-split)",
+      "split": "FactConsolidation multi-hop; average across four context sizes (chunk size 4096)",
+      "protocol_version": "MemoryAgentBench FactConsolidation-MH Substring Exact Match; GPT-5-mini backbone",
       "metric": {
         "id": "substring-exact-match",
         "family": "accuracy",
@@ -86,8 +379,8 @@
           "method": "MindMemOS-MindVanilla + Dreaming",
           "model": "GPT-5-mini",
           "score": 0.25,
-          "date": "2026-09-02",
-          "source": "https://github.com/mindscale-noah/MindMemOS",
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/abs/2608.12428",
           "model_id": "gpt-5-mini",
           "method_name": "MindMemOS-MindVanilla + Dreaming",
           "source_kind": "method-paper"
@@ -108,10 +401,168 @@
           "method": "MindMemOS-MindVanilla",
           "model": "GPT-5-mini",
           "score": 0.19,
-          "date": "2026-09-02",
-          "source": "https://github.com/mindscale-noah/MindMemOS",
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/abs/2608.12428",
           "model_id": "gpt-5-mini",
           "method_name": "MindMemOS-MindVanilla",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "factconsolidation-sh-gpt4omini",
+      "primary": false,
+      "label": {
+        "zh": "FactConsolidation 子集 · Single-hop · GPT-4o-mini",
+        "en": "FactConsolidation sub-split · Single-hop · GPT-4o-mini"
+      },
+      "task": "Single-hop memory consolidation and outdated-fact handling (Selective Forgetting sub-split)",
+      "split": "FactConsolidation single-hop; average across four context sizes",
+      "protocol_version": "MemoryAgentBench FactConsolidation-SH Substring Exact Match; GPT-4o-mini backbone",
+      "metric": {
+        "id": "substring-exact-match",
+        "family": "accuracy",
+        "label": "Substring Exact Match",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "mindmemos-dreaming-4omini",
+          "method": "MindMemOS-MindVanilla + Dreaming",
+          "model": "GPT-4o-mini",
+          "score": 0.738,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/abs/2608.12428",
+          "model_id": "gpt-4o-mini",
+          "method_name": "MindMemOS-MindVanilla + Dreaming",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mindmemos-vanilla-4omini",
+          "method": "MindMemOS-MindVanilla",
+          "model": "GPT-4o-mini",
+          "score": 0.635,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/abs/2608.12428",
+          "model_id": "gpt-4o-mini",
+          "method_name": "MindMemOS-MindVanilla",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "hipporag-v2-4omini",
+          "method": "HippoRAG-v2",
+          "model": "GPT-4o-mini",
+          "score": 0.54,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/abs/2608.12428",
+          "model_id": "gpt-4o-mini",
+          "method_name": "HippoRAG-v2",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "memorag-4omini",
+          "method": "MemoRAG",
+          "model": "GPT-4o-mini",
+          "score": 0.27,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/abs/2608.12428",
+          "model_id": "gpt-4o-mini",
+          "method_name": "MemoRAG",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mem0-4omini",
+          "method": "Mem0",
+          "model": "GPT-4o-mini",
+          "score": 0.18,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/abs/2608.12428",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Mem0",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "factconsolidation-mh-gpt4omini",
+      "primary": false,
+      "label": {
+        "zh": "FactConsolidation 子集 · Multi-hop · GPT-4o-mini",
+        "en": "FactConsolidation sub-split · Multi-hop · GPT-4o-mini"
+      },
+      "task": "Multi-hop memory consolidation and outdated-fact handling (Selective Forgetting sub-split)",
+      "split": "FactConsolidation multi-hop; average across four context sizes",
+      "protocol_version": "MemoryAgentBench FactConsolidation-MH Substring Exact Match; GPT-4o-mini backbone",
+      "metric": {
+        "id": "substring-exact-match",
+        "family": "accuracy",
+        "label": "Substring Exact Match",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "mindmemos-dreaming-4omini",
+          "method": "MindMemOS-MindVanilla + Dreaming",
+          "model": "GPT-4o-mini",
+          "score": 0.18,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/abs/2608.12428",
+          "model_id": "gpt-4o-mini",
+          "method_name": "MindMemOS-MindVanilla + Dreaming",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mindmemos-vanilla-4omini",
+          "method": "MindMemOS-MindVanilla",
+          "model": "GPT-4o-mini",
+          "score": 0.118,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/abs/2608.12428",
+          "model_id": "gpt-4o-mini",
+          "method_name": "MindMemOS-MindVanilla",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "memorag-4omini",
+          "method": "MemoRAG",
+          "model": "GPT-4o-mini",
+          "score": 0.07,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/abs/2608.12428",
+          "model_id": "gpt-4o-mini",
+          "method_name": "MemoRAG",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "hipporag-v2-4omini",
+          "method": "HippoRAG-v2",
+          "model": "GPT-4o-mini",
+          "score": 0.05,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/abs/2608.12428",
+          "model_id": "gpt-4o-mini",
+          "method_name": "HippoRAG-v2",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mem0-4omini",
+          "method": "Mem0",
+          "model": "GPT-4o-mini",
+          "score": 0.02,
+          "date": "2026-08-12",
+          "source": "https://arxiv.org/abs/2608.12428",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Mem0",
           "source_kind": "method-paper"
         }
       ]

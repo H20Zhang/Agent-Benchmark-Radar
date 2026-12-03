@@ -1,7 +1,7 @@
 {
   "benchmark_id": "agent-memory-bench-coding",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -40,47 +40,27 @@
       "entries": [
         {
           "id": "claude-md",
-          "method": "claude_md",
+          "method": "Claude Code + CLAUDE.md",
           "score": 0.5773,
           "date": "2026-08-22",
           "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/official-003/leaderboard_summary.json",
           "source_locator": "official-003 leaderboard_summary.json, selected arms",
           "source_kind": "official-leaderboard",
-          "model_id": null,
-          "method_name": "claude_md"
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Claude Code + CLAUDE.md",
+          "model": "DeepSeek-V4-Flash"
         },
         {
           "id": "recall",
-          "method": "recall",
+          "method": "Claude Code + Recall",
           "score": 0.6593,
           "date": "2026-08-22",
           "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/official-003/leaderboard_summary.json",
           "source_locator": "official-003 leaderboard_summary.json, selected arms",
           "source_kind": "official-leaderboard",
-          "model_id": null,
-          "method_name": "recall"
-        },
-        {
-          "id": "bare",
-          "method": "bare",
-          "score": 0.6593,
-          "date": "2026-08-22",
-          "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/official-003/leaderboard_summary.json",
-          "source_locator": "official-003 leaderboard_summary.json, selected arms",
-          "source_kind": "official-leaderboard",
-          "model_id": null,
-          "method_name": "bare"
-        },
-        {
-          "id": "placebo",
-          "method": "placebo",
-          "score": 0.6719,
-          "date": "2026-08-22",
-          "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/official-003/leaderboard_summary.json",
-          "source_locator": "official-003 leaderboard_summary.json, selected arms",
-          "source_kind": "official-leaderboard",
-          "model_id": null,
-          "method_name": "placebo"
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Claude Code + Recall",
+          "model": "DeepSeek-V4-Flash"
         }
       ]
     },
@@ -162,25 +142,83 @@
       "entries": [
         {
           "id": "present",
-          "method": "present",
+          "method": "Claude Code + Recall (present)",
           "score": 56,
           "date": "2026-08-22",
           "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/official-003/leaderboard_summary.json",
           "source_locator": "official-003 summary, selected condition counts",
           "source_kind": "official-leaderboard",
-          "model_id": null,
-          "method_name": "present"
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Claude Code + Recall (present)",
+          "model": "DeepSeek-V4-Flash"
         },
         {
           "id": "contradictory",
-          "method": "contradictory",
+          "method": "Claude Code + Recall (contradictory)",
           "score": 37,
           "date": "2026-08-22",
           "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/official-003/leaderboard_summary.json",
           "source_locator": "official-003 summary, selected condition counts",
           "source_kind": "official-leaderboard",
-          "model_id": null,
-          "method_name": "contradictory"
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Claude Code + Recall (contradictory)",
+          "model": "DeepSeek-V4-Flash"
+        }
+      ]
+    },
+    {
+      "track_id": "reference-controls",
+      "primary": false,
+      "label": {
+        "zh": "无记忆（bare）与安慰剂（placebo）对照（official-003）",
+        "en": "No-memory (bare) and placebo controls (official-003)"
+      },
+      "task": "Executable benchmark for whether a pluggable memory layer causally helps Claude Code reuse prior repository-task experience under neutral feeds and proof-of-treatment gates.",
+      "split": "official-003 leaderboard_summary.json, selected arms (reference controls)",
+      "protocol_version": "695dd26a6732174a59386fa28aa844ad31d31a48 · official-003 leaderboard_summary.json, selected arms",
+      "metric": {
+        "id": "success-rate",
+        "family": "task-success",
+        "label": "Success rate",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "比例与绝对差均为0–1；基线的[0,0]只是自比较，不是成功率置信区间。其余为原样报告的差值区间，均跨零；存在已披露的标签暴露。 26个任务、317个通过接入检查的任务/种子/条件配对单元；区间不含整次运行之间的波动。",
+        "en": "Rates/absolute deltas on 0–1 scale. Baseline [0,0] is self-comparison, not a success-rate confidence interval. Other bounds are reported contrast intervals crossing zero; disclosed label exposure remains. 317 admitted matched task/seed/condition cells; 26 tasks; interval excludes whole-run variability"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（official-003 leaderboard_summary.json, selected arms），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (official-003 leaderboard_summary.json, selected arms); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "bare",
+          "method": "Claude Code + Bare (no memory)",
+          "score": 0.6593,
+          "date": "2026-08-22",
+          "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/official-003/leaderboard_summary.json",
+          "source_locator": "official-003 leaderboard_summary.json, selected arms",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Claude Code + Bare (no memory)",
+          "model": "DeepSeek-V4-Flash"
+        },
+        {
+          "id": "placebo",
+          "method": "Claude Code + Placebo (control)",
+          "score": 0.6719,
+          "date": "2026-08-22",
+          "source": "https://github.com/GiulioDER/agent-memory-bench/blob/695dd26a6732174a59386fa28aa844ad31d31a48/results/official-003/leaderboard_summary.json",
+          "source_locator": "official-003 leaderboard_summary.json, selected arms",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Claude Code + Placebo (control)",
+          "model": "DeepSeek-V4-Flash"
         }
       ]
     }

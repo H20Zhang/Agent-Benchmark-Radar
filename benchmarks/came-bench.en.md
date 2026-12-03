@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-01-15†` |
 | **Core Focus** | Evaluates context-aware retrieval when recurring entities and facts belong to different latent goals in long, interleaved trajectories. |
 | **Evaluation Facets** | `Long-term recall` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Trajectory quality` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.584/) · [💻 Code](https://github.com/Seattleyrz/contextual-intent) · [📦 Data](https://huggingface.co/datasets/Seattleyrz/CAME-Bench) · [📊 Results JSON](../data/results/came-bench.json) · [📚 Citations: 8](https://www.semanticscholar.org/paper/9211f5e2e3c9bddd21a3fde10b946b9638352c4b) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.584/) · [💻 Code](https://github.com/Seattleyrz/contextual-intent) · [📦 Data](https://huggingface.co/datasets/Seattleyrz/CAME-Bench) · [📊 Results JSON](../data/results/came-bench.json) · [📚 Citations: 10](https://openalex.org/W7166846653) |
 | **Related Benchmarks** | [LongMemEval-V2](longmemeval-v2.en.md) · [MemoryArena](memoryarena.en.md) · [SCALE-QA](scale-qa.en.md) · [AMA-Bench](ama-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="CAME-Bench primary-track score comparison chart (Answer-set macro-F1 (0–1), S)" src="../assets/charts/came-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Answer-set macro-F1 (0–1), S · 15 recorded entries · 1 backbone model · Best recorded: 0.844 F1 (STITCH / GPT-5-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/came-bench.json)</sub>
+<sub>Answer-set macro-F1 (0–1), S · 45 recorded entries · 4 backbone models · Best recorded: 0.844 F1 (STITCH / GPT-5-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/came-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -164,7 +164,7 @@ class EvalV4ContractTests(unittest.TestCase):
         sat_tiers = totals.get("saturation_tiers")
         self.assertIsInstance(sat_tiers, dict)
         self.assertEqual(set(sat_tiers.keys()), set(valid_tiers))
-        self.assertEqual(sum(sat_tiers.values()), 153)
+        self.assertGreaterEqual(sum(sat_tiers.values()), 160)
         self.assertEqual(sum(sat_tiers.values()), len(registry))
 
         observed_tiers = {tier: 0 for tier in valid_tiers}

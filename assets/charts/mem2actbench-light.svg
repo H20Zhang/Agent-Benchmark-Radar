@@ -1,39 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="197" viewBox="0 0 840 197" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-mem2actbench-light-title chart-mem2actbench-light-desc">
-  <title id="chart-mem2actbench-light-title">Mem2ActBench — Qwen2.5-7B argument F1</title>
-  <desc id="chart-mem2actbench-light-desc">3 recorded entries (higher is better), showing top 3. Paper snapshot; not an exhaustive leaderboard.</desc>
-  <rect x="0.5" y="0.5" width="839" height="196" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="18" y="27" fill="#0F172A" font-size="14" font-weight="700">Mem2ActBench<tspan fill="#475569" font-size="12" font-weight="500"> · Qwen2.5-7B argument F1</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="377" viewBox="0 0 840 377" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-mem2actbench-light-title chart-mem2actbench-light-desc">
+  <title id="chart-mem2actbench-light-title">Mem2ActBench — Argument F1</title>
+  <desc id="chart-mem2actbench-light-desc">9 recorded entries (higher is better), showing top 9. Paper snapshot; not an exhaustive leaderboard.</desc>
+  <rect x="0.5" y="0.5" width="839" height="376" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="18" y="27" fill="#0F172A" font-size="14" font-weight="700">Mem2ActBench<tspan fill="#475569" font-size="12" font-weight="500"> · Argument F1</tspan></text>
   <rect x="619" y="12" width="115" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
   <text x="676.5" y="25.3" fill="#047857" font-size="10" font-weight="700" text-anchor="middle">Higher is better ↑</text>
   <rect x="742" y="12" width="80" height="20" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <g font-size="10.5" font-weight="600"><rect x="18" y="41.5" width="8.5" height="8.5" rx="2.5" fill="#64748B"/><text x="31" y="49.5" fill="#475569">Other</text></g>
+  <g font-size="10.5" font-weight="600"><rect x="18" y="41.5" width="8.5" height="8.5" rx="2.5" fill="#7C3AED"/><text x="31" y="49.5" fill="#475569">Qwen</text></g>
   <line x1="18" y1="58" x2="822" y2="58" stroke="#E2E8F0" stroke-width="1"/>
-  <line x1="517.5" y1="66" x2="517.5" y2="152" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
-  <line x1="735.0" y1="66" x2="735.0" y2="152" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="517.5" y1="66" x2="517.5" y2="332" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="735.0" y1="66" x2="735.0" y2="332" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
   <g fill="#F1F5F9">
     <rect x="300" y="71" width="435" height="16" rx="4"/>
     <rect x="300" y="101" width="435" height="16" rx="4"/>
     <rect x="300" y="131" width="435" height="16" rx="4"/>
+    <rect x="300" y="161" width="435" height="16" rx="4"/>
+    <rect x="300" y="191" width="435" height="16" rx="4"/>
+    <rect x="300" y="221" width="435" height="16" rx="4"/>
+    <rect x="300" y="251" width="435" height="16" rx="4"/>
+    <rect x="300" y="281" width="435" height="16" rx="4"/>
+    <rect x="300" y="311" width="435" height="16" rx="4"/>
   </g>
   <g>
-    <rect x="300.0" y="71" width="395.5" height="16" rx="4" fill="#64748B" fill-opacity="0.96"/>
-    <rect x="300.0" y="101" width="340.8" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
-    <rect x="300.0" y="131" width="181.3" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
+    <rect x="300.0" y="71" width="156.3" height="16" rx="4" fill="#7C3AED" fill-opacity="0.96"/>
+    <rect x="300.0" y="101" width="153.6" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="131" width="147.3" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="161" width="146.7" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="191" width="134.8" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="221" width="125.9" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="251" width="116.2" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="281" width="106.7" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="311" width="61.8" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
   </g>
   <g font-size="11.2">
-    <text x="18" y="83" fill="#0F172A" font-weight="700">A-mem</text>
-    <text x="18" y="113" fill="#475569" font-weight="600">LTMemory</text>
-    <text x="18" y="143" fill="#475569" font-weight="600">Mem0</text>
+    <text x="18" y="83" fill="#0F172A" font-weight="700">A-Mem<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen2.5-72B</tspan></text>
+    <text x="18" y="113" fill="#475569" font-weight="600">LTMemory<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen2.5-72B</tspan></text>
+    <text x="18" y="143" fill="#475569" font-weight="600">LTMemory<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen2.5-32B</tspan></text>
+    <text x="18" y="173" fill="#475569" font-weight="600">A-Mem<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen2.5-32B</tspan></text>
+    <text x="18" y="203" fill="#475569" font-weight="600">A-Mem<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen2.5-7B</tspan></text>
+    <text x="18" y="233" fill="#475569" font-weight="600">Mem0<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen2.5-72B</tspan></text>
+    <text x="18" y="263" fill="#475569" font-weight="600">LTMemory<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen2.5-7B</tspan></text>
+    <text x="18" y="293" fill="#475569" font-weight="600">Mem0<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen2.5-32B</tspan></text>
+    <text x="18" y="323" fill="#475569" font-weight="600">Mem0<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen2.5-7B</tspan></text>
   </g>
   <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
-    <text x="782.0" y="25.3" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">3 recorded</text>
+    <text x="782.0" y="25.3" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">9 recorded</text>
     <g font-size="11.5" text-anchor="end">
-      <text x="822" y="83" fill="#0F172A" font-weight="700">30.99 F1</text>
-      <text x="822" y="113" fill="#475569" font-weight="600">26.71 F1</text>
-      <text x="822" y="143" fill="#475569" font-weight="600">14.21 F1</text>
+      <text x="822" y="83" fill="#0F172A" font-weight="700">35.93 F1</text>
+      <text x="822" y="113" fill="#475569" font-weight="600">35.32 F1</text>
+      <text x="822" y="143" fill="#475569" font-weight="600">33.87 F1</text>
+      <text x="822" y="173" fill="#475569" font-weight="600">33.72 F1</text>
+      <text x="822" y="203" fill="#475569" font-weight="600">30.99 F1</text>
+      <text x="822" y="233" fill="#475569" font-weight="600">28.95 F1</text>
+      <text x="822" y="263" fill="#475569" font-weight="600">26.71 F1</text>
+      <text x="822" y="293" fill="#475569" font-weight="600">24.52 F1</text>
+      <text x="822" y="323" fill="#475569" font-weight="600">14.21 F1</text>
     </g>
-    <g fill="#64748B" font-size="9.2" font-weight="500"><text x="300.0" y="164.5" text-anchor="start">0</text><text x="517.5" y="164.5" text-anchor="middle">17</text><text x="735.0" y="164.5" text-anchor="end">34.1</text></g>
+    <g fill="#64748B" font-size="9.2" font-weight="500"><text x="300.0" y="344.5" text-anchor="start">0</text><text x="517.5" y="344.5" text-anchor="middle">50</text><text x="735.0" y="344.5" text-anchor="end">100</text></g>
   </g>
-  <line x1="18" y1="171" x2="822" y2="171" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="18" y="187" fill="#64748B" font-size="9.8" font-weight="500">Paper snapshot · ACL final Table3, selected parameter metric · Not an exhaustive leaderboard</text>
+  <line x1="18" y1="351" x2="822" y2="351" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="18" y="367" fill="#64748B" font-size="9.8" font-weight="500">Paper snapshot · ACL final Table 3, 400 tasks (Qwen2.5-7B / 32B / 72B) · Not an exhaustive leaderboard</text>
 </svg>

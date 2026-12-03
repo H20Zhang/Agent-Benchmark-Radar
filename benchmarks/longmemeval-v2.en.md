@@ -15,8 +15,8 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05†` |
 | **Core Focus** | Evaluates whether memory systems internalize environment-specific experience from large web-agent trajectory histories. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Multimodal memory` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Retrieval quality` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.12493) · [💻 Code](https://github.com/xiaowu0162/LongMemEval-V2) · [📊 Results JSON](../data/results/longmemeval-v2.json) · [📚 Citations: 44](https://www.semanticscholar.org/paper/0a664e226ad908e615063af230a87cfeaeee5d94) |
-| **Related Benchmarks** | [MEMLENS](memlens.en.md) · [LoCoMo](locomo.en.md) · [WorldMemArena](worldmemarena.en.md) · [LongMemEval](longmemeval.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.12493) · [💻 Code](https://github.com/xiaowu0162/LongMemEval-V2) · [📊 Results JSON](../data/results/longmemeval-v2.json) · [📚 Citations: 52](https://openalex.org/W7161017814) |
+| **Related Benchmarks** | [AstroMemBench](astromembench.en.md) · [MEMLENS](memlens.en.md) · [LoCoMo](locomo.en.md) · [WorldMemArena](worldmemarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="LongMemEval-V2 primary-track score comparison chart (Accuracy)" src="../assets/charts/longmemeval-v2-light.svg" width="100%" />
 </picture>
 
-<sub>Accuracy (%) · 24 recorded entries · Best recorded: 74.9% (AgentRunbook-C) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/longmemeval-v2.json)</sub>
+<sub>Accuracy (%) · 34 recorded entries · 3 backbone models · Best recorded: 81.37% (OPS-Agentic-Memory-v1 / GPT-5.4-mini + DeepSeek-V4-Pro (agent controller); Qwen3.5-9B (fixed reader)) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/longmemeval-v2.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

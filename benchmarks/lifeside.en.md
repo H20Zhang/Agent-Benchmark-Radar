@@ -15,8 +15,8 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-06†` |
 | **Core Focus** | Benchmarks lifelong digital companions through multi-session memory, user understanding, privacy control, and emotional-environment dynamics. |
 | **Evaluation Facets** | `State update` · `Authority and governance` · `Conversation and long histories` · `Code and research workspaces` · `Robustness and safety` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.04660) · [📊 Results JSON](../data/results/lifeside.json) · [📚 Citations: 3](https://www.semanticscholar.org/paper/4811050bc98910b84c48ee2092f959e70528de73) |
-| **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MemTrapBench](memtrapbench.en.md) · [DreamBench-SWE](dreambench-swe.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.04660) · [📊 Results JSON](../data/results/lifeside.json) · [📚 Citations: 6](https://openalex.org/W7163564277) |
+| **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MemTrapBench](memtrapbench.en.md) · [AstroMemBench](astromembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="LifeSide primary-track score comparison chart (Six-dimension normalized score (%))" src="../assets/charts/lifeside-light.svg" width="100%" />
 </picture>
 
-<sub>Six-dimension normalized score (%) · 6 recorded entries · 2 backbone models · Best recorded: 34.13% (Mem0 / companionship) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/lifeside.json)</sub>
+<sub>Six-dimension normalized score (%) · 6 recorded entries · 2 backbone models · Best recorded: 34.13% (Mem0) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/lifeside.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

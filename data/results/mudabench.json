@@ -1,19 +1,19 @@
 {
   "benchmark_id": "mudabench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全 OpenAI File Search RAG 与 GPT-4o-2024-11-20 等实际方法与骨干模型名，替换原纯预算标签；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, restoring exact OpenAI File Search RAG / MuDABench Workflow method names and GPT-4o / GPT-4.1-mini / DeepSeek-R1 backbones in place of raw budget labels."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "更多片段不保证更好最终答案",
-        "en": "More chunks need not improve the final answer"
+        "zh": "复杂题标准 RAG：更多片段不保证更好最终答案",
+        "en": "Complex standard RAG: process score by chunk budget"
       },
       "task": "Tests analytical question answering that requires extraction, aggregation, and quantitative reasoning across large collections of semi-structured financial documents.",
       "split": "Table 2, standard RAG without metadata, Complex",
@@ -30,35 +30,93 @@
         ]
       },
       "conditions": {
-        "zh": "0–1，复杂题标准RAG；块预算按每题文档数倍数、最多50块。本文不从小数反推未明列的有效运行分母。",
-        "en": "On a 0–1 scale for complex standard-RAG tasks; chunk budget scales with documents per question, capped at fifty. Effective run denominators are not inferred from rounded decimals."
+        "zh": "0–1，复杂题标准RAG（OpenAI File Search + GPT-4o-2024-11-20，温度0）；块预算按每题文档数倍数、最多50块。本文不从小数反推未明列的有效运行分母。",
+        "en": "On a 0–1 scale for complex standard-RAG tasks (OpenAI File Search + GPT-4o-2024-11-20, temperature 0); chunk budget scales with documents per question, capped at fifty. Effective run denominators are not inferred from rounded decimals."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 2, standard RAG without metadata, Complex），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, standard RAG without metadata, Complex); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, standard RAG without metadata, Complex），严格保留原表口径与条件。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, standard RAG without metadata, Complex); preserves reported conditions."
       },
       "entries": [
         {
-          "id": "1-document-count",
-          "method": "1 × document count",
+          "id": "openai-file-search-rag-1x",
+          "method": "OpenAI File Search RAG (1× doc chunks)",
+          "model": "GPT-4o-2024-11-20",
           "score": 0.1459,
           "date": "2026-04-19",
           "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
           "source_locator": "Table 2, standard RAG without metadata, Complex",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "1 × document count"
+          "model_id": "gpt-4o",
+          "method_name": "OpenAI File Search RAG (1× doc chunks)",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "2-5-document-count",
-          "method": "2.5 × document count",
+          "id": "openai-file-search-rag-2-5x",
+          "method": "OpenAI File Search RAG (2.5× doc chunks)",
+          "model": "GPT-4o-2024-11-20",
           "score": 0.2623,
           "date": "2026-04-19",
           "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
           "source_locator": "Table 2, standard RAG without metadata, Complex",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "2.5 × document count"
+          "model_id": "gpt-4o",
+          "method_name": "OpenAI File Search RAG (2.5× doc chunks)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "standard-rag-final-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "复杂题标准 RAG：最终答案准确率",
+        "en": "Complex standard RAG: final answer accuracy"
+      },
+      "task": "Tests analytical question answering that requires extraction, aggregation, and quantitative reasoning across large collections of semi-structured financial documents.",
+      "split": "Table 2, standard RAG without metadata, Complex",
+      "protocol_version": "ACL 2026 Findings, pp. 6877–6898 · Table 2, standard RAG without metadata, Complex",
+      "metric": {
+        "id": "final-accuracy",
+        "family": "accuracy",
+        "label": "Final accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "0–1，复杂题标准RAG（OpenAI File Search + GPT-4o-2024-11-20）；Kimi K2 裁判最终答案准确率。尽管过程分随块数上升，最终准确率停留在 0.0482。",
+        "en": "On a 0–1 scale for complex standard-RAG tasks (OpenAI File Search + GPT-4o-2024-11-20), graded by Kimi K2. Final accuracy remains flat at 0.0482 despite higher chunk budgets."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2)."
+      },
+      "entries": [
+        {
+          "id": "openai-file-search-rag-1x",
+          "method": "OpenAI File Search RAG (1× doc chunks)",
+          "model": "GPT-4o-2024-11-20",
+          "score": 0.0482,
+          "date": "2026-04-19",
+          "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
+          "source_locator": "Table 2, standard RAG without metadata, Complex",
+          "model_id": "gpt-4o",
+          "method_name": "OpenAI File Search RAG (1× doc chunks)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "openai-file-search-rag-2-5x",
+          "method": "OpenAI File Search RAG (2.5× doc chunks)",
+          "model": "GPT-4o-2024-11-20",
+          "score": 0.0482,
+          "date": "2026-04-19",
+          "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
+          "source_locator": "Table 2, standard RAG without metadata, Complex",
+          "model_id": "gpt-4o",
+          "method_name": "OpenAI File Search RAG (2.5× doc chunks)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -84,35 +142,36 @@
         ]
       },
       "conditions": {
-        "zh": "0–1，仅表5同一选定人工评测子集；两名志愿者，原文未清楚报告该子集及各行有效任务数。不可当作全332题的人类准确率。",
-        "en": "On a 0–1 scale for the matched selected human-evaluation subset in Table 5 only. Two volunteers participate; exact subset and per-row effective counts are not clearly reported. These are not full-332-task human accuracies."
+        "zh": "0–1，仅表5同一选定人工评测子集；工作流采用 DeepSeek-R1-0528 规划/编码、DeepSeek-V3-0324 规范化、GPT-4.1-mini-2025-04-14 抽取（5块/文档）。两名志愿者，不可当作全332题的人类准确率。",
+        "en": "On a 0–1 scale for the matched selected human-evaluation subset in Table 5 only. Workflow combines DeepSeek-R1-0528 (planning/code), DeepSeek-V3-0324 (normalization), and GPT-4.1-mini-2025-04-14 (5-chunk extraction). Two volunteers participate; not full-332-task human accuracy."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Appendix A.1 Table 5），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix A.1 Table 5); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Appendix A.1 Table 5），严格保留原表口径与条件。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix A.1 Table 5); preserves reported conditions."
       },
       "entries": [
         {
           "id": "workflow-gpt-4-1-mini-5-chunks",
-          "method": "Workflow GPT-4.1-mini 5 chunks",
+          "method": "MuDABench Workflow (5 chunks/doc)",
+          "model": "GPT-4.1-mini-2025-04-14",
           "score": 0.2,
           "date": "2026-04-19",
           "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
           "source_locator": "Appendix A.1 Table 5",
-          "source_kind": "benchmark-paper",
           "model_id": "gpt-4-1-mini",
-          "method_name": "Workflow 5 chunks"
+          "method_name": "MuDABench Workflow (5 chunks/doc)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "human-volunteers",
-          "method": "Human volunteers",
+          "method": "Human volunteers (reference)",
           "score": 0.8334,
           "date": "2026-04-19",
           "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
           "source_locator": "Appendix A.1 Table 5",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Human volunteers"
+          "method_name": "Human volunteers (reference)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -138,46 +197,49 @@
         ]
       },
       "conditions": {
-        "zh": "5块工作流随机30例，独立检查每个阶段；此列不是“此前步骤全对”条件下的准确率。",
-        "en": "Thirty randomly selected five-chunk workflow examples, with each stage checked independently; this is not the accuracy conditional on all preceding stages being correct."
+        "zh": "5块工作流随机30例，独立检查每个阶段（Planning/Code 由 DeepSeek-R1-0528 执行，Extraction 由 GPT-4.1-mini-2025-04-14 执行）；此列不是“此前步骤全对”条件下的准确率。",
+        "en": "Thirty randomly selected five-chunk workflow examples checked independently per stage (DeepSeek-R1-0528 for planning/code, GPT-4.1-mini-2025-04-14 for extraction); not conditional on prior stages succeeding."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 4; Section 5.3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4; Section 5.3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4; Section 5.3），严格保留原表口径与条件。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4; Section 5.3); preserves reported conditions."
       },
       "entries": [
         {
           "id": "planning",
-          "method": "Planning",
+          "method": "MuDABench Workflow (Planning stage)",
+          "model": "DeepSeek-R1-0528",
           "score": 90.0,
           "date": "2026-04-19",
           "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
           "source_locator": "Table 4; Section 5.3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Planning"
+          "model_id": "deepseek-r1",
+          "method_name": "MuDABench Workflow (Planning stage)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "extraction",
-          "method": "Extraction",
+          "method": "MuDABench Workflow (Extraction stage)",
+          "model": "GPT-4.1-mini-2025-04-14",
           "score": 30.0,
           "date": "2026-04-19",
           "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
           "source_locator": "Table 4; Section 5.3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Extraction"
+          "model_id": "gpt-4-1-mini",
+          "method_name": "MuDABench Workflow (Extraction stage)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "code",
-          "method": "Code",
+          "method": "MuDABench Workflow (Code stage)",
+          "model": "DeepSeek-R1-0528",
           "score": 93.3,
           "date": "2026-04-19",
           "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
           "source_locator": "Table 4; Section 5.3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Code"
+          "model_id": "deepseek-r1",
+          "method_name": "MuDABench Workflow (Code stage)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

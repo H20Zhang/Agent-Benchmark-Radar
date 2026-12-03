@@ -28,7 +28,7 @@
   <img alt="MemBench 主轨道成绩对比图（Choice accuracy (0–1)）" src="../assets/charts/membench-light.svg" width="100%" />
 </picture>
 
-<sub>Choice accuracy (0–1) · 6 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.833（RetrievalMemory · participation / Qwen2.5-7B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/membench.json)</sub>
+<sub>Choice accuracy (0–1) · 21 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.833（RetrievalMemory / Qwen2.5-7B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/membench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

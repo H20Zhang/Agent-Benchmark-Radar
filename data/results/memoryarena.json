@@ -1,7 +1,7 @@
 {
   "benchmark_id": "memoryarena",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -9,8 +9,192 @@
   },
   "tracks": [
     {
-      "track_id": "note-result-1",
+      "track_id": "paper-v2-table3-all-task-avg-sr",
       "primary": true,
+      "label": {
+        "zh": "v2 主表（Table 3）· 5 环境全任务平均成功率（All-Task Avg SR）",
+        "en": "Paper v2 Table 3 · All-task average success rate across 5 environments"
+      },
+      "task": "Multi-session Memory-Agent-Environment loops across Bundled Shopping, Group Travel, Progressive Search, Math, and Physics",
+      "split": "701 task groups across 5 environments (v2 Table 3)",
+      "protocol_version": "arXiv 2602.16313v2 (2026-09-17) · Table 3",
+      "metric": {
+        "id": "all-task-avg-sr",
+        "family": "task-success",
+        "label": "All-Task Avg SR",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "5 个子环境成功率的平均值（[0,1]）。长上下文行标明各自模型；RAG 与外部记忆行论文表注为 GPT-5.1-mini 而正文 §4.1 记为 GPT-5-mini，此处保留未定模型标识以免误归因。",
+        "en": "Mean strict success rate across 5 environments in [0,1]. Long-context rows specify exact models; RAG/memory rows are left without a single model_id due to the paper's Table 3 caption (GPT-5.1-mini) vs §4.1 (GPT-5-mini) discrepancy."
+      },
+      "entries": [
+        {
+          "id": "rag-text-embed-3-small",
+          "method": "Text-Embedding-3-Small RAG",
+          "score": 0.2,
+          "date": "2026-09-17",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table 3",
+          "conditions": "Table 3 caption GPT-5.1-mini vs §4.1 GPT-5-mini",
+          "model_id": null,
+          "method_name": "Text-Embedding-3-Small RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lc-gemini-3-flash",
+          "method": "Long Context",
+          "model": "Gemini 3 Flash",
+          "score": 0.19,
+          "date": "2026-09-17",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table 3",
+          "model_id": "gemini-3-flash",
+          "method_name": "Long Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rag-bm25",
+          "method": "BM25 RAG",
+          "score": 0.17,
+          "date": "2026-09-17",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table 3",
+          "conditions": "Table 3 caption GPT-5.1-mini vs §4.1 GPT-5-mini",
+          "model_id": null,
+          "method_name": "BM25 RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rag-memorag",
+          "method": "MemoRAG",
+          "score": 0.17,
+          "date": "2026-09-17",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table 3",
+          "conditions": "Table 3 caption GPT-5.1-mini vs §4.1 GPT-5-mini",
+          "model_id": null,
+          "method_name": "MemoRAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rag-graphrag",
+          "method": "GraphRAG",
+          "score": 0.17,
+          "date": "2026-09-17",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table 3",
+          "conditions": "Table 3 caption GPT-5.1-mini vs §4.1 GPT-5-mini",
+          "model_id": null,
+          "method_name": "GraphRAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lc-claude-sonnet-4-5",
+          "method": "Long Context",
+          "model": "Claude Sonnet 4.5",
+          "score": 0.16,
+          "date": "2026-09-17",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table 3",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Long Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lc-gpt-5-1-mini",
+          "method": "Long Context",
+          "model": "GPT-5.1-mini",
+          "score": 0.16,
+          "date": "2026-09-17",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table 3",
+          "model_id": "gpt-5-1-mini",
+          "method_name": "Long Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem-letta",
+          "method": "Letta",
+          "score": 0.14,
+          "date": "2026-09-17",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table 3",
+          "conditions": "Table 3 caption GPT-5.1-mini vs §4.1 GPT-5-mini",
+          "model_id": null,
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem-mem0",
+          "method": "Mem0",
+          "score": 0.13,
+          "date": "2026-09-17",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table 3",
+          "conditions": "Table 3 caption GPT-5.1-mini vs §4.1 GPT-5-mini",
+          "model_id": null,
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem-mirix",
+          "method": "MIRIX",
+          "score": 0.13,
+          "date": "2026-09-17",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table 3",
+          "conditions": "Table 3 caption GPT-5.1-mini vs §4.1 GPT-5-mini",
+          "model_id": null,
+          "method_name": "MIRIX",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem-mem0-g",
+          "method": "Mem0-g",
+          "score": 0.12,
+          "date": "2026-09-17",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table 3",
+          "conditions": "Table 3 caption GPT-5.1-mini vs §4.1 GPT-5-mini",
+          "model_id": null,
+          "method_name": "Mem0-g",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem-reasoning-bank",
+          "method": "Reasoning Bank",
+          "score": 0.12,
+          "date": "2026-09-17",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table 3",
+          "conditions": "Table 3 caption GPT-5.1-mini vs §4.1 GPT-5-mini",
+          "model_id": null,
+          "method_name": "Reasoning Bank",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lc-gpt-4-1-mini",
+          "method": "Long Context",
+          "model": "GPT-4.1-mini",
+          "score": 0.09,
+          "date": "2026-09-17",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table 3",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Long Context",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-1",
+      "primary": false,
       "label": {
         "zh": "同一任务智能体，外部记忆有得有失",
         "en": "External memory helps some tasks and hurts others"
@@ -40,36 +224,63 @@
       "entries": [
         {
           "id": "claude-sonnet-4-6-long-context",
-          "method": "Claude-Sonnet-4.6 / Long context",
+          "method": "Long Context",
+          "model": "Claude Sonnet 4.6",
           "score": 0.13,
-          "date": "2026-02-18",
+          "date": "2026-09-17",
           "source": "https://arxiv.org/html/2602.16313v2",
-          "source_locator": "v2 Table5, AppendixC.1",
-          "source_kind": "benchmark-paper",
+          "source_locator": "v2 Table 5, Appendix C.1",
           "model_id": "claude-sonnet-4-6",
-          "method_name": "Long context"
+          "method_name": "Long Context",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "claude-sonnet-4-6-text-embedding-3-small",
-          "method": "Claude-Sonnet-4.6 / Text-Embedding-3-Small",
+          "method": "Text-Embedding-3-Small RAG",
+          "model": "Claude Sonnet 4.6",
           "score": 0.04,
-          "date": "2026-02-18",
+          "date": "2026-09-17",
           "source": "https://arxiv.org/html/2602.16313v2",
-          "source_locator": "v2 Table5, AppendixC.1",
-          "source_kind": "benchmark-paper",
+          "source_locator": "v2 Table 5, Appendix C.1",
           "model_id": "claude-sonnet-4-6",
-          "method_name": "Text-Embedding-3-Small"
+          "method_name": "Text-Embedding-3-Small RAG",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "claude-sonnet-4-6-memorag",
-          "method": "Claude-Sonnet-4.6 / MemoRAG",
+          "method": "MemoRAG",
+          "model": "Claude Sonnet 4.6",
           "score": 0.01,
-          "date": "2026-02-18",
+          "date": "2026-09-17",
           "source": "https://arxiv.org/html/2602.16313v2",
-          "source_locator": "v2 Table5, AppendixC.1",
-          "source_kind": "benchmark-paper",
+          "source_locator": "v2 Table 5, Appendix C.1",
           "model_id": "claude-sonnet-4-6",
-          "method_name": "MemoRAG"
+          "method_name": "MemoRAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "claude-sonnet-4-6-letta",
+          "method": "Letta",
+          "model": "Claude Sonnet 4.6",
+          "score": 0.0,
+          "date": "2026-09-17",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table 5, Appendix C.1",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "claude-sonnet-4-6-mem0-g",
+          "method": "Mem0-g",
+          "model": "Claude Sonnet 4.6",
+          "score": 0.0,
+          "date": "2026-09-17",
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_locator": "v2 Table 5, Appendix C.1",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Mem0-g",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -106,9 +317,9 @@
           "date": "2026-02-18",
           "source": "https://arxiv.org/html/2602.16313v2",
           "source_locator": "v2 Table7, AppendixC.3",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Long-context memory"
+          "method_name": "Long-context memory",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -145,9 +356,9 @@
           "date": "2026-02-18",
           "source": "https://arxiv.org/html/2602.16313v2",
           "source_locator": "v2 Table8, AppendixC.3",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Group travel"
+          "method_name": "Group travel",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "search",
@@ -156,9 +367,9 @@
           "date": "2026-02-18",
           "source": "https://arxiv.org/html/2602.16313v2",
           "source_locator": "v2 Table8, AppendixC.3",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Progressive search"
+          "method_name": "Progressive search",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

@@ -1,23 +1,23 @@
 {
   "benchmark_id": "warehouse-reliability-bench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表（Table 2 与 Table 8），补全本地量化 Qwen2.5-Coder-7B 与 Qwen2.5-Coder-32B 主干模型，保留各轨道的原始口径、分母与测试暴露说明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note (Table 2 and Table 8), backfilling the locally quantized Qwen2.5-Coder-7B and Qwen2.5-Coder-32B backbones while preserving per-track protocols, denominators, and prior test-exposure caveats."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "80 道冻结测试题上的系统结果（选取）",
-        "en": "Selected system results on 80 frozen test tasks"
+        "zh": "80 道冻结测试题上的系统结果 · BTR（0–1）",
+        "en": "80 frozen test tasks · Business Truth Rate BTR (0–1)"
       },
       "task": "Evaluates whether analytics agents return business-correct answers and appropriately clarify, abstain, or refuse under semantic ambiguity, unanswerability, schema drift, and adversarial prompts.",
-      "split": "Table 2 p. 9; Table 7 and Appendix E pp. 18–19",
-      "protocol_version": "arXiv 2608.09254v1 · 2026-08-10 · Table 2 p. 9; Table 7 and Appendix E pp. 18–19",
+      "split": "80 frozen test tasks (10 template families)",
+      "protocol_version": "arXiv 2608.09254v1 · 2026-08-10 · Table 2, p. 9; Table 7 and Appendix E, pp. 18–19",
       "metric": {
         "id": "btr-01",
         "family": "other",
@@ -30,46 +30,52 @@
         ]
       },
       "conditions": {
-        "zh": "每系统一次测试；BTR 分母80题；FSR 分母分别37、41、65个 ANSWER 输出；CPCA 为可回答题上的总成本／正确返回数，非每题平均费用；32B 没有匹配框架。",
-        "en": "One test pass per system; BTR denominator 80 tasks; FSR denominators 37, 41 and 65 ANSWER outputs respectively; CPCA is cost on answerable tasks divided by correct answers, not average cost per task; 32B has unmatched scaffolding."
+        "zh": "每系统单次测试（temperature=0，本地量化 Qwen2.5-Coder 系列）；BTR 分母 80 题，对正确澄清、拒答与拒绝计分；32B 直接提示未配平框架。",
+        "en": "One test pass per system at temperature 0 using locally quantized Qwen2.5-Coder models; BTR denominator is 80 tasks and credits correct clarification, abstention, and refusal; 32B direct baseline has unmatched scaffolding."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 2 p. 9; Table 7 and Appendix E pp. 18–19），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2 p. 9; Table 7 and Appendix E pp. 18–19); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p. 9; Table 7 and Appendix E, pp. 18–19），严格保留原表口径与条件。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p. 9; Table 7 and Appendix E, pp. 18–19); preserves reported conditions."
       },
       "entries": [
         {
-          "id": "queryproof-routed",
-          "method": "QueryProof routed",
-          "score": 0.537,
-          "date": "2026-08-10",
-          "source": "https://arxiv.org/pdf/2608.09254v1",
-          "source_locator": "Table 2 p. 9; Table 7 and Appendix E pp. 18–19",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "QueryProof routed"
-        },
-        {
           "id": "queryproof-base",
-          "method": "QueryProof base",
+          "method": "QueryProof (unrouted)",
+          "model": "Qwen2.5-Coder-7B",
           "score": 0.562,
           "date": "2026-08-10",
           "source": "https://arxiv.org/pdf/2608.09254v1",
-          "source_locator": "Table 2 p. 9; Table 7 and Appendix E pp. 18–19",
+          "source_locator": "Table 2, p. 9; Table 7 and Appendix E, pp. 18–19",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "QueryProof base"
+          "conditions": "Locally quantized Qwen2.5-Coder-7B, T=0; FSR 0.366 (41 answers), CPCA $0.0012",
+          "model_id": "qwen2-5-coder-7b",
+          "method_name": "QueryProof (unrouted)"
+        },
+        {
+          "id": "queryproof-routed",
+          "method": "QueryProof (routed)",
+          "model": "Qwen2.5-Coder-7B (routed escalation)",
+          "score": 0.537,
+          "date": "2026-08-10",
+          "source": "https://arxiv.org/pdf/2608.09254v1",
+          "source_locator": "Table 2, p. 9; Table 7 and Appendix E, pp. 18–19",
+          "source_kind": "benchmark-paper",
+          "conditions": "Qwen2.5-Coder-7B with optional escalation to larger Qwen2.5-Coder, T=0; FSR 0.351 (37 answers), CPCA $0.0017",
+          "model_id": "qwen2-5-coder-7b",
+          "method_name": "QueryProof (routed)"
         },
         {
           "id": "32b-direct",
-          "method": "32B direct",
+          "method": "Direct prompting",
+          "model": "Qwen2.5-Coder-32B",
           "score": 0.3,
           "date": "2026-08-10",
           "source": "https://arxiv.org/pdf/2608.09254v1",
-          "source_locator": "Table 2 p. 9; Table 7 and Appendix E pp. 18–19",
+          "source_locator": "Table 2, p. 9; Table 7 and Appendix E, pp. 18–19",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "32B direct"
+          "conditions": "Locally quantized Qwen2.5-Coder-32B, T=0, unmatched scaffolding; FSR 0.754 (65 answers), CPCA $0.0058",
+          "model_id": "qwen2-5-coder-32b",
+          "method_name": "Direct prompting"
         }
       ]
     },
@@ -77,12 +83,12 @@
       "track_id": "note-result-2",
       "primary": false,
       "label": {
-        "zh": "QueryProof 对 32B 的 BTR 差值及重采样单位",
-        "en": "QueryProof minus 32B BTR by bootstrap unit"
+        "zh": "QueryProof 对 32B 的 BTR 差值 · 95% 置信区间下界",
+        "en": "QueryProof minus 32B BTR by bootstrap unit · 95% CI lower"
       },
-      "task": "Evaluates whether analytics agents return business-correct answers and appropriately clarify, abstain, or refuse under semantic ambiguity, unanswerability, schema drift, and adversarial prompts.",
-      "split": "Table 8 p. 19; Section 6.3",
-      "protocol_version": "arXiv 2608.09254v1 · 2026-08-10 · Table 8 p. 19; Section 6.3",
+      "task": "Bootstrap confidence-interval sensitivity analysis comparing task-level vs. template-family resampling.",
+      "split": "80 frozen test tasks (2,000 bootstrap resamples)",
+      "protocol_version": "arXiv 2608.09254v1 · 2026-08-10 · Table 8, p. 19; Section 6.3",
       "metric": {
         "id": "95-ci-lower",
         "family": "other",
@@ -91,35 +97,33 @@
         "direction": "higher"
       },
       "conditions": {
-        "zh": "同一80题结果；预注册任务级与探索性模板族级重采样；2,000次重采样；只有十个族，后者本身也不稳定，不能声称精确效应已确定。",
-        "en": "Same 80-task outcomes; preregistered task-level and exploratory family-level bootstrap; 2,000 resamples; only ten families, making the cluster interval itself unstable rather than a precise effect estimate."
-      },
-      "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 8 p. 19; Section 6.3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 8 p. 19; Section 6.3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "同一 80 题结果；预注册任务级与探索性模板族级重采样（2,000 次）；点估计差值均为 0.237，仅 10 个模板族使族级置信区间不稳定。",
+        "en": "Same 80-task outcomes; preregistered task-level and exploratory template-family bootstrap (2,000 resamples); point difference 0.237; only 10 template families."
       },
       "entries": [
         {
           "id": "task-80",
-          "method": "Task (80)",
+          "method": "Task bootstrap (n=80)",
           "score": 0.112,
           "date": "2026-08-10",
           "source": "https://arxiv.org/pdf/2608.09254v1",
-          "source_locator": "Table 8 p. 19; Section 6.3",
+          "source_locator": "Table 8, p. 19; Section 6.3",
           "source_kind": "benchmark-paper",
+          "conditions": "Point diff 0.237; 95% CI [0.112, 0.375]",
           "model_id": null,
-          "method_name": "Task (80)"
+          "method_name": "Task bootstrap (n=80)"
         },
         {
           "id": "template-family-10",
-          "method": "Template family (10)",
+          "method": "Template-family bootstrap (n=10)",
           "score": -0.125,
           "date": "2026-08-10",
           "source": "https://arxiv.org/pdf/2608.09254v1",
-          "source_locator": "Table 8 p. 19; Section 6.3",
+          "source_locator": "Table 8, p. 19; Section 6.3",
           "source_kind": "benchmark-paper",
+          "conditions": "Point diff 0.237; 95% CI [-0.125, 0.562]",
           "model_id": null,
-          "method_name": "Template family (10)"
+          "method_name": "Template-family bootstrap (n=10)"
         }
       ]
     }

@@ -26,7 +26,7 @@
   <img alt="KILT primary-track score comparison chart (KILT-EM)" src="../assets/charts/kilt-light.svg" width="100%" />
 </picture>
 
-<sub>KILT-EM (%) · 25 recorded entries · Best recorded: 40.44% (Re3val + context imputation · 5 contexts / Re3val) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/kilt.json)</sub>
+<sub>KILT-EM (%) · 28 recorded entries · Best recorded: 43.56% (Re2G (Retrieve, Rerank, Generate) / BART-large + DPR/BM25) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/kilt.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

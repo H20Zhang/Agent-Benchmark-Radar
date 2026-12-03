@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-02†` |
 | **Core Focus** | Tests whether agents organize memory into task-appropriate structures such as ledgers, lists, and trees rather than only retrieving facts. |
 | **Evaluation Facets** | `State update` · `Structured memory` · `Memory-driven action` · `Execution success` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.11243) · [📊 Results JSON](../data/results/structmemeval.json) · [📚 Citations: 14](https://www.semanticscholar.org/paper/2891780dd30f854b2ae3d9124d64ad729f71d068) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.11243) · [📊 Results JSON](../data/results/structmemeval.json) · [📚 Citations: 12](https://openalex.org/W7128809068) |
 | **Related Benchmarks** | [MemoryAgentBench](memoryagentbench.en.md) · [MemBench](membench.en.md) · [EAL-Bench](eal-bench.en.md) · [MemGUI-Bench](memgui-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="StructMemEval primary-track score comparison chart (Equal-weighted Total Accuracy)" src="../assets/charts/structmemeval-light.svg" width="100%" />
 </picture>
 
-<sub>Equal-weighted Total Accuracy (%) · 10 recorded entries · 5 backbone models · Best recorded: 66% (Mem-agent / Gemini 3.1 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/structmemeval.json)</sub>
+<sub>Equal-weighted Total Accuracy (%) · 25 recorded entries · 9 backbone models · Best recorded: 59% (Mem-agent / Gemini 3.1 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/structmemeval.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

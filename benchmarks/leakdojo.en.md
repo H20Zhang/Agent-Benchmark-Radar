@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-04-07†` |
 | **Core Focus** | Provides a configurable diagnostic framework for measuring extraction of private RAG database content across attacks, models, corpora, pipeline choices, and defenses. |
 | **Evaluation Facets** | `Relevance and recall` · `Reliability and robustness` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.287/) · [💻 Code](https://github.com/yeasen-z/LeakDojo) · [📊 Results JSON](../data/results/leakdojo.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/824d4b562281ab3020e716cfff9db02f7f4e61a1) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.287/) · [💻 Code](https://github.com/yeasen-z/LeakDojo) · [📊 Results JSON](../data/results/leakdojo.json) · [📚 Citations: 2](https://openalex.org/W7166854845) |
 | **Related Benchmarks** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [T²-RAGBench](t2-ragbench.en.md) · [Agent Retrieval Bench](agent-retrieval-bench.en.md) · [BEIR](beir.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -23,10 +23,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/leakdojo-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/leakdojo-light.svg" />
-  <img alt="LeakDojo primary-track score comparison chart (CCL (%))" src="../assets/charts/leakdojo-light.svg" width="100%" />
+  <img alt="LeakDojo primary-track score comparison chart (Worst-attack CCL (%))" src="../assets/charts/leakdojo-light.svg" width="100%" />
 </picture>
 
-<sub>CCL (%) · 7 recorded entries · 2 backbone models · Best recorded: 88.3% (PoR / Gemini 3 Flash) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/leakdojo.json)</sub>
+<sub>Worst-attack CCL (%) ↓ · 9 recorded entries · 2 backbone models · Best recorded: 64.4% (RAG-Thief (worst observed attack) / DeepSeek-V3) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/leakdojo.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

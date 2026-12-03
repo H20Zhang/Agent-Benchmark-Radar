@@ -1,23 +1,23 @@
 {
   "benchmark_id": "agentds",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，将自主 AI 基线（主轨道）与人类–AI 竞赛团队参考（次轨道）分开呈现，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note. Autonomous AI baselines (primary track) are separated from the unmatched human–AI competition team reference (secondary track), preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
   },
   "tracks": [
     {
       "track_id": "note-results",
       "primary": true,
       "label": {
-        "zh": "精选定量证据 · 总体分位得分（0–1）",
-        "en": "Selected quantitative evidence · Overall quantile (0–1)"
+        "zh": "自主 AI 基线 · 总体分位得分（0–1）",
+        "en": "Autonomous AI baselines · Overall quantile (0–1)"
       },
       "task": "Benchmarks AI-only and human-AI collaborative performance on domain-specific predictive data-science challenges across six industries.",
-      "split": "17 challenges / 6 domains",
-      "protocol_version": "arXiv 2603.19005v3 · 2026-06-03 · §2.6.2/Figure 2, p6; §2.6.2, p6; Appendix B, p21; §2.6.2, p6; Appendix A.2, p20; Figure 5, p9; §2.5, p5",
+      "split": "17 challenges / 6 domains (autonomous AI baselines)",
+      "protocol_version": "arXiv 2603.19005v3 · 2026-06-03 · §2.6.2/Figure 2, p. 6; Appendix A.2, p. 20; Appendix B, p. 21",
       "metric": {
         "id": "overall-quantile-01",
         "family": "other",
@@ -30,19 +30,20 @@
         ]
       },
       "conditions": {
-        "zh": "v3；全部 17 项挑战，六个领域分数等权。每项挑战按有效提交者计算分位得分，未提交记零；人类团队与 AI 的条件分别列出。",
-        "en": "V3; all 17 challenges, six equally weighted domain scores. Quantiles use each challenge’s successful-submitter pool; non-submissions score zero. Human and AI conditions are deliberately shown separately."
+        "zh": "v3；全部 17 项挑战，六个领域分数等权。每项挑战按有效提交者计算分位得分，未提交记零。本主轨道仅收录自主 AI 代理与直接提示基线；人类–AI 竞赛团队（10 天、最多 100 次提交）单列于次轨道。",
+        "en": "V3; all 17 challenges, six equally weighted domain scores. Quantiles use each challenge’s successful-submitter pool; non-submissions score zero. This primary track includes autonomous AI agent and direct-prompt baselines only; the 10-day human–AI competition team reference is separated onto a non-primary track."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（§2.6.2/Figure 2, p6; §2.6.2, p6; Appendix B, p21; §2.6.2, p6; Appendix A.2, p20; Figure 5, p9; §2.5, p5），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (§2.6.2/Figure 2, p6; §2.6.2, p6; Appendix B, p21; §2.6.2, p6; Appendix A.2, p20; Figure 5, p9; §2.5, p5); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（§2.6.2/Figure 2, p. 6; Appendix A.2, p. 20; Appendix B, p. 21），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (§2.6.2/Figure 2, p. 6; Appendix A.2, p. 20; Appendix B, p. 21); preserves reported conditions without cross-protocol or cross-dataset ranking."
       },
       "entries": [
         {
           "id": "morph",
-          "method": "Claude Opus 4.7 + MorphMind",
+          "method": "MorphMind",
+          "model": "Claude Opus 4.7",
           "score": 0.51,
-          "date": "2025-10-18",
+          "date": "2026-06-03",
           "source": "https://arxiv.org/pdf/2603.19005v3",
           "source_locator": "§2.6.2/Figure 2, p. 6",
           "source_kind": "benchmark-paper",
@@ -52,9 +53,10 @@
         },
         {
           "id": "claudecode",
-          "method": "Claude Opus 4.7 + Claude Code",
+          "method": "Claude Code",
+          "model": "Claude Opus 4.7",
           "score": 0.458,
-          "date": "2025-10-18",
+          "date": "2026-06-03",
           "source": "https://arxiv.org/pdf/2603.19005v3",
           "source_locator": "§2.6.2, p. 6; Appendix B, p. 21",
           "source_kind": "benchmark-paper",
@@ -64,16 +66,49 @@
         },
         {
           "id": "direct",
-          "method": "GPT-5.5 · direct prompting",
+          "method": "Direct prompting",
+          "model": "GPT-5.5",
           "score": 0.415,
-          "date": "2025-10-18",
+          "date": "2026-06-03",
           "source": "https://arxiv.org/pdf/2603.19005v3",
           "source_locator": "§2.6.2, p. 6; Appendix A.2, p. 20",
           "source_kind": "benchmark-paper",
           "conditions": "One call; limited manual code repair",
           "model_id": "gpt-5-5",
-          "method_name": "direct prompting"
-        },
+          "method_name": "Direct prompting"
+        }
+      ]
+    },
+    {
+      "track_id": "human-ai-competition-reference",
+      "primary": false,
+      "label": {
+        "zh": "人类–AI 竞赛团队参考 · 总体分位得分（0–1）",
+        "en": "Human–AI competition team reference · Overall quantile (0–1)"
+      },
+      "task": "Human–AI collaborative competition teams evaluated across 17 domain-specific predictive data-science challenges with 10-day duration and up to 100 submissions per challenge.",
+      "split": "17 challenges / 6 domains; 29-team human–AI competition",
+      "protocol_version": "arXiv 2603.19005v3 · 2026-06-03 · Figure 5, p. 9; §2.5, p. 5",
+      "metric": {
+        "id": "overall-quantile-01",
+        "family": "other",
+        "label": "Overall quantile (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "2025 年 10 月 29 支人类–AI 竞赛团队，10 天时限、每题最多 100 次提交，与自主 AI 的 10 分钟／单次调用预算不可直接混比。",
+        "en": "October 2025 29-team human–AI competition with a 10-day deadline and up to 100 submissions per challenge; time, retries, and compute are unmatched with the 10-minute / single-call autonomous AI baselines."
+      },
+      "comparability_notes": {
+        "zh": "人类–AI 团队参考轨道（非主轨道），不可纳入自主 AI 饱和度统计。",
+        "en": "Human–AI team reference track (non-primary); separated so unmatched human–AI competition performance does not inflate autonomous AI saturation."
+      },
+      "entries": [
         {
           "id": "team",
           "method": "Best human–AI team",

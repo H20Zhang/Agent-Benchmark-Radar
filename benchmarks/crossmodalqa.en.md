@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-31` |
 | **Core Focus** | Tests text-question answering that requires multi-hop transitions between textual and visual evidence, with retrieval and answer metrics. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.05518) · [📊 Results JSON](../data/results/crossmodalqa.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d6291c51fdc7df3438da4484359fca7779b5157a) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.05518) · [📊 Results JSON](../data/results/crossmodalqa.json) · [📚 Citations: 1](https://openalex.org/W7211995799) |
 | **Related Benchmarks** | [HotpotQA](hotpotqa.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) · [BEIR](beir.en.md) · [KILT](kilt.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="CrossModalQA primary-track score comparison chart (Overall atom EM percent)" src="../assets/charts/crossmodalqa-light.svg" width="100%" />
 </picture>
 
-<sub>Overall atom EM percent (%) · 7 recorded entries · 1 backbone model · Best recorded: 66.1% (gold text and images / GPT-4o) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/crossmodalqa.json)</sub>
+<sub>Overall atom EM percent (%) · 7 recorded entries · 1 backbone model · Best recorded: 24.3% (Closed-book / GPT-4o) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/crossmodalqa.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

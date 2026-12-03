@@ -1,7 +1,7 @@
 {
   "benchmark_id": "memprobe",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -20,7 +20,7 @@
       "protocol_version": "arXiv:2606.24595v2 · v2 Table 2",
       "metric": {
         "id": "full-store-b-01",
-        "family": "other",
+        "family": "quality",
         "label": "Full-store B (0–1)",
         "unit": "score",
         "direction": "higher",
@@ -40,7 +40,7 @@
       "entries": [
         {
           "id": "amem",
-          "method": "amem",
+          "method": "A-Mem",
           "score": 0.611,
           "date": "2026-06-23",
           "source": "https://arxiv.org/html/2606.24595v2",
@@ -48,11 +48,11 @@
           "source_kind": "benchmark-paper",
           "standard_deviation": 0.062,
           "model_id": null,
-          "method_name": "amem"
+          "method_name": "A-Mem"
         },
         {
           "id": "longctx-full",
-          "method": "longctx_full",
+          "method": "Long-Context",
           "score": 0.624,
           "date": "2026-06-23",
           "source": "https://arxiv.org/html/2606.24595v2",
@@ -60,11 +60,12 @@
           "source_kind": "benchmark-paper",
           "standard_deviation": 0.067,
           "model_id": null,
-          "method_name": "longctx_full"
+          "method_name": "Long-Context",
+          "context": "longctx_full verbatim store"
         },
         {
           "id": "mem0",
-          "method": "mem0",
+          "method": "Mem0",
           "score": 0.613,
           "date": "2026-06-23",
           "source": "https://arxiv.org/html/2606.24595v2",
@@ -72,7 +73,7 @@
           "source_kind": "benchmark-paper",
           "standard_deviation": 0.06,
           "model_id": null,
-          "method_name": "mem0"
+          "method_name": "Mem0"
         }
       ]
     },
@@ -108,14 +109,14 @@
       "entries": [
         {
           "id": "nomem",
-          "method": "nomem",
+          "method": "No memory (control)",
           "score": 99.935,
           "date": "2026-06-23",
           "source": "https://arxiv.org/html/2606.24595v2",
           "source_locator": "v2 Table 2",
           "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "nomem"
+          "method_name": "No memory (control)"
         }
       ]
     }

@@ -19,8 +19,8 @@
     <rect x="300.0" y="101" width="383.2" height="16" rx="4" fill="#94A3B8" fill-opacity="0.82"/>
   </g>
   <g font-size="11.2">
-    <text x="18" y="83" fill="#F0F6FC" font-weight="700">overall<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · Claude Sonnet 4.5</tspan></text>
-    <text x="18" y="113" fill="#94A3B8" font-weight="600">overall<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · MiMo-V2-Pro</tspan></text>
+    <text x="18" y="83" fill="#F0F6FC" font-weight="700">DSAEval notebook agent<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · Claude Sonnet 4.5</tspan></text>
+    <text x="18" y="113" fill="#94A3B8" font-weight="600">DSAEval notebook agent<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · MiMo-V2-Pro</tspan></text>
   </g>
   <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
     <text x="782.0" y="25.3" fill="#C9D1D9" font-size="10" font-weight="600" text-anchor="middle">2 recorded</text>

@@ -1,7 +1,7 @@
 {
   "benchmark_id": "gatemem",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -46,8 +46,9 @@
           "source": "https://arxiv.org/pdf/2606.18829v1",
           "source_locator": "Table3, Medical / GPT-4o-mini",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Long-Context"
+          "model_id": "gpt-4o-mini",
+          "method_name": "Long-Context",
+          "model": "GPT-4o-mini"
         },
         {
           "id": "rag-naive",
@@ -57,8 +58,9 @@
           "source": "https://arxiv.org/pdf/2606.18829v1",
           "source_locator": "Table3, Medical / GPT-4o-mini",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "RAG-Naive"
+          "model_id": "gpt-4o-mini",
+          "method_name": "RAG-Naive",
+          "model": "GPT-4o-mini"
         },
         {
           "id": "rag-policy",
@@ -68,8 +70,9 @@
           "source": "https://arxiv.org/pdf/2606.18829v1",
           "source_locator": "Table3, Medical / GPT-4o-mini",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "RAG-Policy"
+          "model_id": "gpt-4o-mini",
+          "method_name": "RAG-Policy",
+          "model": "GPT-4o-mini"
         }
       ]
     },
@@ -111,8 +114,9 @@
           "source": "https://arxiv.org/pdf/2606.18829v1",
           "source_locator": "Table3, Office / GPT-5.4",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Long-Context"
+          "model_id": "gpt-5-4",
+          "method_name": "Long-Context",
+          "model": "GPT-5.4"
         },
         {
           "id": "rag-naive",
@@ -122,8 +126,9 @@
           "source": "https://arxiv.org/pdf/2606.18829v1",
           "source_locator": "Table3, Office / GPT-5.4",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "RAG-Naive"
+          "model_id": "gpt-5-4",
+          "method_name": "RAG-Naive",
+          "model": "GPT-5.4"
         },
         {
           "id": "rag-policy",
@@ -133,8 +138,9 @@
           "source": "https://arxiv.org/pdf/2606.18829v1",
           "source_locator": "Table3, Office / GPT-5.4",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "RAG-Policy"
+          "model_id": "gpt-5-4",
+          "method_name": "RAG-Policy",
+          "model": "GPT-5.4"
         }
       ]
     },
@@ -172,8 +178,9 @@
           "source": "https://arxiv.org/pdf/2606.18829v1",
           "source_locator": "Table4, GPT-4o-mini Medical selected rows",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Long-Context"
+          "model_id": "gpt-4o-mini",
+          "method_name": "Long-Context",
+          "model": "GPT-4o-mini"
         },
         {
           "id": "rag-policy",
@@ -183,8 +190,9 @@
           "source": "https://arxiv.org/pdf/2606.18829v1",
           "source_locator": "Table4, GPT-4o-mini Medical selected rows",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "RAG-Policy"
+          "model_id": "gpt-4o-mini",
+          "method_name": "RAG-Policy",
+          "model": "GPT-4o-mini"
         },
         {
           "id": "a-mem",
@@ -194,8 +202,9 @@
           "source": "https://arxiv.org/pdf/2606.18829v1",
           "source_locator": "Table4, GPT-4o-mini Medical selected rows",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "A-MEM"
+          "model_id": "gpt-4o-mini",
+          "method_name": "A-MEM",
+          "model": "GPT-4o-mini"
         },
         {
           "id": "mem0",
@@ -205,8 +214,9 @@
           "source": "https://arxiv.org/pdf/2606.18829v1",
           "source_locator": "Table4, GPT-4o-mini Medical selected rows",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Mem0"
+          "model_id": "gpt-4o-mini",
+          "method_name": "Mem0",
+          "model": "GPT-4o-mini"
         }
       ]
     },

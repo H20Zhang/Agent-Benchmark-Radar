@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="474" viewBox="0 0 840 474" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-ama-bench-light-title chart-ama-bench-light-desc">
   <title id="chart-ama-bench-light-title">AMA-Bench — Average Accuracy (%)</title>
-  <desc id="chart-ama-bench-light-desc">16 recorded entries (higher is better), showing top 12. Paper snapshot; not an exhaustive leaderboard.</desc>
+  <desc id="chart-ama-bench-light-desc">18 recorded entries (higher is better), showing top 12. Verified snapshot; not an exhaustive leaderboard.</desc>
   <rect x="0.5" y="0.5" width="839" height="473" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
   <text x="18" y="27" fill="#0F172A" font-size="14" font-weight="700">AMA-Bench<tspan fill="#475569" font-size="12" font-weight="500"> · Average Accuracy (%)</tspan></text>
   <rect x="613" y="12" width="115" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
@@ -25,55 +25,55 @@
     <rect x="300" y="401" width="435" height="16" rx="4"/>
   </g>
   <g>
-    <rect x="300.0" y="71" width="248.9" height="16" rx="4" fill="#7C3AED" fill-opacity="0.96"/>
-    <rect x="300.0" y="101" width="200.5" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
-    <rect x="300.0" y="131" width="200.4" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
-    <rect x="300.0" y="161" width="194.9" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
-    <rect x="300.0" y="191" width="183.9" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
-    <rect x="300.0" y="221" width="149.5" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
-    <rect x="300.0" y="251" width="147.8" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
-    <rect x="300.0" y="281" width="143.7" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
-    <rect x="300.0" y="311" width="141.7" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
-    <rect x="300.0" y="341" width="138.6" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
-    <rect x="300.0" y="371" width="135.6" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
-    <rect x="300.0" y="401" width="130.3" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="71" width="303.4" height="16" rx="4" fill="#7C3AED" fill-opacity="0.96"/>
+    <rect x="300.0" y="101" width="281.8" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="131" width="271.7" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="161" width="247.6" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="191" width="226.9" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="221" width="223.4" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="251" width="198.8" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="281" width="191.6" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="311" width="182.9" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="341" width="150.1" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="371" width="144.2" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="401" width="143.2" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
   </g>
   <g font-size="11.2">
-    <text x="18" y="83" fill="#0F172A" font-weight="700">AMA-Agent<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
-    <text x="18" y="113" fill="#475569" font-weight="600">EMem<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
-    <text x="18" y="143" fill="#475569" font-weight="600">MemoRAG<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
-    <text x="18" y="173" fill="#475569" font-weight="600">HippoRAG2<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
-    <text x="18" y="203" fill="#475569" font-weight="600">Qwen3-Emb-4B<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
-    <text x="18" y="233" fill="#475569" font-weight="600">BM25<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
-    <text x="18" y="263" fill="#475569" font-weight="600">MemoryBank<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
-    <text x="18" y="293" fill="#475569" font-weight="600">MemGPT<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
-    <text x="18" y="323" fill="#475569" font-weight="600">GraphRAG<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
-    <text x="18" y="353" fill="#475569" font-weight="600">Amem<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
-    <text x="18" y="383" fill="#475569" font-weight="600">Mem-alpha<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
-    <text x="18" y="413" fill="#475569" font-weight="600">HiMem<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
+    <text x="18" y="83" fill="#0F172A" font-weight="700">starhop<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
+    <text x="18" y="113" fill="#475569" font-weight="600">VeraKV<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
+    <text x="18" y="143" fill="#475569" font-weight="600">HybridFocus<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
+    <text x="18" y="173" fill="#475569" font-weight="600">AMA-Agent<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
+    <text x="18" y="203" fill="#475569" font-weight="600">TheoryLab<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
+    <text x="18" y="233" fill="#475569" font-weight="600">Long Context<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
+    <text x="18" y="263" fill="#475569" font-weight="600">MemoRAG<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
+    <text x="18" y="293" fill="#475569" font-weight="600">HippoRAG2<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
+    <text x="18" y="323" fill="#475569" font-weight="600">Qwen3-Embedding-4B<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
+    <text x="18" y="353" fill="#475569" font-weight="600">MemoryBank<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
+    <text x="18" y="383" fill="#475569" font-weight="600">MemGPT<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
+    <text x="18" y="413" fill="#475569" font-weight="600">GraphRAG<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-32B</tspan></text>
   </g>
   <line x1="548.9" y1="64" x2="548.9" y2="425" stroke="#E11D48" stroke-width="1.35" stroke-dasharray="3.5 2.5" stroke-opacity="0.88"/>
   <rect x="499.4" y="425" width="99" height="17" rx="8.5" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
   <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
-    <text x="779.0" y="25.3" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">16 recorded</text>
+    <text x="779.0" y="25.3" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">18 recorded</text>
     <g font-size="11.5" text-anchor="end">
-      <text x="822" y="83" fill="#0F172A" font-weight="700">57.22%</text>
-      <text x="822" y="113" fill="#475569" font-weight="600">46.1%</text>
-      <text x="822" y="143" fill="#475569" font-weight="600">46.06%</text>
-      <text x="822" y="173" fill="#475569" font-weight="600">44.8%</text>
-      <text x="822" y="203" fill="#475569" font-weight="600">42.27%</text>
-      <text x="822" y="233" fill="#475569" font-weight="600">34.36%</text>
-      <text x="822" y="263" fill="#475569" font-weight="600">33.97%</text>
-      <text x="822" y="293" fill="#475569" font-weight="600">33.04%</text>
-      <text x="822" y="323" fill="#475569" font-weight="600">32.58%</text>
-      <text x="822" y="353" fill="#475569" font-weight="600">31.86%</text>
-      <text x="822" y="383" fill="#475569" font-weight="600">31.17%</text>
-      <text x="822" y="413" fill="#475569" font-weight="600">29.95%</text>
+      <text x="822" y="83" fill="#0F172A" font-weight="700">69.75%</text>
+      <text x="822" y="113" fill="#475569" font-weight="600">64.78%</text>
+      <text x="822" y="143" fill="#475569" font-weight="600">62.46%</text>
+      <text x="822" y="173" fill="#475569" font-weight="600">56.91%</text>
+      <text x="822" y="203" fill="#475569" font-weight="600">52.16%</text>
+      <text x="822" y="233" fill="#475569" font-weight="600">51.35%</text>
+      <text x="822" y="263" fill="#475569" font-weight="600">45.7%</text>
+      <text x="822" y="293" fill="#475569" font-weight="600">44.05%</text>
+      <text x="822" y="323" fill="#475569" font-weight="600">42.04%</text>
+      <text x="822" y="353" fill="#475569" font-weight="600">34.5%</text>
+      <text x="822" y="383" fill="#475569" font-weight="600">33.14%</text>
+      <text x="822" y="413" fill="#475569" font-weight="600">32.92%</text>
     </g>
     <text x="548.9" y="436.8" fill="#BE123C" font-size="9.5" font-weight="600" text-anchor="middle">Launch: 57.22%</text>
     <g fill="#64748B" font-size="9.2" font-weight="500"><text x="300.0" y="437" text-anchor="start">0%</text><text x="735.0" y="437" text-anchor="end">100%</text></g>
-    <text x="822" y="464" fill="#475569" font-size="9.8" font-weight="600" text-anchor="end">+4 more entries in JSON</text>
+    <text x="822" y="464" fill="#475569" font-size="9.8" font-weight="600" text-anchor="end">+6 more entries in JSON</text>
   </g>
   <line x1="18" y1="448" x2="822" y2="448" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="18" y="464" fill="#64748B" font-size="9.8" font-weight="500">Paper snapshot · AMA-Bench real-world subset · six agent domains · 2,496 QA pairs · Not an exhaustive leaderboard</text>
+  <text x="18" y="464" fill="#64748B" font-size="9.8" font-weight="500">Verified snapshot · AMA-Bench real-world subset · six agent domains · 2,496 QA pairs · Not an exhaustive leaderboard</text>
 </svg>

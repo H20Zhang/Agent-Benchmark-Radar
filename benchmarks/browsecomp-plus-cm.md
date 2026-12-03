@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-18` |
 | **核心考察** | 在独立构建的 5.53 亿文档 ClimbMix 语料中，测多跳证据发现、答案正确率、证据召回与工具调用。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `迭代式搜索` · `轨迹诊断` · `文档与语料库` · `网页与实时搜索` · `代码与研究仓库` · `回答质量` · `检索质量` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.20317) · [💻 代码](https://github.com/castorini/cmass) · [📦 数据](https://huggingface.co/datasets/castorini/cmass) · [📊 结构化结果 JSON](../data/results/browsecomp-plus-cm.json) · [📚 引用 4](https://www.semanticscholar.org/paper/73a1e136f0cd192cd654364386d81e0b0e61995f) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.20317) · [💻 代码](https://github.com/castorini/cmass) · [📦 数据](https://huggingface.co/datasets/castorini/cmass) · [📊 结构化结果 JSON](../data/results/browsecomp-plus-cm.json) · [📚 引用 3](https://openalex.org/W7203925863) |
 | **相关评测** | [MC-Search](mc-search.md) · [MERRIN](merrin.md) · [AgenticRAGTracer](agenticragtracer.md) · [Bright-Pro](bright-pro.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="BrowseComp-Plus_CM 主轨道成绩对比图（Evidence recall）" src="../assets/charts/browsecomp-plus-cm-light.svg" width="100%" />
 </picture>
 
-<sub>Evidence recall (%) · 4 条已记录结果 · 1 个骨干模型 · 已记录最佳：84.3%（Query-built corpus / GPT-5.6 Sol） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/browsecomp-plus-cm.json)</sub>
+<sub>Evidence recall (%) · 11 条已记录结果 · 3 个骨干模型 · 已记录最佳：21.4%（PIIKA + Pyserini BM25 / GPT-5.6 Sol） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/browsecomp-plus-cm.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

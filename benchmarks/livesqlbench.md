@@ -26,7 +26,7 @@
   <img alt="LiveSQLBench 主轨道成绩对比图（Success Rate）" src="../assets/charts/livesqlbench-light.svg" width="100%" />
 </picture>
 
-<sub>Success Rate (%) · 8 条已记录结果 · 5 个骨干模型 · 已记录最佳：48%（DIA (Data Intelligence Agents)） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/livesqlbench.json)</sub>
+<sub>Success Rate (%) · 43 条已记录结果 · 27 个骨干模型 · 已记录最佳：57%（AntQL 1.1 / Claude Opus 5.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/livesqlbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -1,19 +1,19 @@
 {
   "benchmark_id": "merrin",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全全部轨道的 Gemini 3.1 Pro 骨干模型归因；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, backfilling Gemini 3.1 Pro across both the main agent orchestration track and the non-primary gold-evidence intervention track."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "视频工具与完整代理",
-        "en": "Video tools and full agent orchestration"
+        "zh": "视频工具与完整代理（Gemini 3.1 Pro）",
+        "en": "Video tools and full agent orchestration (Gemini 3.1 Pro)"
       },
       "task": "Evaluates search agents that must infer the needed modality, retrieve noisy or conflicting multimodal web evidence, and perform multi-hop reasoning.",
       "split": "Table 7",
@@ -30,46 +30,49 @@
         ]
       },
       "conditions": {
-        "zh": "162题、三次运行；均值与跨运行标准差均以百分点表示，标准差不是置信区间。工具与搜索编排不同。",
-        "en": "162 questions and three runs; mean accuracy is in percent and across-run SD in percentage points, not a confidence interval. Tools and search orchestration differ."
+        "zh": "Gemini-3.1-Pro，162题、三次运行均值（%）；smolagents 多模态代理使用 Serper 及 Gemini-3-Flash 支持的网页/视频辅助工具。工具与搜索编排不同。",
+        "en": "Gemini-3.1-Pro, 162 questions over three runs (mean %); smolagents multimodal agent uses Serper plus Gemini-3-Flash-backed visit_webpage/watch_video helper tools. Tools and orchestration differ."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 7），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 7); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 7）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 7)."
       },
       "entries": [
         {
-          "id": "native-search",
-          "method": "Native Search",
-          "score": 29.0,
-          "date": "2026-04-15",
-          "source": "https://arxiv.org/pdf/2604.13418v1",
-          "source_locator": "Table 7",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Native Search"
-        },
-        {
-          "id": "native-search-video",
-          "method": "Native Search + Video",
-          "score": 37.5,
-          "date": "2026-04-15",
-          "source": "https://arxiv.org/pdf/2604.13418v1",
-          "source_locator": "Table 7",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Native Search + Video"
-        },
-        {
           "id": "agentic-multimodal-search",
           "method": "Agentic Multimodal Search",
+          "model": "Gemini 3.1 Pro",
           "score": 40.1,
           "date": "2026-04-15",
           "source": "https://arxiv.org/pdf/2604.13418v1",
           "source_locator": "Table 7",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Agentic Multimodal Search"
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Agentic Multimodal Search",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "native-search-video",
+          "method": "Native Search + Video",
+          "model": "Gemini 3.1 Pro",
+          "score": 37.5,
+          "date": "2026-04-15",
+          "source": "https://arxiv.org/pdf/2604.13418v1",
+          "source_locator": "Table 7",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Native Search + Video",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "native-search",
+          "method": "Native Search",
+          "model": "Gemini 3.1 Pro",
+          "score": 29.0,
+          "date": "2026-04-15",
+          "source": "https://arxiv.org/pdf/2604.13418v1",
+          "source_locator": "Table 7",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Native Search",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -77,8 +80,8 @@
       "track_id": "note-result-2",
       "primary": false,
       "label": {
-        "zh": "标准证据干预仍保留显著错误",
-        "en": "Gold-evidence interventions retain substantial error"
+        "zh": "标准证据干预仍保留显著错误（Oracle 对照，Gemini 3.1 Pro）",
+        "en": "Gold-evidence oracle interventions (Gemini 3.1 Pro)"
       },
       "task": "Evaluates search agents that must infer the needed modality, retrieve noisy or conflicting multimodal web evidence, and perform multi-hop reasoning.",
       "split": "Table 4; Section 4.3",
@@ -95,46 +98,49 @@
         ]
       },
       "conditions": {
-        "zh": "162题、三次运行；单位百分数/百分点。注入仍含实时干扰，gold-only保留处理工具，直接提示改为单次原生多模态输入；不是仅改变检索召回。",
-        "en": "162 questions over three runs, in percent/percentage points. Injection retains live distractors, gold-only retains processing tools, and direct prompting switches to one native multimodal pass. Retrieval recall is not the sole variable."
+        "zh": "Gemini-3.1-Pro，162题、三次运行均值（%）。注入仍含实时干扰，gold-only保留处理工具，直接提示改为单次原生多模态输入；属于非检索干预对照。",
+        "en": "Gemini-3.1-Pro, 162 questions over three runs (mean %). Injection retains live distractors, gold-only retains processing tools, and direct prompting switches to one native multimodal pass."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 4; Section 4.3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4; Section 4.3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4; Section 4.3）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4; Section 4.3)."
       },
       "entries": [
         {
           "id": "gold-url-injection",
-          "method": "Gold URL injection",
+          "method": "Oracle (Gold URL injection)",
+          "model": "Gemini 3.1 Pro",
           "score": 43.4,
           "date": "2026-04-15",
           "source": "https://arxiv.org/pdf/2604.13418v1",
           "source_locator": "Table 4; Section 4.3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Gold URL injection"
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Oracle (Gold URL injection)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gold-urls-only",
-          "method": "Gold URLs only",
+          "method": "Oracle (Gold URLs only)",
+          "model": "Gemini 3.1 Pro",
           "score": 45.5,
           "date": "2026-04-15",
           "source": "https://arxiv.org/pdf/2604.13418v1",
           "source_locator": "Table 4; Section 4.3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Gold URLs only"
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Oracle (Gold URLs only)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "direct-gold-source-prompting",
-          "method": "Direct gold-source prompting",
+          "method": "Oracle (Direct gold-source prompting)",
+          "model": "Gemini 3.1 Pro",
           "score": 47.7,
           "date": "2026-04-15",
           "source": "https://arxiv.org/pdf/2604.13418v1",
           "source_locator": "Table 4; Section 4.3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Direct gold-source prompting"
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Oracle (Direct gold-source prompting)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🏛️ 基石 (Foundation) · `2024-10-09` |
 | **核心考察** | 在重建的 Kaggle 环境中从零完成端到端机器学习工程，并按历史私榜的奖牌门槛评分。 |
 | **评测维度** | `端到端分析` · `ML Engineering` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2410.07095) · [💻 代码](https://github.com/openai/mle-bench) · [📊 结构化结果 JSON](../data/results/mle-bench.json) · [📚 引用 669](https://www.semanticscholar.org/paper/7c44b7fdcec2e517799f6c54f6ba42bf1a89d2e6) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2410.07095) · [💻 代码](https://github.com/openai/mle-bench) · [📊 结构化结果 JSON](../data/results/mle-bench.json) · [📚 引用 779](https://openalex.org/W4403345800) |
 | **相关评测** | [AI4AI-Bench](ai4ai-bench.md) · [DeltaML-Bench](deltaml-bench.md) · [Spider 2.0](spider-2.md) · [DABstep](dabstep.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="MLE-bench 主轨道成绩对比图（Any Medal）" src="../assets/charts/mle-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Any Medal (%) · 5 条已记录结果 · 2 个骨干模型 · 已记录最佳：64.44%（Famou-Agent 2.0 / Gemini 3 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mle-bench.json)</sub>
+<sub>Any Medal (%) · 28 条已记录结果 · 12 个骨干模型 · 已记录最佳：64.44%（Famou-Agent 2.0 / Gemini 3 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mle-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -1,7 +1,7 @@
 {
   "benchmark_id": "bird",
   "tracking_status": "live",
-  "verified_at": "2026-09-02",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "official-overall-ex-test-oracle-knowledge",
@@ -12,7 +12,7 @@
       },
       "task": "Database-grounded text-to-SQL",
       "split": "official BIRD test leaderboard",
-      "protocol_version": "overall-oracle-knowledge-snapshot-2026-09-02",
+      "protocol_version": "overall-oracle-knowledge-snapshot-2026-12-03",
       "metric": {
         "id": "execution-accuracy",
         "family": "accuracy",
@@ -29,6 +29,47 @@
         }
       },
       "entries": [
+        {
+          "id": "askdata-2026",
+          "method": "AskData",
+          "score": 83.4,
+          "date": "2026-10-22",
+          "source": "https://bird-bench.github.io/",
+          "note": "Updated AT&T CDO - DSAIR submission (size UNK on leaderboard; prior 2025-12-16 entry disclosed GPT-4o).",
+          "model_id": null,
+          "method_name": "AskData",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "grainsql",
+          "method": "GrainSQL",
+          "score": 82.95,
+          "date": "2026-09-26",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "GrainSQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "datagallery-text2sql",
+          "method": "DataGallery-Text2SQL",
+          "score": 82.39,
+          "date": "2026-09-07",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "DataGallery-Text2SQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "siriusai-sql",
+          "method": "SiriusAI-SQL",
+          "score": 82.28,
+          "date": "2026-08-22",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "SiriusAI-SQL",
+          "source_kind": "official-leaderboard"
+        },
         {
           "id": "askdata-gpt4o",
           "method": "AskData + GPT-4o",
@@ -47,7 +88,8 @@
           "source": "https://bird-bench.github.io/",
           "model_id": null,
           "method_name": "Agentar-Scale-SQL",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "note": "Multi-model ensemble (ICL + RL-trained Reasoning Generator from OmniSQL-32B/Qwen2.5-Coder-32B + Gemini-2.5-Pro Fixer/Reviser per https://arxiv.org/abs/2509.24403)."
         },
         {
           "id": "sber-text2sql",
@@ -70,6 +112,16 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "ras-adya-ai",
+          "method": "RAS (Adya AI)",
+          "score": 79.82,
+          "date": "2026-08-19",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "RAS (Adya AI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "deepeye",
           "method": "DeepEye",
           "score": 79.09,
@@ -77,6 +129,91 @@
           "source": "https://bird-bench.github.io/",
           "model_id": null,
           "method_name": "DeepEye",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "markovsql",
+          "method": "MarkovSQL",
+          "score": 78.7,
+          "date": "2026-07-04",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "MarkovSQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "deepeye-sql-27b",
+          "method": "DeepEye-SQL (27B)",
+          "score": 78.42,
+          "date": "2026-07-10",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "DeepEye-SQL (27B)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "deepeye-sql-gemini3pro",
+          "method": "DeepEye-SQL + Gemini 3 Pro",
+          "model": "Gemini 3 Pro",
+          "score": 76.58,
+          "date": "2026-01-26",
+          "source": "https://bird-bench.github.io/",
+          "note": "Backbone Gemini-3-Pro verified in DeepEye-SQL paper (https://arxiv.org/abs/2510.17586).",
+          "model_id": "gemini-3-pro",
+          "method_name": "DeepEye-SQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "chase-sql-gemini",
+          "method": "CHASE-SQL + Gemini",
+          "score": 76.02,
+          "date": "2025-04-16",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "CHASE-SQL + Gemini",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "xiyan-sql",
+          "method": "XiYan-SQL",
+          "score": 75.63,
+          "date": "2024-12-17",
+          "source": "https://bird-bench.github.io/",
+          "note": "Multi-generator ensemble (https://arxiv.org/abs/2507.04701).",
+          "model_id": null,
+          "method_name": "XiYan-SQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "csc-sql-qwen25-coder-32b",
+          "method": "CSC-SQL + XiYanSQL-QwenCoder-32B-2412",
+          "model": "Qwen2.5-Coder-32B-Instruct",
+          "score": 73.67,
+          "date": "2025-05-27",
+          "source": "https://bird-bench.github.io/",
+          "model_id": "qwen2-5-coder-32b",
+          "method_name": "CSC-SQL + XiYanSQL-QwenCoder-32B-2412",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "omnisql-32b",
+          "method": "OmniSQL-32B",
+          "model": "Qwen2.5-Coder-32B-Instruct",
+          "score": 72.05,
+          "date": "2025-03-04",
+          "source": "https://bird-bench.github.io/",
+          "model_id": "qwen2-5-coder-32b",
+          "method_name": "OmniSQL-32B",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "csc-sql-qwen25-coder-7b",
+          "method": "CSC-SQL + Qwen2.5-Coder-7B-Instruct",
+          "score": 71.72,
+          "date": "2025-05-27",
+          "source": "https://bird-bench.github.io/",
+          "model_id": "qwen2-5-coder-7b",
+          "method_name": "CSC-SQL",
           "source_kind": "official-leaderboard"
         }
       ]
@@ -89,7 +226,7 @@
       },
       "task": "Efficient database-grounded text-to-SQL",
       "split": "official BIRD test leaderboard",
-      "protocol_version": "overall-oracle-knowledge-rves-snapshot-2026-09-02",
+      "protocol_version": "overall-oracle-knowledge-rves-snapshot-2026-12-03",
       "metric": {
         "id": "r-ves",
         "family": "efficiency-adjusted-accuracy",
@@ -106,6 +243,36 @@
         }
       },
       "entries": [
+        {
+          "id": "grainsql",
+          "method": "GrainSQL",
+          "score": 84.1,
+          "date": "2026-09-26",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "GrainSQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "askdata-2026",
+          "method": "AskData",
+          "score": 80.21,
+          "date": "2026-10-22",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "AskData",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "datagallery-text2sql",
+          "method": "DataGallery-Text2SQL",
+          "score": 77.64,
+          "date": "2026-09-07",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "DataGallery-Text2SQL",
+          "source_kind": "official-leaderboard"
+        },
         {
           "id": "agentar-scale-sql",
           "method": "Agentar-Scale-SQL",
@@ -124,6 +291,36 @@
           "source": "https://bird-bench.github.io/",
           "model_id": "gpt-4o",
           "method_name": "AskData",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "joydataagent-sql-4b",
+          "method": "JoyDataAgent-SQL (4B)",
+          "score": 75.67,
+          "date": "2026-09-19",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "JoyDataAgent-SQL (4B)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ras-adya-ai",
+          "method": "RAS (Adya AI)",
+          "score": 74.95,
+          "date": "2026-08-19",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "RAS (Adya AI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "siriusai-sql",
+          "method": "SiriusAI-SQL",
+          "score": 74.76,
+          "date": "2026-08-22",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "SiriusAI-SQL",
           "source_kind": "official-leaderboard"
         },
         {
@@ -154,6 +351,262 @@
           "source": "https://bird-bench.github.io/",
           "model_id": null,
           "method_name": "Sber Text2SQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "xiyan-sql",
+          "method": "XiYan-SQL",
+          "score": 71.41,
+          "date": "2024-12-17",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "XiYan-SQL",
+          "source_kind": "official-leaderboard"
+        }
+      ],
+      "primary": false
+    },
+    {
+      "track_id": "official-single-model-ex-test",
+      "primary": false,
+      "label": {
+        "zh": "官方 Single-Model · EX Test",
+        "en": "Official Single-Model · EX Test"
+      },
+      "task": "Single-backbone database-grounded text-to-SQL",
+      "split": "official BIRD Single-Model test leaderboard",
+      "protocol_version": "single-model-snapshot-2026-12-03",
+      "metric": {
+        "id": "execution-accuracy",
+        "family": "accuracy",
+        "label": "Execution Accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "reference_target": {
+          "value": 92.96,
+          "source": "https://bird-bench.github.io/"
+        }
+      },
+      "entries": [
+        {
+          "id": "gemini-sql2",
+          "method": "Gemini-SQL2",
+          "score": 80.04,
+          "date": "2026-06-03",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "Gemini-SQL2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "siriusai-sql-27b",
+          "method": "SiriusAI-SQL-27B",
+          "score": 78.7,
+          "date": "2026-11-13",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "SiriusAI-SQL-27B",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "retoolsql-gemma4-31b",
+          "method": "ReToolSQL",
+          "model": "Gemma 4 31B",
+          "score": 78.14,
+          "date": "2026-09-29",
+          "source": "https://bird-bench.github.io/",
+          "note": "Backbone Gemma 4 31B IT verified in ReToolSQL paper (https://arxiv.org/abs/2608.27796).",
+          "model_id": "gemma-4-31b",
+          "method_name": "ReToolSQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "prime-sequel",
+          "method": "Prime SeQueL (35B-A3B)",
+          "score": 77.81,
+          "date": "2026-11-05",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "Prime SeQueL (35B-A3B)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gemini-sql-gemini25pro",
+          "method": "Gemini-SQL (Multitask SFT + Gemini-2.5-Pro)",
+          "score": 77.14,
+          "date": "2026-03-12",
+          "source": "https://bird-bench.github.io/",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Gemini-SQL (Multitask SFT + )",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "siriusai-sql-9b",
+          "method": "SiriusAI-SQL-9B",
+          "score": 77.08,
+          "date": "2026-10-10",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "SiriusAI-SQL-9B",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "native-mini-4b",
+          "method": "Native mini (4B)",
+          "score": 76.86,
+          "date": "2026-09-05",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "Native mini (4B)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "arctic-text2sql-r1-32b",
+          "method": "Arctic-Text2SQL-R1-32B",
+          "score": 73.84,
+          "date": "2025-05-07",
+          "source": "https://bird-bench.github.io/",
+          "model_id": null,
+          "method_name": "Arctic-Text2SQL-R1-32B",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "official-mini-dev-2026-overall",
+      "primary": false,
+      "label": {
+        "zh": "官方 Mini-Dev 2026 · 三方言 Overall EX",
+        "en": "Official Mini-Dev 2026 · Overall EX (SQLite/MySQL/PostgreSQL)"
+      },
+      "task": "Multi-dialect text-to-SQL across SQLite, MySQL, and PostgreSQL",
+      "split": "official BIRD Mini-Dev 2026 leaderboard",
+      "protocol_version": "mini-dev-2026-current-snapshot-2026-12-03",
+      "metric": {
+        "id": "execution-accuracy",
+        "family": "accuracy",
+        "label": "Overall Execution Accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "reference_target": {
+          "value": 96.8,
+          "source": "https://bird-bench.github.io/"
+        }
+      },
+      "entries": [
+        {
+          "id": "exec-repair-opus55",
+          "method": "Execution-guided repair + Claude Opus 5.5",
+          "score": 89.13,
+          "date": "2026-11-24",
+          "source": "https://bird-bench.github.io/",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Execution-guided repair",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gpt-6-1-sol",
+          "method": "GPT-6.1 Sol",
+          "model": "GPT-6.1 Sol",
+          "score": 87.27,
+          "date": "2026-10-28",
+          "source": "https://bird-bench.github.io/",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "claude-opus-5-5",
+          "method": "Claude Opus 5.5",
+          "score": 87.13,
+          "date": "2026-10-28",
+          "source": "https://bird-bench.github.io/",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "method": "Claude Sonnet 5.5",
+          "model": "Claude Sonnet 5.5",
+          "score": 84.2,
+          "date": "2026-10-28",
+          "source": "https://bird-bench.github.io/",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qwen3-8-flash-next",
+          "method": "Qwen3.8-Flash-Next",
+          "model": "Qwen3.8-Flash-Next",
+          "score": 68.33,
+          "date": "2026-10-28",
+          "source": "https://bird-bench.github.io/",
+          "model_id": "qwen3-8-flash-next",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "deepseek-v4-1-flash",
+          "method": "DeepSeek-V4.1-Flash",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 59.67,
+          "date": "2026-10-28",
+          "source": "https://bird-bench.github.io/",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "method": "Claude Haiku 5.5",
+          "model": "Claude Haiku 5.5",
+          "score": 57.8,
+          "date": "2026-10-28",
+          "source": "https://bird-bench.github.io/",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gpt-6-luna",
+          "method": "GPT-6 Luna",
+          "model": "GPT-6 Luna",
+          "score": 52.27,
+          "date": "2026-10-28",
+          "source": "https://bird-bench.github.io/",
+          "model_id": "gpt-6-luna",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "glm-5-3",
+          "method": "GLM-5.3",
+          "model": "GLM-5.3",
+          "score": 49.4,
+          "date": "2026-10-28",
+          "source": "https://bird-bench.github.io/",
+          "model_id": "glm-5-3",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qwen3-6-35b-a3b",
+          "method": "Qwen3.6-35B-A3B",
+          "score": 21.13,
+          "date": "2026-10-28",
+          "source": "https://bird-bench.github.io/",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "Direct / Base",
           "source_kind": "official-leaderboard"
         }
       ]

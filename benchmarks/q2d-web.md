@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-09-08` |
 | **核心考察** | 在生产来源的大规模语料上，测智能体改写查询的文档检索，并区分引用、生产排序与联合标注。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.08887) · [🏆 榜单](https://huggingface.co/spaces/perplexity-ai/q2d-web-leaderboard) · [📊 结构化结果 JSON](../data/results/q2d-web.json) · [📚 引用 4](https://www.semanticscholar.org/paper/6ec7cd479421e66a8393ec0c20f64a748dbc7bfe) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.08887) · [🏆 榜单](https://huggingface.co/spaces/perplexity-ai/q2d-web-leaderboard) · [📊 结构化结果 JSON](../data/results/q2d-web.json) · [📚 引用 3](https://openalex.org/W7212073184) |
 | **相关评测** | [OntologyBench](ontologybench.md) · [BRIGHT](bright.md) · [BEIR](beir.md) · [KILT](kilt.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -22,10 +22,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/q2d-web-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/q2d-web-light.svg" />
-  <img alt="Q2D-Web 主轨道成绩对比图（nDCG@10）" src="../assets/charts/q2d-web-light.svg" width="100%" />
+  <img alt="Q2D-Web 主轨道成绩对比图（Full Recall@1000）" src="../assets/charts/q2d-web-light.svg" width="100%" />
 </picture>
 
-<sub>nDCG@10 · 6 条已记录结果 · 已记录最佳：47.44 nDCG@10（Nemotron-3-Embed-8B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/q2d-web.json)</sub>
+<sub>Full Recall@1000 (%) · 10 条已记录结果 · 已记录最佳：69.11%（pplx-embed-v1-4b） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/q2d-web.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

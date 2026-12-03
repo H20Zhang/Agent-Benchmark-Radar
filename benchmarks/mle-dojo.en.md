@@ -26,7 +26,7 @@
   <img alt="MLE-Dojo primary-track score comparison chart (Mean HumanRank (%))" src="../assets/charts/mle-dojo-light.svg" width="100%" />
 </picture>
 
-<sub>Mean HumanRank (%) · 4 recorded entries · 3 backbone models · Best recorded: 42.64% (Tabular / Gemini 2.5 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mle-dojo.json)</sub>
+<sub>Mean HumanRank (%) · 4 recorded entries · 3 backbone models · Best recorded: 42.64% (MLE Agent / Gemini 2.5 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mle-dojo.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

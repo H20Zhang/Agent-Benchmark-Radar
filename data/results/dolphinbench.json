@@ -1,7 +1,7 @@
 {
   "benchmark_id": "dolphinbench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -46,8 +46,10 @@
           "source": "https://arxiv.org/html/2609.24971v2",
           "source_locator": "Table 2, selected Hermes / GPT-5.6-Luna configurations",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Built-in memory"
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Built-in memory",
+          "model": "GPT-5.6-Luna",
+          "context": "Hermes harness"
         },
         {
           "id": "mem0",
@@ -57,8 +59,10 @@
           "source": "https://arxiv.org/html/2609.24971v2",
           "source_locator": "Table 2, selected Hermes / GPT-5.6-Luna configurations",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Mem0"
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Mem0",
+          "model": "GPT-5.6-Luna",
+          "context": "Hermes harness"
         },
         {
           "id": "hindsight",
@@ -68,8 +72,10 @@
           "source": "https://arxiv.org/html/2609.24971v2",
           "source_locator": "Table 2, selected Hermes / GPT-5.6-Luna configurations",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Hindsight"
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Hindsight",
+          "model": "GPT-5.6-Luna",
+          "context": "Hermes harness"
         }
       ]
     },
@@ -111,8 +117,10 @@
           "source": "https://arxiv.org/html/2609.24971v2",
           "source_locator": "Table 2, selected Claude Code / Claude Sonnet 5 configurations",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Built-in memory"
+          "model_id": "claude-sonnet-5",
+          "method_name": "Built-in memory",
+          "model": "Claude Sonnet 5",
+          "context": "Claude Code harness"
         },
         {
           "id": "mem0",
@@ -122,8 +130,10 @@
           "source": "https://arxiv.org/html/2609.24971v2",
           "source_locator": "Table 2, selected Claude Code / Claude Sonnet 5 configurations",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Mem0"
+          "model_id": "claude-sonnet-5",
+          "method_name": "Mem0",
+          "model": "Claude Sonnet 5",
+          "context": "Claude Code harness"
         },
         {
           "id": "honcho",
@@ -133,8 +143,10 @@
           "source": "https://arxiv.org/html/2609.24971v2",
           "source_locator": "Table 2, selected Claude Code / Claude Sonnet 5 configurations",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Honcho"
+          "model_id": "claude-sonnet-5",
+          "method_name": "Honcho",
+          "model": "Claude Sonnet 5",
+          "context": "Claude Code harness"
         }
       ]
     }

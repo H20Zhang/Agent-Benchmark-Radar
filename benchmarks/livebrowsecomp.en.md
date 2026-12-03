@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-05-27†` |
 | **Core Focus** | Tests deep-search agents on human-authored questions whose answers depend on low-salience facts published shortly before benchmark construction. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Live and evolving corpora` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` · `Retrieval quality` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.28721) · [📦 Data](https://huggingface.co/datasets/Forival/LiveBrowseComp) · [📊 Results JSON](../data/results/livebrowsecomp.json) · [📚 Citations: 10](https://www.semanticscholar.org/paper/53fe805d0553478978e6d1cfc71ca904258b27bc) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.28721) · [📦 Data](https://huggingface.co/datasets/Forival/LiveBrowseComp) · [📊 Results JSON](../data/results/livebrowsecomp.json) · [📚 Citations: 11](https://openalex.org/W7162685862) |
 | **Related Benchmarks** | [LoHoSearch](lohosearch.en.md) · [BrowseComp](browsecomp.en.md) · [MERRIN](merrin.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="LiveBrowseComp primary-track score comparison chart (avg@4)" src="../assets/charts/livebrowsecomp-light.svg" width="100%" />
 </picture>
 
-<sub>avg@4 (%) · 6 recorded entries · 6 backbone models · Best recorded: 43.2% (Direct · GPT-5.4) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/livebrowsecomp.json)</sub>
+<sub>avg@4 (%) · 7 recorded entries · 7 backbone models · Best recorded: 43.2% (Direct · GPT-5.4) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/livebrowsecomp.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

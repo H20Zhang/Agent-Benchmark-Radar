@@ -1,7 +1,7 @@
 {
   "benchmark_id": "dreambench-swe",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-08-31",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "s3-hidden-oracle-success",
@@ -12,7 +12,72 @@
       },
       "task": "Multi-session coding-memory hygiene under hidden executable oracles",
       "split": "180 S3 cells per complete condition",
-      "protocol_version": "v2",
+      "protocol_version": "v2.1 (Tables 12–13)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Success rate",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "reference_target": {
+          "value": 100,
+          "type": "benchmark-ceiling",
+          "source": "https://arxiv.org/abs/2608.20664"
+        }
+      },
+      "entries": [
+        {
+          "id": "b5",
+          "method": "B5 (verbatim event memory)",
+          "model": "GPT-5.5",
+          "score": 45.56,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/abs/2608.20664",
+          "context": "Codex CLI; 82/180",
+          "model_id": "gpt-5-5",
+          "method_name": "B5 (verbatim event memory)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "typed-raw",
+          "method": "DF-hybrid (typed + raw)",
+          "model": "GPT-5.5",
+          "score": 46.11,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/abs/2608.20664",
+          "context": "Codex CLI; 83/180",
+          "model_id": "gpt-5-5",
+          "method_name": "DF-hybrid (typed + raw)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem0-pinned",
+          "method": "Mem0 (pinned literal)",
+          "model": "GPT-5.5",
+          "score": 53.89,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/abs/2608.20664",
+          "context": "Codex CLI; B5-MEM0-LIT; 97/180",
+          "model_id": "gpt-5-5",
+          "method_name": "Mem0 (pinned literal)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "reference-controls",
+      "primary": false,
+      "label": {
+        "zh": "无记忆（B0）对照基线（v2.1）",
+        "en": "No-memory (B0) baseline control (v2.1)"
+      },
+      "task": "Multi-session coding-memory hygiene under hidden executable oracles",
+      "split": "180 S3 cells per complete condition (reference controls)",
+      "protocol_version": "v2.1 (Tables 12–13)",
       "metric": {
         "id": "success-rate",
         "family": "success-rate",
@@ -32,50 +97,14 @@
       "entries": [
         {
           "id": "b0",
-          "method": "B0",
-          "model": "Paper system",
+          "method": "B0 (no memory)",
+          "model": "GPT-5.5",
           "score": 11.67,
           "date": "2026-08-21",
           "source": "https://arxiv.org/abs/2608.20664",
-          "context": "21/180",
-          "model_id": null,
-          "method_name": "B0",
-          "source_kind": "benchmark-paper"
-        },
-        {
-          "id": "b5",
-          "method": "B5",
-          "model": "Paper system",
-          "score": 45.56,
-          "date": "2026-08-21",
-          "source": "https://arxiv.org/abs/2608.20664",
-          "context": "82/180",
-          "model_id": null,
-          "method_name": "B5",
-          "source_kind": "benchmark-paper"
-        },
-        {
-          "id": "typed-raw",
-          "method": "Typed + raw reference probe",
-          "model": "Paper system",
-          "score": 46.11,
-          "date": "2026-08-21",
-          "source": "https://arxiv.org/abs/2608.20664",
-          "context": "83/180",
-          "model_id": null,
-          "method_name": "Typed + raw reference probe",
-          "source_kind": "benchmark-paper"
-        },
-        {
-          "id": "mem0-pinned",
-          "method": "Mem0 pinned literal storage",
-          "model": "Paper system",
-          "score": 53.89,
-          "date": "2026-08-21",
-          "source": "https://arxiv.org/abs/2608.20664",
-          "context": "97/180",
-          "model_id": null,
-          "method_name": "Mem0 pinned literal storage",
+          "context": "Codex CLI; 21/180",
+          "model_id": "gpt-5-5",
+          "method_name": "B0 (no memory)",
           "source_kind": "benchmark-paper"
         }
       ]

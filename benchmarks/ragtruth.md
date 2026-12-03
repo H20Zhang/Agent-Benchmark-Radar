@@ -26,7 +26,7 @@
   <img alt="RAGTruth 主轨道成绩对比图（Overall F1）" src="../assets/charts/ragtruth-light.svg" width="100%" />
 </picture>
 
-<sub>Overall F1 (%) · 8 条已记录结果 · 3 个骨干模型 · 已记录最佳：78.7%（Fine-tuned / Llama 2 13B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/ragtruth.json)</sub>
+<sub>Overall F1 (%) · 15 条已记录结果 · 5 个骨干模型 · 已记录最佳：84.8%（SOPO-4B (Socratic Guided Policy Optimization) / Qwen3-4B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/ragtruth.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

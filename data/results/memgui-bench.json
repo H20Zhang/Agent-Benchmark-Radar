@@ -1,7 +1,7 @@
 {
   "benchmark_id": "memgui-bench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -20,7 +20,7 @@
       "protocol_version": "arXiv2602.06075v3 (2026-08-27) · Table2 and14, selected February snapshot systems",
       "metric": {
         "id": "sr-1",
-        "family": "other",
+        "family": "task-success",
         "label": "SR@1 (%)",
         "unit": "%",
         "direction": "higher",
@@ -46,8 +46,9 @@
           "source": "https://arxiv.org/html/2602.06075v3",
           "source_locator": "Table2 and14, selected February snapshot systems",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Agent-S2"
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Agent-S2",
+          "model": "Gemini 2.5 Pro"
         },
         {
           "id": "m3a",
@@ -57,8 +58,9 @@
           "source": "https://arxiv.org/html/2602.06075v3",
           "source_locator": "Table2 and14, selected February snapshot systems",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "M3A"
+          "model_id": "gemini-2-5-pro",
+          "method_name": "M3A",
+          "model": "Gemini 2.5 Pro"
         },
         {
           "id": "t3a",
@@ -68,8 +70,9 @@
           "source": "https://arxiv.org/html/2602.06075v3",
           "source_locator": "Table2 and14, selected February snapshot systems",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "T3A"
+          "model_id": "gemini-2-5-pro",
+          "method_name": "T3A",
+          "model": "Gemini 2.5 Pro"
         }
       ]
     },
@@ -85,7 +88,7 @@
       "protocol_version": "arXiv2602.06075v3 (2026-08-27) · Table3; AppendixA.9.4",
       "metric": {
         "id": "sr-1",
-        "family": "other",
+        "family": "task-success",
         "label": "SR@1 (%)",
         "unit": "%",
         "direction": "higher",
@@ -105,36 +108,39 @@
       "entries": [
         {
           "id": "baseline",
-          "method": "STM and LTM",
+          "method": "Agent-S2 (STM + LTM)",
           "score": 27.5,
           "date": "2026-02-03",
           "source": "https://arxiv.org/html/2602.06075v3",
           "source_locator": "Table3; AppendixA.9.4",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "STM and LTM"
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Agent-S2 (STM + LTM)",
+          "model": "Gemini 2.5 Pro"
         },
         {
           "id": "without-ltm",
-          "method": "Remove LTM",
+          "method": "Agent-S2 (w/o LTM)",
           "score": 17.5,
           "date": "2026-02-03",
           "source": "https://arxiv.org/html/2602.06075v3",
           "source_locator": "Table3; AppendixA.9.4",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Remove LTM"
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Agent-S2 (w/o LTM)",
+          "model": "Gemini 2.5 Pro"
         },
         {
           "id": "without-stm-ltm",
-          "method": "Remove STM and LTM",
+          "method": "Agent-S2 (w/o STM & LTM)",
           "score": 5,
           "date": "2026-02-03",
           "source": "https://arxiv.org/html/2602.06075v3",
           "source_locator": "Table3; AppendixA.9.4",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Remove STM and LTM"
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Agent-S2 (w/o STM & LTM)",
+          "model": "Gemini 2.5 Pro"
         }
       ]
     },
@@ -204,7 +210,7 @@
       "protocol_version": "arXiv2602.06075v3 (2026-08-27) · Table5, AppendixA.9.5",
       "metric": {
         "id": "step-budget-sr-3",
-        "family": "other",
+        "family": "task-success",
         "label": "Step-budget SR@3 (%)",
         "unit": "%",
         "direction": "higher",
@@ -230,8 +236,9 @@
           "source": "https://arxiv.org/html/2602.06075v3",
           "source_locator": "Table5, AppendixA.9.5",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Agent-S2"
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Agent-S2",
+          "model": "Gemini 2.5 Pro"
         },
         {
           "id": "m3a",
@@ -241,8 +248,9 @@
           "source": "https://arxiv.org/html/2602.06075v3",
           "source_locator": "Table5, AppendixA.9.5",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "M3A"
+          "model_id": "gemini-2-5-pro",
+          "method_name": "M3A",
+          "model": "Gemini 2.5 Pro"
         }
       ]
     }

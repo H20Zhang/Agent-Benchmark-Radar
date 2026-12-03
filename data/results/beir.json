@@ -1,16 +1,204 @@
 {
   "benchmark_id": "beir",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-10-02",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-03",
   "verification_timezone": "Asia/Shanghai",
   "comparability_notes": {
-    "zh": "表4的标注敏感性诊断。各方法与标注版本分别记录，不构成成本配平的模型排名；980是新增查询—文档判定数，不是查询分母。",
-    "en": "Table 4 judgment-sensitivity diagnostic. Methods and judgment versions are recorded separately, not a cost-matched model ranking; 980 counts additional query-document judgments, not the query denominator."
+    "zh": "主轨道记录 BEIR 15 个公开英文数据集（与 MTEB English v1 Retrieval 15 项一致）的平均 nDCG@10（0–1），以客观反映从 BM25 基线（0.417）到现代指令微调稠密检索器的真实进展。MTEB (eng, v2) 检索子集与原论文 v4 表 4 的 TREC-COVID 标注敏感性诊断保留在独立非主轨道中，不跨子集混排。",
+    "en": "The primary track records mean nDCG@10 (0–1) across the 15 public English BEIR datasets (identical to the MTEB English v1 Retrieval 15-dataset suite), capturing true progress from the BM25 baseline (0.417) to modern instruction-tuned dense retrievers. The MTEB (eng, v2) Retrieval subset and paper v4 Table 4 TREC-COVID judgment-sensitivity diagnostics are preserved on separate non-primary tracks without cross-subset pooling."
   },
   "tracks": [
     {
-      "track_id": "v4-trec-covid-original-qrels-bm25-ndcg10",
+      "track_id": "beir-15-mteb-retrieval-ndcg10",
       "primary": true,
+      "label": {
+        "zh": "BEIR 15 公开数据集均值（MTEB Retrieval）· nDCG@10",
+        "en": "BEIR 15-dataset public average (MTEB Retrieval) · nDCG@10"
+      },
+      "task": "Zero-shot heterogeneous information retrieval across 15 public English BEIR datasets",
+      "split": "15 public BEIR datasets (MTEB English v1 Retrieval: ArguAna, ClimateFEVER, CQADupstack, DBPedia, FEVER, FiQA2018, HotpotQA, MSMARCO, NFCorpus, NQ, Quora, SCIDOCS, SciFact, Touche2020, TRECCOVID)",
+      "protocol_version": "beir-15-mteb-v1-retrieval-ndcg10",
+      "metric": {
+        "id": "ndcg10",
+        "family": "ranking",
+        "label": "nDCG@10",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "15 个公开 BEIR 数据集上的宏观平均 nDCG@10（0–1 标度；原始 MTEB 百分制数值按除以 100 对齐 BEIR 论文 0–1 口径）。BM25 来自 E5 论文表 1（Anserini/Pyserini）；稠密检索器来自各自原始论文或官方模型卡的 MTEB Retrieval (15) 成绩。",
+        "en": "Macro-average nDCG@10 across the 15 public BEIR datasets on the 0–1 scale (MTEB percentage scores divided by 100 to match BEIR's 0–1 scale). BM25 comes from E5 Table 1; dense retrievers come from their primary papers or official model cards on MTEB Retrieval (15)."
+      },
+      "entries": [
+        {
+          "id": "nv-embed-v2",
+          "method": "NV-Embed-v2",
+          "model": "NV-Embed-v2",
+          "score": 0.6265,
+          "date": "2024-08-30",
+          "source": "https://arxiv.org/abs/2405.17428",
+          "model_id": null,
+          "method_name": "NV-Embed-v2",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "bge-en-icl",
+          "method": "BGE-en-icl (few-shot)",
+          "model": "bge-en-icl",
+          "score": 0.6216,
+          "date": "2024-09-24",
+          "source": "https://arxiv.org/abs/2409.15700",
+          "model_id": null,
+          "method_name": "BGE-en-icl (few-shot)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "sfr-embedding-2-r",
+          "method": "SFR-Embedding-2_R",
+          "model": "SFR-Embedding-2_R",
+          "score": 0.6018,
+          "date": "2024-06-14",
+          "source": "https://huggingface.co/Salesforce/SFR-Embedding-2_R",
+          "model_id": null,
+          "method_name": "SFR-Embedding-2_R",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "nv-embed-v1",
+          "method": "NV-Embed-v1",
+          "model": "NV-Embed-v1",
+          "score": 0.5936,
+          "date": "2024-05-27",
+          "source": "https://arxiv.org/abs/2405.17428",
+          "model_id": null,
+          "method_name": "NV-Embed-v1",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "gritlm-7b",
+          "method": "GritLM-7B",
+          "model": "GritLM-7B",
+          "score": 0.5741,
+          "date": "2024-02-15",
+          "source": "https://arxiv.org/abs/2402.09906",
+          "model_id": null,
+          "method_name": "GritLM-7B",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "e5-mistral-7b-instruct",
+          "method": "E5-Mistral-7B-Instruct",
+          "model": "e5-mistral-7b-instruct",
+          "score": 0.5689,
+          "date": "2024-01-01",
+          "source": "https://arxiv.org/abs/2401.00368",
+          "model_id": "mistral-7b",
+          "method_name": "E5",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "bge-large-en-v1-5",
+          "method": "BGE-large-en-v1.5",
+          "model": "BAAI/bge-large-en-v1.5",
+          "score": 0.5429,
+          "date": "2023-09-12",
+          "source": "https://huggingface.co/BAAI/bge-large-en-v1.5",
+          "model_id": null,
+          "method_name": "BGE-large-en-v1.5",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "e5-pt-large",
+          "method": "E5-PT-large (unsupervised)",
+          "model": "E5-PT-large",
+          "score": 0.442,
+          "date": "2022-12-07",
+          "source": "https://arxiv.org/abs/2212.03533",
+          "model_id": null,
+          "method_name": "E5-PT-large (unsupervised)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "bm25",
+          "method": "BM25",
+          "model": "BM25",
+          "score": 0.417,
+          "date": "2022-12-07",
+          "source": "https://arxiv.org/abs/2212.03533",
+          "model_id": null,
+          "method_name": "BM25",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "mteb-eng-v2-retrieval-ndcg10",
+      "primary": false,
+      "label": {
+        "zh": "MTEB (eng, v2) Retrieval（BEIR 派生子集）· nDCG@10",
+        "en": "MTEB (eng, v2) Retrieval (BEIR-derived subset) · nDCG@10"
+      },
+      "task": "Zero-shot English retrieval on the updated MTEB (eng, v2) Retrieval suite",
+      "split": "MTEB (eng, v2) Retrieval subset; Qwen3 Embedding Table 7 (not interchangeable with 15-dataset MTEB v1)",
+      "protocol_version": "arxiv-2506.05176-table7-mteb-eng-v2-retrieval",
+      "metric": {
+        "id": "ndcg10",
+        "family": "ranking",
+        "label": "nDCG@10",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "来自 Qwen3 Embedding 论文 Table 7（MTEB eng v2 Retrieval 类别均值，按除以 100 统一至 0–1 标度）；因任务集合较 15 数据集 BEIR/MTEB v1 有调整，单列非主轨道。",
+        "en": "From Qwen3 Embedding Table 7 (MTEB eng v2 Retrieval category mean, divided by 100 to match the 0–1 scale); kept separate from the 15-dataset BEIR/MTEB v1 track because the task composition differs."
+      },
+      "entries": [
+        {
+          "id": "qwen3-embedding-8b",
+          "method": "Qwen3-Embedding-8B",
+          "model": "Qwen3-Embedding-8B",
+          "score": 0.6944,
+          "date": "2025-06-05",
+          "source": "https://arxiv.org/abs/2506.05176",
+          "model_id": null,
+          "method_name": "Qwen3-Embedding-8B",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "gemini-embedding-exp-03-07",
+          "method": "Gemini Embedding (exp-03-07)",
+          "model": "gemini-embedding-exp-03-07",
+          "score": 0.6435,
+          "date": "2025-06-05",
+          "source": "https://arxiv.org/abs/2506.05176",
+          "model_id": null,
+          "method_name": "Gemini Embedding (exp-03-07)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "nv-embed-v2",
+          "method": "NV-Embed-v2",
+          "model": "NV-Embed-v2",
+          "score": 0.6284,
+          "date": "2025-06-05",
+          "source": "https://arxiv.org/abs/2506.05176",
+          "model_id": null,
+          "method_name": "NV-Embed-v2",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "v4-trec-covid-original-qrels-bm25-ndcg10",
+      "primary": false,
       "evidence_type": "baseline",
       "label": {
         "zh": "论文 v4 表4 · TREC-COVID · 原始标注 · BM25",

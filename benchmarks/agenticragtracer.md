@@ -19,16 +19,6 @@
 | **相关评测** | [SearchAuditBench](searchauditbench.md) · [VAKRA](vakra.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [MC-Search](mc-search.md) |
 <!-- BENCHMARK-CARD:END -->
 
-<!-- BENCHMARK-SCORES:START -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agenticragtracer-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agenticragtracer-light.svg" />
-  <img alt="AgenticRAGTracer 主轨道成绩对比图（EM percent）" src="../assets/charts/agenticragtracer-light.svg" width="100%" />
-</picture>
-
-<sub>EM percent (%) · 6 条已记录结果 · 2 个骨干模型 · 已记录最佳：76.2%（Comparison 2-hop） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/agenticragtracer.json)</sub>
-<!-- BENCHMARK-SCORES:END -->
-
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

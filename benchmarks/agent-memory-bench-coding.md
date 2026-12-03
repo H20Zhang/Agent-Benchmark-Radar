@@ -16,7 +16,7 @@
 | **核心考察** | 在真实仓库任务中，通过中立信息输入、干预生效检查和隐藏的可执行判定规则，检验跨任务记忆是否改善编码行动。 |
 | **评测维度** | `记忆驱动行动` · `对话与长期历史` · `数据库与表格` · `代码与研究仓库` · `多模态与 GUI` · `执行成功` · `效率与成本` · `可执行验证` |
 | **原始资源** | [📦 仓库](https://github.com/GiulioDER/agent-memory-bench) · [📊 结构化结果 JSON](../data/results/agent-memory-bench-coding.json) |
-| **相关评测** | [MemGUI-Bench](memgui-bench.md) · [MemoryArena](memoryarena.md) · [DreamBench-SWE](dreambench-swe.md) · [EAL-Bench](eal-bench.md) |
+| **相关评测** | [MemGUI-Bench](memgui-bench.md) · [AstroMemBench](astromembench.md) · [MemoryArena](memoryarena.md) · [DreamBench-SWE](dreambench-swe.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="Agent Memory Bench (coding agents) 主轨道成绩对比图（Success rate）" src="../assets/charts/agent-memory-bench-coding-light.svg" width="100%" />
 </picture>
 
-<sub>Success rate · 8 条已记录结果 · 已记录最佳：0.6719（placebo） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/agent-memory-bench-coding.json)</sub>
+<sub>Success rate · 8 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.6593（Claude Code + Recall / DeepSeek-V4-Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/agent-memory-bench-coding.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

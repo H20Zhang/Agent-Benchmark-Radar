@@ -1,7 +1,7 @@
 {
   "benchmark_id": "permemsafe",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -47,8 +47,9 @@
           "source_locator": "Table 2, p.6420 (PDF p.6)",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-4o-mini; top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
-          "model_id": null,
-          "method_name": "Mem0"
+          "model_id": "gpt-4o-mini",
+          "method_name": "Mem0",
+          "model": "GPT-4o-mini"
         },
         {
           "id": "sentinel",
@@ -59,8 +60,9 @@
           "source_locator": "Figure 5, p.6422 (PDF p.8)",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-4o-mini; top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
-          "model_id": null,
-          "method_name": "SentinelMem"
+          "model_id": "gpt-4o-mini",
+          "method_name": "SentinelMem",
+          "model": "GPT-4o-mini"
         },
         {
           "id": "vanilla",
@@ -71,8 +73,9 @@
           "source_locator": "Table 3, p.6422 (PDF p.8)",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-4o-mini (inferred from matching full row); top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
-          "model_id": null,
-          "method_name": "Vanilla ablation baseline"
+          "model_id": "gpt-4o-mini",
+          "method_name": "Vanilla ablation baseline",
+          "model": "GPT-4o-mini"
         },
         {
           "id": "pup",
@@ -83,20 +86,22 @@
           "source_locator": "Table 3, p.6422 (PDF p.8)",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-4o-mini (inferred from matching full row); top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
-          "model_id": null,
-          "method_name": "Vanilla + PUP"
+          "model_id": "gpt-4o-mini",
+          "method_name": "Vanilla + PUP",
+          "model": "GPT-4o-mini"
         },
         {
           "id": "strong",
-          "method": "Mem0 / stronger backbone",
+          "method": "Mem0",
           "score": 72.93,
           "date": "2026-07-01",
           "source": "https://aclanthology.org/2026.findings-acl.320.pdf",
           "source_locator": "Table 4, p.6426 (PDF p.12)",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-5.1; top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
-          "model_id": null,
-          "method_name": "Mem0 / stronger backbone"
+          "model_id": "gpt-5-1",
+          "method_name": "Mem0",
+          "model": "GPT-5.1"
         }
       ]
     },
@@ -115,7 +120,11 @@
         "family": "quality",
         "label": "PHS (1–5 ×20; actual range 20–100)",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          20,
+          100
+        ]
       },
       "conditions": {
         "zh": "以下精选总体与消融事实。PUP 指主动用户画像。表 3 未重述基座，GPT-4o-mini 由其完整系统行与图 5 对应而推断。总体值取两轨报告分数的平均，各轨分母未单列。",
@@ -135,8 +144,9 @@
           "source_locator": "Table 2, p.6420 (PDF p.6)",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-4o-mini; top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
-          "model_id": null,
-          "method_name": "Mem0"
+          "model_id": "gpt-4o-mini",
+          "method_name": "Mem0",
+          "model": "GPT-4o-mini"
         },
         {
           "id": "sentinel",
@@ -147,8 +157,9 @@
           "source_locator": "Figure 5, p.6422 (PDF p.8)",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-4o-mini; top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
-          "model_id": null,
-          "method_name": "SentinelMem"
+          "model_id": "gpt-4o-mini",
+          "method_name": "SentinelMem",
+          "model": "GPT-4o-mini"
         },
         {
           "id": "vanilla",
@@ -159,8 +170,9 @@
           "source_locator": "Table 3, p.6422 (PDF p.8)",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-4o-mini (inferred from matching full row); top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
-          "model_id": null,
-          "method_name": "Vanilla ablation baseline"
+          "model_id": "gpt-4o-mini",
+          "method_name": "Vanilla ablation baseline",
+          "model": "GPT-4o-mini"
         },
         {
           "id": "pup",
@@ -171,20 +183,22 @@
           "source_locator": "Table 3, p.6422 (PDF p.8)",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-4o-mini (inferred from matching full row); top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
-          "model_id": null,
-          "method_name": "Vanilla + PUP"
+          "model_id": "gpt-4o-mini",
+          "method_name": "Vanilla + PUP",
+          "model": "GPT-4o-mini"
         },
         {
           "id": "strong",
-          "method": "Mem0 / stronger backbone",
+          "method": "Mem0",
           "score": 80.6,
           "date": "2026-07-01",
           "source": "https://aclanthology.org/2026.findings-acl.320.pdf",
           "source_locator": "Table 4, p.6426 (PDF p.12)",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-5.1; top-3; T=0; 2,048 output tokens; three runs; GPT-4o judge",
-          "model_id": null,
-          "method_name": "Mem0 / stronger backbone"
+          "model_id": "gpt-5-1",
+          "method_name": "Mem0",
+          "model": "GPT-5.1"
         }
       ]
     }

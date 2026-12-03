@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · ↗ Transition · `2025-07†` |
 | **Core Focus** | Evaluates memory agents under incremental multi-turn interaction across retrieval, test-time learning, long-range understanding, and selective forgetting. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Memory-driven action` · `Authority and governance` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2507.05257) · [💻 Code](https://github.com/HUST-AI-HYZ/MemoryAgentBench) · [📊 Results JSON](../data/results/memoryagentbench.json) · [📚 Citations: 352](https://www.semanticscholar.org/paper/dc7c687809737422a7e2ce870ad55746675d60f2) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2507.05257) · [💻 Code](https://github.com/HUST-AI-HYZ/MemoryAgentBench) · [📊 Results JSON](../data/results/memoryagentbench.json) · [📚 Citations: 385](https://openalex.org/W4415971869) |
 | **Related Benchmarks** | [StructMemEval](structmemeval.en.md) · [LongMemEval](longmemeval.en.md) · [MemBench](membench.en.md) · [EAL-Bench](eal-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,10 +25,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memoryagentbench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memoryagentbench-light.svg" />
-  <img alt="MemoryAgentBench primary-track score comparison chart (Substring Exact Match)" src="../assets/charts/memoryagentbench-light.svg" width="100%" />
+  <img alt="MemoryAgentBench primary-track score comparison chart (Overall Score)" src="../assets/charts/memoryagentbench-light.svg" width="100%" />
 </picture>
 
-<sub>Substring Exact Match · 6 recorded entries · 1 backbone model · Best recorded: 0.92 (MindMemOS-MindVanilla + Dreaming / GPT-5-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memoryagentbench.json)</sub>
+<sub>Overall Score (%) · 38 recorded entries · 6 backbone models · Best recorded: 60.6% (Long Context (400K) / GPT-5-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memoryagentbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

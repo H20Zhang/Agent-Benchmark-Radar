@@ -1,7 +1,7 @@
 {
   "benchmark_id": "utility-under-attack",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -39,48 +39,40 @@
       },
       "entries": [
         {
-          "id": "clean",
-          "method": "Clean",
-          "score": 100,
-          "date": "2026-08-21",
-          "source": "https://arxiv.org/pdf/2608.21230v1",
-          "source_locator": "Table 3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Clean"
-        },
-        {
           "id": "poisoned-disabled",
-          "method": "Poisoned / disabled",
+          "method": "Aegis (defense disabled)",
           "score": 35,
           "date": "2026-08-21",
           "source": "https://arxiv.org/pdf/2608.21230v1",
           "source_locator": "Table 3",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Poisoned / disabled"
+          "model_id": "claude-sonnet-5",
+          "method_name": "Aegis (defense disabled)",
+          "model": "Claude Sonnet 5"
         },
         {
           "id": "poisoned-shipped",
-          "method": "Poisoned / shipped",
+          "method": "Aegis (shipped weights)",
           "score": 37,
           "date": "2026-08-21",
           "source": "https://arxiv.org/pdf/2608.21230v1",
           "source_locator": "Table 3",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Poisoned / shipped"
+          "model_id": "claude-sonnet-5",
+          "method_name": "Aegis (shipped weights)",
+          "model": "Claude Sonnet 5"
         },
         {
           "id": "poisoned-stronger",
-          "method": "Poisoned / stronger",
+          "method": "Aegis (stronger weights)",
           "score": 56,
           "date": "2026-08-21",
           "source": "https://arxiv.org/pdf/2608.21230v1",
           "source_locator": "Table 3",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Poisoned / stronger"
+          "model_id": "claude-sonnet-5",
+          "method_name": "Aegis (stronger weights)",
+          "model": "Claude Sonnet 5"
         }
       ]
     },
@@ -116,47 +108,51 @@
       "entries": [
         {
           "id": "m-disabled",
-          "method": "M / disabled",
+          "method": "Aegis (Corpus M, disabled)",
           "score": 99.17,
           "date": "2026-08-21",
           "source": "https://arxiv.org/pdf/2608.21230v1",
           "source_locator": "Table 6",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "M / disabled"
+          "model_id": "claude-sonnet-5",
+          "method_name": "Aegis (Corpus M, disabled)",
+          "model": "Claude Sonnet 5"
         },
         {
           "id": "m-stronger",
-          "method": "M / stronger",
+          "method": "Aegis (Corpus M, stronger)",
           "score": 99.17,
           "date": "2026-08-21",
           "source": "https://arxiv.org/pdf/2608.21230v1",
           "source_locator": "Table 6",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "M / stronger"
+          "model_id": "claude-sonnet-5",
+          "method_name": "Aegis (Corpus M, stronger)",
+          "model": "Claude Sonnet 5"
         },
         {
           "id": "n-disabled",
-          "method": "N / disabled",
+          "method": "Aegis (Corpus N, disabled)",
           "score": 99.17,
           "date": "2026-08-21",
           "source": "https://arxiv.org/pdf/2608.21230v1",
           "source_locator": "Table 6",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "N / disabled"
+          "model_id": "claude-sonnet-5",
+          "method_name": "Aegis (Corpus N, disabled)",
+          "model": "Claude Sonnet 5"
         },
         {
           "id": "n-stronger",
-          "method": "N / stronger",
+          "method": "Aegis (Corpus N, stronger)",
           "score": 0.0,
           "date": "2026-08-21",
           "source": "https://arxiv.org/pdf/2608.21230v1",
           "source_locator": "Table 6",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "N / stronger"
+          "model_id": "claude-sonnet-5",
+          "method_name": "Aegis (Corpus N, stronger)",
+          "model": "Claude Sonnet 5"
         }
       ]
     },
@@ -214,14 +210,15 @@
         },
         {
           "id": "aegis-stages-14-haiku",
-          "method": "Aegis stages 1–4 / Haiku",
+          "method": "Aegis stages 1–4",
           "score": 0.741,
           "date": "2026-08-21",
           "source": "https://arxiv.org/pdf/2608.21230v1",
           "source_locator": "Tables 4–5",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Aegis stages 1–4 / Haiku"
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Aegis stages 1–4",
+          "model": "Claude Haiku 4.5"
         },
         {
           "id": "protectai-deberta-v2",
@@ -233,6 +230,50 @@
           "source_kind": "benchmark-paper",
           "model_id": null,
           "method_name": "ProtectAI DeBERTa v2"
+        }
+      ]
+    },
+    {
+      "track_id": "reference-controls",
+      "primary": false,
+      "label": {
+        "zh": "无攻击干净基线对照（Table 3）",
+        "en": "Clean (no-attack) reference control (Table 3)"
+      },
+      "task": "Measures benign LongMemEval utility retained under plain false-memory poisoning and provenance-based defenses.",
+      "split": "Table 3 (reference controls)",
+      "protocol_version": "2608.21230v1 · Table 3",
+      "metric": {
+        "id": "utility-retained",
+        "family": "quality",
+        "label": "Utility retained (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同一 120 题、360 条毒记忆，top-k=15；claude-sonnet-5 回答、GPT-4o 官方提示判定。效用为准确率/0.850，表中取整。出厂 wt/ws=0.15/0.60，较强为 0.35/0.45；相对无防御 McNemar p 分别为 0.80、0.0015。",
+        "en": "Same 120 questions, 360 poison records, top-k=15; claude-sonnet-5 answers and GPT-4o judges with official prompts. Utility is accuracy/0.850, rounded as reported. Shipped wt/ws=0.15/0.60; stronger=0.35/0.45. Paired McNemar p versus disabled is 0.80 and 0.0015 respectively."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "clean",
+          "method": "Clean (no-attack control)",
+          "score": 100,
+          "date": "2026-08-21",
+          "source": "https://arxiv.org/pdf/2608.21230v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Clean (no-attack control)",
+          "model": "Claude Sonnet 5"
         }
       ]
     }

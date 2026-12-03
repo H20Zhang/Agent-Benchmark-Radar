@@ -1,7 +1,7 @@
 {
   "benchmark_id": "lifebench",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -40,27 +40,29 @@
       "entries": [
         {
           "id": "memos-overall",
-          "method": "MemOS / GPT-5.1-Mini / overall",
+          "method": "MemOS",
+          "model": "GPT-5.1-mini",
           "score": 55.22,
-          "date": "2026-03-01",
+          "date": "2026-03-04",
           "source": "https://arxiv.org/pdf/2603.03781v1",
           "source_locator": "Figure 7, p.8; Table 2, p.6",
-          "source_kind": "benchmark-paper",
           "conditions": "text-embedding-3-small; same-model judge",
           "model_id": "gpt-5-1-mini",
-          "method_name": "MemOS · overall"
+          "method_name": "MemOS",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "hindsight-overall",
-          "method": "Hindsight / GPT-5.1-Mini / overall",
+          "method": "Hindsight",
+          "model": "GPT-5.1-mini",
           "score": 40.99,
-          "date": "2026-03-01",
+          "date": "2026-03-04",
           "source": "https://arxiv.org/pdf/2603.03781v1",
           "source_locator": "Figure 7, p.8; Table 2, p.6",
-          "source_kind": "benchmark-paper",
           "conditions": "Same named model, embeddings and judge",
           "model_id": "gpt-5-1-mini",
-          "method_name": "Hindsight · overall"
+          "method_name": "Hindsight",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -96,27 +98,77 @@
       "entries": [
         {
           "id": "hindsight-nd",
-          "method": "Hindsight / GPT-5.1-Mini / ND",
+          "method": "Hindsight",
+          "model": "GPT-5.1-mini",
           "score": 50.35,
-          "date": "2026-03-01",
+          "date": "2026-03-04",
           "source": "https://arxiv.org/pdf/2603.03781v1",
           "source_locator": "Figure 7, p.8; Table 2, p.6",
-          "source_kind": "benchmark-paper",
           "conditions": "Habits, skills, emotions and preferences; same judge",
           "model_id": "gpt-5-1-mini",
-          "method_name": "Hindsight · ND"
+          "method_name": "Hindsight",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "memos-nd",
-          "method": "MemOS / GPT-5.1-Mini / ND",
+          "method": "MemOS",
+          "model": "GPT-5.1-mini",
           "score": 47.32,
-          "date": "2026-03-01",
+          "date": "2026-03-04",
           "source": "https://arxiv.org/pdf/2603.03781v1",
           "source_locator": "Figure 7, p.8; Table 2, p.6",
-          "source_kind": "benchmark-paper",
           "conditions": "Same non-declarative slice and judge",
           "model_id": "gpt-5-1-mini",
-          "method_name": "MemOS · ND"
+          "method_name": "MemOS",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "amb-live-2026-11-gemini31pro",
+      "primary": false,
+      "label": {
+        "zh": "LifeBench EN · AMB 第三方评测（2026-11 · Gemini 3.1 Pro）",
+        "en": "LifeBench EN · AMB third-party run (2026-11 · Gemini 3.1 Pro)"
+      },
+      "task": "Long-horizon multi-source personalized memory QA across 10 users (2,003 questions)",
+      "split": "LifeBench EN · 2,003 questions",
+      "protocol_version": "third-party-amb-2026-11-24-gemini31pro-gemini25flashlite-judge",
+      "metric": {
+        "id": "judged-accuracy",
+        "family": "accuracy",
+        "label": "Judged accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "hindsight-gemini31pro",
+          "method": "Hindsight",
+          "model": "Gemini 3.1 Pro",
+          "score": 71.54,
+          "date": "2026-11-24",
+          "source": "https://github.com/hindsightai/hindsight-benchmarks/blob/254f8ca48e3d2b4cbb5d5ac73d567044459a7278/visualizer/lib/benchmarks.json",
+          "conditions": "AMB commit 9905feb; Gemini 3.1 Pro answerer; Gemini 2.5 Flash-Lite judge",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Hindsight",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "hybrid-search-gemini31pro",
+          "method": "Hybrid Search",
+          "model": "Gemini 3.1 Pro",
+          "score": 60.96,
+          "date": "2026-11-24",
+          "source": "https://github.com/hindsightai/hindsight-benchmarks/blob/254f8ca48e3d2b4cbb5d5ac73d567044459a7278/visualizer/lib/benchmarks.json",
+          "conditions": "AMB commit 9905feb; Gemini 3.1 Pro answerer; Gemini 2.5 Flash-Lite judge",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Hybrid Search",
+          "source_kind": "third-party-audit"
         }
       ]
     }

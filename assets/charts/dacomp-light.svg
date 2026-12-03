@@ -19,8 +19,8 @@
     <rect x="300.0" y="101" width="142.7" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
   </g>
   <g font-size="11.2">
-    <text x="18" y="83" fill="#0F172A" font-weight="700">Direct / Base<tspan fill="#64748B" font-weight="400" font-size="10.4"> · GPT-5</tspan></text>
-    <text x="18" y="113" fill="#475569" font-weight="600">Direct / Base<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-Coder</tspan></text>
+    <text x="18" y="83" fill="#0F172A" font-weight="700">DE-Agent<tspan fill="#64748B" font-weight="400" font-size="10.4"> · GPT-5</tspan></text>
+    <text x="18" y="113" fill="#475569" font-weight="600">DE-Agent<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-Coder</tspan></text>
   </g>
   <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
     <text x="782.0" y="25.3" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">2 recorded</text>
@@ -31,5 +31,5 @@
     <g fill="#64748B" font-size="9.2" font-weight="500"><text x="300.0" y="134.5" text-anchor="start">0</text><text x="517.5" y="134.5" text-anchor="middle">50</text><text x="735.0" y="134.5" text-anchor="end">100</text></g>
   </g>
   <line x1="18" y1="141" x2="822" y2="141" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="18" y="157" fill="#64748B" font-size="9.8" font-weight="500">Paper snapshot · Table3 PDFp6;§2.2;AppendixA.1 pp16–17;B.2 pp22–23 · Not an exhaustive leaderboard</text>
+  <text x="18" y="157" fill="#64748B" font-size="9.8" font-weight="500">Paper snapshot · English DE track (30 architecture + 30 implementation + 50 evolution tasks) · Not an exhaustive leaderboard</text>
 </svg>

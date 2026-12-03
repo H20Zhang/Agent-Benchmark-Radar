@@ -1,7 +1,7 @@
 {
   "benchmark_id": "memcalib",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -40,42 +40,120 @@
       "entries": [
         {
           "id": "gpt-5-6-sol",
-          "method": "GPT-5.6-SOL",
+          "method": "Direct / Base",
+          "model": "GPT-5.6 Sol",
           "score": 46.25,
-          "date": "2026-09-21",
-          "source": "https://arxiv.org/html/2609.24259v2",
-          "source_locator": "Table 1, selected untrained model profiles",
-          "source_kind": "benchmark-paper",
-          "model": "GPT-5.6-SOL",
           "standard_deviation": 0.6,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 1",
           "model_id": "gpt-5-6-sol",
-          "method_name": "Direct / Base"
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "claude-sonnet-4-6",
+          "method": "Direct / Base",
+          "model": "Claude Sonnet 4.6",
+          "score": 36.44,
+          "standard_deviation": 0.34,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 1",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "kimi-k2-6",
+          "method": "Direct / Base",
+          "model": "Kimi-K2.6",
+          "score": 35.54,
+          "standard_deviation": 0.18,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 1",
+          "model_id": "kimi-k2-6",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemini-3-5-flash",
+          "method": "Direct / Base",
+          "model": "Gemini 3.5 Flash",
+          "score": 34.96,
+          "standard_deviation": 0.53,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 1",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "glm-5-2",
+          "method": "Direct / Base",
+          "model": "GLM-5.2",
+          "score": 34.4,
+          "standard_deviation": 0.45,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 1",
+          "model_id": "glm-5-2",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-8-max",
+          "method": "Direct / Base",
+          "model": "Qwen3.8-Max",
+          "score": 34.22,
+          "standard_deviation": 0.52,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 1",
+          "model_id": "qwen3-8-max",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deepseek-v4-flash",
+          "method": "Direct / Base",
+          "model": "DeepSeek-V4-Flash",
+          "score": 33.72,
+          "standard_deviation": 0.76,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 1",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "qwen3-8b",
-          "method": "Qwen3-8B",
-          "score": 31.17,
-          "date": "2026-09-21",
-          "source": "https://arxiv.org/html/2609.24259v2",
-          "source_locator": "Table 1, selected untrained model profiles",
-          "source_kind": "benchmark-paper",
+          "method": "Direct / Base",
           "model": "Qwen3-8B",
+          "score": 31.17,
           "standard_deviation": 0.21,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 1",
           "model_id": "qwen3-8b",
-          "method_name": "Direct / Base"
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "qwen3-5-35b-a3b",
-          "method": "Qwen3.5-35B-A3B",
-          "score": 26.54,
-          "date": "2026-09-21",
-          "source": "https://arxiv.org/html/2609.24259v2",
-          "source_locator": "Table 1, selected untrained model profiles",
-          "source_kind": "benchmark-paper",
+          "method": "Direct / Base",
           "model": "Qwen3.5-35B-A3B",
+          "score": 26.54,
           "standard_deviation": 0.28,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 1",
           "model_id": "qwen3-5-35b-a3b",
-          "method_name": "Direct / Base"
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -83,8 +161,8 @@
       "track_id": "note-result-2",
       "primary": false,
       "label": {
-        "zh": "训练比较必须同时读过用和少用",
-        "en": "Tables 2 and 9, Qwen3-8B selected training comparisons"
+        "zh": "训练方法比较（Tables 2 & 9 · Qwen3-8B / Ministral-3-8B / Qwen3.5-35B-A3B）",
+        "en": "Tables 2 and 9, MemCalib training comparisons across backbones"
       },
       "task": "Tests whether each supplied memory proposition is ignored, used as bounded support, or allowed to control a response at its query-specific target level.",
       "split": "Tables 2 and 9, Qwen3-8B selected training comparisons",
@@ -94,7 +172,11 @@
         "family": "quality",
         "label": "SCS mean",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "Qwen3-8B，主裁判DeepSeek-V4-Pro。GRPO比冷启动减少少用却增加过用；MemCalib-RL两方向都改善，但SFT的过用严重度仍更低，所以不是每一指标都胜出。三种子标准差不是置信区间。 每种子1500留出样本，训练集与初始化见上文。",
@@ -106,52 +188,147 @@
       },
       "entries": [
         {
-          "id": "cold-start",
-          "method": "Cold-start",
-          "score": 51.98,
-          "date": "2026-09-21",
+          "id": "memcalib-rl-qwen35-35b",
+          "method": "MemCalib-RL",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 81.12,
+          "standard_deviation": 0.78,
+          "date": "2026-09-22",
           "source": "https://arxiv.org/html/2609.24259v2",
-          "source_locator": "Tables 2 and 9, Qwen3-8B selected training comparisons",
-          "source_kind": "benchmark-paper",
-          "standard_deviation": 1.24,
-          "model_id": null,
-          "method_name": "Cold-start"
-        },
-        {
-          "id": "sft",
-          "method": "SFT",
-          "score": 65.72,
-          "date": "2026-09-21",
-          "source": "https://arxiv.org/html/2609.24259v2",
-          "source_locator": "Tables 2 and 9, Qwen3-8B selected training comparisons",
-          "source_kind": "benchmark-paper",
-          "standard_deviation": 0.64,
-          "model_id": null,
-          "method_name": "SFT"
-        },
-        {
-          "id": "grpo",
-          "method": "GRPO",
-          "score": 67.61,
-          "date": "2026-09-21",
-          "source": "https://arxiv.org/html/2609.24259v2",
-          "source_locator": "Tables 2 and 9, Qwen3-8B selected training comparisons",
-          "source_kind": "benchmark-paper",
-          "standard_deviation": 0.71,
-          "model_id": null,
-          "method_name": "GRPO"
+          "source_locator": "Table 2",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "MemCalib-RL",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "memcalib-rl",
           "method": "MemCalib-RL",
+          "model": "Qwen3-8B",
           "score": 79.54,
-          "date": "2026-09-21",
-          "source": "https://arxiv.org/html/2609.24259v2",
-          "source_locator": "Tables 2 and 9, Qwen3-8B selected training comparisons",
-          "source_kind": "benchmark-paper",
           "standard_deviation": 0.77,
-          "model_id": null,
-          "method_name": "MemCalib-RL"
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Tables 2 & 9",
+          "model_id": "qwen3-8b",
+          "method_name": "MemCalib-RL",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gdpo-qwen35-35b",
+          "method": "GDPO",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 79.39,
+          "standard_deviation": 1.02,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 2",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "GDPO",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memcalib-rl-ministral3-8b",
+          "method": "MemCalib-RL",
+          "model": "Ministral-3-8B-Instruct",
+          "score": 79.0,
+          "standard_deviation": 0.19,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 2",
+          "model_id": "ministral-3-8b",
+          "method_name": "MemCalib-RL",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "grpo-qwen35-35b",
+          "method": "GRPO",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 78.25,
+          "standard_deviation": 0.87,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 2",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "GRPO",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "grpo-ministral3-8b",
+          "method": "GRPO",
+          "model": "Ministral-3-8B-Instruct",
+          "score": 77.21,
+          "standard_deviation": 0.46,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 2",
+          "model_id": "ministral-3-8b",
+          "method_name": "GRPO",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sft-qwen35-35b",
+          "method": "SFT",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 75.68,
+          "standard_deviation": 0.46,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 2",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "SFT",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gdpo-qwen3-8b",
+          "method": "GDPO",
+          "model": "Qwen3-8B",
+          "score": 72.25,
+          "standard_deviation": 0.3,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Tables 2 & 9",
+          "model_id": "qwen3-8b",
+          "method_name": "GDPO",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "grpo",
+          "method": "GRPO",
+          "model": "Qwen3-8B",
+          "score": 67.61,
+          "standard_deviation": 0.71,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Tables 2 & 9",
+          "model_id": "qwen3-8b",
+          "method_name": "GRPO",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sft",
+          "method": "SFT",
+          "model": "Qwen3-8B",
+          "score": 65.72,
+          "standard_deviation": 0.64,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Tables 2 & 9",
+          "model_id": "qwen3-8b",
+          "method_name": "SFT",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cold-start",
+          "method": "Cold-start",
+          "model": "Qwen3-8B",
+          "score": 51.98,
+          "standard_deviation": 1.24,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Tables 2 & 9",
+          "model_id": "qwen3-8b",
+          "method_name": "Cold-start",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -192,9 +369,9 @@
           "date": "2026-09-21",
           "source": "https://arxiv.org/html/2609.24259v2",
           "source_locator": "Appendix C, natural and stress-stratified human audit",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Natural"
+          "method_name": "Natural",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "stress-stratified",
@@ -203,9 +380,9 @@
           "date": "2026-09-21",
           "source": "https://arxiv.org/html/2609.24259v2",
           "source_locator": "Appendix C, natural and stress-stratified human audit",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Stress-stratified"
+          "method_name": "Stress-stratified",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -240,26 +417,28 @@
       },
       "entries": [
         {
-          "id": "base",
-          "method": "Base",
-          "score": 19.78,
-          "date": "2026-09-21",
-          "source": "https://arxiv.org/html/2609.24259v2",
-          "source_locator": "Table 11, selected RPEval transfer results",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Base"
-        },
-        {
           "id": "memcalib-rl",
           "method": "MemCalib-RL",
+          "model": "Qwen3-8B",
           "score": 33.78,
-          "date": "2026-09-21",
+          "date": "2026-09-22",
           "source": "https://arxiv.org/html/2609.24259v2",
-          "source_locator": "Table 11, selected RPEval transfer results",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "MemCalib-RL"
+          "source_locator": "Table 11",
+          "model_id": "qwen3-8b",
+          "method_name": "MemCalib-RL",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "base",
+          "method": "Direct / Base",
+          "model": "Qwen3-8B",
+          "score": 19.78,
+          "date": "2026-09-22",
+          "source": "https://arxiv.org/html/2609.24259v2",
+          "source_locator": "Table 11",
+          "model_id": "qwen3-8b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🏛️ 基石 (Foundation) · `2018-10†` |
 | **核心考察** | 在未见过的数据库模式上生成复杂的多表 SQL，并测试跨领域泛化。 |
 | **评测维度** | `Text-to-SQL` · `数据理解与探索` · `数据库与表格` · `代码与研究仓库` · `确定性指标` |
-| **原始资源** | [📄 论文](https://aclanthology.org/D18-1425/) · [📊 结构化结果 JSON](../data/results/spider.json) · [📚 引用 2,500](https://www.semanticscholar.org/paper/8e773b1840b894603c06b677a0f15ebcf0f26378) |
+| **原始资源** | [📄 论文](https://aclanthology.org/D18-1425/) · [📊 结构化结果 JSON](../data/results/spider.json) · [📚 引用 2,355](https://openalex.org/W2890431379) |
 | **相关评测** | [Spider 2.0](spider-2.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [WikiSQL](wikisql.md) · [DS-1000](ds-1000.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="Spider 主轨道成绩对比图（Execution accuracy）" src="../assets/charts/spider-light.svg" width="100%" />
 </picture>
 
-<sub>Execution accuracy (%) · 10 条已记录结果 · 1 个骨干模型 · 已记录最佳：91.2%（MiniSeek） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/spider.json)</sub>
+<sub>Execution accuracy (%) · 16 条已记录结果 · 5 个骨干模型 · 已记录最佳：91.2%（MiniSeek） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/spider.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-08-10†` |
 | **核心考察** | 面对语义歧义、不可回答、模式漂移和对抗输入时，返回业务真值或正确地澄清、弃答、拒答。 |
 | **评测维度** | `Text-to-SQL` · `端到端分析` · `数据理解与探索` · `数据工程与 Warehouse` · `业务语义与交付` · `数据库与表格` · `多模态与 GUI` · `回答质量` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.09254) · [💻 代码](https://github.com/k-w-lee/query_proof) · [📊 结构化结果 JSON](../data/results/warehouse-reliability-bench.json) · [📚 引用 2](https://www.semanticscholar.org/paper/8fa93945e0db5cce9a187f6a902f98708833ad7a) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.09254) · [💻 代码](https://github.com/k-w-lee/query_proof) · [📊 结构化结果 JSON](../data/results/warehouse-reliability-bench.json) · [📚 引用 2](https://openalex.org/W7202212178) |
 | **相关评测** | [Spider 2.0](spider-2.md) · [DataSpace](dataspace.md) · [Spider](spider.md) · [DSAgentBench](dsagentbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="WarehouseReliabilityBench 主轨道成绩对比图（BTR (0–1)）" src="../assets/charts/warehouse-reliability-bench-light.svg" width="100%" />
 </picture>
 
-<sub>BTR (0–1) · 5 条已记录结果 · 已记录最佳：0.562（QueryProof base） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/warehouse-reliability-bench.json)</sub>
+<sub>BTR (0–1) · 5 条已记录结果 · 2 个骨干模型 · 已记录最佳：0.562（QueryProof (unrouted) / Qwen2.5-Coder-7B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/warehouse-reliability-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

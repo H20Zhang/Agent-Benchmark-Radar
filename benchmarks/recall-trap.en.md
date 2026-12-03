@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-10` |
 | **Core Focus** | Validity audit showing that higher file recall can reduce downstream repair success under a fixed-slot code-retrieval protocol. |
 | **Evaluation Facets** | `Relevance and recall` · `Trajectory diagnosis` · `Code and research workspaces` · `Retrieval quality` · `Execution success` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.14838) · [📦 Data](https://doi.org/10.5281/zenodo.21879550) · [📊 Results JSON](../data/results/recall-trap.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c52dfaa3162a810616024f6fa153c5bd3de28d0d) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.14838) · [📦 Data](https://doi.org/10.5281/zenodo.21879550) · [📊 Results JSON](../data/results/recall-trap.json) · [📚 Citations: 0](https://openalex.org/W7203691257) |
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [ClaimProbe](claimprobe.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -23,10 +23,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/recall-trap-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/recall-trap-light.svg" />
-  <img alt="The Recall Trap primary-track score comparison chart (ON resolved (%))" src="../assets/charts/recall-trap-light.svg" width="100%" />
+  <img alt="The Recall Trap primary-track score comparison chart (Resolved (%))" src="../assets/charts/recall-trap-light.svg" width="100%" />
 </picture>
 
-<sub>ON resolved (%) · 5 recorded entries · 2 backbone models · Best recorded: 41.5% (DENSE-1 · [−0.9, +8.6] / GPT-5.6 Sol) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/recall-trap.json)</sub>
+<sub>Resolved (%) · 10 recorded entries · 3 backbone models · Best recorded: 47.2% (12-slot DENSE-1 (dedup OFF) / GPT-5.6 Sol) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/recall-trap.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

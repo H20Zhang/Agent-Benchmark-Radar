@@ -1,27 +1,27 @@
 {
   "benchmark_id": "kbgym",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，主轨道记录全部 120 道梯度题上各知识库构建方法的总体 F1，原分片拆解表保留为非主诊断轨道；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note. The primary track records overall F1 across all 120 gradient probes by store method, while per-split transfer probes and structural coverage are retained as non-primary diagnostic tracks."
   },
   "tracks": [
     {
-      "track_id": "note-result-1",
+      "track_id": "overall-gradient-f1",
       "primary": true,
       "label": {
-        "zh": "精度泛化与动作泛化分离",
-        "en": "Separate accuracy and action transfer"
+        "zh": "120 题梯度评测总体 F1（按知识库方法）",
+        "en": "Overall F1 across all 120 gradient probes by store method"
       },
       "task": "Evaluates a supervised curator that edits a persistent document store before a frozen reader is tested on coverage-stratified questions.",
-      "split": "Table IV; Section VII-B",
-      "protocol_version": "arXiv v1, 2026-08-22 · Table IV; Section VII-B",
+      "split": "Table III; Section VII-B · All 120 gradient probes",
+      "protocol_version": "arXiv v1, 2026-08-22 · Table III; Section VII-B",
       "metric": {
-        "id": "flat-f1",
+        "id": "overall-f1",
         "family": "quality",
-        "label": "Flat F1",
+        "label": "Overall F1",
         "unit": "F1",
         "direction": "higher",
         "range": [
@@ -30,57 +30,177 @@
         ]
       },
       "conditions": {
-        "zh": "每组30题，同阅读器与15动作上限；F1为0–1，动作比为训练库/平面库、越低越好。训练原题95%bootstrap区间[0.52,0.84]；两键/一键区间含1。未见键0.904在KBGym显著，但外部PhantomWiki不复现。",
-        "en": "Thirty tasks per group, same reader and fifteen-action cap. F1 is zero-to-one; action ratio is trained/flat, lower better. Trained-instance 95% bootstrap interval is [0.52,0.84]; both-key/one-key intervals include one. Neither-key 0.904 is significant on KBGym but does not replicate on PhantomWiki."
+        "zh": "120道梯度题合并，训练器与阅读器均使用gpt-5-mini-2025-08-07、15动作上限；F1为0–1 SQuAD标准化词元F1。B3为词法实体中心结构适配（100%语料覆盖），并非原始HippoRAG-2完整算法。",
+        "en": "All 120 gradient probes combined with shared gpt-5-mini-2025-08-07 trainer/reader and 15-action cap; zero-to-one SQuAD-normalized token F1. B3 is a lexical entity-hub adaptation (100% corpus coverage), not the complete original HippoRAG-2 algorithm."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table IV; Section VII-B），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table IV; Section VII-B); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table III; Section VII-B），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table III; Section VII-B); preserves reported conditions without cross-protocol or cross-dataset ranking."
       },
       "entries": [
         {
-          "id": "trained-question",
-          "method": "Trained question",
+          "id": "flat-store",
+          "method": "Flat store",
+          "model": "gpt-5-mini-2025-08-07",
+          "score": 0.725,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.21829v1",
+          "source_locator": "Table III; Section VII-B",
+          "model_id": "gpt-5-mini",
+          "method_name": "Flat store",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "supervised-store",
+          "method": "Supervised store",
+          "model": "gpt-5-mini-2025-08-07",
+          "score": 0.817,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.21829v1",
+          "source_locator": "Table III; Section VII-B",
+          "model_id": "gpt-5-mini",
+          "method_name": "Supervised store",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hipporag2-style-b3",
+          "method": "HippoRAG2-style B3",
+          "model": "gpt-5-mini-2025-08-07",
+          "score": 0.908,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.21829v1",
+          "source_locator": "Table III; Section VII-B",
+          "model_id": "gpt-5-mini",
+          "method_name": "HippoRAG2-style B3",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-1",
+      "primary": false,
+      "label": {
+        "zh": "分片泛化诊断：平面库与监督库 F1",
+        "en": "Per-split transfer diagnostic: Flat vs. Supervised store F1"
+      },
+      "task": "Evaluates a supervised curator that edits a persistent document store before a frozen reader is tested on coverage-stratified questions.",
+      "split": "Table IV; Section VII-B · Four 30-query probe groups",
+      "protocol_version": "arXiv v1, 2026-08-22 · Table IV; Section VII-B",
+      "metric": {
+        "id": "split-f1",
+        "family": "quality",
+        "label": "Split F1",
+        "unit": "F1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "每组30题，同gpt-5-mini-2025-08-07阅读器与15动作上限；F1为0–1，按四档键覆盖分层报告。训练原题动作比95%bootstrap区间[0.52,0.84]；两键/一键区间含1。",
+        "en": "Thirty tasks per group with shared gpt-5-mini-2025-08-07 reader and fifteen-action cap; zero-to-one F1 stratified across four key-exposure splits. Trained-instance action-ratio 95% bootstrap CI is [0.52,0.84]; both-key/one-key CIs include one."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table IV; Section VII-B），用于分片泛化诊断，各行分母为对应 30 题子集。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table IV; Section VII-B) for per-split transfer diagnosis; each row uses its 30-query subset."
+      },
+      "entries": [
+        {
+          "id": "flat-trained-question",
+          "method": "Flat store (Trained question)",
+          "model": "gpt-5-mini-2025-08-07",
           "score": 0.7,
           "date": "2026-08-22",
           "source": "https://arxiv.org/pdf/2608.21829v1",
           "source_locator": "Table IV; Section VII-B",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Trained question"
+          "model_id": "gpt-5-mini",
+          "method_name": "Flat store (Trained question)",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "both-keys-seen",
-          "method": "Both keys seen",
+          "id": "flat-both-keys-seen",
+          "method": "Flat store (Both keys seen)",
+          "model": "gpt-5-mini-2025-08-07",
           "score": 0.6,
           "date": "2026-08-22",
           "source": "https://arxiv.org/pdf/2608.21829v1",
           "source_locator": "Table IV; Section VII-B",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Both keys seen"
+          "model_id": "gpt-5-mini",
+          "method_name": "Flat store (Both keys seen)",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "one-key-seen",
-          "method": "One key seen",
+          "id": "flat-one-key-seen",
+          "method": "Flat store (One key seen)",
+          "model": "gpt-5-mini-2025-08-07",
           "score": 0.767,
           "date": "2026-08-22",
           "source": "https://arxiv.org/pdf/2608.21829v1",
           "source_locator": "Table IV; Section VII-B",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "One key seen"
+          "model_id": "gpt-5-mini",
+          "method_name": "Flat store (One key seen)",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "neither-key-seen",
-          "method": "Neither key seen",
+          "id": "flat-neither-key-seen",
+          "method": "Flat store (Neither key seen)",
+          "model": "gpt-5-mini-2025-08-07",
           "score": 0.833,
           "date": "2026-08-22",
           "source": "https://arxiv.org/pdf/2608.21829v1",
           "source_locator": "Table IV; Section VII-B",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Neither key seen"
+          "model_id": "gpt-5-mini",
+          "method_name": "Flat store (Neither key seen)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "supervised-trained-question",
+          "method": "Supervised store (Trained question)",
+          "model": "gpt-5-mini-2025-08-07",
+          "score": 0.8,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.21829v1",
+          "source_locator": "Table IV; Section VII-B",
+          "model_id": "gpt-5-mini",
+          "method_name": "Supervised store (Trained question)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "supervised-both-keys-seen",
+          "method": "Supervised store (Both keys seen)",
+          "model": "gpt-5-mini-2025-08-07",
+          "score": 0.767,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.21829v1",
+          "source_locator": "Table IV; Section VII-B",
+          "model_id": "gpt-5-mini",
+          "method_name": "Supervised store (Both keys seen)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "supervised-one-key-seen",
+          "method": "Supervised store (One key seen)",
+          "model": "gpt-5-mini-2025-08-07",
+          "score": 0.867,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.21829v1",
+          "source_locator": "Table IV; Section VII-B",
+          "model_id": "gpt-5-mini",
+          "method_name": "Supervised store (One key seen)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "supervised-neither-key-seen",
+          "method": "Supervised store (Neither key seen)",
+          "model": "gpt-5-mini-2025-08-07",
+          "score": 0.833,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.21829v1",
+          "source_locator": "Table IV; Section VII-B",
+          "model_id": "gpt-5-mini",
+          "method_name": "Supervised store (Neither key seen)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -88,11 +208,11 @@
       "track_id": "note-result-2",
       "primary": false,
       "label": {
-        "zh": "绝对成绩与结构覆盖",
-        "en": "Absolute performance and structural coverage"
+        "zh": "结构覆盖诊断（5,864 原始句链接比例）",
+        "en": "Structural corpus coverage diagnostic"
       },
       "task": "Evaluates a supervised curator that edits a persistent document store before a frozen reader is tested on coverage-stratified questions.",
-      "split": "Table III; Section VII-B",
+      "split": "Table III; Section VII-B · Structural coverage",
       "protocol_version": "arXiv v1, 2026-08-22 · Table III; Section VII-B",
       "metric": {
         "id": "corpus-coverage-percent",
@@ -106,8 +226,8 @@
         ]
       },
       "conditions": {
-        "zh": "120道梯度题合并，F1为0–1，动作按题平均；覆盖分母5864原始句，至少被一个作者索引直接链接。B3是词法实体中心结构适配而非原始HippoRAG-2完整算法。",
-        "en": "All 120 gradient probes, zero-to-one F1 and mean actions per question. Coverage is the fraction of 5,864 source sentences directly linked from at least one authored index. B3 is a lexical entity-hub adaptation, not the complete original HippoRAG-2 algorithm."
+        "zh": "覆盖分母5864原始句，至少被一个作者索引直接链接。B3是词法实体中心结构适配而非原始HippoRAG-2完整算法。",
+        "en": "Coverage is the fraction of 5,864 source sentences directly linked from at least one authored index. B3 is a lexical entity-hub adaptation, not the complete original HippoRAG-2 algorithm."
       },
       "comparability_notes": {
         "zh": "逐字提取自经核验的原始论文证据表（Table III; Section VII-B），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
@@ -117,35 +237,38 @@
         {
           "id": "flat-store",
           "method": "Flat store",
+          "model": "gpt-5-mini-2025-08-07",
           "score": 0,
           "date": "2026-08-22",
           "source": "https://arxiv.org/pdf/2608.21829v1",
           "source_locator": "Table III; Section VII-B",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Flat store"
+          "model_id": "gpt-5-mini",
+          "method_name": "Flat store",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "hipporag2-style-b3",
           "method": "HippoRAG2-style B3",
+          "model": "gpt-5-mini-2025-08-07",
           "score": 100,
           "date": "2026-08-22",
           "source": "https://arxiv.org/pdf/2608.21829v1",
           "source_locator": "Table III; Section VII-B",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "HippoRAG2-style B3"
+          "model_id": "gpt-5-mini",
+          "method_name": "HippoRAG2-style B3",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "supervised-store",
           "method": "Supervised store",
+          "model": "gpt-5-mini-2025-08-07",
           "score": 27.6,
           "date": "2026-08-22",
           "source": "https://arxiv.org/pdf/2608.21829v1",
           "source_locator": "Table III; Section VII-B",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Supervised store"
+          "model_id": "gpt-5-mini",
+          "method_name": "Supervised store",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

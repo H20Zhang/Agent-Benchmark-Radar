@@ -1,7 +1,7 @@
 {
   "benchmark_id": "livedrbench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -41,6 +41,7 @@
         {
           "id": "openai-deep-research",
           "method": "OpenAI Deep Research",
+          "model": "OpenAI Deep Research",
           "score": 0.555,
           "date": "2025-08-06",
           "source": "https://arxiv.org/pdf/2508.04183v1",
@@ -52,6 +53,7 @@
         {
           "id": "perplexity-deep-research",
           "method": "Perplexity Deep Research",
+          "model": "Perplexity Deep Research",
           "score": 0.355,
           "date": "2025-08-06",
           "source": "https://arxiv.org/pdf/2508.04183v1",
@@ -63,6 +65,7 @@
         {
           "id": "gemini-deep-research-2-5-pro",
           "method": "Gemini Deep Research 2.5 Pro",
+          "model": "Gemini 2.5 Pro",
           "score": 0.263,
           "date": "2025-08-06",
           "source": "https://arxiv.org/pdf/2508.04183v1",
@@ -106,6 +109,7 @@
         {
           "id": "openai-deep-research",
           "method": "OpenAI Deep Research",
+          "model": "OpenAI Deep Research",
           "score": 0.555,
           "date": "2025-08-06",
           "source": "https://arxiv.org/pdf/2508.04183v1",
@@ -117,6 +121,7 @@
         {
           "id": "perplexity-deep-research",
           "method": "Perplexity Deep Research",
+          "model": "Perplexity Deep Research",
           "score": 0.355,
           "date": "2025-08-06",
           "source": "https://arxiv.org/pdf/2508.04183v1",
@@ -128,6 +133,7 @@
         {
           "id": "gemini-deep-research-2-5-pro",
           "method": "Gemini Deep Research 2.5 Pro",
+          "model": "Gemini 2.5 Pro",
           "score": 0.263,
           "date": "2025-08-06",
           "source": "https://arxiv.org/pdf/2508.04183v1",

@@ -1,7 +1,7 @@
 {
   "benchmark_id": "membench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -40,27 +40,94 @@
       "entries": [
         {
           "id": "retrieval-p100",
-          "method": "RetrievalMemory / Qwen2.5-7B / participation",
+          "method": "RetrievalMemory",
+          "model": "Qwen2.5-7B",
           "score": 0.833,
-          "date": "2025-06-01",
+          "date": "2025-06-20",
           "source": "https://arxiv.org/pdf/2506.21605v1",
           "source_locator": "Table 3, p.7",
-          "source_kind": "benchmark-paper",
-          "conditions": "MemEngine; multilingual-e5-small; noisy history",
+          "conditions": "MemEngine; multilingual-e5-small; noisy 100K history",
           "model_id": "qwen2-5-7b",
-          "method_name": "RetrievalMemory · participation"
+          "method_name": "RetrievalMemory",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "full-p100",
-          "method": "FullMemory / Qwen2.5-7B / participation",
+          "method": "FullMemory",
+          "model": "Qwen2.5-7B",
           "score": 0.489,
-          "date": "2025-06-01",
+          "date": "2025-06-20",
           "source": "https://arxiv.org/pdf/2506.21605v1",
           "source_locator": "Table 3, p.7",
-          "source_kind": "benchmark-paper",
-          "conditions": "Same factual sample; window cap unspecified",
+          "conditions": "Same factual 100K participation sample",
           "model_id": "qwen2-5-7b",
-          "method_name": "FullMemory · participation"
+          "method_name": "FullMemory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memorybank-p100",
+          "method": "MemoryBank",
+          "model": "Qwen2.5-7B",
+          "score": 0.456,
+          "date": "2025-06-20",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "conditions": "MemEngine; noisy 100K history",
+          "model_id": "qwen2-5-7b",
+          "method_name": "MemoryBank",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ga-p100",
+          "method": "GenerativeAgent",
+          "model": "Qwen2.5-7B",
+          "score": 0.455,
+          "date": "2025-06-20",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "conditions": "MemEngine; noisy 100K history",
+          "model_id": "qwen2-5-7b",
+          "method_name": "GenerativeAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scmemory-p100",
+          "method": "SCMemory",
+          "model": "Qwen2.5-7B",
+          "score": 0.444,
+          "date": "2025-06-20",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "conditions": "MemEngine; noisy 100K history",
+          "model_id": "qwen2-5-7b",
+          "method_name": "SCMemory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "recent-p100",
+          "method": "RecentMemory",
+          "model": "Qwen2.5-7B",
+          "score": 0.422,
+          "date": "2025-06-20",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "conditions": "MemEngine; noisy 100K history",
+          "model_id": "qwen2-5-7b",
+          "method_name": "RecentMemory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgpt-p100",
+          "method": "MemGPT",
+          "model": "Qwen2.5-7B",
+          "score": 0.411,
+          "date": "2025-06-20",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "conditions": "MemEngine; noisy 100K history",
+          "model_id": "qwen2-5-7b",
+          "method_name": "MemGPT",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -96,15 +163,94 @@
       "entries": [
         {
           "id": "retrieval-o100",
-          "method": "RetrievalMemory / Qwen2.5-7B / observation",
+          "method": "RetrievalMemory",
+          "model": "Qwen2.5-7B",
           "score": 0.933,
-          "date": "2025-06-01",
+          "date": "2025-06-20",
           "source": "https://arxiv.org/pdf/2506.21605v1",
           "source_locator": "Table 3, p.7",
-          "source_kind": "benchmark-paper",
           "conditions": "MemEngine; multilingual-e5-small",
           "model_id": "qwen2-5-7b",
-          "method_name": "RetrievalMemory · observation"
+          "method_name": "RetrievalMemory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "full-o100",
+          "method": "FullMemory",
+          "model": "Qwen2.5-7B",
+          "score": 0.631,
+          "date": "2025-06-20",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "conditions": "MemEngine; 100K observation",
+          "model_id": "qwen2-5-7b",
+          "method_name": "FullMemory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "recent-o100",
+          "method": "RecentMemory",
+          "model": "Qwen2.5-7B",
+          "score": 0.512,
+          "date": "2025-06-20",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "conditions": "MemEngine; 100K observation",
+          "model_id": "qwen2-5-7b",
+          "method_name": "RecentMemory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memorybank-o100",
+          "method": "MemoryBank",
+          "model": "Qwen2.5-7B",
+          "score": 0.488,
+          "date": "2025-06-20",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "conditions": "MemEngine; 100K observation",
+          "model_id": "qwen2-5-7b",
+          "method_name": "MemoryBank",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgpt-o100",
+          "method": "MemGPT",
+          "model": "Qwen2.5-7B",
+          "score": 0.488,
+          "date": "2025-06-20",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "conditions": "MemEngine; 100K observation",
+          "model_id": "qwen2-5-7b",
+          "method_name": "MemGPT",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ga-o100",
+          "method": "GenerativeAgent",
+          "model": "Qwen2.5-7B",
+          "score": 0.476,
+          "date": "2025-06-20",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "conditions": "MemEngine; 100K observation",
+          "model_id": "qwen2-5-7b",
+          "method_name": "GenerativeAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scmemory-o100",
+          "method": "SCMemory",
+          "model": "Qwen2.5-7B",
+          "score": 0.429,
+          "date": "2025-06-20",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "conditions": "MemEngine; 100K observation",
+          "model_id": "qwen2-5-7b",
+          "method_name": "SCMemory",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -135,16 +281,69 @@
       },
       "entries": [
         {
-          "id": "ga-write",
-          "method": "GenerativeAgent / Qwen2.5-7B / write",
-          "score": 6.116,
-          "date": "2025-06-01",
+          "id": "retrieval-write",
+          "method": "RetrievalMemory",
+          "model": "Qwen2.5-7B",
+          "score": 0.058,
+          "date": "2025-06-20",
           "source": "https://arxiv.org/pdf/2506.21605v1",
           "source_locator": "Table 3, p.7",
-          "source_kind": "benchmark-paper",
+          "conditions": "Memory write only",
+          "model_id": "qwen2-5-7b",
+          "method_name": "RetrievalMemory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgpt-write",
+          "method": "MemGPT",
+          "model": "Qwen2.5-7B",
+          "score": 0.106,
+          "date": "2025-06-20",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "conditions": "Memory write only",
+          "model_id": "qwen2-5-7b",
+          "method_name": "MemGPT",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scmemory-write",
+          "method": "SCMemory",
+          "model": "Qwen2.5-7B",
+          "score": 2.276,
+          "date": "2025-06-20",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "conditions": "Memory write only",
+          "model_id": "qwen2-5-7b",
+          "method_name": "SCMemory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ga-write",
+          "method": "GenerativeAgent",
+          "model": "Qwen2.5-7B",
+          "score": 6.116,
+          "date": "2025-06-20",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
           "conditions": "Memory write only; hardware unspecified",
           "model_id": "qwen2-5-7b",
-          "method_name": "GenerativeAgent · write"
+          "method_name": "GenerativeAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memorybank-write",
+          "method": "MemoryBank",
+          "model": "Qwen2.5-7B",
+          "score": 8.047,
+          "date": "2025-06-20",
+          "source": "https://arxiv.org/pdf/2506.21605v1",
+          "source_locator": "Table 3, p.7",
+          "conditions": "Memory write only",
+          "model_id": "qwen2-5-7b",
+          "method_name": "MemoryBank",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -180,27 +379,29 @@
       "entries": [
         {
           "id": "ga-preference",
-          "method": "GenerativeAgent / Qwen2.5-7B / preference",
+          "method": "GenerativeAgent (preference)",
+          "model": "Qwen2.5-7B",
           "score": 0.742,
-          "date": "2025-06-01",
+          "date": "2025-06-20",
           "source": "https://arxiv.org/pdf/2506.21605v1",
           "source_locator": "Table 10, p.17",
-          "source_kind": "benchmark-paper",
           "conditions": "Preference slice; predefined dialogue",
           "model_id": "qwen2-5-7b",
-          "method_name": "GenerativeAgent · preference"
+          "method_name": "GenerativeAgent (preference)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "ga-emotion",
-          "method": "GenerativeAgent / Qwen2.5-7B / emotion",
+          "method": "GenerativeAgent (emotion)",
+          "model": "Qwen2.5-7B",
           "score": 0.412,
-          "date": "2025-06-01",
+          "date": "2025-06-20",
           "source": "https://arxiv.org/pdf/2506.21605v1",
           "source_locator": "Table 10, p.17",
-          "source_kind": "benchmark-paper",
           "conditions": "Emotion slice; predefined dialogue",
           "model_id": "qwen2-5-7b",
-          "method_name": "GenerativeAgent · emotion"
+          "method_name": "GenerativeAgent (emotion)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

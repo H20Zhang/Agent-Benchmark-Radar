@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · ↗ Transition · `2025-06-30†` |
 | **Core Focus** | Evaluates realistic multi-step financial-data analysis that combines code-based processing with contextual reasoning over transaction data and heterogeneous documentation. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `Documents and corpora` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.23719) · [📦 Data](https://huggingface.co/datasets/adyen/DABstep) · [🏆 Leaderboard](https://huggingface.co/spaces/adyen/DABstep) · [📊 Results JSON](../data/results/dabstep.json) · [📚 Citations: 59](https://www.semanticscholar.org/paper/7706de6db48c21e19895fb2907359aeb2c450476) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.23719) · [📦 Data](https://huggingface.co/datasets/adyen/DABstep) · [🏆 Leaderboard](https://huggingface.co/spaces/adyen/DABstep) · [📊 Results JSON](../data/results/dabstep.json) · [📚 Citations: 75](https://openalex.org/W4416519583) |
 | **Related Benchmarks** | [Spider 2.0](spider-2.en.md) · [DataSciBench](datascibench.en.md) · [KramaBench](kramabench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="DABstep primary-track score comparison chart (Hard accuracy)" src="../assets/charts/dabstep-light.svg" width="100%" />
 </picture>
 
-<sub>Hard accuracy (%) · 6 recorded entries · 3 backbone models · Best recorded: 14.55% (Reasoning baseline / o4-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dabstep.json)</sub>
+<sub>Hard accuracy (%) · 54 recorded entries · 24 backbone models · Best recorded: 89.95% (NVIDIA KGMON (NeMo Agent Toolkit) Data Explorer / Claude Haiku 4.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dabstep.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

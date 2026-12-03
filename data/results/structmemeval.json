@@ -1,11 +1,256 @@
 {
   "benchmark_id": "structmemeval",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-03",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
-      "track_id": "paper-v2-main-gemini-3-1-pro-total-accuracy",
+      "track_id": "paper-v4-main-gemini-3-1-pro-total-accuracy",
       "primary": true,
+      "label": {
+        "zh": "论文 v4 · 主评测集（无提示）· 固定 Gemini 3.1 Pro 骨干模型",
+        "en": "Paper v4 · main set (no hints) · fixed Gemini 3.1 Pro backbone"
+      },
+      "task": {
+        "zh": "需要组织长期记忆结构才能回答的状态跟踪、树结构、计数与推荐任务",
+        "en": "State-tracking, tree, counting, and recommendation tasks requiring long-term memory organization"
+      },
+      "split": {
+        "zh": "StructMemEval 主评测集 · 51 个长场景（v4 修订版，无组织提示）",
+        "en": "StructMemEval main set · 51 hard scenarios (v4 revised, without hints)"
+      },
+      "protocol_version": "paper-v4-table-1-fixed-gemini-3.1-pro",
+      "metric": {
+        "id": "equal-weighted-total-accuracy",
+        "family": "accuracy",
+        "label": "Equal-weighted Total Accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "mem-agent",
+          "method": "Mem-agent",
+          "model": "Gemini 3.1 Pro",
+          "score": 59.0,
+          "date": "2026-10-01",
+          "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_locator": "v4 Table 1",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Mem-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem0",
+          "method": "Mem0",
+          "model": "Gemini 3.1 Pro",
+          "score": 30.0,
+          "date": "2026-10-01",
+          "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_locator": "v4 Table 1",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "emem-g",
+          "method": "EMem-G",
+          "model": "Gemini 3.1 Pro",
+          "score": 26.0,
+          "date": "2026-10-01",
+          "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_locator": "v4 Table 1",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "EMem-G",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "emem",
+          "method": "EMem",
+          "model": "Gemini 3.1 Pro",
+          "score": 25.0,
+          "date": "2026-10-01",
+          "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_locator": "v4 Table 1",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "EMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mem0-g",
+          "method": "Mem0-G",
+          "model": "Gemini 3.1 Pro",
+          "score": 22.0,
+          "date": "2026-10-01",
+          "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_locator": "v4 Table 1",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Mem0-G",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "retrieval",
+          "method": "Retrieval",
+          "model": "Gemini 3.1 Pro",
+          "score": 6.0,
+          "date": "2026-10-01",
+          "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_locator": "v4 Table 1",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Retrieval",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-v4-main-mem-agent-backbone-total-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "论文 v4 · 主评测集（无提示）· 固定 Mem-agent 的骨干模型比较",
+        "en": "Paper v4 · main set (no hints) · fixed Mem-agent backbone comparison"
+      },
+      "task": {
+        "zh": "固定 Mem-agent 后比较不同前沿骨干模型的长期记忆组织能力",
+        "en": "Long-term memory organization with Mem-agent fixed and frontier backbone models varied"
+      },
+      "split": {
+        "zh": "StructMemEval 主评测集 · 51 个长场景（v4 Tables 2–3）",
+        "en": "StructMemEval main set · 51 hard scenarios (v4 Tables 2–3)"
+      },
+      "protocol_version": "paper-v4-tables-2-3-fixed-mem-agent",
+      "metric": {
+        "id": "equal-weighted-total-accuracy",
+        "family": "accuracy",
+        "label": "Equal-weighted Total Accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "gemini-3-1-pro",
+          "method": "Mem-agent",
+          "model": "Gemini 3.1 Pro",
+          "score": 59.0,
+          "standard_deviation": 2.0,
+          "date": "2026-10-01",
+          "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_locator": "v4 Table 2",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Mem-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "claude-sonnet-5",
+          "method": "Mem-agent",
+          "model": "Claude Sonnet 5",
+          "score": 50.0,
+          "date": "2026-10-01",
+          "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_locator": "v4 Table 3",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Mem-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemini-3-0-flash",
+          "method": "Mem-agent",
+          "model": "Gemini 3.0 Flash",
+          "score": 49.0,
+          "standard_deviation": 1.0,
+          "date": "2026-10-01",
+          "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_locator": "v4 Table 2",
+          "model_id": "gemini-3-flash",
+          "method_name": "Mem-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemini-3-8-flash",
+          "method": "Mem-agent",
+          "model": "Gemini 3.8 Flash",
+          "score": 47.0,
+          "date": "2026-10-01",
+          "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_locator": "v4 Table 3",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Mem-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemini-3-5-flash",
+          "method": "Mem-agent",
+          "model": "Gemini 3.5 Flash",
+          "score": 42.0,
+          "standard_deviation": 2.0,
+          "date": "2026-10-01",
+          "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_locator": "v4 Table 2",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Mem-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "method": "Mem-agent",
+          "model": "DeepSeek-V4-Pro",
+          "score": 39.0,
+          "standard_deviation": 2.0,
+          "date": "2026-10-01",
+          "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_locator": "v4 Table 2",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Mem-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deepseek-v4-flash",
+          "method": "Mem-agent",
+          "model": "DeepSeek-V4-Flash",
+          "score": 38.0,
+          "standard_deviation": 1.0,
+          "date": "2026-10-01",
+          "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_locator": "v4 Table 2",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Mem-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt-5-5",
+          "method": "Mem-agent",
+          "model": "GPT-5.5",
+          "score": 35.0,
+          "date": "2026-10-01",
+          "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_locator": "v4 Table 3",
+          "model_id": "gpt-5-5",
+          "method_name": "Mem-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "claude-opus-4-7",
+          "method": "Mem-agent",
+          "model": "Claude Opus 4.7",
+          "score": 27.0,
+          "date": "2026-10-01",
+          "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_locator": "v4 Table 3",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Mem-agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-v2-main-gemini-3-1-pro-total-accuracy",
+      "primary": false,
       "label": {
         "zh": "论文 v2 · 主评测集 · 固定 Gemini 3.1 Pro 骨干模型",
         "en": "Paper v2 · main set · fixed Gemini 3.1 Pro backbone"
@@ -170,7 +415,8 @@
           "method_name": "Mem-agent",
           "source_kind": "benchmark-paper"
         }
-      ]
+      ],
+      "primary": false
     }
   ]
 }

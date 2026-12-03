@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-09-26` |
 | **核心考察** | 在合成多会话历史中，根据反复出现的背景图像与环境声音线索回忆、归纳、个性化推荐，并在证据不足时拒答。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.32574v1) · [💻 代码](https://github.com/yulinlp/CUE-MEM) · [📦 数据](https://huggingface.co/datasets/Kkryptonite/CUE-Mem) · [📊 结构化结果 JSON](../data/results/cue-mem.json) · [📚 引用 0](https://www.semanticscholar.org/paper/a1d45498e894675aa8665b80ceb3145c88a89e36) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.32574v1) · [💻 代码](https://github.com/yulinlp/CUE-MEM) · [📦 数据](https://huggingface.co/datasets/Kkryptonite/CUE-Mem) · [📊 结构化结果 JSON](../data/results/cue-mem.json) · [📚 引用 0](https://openalex.org/W7214705850) |
 | **相关评测** | [LongMemEval](longmemeval.md) · [DreamBench-SWE](dreambench-swe.md) · [GroupMemBench](groupmembench.md) · [MEMLENS](memlens.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -22,10 +22,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/cue-mem-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/cue-mem-light.svg" />
-  <img alt="CUE-Mem 主轨道成绩对比图（Non-oracle (%)）" src="../assets/charts/cue-mem-light.svg" width="100%" />
+  <img alt="CUE-Mem 主轨道成绩对比图（Implicit Memory Avg. (%)）" src="../assets/charts/cue-mem-light.svg" width="100%" />
 </picture>
 
-<sub>Non-oracle (%) · 2 条已记录结果 · 2 个骨干模型 · 已记录最佳：41.9%（Reflexion / GPT-5.4-mini） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/cue-mem.json)</sub>
+<sub>Implicit Memory Avg. (%) · 4 条已记录结果 · 2 个骨干模型 · 已记录最佳：41.9%（Reflexion / GPT-5.4-mini） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/cue-mem.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

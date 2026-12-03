@@ -23,10 +23,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/mem2actbench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/mem2actbench-light.svg" />
-  <img alt="Mem2ActBench 主轨道成绩对比图（Qwen2.5-7B argument F1）" src="../assets/charts/mem2actbench-light.svg" width="100%" />
+  <img alt="Mem2ActBench 主轨道成绩对比图（Argument F1）" src="../assets/charts/mem2actbench-light.svg" width="100%" />
 </picture>
 
-<sub>Qwen2.5-7B argument F1 · 10 条已记录结果 · 已记录最佳：30.99 F1（A-mem） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mem2actbench.json)</sub>
+<sub>Argument F1 · 16 条已记录结果 · 3 个骨干模型 · 已记录最佳：35.93 F1（A-Mem / Qwen2.5-72B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mem2actbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

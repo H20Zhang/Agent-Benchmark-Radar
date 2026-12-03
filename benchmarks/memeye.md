@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-05-14†` |
 | **核心考察** | 细粒度视觉证据、视觉状态变化，以及纯文本捷径检查。 |
 | **评测维度** | `状态更新` · `多模态记忆` · `代码与研究仓库` · `多模态与 GUI` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.15128) · [💻 代码](https://github.com/MinghoKwok/MemEye) · [📊 结构化结果 JSON](../data/results/memeye.json) · [📚 引用 19](https://www.semanticscholar.org/paper/e5766ec08844810e4772beb40fffd7c4cc3576e9) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.15128) · [💻 代码](https://github.com/MinghoKwok/MemEye) · [📊 结构化结果 JSON](../data/results/memeye.json) · [📚 引用 28](https://openalex.org/W7161314149) |
 | **相关评测** | [WorldMemArena](worldmemarena.md) · [Mem-Gallery](mem-gallery.md) · [MEMLENS](memlens.md) · [LongMemEval-V2](longmemeval-v2.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="MemEye 主轨道成绩对比图（MCQ EM）" src="../assets/charts/memeye-light.svg" width="100%" />
 </picture>
 
-<sub>MCQ EM · 7 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.6177 EM（SRAG(V) · main / GPT-5.4-mini） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memeye.json)</sub>
+<sub>MCQ EM · 38 条已记录结果 · 4 个骨干模型 · 已记录最佳：0.6177 EM（SRAG(V) / GPT-5.4-mini） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memeye.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

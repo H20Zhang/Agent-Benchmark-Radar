@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="landscape-en-dark-title landscape-en-dark-desc">
   <title id="landscape-en-dark-title">3-Domain Capability and Evolution Landscape Map (Foundation to Frontier)</title>
-  <desc id="landscape-en-dark-desc">Four-stage evaluation evolution across Agent Memory (57), RAG / Agentic Retrieval (56), and Data Agents (40).</desc>
+  <desc id="landscape-en-dark-desc">Four-stage evaluation evolution across Agent Memory (59), RAG / Agentic Retrieval (59), and Data Agents (42).</desc>
   <defs>
     <clipPath id="landscape-en-dark-pillar-0"><rect x="0.5" y="0.5" width="387" height="351" rx="12"/></clipPath>
     <clipPath id="landscape-en-dark-pillar-1"><rect x="0.5" y="0.5" width="387" height="351" rx="12"/></clipPath>
     <clipPath id="landscape-en-dark-pillar-2"><rect x="0.5" y="0.5" width="387" height="351" rx="12"/></clipPath>
   </defs>
-  
+
   <!-- Pillar 1: agent-memory -->
   <g transform="translate(0, 4)">
     <g clip-path="url(#landscape-en-dark-pillar-0)">
@@ -16,10 +16,10 @@
     <rect x="0.5" y="0.5" width="387" height="351" rx="12" fill="none" stroke="#30363D" stroke-width="1"/>
     <text x="18" y="30" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700">Agent Memory</text>
     <rect x="322" y="15" width="48" height="20" rx="10" fill="#1E1B4B" stroke="#3730A3" stroke-width="1"/>
-    <text x="346" y="28.5" fill="#C7D2FE" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">57</text>
+    <text x="346" y="28.5" fill="#C7D2FE" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">59</text>
     <text x="18" y="49" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">Evaluation expands from long-horizon recall to online…</text>
     <line x1="18" y1="60" x2="370" y2="60" stroke="#21262D" stroke-width="1"/>
-    
+
       <g transform="translate(16, 70)">
         <rect x="0" y="0" width="356" height="56" rx="8" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
         <rect x="0.5" y="10" width="3" height="36" rx="1.5" fill="#60A5FA"/>
@@ -74,10 +74,10 @@
     <rect x="0.5" y="0.5" width="387" height="351" rx="12" fill="none" stroke="#30363D" stroke-width="1"/>
     <text x="18" y="30" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700">RAG / Agentic Retrieval</text>
     <rect x="322" y="15" width="48" height="20" rx="10" fill="#042F2E" stroke="#115E59" stroke-width="1"/>
-    <text x="346" y="28.5" fill="#99F6E4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">56</text>
+    <text x="346" y="28.5" fill="#99F6E4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">59</text>
     <text x="18" y="49" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">Evaluation expands from relevance and cross-domain…</text>
     <line x1="18" y1="60" x2="370" y2="60" stroke="#21262D" stroke-width="1"/>
-    
+
       <g transform="translate(16, 70)">
         <rect x="0" y="0" width="356" height="56" rx="8" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
         <rect x="0.5" y="10" width="3" height="36" rx="1.5" fill="#60A5FA"/>
@@ -132,10 +132,10 @@
     <rect x="0.5" y="0.5" width="387" height="351" rx="12" fill="none" stroke="#30363D" stroke-width="1"/>
     <text x="18" y="30" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700">Data Agents</text>
     <rect x="322" y="15" width="48" height="20" rx="10" fill="#451A03" stroke="#92400E" stroke-width="1"/>
-    <text x="346" y="28.5" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">40</text>
+    <text x="346" y="28.5" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">42</text>
     <text x="18" y="49" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">Evaluation expands from SQL and code generation to…</text>
     <line x1="18" y1="60" x2="370" y2="60" stroke="#21262D" stroke-width="1"/>
-    
+
       <g transform="translate(16, 70)">
         <rect x="0" y="0" width="356" height="56" rx="8" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
         <rect x="0.5" y="10" width="3" height="36" rx="1.5" fill="#60A5FA"/>

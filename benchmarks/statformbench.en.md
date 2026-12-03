@@ -22,10 +22,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/statformbench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/statformbench-light.svg" />
-  <img alt="StatFormBench primary-track score comparison chart (Fine ACC)" src="../assets/charts/statformbench-light.svg" width="100%" />
+  <img alt="StatFormBench primary-track score comparison chart (Fine ACC (%))" src="../assets/charts/statformbench-light.svg" width="100%" />
 </picture>
 
-<sub>Fine ACC (%) · 10 recorded entries · 2 backbone models · Best recorded: 72% (Direct / Base · zero-shot / Gemini 3.1 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/statformbench.json)</sub>
+<sub>Fine ACC (%) · 10 recorded entries · 2 backbone models · Best recorded: 72% (Zero-shot formulation / Gemini 3.1 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/statformbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

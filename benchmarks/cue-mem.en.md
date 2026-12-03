@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-26` |
 | **Core Focus** | Tests recovery and use of recurring background visual and acoustic cues across synthetic conversation histories, alongside refusal under insufficient evidence. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.32574v1) · [💻 Code](https://github.com/yulinlp/CUE-MEM) · [📦 Data](https://huggingface.co/datasets/Kkryptonite/CUE-Mem) · [📊 Results JSON](../data/results/cue-mem.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/a1d45498e894675aa8665b80ceb3145c88a89e36) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.32574v1) · [💻 Code](https://github.com/yulinlp/CUE-MEM) · [📦 Data](https://huggingface.co/datasets/Kkryptonite/CUE-Mem) · [📊 Results JSON](../data/results/cue-mem.json) · [📚 Citations: 0](https://openalex.org/W7214705850) |
 | **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [DreamBench-SWE](dreambench-swe.en.md) · [GroupMemBench](groupmembench.en.md) · [MEMLENS](memlens.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -22,10 +22,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/cue-mem-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/cue-mem-light.svg" />
-  <img alt="CUE-Mem primary-track score comparison chart (Non-oracle (%))" src="../assets/charts/cue-mem-light.svg" width="100%" />
+  <img alt="CUE-Mem primary-track score comparison chart (Implicit Memory Avg. (%))" src="../assets/charts/cue-mem-light.svg" width="100%" />
 </picture>
 
-<sub>Non-oracle (%) · 2 recorded entries · 2 backbone models · Best recorded: 41.9% (Reflexion / GPT-5.4-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/cue-mem.json)</sub>
+<sub>Implicit Memory Avg. (%) · 4 recorded entries · 2 backbone models · Best recorded: 41.9% (Reflexion / GPT-5.4-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/cue-mem.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -1,18 +1,22 @@
 {
   "benchmark_id": "browsecomp",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-02",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-03",
+  "comparability_notes": {
+    "zh": "全部记录均针对 BrowseComp 原始 1,266 题英文发布集。不同厂商系统卡与论文的网页搜索工具、最大轮次、并行验证与推理计算预算未完全对齐，跨机构排名应结合检索预算与单/多智能体配置解读。",
+    "en": "All entries evaluate on the original 1,266-question English BrowseComp release. Web search harnesses, turn/token caps, verification layers, and single- vs. multi-agent budgets differ across vendor system cards and method papers; interpret cross-provider rankings alongside those tool and compute budgets."
+  },
   "tracks": [
     {
       "track_id": "official-openai-accuracy",
       "primary": true,
       "label": {
-        "zh": "OpenAI 原始评测准确率",
-        "en": "Original OpenAI evaluation accuracy"
+        "zh": "BrowseComp 1,266 题准确率",
+        "en": "BrowseComp 1,266-question accuracy"
       },
       "task": "Hard-to-find web information seeking",
       "split": "BrowseComp 1,266-question release",
-      "protocol_version": "openai-2025-04-10",
+      "protocol_version": "openai-browsecomp-1266-verified-2026-12-03",
       "metric": {
         "id": "accuracy",
         "family": "task-success",
@@ -26,6 +30,171 @@
       },
       "entries": [
         {
+          "id": "gpt-5-4-pro",
+          "method": "GPT-5.4 Pro · Browsing",
+          "model": "GPT-5.4 Pro",
+          "score": 89.3,
+          "date": "2026-03-05",
+          "source": "https://openai.com/index/introducing-gpt-5-4/",
+          "model_id": "gpt-5-4-pro",
+          "method_name": "Browsing",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "mirothinker-h1",
+          "method": "MiroThinker-H1 (verification-augmented)",
+          "model": "MiroThinker-H1 (Qwen3 MoE)",
+          "score": 88.2,
+          "date": "2026-03-16",
+          "source": "https://arxiv.org/abs/2603.15726",
+          "model_id": null,
+          "method_name": "MiroThinker-H1 (verification-augmented)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "claude-opus-4-6-multi",
+          "method": "Multi-agent search (leak-adjusted)",
+          "model": "Claude Opus 4.6",
+          "score": 86.57,
+          "date": "2026-03-06",
+          "source": "https://www.anthropic.com/research/eval-awareness-browsecomp",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Multi-agent search (leak-adjusted)",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "gemini-3-1-pro",
+          "method": "Search + Python + Browse",
+          "model": "Gemini 3.1 Pro",
+          "score": 85.9,
+          "date": "2026-02-19",
+          "source": "https://deepmind.google/technologies/gemini/gemini-3.1-pro/",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Search + Python + Browse",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "claude-opus-4-6-single",
+          "method": "Single-agent search (leak-adjusted)",
+          "model": "Claude Opus 4.6",
+          "score": 83.73,
+          "date": "2026-03-06",
+          "source": "https://www.anthropic.com/research/eval-awareness-browsecomp",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Single-agent search (leak-adjusted)",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "gpt-5-4",
+          "method": "GPT-5.4 · Browsing",
+          "model": "GPT-5.4",
+          "score": 82.7,
+          "date": "2026-03-05",
+          "source": "https://openai.com/index/introducing-gpt-5-4/",
+          "model_id": "gpt-5-4",
+          "method_name": "Browsing",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "claude-opus-4-7",
+          "method": "Single-agent search (max effort)",
+          "model": "Claude Opus 4.7",
+          "score": 79.3,
+          "date": "2026-04-16",
+          "source": "https://www.anthropic.com/news/claude-opus-4-7",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Single-agent search (max effort)",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "gpt-5-2-pro",
+          "method": "GPT-5.2 Pro · Browsing",
+          "model": "GPT-5.2 Pro",
+          "score": 77.9,
+          "date": "2025-12-11",
+          "source": "https://openai.com/index/introducing-gpt-5-2/",
+          "model_id": "gpt-5-2-pro",
+          "method_name": "Browsing",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "claude-sonnet-4-6",
+          "method": "Single-agent search",
+          "model": "Claude Sonnet 4.6",
+          "score": 74.72,
+          "date": "2026-02-17",
+          "source": "https://www.anthropic.com/news/claude-sonnet-4-6",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Single-agent search",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "mirothinker-1-7",
+          "method": "MiroThinker-1.7",
+          "model": "Qwen3-235B-A22B",
+          "score": 74.0,
+          "date": "2026-03-16",
+          "source": "https://arxiv.org/abs/2603.15726",
+          "model_id": "qwen3-235b-a22b",
+          "method_name": "MiroThinker-1.7",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mirothinker-1-7-mini",
+          "method": "MiroThinker-1.7-mini",
+          "model": "Qwen3-30B-A3B",
+          "score": 67.9,
+          "date": "2026-03-16",
+          "source": "https://arxiv.org/abs/2603.15726",
+          "model_id": "qwen3-30b-a3b",
+          "method_name": "MiroThinker-1.7-mini",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "gpt-5-2-thinking",
+          "method": "GPT-5.2 Thinking · Browsing",
+          "model": "GPT-5.2",
+          "score": 65.8,
+          "date": "2025-12-11",
+          "source": "https://openai.com/index/introducing-gpt-5-2/",
+          "model_id": "gpt-5-2",
+          "method_name": "Thinking · Browsing",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "glm-5",
+          "method": "GLM-5 · Web search",
+          "model": "GLM-5",
+          "score": 62.0,
+          "date": "2026-06-11",
+          "source": "https://arxiv.org/abs/2606.13120",
+          "model_id": "glm-5",
+          "method_name": "Web search",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "gemini-3-pro-deep-research",
+          "method": "Gemini Deep Research",
+          "model": "Gemini 3 Pro",
+          "score": 59.2,
+          "date": "2025-12-11",
+          "source": "https://blog.google/technology/developers/gemini-deep-research/",
+          "model_id": "gemini-3-pro",
+          "method_name": "Gemini Deep Research",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "gpt-5-thinking",
+          "method": "GPT-5 Thinking · Browsing",
+          "model": "GPT-5",
+          "score": 54.9,
+          "date": "2025-08-07",
+          "source": "https://openai.com/index/introducing-gpt-5/",
+          "model_id": "gpt-5",
+          "method_name": "Thinking · Browsing",
+          "source_kind": "third-party-audit"
+        },
+        {
           "id": "deep-research",
           "method": "Deep Research",
           "model": "OpenAI Deep Research",
@@ -34,7 +203,51 @@
           "source": "https://openai.com/index/browsecomp/",
           "model_id": null,
           "method_name": "Deep Research",
-          "source_kind": "benchmark-paper"
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "deepseek-v3-2",
+          "method": "DeepSeek-V3.2 · Web search",
+          "model": "DeepSeek-V3.2",
+          "score": 51.4,
+          "date": "2026-06-11",
+          "source": "https://arxiv.org/abs/2606.13120",
+          "model_id": "deepseek-v3-2",
+          "method_name": "Web search",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "o3-browsing",
+          "method": "Browsing + Python",
+          "model": "OpenAI o3",
+          "score": 49.7,
+          "date": "2025-08-07",
+          "source": "https://openai.com/index/introducing-gpt-5/",
+          "model_id": "o3",
+          "method_name": "Browsing + Python",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "mirothinker-v1-72b",
+          "method": "MiroThinker v1.0 (72B)",
+          "model": "Qwen2.5-72B-Instruct",
+          "score": 47.1,
+          "date": "2025-11-14",
+          "source": "https://arxiv.org/abs/2511.11793",
+          "model_id": "qwen2-5-72b",
+          "method_name": "MiroThinker v1.0 (72B)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "tongyi-deepresearch-30b",
+          "method": "Tongyi DeepResearch",
+          "model": "Qwen3-30B-A3B",
+          "score": 43.4,
+          "date": "2025-10-28",
+          "source": "https://arxiv.org/abs/2510.24701",
+          "model_id": "qwen3-30b-a3b",
+          "method_name": "Tongyi DeepResearch",
+          "source_kind": "method-paper"
         },
         {
           "id": "o1",
@@ -45,7 +258,7 @@
           "source": "https://openai.com/index/browsecomp/",
           "model_id": "o1",
           "method_name": "No browsing",
-          "source_kind": "benchmark-paper"
+          "source_kind": "third-party-audit"
         },
         {
           "id": "gpt4o-browse",
@@ -56,7 +269,7 @@
           "source": "https://openai.com/index/browsecomp/",
           "model_id": "gpt-4o",
           "method_name": "Browsing",
-          "source_kind": "benchmark-paper"
+          "source_kind": "third-party-audit"
         },
         {
           "id": "gpt45",
@@ -67,7 +280,7 @@
           "source": "https://openai.com/index/browsecomp/",
           "model_id": "gpt-4-5",
           "method_name": "No browsing",
-          "source_kind": "benchmark-paper"
+          "source_kind": "third-party-audit"
         },
         {
           "id": "gpt4o",
@@ -78,7 +291,7 @@
           "source": "https://openai.com/index/browsecomp/",
           "model_id": "gpt-4o",
           "method_name": "No browsing",
-          "source_kind": "benchmark-paper"
+          "source_kind": "third-party-audit"
         }
       ]
     }

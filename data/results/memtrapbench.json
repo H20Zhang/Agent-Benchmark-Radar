@@ -1,7 +1,7 @@
 {
   "benchmark_id": "memtrapbench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -12,11 +12,11 @@
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "同一 Gemini 回答器的主表结果",
-        "en": "Table 1, Gemini-3-Flash-Preview selected rows"
+        "zh": "主表记忆系统均分（Table 1）",
+        "en": "Table 1, memory systems under Gemini-3-Flash & Qwen3-30B-A3B"
       },
       "task": "Tests whether faithfully stored and semantically relevant memories harm current reasoning through reasoning fixation or belief distortion.",
-      "split": "Table1, Gemini-3-Flash-Preview selected rows",
+      "split": "Table 1, 1,050 instances across 4 trap suites",
       "protocol_version": "arXiv 2608.20202v1 (2026-08-20) · Table1, Gemini-3-Flash-Preview selected rows",
       "metric": {
         "id": "average",
@@ -39,17 +39,6 @@
       },
       "entries": [
         {
-          "id": "wo-mem",
-          "method": "wo/Mem",
-          "score": 85.16,
-          "date": "2026-08-20",
-          "source": "https://arxiv.org/html/2608.20202v1",
-          "source_locator": "Table1, Gemini-3-Flash-Preview selected rows",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "wo/Mem"
-        },
-        {
           "id": "fulltext",
           "method": "FullText",
           "score": 60.68,
@@ -57,8 +46,9 @@
           "source": "https://arxiv.org/html/2608.20202v1",
           "source_locator": "Table1, Gemini-3-Flash-Preview selected rows",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "FullText"
+          "model_id": "gemini-3-flash",
+          "method_name": "FullText",
+          "model": "Gemini 3 Flash"
         },
         {
           "id": "evermemos",
@@ -68,8 +58,33 @@
           "source": "https://arxiv.org/html/2608.20202v1",
           "source_locator": "Table1, Gemini-3-Flash-Preview selected rows",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "EverMemOS"
+          "model_id": "gemini-3-flash",
+          "method_name": "EverMemOS",
+          "model": "Gemini 3 Flash"
+        },
+        {
+          "id": "fulltext-qwen3-30b",
+          "method": "FullText",
+          "model": "Qwen3-30B-A3B",
+          "score": 70.99,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.20202v1",
+          "source_locator": "Table 1 & §3.2, Qwen3-30B-A3B-Instruct-2507",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-30b-a3b",
+          "method_name": "FullText"
+        },
+        {
+          "id": "lightmem-qwen3-30b",
+          "method": "LightMem",
+          "model": "Qwen3-30B-A3B",
+          "score": 70.13,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.20202v1",
+          "source_locator": "Table 1 & §3.2, Qwen3-30B-A3B-Instruct-2507",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-30b-a3b",
+          "method_name": "LightMem"
         }
       ]
     },
@@ -88,7 +103,11 @@
         "family": "quality",
         "label": "Composite score",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "0–100分；模型标签与子集规模未在该表明确，不作为完整主榜配置。不能与表1任务边界分数合并。 专门的任务边界子集，未报告精确样本数。",
@@ -162,36 +181,39 @@
       "entries": [
         {
           "id": "fulltext",
-          "method": "FullText",
+          "method": "FullText + AdaptiveMem",
           "score": 11.8,
           "date": "2026-08-20",
           "source": "https://arxiv.org/html/2608.20202v1",
           "source_locator": "§3.6/Figure4, explicit AdaptiveMem gains",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "FullText"
+          "model_id": "gemini-3-flash",
+          "method_name": "FullText + AdaptiveMem",
+          "model": "Gemini 3 Flash"
         },
         {
           "id": "lightmem",
-          "method": "LightMem",
+          "method": "LightMem + AdaptiveMem",
           "score": 14.9,
           "date": "2026-08-20",
           "source": "https://arxiv.org/html/2608.20202v1",
           "source_locator": "§3.6/Figure4, explicit AdaptiveMem gains",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "LightMem"
+          "model_id": "gemini-3-flash",
+          "method_name": "LightMem + AdaptiveMem",
+          "model": "Gemini 3 Flash"
         },
         {
           "id": "evermemos",
-          "method": "EverMemOS",
+          "method": "EverMemOS + AdaptiveMem",
           "score": 11.3,
           "date": "2026-08-20",
           "source": "https://arxiv.org/html/2608.20202v1",
           "source_locator": "§3.6/Figure4, explicit AdaptiveMem gains",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "EverMemOS"
+          "model_id": "gemini-3-flash",
+          "method_name": "EverMemOS + AdaptiveMem",
+          "model": "Gemini 3 Flash"
         }
       ]
     },
@@ -210,7 +232,11 @@
         "family": "other",
         "label": "No-memory composite",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "0–100分，标准差单位为分；两裁判同向但绝对分不同，并未报告人工裁判对照。 专门子集，每种设置独立生成三次回答，子集样本数未明确。",
@@ -242,6 +268,50 @@
           "source_kind": "benchmark-paper",
           "model_id": "claude-sonnet-4-6",
           "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "reference-controls",
+      "primary": false,
+      "label": {
+        "zh": "无记忆（wo/Mem）对照基线（Table 1）",
+        "en": "No-memory (wo/Mem) baseline control (Table 1)"
+      },
+      "task": "Tests whether faithfully stored and semantically relevant memories harm current reasoning through reasoning fixation or belief distortion.",
+      "split": "Table 1, 1,050 instances across 4 trap suites (no-memory control)",
+      "protocol_version": "arXiv 2608.20202v1 (2026-08-20) · Table1, Gemini-3-Flash-Preview selected rows",
+      "metric": {
+        "id": "average",
+        "family": "other",
+        "label": "Average",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "论文百分制质量分，不是二元成功率。固定Gemini回答器；平均列在数值上对应四类等权，而非1050例合并准确率。记忆预算未明确匹配。 表中四类分别350、350、150、200例，共1050例。",
+        "en": "Paper percentage-scaled quality scores, not binary success. Fixed Gemini answerer; Average numerically matches four-scenario equal weighting, not pooled 1050-case accuracy. Memory budgets are not explicitly matched. 350/350/150/200 instances per displayed scenario; 1050 total"
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table1, Gemini-3-Flash-Preview selected rows），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table1, Gemini-3-Flash-Preview selected rows); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "wo-mem",
+          "method": "No memory (wo/Mem)",
+          "score": 85.16,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.20202v1",
+          "source_locator": "Table1, Gemini-3-Flash-Preview selected rows",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "No memory (wo/Mem)",
+          "model": "Gemini 3 Flash"
         }
       ]
     }

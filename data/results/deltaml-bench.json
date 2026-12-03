@@ -1,7 +1,7 @@
 {
   "benchmark_id": "deltaml-bench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-08-31",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "4x6h-success",
@@ -31,18 +31,6 @@
       },
       "entries": [
         {
-          "id": "gpt5-base",
-          "method": "Base scaffold",
-          "model": "GPT-5",
-          "score": 9.4,
-          "date": "2026-08-20",
-          "source": "https://arxiv.org/abs/2608.19653",
-          "budget": "4 runs × 6h; one H100 per run",
-          "model_id": "gpt-5",
-          "method_name": "Base scaffold",
-          "source_kind": "benchmark-paper"
-        },
-        {
           "id": "gpt5-arg",
           "method": "ARG scaffold",
           "model": "GPT-5",
@@ -52,6 +40,42 @@
           "budget": "4 runs × 6h; one H100 per run",
           "model_id": "gpt-5",
           "method_name": "ARG scaffold",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "claude-sonnet4-arg",
+          "method": "ARG scaffold",
+          "model": "Claude Sonnet 4",
+          "score": 30.2,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/abs/2608.19653",
+          "budget": "4 runs × 6h; one H100 per run",
+          "model_id": "claude-sonnet-4",
+          "method_name": "ARG scaffold",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "claude-sonnet4-modular",
+          "method": "Modular scaffold",
+          "model": "Claude Sonnet 4",
+          "score": 24.5,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/abs/2608.19653",
+          "budget": "4 runs × 6h; one H100 per run",
+          "model_id": "claude-sonnet-4",
+          "method_name": "Modular scaffold",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt5-base",
+          "method": "Base scaffold",
+          "model": "GPT-5",
+          "score": 9.4,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/abs/2608.19653",
+          "budget": "4 runs × 6h; one H100 per run",
+          "model_id": "gpt-5",
+          "method_name": "Base scaffold",
           "source_kind": "benchmark-paper"
         }
       ]
@@ -93,8 +117,45 @@
           "model_id": "gpt-5",
           "method_name": "ARG scaffold",
           "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "claude-sonnet4-modular",
+          "method": "Modular scaffold",
+          "model": "Claude Sonnet 4",
+          "score": 22.9,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/abs/2608.19653",
+          "budget": "2 runs × 12h; one H100 per run",
+          "model_id": "claude-sonnet-4",
+          "method_name": "Modular scaffold",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "claude-sonnet4-arg",
+          "method": "ARG scaffold",
+          "model": "Claude Sonnet 4",
+          "score": 19.8,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/abs/2608.19653",
+          "budget": "2 runs × 12h; one H100 per run",
+          "model_id": "claude-sonnet-4",
+          "method_name": "ARG scaffold",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt5-modular",
+          "method": "Modular scaffold",
+          "model": "GPT-5",
+          "score": 15.6,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/abs/2608.19653",
+          "budget": "2 runs × 12h; one H100 per run",
+          "model_id": "gpt-5",
+          "method_name": "Modular scaffold",
+          "source_kind": "benchmark-paper"
         }
-      ]
+      ],
+      "primary": false
     }
   ]
 }

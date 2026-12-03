@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · ↗ 过渡 (Transition) · `2024-01†` |
 | **核心考察** | 在 RAG 流程中检索多份支撑证据并完成多跳推理。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `语料状态与反馈` · `文档与语料库` · `代码与研究仓库` · `回答质量` · `检索质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2401.15391) · [💻 代码](https://github.com/yixuantt/MultiHop-RAG) · [📊 结构化结果 JSON](../data/results/multihop-rag.json) · [📚 引用 375](https://www.semanticscholar.org/paper/4e71624e90960cb003e311a0fe3b8be4c2863239) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2401.15391) · [💻 代码](https://github.com/yixuantt/MultiHop-RAG) · [📊 结构化结果 JSON](../data/results/multihop-rag.json) · [📚 引用 472](https://openalex.org/W4391376072) |
 | **相关评测** | [MC-Search](mc-search.md) · [HotpotQA](hotpotqa.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [MuDABench](mudabench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="MultiHop-RAG 主轨道成绩对比图（Paper-reported Hits@10）" src="../assets/charts/multihop-rag-light.svg" width="100%" />
 </picture>
 
-<sub>Paper-reported Hits@10 · 2 条已记录结果 · 已记录最佳：0.7467（voyage-02 + bge-reranker-large） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/multihop-rag.json)</sub>
+<sub>Paper-reported Hits@10 · 6 条已记录结果 · 2 个骨干模型 · 已记录最佳：0.7467（voyage-02 + bge-reranker-large） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/multihop-rag.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

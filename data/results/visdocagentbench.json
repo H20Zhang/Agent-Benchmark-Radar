@@ -1,7 +1,7 @@
 {
   "benchmark_id": "visdocagentbench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -41,6 +41,7 @@
         {
           "id": "nemotron-colembed",
           "method": "Nemotron ColEmbed",
+          "model": "Nemotron ColEmbed",
           "score": 40.0,
           "date": "2026-08-18",
           "source": "https://arxiv.org/pdf/2608.17889v1",
@@ -52,6 +53,7 @@
         {
           "id": "gpt-5-6-sol",
           "method": "GPT-5.6-sol",
+          "model": "GPT-5.6 Sol",
           "score": 61.67,
           "date": "2026-08-18",
           "source": "https://arxiv.org/pdf/2608.17889v1",
@@ -63,6 +65,7 @@
         {
           "id": "claude-opus-5",
           "method": "Claude Opus 5",
+          "model": "Claude Opus 5",
           "score": 67.5,
           "date": "2026-08-18",
           "source": "https://arxiv.org/pdf/2608.17889v1",
@@ -106,23 +109,25 @@
         {
           "id": "standard",
           "method": "Standard",
+          "model": "GPT-5.6 Sol",
           "score": 43.36,
           "date": "2026-08-18",
           "source": "https://arxiv.org/pdf/2608.17889v1",
           "source_locator": "Table 5, PDF p. 11",
           "source_kind": "benchmark-paper",
-          "model_id": null,
+          "model_id": "gpt-5-6-sol",
           "method_name": "Standard"
         },
         {
           "id": "support-provided",
           "method": "Support provided",
+          "model": "GPT-5.6 Sol",
           "score": 55.19,
           "date": "2026-08-18",
           "source": "https://arxiv.org/pdf/2608.17889v1",
           "source_locator": "Table 5, PDF p. 11",
           "source_kind": "benchmark-paper",
-          "model_id": null,
+          "model_id": "gpt-5-6-sol",
           "method_name": "Support provided"
         }
       ]

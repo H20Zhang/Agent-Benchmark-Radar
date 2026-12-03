@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-07†` |
 | **Core Focus** | Benchmarks data agents across realistic data-science workflows using a skill taxonomy to quantify fine-grained coverage. |
 | **Evaluation Facets** | `End-to-end analytics` · `Business semantics and delivery` · `Trajectory quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.01647) · [📊 Results JSON](../data/results/agenticdatabench.json) · [📚 Citations: 11](https://www.semanticscholar.org/paper/737422a2cb857d6f59da6d51036d7ec14fc73fe6) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.01647) · [📊 Results JSON](../data/results/agenticdatabench.json) · [📚 Citations: 10](https://openalex.org/W7167280388) |
 | **Related Benchmarks** | [Data Exploration Benchmark](data-exploration-benchmark.en.md) · [DataClawBench](dataclawbench.en.md) · [DSGym](dsgym.en.md) · [StatABench](statabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -23,10 +23,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agenticdatabench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agenticdatabench-light.svg" />
-  <img alt="AgenticDataBench primary-track score comparison chart (Overall accuracy)" src="../assets/charts/agenticdatabench-light.svg" width="100%" />
+  <img alt="AgenticDataBench primary-track score comparison chart (TestSet accuracy)" src="../assets/charts/agenticdatabench-light.svg" width="100%" />
 </picture>
 
-<sub>Overall accuracy (%) · 12 recorded entries · 3 backbone models · Best recorded: 49.39% (Codex / Kimi-K2.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agenticdatabench.json)</sub>
+<sub>TestSet accuracy (%) · 41 recorded entries · 5 backbone models · Best recorded: 48.29% (AiWork / GLM-5.3-Flash) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agenticdatabench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

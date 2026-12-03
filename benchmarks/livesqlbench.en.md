@@ -26,7 +26,7 @@
   <img alt="LiveSQLBench primary-track score comparison chart (Success Rate)" src="../assets/charts/livesqlbench-light.svg" width="100%" />
 </picture>
 
-<sub>Success Rate (%) · 8 recorded entries · 5 backbone models · Best recorded: 48% (DIA (Data Intelligence Agents)) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/livesqlbench.json)</sub>
+<sub>Success Rate (%) · 43 recorded entries · 27 backbone models · Best recorded: 57% (AntQL 1.1 / Claude Opus 5.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/livesqlbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

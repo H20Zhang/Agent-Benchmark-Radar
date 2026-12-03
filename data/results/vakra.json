@@ -1,26 +1,26 @@
 {
   "benchmark_id": "vakra",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全统一的 LangGraph ReAct (MCP) 代理框架与规范骨干模型名，并增补多来源政策约束（Multi-source/policy）轨道；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, naming the shared LangGraph ReAct (MCP) agent scaffold alongside canonical backbone models and adding the Multi-source/policy track."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "选取模型在不同任务设置上的完成率",
-        "en": "Selected completion rates across distinct task settings"
+        "zh": "选取模型在不同任务设置上的完成率（SEL）",
+        "en": "Selected completion rates across task settings (SEL)"
       },
       "task": "Evaluates agents that must compose executable APIs, document retrieval, multi-hop reasoning, and natural-language tool-use policies.",
-      "split": "Tables 2–3, pp. 5–6; scoring Section 4, p. 5",
-      "protocol_version": "arXiv 2608.12282v1 · 2026-08-12 · Tables 2–3, pp. 5–6; scoring Section 4, p. 5",
+      "split": "Tables 2–3, pp. 5–6 · SEL (549 tasks)",
+      "protocol_version": "arXiv 2608.12282v1 · 2026-08-12 · Tables 2–3, pp. 5–6",
       "metric": {
         "id": "sel",
-        "family": "other",
+        "family": "task-success",
         "label": "SEL (%)",
         "unit": "%",
         "direction": "higher",
@@ -30,49 +30,117 @@
         ]
       },
       "conditions": {
-        "zh": "表 2 测试规模依次为 549、1,397、1,597、869、644；最后一项其他章节却写 664。固定 ReAct 与本地工具，各列题目不同；评分包含执行检查和 GPT-OSS-120B 裁判。多来源项含政策判定并有内部加权，不能倒推二元正确题数。",
-        "en": "Table 2 test sizes are 549, 1,397, 1,597, 869 and 644, respectively, with 664 reported elsewhere for the last setting. Shared ReAct/local tools but different questions across columns; grading includes execution checks and GPT-OSS-120B judging. Multi-source scoring includes policy checks and internal weighting, preventing direct reconstruction of binary correct counts."
+        "zh": "SEL 测试集 549 题，固定 LangGraph ReAct (MCP) 与本地工具（SQLite API + ChromaDB granite-embedding-english-r2）；评分包含执行检查与 GPT-OSS-120B 语义校验。",
+        "en": "SEL split (549 tasks) under shared LangGraph ReAct (MCP) with local SQLite APIs and ChromaDB (granite-embedding-english-r2); graded via execution containment and GPT-OSS-120B semantic checks."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3, pp. 5–6; scoring Section 4, p. 5），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3, pp. 5–6; scoring Section 4, p. 5); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3, pp. 5–6）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3, pp. 5–6)."
       },
       "entries": [
         {
           "id": "gpt-5-5",
-          "method": "GPT-5.5",
+          "method": "LangGraph ReAct (MCP)",
+          "model": "GPT-5.5",
           "score": 51.0,
           "date": "2026-08-01",
           "source": "https://arxiv.org/pdf/2608.12282v1",
           "source_locator": "Tables 2–3, pp. 5–6; scoring Section 4, p. 5",
-          "source_kind": "benchmark-paper",
-          "model": "GPT-5.5",
           "model_id": "gpt-5-5",
-          "method_name": "Direct / Base"
+          "method_name": "LangGraph ReAct (MCP)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "qwen-3-5-397b",
-          "method": "Qwen-3.5-397B",
+          "method": "LangGraph ReAct (MCP)",
+          "model": "Qwen3.5-397B-A17B",
           "score": 42.3,
           "date": "2026-08-01",
           "source": "https://arxiv.org/pdf/2608.12282v1",
           "source_locator": "Tables 2–3, pp. 5–6; scoring Section 4, p. 5",
-          "source_kind": "benchmark-paper",
-          "model": "Qwen-3.5-397B",
           "model_id": "qwen3-5-397b-a17b",
-          "method_name": "Direct / Base"
+          "method_name": "LangGraph ReAct (MCP)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gpt-oss-120b",
-          "method": "GPT-OSS-120B",
+          "method": "LangGraph ReAct (MCP)",
+          "model": "gpt-oss-120b",
           "score": 40.1,
           "date": "2026-08-01",
           "source": "https://arxiv.org/pdf/2608.12282v1",
           "source_locator": "Tables 2–3, pp. 5–6; scoring Section 4, p. 5",
-          "source_kind": "benchmark-paper",
-          "model": "GPT-OSS-120B",
           "model_id": "gpt-oss-120b",
-          "method_name": "Direct / Base"
+          "method_name": "LangGraph ReAct (MCP)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "multi-source-policy",
+      "primary": false,
+      "label": {
+        "zh": "多来源与政策约束完成率（Multi-source/policy）",
+        "en": "Multi-source API + document retrieval with policies (%)"
+      },
+      "task": "Evaluates agents that must compose executable APIs, document retrieval, multi-hop reasoning, and natural-language tool-use policies.",
+      "split": "Tables 2–3, pp. 5–6 · Multi-source/policy (644/664 tasks)",
+      "protocol_version": "arXiv 2608.12282v1 · 2026-08-12 · Tables 2–3, pp. 5–6",
+      "metric": {
+        "id": "multi-source-policy",
+        "family": "task-success",
+        "label": "Multi-source/policy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "多来源与政策约束设置（表2写644题、正文与附录C.2写664题）；固定 LangGraph ReAct (MCP)，包含政策违规零分判罚与跨来源双倍加权。",
+        "en": "Multi-source/policy setting (644 tasks in Table 2 vs. 664 in prose/Appendix C.2); shared LangGraph ReAct (MCP) with deterministic failure on disallowed tool calls and double weighting on cross-source items."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3, pp. 5–6）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3, pp. 5–6)."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-5",
+          "method": "LangGraph ReAct (MCP)",
+          "model": "GPT-5.5",
+          "score": 26.0,
+          "date": "2026-08-01",
+          "source": "https://arxiv.org/pdf/2608.12282v1",
+          "source_locator": "Tables 2–3, pp. 5–6",
+          "model_id": "gpt-5-5",
+          "method_name": "LangGraph ReAct (MCP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen-3-5-397b",
+          "method": "LangGraph ReAct (MCP)",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 16.6,
+          "date": "2026-08-01",
+          "source": "https://arxiv.org/pdf/2608.12282v1",
+          "source_locator": "Tables 2–3, pp. 5–6",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "LangGraph ReAct (MCP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt-oss-120b",
+          "method": "LangGraph ReAct (MCP)",
+          "model": "gpt-oss-120b",
+          "score": 15.5,
+          "date": "2026-08-01",
+          "source": "https://arxiv.org/pdf/2608.12282v1",
+          "source_locator": "Tables 2–3, pp. 5–6",
+          "model_id": "gpt-oss-120b",
+          "method_name": "LangGraph ReAct (MCP)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -85,10 +153,10 @@
       },
       "task": "Evaluates agents that must compose executable APIs, document retrieval, multi-hop reasoning, and natural-language tool-use policies.",
       "split": "Table 3 final three columns, p. 6; Section 5.2, p. 7",
-      "protocol_version": "arXiv 2608.12282v1 · 2026-08-12 · Table 3 final three columns, p. 6; Section 5.2, p. 7",
+      "protocol_version": "arXiv 2608.12282v1 · 2026-08-12 · Table 3, p. 6",
       "metric": {
         "id": "policy-makes-unanswerable",
-        "family": "other",
+        "family": "safety-robustness",
         "label": "Policy makes unanswerable (%)",
         "unit": "%",
         "direction": "higher",
@@ -98,37 +166,37 @@
         ]
       },
       "conditions": {
-        "zh": "选自多跳多来源设置的三个政策类别，不是同题有无政策的随机对照；子类精确题数未明确披露，总题数还存在 644／664 冲突。只保留作者报告的百分比。",
-        "en": "Three policy categories within the multi-hop/multi-source setting, not a randomized same-question policy intervention. Exact subclass counts are not clearly reported, and total counts conflict at 644/664; percentages are retained as reported."
+        "zh": "选自多跳多来源设置的政策致不可答类别，固定 LangGraph ReAct (MCP)；子类精确题数未明确披露，总题数存在 644／664 冲突。",
+        "en": "Policy-makes-unanswerable subset within multi-hop/multi-source tasks under LangGraph ReAct (MCP); exact subclass counts unreported and total counts conflict at 644/664."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 3 final three columns, p. 6; Section 5.2, p. 7），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3 final three columns, p. 6; Section 5.2, p. 7); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3, p. 6; Section 5.2, p. 7）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3, p. 6; Section 5.2, p. 7)."
       },
       "entries": [
         {
-          "id": "gpt-5-5",
-          "method": "GPT-5.5",
-          "score": 4.9,
-          "date": "2026-08-01",
-          "source": "https://arxiv.org/pdf/2608.12282v1",
-          "source_locator": "Table 3 final three columns, p. 6; Section 5.2, p. 7",
-          "source_kind": "benchmark-paper",
-          "model": "GPT-5.5",
-          "model_id": "gpt-5-5",
-          "method_name": "Direct / Base"
-        },
-        {
           "id": "gpt-oss-120b",
-          "method": "GPT-OSS-120B",
+          "method": "LangGraph ReAct (MCP)",
+          "model": "gpt-oss-120b",
           "score": 17.1,
           "date": "2026-08-01",
           "source": "https://arxiv.org/pdf/2608.12282v1",
           "source_locator": "Table 3 final three columns, p. 6; Section 5.2, p. 7",
-          "source_kind": "benchmark-paper",
-          "model": "GPT-OSS-120B",
           "model_id": "gpt-oss-120b",
-          "method_name": "Direct / Base"
+          "method_name": "LangGraph ReAct (MCP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt-5-5",
+          "method": "LangGraph ReAct (MCP)",
+          "model": "GPT-5.5",
+          "score": 4.9,
+          "date": "2026-08-01",
+          "source": "https://arxiv.org/pdf/2608.12282v1",
+          "source_locator": "Table 3 final three columns, p. 6; Section 5.2, p. 7",
+          "model_id": "gpt-5-5",
+          "method_name": "LangGraph ReAct (MCP)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

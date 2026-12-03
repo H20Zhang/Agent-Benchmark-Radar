@@ -1,7 +1,7 @@
 {
   "benchmark_id": "kilt",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-03",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "re3val-table-2-nq-kilt-em",
@@ -15,10 +15,10 @@
         "en": "Open-domain QA requiring both a correct answer and fully matched Wikipedia provenance"
       },
       "split": {
-        "zh": "KILT Natural Questions blind test set · Re3val 论文 Table 2 / KILT leaderboard 快照",
-        "en": "KILT Natural Questions blind test set · Re3val paper Table 2 / KILT leaderboard snapshot"
+        "zh": "KILT Natural Questions blind test set · KILT 官方评测协议（Re2G / Re3val / 原论文基线）",
+        "en": "KILT Natural Questions blind test set · official KILT protocol (Re2G / Re3val / original paper baseline)"
       },
-      "protocol_version": "re3val-table-2-kilt-leaderboard-2024",
+      "protocol_version": "kilt-nq-blind-test-kilt-em",
       "metric": {
         "id": "kilt-em",
         "family": "exact-match",
@@ -32,42 +32,31 @@
       },
       "entries": [
         {
-          "id": "rag",
-          "method": "RAG",
-          "model": "RAG",
-          "score": 32.69,
-          "date": "2024-03-17",
-          "source": "https://aclanthology.org/2024.findings-eacl.27/",
+          "id": "re2g",
+          "method": "Re2G (Retrieve, Rerank, Generate)",
+          "model": "BART-large + DPR/BM25",
+          "score": 43.56,
+          "date": "2022-07-13",
+          "source": "https://aclanthology.org/2022.naacl-main.194/",
           "model_id": null,
-          "method_name": "RAG",
+          "method_name": "Re2G (Retrieve, Rerank, Generate)",
           "source_kind": "method-paper"
         },
         {
-          "id": "seal",
-          "method": "SEAL",
-          "model": "SEAL",
-          "score": 38.78,
+          "id": "re3val-i-5",
+          "method": "Re3val + context imputation · 5 contexts",
+          "model": "T5-large + FiD",
+          "score": 40.44,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
           "model_id": null,
-          "method_name": "SEAL",
-          "source_kind": "method-paper"
-        },
-        {
-          "id": "re3val-5",
-          "method": "Re3val · 5 contexts",
-          "model": "Re3val",
-          "score": 38.92,
-          "date": "2024-03-17",
-          "source": "https://aclanthology.org/2024.findings-eacl.27/",
-          "model_id": null,
-          "method_name": "Re3val · 5 contexts",
+          "method_name": "Re3val + context imputation · 5 contexts",
           "source_kind": "method-paper"
         },
         {
           "id": "re3val-10",
           "method": "Re3val · 10 contexts",
-          "model": "Re3val",
+          "model": "T5-large + FiD",
           "score": 40.17,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -76,20 +65,54 @@
           "source_kind": "method-paper"
         },
         {
-          "id": "re3val-i-5",
-          "method": "Re3val + context imputation · 5 contexts",
-          "model": "Re3val",
-          "score": 40.44,
+          "id": "re3val-5",
+          "method": "Re3val · 5 contexts",
+          "model": "T5-large + FiD",
+          "score": 38.92,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
           "model_id": null,
-          "method_name": "Re3val + context imputation · 5 contexts",
+          "method_name": "Re3val · 5 contexts",
           "source_kind": "method-paper"
+        },
+        {
+          "id": "seal",
+          "method": "SEAL",
+          "model": "BART-large",
+          "score": 38.78,
+          "date": "2024-03-17",
+          "source": "https://aclanthology.org/2024.findings-eacl.27/",
+          "model_id": null,
+          "method_name": "SEAL",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "rag",
+          "method": "RAG",
+          "model": "BART-large + DPR",
+          "score": 32.69,
+          "date": "2024-03-17",
+          "source": "https://aclanthology.org/2024.findings-eacl.27/",
+          "model_id": null,
+          "method_name": "RAG",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "bart-dpr",
+          "method": "BART + DPR",
+          "model": "BART-large + DPR",
+          "score": 30.06,
+          "date": "2020-09-04",
+          "source": "https://arxiv.org/abs/2009.02252",
+          "model_id": null,
+          "method_name": "BART + DPR",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
     {
       "track_id": "re3val-table-2-triviaqa-kilt-em",
+      "primary": false,
       "label": {
         "zh": "KILT · TriviaQA · KILT-EM",
         "en": "KILT · TriviaQA · KILT-EM"
@@ -118,7 +141,7 @@
         {
           "id": "rag",
           "method": "RAG",
-          "model": "RAG",
+          "model": "BART-large + DPR",
           "score": 38.13,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -129,7 +152,7 @@
         {
           "id": "seal",
           "method": "SEAL",
-          "model": "SEAL",
+          "model": "BART-large",
           "score": 50.56,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -140,7 +163,7 @@
         {
           "id": "re3val-5",
           "method": "Re3val · 5 contexts",
-          "model": "Re3val",
+          "model": "T5-large + FiD",
           "score": 50.05,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -151,7 +174,7 @@
         {
           "id": "re3val-10",
           "method": "Re3val · 10 contexts",
-          "model": "Re3val",
+          "model": "T5-large + FiD",
           "score": 51.31,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -162,7 +185,7 @@
         {
           "id": "re3val-i-5",
           "method": "Re3val + context imputation · 5 contexts",
-          "model": "Re3val",
+          "model": "T5-large + FiD",
           "score": 50.41,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -174,6 +197,7 @@
     },
     {
       "track_id": "re3val-table-2-hotpotqa-kilt-em",
+      "primary": false,
       "label": {
         "zh": "KILT · HotpotQA · KILT-EM",
         "en": "KILT · HotpotQA · KILT-EM"
@@ -200,9 +224,20 @@
       },
       "entries": [
         {
+          "id": "bart-dpr",
+          "method": "BART + DPR",
+          "model": "BART-large + DPR",
+          "score": 1.96,
+          "date": "2020-09-04",
+          "source": "https://arxiv.org/abs/2009.02252",
+          "model_id": null,
+          "method_name": "BART + DPR",
+          "source_kind": "benchmark-paper"
+        },
+        {
           "id": "rag",
           "method": "RAG",
-          "model": "RAG",
+          "model": "BART-large + DPR",
           "score": 3.21,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -213,7 +248,7 @@
         {
           "id": "seal",
           "method": "SEAL",
-          "model": "SEAL",
+          "model": "BART-large",
           "score": 18.06,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -224,7 +259,7 @@
         {
           "id": "re3val-5",
           "method": "Re3val · 5 contexts",
-          "model": "Re3val",
+          "model": "T5-large + FiD",
           "score": 23.94,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -235,7 +270,7 @@
         {
           "id": "re3val-10",
           "method": "Re3val · 10 contexts",
-          "model": "Re3val",
+          "model": "T5-large + FiD",
           "score": 24.13,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -246,7 +281,7 @@
         {
           "id": "re3val-i-5",
           "method": "Re3val + context imputation · 5 contexts",
-          "model": "Re3val",
+          "model": "T5-large + FiD",
           "score": 24.33,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -258,6 +293,7 @@
     },
     {
       "track_id": "re3val-table-2-fever-kilt-accuracy",
+      "primary": false,
       "label": {
         "zh": "KILT · FEVER · KILT-Accuracy",
         "en": "KILT · FEVER · KILT-Accuracy"
@@ -286,7 +322,7 @@
         {
           "id": "rag",
           "method": "RAG",
-          "model": "RAG",
+          "model": "BART-large + DPR",
           "score": 53.45,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -297,7 +333,7 @@
         {
           "id": "kgi",
           "method": "KGI",
-          "model": "KGI",
+          "model": "BART-large + DPR",
           "score": 64.41,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -308,7 +344,7 @@
         {
           "id": "seal",
           "method": "SEAL",
-          "model": "SEAL",
+          "model": "BART-large",
           "score": 71.28,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -319,7 +355,7 @@
         {
           "id": "re3val-i-pretrain-5",
           "method": "Re3val + context imputation · pre-training · 5 contexts",
-          "model": "Re3val",
+          "model": "T5-large + FiD",
           "score": 73.09,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -330,7 +366,7 @@
         {
           "id": "re3val-i-10",
           "method": "Re3val + context imputation · 10 contexts",
-          "model": "Re3val",
+          "model": "T5-large + FiD",
           "score": 73.02,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -342,6 +378,7 @@
     },
     {
       "track_id": "re3val-table-2-wow-kilt-rouge-l",
+      "primary": false,
       "label": {
         "zh": "KILT · Wizard of Wikipedia · KILT-Rouge-L",
         "en": "KILT · Wizard of Wikipedia · KILT-Rouge-L"
@@ -370,7 +407,7 @@
         {
           "id": "rag",
           "method": "RAG",
-          "model": "RAG",
+          "model": "BART-large + DPR",
           "score": 7.59,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -381,7 +418,7 @@
         {
           "id": "kgi",
           "method": "KGI",
-          "model": "KGI",
+          "model": "BART-large + DPR",
           "score": 10.36,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -392,7 +429,7 @@
         {
           "id": "seal",
           "method": "SEAL",
-          "model": "SEAL",
+          "model": "BART-large",
           "score": 10.45,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -403,7 +440,7 @@
         {
           "id": "re3val-5",
           "method": "Re3val · 5 contexts",
-          "model": "Re3val",
+          "model": "T5-large + FiD",
           "score": 11.7,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",
@@ -414,7 +451,7 @@
         {
           "id": "re3val-i-5",
           "method": "Re3val + context imputation · 5 contexts",
-          "model": "Re3val",
+          "model": "T5-large + FiD",
           "score": 12.01,
           "date": "2024-03-17",
           "source": "https://aclanthology.org/2024.findings-eacl.27/",

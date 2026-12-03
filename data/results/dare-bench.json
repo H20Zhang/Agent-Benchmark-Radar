@@ -1,23 +1,23 @@
 {
   "benchmark_id": "dare-bench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录整合自原论文表 5 与表 6（arXiv 2602.24288v1），将同口径的完整分类指令遵循（Classification-IF，74 题 × 3 次）合并于主轨道，同口径的分类建模质量（Classification-MM，74 题 × 3 次）合并于次轨道，保留原始分母与条件。",
+    "en": "Consolidated from Tables 5 and 6 of arXiv 2602.24288v1 on identical full-paper classification subsets (74 tasks × 3 repeats each): Classification-IF exact-output accuracy on the primary track and Classification-MM macro-F1 × 100 on the secondary track."
   },
   "tracks": [
     {
       "track_id": "note-results-if-accuracy",
-      "primary": false,
+      "primary": true,
       "label": {
-        "zh": "74 题 × 3 次运行 · IF 准确率（%）",
-        "en": "74 tasks × 3 runs · IF accuracy (%)"
+        "zh": "Classification-IF（74 题 × 3 次）· 指令遵循准确率（%）",
+        "en": "Classification-IF (74 tasks × 3 runs) · IF accuracy (%)"
       },
-      "task": "Evaluates verifiable machine-learning modeling and instruction fidelity, including whether agents follow prescribed data-science processes rather than only obtain a plausible score.",
-      "split": "74 tasks × 3 runs",
-      "protocol_version": "arXiv 2602.24288v1 · 2026-02-27 · Table 5, p7; Table 6, p8; Table 6, p8; Table 13, pp17–18",
+      "task": "Evaluates verifiable instruction fidelity (IF) requiring exact reference predictions under prescribed preprocessing, modeling, and random seeds.",
+      "split": "Classification-IF; 74 tasks × 3 runs",
+      "protocol_version": "arXiv 2602.24288v1 · 2026-02-27 · Table 5, p. 7; Table 6, p. 8; Table 13, pp. 17–18",
       "metric": {
         "id": "if-accuracy",
         "family": "accuracy",
@@ -30,25 +30,52 @@
         ]
       },
       "conditions": {
-        "zh": "论文完整版分类子集：每种任务 74 题，各重复三次。IF 为输出完全一致的准确率；MM 为平均 macro-F1 乘以 100。",
-        "en": "Full-paper classification subsets: 74 tasks per variant × three repeats. IF is exact-output accuracy; MM is mean macro-F1 multiplied by 100."
+        "zh": "论文完整版分类指令遵循子集：74 题 × 3 次重复，最多 5 轮交互、单次执行限时 200 秒；IF 为输出完全一致的准确率。注：论文 §4.3 正文将 69.81% 误记给 Claude，以 Table 5 归属 GPT-5 为准。",
+        "en": "Full-paper Classification-IF subset: 74 tasks × 3 repeats; up to 5 turns and 200 s per execution. IF measures exact-output match accuracy. Note: Section 4.3 prose misattributes 69.81% to Claude; Table 5 governs (GPT-5)."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 5, p7; Table 6, p8; Table 6, p8; Table 13, pp17–18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 5, p7; Table 6, p8; Table 6, p8; Table 13, pp17–18); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "合并自原论文 Table 5 与 Table 6 同一 74 题 × 3 次 Classification-IF 口径，不可与公开 324 题子集混排。",
+        "en": "Combines Tables 5 and 6 on the identical 74-task × 3-run full-paper Classification-IF protocol; keep separate from the 324-task public subset."
       },
       "entries": [
         {
           "id": "gpt-if",
-          "method": "gpt-5 · Classification-IF",
+          "method": "DARE-bench agent",
+          "model": "GPT-5",
           "score": 69.81,
           "date": "2026-02-27",
           "source": "https://arxiv.org/pdf/2602.24288v1",
           "source_locator": "Table 5, p. 7",
           "source_kind": "benchmark-paper",
-          "conditions": "Prescribed preprocessing/model/seed",
+          "conditions": "Prescribed preprocessing/model/seed; 5 turns, 200 s/exec",
           "model_id": "gpt-5",
-          "method_name": "Classification-IF"
+          "method_name": "DARE-bench agent"
+        },
+        {
+          "id": "rl",
+          "method": "DARE-bench agent + GRPO RL",
+          "model": "Qwen3-4B",
+          "score": 38.96,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/pdf/2602.24288v1",
+          "source_locator": "Table 6, p. 8; Table 13, pp. 17–18",
+          "source_kind": "benchmark-paper",
+          "conditions": "GRPO variant (no group norm / no KL); training T=1, top-p=0.95; main harness",
+          "model_id": "qwen3-4b",
+          "method_name": "DARE-bench agent + GRPO RL"
+        },
+        {
+          "id": "base",
+          "method": "DARE-bench agent",
+          "model": "Qwen3-4B",
+          "score": 3.6,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/pdf/2602.24288v1",
+          "source_locator": "Table 6, p. 8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Untuned baseline; main harness (5 turns, 200 s/exec)",
+          "model_id": "qwen3-4b",
+          "method_name": "DARE-bench agent"
         }
       ]
     },
@@ -56,57 +83,17 @@
       "track_id": "note-results-mm-macro-f1-100",
       "primary": false,
       "label": {
-        "zh": "74 题 × 3 次运行 · MM macro-F1 × 100",
-        "en": "74 tasks × 3 runs · MM macro-F1 × 100"
+        "zh": "Classification-MM（74 题 × 3 次）· MM macro-F1 × 100",
+        "en": "Classification-MM (74 tasks × 3 runs) · MM macro-F1 × 100"
       },
-      "task": "Evaluates verifiable machine-learning modeling and instruction fidelity, including whether agents follow prescribed data-science processes rather than only obtain a plausible score.",
-      "split": "74 tasks × 3 runs",
-      "protocol_version": "arXiv 2602.24288v1 · 2026-02-27 · Table 5, p7; Table 6, p8; Table 6, p8; Table 13, pp17–18",
+      "task": "Evaluates open predictive machine-learning modeling quality (MM) scored by mean macro-F1 × 100.",
+      "split": "Classification-MM; 74 tasks × 3 runs",
+      "protocol_version": "arXiv 2602.24288v1 · 2026-02-27 · Table 5, p. 7; Table 6, p. 8; Table 13, pp. 17–18",
       "metric": {
         "id": "mm-macro-f1-100",
         "family": "quality",
         "label": "MM macro-F1 × 100",
         "unit": "F1",
-        "direction": "higher"
-      },
-      "conditions": {
-        "zh": "论文完整版分类子集：每种任务 74 题，各重复三次。IF 为输出完全一致的准确率；MM 为平均 macro-F1 乘以 100。",
-        "en": "Full-paper classification subsets: 74 tasks per variant × three repeats. IF is exact-output accuracy; MM is mean macro-F1 multiplied by 100."
-      },
-      "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 5, p7; Table 6, p8; Table 6, p8; Table 13, pp17–18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 5, p7; Table 6, p8; Table 6, p8; Table 13, pp17–18); preserves reported conditions without cross-protocol or cross-dataset ranking."
-      },
-      "entries": [
-        {
-          "id": "claude-mm",
-          "method": "Claude-Sonnet-3.7 · Classification-MM",
-          "score": 61.03,
-          "date": "2026-02-27",
-          "source": "https://arxiv.org/pdf/2602.24288v1",
-          "source_locator": "Table 5, p. 7",
-          "source_kind": "benchmark-paper",
-          "conditions": "Open modeling against dataset labels",
-          "model_id": "claude-3-7-sonnet",
-          "method_name": "Classification-MM"
-        }
-      ]
-    },
-    {
-      "track_id": "note-results-if",
-      "primary": true,
-      "label": {
-        "zh": "IF／MM：各 74 题 × 3 次运行 · IF（%）",
-        "en": "IF / MM: 74 tasks each × 3 runs · IF (%)"
-      },
-      "task": "Evaluates verifiable machine-learning modeling and instruction fidelity, including whether agents follow prescribed data-science processes rather than only obtain a plausible score.",
-      "split": "IF / MM: 74 tasks each × 3 runs",
-      "protocol_version": "arXiv 2602.24288v1 · 2026-02-27 · Table 5, p7; Table 6, p8; Table 6, p8; Table 13, pp17–18",
-      "metric": {
-        "id": "if",
-        "family": "other",
-        "label": "IF (%)",
-        "unit": "%",
         "direction": "higher",
         "range": [
           0,
@@ -114,89 +101,52 @@
         ]
       },
       "conditions": {
-        "zh": "论文完整版分类子集：每种任务 74 题，各重复三次。IF 为输出完全一致的准确率；MM 为平均 macro-F1 乘以 100。",
-        "en": "Full-paper classification subsets: 74 tasks per variant × three repeats. IF is exact-output accuracy; MM is mean macro-F1 multiplied by 100."
+        "zh": "论文完整版分类建模子集：74 题 × 3 次重复，最多 5 轮交互、单次执行限时 200 秒；MM 为平均 macro-F1 乘以 100。",
+        "en": "Full-paper Classification-MM subset: 74 tasks × 3 repeats; up to 5 turns and 200 s per execution. MM is mean macro-F1 multiplied by 100."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 5, p7; Table 6, p8; Table 6, p8; Table 13, pp17–18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 5, p7; Table 6, p8; Table 6, p8; Table 13, pp17–18); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "合并自原论文 Table 5 与 Table 6 同一 74 题 × 3 次 Classification-MM 口径，与 IF 指标保持分轨。",
+        "en": "Combines Tables 5 and 6 on the identical 74-task × 3-run full-paper Classification-MM protocol; kept separate from IF accuracy."
       },
       "entries": [
         {
-          "id": "base",
-          "method": "Qwen3-4B Baseline",
-          "score": 3.6,
+          "id": "claude-mm",
+          "method": "DARE-bench agent",
+          "model": "Claude-Sonnet-3.7",
+          "score": 61.03,
           "date": "2026-02-27",
           "source": "https://arxiv.org/pdf/2602.24288v1",
-          "source_locator": "Table 6, p. 8",
+          "source_locator": "Table 5, p. 7",
           "source_kind": "benchmark-paper",
-          "conditions": "Untuned model; main harness",
-          "model_id": "qwen3-4b",
-          "method_name": "Baseline"
+          "conditions": "Open modeling against dataset labels; 5 turns, 200 s/exec",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "DARE-bench agent"
         },
         {
           "id": "rl",
-          "method": "Qwen3-4B + RL",
-          "score": 38.96,
-          "date": "2026-02-27",
-          "source": "https://arxiv.org/pdf/2602.24288v1",
-          "source_locator": "Table 6, p. 8; Table 13, pp. 17–18",
-          "source_kind": "benchmark-paper",
-          "conditions": "Training T=1, top-p=0.95; main evaluation",
-          "model_id": "qwen3-4b",
-          "method_name": "RL"
-        }
-      ]
-    },
-    {
-      "track_id": "note-results-mm-macro-f1-100-2",
-      "primary": false,
-      "label": {
-        "zh": "IF／MM：各 74 题 × 3 次运行 · MM macro-F1 × 100",
-        "en": "IF / MM: 74 tasks each × 3 runs · MM macro-F1 × 100"
-      },
-      "task": "Evaluates verifiable machine-learning modeling and instruction fidelity, including whether agents follow prescribed data-science processes rather than only obtain a plausible score.",
-      "split": "IF / MM: 74 tasks each × 3 runs",
-      "protocol_version": "arXiv 2602.24288v1 · 2026-02-27 · Table 5, p7; Table 6, p8; Table 6, p8; Table 13, pp17–18",
-      "metric": {
-        "id": "mm-macro-f1-100",
-        "family": "quality",
-        "label": "MM macro-F1 × 100",
-        "unit": "F1",
-        "direction": "higher"
-      },
-      "conditions": {
-        "zh": "论文完整版分类子集：每种任务 74 题，各重复三次。IF 为输出完全一致的准确率；MM 为平均 macro-F1 乘以 100。",
-        "en": "Full-paper classification subsets: 74 tasks per variant × three repeats. IF is exact-output accuracy; MM is mean macro-F1 multiplied by 100."
-      },
-      "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 5, p7; Table 6, p8; Table 6, p8; Table 13, pp17–18），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 5, p7; Table 6, p8; Table 6, p8; Table 13, pp17–18); preserves reported conditions without cross-protocol or cross-dataset ranking."
-      },
-      "entries": [
-        {
-          "id": "base",
-          "method": "Qwen3-4B Baseline",
-          "score": 5.23,
-          "date": "2026-02-27",
-          "source": "https://arxiv.org/pdf/2602.24288v1",
-          "source_locator": "Table 6, p. 8",
-          "source_kind": "benchmark-paper",
-          "conditions": "Untuned model; main harness",
-          "model_id": "qwen3-4b",
-          "method_name": "Baseline"
-        },
-        {
-          "id": "rl",
-          "method": "Qwen3-4B + RL",
+          "method": "DARE-bench agent + GRPO RL",
+          "model": "Qwen3-4B",
           "score": 39.44,
           "date": "2026-02-27",
           "source": "https://arxiv.org/pdf/2602.24288v1",
           "source_locator": "Table 6, p. 8; Table 13, pp. 17–18",
           "source_kind": "benchmark-paper",
-          "conditions": "Training T=1, top-p=0.95; main evaluation",
+          "conditions": "GRPO variant (no group norm / no KL); training T=1, top-p=0.95; main harness",
           "model_id": "qwen3-4b",
-          "method_name": "RL"
+          "method_name": "DARE-bench agent + GRPO RL"
+        },
+        {
+          "id": "base",
+          "method": "DARE-bench agent",
+          "model": "Qwen3-4B",
+          "score": 5.23,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/pdf/2602.24288v1",
+          "source_locator": "Table 6, p. 8",
+          "source_kind": "benchmark-paper",
+          "conditions": "Untuned baseline; main harness (5 turns, 200 s/exec)",
+          "model_id": "qwen3-4b",
+          "method_name": "DARE-bench agent"
         }
       ]
     }

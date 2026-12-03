@@ -1,7 +1,7 @@
 {
   "benchmark_id": "mr-lhdr",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -41,6 +41,7 @@
         {
           "id": "gpt-5-5-search-image",
           "method": "GPT-5.5 / search+image",
+          "model": "GPT-5.5",
           "score": 43.1,
           "date": "2026-09-10",
           "source": "https://arxiv.org/pdf/2609.11318v1",
@@ -52,6 +53,7 @@
         {
           "id": "gemini3-1-pro-image-only",
           "method": "Gemini3.1 Pro / image-only",
+          "model": "Gemini 3.1 Pro",
           "score": 34.3,
           "date": "2026-09-10",
           "source": "https://arxiv.org/pdf/2609.11318v1",
@@ -63,6 +65,7 @@
         {
           "id": "o3-deep-research-image-url",
           "method": "o3 Deep Research / image URL",
+          "model": "OpenAI o3",
           "score": 32.4,
           "date": "2026-09-10",
           "source": "https://arxiv.org/pdf/2609.11318v1",
@@ -106,34 +109,37 @@
         {
           "id": "oa",
           "method": "OA · [0.0,8.8]",
+          "model": "Qwen3-VL-235B",
           "score": 3.9,
           "date": "2026-09-10",
           "source": "https://arxiv.org/pdf/2609.11318v1",
           "source_locator": "Figure 5; Appendix Table 12",
           "source_kind": "benchmark-paper",
-          "model_id": null,
+          "model_id": "qwen3-vl-235b",
           "method_name": "OA · [0.0,8.8]"
         },
         {
           "id": "sa",
           "method": "SA · [0.0,6.9]",
+          "model": "Qwen3-VL-235B",
           "score": 2.0,
           "date": "2026-09-10",
           "source": "https://arxiv.org/pdf/2609.11318v1",
           "source_locator": "Figure 5; Appendix Table 12",
           "source_kind": "benchmark-paper",
-          "model_id": null,
+          "model_id": "qwen3-vl-235b",
           "method_name": "SA · [0.0,6.9]"
         },
         {
           "id": "dacs",
           "method": "DACS · [6.9,18.9]",
+          "model": "Qwen3-VL-235B",
           "score": 21.6,
           "date": "2026-09-10",
           "source": "https://arxiv.org/pdf/2609.11318v1",
           "source_locator": "Figure 5; Appendix Table 12",
           "source_kind": "benchmark-paper",
-          "model_id": null,
+          "model_id": "qwen3-vl-235b",
           "method_name": "DACS · [6.9,18.9]"
         }
       ]

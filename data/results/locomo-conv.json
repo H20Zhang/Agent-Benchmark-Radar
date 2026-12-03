@@ -1,7 +1,7 @@
 {
   "benchmark_id": "locomo-conv",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -46,19 +46,21 @@
           "source": "https://arxiv.org/html/2609.03467v2",
           "source_locator": "Table 4, selected retrieval-to-response contrasts",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "AnchorMem"
+          "model_id": "gemma-4-31b",
+          "method_name": "AnchorMem",
+          "model": "Gemma 4 31B"
         },
         {
           "id": "mem0",
-          "method": "mem0",
+          "method": "Mem0",
           "score": 0.547,
           "date": "2026-09-03",
           "source": "https://arxiv.org/html/2609.03467v2",
           "source_locator": "Table 4, selected retrieval-to-response contrasts",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "mem0"
+          "model_id": "gemma-4-31b",
+          "method_name": "Mem0",
+          "model": "Gemma 4 31B"
         },
         {
           "id": "memora",
@@ -68,8 +70,9 @@
           "source": "https://arxiv.org/html/2609.03467v2",
           "source_locator": "Table 4, selected retrieval-to-response contrasts",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Memora"
+          "model_id": "gemma-4-31b",
+          "method_name": "Memora",
+          "model": "Gemma 4 31B"
         }
       ]
     },
@@ -105,14 +108,15 @@
       "entries": [
         {
           "id": "anchormem-baseline",
-          "method": "AnchorMem baseline",
+          "method": "AnchorMem",
           "score": 0.368,
           "date": "2026-09-03",
           "source": "https://arxiv.org/html/2609.03467v2",
           "source_locator": "Table 4, selected query-rewriting effects",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "AnchorMem baseline"
+          "model_id": "gemma-4-31b",
+          "method_name": "AnchorMem",
+          "model": "Gemma 4 31B"
         },
         {
           "id": "anchormem-rewriting",
@@ -122,30 +126,33 @@
           "source": "https://arxiv.org/html/2609.03467v2",
           "source_locator": "Table 4, selected query-rewriting effects",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "AnchorMem + rewriting"
+          "model_id": "gemma-4-31b",
+          "method_name": "AnchorMem + rewriting",
+          "model": "Gemma 4 31B (reader); GPT-5.4-mini (rewriter)"
         },
         {
           "id": "mem0-baseline",
-          "method": "mem0 baseline",
+          "method": "Mem0",
           "score": 0.456,
           "date": "2026-09-03",
           "source": "https://arxiv.org/html/2609.03467v2",
           "source_locator": "Table 4, selected query-rewriting effects",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "mem0 baseline"
+          "model_id": "gemma-4-31b",
+          "method_name": "Mem0",
+          "model": "Gemma 4 31B"
         },
         {
           "id": "mem0-rewriting",
-          "method": "mem0 + rewriting",
+          "method": "Mem0 + rewriting",
           "score": 0.453,
           "date": "2026-09-03",
           "source": "https://arxiv.org/html/2609.03467v2",
           "source_locator": "Table 4, selected query-rewriting effects",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "mem0 + rewriting"
+          "model_id": "gemma-4-31b",
+          "method_name": "Mem0 + rewriting",
+          "model": "Gemma 4 31B (reader); GPT-5.4-mini (rewriter)"
         }
       ]
     },
@@ -164,7 +171,11 @@
         "family": "other",
         "label": "Plain answer",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
       },
       "conditions": {
         "zh": "同一前10记忆，仅改变回答提示，0/0.5/1纠正分数。要求先复述用户情境降低成绩，加入引用选择只挽回一部分；这是特定提示的效果，不能概括所有推理策略。 公开错误前提池1540题，主结果一次贪心运行。",
@@ -183,19 +194,21 @@
           "source": "https://arxiv.org/html/2609.03467v2",
           "source_locator": "Appendix F Table 13, selected counterfactual prompt interventions",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "AnchorMem"
+          "model_id": "gemma-4-31b",
+          "method_name": "AnchorMem",
+          "model": "Gemma 4 31B"
         },
         {
           "id": "mem0",
-          "method": "mem0",
+          "method": "Mem0",
           "score": 0.548,
           "date": "2026-09-03",
           "source": "https://arxiv.org/html/2609.03467v2",
           "source_locator": "Appendix F Table 13, selected counterfactual prompt interventions",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "mem0"
+          "model_id": "gemma-4-31b",
+          "method_name": "Mem0",
+          "model": "Gemma 4 31B"
         }
       ]
     },

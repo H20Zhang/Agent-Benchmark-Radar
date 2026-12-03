@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-20` |
 | **核心考察** | 多会话状态修订中，能否区分当前与已被取代的状态、更新依赖，并避免沿用过期信息。 |
 | **评测维度** | `长期召回` · `状态更新` · `对话与长期历史` · `回答质量` · `检索质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.19652) · [📊 结构化结果 JSON](../data/results/statemembench.json) · [📚 引用 10](https://www.semanticscholar.org/paper/98c0706a65d781a3b7b726811151d0176e1cefb6) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.19652) · [📊 结构化结果 JSON](../data/results/statemembench.json) · [📚 引用 16](https://openalex.org/W7203859371) |
 | **相关评测** | [LongMemEval](longmemeval.md) · [membench (staleness)](membench-staleness.md) · [LongMemEval-V2](longmemeval-v2.md) · [MEMLENS](memlens.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,10 +25,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/statemembench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/statemembench-light.svg" />
-  <img alt="StateMemBench 主轨道成绩对比图（State score）" src="../assets/charts/statemembench-light.svg" width="100%" />
+  <img alt="StateMemBench 主轨道成绩对比图（State accuracy）" src="../assets/charts/statemembench-light.svg" width="100%" />
 </picture>
 
-<sub>State score (%) · 2 条已记录结果 · 1 个骨干模型 · 已记录最佳：36.3%（StateMem / DeepSeek） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/statemembench.json)</sub>
+<sub>State accuracy (%) · 11 条已记录结果 · 2 个骨干模型 · 已记录最佳：37.3%（StateMem (w/o dependency propagation) / DeepSeek-V4-Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/statemembench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

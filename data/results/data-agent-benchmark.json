@@ -1,7 +1,7 @@
 {
   "benchmark_id": "data-agent-benchmark",
   "tracking_status": "live",
-  "verified_at": "2026-09-02",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "official-pass1-current-validators",
@@ -12,7 +12,7 @@
       },
       "task": "Enterprise data-agent queries across heterogeneous databases",
       "split": "12 datasets · 54 queries",
-      "protocol_version": "official-leaderboard-validators-2026-08-18",
+      "protocol_version": "official-leaderboard-validators-2026-08-18; live-snapshot-2026-12-03",
       "metric": {
         "id": "pass1",
         "family": "task-success",
@@ -26,6 +26,142 @@
       },
       "entries": [
         {
+          "id": "datagallery-semantic-qwen38max",
+          "method": "DataGallery + semantic layer · Qwen3.8-Max · tuned · hints · n=5",
+          "score": 99.17,
+          "date": "2026-10-17",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/122",
+          "note": "Official footnote 9: supplies one per-query guidance note explaining the hard aspect of each query.",
+          "model_id": "qwen3-8-max",
+          "method_name": "DataGallery + semantic layer · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "phoenix-cli-v9-opus55",
+          "method": "Phoenix-CLI tuned v9 · Claude-Opus-5.5 · tuned · hints · n=5",
+          "score": 97.5,
+          "date": "2026-11-02",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/134",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Phoenix-CLI tuned v9 · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "scout-v2-glm52",
+          "method": "Scout v2 (OceanBase Lab) · GLM-5.2 · tuned · hints · n=5",
+          "score": 96.67,
+          "date": "2026-10-26",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/128",
+          "note": "Official footnote 10: provides query-specific analysis and data-cleaning tools.",
+          "model_id": "glm-5-2",
+          "method_name": "Scout v2 (OceanBase Lab) · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "datasage-glm53-jev",
+          "method": "Datasage · GLM-5.3 + Jev-1.13.0 · tuned · hints · n=5",
+          "model": "GLM-5.3",
+          "score": 96.28,
+          "date": "2026-10-01",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/115",
+          "note": "Official footnote 8: provides task-specific helper tools.",
+          "model_id": "glm-5-3",
+          "method_name": "Datasage · Jev-1.13.0 · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "phoenix-cli-tuned-opus55",
+          "method": "Phoenix-CLI tuned · Claude-Opus-5.5 · tuned · hints · n=5",
+          "score": 95.83,
+          "date": "2026-10-17",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/124",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Phoenix-CLI tuned · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "datagallery-opus55-nov",
+          "method": "DataGallery · Claude-Opus-5.5 · tuned · hints · n=5",
+          "score": 95.61,
+          "date": "2026-11-03",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/135",
+          "model_id": "claude-opus-5-5",
+          "method_name": "DataGallery · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "camber-v2-opus5",
+          "method": "Camber v2 (high effort) · Claude-Opus-5 · tuned · hints · n=5",
+          "score": 95.42,
+          "date": "2026-09-22",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/111",
+          "model_id": "claude-opus-5",
+          "method_name": "Camber v2 (high effort) · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "permute-eq-opus5-sep",
+          "method": "Permute EQ · Claude-Opus-5 · tuned · hints · n=5",
+          "score": 94.67,
+          "date": "2026-09-11",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/95",
+          "model_id": "claude-opus-5",
+          "method_name": "Permute EQ · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "duo-deepseek-v41-flash",
+          "method": "DUO (Greatyu × CUHK) · DeepSeek-V4.1-Flash · tuned · hints · n=5",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 92.3,
+          "date": "2026-10-31",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/132",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DUO (Greatyu × CUHK) · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "scout-glm52",
+          "method": "Scout (OceanBase Lab) · GLM-5.2 · tuned · hints · n=5",
+          "score": 90.62,
+          "date": "2026-09-08",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/96",
+          "note": "Official footnote 10: provides query-specific analysis and data-cleaning tools.",
+          "model_id": "glm-5-2",
+          "method_name": "Scout (OceanBase Lab) · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "datagallery-opus55-oct",
+          "method": "DataGallery · Claude-Opus-5.5 · tuned · hints · n=5",
+          "score": 88.86,
+          "date": "2026-10-17",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/123",
+          "model_id": "claude-opus-5-5",
+          "method_name": "DataGallery · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "scrybe-opus55-jev",
+          "method": "Scrybe (AlphaSygnal) · Claude-Opus-5.5 + Jev-1.14 · hints · n=5",
+          "score": 88.58,
+          "date": "2026-10-30",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/131",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Scrybe (AlphaSygnal) · Jev-1.14 · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "aidbs-dataagent-opus55",
+          "method": "AIDBS-DataAgent · Claude-Opus-5.5 · hints · n=5",
+          "score": 88.17,
+          "date": "2026-10-09",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/121",
+          "model_id": "claude-opus-5-5",
+          "method_name": "AIDBS-DataAgent · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "camber-opus5",
           "method": "Camber · Claude-Opus-5 · tuned · hints · n=5",
           "score": 87.9,
@@ -36,6 +172,17 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "dvindex-gpt6-astra",
+          "method": "DVIndex (high effort) · GPT-6-Astra + Jev-1.13.0 · tuned · hints · n=5",
+          "model": "GPT-6-Astra",
+          "score": 87.68,
+          "date": "2026-09-23",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/113",
+          "model_id": "gpt-6-astra",
+          "method_name": "DVIndex (high effort) · Jev-1.13.0 · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "permute-eq-opus5",
           "method": "Permute EQ · Claude-Opus-5 · tuned · hints · n=5",
           "score": 87.13,
@@ -43,6 +190,26 @@
           "source": "https://github.com/ucbepic/DataAgentBench/pull/88",
           "model_id": "claude-opus-5",
           "method_name": "Permute EQ · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "mindshub-cowork-opus55",
+          "method": "MindsHub Cowork · Claude-Opus-5.5 · hints · n=5",
+          "score": 86.26,
+          "date": "2026-11-03",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/136",
+          "model_id": "claude-opus-5-5",
+          "method_name": "MindsHub Cowork · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "phoenix-cli-opus55",
+          "method": "Phoenix-CLI · Claude-Opus-5.5 · hints · n=5",
+          "score": 86.21,
+          "date": "2026-09-26",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/114",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Phoenix-CLI · hints · n=5",
           "source_kind": "official-leaderboard"
         },
         {
@@ -86,6 +253,17 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "datatrail-v1-muse-spark13",
+          "method": "DataTrail v1 (medium effort) · Muse-Spark-1.3 · tuned · hints · n=5",
+          "model": "Muse-Spark-1.3",
+          "score": 82.01,
+          "date": "2026-09-13",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/104",
+          "model_id": "muse-spark-1-3",
+          "method_name": "DataTrail v1 (medium effort) · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "scribe-opus47",
           "method": "SCRIBE (Actioneer) · Claude-Opus-4.7 · tuned · hints · n=5",
           "score": 81.85,
@@ -93,6 +271,17 @@
           "source": "https://github.com/ucbepic/DataAgentBench/pull/67",
           "model_id": "claude-opus-4-7",
           "method_name": "SCRIBE (Actioneer) · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "stela-deepseek-v41-flash",
+          "method": "Stela (max effort) · DeepSeek-V4.1-Flash · tuned · hints · n=5",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 81.14,
+          "date": "2026-09-13",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/103",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Stela (max effort) · tuned · hints · n=5",
           "source_kind": "official-leaderboard"
         },
         {
@@ -116,6 +305,16 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "datagallery-qwen38max",
+          "method": "DataGallery · Qwen3.8-Max · hints · n=5",
+          "score": 79.32,
+          "date": "2026-10-12",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/120",
+          "model_id": "qwen3-8-max",
+          "method_name": "DataGallery · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "spacedock-gpt55",
           "method": "Spacedock (Recce) · GPT-5.5 · hints · n=5",
           "score": 78.5,
@@ -123,6 +322,18 @@
           "source": "https://github.com/ucbepic/DataAgentBench/pull/63",
           "model_id": "gpt-5-5",
           "method_name": "Spacedock (Recce) · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "dg-glm53",
+          "method": "DG · GLM-5.3 · tuned · hints · n=5",
+          "model": "GLM-5.3",
+          "score": 78.28,
+          "date": "2026-09-19",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/108",
+          "note": "Official footnote 7: uses author-derived query hints.",
+          "model_id": "glm-5-3",
+          "method_name": "DG · tuned · hints · n=5",
           "source_kind": "official-leaderboard"
         },
         {
@@ -156,6 +367,27 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "phoenix-cli-opus5",
+          "method": "Phoenix-CLI · Claude-Opus-5 · hints · n=5",
+          "score": 75.56,
+          "date": "2026-09-04",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/94",
+          "model_id": "claude-opus-5",
+          "method_name": "Phoenix-CLI · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "data-agent-deepseek-flash",
+          "method": "data-agent · DeepSeek-Flash · hints · n=5",
+          "model": "DeepSeek-Flash",
+          "score": 74.21,
+          "date": "2026-11-22",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/144",
+          "model_id": null,
+          "method_name": "data-agent · DeepSeek-Flash · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "agenda-opus48",
           "method": "AgenDA · Claude-Opus-4.8 · hints · n=5",
           "score": 72.44,
@@ -163,6 +395,17 @@
           "source": "https://github.com/ucbepic/DataAgentBench/pull/68",
           "model_id": "claude-opus-4-8",
           "method_name": "AgenDA · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qwen38-flash-next",
+          "method": "Qwen3.8-Flash-Next · hints · n=5",
+          "model": "Qwen3.8-Flash-Next",
+          "score": 70.87,
+          "date": "2026-09-12",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/99",
+          "model_id": "qwen3-8-flash-next",
+          "method_name": "Direct / Base · hints · n=5",
           "source_kind": "official-leaderboard"
         },
         {
@@ -203,6 +446,17 @@
           "source": "https://github.com/ucbepic/DataAgentBench/pull/50",
           "model_id": null,
           "method_name": "MinusX · Sonnet 4.6 + GPT5.5-mini + Haiku 4.5 · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "genius-lab-qwen38-27b",
+          "method": "Genius Lab · Qwen3.8-27B · hints · n=5",
+          "model": "Qwen3.8-27B",
+          "score": 65.33,
+          "date": "2026-11-17",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/126",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Genius Lab · hints · n=5",
           "source_kind": "official-leaderboard"
         },
         {

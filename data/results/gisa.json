@@ -1,11 +1,11 @@
 {
   "benchmark_id": "gisa",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全 Claude Sonnet 4.5 骨干模型与 ReAct 搜索框架；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note with exact Claude Sonnet 4.5 backbone and ReAct scaffold attribution; preserves per-track protocols without cross-protocol ranking or current-SOTA claims."
   },
   "tracks": [
     {
@@ -30,8 +30,8 @@
         ]
       },
       "conditions": {
-        "zh": "分数为百分数；整体 EM 分母为 373 题，表格指标在 253 题上计算；共享 ReAct 工具及 30 次调用上限。",
-        "en": "Scores are percentages; overall EM uses 373 tasks and table metrics use 253 tasks, with shared ReAct tools and a 30-call limit."
+        "zh": "分数为百分数；整体 EM 分母为 373 题，表格指标在 253 题上计算；共享 ReAct（Google Serper + Jina）工具及 30 次调用上限，骨干模型为 Claude Sonnet 4.5。",
+        "en": "Scores are percentages; overall EM uses 373 tasks and table metrics use 253 tasks, with shared ReAct (Google Serper + Jina) tools and a 30-call limit using Claude Sonnet 4.5."
       },
       "comparability_notes": {
         "zh": "逐字提取自经核验的原始论文证据表（Table 3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
@@ -39,26 +39,28 @@
       },
       "entries": [
         {
-          "id": "non-thinking",
-          "method": "Non-thinking",
+          "id": "claude-sonnet-4-5-react-non-thinking",
+          "method": "ReAct (non-thinking)",
+          "model": "Claude Sonnet 4.5",
           "score": 16.36,
           "date": "2026-02-06",
           "source": "https://arxiv.org/pdf/2602.08543v1",
           "source_locator": "Table 3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Non-thinking"
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "ReAct (non-thinking)",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "thinking",
-          "method": "Thinking",
+          "id": "claude-sonnet-4-5-react-thinking",
+          "method": "ReAct (thinking)",
+          "model": "Claude Sonnet 4.5",
           "score": 19.3,
           "date": "2026-02-06",
           "source": "https://arxiv.org/pdf/2602.08543v1",
           "source_locator": "Table 3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Thinking"
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "ReAct (thinking)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -80,8 +82,8 @@
         "direction": "lower"
       },
       "conditions": {
-        "zh": "373 题每题平均；费用使用论文当时单价，含主推理与浏览摘要的模型 token，不应解释为现价或完整服务成本。",
-        "en": "Per-question means over 373 tasks; costs use historical paper prices and include model tokens for main reasoning and browse summaries, not current prices or necessarily total service cost."
+        "zh": "373 题每题平均；Claude Sonnet 4.5 ReAct，费用使用论文当时单价，含主推理与浏览摘要的模型 token，不应解释为现价或完整服务成本。",
+        "en": "Per-question means over 373 tasks for Claude Sonnet 4.5 ReAct; costs use historical paper prices and include model tokens for main reasoning and browse summaries, not current prices or necessarily total service cost."
       },
       "comparability_notes": {
         "zh": "逐字提取自经核验的原始论文证据表（Tables 3–4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
@@ -89,26 +91,28 @@
       },
       "entries": [
         {
-          "id": "non-thinking",
-          "method": "Non-thinking",
+          "id": "claude-sonnet-4-5-react-non-thinking",
+          "method": "ReAct (non-thinking)",
+          "model": "Claude Sonnet 4.5",
           "score": 1.62,
           "date": "2026-02-06",
           "source": "https://arxiv.org/pdf/2602.08543v1",
           "source_locator": "Tables 3–4",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Non-thinking"
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "ReAct (non-thinking)",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "thinking",
-          "method": "Thinking",
+          "id": "claude-sonnet-4-5-react-thinking",
+          "method": "ReAct (thinking)",
+          "model": "Claude Sonnet 4.5",
           "score": 1.37,
           "date": "2026-02-06",
           "source": "https://arxiv.org/pdf/2602.08543v1",
           "source_locator": "Tables 3–4",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Thinking"
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "ReAct (thinking)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

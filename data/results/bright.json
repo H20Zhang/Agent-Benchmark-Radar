@@ -1,7 +1,7 @@
 {
   "benchmark_id": "bright",
   "tracking_status": "live",
-  "verified_at": "2026-09-02",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "short-document-ndcg10",
@@ -12,7 +12,7 @@
       },
       "task": "Reasoning-intensive retrieval",
       "split": "12 BRIGHT datasets, short-document leaderboard",
-      "protocol_version": "official-leaderboard-2026-09-02",
+      "protocol_version": "official-leaderboard-2026-12-03",
       "metric": {
         "id": "ndcg10",
         "family": "ranking",
@@ -26,31 +26,42 @@
       },
       "entries": [
         {
+          "id": "grail",
+          "method": "GRAIL",
+          "model": "GRAIL",
+          "score": 69.4,
+          "date": "2026-11-10",
+          "source": "https://brightbenchmark.github.io/",
+          "model_id": null,
+          "method_name": "GRAIL",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "mira-reasoning-retrieval",
-          "method": "Mira-Reasoning-Retrieval",
-          "model": "Mira-Reasoning-Retrieval",
+          "method": "Mira-Reasoning-Retrieval (MRE-T1)",
+          "model": "Qwen3-4B",
           "score": 66.9,
           "date": "2026-04-22",
           "source": "https://brightbenchmark.github.io/",
-          "model_id": null,
-          "method_name": "Mira-Reasoning-Retrieval",
+          "model_id": "qwen3-4b",
+          "method_name": "Mira-Reasoning-Retrieval (MRE-T1)",
           "source_kind": "official-leaderboard"
         },
         {
           "id": "inf-x-retriever",
-          "method": "INF-X-Retriever",
-          "model": "INF-X-Retriever",
+          "method": "INF-X-Retriever (inf-query-aligner)",
+          "model": "Qwen2.5-7B-Instruct",
           "score": 63.4,
           "date": "2025-12-20",
           "source": "https://brightbenchmark.github.io/",
-          "model_id": null,
-          "method_name": "INF-X-Retriever",
+          "model_id": "qwen2-5-7b",
+          "method_name": "INF-X-Retriever (inf-query-aligner)",
           "source_kind": "official-leaderboard"
         },
         {
           "id": "rakanembed4b",
           "method": "RakanEmbed4B",
-          "model": "RakanEmbed4B",
+          "model": "Qwen3-Embedding-4B",
           "score": 52.4,
           "date": "2026-03-20",
           "source": "https://brightbenchmark.github.io/",
@@ -61,11 +72,11 @@
         {
           "id": "nemo-agentic-retrieval",
           "method": "NeMo Retriever Agentic Retrieval",
-          "model": "NeMo Retriever",
+          "model": "llama-nv-embed-reasoning-3b (Llama-3.2-3B)",
           "score": 50.9,
           "date": "2026-03-13",
           "source": "https://brightbenchmark.github.io/",
-          "model_id": null,
+          "model_id": "llama-3-2-3b",
           "method_name": "NeMo Retriever Agentic Retrieval",
           "source_kind": "official-leaderboard"
         },
@@ -78,6 +89,72 @@
           "source": "https://brightbenchmark.github.io/",
           "model_id": null,
           "method_name": "DIVER-v3-GroupRank",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bge-reasoner-0928",
+          "method": "BGE-Reasoner-0928",
+          "model": "BGE-Reasoner-Embed-Qwen3-8B",
+          "score": 46.4,
+          "date": "2025-09-28",
+          "source": "https://brightbenchmark.github.io/",
+          "model_id": "qwen3-8b",
+          "method_name": "BGE-Reasoner-0928",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "reasonir-8b-qwenrerank",
+          "method": "ReasonIR-8B + QwenRerank",
+          "model": "Llama-3.1-8B; Qwen2.5-32B reranker",
+          "score": 36.9,
+          "date": "2025-04-29",
+          "source": "https://arxiv.org/abs/2504.20595",
+          "model_id": "llama-3-1-8b",
+          "method_name": "ReasonIR-8B + QwenRerank",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "reasonir-8b",
+          "method": "ReasonIR-8B (rewritten queries)",
+          "model": "Llama-3.1-8B",
+          "score": 29.9,
+          "date": "2025-04-29",
+          "source": "https://arxiv.org/abs/2504.20595",
+          "model_id": "llama-3-1-8b",
+          "method_name": "ReasonIR-8B (rewritten queries)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gte-qwen1-5-7b",
+          "method": "GTE (raw query)",
+          "model": "gte-Qwen1.5-7B-instruct",
+          "score": 22.5,
+          "date": "2025-03-26",
+          "source": "https://arxiv.org/abs/2407.12883",
+          "model_id": "qwen1-5-7b",
+          "method_name": "GTE (raw query)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sfr-embedding-mistral",
+          "method": "SFR-Embedding-Mistral (raw query)",
+          "model": "SFR-Embedding-Mistral",
+          "score": 18.3,
+          "date": "2025-03-26",
+          "source": "https://arxiv.org/abs/2407.12883",
+          "model_id": null,
+          "method_name": "SFR-Embedding-Mistral (raw query)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bm25",
+          "method": "BM25 (raw query)",
+          "model": "BM25",
+          "score": 14.5,
+          "date": "2025-03-26",
+          "source": "https://arxiv.org/abs/2407.12883",
+          "model_id": null,
+          "method_name": "BM25 (raw query)",
           "source_kind": "official-leaderboard"
         }
       ]

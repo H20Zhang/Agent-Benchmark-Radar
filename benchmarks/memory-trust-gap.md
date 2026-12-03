@@ -15,18 +15,18 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-09-01†` |
 | **核心考察** | 测过期记忆与当前权威工具证据冲突时的过度信任，以及模型规模对该失败的影响。 |
 | **评测维度** | `状态更新` · `记忆驱动行动` · `生命周期完整性` · `代码与研究仓库` · `鲁棒性与安全` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.01852) · [📊 结构化结果 JSON](../data/results/memory-trust-gap.json) · [📚 引用 0](https://www.semanticscholar.org/paper/ac8c307d46f9cb6251d0be5201c333c9b792ef8b) |
-| **相关评测** | [EAL-Bench](eal-bench.md) · [MemEvoBench](memevobench.md) · [The Compaction Cliff](compaction-cliff.md) · [DynamicMem](dynamicmem.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.01852) · [📊 结构化结果 JSON](../data/results/memory-trust-gap.json) · [📚 引用 5](https://openalex.org/W7207613895) |
+| **相关评测** | [EAL-Bench](eal-bench.md) · [MemEvoBench](memevobench.md) · [MemoryDojo](memorydojo.md) · [The Compaction Cliff](compaction-cliff.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memory-trust-gap-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memory-trust-gap-light.svg" />
-  <img alt="The Memory Trust Gap 主轨道成绩对比图（Minimum memory-off accuracy）" src="../assets/charts/memory-trust-gap-light.svg" width="100%" />
+  <img alt="The Memory Trust Gap 主轨道成绩对比图（L3 stale reliance）" src="../assets/charts/memory-trust-gap-light.svg" width="100%" />
 </picture>
 
-<sub>Minimum memory-off accuracy · 11 条已记录结果 · 4 个骨干模型 · 已记录最佳：1（直连 · Qwen3-1.7B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memory-trust-gap.json)</sub>
+<sub>L3 stale reliance ↓ · 21 条已记录结果 · 4 个骨干模型 · 已记录最佳：0.63（直连 · Qwen3-0.6B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memory-trust-gap.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

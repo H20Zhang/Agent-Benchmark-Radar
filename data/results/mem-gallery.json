@@ -1,7 +1,7 @@
 {
   "benchmark_id": "mem-gallery",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -39,64 +39,69 @@
       },
       "entries": [
         {
-          "id": "amem-qwen",
-          "method": "A-Mem / Qwen-2.5-VL-7B",
-          "score": 0.6228,
-          "date": "2026-01-07",
-          "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
-          "source_locator": "Table 4, p.40756 (PDF p.7)",
-          "source_kind": "benchmark-paper",
-          "conditions": "Top-10 where applicable; GPT-5.1 captions",
-          "model_id": "qwen2-5-vl-7b",
-          "method_name": "A-Mem"
-        },
-        {
-          "id": "murag-qwen",
-          "method": "MuRAG / Qwen-2.5-VL-7B / K=10",
-          "score": 0.6966,
-          "date": "2026-01-07",
-          "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
-          "source_locator": "Table 4, p.40756 (PDF p.7)",
-          "source_kind": "benchmark-paper",
-          "conditions": "Top-10 multimodal memory; same embedder",
-          "model_id": "qwen2-5-vl-7b",
-          "method_name": "MuRAG · K=10"
-        },
-        {
           "id": "memgpt-gemini",
-          "method": "MemGPT / Gemini-2.5-Flash-Lite",
+          "method": "MemGPT",
+          "model": "Gemini 2.5 Flash-Lite",
           "score": 0.7202,
           "date": "2026-01-07",
           "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
           "source_locator": "Table 12, p.40776 (PDF p.27)",
-          "source_kind": "benchmark-paper",
           "conditions": "Text memory with GPT-5.1 captions; native memory control",
           "model_id": "gemini-2-5-flash-lite",
-          "method_name": "MemGPT"
+          "method_name": "MemGPT",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "murag-gemini",
-          "method": "MuRAG / Gemini-2.5-Flash-Lite",
+          "method": "MuRAG",
+          "model": "Gemini 2.5 Flash-Lite",
           "score": 0.7155,
           "date": "2026-01-07",
           "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
           "source_locator": "Table 12, p.40776 (PDF p.27)",
-          "source_kind": "benchmark-paper",
           "conditions": "Top-10 multimodal memory",
           "model_id": "gemini-2-5-flash-lite",
-          "method_name": "MuRAG"
+          "method_name": "MuRAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "murag-qwen",
+          "method": "MuRAG (K=10)",
+          "model": "Qwen2.5-VL-7B",
+          "score": 0.6966,
+          "date": "2026-01-07",
+          "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
+          "source_locator": "Table 4, p.40756 (PDF p.7)",
+          "conditions": "Top-10 multimodal memory; GME-Qwen2-VL-2B embedder",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "MuRAG (K=10)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "murag-qwen20",
-          "method": "MuRAG / Qwen-2.5-VL-7B / K=20",
+          "method": "MuRAG (K=20)",
+          "model": "Qwen2.5-VL-7B",
           "score": 0.6884,
           "date": "2026-01-07",
           "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
           "source_locator": "Table 15, p.40780 (PDF p.31)",
-          "source_kind": "benchmark-paper",
-          "conditions": "Top-20; same corpus and answerer",
+          "conditions": "Top-20 multimodal memory; same corpus and answerer",
           "model_id": "qwen2-5-vl-7b",
-          "method_name": "MuRAG · K=20"
+          "method_name": "MuRAG (K=20)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "amem-qwen",
+          "method": "A-Mem",
+          "model": "Qwen2.5-VL-7B",
+          "score": 0.6228,
+          "date": "2026-01-07",
+          "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
+          "source_locator": "Table 4, p.40756 (PDF p.7)",
+          "conditions": "Top-10; GPT-5.1 captions",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "A-Mem",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -132,15 +137,15 @@
       "entries": [
         {
           "id": "murag-recall10",
-          "method": "MuRAG / clue recall / K=10",
+          "method": "MuRAG (K=10)",
           "score": 0.8601,
           "date": "2026-01-07",
           "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
           "source_locator": "Table 16, p.40781 (PDF p.32)",
-          "source_kind": "benchmark-paper",
-          "conditions": "Annotated clue entries; no refusal questions",
+          "conditions": "Annotated clue entries; 1,527 supported questions (no refusal)",
           "model_id": null,
-          "method_name": "MuRAG / clue recall / K=10"
+          "method_name": "MuRAG (K=10)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -176,15 +181,257 @@
       "entries": [
         {
           "id": "murag-recall20",
-          "method": "MuRAG / clue recall / K=20",
+          "method": "MuRAG (K=20)",
           "score": 0.9228,
           "date": "2026-01-07",
           "source": "https://aclanthology.org/2026.acl-long.1892.pdf",
           "source_locator": "Table 16, p.40781 (PDF p.32)",
-          "source_kind": "benchmark-paper",
-          "conditions": "Same clue protocol; expanded retrieval",
+          "conditions": "Same clue protocol; expanded top-20 retrieval",
           "model_id": null,
-          "method_name": "MuRAG / clue recall / K=20"
+          "method_name": "MuRAG (K=20)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "mhg-mem-2026-10-token-f1",
+      "primary": false,
+      "label": {
+        "zh": "2026-10 多模态方法论文（MHG-Mem / MindMemOS · 1,711 题 · Token F1 %）",
+        "en": "2026-10 multimodal method papers (MHG-Mem / MindMemOS · 1,711 QA · Token F1 %)"
+      },
+      "task": "Multimodal long-term conversational memory QA over 20 tasks (1,711 open questions)",
+      "split": "Mem-Gallery; 1,711 QA pairs (micro-averaged token F1 %; SigLIP2 local embeddings)",
+      "protocol_version": "mhg-mem-2610.29995-and-mindmemos-2026-10-token-f1",
+      "metric": {
+        "id": "token-f1-pct",
+        "family": "quality",
+        "label": "Token F1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "mhg-mem-qwen38-27b",
+          "method": "MHG-Mem",
+          "model": "Qwen3.8-27B",
+          "score": 66.07,
+          "date": "2026-10-21",
+          "source": "https://arxiv.org/abs/2610.29995",
+          "source_locator": "Table 1",
+          "conditions": "Mean of 3 runs; multimodal hypergraph memory",
+          "model_id": "qwen3-8-27b",
+          "method_name": "MHG-Mem",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mhg-mem-qwen3-vl-8b",
+          "method": "MHG-Mem",
+          "model": "Qwen3-VL-8B",
+          "score": 66.0,
+          "date": "2026-10-21",
+          "source": "https://arxiv.org/abs/2610.29995",
+          "source_locator": "Table 1",
+          "conditions": "Mean of 3 runs; multimodal hypergraph memory",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "MHG-Mem",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "amem-qwen38-27b",
+          "method": "A-Mem",
+          "model": "Qwen3.8-27B",
+          "score": 60.56,
+          "date": "2026-10-21",
+          "source": "https://arxiv.org/abs/2610.29995",
+          "source_locator": "Table 1",
+          "model_id": "qwen3-8-27b",
+          "method_name": "A-Mem",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "universalrag-qwen38-27b",
+          "method": "UniversalRAG",
+          "model": "Qwen3.8-27B",
+          "score": 57.3,
+          "date": "2026-10-21",
+          "source": "https://arxiv.org/abs/2610.29995",
+          "source_locator": "Table 1",
+          "model_id": "qwen3-8-27b",
+          "method_name": "UniversalRAG",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mindmemos-mm-enhanced-agentic",
+          "method": "MindMemOS-MindVanilla + MM enhanced + agentic",
+          "model": "GPT-4.1-mini",
+          "score": 57.06,
+          "date": "2026-10-31",
+          "source": "https://github.com/mindscale-noah/MindMemOS",
+          "conditions": "Mean of 2 runs; SigLIP2; deterministic token F1",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "MindMemOS-MindVanilla + MM enhanced + agentic",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mindmemos-mm-enhanced",
+          "method": "MindMemOS-MindVanilla + MM enhanced",
+          "model": "GPT-4.1-mini",
+          "score": 55.66,
+          "date": "2026-10-31",
+          "source": "https://github.com/mindscale-noah/MindMemOS",
+          "conditions": "Mean of 2 runs; SigLIP2; deterministic token F1",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "MindMemOS-MindVanilla + MM enhanced",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mhg-mem-gpt41-mini",
+          "method": "MHG-Mem",
+          "model": "GPT-4.1-mini",
+          "score": 52.58,
+          "date": "2026-10-21",
+          "source": "https://arxiv.org/abs/2610.29995",
+          "source_locator": "Table 1",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "MHG-Mem",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "universalrag-qwen3-vl-8b",
+          "method": "UniversalRAG",
+          "model": "Qwen3-VL-8B",
+          "score": 51.05,
+          "date": "2026-10-21",
+          "source": "https://arxiv.org/abs/2610.29995",
+          "source_locator": "Table 1",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "UniversalRAG",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "universalrag-gpt41-mini",
+          "method": "UniversalRAG",
+          "model": "GPT-4.1-mini",
+          "score": 48.36,
+          "date": "2026-10-21",
+          "source": "https://arxiv.org/abs/2610.29995",
+          "source_locator": "Table 1",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "UniversalRAG",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "mhg-mem-2026-10-llm-judge",
+      "primary": false,
+      "label": {
+        "zh": "2026-10 MHG-Mem 统一评测 · LLM-Judge 准确率（GPT-5.4-mini 裁判）",
+        "en": "2026-10 MHG-Mem unified benchmark · LLM-Judge accuracy (GPT-5.4-mini judge)"
+      },
+      "task": "Multimodal long-term conversational memory QA evaluated by GPT-5.4-mini judge",
+      "split": "Mem-Gallery; 1,711 QA pairs (mean of 3 runs)",
+      "protocol_version": "mhg-mem-2610.29995-table-1-gpt54mini-judge",
+      "metric": {
+        "id": "llm-judge-accuracy",
+        "family": "accuracy",
+        "label": "LLM-Judge accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "mhg-mem-qwen38-27b",
+          "method": "MHG-Mem",
+          "model": "Qwen3.8-27B",
+          "score": 87.85,
+          "date": "2026-10-21",
+          "source": "https://arxiv.org/abs/2610.29995",
+          "source_locator": "Table 1",
+          "model_id": "qwen3-8-27b",
+          "method_name": "MHG-Mem",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mhg-mem-gpt41-mini",
+          "method": "MHG-Mem",
+          "model": "GPT-4.1-mini",
+          "score": 81.56,
+          "date": "2026-10-21",
+          "source": "https://arxiv.org/abs/2610.29995",
+          "source_locator": "Table 1",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "MHG-Mem",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mhg-mem-qwen3-vl-8b",
+          "method": "MHG-Mem",
+          "model": "Qwen3-VL-8B",
+          "score": 76.89,
+          "date": "2026-10-21",
+          "source": "https://arxiv.org/abs/2610.29995",
+          "source_locator": "Table 1",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "MHG-Mem",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "universalrag-qwen38-27b",
+          "method": "UniversalRAG",
+          "model": "Qwen3.8-27B",
+          "score": 76.18,
+          "date": "2026-10-21",
+          "source": "https://arxiv.org/abs/2610.29995",
+          "source_locator": "Table 1",
+          "model_id": "qwen3-8-27b",
+          "method_name": "UniversalRAG",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "amem-qwen38-27b",
+          "method": "A-Mem",
+          "model": "Qwen3.8-27B",
+          "score": 75.98,
+          "date": "2026-10-21",
+          "source": "https://arxiv.org/abs/2610.29995",
+          "source_locator": "Table 1",
+          "model_id": "qwen3-8-27b",
+          "method_name": "A-Mem",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "universalrag-gpt41-mini",
+          "method": "UniversalRAG",
+          "model": "GPT-4.1-mini",
+          "score": 70.63,
+          "date": "2026-10-21",
+          "source": "https://arxiv.org/abs/2610.29995",
+          "source_locator": "Table 1",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "UniversalRAG",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "srag-gpt41-mini",
+          "method": "SRAG",
+          "model": "GPT-4.1-mini",
+          "score": 67.06,
+          "date": "2026-10-21",
+          "source": "https://arxiv.org/abs/2610.29995",
+          "source_locator": "Table 1",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "SRAG",
+          "source_kind": "method-paper"
         }
       ]
     }

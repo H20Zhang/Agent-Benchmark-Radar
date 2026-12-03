@@ -26,7 +26,7 @@
   <img alt="DSAEval 主轨道成绩对比图（Mean overall score (0–10)）" src="../assets/charts/dsaeval-light.svg" width="100%" />
 </picture>
 
-<sub>Mean overall score (0–10) · 2 条已记录结果 · 2 个骨干模型 · 已记录最佳：8.164（overall / Claude Sonnet 4.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/dsaeval.json)</sub>
+<sub>Mean overall score (0–10) · 6 条已记录结果 · 4 个骨干模型 · 已记录最佳：8.164（DSAEval notebook agent / Claude Sonnet 4.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/dsaeval.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

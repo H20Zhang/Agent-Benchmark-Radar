@@ -1,0 +1,340 @@
+{
+  "benchmark_id": "mol-sql",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-03",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 MoL-SQL 论文表 IV（8 款模型统一 Few-Shot 提示）与表 V（四类 Text-to-SQL 方法族），均评测于同一 MoL-Cube 因子划分（3,840 实现）并采用相同执行准确率 EX（%）口径；辅助轨道保留 MoL-Full（16,892 实现）DFS-CoT 成绩。",
+    "en": "Extracted verbatim from MoL-SQL Table IV (8 LLMs under matched Few-Shot prompting) and Table V (four Text-to-SQL method families), all evaluated on the identical MoL-Cube factorial split (3,840 realizations) with Execution Accuracy EX (%). Secondary track preserves MoL-Full (16,892 realizations) DFS-CoT pooled results."
+  },
+  "tracks": [
+    {
+      "track_id": "mol-cube-ex",
+      "primary": true,
+      "label": {
+        "zh": "MoL-Cube（3,840 实现）· 执行准确率 EX（%）",
+        "en": "MoL-Cube (3,840 realizations) · Execution Accuracy EX (%)"
+      },
+      "task": "Mixture-of-Language Text-to-SQL execution accuracy across all eight independent English–Chinese Q/S/V language combinations.",
+      "split": "MoL-Cube (480 logical tasks × 8 language cells = 3,840 realizations)",
+      "protocol_version": "arXiv:2611.22333v1 · Tables IV–V (MoL-Cube)",
+      "metric": {
+        "id": "execution-accuracy",
+        "family": "task-success",
+        "label": "Execution Accuracy EX (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表IV–V：MoL-Cube 3,840 实现；FS 行使用统一 5-shot Spider 英文提示，方法行在 Qwen3.6-35B-A3B 与 DeepSeek-V4-Flash 上评估生成、翻译、值检索与数据库接地流水线。",
+        "en": "Tables IV–V: MoL-Cube 3,840 realizations; FS rows share one 5-shot English Spider prompt across 8 LLMs, and method rows evaluate generation, translation, value retrieval, and DB-grounded pipelines on Qwen3.6-35B-A3B and DeepSeek-V4-Flash."
+      },
+      "comparability_notes": {
+        "zh": "同划分同指标，但不同方法族对目标数据库内容的访问权限不同（纯生成 vs 值检索 vs 全流水线），应按方法族区分解读。",
+        "en": "Identical split and EX metric, but method families differ in database value access (generation-only vs. value retrieval vs. full DB-grounded pipeline)."
+      },
+      "entries": [
+        {
+          "id": "fs-gemini-3-1-pro",
+          "method": "FS",
+          "model": "Gemini 3.1 Pro",
+          "score": 49.1,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table IV (MoL-Cube, FS)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "FS"
+        },
+        {
+          "id": "fs-claude-sonnet-4-6",
+          "method": "FS",
+          "model": "Claude Sonnet 4.6",
+          "score": 44.4,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table IV (MoL-Cube, FS)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "FS"
+        },
+        {
+          "id": "fs-gpt-5-5",
+          "method": "FS",
+          "model": "GPT-5.5",
+          "score": 44.1,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table IV (MoL-Cube, FS)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "FS"
+        },
+        {
+          "id": "fs-deepseek-v4-pro",
+          "method": "FS",
+          "model": "DeepSeek-V4-Pro",
+          "score": 42.7,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table IV (MoL-Cube, FS)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "FS"
+        },
+        {
+          "id": "fs-qwen3-6-27b",
+          "method": "FS",
+          "model": "Qwen3.6-27B",
+          "score": 42.4,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table IV (MoL-Cube, FS)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-27b",
+          "method_name": "FS"
+        },
+        {
+          "id": "fs-qwen3-5-397b-a17b",
+          "method": "FS",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 41.5,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table IV (MoL-Cube, FS)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "FS"
+        },
+        {
+          "id": "fs-deepseek-v4-flash",
+          "method": "FS",
+          "model": "DeepSeek-V4-Flash",
+          "score": 40.4,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table IV (MoL-Cube, FS)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "FS"
+        },
+        {
+          "id": "fs-qwen3-6-35b-a3b",
+          "method": "FS",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 39.8,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table IV (MoL-Cube, FS)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "FS"
+        },
+        {
+          "id": "deepeye-l-dfs-qwen3-6-35b-a3b",
+          "method": "DeepEye-L+DFS",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 55.4,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table V (MoL-Cube)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "DeepEye-L+DFS"
+        },
+        {
+          "id": "dfs-cot-vr-deepseek-v4-flash",
+          "method": "DFS-CoT+VR",
+          "model": "DeepSeek-V4-Flash",
+          "score": 51.2,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table V (MoL-Cube)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DFS-CoT+VR"
+        },
+        {
+          "id": "deepeye-l-qwen3-6-35b-a3b",
+          "method": "DeepEye-L",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 49.9,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table V (MoL-Cube)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "DeepEye-L"
+        },
+        {
+          "id": "dfs-cot-vr-qwen3-6-35b-a3b",
+          "method": "DFS-CoT+VR",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 49.3,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table V (MoL-Cube)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "DFS-CoT+VR"
+        },
+        {
+          "id": "dfs-cot-deepseek-v4-flash",
+          "method": "DFS-CoT",
+          "model": "DeepSeek-V4-Flash",
+          "score": 46.4,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table V (MoL-Cube)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DFS-CoT"
+        },
+        {
+          "id": "dfs-cot-qwen3-6-35b-a3b",
+          "method": "DFS-CoT",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 45.6,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table V (MoL-Cube)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "DFS-CoT"
+        },
+        {
+          "id": "qtrans-deepseek-v4-flash",
+          "method": "QTrans",
+          "model": "DeepSeek-V4-Flash",
+          "score": 41.4,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table V (MoL-Cube)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "QTrans"
+        },
+        {
+          "id": "zs-cot-qwen3-6-35b-a3b",
+          "method": "ZS-CoT",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 40.8,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table V (MoL-Cube)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "ZS-CoT"
+        },
+        {
+          "id": "qtrans-qwen3-6-35b-a3b",
+          "method": "QTrans",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 39.0,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table V (MoL-Cube)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "QTrans"
+        },
+        {
+          "id": "zs-cot-deepseek-v4-flash",
+          "method": "ZS-CoT",
+          "model": "DeepSeek-V4-Flash",
+          "score": 38.6,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table V (MoL-Cube)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "ZS-CoT"
+        },
+        {
+          "id": "zs-deepseek-v4-flash",
+          "method": "ZS",
+          "model": "DeepSeek-V4-Flash",
+          "score": 38.4,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table V (MoL-Cube)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "ZS"
+        },
+        {
+          "id": "zs-qwen3-6-35b-a3b",
+          "method": "ZS",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 36.5,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table V (MoL-Cube)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "ZS"
+        }
+      ]
+    },
+    {
+      "track_id": "mol-full-ex",
+      "primary": false,
+      "label": {
+        "zh": "MoL-Full（16,892 实现）· 执行准确率 EX（%）",
+        "en": "MoL-Full (16,892 realizations) · Execution Accuracy EX (%)"
+      },
+      "task": "Full-coverage Mixture-of-Language Text-to-SQL execution accuracy across 4 coupled Q×DB configurations.",
+      "split": "MoL-Full (4,223 logical tasks × 4 coupled cells = 16,892 realizations)",
+      "protocol_version": "arXiv:2611.22333v1 · Table VI (MoL-Full pooled)",
+      "metric": {
+        "id": "execution-accuracy",
+        "family": "task-success",
+        "label": "Execution Accuracy EX (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表VI（MoL-Full 汇总）：4,223 逻辑题 × 4 耦合语言单元 = 16,892 实现，DFS-CoT 提示。",
+        "en": "Table VI (MoL-Full pooled): 4,223 logical tasks × 4 coupled cells = 16,892 realizations under DFS-CoT."
+      },
+      "comparability_notes": {
+        "zh": "MoL-Full 保留原始基准分布（含值题占 21%），不可与 MoL-Cube（69%）直接比较绝对值。",
+        "en": "MoL-Full preserves source distributions (21% value-bearing) and is not directly comparable to MoL-Cube (69%)."
+      },
+      "entries": [
+        {
+          "id": "full-dfs-cot-qwen3-6-35b-a3b",
+          "method": "DFS-CoT",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 52.3,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table VI (MoL-Full pooled)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "DFS-CoT"
+        },
+        {
+          "id": "full-dfs-cot-deepseek-v4-flash",
+          "method": "DFS-CoT",
+          "model": "DeepSeek-V4-Flash",
+          "score": 52.3,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22333v1",
+          "source_locator": "Table VI (MoL-Full pooled)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DFS-CoT"
+        }
+      ]
+    }
+  ]
+}

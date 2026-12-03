@@ -26,7 +26,7 @@
   <img alt="FDABench primary-track score comparison chart (RS (0–1))" src="../assets/charts/fdabench-light.svg" width="100%" />
 </picture>
 
-<sub>RS (0–1) · 5 recorded entries · 1 backbone model · Best recorded: 0.45 (Tool-use / GPT-5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/fdabench.json)</sub>
+<sub>RS (0–1) · 8 recorded entries · 1 backbone model · Best recorded: 0.45 (Tool-use / GPT-5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/fdabench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

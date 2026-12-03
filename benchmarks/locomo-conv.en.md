@@ -25,7 +25,7 @@
   <img alt="LoCoMo-Conv primary-track score comparison chart (Dialog recall)" src="../assets/charts/locomo-conv-light.svg" width="100%" />
 </picture>
 
-<sub>Dialog recall · 15 recorded entries · Best recorded: 0.659 (AnchorMem) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/locomo-conv.json)</sub>
+<sub>Dialog recall · 15 recorded entries · 1 backbone model · Best recorded: 0.659 (AnchorMem / Gemma 4 31B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/locomo-conv.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

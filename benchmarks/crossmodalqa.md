@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-31` |
 | **核心考察** | 测文本问题能否通过文字与图像证据间的多跳衔接作答，同时区分检索与答案指标。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.05518) · [📊 结构化结果 JSON](../data/results/crossmodalqa.json) · [📚 引用 0](https://www.semanticscholar.org/paper/d6291c51fdc7df3438da4484359fca7779b5157a) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.05518) · [📊 结构化结果 JSON](../data/results/crossmodalqa.json) · [📚 引用 1](https://openalex.org/W7211995799) |
 | **相关评测** | [HotpotQA](hotpotqa.md) · [AgenticRAGTracer](agenticragtracer.md) · [BEIR](beir.md) · [KILT](kilt.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="CrossModalQA 主轨道成绩对比图（Overall atom EM percent）" src="../assets/charts/crossmodalqa-light.svg" width="100%" />
 </picture>
 
-<sub>Overall atom EM percent (%) · 7 条已记录结果 · 1 个骨干模型 · 已记录最佳：66.1%（gold text and images / GPT-4o） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/crossmodalqa.json)</sub>
+<sub>Overall atom EM percent (%) · 7 条已记录结果 · 1 个骨干模型 · 已记录最佳：24.3%（Closed-book / GPT-4o） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/crossmodalqa.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

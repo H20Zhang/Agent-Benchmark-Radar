@@ -28,7 +28,7 @@
   <img alt="DA-Code 主轨道成绩对比图（Mixed Total score）" src="../assets/charts/da-code-light.svg" width="100%" />
 </picture>
 
-<sub>Mixed Total score · 7 条已记录结果 · 7 个骨干模型 · 已记录最佳：30.5（DA-Agent / GPT-4） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/da-code.json)</sub>
+<sub>Mixed Total score · 19 条已记录结果 · 9 个骨干模型 · 已记录最佳：52.9（RADAR / DeepSeek-V4-Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/da-code.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

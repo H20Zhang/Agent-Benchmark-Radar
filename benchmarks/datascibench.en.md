@@ -28,7 +28,7 @@
   <img alt="DataSciBench primary-track score comparison chart (Pass@1)" src="../assets/charts/datascibench-light.svg" width="100%" />
 </picture>
 
-<sub>Pass@1 (%) · 10 recorded entries · 6 backbone models · Best recorded: 19.82% (Direct · GPT-4o) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/datascibench.json)</sub>
+<sub>Pass@1 (%) · 19 recorded entries · 10 backbone models · Best recorded: 19.82% (Direct · GPT-4o) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/datascibench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

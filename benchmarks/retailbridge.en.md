@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-10-18` |
 | **Core Focus** | Tests source routing and evidence chaining across simulated retail tables and text, separating reasoning depth, source multiplicity and evidence modality. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.25096v1) · [💻 Code](https://github.com/DISL-Lab/RetailBridge) · [📦 Data](https://github.com/DISL-Lab/RetailBridge/tree/main/data/benchmark) · [📊 Results JSON](../data/results/retailbridge.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c1a84cd1dc87dc9562f54b8033f51a58e67c02ab) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.25096v1) · [💻 Code](https://github.com/DISL-Lab/RetailBridge) · [📦 Data](https://github.com/DISL-Lab/RetailBridge/tree/main/data/benchmark) · [📊 Results JSON](../data/results/retailbridge.json) · [📚 Citations: 0](https://openalex.org/W7223019397) |
 | **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="RetailBridge primary-track score comparison chart (Containment accuracy)" src="../assets/charts/retailbridge-light.svg" width="100%" />
 </picture>
 
-<sub>Containment accuracy · 2 recorded entries · Best recorded: 0.298 (RetailRAG) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/retailbridge.json)</sub>
+<sub>Containment accuracy · 4 recorded entries · 1 backbone model · Best recorded: 0.298 (RetailRAG / gpt-oss-120b) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/retailbridge.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

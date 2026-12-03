@@ -1,7 +1,7 @@
 {
   "benchmark_id": "memprobe-stability-plasticity",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "scope_note": {
     "zh": "逐个配置记录主套件论文首版结果；每轨道只有一项，不构成跨适配器排名。日期是报告日期，实验执行日期未知。",
     "en": "Per-configuration records of the main-suite paper-v1 results; one entry per track, with no cross-adapter ranking. Dates identify the report, not an established experiment execution date."
@@ -231,6 +231,138 @@
           "comparison_scope": "This adapter and suite only; unequal evidence budgets, ingestion reliability and metadata access prevent causal cross-system ranking.",
           "model_id": "gemini-3-flash",
           "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "suite56-diagnostic-references-gemini3flash",
+      "primary": false,
+      "label": {
+        "zh": "主套件56 · 诊断对照基线（Gemini-3-Flash-preview）",
+        "en": "Suite56 · Diagnostic reference baselines (Gemini-3-Flash-preview)"
+      },
+      "task": "Update, preservation, history, source and temporal probes (diagnostic non-product references)",
+      "split": "56 episodes / 224 probes; main suite",
+      "protocol_version": "arXiv:2609.30558v1 Table 1 & Table 7; diagnostic controls only",
+      "metric": {
+        "id": "overall-probe-accuracy",
+        "family": "accuracy",
+        "label": "Overall probe accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "oracle-rag-v1",
+          "method": "Oracle RAG",
+          "model": "Gemini 3 Flash",
+          "score": 93.3,
+          "date": "2026-09-24",
+          "source": "https://arxiv.org/html/2609.30558v1",
+          "source_locator": "Tables 1 & 7",
+          "model_id": "gemini-3-flash",
+          "method_name": "Oracle RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "full-context-v1",
+          "method": "Full Context",
+          "model": "Gemini 3 Flash",
+          "score": 88.8,
+          "date": "2026-09-24",
+          "source": "https://arxiv.org/html/2609.30558v1",
+          "source_locator": "Tables 1 & 7",
+          "model_id": "gemini-3-flash",
+          "method_name": "Full Context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "time-aware-rag-v1",
+          "method": "Time-aware RAG",
+          "model": "Gemini 3 Flash",
+          "score": 68.8,
+          "date": "2026-09-24",
+          "source": "https://arxiv.org/html/2609.30558v1",
+          "source_locator": "Tables 1 & 7",
+          "model_id": "gemini-3-flash",
+          "method_name": "Time-aware RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "naive-rag-v1",
+          "method": "Naive RAG",
+          "model": "Gemini 3 Flash",
+          "score": 68.3,
+          "date": "2026-09-24",
+          "source": "https://arxiv.org/html/2609.30558v1",
+          "source_locator": "Tables 1 & 7",
+          "model_id": "gemini-3-flash",
+          "method_name": "Naive RAG",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "suite56-reader-sensitivity-qwen3-32b",
+      "primary": false,
+      "label": {
+        "zh": "主套件56 · 替换阅读器敏感性（Qwen3-32B）",
+        "en": "Suite56 · Reader sensitivity ablation (Qwen3-32B)"
+      },
+      "task": "Fixed generated main-suite memories read out with Qwen3-32B final reader",
+      "split": "56 episodes / 224 probes; main suite",
+      "protocol_version": "arXiv:2609.30558v1 Table 4; Qwen3-32B final reader",
+      "metric": {
+        "id": "overall-probe-accuracy",
+        "family": "accuracy",
+        "label": "Overall probe accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "amem-qwen3-32b",
+          "method": "A-MEM",
+          "model": "Qwen3-32B (reader); Gemini-2.5-Flash (internal memory calls)",
+          "score": 72.8,
+          "date": "2026-09-24",
+          "source": "https://arxiv.org/html/2609.30558v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-32b",
+          "method_name": "A-MEM",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "graphiti-qwen3-32b",
+          "method": "Graphiti",
+          "model": "Qwen3-32B (reader); Gemini-2.5-Flash (internal memory calls)",
+          "score": 61.6,
+          "date": "2026-09-24",
+          "source": "https://arxiv.org/html/2609.30558v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-32b",
+          "method_name": "Graphiti",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "langmem-qwen3-32b",
+          "method": "LangMem",
+          "model": "Qwen3-32B (reader); Gemini-2.5-Flash (internal memory calls)",
+          "score": 60.3,
+          "date": "2026-09-24",
+          "source": "https://arxiv.org/html/2609.30558v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-32b",
+          "method_name": "LangMem",
           "source_kind": "benchmark-paper"
         }
       ]

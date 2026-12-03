@@ -19,16 +19,6 @@
 | **相关评测** | [DSAEval](dsaeval.md) · [Spider 2.0](spider-2.md) · [DAComp](dacomp.md) · [DataSpace](dataspace.md) |
 <!-- BENCHMARK-CARD:END -->
 
-<!-- BENCHMARK-SCORES:START -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/agentfuel-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/agentfuel-light.svg" />
-  <img alt="AgentFuel 主轨道成绩对比图（Accuracy (%)）" src="../assets/charts/agentfuel-light.svg" width="100%" />
-</picture>
-
-<sub>Accuracy (%) · 3 条已记录结果 · 已记录最佳：73%（Stateless） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/agentfuel.json)</sub>
-<!-- BENCHMARK-SCORES:END -->
-
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

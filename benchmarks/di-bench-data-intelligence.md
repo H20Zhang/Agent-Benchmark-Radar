@@ -25,7 +25,7 @@
   <img alt="DI-Bench (Data Intelligence) 主轨道成绩对比图（Overall accuracy (%)）" src="../assets/charts/di-bench-data-intelligence-light.svg" width="100%" />
 </picture>
 
-<sub>Overall accuracy (%) · 9 条已记录结果 · 3 个骨干模型 · 已记录最佳：57.9%（直连 · Claude Opus 4.6） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/di-bench-data-intelligence.json)</sub>
+<sub>Overall accuracy (%) · 9 条已记录结果 · 3 个骨干模型 · 已记录最佳：57.9%（Bedrock Converse tool-use / Claude Opus 4.6） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/di-bench-data-intelligence.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

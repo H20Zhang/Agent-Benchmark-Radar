@@ -1,23 +1,23 @@
 {
   "benchmark_id": "irts-toolbench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，分离模型名称与有无工具条件，保留原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, separating pure backbone model names from with/without-tool evaluation conditions while preserving reported protocols and denominators."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "有无工具的同模型对照（选取指标）",
-        "en": "Selected within-model comparisons with and without tools"
+        "zh": "有无工具的同模型对照（全量 1,700 题）· 总准确率（%）",
+        "en": "Within-model with/without tools (1,700 tasks) · Overall accuracy (%)"
       },
       "task": "Evaluates tool-grounded question answering over irregularly sampled time series with asynchronous observations, informative observation gaps, and varying frequencies.",
-      "split": "Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4",
-      "protocol_version": "arXiv 2606.15107v1 · 2026-06-13 · Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4",
+      "split": "All 1,700 questions (10 categories)",
+      "protocol_version": "arXiv 2606.15107v1 · 2026-06-13 · Appendix C Table 2, p. 11; Appendix A Table 1, p. 7; §4, pp. 3–4",
       "metric": {
         "id": "overall-accuracy",
         "family": "accuracy",
@@ -30,61 +30,65 @@
         ]
       },
       "conditions": {
-        "zh": "表 2 完整 10 类结果，总分以 1,700 题为分母，子类分母见表头；选项精确匹配；零样本；工具开关是论文对照条件，但预算、重跑和具体封装未完整披露。",
-        "en": "Table 2 rows reporting all ten categories; overall denominator 1,700, category denominators shown in headers; exact option matching; zero-shot; tool availability is the reported contrast, but budgets, repeats and scaffold details are incomplete."
+        "zh": "表 2 完整 10 类结果，总分以 1,700 题为分母；选项精确匹配；零样本；工具开关为对照条件（23 项分析工具），但预算、重跑和具体封装未完整披露。",
+        "en": "Table 2 rows reporting all ten categories; overall denominator 1,700; exact option matching; zero-shot; tool availability (23 analytical tools) is the reported contrast, while budgets, repeats, and scaffold details are incomplete."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Appendix C Table 2, p. 11），排除缺少两个类别的无工具 Claude 行，严格保留原表口径与条件。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Appendix C Table 2, p. 11), excluding two no-tool Claude rows missing categories; preserves reported conditions."
       },
       "entries": [
         {
           "id": "qwen3-6-27b-without-tools",
-          "method": "Qwen3.6-27B / Without tools",
+          "method": "Zero-shot without tools",
+          "model": "Qwen3.6-27B",
           "score": 78.59,
           "date": "2026-06-13",
           "source": "https://arxiv.org/pdf/2606.15107v1",
-          "source_locator": "Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4",
+          "source_locator": "Appendix C Table 2, p. 11",
           "source_kind": "benchmark-paper",
-          "model": "Qwen3.6-27B / Without tools",
+          "conditions": "Anomaly detection 96.80% (250), Irregularity severity 58.00% (150)",
           "model_id": "qwen3-6-27b",
-          "method_name": "Without tools"
+          "method_name": "Zero-shot without tools"
         },
         {
           "id": "qwen3-6-27b-with-tools",
-          "method": "Qwen3.6-27B / With tools",
+          "method": "Zero-shot with tools",
+          "model": "Qwen3.6-27B",
           "score": 74.41,
           "date": "2026-06-13",
           "source": "https://arxiv.org/pdf/2606.15107v1",
-          "source_locator": "Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4",
+          "source_locator": "Appendix C Table 2, p. 11",
           "source_kind": "benchmark-paper",
-          "model": "Qwen3.6-27B / With tools",
+          "conditions": "23 analytical tools; Anomaly detection 99.60% (250), Irregularity severity 81.33% (150)",
           "model_id": "qwen3-6-27b",
-          "method_name": "With tools"
-        },
-        {
-          "id": "deepseek-v4-flash-without-tools",
-          "method": "DeepSeek-V4-Flash / Without tools",
-          "score": 60.29,
-          "date": "2026-06-13",
-          "source": "https://arxiv.org/pdf/2606.15107v1",
-          "source_locator": "Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4",
-          "source_kind": "benchmark-paper",
-          "model": "DeepSeek-V4-Flash / Without tools",
-          "model_id": "deepseek-v4-flash",
-          "method_name": "Without tools"
+          "method_name": "Zero-shot with tools"
         },
         {
           "id": "deepseek-v4-flash-with-tools",
-          "method": "DeepSeek-V4-Flash / With tools",
+          "method": "Zero-shot with tools",
+          "model": "DeepSeek-V4-Flash",
           "score": 74.0,
           "date": "2026-06-13",
           "source": "https://arxiv.org/pdf/2606.15107v1",
-          "source_locator": "Appendix C Table 2, p. 11; task counts Appendix A Table 1, p. 7; metrics section 4, pp. 3–4",
+          "source_locator": "Appendix C Table 2, p. 11",
           "source_kind": "benchmark-paper",
-          "model": "DeepSeek-V4-Flash / With tools",
+          "conditions": "23 analytical tools; Anomaly detection 96.40% (250), Irregularity severity 98.67% (150)",
           "model_id": "deepseek-v4-flash",
-          "method_name": "With tools"
+          "method_name": "Zero-shot with tools"
+        },
+        {
+          "id": "deepseek-v4-flash-without-tools",
+          "method": "Zero-shot without tools",
+          "model": "DeepSeek-V4-Flash",
+          "score": 60.29,
+          "date": "2026-06-13",
+          "source": "https://arxiv.org/pdf/2606.15107v1",
+          "source_locator": "Appendix C Table 2, p. 11",
+          "source_kind": "benchmark-paper",
+          "conditions": "Anomaly detection 59.20% (250), Irregularity severity 31.33% (150)",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Zero-shot without tools"
         }
       ]
     }

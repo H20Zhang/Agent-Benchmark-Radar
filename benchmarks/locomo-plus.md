@@ -26,7 +26,7 @@
   <img alt="LoCoMo-Plus 主轨道成绩对比图（Binary memory-awareness success (%)）" src="../assets/charts/locomo-plus-light.svg" width="100%" />
 </picture>
 
-<sub>Binary memory-awareness success (%) · 4 条已记录结果 · 2 个骨干模型 · 已记录最佳：26.06%（cognitive / Gemini 2.5 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/locomo-plus.json)</sub>
+<sub>Binary memory-awareness success (%) · 25 条已记录结果 · 11 个骨干模型 · 已记录最佳：26.06%（Full Context / Gemini 2.5 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/locomo-plus.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

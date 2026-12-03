@@ -1,7 +1,7 @@
 {
   "benchmark_id": "wikisql",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-09-03",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "official-supervised-test-execution",
@@ -29,51 +29,61 @@
           "id": "sead-eg",
           "method": "SeaD + Execution-Guided Decoding",
           "score": 93.0,
-          "date": "2026-09-03",
+          "date": "2021-05-17",
           "source": "https://github.com/salesforce/WikiSQL",
           "model_id": null,
           "method_name": "SeaD + Execution-Guided Decoding",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "model": "BART-large",
+          "note": "Backbone BART-large verified in SeaD paper (https://arxiv.org/abs/2105.07911)."
         },
         {
           "id": "sdsql-eg",
           "method": "SDSQL + Execution-Guided Decoding",
           "score": 92.7,
-          "date": "2026-09-03",
+          "date": "2021-03-07",
           "source": "https://github.com/salesforce/WikiSQL",
           "model_id": null,
           "method_name": "SDSQL + Execution-Guided Decoding",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "model": "BERT-large",
+          "note": "Backbone BERT-large-uncased verified in SDSQL paper (https://arxiv.org/abs/2103.04399)."
         },
         {
           "id": "ie-sql-eg",
           "method": "IE-SQL + Execution-Guided Decoding",
           "score": 92.5,
-          "date": "2026-09-03",
+          "date": "2020-11-16",
           "source": "https://github.com/salesforce/WikiSQL",
           "model_id": null,
           "method_name": "IE-SQL + Execution-Guided Decoding",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "model": "BERT-base",
+          "note": "Backbone BERT-base-uncased verified in IE-SQL paper (Ma et al., EMNLP 2020)."
         },
         {
           "id": "hydranet-eg",
           "method": "HydraNet + Execution-Guided Decoding",
           "score": 92.2,
-          "date": "2026-09-03",
+          "date": "2020-08-11",
           "source": "https://github.com/salesforce/WikiSQL",
           "model_id": null,
           "method_name": "HydraNet + Execution-Guided Decoding",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "model": "RoBERTa-large",
+          "note": "Backbone RoBERTa-large (86.5% LF / 92.2% EX) verified in HydraNet paper (https://arxiv.org/abs/2008.04759)."
         },
         {
           "id": "bridge-eg",
           "method": "BRIDGE + Execution-Guided Decoding",
           "score": 91.9,
-          "date": "2026-09-03",
+          "date": "2020-12-23",
           "source": "https://github.com/salesforce/WikiSQL",
           "model_id": null,
           "method_name": "BRIDGE + Execution-Guided Decoding",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "model": "BERT-large",
+          "note": "Backbone BERT-large verified in BRIDGE paper (https://arxiv.org/abs/2012.12627)."
         }
       ]
     },
@@ -103,51 +113,58 @@
           "id": "tapex",
           "method": "TAPEX",
           "score": 89.5,
-          "date": "2026-09-03",
+          "date": "2021-07-16",
           "source": "https://github.com/salesforce/WikiSQL",
           "model_id": null,
           "method_name": "TAPEX",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "model": "BART-large",
+          "note": "Backbone BART-large verified in TAPEX paper (https://arxiv.org/abs/2107.07653, ICLR 2022)."
         },
         {
           "id": "hardem",
           "method": "HardEM",
           "score": 83.9,
-          "date": "2026-09-03",
+          "date": "2019-09-11",
           "source": "https://github.com/salesforce/WikiSQL",
           "model_id": null,
           "method_name": "HardEM",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "model": "BERT",
+          "note": "Pretrained BERT encoder verified in HardEM paper (https://arxiv.org/abs/1909.04849, EMNLP 2019)."
         },
         {
           "id": "latent-alignment",
           "method": "LatentAlignment",
           "score": 79.3,
-          "date": "2026-09-03",
+          "date": "2019-09-09",
           "source": "https://github.com/salesforce/WikiSQL",
           "model_id": null,
           "method_name": "LatentAlignment",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "note": "Neural seq2seq semantic parser (https://arxiv.org/abs/1909.04165)."
         },
         {
           "id": "merl",
           "method": "MeRL",
           "score": 74.8,
-          "date": "2026-09-03",
+          "date": "2019-02-19",
           "source": "https://github.com/salesforce/WikiSQL",
           "model_id": null,
           "method_name": "MeRL",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "note": "Policy-gradient seq2seq parser (https://arxiv.org/abs/1902.07198)."
         },
         {
           "id": "mapo",
           "method": "MAPO",
           "score": 72.1,
-          "date": "2026-09-03",
+          "date": "2018-07-06",
           "source": "https://github.com/salesforce/WikiSQL",
           "model_id": null,
           "method_name": "MAPO",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "note": "Memory-augmented policy optimization parser (https://arxiv.org/abs/1807.02322)."
         }
       ]
     }

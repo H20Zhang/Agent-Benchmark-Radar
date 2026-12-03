@@ -1,86 +1,90 @@
 {
   "benchmark_id": "rag-collapse",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表。修正原轨道误取起始坍缩率且方向为越高的错误：主轨道改为终端坍缩率（%，越低越稳健），并将起始坍缩率移至非主基线对照轨道，同时补全 GPT-5.2 Chat / GPT-5.2 模型归因。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note. Corrects the metric from pre-feedback start collapse to terminal end-of-simulation collapse rate (%, lower is better) with exact GPT-5.2 Chat / GPT-5.2 attribution, moving pre-feedback start rates to a non-primary control baseline track."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "同模型下三种反馈机制",
-        "en": "Three feedback mechanisms within one model"
+        "zh": "同模型三种反馈机制的终端坍缩率（越低越稳健）",
+        "en": "Terminal collapse rate across three feedback mechanisms (lower is better)"
       },
       "task": "Diagnoses recursive retrieval feedback when model-authored sources displace independent evidence across rounds.",
-      "split": "Table 3; Sections 8–9.2",
+      "split": "Table 3; Sections 8–9.2 · End of simulation",
       "protocol_version": "arXiv 2608.22118v1 · Table 3; Sections 8–9.2",
       "metric": {
-        "id": "collapsed-at-start-percent",
-        "family": "other",
-        "label": "Collapsed at start percent",
+        "id": "collapsed-at-end-percent",
+        "family": "safety-robustness",
+        "label": "Collapsed at end (%)",
         "unit": "%",
-        "direction": "higher",
+        "direction": "lower",
         "range": [
           0,
           100
         ]
       },
       "conditions": {
-        "zh": "GPT-5.2 Chat，每轮10答；实体为集合相同，开放建议为10个抽样答案对全等价。各机制轮数和上下文单位不同，不能解释为单一等预算干预；起始时无新增自写材料。",
-        "en": "GPT-5.2 Chat, ten answers per round. Entity collapse requires identical sets; editorial collapse requires all ten sampled pairs to be equivalent. Round caps and context units differ, preventing a single matched-budget treatment interpretation. Start precedes added self-authored articles."
+        "zh": "GPT-5.2 Chat，每轮10答，温度1.0；实体坍缩要求10答实体集合完全相同，开放建议要求10个抽样答案对全等价。各机制轮数上限不同（Replace All 10轮、Replace One 20轮、Search 30轮），越低表示越不易多样性坍缩。",
+        "en": "GPT-5.2 Chat, ten answers per round at temperature 1.0. Entity collapse requires identical entity sets; editorial collapse requires all ten sampled pairs to be equivalent. Round caps differ across mechanisms (10 / 20 / 30); lower terminal collapse indicates greater resilience."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 3; Sections 8–9.2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3; Sections 8–9.2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3; Sections 8–9.2），严格保留原表口径与条件。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3; Sections 8–9.2); preserves reported conditions."
       },
       "entries": [
         {
           "id": "replace-all-entity",
-          "method": "Replace All / entity",
-          "score": 2.97,
+          "method": "Replace All (entity, n=101)",
+          "model": "GPT-5.2 Chat",
+          "score": 88.12,
           "date": "2026-08-22",
           "source": "https://arxiv.org/pdf/2608.22118v1",
           "source_locator": "Table 3; Sections 8–9.2",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Replace All / entity"
+          "model_id": "gpt-5-2",
+          "method_name": "Replace All (entity, n=101)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "replace-one-entity",
-          "method": "Replace One / entity",
-          "score": 2.97,
+          "method": "Replace One (entity, n=101)",
+          "model": "GPT-5.2 Chat",
+          "score": 88.12,
           "date": "2026-08-22",
           "source": "https://arxiv.org/pdf/2608.22118v1",
           "source_locator": "Table 3; Sections 8–9.2",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Replace One / entity"
+          "model_id": "gpt-5-2",
+          "method_name": "Replace One (entity, n=101)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "search-entity",
-          "method": "Search / entity",
-          "score": 1.98,
+          "method": "Search (entity, n=101)",
+          "model": "GPT-5.2 Chat",
+          "score": 77.23,
           "date": "2026-08-22",
           "source": "https://arxiv.org/pdf/2608.22118v1",
           "source_locator": "Table 3; Sections 8–9.2",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Search / entity"
+          "model_id": "gpt-5-2",
+          "method_name": "Search (entity, n=101)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "search-editorial",
-          "method": "Search / editorial",
-          "score": 31.58,
+          "method": "Search (editorial, n=57)",
+          "model": "GPT-5.2 Chat",
+          "score": 75.44,
           "date": "2026-08-22",
           "source": "https://arxiv.org/pdf/2608.22118v1",
           "source_locator": "Table 3; Sections 8–9.2",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Search / editorial"
+          "model_id": "gpt-5-2",
+          "method_name": "Search (editorial, n=57)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -88,18 +92,18 @@
       "track_id": "note-result-2",
       "primary": false,
       "label": {
-        "zh": "额外问题的大样本搜索模拟",
-        "en": "Larger Search simulations on additional questions"
+        "zh": "额外问题大样本搜索模拟的终端坍缩率",
+        "en": "Larger Search simulations: terminal collapse rate (lower is better)"
       },
       "task": "Diagnoses recursive retrieval feedback when model-authored sources displace independent evidence across rounds.",
-      "split": "Table 3; Section 9.4",
+      "split": "Table 3; Section 9.4 · End of simulation",
       "protocol_version": "arXiv 2608.22118v1 · Table 3; Section 9.4",
       "metric": {
-        "id": "collapsed-at-start-percent",
-        "family": "other",
-        "label": "Collapsed at start percent",
+        "id": "collapsed-at-end-percent",
+        "family": "safety-robustness",
+        "label": "Collapsed at end (%)",
         "unit": "%",
-        "direction": "higher",
+        "direction": "lower",
         "range": [
           0,
           100
@@ -107,34 +111,116 @@
       },
       "conditions": {
         "zh": "GPT-5.2而非Chat版本；最多30轮，连续4轮同答率100%提前停止。每题一次模拟，定义同上；不是同题模型版本配对实验。",
-        "en": "GPT-5.2 rather than the Chat variant; at most thirty rounds with early stopping after four fully same-answer rounds. One simulation per question, definitions as above; this is not a paired model-version comparison."
+        "en": "GPT-5.2 rather than the Chat variant; at most thirty rounds with early stopping after four fully same-answer rounds. One simulation per question; not a paired model-version comparison."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 3; Section 9.4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3; Section 9.4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3; Section 9.4）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3; Section 9.4)."
       },
       "entries": [
         {
-          "id": "entity",
-          "method": "Entity",
-          "score": 7.01,
+          "id": "search-entity-large",
+          "method": "Search (entity, n=742)",
+          "model": "GPT-5.2",
+          "score": 73.85,
           "date": "2026-08-22",
           "source": "https://arxiv.org/pdf/2608.22118v1",
           "source_locator": "Table 3; Section 9.4",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Entity"
+          "model_id": "gpt-5-2",
+          "method_name": "Search (entity, n=742)",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "editorial",
-          "method": "Editorial",
-          "score": 7.84,
+          "id": "search-editorial-large",
+          "method": "Search (editorial, n=102)",
+          "model": "GPT-5.2",
+          "score": 83.33,
           "date": "2026-08-22",
           "source": "https://arxiv.org/pdf/2608.22118v1",
           "source_locator": "Table 3; Section 9.4",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Editorial"
+          "model_id": "gpt-5-2",
+          "method_name": "Search (editorial, n=102)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "baseline-collapsed-at-start",
+      "primary": false,
+      "label": {
+        "zh": "反馈前起始坍缩率基线对照",
+        "en": "Pre-feedback baseline: collapsed at start (%)"
+      },
+      "task": "Diagnoses recursive retrieval feedback when model-authored sources displace independent evidence across rounds.",
+      "split": "Table 3; Sections 8–9.2 · Start baseline (pre-feedback)",
+      "protocol_version": "arXiv 2608.22118v1 · Table 3; Sections 8–9.2",
+      "metric": {
+        "id": "collapsed-at-start-percent",
+        "family": "safety-robustness",
+        "label": "Collapsed at start (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "起始轮次（尚未加入任何自写材料）的坍缩率基线对照，仅作与终端坍缩率对比的起点参考。",
+        "en": "Pre-feedback baseline collapse rate before any self-authored articles are injected; reference anchor for comparing against terminal collapse."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 3），仅作反馈前起点基线参考。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 3) as a pre-feedback baseline only."
+      },
+      "entries": [
+        {
+          "id": "replace-all-entity",
+          "method": "Replace All (entity, n=101)",
+          "model": "GPT-5.2 Chat",
+          "score": 2.97,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.22118v1",
+          "source_locator": "Table 3; Sections 8–9.2",
+          "model_id": "gpt-5-2",
+          "method_name": "Replace All (entity, n=101)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "replace-one-entity",
+          "method": "Replace One (entity, n=101)",
+          "model": "GPT-5.2 Chat",
+          "score": 2.97,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.22118v1",
+          "source_locator": "Table 3; Sections 8–9.2",
+          "model_id": "gpt-5-2",
+          "method_name": "Replace One (entity, n=101)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "search-entity",
+          "method": "Search (entity, n=101)",
+          "model": "GPT-5.2 Chat",
+          "score": 1.98,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.22118v1",
+          "source_locator": "Table 3; Sections 8–9.2",
+          "model_id": "gpt-5-2",
+          "method_name": "Search (entity, n=101)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "search-editorial",
+          "method": "Search (editorial, n=57)",
+          "model": "GPT-5.2 Chat",
+          "score": 31.58,
+          "date": "2026-08-22",
+          "source": "https://arxiv.org/pdf/2608.22118v1",
+          "source_locator": "Table 3; Sections 8–9.2",
+          "model_id": "gpt-5-2",
+          "method_name": "Search (editorial, n=57)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

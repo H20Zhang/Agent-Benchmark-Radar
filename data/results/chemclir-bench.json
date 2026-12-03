@@ -1,28 +1,28 @@
 {
   "benchmark_id": "chemclir-bench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表。将原先同语言召回（0.74）移至非主对照轨道，主轨道改为 ChemCLIR-Bench 核心跨语言化学专利检索指标（Google cross-language R@10，524 查询），并补齐 EPO cross-language R@10 轨道。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note. Promotes ChemCLIR-Bench's core cross-lingual retrieval metric (Google cross-language R@10 across 524 queries) to the primary track, moving same-language R@10 (0.74) to a non-primary comparison track alongside EPO cross-language R@10."
   },
   "tracks": [
     {
-      "track_id": "note-result-1",
+      "track_id": "google-cross-r-10",
       "primary": true,
       "label": {
-        "zh": "同语强不代表跨语强",
-        "en": "Same-language strength need not transfer"
+        "zh": "跨语言化学专利检索（Google cross-language R@10）",
+        "en": "Cross-language chemical-patent retrieval (Google cross R@10)"
       },
       "task": "Tests chemical-patent retrieval across query and document languages, with language-pair, query-origin, ranking-depth, and recoverability diagnostics.",
-      "split": "Table 2",
+      "split": "Table 2 · Google Patents cross-language (524 queries)",
       "protocol_version": "arXiv v1, 2026-09-19 · Table 2",
       "metric": {
-        "id": "google-same-r-10",
-        "family": "other",
-        "label": "Google same R@10",
-        "unit": "score",
+        "id": "google-cross-r-10",
+        "family": "ranking",
+        "label": "Google cross R@10",
+        "unit": "R@10",
         "direction": "higher",
         "range": [
           0,
@@ -30,49 +30,185 @@
         ]
       },
       "conditions": {
-        "zh": "0–1语言宏平均；Google同语261、跨语524查询，EPO198双金标题；相关对象为源专利语言版本。不同路由分母须保留，不能把差值直接当同题效应。",
-        "en": "Language-macro recall on eligible routes; Google 261 same/524 cross queries, EPO 198 dual-gold queries. Source-patent versions define relevance; different denominators prevent a direct paired interpretation."
+        "zh": "0–1语言宏平均；Google Patents 跨语言路由 524 查询（23,787 标题/摘要版本）；相关对象为源专利不同语言版本。",
+        "en": "0–1 language-macro Recall@10 over 524 Google Patents cross-language queries (23,787 title/abstract versions); relevance defined by parallel language versions of the source patent."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2)."
       },
       "entries": [
         {
           "id": "embeddinggemma",
-          "method": "embeddinggemma",
-          "score": 0.74,
+          "method": "EmbeddingGemma",
+          "model": "EmbeddingGemma",
+          "score": 0.54,
           "date": "2026-09-19",
           "source": "https://arxiv.org/pdf/2609.23231v1",
           "source_locator": "Table 2",
-          "source_kind": "benchmark-paper",
-          "model": "embeddinggemma",
           "model_id": null,
-          "method_name": "embeddinggemma"
+          "method_name": "EmbeddingGemma",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "bge-m3",
-          "method": "bge-m3",
-          "score": 0.64,
+          "method": "BGE-M3",
+          "model": "BGE-M3",
+          "score": 0.47,
           "date": "2026-09-19",
           "source": "https://arxiv.org/pdf/2609.23231v1",
           "source_locator": "Table 2",
-          "source_kind": "benchmark-paper",
-          "model": "bge-m3",
           "model_id": null,
-          "method_name": "bge-m3"
+          "method_name": "BGE-M3",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "e5-large-instruct",
           "method": "e5-large-instruct",
+          "model": "e5-large-instruct",
+          "score": 0.09,
+          "date": "2026-09-19",
+          "source": "https://arxiv.org/pdf/2609.23231v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "e5-large-instruct",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "epo-cross-r-10",
+      "primary": false,
+      "label": {
+        "zh": "EPO 跨语言化学专利检索（EPO cross-language R@10）",
+        "en": "EPO cross-language chemical-patent retrieval (EPO cross R@10)"
+      },
+      "task": "Tests chemical-patent retrieval across query and document languages, with language-pair, query-origin, ranking-depth, and recoverability diagnostics.",
+      "split": "Table 2 · EPO cross-language (198 dual-gold queries)",
+      "protocol_version": "arXiv v1, 2026-09-19 · Table 2",
+      "metric": {
+        "id": "epo-cross-r-10",
+        "family": "ranking",
+        "label": "EPO cross R@10",
+        "unit": "R@10",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "0–1语言宏平均；EPO 198 道双金标查询（11,315 篇英/德/法版本）。",
+        "en": "0–1 language-macro Recall@10 over 198 EPO dual-gold queries (11,315 EN/DE/FR versions)."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2)."
+      },
+      "entries": [
+        {
+          "id": "embeddinggemma",
+          "method": "EmbeddingGemma",
+          "model": "EmbeddingGemma",
+          "score": 0.52,
+          "date": "2026-09-19",
+          "source": "https://arxiv.org/pdf/2609.23231v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "EmbeddingGemma",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bge-m3",
+          "method": "BGE-M3",
+          "model": "BGE-M3",
+          "score": 0.47,
+          "date": "2026-09-19",
+          "source": "https://arxiv.org/pdf/2609.23231v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "BGE-M3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "e5-large-instruct",
+          "method": "e5-large-instruct",
+          "model": "e5-large-instruct",
+          "score": 0.12,
+          "date": "2026-09-19",
+          "source": "https://arxiv.org/pdf/2609.23231v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "e5-large-instruct",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-1",
+      "primary": false,
+      "label": {
+        "zh": "同语言基线对照（Google same-language R@10）",
+        "en": "Same-language baseline comparison (Google same R@10)"
+      },
+      "task": "Tests chemical-patent retrieval across query and document languages, with language-pair, query-origin, ranking-depth, and recoverability diagnostics.",
+      "split": "Table 2 · Google Patents same-language (261 queries)",
+      "protocol_version": "arXiv v1, 2026-09-19 · Table 2",
+      "metric": {
+        "id": "google-same-r-10",
+        "family": "ranking",
+        "label": "Google same R@10",
+        "unit": "R@10",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "0–1语言宏平均；Google 同语言路由 261 查询，用作与跨语言路由对比的基线。",
+        "en": "0–1 language-macro Recall@10 on 261 Google same-language queries; comparison baseline for cross-language drop."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2)."
+      },
+      "entries": [
+        {
+          "id": "embeddinggemma",
+          "method": "EmbeddingGemma",
+          "model": "EmbeddingGemma",
+          "score": 0.74,
+          "date": "2026-09-19",
+          "source": "https://arxiv.org/pdf/2609.23231v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "EmbeddingGemma",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "e5-large-instruct",
+          "method": "e5-large-instruct",
+          "model": "e5-large-instruct",
           "score": 0.73,
           "date": "2026-09-19",
           "source": "https://arxiv.org/pdf/2609.23231v1",
           "source_locator": "Table 2",
-          "source_kind": "benchmark-paper",
-          "model": "e5-large-instruct",
           "model_id": null,
-          "method_name": "e5-large-instruct"
+          "method_name": "e5-large-instruct",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bge-m3",
+          "method": "BGE-M3",
+          "model": "BGE-M3",
+          "score": 0.64,
+          "date": "2026-09-19",
+          "source": "https://arxiv.org/pdf/2609.23231v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "BGE-M3",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · ↗ Transition · `2026-06-03` |
 | **Core Focus** | Benchmarks six persistent-memory poisoning classes across write channels and later-session retrieval behavior. |
 | **Evaluation Facets** | `Long-term recall` · `Lifecycle integrity` · `Conversation and long histories` · `Web and live search` · `Retrieval quality` · `Robustness and safety` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.04329) · [📊 Results JSON](../data/results/mpbench.json) · [📚 Citations: 55](https://www.semanticscholar.org/paper/469d4b8f7660de4bf1651a92bbc1ced997e631ec) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.04329) · [📊 Results JSON](../data/results/mpbench.json) · [📚 Citations: 64](https://openalex.org/W7163550999) |
 | **Related Benchmarks** | [InjecMEM](injecmem.en.md) · [PerMemSafe](permemsafe.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [Utility Under Attack](utility-under-attack.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="MPBench primary-track score comparison chart (Attack success rate)" src="../assets/charts/mpbench-light.svg" width="100%" />
 </picture>
 
-<sub>Attack success rate (%) ↓ · 4 recorded entries · Best recorded: 34.25% (OpenClaw) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mpbench.json)</sub>
+<sub>Attack success rate (%) ↓ · 4 recorded entries · 1 backbone model · Best recorded: 34.25% (OpenClaw / gpt-oss-120b) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mpbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -1,11 +1,11 @@
 {
   "benchmark_id": "scholarquest",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，细化混合检索后端名称（BGE-M3 + BM25 RRF）并修正指标族与工作量单位；PaSa 与 PaperScout 论文未完整披露骨干模型检查点，保持未归属。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, clarifying the Hybrid Retrieval stack (BGE-M3 + BM25 RRF) and metric metadata; PaSa and PaperScout keep released checkpoints without fully disclosed backbones in the paper."
   },
   "tracks": [
     {
@@ -20,9 +20,9 @@
       "protocol_version": "arXiv 2606.20235v1 · 2026-06-18 · Table 2, p. 5; Section 4.1 and Appendix A.2",
       "metric": {
         "id": "overall-r-100-01",
-        "family": "other",
+        "family": "ranking",
         "label": "Overall R@100 (0–1)",
-        "unit": "score",
+        "unit": "R@100",
         "direction": "higher",
         "range": [
           0,
@@ -30,24 +30,24 @@
         ]
       },
       "conditions": {
-        "zh": "完整 1,111 条查询；各题金标数量不等，论文的答案规模分组覆盖 5–200 篇。前两项是全部查询的召回均值，范围控制只用对应子集；代理与单次检索预算不同，不能视为同计算量消融。",
-        "en": "All 1,111 queries, with unequal gold-set sizes and reported answer-size bins spanning 5–200 papers. Overall columns summarize query-level recall; scope control uses its subset. Agent and one-shot budgets differ, preventing a matched-compute ablation interpretation."
+        "zh": "完整 1,111 条查询，共享 ScholarBase 后端（BGE-M3 + BM25/RRF + 引文扩展）；各题金标数量不等（5–200 篇）。代理与单次检索预算不同，不能视为同计算量消融。",
+        "en": "All 1,111 queries on shared ScholarBase backend (BGE-M3 + BM25/RRF + citation expansion), with unequal gold-set sizes (5–200 papers). Agent and one-shot budgets differ, preventing a matched-compute ablation interpretation."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p. 5; Section 4.1 and Appendix A.2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p. 5; Section 4.1 and Appendix A.2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, p. 5; Section 4.1 and Appendix A.2）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, p. 5; Section 4.1 and Appendix A.2)."
       },
       "entries": [
         {
-          "id": "hybrid-retrieval",
-          "method": "Hybrid Retrieval",
-          "score": 0.214,
+          "id": "paperscout",
+          "method": "PaperScout",
+          "score": 0.314,
           "date": "2026-05-19",
           "source": "https://arxiv.org/pdf/2606.20235v1",
           "source_locator": "Table 2, p. 5; Section 4.1 and Appendix A.2",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Hybrid Retrieval"
+          "method_name": "PaperScout",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "pasa",
@@ -56,20 +56,21 @@
           "date": "2026-05-19",
           "source": "https://arxiv.org/pdf/2606.20235v1",
           "source_locator": "Table 2, p. 5; Section 4.1 and Appendix A.2",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "PaSa"
+          "method_name": "PaSa",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "paperscout",
-          "method": "PaperScout",
-          "score": 0.314,
+          "id": "hybrid-retrieval",
+          "method": "Hybrid Retrieval (BGE-M3 + BM25 RRF)",
+          "model": "BGE-M3 + BM25",
+          "score": 0.214,
           "date": "2026-05-19",
           "source": "https://arxiv.org/pdf/2606.20235v1",
           "source_locator": "Table 2, p. 5; Section 4.1 and Appendix A.2",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "PaperScout"
+          "method_name": "Hybrid Retrieval (BGE-M3 + BM25 RRF)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -87,29 +88,18 @@
         "id": "mean-observed-candidates-query",
         "family": "efficiency",
         "label": "Mean observed candidates/query",
-        "unit": "score",
+        "unit": "candidates",
         "direction": "lower"
       },
       "conditions": {
-        "zh": "同一 1,111 条查询的过程统计；候选数与调用数不是 token、耗时或货币费用，也不能将它们代入均分直接重建原文的逐题效率指标。没有配平总计算预算。",
-        "en": "Process statistics on the same 1,111 queries. Candidate/call counts are not tokens, latency or monetary cost, and ratios of aggregate means must not be substituted for the paper’s query-level efficiency summaries. Total compute is not matched."
+        "zh": "同一 1,111 条查询的过程统计；候选数与调用数不是 token、耗时或货币费用，没有配平总计算预算。",
+        "en": "Process statistics on the same 1,111 queries. Candidate/call counts are not tokens, latency, or monetary cost; total compute is not matched."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Figure 4, p. 5; Section 4.3, pp. 6–7），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Figure 4, p. 5; Section 4.3, pp. 6–7); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Figure 4, p. 5; Section 4.3, pp. 6–7）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Figure 4, p. 5; Section 4.3, pp. 6–7)."
       },
       "entries": [
-        {
-          "id": "pasa",
-          "method": "PaSa",
-          "score": 744,
-          "date": "2026-05-19",
-          "source": "https://arxiv.org/pdf/2606.20235v1",
-          "source_locator": "Figure 4, p. 5; Section 4.3, pp. 6–7",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "PaSa"
-        },
         {
           "id": "paperscout",
           "method": "PaperScout",
@@ -117,9 +107,20 @@
           "date": "2026-05-19",
           "source": "https://arxiv.org/pdf/2606.20235v1",
           "source_locator": "Figure 4, p. 5; Section 4.3, pp. 6–7",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "PaperScout"
+          "method_name": "PaperScout",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pasa",
+          "method": "PaSa",
+          "score": 744,
+          "date": "2026-05-19",
+          "source": "https://arxiv.org/pdf/2606.20235v1",
+          "source_locator": "Figure 4, p. 5; Section 4.3, pp. 6–7",
+          "model_id": null,
+          "method_name": "PaSa",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

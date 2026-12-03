@@ -1,7 +1,7 @@
 {
   "benchmark_id": "spider",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-09-03",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "frozen-execution-with-values-test",
@@ -33,7 +33,8 @@
           "source": "https://yale-lily.github.io/spider",
           "model_id": null,
           "method_name": "MiniSeek",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "note": "Anonymous closed submission on the frozen Spider 1.0 leaderboard; backbone model and code were never publicly disclosed."
         },
         {
           "id": "dail-sql-gpt4-sc",
@@ -74,6 +75,37 @@
           "model_id": "gpt-4",
           "method_name": "DIN-SQL",
           "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c3-chatgpt-zeroshot",
+          "method": "C3 + ChatGPT + Zero-Shot",
+          "score": 82.3,
+          "date": "2023-06-01",
+          "source": "https://yale-lily.github.io/spider",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "C3 + Zero-Shot",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "resdsql-3b-natsql",
+          "method": "RESDSQL-3B + NatSQL",
+          "model": "T5-3B",
+          "score": 79.9,
+          "date": "2023-02-07",
+          "source": "https://yale-lily.github.io/spider",
+          "model_id": null,
+          "method_name": "RESDSQL-3B + NatSQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "din-sql-codex",
+          "method": "DIN-SQL + Codex-002",
+          "score": 78.2,
+          "date": "2023-04-21",
+          "source": "https://yale-lily.github.io/spider",
+          "model_id": "codex-002",
+          "method_name": "DIN-SQL",
+          "source_kind": "official-leaderboard"
         }
       ]
     },
@@ -107,7 +139,8 @@
           "source": "https://yale-lily.github.io/spider",
           "model_id": null,
           "method_name": "MiniSeek",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "note": "Anonymous closed submission; backbone model undisclosed."
         },
         {
           "id": "graphix-picard",
@@ -117,7 +150,9 @@
           "source": "https://yale-lily.github.io/spider",
           "model_id": null,
           "method_name": "Graphix-3B + PICARD",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "model": "T5-3B",
+          "note": "Backbone T5-3B verified in Graphix-T5 paper (https://arxiv.org/abs/2301.07507)."
         },
         {
           "id": "catsql-grappa",
@@ -127,7 +162,8 @@
           "source": "https://yale-lily.github.io/spider",
           "model_id": null,
           "method_name": "CatSQL + GraPPa",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "model": "GraPPa (RoBERTa-large)"
         },
         {
           "id": "ship-picard",
@@ -137,7 +173,9 @@
           "source": "https://yale-lily.github.io/spider",
           "model_id": null,
           "method_name": "SHiP + PICARD",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "model": "T5-3B",
+          "note": "Backbone T5-3B verified in SHiP paper (https://arxiv.org/abs/2212.08785)."
         },
         {
           "id": "g3r-lgesql-electra",
@@ -147,7 +185,66 @@
           "source": "https://yale-lily.github.io/spider",
           "model_id": null,
           "method_name": "G³R + LGESQL + ELECTRA",
-          "source_kind": "official-leaderboard"
+          "source_kind": "official-leaderboard",
+          "model": "ELECTRA-large",
+          "note": "Backbone ELECTRA-large verified in G3R paper (https://aclanthology.org/2023.findings-acl.23/)."
+        }
+      ]
+    },
+    {
+      "track_id": "post-freeze-paper-execution-test",
+      "primary": false,
+      "label": {
+        "zh": "冻结后论文评测 · Execution Accuracy · Test",
+        "en": "Post-freeze published papers · Execution Accuracy · Test"
+      },
+      "task": "Cross-domain text-to-SQL execution accuracy reported in 2025 papers after the official leaderboard froze in Feb 2024",
+      "split": "Spider 1.0 test set",
+      "protocol_version": "post-freeze-published-papers-ex-test-2025",
+      "metric": {
+        "id": "execution-accuracy",
+        "family": "task-success",
+        "label": "Execution accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "omnisql-32b-maj",
+          "method": "OmniSQL-32B (majority voting)",
+          "model": "Qwen2.5-Coder-32B-Instruct",
+          "score": 89.8,
+          "date": "2025-03-04",
+          "source": "https://arxiv.org/abs/2503.02240",
+          "model_id": "qwen2-5-coder-32b",
+          "method_name": "OmniSQL-32B (majority voting)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "xiyan-sql",
+          "method": "XiYan-SQL",
+          "score": 89.65,
+          "date": "2025-07-07",
+          "source": "https://arxiv.org/abs/2507.04701",
+          "note": "Multi-generator ensemble.",
+          "model_id": null,
+          "method_name": "XiYan-SQL",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "omnisql-7b-greedy",
+          "method": "OmniSQL-7B (greedy)",
+          "model": "Qwen2.5-Coder-7B-Instruct",
+          "score": 87.9,
+          "date": "2025-03-04",
+          "source": "https://arxiv.org/abs/2503.02240",
+          "model_id": "qwen2-5-coder-7b",
+          "method_name": "OmniSQL-7B (greedy)",
+          "source_kind": "method-paper"
         }
       ]
     }

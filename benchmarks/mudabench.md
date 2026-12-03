@@ -26,7 +26,7 @@
   <img alt="MuDABench 主轨道成绩对比图（Process score）" src="../assets/charts/mudabench-light.svg" width="100%" />
 </picture>
 
-<sub>Process score · 7 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.2623（2.5 × document count） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mudabench.json)</sub>
+<sub>Process score · 9 条已记录结果 · 3 个骨干模型 · 已记录最佳：0.2623（OpenAI File Search RAG (2.5× doc chunks) / GPT-4o） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mudabench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

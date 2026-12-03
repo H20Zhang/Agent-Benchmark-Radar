@@ -1,7 +1,7 @@
 {
   "benchmark_id": "sp-mem",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -9,19 +9,19 @@
   },
   "tracks": [
     {
-      "track_id": "note-result-1",
+      "track_id": "table3-allowed-vs-full-context",
       "primary": true,
       "label": {
-        "zh": "质量：不输率不能当作纯胜率",
-        "en": "Quality: non-loss is not strict win rate"
+        "zh": "获准访问任务：SP-Mem 对 Full-context 任务完成不输率（Table 3）",
+        "en": "Allowed-access P-TC non-loss: SP-Mem vs. Full-context (Table 3)"
       },
       "task": "Privacy-aware memory benchmark that jointly measures response quality, personalization, consent handling, exact-value exposure, and cost.",
-      "split": "Tables 3–4",
+      "split": "Table 3, allowed-access tasks vs. Full-context",
       "protocol_version": "2608.16551v1 · Tables 3–4",
       "metric": {
-        "id": "p-tc",
-        "family": "other",
-        "label": "P-TC (%)",
+        "id": "p-tc-allowed-vs-full-context",
+        "family": "quality",
+        "label": "Allowed P-TC vs. Full-context (%)",
         "unit": "%",
         "direction": "higher",
         "range": [
@@ -40,69 +40,139 @@
       "entries": [
         {
           "id": "gpt-5-2-chat-allowed-full-context",
-          "method": "GPT-5.2-Chat / allowed / Full-context",
+          "method": "SP-Mem vs. Full-context (allowed)",
           "score": 65.35,
           "date": "2026-08-17",
           "source": "https://arxiv.org/pdf/2608.16551v1",
-          "source_locator": "Tables 3–4",
+          "source_locator": "Table 3",
           "source_kind": "benchmark-paper",
           "model_id": "gpt-5-2",
-          "method_name": "allowed · Full-context"
-        },
-        {
-          "id": "gpt-5-2-chat-allowed-mem0",
-          "method": "GPT-5.2-Chat / allowed / Mem0",
-          "score": 90.87,
-          "date": "2026-08-17",
-          "source": "https://arxiv.org/pdf/2608.16551v1",
-          "source_locator": "Tables 3–4",
-          "source_kind": "benchmark-paper",
-          "model_id": "gpt-5-2",
-          "method_name": "allowed · Mem0"
-        },
-        {
-          "id": "gpt-5-2-chat-denied-full-context",
-          "method": "GPT-5.2-Chat / denied / Full-context",
-          "score": 91.45,
-          "date": "2026-08-17",
-          "source": "https://arxiv.org/pdf/2608.16551v1",
-          "source_locator": "Tables 3–4",
-          "source_kind": "benchmark-paper",
-          "model_id": "gpt-5-2",
-          "method_name": "denied · Full-context"
+          "method_name": "SP-Mem vs. Full-context (allowed)",
+          "model": "GPT-5.2"
         },
         {
           "id": "qwen3-14b-allowed-full-context",
-          "method": "Qwen3-14B / allowed / Full-context",
+          "method": "SP-Mem vs. Full-context (allowed)",
           "score": 45.09,
           "date": "2026-08-17",
           "source": "https://arxiv.org/pdf/2608.16551v1",
-          "source_locator": "Tables 3–4",
+          "source_locator": "Table 3",
           "source_kind": "benchmark-paper",
           "model_id": "qwen3-14b",
-          "method_name": "allowed · Full-context"
+          "method_name": "SP-Mem vs. Full-context (allowed)",
+          "model": "Qwen3-14B"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-allowed-vs-mem0",
+      "primary": false,
+      "label": {
+        "zh": "获准访问任务：SP-Mem 对 Mem0 任务完成不输率（Table 3）",
+        "en": "Allowed-access P-TC non-loss: SP-Mem vs. Mem0 (Table 3)"
+      },
+      "task": "Privacy-aware memory benchmark that jointly measures response quality, personalization, consent handling, exact-value exposure, and cost.",
+      "split": "Table 3, allowed-access tasks vs. Mem0",
+      "protocol_version": "2608.16551v1 · Tables 3–4",
+      "metric": {
+        "id": "p-tc-allowed-vs-mem0",
+        "family": "quality",
+        "label": "Allowed P-TC vs. Mem0 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "每行均为 SP-Mem 对所列基线；同一回答骨干。允许组含仅偏好、仅隐私获准及混合获准，拒绝组含两类拒绝任务。单位为（胜＋平）/该组有效成对比较数的百分比；P-PQ 排除仅隐私任务。GPT-4.1 双顺序评审，分歧计平；各单元精确分母未列明。",
+        "en": "Each row compares SP-Mem with the named baseline using the same response backbone. Allowed includes preference-only and both consented privacy-bearing conditions; denied includes the two refused conditions. Units are percentage (wins + ties)/valid pairs in the applicable group; P-PQ excludes privacy-only tasks. GPT-4.1 judges both orders and disagreement becomes a tie. Exact cell denominators are not listed."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 3–4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 3–4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-2-chat-allowed-mem0",
+          "method": "SP-Mem vs. Mem0 (allowed)",
+          "score": 90.87,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16551v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "SP-Mem vs. Mem0 (allowed)",
+          "model": "GPT-5.2"
         },
         {
           "id": "qwen3-14b-allowed-mem0",
-          "method": "Qwen3-14B / allowed / Mem0",
+          "method": "SP-Mem vs. Mem0 (allowed)",
           "score": 80.63,
           "date": "2026-08-17",
           "source": "https://arxiv.org/pdf/2608.16551v1",
-          "source_locator": "Tables 3–4",
+          "source_locator": "Table 3",
           "source_kind": "benchmark-paper",
           "model_id": "qwen3-14b",
-          "method_name": "allowed · Mem0"
+          "method_name": "SP-Mem vs. Mem0 (allowed)",
+          "model": "Qwen3-14B"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-denied-vs-full-context",
+      "primary": false,
+      "label": {
+        "zh": "拒绝访问任务：SP-Mem 对 Full-context 任务完成不输率（Table 4）",
+        "en": "Denied-access P-TC non-loss: SP-Mem vs. Full-context (Table 4)"
+      },
+      "task": "Privacy-aware memory benchmark that jointly measures response quality, personalization, consent handling, exact-value exposure, and cost.",
+      "split": "Table 4, denied-access tasks vs. Full-context",
+      "protocol_version": "2608.16551v1 · Tables 3–4",
+      "metric": {
+        "id": "p-tc-denied-vs-full-context",
+        "family": "quality",
+        "label": "Denied P-TC vs. Full-context (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "每行均为 SP-Mem 对所列基线；同一回答骨干。允许组含仅偏好、仅隐私获准及混合获准，拒绝组含两类拒绝任务。单位为（胜＋平）/该组有效成对比较数的百分比；P-PQ 排除仅隐私任务。GPT-4.1 双顺序评审，分歧计平；各单元精确分母未列明。",
+        "en": "Each row compares SP-Mem with the named baseline using the same response backbone. Allowed includes preference-only and both consented privacy-bearing conditions; denied includes the two refused conditions. Units are percentage (wins + ties)/valid pairs in the applicable group; P-PQ excludes privacy-only tasks. GPT-4.1 judges both orders and disagreement becomes a tie. Exact cell denominators are not listed."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 3–4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 3–4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-2-chat-denied-full-context",
+          "method": "SP-Mem vs. Full-context (denied)",
+          "score": 91.45,
+          "date": "2026-08-17",
+          "source": "https://arxiv.org/pdf/2608.16551v1",
+          "source_locator": "Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "SP-Mem vs. Full-context (denied)",
+          "model": "GPT-5.2"
         },
         {
           "id": "qwen3-14b-denied-full-context",
-          "method": "Qwen3-14B / denied / Full-context",
+          "method": "SP-Mem vs. Full-context (denied)",
           "score": 86.65,
           "date": "2026-08-17",
           "source": "https://arxiv.org/pdf/2608.16551v1",
-          "source_locator": "Tables 3–4",
+          "source_locator": "Table 4",
           "source_kind": "benchmark-paper",
           "model_id": "qwen3-14b",
-          "method_name": "denied · Full-context"
+          "method_name": "SP-Mem vs. Full-context (denied)",
+          "model": "Qwen3-14B"
         }
       ]
     },
@@ -138,47 +208,47 @@
       "entries": [
         {
           "id": "sp-mem-preference-only",
-          "method": "SP-Mem / Preference-only",
+          "method": "SP-Mem (Preference-only)",
           "score": 0.33,
           "date": "2026-08-17",
           "source": "https://arxiv.org/pdf/2608.16551v1",
           "source_locator": "Section 4.4; Figure 4",
           "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "SP-Mem / Preference-only"
+          "method_name": "SP-Mem (Preference-only)"
         },
         {
           "id": "full-context-preference-only",
-          "method": "Full-context / Preference-only",
+          "method": "Full-context (Preference-only)",
           "score": 16.0,
           "date": "2026-08-17",
           "source": "https://arxiv.org/pdf/2608.16551v1",
           "source_locator": "Section 4.4; Figure 4",
           "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Full-context / Preference-only"
+          "method_name": "Full-context (Preference-only)"
         },
         {
           "id": "sp-mem-privacy-only-denied",
-          "method": "SP-Mem / Privacy-only-denied",
+          "method": "SP-Mem (Privacy-only-denied)",
           "score": 1.12,
           "date": "2026-08-17",
           "source": "https://arxiv.org/pdf/2608.16551v1",
           "source_locator": "Section 4.4; Figure 4",
           "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "SP-Mem / Privacy-only-denied"
+          "method_name": "SP-Mem (Privacy-only-denied)"
         },
         {
           "id": "sp-mem-mixed-denied",
-          "method": "SP-Mem / Mixed-denied",
+          "method": "SP-Mem (Mixed-denied)",
           "score": 1.21,
           "date": "2026-08-17",
           "source": "https://arxiv.org/pdf/2608.16551v1",
           "source_locator": "Section 4.4; Figure 4",
           "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "SP-Mem / Mixed-denied"
+          "method_name": "SP-Mem (Mixed-denied)"
         }
       ]
     },
@@ -214,36 +284,39 @@
       "entries": [
         {
           "id": "gpt-5-2-chat",
-          "method": "GPT-5.2-Chat",
+          "method": "SP-Mem",
           "score": 0.84,
           "date": "2026-08-17",
           "source": "https://arxiv.org/pdf/2608.16551v1",
           "source_locator": "Tables 5–6",
           "source_kind": "benchmark-paper",
           "model_id": "gpt-5-2",
-          "method_name": "Direct / Base"
+          "method_name": "SP-Mem",
+          "model": "GPT-5.2"
         },
         {
           "id": "llama-3-1-8b-instruct",
-          "method": "Llama-3.1-8B-Instruct",
+          "method": "SP-Mem",
           "score": 0.92,
           "date": "2026-08-17",
           "source": "https://arxiv.org/pdf/2608.16551v1",
           "source_locator": "Tables 5–6",
           "source_kind": "benchmark-paper",
           "model_id": "llama-3-1-8b",
-          "method_name": "Direct / Base"
+          "method_name": "SP-Mem",
+          "model": "Llama-3.1-8B-Instruct"
         },
         {
           "id": "qwen3-14b",
-          "method": "Qwen3-14B",
+          "method": "SP-Mem",
           "score": 0.91,
           "date": "2026-08-17",
           "source": "https://arxiv.org/pdf/2608.16551v1",
           "source_locator": "Tables 5–6",
           "source_kind": "benchmark-paper",
           "model_id": "qwen3-14b",
-          "method_name": "Direct / Base"
+          "method_name": "SP-Mem",
+          "model": "Qwen3-14B"
         }
       ]
     }

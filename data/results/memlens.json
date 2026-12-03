@@ -1,7 +1,7 @@
 {
   "benchmark_id": "memlens",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -10,7 +10,7 @@
   "tracks": [
     {
       "track_id": "note-results-reported-overall-accuracy-32",
-      "primary": false,
+      "primary": true,
       "label": {
         "zh": "MEMLENS 全集 · 原文总体准确率（%），32K",
         "en": "Full MEMLENS · Reported overall accuracy (%), 32K"
@@ -39,16 +39,160 @@
       },
       "entries": [
         {
-          "id": "qwen-full",
-          "method": "Qwen3.5-122B-A10B / direct",
+          "id": "qwen35-122b",
+          "method": "Direct / Base",
+          "model": "Qwen3.5-122B-A10B",
           "score": 58.68,
           "date": "2026-05-14",
           "source": "https://arxiv.org/pdf/2605.14906v1",
           "source_locator": "Table 13, p.49",
-          "source_kind": "benchmark-paper",
-          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 32K context",
           "model_id": "qwen3-5-122b-a10b",
-          "method_name": "direct"
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-vl-30b-i",
+          "method": "Direct (Instruct)",
+          "model": "Qwen3-VL-30B",
+          "score": 55.01,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 32K context",
+          "model_id": "qwen3-vl-30b",
+          "method_name": "Direct (Instruct)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "kimi-k2-5",
+          "method": "Direct / Base",
+          "model": "Kimi-K2.5",
+          "score": 54.88,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 32K context",
+          "model_id": "kimi-k2-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemini-3-1-pro",
+          "method": "Direct / Base",
+          "model": "Gemini 3.1 Pro",
+          "score": 54.1,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 32K context",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-vl-235b-i",
+          "method": "Direct (Instruct)",
+          "model": "Qwen3-VL-235B",
+          "score": 53.23,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 32K context",
+          "model_id": "qwen3-vl-235b",
+          "method_name": "Direct (Instruct)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen35-27b",
+          "method": "Direct / Base",
+          "model": "Qwen3.5-27B",
+          "score": 52.98,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 32K context",
+          "model_id": "qwen3-5-27b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt-5-4",
+          "method": "Direct / Base",
+          "model": "GPT-5.4",
+          "score": 52.72,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 32K context",
+          "model_id": "gpt-5-4",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "glm-4-6v",
+          "method": "Direct / Base",
+          "model": "GLM-4.6V",
+          "score": 52.34,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 32K context",
+          "model_id": "glm-4-6v",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen35-9b",
+          "method": "Direct / Base",
+          "model": "Qwen3.5-9B",
+          "score": 50.32,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 32K context",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-vl-8b-i",
+          "method": "Direct (Instruct)",
+          "model": "Qwen3-VL-8B",
+          "score": 49.18,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 32K context",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "Direct (Instruct)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemma3-27b",
+          "method": "Direct / Base",
+          "model": "Gemma 3 27B",
+          "score": 37.64,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 32K context",
+          "model_id": "gemma-3-27b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "claude-sonnet-4-5",
+          "method": "Direct / Base",
+          "model": "Claude Sonnet 4.5",
+          "score": 36.5,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 32K context",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -56,18 +200,22 @@
       "track_id": "note-results-128k",
       "primary": false,
       "label": {
-        "zh": "MEMLENS 全集 · 128K",
-        "en": "Full MEMLENS · 128K"
+        "zh": "MEMLENS 全集 · 原文总体准确率（%），128K",
+        "en": "Full MEMLENS · Reported overall accuracy (%), 128K"
       },
       "task": "Compares long-context vision-language models and memory-augmented agents on multimodal multi-session memory under controlled context lengths.",
       "split": "Full MEMLENS; 789 questions",
       "protocol_version": "arXiv v1 / 2026-05-14 · Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39",
       "metric": {
-        "id": "128k",
-        "family": "other",
-        "label": "128K",
-        "unit": "score",
-        "direction": "higher"
+        "id": "reported-overall-accuracy-128k",
+        "family": "accuracy",
+        "label": "Reported overall accuracy (%), 128K",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "精选数值保留论文报告尺度。不能把 789 题行与 195 题行当作同分母直接排名。图片消融和确定性重评分是诊断对照，不是额外排行榜单元格。",
@@ -79,22 +227,166 @@
       },
       "entries": [
         {
-          "id": "qwen-full",
-          "method": "Qwen3.5-122B-A10B / direct",
+          "id": "qwen35-122b",
+          "method": "Direct / Base",
+          "model": "Qwen3.5-122B-A10B",
           "score": 45.5,
           "date": "2026-05-14",
           "source": "https://arxiv.org/pdf/2605.14906v1",
           "source_locator": "Table 13, p.49",
-          "source_kind": "benchmark-paper",
-          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 128K context",
           "model_id": "qwen3-5-122b-a10b",
-          "method_name": "direct"
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-vl-30b-i",
+          "method": "Direct (Instruct)",
+          "model": "Qwen3-VL-30B",
+          "score": 44.23,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 128K context",
+          "model_id": "qwen3-vl-30b",
+          "method_name": "Direct (Instruct)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "kimi-k2-5",
+          "method": "Direct / Base",
+          "model": "Kimi-K2.5",
+          "score": 51.99,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 128K context",
+          "model_id": "kimi-k2-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemini-3-1-pro",
+          "method": "Direct / Base",
+          "model": "Gemini 3.1 Pro",
+          "score": 51.99,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 128K context",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-vl-235b-i",
+          "method": "Direct (Instruct)",
+          "model": "Qwen3-VL-235B",
+          "score": 47.66,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 128K context",
+          "model_id": "qwen3-vl-235b",
+          "method_name": "Direct (Instruct)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen35-27b",
+          "method": "Direct / Base",
+          "model": "Qwen3.5-27B",
+          "score": 40.68,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 128K context",
+          "model_id": "qwen3-5-27b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt-5-4",
+          "method": "Direct / Base",
+          "model": "GPT-5.4",
+          "score": 49.56,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 128K context",
+          "model_id": "gpt-5-4",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "glm-4-6v",
+          "method": "Direct / Base",
+          "model": "GLM-4.6V",
+          "score": 39.04,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 128K context",
+          "model_id": "glm-4-6v",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen35-9b",
+          "method": "Direct / Base",
+          "model": "Qwen3.5-9B",
+          "score": 32.57,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 128K context",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen3-vl-8b-i",
+          "method": "Direct (Instruct)",
+          "model": "Qwen3-VL-8B",
+          "score": 34.73,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 128K context",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "Direct (Instruct)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemma3-27b",
+          "method": "Direct / Base",
+          "model": "Gemma 3 27B",
+          "score": 25.98,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 128K context",
+          "model_id": "gemma-3-27b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "claude-sonnet-4-5",
+          "method": "Direct / Base",
+          "model": "Claude Sonnet 4.5",
+          "score": 27.76,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 13, p.49",
+          "conditions": "Raw interleaved images/text; Qwen3-VL-235B judge; 128K context",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
     {
       "track_id": "note-results-reported-overall-accuracy-32-2",
-      "primary": true,
+      "primary": false,
       "label": {
         "zh": "固定共有子集 · 原文总体准确率（%），32K",
         "en": "Canonical shared subset · Reported overall accuracy (%), 32K"
@@ -124,27 +416,107 @@
       "entries": [
         {
           "id": "qwen-sub",
-          "method": "Qwen3-VL-8B (I) / direct",
+          "method": "Direct (Instruct)",
+          "model": "Qwen3-VL-8B",
           "score": 50.77,
           "date": "2026-05-14",
           "source": "https://arxiv.org/pdf/2605.14906v1",
           "source_locator": "Table 16, p.50",
-          "source_kind": "benchmark-paper",
-          "conditions": "Raw images; same subset/judge, different interface from agents",
+          "conditions": "Raw images; canonical 195-question subset",
           "model_id": "qwen3-vl-8b",
-          "method_name": "(I) · direct"
+          "method_name": "Direct (Instruct)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memagent-7b",
+          "method": "MemAgent-7B",
+          "model": "Qwen2.5-7B",
+          "score": 32.82,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 14, p.49",
+          "conditions": "BLIP-2 captions only; 195-question subset",
+          "model_id": "qwen2-5-7b",
+          "method_name": "MemAgent-7B",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "mem0",
-          "method": "Mem0 / Qwen3-8B",
+          "method": "Mem0",
+          "model": "Qwen3-8B",
           "score": 31.79,
           "date": "2026-05-14",
           "source": "https://arxiv.org/pdf/2605.14906v1",
           "source_locator": "Table 14, p.49",
-          "source_kind": "benchmark-paper",
           "conditions": "BLIP-2 captions; FAISS; no original pixels at answer time",
           "model_id": "qwen3-8b",
-          "method_name": "Mem0"
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memos",
+          "method": "MemOS",
+          "model": "Qwen3-8B",
+          "score": 30.26,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 14, p.49",
+          "conditions": "BLIP-2 captions only; 195-question subset",
+          "model_id": "qwen3-8b",
+          "method_name": "MemOS",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memory-t1",
+          "method": "Memory-T1",
+          "model": "Qwen2.5-3B-Instruct",
+          "score": 28.72,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 14, p.49",
+          "conditions": "BLIP-2 captions only; 195-question subset",
+          "model_id": "qwen2-5-3b",
+          "method_name": "Memory-T1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "m3-agent",
+          "method": "M3-Agent",
+          "model": "Qwen2-VL-7B",
+          "score": 19.49,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 14, p.49",
+          "conditions": "Composite per-session image; 195-question subset",
+          "model_id": "qwen2-vl-7b",
+          "method_name": "M3-Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "m3c",
+          "method": "M3C",
+          "model": "Qwen2-VL-2B",
+          "score": 18.46,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 14, p.49",
+          "conditions": "Stored embeddings; 195-question subset",
+          "model_id": "qwen2-vl-2b",
+          "method_name": "M3C",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "m2a",
+          "method": "M2A",
+          "model": "Qwen3-VL-8B",
+          "score": 15.38,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 14, p.49",
+          "conditions": "Stored embeddings; 195-question subset",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "M2A",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -152,18 +524,22 @@
       "track_id": "note-results-128k-2",
       "primary": false,
       "label": {
-        "zh": "固定共有子集 · 128K",
-        "en": "Canonical shared subset · 128K"
+        "zh": "固定共有子集 · 原文总体准确率（%），128K",
+        "en": "Canonical shared subset · Reported overall accuracy (%), 128K"
       },
       "task": "Compares long-context vision-language models and memory-augmented agents on multimodal multi-session memory under controlled context lengths.",
       "split": "Canonical shared subset; 195 questions",
       "protocol_version": "arXiv v1 / 2026-05-14 · Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39",
       "metric": {
-        "id": "128k",
-        "family": "other",
-        "label": "128K",
-        "unit": "score",
-        "direction": "higher"
+        "id": "reported-overall-accuracy-128k-subset",
+        "family": "accuracy",
+        "label": "Reported overall accuracy (%), 128K",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "精选数值保留论文报告尺度。不能把 789 题行与 195 题行当作同分母直接排名。图片消融和确定性重评分是诊断对照，不是额外排行榜单元格。",
@@ -176,27 +552,107 @@
       "entries": [
         {
           "id": "qwen-sub",
-          "method": "Qwen3-VL-8B (I) / direct",
+          "method": "Direct (Instruct)",
+          "model": "Qwen3-VL-8B",
           "score": 34.36,
           "date": "2026-05-14",
           "source": "https://arxiv.org/pdf/2605.14906v1",
           "source_locator": "Table 16, p.50",
-          "source_kind": "benchmark-paper",
-          "conditions": "Raw images; same subset/judge, different interface from agents",
+          "conditions": "Raw images; canonical 195-question subset",
           "model_id": "qwen3-vl-8b",
-          "method_name": "(I) · direct"
+          "method_name": "Direct (Instruct)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memagent-7b",
+          "method": "MemAgent-7B",
+          "model": "Qwen2.5-7B",
+          "score": 28.21,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 14, p.49",
+          "conditions": "BLIP-2 captions only; 195-question subset",
+          "model_id": "qwen2-5-7b",
+          "method_name": "MemAgent-7B",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "mem0",
-          "method": "Mem0 / Qwen3-8B",
+          "method": "Mem0",
+          "model": "Qwen3-8B",
           "score": 30.26,
           "date": "2026-05-14",
           "source": "https://arxiv.org/pdf/2605.14906v1",
           "source_locator": "Table 14, p.49",
-          "source_kind": "benchmark-paper",
           "conditions": "BLIP-2 captions; FAISS; no original pixels at answer time",
           "model_id": "qwen3-8b",
-          "method_name": "Mem0"
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memos",
+          "method": "MemOS",
+          "model": "Qwen3-8B",
+          "score": 31.28,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 14, p.49",
+          "conditions": "BLIP-2 captions only; 195-question subset",
+          "model_id": "qwen3-8b",
+          "method_name": "MemOS",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memory-t1",
+          "method": "Memory-T1",
+          "model": "Qwen2.5-3B-Instruct",
+          "score": 30.26,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 14, p.49",
+          "conditions": "BLIP-2 captions only; 195-question subset",
+          "model_id": "qwen2-5-3b",
+          "method_name": "Memory-T1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "m3-agent",
+          "method": "M3-Agent",
+          "model": "Qwen2-VL-7B",
+          "score": 19.49,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 14, p.49",
+          "conditions": "Composite per-session image; 195-question subset",
+          "model_id": "qwen2-vl-7b",
+          "method_name": "M3-Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "m3c",
+          "method": "M3C",
+          "model": "Qwen2-VL-2B",
+          "score": 14.87,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 14, p.49",
+          "conditions": "Stored embeddings; 195-question subset",
+          "model_id": "qwen2-vl-2b",
+          "method_name": "M3C",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "m2a",
+          "method": "M2A",
+          "model": "Qwen3-VL-8B",
+          "score": 16.92,
+          "date": "2026-05-14",
+          "source": "https://arxiv.org/pdf/2605.14906v1",
+          "source_locator": "Table 14, p.49",
+          "conditions": "Stored embeddings; 195-question subset",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "M2A",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -232,15 +688,16 @@
       "entries": [
         {
           "id": "gpt-oracle",
-          "method": "GPT-5.4 / evidence-image ablation",
+          "method": "Evidence-image ablation (images present)",
+          "model": "GPT-5.4",
           "score": 93.13,
           "date": "2026-05-14",
           "source": "https://arxiv.org/pdf/2605.14906v1",
           "source_locator": "Table 3, p.6",
-          "source_kind": "benchmark-paper",
           "conditions": "Gold evidence facts; no haystack; not long-context accuracy",
           "model_id": "gpt-5-4",
-          "method_name": "evidence-image ablation"
+          "method_name": "Evidence-image ablation (images present)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -255,11 +712,15 @@
       "split": "634 image-essential/supportive questions",
       "protocol_version": "arXiv v1 / 2026-05-14 · Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39",
       "metric": {
-        "id": "removed",
-        "family": "other",
-        "label": "removed",
-        "unit": "score",
-        "direction": "higher"
+        "id": "reported-accuracy-images-removed",
+        "family": "accuracy",
+        "label": "Reported accuracy (%), images removed",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "精选数值保留论文报告尺度。不能把 789 题行与 195 题行当作同分母直接排名。图片消融和确定性重评分是诊断对照，不是额外排行榜单元格。",
@@ -272,15 +733,16 @@
       "entries": [
         {
           "id": "gpt-oracle",
-          "method": "GPT-5.4 / evidence-image ablation",
+          "method": "Evidence-image ablation (images removed)",
+          "model": "GPT-5.4",
           "score": 1.74,
           "date": "2026-05-14",
           "source": "https://arxiv.org/pdf/2605.14906v1",
           "source_locator": "Table 3, p.6",
-          "source_kind": "benchmark-paper",
           "conditions": "Gold evidence facts; no haystack; not long-context accuracy",
           "model_id": "gpt-5-4",
-          "method_name": "evidence-image ablation"
+          "method_name": "Evidence-image ablation (images removed)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -316,15 +778,15 @@
       "entries": [
         {
           "id": "typed",
-          "method": "All evaluated rosters / closed-form audit",
+          "method": "Closed-form audit (all evaluated rosters)",
           "score": 42.3,
           "date": "2026-05-14",
           "source": "https://arxiv.org/pdf/2605.14906v1",
           "source_locator": "Table 12, p.39",
-          "source_kind": "benchmark-paper",
           "conditions": "Mixed full/subset rosters; only deterministically scorable answers",
           "model_id": null,
-          "method_name": "All evaluated rosters / closed-form audit"
+          "method_name": "Closed-form audit (all evaluated rosters)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -339,11 +801,15 @@
       "split": "12,234 model–item pairs at 32K",
       "protocol_version": "arXiv v1 / 2026-05-14 · Table 13, p.49; Table 16, p.50; Table 14, p.49; Table 3, p.6; Table 12, p.39",
       "metric": {
-        "id": "deterministic-rule",
-        "family": "other",
-        "label": "deterministic rule",
-        "unit": "score",
-        "direction": "higher"
+        "id": "accuracy-deterministic-rule",
+        "family": "accuracy",
+        "label": "Accuracy (%), deterministic rule",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "精选数值保留论文报告尺度。不能把 789 题行与 195 题行当作同分母直接排名。图片消融和确定性重评分是诊断对照，不是额外排行榜单元格。",
@@ -356,15 +822,15 @@
       "entries": [
         {
           "id": "typed",
-          "method": "All evaluated rosters / closed-form audit",
+          "method": "Closed-form audit (all evaluated rosters)",
           "score": 37.8,
           "date": "2026-05-14",
           "source": "https://arxiv.org/pdf/2605.14906v1",
           "source_locator": "Table 12, p.39",
-          "source_kind": "benchmark-paper",
           "conditions": "Mixed full/subset rosters; only deterministically scorable answers",
           "model_id": null,
-          "method_name": "All evaluated rosters / closed-form audit"
+          "method_name": "Closed-form audit (all evaluated rosters)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

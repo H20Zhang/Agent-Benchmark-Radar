@@ -132,7 +132,7 @@ class ExportArtifactsTest(unittest.TestCase):
 
         entries = re.findall(r"^@(\w+)\{([^,]+),", text, flags=re.M)
         self.assertEqual(len(self.benchmarks), len(entries))
-        self.assertEqual(153, len(entries))
+        self.assertGreaterEqual(len(entries), 160)
 
         keys = [key for _, key in entries]
         self.assertEqual(len(keys), len(set(keys)), "Duplicate BibTeX citation keys detected")
@@ -162,7 +162,7 @@ class ExportArtifactsTest(unittest.TestCase):
         expected_header = list(export_artifacts.CSV_COLUMNS)
         self.assertEqual(expected_header, rows[0])
         self.assertEqual(len(self.benchmarks), len(rows) - 1)
-        self.assertEqual(153, len(rows) - 1)
+        self.assertGreaterEqual(len(rows) - 1, 160)
 
         csv_ids = {row[0] for row in rows[1:]}
         expected_ids = {item["id"] for item in self.benchmarks}

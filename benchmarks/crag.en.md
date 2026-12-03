@@ -28,7 +28,7 @@
   <img alt="CRAG primary-track score comparison chart (CRAG Score)" src="../assets/charts/crag-light.svg" width="100%" />
 </picture>
 
-<sub>CRAG Score · 6 recorded entries · Best recorded: 0.309 (db3) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/crag.json)</sub>
+<sub>CRAG Score · 10 recorded entries · 2 backbone models · Best recorded: 0.309 (db3 / Llama 3 8B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/crag.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

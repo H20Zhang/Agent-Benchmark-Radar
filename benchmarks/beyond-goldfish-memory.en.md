@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🧩 Precursor · `2022-05†` |
 | **Core Focus** | Benchmarks long-term open-domain conversation across multiple human-human chat sessions where partners must remember and remain consistent with prior interactions. |
 | **Evaluation Facets** | `Long-term recall` · `Memory-driven action` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2022.acl-long.356/) · [📊 Results JSON](../data/results/beyond-goldfish-memory.json) · [📚 Citations: 431](https://www.semanticscholar.org/paper/88064de690af282dbdf222774f03ff070b9df22b) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2022.acl-long.356/) · [📊 Results JSON](../data/results/beyond-goldfish-memory.json) · [📚 Citations: 496](https://openalex.org/W3186804217) |
 | **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [LoCoMo](locomo.en.md) · [AMA-Bench](ama-bench.en.md) · [WorldMemArena](worldmemarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-02†` |
 | **Core Focus** | Evaluates long-horizon memory over real and synthetic agent-environment trajectories rather than dialogue-only histories. |
 | **Evaluation Facets** | `Long-term recall` · `Memory-driven action` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `Trajectory quality` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.22769) · [📊 Results JSON](../data/results/ama-bench.json) · [📚 Citations: 71](https://www.semanticscholar.org/paper/9fadf4b306ecf6195cd23e59e140afbc95f9334b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.22769) · [📊 Results JSON](../data/results/ama-bench.json) · [📚 Citations: 78](https://openalex.org/W7131825876) |
 | **Related Benchmarks** | [Beyond Goldfish Memory](beyond-goldfish-memory.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryArena](memoryarena.en.md) · [WorldMemArena](worldmemarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="AMA-Bench primary-track score comparison chart (Average Accuracy)" src="../assets/charts/ama-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Average Accuracy (%) · 28 recorded entries · 1 backbone model · Best recorded: 57.22% (AMA-Agent / Qwen3-32B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/ama-bench.json)</sub>
+<sub>Average Accuracy (%) · 54 recorded entries · 8 backbone models · Best recorded: 69.75% (starhop / Qwen3-32B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/ama-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

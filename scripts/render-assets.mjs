@@ -2320,7 +2320,11 @@ export function generateAssets(
   }
 
   const stale = [];
-  for (const [relPath, content] of outputs) {
+  for (const [relPath, rawContent] of outputs) {
+    const content = rawContent
+      .split("\n")
+      .map((line) => line.trimEnd())
+      .join("\n");
     const absPath = resolve(root, relPath);
     const current = existsSync(absPath)
       ? readFileSync(absPath, "utf8").replace(/\r\n/g, "\n")

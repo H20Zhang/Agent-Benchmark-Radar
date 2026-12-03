@@ -1,7 +1,7 @@
 {
   "benchmark_id": "cue-mem",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-10-03",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -20,8 +20,8 @@
       "protocol_version": "arXiv:2609.32574v1 · Table 2; Appendices C.1-C.3, D.1",
       "metric": {
         "id": "non-oracle",
-        "family": "other",
-        "label": "Non-oracle (%)",
+        "family": "accuracy",
+        "label": "Implicit Memory Avg. (%)",
         "unit": "%",
         "direction": "higher",
         "range": [
@@ -40,7 +40,7 @@
       "entries": [
         {
           "id": "qwen3-6-35b-a3b",
-          "method": "MemGPT · Qwen3.6-35B-A3B",
+          "method": "MemGPT",
           "score": 38.5,
           "date": "2026-09-26",
           "source": "https://arxiv.org/html/2609.32574v1",
@@ -52,7 +52,7 @@
         },
         {
           "id": "gpt-5-4-mini",
-          "method": "Reflexion · GPT-5.4-mini",
+          "method": "Reflexion",
           "score": 41.9,
           "date": "2026-09-26",
           "source": "https://arxiv.org/html/2609.32574v1",
@@ -61,6 +61,62 @@
           "model": "GPT-5.4-mini",
           "model_id": "gpt-5-4-mini",
           "method_name": "Reflexion"
+        }
+      ]
+    },
+    {
+      "track_id": "reference-controls",
+      "primary": false,
+      "label": {
+        "zh": "合成源文本 Oracle 对照（Table 2）",
+        "en": "Synthesis-source Oracle controls (Table 2)"
+      },
+      "task": "Tests recovery and use of recurring background visual and acoustic cues across synthetic conversation histories, alongside refusal under insufficient evidence.",
+      "split": "Table 2; Appendices C.1-C.3, D.1 (reference controls)",
+      "protocol_version": "arXiv:2609.32574v1 · Table 2; Appendices C.1-C.3, D.1",
+      "metric": {
+        "id": "non-oracle",
+        "family": "accuracy",
+        "label": "Implicit Memory Avg. (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2；隐式 Memory Avg.，准确率百分比，三个非拒答任务的宏平均；同一骨干内比较。Oracle 直接提供合成线索的源文本。",
+        "en": "Table 2; implicit Memory Avg., percentage accuracy, macro-average across three non-refusal tasks; compare within backbone. Oracle supplies synthesis-source text."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2; Appendices C.1-C.3, D.1），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2; Appendices C.1-C.3, D.1); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "oracle-qwen3-6-35b-a3b",
+          "method": "Oracle (synthesis source)",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 80.8,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/html/2609.32574v1",
+          "source_locator": "Table 2; Appendices C.1-C.3, D.1",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "Oracle (synthesis source)"
+        },
+        {
+          "id": "oracle-gpt-5-4-mini",
+          "method": "Oracle (synthesis source)",
+          "model": "GPT-5.4-mini",
+          "score": 78.4,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/html/2609.32574v1",
+          "source_locator": "Table 2; Appendices C.1-C.3, D.1",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Oracle (synthesis source)"
         }
       ]
     }

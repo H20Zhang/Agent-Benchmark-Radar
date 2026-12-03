@@ -21,6 +21,16 @@
 | **相关评测** | [WorldMemArena](worldmemarena.md) · [BEAM](beam.md) · [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/scale-qa-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/scale-qa-light.svg" />
+  <img alt="SCALE-QA 主轨道成绩对比图（Accuracy）" src="../assets/charts/scale-qa-light.svg" width="100%" />
+</picture>
+
+<sub>Accuracy (%) · 9 条已记录结果 · 3 个骨干模型 · 已记录最佳：80.2%（TSIM / Gemini 2.5 Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/scale-qa.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

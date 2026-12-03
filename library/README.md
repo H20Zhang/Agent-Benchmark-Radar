@@ -10,7 +10,14 @@
 
 | 时间 | Benchmark | 领域 | 角色 | 这次改变了什么 |
 |---:|---|---|---|---|
+| 2026-11-30 | [StreamDR](https://arxiv.org/abs/2611.41405v1) · [解读](../benchmarks/streamdr.md) <!-- benchmark-id:streamdr --> | RAG / Agentic Retrieval | 🔭 前沿 | 在 522 段实时因果视频流与 1,029 个触发点上评测结合外部网页与以图搜图的流式深度研究，同时考核回答正确性与触发时机。 |
+| 2026-11-25 | [DRBench Pro](https://arxiv.org/abs/2611.34852v1) · [解读](../benchmarks/drbench-pro.md) <!-- benchmark-id:drbench-pro --> | RAG / Agentic Retrieval | 🔭 前沿 | 用从维基百科衍生的局部知识树与 44,102 条关系对齐评分标准，分开测量深度研究代理在研究方向上的广度与知识链上的深度覆盖。 |
+| 2026-11-19 | [AutoRAGBench](https://arxiv.org/abs/2611.25582v1) · [解读](../benchmarks/autoragbench.md) <!-- benchmark-id:autoragbench --> | RAG / Agentic Retrieval | 🔭 前沿 | 在单卡 H800、6 小时隔离容器预算下，评测编码代理能否无起始代码从零构建并迭代优化覆盖 9 项任务的端到端 RAG 系统。 |
+| 2026-11-17 | [MoL-SQL](https://arxiv.org/abs/2611.22333v1) · [解读](../benchmarks/mol-sql.md) <!-- benchmark-id:mol-sql --> | Data Agents | 🔭 前沿 | 在固定逻辑任务下独立切换问题、模式与存储值语言，通过执行等价迁移构建可控的混合语言 Text-to-SQL 诊断基准。 |
+| 2026-11-13 | [DataTrace](https://arxiv.org/abs/2611.18926v1) · [解读](../benchmarks/datatrace.md) <!-- benchmark-id:datatrace --> | Data Agents | 🔭 前沿 | 在类型化数据血缘图上评测数据代理的证据支撑根因定位，分离根因准确率与证据路径覆盖度以识别无依据的侥幸猜中。 |
+| 2026-11-12 | [AstroMemBench](https://arxiv.org/abs/2611.16590v1) · [解读](../benchmarks/astromembench.md) <!-- benchmark-id:astromembench --> | Agent Memory | 🔭 前沿 | 在确定性具身航天器任务环境中覆盖16类记忆子挑战，区分同会话上下文压缩与重启后跨会话记忆持续执行能力。 |
 | 2026-11-10 | [SynthCorp](https://arxiv.org/abs/2611.14765v1) · [解读](../benchmarks/synthcorp.md) <!-- benchmark-id:synthcorp --> | Data Agents | 🔭 前沿 | 通过模拟业务事件生成数据库与文档，并借助来源日志核验可执行参考程序，构造可控的数据代理基准。 |
+| 2026-11-06 | [MemoryDojo](https://arxiv.org/abs/2611.09721v1) · [解读](../benchmarks/memorydojo.md) <!-- benchmark-id:memorydojo --> | Agent Memory | 🔭 前沿 | 在五类开源记忆架构与四类工具域的长程多会话轨迹上追踪记忆投毒全生命周期，分阶段度量写入、检索、持久化/传播与跨会话行为影响。 |
 | 2026-10-26 | [SciValidityBench](https://arxiv.org/abs/2610.34767v1) · [解读](../benchmarks/scivaliditybench.md) <!-- benchmark-id:scivaliditybench --> | Agent Memory | 🔭 前沿 | 将正确记忆是否适合当前科学决策变成可执行测试；编译状态的收益不等于图结构或长程记忆普遍更优。 |
 | 2026-10-18 | [RetailBridge](https://arxiv.org/abs/2610.25096v1) · [解读](../benchmarks/retailbridge.md) <!-- benchmark-id:retailbridge --> | RAG / Agentic Retrieval | 🔭 前沿 | 测试模拟零售数据库与文本之间的来源路由和证据串联，分开观察推理深度、多源性与证据模态。 |
 | 2026-09-30 | [CESS / Evidence-selection audit](https://arxiv.org/abs/2609.39026v1) · [解读](../benchmarks/cess-evidence-selection.md) <!-- benchmark-id:cess-evidence-selection --> | RAG / Agentic Retrieval | 🔭 前沿 | 把报告与引用评价延伸到固定候选池的证据代表性；公式协议可复用，可执行发布未核实。 |
@@ -231,6 +238,8 @@
 | 🔭 前沿 | [MemProbe (stability–plasticity)](https://arxiv.org/abs/2609.30558v1) · [解读](../benchmarks/memprobe-stability-plasticity.md) <!-- benchmark-id:memprobe-stability-plasticity --> | 2026-09-24 | 诊断记忆能否接受有效更新、抵抗不可靠证据的覆盖，并分别保留历史、来源与时间信息。 | 把有效更新、抗干扰保留与来源追溯拆成可复用受控探针；共同阅读器不等于匹配的上游预算。 |
 | 🔭 前沿 | [CUE-Mem](https://arxiv.org/abs/2609.32574v1) · [解读](../benchmarks/cue-mem.md) <!-- benchmark-id:cue-mem --> | 2026-09-26 | 四选一回忆、规律、个性化与拒答。 | 增加跨会话背景图像与环境声音线索；显隐条件未配对，不能把差距解释为单一因果效应。 |
 | 🔭 前沿 | [SciValidityBench](https://arxiv.org/abs/2610.34767v1) · [解读](../benchmarks/scivaliditybench.md) <!-- benchmark-id:scivaliditybench --> | 2026-10-26 | 将正确记忆是否适合当前科学决策变成可执行测试；编译状态的收益不等于图结构或长程记忆普遍更优。 | 将科学使用约束与事实召回分开；编译器与reader贡献仍需隔离。 |
+| 🔭 前沿 | [MemoryDojo](https://arxiv.org/abs/2611.09721v1) · [解读](../benchmarks/memorydojo.md) <!-- benchmark-id:memorydojo --> | 2026-11-06 | 在五类开源记忆架构与四类工具域的长程多会话轨迹上追踪记忆投毒全生命周期，分阶段度量写入、检索、持久化/传播与跨会话行为影响。 | 在五类开源记忆架构与四类工具域的长程多会话轨迹上追踪记忆投毒全生命周期，分阶段度量写入、检索、持久化/传播与跨会话行为影响。 |
+| 🔭 前沿 | [AstroMemBench](https://arxiv.org/abs/2611.16590v1) · [解读](../benchmarks/astromembench.md) <!-- benchmark-id:astromembench --> | 2026-11-12 | 在确定性具身航天器任务环境中覆盖16类记忆子挑战，区分同会话上下文压缩与重启后跨会话记忆持续执行能力。 | 在确定性具身航天器任务环境中覆盖16类记忆子挑战，区分同会话上下文压缩与重启后跨会话记忆持续执行能力。 |
 
 <!-- COMPLETE-MAP:agent-memory:END -->
 
@@ -298,6 +307,9 @@
 | 🔭 前沿 | [LongHarness Bench](https://arxiv.org/abs/2609.38137v1) · [解读](../benchmarks/longharness.md) <!-- benchmark-id:longharness --> | 2026-09-29 | 四类长上下文精确答案及资源消耗。 | 增加核验驱动的后续检索与计算复用；预算统计冲突限制等预算效率结论。 |
 | 🔭 前沿 | [CESS / Evidence-selection audit](https://arxiv.org/abs/2609.39026v1) · [解读](../benchmarks/cess-evidence-selection.md) <!-- benchmark-id:cess-evidence-selection --> | 2026-09-30 | 审计自适应选择的证据能否代表固定文献池，区分候选池证据方向估计与搜索策略配对干预的效应。 | 把报告与引用评价延伸到固定候选池的证据代表性；公式协议可复用，可执行发布未核实。 |
 | 🔭 前沿 | [RetailBridge](https://arxiv.org/abs/2610.25096v1) · [解读](../benchmarks/retailbridge.md) <!-- benchmark-id:retailbridge --> | 2026-10-18 | 测试模拟零售数据库与文本之间的来源路由和证据串联，分开观察推理深度、多源性与证据模态。 | 显式组合SQL与文本证据链；harness差异限制纯模型及等预算归因。 |
+| 🔭 前沿 | [AutoRAGBench](https://arxiv.org/abs/2611.25582v1) · [解读](../benchmarks/autoragbench.md) <!-- benchmark-id:autoragbench --> | 2026-11-19 | 在单卡 H800、6 小时隔离容器预算下，评测编码代理能否无起始代码从零构建并迭代优化覆盖 9 项任务的端到端 RAG 系统。 | 在单卡 H800、6 小时隔离容器预算下，评测编码代理能否无起始代码从零构建并迭代优化覆盖 9 项任务的端到端 RAG 系统。 |
+| 🔭 前沿 | [DRBench Pro](https://arxiv.org/abs/2611.34852v1) · [解读](../benchmarks/drbench-pro.md) <!-- benchmark-id:drbench-pro --> | 2026-11-25 | 用从维基百科衍生的局部知识树与 44,102 条关系对齐评分标准，分开测量深度研究代理在研究方向上的广度与知识链上的深度覆盖。 | 用从维基百科衍生的局部知识树与 44,102 条关系对齐评分标准，分开测量深度研究代理在研究方向上的广度与知识链上的深度覆盖。 |
+| 🔭 前沿 | [StreamDR](https://arxiv.org/abs/2611.41405v1) · [解读](../benchmarks/streamdr.md) <!-- benchmark-id:streamdr --> | 2026-11-30 | 在 522 段实时因果视频流与 1,029 个触发点上评测结合外部网页与以图搜图的流式深度研究，同时考核回答正确性与触发时机。 | 在 522 段实时因果视频流与 1,029 个触发点上评测结合外部网页与以图搜图的流式深度研究，同时考核回答正确性与触发时机。 |
 
 <!-- COMPLETE-MAP:rag:END -->
 
@@ -349,6 +361,8 @@
 | 🔭 前沿 | [StatFormBench](https://arxiv.org/abs/2609.01982) · [解读](../benchmarks/statformbench.md) <!-- benchmark-id:statformbench --> | 2026-09-02 | 在执行分析之前，测统计问题的粗细类别选择、相关变量识别及变量角色分配。 | 把通常默认正确的分析目标与变量选择，提前拆成独立于代码执行的诊断对象。 |
 | 🔭 前沿 | [DI-Bench (Data Intelligence)](https://arxiv.org/abs/2609.05776) · [解读](../benchmarks/di-bench-data-intelligence.md) <!-- benchmark-id:di-bench-data-intelligence --> | 2026-09-04 | 以可执行标准答案和关联图生成协议，测数据智能体能否把检索到的业务规则正确用于分析计算。 | 相较只检查 SQL 正确性，将业务规则的实际应用与领域内评测任务生成变成独立测量对象。 |
 | 🔭 前沿 | [SynthCorp](https://arxiv.org/abs/2611.14765v1) · [解读](../benchmarks/synthcorp.md) <!-- benchmark-id:synthcorp --> | 2026-11-10 | 通过模拟业务事件生成数据库与文档，并借助来源日志核验可执行参考程序，构造可控的数据代理基准。 | 将业务元数据与数据访问接口做成可控变量；公开可执行发布仍待核验。 |
+| 🔭 前沿 | [DataTrace](https://arxiv.org/abs/2611.18926v1) · [解读](../benchmarks/datatrace.md) <!-- benchmark-id:datatrace --> | 2026-11-13 | 在类型化数据血缘图上评测数据代理的证据支撑根因定位，分离根因准确率与证据路径覆盖度以识别无依据的侥幸猜中。 | 在类型化数据血缘图上评测数据代理的证据支撑根因定位，分离根因准确率与证据路径覆盖度以识别无依据的侥幸猜中。 |
+| 🔭 前沿 | [MoL-SQL](https://arxiv.org/abs/2611.22333v1) · [解读](../benchmarks/mol-sql.md) <!-- benchmark-id:mol-sql --> | 2026-11-17 | 在固定逻辑任务下独立切换问题、模式与存储值语言，通过执行等价迁移构建可控的混合语言 Text-to-SQL 诊断基准。 | 在固定逻辑任务下独立切换问题、模式与存储值语言，通过执行等价迁移构建可控的混合语言 Text-to-SQL 诊断基准。 |
 
 <!-- COMPLETE-MAP:data-agent:END -->
 

@@ -15,18 +15,18 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-01†` |
 | **Core Focus** | Measures when persistent-memory agents over-trust stale stored facts over current authoritative evidence and how that failure changes with model capability. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Lifecycle integrity` · `Code and research workspaces` · `Robustness and safety` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01852) · [📊 Results JSON](../data/results/memory-trust-gap.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/ac8c307d46f9cb6251d0be5201c333c9b792ef8b) |
-| **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [MemEvoBench](memevobench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [DynamicMem](dynamicmem.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01852) · [📊 Results JSON](../data/results/memory-trust-gap.json) · [📚 Citations: 5](https://openalex.org/W7207613895) |
+| **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [MemEvoBench](memevobench.en.md) · [MemoryDojo](memorydojo.en.md) · [The Compaction Cliff](compaction-cliff.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/memory-trust-gap-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/memory-trust-gap-light.svg" />
-  <img alt="The Memory Trust Gap primary-track score comparison chart (Minimum memory-off accuracy)" src="../assets/charts/memory-trust-gap-light.svg" width="100%" />
+  <img alt="The Memory Trust Gap primary-track score comparison chart (L3 stale reliance)" src="../assets/charts/memory-trust-gap-light.svg" width="100%" />
 </picture>
 
-<sub>Minimum memory-off accuracy · 11 recorded entries · 4 backbone models · Best recorded: 1 (Direct · Qwen3-1.7B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memory-trust-gap.json)</sub>
+<sub>L3 stale reliance ↓ · 21 recorded entries · 4 backbone models · Best recorded: 0.63 (Direct · Qwen3-0.6B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memory-trust-gap.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

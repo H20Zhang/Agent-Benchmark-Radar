@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-09-21` |
 | **核心考察** | 对上下文中每条记忆命题，测它是否按当前问题所需被忽略、局部使用或作为决定性约束。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.24259) · [📦 数据](https://huggingface.co/datasets/ZiLaotou/MemCalib) · [🌐 项目](https://quark-medical.github.io/MemCalib-Project/) · [📊 结构化结果 JSON](../data/results/memcalib.json) · [📚 引用 3](https://www.semanticscholar.org/paper/75e5962fc293704efa13f2a16c27176b0dc4455c) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.24259) · [📦 数据](https://huggingface.co/datasets/ZiLaotou/MemCalib) · [🌐 项目](https://quark-medical.github.io/MemCalib-Project/) · [📊 结构化结果 JSON](../data/results/memcalib.json) · [📚 引用 5](https://openalex.org/W7214026958) |
 | **相关评测** | [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) · [MemoryAgentBench](memoryagentbench.md) · [MPBench](mpbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="MemCalib 主轨道成绩对比图（SCS mean）" src="../assets/charts/memcalib-light.svg" width="100%" />
 </picture>
 
-<sub>SCS mean · 11 条已记录结果 · 3 个骨干模型 · 已记录最佳：46.25（直连 · GPT-5.6 Sol） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memcalib.json)</sub>
+<sub>SCS mean · 24 条已记录结果 · 10 个骨干模型 · 已记录最佳：46.25（直连 · GPT-5.6 Sol） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memcalib.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

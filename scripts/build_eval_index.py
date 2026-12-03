@@ -155,7 +155,10 @@ def _normalize_pct(score: float, metric: dict, all_scores: list[float]) -> float
         "auc",
         "auroc",
     )
-    if any(kw in unit_or_label for kw in bounded_keywords):
+    if any(
+        (kw in unit_or_label if kw.endswith("@") else re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", unit_or_label))
+        for kw in bounded_keywords
+    ):
         if all(0.0 <= s <= 1.0 for s in all_scores) and max(all_scores) <= 1.0:
             return round(float(score) * 100.0, 2)
         if all(0.0 <= s <= 100.0 for s in all_scores) and max(all_scores) > 1.0:

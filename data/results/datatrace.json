@@ -1,0 +1,484 @@
+{
+  "benchmark_id": "datatrace",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-03",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 DataTrace 论文表 6 冻结榜单（DataTrace-Eval-v1，64 任务×2 次重复=128 回合，统一 ReAct-DS 框架）。主轨道记录证据门控准确率 RC@1^g，辅助轨道保留结果准确率 RC@1；表 6 底部独立留出批 RL 行与 127 回合协同演化行未混入冻结主榜。",
+    "en": "Extracted verbatim from DataTrace Table 6 frozen board (DataTrace-Eval-v1, 64 tasks × 2 repeats = 128 episodes, unified ReAct-DS scaffold). Primary track records grounded accuracy RC@1^g; secondary track preserves outcome RC@1. Separate n≈500 RL rows and 127-episode co-evolution rows are excluded from the frozen 128-episode tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "datatrace-eval-v1-rc1g",
+      "primary": true,
+      "label": {
+        "zh": "DataTrace-Eval-v1 冻结榜单 · 证据门控根因准确率 RC@1^g",
+        "en": "DataTrace-Eval-v1 frozen board · Grounded RC@1^g"
+      },
+      "task": "Evidence-grounded root-cause localization requiring both exact root-cause identification and >=0.5 witness-path evidence recall.",
+      "split": "DataTrace-Eval-v1 (64 tasks × 2 repeats = 128 episodes, 13 envs, 9 operators)",
+      "protocol_version": "arXiv:2611.18926v1 · Table 6 (Frozen board, ReAct-DS)",
+      "metric": {
+        "id": "grounded-rc-at-1",
+        "family": "accuracy",
+        "label": "Grounded RC@1^g",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表6冻结榜单：64任务×2次重复=128回合，13环境、9故障算子（n_decoys=0），统一 ReAct-DS（22步预算，τ_g=0.5）。",
+        "en": "Table 6 frozen board: 64 tasks × 2 repeats = 128 episodes across 13 environments and 9 fault operators (n_decoys=0), unified ReAct-DS scaffold (22-step budget, τ_g=0.5)."
+      },
+      "comparability_notes": {
+        "zh": "全部 17 个基座模型共用同一冻结任务集与 ReAct-DS 框架；qwen3-30b 与 qwen3.5-35b 依附录 B.4/D.3 规范映射为完整模型名 Qwen3-30B-A3B 与 Qwen3.5-35B-A3B。",
+        "en": "All 17 base models share the identical frozen split and ReAct-DS scaffold; qwen3-30b and qwen3.5-35b use their full verified paper identifiers Qwen3-30B-A3B and Qwen3.5-35B-A3B from Appendices B.4 and D.3."
+      },
+      "entries": [
+        {
+          "id": "react-ds-gpt-5-6-sol",
+          "method": "ReAct-DS",
+          "model": "gpt-5.6-sol",
+          "score": 0.586,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-kimi-k3",
+          "method": "ReAct-DS",
+          "model": "kimi-k3",
+          "score": 0.531,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-claude-sonnet-5",
+          "method": "ReAct-DS",
+          "model": "claude-sonnet-5",
+          "score": 0.523,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-qwen3-6-27b",
+          "method": "ReAct-DS",
+          "model": "Qwen3.6-27B",
+          "score": 0.508,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-27b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-glm-5-2",
+          "method": "ReAct-DS",
+          "model": "glm-5.2",
+          "score": 0.398,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-2",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-deepseek-v4-flash",
+          "method": "ReAct-DS",
+          "model": "deepseek-v4-flash",
+          "score": 0.344,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-qwen3-6-35b-a3b",
+          "method": "ReAct-DS",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 0.281,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-qwen3-5-9b",
+          "method": "ReAct-DS",
+          "model": "qwen3.5-9b",
+          "score": 0.26,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-grok-4-5",
+          "method": "ReAct-DS",
+          "model": "grok-4.5",
+          "score": 0.234,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "grok-4-5",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-qwen3-5-35b",
+          "method": "ReAct-DS",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 0.219,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-qwen2-5-14b",
+          "method": "ReAct-DS",
+          "model": "qwen2.5-14b",
+          "score": 0.203,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-14b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-gemini-3-5-flash",
+          "method": "ReAct-DS",
+          "model": "gemini-3.5-flash",
+          "score": 0.164,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-qwen3-32b",
+          "method": "ReAct-DS",
+          "model": "qwen3-32b",
+          "score": 0.148,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-32b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-qwen3-4b",
+          "method": "ReAct-DS",
+          "model": "qwen3-4b",
+          "score": 0.109,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-4b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-qwen2-5-7b",
+          "method": "ReAct-DS",
+          "model": "qwen2.5-7b",
+          "score": 0.039,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-qwen3-8b",
+          "method": "ReAct-DS",
+          "model": "qwen3-8b",
+          "score": 0.023,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "react-ds-qwen3-30b",
+          "method": "ReAct-DS",
+          "model": "Qwen3-30B-A3B",
+          "score": 0.016,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-30b-a3b",
+          "method_name": "ReAct-DS"
+        }
+      ]
+    },
+    {
+      "track_id": "datatrace-eval-v1-rc1",
+      "primary": false,
+      "label": {
+        "zh": "DataTrace-Eval-v1 冻结榜单 · 结果根因准确率 RC@1",
+        "en": "DataTrace-Eval-v1 frozen board · Outcome RC@1"
+      },
+      "task": "Outcome-only root-cause identification accuracy on DataTrace-Eval-v1 prior to evidence-path gating.",
+      "split": "DataTrace-Eval-v1 (64 tasks × 2 repeats = 128 episodes, 13 envs, 9 operators)",
+      "protocol_version": "arXiv:2611.18926v1 · Table 6 (Frozen board, ReAct-DS)",
+      "metric": {
+        "id": "outcome-rc-at-1",
+        "family": "accuracy",
+        "label": "Outcome RC@1",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表6冻结榜单（未施加证据覆盖门控）：与主轨道完全配对的 128 回合结果准确率 RC@1。",
+        "en": "Table 6 frozen board (ungated outcome): paired 128-episode outcome accuracy RC@1 matching the primary track."
+      },
+      "comparability_notes": {
+        "zh": "与主轨道 RC@1^g 之差即为无条件侥幸猜中率 LG。",
+        "en": "Difference against primary track RC@1^g equals the unconditional lucky-guess rate LG."
+      },
+      "entries": [
+        {
+          "id": "outcome-react-ds-gpt-5-6-sol",
+          "method": "ReAct-DS",
+          "model": "gpt-5.6-sol",
+          "score": 0.688,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-kimi-k3",
+          "method": "ReAct-DS",
+          "model": "kimi-k3",
+          "score": 0.641,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-claude-sonnet-5",
+          "method": "ReAct-DS",
+          "model": "claude-sonnet-5",
+          "score": 0.633,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-qwen3-6-27b",
+          "method": "ReAct-DS",
+          "model": "Qwen3.6-27B",
+          "score": 0.586,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-27b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-glm-5-2",
+          "method": "ReAct-DS",
+          "model": "glm-5.2",
+          "score": 0.492,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-2",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-deepseek-v4-flash",
+          "method": "ReAct-DS",
+          "model": "deepseek-v4-flash",
+          "score": 0.414,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-qwen3-6-35b-a3b",
+          "method": "ReAct-DS",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 0.328,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-qwen3-5-9b",
+          "method": "ReAct-DS",
+          "model": "qwen3.5-9b",
+          "score": 0.276,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-grok-4-5",
+          "method": "ReAct-DS",
+          "model": "grok-4.5",
+          "score": 0.305,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "grok-4-5",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-qwen3-5-35b",
+          "method": "ReAct-DS",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 0.242,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-qwen2-5-14b",
+          "method": "ReAct-DS",
+          "model": "qwen2.5-14b",
+          "score": 0.273,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-14b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-gemini-3-5-flash",
+          "method": "ReAct-DS",
+          "model": "gemini-3.5-flash",
+          "score": 0.195,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-qwen3-32b",
+          "method": "ReAct-DS",
+          "model": "qwen3-32b",
+          "score": 0.195,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-32b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-qwen3-4b",
+          "method": "ReAct-DS",
+          "model": "qwen3-4b",
+          "score": 0.141,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-4b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-qwen2-5-7b",
+          "method": "ReAct-DS",
+          "model": "qwen2.5-7b",
+          "score": 0.047,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-qwen3-8b",
+          "method": "ReAct-DS",
+          "model": "qwen3-8b",
+          "score": 0.062,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8b",
+          "method_name": "ReAct-DS"
+        },
+        {
+          "id": "outcome-react-ds-qwen3-30b",
+          "method": "ReAct-DS",
+          "model": "Qwen3-30B-A3B",
+          "score": 0.039,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2611.18926v1",
+          "source_locator": "Table 6 (Frozen board)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-30b-a3b",
+          "method_name": "ReAct-DS"
+        }
+      ]
+    }
+  ]
+}

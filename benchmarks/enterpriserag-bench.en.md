@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-04-14†` |
 | **Core Focus** | Evaluates enterprise-style RAG over a coherent synthetic company corpus containing multiple source types, duplicates, noise, conflicts, and absent information. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Reliability and robustness` · `Documents and corpora` · `Multi-source and heterogeneous data` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.05253) · [💻 Code](https://github.com/onyx-dot-app/EnterpriseRAG-Bench) · [📦 Data](https://huggingface.co/datasets/onyx-dot-app/EnterpriseRAG-Bench) · [📊 Results JSON](../data/results/enterpriserag-bench.json) · [📚 Citations: 17](https://www.semanticscholar.org/paper/5d41c21f0cf12c5f0822b81cb8f77a6e3067ece6) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.05253) · [💻 Code](https://github.com/onyx-dot-app/EnterpriseRAG-Bench) · [📦 Data](https://huggingface.co/datasets/onyx-dot-app/EnterpriseRAG-Bench) · [📊 Results JSON](../data/results/enterpriserag-bench.json) · [📚 Citations: 18](https://openalex.org/W7160659693) |
 | **Related Benchmarks** | [MERRIN](merrin.en.md) · [MC-Search](mc-search.en.md) · [T²-RAGBench](t2-ragbench.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="EnterpriseRAG-Bench primary-track score comparison chart (Correctness percent)" src="../assets/charts/enterpriserag-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Correctness percent (%) · 4 recorded entries · Best recorded: 68.8% (BM25) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/enterpriserag-bench.json)</sub>
+<sub>Correctness percent (%) · 6 recorded entries · 1 backbone model · Best recorded: 68.8% (BM25 / GPT-5.4) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/enterpriserag-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

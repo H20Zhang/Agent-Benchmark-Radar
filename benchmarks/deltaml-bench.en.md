@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-08-20` |
 | **Core Focus** | Evaluates machine-learning agents that must improve published baselines inside imperfect research repositories under long compute budgets and explicit anti-gaming checks. |
 | **Evaluation Facets** | `End-to-end analytics` · `ML engineering` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.19653) · [💻 Code](https://github.com/AlgorithmicResearchGroup/deltaml-bench-vivaria) · [📊 Results JSON](../data/results/deltaml-bench.json) · [📚 Citations: 3](https://www.semanticscholar.org/paper/99baa4801ba4f9018a98382c1d6a154ac66ea6a9) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.19653) · [💻 Code](https://github.com/AlgorithmicResearchGroup/deltaml-bench-vivaria) · [📊 Results JSON](../data/results/deltaml-bench.json) · [📚 Citations: 4](https://openalex.org/W7203950721) |
 | **Related Benchmarks** | [AI4AI-Bench](ai4ai-bench.en.md) · [MLE-bench](mle-bench.en.md) · [CausalDS](causalds.en.md) · [TML-Bench](tml-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="DeltaML-Bench primary-track score comparison chart (Per-run success)" src="../assets/charts/deltaml-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Per-run success (%) · 3 recorded entries · 1 backbone model · Best recorded: 33.9% (ARG scaffold / GPT-5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/deltaml-bench.json)</sub>
+<sub>Per-run success (%) · 8 recorded entries · 2 backbone models · Best recorded: 33.9% (ARG scaffold / GPT-5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/deltaml-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

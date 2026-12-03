@@ -1,22 +1,22 @@
 {
   "benchmark_id": "sage",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全所有轨道共享的 DR Tulu 代理模型与检索器组合名称，并增补开放式加权召回（Open weighted recall）轨道以呈现题型反转；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, backfilling the shared DR Tulu agent model and retriever pairings across all tracks and adding the Table 2 Open weighted recall track."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "同一智能体下的题型反转",
-        "en": "Question-type reversal with the same agent"
+        "zh": "同一智能体下的短答精确匹配（DR Tulu, Short EM）",
+        "en": "Short-form paper lookup with DR Tulu (Short EM)"
       },
       "task": "Benchmarks scientific-literature retrieval for deep-research agents on targeted paper finding and open-ended evidence collection over a controlled corpus.",
-      "split": "Table 2, corpus-search block",
+      "split": "Table 2, corpus-search block · Short-form (600 queries)",
       "protocol_version": "arXiv v1, 2026-02-05 · Table 2, corpus-search block",
       "metric": {
         "id": "short-em",
@@ -30,46 +30,117 @@
         ]
       },
       "conditions": {
-        "zh": "每题型 600 题，DR Tulu、top-10、最多 10 次搜索；分数为四领域平均百分数，搜索为每题平均次数。",
-        "en": "600 queries per question type; DR Tulu, top ten results, at most ten search iterations. Scores are four-domain mean percentages and searches are per-query means."
+        "zh": "600道短答查询（四领域各150题），DR Tulu、top-10、最多 10 次搜索；分数为四领域平均百分数。同一配置在开放式加权召回上排序反转（见次轨道）。",
+        "en": "600 short-form queries (150 per domain) with DR Tulu, top-10 results, at most ten search iterations; four-domain mean percentage. Retriever rankings invert on open-ended weighted recall (see companion track)."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 2, corpus-search block），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, corpus-search block); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, corpus-search block）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, corpus-search block)."
       },
       "entries": [
         {
-          "id": "bm25",
-          "method": "BM25",
+          "id": "dr-tulu-bm25",
+          "method": "DR Tulu + BM25",
+          "model": "DR Tulu",
           "score": 81.2,
           "date": "2026-02-05",
           "source": "https://arxiv.org/pdf/2602.05975v1",
           "source_locator": "Table 2, corpus-search block",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "BM25"
+          "model_id": "dr-tulu",
+          "method_name": "BM25",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "gte-qwen2-7b-instruct",
-          "method": "gte-Qwen2-7B-instruct",
+          "id": "dr-tulu-gte-qwen2-7b-instruct",
+          "method": "DR Tulu + gte-Qwen2-7B-instruct",
+          "model": "DR Tulu",
           "score": 63.0,
           "date": "2026-02-05",
           "source": "https://arxiv.org/pdf/2602.05975v1",
           "source_locator": "Table 2, corpus-search block",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "gte-Qwen2-7B-instruct"
+          "model_id": "dr-tulu",
+          "method_name": "gte-Qwen2-7B-instruct",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "reasonir",
-          "method": "ReasonIR",
+          "id": "dr-tulu-reasonir",
+          "method": "DR Tulu + ReasonIR",
+          "model": "DR Tulu",
           "score": 49.3,
           "date": "2026-02-05",
           "source": "https://arxiv.org/pdf/2602.05975v1",
           "source_locator": "Table 2, corpus-search block",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "ReasonIR"
+          "model_id": "dr-tulu",
+          "method_name": "ReasonIR",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "open-weighted-recall",
+      "primary": false,
+      "label": {
+        "zh": "开放式证据集收集（DR Tulu, Open weighted recall）",
+        "en": "Open-ended evidence-set collection with DR Tulu (Open weighted recall)"
+      },
+      "task": "Benchmarks scientific-literature retrieval for deep-research agents on targeted paper finding and open-ended evidence collection over a controlled corpus.",
+      "split": "Table 2, corpus-search block · Open-ended (600 queries)",
+      "protocol_version": "arXiv v1, 2026-02-05 · Table 2, corpus-search block",
+      "metric": {
+        "id": "open-weighted-recall",
+        "family": "ranking",
+        "label": "Open weighted recall",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "600道开放式查询（四领域各150题），DR Tulu、top-10、最多 10 次搜索；种子论文权重2、共享参考文献权重1。",
+        "en": "600 open-ended queries (150 per domain) with DR Tulu, top-10 results, max 10 searches; seed papers weighted 2 and shared references weighted 1."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2, corpus-search block）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2, corpus-search block)."
+      },
+      "entries": [
+        {
+          "id": "dr-tulu-gte-qwen2-7b-instruct",
+          "method": "DR Tulu + gte-Qwen2-7B-instruct",
+          "model": "DR Tulu",
+          "score": 33.0,
+          "date": "2026-02-05",
+          "source": "https://arxiv.org/pdf/2602.05975v1",
+          "source_locator": "Table 2, corpus-search block",
+          "model_id": "dr-tulu",
+          "method_name": "gte-Qwen2-7B-instruct",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dr-tulu-bm25",
+          "method": "DR Tulu + BM25",
+          "model": "DR Tulu",
+          "score": 30.7,
+          "date": "2026-02-05",
+          "source": "https://arxiv.org/pdf/2602.05975v1",
+          "source_locator": "Table 2, corpus-search block",
+          "model_id": "dr-tulu",
+          "method_name": "BM25",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dr-tulu-reasonir",
+          "method": "DR Tulu + ReasonIR",
+          "model": "DR Tulu",
+          "score": 26.2,
+          "date": "2026-02-05",
+          "source": "https://arxiv.org/pdf/2602.05975v1",
+          "source_locator": "Table 2, corpus-search block",
+          "model_id": "dr-tulu",
+          "method_name": "ReasonIR",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -77,8 +148,8 @@
       "track_id": "note-result-2",
       "primary": false,
       "label": {
-        "zh": "语料增广的条件限定增益",
-        "en": "Conditional gains from corpus augmentation"
+        "zh": "语料增广的条件限定增益（DR Tulu + BM25 top-5）",
+        "en": "Conditional gains from corpus augmentation (DR Tulu + BM25 top-5)"
       },
       "task": "Benchmarks scientific-literature retrieval for deep-research agents on targeted paper finding and open-ended evidence collection over a controlled corpus.",
       "split": "Table 4; Section 5",
@@ -95,35 +166,37 @@
         ]
       },
       "conditions": {
-        "zh": "每题型 600 题，固定 DR Tulu、top-5、最多 10 次搜索；两列均为百分数，增益应以百分点表达；未报告增广预处理成本。",
-        "en": "600 queries per type with DR Tulu, top five results and at most ten searches fixed; both columns are percentages and differences are percentage points; augmentation preprocessing cost is not reported."
+        "zh": "600道短答查询，固定 DR Tulu + BM25、top-5、最多 10 次搜索；增广追加书目元数据及 Qwen3-Next-80B-A3B-Instruct 生成的 8 个关键词，未报告增广预处理成本。",
+        "en": "600 short-form queries with DR Tulu + BM25, top-5 results, max 10 searches; augmentation appends bibliographic metadata and 8 keywords from Qwen3-Next-80B-A3B-Instruct (preprocessing cost unreported)."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 4; Section 5），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4; Section 5); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4; Section 5）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4; Section 5)."
       },
       "entries": [
         {
-          "id": "before-augmentation",
-          "method": "Before augmentation",
+          "id": "dr-tulu-bm25-before-aug",
+          "method": "DR Tulu + BM25 (before augmentation)",
+          "model": "DR Tulu",
           "score": 75.8,
           "date": "2026-02-05",
           "source": "https://arxiv.org/pdf/2602.05975v1",
           "source_locator": "Table 4; Section 5",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Before augmentation"
+          "model_id": "dr-tulu",
+          "method_name": "BM25 (before augmentation)",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "after-augmentation",
-          "method": "After augmentation",
+          "id": "dr-tulu-bm25-after-aug",
+          "method": "DR Tulu + BM25 (after augmentation)",
+          "model": "DR Tulu",
           "score": 83.98,
           "date": "2026-02-05",
           "source": "https://arxiv.org/pdf/2602.05975v1",
           "source_locator": "Table 4; Section 5",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "After augmentation"
+          "model_id": "dr-tulu",
+          "method_name": "BM25 (after augmentation)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

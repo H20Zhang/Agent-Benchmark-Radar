@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-03-05†` |
 | **核心考察** | 在固定时间预算和隐藏标签下，产出有效且有竞争力的表格机器学习提交。 |
 | **评测维度** | `端到端分析` · `ML Engineering` · `业务语义与交付` · `文档与语料库` · `代码与研究仓库` · `回答质量` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.05764) · [💻 代码](https://github.com/MykolaPinchuk/TML-bench) · [📊 结构化结果 JSON](../data/results/tml-bench.json) · [📚 引用 3](https://www.semanticscholar.org/paper/83d1649c2fb9e8ea0d8d6e2eb4071a6aeceb6163) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.05764) · [💻 代码](https://github.com/MykolaPinchuk/TML-bench) · [📊 结构化结果 JSON](../data/results/tml-bench.json) · [📚 引用 4](https://openalex.org/W7134250124) |
 | **相关评测** | [DSGym](dsgym.md) · [DeltaML-Bench](deltaml-bench.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [DA-Code](da-code.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="TML-Bench 主轨道成绩对比图（RMSE）" src="../assets/charts/tml-bench-light.svg" width="100%" />
 </picture>
 
-<sub>RMSE ↓ · 4 条已记录结果 · 2 个骨干模型 · 已记录最佳：0.0655 RMSE（1200 s / MiniMax-M2.1） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/tml-bench.json)</sub>
+<sub>RMSE ↓ · 4 条已记录结果 · 2 个骨干模型 · 已记录最佳：0.0655 RMSE（Kilo Code (1200 s, XGBoost prompt) / MiniMax-M2.1） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/tml-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

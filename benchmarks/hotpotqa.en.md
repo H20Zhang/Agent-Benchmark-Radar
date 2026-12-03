@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🧩 Precursor · `2018-10†` |
 | **Core Focus** | A foundational multi-hop QA benchmark requiring evidence retrieval and reasoning across multiple supporting documents. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/D18-1259/) · [📊 Results JSON](../data/results/hotpotqa.json) · [📚 Citations: 6,293](https://www.semanticscholar.org/paper/22655979df781d222eaf812b0d325fa9adf11594) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/D18-1259/) · [📊 Results JSON](../data/results/hotpotqa.json) · [📚 Citations: 5,567](https://openalex.org/W2889787757) |
 | **Related Benchmarks** | [MultiHop-RAG](multihop-rag.en.md) · [BEIR](beir.en.md) · [KILT](kilt.en.md) · [MC-Search](mc-search.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="HotpotQA primary-track score comparison chart (Joint F1)" src="../assets/charts/hotpotqa-light.svg" width="100%" />
 </picture>
 
-<sub>Joint F1 (%) · 8 recorded entries · Best recorded: 72% (AISO (single model)) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/hotpotqa.json)</sub>
+<sub>Joint F1 (%) · 8 recorded entries · Best recorded: 72% (AISO (single model) / ELECTRA-large) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/hotpotqa.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -1,16 +1,318 @@
 {
   "benchmark_id": "kramabench",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
-  "extraction_source": "note-evidence",
+  "tracking_status": "live",
+  "verified_at": "2026-12-03",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "主轨收录 kramabench.org 官方实时公开榜（data/benchmark_results.csv，104 题完整数据湖检索）；次轨分别收录公开方法论文 Full Input 评测（RADAR、DS-STAR）及原论文 v3 表 5 逐字快照，不跨协议混排。",
+    "en": "Primary track captures the official live leaderboard from kramabench.org (data/benchmark_results.csv, 104 tasks over the full data lake); secondary tracks preserve published method-paper Full Input evaluations (RADAR, DS-STAR) and the verbatim v3 Table 5 snapshot."
   },
   "tracks": [
     {
-      "track_id": "note-result-1",
+      "track_id": "official-live-leaderboard-public",
       "primary": true,
+      "label": {
+        "zh": "官方实时榜 · Public Full Input Overall（104 题）",
+        "en": "Official live leaderboard · Public Full Input Overall (104 tasks)"
+      },
+      "task": "End-to-end data-to-insight pipelines over heterogeneous data lakes",
+      "split": "KramaBench public full-input leaderboard · 104 tasks across 6 domains",
+      "protocol_version": "official-kramabench-org-benchmark_results-csv-2026-12-03",
+      "metric": {
+        "id": "overall-score",
+        "family": "quality",
+        "label": "Overall score",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "radar-deepseek-v4-flash",
+          "method": "RADAR",
+          "model": "DeepSeek-V4-Flash",
+          "score": 73.7,
+          "date": "2026-09-26",
+          "source": "https://kramabench.org/",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "RADAR",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "talktask-deepseek-v41-flash",
+          "method": "TalkTask",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 56.74,
+          "date": "2026-12-03",
+          "date_basis": "official-leaderboard-verification-date; per-row submission date not published",
+          "source": "https://kramabench.org/",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "TalkTask",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "smolagents-dr-claude37",
+          "method": "smolagents DR",
+          "model": "Claude 3.7 Sonnet",
+          "score": 55.83,
+          "standard_deviation": 3.41,
+          "date": "2025-06-06",
+          "source": "https://kramabench.org/",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "smolagents DR",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "smolagents-reflexion-claude37",
+          "method": "smolagents Reflexion",
+          "model": "Claude 3.7 Sonnet",
+          "score": 36.91,
+          "standard_deviation": 26.25,
+          "date": "2025-06-06",
+          "source": "https://kramabench.org/",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "smolagents Reflexion",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ds-guru-few-shot-gpt6-luna",
+          "method": "DS-Guru few-shot",
+          "model": "GPT-6 Luna",
+          "score": 34.42,
+          "date": "2026-12-03",
+          "date_basis": "official-leaderboard-verification-date; per-row submission date not published",
+          "source": "https://kramabench.org/",
+          "model_id": "gpt-6-luna",
+          "method_name": "DS-Guru few-shot",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "smolagents-reflexion-o3",
+          "method": "smolagents Reflexion",
+          "model": "o3",
+          "score": 30.53,
+          "standard_deviation": 10.79,
+          "date": "2025-06-06",
+          "source": "https://kramabench.org/",
+          "model_id": "o3",
+          "method_name": "smolagents Reflexion",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "smolagents-dr-o3",
+          "method": "smolagents DR",
+          "model": "o3",
+          "score": 28.07,
+          "standard_deviation": 8.8,
+          "date": "2025-06-06",
+          "source": "https://kramabench.org/",
+          "model_id": "o3",
+          "method_name": "smolagents DR",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ds-guru-few-shot-gpt61-sol",
+          "method": "DS-Guru few-shot",
+          "model": "GPT-6.1 Sol",
+          "score": 27.93,
+          "date": "2026-12-03",
+          "date_basis": "official-leaderboard-verification-date; per-row submission date not published",
+          "source": "https://kramabench.org/",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "DS-Guru few-shot",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ds-guru-few-shot-o3",
+          "method": "DS-Guru few-shot",
+          "model": "o3",
+          "score": 24.98,
+          "standard_deviation": 1.25,
+          "date": "2025-06-06",
+          "source": "https://kramabench.org/",
+          "model_id": "o3",
+          "method_name": "DS-Guru few-shot",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ds-guru-few-shot-gpt56-luna",
+          "method": "DS-Guru few-shot",
+          "model": "GPT-5.6 Luna",
+          "score": 22.58,
+          "date": "2026-12-03",
+          "date_basis": "official-leaderboard-verification-date; per-row submission date not published",
+          "source": "https://kramabench.org/",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "DS-Guru few-shot",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ds-guru-few-shot-gpt4o",
+          "method": "DS-Guru few-shot",
+          "model": "GPT-4o",
+          "score": 8.67,
+          "standard_deviation": 1.48,
+          "date": "2025-06-06",
+          "source": "https://kramabench.org/",
+          "model_id": "gpt-4o",
+          "method_name": "DS-Guru few-shot",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ds-guru-few-shot-llama33",
+          "method": "DS-Guru few-shot",
+          "model": "Llama 3.3 70B",
+          "score": 8.4,
+          "standard_deviation": 1.01,
+          "date": "2025-06-06",
+          "source": "https://kramabench.org/",
+          "model_id": "llama-3-3-70b",
+          "method_name": "DS-Guru few-shot",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ds-guru-few-shot-claude37",
+          "method": "DS-Guru few-shot",
+          "model": "Claude 3.7 Sonnet",
+          "score": 8.29,
+          "standard_deviation": 1.12,
+          "date": "2025-06-06",
+          "source": "https://kramabench.org/",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "DS-Guru few-shot",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-evaluated-full-input",
+      "primary": false,
+      "label": {
+        "zh": "外部方法论文 · Full Input Overall（104 题）",
+        "en": "Published method papers · Full Input Overall (104 tasks)"
+      },
+      "task": "End-to-end data-to-insight pipelines over heterogeneous data lakes (Full Input)",
+      "split": "KramaBench 104 tasks · Full Input (source retrieval from complete data lake)",
+      "protocol_version": "published-method-papers-full-input-104",
+      "metric": {
+        "id": "overall-score",
+        "family": "quality",
+        "label": "Overall score",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "reference_target": {
+          "value": 76.8,
+          "source": "https://arxiv.org/abs/2609.32528"
+        }
+      },
+      "entries": [
+        {
+          "id": "radar-gpt56-luna",
+          "method": "RADAR",
+          "model": "GPT-5.6 Luna",
+          "score": 73.8,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/abs/2609.32528",
+          "source_locator": "Table 2 (Full Input, high reasoning effort)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "RADAR",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "radar-deepseek-v4-flash",
+          "method": "RADAR",
+          "model": "DeepSeek-V4-Flash",
+          "score": 72.3,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/abs/2609.32528",
+          "source_locator": "Table 2 (Full Input)",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "RADAR",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "da-agent-gpt56-luna",
+          "method": "DA-Agent",
+          "model": "GPT-5.6 Luna",
+          "score": 61.0,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/abs/2609.32528",
+          "source_locator": "Table 2 (Full Input)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "DA-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "smolagents-dr-deepseek-v4-flash",
+          "method": "smolagents DR",
+          "model": "DeepSeek-V4-Flash",
+          "score": 53.2,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/abs/2609.32528",
+          "source_locator": "Table 2 (Full Input)",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "smolagents DR",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ds-star-gpt56-luna",
+          "method": "DS-STAR",
+          "model": "GPT-5.6 Luna",
+          "score": 53.0,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/abs/2609.32528",
+          "source_locator": "Table 2 (Full Input)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "DS-STAR",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ds-star-deepseek-v4-flash",
+          "method": "DS-STAR",
+          "model": "DeepSeek-V4-Flash",
+          "score": 48.4,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/abs/2609.32528",
+          "source_locator": "Table 2 (Full Input)",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DS-STAR",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ds-star-gemini25pro",
+          "method": "DS-STAR",
+          "model": "Gemini 2.5 Pro",
+          "score": 44.69,
+          "date": "2025-09-26",
+          "source": "https://arxiv.org/abs/2509.21825",
+          "source_locator": "Table 15 (Full Input)",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "DS-STAR",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "da-agent-gemini25pro",
+          "method": "DA-Agent",
+          "model": "Gemini 2.5 Pro",
+          "score": 39.79,
+          "date": "2025-09-26",
+          "source": "https://arxiv.org/abs/2509.21825",
+          "source_locator": "Table 15 (Full Input)",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "DA-Agent",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-1",
+      "primary": false,
       "label": {
         "zh": "相同模型下的输入与框架对照（选取结果）",
         "en": "Selected input and framework comparisons with the same model"
@@ -45,7 +347,7 @@
           "date": "2025-06-06",
           "source": "https://arxiv.org/pdf/2506.06541v3",
           "source_locator": "Table 5, PDF p. 7; score definition Table 3 and Appendix G.1, pp. 4, 29",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model": "GPT-o3",
           "standard_deviation": 1.25,
           "model_id": "o3",
@@ -58,7 +360,7 @@
           "date": "2025-06-06",
           "source": "https://arxiv.org/pdf/2506.06541v3",
           "source_locator": "Table 5, PDF p. 7; score definition Table 3 and Appendix G.1, pp. 4, 29",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model": "Claude-3.7",
           "standard_deviation": 3.41,
           "model_id": "claude-3-7-sonnet",
@@ -71,7 +373,7 @@
           "date": "2025-06-06",
           "source": "https://arxiv.org/pdf/2506.06541v3",
           "source_locator": "Table 5, PDF p. 7; score definition Table 3 and Appendix G.1, pp. 4, 29",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model": "Claude-3.7",
           "standard_deviation": 3.36,
           "model_id": "claude-3-7-sonnet",

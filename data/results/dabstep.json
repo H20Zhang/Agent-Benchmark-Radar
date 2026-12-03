@@ -1,16 +1,622 @@
 {
   "benchmark_id": "dabstep",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-10-02",
+  "tracking_status": "live",
+  "verified_at": "2026-12-03",
   "verification_timezone": "Asia/Shanghai",
   "comparability_notes": {
-    "zh": "六条单项轨道保存论文表1的模型与难度分组结果。精确模型版本、实际运行日期和历史代码配置未核实；不跨轨道排名。论文基准构成不自动证明各模型实际评分分母。",
-    "en": "Six singleton tracks preserve Table 1 model-by-difficulty results. Exact model revisions, execution dates and historical code configurations are unverified; no cross-track ranking. Benchmark composition does not independently establish each evaluated denominator."
+    "zh": "主轨与次轨收录 Hugging Face 官方 DABstep 榜的已核验（Validated）提交（排除未核验榜），分别对应 378 道 Hard 任务与 72 道 Easy 任务；保留 2025 年 6 月论文表 1 的原始基线轨道及外部方法论文轨道供溯源，不跨轨道混排。",
+    "en": "Primary and Easy tracks record Adyen/Hugging Face official DABstep Validated leaderboard submissions (excluding the Unvalidated tab) over 378 Hard and 72 Easy tasks; original v1 paper Table 1 singleton tracks and external method-paper evaluations are preserved as separate non-primary tracks."
   },
   "tracks": [
     {
-      "track_id": "paper-v1-o4-mini-hard",
+      "track_id": "official-validated-hard",
       "primary": true,
+      "label": {
+        "zh": "官方 Validated 榜 · Hard 准确率（378 题）",
+        "en": "Official Validated leaderboard · Hard accuracy (378 tasks)"
+      },
+      "task": "Multi-step financial data analysis over structured tables and documentation",
+      "split": "DABstep test set · Hard split (378 tasks, Validated tab only)",
+      "protocol_version": "official-hf-validated-leaderboard-snapshot-2026-12-03",
+      "metric": {
+        "id": "hard-accuracy",
+        "family": "accuracy",
+        "label": "Hard accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "nvidia-kgmon-haiku45",
+          "method": "NVIDIA KGMON (NeMo Agent Toolkit) Data Explorer",
+          "model": "Claude Haiku 4.5",
+          "score": 89.95,
+          "date": "2026-02-22",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "NVIDIA KGMON (NeMo Agent Toolkit) Data Explorer",
+          "source_kind": "official-leaderboard",
+          "note": "Inference uses Claude Haiku 4.5; offline learning/review phases use Claude Opus/Sonnet 4.5-4.6 (https://huggingface.co/blog/nvidia/nemo-agent-toolkit-data-explorer-dabstep-1st-place)."
+        },
+        {
+          "id": "datapilot-qwen3",
+          "method": "DataPilot (OceanBase AntGroup)",
+          "model": "Qwen3",
+          "score": 87.57,
+          "date": "2025-12-09",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": null,
+          "method_name": "DataPilot (OceanBase AntGroup)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gg-agent-doubao-seed-code",
+          "method": "gg-agent-gpt5-1104-1",
+          "model": "Doubao-Seed-Code",
+          "score": 62.96,
+          "date": "2025-11-04",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "doubao-seed-code",
+          "method_name": "gg-agent-gpt5-1104-1",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "cambioml-energent-gpt5",
+          "method": "CambioML energent.ai DS Agent",
+          "model": "GPT-5",
+          "score": 57.67,
+          "date": "2025-09-19",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "gpt-5",
+          "method_name": "CambioML energent.ai DS Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ds-star-gemini25pro",
+          "method": "DS-STAR",
+          "model": "Gemini-2.5-Pro",
+          "score": 45.24,
+          "date": "2025-07-08",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "DS-STAR",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "amity-da-agent-gemini25pro",
+          "method": "Amity DA Agent v0.1",
+          "model": "Gemini-2.5-Pro",
+          "score": 41.01,
+          "date": "2025-05-31",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Amity DA Agent v0.1",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "agenticdata-qwen3",
+          "method": "AgenticData",
+          "model": "Qwen3",
+          "score": 40.48,
+          "date": "2025-08-03",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": null,
+          "method_name": "AgenticData",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "mphasis-i2i-sonnet35",
+          "method": "Mphasis-I2I-Agents",
+          "model": "Claude-3.5-Sonnet-20241022",
+          "score": 28.04,
+          "date": "2025-04-10",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Mphasis-I2I-Agents",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-claude4-sonnet",
+          "method": "ReAct Baseline",
+          "model": "Claude Sonnet 4",
+          "score": 19.84,
+          "date": "2025-05-28",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "claude-sonnet-4",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "open-data-scientist-deepseek-v3",
+          "method": "Open Data Scientist",
+          "model": "DeepSeek-V3",
+          "score": 16.4,
+          "date": "2025-06-24",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "deepseek-v3",
+          "method_name": "Open Data Scientist",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "reasoning-o4-mini",
+          "method": "Reasoning Prompt Baseline",
+          "model": "o4-mini",
+          "score": 14.55,
+          "date": "2025-04-22",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "o4-mini",
+          "method_name": "Reasoning Prompt Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-claude37-sonnet",
+          "method": "ReAct Baseline",
+          "model": "Claude 3.7 Sonnet",
+          "score": 13.76,
+          "date": "2025-04-07",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "reasoning-o3-mini",
+          "method": "Reasoning Prompt Baseline",
+          "model": "o3-mini",
+          "score": 13.76,
+          "date": "2025-02-02",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "o3-mini",
+          "method_name": "Reasoning Prompt Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "reasoning-gemini25pro",
+          "method": "Reasoning Prompt Baseline",
+          "model": "Gemini 2.5 Pro",
+          "score": 12.7,
+          "date": "2025-04-05",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Reasoning Prompt Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-gpt41",
+          "method": "ReAct Baseline",
+          "model": "GPT-4.1",
+          "score": 12.43,
+          "date": "2025-04-22",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "gpt-4-1",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "reasoning-o1",
+          "method": "Reasoning Prompt Baseline",
+          "model": "o1",
+          "score": 11.11,
+          "date": "2025-01-31",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "o1",
+          "method_name": "Reasoning Prompt Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gemini-ds-agent-20flash",
+          "method": "Gemini Data Science Agent",
+          "model": "Gemini 2.0 Flash",
+          "score": 9.79,
+          "date": "2025-02-10",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "gemini-2-0-flash",
+          "method_name": "Gemini Data Science Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-claude35-sonnet",
+          "method": "ReAct Baseline",
+          "model": "Claude 3.5 Sonnet",
+          "score": 9.26,
+          "date": "2025-01-23",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-gpt41-mini",
+          "method": "ReAct Baseline",
+          "model": "GPT-4.1-mini",
+          "score": 8.99,
+          "date": "2025-04-22",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-llama4-maverick",
+          "method": "ReAct Baseline",
+          "model": "Llama 4 Maverick",
+          "score": 8.73,
+          "date": "2025-04-09",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "llama-4-maverick",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-gpt4o",
+          "method": "ReAct Baseline",
+          "model": "GPT-4o",
+          "score": 6.08,
+          "date": "2025-01-23",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "gpt-4o",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-deepseek-v3",
+          "method": "ReAct Baseline",
+          "model": "DeepSeek-V3",
+          "score": 5.56,
+          "date": "2025-01-23",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "deepseek-v3",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-claude35-haiku",
+          "method": "ReAct Baseline",
+          "model": "Claude 3.5 Haiku",
+          "score": 5.03,
+          "date": "2025-01-24",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "claude-3-5-haiku",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-llama33-70b",
+          "method": "ReAct Baseline",
+          "model": "Llama 3.3 70B",
+          "score": 3.7,
+          "date": "2025-01-23",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "llama-3-3-70b",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-gpt4o-mini",
+          "method": "ReAct Baseline",
+          "model": "GPT-4o-mini",
+          "score": 3.44,
+          "date": "2025-01-24",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "gpt-4o-mini",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-qwen25-coder-32b",
+          "method": "ReAct Baseline",
+          "model": "Qwen2.5-Coder-32B-Instruct",
+          "score": 3.44,
+          "date": "2025-01-28",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "qwen2-5-coder-32b",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-llama4-scout",
+          "method": "ReAct Baseline",
+          "model": "Llama 4 Scout",
+          "score": 1.85,
+          "date": "2025-04-09",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "llama-4-scout",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-llama32-1b",
+          "method": "ReAct Baseline",
+          "model": "Llama 3.2 1B",
+          "score": 0.0,
+          "date": "2025-01-23",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "llama-3-2-1b",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "official-validated-easy",
+      "primary": false,
+      "label": {
+        "zh": "官方 Validated 榜 · Easy 准确率（72 题）",
+        "en": "Official Validated leaderboard · Easy accuracy (72 tasks)"
+      },
+      "task": "Multi-step financial data analysis over structured tables and documentation",
+      "split": "DABstep test set · Easy split (72 tasks, Validated tab only)",
+      "protocol_version": "official-hf-validated-leaderboard-snapshot-2026-12-03",
+      "metric": {
+        "id": "easy-accuracy",
+        "family": "accuracy",
+        "label": "Easy accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "agenticdata-qwen3",
+          "method": "AgenticData",
+          "model": "Qwen3",
+          "score": 94.44,
+          "date": "2025-08-03",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": null,
+          "method_name": "AgenticData",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "cambioml-energent-gpt5",
+          "method": "CambioML energent.ai DS Agent",
+          "model": "GPT-5",
+          "score": 94.44,
+          "date": "2025-09-19",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "gpt-5",
+          "method_name": "CambioML energent.ai DS Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gg-agent-doubao-seed-code",
+          "method": "gg-agent-gpt5-1104-1",
+          "model": "Doubao-Seed-Code",
+          "score": 88.89,
+          "date": "2025-11-04",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "doubao-seed-code",
+          "method_name": "gg-agent-gpt5-1104-1",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ds-star-gemini25pro",
+          "method": "DS-STAR",
+          "model": "Gemini-2.5-Pro",
+          "score": 87.5,
+          "date": "2025-07-08",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "DS-STAR",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "nvidia-kgmon-haiku45",
+          "method": "NVIDIA KGMON (NeMo Agent Toolkit) Data Explorer",
+          "model": "Claude Haiku 4.5",
+          "score": 87.5,
+          "date": "2026-02-22",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "NVIDIA KGMON (NeMo Agent Toolkit) Data Explorer",
+          "source_kind": "official-leaderboard",
+          "note": "Inference uses Claude Haiku 4.5; offline learning/review phases use Claude Opus/Sonnet 4.5-4.6 (https://huggingface.co/blog/nvidia/nemo-agent-toolkit-data-explorer-dabstep-1st-place)."
+        },
+        {
+          "id": "datapilot-qwen3",
+          "method": "DataPilot (OceanBase AntGroup)",
+          "model": "Qwen3",
+          "score": 86.11,
+          "date": "2025-12-09",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": null,
+          "method_name": "DataPilot (OceanBase AntGroup)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "open-data-scientist-deepseek-v3",
+          "method": "Open Data Scientist",
+          "model": "DeepSeek-V3",
+          "score": 84.72,
+          "date": "2025-06-24",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "deepseek-v3",
+          "method_name": "Open Data Scientist",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-claude4-sonnet",
+          "method": "ReAct Baseline",
+          "model": "Claude Sonnet 4",
+          "score": 81.94,
+          "date": "2025-05-28",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "claude-sonnet-4",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "amity-da-agent-gemini25pro",
+          "method": "Amity DA Agent v0.1",
+          "model": "Gemini-2.5-Pro",
+          "score": 80.56,
+          "date": "2025-05-31",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Amity DA Agent v0.1",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "mphasis-i2i-sonnet35",
+          "method": "Mphasis-I2I-Agents",
+          "model": "Claude-3.5-Sonnet-20241022",
+          "score": 80.56,
+          "date": "2025-04-10",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Mphasis-I2I-Agents",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-gpt41",
+          "method": "ReAct Baseline",
+          "model": "GPT-4.1",
+          "score": 80.56,
+          "date": "2025-04-22",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "gpt-4-1",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-claude35-sonnet",
+          "method": "ReAct Baseline",
+          "model": "Claude 3.5 Sonnet",
+          "score": 77.78,
+          "date": "2025-01-23",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-gpt41-mini",
+          "method": "ReAct Baseline",
+          "model": "GPT-4.1-mini",
+          "score": 77.78,
+          "date": "2025-04-22",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-claude35-haiku",
+          "method": "ReAct Baseline",
+          "model": "Claude 3.5 Haiku",
+          "score": 77.78,
+          "date": "2025-01-24",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "claude-3-5-haiku",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "reasoning-o4-mini",
+          "method": "Reasoning Prompt Baseline",
+          "model": "o4-mini",
+          "score": 76.39,
+          "date": "2025-04-22",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "o4-mini",
+          "method_name": "Reasoning Prompt Baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "react-claude37-sonnet",
+          "method": "ReAct Baseline",
+          "model": "Claude 3.7 Sonnet",
+          "score": 75.0,
+          "date": "2025-04-07",
+          "source": "https://huggingface.co/spaces/adyen/DABstep",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "ReAct Baseline",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-evaluated-hard",
+      "primary": false,
+      "label": {
+        "zh": "外部方法论文 · Hard 准确率（378 题）",
+        "en": "Published method papers · Hard accuracy (378 tasks)"
+      },
+      "task": "Multi-step financial data analysis evaluated in published method papers outside the Validated leaderboard tab",
+      "split": "DABstep test set · Hard split (378 tasks)",
+      "protocol_version": "published-method-papers-hard-378",
+      "metric": {
+        "id": "hard-accuracy",
+        "family": "accuracy",
+        "label": "Hard accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "radar-deepseek-v4-flash",
+          "method": "RADAR",
+          "model": "DeepSeek-V4-Flash",
+          "score": 47.1,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/abs/2609.32528",
+          "source_locator": "Table 4 (25 max rounds, temperature 0)",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "RADAR",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ds-star-gpt5",
+          "method": "DS-STAR",
+          "model": "GPT-5",
+          "score": 43.12,
+          "date": "2025-09-26",
+          "source": "https://arxiv.org/abs/2509.21825",
+          "source_locator": "Table 20",
+          "model_id": "gpt-5",
+          "method_name": "DS-STAR",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "deepanalyze-8b",
+          "method": "DeepAnalyze-8B",
+          "model": "DeepAnalyze-8B",
+          "score": 32.8,
+          "date": "2025-10-19",
+          "source": "https://arxiv.org/abs/2510.16872",
+          "source_locator": "Table 3",
+          "model_id": "deepanalyze-8b",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ds-star-deepseek-v3",
+          "method": "DS-STAR",
+          "model": "DeepSeek-V3",
+          "score": 28.57,
+          "date": "2025-09-26",
+          "source": "https://arxiv.org/abs/2509.21825",
+          "source_locator": "Table 20",
+          "model_id": "deepseek-v3",
+          "method_name": "DS-STAR",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-v1-o4-mini-hard",
+      "primary": false,
       "evidence_type": "baseline",
       "label": {
         "zh": "论文 v1 · o4-mini · 困难任务（Hard）",
@@ -41,7 +647,7 @@
           "source": "https://arxiv.org/html/2506.23719v1",
           "model_id": "o4-mini",
           "method_name": "Reasoning baseline",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         }
       ]
     },
@@ -78,7 +684,7 @@
           "source": "https://arxiv.org/html/2506.23719v1",
           "model_id": "o4-mini",
           "method_name": "Reasoning baseline",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         }
       ]
     },
@@ -115,7 +721,7 @@
           "source": "https://arxiv.org/html/2506.23719v1",
           "model_id": "claude-3-7-sonnet",
           "method_name": "ReAct baseline",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         }
       ]
     },
@@ -152,7 +758,7 @@
           "source": "https://arxiv.org/html/2506.23719v1",
           "model_id": "claude-3-7-sonnet",
           "method_name": "ReAct baseline",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         }
       ]
     },
@@ -189,7 +795,7 @@
           "source": "https://arxiv.org/html/2506.23719v1",
           "model_id": "gpt-4-1",
           "method_name": "ReAct baseline",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         }
       ]
     },
@@ -226,7 +832,7 @@
           "source": "https://arxiv.org/html/2506.23719v1",
           "model_id": "gpt-4-1",
           "method_name": "ReAct baseline",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "benchmark_id": "pm-bench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -117,9 +117,9 @@
       "split": "Table 3, selected within-backbone contrasts",
       "protocol_version": "arXiv 2607.12385v1 (2026-07-14) · Table 3, selected within-backbone contrasts",
       "metric": {
-        "id": "single-f1",
+        "id": "set-f1",
         "family": "quality",
-        "label": "Single F1 (%)",
+        "label": "Set-F1 (%)",
         "unit": "%",
         "direction": "higher",
         "range": [
@@ -137,40 +137,148 @@
       },
       "entries": [
         {
-          "id": "gpt-5-4",
-          "method": "GPT-5.4",
+          "id": "gpt-5-4-single",
+          "method": "Single baseline",
+          "model": "GPT-5.4",
           "score": 72.5,
           "date": "2026-07-14",
           "source": "https://arxiv.org/html/2607.12385v1",
           "source_locator": "Table 3, selected within-backbone contrasts",
           "source_kind": "benchmark-paper",
-          "model": "GPT-5.4",
           "model_id": "gpt-5-4",
-          "method_name": "Direct / Base"
+          "method_name": "Single baseline"
         },
         {
-          "id": "gpt-5-3-codex",
-          "method": "GPT-5.3-Codex",
+          "id": "gpt-5-4-ledger",
+          "method": "Todo ledger",
+          "model": "GPT-5.4",
+          "score": 73.5,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 3, selected within-backbone contrasts",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "Todo ledger"
+        },
+        {
+          "id": "gpt-5-4-opt-hb",
+          "method": "Heartbeat (optional)",
+          "model": "GPT-5.4",
+          "score": 79.1,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 3, selected within-backbone contrasts",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "Heartbeat (optional)"
+        },
+        {
+          "id": "gpt-5-4-auto-30m",
+          "method": "Auto-heartbeat (30m)",
+          "model": "GPT-5.4",
+          "score": 74.1,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 3, selected within-backbone contrasts",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "Auto-heartbeat (30m)"
+        },
+        {
+          "id": "gpt-5-3-codex-single",
+          "method": "Single baseline",
+          "model": "GPT-5.3-Codex",
           "score": 78.9,
           "date": "2026-07-14",
           "source": "https://arxiv.org/html/2607.12385v1",
           "source_locator": "Table 3, selected within-backbone contrasts",
           "source_kind": "benchmark-paper",
-          "model": "GPT-5.3-Codex",
           "model_id": "gpt-5-3-codex",
-          "method_name": "Direct / Base"
+          "method_name": "Single baseline"
         },
         {
-          "id": "qwen3-32b",
-          "method": "Qwen3-32B",
+          "id": "gpt-5-3-codex-ledger",
+          "method": "Todo ledger",
+          "model": "GPT-5.3-Codex",
+          "score": 74.8,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 3, selected within-backbone contrasts",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-3-codex",
+          "method_name": "Todo ledger"
+        },
+        {
+          "id": "gpt-5-3-codex-opt-hb",
+          "method": "Heartbeat (optional)",
+          "model": "GPT-5.3-Codex",
+          "score": 76.6,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 3, selected within-backbone contrasts",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-3-codex",
+          "method_name": "Heartbeat (optional)"
+        },
+        {
+          "id": "gpt-5-3-codex-auto-30m",
+          "method": "Auto-heartbeat (30m)",
+          "model": "GPT-5.3-Codex",
+          "score": 71.0,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 3, selected within-backbone contrasts",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-3-codex",
+          "method_name": "Auto-heartbeat (30m)"
+        },
+        {
+          "id": "qwen3-32b-single",
+          "method": "Single baseline",
+          "model": "Qwen3-32B",
           "score": 51.4,
           "date": "2026-07-14",
           "source": "https://arxiv.org/html/2607.12385v1",
           "source_locator": "Table 3, selected within-backbone contrasts",
           "source_kind": "benchmark-paper",
-          "model": "Qwen3-32B",
           "model_id": "qwen3-32b",
-          "method_name": "Direct / Base"
+          "method_name": "Single baseline"
+        },
+        {
+          "id": "qwen3-32b-ledger",
+          "method": "Todo ledger",
+          "model": "Qwen3-32B",
+          "score": 51.7,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 3, selected within-backbone contrasts",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-32b",
+          "method_name": "Todo ledger"
+        },
+        {
+          "id": "qwen3-32b-opt-hb",
+          "method": "Heartbeat (optional)",
+          "model": "Qwen3-32B",
+          "score": 48.5,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 3, selected within-backbone contrasts",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-32b",
+          "method_name": "Heartbeat (optional)"
+        },
+        {
+          "id": "qwen3-32b-auto-30m",
+          "method": "Auto-heartbeat (30m)",
+          "model": "Qwen3-32B",
+          "score": 57.5,
+          "date": "2026-07-14",
+          "source": "https://arxiv.org/html/2607.12385v1",
+          "source_locator": "Table 3, selected within-backbone contrasts",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-32b",
+          "method_name": "Auto-heartbeat (30m)"
         }
       ]
     },

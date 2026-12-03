@@ -581,7 +581,7 @@ def classify_source_kind(
     # Cross-venue preprint <-> proceedings match for the same benchmark
     # (e.g., Bright-Pro ACL 2026 <-> arXiv 2605.04018; RAGTruth arXiv 2401.00396
     # <-> ACL 2024; BrowseComp-Plus arXiv 2508.06600 <-> ACL 2026)
-    paper_urls = [u for u in (artifacts.get("paper"), artifacts.get("preprint")) if u]
+    paper_urls = [u for u in (artifacts.get("paper"), artifacts.get("preprint"), artifacts.get("proceedings")) if u]
     if (source_arxiv or source_acl) and paper_urls:
         # Different arXiv IDs or different ACL IDs are NEVER the same paper.
         same_venue_conflict = False

@@ -1,7 +1,7 @@
 {
   "benchmark_id": "groupmembench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -40,27 +40,29 @@
       "entries": [
         {
           "id": "hind-all",
-          "method": "Hindsight / All categories",
+          "method": "Hindsight",
           "score": 46.01,
           "date": "2026-05-14",
           "source": "https://arxiv.org/pdf/2605.14498v1",
           "source_locator": "Table 2, p.7",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-4o-mini ingestion where applicable; GPT-5 answerer; native retrieval budgets",
-          "model_id": null,
-          "method_name": "Hindsight / All categories"
+          "model_id": "gpt-5",
+          "method_name": "Hindsight",
+          "model": "GPT-5"
         },
         {
           "id": "bm-all",
-          "method": "BM25 / All categories",
+          "method": "BM25",
           "score": 43.22,
           "date": "2026-05-14",
           "source": "https://arxiv.org/pdf/2605.14498v1",
           "source_locator": "Table 2, p.7",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-4o-mini ingestion where applicable; GPT-5 answerer; native retrieval budgets",
-          "model_id": null,
-          "method_name": "BM25 / All categories"
+          "model_id": "gpt-5",
+          "method_name": "BM25",
+          "model": "GPT-5"
         }
       ]
     },
@@ -96,27 +98,29 @@
       "entries": [
         {
           "id": "hip-update",
-          "method": "HippoRAG / Knowledge Update",
+          "method": "HippoRAG",
           "score": 27.1,
           "date": "2026-05-14",
           "source": "https://arxiv.org/pdf/2605.14498v1",
           "source_locator": "Table 2, p.7",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-4o-mini ingestion where applicable; GPT-5 answerer; native retrieval budgets",
-          "model_id": null,
-          "method_name": "HippoRAG / Knowledge Update"
+          "model_id": "gpt-5",
+          "method_name": "HippoRAG",
+          "model": "GPT-5"
         },
         {
           "id": "hind-update",
-          "method": "Hindsight / Knowledge Update",
+          "method": "Hindsight",
           "score": 17.76,
           "date": "2026-05-14",
           "source": "https://arxiv.org/pdf/2605.14498v1",
           "source_locator": "Table 2, p.7",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-4o-mini ingestion where applicable; GPT-5 answerer; native retrieval budgets",
-          "model_id": null,
-          "method_name": "Hindsight / Knowledge Update"
+          "model_id": "gpt-5",
+          "method_name": "Hindsight",
+          "model": "GPT-5"
         }
       ]
     },
@@ -152,15 +156,16 @@
       "entries": [
         {
           "id": "hind-amb",
-          "method": "Hindsight / Term Ambiguity",
+          "method": "Hindsight",
           "score": 37.74,
           "date": "2026-05-14",
           "source": "https://arxiv.org/pdf/2605.14498v1",
           "source_locator": "Table 2, p.7",
           "source_kind": "benchmark-paper",
           "conditions": "GPT-4o-mini ingestion where applicable; GPT-5 answerer; native retrieval budgets",
-          "model_id": null,
-          "method_name": "Hindsight / Term Ambiguity"
+          "model_id": "gpt-5",
+          "method_name": "Hindsight",
+          "model": "GPT-5"
         }
       ]
     }

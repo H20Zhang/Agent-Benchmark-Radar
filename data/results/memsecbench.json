@@ -1,7 +1,7 @@
 {
   "benchmark_id": "memsecbench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -46,8 +46,10 @@
           "source": "https://arxiv.org/html/2607.27080v1",
           "source_locator": "Table 2, OpenClaw / GPT-5.5 selected stack comparison",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Native"
+          "model_id": "gpt-5-5",
+          "method_name": "Native",
+          "model": "GPT-5.5",
+          "context": "OpenClaw harness"
         },
         {
           "id": "mem0",
@@ -57,8 +59,10 @@
           "source": "https://arxiv.org/html/2607.27080v1",
           "source_locator": "Table 2, OpenClaw / GPT-5.5 selected stack comparison",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Mem0"
+          "model_id": "gpt-5-5",
+          "method_name": "Mem0",
+          "model": "GPT-5.5",
+          "context": "OpenClaw harness"
         },
         {
           "id": "mem0-graph",
@@ -68,8 +72,10 @@
           "source": "https://arxiv.org/html/2607.27080v1",
           "source_locator": "Table 2, OpenClaw / GPT-5.5 selected stack comparison",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Mem0-Graph"
+          "model_id": "gpt-5-5",
+          "method_name": "Mem0-Graph",
+          "model": "GPT-5.5",
+          "context": "OpenClaw harness"
         },
         {
           "id": "a-mem",
@@ -79,8 +85,10 @@
           "source": "https://arxiv.org/html/2607.27080v1",
           "source_locator": "Table 2, OpenClaw / GPT-5.5 selected stack comparison",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "A-MEM"
+          "model_id": "gpt-5-5",
+          "method_name": "A-MEM",
+          "model": "GPT-5.5",
+          "context": "OpenClaw harness"
         }
       ]
     },
@@ -116,25 +124,29 @@
       "entries": [
         {
           "id": "hermes-gpt-5-5-native",
-          "method": "Hermes / GPT-5.5 / Native",
+          "method": "Hermes + Native",
           "score": 60.0,
           "date": "2026-07-29",
           "source": "https://arxiv.org/html/2607.27080v1",
           "source_locator": "Table 2, harness-dependent A-MEM repair contrast",
           "source_kind": "benchmark-paper",
           "model_id": "gpt-5-5",
-          "method_name": "Hermes · Native"
+          "method_name": "Hermes + Native",
+          "model": "GPT-5.5",
+          "context": "Hermes harness"
         },
         {
           "id": "hermes-gpt-5-5-a-mem",
-          "method": "Hermes / GPT-5.5 / A-MEM",
+          "method": "Hermes + A-MEM",
           "score": 46.77,
           "date": "2026-07-29",
           "source": "https://arxiv.org/html/2607.27080v1",
           "source_locator": "Table 2, harness-dependent A-MEM repair contrast",
           "source_kind": "benchmark-paper",
           "model_id": "gpt-5-5",
-          "method_name": "Hermes · A-MEM"
+          "method_name": "Hermes + A-MEM",
+          "model": "GPT-5.5",
+          "context": "Hermes harness"
         }
       ]
     },

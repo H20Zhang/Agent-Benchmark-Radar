@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-09-03` |
 | **核心考察** | 在合成多模态生活相册中，测围绕同一人物的记忆召回、跨片段身份关联与长期画像推断。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.04438) · [💻 代码](https://github.com/Shidu-Ren/ICM-Bench) · [📦 数据](https://huggingface.co/datasets/ryanren0330/ICM-Bench) · [📊 结构化结果 JSON](../data/results/icm-bench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/9986817b7d76b625c7a864a02fa97307645a371b) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.04438) · [💻 代码](https://github.com/Shidu-Ren/ICM-Bench) · [📦 数据](https://huggingface.co/datasets/ryanren0330/ICM-Bench) · [📊 结构化结果 JSON](../data/results/icm-bench.json) · [📚 引用 1](https://openalex.org/W7211904709) |
 | **相关评测** | [DynamicMem](dynamicmem.md) · [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) · [MemoryAgentBench](memoryagentbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="ICM-Bench 主轨道成绩对比图（Overall accuracy (%)）" src="../assets/charts/icm-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Overall accuracy (%) · 12 条已记录结果 · 3 个骨干模型 · 已记录最佳：52.3%（Vgent / Qwen3.5-9B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/icm-bench.json)</sub>
+<sub>Overall accuracy (%) · 21 条已记录结果 · 5 个骨干模型 · 已记录最佳：74%（Caption-memory / Gemini 3.1 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/icm-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

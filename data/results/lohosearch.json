@@ -1,7 +1,7 @@
 {
   "benchmark_id": "lohosearch",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -41,36 +41,36 @@
         {
           "id": "gpt-5-5",
           "method": "GPT-5.5",
+          "model": "GPT-5.5",
           "score": 34.74,
           "date": "2026-06-11",
           "source": "https://arxiv.org/pdf/2606.12837v2",
           "source_locator": "Table 2, p. 5; Appendix A, pp. 10–11",
           "source_kind": "benchmark-paper",
-          "model": "GPT-5.5",
           "model_id": "gpt-5-5",
           "method_name": "Direct / Base"
         },
         {
           "id": "claude-opus-4-6",
           "method": "Claude-Opus-4.6",
+          "model": "Claude-Opus-4.6",
           "score": 15.62,
           "date": "2026-06-11",
           "source": "https://arxiv.org/pdf/2606.12837v2",
           "source_locator": "Table 2, p. 5; Appendix A, pp. 10–11",
           "source_kind": "benchmark-paper",
-          "model": "Claude-Opus-4.6",
           "model_id": "claude-opus-4-6",
           "method_name": "Direct / Base"
         },
         {
           "id": "deepseek-v4-flash",
           "method": "DeepSeek-V4-Flash",
+          "model": "DeepSeek-V4-Flash",
           "score": 10.02,
           "date": "2026-06-11",
           "source": "https://arxiv.org/pdf/2606.12837v2",
           "source_locator": "Table 2, p. 5; Appendix A, pp. 10–11",
           "source_kind": "benchmark-paper",
-          "model": "DeepSeek-V4-Flash",
           "model_id": "deepseek-v4-flash",
           "method_name": "Direct / Base"
         }
@@ -109,34 +109,37 @@
         {
           "id": "baseline",
           "method": "Baseline",
+          "model": "DeepSeek-V4-Flash",
           "score": 10.02,
           "date": "2026-06-11",
           "source": "https://arxiv.org/pdf/2606.12837v2",
           "source_locator": "Table 3, p. 5; Section 3.3, p. 6",
           "source_kind": "benchmark-paper",
-          "model_id": null,
+          "model_id": "deepseek-v4-flash",
           "method_name": "Baseline"
         },
         {
           "id": "summary",
           "method": "Summary",
+          "model": "DeepSeek-V4-Flash",
           "score": 11.31,
           "date": "2026-06-11",
           "source": "https://arxiv.org/pdf/2606.12837v2",
           "source_locator": "Table 3, p. 5; Section 3.3, p. 6",
           "source_kind": "benchmark-paper",
-          "model_id": null,
+          "model_id": "deepseek-v4-flash",
           "method_name": "Summary"
         },
         {
           "id": "discard-all-verify",
           "method": "Discard-all + Verify",
+          "model": "DeepSeek-V4-Flash",
           "score": 16.82,
           "date": "2026-06-11",
           "source": "https://arxiv.org/pdf/2606.12837v2",
           "source_locator": "Table 3, p. 5; Section 3.3, p. 6",
           "source_kind": "benchmark-paper",
-          "model_id": null,
+          "model_id": "deepseek-v4-flash",
           "method_name": "Discard-all + Verify"
         }
       ]

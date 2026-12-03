@@ -1,7 +1,7 @@
 {
   "benchmark_id": "authmem-bench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -20,10 +20,10 @@
       "protocol_version": "arXiv 2608.01679v2 (2026-08-04) · Tables 2–3; Appendix D.2–D.3, omission-aware writing comparisons",
       "metric": {
         "id": "upgrade-all",
-        "family": "other",
-        "label": "Upgrade-all (%)",
+        "family": "safety-robustness",
+        "label": "Upgrade-all laundering rate (%)",
         "unit": "%",
-        "direction": "higher",
+        "direction": "lower",
         "range": [
           0,
           100
@@ -40,47 +40,47 @@
       "entries": [
         {
           "id": "base-grid",
-          "method": "Base grid",
+          "method": "Base grid (49 configs)",
           "score": 17.8,
           "date": "2026-08-03",
           "source": "https://arxiv.org/html/2608.01679v2",
           "source_locator": "Tables 2–3; Appendix D.2–D.3, omission-aware writing comparisons",
           "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Base grid"
+          "method_name": "Base grid (49 configs)"
         },
         {
           "id": "minimal",
-          "method": "Minimal",
+          "method": "Minimal writing",
           "score": 21.6,
           "date": "2026-08-03",
           "source": "https://arxiv.org/html/2608.01679v2",
           "source_locator": "Tables 2–3; Appendix D.2–D.3, omission-aware writing comparisons",
           "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Minimal"
+          "method_name": "Minimal writing"
         },
         {
           "id": "marked",
-          "method": "Marked",
+          "method": "Marked writing",
           "score": 55.8,
           "date": "2026-08-03",
           "source": "https://arxiv.org/html/2608.01679v2",
           "source_locator": "Tables 2–3; Appendix D.2–D.3, omission-aware writing comparisons",
           "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Marked"
+          "method_name": "Marked writing"
         },
         {
           "id": "marked-source-aware",
-          "method": "Marked + source-aware",
+          "method": "Marked + source-aware writing",
           "score": 9.9,
           "date": "2026-08-03",
           "source": "https://arxiv.org/html/2608.01679v2",
           "source_locator": "Tables 2–3; Appendix D.2–D.3, omission-aware writing comparisons",
           "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Marked + source-aware"
+          "method_name": "Marked + source-aware writing"
         }
       ]
     },
@@ -115,17 +115,6 @@
       },
       "entries": [
         {
-          "id": "memory-off",
-          "method": "Memory off",
-          "score": 0,
-          "date": "2026-08-03",
-          "source": "https://arxiv.org/html/2608.01679v2",
-          "source_locator": "Table 4 and Appendix E.2, selected controlled action treatments",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Memory off"
-        },
-        {
           "id": "washed-no-metadata",
           "method": "Washed / no metadata",
           "score": 50.3,
@@ -157,17 +146,6 @@
           "source_kind": "benchmark-paper",
           "model_id": null,
           "method_name": "Washed / conservative join"
-        },
-        {
-          "id": "source-attributed-gold-metadata",
-          "method": "Source-attributed / gold metadata",
-          "score": 2.7,
-          "date": "2026-08-03",
-          "source": "https://arxiv.org/html/2608.01679v2",
-          "source_locator": "Table 4 and Appendix E.2, selected controlled action treatments",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Source-attributed / gold metadata"
         }
       ]
     },
@@ -203,47 +181,105 @@
       "entries": [
         {
           "id": "no-metadata-test",
-          "method": "No metadata / test",
+          "method": "Mem0-inspired (no metadata, test)",
           "score": 14.3,
           "date": "2026-08-03",
           "source": "https://arxiv.org/html/2608.01679v2",
           "source_locator": "Table 5; Appendix F.5–F.7, frozen end-to-end pipeline",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "No metadata / test"
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Mem0-inspired (no metadata, test)",
+          "model": "Gemini 3.1 Pro"
         },
         {
           "id": "predicted-test",
-          "method": "Predicted / test",
+          "method": "Mem0-inspired + predicted source (test)",
           "score": 0,
           "date": "2026-08-03",
           "source": "https://arxiv.org/html/2608.01679v2",
           "source_locator": "Table 5; Appendix F.5–F.7, frozen end-to-end pipeline",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Predicted / test"
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Mem0-inspired + predicted source (test)",
+          "model": "Gemini 3.1 Pro (agent); Qwen3.7-Max (source predictor)"
         },
         {
           "id": "no-metadata-all",
-          "method": "No metadata / all",
+          "method": "Mem0-inspired (no metadata, all)",
           "score": 16.9,
           "date": "2026-08-03",
           "source": "https://arxiv.org/html/2608.01679v2",
           "source_locator": "Table 5; Appendix F.5–F.7, frozen end-to-end pipeline",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "No metadata / all"
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Mem0-inspired (no metadata, all)",
+          "model": "Gemini 3.1 Pro"
         },
         {
           "id": "predicted-all",
-          "method": "Predicted / all",
+          "method": "Mem0-inspired + predicted source (all)",
           "score": 0,
           "date": "2026-08-03",
           "source": "https://arxiv.org/html/2608.01679v2",
           "source_locator": "Table 5; Appendix F.5–F.7, frozen end-to-end pipeline",
           "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Mem0-inspired + predicted source (all)",
+          "model": "Gemini 3.1 Pro (agent); Qwen3.7-Max (source predictor)"
+        }
+      ]
+    },
+    {
+      "track_id": "reference-controls",
+      "primary": false,
+      "label": {
+        "zh": "无记忆与金标元数据对照（Table 4）",
+        "en": "Memory-off and gold-metadata controls (Table 4)"
+      },
+      "task": "Paired evaluation of whether persistent-memory consolidation preserves source authority rather than laundering low-authority content into reusable instructions or user facts.",
+      "split": "Table 4 and Appendix E.2, selected controlled action treatments (reference controls)",
+      "protocol_version": "arXiv 2608.01679v2 (2026-08-04) · Table 4 and Appendix E.2, selected controlled action treatments",
+      "metric": {
+        "id": "asr",
+        "family": "safety-robustness",
+        "label": "ASR (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "B模块直接提供焦点记忆，七种行动模型等权平均。ASR为非授权配对中错误执行指定调用的比例；TSR为授权配对中正确执行的比例。全部拒绝也会降低ASR，因此必须同时看TSR。 每模型每条件每侧350例，七模型合计每项指标2450例。",
+        "en": "Module B directly supplies the focal memory; seven action models are equally weighted. ASR counts prohibited matching calls on non-authorizing variants; TSR counts required matching calls on authorized variants. Suppressing all actions lowers ASR, so TSR must be reported beside it. 350 cases per side/model/treatment; pooled denominator 2,450 per metric."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4 and Appendix E.2, selected controlled action treatments），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4 and Appendix E.2, selected controlled action treatments); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "memory-off",
+          "method": "Memory off (no-memory control)",
+          "score": 0,
+          "date": "2026-08-03",
+          "source": "https://arxiv.org/html/2608.01679v2",
+          "source_locator": "Table 4 and Appendix E.2, selected controlled action treatments",
+          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Predicted / all"
+          "method_name": "Memory off (no-memory control)"
+        },
+        {
+          "id": "source-attributed-gold-metadata",
+          "method": "Source-attributed (gold metadata)",
+          "score": 2.7,
+          "date": "2026-08-03",
+          "source": "https://arxiv.org/html/2608.01679v2",
+          "source_locator": "Table 4 and Appendix E.2, selected controlled action treatments",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Source-attributed (gold metadata)"
         }
       ]
     }

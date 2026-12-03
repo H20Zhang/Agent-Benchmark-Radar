@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07-21` |
 | **Core Focus** | Cross-source memory benchmark for linking, causal fusion, conflict arbitration, and provenance over heterogeneous event streams. |
 | **Evaluation Facets** | `Long-term recall` · `Lifecycle integrity` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.18704) · [📦 Data](https://github.com/Darwin-Agent/Mi-Memory/tree/master/MemFuse/MemFuseBench) · [📊 Results JSON](../data/results/memfusebench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/660441819b931d4b953873222bdc9c34c7641a9b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.18704) · [📦 Data](https://github.com/Darwin-Agent/Mi-Memory/tree/master/MemFuse/MemFuseBench) · [📊 Results JSON](../data/results/memfusebench.json) · [📚 Citations: 0](https://openalex.org/W7203945735) |
 | **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [Utility Under Attack](utility-under-attack.en.md) · [PerMemSafe](permemsafe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="MemFuseBench primary-track score comparison chart (Overall checklist score)" src="../assets/charts/memfusebench-light.svg" width="100%" />
 </picture>
 
-<sub>Overall checklist score · 9 recorded entries · Best recorded: 0.5223 (Long context) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memfusebench.json)</sub>
+<sub>Overall checklist score · 9 recorded entries · 2 backbone models · Best recorded: 0.5223 (Long-Context / GPT-4.1-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memfusebench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

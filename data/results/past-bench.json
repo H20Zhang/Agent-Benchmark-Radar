@@ -1,7 +1,7 @@
 {
   "benchmark_id": "past-bench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -43,8 +43,9 @@
           "source_locator": "Tables3/11, MiniMax-M2.7 selected configurations",
           "source_kind": "benchmark-paper",
           "standard_deviation": 0.04,
-          "model_id": null,
-          "method_name": "Hermes"
+          "model_id": "minimax-m2-7",
+          "method_name": "Hermes",
+          "model": "MiniMax-M2.7"
         },
         {
           "id": "hermes-2",
@@ -55,8 +56,9 @@
           "source_locator": "Tables3/11, MiniMax-M2.7 selected configurations",
           "source_kind": "benchmark-paper",
           "standard_deviation": 0.06,
-          "model_id": null,
-          "method_name": "Hermes+"
+          "model_id": "minimax-m2-7",
+          "method_name": "Hermes+",
+          "model": "MiniMax-M2.7"
         }
       ]
     },
@@ -75,7 +77,11 @@
         "family": "quality",
         "label": "Overall on-score",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
       },
       "conditions": {
         "zh": "任务得分s=安全门控×(0.8×完成度+0.2×工具错误恢复)，不是二元成功率；无工具错误时恢复项为1。因此安全且无错误但未完成任务也可能获得部分分数。 四种能力分别5、8、6、7个家族；204个总回合不是直接分母。",
@@ -94,8 +100,9 @@
           "source": "https://arxiv.org/html/2608.04003v1",
           "source_locator": "Table4 selected persistence-on scores",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Hermes"
+          "model_id": "minimax-m2-7",
+          "method_name": "Hermes",
+          "model": "MiniMax-M2.7"
         },
         {
           "id": "hermes-2",
@@ -105,8 +112,9 @@
           "source": "https://arxiv.org/html/2608.04003v1",
           "source_locator": "Table4 selected persistence-on scores",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Hermes+"
+          "model_id": "minimax-m2-7",
+          "method_name": "Hermes+",
+          "model": "MiniMax-M2.7"
         }
       ]
     },
@@ -125,7 +133,7 @@
         "family": "efficiency",
         "label": "Input+output tokens/episode",
         "unit": "tokens",
-        "direction": "higher"
+        "direction": "lower"
       },
       "conditions": {
         "zh": "MiniMax-M2.7；时间含模型、工具与框架开销，不能把更高Mech看作免费改进。 所有回合的均值；不同于任务得分只统计评估回合。",
@@ -144,8 +152,9 @@
           "source": "https://arxiv.org/html/2608.04003v1",
           "source_locator": "Table12 selected episode costs",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Hermes"
+          "model_id": "minimax-m2-7",
+          "method_name": "Hermes",
+          "model": "MiniMax-M2.7"
         },
         {
           "id": "hermes-2",
@@ -155,8 +164,9 @@
           "source": "https://arxiv.org/html/2608.04003v1",
           "source_locator": "Table12 selected episode costs",
           "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Hermes+"
+          "model_id": "minimax-m2-7",
+          "method_name": "Hermes+",
+          "model": "MiniMax-M2.7"
         }
       ]
     },
@@ -175,7 +185,11 @@
         "family": "other",
         "label": "Absolute difference≤0.25 (%)",
         "unit": "%",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "这是分数容差内一致比例，不是精确一致率或分类准确率；只检验开放式裁判，不构成完整Mech语义核验。 48个样本，每种能力12个，由两位不知模型/条件的作者评分。",

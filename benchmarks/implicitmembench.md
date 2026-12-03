@@ -15,9 +15,19 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-04-09†` |
 | **核心考察** | 干扰之后，模型能否在首次尝试中自动表现出已学程序、启动效应或条件联结。 |
 | **评测维度** | `长期召回` · `用户状态与个性化` · `代码与研究仓库` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.1301/) · [💻 代码](https://github.com/qinchonghanzuibang/ImplicitMemBench) · [📦 数据](https://huggingface.co/datasets/J017athan/ImplicitMemBench) · [📊 结构化结果 JSON](../data/results/implicitmembench.json) · [📚 引用 4](https://www.semanticscholar.org/paper/86a759efe844ee45c11a69226b1478fee2bf1238) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.1301/) · [💻 代码](https://github.com/qinchonghanzuibang/ImplicitMemBench) · [📦 数据](https://huggingface.co/datasets/J017athan/ImplicitMemBench) · [📊 结构化结果 JSON](../data/results/implicitmembench.json) · [📚 引用 5](https://openalex.org/W7166817630) |
 | **相关评测** | [MemoryArena](memoryarena.md) · [InMind](inmind.md) · [LoCoMo-Plus](locomo-plus.md) · [MEMPROBE](memprobe.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/implicitmembench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/implicitmembench-light.svg" />
+  <img alt="ImplicitMemBench 主轨道成绩对比图（Mixed overall score (0–100), not accuracy）" src="../assets/charts/implicitmembench-light.svg" width="100%" />
+</picture>
+
+<sub>Mixed overall score (0–100), not accuracy · 70 条已记录结果 · 17 个骨干模型 · 已记录最佳：65.3（直连 · DeepSeek-R1） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/implicitmembench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本

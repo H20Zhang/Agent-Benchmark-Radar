@@ -1,39 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="197" viewBox="0 0 840 197" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-q2d-web-light-title chart-q2d-web-light-desc">
-  <title id="chart-q2d-web-light-title">Q2D-Web — nDCG@10</title>
-  <desc id="chart-q2d-web-light-desc">3 recorded entries (higher is better), showing top 3. Paper snapshot; not an exhaustive leaderboard.</desc>
-  <rect x="0.5" y="0.5" width="839" height="196" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="18" y="27" fill="#0F172A" font-size="14" font-weight="700">Q2D-Web<tspan fill="#475569" font-size="12" font-weight="500"> · nDCG@10</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="227" viewBox="0 0 840 227" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-q2d-web-light-title chart-q2d-web-light-desc">
+  <title id="chart-q2d-web-light-title">Q2D-Web — Full Recall@1000 (%)</title>
+  <desc id="chart-q2d-web-light-desc">4 recorded entries (higher is better), showing top 4. Paper snapshot; not an exhaustive leaderboard.</desc>
+  <rect x="0.5" y="0.5" width="839" height="226" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="18" y="27" fill="#0F172A" font-size="14" font-weight="700">Q2D-Web<tspan fill="#475569" font-size="12" font-weight="500"> · Full Recall@1000 (%)</tspan></text>
   <rect x="619" y="12" width="115" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
   <text x="676.5" y="25.3" fill="#047857" font-size="10" font-weight="700" text-anchor="middle">Higher is better ↑</text>
   <rect x="742" y="12" width="80" height="20" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
   <g font-size="10.5" font-weight="600"><rect x="18" y="41.5" width="8.5" height="8.5" rx="2.5" fill="#64748B"/><text x="31" y="49.5" fill="#475569">Other</text></g>
   <line x1="18" y1="58" x2="822" y2="58" stroke="#E2E8F0" stroke-width="1"/>
-  <line x1="517.5" y1="66" x2="517.5" y2="152" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
-  <line x1="735.0" y1="66" x2="735.0" y2="152" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="517.5" y1="66" x2="517.5" y2="182" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="735.0" y1="66" x2="735.0" y2="182" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
   <g fill="#F1F5F9">
     <rect x="300" y="71" width="435" height="16" rx="4"/>
     <rect x="300" y="101" width="435" height="16" rx="4"/>
     <rect x="300" y="131" width="435" height="16" rx="4"/>
+    <rect x="300" y="161" width="435" height="16" rx="4"/>
   </g>
   <g>
-    <rect x="300.0" y="71" width="395.5" height="16" rx="4" fill="#64748B" fill-opacity="0.96"/>
-    <rect x="300.0" y="101" width="382.1" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
-    <rect x="300.0" y="131" width="252.6" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
+    <rect x="300.0" y="71" width="300.6" height="16" rx="4" fill="#64748B" fill-opacity="0.96"/>
+    <rect x="300.0" y="101" width="298.3" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
+    <rect x="300.0" y="131" width="280.7" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
+    <rect x="300.0" y="161" width="194.7" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
   </g>
   <g font-size="11.2">
-    <text x="18" y="83" fill="#0F172A" font-weight="700">Nemotron-3-Embed-8B</text>
-    <text x="18" y="113" fill="#475569" font-weight="600">pplx-embed-v1-4b</text>
-    <text x="18" y="143" fill="#475569" font-weight="600">BM25-tantivy</text>
+    <text x="18" y="83" fill="#0F172A" font-weight="700">pplx-embed-v1-4b</text>
+    <text x="18" y="113" fill="#475569" font-weight="600">Nemotron-3-Embed-8B</text>
+    <text x="18" y="143" fill="#475569" font-weight="600">Qwen3-Embedding-8B</text>
+    <text x="18" y="173" fill="#475569" font-weight="600">BM25-tantivy</text>
   </g>
   <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
-    <text x="782.0" y="25.3" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">3 recorded</text>
+    <text x="782.0" y="25.3" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">4 recorded</text>
     <g font-size="11.5" text-anchor="end">
-      <text x="822" y="83" fill="#0F172A" font-weight="700">47.44</text>
-      <text x="822" y="113" fill="#475569" font-weight="600">45.84</text>
-      <text x="822" y="143" fill="#475569" font-weight="600">30.3</text>
+      <text x="822" y="83" fill="#0F172A" font-weight="700">69.11%</text>
+      <text x="822" y="113" fill="#475569" font-weight="600">68.58%</text>
+      <text x="822" y="143" fill="#475569" font-weight="600">64.53%</text>
+      <text x="822" y="173" fill="#475569" font-weight="600">44.77%</text>
     </g>
-    <g fill="#64748B" font-size="9.2" font-weight="500"><text x="300.0" y="164.5" text-anchor="start">0</text><text x="517.5" y="164.5" text-anchor="middle">26.1</text><text x="735.0" y="164.5" text-anchor="end">52.2</text></g>
+    <g fill="#64748B" font-size="9.2" font-weight="500"><text x="300.0" y="194.5" text-anchor="start">0%</text><text x="517.5" y="194.5" text-anchor="middle">50%</text><text x="735.0" y="194.5" text-anchor="end">100%</text></g>
   </g>
-  <line x1="18" y1="171" x2="822" y2="171" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="18" y="187" fill="#64748B" font-size="9.8" font-weight="500">Paper snapshot · Table 3, full corpus Combined columns · Not an exhaustive leaderboard</text>
+  <line x1="18" y1="201" x2="822" y2="201" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="18" y="217" fill="#64748B" font-size="9.8" font-weight="500">Paper snapshot · Table 3, full corpus Combined Recall@1000 · Not an exhaustive leaderboard</text>
 </svg>

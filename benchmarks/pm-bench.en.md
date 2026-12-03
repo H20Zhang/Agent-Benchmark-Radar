@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07-14†` |
 | **Core Focus** | Prospective-memory benchmark testing whether agents maintain delayed user intentions and execute them at the correct future cue while continuing ongoing activities. |
 | **Evaluation Facets** | `Long-term recall` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.12385) · [📊 Results JSON](../data/results/pm-bench.json) · [📚 Citations: 9](https://www.semanticscholar.org/paper/94664cfa4222d559cd73a0fc936a1ec1adbd8677) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.12385) · [📊 Results JSON](../data/results/pm-bench.json) · [📚 Citations: 12](https://openalex.org/W7168413016) |
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [AMA-Bench](ama-bench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="PM-Bench primary-track score comparison chart (Macro Set-F1 (%))" src="../assets/charts/pm-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Macro Set-F1 (%) · 12 recorded entries · 3 backbone models · Best recorded: 65.1% (Heartbeat (optional)) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/pm-bench.json)</sub>
+<sub>Macro Set-F1 (%) · 21 recorded entries · 3 backbone models · Best recorded: 65.1% (Heartbeat (optional)) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/pm-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🏛️ Foundation · `2018-10†` |
 | **Core Focus** | A foundational cross-domain text-to-SQL benchmark requiring generalization to unseen database schemas and complex multi-table SQL. |
 | **Evaluation Facets** | `Text-to-SQL` · `Data understanding and exploration` · `Databases and tables` · `Code and research workspaces` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/D18-1425/) · [📊 Results JSON](../data/results/spider.json) · [📚 Citations: 2,500](https://www.semanticscholar.org/paper/8e773b1840b894603c06b677a0f15ebcf0f26378) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/D18-1425/) · [📊 Results JSON](../data/results/spider.json) · [📚 Citations: 2,355](https://openalex.org/W2890431379) |
 | **Related Benchmarks** | [Spider 2.0](spider-2.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [WikiSQL](wikisql.en.md) · [DS-1000](ds-1000.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="Spider primary-track score comparison chart (Execution accuracy)" src="../assets/charts/spider-light.svg" width="100%" />
 </picture>
 
-<sub>Execution accuracy (%) · 10 recorded entries · 1 backbone model · Best recorded: 91.2% (MiniSeek) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/spider.json)</sub>
+<sub>Execution accuracy (%) · 16 recorded entries · 5 backbone models · Best recorded: 91.2% (MiniSeek) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/spider.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -15,8 +15,8 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08†` |
 | **Core Focus** | Evaluates agents that must compose executable APIs, document retrieval, multi-hop reasoning, and natural-language tool-use policies. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Documents and corpora` · `Databases and tables` · `Multi-source and heterogeneous data` · `Retrieval quality` · `Execution success` · `Trajectory quality` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.12282) · [💻 Code](https://github.com/IBM/VAKRA) · [📦 Data](https://huggingface.co/datasets/ibm-research/VAKRA) · [📊 Results JSON](../data/results/vakra.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/550f6ebd4d60d5e5bb1be68330362c4314971dcd) |
-| **Related Benchmarks** | [AgenticRAGTracer](agenticragtracer.en.md) · [T²-RAGBench](t2-ragbench.en.md) · [SearchAuditBench](searchauditbench.en.md) · [BRIGHT](bright.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.12282) · [💻 Code](https://github.com/IBM/VAKRA) · [📦 Data](https://huggingface.co/datasets/ibm-research/VAKRA) · [📊 Results JSON](../data/results/vakra.json) · [📚 Citations: 0](https://openalex.org/W7202344962) |
+| **Related Benchmarks** | [AgenticRAGTracer](agenticragtracer.en.md) · [T²-RAGBench](t2-ragbench.en.md) · [AutoRAGBench](autoragbench.en.md) · [SearchAuditBench](searchauditbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="VAKRA primary-track score comparison chart (SEL (%))" src="../assets/charts/vakra-light.svg" width="100%" />
 </picture>
 
-<sub>SEL (%) · 5 recorded entries · 3 backbone models · Best recorded: 51% (Direct · GPT-5.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/vakra.json)</sub>
+<sub>SEL (%) · 8 recorded entries · 3 backbone models · Best recorded: 51% (LangGraph ReAct (MCP) / GPT-5.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/vakra.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-02-06†` |
 | **Core Focus** | Evaluates general information-seeking assistants on human-authored stable and live web queries with structured answers and complete human search trajectories. |
 | **Evaluation Facets** | `Reasoning-intensive retrieval` · `Iterative agentic search` · `Live and evolving corpora` · `Trajectory diagnosis` · `Web and live search` · `Databases and tables` · `Multi-source and heterogeneous data` · `Answer quality` · `Trajectory quality` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.08543) · [💻 Code](https://github.com/RUC-NLPIR/GISA) · [📦 Data](https://huggingface.co/datasets/RUC-NLPIR/GISA) · [📊 Results JSON](../data/results/gisa.json) · [📚 Citations: 7](https://www.semanticscholar.org/paper/85dbc02766ab1e47b63a4422e5392694fe31e49f) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.08543) · [💻 Code](https://github.com/RUC-NLPIR/GISA) · [📦 Data](https://huggingface.co/datasets/RUC-NLPIR/GISA) · [📊 Results JSON](../data/results/gisa.json) · [📚 Citations: 11](https://openalex.org/W7128510489) |
 | **Related Benchmarks** | [MERRIN](merrin.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [MC-Search](mc-search.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="GISA primary-track score comparison chart (Overall EM)" src="../assets/charts/gisa-light.svg" width="100%" />
 </picture>
 
-<sub>Overall EM (%) · 4 recorded entries · Best recorded: 19.3% (Thinking) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/gisa.json)</sub>
+<sub>Overall EM (%) · 4 recorded entries · 1 backbone model · Best recorded: 19.3% (ReAct (thinking) / Claude Sonnet 4.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/gisa.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

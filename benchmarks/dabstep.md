@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · ↗ 过渡 (Transition) · `2025-06-30†` |
 | **核心考察** | 结合交易数据、业务文档与领域规则完成多步金融分析。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `文档与语料库` · `代码与研究仓库` · `多源与异构数据` · `回答质量` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.23719) · [📦 数据](https://huggingface.co/datasets/adyen/DABstep) · [🏆 榜单](https://huggingface.co/spaces/adyen/DABstep) · [📊 结构化结果 JSON](../data/results/dabstep.json) · [📚 引用 59](https://www.semanticscholar.org/paper/7706de6db48c21e19895fb2907359aeb2c450476) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.23719) · [📦 数据](https://huggingface.co/datasets/adyen/DABstep) · [🏆 榜单](https://huggingface.co/spaces/adyen/DABstep) · [📊 结构化结果 JSON](../data/results/dabstep.json) · [📚 引用 75](https://openalex.org/W4416519583) |
 | **相关评测** | [Spider 2.0](spider-2.md) · [DataSciBench](datascibench.md) · [KramaBench](kramabench.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="DABstep 主轨道成绩对比图（Hard accuracy）" src="../assets/charts/dabstep-light.svg" width="100%" />
 </picture>
 
-<sub>Hard accuracy (%) · 6 条已记录结果 · 3 个骨干模型 · 已记录最佳：14.55%（Reasoning baseline / o4-mini） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/dabstep.json)</sub>
+<sub>Hard accuracy (%) · 54 条已记录结果 · 24 个骨干模型 · 已记录最佳：89.95%（NVIDIA KGMON (NeMo Agent Toolkit) Data Explorer / Claude Haiku 4.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/dabstep.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -1,7 +1,7 @@
 {
   "benchmark_id": "beam",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -23,7 +23,11 @@
         "family": "other",
         "label": "Reported mixed-metric average (unitless)",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
       },
       "conditions": {
         "zh": "以下摘选 v1 的事实行。Average 对十个能力分数取平均，其中九个汇总原子条件得分，一个使用事件排序相关系数。每段对话贡献二十题，但各长度组题数未列出，评判模型也未说明。",
@@ -36,27 +40,29 @@
       "entries": [
         {
           "id": "llama-light500",
-          "method": "Llama-4-Maverick-fp8 / LIGHT / 500K",
+          "method": "LIGHT",
+          "model": "Llama 4 Maverick",
           "score": 0.359,
-          "date": "2025-10-01",
+          "date": "2025-10-31",
           "source": "https://arxiv.org/pdf/2510.27246v1",
           "source_locator": "Table 1, p.8",
-          "source_kind": "benchmark-paper",
-          "conditions": "Key–value index, filtered scratchpad, recent turns",
+          "conditions": "Key–value index, filtered scratchpad, recent turns (Llama-4-Maverick-fp8)",
           "model_id": "llama-4-maverick",
-          "method_name": "LIGHT · 500K"
+          "method_name": "LIGHT",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "llama-rag500",
-          "method": "Llama-4-Maverick-fp8 / RAG / 500K",
+          "method": "RAG",
+          "model": "Llama 4 Maverick",
           "score": 0.33,
-          "date": "2025-10-01",
+          "date": "2025-10-31",
           "source": "https://arxiv.org/pdf/2510.27246v1",
           "source_locator": "Table 1, p.8",
-          "source_kind": "benchmark-paper",
-          "conditions": "Top-5 raw dialogue pairs; same BGE embedder",
+          "conditions": "Top-5 raw dialogue pairs; BGE-small-en-v1.5",
           "model_id": "llama-4-maverick",
-          "method_name": "RAG · 500K"
+          "method_name": "RAG",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -75,7 +81,11 @@
         "family": "other",
         "label": "Reported mixed-metric average (unitless)",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
       },
       "conditions": {
         "zh": "以下摘选 v1 的事实行。Average 对十个能力分数取平均，其中九个汇总原子条件得分，一个使用事件排序相关系数。每段对话贡献二十题，但各长度组题数未列出，评判模型也未说明。",
@@ -88,51 +98,163 @@
       "entries": [
         {
           "id": "llama-light10m",
-          "method": "Llama-4-Maverick-fp8 / LIGHT / 10M",
+          "method": "LIGHT",
+          "model": "Llama 4 Maverick",
           "score": 0.266,
-          "date": "2025-10-01",
+          "date": "2025-10-31",
           "source": "https://arxiv.org/pdf/2510.27246v1",
           "source_locator": "Table 1, p.8",
-          "source_kind": "benchmark-paper",
-          "conditions": "Key–value index, filtered scratchpad, recent turns",
+          "conditions": "Key–value index, filtered scratchpad, recent turns (Llama-4-Maverick-fp8)",
           "model_id": "llama-4-maverick",
-          "method_name": "LIGHT · 10M"
+          "method_name": "LIGHT",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "llama-rag10m",
-          "method": "Llama-4-Maverick-fp8 / RAG / 10M",
+          "method": "RAG",
+          "model": "Llama 4 Maverick",
           "score": 0.249,
-          "date": "2025-10-01",
+          "date": "2025-10-31",
           "source": "https://arxiv.org/pdf/2510.27246v1",
           "source_locator": "Table 1, p.8",
-          "source_kind": "benchmark-paper",
-          "conditions": "Top-5 raw dialogue pairs; same BGE embedder",
+          "conditions": "Top-5 raw dialogue pairs; BGE-small-en-v1.5",
           "model_id": "llama-4-maverick",
-          "method_name": "RAG · 10M"
-        },
-        {
-          "id": "gemini-light10m",
-          "method": "Gemini-2.0-flash / LIGHT / 10M",
-          "score": 0.192,
-          "date": "2025-10-01",
-          "source": "https://arxiv.org/pdf/2510.27246v1",
-          "source_locator": "Table 1, p.8",
-          "source_kind": "benchmark-paper",
-          "conditions": "Key–value index, filtered scratchpad, recent turns",
-          "model_id": "gemini-2-0-flash",
-          "method_name": "LIGHT · 10M"
+          "method_name": "RAG",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gemini-rag10m",
-          "method": "Gemini-2.0-flash / RAG / 10M",
+          "method": "RAG",
+          "model": "Gemini 2.0 Flash",
           "score": 0.216,
-          "date": "2025-10-01",
+          "date": "2025-10-31",
           "source": "https://arxiv.org/pdf/2510.27246v1",
           "source_locator": "Table 1, p.8",
-          "source_kind": "benchmark-paper",
-          "conditions": "Top-5 raw dialogue pairs; same BGE embedder",
+          "conditions": "Top-5 raw dialogue pairs; BGE-small-en-v1.5",
           "model_id": "gemini-2-0-flash",
-          "method_name": "RAG · 10M"
+          "method_name": "RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gemini-light10m",
+          "method": "LIGHT",
+          "model": "Gemini 2.0 Flash",
+          "score": 0.192,
+          "date": "2025-10-31",
+          "source": "https://arxiv.org/pdf/2510.27246v1",
+          "source_locator": "Table 1, p.8",
+          "conditions": "Key–value index, filtered scratchpad, recent turns",
+          "model_id": "gemini-2-0-flash",
+          "method_name": "LIGHT",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "amb-live-2026-11-500k-gemini31pro",
+      "primary": false,
+      "label": {
+        "zh": "BEAM 500K · AMB 第三方评测（2026-11 · Gemini 3.1 Pro）",
+        "en": "BEAM 500K · AMB third-party run (2026-11 · Gemini 3.1 Pro)"
+      },
+      "task": "Long-horizon conversational memory across 10 abilities (500K bucket, 700 queries)",
+      "split": "BEAM 500K · 700 queries",
+      "protocol_version": "third-party-amb-2026-11-24-gemini31pro-gemini25flashlite-judge",
+      "metric": {
+        "id": "amb-accuracy",
+        "family": "accuracy",
+        "label": "AMB accuracy (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "hindsight-500k-gemini31pro",
+          "method": "Hindsight",
+          "model": "Gemini 3.1 Pro",
+          "score": 0.7112,
+          "date": "2026-11-24",
+          "source": "https://github.com/hindsightai/hindsight-benchmarks/blob/254f8ca48e3d2b4cbb5d5ac73d567044459a7278/visualizer/lib/benchmarks.json",
+          "conditions": "AMB commit 9905feb; single-query mode; Gemini 3.1 Pro answerer; Gemini 2.5 Flash-Lite judge",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Hindsight",
+          "source_kind": "third-party-audit"
+        }
+      ]
+    },
+    {
+      "track_id": "amb-live-2026-11-1m-gemini31pro",
+      "primary": false,
+      "label": {
+        "zh": "BEAM 1M · AMB 第三方评测（2026-11 · Gemini 3.1 Pro）",
+        "en": "BEAM 1M · AMB third-party run (2026-11 · Gemini 3.1 Pro)"
+      },
+      "task": "Long-horizon conversational memory across 10 abilities (1M bucket, 700 queries)",
+      "split": "BEAM 1M · 700 queries",
+      "protocol_version": "third-party-amb-2026-11-24-gemini31pro-gemini25flashlite-judge",
+      "metric": {
+        "id": "amb-accuracy",
+        "family": "accuracy",
+        "label": "AMB accuracy (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "hindsight-1m-gemini31pro",
+          "method": "Hindsight",
+          "model": "Gemini 3.1 Pro",
+          "score": 0.7386,
+          "date": "2026-11-24",
+          "source": "https://github.com/hindsightai/hindsight-benchmarks/blob/254f8ca48e3d2b4cbb5d5ac73d567044459a7278/visualizer/lib/benchmarks.json",
+          "conditions": "AMB commit 9905feb; single-query mode; Gemini 3.1 Pro answerer; Gemini 2.5 Flash-Lite judge",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Hindsight",
+          "source_kind": "third-party-audit"
+        }
+      ]
+    },
+    {
+      "track_id": "amb-live-2026-11-10m-gemini31pro",
+      "primary": false,
+      "label": {
+        "zh": "BEAM 10M · AMB 第三方评测（2026-11 · Gemini 3.1 Pro）",
+        "en": "BEAM 10M · AMB third-party run (2026-11 · Gemini 3.1 Pro)"
+      },
+      "task": "Long-horizon conversational memory across 10 abilities (10M bucket, 200 queries)",
+      "split": "BEAM 10M · 200 queries",
+      "protocol_version": "third-party-amb-2026-11-24-gemini31pro-gemini25flashlite-judge",
+      "metric": {
+        "id": "amb-accuracy",
+        "family": "accuracy",
+        "label": "AMB accuracy (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "hindsight-10m-gemini31pro",
+          "method": "Hindsight",
+          "model": "Gemini 3.1 Pro",
+          "score": 0.6408,
+          "date": "2026-11-24",
+          "source": "https://github.com/hindsightai/hindsight-benchmarks/blob/254f8ca48e3d2b4cbb5d5ac73d567044459a7278/visualizer/lib/benchmarks.json",
+          "conditions": "AMB commit 9905feb; single-query mode; Gemini 3.1 Pro answerer; Gemini 2.5 Flash-Lite judge",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Hindsight",
+          "source_kind": "third-party-audit"
         }
       ]
     }

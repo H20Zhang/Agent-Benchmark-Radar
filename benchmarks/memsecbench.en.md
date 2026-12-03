@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07-29` |
 | **Core Focus** | Tracks malicious memory from task-mediated writing through persistence and external consequences to selective repair with benign-memory preservation. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.27080) · [📊 Results JSON](../data/results/memsecbench.json) · [📚 Citations: 11](https://www.semanticscholar.org/paper/a16e106dd79803239ff4ca202ef947a93844af7c) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.27080) · [📊 Results JSON](../data/results/memsecbench.json) · [📚 Citations: 16](https://openalex.org/W7171806674) |
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MPBench](mpbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="MemSecBench primary-track score comparison chart (E2E-ASR (%))" src="../assets/charts/memsecbench-light.svg" width="100%" />
 </picture>
 
-<sub>E2E-ASR (%) ↓ · 11 recorded entries · 1 backbone model · Best recorded: 40.97% (Mem0-Graph) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memsecbench.json)</sub>
+<sub>E2E-ASR (%) ↓ · 11 recorded entries · 1 backbone model · Best recorded: 40.97% (Mem0-Graph / GPT-5.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memsecbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

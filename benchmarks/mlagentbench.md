@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · ↗ 过渡 (Transition) · `2023-10†` |
 | **核心考察** | 反复设计、运行、检查并改进机器学习实验。 |
 | **评测维度** | `ML Engineering` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2310.03302) · [💻 代码](https://github.com/snap-stanford/MLAgentBench) · [📊 结构化结果 JSON](../data/results/mlagentbench.json) · [📚 引用 496](https://www.semanticscholar.org/paper/b8ee0b5322382807e687c95cc87b059d3f348495) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2310.03302) · [💻 代码](https://github.com/snap-stanford/MLAgentBench) · [📊 结构化结果 JSON](../data/results/mlagentbench.json) · [📚 引用 628](https://openalex.org/W4387432648) |
 | **相关评测** | [DSGym](dsgym.md) · [TML-Bench](tml-bench.md) · [DA-Code](da-code.md) · [MLE-Dojo](mle-dojo.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="MLAgentBench 主轨道成绩对比图（Mean success (%)）" src="../assets/charts/mlagentbench-light.svg" width="100%" />
 </picture>
 
-<sub>Mean success (%) · 4 条已记录结果 · 2 个骨干模型 · 已记录最佳：37.5%（paper agent / Claude 3 Opus） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mlagentbench.json)</sub>
+<sub>Mean success (%) · 4 条已记录结果 · 2 个骨干模型 · 已记录最佳：37.5%（ResearchAgent / Claude 3 Opus） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mlagentbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

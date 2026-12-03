@@ -1,7 +1,7 @@
 {
   "benchmark_id": "mle-bench",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-09-02",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "official-main-all-any-medal",
@@ -12,7 +12,7 @@
       },
       "task": "Autonomous machine-learning engineering across Kaggle competitions",
       "split": "split75 / All · 75 competitions",
-      "protocol_version": "official-main-leaderboard-snapshot-2026-09-02; excludes Additional Leaderboard Submissions with test-set feedback",
+      "protocol_version": "official-main-leaderboard-snapshot-2026-12-03 (submissions paused 2026-04-24); excludes Additional Leaderboard Submissions with test-set feedback",
       "metric": {
         "id": "any-medal-percentage",
         "family": "success-rate",
@@ -78,6 +78,259 @@
           "source": "https://github.com/openai/mle-bench",
           "model_id": "gemini-3-pro",
           "method_name": "PiEvolve",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "famou-agent20-gemini25pro",
+          "method": "Famou-Agent 2.0",
+          "model": "Gemini-2.5-Pro",
+          "score": 59.56,
+          "date": "2025-12-27",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Famou-Agent 2.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ml-master20-deepseek-v32",
+          "method": "ML-Master 2.0",
+          "model": "DeepSeek-V3.2-Speciale",
+          "score": 56.44,
+          "date": "2025-12-16",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "deepseek-v3-2",
+          "method_name": "ML-Master 2.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "cair-mars-gemini3pro",
+          "method": "CAIR MARS",
+          "model": "Gemini-3-Pro-Preview",
+          "score": 56.0,
+          "date": "2026-01-25",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gemini-3-pro",
+          "method_name": "CAIR MARS",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pievolve-12h-gemini3pro",
+          "method": "PiEvolve (12h)",
+          "model": "Gemini-3-Pro-Preview",
+          "score": 52.0,
+          "date": "2026-01-05",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gemini-3-pro",
+          "method_name": "PiEvolve (12h)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "leeroo-gemini3pro",
+          "method": "Leeroo",
+          "model": "Gemini-3-Pro-Preview",
+          "score": 50.67,
+          "date": "2025-12-07",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gemini-3-pro",
+          "method_name": "Leeroo",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "thesis-gpt5-codex",
+          "method": "Thesis",
+          "model": "gpt-5-codex",
+          "score": 48.44,
+          "date": "2025-11-10",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gpt-5-codex",
+          "method_name": "Thesis",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "cair-mlestar-pro15-gemini25pro",
+          "method": "CAIR MLE-STAR-Pro-1.5",
+          "model": "Gemini-2.5-Pro",
+          "score": 44.0,
+          "date": "2025-11-25",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "CAIR MLE-STAR-Pro-1.5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "famou-agent-gemini25pro",
+          "method": "Famou-Agent",
+          "model": "Gemini-2.5-Pro",
+          "score": 43.56,
+          "date": "2025-10-10",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Famou-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "operand-ensemble-gpt5",
+          "method": "Operand ensemble",
+          "model": "GPT-5 (low verbosity/effort)",
+          "score": 39.56,
+          "date": "2025-10-06",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gpt-5",
+          "method_name": "Operand ensemble",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "cair-mlestar-pro10-gemini25pro",
+          "method": "CAIR MLE-STAR-Pro-1.0",
+          "model": "Gemini-2.5-Pro",
+          "score": 38.67,
+          "date": "2025-11-03",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "CAIR MLE-STAR-Pro-1.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "internagent-deepseek-r1",
+          "method": "InternAgent",
+          "model": "DeepSeek-R1",
+          "score": 36.44,
+          "date": "2025-09-12",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "deepseek-r1",
+          "method_name": "InternAgent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rd-agent-gpt5",
+          "method": "R&D-Agent",
+          "model": "GPT-5",
+          "score": 35.11,
+          "date": "2025-09-26",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gpt-5",
+          "method_name": "R&D-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "neo-multi-agent",
+          "method": "Neo multi-agent",
+          "model": "undisclosed",
+          "score": 34.22,
+          "date": "2025-07-28",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": null,
+          "method_name": "Neo multi-agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "aira-dojo-o3",
+          "method": "AIRA-dojo",
+          "model": "o3",
+          "score": 31.6,
+          "date": "2025-05-15",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "o3",
+          "method_name": "AIRA-dojo",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rd-agent-o3-gpt41",
+          "method": "R&D-Agent",
+          "model": "o3 + GPT-4.1",
+          "score": 30.22,
+          "date": "2025-08-15",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": null,
+          "method_name": "R&D-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ml-master-deepseek-r1",
+          "method": "ML-Master",
+          "model": "DeepSeek-R1",
+          "score": 29.33,
+          "date": "2025-06-17",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "deepseek-r1",
+          "method_name": "ML-Master",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rd-agent-o1-preview",
+          "method": "R&D-Agent",
+          "model": "o1-preview",
+          "score": 22.4,
+          "date": "2025-05-14",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "o1-preview",
+          "method_name": "R&D-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "aide-o1-preview",
+          "method": "AIDE",
+          "model": "o1-preview",
+          "score": 17.12,
+          "date": "2024-10-08",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "o1-preview",
+          "method_name": "AIDE",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "aide-gpt4o",
+          "method": "AIDE",
+          "model": "GPT-4o-2024-08-06",
+          "score": 8.63,
+          "date": "2024-10-08",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gpt-4o",
+          "method_name": "AIDE",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "aide-claude35-sonnet",
+          "method": "AIDE",
+          "model": "Claude-3.5-Sonnet-20240620",
+          "score": 7.56,
+          "date": "2024-10-08",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "AIDE",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "openhands-gpt4o",
+          "method": "OpenHands",
+          "model": "GPT-4o-2024-08-06",
+          "score": 4.89,
+          "date": "2024-10-08",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gpt-4o",
+          "method_name": "OpenHands",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "aide-llama31-405b",
+          "method": "AIDE",
+          "model": "Llama-3.1-405B-Instruct",
+          "score": 3.33,
+          "date": "2024-10-08",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "llama-3-1-405b",
+          "method_name": "AIDE",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "mlab-gpt4o",
+          "method": "MLAB",
+          "model": "GPT-4o-2024-08-06",
+          "score": 1.6,
+          "date": "2024-10-08",
+          "source": "https://github.com/openai/mle-bench",
+          "model_id": "gpt-4o",
+          "method_name": "MLAB",
           "source_kind": "official-leaderboard"
         }
       ]

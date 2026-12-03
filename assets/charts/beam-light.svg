@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="174" viewBox="0 0 840 174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-beam-light-title chart-beam-light-desc">
   <title id="chart-beam-light-title">BEAM — Reported mixed-metric average (unitless)</title>
-  <desc id="chart-beam-light-desc">2 recorded entries (higher is better), showing top 2. Paper snapshot; not an exhaustive leaderboard.</desc>
+  <desc id="chart-beam-light-desc">2 recorded entries (higher is better), showing top 2. Verified snapshot; not an exhaustive leaderboard.</desc>
   <rect x="0.5" y="0.5" width="839" height="173" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
   <text x="18" y="27" fill="#0F172A" font-size="14" font-weight="700">BEAM<tspan fill="#475569" font-size="12" font-weight="500"> · Reported mixed-metric average (unitless)</tspan></text>
   <rect x="619" y="12" width="115" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
@@ -15,24 +15,24 @@
     <rect x="300" y="101" width="435" height="16" rx="4"/>
   </g>
   <g>
-    <rect x="300.0" y="71" width="395.5" height="16" rx="4" fill="#64748B" fill-opacity="0.96"/>
-    <rect x="300.0" y="101" width="363.5" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
+    <rect x="300.0" y="71" width="156.2" height="16" rx="4" fill="#64748B" fill-opacity="0.96"/>
+    <rect x="300.0" y="101" width="143.6" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
   </g>
   <g font-size="11.2">
-    <text x="18" y="83" fill="#0F172A" font-weight="700">LIGHT · 500K<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Llama 4 Maverick</tspan></text>
-    <text x="18" y="113" fill="#475569" font-weight="600">RAG · 500K<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Llama 4 Maverick</tspan></text>
+    <text x="18" y="83" fill="#0F172A" font-weight="700">LIGHT<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Llama 4 Maverick</tspan></text>
+    <text x="18" y="113" fill="#475569" font-weight="600">RAG<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Llama 4 Maverick</tspan></text>
   </g>
-  <line x1="695.5" y1="64" x2="695.5" y2="125" stroke="#E11D48" stroke-width="1.35" stroke-dasharray="3.5 2.5" stroke-opacity="0.88"/>
-  <rect x="642.0" y="125" width="93" height="17" rx="8.5" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
+  <line x1="456.2" y1="64" x2="456.2" y2="125" stroke="#E11D48" stroke-width="1.35" stroke-dasharray="3.5 2.5" stroke-opacity="0.88"/>
+  <rect x="409.7" y="125" width="93" height="17" rx="8.5" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
   <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
     <text x="782.0" y="25.3" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">2 recorded</text>
     <g font-size="11.5" text-anchor="end">
       <text x="822" y="83" fill="#0F172A" font-weight="700">0.359</text>
       <text x="822" y="113" fill="#475569" font-weight="600">0.33</text>
     </g>
-    <text x="688.5" y="136.8" fill="#BE123C" font-size="9.5" font-weight="600" text-anchor="middle">Launch: 0.359</text>
-    <g fill="#64748B" font-size="9.2" font-weight="500"><text x="300.0" y="137" text-anchor="start">0</text><text x="517.5" y="137" text-anchor="middle">0.2</text></g>
+    <text x="456.2" y="136.8" fill="#BE123C" font-size="9.5" font-weight="600" text-anchor="middle">Launch: 0.359</text>
+    <g fill="#64748B" font-size="9.2" font-weight="500"><text x="300.0" y="137" text-anchor="start">0</text><text x="517.5" y="137" text-anchor="middle">0.5</text><text x="735.0" y="137" text-anchor="end">1</text></g>
   </g>
   <line x1="18" y1="148" x2="822" y2="148" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="18" y="164" fill="#64748B" font-size="9.8" font-weight="500">Paper snapshot · BEAM v1 500K bucket; mean over 10 abilities; bucket question count unstated · Not an exhaustive leaderboard</text>
+  <text x="18" y="164" fill="#64748B" font-size="9.8" font-weight="500">Verified snapshot · BEAM v1 500K bucket; mean over 10 abilities; bucket question count unstated · Not an exhaustive leaderboard</text>
 </svg>

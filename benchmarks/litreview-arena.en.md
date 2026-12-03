@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-07-01` |
 | **Core Focus** | Evaluates literature-review drafts through topic-matched expert pairwise judgments and an expert-calibrated judge. |
 | **Evaluation Facets** | `Code and research workspaces` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.21374) · [💻 Code](https://github.com/VanellopeAsher/LitReview-Arena) · [📊 Results JSON](../data/results/litreview-arena.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/da4028dfa1824942b1d0cc86e10ad51f1af0f8d2) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.21374) · [💻 Code](https://github.com/VanellopeAsher/LitReview-Arena) · [📊 Results JSON](../data/results/litreview-arena.json) · [📚 Citations: 0](https://openalex.org/W7204199737) |
 | **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [Bright-Pro](bright-pro.en.md) · [LoHoSearch](lohosearch.en.md) · [ClaimProbe](claimprobe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="LitReview Arena / LitReviewBench / LitJudge primary-track score comparison chart (Spearman ρ)" src="../assets/charts/litreview-arena-light.svg" width="100%" />
 </picture>
 
-<sub>Spearman ρ · 2 recorded entries · Best recorded: 0.792 (LitJudge) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/litreview-arena.json)</sub>
+<sub>Spearman ρ · 6 recorded entries · 3 backbone models · Best recorded: 0.792 (LitJudge / Qwen3-235B-A22B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/litreview-arena.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

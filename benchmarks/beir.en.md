@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🏛️ Foundation · `2021-04†` |
 | **Core Focus** | A heterogeneous benchmark for zero-shot information retrieval generalization across diverse domains and retrieval tasks. |
 | **Evaluation Facets** | `Relevance and recall` · `Reliability and robustness` · `Documents and corpora` · `Multi-source and heterogeneous data` · `Retrieval quality` · `Robustness and safety` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2104.08663) · [💻 Code](https://github.com/beir-cellar/beir) · [📊 Results JSON](../data/results/beir.json) · [📚 Citations: 2,385](https://www.semanticscholar.org/paper/807600ef43073cd9c59d4208ee710e90cf14efa8) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2104.08663) · [💻 Code](https://github.com/beir-cellar/beir) · [📊 Results JSON](../data/results/beir.json) · [📚 Citations: 1,260](https://openalex.org/W3153833878) |
 | **Related Benchmarks** | [BRIGHT](bright.en.md) · [Bright-Pro](bright-pro.en.md) · [HotpotQA](hotpotqa.en.md) · [EnterpriseRAG-Bench](enterpriserag-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="BEIR primary-track score comparison chart (nDCG@10)" src="../assets/charts/beir-light.svg" width="100%" />
 </picture>
 
-<sub>nDCG@10 · 4 recorded entries · Best recorded: 0.656 (BM25) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/beir.json)</sub>
+<sub>nDCG@10 · 16 recorded entries · 1 backbone model · Best recorded: 0.6265 (NV-Embed-v2) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/beir.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

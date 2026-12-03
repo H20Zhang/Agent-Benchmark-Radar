@@ -26,7 +26,7 @@
   <img alt="FDABench 主轨道成绩对比图（RS (0–1)）" src="../assets/charts/fdabench-light.svg" width="100%" />
 </picture>
 
-<sub>RS (0–1) · 5 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.45（Tool-use / GPT-5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/fdabench.json)</sub>
+<sub>RS (0–1) · 8 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.45（Tool-use / GPT-5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/fdabench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

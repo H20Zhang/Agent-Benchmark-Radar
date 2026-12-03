@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="174" viewBox="0 0 840 174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-lifebench-dark-title chart-lifebench-dark-desc">
   <title id="chart-lifebench-dark-title">LifeBench — Judged accuracy (%)</title>
-  <desc id="chart-lifebench-dark-desc">2 recorded entries (higher is better), showing top 2. Paper snapshot; not an exhaustive leaderboard.</desc>
+  <desc id="chart-lifebench-dark-desc">2 recorded entries (higher is better), showing top 2. Verified snapshot; not an exhaustive leaderboard.</desc>
   <rect x="0.5" y="0.5" width="839" height="173" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
   <text x="18" y="27" fill="#F0F6FC" font-size="14" font-weight="700">LifeBench<tspan fill="#94A3B8" font-size="12" font-weight="500"> · Judged accuracy (%)</tspan></text>
   <rect x="619" y="12" width="115" height="20" rx="10" fill="#022C22" stroke="#065F46" stroke-width="1"/>
@@ -19,8 +19,8 @@
     <rect x="300.0" y="101" width="178.3" height="16" rx="4" fill="#818CF8" fill-opacity="0.82"/>
   </g>
   <g font-size="11.2">
-    <text x="18" y="83" fill="#F0F6FC" font-weight="700">MemOS · overall<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · GPT-5.1-mini</tspan></text>
-    <text x="18" y="113" fill="#94A3B8" font-weight="600">Hindsight · overall<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · GPT-5.1-mini</tspan></text>
+    <text x="18" y="83" fill="#F0F6FC" font-weight="700">MemOS<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · GPT-5.1-mini</tspan></text>
+    <text x="18" y="113" fill="#94A3B8" font-weight="600">Hindsight<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · GPT-5.1-mini</tspan></text>
   </g>
   <line x1="540.2" y1="64" x2="540.2" y2="125" stroke="#FB7185" stroke-width="1.35" stroke-dasharray="3.5 2.5" stroke-opacity="0.88"/>
   <rect x="490.7" y="125" width="99" height="17" rx="8.5" fill="#2C1219" stroke="#881337" stroke-width="1"/>
@@ -34,5 +34,5 @@
     <g fill="#8B949E" font-size="9.2" font-weight="500"><text x="300.0" y="137" text-anchor="start">0%</text><text x="735.0" y="137" text-anchor="end">100%</text></g>
   </g>
   <line x1="18" y1="148" x2="822" y2="148" stroke="#21262D" stroke-width="1"/>
-  <text x="18" y="164" fill="#8B949E" font-size="9.8" font-weight="500">Paper snapshot · LifeBench v1; 2,003 questions · Not an exhaustive leaderboard</text>
+  <text x="18" y="164" fill="#8B949E" font-size="9.8" font-weight="500">Verified snapshot · LifeBench v1; 2,003 questions · Not an exhaustive leaderboard</text>
 </svg>

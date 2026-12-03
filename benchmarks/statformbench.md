@@ -22,10 +22,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/statformbench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/statformbench-light.svg" />
-  <img alt="StatFormBench 主轨道成绩对比图（Fine ACC）" src="../assets/charts/statformbench-light.svg" width="100%" />
+  <img alt="StatFormBench 主轨道成绩对比图（Fine ACC (%)）" src="../assets/charts/statformbench-light.svg" width="100%" />
 </picture>
 
-<sub>Fine ACC (%) · 10 条已记录结果 · 2 个骨干模型 · 已记录最佳：72%（Direct / Base · zero-shot / Gemini 3.1 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/statformbench.json)</sub>
+<sub>Fine ACC (%) · 10 条已记录结果 · 2 个骨干模型 · 已记录最佳：72%（Zero-shot formulation / Gemini 3.1 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/statformbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

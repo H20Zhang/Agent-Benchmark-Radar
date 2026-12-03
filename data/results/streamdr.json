@@ -1,0 +1,167 @@
+{
+  "benchmark_id": "streamdr",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-03",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 StreamDR 原文表 3（522 段视频、1,029 触发点 Overall Accuracy %）；标注 † 的闭源模型未计入推理延迟，开源模型按实时流运行。",
+    "en": "Extracted from StreamDR Table 3 (522 videos, 1,029 trigger points, Overall Accuracy %); † closed-source rows omit inference latency while open models run in real time."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-accuracy-table3",
+      "primary": true,
+      "label": {
+        "zh": "主表 · Overall Accuracy (%)",
+        "en": "Main Table 3 · Overall Accuracy (%)"
+      },
+      "task": "Causal streaming-video deep research across Backward Grounding, Forward Triggering, Cross-Time Tracking, and Unanswerable.",
+      "split": "Full 522 videos / 1,029 triggers (Table 3)",
+      "protocol_version": "arXiv:2611.41405v1 · Table 3",
+      "metric": {
+        "id": "overall-accuracy",
+        "family": "accuracy",
+        "label": "Overall Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：StreamDR 全部 522 段流式视频、1,029 个触发点的综合准确率（Overall Accuracy，%，同时考核回答正确性与触发时机）；带 † 的闭源模型未计入推理延迟，其余开源模型均实时运行。",
+        "en": "Table 3: Overall Accuracy (%) across all 522 streaming videos and 1,029 trigger points in StreamDR, scoring both answer correctness and response timing; † closed-source models run without accounting for inference latency, whereas open models run in real time."
+      },
+      "comparability_notes": {
+        "zh": "全部系统使用相同 6 项研究工具与触发评分口径；闭源模型（†）放宽了推理延迟限制。",
+        "en": "All systems share the 6 research tools and timing-aware accuracy metric; closed models (†) omit inference latency."
+      },
+      "entries": [
+        {
+          "id": "sd-1",
+          "method": "StreamDR-Live · Qwen3.8-Omni-Flash",
+          "method_name": "StreamDR-Live",
+          "model": "Qwen3.8-Omni-Flash",
+          "score": 50.3,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41405v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-omni-flash",
+          "context": "Latency-exempt closed-source API run († in Table 3)"
+        },
+        {
+          "id": "sd-2",
+          "method": "Turn-based MLLM · GPT-6-Luna",
+          "method_name": "Turn-based MLLM",
+          "model": "GPT-6-Luna",
+          "score": 44.6,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41405v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-luna",
+          "context": "Latency-exempt closed-source API run († in Table 3)"
+        },
+        {
+          "id": "sd-3",
+          "method": "Turn-based MLLM · Qwen3.8-Omni-Flash",
+          "method_name": "Turn-based MLLM",
+          "model": "Qwen3.8-Omni-Flash",
+          "score": 43.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41405v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-omni-flash",
+          "context": "Latency-exempt closed-source API run († in Table 3)"
+        },
+        {
+          "id": "sd-4",
+          "method": "StreamDR-Live · Qwen3.8-27B",
+          "method_name": "StreamDR-Live",
+          "model": "Qwen3.8-27B",
+          "score": 34.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41405v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b"
+        },
+        {
+          "id": "sd-5",
+          "method": "Turn-based MLLM · Qwen3.8-27B",
+          "method_name": "Turn-based MLLM",
+          "model": "Qwen3.8-27B",
+          "score": 30.6,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41405v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b"
+        },
+        {
+          "id": "sd-6",
+          "method": "Streaming · JoyAI-VL-Interaction (8B)",
+          "method_name": "Streaming · (8B)",
+          "model": "JoyAI-VL-Interaction",
+          "score": 11.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41405v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "joyai-vl-interaction"
+        },
+        {
+          "id": "sd-7",
+          "method": "Streaming · AURA (8B)",
+          "method_name": "Streaming · AURA (8B)",
+          "model": "AURA-8B",
+          "score": 9.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41405v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "aura-8b"
+        },
+        {
+          "id": "sd-8",
+          "method": "Streaming · MiniCPM-o 4.5 (9B)",
+          "method_name": "Streaming · (9B)",
+          "model": "MiniCPM-o 4.5",
+          "score": 9.3,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41405v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "minicpm-o-4-5"
+        },
+        {
+          "id": "sd-9",
+          "method": "Streaming · OneStreamer-4B",
+          "method_name": "Streaming",
+          "model": "OneStreamer-4B",
+          "score": 5.1,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41405v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "onestreamer-4b"
+        },
+        {
+          "id": "sd-10",
+          "method": "Streaming · MMDuet2 (3B)",
+          "method_name": "Streaming · (3B)",
+          "model": "MMDuet2",
+          "score": 4.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41405v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "mmduet2"
+        }
+      ]
+    }
+  ]
+}

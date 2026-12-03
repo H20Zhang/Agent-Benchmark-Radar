@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-11-10` |
 | **核心考察** | 通过模拟业务事件生成数据库与文档，并借助来源日志核验可执行参考程序，构造可控的数据代理基准。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.14765v1) · [📊 结构化结果 JSON](../data/results/synthcorp.json) · [📚 引用 0](https://www.semanticscholar.org/paper/b62e9c47bb960b28c1c728de6334826f9402cf06) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.14765v1) · [📊 结构化结果 JSON](../data/results/synthcorp.json) · [📚 引用 0](https://openalex.org/W7225984305) |
 | **相关评测** | [Spider](spider.md) · [KramaBench](kramabench.md) · [MLE-bench](mle-bench.md) · [BIRD](bird.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="SynthCorp 主轨道成绩对比图（Execution accuracy (%)）" src="../assets/charts/synthcorp-light.svg" width="100%" />
 </picture>
 
-<sub>Execution accuracy (%) · 3 条已记录结果 · 已记录最佳：88.8%（S4） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/synthcorp.json)</sub>
+<sub>Execution accuracy (%) · 3 条已记录结果 · 1 个骨干模型 · 已记录最佳：88.8%（S4 (files + CLI) / Claude Opus 5.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/synthcorp.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

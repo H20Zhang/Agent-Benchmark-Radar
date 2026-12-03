@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-08` |
 | **Core Focus** | Tests document retrieval for agent-rewritten queries against a large production-derived corpus, with citation, production-ranking, and pooled relevance labels. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.08887) · [🏆 Leaderboard](https://huggingface.co/spaces/perplexity-ai/q2d-web-leaderboard) · [📊 Results JSON](../data/results/q2d-web.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/6ec7cd479421e66a8393ec0c20f64a748dbc7bfe) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.08887) · [🏆 Leaderboard](https://huggingface.co/spaces/perplexity-ai/q2d-web-leaderboard) · [📊 Results JSON](../data/results/q2d-web.json) · [📚 Citations: 3](https://openalex.org/W7212073184) |
 | **Related Benchmarks** | [OntologyBench](ontologybench.en.md) · [BRIGHT](bright.en.md) · [BEIR](beir.en.md) · [KILT](kilt.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -22,10 +22,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/q2d-web-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/q2d-web-light.svg" />
-  <img alt="Q2D-Web primary-track score comparison chart (nDCG@10)" src="../assets/charts/q2d-web-light.svg" width="100%" />
+  <img alt="Q2D-Web primary-track score comparison chart (Full Recall@1000)" src="../assets/charts/q2d-web-light.svg" width="100%" />
 </picture>
 
-<sub>nDCG@10 · 6 recorded entries · Best recorded: 47.44 nDCG@10 (Nemotron-3-Embed-8B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/q2d-web.json)</sub>
+<sub>Full Recall@1000 (%) · 10 recorded entries · Best recorded: 69.11% (pplx-embed-v1-4b) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/q2d-web.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

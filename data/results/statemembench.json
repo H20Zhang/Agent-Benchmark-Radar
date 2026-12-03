@@ -1,22 +1,22 @@
 {
   "benchmark_id": "statemembench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-08-31",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "deepseek-state-score",
       "primary": true,
       "label": {
-        "zh": "DeepSeek 同底座状态维护得分",
-        "en": "Same-backbone DeepSeek state-maintenance score"
+        "zh": "DeepSeek-V4-Flash 全集状态维护得分（322 探针）",
+        "en": "DeepSeek-V4-Flash full-set state-maintenance accuracy (322 probes)"
       },
-      "task": "Maintain current state under controlled multi-session revision",
-      "split": "322 probes",
-      "protocol_version": "paper-v1",
+      "task": "Maintain current operative state under controlled multi-session revision",
+      "split": "322 probes (190 short Set A + 132 long Set B)",
+      "protocol_version": "paper-v1-tables-3-and-14-deepseek-v4-flash",
       "metric": {
         "id": "state-score",
         "family": "accuracy",
-        "label": "State score",
+        "label": "State accuracy",
         "unit": "%",
         "direction": "higher",
         "range": [
@@ -31,25 +31,188 @@
       },
       "entries": [
         {
-          "id": "deepseek-base",
-          "method": "Baseline",
-          "model": "DeepSeek",
-          "score": 20.5,
+          "id": "deepseek-statemem-no-dep",
+          "method": "StateMem (w/o dependency propagation)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 37.3,
           "date": "2026-08-20",
           "source": "https://arxiv.org/abs/2608.19652",
-          "model_id": "deepseek",
-          "method_name": "Baseline",
+          "source_locator": "Tables 3 & 14",
+          "conditions": "120/322 correct; T=0, thinking off; DeepSeek-V4-Pro judge",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "StateMem (w/o dependency propagation)",
           "source_kind": "benchmark-paper"
         },
         {
           "id": "deepseek-statemem",
           "method": "StateMem",
-          "model": "DeepSeek",
+          "model": "DeepSeek-V4-Flash",
           "score": 36.3,
           "date": "2026-08-20",
           "source": "https://arxiv.org/abs/2608.19652",
-          "model_id": "deepseek",
+          "source_locator": "Tables 3 & 14",
+          "conditions": "117/322 correct; T=0, thinking off; DeepSeek-V4-Pro judge",
+          "model_id": "deepseek-v4-flash",
           "method_name": "StateMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deepseek-base",
+          "method": "Dense Retrieval",
+          "model": "DeepSeek-V4-Flash",
+          "score": 20.5,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/abs/2608.19652",
+          "source_locator": "Tables 3 & 14",
+          "conditions": "66/322 correct; k=10; DeepSeek-V4-Pro judge",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Dense Retrieval",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deepseek-amem",
+          "method": "A-Mem",
+          "model": "DeepSeek-V4-Flash",
+          "score": 19.9,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/abs/2608.19652",
+          "source_locator": "Tables 3 & 14",
+          "conditions": "64/322 correct; DeepSeek-V4-Pro judge",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "A-Mem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deepseek-long-context",
+          "method": "Long Context",
+          "model": "DeepSeek-V4-Flash",
+          "score": 14.9,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/abs/2608.19652",
+          "source_locator": "Tables 3 & 14",
+          "conditions": "48/322 correct; DeepSeek-V4-Pro judge",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Long Context",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "qwen3-5-9b-state-score",
+      "primary": false,
+      "label": {
+        "zh": "Qwen3.5-9B 全集状态维护得分（322 探针）",
+        "en": "Qwen3.5-9B full-set state-maintenance accuracy (322 probes)"
+      },
+      "task": "Maintain current operative state under controlled multi-session revision",
+      "split": "322 probes",
+      "protocol_version": "paper-v1-qwen3.5-9b",
+      "metric": {
+        "id": "state-score",
+        "family": "accuracy",
+        "label": "State accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "qwen35-9b-statemem",
+          "method": "StateMem",
+          "model": "Qwen3.5-9B",
+          "score": 23.3,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/abs/2608.19652",
+          "conditions": "T=0, thinking off; DeepSeek-V4-Pro judge",
+          "model_id": "qwen3-5-9b",
+          "method_name": "StateMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen35-9b-graphrag",
+          "method": "GraphRAG",
+          "model": "Qwen3.5-9B",
+          "score": 22.4,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/abs/2608.19652",
+          "conditions": "T=0, thinking off; DeepSeek-V4-Pro judge (paired p=0.82 vs StateMem)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "GraphRAG",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "wrapper-60probe-state-score",
+      "primary": false,
+      "label": {
+        "zh": "60 探针控制子集 · State Wrapper 效果（Table 6）",
+        "en": "60-probe controlled subset · State wrapper comparison (Table 6)"
+      },
+      "task": "State-chain answer wrapper over matched transcript + retrieved chunks",
+      "split": "Frozen 60-probe subset (30 short + 30 long probes; not poolable with 322-probe full set)",
+      "protocol_version": "paper-v1-table-6",
+      "metric": {
+        "id": "state-score",
+        "family": "accuracy",
+        "label": "State accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "ds-mem0-wrapper",
+          "method": "State Wrapper + Mem0",
+          "model": "DeepSeek-V4-Flash",
+          "score": 71.7,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/abs/2608.19652",
+          "source_locator": "Table 6",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "State Wrapper + Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ds-bm25-wrapper",
+          "method": "State Wrapper + BM25",
+          "model": "DeepSeek-V4-Flash",
+          "score": 70.0,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/abs/2608.19652",
+          "source_locator": "Table 6",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "State Wrapper + BM25",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen-mem0-wrapper",
+          "method": "State Wrapper + Mem0",
+          "model": "Qwen3.5-9B",
+          "score": 56.7,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/abs/2608.19652",
+          "source_locator": "Table 6",
+          "model_id": "qwen3-5-9b",
+          "method_name": "State Wrapper + Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "qwen-bm25-wrapper",
+          "method": "State Wrapper + BM25",
+          "model": "Qwen3.5-9B",
+          "score": 56.7,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/abs/2608.19652",
+          "source_locator": "Table 6",
+          "model_id": "qwen3-5-9b",
+          "method_name": "State Wrapper + BM25",
           "source_kind": "benchmark-paper"
         }
       ]

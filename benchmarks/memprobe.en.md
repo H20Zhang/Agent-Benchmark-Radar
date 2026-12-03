@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-06-23†` |
 | **Core Focus** | Audits the final memory artifact left after ordinary assistance by reconstructing a simulated user's hidden structured state. |
 | **Evaluation Facets** | `Long-term recall` · `Structured memory` · `Memory-driven action` · `User state and personalization` · `Code and research workspaces` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.24595) · [💻 Code](https://github.com/sora1998/MemProbe) · [📊 Results JSON](../data/results/memprobe.json) · [📚 Citations: 7](https://www.semanticscholar.org/paper/920cdbc37f0d3ba6c2a89851e53797a155d29e0c) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.24595) · [💻 Code](https://github.com/sora1998/MemProbe) · [📊 Results JSON](../data/results/memprobe.json) · [📚 Citations: 15](https://openalex.org/W7165807432) |
 | **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [ImplicitMemBench](implicitmembench.en.md) · [WorldMemArena](worldmemarena.en.md) · [Agent Memory Bakeoff](agent-memory-bakeoff.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="MEMPROBE primary-track score comparison chart (Full-store B (0–1))" src="../assets/charts/memprobe-light.svg" width="100%" />
 </picture>
 
-<sub>Full-store B (0–1) · 4 recorded entries · Best recorded: 0.624 (longctx_full) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memprobe.json)</sub>
+<sub>Full-store B (0–1) · 4 recorded entries · Best recorded: 0.624 (Long-Context) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memprobe.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

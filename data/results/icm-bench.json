@@ -1,7 +1,7 @@
 {
   "benchmark_id": "icm-bench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -12,11 +12,11 @@
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "总体改善可能掩盖画像推断退步",
-        "en": "Table 4, selected Qwen3.5-9B comparisons"
+        "zh": "ICM-Bench 全集（1,217 题 · Table 4 自动系统对比）",
+        "en": "ICM-Bench full set (1,217 questions · Table 4 automated systems)"
       },
       "task": "Tests person-linked recall, cross-episode identity retrieval and long-term profile inference over a synthetic multimodal life album.",
-      "split": "Table 4, selected Qwen3.5-9B comparisons",
+      "split": "Full ICM-Bench (1,217 questions: 400 Recall, 500 Retrieval, 317 Profile)",
       "protocol_version": "arXiv 2609.04438v2 (2026-09-08) · Table 4, selected Qwen3.5-9B comparisons",
       "metric": {
         "id": "overall-accuracy",
@@ -27,7 +27,12 @@
         "range": [
           0,
           100
-        ]
+        ],
+        "reference_target": {
+          "value": 93.8,
+          "type": "human",
+          "source": "https://arxiv.org/html/2609.04438v2"
+        }
       },
       "conditions": {
         "zh": "同一回答器与题集，但感知和记忆流程不等。两种框架都提高总体与事件检索成绩，却降低长期画像成绩；不是所有记忆能力一起改善。 总计1217题，三类分母400/500/317；总体按题数加权。",
@@ -39,37 +44,137 @@
       },
       "entries": [
         {
-          "id": "caption-memory-qwen3-5-9b",
-          "method": "Caption-memory / Qwen3.5-9B",
-          "score": 47.9,
-          "date": "2026-09-03",
+          "id": "caption-memory-gemini-3-1-pro",
+          "method": "Caption-memory",
+          "model": "Gemini 3.1 Pro",
+          "score": 74.0,
+          "date": "2026-09-08",
           "source": "https://arxiv.org/html/2609.04438v2",
-          "source_locator": "Table 4, selected Qwen3.5-9B comparisons",
-          "source_kind": "benchmark-paper",
-          "model_id": "qwen3-5-9b",
-          "method_name": "Caption-memory"
+          "source_locator": "Table 4",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Caption-memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "caption-memory-gemini-3-5-flash",
+          "method": "Caption-memory",
+          "model": "Gemini 3.5 Flash",
+          "score": 73.4,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Caption-memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hipporag2-gemini-3-5-flash",
+          "method": "HippoRAG2",
+          "model": "Gemini 3.5 Flash",
+          "score": 63.4,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "HippoRAG2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "m3-agent-gemini-3-5-flash",
+          "method": "M3-Agent",
+          "model": "Gemini 3.5 Flash",
+          "score": 58.7,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "M3-Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hipporag2-qwen3-vl-8b",
+          "method": "HippoRAG2",
+          "model": "Qwen3-VL-8B",
+          "score": 53.3,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "HippoRAG2",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "vgent-qwen3-5-9b",
-          "method": "Vgent / Qwen3.5-9B",
+          "method": "Vgent",
+          "model": "Qwen3.5-9B",
           "score": 52.3,
-          "date": "2026-09-03",
+          "date": "2026-09-08",
           "source": "https://arxiv.org/html/2609.04438v2",
-          "source_locator": "Table 4, selected Qwen3.5-9B comparisons",
-          "source_kind": "benchmark-paper",
+          "source_locator": "Table 4",
           "model_id": "qwen3-5-9b",
-          "method_name": "Vgent"
+          "method_name": "Vgent",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "hipporag2-qwen3-5-9b",
-          "method": "HippoRAG2 / Qwen3.5-9B",
+          "method": "HippoRAG2",
+          "model": "Qwen3.5-9B",
           "score": 49.6,
-          "date": "2026-09-03",
+          "date": "2026-09-08",
           "source": "https://arxiv.org/html/2609.04438v2",
-          "source_locator": "Table 4, selected Qwen3.5-9B comparisons",
-          "source_kind": "benchmark-paper",
+          "source_locator": "Table 4",
           "model_id": "qwen3-5-9b",
-          "method_name": "HippoRAG2"
+          "method_name": "HippoRAG2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "caption-memory-qwen3-5-9b",
+          "method": "Caption-memory",
+          "model": "Qwen3.5-9B",
+          "score": 47.9,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Caption-memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "m3-agent-qwen2-5-omni-7b",
+          "method": "M3-Agent",
+          "model": "Qwen2.5-Omni-7B",
+          "score": 45.4,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4",
+          "conditions": "Original Qwen2.5-Omni-7B SFT configuration",
+          "model_id": "qwen2-5-omni-7b",
+          "method_name": "M3-Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "vgent-qwen3-vl-8b",
+          "method": "Vgent",
+          "model": "Qwen3-VL-8B",
+          "score": 40.3,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "Vgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "caption-memory-qwen3-vl-8b",
+          "method": "Caption-memory",
+          "model": "Qwen3-VL-8B",
+          "score": 39.4,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "Caption-memory",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -104,48 +209,63 @@
       },
       "entries": [
         {
-          "id": "caption-memory-gemini-3-5-flash",
-          "method": "Caption-memory / Gemini 3.5 Flash",
-          "score": 73.4,
-          "date": "2026-09-03",
-          "source": "https://arxiv.org/html/2609.04438v2",
-          "source_locator": "Table 4, visual-evidence and strong-reader references",
-          "source_kind": "benchmark-paper",
-          "model_id": "gemini-3-5-flash",
-          "method_name": "Caption-memory"
-        },
-        {
-          "id": "asr-only-gemini-3-5-flash",
-          "method": "ASR-only / Gemini 3.5 Flash",
-          "score": 38.7,
-          "date": "2026-09-03",
-          "source": "https://arxiv.org/html/2609.04438v2",
-          "source_locator": "Table 4, visual-evidence and strong-reader references",
-          "source_kind": "benchmark-paper",
-          "model_id": "gemini-3-5-flash",
-          "method_name": "ASR-only"
-        },
-        {
-          "id": "caption-memory-gemini-3-1-pro",
-          "method": "Caption-memory / Gemini 3.1 Pro",
-          "score": 74.0,
-          "date": "2026-09-03",
-          "source": "https://arxiv.org/html/2609.04438v2",
-          "source_locator": "Table 4, visual-evidence and strong-reader references",
-          "source_kind": "benchmark-paper",
-          "model_id": "gemini-3-1-pro",
-          "method_name": "Caption-memory"
-        },
-        {
           "id": "human",
           "method": "Human",
           "score": 93.8,
-          "date": "2026-09-03",
+          "date": "2026-09-08",
           "source": "https://arxiv.org/html/2609.04438v2",
-          "source_locator": "Table 4, visual-evidence and strong-reader references",
-          "source_kind": "benchmark-paper",
+          "source_locator": "Table 4",
           "model_id": null,
-          "method_name": "Human"
+          "method_name": "Human",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "caption-memory-gemini-3-1-pro",
+          "method": "Caption-memory",
+          "model": "Gemini 3.1 Pro",
+          "score": 74.0,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Caption-memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "caption-memory-gemini-3-5-flash",
+          "method": "Caption-memory",
+          "model": "Gemini 3.5 Flash",
+          "score": 73.4,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Caption-memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "asr-only-gemini-3-5-flash",
+          "method": "ASR-only",
+          "model": "Gemini 3.5 Flash",
+          "score": 38.7,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "ASR-only",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "asr-only-hipporag2-qwen3-5-9b",
+          "method": "ASR-only HippoRAG2",
+          "model": "Qwen3.5-9B",
+          "score": 29.9,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-5-9b",
+          "method_name": "ASR-only HippoRAG2",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -181,36 +301,39 @@
       "entries": [
         {
           "id": "m3-agent-full",
-          "method": "M3-Agent full",
+          "method": "M3-Agent (full)",
+          "model": "Qwen2.5-Omni-7B",
           "score": 45.4,
-          "date": "2026-09-03",
+          "date": "2026-09-08",
           "source": "https://arxiv.org/html/2609.04438v2",
-          "source_locator": "Tables 1 and 4, identity-component diagnostic",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "M3-Agent full"
-        },
-        {
-          "id": "m3-agent-no-face",
-          "method": "M3-Agent no face",
-          "score": 41.0,
-          "date": "2026-09-03",
-          "source": "https://arxiv.org/html/2609.04438v2",
-          "source_locator": "Tables 1 and 4, identity-component diagnostic",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "M3-Agent no face"
+          "source_locator": "Tables 1 & 4",
+          "model_id": "qwen2-5-omni-7b",
+          "method_name": "M3-Agent (full)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "m3-agent-no-equiv",
-          "method": "M3-Agent no equiv",
+          "method": "M3-Agent (no equiv)",
+          "model": "Qwen2.5-Omni-7B",
           "score": 42.9,
-          "date": "2026-09-03",
+          "date": "2026-09-08",
           "source": "https://arxiv.org/html/2609.04438v2",
-          "source_locator": "Tables 1 and 4, identity-component diagnostic",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "M3-Agent no equiv"
+          "source_locator": "Tables 1 & 4",
+          "model_id": "qwen2-5-omni-7b",
+          "method_name": "M3-Agent (no equiv)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "m3-agent-no-face",
+          "method": "M3-Agent (no face)",
+          "model": "Qwen2.5-Omni-7B",
+          "score": 41.0,
+          "date": "2026-09-08",
+          "source": "https://arxiv.org/html/2609.04438v2",
+          "source_locator": "Tables 1 & 4",
+          "model_id": "qwen2-5-omni-7b",
+          "method_name": "M3-Agent (no face)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -246,25 +369,27 @@
       "entries": [
         {
           "id": "m3-agent-qwen2-5-omni-7b-sft",
-          "method": "M3-Agent / Qwen2.5-Omni-7B SFT",
+          "method": "M3-Agent",
+          "model": "Qwen2.5-Omni-7B",
           "score": 96.6,
-          "date": "2026-09-03",
+          "date": "2026-09-08",
           "source": "https://arxiv.org/html/2609.04438v2",
-          "source_locator": "Appendix F, judge–human agreement on two audited answer runs",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "M3-Agent / Qwen2.5-Omni-7B SFT"
+          "source_locator": "Appendix F",
+          "model_id": "qwen2-5-omni-7b",
+          "method_name": "M3-Agent",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "caption-memory-gemini-3-1-pro",
-          "method": "Caption-memory / Gemini 3.1 Pro",
+          "method": "Caption-memory",
+          "model": "Gemini 3.1 Pro",
           "score": 96.1,
-          "date": "2026-09-03",
+          "date": "2026-09-08",
           "source": "https://arxiv.org/html/2609.04438v2",
-          "source_locator": "Appendix F, judge–human agreement on two audited answer runs",
-          "source_kind": "benchmark-paper",
+          "source_locator": "Appendix F",
           "model_id": "gemini-3-1-pro",
-          "method_name": "Caption-memory"
+          "method_name": "Caption-memory",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

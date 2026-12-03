@@ -1,27 +1,163 @@
 {
   "benchmark_id": "mtrag-un",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，主轨道在全部 468 道可答/部分可答题上直接对比 Elser 最后一问检索与 GPT-OSS-20B 对话改写检索，替代原分片标签；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note. The primary track compares actual retrieval methods (Elser last-turn vs. Elser + GPT-OSS-20B conversational rewrite) on all 468 answerable/partial tasks rather than listing split names as methods."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "最后一问与对话改写",
-        "en": "Last turn versus conversational rewrite"
+        "zh": "全量可答/部分可答题检索：最后一问 vs. 对话改写",
+        "en": "Retrieval on all answerable/partial tasks: Last-turn vs. Query Rewrite"
       },
       "task": "Tests retrieval and generation in multi-turn RAG conversations containing unanswerable, underspecified, non-standalone, and unclear turns.",
-      "split": "Tables 2–3",
+      "split": "Tables 2–3 · All answerable/partial (468 tasks, 6-domain macro)",
       "protocol_version": "ACL 2026 Findings · Tables 2–3",
       "metric": {
-        "id": "last-turn-r-5",
-        "family": "other",
-        "label": "Last-turn R@5",
+        "id": "r-5",
+        "family": "ranking",
+        "label": "R@5",
+        "unit": "R@5",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "R@5 为 0–1；全体 468 道可答/部分可答题按六领域宏平均；对话改写使用 GPT-OSS-20B。",
+        "en": "R@5 is on a 0–1 scale over all 468 answerable/partial tasks using a six-domain macro-average; conversational query rewriting uses GPT-OSS-20B."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+      },
+      "entries": [
+        {
+          "id": "elser-last-turn",
+          "method": "Elser (last-turn)",
+          "model": "Elser",
+          "score": 0.4,
+          "date": "2026-02-26",
+          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
+          "source_locator": "Tables 2–3",
+          "model_id": null,
+          "method_name": "Elser (last-turn)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "elser-query-rewrite",
+          "method": "Elser + Query Rewrite",
+          "model": "gpt-oss-20b",
+          "score": 0.49,
+          "date": "2026-02-26",
+          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
+          "source_locator": "Tables 2–3",
+          "model_id": "gpt-oss-20b",
+          "method_name": "Elser + Query Rewrite",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "retrieval-by-standalone-split",
+      "primary": false,
+      "label": {
+        "zh": "非独立 vs. 独立轮次检索分片诊断",
+        "en": "Non-standalone vs. standalone retrieval split diagnostic"
+      },
+      "task": "Tests retrieval and generation in multi-turn RAG conversations containing unanswerable, underspecified, non-standalone, and unclear turns.",
+      "split": "Tables 2–3 · Non-standalone (214) vs. Standalone (254)",
+      "protocol_version": "ACL 2026 Findings · Tables 2–3",
+      "metric": {
+        "id": "r-5",
+        "family": "ranking",
+        "label": "R@5",
+        "unit": "R@5",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "R@5 为 0–1；非独立子集 214 题，独立子集 254 题；对话改写使用 GPT-OSS-20B。",
+        "en": "R@5 on a 0–1 scale across 214 non-standalone and 254 standalone tasks; query rewriting uses GPT-OSS-20B."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3），仅作子集对比诊断。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3) for subset diagnosis."
+      },
+      "entries": [
+        {
+          "id": "elser-last-turn-non-standalone",
+          "method": "Elser (last-turn · Non-standalone)",
+          "model": "Elser",
+          "score": 0.39,
+          "date": "2026-02-26",
+          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
+          "source_locator": "Tables 2–3",
+          "model_id": null,
+          "method_name": "Elser (last-turn · Non-standalone)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "elser-rewrite-non-standalone",
+          "method": "Elser + Query Rewrite (Non-standalone)",
+          "model": "gpt-oss-20b",
+          "score": 0.52,
+          "date": "2026-02-26",
+          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
+          "source_locator": "Tables 2–3",
+          "model_id": "gpt-oss-20b",
+          "method_name": "Elser + Query Rewrite (Non-standalone)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "elser-last-turn-standalone",
+          "method": "Elser (last-turn · Standalone)",
+          "model": "Elser",
+          "score": 0.4,
+          "date": "2026-02-26",
+          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
+          "source_locator": "Tables 2–3",
+          "model_id": null,
+          "method_name": "Elser (last-turn · Standalone)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "elser-rewrite-standalone",
+          "method": "Elser + Query Rewrite (Standalone)",
+          "model": "gpt-oss-20b",
+          "score": 0.46,
+          "date": "2026-02-26",
+          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
+          "source_locator": "Tables 2–3",
+          "model_id": "gpt-oss-20b",
+          "method_name": "Elser + Query Rewrite (Standalone)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-2",
+      "primary": false,
+      "label": {
+        "zh": "生成忠实度与证据条件（GPT-OSS-120B）",
+        "en": "Generation faithfulness and evidence conditions (GPT-OSS-120B)"
+      },
+      "task": "Tests retrieval and generation in multi-turn RAG conversations containing unanswerable, underspecified, non-standalone, and unclear turns.",
+      "split": "Table 4; metric definitions inherited from original MTRAG Section 6.3",
+      "protocol_version": "ACL 2026 Findings · Table 4; metric definitions inherited from original MTRAG Section 6.3",
+      "metric": {
+        "id": "rlf",
+        "family": "quality",
+        "label": "RLF",
         "unit": "score",
         "direction": "higher",
         "range": [
@@ -30,96 +166,105 @@
         ]
       },
       "conditions": {
-        "zh": "R@5 为 0–1；全体 468 题按六领域宏平均，非独立/独立子集分别 214/254 题；改写使用 GPT-OSS-20B。",
-        "en": "R@5 is on a 0–1 scale; all 468 answerable/partial tasks use a six-domain macro-average, while non-standalone and standalone subsets contain 214 and 254 tasks. Rewriting uses GPT-OSS-20B."
+        "zh": "指标为 0–1、按可答性/IDK 条件化，生成骨干为 GPT-OSS-120B；信息不足用另一个裁判，各项精确分母未明确报告。参考最多 10 段（oracle），对照只取检索前 5 段。",
+        "en": "Metrics are on a 0–1 scale conditioned on answerability/IDK with GPT-OSS-120B generator. Underspecified tasks use a separate judge and exact denominators are not explicitly reported. Reference evidence has up to ten passages (oracle) versus five retrieved passages."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4），严格保留原表口径与条件。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4); preserves reported conditions."
       },
       "entries": [
-        {
-          "id": "all-answerable-partial",
-          "method": "All answerable/partial",
-          "score": 0.4,
-          "date": "2026-02-26",
-          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
-          "source_locator": "Tables 2–3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "All answerable/partial"
-        },
-        {
-          "id": "non-standalone",
-          "method": "Non-standalone",
-          "score": 0.39,
-          "date": "2026-02-26",
-          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
-          "source_locator": "Tables 2–3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Non-standalone"
-        },
-        {
-          "id": "standalone",
-          "method": "Standalone",
-          "score": 0.4,
-          "date": "2026-02-26",
-          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
-          "source_locator": "Tables 2–3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Standalone"
-        }
-      ]
-    },
-    {
-      "track_id": "note-result-2",
-      "primary": false,
-      "label": {
-        "zh": "生成分数与证据条件",
-        "en": "Generation scores and evidence conditions"
-      },
-      "task": "Tests retrieval and generation in multi-turn RAG conversations containing unanswerable, underspecified, non-standalone, and unclear turns.",
-      "split": "Table 4; metric definitions inherited from original MTRAG Section 6.3",
-      "protocol_version": "ACL 2026 Findings · Table 4; metric definitions inherited from original MTRAG Section 6.3",
-      "metric": {
-        "id": "rlf",
-        "family": "other",
-        "label": "RLF",
-        "unit": "score",
-        "direction": "higher"
-      },
-      "conditions": {
-        "zh": "三个指标均为 0–1、按可答性/IDK 条件化；信息不足用另一个裁判，各项精确分母未明确报告。参考最多 10 段，对照只取检索前 5 段。",
-        "en": "All metrics are on a 0–1 scale and conditioned on answerability/IDK. Underspecified tasks use a separate judge and exact metric denominators are not explicitly reported. Reference evidence has up to ten passages versus five retrieved passages."
-      },
-      "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 4; metric definitions inherited from original MTRAG Section 6.3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4; metric definitions inherited from original MTRAG Section 6.3); preserves reported conditions without cross-protocol or cross-dataset ranking."
-      },
-      "entries": [
-        {
-          "id": "reference-up-to-10",
-          "method": "Reference up to 10",
-          "score": 0.65,
-          "date": "2026-02-26",
-          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
-          "source_locator": "Table 4; metric definitions inherited from original MTRAG Section 6.3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Reference up to 10"
-        },
         {
           "id": "elser-rewrite-top-5",
-          "method": "Elser rewrite top 5",
+          "method": "Elser rewrite top-5 RAG",
+          "model": "gpt-oss-120b",
           "score": 0.59,
           "date": "2026-02-26",
           "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
           "source_locator": "Table 4; metric definitions inherited from original MTRAG Section 6.3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Elser rewrite top 5"
+          "model_id": "gpt-oss-120b",
+          "method_name": "Elser rewrite top-5 RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "reference-up-to-10",
+          "method": "Oracle reference (up to 10 passages)",
+          "model": "gpt-oss-120b",
+          "score": 0.65,
+          "date": "2026-02-26",
+          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
+          "source_locator": "Table 4; metric definitions inherited from original MTRAG Section 6.3",
+          "model_id": "gpt-oss-120b",
+          "method_name": "Oracle reference (up to 10 passages)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "rag-rbalg-table4",
+      "primary": false,
+      "label": {
+        "zh": "端到端 RAG 生成 RBalg 跨模型对比",
+        "en": "End-to-end RAG generation RBalg across models"
+      },
+      "task": "Tests retrieval and generation in multi-turn RAG conversations containing unanswerable, underspecified, non-standalone, and unclear turns.",
+      "split": "Table 4 · Elser rewrite top-5 RAG",
+      "protocol_version": "ACL 2026 Findings · Table 4",
+      "metric": {
+        "id": "rbalg",
+        "family": "quality",
+        "label": "RBalg",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "0–1 RBalg（Elser 改写前 5 段检索），按可答性/IDK 条件化，精确排除后分母未明列。",
+        "en": "0–1 RBalg under Elser rewrite top-5 retrieval, conditioned on answerability/IDK; exact post-exclusion denominators omitted in Table 4."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据（Table 4 及正文核验记录）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper (Table 4 and note verification record)."
+      },
+      "entries": [
+        {
+          "id": "llama-3-3-70b-elser-rag",
+          "method": "Elser rewrite top-5 RAG",
+          "model": "Llama 3.3 70B",
+          "score": 0.38,
+          "date": "2026-02-26",
+          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
+          "source_locator": "Table 4",
+          "model_id": "llama-3-3-70b",
+          "method_name": "Elser rewrite top-5 RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "granite-4-small-elser-rag",
+          "method": "Elser rewrite top-5 RAG (Granite-4-small)",
+          "model": "Granite-4-small",
+          "score": 0.38,
+          "date": "2026-02-26",
+          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
+          "source_locator": "Table 4",
+          "model_id": "granite-4-small",
+          "method_name": "Elser rewrite top-5 RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt-oss-120b-elser-rag",
+          "method": "Elser rewrite top-5 RAG",
+          "model": "gpt-oss-120b",
+          "score": 0.37,
+          "date": "2026-02-26",
+          "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
+          "source_locator": "Table 4",
+          "model_id": "gpt-oss-120b",
+          "method_name": "Elser rewrite top-5 RAG",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

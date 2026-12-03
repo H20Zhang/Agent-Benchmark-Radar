@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · ↗ Transition · `2025-10-18†` |
 | **Core Focus** | Benchmarks AI-only and human-AI collaborative performance on domain-specific predictive data-science challenges across six industries. |
 | **Evaluation Facets** | `Data understanding and exploration` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Executable verification` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.19005) · [📦 Data](https://huggingface.co/datasets/lainmn/AgentDS) · [🌐 Project](https://agentds.org/) · [📊 Results JSON](../data/results/agentds.json) · [📚 Citations: 9](https://www.semanticscholar.org/paper/c8677d78a6989da7c8fc3166083c979ece5d4cda) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.19005) · [📦 Data](https://huggingface.co/datasets/lainmn/AgentDS) · [🌐 Project](https://agentds.org/) · [📊 Results JSON](../data/results/agentds.json) · [📚 Citations: 9](https://openalex.org/W7139965416) |
 | **Related Benchmarks** | [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [KramaBench](kramabench.en.md) · [DataClawBench](dataclawbench.en.md) · [DataSpace](dataspace.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="AgentDS primary-track score comparison chart (Overall quantile (0–1))" src="../assets/charts/agentds-light.svg" width="100%" />
 </picture>
 
-<sub>Overall quantile (0–1) · 4 recorded entries · 2 backbone models · Best recorded: 0.86 (Best human–AI team) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agentds.json)</sub>
+<sub>Overall quantile (0–1) · 4 recorded entries · 2 backbone models · Best recorded: 0.51 (MorphMind / Claude Opus 4.7) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agentds.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

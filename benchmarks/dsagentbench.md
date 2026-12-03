@@ -19,6 +19,16 @@
 | **相关评测** | [DataSpace](dataspace.md) · [DataClawBench](dataclawbench.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [KramaBench](kramabench.md) |
 <!-- BENCHMARK-CARD:END -->
 
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/dsagentbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/dsagentbench-light.svg" />
+  <img alt="DSAgentBench 主轨道成绩对比图（Task success (%)）" src="../assets/charts/dsagentbench-light.svg" width="100%" />
+</picture>
+
+<sub>Task success (%) · 8 条已记录结果 · 3 个骨干模型 · 已记录最佳：56.7%（OSWorld GUI agent (Screenshot + A11y) / Claude Sonnet 4.6） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/dsagentbench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
+
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 

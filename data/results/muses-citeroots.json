@@ -1,19 +1,19 @@
 {
   "benchmark_id": "muses-citeroots",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全各检索器的显式编码器模型（BM25 / specter2_base）并明确轨道二为 SPECTER2 多中心变体；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note with explicit retriever encoder names (BM25 / specter2_base) across both tracks."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "熟悉度限制下的同类检索比较",
-        "en": "Retrieval under familiarity restrictions"
+        "zh": "熟悉度限制下的同类检索比较（CiteNext Hit@100）",
+        "en": "Retrieval under familiarity restrictions (CiteNext Hit@100)"
       },
       "task": "Tests prospective literature retrieval from an author’s prior work, separating later citations, unfamiliar sources, rhetorical roots and author-endorsed inspiration.",
       "split": "Table 1",
@@ -30,46 +30,49 @@
         ]
       },
       "conditions": {
-        "zh": "分母依次168613/167568/166180作者—论文实例；0–1至少一命中率，固定2330779候选池再时间过滤。更严格层去空目标后题集略变；非引用数召回。",
-        "en": "Denominators are 168,613/167,568/166,180 author–paper instances. Zero-to-one any-hit rates use the fixed 2,330,779 pool with time filtering. Empty-target removal slightly changes cohorts across tiers; these are not citation-count recall."
+        "zh": "168,613 作者—论文实例（CiteNext），固定 2,330,779 候选池按时间过滤；0–1 至少一命中率。SPECTER2 使用未微调 specter2_base 编码历史标题与摘要，BM25 使用 Pyserini (k1=0.9, b=0.4)。",
+        "en": "168,613 author-paper test instances (CiteNext) over the fixed 2,330,779-paper time-filtered pool; zero-to-one any-hit rate. SPECTER2 uses unfine-tuned specter2_base on prior titles/abstracts; BM25 uses Pyserini (k1=0.9, b=0.4)."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 1），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 1）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 1)."
       },
       "entries": [
         {
-          "id": "bm25",
-          "method": "BM25",
-          "score": 0.307,
-          "date": "2026-08-31",
-          "source": "https://arxiv.org/pdf/2609.00313v1",
-          "source_locator": "Table 1",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "BM25"
-        },
-        {
-          "id": "single-centroid-specter2",
-          "method": "Single-centroid SPECTER2",
-          "score": 0.447,
-          "date": "2026-08-31",
-          "source": "https://arxiv.org/pdf/2609.00313v1",
-          "source_locator": "Table 1",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Single-centroid SPECTER2"
-        },
-        {
           "id": "mc-specter2-k-16",
           "method": "MC-SPECTER2 K=16",
+          "model": "specter2_base",
           "score": 0.534,
           "date": "2026-08-31",
           "source": "https://arxiv.org/pdf/2609.00313v1",
           "source_locator": "Table 1",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "MC-SPECTER2 K=16"
+          "method_name": "MC-SPECTER2 K=16",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "single-centroid-specter2",
+          "method": "Single-centroid SPECTER2",
+          "model": "specter2_base",
+          "score": 0.447,
+          "date": "2026-08-31",
+          "source": "https://arxiv.org/pdf/2609.00313v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Single-centroid SPECTER2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bm25",
+          "method": "BM25",
+          "model": "BM25",
+          "score": 0.307,
+          "date": "2026-08-31",
+          "source": "https://arxiv.org/pdf/2609.00313v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "BM25",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -77,8 +80,8 @@
       "track_id": "note-result-2",
       "primary": false,
       "label": {
-        "zh": "作者确认队列的多中心收益并非全指标单调",
-        "en": "Endorsed-cohort multi-centroid gains are not uniform"
+        "zh": "作者确认队列的多中心收益并非全指标单调（MRR）",
+        "en": "Endorsed-cohort multi-centroid gains are not uniform (MRR)"
       },
       "task": "Tests prospective literature retrieval from an author’s prior work, separating later citations, unfamiliar sources, rhetorical roots and author-endorsed inspiration.",
       "split": "Table 14",
@@ -95,46 +98,49 @@
         ]
       },
       "conditions": {
-        "zh": "402确认目标对、134篇论文，含145熟悉和257新颖对；均为0–1，不能与正文只取257新颖对的0.171混用。K16主Hit@100最好，但K8的Hit@1000更高、单中心MRR更高。",
-        "en": "402 endorsed target pairs across 134 papers, including 145 habitual and 257 novel pairs; all metrics zero-to-one. Do not mix this with the body’s 0.171 on novel pairs only. K16 leads Hit@100, while K8 has higher Hit@1000 and single-centroid higher MRR."
+        "zh": "402确认目标对、134篇论文，含145熟悉和257新颖对；均为 specter2_base 历史检索器变体，指标 0–1。K16 主 Hit@100 (0.251) 最好，但 K8 的 Hit@1000 (0.376) 更高、单中心 MRR (0.051) 更高。",
+        "en": "402 endorsed target pairs across 134 papers (145 habitual, 257 novel); all variants use specter2_base. K=16 leads Hit@100 (0.251), K=8 leads Hit@1000 (0.376), and single-centroid leads MRR (0.051)."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 14），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 14); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 14）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 14)."
       },
       "entries": [
         {
           "id": "single-centroid",
-          "method": "Single centroid",
+          "method": "Single-centroid SPECTER2",
+          "model": "specter2_base",
           "score": 0.051,
           "date": "2026-08-31",
           "source": "https://arxiv.org/pdf/2609.00313v1",
           "source_locator": "Table 14",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Single centroid"
-        },
-        {
-          "id": "multi-centroid-k-8",
-          "method": "Multi centroid K=8",
-          "score": 0.044,
-          "date": "2026-08-31",
-          "source": "https://arxiv.org/pdf/2609.00313v1",
-          "source_locator": "Table 14",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Multi centroid K=8"
+          "method_name": "Single-centroid SPECTER2",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "multi-centroid-k-16",
-          "method": "Multi centroid K=16",
+          "method": "MC-SPECTER2 K=16",
+          "model": "specter2_base",
           "score": 0.046,
           "date": "2026-08-31",
           "source": "https://arxiv.org/pdf/2609.00313v1",
           "source_locator": "Table 14",
-          "source_kind": "benchmark-paper",
           "model_id": null,
-          "method_name": "Multi centroid K=16"
+          "method_name": "MC-SPECTER2 K=16",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "multi-centroid-k-8",
+          "method": "MC-SPECTER2 K=8",
+          "model": "specter2_base",
+          "score": 0.044,
+          "date": "2026-08-31",
+          "source": "https://arxiv.org/pdf/2609.00313v1",
+          "source_locator": "Table 14",
+          "model_id": null,
+          "method_name": "MC-SPECTER2 K=8",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

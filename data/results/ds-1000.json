@@ -1,7 +1,7 @@
 {
   "benchmark_id": "ds-1000",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-09-02",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "official-eval-arena-pass1",
@@ -74,6 +74,111 @@
           "model_id": "qwen2-72b",
           "method_name": "Direct / Base",
           "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "published-method-papers-pass1",
+      "primary": false,
+      "label": {
+        "zh": "公开论文评测 · DS-1000 准确率（2025）",
+        "en": "Published method papers · DS-1000 accuracy (2025)"
+      },
+      "task": "Data-science code generation across seven Python libraries with execution-guided or agentic methods",
+      "split": "DS-1000 full 1,000 tasks",
+      "protocol_version": "published-method-papers-ds1000-2025",
+      "metric": {
+        "id": "pass1",
+        "family": "task-success",
+        "label": "Pass@1 / Accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "eg-cfg-deepseek-v3",
+          "method": "EG-CFG",
+          "model": "DeepSeek-V3-0324",
+          "score": 69.9,
+          "date": "2025-06-12",
+          "source": "https://arxiv.org/abs/2506.10948",
+          "source_locator": "Table 17 (execution-guided line-by-line decoding)",
+          "model_id": "deepseek-v3",
+          "method_name": "EG-CFG",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "conline-gpt4",
+          "method": "CONLINE",
+          "model": "GPT-4",
+          "score": 68.0,
+          "date": "2025-06-12",
+          "source": "https://arxiv.org/abs/2506.10948",
+          "source_locator": "Table 17",
+          "model_id": "gpt-4",
+          "method_name": "CONLINE",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "deepanalyze-8b",
+          "method": "DeepAnalyze-8B",
+          "model": "DeepAnalyze-8B",
+          "score": 61.7,
+          "date": "2025-10-19",
+          "source": "https://arxiv.org/abs/2510.16872",
+          "source_locator": "Table 5",
+          "model_id": "deepanalyze-8b",
+          "method_name": "Direct / Base",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "limi",
+          "method": "LIMI",
+          "score": 54.8,
+          "date": "2025-10-19",
+          "source": "https://arxiv.org/abs/2510.16872",
+          "source_locator": "Table 5",
+          "model_id": null,
+          "method_name": "LIMI",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "glm-4-5",
+          "method": "GLM-4.5",
+          "score": 53.2,
+          "date": "2025-10-19",
+          "source": "https://arxiv.org/abs/2510.16872",
+          "source_locator": "Table 5",
+          "model_id": "glm-4-5",
+          "method_name": "Direct / Base",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "kimi-k2-instruct",
+          "method": "Kimi-K2-Instruct",
+          "score": 40.2,
+          "date": "2025-10-19",
+          "source": "https://arxiv.org/abs/2510.16872",
+          "source_locator": "Table 5",
+          "model_id": "kimi-k2",
+          "method_name": "Direct / Base",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "deepseek-v3-baseline",
+          "method": "Baseline LLM",
+          "model": "DeepSeek-V3-0324",
+          "score": 38.9,
+          "date": "2025-06-12",
+          "source": "https://arxiv.org/abs/2506.10948",
+          "source_locator": "Table 17",
+          "model_id": "deepseek-v3",
+          "method_name": "Baseline LLM",
+          "source_kind": "method-paper"
         }
       ]
     }

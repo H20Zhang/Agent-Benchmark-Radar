@@ -15,8 +15,8 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-05-14†` |
 | **核心考察** | 在 32K 到 256K 的多模态多会话历史中进行提取、更新、时间推理和拒答。 |
 | **评测维度** | `长期召回` · `状态更新` · `多模态记忆` · `记忆驱动行动` · `对话与长期历史` · `代码与研究仓库` · `多模态与 GUI` · `回答质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.14906) · [💻 代码](https://github.com/xrenaf/MEMLENS) · [📦 数据](https://huggingface.co/datasets/xiyuRenBill/MEMLENS) · [📊 结构化结果 JSON](../data/results/memlens.json) · [📚 引用 12](https://www.semanticscholar.org/paper/c868704871d238746bbb3b6c3b5549979558d41b) |
-| **相关评测** | [WorldMemArena](worldmemarena.md) · [LongMemEval](longmemeval.md) · [LongMemEval-V2](longmemeval-v2.md) · [LoCoMo](locomo.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.14906) · [💻 代码](https://github.com/xrenaf/MEMLENS) · [📦 数据](https://huggingface.co/datasets/xiyuRenBill/MEMLENS) · [📊 结构化结果 JSON](../data/results/memlens.json) · [📚 引用 26](https://openalex.org/W7161287275) |
+| **相关评测** | [AstroMemBench](astromembench.md) · [WorldMemArena](worldmemarena.md) · [LongMemEval](longmemeval.md) · [LongMemEval-V2](longmemeval-v2.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="MEMLENS 主轨道成绩对比图（Reported overall accuracy (%), 32K）" src="../assets/charts/memlens-light.svg" width="100%" />
 </picture>
 
-<sub>Reported overall accuracy (%), 32K · 10 条已记录结果 · 4 个骨干模型 · 已记录最佳：50.77%（(I) · direct / Qwen3-VL-8B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memlens.json)</sub>
+<sub>Reported overall accuracy (%), 32K · 44 条已记录结果 · 17 个骨干模型 · 已记录最佳：58.68%（直连 · Qwen3.5-122B-A10B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memlens.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

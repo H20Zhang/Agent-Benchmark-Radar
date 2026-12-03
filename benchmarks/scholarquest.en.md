@@ -15,8 +15,8 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-05-19†` |
 | **Core Focus** | Benchmarks iterative academic paper search as intent-conditioned set retrieval over a shared arXiv-scale backend and citation graph. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Documents and corpora` · `Answer quality` · `Retrieval quality` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.20235) · [💻 Code](https://github.com/pty12345/ScholarQuest) · [📊 Results JSON](../data/results/scholarquest.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d28ae019fc3e3d737353e14f322c658719d3789c) |
-| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [Agent Retrieval Bench](agent-retrieval-bench.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [Bright-Pro](bright-pro.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.20235) · [💻 Code](https://github.com/pty12345/ScholarQuest) · [📊 Results JSON](../data/results/scholarquest.json) · [📚 Citations: 0](https://openalex.org/W7165399758) |
+| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [Agent Retrieval Bench](agent-retrieval-bench.en.md) · [AutoRAGBench](autoragbench.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="ScholarQuest primary-track score comparison chart (Overall R@100 (0–1))" src="../assets/charts/scholarquest-light.svg" width="100%" />
 </picture>
 
-<sub>Overall R@100 (0–1) · 5 recorded entries · Best recorded: 0.314 (PaperScout) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/scholarquest.json)</sub>
+<sub>Overall R@100 (0–1) · 5 recorded entries · Best recorded: 0.314 R@100 (PaperScout) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/scholarquest.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

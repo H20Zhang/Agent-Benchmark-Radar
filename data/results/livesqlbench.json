@@ -1,7 +1,7 @@
 {
   "benchmark_id": "livesqlbench",
   "tracking_status": "live",
-  "verified_at": "2026-09-02",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "base-full-v1-overall",
@@ -12,7 +12,7 @@
       },
       "task": "Contamination-resistant real-world text-to-SQL",
       "split": "LiveSQLBench-Base-Full v1 · 600 tasks",
-      "protocol_version": "official Base leaderboard; Base-Full v1 selected; Overall model type; snapshot 2026-09-02",
+      "protocol_version": "official Base leaderboard; Base-Full v1 selected; Overall model type; snapshot 2026-12-03",
       "metric": {
         "id": "success-rate",
         "family": "success-rate",
@@ -26,13 +26,58 @@
       },
       "entries": [
         {
+          "id": "antql-1-1-opus55",
+          "method": "AntQL 1.1 (Claude Opus 5.5)",
+          "score": 57.0,
+          "date": "2026-10-12",
+          "source": "https://livesqlbench.ai/",
+          "note": "Official leaderboard scoreNote: uses database-level conventions derived from tasks to address task ambiguities and evaluation issues.",
+          "model_id": "claude-opus-5-5",
+          "method_name": "AntQL 1.1",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "askrui",
+          "method": "AskRUI",
+          "score": 50.33,
+          "date": "2026-10-14",
+          "source": "https://livesqlbench.ai/",
+          "model_id": null,
+          "method_name": "AskRUI",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "dia",
           "method": "DIA (Data Intelligence Agents)",
           "score": 48.0,
           "date": "2026-05-29",
           "source": "https://livesqlbench.ai/",
-          "model_id": null,
+          "model_id": "claude-sonnet-4-5",
           "method_name": "DIA (Data Intelligence Agents)",
+          "source_kind": "official-leaderboard",
+          "model": "Claude Sonnet 4.5",
+          "note": "Backbone Claude Sonnet 4.5 (via OpenHands ACA) verified in C3 AI DIA paper (https://arxiv.org/abs/2606.19319, Section 4.1 & Table 31)."
+        },
+        {
+          "id": "shanhe-2-0",
+          "method": "ShanHe 2.0",
+          "model": "ShanHe 2.0",
+          "score": 42.83,
+          "date": "2026-11-05",
+          "source": "https://livesqlbench.ai/",
+          "note": "BIRD Team verified reproduction (modelBase category).",
+          "model_id": "shanhe-2-0",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "jitto-build-opus55",
+          "method": "Jitto Build (high) · Claude Opus 5.5",
+          "score": 41.33,
+          "date": "2026-09-26",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Jitto Build (high)",
           "source_kind": "official-leaderboard"
         },
         {
@@ -46,6 +91,17 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "gemini-4-hydrogen-agent",
+          "method": "Gemini 4 Hydrogen Agent",
+          "model": "Gemini 4 Hydrogen",
+          "score": 38.17,
+          "date": "2026-11-14",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Agent baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "claude-opus46-openhands",
           "method": "Claude Opus 4.6 (OpenHands CLI)",
           "score": 38.0,
@@ -53,6 +109,17 @@
           "source": "https://livesqlbench.ai/",
           "model_id": "claude-opus-4-6",
           "method_name": "OpenHands CLI",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opencode-grok47",
+          "method": "OpenCode-Grok4.7",
+          "model": "Grok 4.7",
+          "score": 37.5,
+          "date": "2026-09-29",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "grok-4-7",
+          "method_name": "OpenCode",
           "source_kind": "official-leaderboard"
         },
         {
@@ -103,6 +170,327 @@
           "source": "https://livesqlbench.ai/",
           "model_id": "gpt-5-5",
           "method_name": "Direct (xhigh)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "minimax-m27-claude-code",
+          "method": "MiniMax M2.7 (Claude Code)",
+          "score": 33.17,
+          "date": "2026-06-01",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "minimax-m2-7",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "kimi-2-5-openhands",
+          "method": "Kimi-K2.5 (OpenHands CLI)",
+          "score": 32.2,
+          "date": "2026-03-27",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "kimi-k2-5",
+          "method_name": "OpenHands CLI",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qwen38-27b-agent",
+          "method": "Qwen3.8-27B Agent",
+          "model": "Qwen3.8-27B",
+          "score": 31.17,
+          "date": "2026-11-14",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Agent baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gpt54",
+          "method": "GPT-5.4",
+          "score": 31.0,
+          "date": "2026-05-01",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "gpt-5-4",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gpt53-codex",
+          "method": "GPT-5.3 Codex",
+          "score": 30.0,
+          "date": "2026-03-02",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "gpt-5-3-codex",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "kimi-k26",
+          "method": "Kimi K2.6",
+          "score": 29.33,
+          "date": "2026-05-01",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "kimi-k2-6",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "glm-5-1",
+          "method": "GLM-5.1",
+          "score": 29.0,
+          "date": "2026-05-01",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "glm-5-1",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "minimax-m21-openhands",
+          "method": "MiniMax M2.1 (OpenHands CLI)",
+          "score": 28.7,
+          "date": "2026-03-27",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "minimax-m2-1",
+          "method_name": "OpenHands CLI",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gemini25pro",
+          "method": "Gemini 2.5 Pro",
+          "score": 28.67,
+          "date": "2025-09-04",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qwen3-coder-next-agent",
+          "method": "Qwen3-Coder-Next Agent",
+          "model": "Qwen3-Coder-Next",
+          "score": 28.17,
+          "date": "2026-11-14",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "qwen3-coder-next",
+          "method_name": "Agent baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qwen3-coder-openhands",
+          "method": "Qwen3-Coder-480B-A35B (OpenHands CLI)",
+          "score": 26.8,
+          "date": "2026-03-27",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "qwen3-coder",
+          "method_name": "OpenHands CLI",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qwen36-max",
+          "method": "Qwen3.6 Max",
+          "model": "Qwen3.6-Max",
+          "score": 26.5,
+          "date": "2026-05-01",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "qwen3-6-max",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gpt5",
+          "method": "GPT-5",
+          "score": 25.5,
+          "date": "2025-08-17",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "gpt-5",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "o1",
+          "method": "o1",
+          "score": 25.17,
+          "date": "2025-09-04",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "o1",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "deepseek-r1",
+          "method": "DeepSeek-R1",
+          "score": 24.5,
+          "date": "2025-05-28",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "deepseek-r1",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "o4-mini",
+          "method": "o4-mini",
+          "score": 24.17,
+          "date": "2025-05-28",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "o4-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "o3",
+          "method": "o3",
+          "score": 23.67,
+          "date": "2025-05-28",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "o3",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "large-v1-overall",
+      "primary": false,
+      "label": {
+        "zh": "Large v1 · 官方 Overall 榜",
+        "en": "Large v1 · Official Overall leaderboard"
+      },
+      "task": "Contamination-resistant industrial-scale PostgreSQL text-to-SQL",
+      "split": "LiveSQLBench-Large v1 · 480 tasks",
+      "protocol_version": "official Large leaderboard; Large v1 selected; Overall model type; snapshot 2026-12-03",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Success Rate",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "antql-1-1-opus55",
+          "method": "AntQL 1.1 (Claude Opus 5.5)",
+          "score": 53.33,
+          "date": "2026-10-12",
+          "source": "https://livesqlbench.ai/",
+          "note": "Official leaderboard scoreNote: uses database-level conventions derived from tasks to address task ambiguities and evaluation issues.",
+          "model_id": "claude-opus-5-5",
+          "method_name": "AntQL 1.1",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "agami-0-9-24-haiku55",
+          "method": "agami 0.9.24 (Claude Haiku 5.5)",
+          "model": "Claude Haiku 5.5",
+          "score": 46.04,
+          "date": "2026-11-30",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "agami 0.9.24",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "schemagate-claudecode-opus55",
+          "method": "schemagate + Claude Code agent (Claude Opus 5.5)",
+          "score": 40.21,
+          "date": "2026-11-26",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "claude-opus-5-5",
+          "method_name": "schemagate + Claude Code agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "shanhe-2-0",
+          "method": "ShanHe 2.0",
+          "model": "ShanHe 2.0",
+          "score": 39.17,
+          "date": "2026-11-05",
+          "source": "https://livesqlbench.ai/",
+          "note": "BIRD Team verified reproduction (modelBase category).",
+          "model_id": "shanhe-2-0",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gpt55-xhigh-codex",
+          "method": "GPT-5.5 (xhigh) (Codex CLI)",
+          "score": 35.21,
+          "date": "2026-05-24",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "gpt-5-5",
+          "method_name": "(xhigh) (Codex CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "schemagate",
+          "method": "schemagate",
+          "score": 34.58,
+          "date": "2026-11-18",
+          "source": "https://livesqlbench.ai/",
+          "model_id": null,
+          "method_name": "schemagate",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gpt55-low",
+          "method": "GPT-5.5 (low)",
+          "score": 33.12,
+          "date": "2026-04-25",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "gpt-5-5",
+          "method_name": "Direct (low)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gpt55-low-openhands",
+          "method": "GPT-5.5 (low) (OpenHands CLI)",
+          "score": 32.5,
+          "date": "2026-05-01",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "gpt-5-5",
+          "method_name": "(low) (OpenHands CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "claude-opus46",
+          "method": "Claude Opus 4.6",
+          "score": 31.04,
+          "date": "2026-03-02",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gpt53-codex",
+          "method": "GPT-5.3 Codex",
+          "score": 29.38,
+          "date": "2026-03-02",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "gpt-5-3-codex",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "claude-sonnet45",
+          "method": "Claude Sonnet 4.5",
+          "score": 28.96,
+          "date": "2026-03-02",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "kimi-k25",
+          "method": "Kimi-K2.5",
+          "score": 25.42,
+          "date": "2026-03-02",
+          "source": "https://livesqlbench.ai/",
+          "model_id": "kimi-k2-5",
+          "method_name": "Direct / Base",
           "source_kind": "official-leaderboard"
         }
       ]

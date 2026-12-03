@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-06-13†` |
 | **Core Focus** | Evaluates tool-grounded question answering over irregularly sampled time series with asynchronous observations, informative observation gaps, and varying frequencies. |
 | **Evaluation Facets** | `End-to-end analytics` · `Answer quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.15107) · [💻 Code](https://github.com/SanhornC/IRTS-ToolBench) · [📊 Results JSON](../data/results/irts-toolbench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/db7f79b56c8dbb846510867063c07a20bdd29b23) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.15107) · [💻 Code](https://github.com/SanhornC/IRTS-ToolBench) · [📊 Results JSON](../data/results/irts-toolbench.json) · [📚 Citations: 2](https://openalex.org/W7164939494) |
 | **Related Benchmarks** | [DA-Code](da-code.en.md) · [DataClawBench](dataclawbench.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [StatABench](statabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="IRTS-ToolBench primary-track score comparison chart (Overall accuracy (%))" src="../assets/charts/irts-toolbench-light.svg" width="100%" />
 </picture>
 
-<sub>Overall accuracy (%) · 4 recorded entries · 2 backbone models · Best recorded: 78.59% (Without tools / Qwen3.6-27B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/irts-toolbench.json)</sub>
+<sub>Overall accuracy (%) · 4 recorded entries · 2 backbone models · Best recorded: 78.59% (Zero-shot without tools / Qwen3.6-27B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/irts-toolbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

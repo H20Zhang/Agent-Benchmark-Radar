@@ -15,8 +15,8 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-01†` |
 | **核心考察** | 跨会话、目标和产物持续变化的项目型长期记忆。 |
 | **评测维度** | `状态更新` · `记忆驱动行动` · `对话与长期历史` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.findings-acl.703/) · [💻 代码](https://github.com/AvatarMemory/RealMemBench) · [📊 结构化结果 JSON](../data/results/realmem.json) · [📚 引用 25](https://www.semanticscholar.org/paper/0ae281ed1924a8f79642f0828927790e515f0142) |
-| **相关评测** | [LongMemEval](longmemeval.md) · [MemGUI-Bench](memgui-bench.md) · [MEMLENS](memlens.md) · [MemoryAgentBench](memoryagentbench.md) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.findings-acl.703/) · [💻 代码](https://github.com/AvatarMemory/RealMemBench) · [📊 结构化结果 JSON](../data/results/realmem.json) · [📚 引用 9](https://openalex.org/W7166819725) |
+| **相关评测** | [LongMemEval](longmemeval.md) · [MemGUI-Bench](memgui-bench.md) · [AstroMemBench](astromembench.md) · [MEMLENS](memlens.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="RealMem 主轨道成绩对比图（Reported QA Score; rubric 0–3, table scaling unspecified）" src="../assets/charts/realmem-light.svg" width="100%" />
 </picture>
 
-<sub>Reported QA Score; rubric 0–3, table scaling unspecified · 5 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.804（Oracle · memory / GPT-4o） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/realmem.json)</sub>
+<sub>Reported QA Score; rubric 0–3, table scaling unspecified · 5 条已记录结果 · 1 个骨干模型 · 已记录最佳：0.623（LightMem (session) / GPT-4o） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/realmem.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -23,10 +23,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/lit-ragbench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/lit-ragbench-light.svg" />
-  <img alt="LIT-RAGBench 主轨道成绩对比图（Abstention accuracy）" src="../assets/charts/lit-ragbench-light.svg" width="100%" />
+  <img alt="LIT-RAGBench 主轨道成绩对比图（Main mean accuracy）" src="../assets/charts/lit-ragbench-light.svg" width="100%" />
 </picture>
 
-<sub>Abstention accuracy · 5 条已记录结果 · 3 个骨干模型 · 已记录最佳：0.967（直连 · Claude Sonnet 4） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/lit-ragbench.json)</sub>
+<sub>Main mean accuracy · 8 条已记录结果 · 3 个骨干模型 · 已记录最佳：0.839（直连 · o4-mini） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/lit-ragbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

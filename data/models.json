@@ -3,7 +3,7 @@
   "matrix_groups": [
     {
       "id": "gpt-5",
-      "label": "GPT-5 / 5.5",
+      "label": "GPT-5 / 6",
       "family": "OpenAI",
       "open_weights": false
     },
@@ -260,7 +260,8 @@
         "Claude 5 Sonnet",
         "Claude-5-Sonnet",
         "claude-sonnet-5",
-        "Sonnet 5"
+        "Sonnet 5",
+        "sonnet-5"
       ]
     },
     "claude-opus-4-8": {
@@ -1617,7 +1618,8 @@
         "Gemma2:9b",
         "Gemma-2-9B-IT",
         "Gemma-2-9B",
-        "gemma-2-9b"
+        "gemma-2-9b",
+        "Gemma 2 9B"
       ]
     },
     "glm-5-2": {
@@ -1979,6 +1981,523 @@
         "Fable-5",
         "Fable 5",
         "fable-5"
+      ]
+    },
+    "gpt-6-1-sol": {
+      "display": "GPT-6.1 Sol",
+      "family": "OpenAI",
+      "matrix_group": "gpt-5",
+      "open_weights": false,
+      "aliases": [
+        "GPT-6.1 Sol",
+        "GPT-6.1-Sol",
+        "gpt-6.1-sol"
+      ]
+    },
+    "gpt-6-sol": {
+      "display": "GPT-6 Sol",
+      "family": "OpenAI",
+      "matrix_group": "gpt-5",
+      "open_weights": false,
+      "aliases": [
+        "GPT-6 Sol",
+        "GPT-6-Sol",
+        "gpt-6-sol"
+      ]
+    },
+    "gpt-6-luna": {
+      "display": "GPT-6 Luna",
+      "family": "OpenAI",
+      "matrix_group": "gpt-5",
+      "open_weights": false,
+      "aliases": [
+        "GPT-6 Luna",
+        "GPT-6-Luna",
+        "gpt-6-luna"
+      ]
+    },
+    "gpt-6-astra": {
+      "display": "GPT-6 Astra",
+      "family": "OpenAI",
+      "matrix_group": "gpt-5",
+      "open_weights": false,
+      "aliases": [
+        "GPT-6-Astra",
+        "GPT-6 Astra",
+        "gpt-6-astra"
+      ]
+    },
+    "gpt-5-4-pro": {
+      "display": "GPT-5.4 Pro",
+      "family": "OpenAI",
+      "matrix_group": "gpt-5",
+      "open_weights": false,
+      "aliases": [
+        "GPT-5.4 Pro",
+        "GPT-5.4-Pro",
+        "gpt-5.4-pro"
+      ]
+    },
+    "gpt-5-2-pro": {
+      "display": "GPT-5.2 Pro",
+      "family": "OpenAI",
+      "matrix_group": "gpt-5",
+      "open_weights": false,
+      "aliases": [
+        "GPT-5.2 Pro",
+        "GPT-5.2-Pro",
+        "gpt-5.2-pro"
+      ]
+    },
+    "gpt-5-codex": {
+      "display": "GPT-5-Codex",
+      "family": "OpenAI",
+      "matrix_group": "gpt-5",
+      "open_weights": false,
+      "aliases": [
+        "GPT-5-Codex",
+        "GPT-5 Codex",
+        "gpt-5-codex"
+      ]
+    },
+    "claude-sonnet-5-5": {
+      "display": "Claude Sonnet 5.5",
+      "family": "Anthropic",
+      "matrix_group": "claude",
+      "open_weights": false,
+      "aliases": [
+        "Claude Sonnet 5.5",
+        "Claude-Sonnet-5.5",
+        "claude-sonnet-5.5"
+      ]
+    },
+    "claude-haiku-5-5": {
+      "display": "Claude Haiku 5.5",
+      "family": "Anthropic",
+      "matrix_group": "claude",
+      "open_weights": false,
+      "aliases": [
+        "Claude Haiku 5.5",
+        "Claude-Haiku-5.5",
+        "claude-haiku-5.5"
+      ]
+    },
+    "gemini-4-hydrogen": {
+      "display": "Gemini 4 Hydrogen",
+      "family": "Google",
+      "matrix_group": "gemini-3",
+      "open_weights": false,
+      "aliases": [
+        "Gemini 4 Hydrogen",
+        "Gemini-4-Hydrogen",
+        "gemini-4-hydrogen"
+      ]
+    },
+    "gemini-3-8-flash": {
+      "display": "Gemini 3.8 Flash",
+      "family": "Google",
+      "matrix_group": "gemini-3",
+      "open_weights": false,
+      "aliases": [
+        "Gemini 3.8 Flash",
+        "Gemini-3.8-Flash",
+        "gemini-3.8-flash"
+      ]
+    },
+    "deepseek-v4-1-flash": {
+      "display": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "matrix_group": "deepseek",
+      "open_weights": true,
+      "aliases": [
+        "DeepSeek-V4.1-Flash-1017",
+        "DeepSeek-V4.1-Flash",
+        "DeepSeek V4.1 Flash",
+        "DeepSeek V4.1-Flash",
+        "deepseek-v4.1-flash"
+      ]
+    },
+    "qwen3-8-omni-flash": {
+      "display": "Qwen3.8-Omni-Flash",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "aliases": [
+        "Qwen3.8-Omni-Flash",
+        "Qwen3.8 Omni Flash",
+        "qwen3.8-omni-flash"
+      ]
+    },
+    "qwen3-8-27b": {
+      "display": "Qwen3.8-27B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen3.8-27B",
+        "Qwen3.8 27B",
+        "qwen3.8-27b"
+      ]
+    },
+    "qwen3-8-flash-next": {
+      "display": "Qwen3.8-Flash-Next",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "aliases": [
+        "Qwen3.8-Flash-Next",
+        "Qwen3.8 Flash Next",
+        "qwen3.8-flash-next"
+      ]
+    },
+    "qwen3-8-flash": {
+      "display": "Qwen3.8-Flash",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "aliases": [
+        "Qwen3.8-Flash",
+        "Qwen3.8 Flash",
+        "qwen3.8-flash"
+      ]
+    },
+    "qwen3-7-plus": {
+      "display": "Qwen3.7-Plus",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "aliases": [
+        "Qwen3.7-Plus",
+        "Qwen3.7 Plus",
+        "qwen3.7-plus"
+      ]
+    },
+    "qwen3-6-max": {
+      "display": "Qwen3.6-Max",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "aliases": [
+        "Qwen3.6-Max",
+        "Qwen3.6 Max",
+        "qwen3.6-max"
+      ]
+    },
+    "qwen3-vl-235b": {
+      "display": "Qwen3-VL-235B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen3-VL-235B-A22B",
+        "Qwen3-VL-235B",
+        "qwen3-vl-235b"
+      ]
+    },
+    "qwen3-coder-next": {
+      "display": "Qwen3-Coder-Next",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen3-Coder-Next",
+        "qwen3-coder-next"
+      ]
+    },
+    "qwen2-5-coder-32b": {
+      "display": "Qwen2.5-Coder-32B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen2.5-Coder-32B-Instruct",
+        "Qwen 2.5 Coder 32B Instruct",
+        "Qwen2.5-Coder-32B",
+        "qwen2.5-coder-32b"
+      ]
+    },
+    "qwen2-5-omni-7b": {
+      "display": "Qwen2.5-Omni-7B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen2.5-Omni-7B",
+        "qwen2.5-omni-7b"
+      ]
+    },
+    "qwen2-5-3b": {
+      "display": "Qwen2.5-3B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen2.5-3B-Instruct",
+        "Qwen2.5-3B",
+        "qwen2.5-3b"
+      ]
+    },
+    "qwen2-vl-7b": {
+      "display": "Qwen2-VL-7B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen2-VL-7B-Instruct",
+        "Qwen2-VL-7B",
+        "qwen2-vl-7b"
+      ]
+    },
+    "qwen2-vl-2b": {
+      "display": "Qwen2-VL-2B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen2-VL-2B-Instruct",
+        "Qwen2-VL-2B",
+        "qwen2-vl-2b"
+      ]
+    },
+    "qwen-7b-chat": {
+      "display": "Qwen-7B-Chat",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen-7B-Chat",
+        "qwen-7b-chat"
+      ]
+    },
+    "glm-5-3-flash": {
+      "display": "GLM-5.3-Flash",
+      "family": "Zhipu",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "GLM-5.3-Flash",
+        "GLM 5.3 Flash",
+        "glm-5.3-flash"
+      ]
+    },
+    "glm-5-3": {
+      "display": "GLM-5.3",
+      "family": "Zhipu",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "GLM-5.3",
+        "GLM 5.3",
+        "glm-5.3"
+      ]
+    },
+    "glm-4-6v": {
+      "display": "GLM-4.6V",
+      "family": "Zhipu",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "GLM-4.6V",
+        "glm-4.6v"
+      ]
+    },
+    "chatglm2-6b": {
+      "display": "ChatGLM2-6B",
+      "family": "Zhipu",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "ChatGLM2-6B",
+        "chatglm2-6b"
+      ]
+    },
+    "chatglm-6b": {
+      "display": "ChatGLM-6B",
+      "family": "Zhipu",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "ChatGLM-6B",
+        "chatglm-6b"
+      ]
+    },
+    "grok-4-7": {
+      "display": "Grok 4.7",
+      "family": "xAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Grok 4.7",
+        "Grok-4.7",
+        "Grok4.7",
+        "grok-4.7"
+      ]
+    },
+    "kimi-k3": {
+      "display": "Kimi-K3",
+      "family": "Moonshot",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Kimi-K3",
+        "Kimi K3",
+        "kimi-k3"
+      ]
+    },
+    "llama-3-2-3b": {
+      "display": "Llama 3.2 3B",
+      "family": "Meta",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Llama-3.2-3B-Instruct",
+        "Llama-3.2-3B",
+        "Llama 3.2 3B",
+        "llama-3.2-3b"
+      ]
+    },
+    "ministral-3-8b": {
+      "display": "Ministral-3-8B",
+      "family": "Mistral",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Ministral-3-8B-Instruct",
+        "Ministral-3-8B",
+        "ministral-3-8b"
+      ]
+    },
+    "granite-4-small": {
+      "display": "Granite-4-small",
+      "family": "IBM",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Granite-4-small",
+        "granite-4-small"
+      ]
+    },
+    "dr-tulu": {
+      "display": "DR Tulu",
+      "family": "AI2",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "DR Tulu",
+        "DR-Tulu",
+        "dr-tulu"
+      ]
+    },
+    "doubao-seed-code": {
+      "display": "Doubao-Seed-Code",
+      "family": "ByteDance",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Doubao-Seed-Code",
+        "doubao-seed-code"
+      ]
+    },
+    "deepanalyze-8b": {
+      "display": "DeepAnalyze-8B",
+      "family": "RUC",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "DeepAnalyze-8B",
+        "deepanalyze-8b"
+      ]
+    },
+    "muse-spark-1-3": {
+      "display": "Muse-Spark-1.3",
+      "family": "Muse",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Muse-Spark-1.3",
+        "muse-spark-1.3"
+      ]
+    },
+    "shanhe-2-0": {
+      "display": "ShanHe 2.0",
+      "family": "ShanHe",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "ShanHe 2.0",
+        "ShanHe-2.0",
+        "shanhe-2.0"
+      ]
+    },
+    "vicuna-7b-v1-3": {
+      "display": "Vicuna-7B-v1.3",
+      "family": "LMSYS",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Vicuna-7B-v1.3",
+        "vicuna-7b-v1.3"
+      ]
+    },
+    "belle-7b-2m": {
+      "display": "BELLE-7B-2M",
+      "family": "BELLE",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "BELLE-7B-2M",
+        "belle-7b-2m"
+      ]
+    },
+    "minicpm-o-4-5": {
+      "display": "MiniCPM-o 4.5",
+      "family": "OpenBMB",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "MiniCPM-o 4.5",
+        "MiniCPM-o-4.5",
+        "minicpm-o-4.5"
+      ]
+    },
+    "joyai-vl-interaction": {
+      "display": "JoyAI-VL-Interaction",
+      "family": "JoyAI",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "JoyAI-VL-Interaction",
+        "joyai-vl-interaction"
+      ]
+    },
+    "aura-8b": {
+      "display": "AURA-8B",
+      "family": "AURA",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "AURA-8B",
+        "aura-8b"
+      ]
+    },
+    "onestreamer-4b": {
+      "display": "OneStreamer-4B",
+      "family": "OneStreamer",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "OneStreamer-4B",
+        "onestreamer-4b"
+      ]
+    },
+    "mmduet2": {
+      "display": "MMDuet2",
+      "family": "MMDuet",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "MMDuet2",
+        "mmduet2"
       ]
     }
   }

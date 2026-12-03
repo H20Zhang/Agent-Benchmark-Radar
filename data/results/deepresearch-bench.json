@@ -1,14 +1,114 @@
 {
   "benchmark_id": "deepresearch-bench",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-04",
+  "tracking_status": "live",
+  "verified_at": "2026-12-03",
+  "comparability_notes": {
+    "zh": "官方排行榜已于 2026 年 8 月将 RACE 裁判模型从原论文的 Gemini 2.5 Pro Preview 升级至 GPT-5.5。主轨道记录现行官方 GPT-5.5 裁判排行榜成绩，原论文 v1（Gemini 2.5 Pro Preview 裁判）及 FACT 引用指标完整保留在独立非主轨道中，严禁跨裁判混排。",
+    "en": "In August 2026, the official DeepResearch Bench leaderboard migrated its RACE judge from Gemini 2.5 Pro Preview to GPT-5.5. The primary track records the current official GPT-5.5-judged leaderboard, while the original paper v1 Gemini-2.5-Pro-judged RACE scores and FACT citation tracks are preserved separately with no cross-judge mixing."
+  },
   "tracks": [
     {
-      "track_id": "paper-v1-table-1-deep-research-agent-race-overall",
+      "track_id": "official-leaderboard-gpt55-judge-race-overall",
       "primary": true,
       "label": {
-        "zh": "深度研究智能体 · RACE 总分",
-        "en": "Deep Research Agent · RACE Overall"
+        "zh": "官方排行榜（GPT-5.5 裁判）· RACE 总分",
+        "en": "Official leaderboard (GPT-5.5 judge) · RACE Overall"
+      },
+      "task": {
+        "zh": "在 100 个专家设计的深度研究任务上，使用官方更新后的 GPT-5.5 RACE 裁判评估长篇研究报告的完整性、深度、指令遵循与可读性",
+        "en": "Assess long-form research reports across comprehensiveness, depth, instruction following, and readability on all 100 expert-authored deep-research tasks under the updated official GPT-5.5 RACE judge"
+      },
+      "split": {
+        "zh": "DeepResearch Bench 全部 100 题（中文 50、英文 50）；官方实时排行榜，GPT-5.5 作为 RACE 裁判；与原论文 Gemini 2.5 Pro Preview 裁判轨道严格分轨",
+        "en": "All 100 DeepResearch Bench tasks (50 Chinese, 50 English); official live leaderboard using GPT-5.5 as the RACE judge; kept strictly separate from the legacy Gemini 2.5 Pro Preview judge track"
+      },
+      "protocol_version": "official-leaderboard-2026-10-21-race-gpt-5.5-judge",
+      "metric": {
+        "id": "race-overall",
+        "family": "judge-score",
+        "label": "RACE Overall",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "cellcog-max",
+          "method": "CellCog Max",
+          "model": "Claude Opus",
+          "score": 56.72,
+          "date": "2026-10-21",
+          "source": "https://deepresearch-bench.github.io/",
+          "model_id": null,
+          "method_name": "CellCog Max",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ath-voicepica-deepresearch",
+          "method": "ATH-Voicepica DeepResearch",
+          "model": "ATH-Voicepica DeepResearch",
+          "score": 55.99,
+          "date": "2026-10-21",
+          "source": "https://deepresearch-bench.github.io/",
+          "model_id": null,
+          "method_name": "ATH-Voicepica DeepResearch",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gemini-2-5-pro-deep-research",
+          "method": "Gemini-2.5-Pro Deep Research",
+          "model": "Gemini 2.5 Pro",
+          "score": 49.98,
+          "date": "2026-10-21",
+          "source": "https://deepresearch-bench.github.io/",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Deep Research",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "openai-deep-research",
+          "method": "OpenAI Deep Research",
+          "model": "OpenAI Deep Research",
+          "score": 47.84,
+          "date": "2026-10-21",
+          "source": "https://deepresearch-bench.github.io/",
+          "model_id": null,
+          "method_name": "OpenAI Deep Research",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "perplexity-deep-research",
+          "method": "Perplexity Deep Research",
+          "model": "Perplexity Deep Research",
+          "score": 43.05,
+          "date": "2026-10-21",
+          "source": "https://deepresearch-bench.github.io/",
+          "model_id": null,
+          "method_name": "Perplexity Deep Research",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "grok-deeper-search",
+          "method": "Grok Deeper Search",
+          "model": "Grok Deeper Search",
+          "score": 41.22,
+          "date": "2026-10-21",
+          "source": "https://deepresearch-bench.github.io/",
+          "model_id": null,
+          "method_name": "Grok Deeper Search",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-v1-table-1-deep-research-agent-race-overall",
+      "primary": false,
+      "label": {
+        "zh": "原论文 v1（Gemini 2.5 Pro 裁判）· 深度研究智能体 · RACE 总分",
+        "en": "Paper v1 (Gemini 2.5 Pro judge) · Deep Research Agent · RACE Overall"
       },
       "task": {
         "zh": "在 100 个专家设计的深度研究任务上，对最终长篇研究报告的完整性、深度、指令遵循和可读性进行参考答案辅助的综合质量评估",
@@ -32,37 +132,15 @@
       },
       "entries": [
         {
-          "id": "grok-deeper-search",
-          "method": "Grok Deeper Search",
-          "model": "Grok Deeper Search",
-          "score": 40.24,
-          "date": "2025-06-13",
-          "source": "https://arxiv.org/abs/2506.11763",
-          "model_id": null,
-          "method_name": "Grok Deeper Search",
-          "source_kind": "benchmark-paper"
-        },
-        {
-          "id": "perplexity-deep-research",
-          "method": "Perplexity Deep Research",
-          "model": "Perplexity Deep Research",
-          "score": 42.25,
-          "date": "2025-06-13",
-          "source": "https://arxiv.org/abs/2506.11763",
-          "model_id": null,
-          "method_name": "Perplexity Deep Research",
-          "source_kind": "benchmark-paper"
-        },
-        {
           "id": "gemini-2-5-pro-deep-research",
           "method": "Gemini-2.5-Pro Deep Research",
-          "model": "Gemini-2.5-Pro Deep Research",
+          "model": "Gemini 2.5 Pro",
           "score": 48.88,
           "date": "2025-06-13",
           "source": "https://arxiv.org/abs/2506.11763",
           "model_id": "gemini-2-5-pro",
           "method_name": "Deep Research",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         },
         {
           "id": "openai-deep-research",
@@ -73,12 +151,35 @@
           "source": "https://arxiv.org/abs/2506.11763",
           "model_id": null,
           "method_name": "OpenAI Deep Research",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "perplexity-deep-research",
+          "method": "Perplexity Deep Research",
+          "model": "Perplexity Deep Research",
+          "score": 42.25,
+          "date": "2025-06-13",
+          "source": "https://arxiv.org/abs/2506.11763",
+          "model_id": null,
+          "method_name": "Perplexity Deep Research",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "grok-deeper-search",
+          "method": "Grok Deeper Search",
+          "model": "Grok Deeper Search",
+          "score": 40.24,
+          "date": "2025-06-13",
+          "source": "https://arxiv.org/abs/2506.11763",
+          "model_id": null,
+          "method_name": "Grok Deeper Search",
+          "source_kind": "official-leaderboard"
         }
       ]
     },
     {
       "track_id": "paper-v1-table-1-deep-research-agent-citation-accuracy",
+      "primary": false,
       "label": {
         "zh": "深度研究智能体 · 引用准确率",
         "en": "Deep Research Agent · Citation Accuracy"
@@ -113,7 +214,7 @@
           "source": "https://arxiv.org/abs/2506.11763",
           "model_id": null,
           "method_name": "Grok Deeper Search",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         },
         {
           "id": "perplexity-deep-research",
@@ -124,18 +225,18 @@
           "source": "https://arxiv.org/abs/2506.11763",
           "model_id": null,
           "method_name": "Perplexity Deep Research",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         },
         {
           "id": "gemini-2-5-pro-deep-research",
           "method": "Gemini-2.5-Pro Deep Research",
-          "model": "Gemini-2.5-Pro Deep Research",
+          "model": "Gemini 2.5 Pro",
           "score": 81.44,
           "date": "2025-06-13",
           "source": "https://arxiv.org/abs/2506.11763",
           "model_id": "gemini-2-5-pro",
           "method_name": "Deep Research",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         },
         {
           "id": "openai-deep-research",
@@ -146,12 +247,13 @@
           "source": "https://arxiv.org/abs/2506.11763",
           "model_id": null,
           "method_name": "OpenAI Deep Research",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         }
       ]
     },
     {
       "track_id": "paper-v1-table-1-deep-research-agent-effective-citations",
+      "primary": false,
       "label": {
         "zh": "深度研究智能体 · 平均有效引用数",
         "en": "Deep Research Agent · Average Effective Citations"
@@ -182,7 +284,7 @@
           "source": "https://arxiv.org/abs/2506.11763",
           "model_id": null,
           "method_name": "Grok Deeper Search",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         },
         {
           "id": "perplexity-deep-research",
@@ -193,18 +295,18 @@
           "source": "https://arxiv.org/abs/2506.11763",
           "model_id": null,
           "method_name": "Perplexity Deep Research",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         },
         {
           "id": "gemini-2-5-pro-deep-research",
           "method": "Gemini-2.5-Pro Deep Research",
-          "model": "Gemini-2.5-Pro Deep Research",
+          "model": "Gemini 2.5 Pro",
           "score": 111.21,
           "date": "2025-06-13",
           "source": "https://arxiv.org/abs/2506.11763",
           "model_id": "gemini-2-5-pro",
           "method_name": "Deep Research",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         },
         {
           "id": "openai-deep-research",
@@ -215,7 +317,7 @@
           "source": "https://arxiv.org/abs/2506.11763",
           "model_id": null,
           "method_name": "OpenAI Deep Research",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         }
       ]
     }

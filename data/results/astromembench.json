@@ -1,0 +1,220 @@
+{
+  "benchmark_id": "astromembench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-03",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 AstroMemBench 论文表 9（2,240 个含约 70K 背景历史实例，固定主推理模型 GLM-5.3-Flash）。主轨道记录重启新会话（262K）平均分以聚焦跨会话持久化记忆，同会话（128K）结果单独保留于辅助轨道。",
+    "en": "Extracted verbatim from AstroMemBench Table 9 (2,240 instances with ~70K-token background histories on frozen GLM-5.3-Flash). The primary track captures New-session (262K) restart continuity; Same-session (128K) results are recorded on a separate secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "new-session-262k-mean-score",
+      "primary": true,
+      "label": {
+        "zh": "重启新会话（262K）· 平均分（0–100）",
+        "en": "New-session (262K) · Mean score (0–100)"
+      },
+      "task": "Evaluates persistent agent memory continuity after a session restart across 2,240 deterministic spacecraft operational instances.",
+      "split": "Full test set (2,240 instances, ~70K background, new-session 262K)",
+      "protocol_version": "arXiv:2611.16590v1 · Table 9 (New-session 262K)",
+      "metric": {
+        "id": "new-session-mean-score",
+        "family": "task-success",
+        "label": "New-session Mean score (0–100)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表9（新会话 262K）：GLM-5.3-Flash（温度0、低推理）+ Qwen3-VL-Embedding-2B，2,240 个含约 70K 背景历史实例；SpaceMind* 保留其原生 1,024 token 与 3 轮限制。",
+        "en": "Table 9 (New-session 262K): GLM-5.3-Flash (temperature 0, low reasoning) + Qwen3-VL-Embedding-2B on 2,240 instances with ~70K-token background histories; SpaceMind* retains its native 1,024-token and 3-round limits."
+      },
+      "comparability_notes": {
+        "zh": "同批 2,240 实例配对评测；Pi+Mem0/RAG/CoM/LightMem 共享 Pi 底座与参数约束，SpaceMind* 为完整原生架构参考。",
+        "en": "Paired over the identical 2,240-instance batch; Pi+Mem0/RAG/CoM/LightMem share the Pi harness while SpaceMind* is a native full-architecture reference."
+      },
+      "entries": [
+        {
+          "id": "pi-mem0-glm-5-3-flash",
+          "method": "Pi+Mem0",
+          "model": "GLM-5.3-Flash",
+          "score": 65.28,
+          "date": "2026-11-12",
+          "source": "https://arxiv.org/html/2611.16590v1",
+          "source_locator": "Table 9 (New-session 262K)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Pi+Mem0"
+        },
+        {
+          "id": "pi-rag-glm-5-3-flash",
+          "method": "Pi+RAG",
+          "model": "GLM-5.3-Flash",
+          "score": 53.03,
+          "date": "2026-11-12",
+          "source": "https://arxiv.org/html/2611.16590v1",
+          "source_locator": "Table 9 (New-session 262K)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Pi+RAG"
+        },
+        {
+          "id": "pi-com-glm-5-3-flash",
+          "method": "Pi+CoM",
+          "model": "GLM-5.3-Flash",
+          "score": 52.32,
+          "date": "2026-11-12",
+          "source": "https://arxiv.org/html/2611.16590v1",
+          "source_locator": "Table 9 (New-session 262K)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Pi+CoM"
+        },
+        {
+          "id": "pi-lightmem-glm-5-3-flash",
+          "method": "Pi+LightMem",
+          "model": "GLM-5.3-Flash",
+          "score": 30.0,
+          "date": "2026-11-12",
+          "source": "https://arxiv.org/html/2611.16590v1",
+          "source_locator": "Table 9 (New-session 262K)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Pi+LightMem"
+        },
+        {
+          "id": "pi-glm-5-3-flash",
+          "method": "Pi",
+          "model": "GLM-5.3-Flash",
+          "score": 21.03,
+          "date": "2026-11-12",
+          "source": "https://arxiv.org/html/2611.16590v1",
+          "source_locator": "Table 9 (New-session 262K)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Pi"
+        },
+        {
+          "id": "spacemind-glm-5-3-flash",
+          "method": "SpaceMind*",
+          "model": "GLM-5.3-Flash",
+          "score": 20.49,
+          "date": "2026-11-12",
+          "source": "https://arxiv.org/html/2611.16590v1",
+          "source_locator": "Table 9 (New-session 262K)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "SpaceMind*"
+        }
+      ]
+    },
+    {
+      "track_id": "same-session-128k-mean-score",
+      "primary": false,
+      "label": {
+        "zh": "同会话（128K）· 平均分（0–100）",
+        "en": "Same-session (128K) · Mean score (0–100)"
+      },
+      "task": "Evaluates same-session history use under native context compaction (128K window) across 2,240 spacecraft operational instances.",
+      "split": "Full test set (2,240 instances, ~70K background, same-session 128K)",
+      "protocol_version": "arXiv:2611.16590v1 · Table 9 (Same-session 128K)",
+      "metric": {
+        "id": "same-session-mean-score",
+        "family": "task-success",
+        "label": "Same-session Mean score (0–100)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表9（同会话 128K）：GLM-5.3-Flash（温度0、低推理），2,240 个含约 70K 背景历史实例，超 65,536 token 触发 Pi 原生压缩。",
+        "en": "Table 9 (Same-session 128K): GLM-5.3-Flash (temperature 0, low reasoning) on 2,240 instances with ~70K-token background histories; Pi triggers native compaction above 65,536 tokens."
+      },
+      "comparability_notes": {
+        "zh": "同会话 128K 与重启 262K 条件不可混排。",
+        "en": "Same-session 128K scores are not directly comparable to New-session 262K scores."
+      },
+      "entries": [
+        {
+          "id": "same-pi-rag-glm-5-3-flash",
+          "method": "Pi+RAG",
+          "model": "GLM-5.3-Flash",
+          "score": 82.74,
+          "date": "2026-11-12",
+          "source": "https://arxiv.org/html/2611.16590v1",
+          "source_locator": "Table 9 (Same-session 128K)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Pi+RAG"
+        },
+        {
+          "id": "same-pi-com-glm-5-3-flash",
+          "method": "Pi+CoM",
+          "model": "GLM-5.3-Flash",
+          "score": 82.07,
+          "date": "2026-11-12",
+          "source": "https://arxiv.org/html/2611.16590v1",
+          "source_locator": "Table 9 (Same-session 128K)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Pi+CoM"
+        },
+        {
+          "id": "same-pi-mem0-glm-5-3-flash",
+          "method": "Pi+Mem0",
+          "model": "GLM-5.3-Flash",
+          "score": 81.7,
+          "date": "2026-11-12",
+          "source": "https://arxiv.org/html/2611.16590v1",
+          "source_locator": "Table 9 (Same-session 128K)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Pi+Mem0"
+        },
+        {
+          "id": "same-pi-lightmem-glm-5-3-flash",
+          "method": "Pi+LightMem",
+          "model": "GLM-5.3-Flash",
+          "score": 79.59,
+          "date": "2026-11-12",
+          "source": "https://arxiv.org/html/2611.16590v1",
+          "source_locator": "Table 9 (Same-session 128K)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Pi+LightMem"
+        },
+        {
+          "id": "same-pi-glm-5-3-flash",
+          "method": "Pi",
+          "model": "GLM-5.3-Flash",
+          "score": 78.2,
+          "date": "2026-11-12",
+          "source": "https://arxiv.org/html/2611.16590v1",
+          "source_locator": "Table 9 (Same-session 128K)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Pi"
+        },
+        {
+          "id": "same-spacemind-glm-5-3-flash",
+          "method": "SpaceMind*",
+          "model": "GLM-5.3-Flash",
+          "score": 44.1,
+          "date": "2026-11-12",
+          "source": "https://arxiv.org/html/2611.16590v1",
+          "source_locator": "Table 9 (Same-session 128K)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "SpaceMind*"
+        }
+      ]
+    }
+  ]
+}

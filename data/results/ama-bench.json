@@ -1,11 +1,357 @@
 {
   "benchmark_id": "ama-bench",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-03",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
-      "track_id": "paper-v4-real-world-qwen3-32b-average-accuracy",
+      "track_id": "official-leaderboard-qwen3-32b-average-accuracy",
       "primary": true,
+      "label": {
+        "zh": "官方排行榜 · 真实轨迹 · 固定 Qwen3-32B 记忆智能体",
+        "en": "Official leaderboard · real-world trajectories · fixed Qwen3-32B memory agents"
+      },
+      "task": {
+        "zh": "长程智能体轨迹上的记忆问答",
+        "en": "Memory QA over long-horizon agent trajectories"
+      },
+      "split": {
+        "zh": "AMA-Bench 真实世界子集 · 6 类智能体任务 · 2,496 个问答对",
+        "en": "AMA-Bench real-world subset · six agent domains · 2,496 QA pairs"
+      },
+      "protocol_version": "hf-leaderboard-agent-jsonl-qa-weighted-2026-12-03",
+      "metric": {
+        "id": "average-accuracy",
+        "family": "accuracy",
+        "label": "Average Accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "starhop",
+          "method": "starhop",
+          "model": "Qwen3-32B",
+          "score": 69.75,
+          "date": "2026-09-09",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "starhop",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "verakv",
+          "method": "VeraKV",
+          "model": "Qwen3-32B",
+          "score": 64.78,
+          "date": "2026-07-05",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "VeraKV",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "hybridfocus",
+          "method": "HybridFocus",
+          "model": "Qwen3-32B",
+          "score": 62.46,
+          "date": "2026-06-12",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "HybridFocus",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ama-agent",
+          "method": "AMA-Agent",
+          "model": "Qwen3-32B",
+          "score": 56.91,
+          "date": "2026-03-04",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "AMA-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "theorylab",
+          "method": "TheoryLab",
+          "model": "Qwen3-32B",
+          "score": 52.16,
+          "date": "2026-08-13",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "TheoryLab",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "long-context",
+          "method": "Long Context",
+          "model": "Qwen3-32B",
+          "score": 51.35,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "Long Context",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "memorag",
+          "method": "MemoRAG",
+          "model": "Qwen3-32B",
+          "score": 45.7,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "MemoRAG",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "hipporag2",
+          "method": "HippoRAG2",
+          "model": "Qwen3-32B",
+          "score": 44.05,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "HippoRAG2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qwen3-emb-4b",
+          "method": "Qwen3-Embedding-4B",
+          "model": "Qwen3-32B",
+          "score": 42.04,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "Qwen3-Embedding-4B",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "memorybank",
+          "method": "MemoryBank",
+          "model": "Qwen3-32B",
+          "score": 34.5,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "MemoryBank",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "memgpt",
+          "method": "MemGPT",
+          "model": "Qwen3-32B",
+          "score": 33.14,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "MemGPT",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "graphrag",
+          "method": "GraphRAG",
+          "model": "Qwen3-32B",
+          "score": 32.92,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "GraphRAG",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "amem",
+          "method": "A-Mem",
+          "model": "Qwen3-32B",
+          "score": 32.24,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "A-Mem",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "mem-alpha",
+          "method": "Mem-alpha",
+          "model": "Qwen3-32B",
+          "score": 30.89,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "Mem-alpha",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "memagent",
+          "method": "MemAgent",
+          "model": "Qwen3-32B",
+          "score": 27.39,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "MemAgent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "mem0",
+          "method": "Mem0",
+          "model": "Qwen3-32B",
+          "score": 21.06,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "Mem0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "simplemem",
+          "method": "SimpleMem",
+          "model": "Qwen3-32B",
+          "score": 18.6,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "SimpleMem",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "mem1",
+          "method": "Mem1",
+          "model": "Qwen3-32B",
+          "score": 12.28,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "Mem1",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "official-leaderboard-long-context-models",
+      "primary": false,
+      "label": {
+        "zh": "官方排行榜 · 长上下文基座模型对比（2,496 题）",
+        "en": "Official leaderboard · long-context LLM baselines (2,496 QA)"
+      },
+      "task": {
+        "zh": "长程智能体轨迹上的直接长上下文记忆问答",
+        "en": "Direct long-context memory QA over long-horizon agent trajectories"
+      },
+      "split": {
+        "zh": "AMA-Bench 真实世界子集 · 2,496 个问答对",
+        "en": "AMA-Bench real-world subset · 2,496 QA pairs"
+      },
+      "protocol_version": "hf-leaderboard-model-jsonl-qa-weighted-2026-12-03",
+      "metric": {
+        "id": "average-accuracy",
+        "family": "accuracy",
+        "label": "Average Accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "gpt-5-2",
+          "method": "Long Context",
+          "model": "GPT-5.2",
+          "score": 70.88,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "gpt-5-2",
+          "method_name": "Long Context",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gpt-5-mini",
+          "method": "Long Context",
+          "model": "GPT-5-mini",
+          "score": 67.11,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "gpt-5-mini",
+          "method_name": "Long Context",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gemini-2-5-flash",
+          "method": "Long Context",
+          "model": "Gemini 2.5 Flash",
+          "score": 51.43,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Long Context",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qwen3-32b",
+          "method": "Long Context",
+          "model": "Qwen3-32B",
+          "score": 51.35,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-32b",
+          "method_name": "Long Context",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qwen3-14b",
+          "method": "Long Context",
+          "model": "Qwen3-14B",
+          "score": 46.03,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-14b",
+          "method_name": "Long Context",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qwen2-5-14b-1m",
+          "method": "Long Context",
+          "model": "Qwen2.5-14B-Instruct-1M",
+          "score": 45.76,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen2-5-14b",
+          "method_name": "Long Context",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "claude-3-5-haiku",
+          "method": "Long Context",
+          "model": "Claude 3.5 Haiku",
+          "score": 43.27,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "claude-3-5-haiku",
+          "method_name": "Long Context",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qwen3-8b",
+          "method": "Long Context",
+          "model": "Qwen3-8B",
+          "score": 40.69,
+          "date": "2026-03-03",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "model_id": "qwen3-8b",
+          "method_name": "Long Context",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-v4-real-world-qwen3-32b-average-accuracy",
+      "primary": false,
       "label": {
         "zh": "论文 v4 · 真实轨迹 · 固定 Qwen3-32B 骨干模型",
         "en": "Paper v4 · real-world trajectories · fixed Qwen3-32B backbone"
@@ -99,13 +445,13 @@
         },
         {
           "id": "amem",
-          "method": "Amem",
+          "method": "A-Mem",
           "model": "Qwen3-32B",
           "score": 31.86,
           "date": "2026-05-27",
           "source": "https://arxiv.org/abs/2602.22769",
           "model_id": "qwen3-32b",
-          "method_name": "Amem",
+          "method_name": "A-Mem",
           "source_kind": "benchmark-paper"
         },
         {
@@ -165,13 +511,13 @@
         },
         {
           "id": "simplemem",
-          "method": "Simple mem",
+          "method": "SimpleMem",
           "model": "Qwen3-32B",
           "score": 18.11,
           "date": "2026-05-27",
           "source": "https://arxiv.org/abs/2602.22769",
           "model_id": "qwen3-32b",
-          "method_name": "Simple mem",
+          "method_name": "SimpleMem",
           "source_kind": "benchmark-paper"
         },
         {
@@ -302,7 +648,8 @@
           "method_name": "Mem0",
           "source_kind": "benchmark-paper"
         }
-      ]
+      ],
+      "primary": false
     },
     {
       "track_id": "paper-v4-spider2-e2e-qwen3-32b",
@@ -397,7 +744,8 @@
           "method_name": "Mem0",
           "source_kind": "benchmark-paper"
         }
-      ]
+      ],
+      "primary": false
     }
   ]
 }

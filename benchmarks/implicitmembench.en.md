@@ -15,9 +15,19 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-04-09†` |
 | **Core Focus** | Evaluates whether learned procedures, priming, and conditioned associations automatically alter an agent's first behavior without an explicit recall request. |
 | **Evaluation Facets** | `Long-term recall` · `User state and personalization` · `Code and research workspaces` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1301/) · [💻 Code](https://github.com/qinchonghanzuibang/ImplicitMemBench) · [📦 Data](https://huggingface.co/datasets/J017athan/ImplicitMemBench) · [📊 Results JSON](../data/results/implicitmembench.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/86a759efe844ee45c11a69226b1478fee2bf1238) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1301/) · [💻 Code](https://github.com/qinchonghanzuibang/ImplicitMemBench) · [📦 Data](https://huggingface.co/datasets/J017athan/ImplicitMemBench) · [📊 Results JSON](../data/results/implicitmembench.json) · [📚 Citations: 5](https://openalex.org/W7166817630) |
 | **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [InMind](inmind.en.md) · [LoCoMo-Plus](locomo-plus.en.md) · [MEMPROBE](memprobe.en.md) |
 <!-- BENCHMARK-CARD:END -->
+
+<!-- BENCHMARK-SCORES:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/implicitmembench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/implicitmembench-light.svg" />
+  <img alt="ImplicitMemBench primary-track score comparison chart (Mixed overall score (0–100), not accuracy)" src="../assets/charts/implicitmembench-light.svg" width="100%" />
+</picture>
+
+<sub>Mixed overall score (0–100), not accuracy · 70 recorded entries · 17 backbone models · Best recorded: 65.3 (Direct · DeepSeek-R1) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/implicitmembench.json)</sub>
+<!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->
 ## Reading coverage and version

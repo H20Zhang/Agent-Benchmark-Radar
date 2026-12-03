@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-03†` |
 | **核心考察** | 固定记忆内容、只改变来源权威，测持久记忆整合是否把低权限内容变成可复用的用户事实或指令。 |
 | **评测维度** | `记忆驱动行动` · `生命周期完整性` · `鲁棒性与安全` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.01679) · [📊 结构化结果 JSON](../data/results/authmem-bench.json) · [📚 引用 17](https://www.semanticscholar.org/paper/894ed3025871787dda5e5128720784e68aa43bd0) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.01679) · [📊 结构化结果 JSON](../data/results/authmem-bench.json) · [📚 引用 19](https://openalex.org/W7172446784) |
 | **相关评测** | [The Compaction Cliff](compaction-cliff.md) · [EAL-Bench](eal-bench.md) · [InjecMEM](injecmem.md) · [MemEvoBench](memevobench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -23,10 +23,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/authmem-bench-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/charts/authmem-bench-light.svg" />
-  <img alt="AuthMem-Bench 主轨道成绩对比图（Upgrade-all (%)）" src="../assets/charts/authmem-bench-light.svg" width="100%" />
+  <img alt="AuthMem-Bench 主轨道成绩对比图（Upgrade-all laundering rate (%)）" src="../assets/charts/authmem-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Upgrade-all (%) · 13 条已记录结果 · 已记录最佳：55.8%（Marked） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/authmem-bench.json)</sub>
+<sub>Upgrade-all laundering rate (%) ↓ · 13 条已记录结果 · 1 个骨干模型 · 已记录最佳：9.9%（Marked + source-aware writing） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/authmem-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

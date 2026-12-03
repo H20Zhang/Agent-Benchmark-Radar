@@ -26,7 +26,7 @@
   <img alt="MuDABench primary-track score comparison chart (Process score)" src="../assets/charts/mudabench-light.svg" width="100%" />
 </picture>
 
-<sub>Process score · 7 recorded entries · 1 backbone model · Best recorded: 0.2623 (2.5 × document count) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mudabench.json)</sub>
+<sub>Process score · 9 recorded entries · 3 backbone models · Best recorded: 0.2623 (OpenAI File Search RAG (2.5× doc chunks) / GPT-4o) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mudabench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

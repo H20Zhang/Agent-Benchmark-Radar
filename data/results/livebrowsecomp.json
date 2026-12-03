@@ -1,7 +1,7 @@
 {
   "benchmark_id": "livebrowsecomp",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-02",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "paper-unified-search-agent-avg4",
@@ -28,6 +28,7 @@
         {
           "id": "gpt54",
           "method": "GPT 5.4",
+          "model": "GPT-5.4",
           "score": 43.2,
           "date": "2026-05-27",
           "source": "https://arxiv.org/abs/2605.28721",
@@ -38,6 +39,7 @@
         {
           "id": "seed20",
           "method": "Seed 2.0",
+          "model": "Seed-2.0",
           "score": 41.5,
           "date": "2026-05-27",
           "source": "https://arxiv.org/abs/2605.28721",
@@ -48,6 +50,7 @@
         {
           "id": "claude-sonnet46",
           "method": "Claude Sonnet 4.6",
+          "model": "Claude Sonnet 4.6",
           "score": 41.4,
           "date": "2026-05-27",
           "source": "https://arxiv.org/abs/2605.28721",
@@ -58,6 +61,7 @@
         {
           "id": "gemini31pro",
           "method": "Gemini 3.1 Pro",
+          "model": "Gemini 3.1 Pro",
           "score": 40.0,
           "date": "2026-05-27",
           "source": "https://arxiv.org/abs/2605.28721",
@@ -68,6 +72,7 @@
         {
           "id": "deepseek-v4-pro",
           "method": "DeepSeek V4 Pro",
+          "model": "DeepSeek-V4-Pro",
           "score": 38.3,
           "date": "2026-05-27",
           "source": "https://arxiv.org/abs/2605.28721",
@@ -78,10 +83,22 @@
         {
           "id": "deepseek-v32",
           "method": "DeepSeek v3.2",
+          "model": "DeepSeek-V3.2",
           "score": 37.6,
           "date": "2026-05-27",
           "source": "https://arxiv.org/abs/2605.28721",
           "model_id": "deepseek-v3-2",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "glm-5-1",
+          "method": "GLM 5.1",
+          "model": "GLM-5.1",
+          "score": 33.9,
+          "date": "2026-05-27",
+          "source": "https://arxiv.org/abs/2605.28721",
+          "model_id": "glm-5-1",
           "method_name": "Direct / Base",
           "source_kind": "benchmark-paper"
         }

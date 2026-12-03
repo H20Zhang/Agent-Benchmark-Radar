@@ -26,7 +26,7 @@
   <img alt="membench (staleness) primary-track score comparison chart (Leak@5)" src="../assets/charts/membench-staleness-light.svg" width="100%" />
 </picture>
 
-<sub>Leak@5 ↓ · 10 recorded entries · Best recorded: 0.167 (recency · 0.017–0.137) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/membench-staleness.json)</sub>
+<sub>Leak@5 ↓ · 10 recorded entries · Best recorded: 0.167 (recency) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/membench-staleness.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

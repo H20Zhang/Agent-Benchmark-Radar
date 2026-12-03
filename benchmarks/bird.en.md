@@ -28,7 +28,7 @@
   <img alt="BIRD primary-track score comparison chart (Execution Accuracy)" src="../assets/charts/bird-light.svg" width="100%" />
 </picture>
 
-<sub>Execution Accuracy (%) · 10 recorded entries · 1 backbone model · Best recorded: 81.95% (AskData / GPT-4o) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/bird.json)</sub>
+<sub>Execution Accuracy (%) · 48 recorded entries · 15 backbone models · Best recorded: 83.4% (AskData) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/bird.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

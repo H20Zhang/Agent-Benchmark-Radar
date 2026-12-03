@@ -1,22 +1,90 @@
 {
   "benchmark_id": "lit-ragbench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表。将受过度弃答虚高的弃答子探针（Claude Sonnet 4 弃答 0.967 但过度弃答 0.370、主均值仅 0.650）移至非主轨道，主轨道改为英文四类主任务均值（Main mean），并补全轨道二 Claude Sonnet 4 归因。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note. Replaces the Abstention accuracy sub-probe (inflated by Claude Sonnet 4's 0.370 over-abstention rate) with English Main mean accuracy across Logic, Integration, Table, and Reasoning as the primary track, and attributes Claude Sonnet 4 on the language-comparison track."
   },
   "tracks": [
     {
-      "track_id": "note-result-1",
+      "track_id": "english-main-mean",
       "primary": true,
       "label": {
-        "zh": "弃答正确与过度弃答的取舍",
-        "en": "Correct abstention versus over-abstention"
+        "zh": "英文主任务均值（逻辑/整合/表格/推理）",
+        "en": "English Main mean accuracy (Logic, Integration, Table, Reasoning)"
       },
       "task": "Isolates RAG generator behavior on supplied contexts covering Logic, Integration, Table, Reasoning, and Abstention capabilities in Japanese and English.",
-      "split": "Tables 2–3",
+      "split": "Tables 2–3 · English Main (54 tasks, 4 overlapping categories)",
+      "protocol_version": "arXiv 2603.06198v1 · Tables 2–3",
+      "metric": {
+        "id": "main-mean-accuracy",
+        "family": "accuracy",
+        "label": "Main mean accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "均为0–1；Main 是 54 道英文主任务所属四类（逻辑/整合/表格/推理）的均值，类别重叠，GPT-4.1-2025-04-14 语义一致性裁判。Claude-Sonnet-4 因 0.370 过度弃答而拖低 Main 至 0.650；o4-mini 与 GPT-5 过度弃答分别为 0.074 与 0.093。",
+        "en": "0–1 scale; Main averages four overlapping categories (Logic, Integration, Table, Reasoning) across 54 English main tasks with GPT-4.1-2025-04-14 judging. Claude Sonnet 4's 0.370 over-abstention lowers its Main mean to 0.650 versus 0.074 for o4-mini and 0.093 for GPT-5."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3），严格保留原表口径与条件。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3); preserves reported conditions."
+      },
+      "entries": [
+        {
+          "id": "o4-mini",
+          "method": "Direct / Base",
+          "model": "o4-mini",
+          "score": 0.839,
+          "date": "2025-10-22",
+          "source": "https://arxiv.org/pdf/2603.06198v1",
+          "source_locator": "Tables 2–3",
+          "model_id": "o4-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gpt-5",
+          "method": "Direct / Base",
+          "model": "GPT-5",
+          "score": 0.828,
+          "date": "2025-10-22",
+          "source": "https://arxiv.org/pdf/2603.06198v1",
+          "source_locator": "Tables 2–3",
+          "model_id": "gpt-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "claude-sonnet-4",
+          "method": "Direct / Base",
+          "model": "Claude Sonnet 4",
+          "score": 0.65,
+          "date": "2025-10-22",
+          "source": "https://arxiv.org/pdf/2603.06198v1",
+          "source_locator": "Tables 2–3",
+          "model_id": "claude-sonnet-4",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "note-result-1",
+      "primary": false,
+      "label": {
+        "zh": "弃答子探针：弃答准确率（须结合过度弃答解读）",
+        "en": "Abstention sub-probe: Abstention accuracy (read with over-abstention)"
+      },
+      "task": "Isolates RAG generator behavior on supplied contexts covering Logic, Integration, Table, Reasoning, and Abstention capabilities in Japanese and English.",
+      "split": "Tables 2–3 · English Abstention (60 tasks)",
       "protocol_version": "arXiv 2603.06198v1 · Tables 2–3",
       "metric": {
         "id": "abstention-accuracy",
@@ -30,46 +98,49 @@
         ]
       },
       "conditions": {
-        "zh": "均为0–1；Main是54道主任务所属四类别的均值，类别重叠；弃答分母60题，过度弃答分母54题，GPT-4.1裁判。",
-        "en": "All values use a 0–1 scale. Main averages four overlapping categories across fifty-four main tasks; abstention uses sixty tasks and over-abstention fifty-four, with GPT-4.1 judging."
+        "zh": "0–1；弃答分母60题，GPT-4.1裁判。须与过度弃答率（54道可答主任务：Claude-Sonnet-4 0.370、GPT-5 0.093、o4-mini 0.074）联合解读。",
+        "en": "0–1 scale over 60 abstention tasks with GPT-4.1 judging. Must be interpreted alongside over-abstention on 54 answerable tasks (Claude Sonnet 4: 0.370, GPT-5: 0.093, o4-mini: 0.074)."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3），子探针指标不可单独代表总体能力。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3); sub-probe metric should not be read in isolation."
       },
       "entries": [
         {
           "id": "claude-sonnet-4",
-          "method": "Claude-Sonnet-4",
+          "method": "Direct / Base",
+          "model": "Claude Sonnet 4",
           "score": 0.967,
           "date": "2025-10-22",
           "source": "https://arxiv.org/pdf/2603.06198v1",
           "source_locator": "Tables 2–3",
-          "source_kind": "benchmark-paper",
           "model_id": "claude-sonnet-4",
-          "method_name": "Direct / Base"
-        },
-        {
-          "id": "o4-mini",
-          "method": "o4-mini",
-          "score": 0.9,
-          "date": "2025-10-22",
-          "source": "https://arxiv.org/pdf/2603.06198v1",
-          "source_locator": "Tables 2–3",
-          "source_kind": "benchmark-paper",
-          "model_id": "o4-mini",
-          "method_name": "Direct / Base"
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "gpt-5",
-          "method": "GPT-5",
+          "method": "Direct / Base",
+          "model": "GPT-5",
           "score": 0.933,
           "date": "2025-10-22",
           "source": "https://arxiv.org/pdf/2603.06198v1",
           "source_locator": "Tables 2–3",
-          "source_kind": "benchmark-paper",
           "model_id": "gpt-5",
-          "method_name": "Direct / Base"
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "o4-mini",
+          "method": "Direct / Base",
+          "model": "o4-mini",
+          "score": 0.9,
+          "date": "2025-10-22",
+          "source": "https://arxiv.org/pdf/2603.06198v1",
+          "source_locator": "Tables 2–3",
+          "model_id": "o4-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -77,11 +148,11 @@
       "track_id": "note-result-2",
       "primary": false,
       "label": {
-        "zh": "同一模型的语言差异",
-        "en": "Language differences for the same model"
+        "zh": "同一模型的语言差异（Claude Sonnet 4 推理准确率）",
+        "en": "Language differences for Claude Sonnet 4 (Reasoning accuracy)"
       },
       "task": "Isolates RAG generator behavior on supplied contexts covering Logic, Integration, Table, Reasoning, and Abstention capabilities in Japanese and English.",
-      "split": "Tables 2–3",
+      "split": "Tables 2–3 · Claude Sonnet 4 JA vs. EN",
       "protocol_version": "arXiv 2603.06198v1 · Tables 2–3",
       "metric": {
         "id": "reasoning-accuracy",
@@ -95,35 +166,37 @@
         ]
       },
       "conditions": {
-        "zh": "0–1；每语言114题，推理与表格仅各自重叠子集，过度弃答为54题；英文是同场景翻译，不是独立抽样基准。",
-        "en": "On a 0–1 scale, with 114 tasks per language; reasoning/table scores use their overlapping category subsets and over-abstention fifty-four tasks. English translates the same scenarios rather than an independently sampled benchmark."
+        "zh": "0–1；Claude-Sonnet-4-2025-05-14，每语言114题，推理仅对应重叠子集；英文是同场景翻译，不是独立抽样基准。",
+        "en": "0–1 scale for Claude-Sonnet-4-2025-05-14 across 114 tasks per language (reasoning overlapping category subset). English translates the Japanese scenarios rather than an independent sample."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2–3）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Tables 2–3)."
       },
       "entries": [
         {
-          "id": "japanese",
-          "method": "Japanese",
+          "id": "claude-sonnet-4-japanese",
+          "method": "Direct / Base (Japanese)",
+          "model": "Claude Sonnet 4",
           "score": 0.783,
           "date": "2025-10-22",
           "source": "https://arxiv.org/pdf/2603.06198v1",
           "source_locator": "Tables 2–3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Japanese"
+          "model_id": "claude-sonnet-4",
+          "method_name": "Direct / Base (Japanese)",
+          "source_kind": "benchmark-paper"
         },
         {
-          "id": "english",
-          "method": "English",
+          "id": "claude-sonnet-4-english",
+          "method": "Direct / Base (English)",
+          "model": "Claude Sonnet 4",
           "score": 0.565,
           "date": "2025-10-22",
           "source": "https://arxiv.org/pdf/2603.06198v1",
           "source_locator": "Tables 2–3",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "English"
+          "model_id": "claude-sonnet-4",
+          "method_name": "Direct / Base (English)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

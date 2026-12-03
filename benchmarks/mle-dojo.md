@@ -26,7 +26,7 @@
   <img alt="MLE-Dojo 主轨道成绩对比图（Mean HumanRank (%)）" src="../assets/charts/mle-dojo-light.svg" width="100%" />
 </picture>
 
-<sub>Mean HumanRank (%) · 4 条已记录结果 · 3 个骨干模型 · 已记录最佳：42.64%（Tabular / Gemini 2.5 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mle-dojo.json)</sub>
+<sub>Mean HumanRank (%) · 4 条已记录结果 · 3 个骨干模型 · 已记录最佳：42.64%（MLE Agent / Gemini 2.5 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mle-dojo.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

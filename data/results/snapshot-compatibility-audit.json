@@ -1,27 +1,79 @@
 {
   "benchmark_id": "snapshot-compatibility-audit",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表。将原先误作主轨道的快照内重复一致率（96.75% 随机噪声基线）移至非主参考轨道，主轨道改为确认性 NQ 跨快照语义额外变动（百分点，越低越兼容），并补全 DeepSeek-V4-Flash 与 DeepSeek-V4-Pro 骨干模型。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note. Replaces the within-snapshot stochastic repeat-agreement baseline (96.75%) with the benchmark's true cross-snapshot compatibility metric—confirmatory NQ semantic excess answer churn (pp, lower is better)—and attributes DeepSeek-V4-Flash and DeepSeek-V4-Pro."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "扣除重复噪声后的额外变动",
-        "en": "Excess churn after repeat-noise subtraction"
+        "zh": "跨快照语义额外变动（确认性 NQ，百分点越低越好）",
+        "en": "Cross-snapshot semantic excess churn (confirmatory NQ, pp)"
       },
       "task": "Audits answer compatibility across nested corpus snapshots while subtracting within-snapshot stochastic disagreement.",
-      "split": "Table 2",
+      "split": "Tables 2 & 4 · Confirmatory NQ (1→7 FineWeb shards)",
+      "protocol_version": "arXiv v1, 2026-08-24 · Tables 2 & 4",
+      "metric": {
+        "id": "excess-answer-churn-pp",
+        "family": "safety-robustness",
+        "label": "Excess answer churn (pp)",
+        "unit": "pp",
+        "direction": "lower"
+      },
+      "conditions": {
+        "zh": "DeepResearchGym 嵌套 FineWeb 分片（1→7，每状态检索8段、独立生成2次），50,000次题簇bootstrap。额外变动 D = 快照内一致率 − 跨快照一致率（单位百分点，越低表示跨快照越兼容）。NQ主研究为400题（V4-Flash，95% CI [7.188, 13.438]）；V4-Pro为100题事后子集与同族模型/服务配置联合切换。支持性 TriviaQA（200题，V4-Flash 额外变动 2.125 pp）另列，不与 NQ 合并。",
+        "en": "DeepResearchGym nested FineWeb shards (1→7, 8 retrieved passages, 2 independent generations per state), 50,000 question-cluster bootstraps. Excess churn D = within-agreement minus cross-agreement in percentage points (lower means better cross-snapshot compatibility). Confirmatory NQ uses 400 questions for DeepSeek-V4-Flash (95% CI [7.188, 13.438]); DeepSeek-V4-Pro runs on a 100-question post-hoc subset with joint serving changes. Supportive TriviaQA (200 questions, 2.125 pp) is unpooled."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Tables 2 & 4），严格保留样本量与配置差异，不可跨协议混排。",
+        "en": "Extracted verbatim from source-reviewed primary paper tables (Tables 2 & 4); preserves sample-size and serving differences without cross-protocol ranking."
+      },
+      "entries": [
+        {
+          "id": "nq-400-deepseek-v4-flash",
+          "method": "DeepResearchGym RAG (NQ-400)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 10.25,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/pdf/2608.22856v1",
+          "source_locator": "Tables 2 & 4",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DeepResearchGym RAG (NQ-400)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nq-100-deepseek-v4-pro",
+          "method": "DeepResearchGym RAG (NQ-100 subset)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 8.75,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/pdf/2608.22856v1",
+          "source_locator": "Table 4",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "DeepResearchGym RAG (NQ-100 subset)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "cross-snapshot-agreement",
+      "primary": false,
+      "label": {
+        "zh": "跨快照一致率（1→7 分片，DeepSeek-V4-Flash）",
+        "en": "Cross-snapshot agreement (1→7 shards, DeepSeek-V4-Flash)"
+      },
+      "task": "Audits answer compatibility across nested corpus snapshots while subtracting within-snapshot stochastic disagreement.",
+      "split": "Table 2 · Cross-snapshot agreement",
       "protocol_version": "arXiv v1, 2026-08-24 · Table 2",
       "metric": {
-        "id": "within-agreement-percent",
+        "id": "cross-agreement-percent",
         "family": "accuracy",
-        "label": "Within agreement percent",
+        "label": "Cross agreement (%)",
         "unit": "%",
         "direction": "higher",
         "range": [
@@ -30,46 +82,117 @@
         ]
       },
       "conditions": {
-        "zh": "NQ400题、TriviaQA200题；deepseek-v4-flash，1→7分片、每状态两次独立生成，整题50000次bootstrap。前两列是一致比例，后两列是差值百分点；TriviaQA仅支持性，不与NQ合并。",
-        "en": "NQ has four hundred questions, TriviaQA two hundred; deepseek-v4-flash, one-to-seven shards, two independent generations per state and fifty thousand question-cluster bootstrap draws. Agreement columns are percentages; differences and intervals are percentage points. TriviaQA is supportive and unpooled."
+        "zh": "NQ 400题、TriviaQA 200题；DeepSeek-V4-Flash，1→7分片四组跨快照生成对平均一致率（%）。TriviaQA 仅作支持性验证。",
+        "en": "NQ 400 questions, TriviaQA 200 questions; DeepSeek-V4-Flash mean agreement (%) across four cross-snapshot generation pairs (1→7 shards). TriviaQA is supportive and unpooled."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 2），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2)."
       },
       "entries": [
         {
           "id": "nq-exact",
-          "method": "NQ / exact · [4.188, 8.750]",
-          "score": 25.25,
+          "method": "DeepResearchGym RAG (NQ exact kernel)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 18.813,
           "date": "2026-08-24",
           "source": "https://arxiv.org/pdf/2608.22856v1",
           "source_locator": "Table 2",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "NQ / exact · [4.188, 8.750]"
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DeepResearchGym RAG (NQ exact kernel)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "nq-semantic",
-          "method": "NQ / semantic · [7.188, 13.438]",
-          "score": 89.125,
+          "method": "DeepResearchGym RAG (NQ semantic kernel)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 78.875,
           "date": "2026-08-24",
           "source": "https://arxiv.org/pdf/2608.22856v1",
           "source_locator": "Table 2",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "NQ / semantic · [7.188, 13.438]"
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DeepResearchGym RAG (NQ semantic kernel)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "triviaqa-semantic",
-          "method": "TriviaQA / semantic · [0.125, 4.500]",
-          "score": 96.75,
+          "method": "DeepResearchGym RAG (TriviaQA semantic kernel)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 94.625,
           "date": "2026-08-24",
           "source": "https://arxiv.org/pdf/2608.22856v1",
           "source_locator": "Table 2",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "TriviaQA / semantic · [0.125, 4.500]"
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DeepResearchGym RAG (TriviaQA semantic kernel)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "strict-semantic-flip-rate",
+      "primary": false,
+      "label": {
+        "zh": "严格语义翻转率（事后诊断）",
+        "en": "Strict semantic flip rate (post-hoc diagnostic)"
+      },
+      "task": "Audits answer compatibility across nested corpus snapshots while subtracting within-snapshot stochastic disagreement.",
+      "split": "Sections 5.2–5.4; Table 4 · Strict flips",
+      "protocol_version": "arXiv v1, 2026-08-24 · Table 4",
+      "metric": {
+        "id": "strict-semantic-flip-rate",
+        "family": "safety-robustness",
+        "label": "Strict semantic flip rate (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "要求端点内语义一致且全部4组跨端点配对不一致的问题占比：NQ V4-Flash 40/400 (10.0%)，TriviaQA V4-Flash 5/200 (2.5%)，NQ子集 V4-Pro 6/100 (6.0%)。",
+        "en": "Question share with within-endpoint semantic agreement and disagreement across all four cross-endpoint pairs: NQ V4-Flash 40/400 (10.0%), TriviaQA V4-Flash 5/200 (2.5%), NQ-100 V4-Pro 6/100 (6.0%)."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4)."
+      },
+      "entries": [
+        {
+          "id": "nq-v4-flash",
+          "method": "DeepResearchGym RAG (NQ-400)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 10.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/pdf/2608.22856v1",
+          "source_locator": "Sections 5.2–5.4; Table 4",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DeepResearchGym RAG (NQ-400)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "triviaqa-v4-flash",
+          "method": "DeepResearchGym RAG (TriviaQA-200)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 2.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/pdf/2608.22856v1",
+          "source_locator": "Sections 5.2–5.4; Table 4",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DeepResearchGym RAG (TriviaQA-200)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nq-subset-v4-pro",
+          "method": "DeepResearchGym RAG (NQ-100 subset)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 6.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/pdf/2608.22856v1",
+          "source_locator": "Sections 5.2–5.4; Table 4",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "DeepResearchGym RAG (NQ-100 subset)",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -77,8 +200,8 @@
       "track_id": "note-result-2",
       "primary": false,
       "label": {
-        "zh": "相近平均效用掩盖不同答案",
-        "en": "Small utility changes can hide answer changes"
+        "zh": "相近平均效用掩盖不同答案（净 EM 变化）",
+        "en": "Small utility changes can hide answer changes (Net EM change)"
       },
       "task": "Audits answer compatibility across nested corpus snapshots while subtracting within-snapshot stochastic disagreement.",
       "split": "Sections 5.2–5.4; Table 4",
@@ -86,51 +209,122 @@
       "metric": {
         "id": "em-change-pp",
         "family": "accuracy",
-        "label": "EM change pp",
-        "unit": "EM",
+        "label": "EM change (pp)",
+        "unit": "pp",
         "direction": "higher"
       },
       "conditions": {
-        "zh": "EM为两次回答上的标准化精确匹配，变化/额外变动单位百分点；严格翻转是题数比例且为事后诊断。V4-Pro为事后同族模型与服务配置共同替换，EM差95%区间[-2.00,8.50]，不是显著改善的证明。",
-        "en": "EM averages normalized exact matches over two answers; changes/churn are percentage points. Strict flips count questions and are post-hoc diagnostics. V4-Pro is a post-hoc joint same-family model/serving change; its EM-change interval [−2.00,8.50] does not establish significant improvement."
+        "zh": "EM为两次回答上的标准化精确匹配，变化单位百分点。V4-Pro为事后同族模型与服务配置共同替换，EM差95%区间[-2.00, 8.50]，不是显著改善的证明。",
+        "en": "EM averages normalized exact matches over two answers; changes are in percentage points. V4-Pro is a post-hoc joint same-family model/serving change; its EM-change interval [-2.00, 8.50] does not establish significant improvement."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Sections 5.2–5.4; Table 4），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Sections 5.2–5.4; Table 4); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Sections 5.2–5.4; Table 4）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Sections 5.2–5.4; Table 4)."
       },
       "entries": [
         {
           "id": "nq-v4-flash",
-          "method": "NQ / V4-Flash · 40/400",
+          "method": "DeepResearchGym RAG (NQ-400)",
+          "model": "DeepSeek-V4-Flash",
           "score": -1.5,
           "date": "2026-08-24",
           "source": "https://arxiv.org/pdf/2608.22856v1",
           "source_locator": "Sections 5.2–5.4; Table 4",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "NQ / V4-Flash · 40/400"
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DeepResearchGym RAG (NQ-400)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "triviaqa-v4-flash",
-          "method": "TriviaQA / V4-Flash · 5/200",
+          "method": "DeepResearchGym RAG (TriviaQA-200)",
+          "model": "DeepSeek-V4-Flash",
           "score": 1.25,
           "date": "2026-08-24",
           "source": "https://arxiv.org/pdf/2608.22856v1",
           "source_locator": "Sections 5.2–5.4; Table 4",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "TriviaQA / V4-Flash · 5/200"
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DeepResearchGym RAG (TriviaQA-200)",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "nq-subset-v4-pro",
-          "method": "NQ subset / V4-Pro · 6/100",
+          "method": "DeepResearchGym RAG (NQ-100 subset)",
+          "model": "DeepSeek-V4-Pro",
           "score": 3.0,
           "date": "2026-08-24",
           "source": "https://arxiv.org/pdf/2608.22856v1",
           "source_locator": "Sections 5.2–5.4; Table 4",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "NQ subset / V4-Pro · 6/100"
+          "model_id": "deepseek-v4-pro",
+          "method_name": "DeepResearchGym RAG (NQ-100 subset)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "within-snapshot-agreement-baseline",
+      "primary": false,
+      "label": {
+        "zh": "快照内重复生成一致率（噪声扣除基线，非主成绩）",
+        "en": "Within-snapshot repeat agreement baseline (noise reference)"
+      },
+      "task": "Audits answer compatibility across nested corpus snapshots while subtracting within-snapshot stochastic disagreement.",
+      "split": "Table 2 · Within-snapshot stochastic baseline",
+      "protocol_version": "arXiv v1, 2026-08-24 · Table 2",
+      "metric": {
+        "id": "within-agreement-percent",
+        "family": "other",
+        "label": "Within agreement (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同一快照下两次独立生成的一致率，用作计算额外变动 D 的随机噪声扣除基线，不反映跨快照兼容能力。",
+        "en": "Agreement between two independent generations on the same snapshot; serves as the stochastic noise baseline subtracted when computing excess churn D, not cross-snapshot performance."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 2），仅作重复噪声基线参考。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 2) as a repeat-noise baseline only."
+      },
+      "entries": [
+        {
+          "id": "nq-exact",
+          "method": "DeepResearchGym RAG (NQ exact kernel)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 25.25,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/pdf/2608.22856v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DeepResearchGym RAG (NQ exact kernel)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nq-semantic",
+          "method": "DeepResearchGym RAG (NQ semantic kernel)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 89.125,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/pdf/2608.22856v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DeepResearchGym RAG (NQ semantic kernel)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "triviaqa-semantic",
+          "method": "DeepResearchGym RAG (TriviaQA semantic kernel)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 96.75,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/pdf/2608.22856v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DeepResearchGym RAG (TriviaQA semantic kernel)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

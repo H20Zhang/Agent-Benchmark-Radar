@@ -1,39 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="197" viewBox="0 0 840 197" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-icm-bench-light-title chart-icm-bench-light-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="437" viewBox="0 0 840 437" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-icm-bench-light-title chart-icm-bench-light-desc">
   <title id="chart-icm-bench-light-title">ICM-Bench — Overall accuracy (%)</title>
-  <desc id="chart-icm-bench-light-desc">3 recorded entries (higher is better), showing top 3. Paper snapshot; not an exhaustive leaderboard.</desc>
-  <rect x="0.5" y="0.5" width="839" height="196" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <desc id="chart-icm-bench-light-desc">11 recorded entries (higher is better), showing top 11. Paper snapshot; not an exhaustive leaderboard.</desc>
+  <rect x="0.5" y="0.5" width="839" height="436" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
   <text x="18" y="27" fill="#0F172A" font-size="14" font-weight="700">ICM-Bench<tspan fill="#475569" font-size="12" font-weight="500"> · Overall accuracy (%)</tspan></text>
-  <rect x="619" y="12" width="115" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-  <text x="676.5" y="25.3" fill="#047857" font-size="10" font-weight="700" text-anchor="middle">Higher is better ↑</text>
-  <rect x="742" y="12" width="80" height="20" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <g font-size="10.5" font-weight="600"><rect x="18" y="41.5" width="8.5" height="8.5" rx="2.5" fill="#7C3AED"/><text x="31" y="49.5" fill="#475569">Qwen</text></g>
+  <rect x="613" y="12" width="115" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="670.5" y="25.3" fill="#047857" font-size="10" font-weight="700" text-anchor="middle">Higher is better ↑</text>
+  <rect x="736" y="12" width="86" height="20" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <g font-size="10.5" font-weight="600"><rect x="18" y="41.5" width="8.5" height="8.5" rx="2.5" fill="#0D9488"/><text x="31" y="49.5" fill="#475569">Google</text><rect x="81" y="41.5" width="8.5" height="8.5" rx="2.5" fill="#7C3AED"/><text x="94" y="49.5" fill="#475569">Qwen</text></g>
   <line x1="18" y1="58" x2="822" y2="58" stroke="#E2E8F0" stroke-width="1"/>
-  <line x1="517.5" y1="66" x2="517.5" y2="152" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
-  <line x1="735.0" y1="66" x2="735.0" y2="152" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="517.5" y1="66" x2="517.5" y2="392" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="735.0" y1="66" x2="735.0" y2="392" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
   <g fill="#F1F5F9">
     <rect x="300" y="71" width="435" height="16" rx="4"/>
     <rect x="300" y="101" width="435" height="16" rx="4"/>
     <rect x="300" y="131" width="435" height="16" rx="4"/>
+    <rect x="300" y="161" width="435" height="16" rx="4"/>
+    <rect x="300" y="191" width="435" height="16" rx="4"/>
+    <rect x="300" y="221" width="435" height="16" rx="4"/>
+    <rect x="300" y="251" width="435" height="16" rx="4"/>
+    <rect x="300" y="281" width="435" height="16" rx="4"/>
+    <rect x="300" y="311" width="435" height="16" rx="4"/>
+    <rect x="300" y="341" width="435" height="16" rx="4"/>
+    <rect x="300" y="371" width="435" height="16" rx="4"/>
   </g>
   <g>
-    <rect x="300.0" y="71" width="227.5" height="16" rx="4" fill="#7C3AED" fill-opacity="0.96"/>
-    <rect x="300.0" y="101" width="215.8" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
-    <rect x="300.0" y="131" width="208.4" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="71" width="321.9" height="16" rx="4" fill="#0D9488" fill-opacity="0.96"/>
+    <rect x="300.0" y="101" width="319.3" height="16" rx="4" fill="#0D9488" fill-opacity="0.82"/>
+    <rect x="300.0" y="131" width="275.8" height="16" rx="4" fill="#0D9488" fill-opacity="0.82"/>
+    <rect x="300.0" y="161" width="255.3" height="16" rx="4" fill="#0D9488" fill-opacity="0.82"/>
+    <rect x="300.0" y="191" width="231.9" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="221" width="227.5" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="251" width="215.8" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="281" width="208.4" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="311" width="197.5" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="341" width="175.3" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
+    <rect x="300.0" y="371" width="171.4" height="16" rx="4" fill="#7C3AED" fill-opacity="0.82"/>
   </g>
   <g font-size="11.2">
-    <text x="18" y="83" fill="#0F172A" font-weight="700">Vgent<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3.5-9B</tspan></text>
-    <text x="18" y="113" fill="#475569" font-weight="600">HippoRAG2<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3.5-9B</tspan></text>
-    <text x="18" y="143" fill="#475569" font-weight="600">Caption-memory<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3.5-9B</tspan></text>
+    <text x="18" y="83" fill="#0F172A" font-weight="700">Caption-memory<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Gemini 3.1 Pro</tspan></text>
+    <text x="18" y="113" fill="#475569" font-weight="600">Caption-memory<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Gemini 3.5 Flash</tspan></text>
+    <text x="18" y="143" fill="#475569" font-weight="600">HippoRAG2<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Gemini 3.5 Flash</tspan></text>
+    <text x="18" y="173" fill="#475569" font-weight="600">M3-Agent<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Gemini 3.5 Flash</tspan></text>
+    <text x="18" y="203" fill="#475569" font-weight="600">HippoRAG2<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-VL-8B</tspan></text>
+    <text x="18" y="233" fill="#475569" font-weight="600">Vgent<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3.5-9B</tspan></text>
+    <text x="18" y="263" fill="#475569" font-weight="600">HippoRAG2<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3.5-9B</tspan></text>
+    <text x="18" y="293" fill="#475569" font-weight="600">Caption-memory<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3.5-9B</tspan></text>
+    <text x="18" y="323" fill="#475569" font-weight="600">M3-Agent<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen2.5-Omni-7B</tspan></text>
+    <text x="18" y="353" fill="#475569" font-weight="600">Vgent<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-VL-8B</tspan></text>
+    <text x="18" y="383" fill="#475569" font-weight="600">Caption-memory<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Qwen3-VL-8B</tspan></text>
   </g>
   <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
-    <text x="782.0" y="25.3" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">3 recorded</text>
+    <text x="779.0" y="25.3" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">11 recorded</text>
     <g font-size="11.5" text-anchor="end">
-      <text x="822" y="83" fill="#0F172A" font-weight="700">52.3%</text>
-      <text x="822" y="113" fill="#475569" font-weight="600">49.6%</text>
-      <text x="822" y="143" fill="#475569" font-weight="600">47.9%</text>
+      <text x="822" y="83" fill="#0F172A" font-weight="700">74%</text>
+      <text x="822" y="113" fill="#475569" font-weight="600">73.4%</text>
+      <text x="822" y="143" fill="#475569" font-weight="600">63.4%</text>
+      <text x="822" y="173" fill="#475569" font-weight="600">58.7%</text>
+      <text x="822" y="203" fill="#475569" font-weight="600">53.3%</text>
+      <text x="822" y="233" fill="#475569" font-weight="600">52.3%</text>
+      <text x="822" y="263" fill="#475569" font-weight="600">49.6%</text>
+      <text x="822" y="293" fill="#475569" font-weight="600">47.9%</text>
+      <text x="822" y="323" fill="#475569" font-weight="600">45.4%</text>
+      <text x="822" y="353" fill="#475569" font-weight="600">40.3%</text>
+      <text x="822" y="383" fill="#475569" font-weight="600">39.4%</text>
     </g>
-    <g fill="#64748B" font-size="9.2" font-weight="500"><text x="300.0" y="164.5" text-anchor="start">0%</text><text x="517.5" y="164.5" text-anchor="middle">50%</text><text x="735.0" y="164.5" text-anchor="end">100%</text></g>
+    <g fill="#64748B" font-size="9.2" font-weight="500"><text x="300.0" y="404.5" text-anchor="start">0%</text><text x="517.5" y="404.5" text-anchor="middle">50%</text><text x="735.0" y="404.5" text-anchor="end">100%</text></g>
   </g>
-  <line x1="18" y1="171" x2="822" y2="171" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="18" y="187" fill="#64748B" font-size="9.8" font-weight="500">Paper snapshot · Table 4, selected Qwen3.5-9B comparisons · Not an exhaustive leaderboard</text>
+  <line x1="18" y1="411" x2="822" y2="411" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="18" y="427" fill="#64748B" font-size="9.8" font-weight="500">Paper snapshot · Full ICM-Bench (1,217 questions: 400 Recall, 500 Retrieval, 317 Profile) · Not an exhaustive leaderboard</text>
 </svg>

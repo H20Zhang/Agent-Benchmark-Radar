@@ -1,7 +1,7 @@
 {
   "benchmark_id": "hotpotqa",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-09-02",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "official-fullwiki-joint-f1",
@@ -28,6 +28,7 @@
         {
           "id": "aiso",
           "method": "AISO (single model)",
+          "model": "ELECTRA-large",
           "score": 72.0,
           "date": "2021-05-10",
           "source": "https://hotpotqa.github.io/",
@@ -38,6 +39,7 @@
         {
           "id": "chain-of-skills",
           "method": "Chain-of-Skills (single model)",
+          "model": "ELECTRA-large",
           "score": 71.65,
           "date": "2023-01-31",
           "source": "https://hotpotqa.github.io/",
@@ -48,6 +50,7 @@
         {
           "id": "tprr",
           "method": "TPRR (single model)",
+          "model": "TPRR",
           "score": 70.83,
           "date": "2021-02-01",
           "source": "https://hotpotqa.github.io/",
@@ -58,6 +61,7 @@
         {
           "id": "hopretriever-sp-search",
           "method": "HopRetriever + Sp-search (single model)",
+          "model": "HopRetriever",
           "score": 70.61,
           "date": "2021-01-15",
           "source": "https://hotpotqa.github.io/",
@@ -92,6 +96,7 @@
         {
           "id": "beam-retrieval",
           "method": "Beam Retrieval (single model)",
+          "model": "DeBERTa-v2-xxlarge",
           "score": 77.54,
           "date": "2023-08-07",
           "source": "https://hotpotqa.github.io/",
@@ -102,6 +107,7 @@
         {
           "id": "pipnet",
           "method": "PipNet (single model)",
+          "model": "PipNet",
           "score": 76.95,
           "date": "2022-07-07",
           "source": "https://hotpotqa.github.io/",
@@ -112,6 +118,7 @@
         {
           "id": "smoothing-r3",
           "method": "Smoothing R3 (single model)",
+          "model": "RoBERTa-large",
           "score": 76.69,
           "date": "2022-06-27",
           "source": "https://hotpotqa.github.io/",
@@ -122,6 +129,7 @@
         {
           "id": "fe2h-albert",
           "method": "FE2H on ALBERT (single model)",
+          "model": "ALBERT-xxlarge-v2",
           "score": 76.54,
           "date": "2022-01-28",
           "source": "https://hotpotqa.github.io/",

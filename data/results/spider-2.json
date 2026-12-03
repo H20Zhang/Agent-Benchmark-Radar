@@ -1,7 +1,7 @@
 {
   "benchmark_id": "spider-2",
   "tracking_status": "live",
-  "verified_at": "2026-09-02",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "official-spider2-snow",
@@ -12,7 +12,7 @@
       },
       "task": "Enterprise text-to-SQL on Snowflake",
       "split": "Spider 2.0-Snow · 547 examples",
-      "protocol_version": "official-snow-leaderboard-snapshot-2026-09-02; excludes oracle-table -* settings",
+      "protocol_version": "official-snow-leaderboard-snapshot-2026-12-03; excludes oracle-table -* settings",
       "metric": {
         "id": "official-score",
         "family": "success-rate",
@@ -83,6 +83,560 @@
           "source": "https://spider2-sql.github.io/",
           "model_id": null,
           "method_name": "Genloop's Sentinel Agent v2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "quvi3-opus46",
+          "method": "QUVI-3 + Claude-Opus-4.6",
+          "score": 86.28,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "claude-opus-4-6",
+          "method_name": "QUVI-3",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "prism-swarm-sonnet45",
+          "method": "Prism Swarm + Claude-Sonnet-4.5",
+          "score": 82.63,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Prism Swarm",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lingxi-sonnet45",
+          "method": "LingXi Agent + Claude-Sonnet-4.5",
+          "score": 79.89,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "LingXi Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qisi-sql-deepseek-v32",
+          "method": "QiSi-SQL + DeepSeek-V3.2",
+          "score": 70.38,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "deepseek-v3-2",
+          "method_name": "QiSi-SQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "dia-sonnet45",
+          "method": "DIA (Data Intelligence Agents)",
+          "model": "Claude Sonnet 4.5",
+          "score": 69.47,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "note": "Backbone Claude Sonnet 4.5 (via OpenHands ACA) verified in C3 AI DIA paper (https://arxiv.org/abs/2606.19319).",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "DIA (Data Intelligence Agents)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssdat-gpt5",
+          "method": "SSDAT + GPT-5",
+          "score": 65.63,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "gpt-5",
+          "method_name": "SSDAT",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "flexsql-gpt-oss-120b",
+          "method": "FlexSQL + gpt-oss-120b",
+          "score": 65.45,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "gpt-oss-120b",
+          "method_name": "FlexSQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "dsr-sql-deepseek-r1",
+          "method": "DSR-SQL + DeepSeek-R1",
+          "score": 63.8,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "deepseek-r1",
+          "method_name": "DSR-SQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "reforce-o3",
+          "method": "ReFoRCE + o3",
+          "score": 62.89,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "o3",
+          "method_name": "ReFoRCE",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "windagent-claude4-sonnet",
+          "method": "WindAgent + Claude Sonnet 4",
+          "score": 61.43,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "claude-sonnet-4",
+          "method_name": "WindAgent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "dsr-sql-kimi-k25",
+          "method": "DSR-SQL (w/o voting) + Kimi-K2.5",
+          "score": 55.94,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "kimi-k2-5",
+          "method_name": "DSR-SQL (w/o voting)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "autolink-deepseek-r1",
+          "method": "AutoLink + DeepSeek-R1",
+          "score": 54.84,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "deepseek-r1",
+          "method_name": "AutoLink",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "gd-tts-gpt54-mini",
+          "method": "GD-TTS Agent + GPT-5.4-mini",
+          "score": 50.46,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "GD-TTS Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pgv-agent-glm5",
+          "method": "PGV-Agent + GLM-5",
+          "score": 50.27,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "glm-5",
+          "method_name": "PGV-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "kdgc-qwen3-max",
+          "method": "KDGCCloud-KCILab + Qwen3-Max",
+          "score": 45.15,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "qwen3-max",
+          "method_name": "KDGCCloud-KCILab",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "agenticview-gpt5-mini",
+          "method": "AgenticView + GPT-5-mini",
+          "score": 40.95,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "gpt-5-mini",
+          "method_name": "AgenticView",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "reforce-deepseek-v3",
+          "method": "ReFoRCE + DeepSeek-V3",
+          "score": 38.03,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "deepseek-v3",
+          "method_name": "ReFoRCE",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "reforce-o1-preview",
+          "method": "ReFoRCE + o1-preview",
+          "score": 31.26,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "o1-preview",
+          "method_name": "ReFoRCE",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "spider-agent-qwen3-coder",
+          "method": "Spider-Agent + Qwen3-Coder",
+          "score": 31.08,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "qwen3-coder",
+          "method_name": "Spider-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "spider-agent-claude4-sonnet",
+          "method": "Spider-Agent + Claude Sonnet 4",
+          "score": 25.78,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "claude-sonnet-4",
+          "method_name": "Spider-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "spider-agent-claude37-sonnet",
+          "method": "Spider-Agent + Claude 3.7 Sonnet",
+          "score": 24.5,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "Spider-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "spider-agent-o1-preview",
+          "method": "Spider-Agent + o1-preview",
+          "score": 23.58,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "o1-preview",
+          "method_name": "Spider-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "spider-agent-gpt4o",
+          "method": "Spider-Agent + GPT-4o-2024-11-20",
+          "score": 12.98,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "gpt-4o",
+          "method_name": "Spider-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "spider-agent-deepseek-r1",
+          "method": "Spider-Agent + DeepSeek-R1",
+          "score": 10.55,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "deepseek-r1",
+          "method_name": "Spider-Agent",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "official-spider2-lite",
+      "primary": false,
+      "label": {
+        "zh": "Spider 2.0-Lite 官方榜",
+        "en": "Official Spider 2.0-Lite leaderboard"
+      },
+      "task": "Cross-dialect enterprise text-to-SQL on BigQuery, Snowflake, and SQLite",
+      "split": "Spider 2.0-Lite · 547 examples (214 BigQuery, 198 Snowflake, 135 SQLite)",
+      "protocol_version": "official-lite-leaderboard-snapshot-2026-12-03",
+      "metric": {
+        "id": "official-score",
+        "family": "success-rate",
+        "label": "Official Score",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "tianqiong-glm52",
+          "method": "Tianqiong Data Agent + GLM-5.2",
+          "score": 76.23,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "glm-5-2",
+          "method_name": "Tianqiong Data Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "decisionx-agent",
+          "method": "DecisionX Agent",
+          "score": 74.95,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": null,
+          "method_name": "DecisionX Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ktx",
+          "method": "ktx (Kaelio)",
+          "score": 73.67,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": null,
+          "method_name": "ktx (Kaelio)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "divskill-sql",
+          "method": "DivSkill-SQL",
+          "score": 73.13,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": null,
+          "method_name": "DivSkill-SQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "soma-sql-gpt53-codex",
+          "method": "SOMA-SQL",
+          "model": "GPT-5.3-Codex",
+          "score": 72.02,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "note": "Backbone GPT-5.3-Codex (with synthetic query log) verified in SOMA-SQL paper (https://arxiv.org/abs/2606.11424, Table 8).",
+          "model_id": "gpt-5-3-codex",
+          "method_name": "SOMA-SQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "quvi23-opus45",
+          "method": "QUVI-2.3 + Claude-Opus-4.5",
+          "score": 65.81,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "claude-opus-4-5",
+          "method_name": "QUVI-2.3",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "prospy-opus45",
+          "method": "ProSPy + Claude-4.5-Opus",
+          "score": 60.15,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "claude-opus-4-5",
+          "method_name": "ProSPy",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "reforce-o3",
+          "method": "ReFoRCE + o3",
+          "score": 55.21,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "o3",
+          "method_name": "ReFoRCE",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "cofd-sql-gpt5",
+          "method": "CoFD-SQL + GPT-5",
+          "score": 54.66,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "gpt-5",
+          "method_name": "CoFD-SQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ct-chatbi-o4mini",
+          "method": "CT-ChatBI + o4-mini",
+          "score": 53.02,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "o4-mini",
+          "method_name": "CT-ChatBI",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "autolink-deepseek-r1",
+          "method": "AutoLink + DeepSeek-R1",
+          "score": 52.28,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "deepseek-r1",
+          "method_name": "AutoLink",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ai-dive-deepseek-v4-flash",
+          "method": "AI-DIVE + DeepSeek-V4-Flash",
+          "score": 42.4,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "AI-DIVE",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "spider-agent-sonnet45",
+          "method": "Spider-Agent + Claude-Sonnet-4.5",
+          "score": 41.86,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Spider-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "yan-agent-glm5",
+          "method": "YAN-Agent + GLM-5",
+          "score": 32.36,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "glm-5",
+          "method_name": "YAN-Agent",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "official-spider2-dbt",
+      "primary": false,
+      "label": {
+        "zh": "Spider 2.0-DBT 官方榜",
+        "en": "Official Spider 2.0-DBT leaderboard"
+      },
+      "task": "Repository-level DuckDB/dbt data-engineering code agent tasks",
+      "split": "Spider 2.0-DBT · 68 examples",
+      "protocol_version": "official-dbt-leaderboard-snapshot-2026-12-03",
+      "metric": {
+        "id": "official-score",
+        "family": "success-rate",
+        "label": "Official Score",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "signalpilot-agent",
+          "method": "SignalPilot Agent",
+          "score": 65.6,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": null,
+          "method_name": "SignalPilot Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "databao-agent",
+          "method": "Databao Agent",
+          "score": 60.29,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": null,
+          "method_name": "Databao Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "shadowfax-dbt-gpt5",
+          "method": "Shadowfax-DBT-Agent + GPT-5",
+          "score": 41.18,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "gpt-5",
+          "method_name": "Shadowfax-DBT-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "spider-agent-ext-gpt5",
+          "method": "Spider-Agent-Extended + GPT-5",
+          "score": 39.71,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "gpt-5",
+          "method_name": "Spider-Agent-Extended",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ustc-kcil-dbt-gpt54",
+          "method": "USTC-KCIL DBT Agent + GPT-5.4",
+          "score": 39.71,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "gpt-5-4",
+          "method_name": "USTC-KCIL DBT Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "dia-sonnet45",
+          "method": "DIA (Data Intelligence Agents)",
+          "model": "Claude Sonnet 4.5",
+          "score": 37.5,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "note": "Backbone Claude Sonnet 4.5 (via OpenHands ACA) verified in C3 AI DIA paper (https://arxiv.org/abs/2606.19319).",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "DIA (Data Intelligence Agents)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "chicory-sonnet45",
+          "method": "Chicory AI Agent + Claude Sonnet 4.5",
+          "score": 35.29,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Chicory AI Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "spider-agent-dbt-gpt54",
+          "method": "Spider-Agent-DBT + GPT-5.4",
+          "score": 35.29,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "gpt-5-4",
+          "method_name": "Spider-Agent-DBT",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "spider-agent-claude37",
+          "method": "Spider-Agent + Claude-3.7-Sonnet-20250219",
+          "score": 14.7,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "Spider-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "spider-agent-o1-preview",
+          "method": "Spider-Agent + o1-preview",
+          "score": 13.24,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "o1-preview",
+          "method_name": "Spider-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "spider-agent-gpt41",
+          "method": "Spider-Agent + GPT-4.1",
+          "score": 10.29,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "gpt-4-1",
+          "method_name": "Spider-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "spider-agent-gpt4o",
+          "method": "Spider-Agent + GPT-4o",
+          "score": 7.35,
+          "date": "2026-07-30",
+          "source": "https://spider2-sql.github.io/",
+          "model_id": "gpt-4o",
+          "method_name": "Spider-Agent",
           "source_kind": "official-leaderboard"
         }
       ]

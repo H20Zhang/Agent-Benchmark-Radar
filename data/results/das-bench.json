@@ -1,26 +1,26 @@
 {
   "benchmark_id": "das-bench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全所有可复现基线共享的 Qwen3.5-397B-A17B-FP8 骨干模型并增补 16 项总分轨道；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, backfilling the shared Qwen3.5-397B-A17B-FP8 backbone across all reproducible systems and adding the 16-criterion Total score track."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "相同 21 个 CS 主题上的结果",
-        "en": "Results on the same twenty-one CS topics"
+        "zh": "相同 21 个 CS 主题上的学术引用质量（BSC 1–5）",
+        "en": "Balanced Scholarly Citation Quality on 21 CS topics (BSC 1–5)"
       },
       "task": "Academic-survey benchmark and evaluator that score literature coverage, taxonomy, claims, citations, discourse, and rendered artifact quality.",
       "split": "Table A16, Appendix F.1, PDF p. 31",
       "protocol_version": "arXiv 2608.18034v1 · 2026-08-18 · Table A16, Appendix F.1, PDF p. 31",
       "metric": {
         "id": "bsc-15",
-        "family": "other",
+        "family": "quality",
         "label": "BSC (1–5)",
         "unit": "score",
         "direction": "higher",
@@ -30,46 +30,117 @@
         ]
       },
       "conditions": {
-        "zh": "主 judge Qwen3.5，21 主题逐项平均后等权合并 16 项。DAS 与 Naive RAG 使用同 300 候选表示；AutoSurvey 保留其 530K 文献库。因此主题与主干匹配，检索资源、流程及成本未全匹配。",
-        "en": "Main Qwen3.5 judge, per-criterion means over twenty-one topics and equal aggregation of sixteen criteria. DAS/Naive RAG share three hundred candidate representations; AutoSurvey retains its 530K corpus. Topics/backbone match, but retrieval resources, workflow and costs do not all match."
+        "zh": "可复现系统共享 Qwen3.5-397B-A17B-FP8 骨干，主 judge Qwen3.5，21 主题逐项平均。DAS 与 Naive RAG 使用同 300 候选表示；AutoSurvey 保留其 530K 文献库。主题与主干匹配，检索资源、流程及成本未全匹配。",
+        "en": "Reproducible systems share Qwen3.5-397B-A17B-FP8 backbone and main Qwen3.5 judge across 21 CS topics. DAS/Naive RAG share 300 candidate representations; AutoSurvey retains its 530K corpus. Topics and backbone match, while retrieval resources, workflow, and costs differ."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table A16, Appendix F.1, PDF p. 31），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table A16, Appendix F.1, PDF p. 31); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table A16, Appendix F.1, PDF p. 31），严格保留原表口径与条件。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table A16, Appendix F.1, PDF p. 31); preserves reported conditions."
       },
       "entries": [
         {
           "id": "das",
           "method": "DAS",
+          "model": "Qwen3.5-397B-A17B-FP8",
           "score": 3.87,
           "date": "2026-08-07",
           "source": "https://arxiv.org/pdf/2608.18034v1",
           "source_locator": "Table A16, Appendix F.1, PDF p. 31",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "DAS"
-        },
-        {
-          "id": "naive-rag",
-          "method": "Naive RAG",
-          "score": 3.67,
-          "date": "2026-08-07",
-          "source": "https://arxiv.org/pdf/2608.18034v1",
-          "source_locator": "Table A16, Appendix F.1, PDF p. 31",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Naive RAG"
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "DAS",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "autosurvey",
           "method": "AutoSurvey",
+          "model": "Qwen3.5-397B-A17B-FP8",
           "score": 3.81,
           "date": "2026-08-07",
           "source": "https://arxiv.org/pdf/2608.18034v1",
           "source_locator": "Table A16, Appendix F.1, PDF p. 31",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "AutoSurvey"
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "AutoSurvey",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "naive-rag",
+          "method": "Naive RAG",
+          "model": "Qwen3.5-397B-A17B-FP8",
+          "score": 3.67,
+          "date": "2026-08-07",
+          "source": "https://arxiv.org/pdf/2608.18034v1",
+          "source_locator": "Table A16, Appendix F.1, PDF p. 31",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Naive RAG",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "cs21-total-score",
+      "primary": false,
+      "label": {
+        "zh": "相同 21 个 CS 主题上的 16 项等权总分（Total 1–5）",
+        "en": "16-criterion equal-weighted Total score on 21 CS topics (1–5)"
+      },
+      "task": "Academic-survey benchmark and evaluator that score literature coverage, taxonomy, claims, citations, discourse, and rendered artifact quality.",
+      "split": "Table A16, Appendix F.1, PDF p. 31 · Total (16 criteria)",
+      "protocol_version": "arXiv 2608.18034v1 · 2026-08-18 · Table A16, Appendix F.1, PDF p. 31",
+      "metric": {
+        "id": "total-15",
+        "family": "quality",
+        "label": "Total (1–5)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          1,
+          5
+        ]
+      },
+      "conditions": {
+        "zh": "共享 Qwen3.5-397B-A17B-FP8，等权平均 BSC/TSQ/HDQ/MAR 共 16 项指标（含排版编译 MAR，DAS MAR=5.00）。",
+        "en": "Shared Qwen3.5-397B-A17B-FP8; equal average over 16 criteria across BSC, TSQ, HDQ, and MAR (includes LaTeX assembly MAR, where DAS scores 5.00)."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table A16, Appendix F.1, PDF p. 31）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table A16, Appendix F.1, PDF p. 31)."
+      },
+      "entries": [
+        {
+          "id": "das",
+          "method": "DAS",
+          "model": "Qwen3.5-397B-A17B-FP8",
+          "score": 4.32,
+          "date": "2026-08-07",
+          "source": "https://arxiv.org/pdf/2608.18034v1",
+          "source_locator": "Table A16, Appendix F.1, PDF p. 31",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "DAS",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "naive-rag",
+          "method": "Naive RAG",
+          "model": "Qwen3.5-397B-A17B-FP8",
+          "score": 3.96,
+          "date": "2026-08-07",
+          "source": "https://arxiv.org/pdf/2608.18034v1",
+          "source_locator": "Table A16, Appendix F.1, PDF p. 31",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Naive RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "autosurvey",
+          "method": "AutoSurvey",
+          "model": "Qwen3.5-397B-A17B-FP8",
+          "score": 3.73,
+          "date": "2026-08-07",
+          "source": "https://arxiv.org/pdf/2608.18034v1",
+          "source_locator": "Table A16, Appendix F.1, PDF p. 31",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "AutoSurvey",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -85,7 +156,7 @@
       "protocol_version": "arXiv 2608.18034v1 · 2026-08-18 · Table 4 and Appendix F.3, PDF pp. 9,31–32",
       "metric": {
         "id": "review-pass-rate",
-        "family": "other",
+        "family": "task-success",
         "label": "Review pass rate (%)",
         "unit": "%",
         "direction": "higher",
@@ -95,46 +166,49 @@
         ]
       },
       "conditions": {
-        "zh": "30 个主题，从相同审核前状态开始，模型、提示、最多三轮预算和确定性检查一致。通过率分母是受审小节，表示在预算内获得 Reviewer PASS；不是事实正确的主张比例，也不是全部成本。",
-        "en": "Thirty topics, identical pre-review checkpoints, model, prompts, three-round limit and deterministic checker. Pass rate divides reviewed subsections that obtain Reviewer PASS within budget by reviewed subsections; it is neither factual-claim accuracy nor total pipeline cost."
+        "zh": "30 个主题，共享 Qwen3.5-397B-A17B-FP8，从相同审核前状态开始，提示、最多三轮预算和确定性检查一致。通过率分母是受审小节，表示在预算内获得 Reviewer PASS；不是事实正确的主张比例。",
+        "en": "Thirty topics with shared Qwen3.5-397B-A17B-FP8, identical pre-review checkpoints, prompts, three-round limit and deterministic checker. Pass rate divides reviewed subsections obtaining Reviewer PASS within budget by reviewed subsections; not factual-claim accuracy."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 4 and Appendix F.3, PDF pp. 9,31–32），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4 and Appendix F.3, PDF pp. 9,31–32); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 4 and Appendix F.3, PDF pp. 9,31–32）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 4 and Appendix F.3, PDF pp. 9,31–32)."
       },
       "entries": [
         {
-          "id": "direct-edit-only",
-          "method": "Direct Edit Only",
-          "score": 58.42,
-          "date": "2026-08-07",
-          "source": "https://arxiv.org/pdf/2608.18034v1",
-          "source_locator": "Table 4 and Appendix F.3, PDF pp. 9,31–32",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Direct Edit Only"
-        },
-        {
-          "id": "paragraph-replan-only",
-          "method": "Paragraph Replan Only",
-          "score": 53.69,
-          "date": "2026-08-07",
-          "source": "https://arxiv.org/pdf/2608.18034v1",
-          "source_locator": "Table 4 and Appendix F.3, PDF pp. 9,31–32",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Paragraph Replan Only"
-        },
-        {
           "id": "full-das",
           "method": "Full DAS",
+          "model": "Qwen3.5-397B-A17B-FP8",
           "score": 74.59,
           "date": "2026-08-07",
           "source": "https://arxiv.org/pdf/2608.18034v1",
           "source_locator": "Table 4 and Appendix F.3, PDF pp. 9,31–32",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Full DAS"
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Full DAS",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "direct-edit-only",
+          "method": "DAS (Direct Edit Only)",
+          "model": "Qwen3.5-397B-A17B-FP8",
+          "score": 58.42,
+          "date": "2026-08-07",
+          "source": "https://arxiv.org/pdf/2608.18034v1",
+          "source_locator": "Table 4 and Appendix F.3, PDF pp. 9,31–32",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "DAS (Direct Edit Only)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "paragraph-replan-only",
+          "method": "DAS (Paragraph Replan Only)",
+          "model": "Qwen3.5-397B-A17B-FP8",
+          "score": 53.69,
+          "date": "2026-08-07",
+          "source": "https://arxiv.org/pdf/2608.18034v1",
+          "source_locator": "Table 4 and Appendix F.3, PDF pp. 9,31–32",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "DAS (Paragraph Replan Only)",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

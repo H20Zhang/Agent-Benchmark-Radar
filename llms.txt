@@ -1,6 +1,6 @@
 # Agent Benchmark Radar
 
-> Evidence-first, bilingual (EN/ZH) registry of **153** reusable AI agent benchmarks across Agent Memory (57), RAG / Agentic Retrieval (56), and Data Agents (40). Discovery scan: **2026-11-17**. Each record documents the evaluated object, protocol, confounders, and coverage gaps without fabricating dates or scores.
+> Evidence-first, bilingual (EN/ZH) registry of **160** reusable AI agent benchmarks across Agent Memory (59), RAG / Agentic Retrieval (59), and Data Agents (42). Discovery scan: **2026-12-03**. Each record documents the evaluated object, protocol, confounders, and coverage gaps without fabricating dates or scores.
 
 ## Core Files & Guides
 
@@ -64,12 +64,14 @@ Format: `opportunity_id | area | title | benchmarks | next_coordinate`
 - business-semantic-correctness | data-agent | Business-semantic correctness | warehouse-reliability-bench, spider-2, data-exploration-benchmark | Join business ground truth, clarification quality, SQL execution, and deliverable consistency in one end-to-end protocol.
 - auditable-research-improvement | data-agent | Auditable research improvement | mle-bench, deltaml-bench, ai4ai-bench | Build cross-repository, cross-budget attribution protocols that preserve experiment trajectories, source changes, and final reproduction.
 
-## Benchmark Index (153)
+## Benchmark Index (160)
 
 Format: `id | date | name | area | role | primary_url | note_en | note_zh | summary_en`
 
-### Agent Memory (57)
+### Agent Memory (59)
 
+- astromembench | 2026-11-12 | AstroMemBench | agent-memory | frontier | https://arxiv.org/abs/2611.16590v1 | benchmarks/astromembench.en.md | benchmarks/astromembench.md | Evaluates agent memory systems in deterministic embodied spacecraft tasks across 16 operational subchallenges, separating same-session execution from cross-session restart continuity.
+- memorydojo | 2026-11-06 | MemoryDojo | agent-memory | frontier | https://arxiv.org/abs/2611.09721v1 | benchmarks/memorydojo.en.md | benchmarks/memorydojo.md | Traces the multi-session lifecycle of indirect memory poisoning across five open-source memory architectures, measuring insertion, retrieval, persistence vs. propagation, downstream behavioral reach, and task/memory utility.
 - scivaliditybench | 2026-10-26 | SciValidityBench | agent-memory | frontier | https://arxiv.org/abs/2610.34767v1 | benchmarks/scivaliditybench.en.md | benchmarks/scivaliditybench.md | Tests whether remembered scientific facts remain admissible for decisions under selection, stopping, definition, absence and sunk-cost constraints.
 - cue-mem | 2026-09-26 | CUE-Mem | agent-memory | frontier | https://arxiv.org/abs/2609.32574v1 | benchmarks/cue-mem.en.md | benchmarks/cue-mem.md | Tests recovery and use of recurring background visual and acoustic cues across synthetic conversation histories, alongside refusal under insufficient evidence.
 - memprobe-stability-plasticity | 2026-09-24 | MemProbe (stability–plasticity) | agent-memory | frontier | https://arxiv.org/abs/2609.30558v1 | benchmarks/memprobe-stability-plasticity.en.md | benchmarks/memprobe-stability-plasticity.md | Diagnoses whether agent memory incorporates valid updates while preserving facts against unreliable evidence, with separate stability, plasticity, and provenance probes.
@@ -128,8 +130,11 @@ Format: `id | date | name | area | role | primary_url | note_en | note_zh | summ
 - locomo | 2024-02-27 | LoCoMo | agent-memory | foundation | https://aclanthology.org/2024.acl-long.747/ | benchmarks/locomo.en.md | benchmarks/locomo.md | Long-horizon conversational-memory benchmark spanning QA, event summarization, and multimodal dialogue generation over very long multi-session conversations.
 - beyond-goldfish-memory | 2022-05 | Beyond Goldfish Memory | agent-memory | precursor | https://aclanthology.org/2022.acl-long.356/ | benchmarks/beyond-goldfish-memory.en.md | benchmarks/beyond-goldfish-memory.md | Benchmarks long-term open-domain conversation across multiple human-human chat sessions where partners must remember and remain consistent with prior interactions.
 
-### RAG / Agentic Retrieval (56)
+### RAG / Agentic Retrieval (59)
 
+- streamdr | 2026-11-30 | StreamDR | rag | frontier | https://arxiv.org/abs/2611.41405v1 | benchmarks/streamdr.en.md | benchmarks/streamdr.md | Evaluates causal streaming-video deep research combining live visual streams with external web and reverse-image search across 522 videos and 1,029 trigger points, scoring correctness and response timing.
+- drbench-pro | 2026-11-25 | DRBench Pro | rag | frontier | https://arxiv.org/abs/2611.34852v1 | benchmarks/drbench-pro.en.md | benchmarks/drbench-pro.md | Uses Wikipedia-derived local knowledge trees and 44,102 relation-aligned rubrics to separately score deep research breadth across directions and depth along knowledge chains.
+- autoragbench | 2026-11-19 | AutoRAGBench | rag | frontier | https://arxiv.org/abs/2611.25582v1 | benchmarks/autoragbench.en.md | benchmarks/autoragbench.md | Evaluates whether LLM coding agents can autonomously build and iteratively optimize complete RAG systems from scratch across nine retrieval tasks under a 6-hour single-GPU budget.
 - retailbridge | 2026-10-18 | RetailBridge | rag | frontier | https://arxiv.org/abs/2610.25096v1 | benchmarks/retailbridge.en.md | benchmarks/retailbridge.md | Tests source routing and evidence chaining across simulated retail tables and text, separating reasoning depth, source multiplicity and evidence modality.
 - cess-evidence-selection | 2026-09-30 | CESS / Evidence-selection audit | rag | frontier | https://arxiv.org/abs/2609.39026v1 | benchmarks/cess-evidence-selection.en.md | benchmarks/cess-evidence-selection.md | Audits whether adaptively selected evidence represents a fixed document pool, separating pool-direction estimation from paired search-policy effects.
 - longharness | 2026-09-29 | LongHarness Bench | rag | frontier | https://arxiv.org/abs/2609.38137v1 | benchmarks/longharness.en.md | benchmarks/longharness.md | Tests adaptive evidence search, verification and computation reuse across four long-context tasks, reporting exact answers alongside harness resource use.
@@ -187,8 +192,10 @@ Format: `id | date | name | area | role | primary_url | note_en | note_zh | summ
 - kilt | 2020-09 | KILT | rag | foundation | https://arxiv.org/abs/2009.02252 | benchmarks/kilt.en.md | benchmarks/kilt.md | Unifies knowledge-intensive tasks against one Wikipedia snapshot and evaluates downstream task quality together with provenance.
 - hotpotqa | 2018-10 | HotpotQA | rag | precursor | https://aclanthology.org/D18-1259/ | benchmarks/hotpotqa.en.md | benchmarks/hotpotqa.md | A foundational multi-hop QA benchmark requiring evidence retrieval and reasoning across multiple supporting documents.
 
-### Data Agents (40)
+### Data Agents (42)
 
+- mol-sql | 2026-11-17 | MoL-SQL | data-agent | frontier | https://arxiv.org/abs/2611.22333v1 | benchmarks/mol-sql.en.md | benchmarks/mol-sql.md | A controlled factorial benchmark for Mixture-of-Language Text-to-SQL that independently varies question, schema, and stored-value languages across execution-verified English–Chinese database realizations.
+- datatrace | 2026-11-13 | DataTrace | data-agent | frontier | https://arxiv.org/abs/2611.18926v1 | benchmarks/datatrace.en.md | benchmarks/datatrace.md | Benchmarks database agents on evidence-grounded root-cause localization over typed provenance graphs of data pipelines, scoring root-cause accuracy and supporting evidence-path coverage separately to expose lucky guesses.
 - synthcorp | 2026-11-10 | SynthCorp | data-agent | frontier | https://arxiv.org/abs/2611.14765v1 | benchmarks/synthcorp.en.md | benchmarks/synthcorp.md | Generates data-agent benchmarks by simulating business events, materializing databases and documents, and checking executable gold programs against provenance logs.
 - di-bench-data-intelligence | 2026-09-04 | DI-Bench (Data Intelligence) | data-agent | frontier | https://arxiv.org/abs/2609.05776 | benchmarks/di-bench-data-intelligence.en.md | benchmarks/di-bench-data-intelligence.md | Tests analytical computation with retrieved business rules using executable ground truth and a graph-based benchmark-generation protocol.
 - statformbench | 2026-09-02 | StatFormBench | data-agent | frontier | https://arxiv.org/abs/2609.01982 | benchmarks/statformbench.en.md | benchmarks/statformbench.md | Tests the upstream formulation of a statistical problem: selecting its coarse and fine task category, identifying variables, and assigning their roles.

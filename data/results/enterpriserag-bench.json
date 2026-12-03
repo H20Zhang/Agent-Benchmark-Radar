@@ -1,19 +1,19 @@
 {
   "benchmark_id": "enterpriserag-bench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-30",
+  "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全 GPT-5.4 生成/代理骨干归因并增补完整度轨道；不构成跨协议排行榜或当前 SOTA 声明。",
+    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, backfilling GPT-5.4 generator/agent attribution and adding the 500-task Completeness track."
   },
   "tracks": [
     {
       "track_id": "note-result-1",
       "primary": true,
       "label": {
-        "zh": "正确性与完整性分开比较",
-        "en": "Separate correctness from completeness"
+        "zh": "正确性与完整性分开比较（500 题正确率）",
+        "en": "Separate correctness from completeness (500-task Correctness)"
       },
       "task": "Evaluates enterprise-style RAG over a coherent synthetic company corpus containing multiple source types, duplicates, noise, conflicts, and absent information.",
       "split": "Table 6; Section 6.1",
@@ -30,35 +30,93 @@
         ]
       },
       "conditions": {
-        "zh": "答案指标覆盖500题；无效文档数只对470道有金标ID的题计分，单位为篇而非比例。BM25固定10篇，Bash最多10分钟、返回量可变；GPT-5.4 medium生成/评判。",
-        "en": "Answer metrics cover 500 tasks; invalid extras apply only to 470 tasks with gold IDs and count documents rather than a proportion. BM25 returns ten, while Bash has up to ten minutes and variable output volume; GPT-5.4 medium generates/judges."
+        "zh": "答案指标覆盖500题；BM25（OpenSearch）固定返回10篇并由GPT-5.4 medium生成回答；Bash Agent 使用 GPT-5.4 low 最多运行10分钟、返回量可变，并由 GPT-5.4 medium 生成/评判。",
+        "en": "Answer metrics cover 500 tasks. BM25 (OpenSearch) returns fixed top-10 passages with GPT-5.4 medium generation; Bash Agent runs GPT-5.4 low for up to 10 minutes with variable output volume and GPT-5.4 medium generation/judging."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 6; Section 6.1），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 6; Section 6.1); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 6; Section 6.1），严格保留原表口径与条件。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 6; Section 6.1); preserves reported conditions."
       },
       "entries": [
         {
           "id": "bm25",
           "method": "BM25",
+          "model": "GPT-5.4",
           "score": 68.8,
           "date": "2026-04-14",
           "source": "https://arxiv.org/pdf/2605.05253v1",
           "source_locator": "Table 6; Section 6.1",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "BM25"
+          "model_id": "gpt-5-4",
+          "method_name": "BM25",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "bash-agent",
           "method": "Bash Agent",
+          "model": "GPT-5.4",
           "score": 60.6,
           "date": "2026-04-14",
           "source": "https://arxiv.org/pdf/2605.05253v1",
           "source_locator": "Table 6; Section 6.1",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Bash Agent"
+          "model_id": "gpt-5-4",
+          "method_name": "Bash Agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table6-completeness",
+      "primary": false,
+      "label": {
+        "zh": "500 题原子事实完整性（Completeness）",
+        "en": "500-task atomic-fact Completeness (%)"
+      },
+      "task": "Evaluates enterprise-style RAG over a coherent synthetic company corpus containing multiple source types, duplicates, noise, conflicts, and absent information.",
+      "split": "Table 6; Section 6.1 · Completeness",
+      "protocol_version": "arXiv v1, 2026-05-05 · Table 6; Section 6.1",
+      "metric": {
+        "id": "completeness-percent",
+        "family": "quality",
+        "label": "Completeness percent",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "覆盖全部500题，独立检查原子事实覆盖率（%）；BM25 与 Bash Agent 预算不同，均由 GPT-5.4 medium 生成/评判。",
+        "en": "All 500 tasks, measuring atomic-fact coverage (%) independently of correctness; unequal system budgets with GPT-5.4 medium generation/judging."
+      },
+      "comparability_notes": {
+        "zh": "逐字提取自经核验的原始论文证据表（Table 6; Section 6.1）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 6; Section 6.1)."
+      },
+      "entries": [
+        {
+          "id": "bash-agent",
+          "method": "Bash Agent",
+          "model": "GPT-5.4",
+          "score": 61.1,
+          "date": "2026-04-14",
+          "source": "https://arxiv.org/pdf/2605.05253v1",
+          "source_locator": "Table 6; Section 6.1",
+          "model_id": "gpt-5-4",
+          "method_name": "Bash Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bm25",
+          "method": "BM25",
+          "model": "GPT-5.4",
+          "score": 56.0,
+          "date": "2026-04-14",
+          "source": "https://arxiv.org/pdf/2605.05253v1",
+          "source_locator": "Table 6; Section 6.1",
+          "model_id": "gpt-5-4",
+          "method_name": "BM25",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -84,35 +142,37 @@
         ]
       },
       "conditions": {
-        "zh": "20道完整性问题，平均6.5个标准文档、范围2–10；百分数，召回按每题标准集合，正确率按最终回答；两系统预算不等。",
-        "en": "Twenty completeness questions with an average of 6.5 gold documents, range two to ten. Percentages measure gold-set recall and final-answer correctness, with unequal system budgets."
+        "zh": "20道完整性问题，平均6.5个标准文档、范围2–10；GPT-5.4 medium生成/评判；两系统预算不等。",
+        "en": "Twenty completeness questions with an average of 6.5 gold documents (range 2–10); GPT-5.4 medium generation/judging; unequal system budgets."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Table 7, Completeness row），严格保留原表口径与条件，不可跨协议或跨数据集混排。",
-        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 7, Completeness row); preserves reported conditions without cross-protocol or cross-dataset ranking."
+        "zh": "逐字提取自经核验的原始论文证据表（Table 7, Completeness row）。",
+        "en": "Extracted verbatim from the source-reviewed primary paper table (Table 7, Completeness row)."
       },
       "entries": [
         {
           "id": "bm25",
           "method": "BM25",
+          "model": "GPT-5.4",
           "score": 40.0,
           "date": "2026-04-14",
           "source": "https://arxiv.org/pdf/2605.05253v1",
           "source_locator": "Table 7, Completeness row",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "BM25"
+          "model_id": "gpt-5-4",
+          "method_name": "BM25",
+          "source_kind": "benchmark-paper"
         },
         {
           "id": "bash-agent",
           "method": "Bash Agent",
+          "model": "GPT-5.4",
           "score": 35.0,
           "date": "2026-04-14",
           "source": "https://arxiv.org/pdf/2605.05253v1",
           "source_locator": "Table 7, Completeness row",
-          "source_kind": "benchmark-paper",
-          "model_id": null,
-          "method_name": "Bash Agent"
+          "model_id": "gpt-5-4",
+          "method_name": "Bash Agent",
+          "source_kind": "benchmark-paper"
         }
       ]
     }

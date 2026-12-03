@@ -26,7 +26,7 @@
   <img alt="membench (staleness) 主轨道成绩对比图（Leak@5）" src="../assets/charts/membench-staleness-light.svg" width="100%" />
 </picture>
 
-<sub>Leak@5 ↓ · 10 条已记录结果 · 已记录最佳：0.167（recency · 0.017–0.137） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/membench-staleness.json)</sub>
+<sub>Leak@5 ↓ · 10 条已记录结果 · 已记录最佳：0.167（recency） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/membench-staleness.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

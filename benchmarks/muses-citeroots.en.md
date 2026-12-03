@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-31` |
 | **Core Focus** | Tests prospective literature retrieval from an author’s prior work, separating later citations, unfamiliar sources, rhetorical roots and author-endorsed inspiration. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.00313) · [📊 Results JSON](../data/results/muses-citeroots.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/48db3a0d3112b6bca44d34bf2659d221c8da530d) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.00313) · [📊 Results JSON](../data/results/muses-citeroots.json) · [📚 Citations: 1](https://openalex.org/W7206151925) |
 | **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="MUSES / CiteRoots primary-track score comparison chart (CiteNext Hit@100)" src="../assets/charts/muses-citeroots-light.svg" width="100%" />
 </picture>
 
-<sub>CiteNext Hit@100 · 6 recorded entries · Best recorded: 0.534 Hit@100 (MC-SPECTER2 K=16) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/muses-citeroots.json)</sub>
+<sub>CiteNext Hit@100 · 6 recorded entries · Best recorded: 0.534 Hit@100 (MC-SPECTER2 K=16 / specter2_base) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/muses-citeroots.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

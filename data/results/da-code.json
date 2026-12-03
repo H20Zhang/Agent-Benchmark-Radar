@@ -1,12 +1,188 @@
 {
   "benchmark_id": "da-code",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-10-04",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-03",
   "verification_timezone": "Asia/Shanghai",
+  "comparability_notes": {
+    "zh": "主轨收录在 DA-Code 完整 500 题上公开报告混合总分的 2024–2026 年代表性多智能体/数据科学框架论文结果（包括 RADAR arXiv:2609.32528 表 3 与 DS-STAR arXiv:2509.21825 表 16）；次轨逐字保留首版 DA-Code 论文表 3 的 DA-Agent 统一基线对照，不混入 100 题子集。",
+    "en": "Primary track aggregates verified 2024–2026 published evaluations on the full 500-task DA-Code suite (including RADAR arXiv:2609.32528 Table 3 and DS-STAR arXiv:2509.21825 Table 16); the original DA-Code v1 paper Table 3 DA-Agent baseline track is preserved verbatim as a separate non-primary track."
+  },
   "tracks": [
     {
-      "track_id": "v1-full500-da-agent-total",
+      "track_id": "full500-agent-evaluations-total",
       "primary": true,
+      "label": {
+        "zh": "完整500题 · 多框架公开论文评测总分",
+        "en": "Full 500 · Published agent framework evaluations (Total)"
+      },
+      "task": "Data wrangling, exploratory data analysis and machine learning",
+      "split": "DA-Code full 500 tasks: 100 DW, 300 EDA, 100 ML",
+      "protocol_version": "published-papers-full500-total-verified-2026-12-03",
+      "metric": {
+        "id": "mixed-total",
+        "family": "composite",
+        "label": "Mixed Total score",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "各论文均在完整 500 题上使用官方混合评分脚本评测，但智能体步数上限与运行时环境随框架不同（例如 RADAR 表 3 允许最多 25 轮、温度 0，均使用 DeepSeek-V4-Flash）。",
+        "en": "All entries evaluate on the full 500 tasks with the official mixed-total evaluator, though step budgets and execution runtimes vary by agent framework (e.g., RADAR Table 3 uses up to 25 decision rounds at temperature 0 with DeepSeek-V4-Flash)."
+      },
+      "entries": [
+        {
+          "id": "radar-deepseek-v4-flash",
+          "method": "RADAR",
+          "model": "DeepSeek-V4-Flash",
+          "score": 52.9,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/abs/2609.32528",
+          "source_locator": "Table 3 & Section 4.1 (25 max rounds, temperature 0)",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "RADAR",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "ds-star-deepseek-v4-flash",
+          "method": "DS-STAR",
+          "model": "DeepSeek-V4-Flash",
+          "score": 46.4,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/abs/2609.32528",
+          "source_locator": "Table 3 & Section 4.1",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DS-STAR",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "da-agent-deepseek-v4-flash",
+          "method": "DA-Agent",
+          "model": "DeepSeek-V4-Flash",
+          "score": 43.6,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/abs/2609.32528",
+          "source_locator": "Table 3 & Section 4.1",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DA-Agent",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "ds-star-gemini25pro",
+          "method": "DS-STAR",
+          "model": "Gemini 2.5 Pro",
+          "score": 38.5,
+          "date": "2025-09-26",
+          "source": "https://arxiv.org/abs/2509.21825",
+          "source_locator": "Table 16",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "DS-STAR",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "smolagents-dr-deepseek-v4-flash",
+          "method": "smolagents DR",
+          "model": "DeepSeek-V4-Flash",
+          "score": 38.5,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/abs/2609.32528",
+          "source_locator": "Table 3 & Section 4.1",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "smolagents DR",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "da-agent-gemini25pro",
+          "method": "DA-Agent",
+          "model": "Gemini 2.5 Pro",
+          "score": 37.0,
+          "date": "2025-09-26",
+          "source": "https://arxiv.org/abs/2509.21825",
+          "source_locator": "Table 16",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "DA-Agent",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "autogen-deepseek-v4-flash",
+          "method": "AutoGen",
+          "model": "DeepSeek-V4-Flash",
+          "score": 35.8,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/abs/2609.32528",
+          "source_locator": "Table 3 & Section 4.1",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "AutoGen",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "autogen-gemini25pro",
+          "method": "AutoGen",
+          "model": "Gemini 2.5 Pro",
+          "score": 30.8,
+          "date": "2025-09-26",
+          "source": "https://arxiv.org/abs/2509.21825",
+          "source_locator": "Table 16",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "AutoGen",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "da-agent-gpt4",
+          "method": "DA-Agent",
+          "model": "GPT-4",
+          "score": 30.5,
+          "date": "2024-10-09",
+          "source": "https://arxiv.org/html/2410.07331v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-4",
+          "method_name": "DA-Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "data-interpreter-deepseek-v4-flash",
+          "method": "Data Interpreter",
+          "model": "DeepSeek-V4-Flash",
+          "score": 28.6,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/abs/2609.32528",
+          "source_locator": "Table 3 & Section 4.1",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Data Interpreter",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "react-gemini25pro",
+          "method": "ReAct",
+          "model": "Gemini 2.5 Pro",
+          "score": 22.5,
+          "date": "2025-09-26",
+          "source": "https://arxiv.org/abs/2509.21825",
+          "source_locator": "Table 16",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "ReAct",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "ds-guru-deepseek-v4-flash",
+          "method": "DS-Guru",
+          "model": "DeepSeek-V4-Flash",
+          "score": 20.1,
+          "date": "2026-09-26",
+          "source": "https://arxiv.org/abs/2609.32528",
+          "source_locator": "Table 3 & Section 4.1",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "DS-Guru",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "v1-full500-da-agent-total",
+      "primary": false,
       "evidence_type": "baseline",
       "label": {
         "zh": "首版 · 完整500题 · DA-Agent混合总分",
@@ -124,9 +300,5 @@
         }
       ]
     }
-  ],
-  "comparability_notes": {
-    "zh": "仅记录首版表3的同一DA-Agent框架总分；不是二元成功率。模型日期快照、重复次数与部分完成率汇总方式未完全披露。不混入额外参考计划、其他历史长度或100题子集。",
-    "en": "v1 Table 3 under DA-Agent only; mixed Total score is not binary success. Dated model snapshots, repetitions and some completion-rate aggregation are incompletely reported. Excludes reference plans, changed history lengths and the 100-task subset."
-  }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "benchmark_id": "t2-ragbench",
   "tracking_status": "live",
-  "verified_at": "2026-09-03",
+  "verified_at": "2026-12-03",
   "tracks": [
     {
       "track_id": "official-weighted-average-number-match",
@@ -12,7 +12,7 @@
       },
       "task": "End-to-end text-and-table RAG with retrieval before numerical reasoning",
       "split": "Official leaderboard weighted average across FinQA, ConvFinQA, and TAT-DQA",
-      "protocol_version": "official-live-leaderboard-verified-2026-09-03",
+      "protocol_version": "official-live-leaderboard-verified-2026-12-03",
       "metric": {
         "id": "number-match",
         "family": "task-success",
@@ -28,6 +28,7 @@
         {
           "id": "gpt54-metadata-bm25",
           "method": "GPT-5.4 · Metadata-aware BM25",
+          "model": "GPT-5.4",
           "score": 73.7,
           "date": "2026-05-13",
           "source": "https://t2ragbench.demo.hcds.uni-hamburg.de/",
@@ -38,6 +39,7 @@
         {
           "id": "qwq32b-oracle",
           "method": "QwQ-32B · Oracle Context",
+          "model": "QwQ-32B",
           "score": 72.5,
           "date": "2025-05-19",
           "source": "https://t2ragbench.demo.hcds.uni-hamburg.de/",
@@ -48,6 +50,7 @@
         {
           "id": "llama33-oracle",
           "method": "LLaMA 3.3-70B · Oracle Context",
+          "model": "Llama 3.3 70B",
           "score": 72.3,
           "date": "2025-05-19",
           "source": "https://t2ragbench.demo.hcds.uni-hamburg.de/",
@@ -58,6 +61,7 @@
         {
           "id": "qwq32b-hybrid-bm25",
           "method": "QwQ-32B · Multilingual-E5 · Hybrid BM25",
+          "model": "QwQ-32B",
           "score": 41.7,
           "date": "2025-05-19",
           "source": "https://t2ragbench.demo.hcds.uni-hamburg.de/",
@@ -68,6 +72,7 @@
         {
           "id": "llama33-hybrid-bm25",
           "method": "LLaMA 3.3-70B · Multilingual-E5 · Hybrid BM25",
+          "model": "Llama 3.3 70B",
           "score": 41.3,
           "date": "2025-05-19",
           "source": "https://t2ragbench.demo.hcds.uni-hamburg.de/",
@@ -78,6 +83,7 @@
         {
           "id": "llama33-sumcontext",
           "method": "LLaMA 3.3-70B · Multilingual-E5 · SumContext",
+          "model": "Llama 3.3 70B",
           "score": 37.4,
           "date": "2025-05-19",
           "source": "https://t2ragbench.demo.hcds.uni-hamburg.de/",
@@ -88,6 +94,7 @@
         {
           "id": "llama33-base-rag",
           "method": "LLaMA 3.3-70B · Multilingual-E5 · Base-RAG",
+          "model": "Llama 3.3 70B",
           "score": 37.2,
           "date": "2025-05-19",
           "source": "https://t2ragbench.demo.hcds.uni-hamburg.de/",
@@ -98,6 +105,7 @@
         {
           "id": "qwq32b-base-rag",
           "method": "QwQ-32B · Multilingual-E5 · Base-RAG",
+          "model": "QwQ-32B",
           "score": 37.1,
           "date": "2025-05-19",
           "source": "https://t2ragbench.demo.hcds.uni-hamburg.de/",
