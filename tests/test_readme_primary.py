@@ -9,10 +9,11 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from readme_contract import ID, table_block, validate
+from readme_contract import ID, table_block, validate, validate_timeline
 
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 ANCHOR_RE = re.compile(r'<a\s+id="([^"]+)"></a>')
+HTML_COMMENT_RE = re.compile(r"<!--[\s\S]*?-->")
 
 
 class ReadmePrimary(unittest.TestCase):
@@ -88,26 +89,50 @@ class ReadmePrimary(unittest.TestCase):
             None,
         )
         self.assertIsNotNone(sample, "Expected at least one non-zero verified citation")
-        token = f"[{sample['count']:,}]"
+        token = f"📚 [{sample['count']:,}]({sample['url']})"
         self.assertIn(token, self.zh)
-        self.assertTrue(validate(self.zh.replace(token, "[0]", 1), self.en, self.records))
+        self.assertTrue(
+            validate(
+                self.zh.replace(token, f"📚 [0]({sample['url']})", 1),
+                self.en,
+                self.records,
+            )
+        )
+        unknown_sample = next(
+            (r for r in self.records if r.get("citations", {}).get("status") != "ok"),
+            None,
+        )
+        if unknown_sample is not None:
+            self.assertIn("📚 —", self.zh)
+            self.assertTrue(
+                validate(self.zh.replace("📚 —", "📚 0", 1), self.en, self.records)
+            )
 
     def test_root_has_no_score_ranking_or_hidden_rows(self):
         for text in (self.zh, self.en):
             self.assertNotIn("<details", text)
             self.assertNotIn("```mermaid", text)
             self.assertNotIn("RESULT-SNAPSHOTS:START", text)
+            self.assertNotIn("TABLE-FIRST:RECENT:START", text)
             self.assertNotIn("h20zhang.github.io/Agent-Benchmark-Radar", text)
 
     def test_both_languages_keep_the_same_month_jumps(self):
-        z = re.findall(r'id="month-([0-9-]+)"', self.zh)
-        e = re.findall(r'id="month-([0-9-]+)"', self.en)
+        tl_zh_path = ROOT / "library/timeline.md"
+        tl_en_path = ROOT / "library/timeline.en.md"
+        self.assertTrue(tl_zh_path.is_file(), "Missing library/timeline.md")
+        self.assertTrue(tl_en_path.is_file(), "Missing library/timeline.en.md")
+        tl_zh = tl_zh_path.read_text(encoding="utf-8")
+        tl_en = tl_en_path.read_text(encoding="utf-8")
+        z = re.findall(r'id="month-([0-9-]+)"', tl_zh)
+        e = re.findall(r'id="month-([0-9-]+)"', tl_en)
         self.assertTrue(z)
         self.assertEqual(z, e)
+        self.assertEqual([], validate_timeline(tl_zh, tl_en, self.records))
 
     def test_repo_is_not_mislabeled_as_paper(self):
         self.assertNotRegex(self.zh, r"\[论文\]\(https://github.com/[^)]+(?<!\.pdf)\)")
         self.assertNotRegex(self.zh, r"\[📄 论(?:&#8288;)?文\]\(https://github.com/[^)]+(?<!\.pdf)\)")
+        self.assertNotRegex(self.zh, r"\[📄\]\(https://github.com/[^)]+(?<!\.pdf)\)")
 
     def test_dual_theme_bilingual_svg_assets_exist_and_are_valid(self):
         suites = (
@@ -117,6 +142,18 @@ class ReadmePrimary(unittest.TestCase):
             "landscape",
             "taxonomy-matrix",
             "model-matrix",
+            "progress-dumbbell",
+            "method-adoption",
+        )
+        root_suites = (
+            "hero",
+            "overview",
+            "model-matrix",
+            "latest-radar",
+        )
+        hub_only_suites = (
+            "landscape",
+            "taxonomy-matrix",
             "progress-dumbbell",
             "method-adoption",
         )
@@ -153,17 +190,42 @@ class ReadmePrimary(unittest.TestCase):
                 f"Expected <picture> embedding {dark_ref} and {light_ref} in {page_name}",
             )
 
-        for kind in suites:
+        def assert_no_picture_embed(
+            page_text: str, page_name: str, kind: str, lang: str, prefix: str = ""
+        ):
+            blocks = picture_re.findall(page_text)
+            token = f"{prefix}assets/{kind}-{lang}-"
+            matched = [b for b in blocks if token in b]
+            self.assertFalse(
+                matched,
+                f"Did not expect <picture> embedding {token}* in {page_name}",
+            )
+
+        for kind in root_suites:
             assert_picture_embed(self.zh, "README.zh-CN.md", kind, "zh")
             assert_picture_embed(self.en, "README.md", kind, "en")
-        self.assertFalse((ROOT / "README.en.md").exists(), "Legacy README.en.md should not remain when README.md is English")
+        for kind in hub_only_suites:
+            assert_no_picture_embed(self.zh, "README.zh-CN.md", kind, "zh")
+            assert_no_picture_embed(self.en, "README.md", kind, "en")
+        self.assertFalse(
+            (ROOT / "README.en.md").exists(),
+            "Legacy README.en.md should not remain when README.md is English",
+        )
 
         for lang, suffix in (("zh", ""), ("en", ".en")):
             matrix_suffix = ".zh-CN" if lang == "zh" else ""
+            timeline_page = ROOT / f"library/timeline{suffix}.md"
             facet_page = ROOT / f"library/by-facet{suffix}.md"
             opp_page = ROOT / f"docs/opportunities{suffix}.md"
             model_matrix_page = ROOT / f"matrix/model-x-benchmark{matrix_suffix}.md"
             method_adoption_page = ROOT / f"matrix/method-adoption{matrix_suffix}.md"
+            assert_picture_embed(
+                timeline_page.read_text(encoding="utf-8"),
+                f"library/timeline{suffix}.md",
+                "latest-radar",
+                lang,
+                "../",
+            )
             assert_picture_embed(
                 facet_page.read_text(encoding="utf-8"),
                 f"library/by-facet{suffix}.md",
@@ -210,19 +272,26 @@ class ReadmePrimary(unittest.TestCase):
 
         for lang, suffix in (("zh", ""), ("en", ".en")):
             matrix_suffix = ".zh-CN" if lang == "zh" else ""
+            timeline_path = ROOT / f"library/timeline{suffix}.md"
             facet_path = ROOT / f"library/by-facet{suffix}.md"
             opp_path = ROOT / f"docs/opportunities{suffix}.md"
             model_matrix_path = ROOT / f"matrix/model-x-benchmark{matrix_suffix}.md"
             method_adoption_path = ROOT / f"matrix/method-adoption{matrix_suffix}.md"
-            for page in (facet_path, opp_path, model_matrix_path, method_adoption_path):
+            for page in (
+                timeline_path,
+                facet_path,
+                opp_path,
+                model_matrix_path,
+                method_adoption_path,
+            ):
                 with self.subTest(page=str(page.relative_to(ROOT))):
                     self.assertTrue(page.is_file())
                     raw = page.read_bytes()
                     self.assertNotIn(b"\r\n", raw)
                     text = raw.decode("utf-8")
                     anchors = set(ANCHOR_RE.findall(text))
-                    for target in LINK_RE.findall(text):
-                        if target.startswith(("http://", "https://")):
+                    for target in LINK_RE.findall(HTML_COMMENT_RE.sub("", text)):
+                        if target.startswith(("http://", "https://", "mailto:")):
                             continue
                         if target.startswith("#"):
                             self.assertIn(target[1:], anchors, f"Broken anchor {target}")

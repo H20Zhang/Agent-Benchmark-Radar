@@ -23,7 +23,11 @@
         "family": "other",
         "label": "Last-turn R@5",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
       },
       "conditions": {
         "zh": "R@5 为 0–1；全体 468 题按六领域宏平均，非独立/独立子集分别 214/254 题；改写使用 GPT-OSS-20B。",

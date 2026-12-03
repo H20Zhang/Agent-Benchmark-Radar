@@ -8,7 +8,33 @@
     "total_tracks": 372,
     "total_entries": 1247,
     "unique_models": 102,
-    "unique_methods": 383
+    "unique_methods": 383,
+    "saturation_tiers": {
+      "frontier": 46,
+      "climbing": 62,
+      "saturated": 36,
+      "unbounded": 9
+    },
+    "saturation_by_area": {
+      "agent-memory": {
+        "frontier": 12,
+        "climbing": 25,
+        "saturated": 16,
+        "unbounded": 4
+      },
+      "rag": {
+        "frontier": 20,
+        "climbing": 24,
+        "saturated": 11,
+        "unbounded": 1
+      },
+      "data-agent": {
+        "frontier": 14,
+        "climbing": 13,
+        "saturated": 9,
+        "unbounded": 4
+      }
+    }
   },
   "matrix_groups": [
     {
@@ -276,6 +302,8 @@
         "date": "2026-09-02",
         "source_kind": "third-party-audit"
       },
+      "saturation_pct": 90.0,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "gemini-3": {
           "score": 89.61,
@@ -501,6 +529,8 @@
         "date": "2026-09-02",
         "source_kind": "third-party-audit"
       },
+      "saturation_pct": 91.4,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "gemini-3": {
           "score": 91.4,
@@ -657,6 +687,8 @@
         "date": "2025-06-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 83.3,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "qwen": {
           "score": 0.833,
@@ -770,6 +802,8 @@
         "date": "2026-09-02",
         "source_kind": "method-paper"
       },
+      "saturation_pct": 92.0,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "gpt-5": {
           "score": 0.92,
@@ -871,6 +905,8 @@
         "date": "2025-10-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": null,
+      "saturation_tier": "unbounded",
       "sota_by_group": {},
       "sota_by_model": {
         "llama-4-maverick": {
@@ -1003,6 +1039,8 @@
         "date": "2026-05-22",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 66.0,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "gemini-3": {
           "score": 66.0,
@@ -1317,6 +1355,8 @@
         "date": "2026-05-27",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 57.22,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "qwen": {
           "score": 57.22,
@@ -1421,6 +1461,8 @@
         "date": "2026-03-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 55.22,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "gpt-5": {
           "score": 55.22,
@@ -1579,6 +1621,8 @@
         "date": "2026-09-02",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 74.9,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -1657,6 +1701,8 @@
         "date": "2026-06-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 34.13,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gpt-5": {
           "score": 32.62,
@@ -1770,6 +1816,8 @@
         "date": "2026-02-11",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 26.06,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gemini-2-5": {
           "score": 26.06,
@@ -1916,6 +1964,8 @@
         "date": "2021-05-10",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 72.0,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -2039,6 +2089,8 @@
         "date": "2024-03-17",
         "source_kind": "method-paper"
       },
+      "saturation_pct": 40.44,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -2117,6 +2169,8 @@
         "date": "2021-10-21",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 65.6,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -2195,6 +2249,8 @@
         "date": "2024-01-27",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 74.67,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -2288,6 +2344,8 @@
         "date": "2024-06-26",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 65.45,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -2396,6 +2454,8 @@
         "date": "2024-06-25",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 79.17,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {
         "gpt-3-5-turbo": {
@@ -2534,6 +2594,8 @@
         "date": "2025-04-10",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 51.5,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "o-series": {
           "score": 9.9,
@@ -2694,6 +2756,8 @@
         "date": "2025-06-13",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 48.88,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gemini-2-5": {
           "score": 48.88,
@@ -2972,6 +3036,8 @@
         "date": "2026-05-21",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 81.05,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "deepseek": {
           "score": 81.05,
@@ -3264,6 +3330,8 @@
         "date": "2026-02-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 76.2,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -3438,6 +3506,8 @@
         "date": "2026-05-21",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 66.18,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "gpt-5": {
           "score": 66.18,
@@ -3647,6 +3717,8 @@
         "date": "2026-08-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 51.0,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "gpt-5": {
           "score": 51.0,
@@ -3822,6 +3894,8 @@
         "date": "2026-09-03",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 93.0,
+      "saturation_tier": "saturated",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -3951,6 +4025,8 @@
         "date": "2023-11-02",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 91.2,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "gpt-4": {
           "score": 86.6,
@@ -4100,6 +4176,8 @@
         "date": "2026-09-02",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 59.9,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "gpt-4": {
           "score": 59.9,
@@ -4311,6 +4389,8 @@
         "date": "2025-12-16",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 81.95,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "gpt-4": {
           "score": 81.95,
@@ -4475,6 +4555,8 @@
         "date": "2026-09-02",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 96.7,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "gemini-3": {
           "score": 94.15,
@@ -4636,6 +4718,8 @@
         "date": "2026-09-02",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 19.82,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gpt-4": {
           "score": 19.82,
@@ -4801,6 +4885,8 @@
         "date": "2025-09-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 45.0,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gpt-5": {
           "score": 0.45,
@@ -5400,6 +5486,8 @@
         "date": "2026-08-27",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 87.9,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "claude": {
           "score": 87.9,
@@ -5798,6 +5886,8 @@
         "date": "2026-07-02",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 49.39,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "claude": {
           "score": 47.77,
@@ -5913,6 +6003,8 @@
         "date": "2026-08-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 66.34,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -5976,6 +6068,8 @@
         "date": "2026-08-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 56.7,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -6081,6 +6175,8 @@
         "date": "2022-05-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": null,
+      "saturation_tier": "unbounded",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -6204,6 +6300,8 @@
         "date": "2026-01-07",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 72.02,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "gemini-2-5": {
           "score": 0.7202,
@@ -6265,7 +6363,10 @@
         "metric_label": "Shopping SR",
         "unit": "score",
         "direction": "higher",
-        "range": null,
+        "range": [
+          0,
+          1
+        ],
         "split": "v2 Table5, AppendixC.1",
         "entries": [
           {
@@ -6278,7 +6379,7 @@
             "matrix_group": "claude",
             "open_weights": false,
             "score": 0.13,
-            "normalized_pct": null,
+            "normalized_pct": 13.0,
             "date": "2026-02-18",
             "source": "https://arxiv.org/html/2602.16313v2",
             "source_kind": "benchmark-paper"
@@ -6293,7 +6394,7 @@
             "matrix_group": "claude",
             "open_weights": false,
             "score": 0.04,
-            "normalized_pct": null,
+            "normalized_pct": 4.0,
             "date": "2026-02-18",
             "source": "https://arxiv.org/html/2602.16313v2",
             "source_kind": "benchmark-paper"
@@ -6308,7 +6409,7 @@
             "matrix_group": "claude",
             "open_weights": false,
             "score": 0.01,
-            "normalized_pct": null,
+            "normalized_pct": 1.0,
             "date": "2026-02-18",
             "source": "https://arxiv.org/html/2602.16313v2",
             "source_kind": "benchmark-paper"
@@ -6324,7 +6425,7 @@
       "launch_baseline": null,
       "best_recorded": {
         "score": 0.13,
-        "normalized_pct": null,
+        "normalized_pct": 13.0,
         "method_name": "Long context",
         "model_display": "Claude Sonnet 4.6",
         "model_id": "claude-sonnet-4-6",
@@ -6332,10 +6433,12 @@
         "date": "2026-02-18",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 13.0,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "claude": {
           "score": 0.13,
-          "normalized_pct": null,
+          "normalized_pct": 13.0,
           "method_name": "Long context",
           "model_display": "Claude Sonnet 4.6",
           "model_id": "claude-sonnet-4-6",
@@ -6347,7 +6450,7 @@
       "sota_by_model": {
         "claude-sonnet-4-6": {
           "score": 0.13,
-          "normalized_pct": null,
+          "normalized_pct": 13.0,
           "method_name": "Long context",
           "source": "https://arxiv.org/html/2602.16313v2",
           "date": "2026-02-18",
@@ -6430,6 +6533,8 @@
         "date": "2026-05-14",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 61.77,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "gpt-5": {
           "score": 0.6177,
@@ -6570,6 +6675,8 @@
         "date": "2026-01-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": null,
+      "saturation_tier": "unbounded",
       "sota_by_group": {
         "gpt-4": {
           "score": 0.804,
@@ -6680,6 +6787,8 @@
         "date": "2026-07-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 30.99,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -6758,6 +6867,8 @@
         "date": "2023-09-04",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 96.33,
+      "saturation_tier": "saturated",
       "sota_by_group": {},
       "sota_by_model": {
         "gpt-3-5-turbo": {
@@ -6890,6 +7001,8 @@
         "date": "2024-08-11",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 78.7,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "gpt-4": {
           "score": 63.4,
@@ -7049,6 +7162,8 @@
         "date": "2026-04-22",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 66.9,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -7142,6 +7257,8 @@
         "date": "2026-09-02",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 70.1,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "gpt-5": {
           "score": 70.1,
@@ -7270,6 +7387,8 @@
         "date": "2023-10-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 37.5,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "claude": {
           "score": 37.5,
@@ -7416,6 +7535,8 @@
         "date": "2025-02-27",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 60.0,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "gpt-4": {
           "score": 0.6,
@@ -7619,6 +7740,8 @@
         "date": "2024-10-09",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 30.5,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gpt-4": {
           "score": 30.5,
@@ -7740,7 +7863,10 @@
         "metric_label": "DE Score",
         "unit": "score",
         "direction": "higher",
-        "range": null,
+        "range": [
+          0,
+          100
+        ],
         "split": "Table3 PDFp6;§2.2;AppendixA.1 pp16–17;B.2 pp22–23",
         "entries": [
           {
@@ -7753,7 +7879,7 @@
             "matrix_group": "gpt-5",
             "open_weights": false,
             "score": 43.45,
-            "normalized_pct": null,
+            "normalized_pct": 43.45,
             "date": "2025-12-01",
             "source": "https://arxiv.org/pdf/2512.04324v1",
             "source_kind": "benchmark-paper"
@@ -7768,7 +7894,7 @@
             "matrix_group": "qwen",
             "open_weights": true,
             "score": 32.8,
-            "normalized_pct": null,
+            "normalized_pct": 32.8,
             "date": "2025-12-01",
             "source": "https://arxiv.org/pdf/2512.04324v1",
             "source_kind": "benchmark-paper"
@@ -7784,7 +7910,7 @@
       "launch_baseline": null,
       "best_recorded": {
         "score": 43.45,
-        "normalized_pct": null,
+        "normalized_pct": 43.45,
         "method_name": "Direct / Base",
         "model_display": "GPT-5",
         "model_id": "gpt-5",
@@ -7792,10 +7918,12 @@
         "date": "2025-12-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 43.45,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gpt-5": {
           "score": 43.45,
-          "normalized_pct": null,
+          "normalized_pct": 43.45,
           "method_name": "Direct / Base",
           "model_display": "GPT-5",
           "model_id": "gpt-5",
@@ -7805,7 +7933,7 @@
         },
         "qwen": {
           "score": 32.8,
-          "normalized_pct": null,
+          "normalized_pct": 32.8,
           "method_name": "Direct / Base",
           "model_display": "Qwen3-Coder",
           "model_id": "qwen3-coder",
@@ -7817,7 +7945,7 @@
       "sota_by_model": {
         "gpt-5": {
           "score": 43.45,
-          "normalized_pct": null,
+          "normalized_pct": 43.45,
           "method_name": "Direct / Base",
           "source": "https://arxiv.org/pdf/2512.04324v1",
           "date": "2025-12-01",
@@ -7825,7 +7953,7 @@
         },
         "qwen3-coder": {
           "score": 32.8,
-          "normalized_pct": null,
+          "normalized_pct": 32.8,
           "method_name": "Direct / Base",
           "source": "https://arxiv.org/pdf/2512.04324v1",
           "date": "2025-12-01",
@@ -7893,6 +8021,8 @@
         "date": "2026-04-09",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 76.33,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "deepseek": {
           "score": 76.33,
@@ -8006,6 +8136,8 @@
         "date": "2026-04-17",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 81.0,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "gemini-2-5": {
           "score": 19.0,
@@ -8119,6 +8251,8 @@
         "date": "2026-06-23",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 62.4,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -8212,6 +8346,8 @@
         "date": "2026-06-17",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 45.6,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -8335,6 +8471,8 @@
         "date": "2026-01-15",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 84.4,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "gpt-5": {
           "score": 0.844,
@@ -8433,6 +8571,8 @@
         "date": "2026-05-14",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 50.77,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "qwen": {
           "score": 50.77,
@@ -8584,6 +8724,8 @@
         "date": "2026-07-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 72.93,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -8677,6 +8819,8 @@
         "date": "2026-02-03",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 32.8,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -8785,6 +8929,8 @@
         "date": "2026-05-12",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 51.58,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -8869,6 +9015,8 @@
         "date": "2026-05-14",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 46.01,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -8962,6 +9110,8 @@
         "date": "2026-05-28",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 86.83,
+      "saturation_tier": "saturated",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -9052,6 +9202,8 @@
         "date": "2026-06-22",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 56.9,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -9166,6 +9318,8 @@
         "date": "2026-07-27",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 100.0,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "gpt-5": {
           "score": 100.0,
@@ -9294,6 +9448,8 @@
         "date": "2026-05-18",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 91.2,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "deepseek": {
           "score": 83,
@@ -9407,6 +9563,8 @@
         "date": "2025-06-06",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 55.83,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "claude": {
           "score": 55.83,
@@ -9544,6 +9702,8 @@
         "date": "2025-06-30",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 14.55,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "o-series": {
           "score": 14.55,
@@ -9693,6 +9853,8 @@
         "date": "2026-05-04",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 63.4,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "claude": {
           "score": 63.4,
@@ -9839,6 +10001,8 @@
         "date": "2026-03-05",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": null,
+      "saturation_tier": "unbounded",
       "sota_by_group": {},
       "sota_by_model": {
         "minimax-m2-1": {
@@ -9926,6 +10090,8 @@
         "date": "2026-01-22",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 43.33,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "qwen": {
           "score": 21.11,
@@ -9977,7 +10143,10 @@
         "metric_label": "Mean overall score (0–10)",
         "unit": "score",
         "direction": "higher",
-        "range": null,
+        "range": [
+          0,
+          10
+        ],
         "split": "641 assigned tasks; missing-output policy unclear",
         "entries": [
           {
@@ -9990,7 +10159,7 @@
             "matrix_group": "claude",
             "open_weights": false,
             "score": 8.164,
-            "normalized_pct": null,
+            "normalized_pct": 81.64,
             "date": "2026-01-20",
             "source": "https://arxiv.org/pdf/2601.13591v3",
             "source_kind": "benchmark-paper"
@@ -10005,7 +10174,7 @@
             "matrix_group": "other",
             "open_weights": true,
             "score": 7.912,
-            "normalized_pct": null,
+            "normalized_pct": 79.12,
             "date": "2026-01-20",
             "source": "https://arxiv.org/pdf/2601.13591v3",
             "source_kind": "benchmark-paper"
@@ -10021,7 +10190,7 @@
       "launch_baseline": null,
       "best_recorded": {
         "score": 8.164,
-        "normalized_pct": null,
+        "normalized_pct": 81.64,
         "method_name": "overall",
         "model_display": "Claude Sonnet 4.5",
         "model_id": "claude-sonnet-4-5",
@@ -10029,10 +10198,12 @@
         "date": "2026-01-20",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 81.64,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "claude": {
           "score": 8.164,
-          "normalized_pct": null,
+          "normalized_pct": 81.64,
           "method_name": "overall",
           "model_display": "Claude Sonnet 4.5",
           "model_id": "claude-sonnet-4-5",
@@ -10044,7 +10215,7 @@
       "sota_by_model": {
         "claude-sonnet-4-5": {
           "score": 8.164,
-          "normalized_pct": null,
+          "normalized_pct": 81.64,
           "method_name": "overall",
           "source": "https://arxiv.org/pdf/2601.13591v3",
           "date": "2026-01-20",
@@ -10052,7 +10223,7 @@
         },
         "mimo-v2-pro": {
           "score": 7.912,
-          "normalized_pct": null,
+          "normalized_pct": 79.12,
           "method_name": "overall",
           "source": "https://arxiv.org/pdf/2601.13591v3",
           "date": "2026-01-20",
@@ -10225,6 +10396,8 @@
         "date": "2026-05-29",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 48.0,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "claude": {
           "score": 38.0,
@@ -10390,6 +10563,8 @@
         "date": "2025-11-30",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 77.27,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "claude": {
           "score": 77.27,
@@ -10524,6 +10699,8 @@
         "date": "2026-02-27",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 38.96,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "qwen": {
           "score": 38.96,
@@ -10637,6 +10814,8 @@
         "date": "2026-03-12",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 73.0,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -10658,6 +10837,8 @@
       "source_kinds": [],
       "launch_baseline": null,
       "best_recorded": null,
+      "saturation_pct": null,
+      "saturation_tier": "unbounded",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -10751,6 +10932,8 @@
         "date": "2026-08-10",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 56.2,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -10772,6 +10955,8 @@
       "source_kinds": [],
       "launch_baseline": null,
       "best_recorded": null,
+      "saturation_pct": null,
+      "saturation_tier": "unbounded",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -10880,6 +11065,8 @@
         "date": "2026-06-13",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 78.59,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "qwen": {
           "score": 78.59,
@@ -10996,6 +11183,8 @@
         "date": "2026-06-22",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 85.35,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "deepseek": {
           "score": 85.35,
@@ -11124,6 +11313,8 @@
         "date": "2025-10-18",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 86.0,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "claude": {
           "score": 0.51,
@@ -11411,6 +11602,8 @@
         "date": "2026-05-05",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 68.0,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -11504,6 +11697,8 @@
         "date": "2026-02-05",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 81.2,
+      "saturation_tier": "saturated",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -11582,6 +11777,8 @@
         "date": "2026-02-06",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 19.3,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -11605,7 +11802,10 @@
         "metric_label": "Last-turn R@5",
         "unit": "score",
         "direction": "higher",
-        "range": null,
+        "range": [
+          0,
+          1
+        ],
         "split": "Tables 2–3",
         "entries": [
           {
@@ -11618,7 +11818,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 0.4,
-            "normalized_pct": null,
+            "normalized_pct": 40.0,
             "date": "2026-02-26",
             "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
             "source_kind": "benchmark-paper"
@@ -11633,7 +11833,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 0.4,
-            "normalized_pct": null,
+            "normalized_pct": 40.0,
             "date": "2026-02-26",
             "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
             "source_kind": "benchmark-paper"
@@ -11648,7 +11848,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 0.39,
-            "normalized_pct": null,
+            "normalized_pct": 39.0,
             "date": "2026-02-26",
             "source": "https://aclanthology.org/2026.findings-acl.503.pdf",
             "source_kind": "benchmark-paper"
@@ -11664,7 +11864,7 @@
       "launch_baseline": null,
       "best_recorded": {
         "score": 0.4,
-        "normalized_pct": null,
+        "normalized_pct": 40.0,
         "method_name": "All answerable/partial",
         "model_display": "—",
         "model_id": null,
@@ -11672,6 +11872,8 @@
         "date": "2026-02-26",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 40.0,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -11747,6 +11949,8 @@
         "date": "2026-02-22",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 45.7,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -11840,6 +12044,8 @@
         "date": "2025-10-22",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 96.7,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "claude": {
           "score": 0.967,
@@ -11989,6 +12195,8 @@
         "date": "2026-04-15",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 40.1,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -12012,7 +12220,10 @@
         "metric_label": "Process score",
         "unit": "score",
         "direction": "higher",
-        "range": null,
+        "range": [
+          0,
+          1
+        ],
         "split": "Table 2, standard RAG without metadata, Complex",
         "entries": [
           {
@@ -12025,7 +12236,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 0.2623,
-            "normalized_pct": null,
+            "normalized_pct": 26.23,
             "date": "2026-04-19",
             "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
             "source_kind": "benchmark-paper"
@@ -12040,7 +12251,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 0.1459,
-            "normalized_pct": null,
+            "normalized_pct": 14.59,
             "date": "2026-04-19",
             "source": "https://aclanthology.org/2026.findings-acl.341.pdf",
             "source_kind": "benchmark-paper"
@@ -12056,7 +12267,7 @@
       "launch_baseline": null,
       "best_recorded": {
         "score": 0.2623,
-        "normalized_pct": null,
+        "normalized_pct": 26.23,
         "method_name": "2.5 × document count",
         "model_display": "—",
         "model_id": null,
@@ -12064,6 +12275,8 @@
         "date": "2026-04-19",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 26.23,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -12313,6 +12526,8 @@
         "date": "2026-04-28",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 9.39,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "claude": {
           "score": 9.39,
@@ -12547,6 +12762,8 @@
         "date": "2026-04-14",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 68.8,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -12691,6 +12908,8 @@
         "date": "2026-05-27",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 43.2,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gpt-5": {
           "score": 43.2,
@@ -12874,6 +13093,8 @@
         "date": "2026-06-11",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 34.74,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gpt-5": {
           "score": 34.74,
@@ -13149,6 +13370,8 @@
         "date": "2026-06-11",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 44.8,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "claude": {
           "score": 44.8,
@@ -13362,6 +13585,8 @@
         "date": "2026-05-19",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 31.4,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -13491,6 +13716,8 @@
         "date": "2026-08-05",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 32.26,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gpt-5": {
           "score": 32.26,
@@ -13679,6 +13906,8 @@
         "date": "2026-05-13",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 73.7,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "gpt-5": {
           "score": 73.7,
@@ -13818,6 +14047,8 @@
         "date": "2026-04-07",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 88.3,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "gemini-3": {
           "score": 88.3,
@@ -13879,7 +14110,10 @@
         "metric_label": "Overall checklist score",
         "unit": "score",
         "direction": "higher",
-        "range": null,
+        "range": [
+          0,
+          1
+        ],
         "split": "Table 2, GPT-4.1 Mini block",
         "entries": [
           {
@@ -13892,7 +14126,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 0.5223,
-            "normalized_pct": null,
+            "normalized_pct": 52.23,
             "date": "2026-07-21",
             "source": "https://arxiv.org/pdf/2608.18704v1",
             "source_kind": "benchmark-paper"
@@ -13907,7 +14141,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 0.4574,
-            "normalized_pct": null,
+            "normalized_pct": 45.74,
             "date": "2026-07-21",
             "source": "https://arxiv.org/pdf/2608.18704v1",
             "source_kind": "benchmark-paper"
@@ -13922,7 +14156,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 0.455,
-            "normalized_pct": null,
+            "normalized_pct": 45.5,
             "date": "2026-07-21",
             "source": "https://arxiv.org/pdf/2608.18704v1",
             "source_kind": "benchmark-paper"
@@ -13937,7 +14171,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 0.3289,
-            "normalized_pct": null,
+            "normalized_pct": 32.89,
             "date": "2026-07-21",
             "source": "https://arxiv.org/pdf/2608.18704v1",
             "source_kind": "benchmark-paper"
@@ -13953,7 +14187,7 @@
       "launch_baseline": null,
       "best_recorded": {
         "score": 0.5223,
-        "normalized_pct": null,
+        "normalized_pct": 52.23,
         "method_name": "Long context",
         "model_display": "—",
         "model_id": null,
@@ -13961,6 +14195,8 @@
         "date": "2026-07-21",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 52.23,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -14099,6 +14335,8 @@
         "date": "2026-08-17",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 91.45,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "gpt-5": {
           "score": 91.45,
@@ -14212,6 +14450,8 @@
         "date": "2026-08-04",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": null,
+      "saturation_tier": "unbounded",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -14305,6 +14545,8 @@
         "date": "2026-07-14",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 36.3,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gpt-5": {
           "score": 0.363,
@@ -14406,6 +14648,8 @@
         "date": "2026-08-04",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 15.7,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -14499,6 +14743,8 @@
         "date": "2026-08-18",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 67.5,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "claude": {
           "score": 67.5,
@@ -14630,6 +14876,8 @@
         "date": "2026-08-07",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 71.75,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -14723,6 +14971,8 @@
         "date": "2026-08-10",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 41.5,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gpt-5": {
           "score": 41.5,
@@ -14854,6 +15104,8 @@
         "date": "2026-08-17",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 69.79,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -14875,6 +15127,8 @@
       "source_kinds": [],
       "launch_baseline": null,
       "best_recorded": null,
+      "saturation_pct": null,
+      "saturation_tier": "unbounded",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -14959,6 +15213,8 @@
         "date": "2026-08-18",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 84.3,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "gpt-5": {
           "score": 84.3,
@@ -15063,6 +15319,8 @@
         "date": "2026-08-20",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 33.9,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gpt-5": {
           "score": 33.9,
@@ -15161,6 +15419,8 @@
         "date": "2026-08-20",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 28.8,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "claude": {
           "score": 0.288,
@@ -15277,6 +15537,8 @@
         "date": "2026-08-21",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 78.3,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -15300,7 +15562,10 @@
         "metric_label": "Leak@5",
         "unit": "score",
         "direction": "lower",
-        "range": null,
+        "range": [
+          0,
+          1
+        ],
         "split": "Frozen leaderboard pooled results",
         "entries": [
           {
@@ -15313,7 +15578,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 0.167,
-            "normalized_pct": null,
+            "normalized_pct": 16.7,
             "date": "2026-08-22",
             "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
             "source_kind": "official-leaderboard"
@@ -15328,7 +15593,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 0.95,
-            "normalized_pct": null,
+            "normalized_pct": 95.0,
             "date": "2026-08-22",
             "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
             "source_kind": "official-leaderboard"
@@ -15343,7 +15608,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 1,
-            "normalized_pct": null,
+            "normalized_pct": 100.0,
             "date": "2026-08-22",
             "source": "https://github.com/Ps23102004/membench/blob/eff49d9904164a0bc3e4e5f6c261bffe4ff8663b/README.md",
             "source_kind": "official-leaderboard"
@@ -15359,7 +15624,7 @@
       "launch_baseline": null,
       "best_recorded": {
         "score": 0.167,
-        "normalized_pct": null,
+        "normalized_pct": 16.7,
         "method_name": "recency · 0.017–0.137",
         "model_display": "—",
         "model_id": null,
@@ -15367,6 +15632,8 @@
         "date": "2026-08-22",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 83.3,
+      "saturation_tier": "saturated",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -15476,6 +15743,8 @@
         "date": "2026-08-22",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 67.19,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -15499,7 +15768,10 @@
         "metric_label": "Average",
         "unit": "score",
         "direction": "higher",
-        "range": null,
+        "range": [
+          0,
+          100
+        ],
         "split": "Table1, Gemini-3-Flash-Preview selected rows",
         "entries": [
           {
@@ -15512,7 +15784,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 85.16,
-            "normalized_pct": null,
+            "normalized_pct": 85.16,
             "date": "2026-08-20",
             "source": "https://arxiv.org/html/2608.20202v1",
             "source_kind": "benchmark-paper"
@@ -15527,7 +15799,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 71.17,
-            "normalized_pct": null,
+            "normalized_pct": 71.17,
             "date": "2026-08-20",
             "source": "https://arxiv.org/html/2608.20202v1",
             "source_kind": "benchmark-paper"
@@ -15542,7 +15814,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 60.68,
-            "normalized_pct": null,
+            "normalized_pct": 60.68,
             "date": "2026-08-20",
             "source": "https://arxiv.org/html/2608.20202v1",
             "source_kind": "benchmark-paper"
@@ -15558,7 +15830,7 @@
       "launch_baseline": null,
       "best_recorded": {
         "score": 85.16,
-        "normalized_pct": null,
+        "normalized_pct": 85.16,
         "method_name": "wo/Mem",
         "model_display": "—",
         "model_id": null,
@@ -15566,6 +15838,8 @@
         "date": "2026-08-20",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 85.16,
+      "saturation_tier": "saturated",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -15650,6 +15924,8 @@
         "date": "2026-08-20",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 36.3,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "deepseek": {
           "score": 36.3,
@@ -15754,6 +16030,8 @@
         "date": "2026-08-24",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 96.0,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "claude": {
           "score": 10,
@@ -15852,6 +16130,8 @@
         "date": "2026-08-24",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 51.4,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -15960,6 +16240,8 @@
         "date": "2026-08-21",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 53.89,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -16068,6 +16350,8 @@
         "date": "2026-08-21",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 100.0,
+      "saturation_tier": "saturated",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -16152,6 +16436,8 @@
         "date": "2026-06-03",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 65.75,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -16260,6 +16546,8 @@
         "date": "2026-08-22",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 83.3,
+      "saturation_tier": "saturated",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -16353,6 +16641,8 @@
         "date": "2026-08-24",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 96.75,
+      "saturation_tier": "saturated",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -16437,6 +16727,8 @@
         "date": "2026-07-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 89.6,
+      "saturation_tier": "saturated",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -16545,6 +16837,8 @@
         "date": "2026-08-22",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 31.58,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -16674,6 +16968,8 @@
         "date": "2026-02-23",
         "source_kind": "official-leaderboard"
       },
+      "saturation_pct": 64.44,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "gemini-3": {
           "score": 64.44,
@@ -16790,6 +17086,8 @@
         "date": "2025-05-12",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 42.64,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gemini-2-5": {
           "score": 42.64,
@@ -16897,6 +17195,8 @@
         "date": "2026-08-26",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 29.8,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gpt-4": {
           "score": 29.8,
@@ -16938,26 +17238,14 @@
           "en": "Claim-level gains with fixed evidence"
         },
         "metric_label": "Hall (%, lower better)",
-        "unit": "score",
-        "direction": "higher",
-        "range": null,
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ],
         "split": "Table2, sections4–5.2",
         "entries": [
-          {
-            "id": "default",
-            "method_name": "Default",
-            "method": "Default",
-            "model_id": null,
-            "model_display": "—",
-            "model_family": "Other",
-            "matrix_group": null,
-            "open_weights": false,
-            "score": 15.89,
-            "normalized_pct": null,
-            "date": "2026-08-12",
-            "source": "https://arxiv.org/html/2608.28643v1",
-            "source_kind": "benchmark-paper"
-          },
           {
             "id": "claimwriter",
             "method_name": "ClaimWriter",
@@ -16968,7 +17256,22 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 5.02,
-            "normalized_pct": null,
+            "normalized_pct": 5.02,
+            "date": "2026-08-12",
+            "source": "https://arxiv.org/html/2608.28643v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "default",
+            "method_name": "Default",
+            "method": "Default",
+            "model_id": null,
+            "model_display": "—",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 15.89,
+            "normalized_pct": 15.89,
             "date": "2026-08-12",
             "source": "https://arxiv.org/html/2608.28643v1",
             "source_kind": "benchmark-paper"
@@ -16983,15 +17286,17 @@
       ],
       "launch_baseline": null,
       "best_recorded": {
-        "score": 15.89,
-        "normalized_pct": null,
-        "method_name": "Default",
+        "score": 5.02,
+        "normalized_pct": 5.02,
+        "method_name": "ClaimWriter",
         "model_display": "—",
         "model_id": null,
         "source": "https://arxiv.org/html/2608.28643v1",
         "date": "2026-08-12",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 94.98,
+      "saturation_tier": "saturated",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -17100,6 +17405,8 @@
         "date": "2026-08-03",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 55.8,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -17193,6 +17500,8 @@
         "date": "2026-07-27",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 63.44,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -17331,6 +17640,8 @@
         "date": "2026-07-14",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 65.1,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -17424,6 +17735,8 @@
         "date": "2026-09-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 1.6,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -17532,6 +17845,8 @@
         "date": "2026-09-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 100.0,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "qwen": {
           "score": 1.0,
@@ -17666,6 +17981,8 @@
         "date": "2026-09-08",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 47.44,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -17744,6 +18061,8 @@
         "date": "2026-06-01",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 32.76,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -17837,6 +18156,8 @@
         "date": "2026-09-04",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 57.9,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "claude": {
           "score": 57.9,
@@ -17986,6 +18307,8 @@
         "date": "2026-09-03",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 52.3,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "qwen": {
           "score": 52.3,
@@ -18114,6 +18437,8 @@
         "date": "2026-07-29",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 59.03,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -18222,6 +18547,8 @@
         "date": "2026-08-31",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 66.1,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "gpt-4": {
           "score": 66.1,
@@ -18335,6 +18662,8 @@
         "date": "2026-08-31",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 53.4,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -18428,6 +18757,8 @@
         "date": "2026-09-08",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 86.4,
+      "saturation_tier": "saturated",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -18521,6 +18852,8 @@
         "date": "2026-09-10",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 43.1,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gpt-5": {
           "score": 43.1,
@@ -18670,6 +19003,8 @@
         "date": "2026-09-21",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 70.67,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -18693,7 +19028,10 @@
         "metric_label": "SCS mean",
         "unit": "score",
         "direction": "higher",
-        "range": null,
+        "range": [
+          0,
+          100
+        ],
         "split": "Table 1, selected untrained model profiles",
         "entries": [
           {
@@ -18706,7 +19044,7 @@
             "matrix_group": "gpt-5",
             "open_weights": false,
             "score": 46.25,
-            "normalized_pct": null,
+            "normalized_pct": 46.25,
             "date": "2026-09-21",
             "source": "https://arxiv.org/html/2609.24259v2",
             "source_kind": "benchmark-paper"
@@ -18721,7 +19059,7 @@
             "matrix_group": "qwen",
             "open_weights": true,
             "score": 31.17,
-            "normalized_pct": null,
+            "normalized_pct": 31.17,
             "date": "2026-09-21",
             "source": "https://arxiv.org/html/2609.24259v2",
             "source_kind": "benchmark-paper"
@@ -18736,7 +19074,7 @@
             "matrix_group": "qwen",
             "open_weights": true,
             "score": 26.54,
-            "normalized_pct": null,
+            "normalized_pct": 26.54,
             "date": "2026-09-21",
             "source": "https://arxiv.org/html/2609.24259v2",
             "source_kind": "benchmark-paper"
@@ -18752,7 +19090,7 @@
       "launch_baseline": null,
       "best_recorded": {
         "score": 46.25,
-        "normalized_pct": null,
+        "normalized_pct": 46.25,
         "method_name": "Direct / Base",
         "model_display": "GPT-5.6 Sol",
         "model_id": "gpt-5-6-sol",
@@ -18760,10 +19098,12 @@
         "date": "2026-09-21",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 46.25,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gpt-5": {
           "score": 46.25,
-          "normalized_pct": null,
+          "normalized_pct": 46.25,
           "method_name": "Direct / Base",
           "model_display": "GPT-5.6 Sol",
           "model_id": "gpt-5-6-sol",
@@ -18773,7 +19113,7 @@
         },
         "qwen": {
           "score": 31.17,
-          "normalized_pct": null,
+          "normalized_pct": 31.17,
           "method_name": "Direct / Base",
           "model_display": "Qwen3-8B",
           "model_id": "qwen3-8b",
@@ -18785,7 +19125,7 @@
       "sota_by_model": {
         "gpt-5-6-sol": {
           "score": 46.25,
-          "normalized_pct": null,
+          "normalized_pct": 46.25,
           "method_name": "Direct / Base",
           "source": "https://arxiv.org/html/2609.24259v2",
           "date": "2026-09-21",
@@ -18793,7 +19133,7 @@
         },
         "qwen3-8b": {
           "score": 31.17,
-          "normalized_pct": null,
+          "normalized_pct": 31.17,
           "method_name": "Direct / Base",
           "source": "https://arxiv.org/html/2609.24259v2",
           "date": "2026-09-21",
@@ -18801,7 +19141,7 @@
         },
         "qwen3-5-35b-a3b": {
           "score": 26.54,
-          "normalized_pct": null,
+          "normalized_pct": 26.54,
           "method_name": "Direct / Base",
           "source": "https://arxiv.org/html/2609.24259v2",
           "date": "2026-09-21",
@@ -18829,7 +19169,10 @@
         "metric_label": "Google same R@10",
         "unit": "score",
         "direction": "higher",
-        "range": null,
+        "range": [
+          0,
+          1
+        ],
         "split": "Table 2",
         "entries": [
           {
@@ -18842,7 +19185,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 0.74,
-            "normalized_pct": null,
+            "normalized_pct": 74.0,
             "date": "2026-09-19",
             "source": "https://arxiv.org/pdf/2609.23231v1",
             "source_kind": "benchmark-paper"
@@ -18857,7 +19200,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 0.73,
-            "normalized_pct": null,
+            "normalized_pct": 73.0,
             "date": "2026-09-19",
             "source": "https://arxiv.org/pdf/2609.23231v1",
             "source_kind": "benchmark-paper"
@@ -18872,7 +19215,7 @@
             "matrix_group": null,
             "open_weights": false,
             "score": 0.64,
-            "normalized_pct": null,
+            "normalized_pct": 64.0,
             "date": "2026-09-19",
             "source": "https://arxiv.org/pdf/2609.23231v1",
             "source_kind": "benchmark-paper"
@@ -18888,7 +19231,7 @@
       "launch_baseline": null,
       "best_recorded": {
         "score": 0.74,
-        "normalized_pct": null,
+        "normalized_pct": 74.0,
         "method_name": "embeddinggemma",
         "model_display": "embeddinggemma",
         "model_id": null,
@@ -18896,6 +19239,8 @@
         "date": "2026-09-19",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 74.0,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -18989,6 +19334,8 @@
         "date": "2026-09-03",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 65.9,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -19067,6 +19414,8 @@
         "date": "2026-09-02",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 72.0,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "gemini-3": {
           "score": 72.0,
@@ -19204,6 +19553,8 @@
         "date": "2025-08-06",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 55.5,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "gemini-2-5": {
           "score": 0.263,
@@ -19368,6 +19719,8 @@
         "date": "2026-09-24",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 88.4,
+      "saturation_tier": "saturated",
       "sota_by_group": {
         "gemini-3": {
           "score": 88.4,
@@ -19463,6 +19816,8 @@
         "date": "2026-09-30",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": null,
+      "saturation_tier": "unbounded",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -19541,6 +19896,8 @@
         "date": "2026-09-26",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 41.9,
+      "saturation_tier": "frontier",
       "sota_by_group": {
         "gpt-5": {
           "score": 41.9,
@@ -19672,6 +20029,8 @@
         "date": "2026-09-29",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 68.0,
+      "saturation_tier": "climbing",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -19780,6 +20139,8 @@
         "date": "2026-10-26",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 79.8,
+      "saturation_tier": "climbing",
       "sota_by_group": {
         "qwen": {
           "score": 0.798,
@@ -19902,6 +20263,8 @@
         "date": "2026-10-18",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 29.8,
+      "saturation_tier": "frontier",
       "sota_by_group": {},
       "sota_by_model": {}
     },
@@ -19995,6 +20358,8 @@
         "date": "2026-11-10",
         "source_kind": "benchmark-paper"
       },
+      "saturation_pct": 88.8,
+      "saturation_tier": "saturated",
       "sota_by_group": {},
       "sota_by_model": {}
     }
@@ -21751,7 +22116,7 @@
           "benchmark_name": "MemFuseBench",
           "area": "agent-memory",
           "score": 0.5223,
-          "normalized_pct": null,
+          "normalized_pct": 52.23,
           "unit": "score",
           "metric_label": "Overall checklist score",
           "model_display": "—",
@@ -21764,7 +22129,7 @@
           "benchmark_name": "MemoryArena",
           "area": "agent-memory",
           "score": 0.13,
-          "normalized_pct": null,
+          "normalized_pct": 13.0,
           "unit": "score",
           "metric_label": "Shopping SR",
           "model_display": "Claude Sonnet 4.6",
@@ -22139,7 +22504,7 @@
           "benchmark_name": "MemFuseBench",
           "area": "agent-memory",
           "score": 0.455,
-          "normalized_pct": null,
+          "normalized_pct": 45.5,
           "unit": "score",
           "metric_label": "Overall checklist score",
           "model_display": "—",
@@ -22152,7 +22517,7 @@
           "benchmark_name": "MemTrapBench",
           "area": "agent-memory",
           "score": 71.17,
-          "normalized_pct": null,
+          "normalized_pct": 71.17,
           "unit": "score",
           "metric_label": "Average",
           "model_display": "—",
@@ -22284,7 +22649,7 @@
           "benchmark_name": "MemoryArena",
           "area": "agent-memory",
           "score": 0.01,
-          "normalized_pct": null,
+          "normalized_pct": 1.0,
           "unit": "score",
           "metric_label": "Shopping SR",
           "model_display": "Claude Sonnet 4.6",
@@ -22317,7 +22682,7 @@
           "benchmark_name": "MemFuseBench",
           "area": "agent-memory",
           "score": 0.3289,
-          "normalized_pct": null,
+          "normalized_pct": 32.89,
           "unit": "score",
           "metric_label": "Overall checklist score",
           "model_display": "—",
@@ -22529,7 +22894,7 @@
           "benchmark_name": "MuDABench",
           "area": "rag",
           "score": 0.1459,
-          "normalized_pct": null,
+          "normalized_pct": 14.59,
           "unit": "score",
           "metric_label": "Process score",
           "model_display": "—",
@@ -22569,7 +22934,7 @@
           "benchmark_name": "MuDABench",
           "area": "rag",
           "score": 0.2623,
-          "normalized_pct": null,
+          "normalized_pct": 26.23,
           "unit": "score",
           "metric_label": "Process score",
           "model_display": "—",
@@ -22909,7 +23274,7 @@
           "benchmark_name": "MTRAG-UN",
           "area": "rag",
           "score": 0.4,
-          "normalized_pct": null,
+          "normalized_pct": 40.0,
           "unit": "score",
           "metric_label": "Last-turn R@5",
           "model_display": "—",
@@ -23409,7 +23774,7 @@
           "benchmark_name": "ChemCLIR-Bench",
           "area": "rag",
           "score": 0.64,
-          "normalized_pct": null,
+          "normalized_pct": 64.0,
           "unit": "score",
           "metric_label": "Google same R@10",
           "model_display": "bge-m3",
@@ -23709,8 +24074,8 @@
           "benchmark_name": "ClaimProbe",
           "area": "rag",
           "score": 5.02,
-          "normalized_pct": null,
-          "unit": "score",
+          "normalized_pct": 5.02,
+          "unit": "%",
           "metric_label": "Hall (%, lower better)",
           "model_display": "—",
           "model_id": null,
@@ -24529,7 +24894,7 @@
           "benchmark_name": "ChemCLIR-Bench",
           "area": "rag",
           "score": 0.73,
-          "normalized_pct": null,
+          "normalized_pct": 73.0,
           "unit": "score",
           "metric_label": "Google same R@10",
           "model_display": "e5-large-instruct",
@@ -24549,7 +24914,7 @@
           "benchmark_name": "membench (staleness)",
           "area": "agent-memory",
           "score": 1,
-          "normalized_pct": null,
+          "normalized_pct": 100.0,
           "unit": "score",
           "metric_label": "Leak@5",
           "model_display": "—",
@@ -24589,7 +24954,7 @@
           "benchmark_name": "ChemCLIR-Bench",
           "area": "rag",
           "score": 0.74,
-          "normalized_pct": null,
+          "normalized_pct": 74.0,
           "unit": "score",
           "metric_label": "Google same R@10",
           "model_display": "embeddinggemma",
@@ -24769,7 +25134,7 @@
           "benchmark_name": "MemTrapBench",
           "area": "agent-memory",
           "score": 60.68,
-          "normalized_pct": null,
+          "normalized_pct": 60.68,
           "unit": "score",
           "metric_label": "Average",
           "model_display": "—",
@@ -24989,7 +25354,7 @@
           "benchmark_name": "membench (staleness)",
           "area": "agent-memory",
           "score": 0.95,
-          "normalized_pct": null,
+          "normalized_pct": 95.0,
           "unit": "score",
           "metric_label": "Leak@5",
           "model_display": "—",
@@ -26069,7 +26434,7 @@
           "benchmark_name": "MemFuseBench",
           "area": "agent-memory",
           "score": 0.4574,
-          "normalized_pct": null,
+          "normalized_pct": 45.74,
           "unit": "score",
           "metric_label": "Overall checklist score",
           "model_display": "—",
@@ -26829,7 +27194,7 @@
           "benchmark_name": "MTRAG-UN",
           "area": "rag",
           "score": 0.39,
-          "normalized_pct": null,
+          "normalized_pct": 39.0,
           "unit": "score",
           "metric_label": "Last-turn R@5",
           "model_display": "—",
@@ -27169,7 +27534,7 @@
           "benchmark_name": "DSAEval",
           "area": "data-agent",
           "score": 8.164,
-          "normalized_pct": null,
+          "normalized_pct": 81.64,
           "unit": "score",
           "metric_label": "Mean overall score (0–10)",
           "model_display": "Claude Sonnet 4.5",
@@ -28189,7 +28554,7 @@
           "benchmark_name": "membench (staleness)",
           "area": "agent-memory",
           "score": 0.167,
-          "normalized_pct": null,
+          "normalized_pct": 16.7,
           "unit": "score",
           "metric_label": "Leak@5",
           "model_display": "—",
@@ -29009,7 +29374,7 @@
           "benchmark_name": "MTRAG-UN",
           "area": "rag",
           "score": 0.4,
-          "normalized_pct": null,
+          "normalized_pct": 40.0,
           "unit": "score",
           "metric_label": "Last-turn R@5",
           "model_display": "—",
@@ -29249,7 +29614,7 @@
           "benchmark_name": "MemoryArena",
           "area": "agent-memory",
           "score": 0.04,
-          "normalized_pct": null,
+          "normalized_pct": 4.0,
           "unit": "score",
           "metric_label": "Shopping SR",
           "model_display": "Claude Sonnet 4.6",
@@ -29629,7 +29994,7 @@
           "benchmark_name": "MemTrapBench",
           "area": "agent-memory",
           "score": 85.16,
-          "normalized_pct": null,
+          "normalized_pct": 85.16,
           "unit": "score",
           "metric_label": "Average",
           "model_display": "—",

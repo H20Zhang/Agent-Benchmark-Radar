@@ -1,7 +1,7 @@
 <a id="top"></a>
 # 论文方法采用图谱与基准进展总览
 
-[返回主入口](../README.zh-CN.md#flagship-overview) · [English](method-adoption.md) · [模型 × 基准矩阵](model-x-benchmark.zh-CN.md) · [结果来源索引](../library/results.md) · [多维标签索引](../library/by-facet.md) · [交互式看板](../explorer/README.md)
+[返回主入口](../README.zh-CN.md#flagship-overview) · [English](method-adoption.md) · [近 6 月时间轴](../library/timeline.md) · [模型 × 基准矩阵](model-x-benchmark.zh-CN.md) · [结果来源索引](../library/results.md) · [多维标签索引](../library/by-facet.md) · [交互式看板](../explorer/README.md)
 
 > [!NOTE]
 > **范围与证据边界：** 本页基于 `data/eval-summary.json` 汇总 **150 / 153** 个含结构化结果基准上的 **1247** 条评测记录与 **383** 种方法/框架。所有成绩均保留原生主轨道指标（`↓` 表示越低越好）并直达原始论文、官方榜单或第三方复现出处；覆盖基准数反映收录广度而非综合排名。
@@ -137,7 +137,7 @@
 | [**BrowseComp-Plus_CM**](../benchmarks/browsecomp-plus-cm.md)<br><sub>Evidence recall</sub> | 4 条<br><sub>1 模型</sub> | `原论文` | 80.7%<br><sub>[Independent 553M-docume…](https://arxiv.org/abs/2608.20317)</sub> | **84.3%**<br><sub>[Query-built corpus · GPT-5.6 Sol](https://arxiv.org/abs/2608.20317)</sub> | [📊 图表](../assets/charts/browsecomp-plus-cm-light.svg) · [JSON](../data/results/browsecomp-plus-cm.json) |
 | [**VisDocAgentBench**](../benchmarks/visdocagentbench.md)<br><sub>Overall R@1 (%)</sub> | 5 条<br><sub>2 模型</sub> | `原论文` | — | **67.5%**<br><sub>[Claude Opus 5](https://arxiv.org/pdf/2608.17889v1)</sub> | [📊 图表](../assets/charts/visdocagentbench-light.svg) · [JSON](../data/results/visdocagentbench.json) |
 | [**The Commercial Tax**](../benchmarks/commercial-tax.md)<br><sub>Recall@5 percent</sub> | 10 条<br><sub>1 模型</sub> | `原论文` | — | **69.79%**<br><sub>[Nemotron-3-Embed-8B · &#91;-0.94, +1.…](https://arxiv.org/pdf/2608.16096v1)</sub> | [📊 图表](../assets/charts/commercial-tax-light.svg) · [JSON](../data/results/commercial-tax.json) |
-| [**ClaimProbe**](../benchmarks/claimprobe.md)<br><sub>Hall (%, lower better)</sub> | 7 条 | `原论文` | — | **15.89**<br><sub>[Default](https://arxiv.org/html/2608.28643v1)</sub> | [📊 图表](../assets/charts/claimprobe-light.svg) · [JSON](../data/results/claimprobe.json) |
+| [**ClaimProbe**](../benchmarks/claimprobe.md)<br><sub>Hall (%, lower better) ↓</sub> | 7 条 | `原论文` | — | **5.02%**<br><sub>[ClaimWriter](https://arxiv.org/html/2608.28643v1)</sub> | [📊 图表](../assets/charts/claimprobe-light.svg) · [JSON](../data/results/claimprobe.json) |
 | [**The Recall Trap**](../benchmarks/recall-trap.md)<br><sub>ON resolved (%)</sub> | 5 条<br><sub>2 模型</sub> | `原论文` | — | **41.5%**<br><sub>[DENSE-1 · &#91;−0.9… · GPT-5.6 Sol](https://arxiv.org/pdf/2608.14838v1)</sub> | [📊 图表](../assets/charts/recall-trap-light.svg) · [JSON](../data/results/recall-trap.json) |
 | [**DAS-Bench / DAS-Eval**](../benchmarks/das-bench.md)<br><sub>BSC (1–5)</sub> | 6 条 | `原论文` | — | **3.87**<br><sub>[DAS](https://arxiv.org/pdf/2608.18034v1)</sub> | [📊 图表](../assets/charts/das-bench-light.svg) · [JSON](../data/results/das-bench.json) |
 | [**SearchAuditBench**](../benchmarks/searchauditbench.md)<br><sub>Fully-Passed Score (FPS)</sub> | 20 条<br><sub>3 模型</sub> | `原论文` | 32.26%<br><sub>[SearchAuditor / GPT-5.5](https://arxiv.org/html/2608.05212v1)</sub> | **32.26%**<br><sub>[SearchAuditor · GPT-5.5](https://arxiv.org/abs/2608.05212)</sub> | [📊 图表](../assets/charts/searchauditbench-light.svg) · [JSON](../data/results/searchauditbench.json) |

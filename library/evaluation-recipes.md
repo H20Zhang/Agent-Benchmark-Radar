@@ -1,7 +1,7 @@
 <a id="top"></a>
 # 按研究问题选评测
 
-[返回主入口](../README.zh-CN.md#evaluation-recipes) · [English](evaluation-recipes.en.md) · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [论文方法图谱](../matrix/method-adoption.zh-CN.md) · [多维标签索引](by-facet.md) · [研究空缺与谱系](../docs/opportunities.md) · [结果来源索引](results.md)
+[返回主入口](../README.zh-CN.md#evaluation-recipes) · [English](evaluation-recipes.en.md) · [近 6 月时间轴](timeline.md) · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [论文方法图谱](../matrix/method-adoption.zh-CN.md) · [多维标签索引](by-facet.md) · [研究空缺与谱系](../docs/opportunities.md) · [结果来源索引](results.md)
 
 [Agent Memory (5)](#recipe-memory) · [RAG / Agentic Retrieval (5)](#recipe-rag) · [Data Agents (5)](#recipe-data)
 

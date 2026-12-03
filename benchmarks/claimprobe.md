@@ -26,7 +26,7 @@
   <img alt="ClaimProbe 主轨道成绩对比图（Hall (%, lower better)）" src="../assets/charts/claimprobe-light.svg" width="100%" />
 </picture>
 
-<sub>Hall (%, lower better) · 7 条已记录结果 · 已记录最佳：15.89（Default） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/claimprobe.json)</sub>
+<sub>Hall (%, lower better) ↓ · 7 条已记录结果 · 已记录最佳：5.02%（ClaimWriter） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/claimprobe.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

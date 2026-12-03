@@ -23,7 +23,11 @@
         "family": "quality",
         "label": "DE Score",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "英文轨道：30 实现、50 演化；工程总分还包括 30 架构题。CS/CFS 为加权分数；SR@8 为八次尝试指标，正文全组件正确定义与附录 CFS≥80 阈值冲突，不能称为严格全对率。",

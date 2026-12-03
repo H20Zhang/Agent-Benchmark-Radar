@@ -131,7 +131,10 @@ def _anchor_re(anchor: str) -> re.Pattern[str]:
 
 
 def _is_table_first(text: str) -> bool:
-    return "<!-- TABLE-FIRST:RECENT:START -->" in text
+    return (
+        "<!-- TABLE-FIRST:RECENT:START -->" in text
+        or "<!-- TABLE-FIRST:AREA:agent-memory:START -->" in text
+    )
 
 
 def _anchor_positions(text: str, language: str, errors: list[str]) -> dict[str, int]:

@@ -6,6 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 AREAS = ("agent-memory", "rag", "data-agent")
 ID_RE = re.compile(r"<!--\s*benchmark-id:([a-z0-9-]+)\s*-->")
+HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 
 
 class CitationProjectionTest(unittest.TestCase):
@@ -49,14 +50,18 @@ class CitationProjectionTest(unittest.TestCase):
                     self.assertEqual(len(expected_ids), len(rows))
                     for line in rows:
                         identity = ID_RE.search(line).group(1)
-                        cells = [cell.strip() for cell in line.split("|")[1:-1]]
-                        self.assertEqual(5, len(cells))
+                        cleaned = HTML_COMMENT_RE.sub("", line).strip()
+                        cells = [cell.strip() for cell in cleaned.split("|")[1:-1]]
+                        self.assertEqual(6, len(cells))
                         citation = self.by_id[identity]["citations"]
                         if citation["status"] == "ok":
-                            self.assertIn(f"{citation['count']:,}", cells[4])
-                            self.assertIn(citation["url"], cells[4])
+                            self.assertIn(
+                                f"📚 [{citation['count']:,}]({citation['url']})",
+                                cells[2],
+                            )
                         else:
-                            self.assertEqual("—", cells[4])
+                            self.assertIn("📚 —", cells[2])
+                            self.assertNotIn("[0]", cells[2])
 
 
 if __name__ == "__main__":

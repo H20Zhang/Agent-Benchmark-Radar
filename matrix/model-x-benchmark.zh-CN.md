@@ -1,7 +1,7 @@
 <a id="top"></a>
 # 模型 × 基准 SOTA 矩阵
 
-[返回主入口](../README.zh-CN.md#flagship-overview) · [English](model-x-benchmark.md) · [论文方法图谱](method-adoption.zh-CN.md) · [结果来源索引](../library/results.md) · [多维标签索引](../library/by-facet.md) · [交互式看板](../explorer/README.md)
+[返回主入口](../README.zh-CN.md#flagship-overview) · [English](model-x-benchmark.md) · [近 6 月时间轴](../library/timeline.md) · [论文方法图谱](method-adoption.zh-CN.md) · [结果来源索引](../library/results.md) · [多维标签索引](../library/by-facet.md) · [交互式看板](../explorer/README.md)
 
 > [!NOTE]
 > **可比性说明：** 每个单元格展示该基准主可比轨道原生指标下、**对应底座模型家族的已记录最高成绩**（`↓` 表示越低越好）。`—` 表示暂未录入可比记录（绝不代表零分）。点击任意方法或模型标签即可核验原始论文或官方榜单；不同协议与指标不做跨行平均。

@@ -23,7 +23,11 @@
         "family": "quality",
         "label": "Process score",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
       },
       "conditions": {
         "zh": "0–1，复杂题标准RAG；块预算按每题文档数倍数、最多50块。本文不从小数反推未明列的有效运行分母。",

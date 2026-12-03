@@ -23,7 +23,11 @@
         "family": "quality",
         "label": "Mean overall score (0–10)",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          10
+        ]
       },
       "conditions": {
         "zh": "v3 双评审协议，分数范围 0–10。CV 行在同一模型下比较关闭／启用图像观察，论文未明确这些类别的样本数。",

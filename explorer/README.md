@@ -33,11 +33,11 @@ No `npm install`, no bundler, and no external CDN scripts are required — works
 
 | View / 视图 | Highlights / 核心能力 |
 | --- | --- |
-| **1. Master Overview (`总览表`)** | Instant search across names, summaries, capabilities, models, and methods (`/` shortcut); filter by Domain, Stage, Evaluator, Open Code + Data, Has Scores, and Flagship; sortable columns with inline Launch → Best score bars. |
+| **1. Master Overview (`总览表`)** | Instant search across names, summaries, capabilities, models, and methods (`/` shortcut); filter by Domain, **Saturation Tier** (`🔵 Frontier <50%` · `🟡 Climbing 50–80%` · `🔴 Saturated ≥80%` · `⚪ Unbounded` with live counts, matching the README v5 Scorecard), Stage, Evaluator, Open Code + Data, Has Scores, and Flagship; sort by Saturation Tier, Saturation % (Low↔High), Release Date, Tested Count, or Citations; inline Saturation badges, visual progress bars, and native `↓` score pills for lower-is-better metrics. |
 | **2. Model × Benchmark Matrix (`模型 × 基准矩阵`)** | Interactive SOTA heatmap across model groups (`Flagship` / `All with Model Scores`, `All Models` / `Open-Weights Only`), clickable cells for exact model/method/split/source evidence, plus searchable Individual Model Coverage Leaderboard. |
 | **3. Method & Score Visualizer (`方法覆盖与成绩可视化`)** | Split-pane explorer switching between **By Benchmark** (interactive inline SVG bar chart colored by model family with Launch Baseline reference line, comparability boundaries, and full entry table) and **By Method** (cross-benchmark adoption and direct sources). |
-| **4. Latest Benchmarks Radar (`最新基准雷达`)** | `30d / 90d / 6m / All` time windows matching repository interval-overlap semantics, interactive stacked monthly momentum SVG chart (click any bar to filter by month), and newest benchmark cards. |
-| **Benchmark Inspector Drawer (`基准详情抽屉`)** | Click any benchmark to inspect bilingual summaries, scale, facets, measurement strength, coverage gaps, confounders, embedded score chart, and direct links to reading notes (`../benchmarks/<id>(.en).md`) and raw JSON (`../data/results/<id>.json`). |
+| **4. Latest Benchmarks Radar (`最新基准雷达`)** | `30d / 90d / 6m / All` time windows matching repository interval-overlap semantics, interactive stacked monthly momentum SVG chart (click any bar to filter by month), and newest benchmark cards with saturation badges and progress bars. |
+| **Benchmark Inspector Drawer (`基准详情抽屉`)** | Click any benchmark to inspect bilingual summaries, saturation tier & progress bar, scale, facets, measurement strength, coverage gaps, confounders, embedded score chart, and direct links to reading notes (`../benchmarks/<id>(.en).md`) and raw JSON (`../data/results/<id>.json`). |
 
 ---
 
@@ -45,6 +45,7 @@ No `npm install`, no bundler, and no external CDN scripts are required — works
 
 - `?lang=en` or `?lang=zh` — switch interface language (persisted in `localStorage`)
 - `?tab=overview|matrix|visualizer|latest` — jump directly to a view
+- `?saturation=frontier|climbing|saturated|unbounded` — pre-filter the Master Overview by saturation tier (按饱和度分层预筛选总览表)
 - `?benchmark=<id>` — open the Benchmark Inspector drawer for a specific benchmark (e.g. `?benchmark=locomo`)
 
 ---
@@ -53,7 +54,7 @@ No `npm install`, no bundler, and no external CDN scripts are required — works
 
 All data is fetched directly from canonical repository JSON files relative to `explorer/`:
 
-- `../data/eval-summary.json` — canonical v4 evaluation analytics, SOTA matrices, models, and methods
+- `../data/eval-summary.json` — canonical evaluation analytics, SOTA matrices, saturation metrics (`saturation_pct`, `saturation_tier`, `totals.saturation_tiers` matching the README v5 Scorecard), models, and methods
 - `../data/benchmarks.json` — canonical benchmark metadata, evidence boundaries, artifacts, and citations
 - `../data/locales/zh/benchmarks.json` — Chinese benchmark summaries
 - `../data/taxonomy.json` — bilingual evaluation facet taxonomy

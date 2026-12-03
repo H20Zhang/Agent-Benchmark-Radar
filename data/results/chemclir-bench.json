@@ -23,7 +23,11 @@
         "family": "other",
         "label": "Google same R@10",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
       },
       "conditions": {
         "zh": "0–1语言宏平均；Google同语261、跨语524查询，EPO198双金标题；相关对象为源专利语言版本。不同路由分母须保留，不能把差值直接当同题效应。",

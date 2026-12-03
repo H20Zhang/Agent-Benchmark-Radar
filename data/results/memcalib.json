@@ -23,7 +23,11 @@
         "family": "quality",
         "label": "SCS mean",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "同一1500题测试和主裁判。SCS/严重度为0—100分，Exact为回答级比例；Qwen3-8B过用较少却少用更多。大小、代际与结构同时变化，不是参数量的孤立因果实验。 每种子1500测试样本；三个种子的均值与标准差。",

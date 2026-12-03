@@ -80,7 +80,7 @@
           <div class="hero-copy">
             <p class="hero-eyebrow" data-i18n="hero.eyebrow">EVIDENCE-FIRST BENCHMARK TELEMETRY · ZERO-BUILD</p>
             <h1 class="hero-heading" data-i18n="hero.title">Explore Agent Memory, RAG &amp; Data Agent Evaluations</h1>
-            <p class="hero-sub" data-i18n="hero.subtitle">Filter benchmarks by domain, stage, evaluator, and open artifacts; inspect model-by-benchmark SOTA matrices and track method adoption with direct primary sources.</p>
+            <p class="hero-sub" data-i18n="hero.subtitle">Filter benchmarks by domain, saturation tier, stage, evaluator, and open artifacts; inspect model-by-benchmark SOTA matrices and track method adoption with direct primary sources.</p>
           </div>
           <div class="hero-domain-legend" id="hero-domain-legend" aria-label="Domain breakdown"></div>
         </div>
@@ -172,6 +172,10 @@
             </div>
 
             <div class="overview-meta-right">
+              <div class="sort-select-wrap">
+                <label class="sort-select-label" for="overview-sort" data-i18n="filters.sortBy">Sort</label>
+                <select id="overview-sort" class="sort-select" aria-label="Sort benchmarks"></select>
+              </div>
               <span class="result-counter" id="overview-count">Loading…</span>
               <button type="button" class="btn-ghost btn-sm" id="overview-reset" hidden data-i18n="common.resetFilters">Reset filters</button>
             </div>
@@ -181,6 +185,11 @@
             <div class="filter-group">
               <span class="filter-label" data-i18n="filters.domain">Domain</span>
               <div class="pill-row" id="filter-domain"></div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label" data-i18n="filters.saturation">Saturation</span>
+              <div class="pill-row" id="filter-saturation"></div>
             </div>
 
             <div class="filter-group">
@@ -221,15 +230,15 @@
                       <span class="sort-ind" aria-hidden="true"></span>
                     </button>
                   </th>
-                  <th class="col-methods is-sortable" data-sort="methods">
-                    <button type="button" class="sort-btn" data-sort="methods">
-                      <span data-i18n="table.methods">Methods</span>
+                  <th class="col-methods is-sortable" data-sort="tested">
+                    <button type="button" class="sort-btn" data-sort="tested">
+                      <span data-i18n="table.tested">Tested</span>
                       <span class="sort-ind" aria-hidden="true"></span>
                     </button>
                   </th>
-                  <th class="col-score is-sortable" data-sort="score">
-                    <button type="button" class="sort-btn" data-sort="score">
-                      <span data-i18n="table.scoreRange">Launch → Best</span>
+                  <th class="col-score is-sortable" data-sort="saturation">
+                    <button type="button" class="sort-btn" data-sort="saturation">
+                      <span data-i18n="table.saturationScore">Saturation &amp; Best</span>
                       <span class="sort-ind" aria-hidden="true"></span>
                     </button>
                   </th>

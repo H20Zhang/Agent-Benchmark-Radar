@@ -48,14 +48,19 @@ class PublicProjectionV3Test(unittest.TestCase):
         self.assertTrue(any("retired reader surface" in e for e in errors), errors)
 
     def test_parallel_change_column_is_rejected(self):
-        for header in ("| Time | Benchmark | What it measures | Sources |",):
+        for header in (
+            "| Benchmark & Summary | Release & Eval | Artifacts & Cites | Tested | Recorded Best (Model / Method) | Saturation |",
+        ):
             if header in self.en:
                 mutated = self.en.replace(header, header[:-1] + " What changed |", 1)
                 break
         else:
-            self.fail("release table header not found")
+            self.fail("scorecard table header not found")
         errors = validate_reading.validate_public_readme(self.zh, mutated, self.records)
-        self.assertTrue(any("four visible columns" in e or "parallel change column" in e for e in errors), errors)
+        self.assertTrue(
+            any("6 visible columns" in e or "parallel change column" in e for e in errors),
+            errors,
+        )
 
 
 if __name__ == "__main__":

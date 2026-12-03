@@ -13,6 +13,16 @@ const DATA_PATHS = {
 const AREAS = ['agent-memory', 'rag', 'data-agent'];
 const STAGES = ['foundation', 'transition', 'frontier', 'precursor'];
 const EVALUATORS = ['executable', 'deterministic', 'llm-judge', 'human'];
+const SATURATION_TIERS = ['frontier', 'climbing', 'saturated', 'unbounded'];
+const SATURATION_TIER_RANK = { frontier: 0, climbing: 1, saturated: 2, unbounded: 3 };
+const OVERVIEW_SORT_OPTIONS = [
+  'tier-asc',
+  'sat-asc',
+  'sat-desc',
+  'date-desc',
+  'tested-desc',
+  'citations-desc',
+];
 
 const FAMILY_COLORS = {
   OpenAI: 'var(--fam-openai)',
@@ -31,7 +41,7 @@ const I18N = {
     hero: {
       eyebrow: 'EVIDENCE-FIRST BENCHMARK TELEMETRY · ZERO-BUILD',
       title: 'Explore Agent Memory, RAG & Data Agent Evaluations',
-      subtitle: 'Filter benchmarks by domain, stage, evaluator, and open artifacts; inspect model-by-benchmark SOTA matrices and track method adoption with direct primary sources.',
+      subtitle: 'Filter benchmarks by domain, saturation tier, stage, evaluator, and open artifacts; inspect model-by-benchmark SOTA matrices and track method adoption with direct primary sources.',
     },
     kpi: {
       benchmarks: 'Total Benchmarks',
@@ -79,12 +89,46 @@ const I18N = {
     },
     filters: {
       domain: 'Domain',
+      saturation: 'Saturation',
       stage: 'Stage',
       evaluator: 'Evaluator',
       quick: 'Quick',
+      sortBy: 'Sort',
       openCodeData: 'Open Code + Data',
       hasScores: 'Has Scores',
       flagshipOnly: 'Flagship Only',
+    },
+    saturation: {
+      all: 'All',
+      pills: {
+        frontier: '🔵 Frontier (<50%)',
+        climbing: '🟡 Climbing (50–80%)',
+        saturated: '🔴 Saturated (≥80%)',
+        unbounded: '⚪ Unbounded',
+      },
+      badges: {
+        frontier: '🔵 Frontier',
+        climbing: '🟡 Climbing',
+        saturated: '🔴 Saturated',
+        unbounded: '⚪ Unbounded',
+      },
+      solvedTag: 'solved',
+      nativeLowerHint: 'Lower is better (native score)',
+      unboundedNote: 'Unbounded / protocol',
+      noScore: 'No structured score',
+      kpiTitle: (f, c, s, u) =>
+        `Frontier (<50%): ${f} · Climbing (50–80%): ${c} · Saturated (≥80%): ${s} · Unbounded: ${u}`,
+    },
+    sortOptions: {
+      'tier-asc': 'Saturation Tier (Frontier → Saturated)',
+      'sat-asc': 'Saturation % (Low → High)',
+      'sat-desc': 'Saturation % (High → Low)',
+      'date-desc': 'Release Date (Newest)',
+      'date-asc': 'Release Date (Oldest)',
+      'tested-desc': 'Tested Count',
+      'tested-asc': 'Tested Count (Low → High)',
+      'citations-desc': 'Citations',
+      'citations-asc': 'Citations (Low → High)',
     },
     common: {
       resetFilters: 'Reset filters',
@@ -117,7 +161,9 @@ const I18N = {
       date: 'Date',
       citations: 'Citations',
       methods: 'Methods',
+      tested: 'Tested',
       scoreRange: 'Launch → Best',
+      saturationScore: 'Saturation & Best',
     },
     artifacts: {
       paper: 'Paper',
@@ -275,7 +321,7 @@ const I18N = {
     hero: {
       eyebrow: '实证优先 · 零构建评测遥测面板',
       title: '探索 Agent Memory、RAG 与 Data Agent 评测基准',
-      subtitle: '按领域、演进阶段、验证方式与开源资产即时筛选基准；透视「模型 × 基准」SOTA 热力矩阵，并直达原始论文与结果快照。',
+      subtitle: '按领域、饱和度分层、演进阶段、验证方式与开源资产即时筛选基准；透视「模型 × 基准」SOTA 热力矩阵，并直达原始论文与结果快照。',
     },
     kpi: {
       benchmarks: '收录基准总数',
@@ -323,12 +369,46 @@ const I18N = {
     },
     filters: {
       domain: '领域',
+      saturation: '饱和度',
       stage: '阶段',
       evaluator: '验证方式',
       quick: '快捷筛选',
+      sortBy: '排序',
       openCodeData: '仅开源代码+数据',
       hasScores: '仅含结构化成绩',
       flagshipOnly: '仅旗舰基准',
+    },
+    saturation: {
+      all: '全部',
+      pills: {
+        frontier: '🔵 前沿未解 (<50%)',
+        climbing: '🟡 活跃攻坚 (50–80%)',
+        saturated: '🔴 近饱和 (≥80%)',
+        unbounded: '⚪ 无界/纯协议',
+      },
+      badges: {
+        frontier: '🔵 前沿未解',
+        climbing: '🟡 活跃攻坚',
+        saturated: '🔴 近饱和',
+        unbounded: '⚪ 无界/纯协议',
+      },
+      solvedTag: '已解',
+      nativeLowerHint: '越低越好（原生分数）',
+      unboundedNote: '无界 / 纯协议',
+      noScore: '暂无结构化成绩',
+      kpiTitle: (f, c, s, u) =>
+        `前沿未解 (<50%): ${f} · 活跃攻坚 (50–80%): ${c} · 近饱和 (≥80%): ${s} · 无界/纯协议: ${u}`,
+    },
+    sortOptions: {
+      'tier-asc': '饱和度分层（前沿 → 近饱和）',
+      'sat-asc': '饱和度 %（低 → 高）',
+      'sat-desc': '饱和度 %（高 → 低）',
+      'date-desc': '发布时间（最新优先）',
+      'date-asc': '发布时间（最早优先）',
+      'tested-desc': '已测条目数（高 → 低）',
+      'tested-asc': '已测条目数（低 → 高）',
+      'citations-desc': '引用数（高 → 低）',
+      'citations-asc': '引用数（低 → 高）',
     },
     common: {
       resetFilters: '重置筛选',
@@ -361,7 +441,9 @@ const I18N = {
       date: '发布时间',
       citations: '引用数',
       methods: '评测方法数',
+      tested: '已测数',
       scoreRange: '首发基线 → 最高分',
+      saturationScore: '饱和度与成绩',
     },
     artifacts: {
       paper: '论文',
@@ -533,13 +615,13 @@ const state = {
   overview: {
     search: '',
     domain: 'all',
+    saturation: 'all',
     stage: 'all',
     evaluator: 'all',
     openCodeData: false,
     hasScores: false,
     flagshipOnly: false,
-    sortBy: 'date',
-    sortDir: 'desc',
+    sort: 'tier-asc',
   },
 
   matrix: {
@@ -676,6 +758,86 @@ function familyColor(family) {
 
 function safeArea(area) {
   return AREAS.includes(area) ? area : 'agent-memory';
+}
+
+function deriveSaturationTier(pct) {
+  if (typeof pct !== 'number' || !Number.isFinite(pct)) return 'unbounded';
+  if (pct < 50) return 'frontier';
+  if (pct < 80) return 'climbing';
+  return 'saturated';
+}
+
+function safeSaturationTier(tier) {
+  return SATURATION_TIERS.includes(tier) ? tier : 'unbounded';
+}
+
+function resolveSaturation(ev) {
+  const hasExplicit =
+    ev &&
+    (Object.prototype.hasOwnProperty.call(ev, 'saturation_pct') ||
+      Object.prototype.hasOwnProperty.call(ev, 'saturation_tier'));
+
+  if (hasExplicit) {
+    const pct =
+      typeof ev.saturation_pct === 'number' && Number.isFinite(ev.saturation_pct)
+        ? Math.max(0, Math.min(100, ev.saturation_pct))
+        : null;
+    const tier = SATURATION_TIERS.includes(ev.saturation_tier)
+      ? ev.saturation_tier
+      : deriveSaturationTier(pct);
+    return { saturationPct: pct, saturationTier: tier };
+  }
+
+  const fallbackPct = getNormalizedPct(ev?.best_recorded, ev?.primary_track);
+  return {
+    saturationPct: fallbackPct,
+    saturationTier: deriveSaturationTier(fallbackPct),
+  };
+}
+
+function formatSaturationPct(pct) {
+  if (typeof pct !== 'number' || !Number.isFinite(pct)) return '—';
+  const rounded = Math.round(pct * 10) / 10;
+  return `${Number.isInteger(rounded) ? rounded : rounded.toFixed(1)}%`;
+}
+
+function renderSaturationBadge(tier, compact = false) {
+  const safeTier = safeSaturationTier(tier);
+  const cls = compact ? `sat-badge sat-badge-sm sat-${safeTier}` : `sat-badge sat-${safeTier}`;
+  return `<span class="${cls}">${escHtml(t(`saturation.badges.${safeTier}`))}</span>`;
+}
+
+function renderSaturationBar(bm) {
+  const tier = safeSaturationTier(bm.saturationTier);
+  const pct = bm.saturationPct;
+  const track = bm.eval?.primary_track;
+  const launch = bm.eval?.launch_baseline;
+  const unit = track?.unit || '%';
+
+  if (typeof pct !== 'number' || !Number.isFinite(pct)) {
+    return `<div class="sat-bar-track is-unbounded" title="${escHtml(t('saturation.unboundedNote'))}"></div>`;
+  }
+
+  const clamped = Math.max(0, Math.min(100, pct));
+  const barWidth = clamped === 0 ? 0 : Math.max(2, clamped);
+  const launchPct = launch ? getNormalizedPct(launch, track) : null;
+  const launchStr =
+    launch && typeof launch.score === 'number' && Number.isFinite(launch.score)
+      ? formatScore(launch.score, unit)
+      : null;
+  const launchTick =
+    launchPct != null && launchStr
+      ? `<span class="score-bar-launch-tick" style="left:${Math.max(0, Math.min(99, launchPct)).toFixed(1)}%" title="${escHtml(t('viz.launchBaseline'))}: ${escHtml(launchStr)}"></span>`
+      : '';
+
+  return `
+    <div class="sat-bar-track">
+      <span class="sat-bar-tick" style="left:50%" aria-hidden="true"></span>
+      <span class="sat-bar-tick" style="left:80%" aria-hidden="true"></span>
+      <div class="sat-bar-fill sat-${tier}" style="width:${barWidth.toFixed(1)}%"></div>
+      ${launchTick}
+    </div>
+  `;
 }
 
 function domainLabel(area, short = false) {
@@ -897,12 +1059,12 @@ async function loadAllData() {
     const citationCount = typeof raw.citations?.count === 'number' ? raw.citations.count : null;
 
     const entries = Array.isArray(ev?.primary_track?.entries) ? ev.primary_track.entries : [];
+    const testedCount = typeof ev?.entry_count === 'number' ? ev.entry_count : entries.length;
     const methodCount =
       typeof ev?.unique_methods === 'number'
         ? ev.unique_methods
-        : typeof ev?.entry_count === 'number'
-          ? ev.entry_count
-          : entries.length;
+        : testedCount;
+    const { saturationPct, saturationTier } = resolveSaturation(ev);
 
     const isFlagship = state.flagshipSet.size > 0 ? state.flagshipSet.has(raw.id) : (raw.importance || 0) >= 5;
 
@@ -932,7 +1094,10 @@ async function loadAllData() {
       hasOpenCodeData,
       evaluators,
       citationCount,
+      testedCount,
       methodCount,
+      saturationPct,
+      saturationTier,
       isFlagship,
       searchBlob: searchParts.filter(Boolean).join(' ').toLowerCase(),
     };
@@ -1075,6 +1240,33 @@ function renderTelemetry() {
   const totalCountSafe = Math.max(1, memCount + ragCount + dataCount);
   const pctScored = totalBms > 0 ? Math.round((withResults / totalBms) * 100) : 0;
 
+  const rawSatTiers = totals.saturation_tiers;
+  const satTotals =
+    rawSatTiers && typeof rawSatTiers === 'object'
+      ? {
+          frontier: Number(rawSatTiers.frontier) || 0,
+          climbing: Number(rawSatTiers.climbing) || 0,
+          saturated: Number(rawSatTiers.saturated) || 0,
+          unbounded: Number(rawSatTiers.unbounded) || 0,
+        }
+      : {
+          frontier: state.benchmarks.filter((b) => b.saturationTier === 'frontier').length,
+          climbing: state.benchmarks.filter((b) => b.saturationTier === 'climbing').length,
+          saturated: state.benchmarks.filter((b) => b.saturationTier === 'saturated').length,
+          unbounded: state.benchmarks.filter((b) => b.saturationTier === 'unbounded').length,
+        };
+  const satTotalSafe = Math.max(
+    1,
+    satTotals.frontier + satTotals.climbing + satTotals.saturated + satTotals.unbounded
+  );
+  const satBarTitle = t(
+    'saturation.kpiTitle',
+    satTotals.frontier,
+    satTotals.climbing,
+    satTotals.saturated,
+    satTotals.unbounded
+  );
+
   // Domain legend chips in hero
   const legendEl = document.getElementById('hero-domain-legend');
   if (legendEl) {
@@ -1107,6 +1299,12 @@ function renderTelemetry() {
         <span class="kpi-label">${escHtml(t('kpi.withScores'))}</span>
         <span class="kpi-value">${escHtml(formatNum(withResults))}</span>
         <span class="kpi-sub"><span class="mono">${pctScored}%</span> ${escHtml(t('kpi.coverageSub'))}</span>
+        <div class="kpi-domain-bar" title="${escHtml(satBarTitle)}" aria-label="${escHtml(satBarTitle)}">
+          <span style="width:${((satTotals.frontier / satTotalSafe) * 100).toFixed(2)}%;background:var(--sat-frontier)"></span>
+          <span style="width:${((satTotals.climbing / satTotalSafe) * 100).toFixed(2)}%;background:var(--sat-climbing)"></span>
+          <span style="width:${((satTotals.saturated / satTotalSafe) * 100).toFixed(2)}%;background:var(--sat-saturated)"></span>
+          <span style="width:${((satTotals.unbounded / satTotalSafe) * 100).toFixed(2)}%;background:var(--sat-unbounded)"></span>
+        </div>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">${escHtml(t('kpi.entries'))}</span>
@@ -1150,21 +1348,60 @@ function renderTelemetry() {
 /* ==========================================================================
    TAB 1: Master Overview
    ========================================================================== */
+function matchesOverviewFilters(bm, { ignoreSaturation = false, ignoreDomain = false } = {}) {
+  const f = state.overview;
+  const q = f.search.trim().toLowerCase();
+  if (!ignoreDomain && f.domain !== 'all' && bm.area !== f.domain) return false;
+  if (!ignoreSaturation && f.saturation !== 'all' && bm.saturationTier !== f.saturation) return false;
+  if (f.stage !== 'all' && bm.evolution_role !== f.stage) return false;
+  if (f.evaluator !== 'all' && !bm.evaluators.includes(f.evaluator)) return false;
+  if (f.openCodeData && !bm.hasOpenCodeData) return false;
+  if (f.hasScores && !bm.hasResults) return false;
+  if (f.flagshipOnly && !bm.isFlagship) return false;
+  if (q && !bm.searchBlob.includes(q)) return false;
+  return true;
+}
+
 function renderOverviewFilters() {
   const domainEl = document.getElementById('filter-domain');
   if (domainEl) {
+    const domainPool = state.benchmarks.filter((bm) => matchesOverviewFilters(bm, { ignoreDomain: true }));
     const counts = {
-      all: state.benchmarks.length,
-      'agent-memory': state.benchmarks.filter((b) => b.area === 'agent-memory').length,
-      rag: state.benchmarks.filter((b) => b.area === 'rag').length,
-      'data-agent': state.benchmarks.filter((b) => b.area === 'data-agent').length,
+      all: domainPool.length,
+      'agent-memory': domainPool.filter((b) => b.area === 'agent-memory').length,
+      rag: domainPool.filter((b) => b.area === 'rag').length,
+      'data-agent': domainPool.filter((b) => b.area === 'data-agent').length,
     };
     domainEl.innerHTML = ['all', ...AREAS]
       .map((d) => {
-        const active = state.overview.domain === d ? ' is-active' : '';
+        const isActive = state.overview.domain === d;
+        const active = isActive ? ' is-active' : '';
         const dot = d === 'all' ? '' : `<span class="domain-dot ${d}"></span>`;
         const label = d === 'all' ? t('common.all') : domainLabel(d, true);
-        return `<button type="button" class="pill-btn domain-${d}${active}" data-filter-domain="${d}">${dot}${escHtml(label)} <span class="pill-count">${counts[d]}</span></button>`;
+        return `<button type="button" class="pill-btn domain-${d}${active}" aria-pressed="${isActive}" data-filter-domain="${d}">${dot}${escHtml(label)} <span class="pill-count">${counts[d]}</span></button>`;
+      })
+      .join('');
+  }
+
+  const satEl = document.getElementById('filter-saturation');
+  if (satEl) {
+    const satPool = state.benchmarks.filter((bm) => matchesOverviewFilters(bm, { ignoreSaturation: true }));
+    const satCounts = {
+      all: satPool.length,
+      frontier: 0,
+      climbing: 0,
+      saturated: 0,
+      unbounded: 0,
+    };
+    for (const bm of satPool) {
+      satCounts[safeSaturationTier(bm.saturationTier)] += 1;
+    }
+    satEl.innerHTML = ['all', ...SATURATION_TIERS]
+      .map((tier) => {
+        const isActive = state.overview.saturation === tier;
+        const active = isActive ? ' is-active' : '';
+        const label = tier === 'all' ? t('saturation.all') : t(`saturation.pills.${tier}`);
+        return `<button type="button" class="pill-btn sat-${tier}${active}" aria-pressed="${isActive}" data-filter-saturation="${tier}">${escHtml(label)} <span class="pill-count">${satCounts[tier]}</span></button>`;
       })
       .join('');
   }
@@ -1205,53 +1442,67 @@ function renderOverviewFilters() {
       )
       .join('');
   }
+
+  const sortEl = document.getElementById('overview-sort');
+  if (sortEl) {
+    const opts = OVERVIEW_SORT_OPTIONS.includes(state.overview.sort)
+      ? OVERVIEW_SORT_OPTIONS
+      : [state.overview.sort, ...OVERVIEW_SORT_OPTIONS];
+    sortEl.innerHTML = opts
+      .map((val) => `<option value="${escHtml(val)}">${escHtml(t(`sortOptions.${val}`))}</option>`)
+      .join('');
+    sortEl.value = state.overview.sort;
+  }
 }
 
 function getFilteredOverview() {
-  const f = state.overview;
-  const q = f.search.trim().toLowerCase();
+  const sortKey = state.overview.sort;
+  const list = state.benchmarks.filter((bm) => matchesOverviewFilters(bm));
 
-  let list = state.benchmarks.filter((bm) => {
-    if (f.domain !== 'all' && bm.area !== f.domain) return false;
-    if (f.stage !== 'all' && bm.evolution_role !== f.stage) return false;
-    if (f.evaluator !== 'all' && !bm.evaluators.includes(f.evaluator)) return false;
-    if (f.openCodeData && !bm.hasOpenCodeData) return false;
-    if (f.hasScores && !bm.hasResults) return false;
-    if (f.flagshipOnly && !bm.isFlagship) return false;
-    if (q && !bm.searchBlob.includes(q)) return false;
-    return true;
-  });
-
-  const dir = f.sortDir === 'asc' ? 1 : -1;
-  const cmpNullable = (av, bv, a, b) => {
-    const aNull = av === null || av === undefined;
-    const bNull = bv === null || bv === undefined;
-    if (aNull && bNull) return b.release.date.localeCompare(a.release.date) || a.name.localeCompare(b.name);
+  const tieBreak = (a, b) => b.release.date.localeCompare(a.release.date) || a.name.localeCompare(b.name);
+  const cmpNullable = (av, bv, dir, a, b) => {
+    const aNull = av === null || av === undefined || !Number.isFinite(av);
+    const bNull = bv === null || bv === undefined || !Number.isFinite(bv);
+    if (aNull && bNull) return tieBreak(a, b);
     if (aNull) return 1;
     if (bNull) return -1;
-    if (av === bv) return b.release.date.localeCompare(a.release.date) || a.name.localeCompare(b.name);
+    if (av === bv) return tieBreak(a, b);
     return dir * (av - bv);
   };
 
-  list = [...list].sort((a, b) => {
-    if (f.sortBy === 'date') {
-      return dir * a.release.date.localeCompare(b.release.date) || a.name.localeCompare(b.name);
+  return [...list].sort((a, b) => {
+    if (sortKey === 'tier-asc') {
+      const ra = SATURATION_TIER_RANK[safeSaturationTier(a.saturationTier)];
+      const rb = SATURATION_TIER_RANK[safeSaturationTier(b.saturationTier)];
+      if (ra !== rb) return ra - rb;
+      return cmpNullable(a.saturationPct, b.saturationPct, 1, a, b);
     }
-    if (f.sortBy === 'citations') {
-      return cmpNullable(a.citationCount, b.citationCount, a, b);
+    if (sortKey === 'sat-asc') {
+      return cmpNullable(a.saturationPct, b.saturationPct, 1, a, b);
     }
-    if (f.sortBy === 'methods') {
-      return cmpNullable(a.methodCount > 0 ? a.methodCount : null, b.methodCount > 0 ? b.methodCount : null, a, b);
+    if (sortKey === 'sat-desc') {
+      return cmpNullable(a.saturationPct, b.saturationPct, -1, a, b);
     }
-    if (f.sortBy === 'score') {
-      const av = getNormalizedPct(a.eval?.best_recorded, a.eval?.primary_track);
-      const bv = getNormalizedPct(b.eval?.best_recorded, b.eval?.primary_track);
-      return cmpNullable(av, bv, a, b);
+    if (sortKey === 'date-desc') {
+      return b.release.date.localeCompare(a.release.date) || a.name.localeCompare(b.name);
     }
-    return 0;
+    if (sortKey === 'date-asc') {
+      return a.release.date.localeCompare(b.release.date) || a.name.localeCompare(b.name);
+    }
+    if (sortKey === 'tested-desc') {
+      return cmpNullable(a.testedCount > 0 ? a.testedCount : null, b.testedCount > 0 ? b.testedCount : null, -1, a, b);
+    }
+    if (sortKey === 'tested-asc') {
+      return cmpNullable(a.testedCount > 0 ? a.testedCount : null, b.testedCount > 0 ? b.testedCount : null, 1, a, b);
+    }
+    if (sortKey === 'citations-desc') {
+      return cmpNullable(a.citationCount, b.citationCount, -1, a, b);
+    }
+    if (sortKey === 'citations-asc') {
+      return cmpNullable(a.citationCount, b.citationCount, 1, a, b);
+    }
+    return tieBreak(a, b);
   });
-
-  return list;
 }
 
 function renderScoreCell(bm) {
@@ -1259,42 +1510,49 @@ function renderScoreCell(bm) {
   const best = ev?.best_recorded;
   const launch = ev?.launch_baseline;
   const track = ev?.primary_track;
+  const unit = track?.unit || '%';
+  const isLower = track?.direction === 'lower';
+  const hasBest = best && typeof best.score === 'number' && Number.isFinite(best.score);
+  const bestStr = hasBest ? formatScore(best.score, unit) : null;
+  const launchStr =
+    launch && typeof launch.score === 'number' && Number.isFinite(launch.score)
+      ? formatScore(launch.score, unit)
+      : null;
+  const bestWho = hasBest ? best.method_name || best.model_display || '' : '';
+  const hasPct = typeof bm.saturationPct === 'number' && Number.isFinite(bm.saturationPct);
 
-  if (!best || typeof best.score !== 'number') {
-    return `<span class="num-cell num-muted">—</span>`;
+  const pctReadout = hasPct
+    ? `<span class="sat-pct-readout">${escHtml(formatSaturationPct(bm.saturationPct))}${isLower ? ` <span class="sat-solved-tag">${escHtml(t('saturation.solvedTag'))}</span>` : ''}</span>`
+    : `<span class="sat-pct-readout is-muted">—</span>`;
+
+  let scoreLineHtml = '';
+  if (hasBest) {
+    const launchPart = launchStr
+      ? `<span class="score-launch">${escHtml(launchStr)}</span><span class="score-arrow">→</span>`
+      : '';
+    const nativeHint = `${t('saturation.nativeLowerHint')}${track?.metric_label ? ' · ' + track.metric_label : ''}`;
+    const bestPart = isLower
+      ? `<span class="native-dir-pill" title="${escHtml(nativeHint)}">↓ ${escHtml(bestStr)}</span>`
+      : `<span class="score-best">${escHtml(bestStr)}</span>`;
+    scoreLineHtml = `<div class="score-range-nums"><span class="score-range-left">${launchPart}${bestPart}</span></div>`;
+  } else {
+    scoreLineHtml = `<div class="score-range-nums"><span class="num-muted">${escHtml(t('saturation.noScore'))}</span></div>`;
   }
 
-  const unit = track?.unit || '%';
-  const bestPct = getNormalizedPct(best, track);
-  const launchPct = launch ? getNormalizedPct(launch, track) : null;
-  const bestStr = formatScore(best.score, unit);
-  const launchStr = launch && typeof launch.score === 'number' ? formatScore(launch.score, unit) : null;
-  const bestWho = best.method_name || best.model_display || '';
-
-  const barWidth = bestPct != null ? Math.max(4, Math.min(100, bestPct)) : 0;
-  const launchTick =
-    launchPct != null
-      ? `<span class="score-bar-launch-tick" style="left:${Math.max(0, Math.min(99, launchPct))}%" title="${escHtml(t('viz.launchBaseline'))}: ${escHtml(launchStr)}"></span>`
-      : '';
+  const titleParts = [
+    t(`saturation.pills.${safeSaturationTier(bm.saturationTier)}`),
+    track?.metric_label || '',
+    bestWho,
+  ].filter(Boolean);
 
   return `
-    <div class="score-range-cell" title="${escHtml(track?.metric_label || '')}${bestWho ? ' · ' + escHtml(bestWho) : ''}">
-      <div class="score-range-nums">
-        ${
-          launchStr
-            ? `<span class="score-launch">${escHtml(launchStr)}</span><span class="score-arrow">→</span>`
-            : `<span class="score-launch"></span>`
-        }
-        <span class="score-best">${escHtml(bestStr)}</span>
+    <div class="score-range-cell" title="${escHtml(titleParts.join(' · '))}">
+      <div class="sat-cell-head">
+        ${renderSaturationBadge(bm.saturationTier, true)}
+        ${pctReadout}
       </div>
-      ${
-        bestPct != null
-          ? `<div class="score-bar-track">
-               <div class="score-bar-fill ${bm.area}" style="width:${barWidth.toFixed(1)}%"></div>
-               ${launchTick}
-             </div>`
-          : ''
-      }
+      ${renderSaturationBar(bm)}
+      ${scoreLineHtml}
       ${bestWho ? `<span class="score-best-sub">${escHtml(bestWho)}</span>` : ''}
     </div>
   `;
@@ -1310,6 +1568,7 @@ function renderOverviewTable() {
   const hasAnyFilter =
     Boolean(state.overview.search.trim()) ||
     state.overview.domain !== 'all' ||
+    state.overview.saturation !== 'all' ||
     state.overview.stage !== 'all' ||
     state.overview.evaluator !== 'all' ||
     state.overview.openCodeData ||
@@ -1327,8 +1586,15 @@ function renderOverviewTable() {
     const key = btn.dataset.sort;
     const ind = btn.querySelector('.sort-ind');
     if (!ind) return;
-    if (key === state.overview.sortBy) {
-      ind.textContent = state.overview.sortDir === 'asc' ? '▲' : '▼';
+    const cur = state.overview.sort;
+    if (key === 'saturation' && (cur === 'tier-asc' || cur === 'sat-asc' || cur === 'sat-desc')) {
+      ind.textContent = cur === 'sat-desc' ? '▼' : '▲';
+    } else if (key === 'date' && (cur === 'date-desc' || cur === 'date-asc')) {
+      ind.textContent = cur === 'date-asc' ? '▲' : '▼';
+    } else if (key === 'citations' && (cur === 'citations-desc' || cur === 'citations-asc')) {
+      ind.textContent = cur === 'citations-asc' ? '▲' : '▼';
+    } else if (key === 'tested' && (cur === 'tested-desc' || cur === 'tested-asc')) {
+      ind.textContent = cur === 'tested-asc' ? '▲' : '▼';
     } else {
       ind.textContent = '';
     }
@@ -1369,6 +1635,9 @@ function renderOverviewTable() {
         : '';
 
       const dateDisplay = bm.release.date + (bm.release.isLegacy ? '†' : '');
+      const testedTitle = bm.testedCount
+        ? `${t('common.entriesCount', bm.testedCount)} · ${t('common.methodsCount', bm.methodCount)}`
+        : '';
 
       return `
         <tr class="is-clickable" data-open-inspector="${escHtml(bm.id)}">
@@ -1403,7 +1672,7 @@ function renderOverviewTable() {
             <span class="num-cell${bm.citationCount == null ? ' num-muted' : ''}">${bm.citationCount != null ? escHtml(formatNum(bm.citationCount)) : '—'}</span>
           </td>
           <td class="col-methods">
-            <span class="num-cell${bm.methodCount ? '' : ' num-muted'}">${bm.methodCount ? escHtml(formatNum(bm.methodCount)) : '—'}</span>
+            <span class="num-cell${bm.testedCount ? '' : ' num-muted'}"${testedTitle ? ` title="${escHtml(testedTitle)}"` : ''}>${bm.testedCount ? escHtml(formatNum(bm.testedCount)) : '—'}</span>
           </td>
           <td class="col-score">
             ${renderScoreCell(bm)}
@@ -1992,6 +2261,7 @@ function renderBenchmarkCanvas(container, bm) {
           <div class="pill-row">
             <span class="domain-badge ${bm.area}"><span class="domain-dot ${bm.area}"></span>${escHtml(domainLabel(bm.area))}</span>
             <span class="stage-badge ${escHtml(bm.evolution_role || 'frontier')}">${escHtml(stageLabel(bm.evolution_role))}</span>
+            ${renderSaturationBadge(bm.saturationTier, true)}
             <span class="mini-tag">${escHtml(t(`viz.status.${statusKey}`))}</span>
           </div>
           <h2 class="canvas-title">${escHtml(bm.name)}</h2>
@@ -2352,7 +2622,21 @@ function renderLatestView() {
       const dateStr = bm.release.date + (bm.release.isLegacy ? '†' : '');
       const arts = extractArtifacts(bm).slice(0, 3);
       const best = bm.eval?.best_recorded;
-      const unit = bm.eval?.primary_track?.unit || '%';
+      const track = bm.eval?.primary_track;
+      const unit = track?.unit || '%';
+      const isLower = track?.direction === 'lower';
+      const hasBest = best && typeof best.score === 'number' && Number.isFinite(best.score);
+      const hasPct = typeof bm.saturationPct === 'number' && Number.isFinite(bm.saturationPct);
+
+      const cardSatPct = hasPct
+        ? `<span class="sat-pct-readout">${escHtml(formatSaturationPct(bm.saturationPct))}${isLower ? ` <span class="sat-solved-tag">${escHtml(t('saturation.solvedTag'))}</span>` : ''}</span>`
+        : `<span class="sat-pct-readout is-muted">—</span>`;
+
+      const bestMetricHtml = hasBest
+        ? isLower
+          ? `<span class="native-dir-pill" title="${escHtml(t('saturation.nativeLowerHint'))}${track?.metric_label ? ' · ' + escHtml(track.metric_label) : ''}">↓ ${escHtml(formatScore(best.score, unit))}</span>`
+          : `<span>${escHtml(t('latest.bestLabel'))}: <strong>${escHtml(formatScore(best.score, unit))}</strong></span>`
+        : '';
 
       const artLinks = arts
         .map((a) => `<a class="art-chip" href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escHtml(t(`artifacts.${a.kind}`))}</a>`)
@@ -2371,10 +2655,17 @@ function renderLatestView() {
             <button type="button" data-open-inspector="${escHtml(bm.id)}">${escHtml(bm.name)}</button>
           </h3>
           <p class="bm-card-summary">${escHtml(sum)}</p>
+          <div class="bm-card-sat">
+            <div class="sat-cell-head">
+              ${renderSaturationBadge(bm.saturationTier, true)}
+              ${cardSatPct}
+            </div>
+            ${renderSaturationBar(bm)}
+          </div>
           <div class="bm-card-metrics">
             ${bm.citationCount != null ? `<span>${escHtml(t('table.citations'))}: <strong>${escHtml(formatNum(bm.citationCount))}</strong></span>` : ''}
-            ${best && typeof best.score === 'number' ? `<span>${escHtml(t('latest.bestLabel'))}: <strong>${escHtml(formatScore(best.score, unit))}</strong></span>` : ''}
-            ${bm.methodCount ? `<span>${escHtml(t('common.methodsCount', bm.methodCount))}</span>` : ''}
+            ${bestMetricHtml}
+            ${bm.testedCount ? `<span>${escHtml(t('common.entriesCount', bm.testedCount))}</span>` : ''}
           </div>
           <div class="bm-card-footer">
             <div class="artifact-chips">${artLinks}</div>
@@ -2525,6 +2816,7 @@ function renderInspector(id) {
   headerMeta.innerHTML = `
     <span class="domain-badge ${bm.area}"><span class="domain-dot ${bm.area}"></span>${escHtml(domainLabel(bm.area))}</span>
     <span class="stage-badge ${escHtml(bm.evolution_role || 'frontier')}">${escHtml(stageLabel(bm.evolution_role))}</span>
+    ${renderSaturationBadge(bm.saturationTier, true)}
     ${bm.isFlagship ? `<span class="stage-badge">${escHtml(t('common.flagship'))} ★</span>` : ''}
   `;
 
@@ -2604,6 +2896,10 @@ function renderInspector(id) {
       <a class="inspector-link-btn" href="${escHtml(notePath(bm.id, state.lang === 'zh' ? 'en' : 'zh'))}" target="_blank" rel="noopener noreferrer">${escHtml(state.lang === 'zh' ? t('inspector.readNoteEn') : t('inspector.readNoteZh'))} ↗</a>
       ${bm.hasResults ? `<a class="inspector-link-btn" href="${escHtml(rawResultPath(bm.id))}" target="_blank" rel="noopener noreferrer">${escHtml(t('artifacts.rawJson'))} ↗</a>` : ''}
       ${artButtons}
+    </div>
+
+    <div class="inspector-sat-strip">
+      ${renderScoreCell(bm)}
     </div>
 
     <div class="inspector-section">
@@ -2911,6 +3207,7 @@ function bindEvents() {
   document.getElementById('overview-reset')?.addEventListener('click', () => {
     state.overview.search = '';
     state.overview.domain = 'all';
+    state.overview.saturation = 'all';
     state.overview.stage = 'all';
     state.overview.evaluator = 'all';
     state.overview.openCodeData = false;
@@ -2920,11 +3217,22 @@ function bindEvents() {
     renderOverviewTable();
   });
 
+  document.getElementById('overview-sort')?.addEventListener('change', (e) => {
+    const val = e.target.value;
+    if (val) {
+      state.overview.sort = val;
+      renderOverviewTable();
+    }
+  });
+
   document.getElementById('overview-filters')?.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
     if (btn.dataset.filterDomain) {
       state.overview.domain = btn.dataset.filterDomain;
+      renderOverviewTable();
+    } else if (btn.dataset.filterSaturation) {
+      state.overview.saturation = btn.dataset.filterSaturation;
       renderOverviewTable();
     } else if (btn.dataset.filterStage) {
       state.overview.stage = btn.dataset.filterStage;
@@ -2942,12 +3250,18 @@ function bindEvents() {
   document.querySelector('#overview-table thead')?.addEventListener('click', (e) => {
     const btn = e.target.closest('.sort-btn');
     if (!btn?.dataset.sort) return;
-    const key = btn.dataset.sort;
-    if (state.overview.sortBy === key) {
-      state.overview.sortDir = state.overview.sortDir === 'desc' ? 'asc' : 'desc';
-    } else {
-      state.overview.sortBy = key;
-      state.overview.sortDir = 'desc';
+    const col = btn.dataset.sort;
+    const cur = state.overview.sort;
+    if (col === 'saturation') {
+      if (cur === 'tier-asc') state.overview.sort = 'sat-asc';
+      else if (cur === 'sat-asc') state.overview.sort = 'sat-desc';
+      else state.overview.sort = 'tier-asc';
+    } else if (col === 'date') {
+      state.overview.sort = cur === 'date-desc' ? 'date-asc' : 'date-desc';
+    } else if (col === 'citations') {
+      state.overview.sort = cur === 'citations-desc' ? 'citations-asc' : 'citations-desc';
+    } else if (col === 'tested') {
+      state.overview.sort = cur === 'tested-desc' ? 'tested-asc' : 'tested-desc';
     }
     renderOverviewTable();
   });
@@ -3162,7 +3476,7 @@ function bindEvents() {
     }
 
     const tag = document.activeElement?.tagName;
-    const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable;
+    const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable;
     if (isTyping) return;
 
     if (e.key === '/') {
@@ -3192,6 +3506,10 @@ async function init() {
   const params = new URLSearchParams(window.location.search);
   const initialTab = params.get('tab') || (window.location.hash ? window.location.hash.slice(1) : 'overview');
   const initialBm = params.get('benchmark');
+  const initialSat = params.get('saturation');
+  if (initialSat && SATURATION_TIERS.includes(initialSat)) {
+    state.overview.saturation = initialSat;
+  }
 
   const ok = await loadAllData();
   if (!ok) return;

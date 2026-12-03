@@ -22,8 +22,12 @@
         "id": "hall-lower-better",
         "family": "other",
         "label": "Hall (%, lower better)",
-        "unit": "score",
-        "direction": "higher"
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "EDR宿主、GPT-5.5写作、GPT-5.4-mini评判，100题微平均；默认指标接受部分支持，严格版另算。",

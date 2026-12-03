@@ -26,7 +26,7 @@
   <img alt="ClaimProbe primary-track score comparison chart (Hall (%, lower better))" src="../assets/charts/claimprobe-light.svg" width="100%" />
 </picture>
 
-<sub>Hall (%, lower better) · 7 recorded entries · Best recorded: 15.89 (Default) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/claimprobe.json)</sub>
+<sub>Hall (%, lower better) ↓ · 7 recorded entries · Best recorded: 5.02% (ClaimWriter) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/claimprobe.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

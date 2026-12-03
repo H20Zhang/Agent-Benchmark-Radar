@@ -160,6 +160,45 @@ class EvalV4ContractTests(unittest.TestCase):
             sum(1 for bm in benchmarks_map.values() if bm.get("has_chart")),
         )
 
+        valid_tiers = ("frontier", "climbing", "saturated", "unbounded")
+        sat_tiers = totals.get("saturation_tiers")
+        self.assertIsInstance(sat_tiers, dict)
+        self.assertEqual(set(sat_tiers.keys()), set(valid_tiers))
+        self.assertEqual(sum(sat_tiers.values()), 153)
+        self.assertEqual(sum(sat_tiers.values()), len(registry))
+
+        observed_tiers = {tier: 0 for tier in valid_tiers}
+        for bid, bm in benchmarks_map.items():
+            with self.subTest(benchmark=bid):
+                self.assertIn("saturation_pct", bm)
+                self.assertIn("saturation_tier", bm)
+                tier = bm["saturation_tier"]
+                pct = bm["saturation_pct"]
+                self.assertIn(tier, valid_tiers)
+                observed_tiers[tier] += 1
+                if tier == "unbounded":
+                    self.assertIsNone(pct)
+                else:
+                    self.assertIsInstance(pct, (int, float))
+                    self.assertGreaterEqual(pct, 0.0)
+                    self.assertLessEqual(pct, 100.0)
+                    if tier == "frontier":
+                        self.assertLess(pct, 50.0)
+                    elif tier == "climbing":
+                        self.assertGreaterEqual(pct, 50.0)
+                        self.assertLess(pct, 80.0)
+                    else:
+                        self.assertGreaterEqual(pct, 80.0)
+        self.assertEqual(sat_tiers, observed_tiers)
+
+        claimprobe = benchmarks_map.get("claimprobe")
+        self.assertIsInstance(claimprobe, dict)
+        self.assertEqual(
+            (claimprobe.get("primary_track") or {}).get("direction"),
+            "lower",
+        )
+        self.assertIsNotNone(claimprobe.get("saturation_pct"))
+
     def test_render_benchmark_charts_check_and_all_svgs_valid(self) -> None:
         env = {**os.environ, "PYTHON": sys.executable}
         proc = subprocess.run(
@@ -277,6 +316,52 @@ class EvalV4ContractTests(unittest.TestCase):
                         continue
                     resolved = (page.parent / asset_ref).resolve()
                     self.assertTrue(resolved.is_file(), f"Broken embedded image {asset_ref} in {rel}")
+
+    def test_timeline_pages_exist_pure_lf_and_valid_recent_blocks(self) -> None:
+        if str(ROOT / "scripts") not in sys.path:
+            sys.path.insert(0, str(ROOT / "scripts"))
+        from readme_contract import validate_timeline
+
+        timeline_pages = ("library/timeline.md", "library/timeline.en.md")
+        texts: dict[str, str] = {}
+        for rel in timeline_pages:
+            page = ROOT / rel
+            with self.subTest(page=rel):
+                self.assertTrue(page.is_file(), f"Missing timeline page: {rel}")
+                raw = page.read_bytes()
+                self.assertTrue(len(raw) > 0, f"Empty timeline page: {rel}")
+                self.assertNotIn(b"\r\n", raw, f"CRLF detected in {rel}")
+                text = raw.decode("utf-8")
+                texts[rel] = text
+                self.assertEqual(1, text.count("<!-- TABLE-FIRST:RECENT:START -->"))
+                self.assertEqual(1, text.count("<!-- TABLE-FIRST:RECENT:END -->"))
+                anchors = set(ANCHOR_RE.findall(text))
+                visible = re.sub(r"<!--[\s\S]*?-->", "", text)
+                for target in LINK_RE.findall(visible):
+                    if target.startswith(("http://", "https://", "mailto:")):
+                        continue
+                    if target.startswith("#"):
+                        self.assertIn(target[1:], anchors, f"Broken anchor {target} in {rel}")
+                        continue
+                    file_part = target.split("#", 1)[0].split("?", 1)[0]
+                    if file_part:
+                        resolved = (page.parent / file_part).resolve()
+                        self.assertTrue(resolved.exists(), f"Broken local link {target} in {rel}")
+                for asset_ref in PICTURE_SRC_RE.findall(text):
+                    if asset_ref.startswith(("http://", "https://", "data:")):
+                        continue
+                    resolved = (page.parent / asset_ref).resolve()
+                    self.assertTrue(resolved.is_file(), f"Broken embedded image {asset_ref} in {rel}")
+
+        registry = json.loads((ROOT / "data/benchmarks.json").read_text(encoding="utf-8"))
+        self.assertEqual(
+            [],
+            validate_timeline(
+                texts["library/timeline.md"],
+                texts["library/timeline.en.md"],
+                registry,
+            ),
+        )
 
 
 if __name__ == "__main__":

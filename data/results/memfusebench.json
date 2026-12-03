@@ -23,7 +23,11 @@
         "family": "quality",
         "label": "Overall checklist score",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
       },
       "conditions": {
         "zh": "357题逐题平均0–1；Fusion为71题。有限检索组20条、全上下文不限该条数；token为整个评测构建/推断量，不是每题费用，横杠为未报告或不适用。",

@@ -23,7 +23,11 @@
         "family": "other",
         "label": "Average",
         "unit": "score",
-        "direction": "higher"
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
       },
       "conditions": {
         "zh": "论文百分制质量分，不是二元成功率。固定Gemini回答器；平均列在数值上对应四类等权，而非1050例合并准确率。记忆预算未明确匹配。 表中四类分别350、350、150、200例，共1050例。",

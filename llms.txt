@@ -4,8 +4,10 @@
 
 ## Core Files & Guides
 
-- [README.md](README.md): Primary English reading surface (recent 6-month timeline + complete area tables)
-- [README.zh-CN.md](README.zh-CN.md): Primary Chinese reading surface (近六个月时间线 + 全量领域分表)
+- [README.md](README.md): Primary English reading surface (flagship SOTA overview + saturation-grouped complete area tables)
+- [README.zh-CN.md](README.zh-CN.md): Primary Chinese reading surface (核心基准总览 + 饱和度分层全量领域分表)
+- [library/timeline.en.md](library/timeline.en.md): Recent 6-month chronological release timeline grouped by month (EN)
+- [library/timeline.md](library/timeline.md): Recent 6-month chronological release timeline grouped by month (ZH)
 - [library/README.en.md](library/README.en.md): Complete chronological and area library (EN)
 - [library/README.md](library/README.md): Complete chronological and area library (ZH)
 - [library/evaluation-recipes.en.md](library/evaluation-recipes.en.md): 15 claim-bounded evaluation recipes (EN)

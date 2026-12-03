@@ -104,6 +104,7 @@ CURATED_FLAGSHIP_SEEDS: dict[str, list[str]] = {
 
 NUM_RE = re.compile(r"[-+]?\d+(?:\.\d+)?")
 SLUG_RE = re.compile(r"[^a-z0-9]+")
+SATURATION_TIERS: tuple[str, ...] = ("frontier", "climbing", "saturated", "unbounded")
 
 
 def _slug(value: str) -> str:
@@ -118,7 +119,13 @@ def _normalize_pct(score: float, metric: dict, all_scores: list[float]) -> float
     label = str(metric.get("label") or "").strip().casefold()
     family = str(metric.get("family") or "").strip().casefold()
 
-    if isinstance(rng, list) and len(rng) == 2 and rng[1] > rng[0]:
+    if (
+        isinstance(rng, (list, tuple))
+        and len(rng) == 2
+        and isinstance(rng[0], (int, float))
+        and isinstance(rng[1], (int, float))
+        and rng[1] > rng[0]
+    ):
         lo, hi = float(rng[0]), float(rng[1])
         if lo == 0.0 and hi == 100.0:
             return round(float(score), 2)
@@ -154,6 +161,27 @@ def _normalize_pct(score: float, metric: dict, all_scores: list[float]) -> float
         if all(0.0 <= s <= 100.0 for s in all_scores) and max(all_scores) > 1.0:
             return round(float(score), 2)
     return None
+
+
+def _compute_saturation(best_recorded: dict | None, direction: str) -> tuple[float | None, str]:
+    if not isinstance(best_recorded, dict) or best_recorded.get("normalized_pct") is None:
+        return None, "unbounded"
+    norm = float(best_recorded["normalized_pct"])
+    if not math.isfinite(norm):
+        return None, "unbounded"
+    if direction == "lower":
+        sat = round(max(0.0, min(100.0, 100.0 - norm)), 2)
+    else:
+        sat = round(max(0.0, min(100.0, norm)), 2)
+    if sat == 0.0:
+        sat = 0.0
+    if sat < 50.0:
+        tier = "frontier"
+    elif sat < 80.0:
+        tier = "climbing"
+    else:
+        tier = "saturated"
+    return sat, tier
 
 
 def _is_better(candidate: float, current: float, direction: str) -> bool:
@@ -301,6 +329,7 @@ def build_eval_summary(root: Path) -> dict:
         rset = result_sets.get(bid)
 
         if not rset:
+            sat_pct, sat_tier = _compute_saturation(None, "higher")
             bm_summaries[bid] = {
                 "id": bid,
                 "name": item["name"],
@@ -319,6 +348,8 @@ def build_eval_summary(root: Path) -> dict:
                 "source_kinds": [],
                 "launch_baseline": None,
                 "best_recorded": None,
+                "saturation_pct": sat_pct,
+                "saturation_tier": sat_tier,
                 "sota_by_group": {},
                 "sota_by_model": {},
             }
@@ -480,6 +511,22 @@ def build_eval_summary(root: Path) -> dict:
         elif not isinstance(p_label, dict):
             p_label = {"zh": primary_track.get("track_id", ""), "en": primary_track.get("track_id", "")}
 
+        best_recorded = (
+            {
+                "score": best["score"],
+                "normalized_pct": best["normalized_pct"],
+                "method_name": best["method_name"],
+                "model_display": best["model_display"],
+                "model_id": best["model_id"],
+                "source": best["source"],
+                "date": best["date"],
+                "source_kind": best["source_kind"],
+            }
+            if best
+            else None
+        )
+        sat_pct, sat_tier = _compute_saturation(best_recorded, direction)
+
         bm_summaries[bid] = {
             "id": bid,
             "name": item["name"],
@@ -506,18 +553,9 @@ def build_eval_summary(root: Path) -> dict:
             "unique_models": len(all_model_ids),
             "source_kinds": sorted(all_source_kinds),
             "launch_baseline": launch_baseline,
-            "best_recorded": {
-                "score": best["score"],
-                "normalized_pct": best["normalized_pct"],
-                "method_name": best["method_name"],
-                "model_display": best["model_display"],
-                "model_id": best["model_id"],
-                "source": best["source"],
-                "date": best["date"],
-                "source_kind": best["source_kind"],
-            }
-            if best
-            else None,
+            "best_recorded": best_recorded,
+            "saturation_pct": sat_pct,
+            "saturation_tier": sat_tier,
             "sota_by_group": sota_by_group,
             "sota_by_model": sota_by_model,
         }
@@ -559,6 +597,19 @@ def build_eval_summary(root: Path) -> dict:
         )
     methods_out.sort(key=lambda m: (-m["benchmark_count"], m["name"].casefold(), m["id"]))
 
+    saturation_tiers: dict[str, int] = {tier: 0 for tier in SATURATION_TIERS}
+    saturation_by_area: dict[str, dict[str, int]] = {
+        area: {tier: 0 for tier in SATURATION_TIERS}
+        for area in CURATED_FLAGSHIP_SEEDS
+    }
+    for b in bm_summaries.values():
+        tier = b["saturation_tier"]
+        saturation_tiers[tier] += 1
+        area_buckets = saturation_by_area.setdefault(
+            b["area"], {t: 0 for t in SATURATION_TIERS}
+        )
+        area_buckets[tier] += 1
+
     return {
         "schema_version": 4,
         "generated_from_scan": freshness["discovery_scan_at"],
@@ -570,6 +621,8 @@ def build_eval_summary(root: Path) -> dict:
             "total_entries": total_entries,
             "unique_models": len(models_out),
             "unique_methods": len(methods_out),
+            "saturation_tiers": saturation_tiers,
+            "saturation_by_area": saturation_by_area,
         },
         "matrix_groups": matrix_groups,
         "flagship_ids": flagship_ids,

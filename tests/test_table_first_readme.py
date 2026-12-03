@@ -1,7 +1,9 @@
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 
 
 class TableFirstReadmeContractTest(unittest.TestCase):
@@ -35,18 +37,17 @@ class TableFirstReadmeContractTest(unittest.TestCase):
         for language, text in self.readmes.items():
             with self.subTest(language=language):
                 for label in (
-                    "TABLE-FIRST:RECENT",
                     "TABLE-FIRST:AREA:agent-memory",
                     "TABLE-FIRST:AREA:rag",
                     "TABLE-FIRST:AREA:data-agent",
                 ):
                     block = self._block(text, label)
-                    expected_columns = 4 if label == "TABLE-FIRST:RECENT" else 5
                     for line in block.splitlines():
-                        visible = line.split("<!--", 1)[0].strip()
-                        if visible.startswith("|") and visible.endswith("|"):
+                        visible = HTML_COMMENT_RE.sub("", line).strip()
+                        if visible.startswith("|"):
+                            self.assertTrue(visible.endswith("|"), (language, label, line))
                             self.assertEqual(
-                                expected_columns,
+                                6,
                                 len(visible.split("|")[1:-1]),
                                 (language, label, line),
                             )
@@ -54,6 +55,25 @@ class TableFirstReadmeContractTest(unittest.TestCase):
                     self.assertNotIn("带来的变化", block)
                     self.assertNotIn("What changed", block)
                     self.assertNotIn("Why it changed the question", block)
+
+        for rel in ("library/timeline.md", "library/timeline.en.md"):
+            with self.subTest(timeline=rel):
+                path = ROOT / rel
+                self.assertTrue(path.is_file(), f"Missing timeline hub: {rel}")
+                block = self._block(path.read_text(encoding="utf-8"), "TABLE-FIRST:RECENT")
+                for line in block.splitlines():
+                    visible = HTML_COMMENT_RE.sub("", line).strip()
+                    if visible.startswith("|"):
+                        self.assertTrue(visible.endswith("|"), (rel, "TABLE-FIRST:RECENT", line))
+                        self.assertEqual(
+                            6,
+                            len(visible.split("|")[1:-1]),
+                            (rel, "TABLE-FIRST:RECENT", line),
+                        )
+                self.assertNotIn("相较以往", block)
+                self.assertNotIn("带来的变化", block)
+                self.assertNotIn("What changed", block)
+                self.assertNotIn("Why it changed the question", block)
 
     def test_each_map_area_has_an_accessible_capability_map(self):
         sections = (
@@ -63,7 +83,7 @@ class TableFirstReadmeContractTest(unittest.TestCase):
         )
         for filename in self.readmes:
             suffix = ".en" if filename == "README.md" else ""
-            text = (ROOT / f"docs/reading-guide{suffix}.md").read_text()
+            text = (ROOT / f"docs/reading-guide{suffix}.md").read_text(encoding="utf-8")
             for area, start_anchor, end_anchor in sections:
                 with self.subTest(filename=filename, area=area):
                     start = text.index(f'<a id="{start_anchor}"></a>')
@@ -86,6 +106,7 @@ class TableFirstReadmeContractTest(unittest.TestCase):
     def test_complete_area_tables_remain_in_main_readme(self):
         for language, text in self.readmes.items():
             with self.subTest(language=language):
+                self.assertNotIn("TABLE-FIRST:RECENT:START", text)
                 before_library = text[: text.index('<a id="library"></a>')]
                 for area in ("agent-memory", "rag", "data-agent"):
                     self.assertIn(f"TABLE-FIRST:AREA:{area}:START", before_library)

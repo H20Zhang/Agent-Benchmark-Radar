@@ -59,6 +59,7 @@ const primary=x=>x.artifacts.paper||x.artifacts.project||x.artifacts.code||x.art
 const note=(x,lang,prefix='')=>`${prefix}benchmarks/${x.id}${lang==='en'?'.en':''}.md`;
 const modelMatrixFile=(lang,prefix='')=>`${prefix}matrix/model-x-benchmark${lang==='zh'?'.zh-CN':''}.md`;
 const adoptionFile=(lang,prefix='')=>`${prefix}matrix/method-adoption${lang==='zh'?'.zh-CN':''}.md`;
+const timelineFile=(lang,prefix='')=>`${prefix}library/timeline${lang==='en'?'.en':''}.md`;
 const summary=(x,lang)=>lang==='zh'?chinese.get(x.id):x.summary;
 const block=(name,body)=>`<!-- ${name}:START -->\n\n${body.trim()}\n\n<!-- ${name}:END -->`;
 const anchor=id=>`<a id="${id}"></a>`;
@@ -70,8 +71,24 @@ const openExecutableRecords=chronological(
   records.filter(x=>x.artifacts?.code&&x.artifacts?.data&&(x.facet_assignments?.evaluator||[]).some(e=>e==='executable'||e==='deterministic')),
 );
 const withGroupCount=records.filter(x=>Object.keys(evalBenchmarks[x.id]?.sota_by_group||{}).length>0).length;
-const flagshipIds=areas.flatMap(a=>(evalSummary.flagship_ids?.[a]||[]).slice(0,8)).filter(id=>byId.has(id));
+const recentItems=chronological(records).filter(x=>inReleaseWindow(x,period.recent));
 const enCount=(n,singular,plural)=>`${n} ${n===1?singular:plural}`;
+const tierOrder=['frontier','climbing','saturated','unbounded'];
+const validTiers=new Set(tierOrder);
+const tierHeadings={
+  en:{
+    frontier:'🔵 Frontier / Open Headroom (<50%)',
+    climbing:'🟡 Active Climb (50–80%)',
+    saturated:'🔴 Near-Saturated (≥80%)',
+    unbounded:'⚪ Unbounded Metric / Protocol-Only',
+  },
+  zh:{
+    frontier:'🔵 前沿未解（<50%）',
+    climbing:'🟡 活跃攻坚（50–80%）',
+    saturated:'🔴 近饱和（≥80%）',
+    unbounded:'⚪ 无界指标 / 纯协议',
+  },
+};
 
 function trunc(str,maxLen=18) {
   const s=String(str??'').replace(/\s+/g,' ').trim();
@@ -112,14 +129,55 @@ function bestAttribution(best,maxMethod=18,maxModel=16) {
   if(hasMethod) return trunc(m,maxMethod+maxModel);
   return trunc(m||'Direct',maxMethod+maxModel);
 }
-function saturationBar(ev) {
+function hasBenchmarkChart(ev) {
+  return (
+    ev?.has_chart===true&&
+    Boolean(ev.primary_track)&&
+    Array.isArray(ev.primary_track.entries)&&
+    ev.primary_track.entries.some(e=>e&&typeof e.score==='number'&&Number.isFinite(e.score))
+  );
+}
+function getSaturationPct(ev) {
+  if(!ev) return null;
+  if(Object.prototype.hasOwnProperty.call(ev,'saturation_pct')) {
+    return typeof ev.saturation_pct==='number'&&Number.isFinite(ev.saturation_pct)
+      ? Math.max(0,Math.min(100,ev.saturation_pct))
+      : null;
+  }
   const pct=ev?.best_recorded?.normalized_pct;
-  if(typeof pct!=='number'||!Number.isFinite(pct)) return '—';
-  const clamped=Math.max(0,Math.min(100,pct));
+  if(typeof pct!=='number'||!Number.isFinite(pct)) return null;
+  const raw=ev?.primary_track?.direction==='lower'?100-pct:pct;
+  return Math.max(0,Math.min(100,raw));
+}
+function getSaturationTier(ev) {
+  if(ev?.saturation_tier&&validTiers.has(ev.saturation_tier)) return ev.saturation_tier;
+  const pct=getSaturationPct(ev);
+  if(pct===null) return 'unbounded';
+  if(pct<50) return 'frontier';
+  if(pct<80) return 'climbing';
+  return 'saturated';
+}
+function countTiers(items) {
+  const counts={frontier:0,climbing:0,saturated:0,unbounded:0};
+  for(const x of items) {
+    const t=getSaturationTier(evalBenchmarks[x.id]);
+    counts[t]=(counts[t]||0)+1;
+  }
+  return counts;
+}
+function saturationCell(ev,lang) {
+  const zh=lang==='zh';
+  const satPct=getSaturationPct(ev);
+  const tier=getSaturationTier(ev);
+  if(typeof satPct!=='number'||!Number.isFinite(satPct)) return '⚪ —';
+  const clamped=Math.max(0,Math.min(100,satPct));
   const filled=Math.round(clamped/10);
   const bar='▓'.repeat(filled)+'░'.repeat(10-filled);
-  const arrow=ev?.primary_track?.direction==='lower'?' ↓':'';
-  return `\`${bar}\` ${Math.round(clamped)}%${arrow}`;
+  const tierDot=tier==='frontier'?'🔵':tier==='climbing'?'🟡':'🔴';
+  if(ev?.primary_track?.direction==='lower'&&ev?.best_recorded) {
+    return `${tierDot} \`${bar}\` **${Math.round(clamped)}%**<br><sub>🛡️ ${zh?'已解/防御':'solved'} (${fmtScore(ev.best_recorded.score,ev.primary_track?.unit||'')} ↓)</sub>`;
+  }
+  return `${tierDot} \`${bar}\` **${Math.round(clamped)}%**`;
 }
 function sourceKindBadges(kinds,lang) {
   const labels=sourceKindLabels[lang]||sourceKindLabels.en;
@@ -146,12 +204,87 @@ function resources(x,lang) {
     return `[${icon} ${text}](${x.artifacts[key]})`;
   }).join(' · ')||'—';
 }
-function identity(x,lang,prefix='') { return `[${clean(x.name)}](${note(x,lang,prefix)}) <!-- benchmark-id:${x.id} -->`; }
-function dateLegend(lang) {
-  return lang==='zh'
-    ? '> [!NOTE]\n> 日期链接到来源。**†** 为首发时间待核验的历史记录；仅有月份时不补造日期。'
-    : '> [!NOTE]\n> Dates link to sources. **†** marks a historical date, not a verified first release; month-only dates retain their precision.';
+function compactResources(x,lang,prefix='',ev=null) {
+  const icons={paper:'📄',code:'💻',data:'📦',project:'🌐',leaderboard:'🏆'};
+  const seen=new Set();
+  const parts=[];
+  for(const [key,baseIcon] of Object.entries(icons)) {
+    const url=x.artifacts?.[key];
+    if(!url||seen.has(url)) continue;
+    seen.add(url);
+    let icon=baseIcon;
+    if(key==='paper') {
+      try {
+        const u=new URL(url);
+        if((u.hostname==='github.com'&&!/\.pdf$/i.test(u.pathname))||u.hostname==='huggingface.co') icon='📦';
+      } catch {}
+    }
+    parts.push(`[${icon}](${url})`);
+  }
+  if(hasBenchmarkChart(ev)) {
+    parts.push(`[📊](${prefix}assets/charts/${x.id}-light.svg)`);
+  }
+  return parts.join(' ')||'—';
 }
+function scorecardHeader(lang) {
+  return lang==='zh'
+    ? '| Benchmark & 核心考察 | 发布 & 阶段 | 资料 & 引用 | 被测广度 | 进展（首发 → 当前最佳） | 饱和度 |\n|---|---|---|---|---|---|'
+    : '| Benchmark & Summary | Release & Eval | Artifacts & Cites | Tested | Recorded Best (Model / Method) | Saturation |\n|---|---|---|---|---|---|';
+}
+function scorecardRow(x,lang,{prefix='',showDomain=false}={}) {
+  const zh=lang==='zh', ev=evalBenchmarks[x.id];
+  const newMark=inReleaseWindow(x,period.recent)?' 🆕':'';
+  const domainPrefix=showDomain?`${short[lang][x.area]} · `:'';
+  const col1=`[**${clean(x.name)}**](${note(x,lang,prefix)}) <!-- benchmark-id:${x.id} -->${newMark}<br><sub>${domainPrefix}${clean(summary(x,lang))}</sub>`;
+
+  const rIcon=roleEmoji[x.evolution_role]||'🔭';
+  const primaryEval=x.facet_assignments?.evaluator?.[0];
+  const stageEval=primaryEval?(evalShort[lang][primaryEval]||primaryEval):(roleShort[lang][x.evolution_role]||x.evolution_role||(zh?'前沿':'Frontier'));
+  const col2=`${dateCell(x,lang)}<br><sub>${rIcon} ${clean(stageEval)}</sub>`;
+
+  const c=x.citations;
+  const cite=c?.status==='ok'?`[${c.count.toLocaleString('en-US')}](${c.url})`:'—';
+  const col3=`${compactResources(x,lang,prefix,ev)}<br><sub>📚 ${cite}</sub>`;
+
+  let col4='—';
+  if(ev&&ev.entry_count>0) {
+    const top=zh?`${ev.entry_count} 条`:enCount(ev.entry_count,'entry','entries');
+    let sub='';
+    if(ev.unique_models>0) sub=`<br><sub>${zh?`${ev.unique_models} 模型`:enCount(ev.unique_models,'model','models')}</sub>`;
+    else if(ev.source_kinds?.length) sub=`<br><sub>${sourceKindBadges(ev.source_kinds,lang)}</sub>`;
+    col4=`${top}${sub}`;
+  }
+
+  let col5='—';
+  if(ev?.best_recorded) {
+    const best=ev.best_recorded;
+    const unit=ev.primary_track?.unit||'';
+    const range=ev.primary_track?.range;
+    const dir=ev.primary_track?.direction||'higher';
+    const lb=ev.launch_baseline;
+    let prefixStr='';
+    if(
+      lb&&
+      typeof lb.score==='number'&&
+      Number.isFinite(lb.score)&&
+      typeof best.score==='number'&&
+      Number.isFinite(best.score)&&
+      Math.abs(lb.score-best.score)>1e-6&&
+      (!Array.isArray(range)||(lb.score>=range[0]&&lb.score<=range[1]))
+    ) {
+      prefixStr=`${fmtScore(lb.score,unit)} → `;
+    }
+    const attr=bestAttribution(best,18,16);
+    const attrLink=best.source?`[${cleanLinkLabel(attr)}](${safeHref(best.source)})`:clean(attr);
+    const metricLabel=trunc(ev.primary_track?.metric_label||'',22);
+    const metricPart=metricLabel?` · ${clean(metricLabel)}`:'';
+    col5=`${prefixStr}**${fmtScore(best.score,unit)}${dir==='lower'?' ↓':''}**<br><sub>${attrLink}${metricPart}</sub>`;
+  }
+
+  const col6=saturationCell(ev,lang);
+  return `| ${col1} | ${col2} | ${col3} | ${col4} | ${col5} | ${col6} |`;
+}
+function identity(x,lang,prefix='') { return `[${clean(x.name)}](${note(x,lang,prefix)}) <!-- benchmark-id:${x.id} -->`; }
 function pictureWithPrefix(name,lang,alt,prefix='') {
   return `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="${prefix}assets/${name}-${lang}-dark.svg" />\n  <source media="(prefers-color-scheme: light)" srcset="${prefix}assets/${name}-${lang}-light.svg" />\n  <img alt="${alt}" src="${prefix}assets/${name}-${lang}-light.svg" width="100%" />\n</picture>`;
 }
@@ -165,7 +298,7 @@ function intro(lang) {
     ? `[![English](https://img.shields.io/badge/Language-English-0F172A?style=flat-square&labelColor=334155)](README.md)`
     : `[![简体中文](https://img.shields.io/badge/Language-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0F172A?style=flat-square&labelColor=334155)](README.zh-CN.md)`;
   const countBadge=`[![Benchmarks](https://img.shields.io/badge/Benchmarks-${records.length}-4F46E5?style=flat-square&labelColor=1E293B)](#all-benchmarks)`;
-  const scanBadgeMd=`[![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-${scanBadge}-0D9488?style=flat-square&labelColor=1E293B)](#release-timeline)`;
+  const scanBadgeMd=`[![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-${scanBadge}-0D9488?style=flat-square&labelColor=1E293B)](${timelineFile(lang)})`;
   const ciBadge=`[![Validate](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml/badge.svg)](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml)`;
   const exportTarget=has('exports/benchmarks.bib')?'exports/benchmarks.bib':'#reading-paths';
   const exportBadge=`[![Exports](https://img.shields.io/badge/Exports-BibTeX%20%7C%20CSV%20%7C%20llms.txt-D97706?style=flat-square&labelColor=1E293B)](${exportTarget})`;
@@ -179,43 +312,27 @@ function intro(lang) {
     ? 'Agent Benchmark Radar 领域分布、年度月度发布节奏与证据覆盖概览'
     : 'Agent Benchmark Radar domain balance, yearly release cadence, and evidence coverage overview';
 
-  const navPrimary=[
-    zh?'[核心基准总览](#flagship-overview)':'[Flagship overview](#flagship-overview)',
-    zh?'[近期时间轴](#release-timeline)':'[Recent timeline](#release-timeline)',
-    ...areas.map(a=>`[${names[a]} (${records.filter(x=>x.area===a).length})](#registry-${suffix[a]})`),
-  ].join(' · ');
+  const navPrimary=areas
+    .map(a=>`[${dot[a]} ${names[a]} (${records.filter(x=>x.area===a).length})](#registry-${suffix[a]})`)
+    .join(' · ');
 
   const navSecondary=zh
     ? [
+        `[近 6 月时间轴 (${recentItems.length})](${timelineFile('zh')})`,
         `[模型 × 基准矩阵](${modelMatrixFile('zh')})`,
         `[论文方法图谱](${adoptionFile('zh')})`,
         `[多维标签索引](library/by-facet.md)`,
-        `[评测组合](library/evaluation-recipes.md)`,
         `[研究空缺与谱系](docs/opportunities.md)`,
         `[交互式看板](explorer/README.md)`,
       ].join(' · ')
     : [
+        `[Last 6m Timeline (${recentItems.length})](${timelineFile('en')})`,
         `[Model × Benchmark](${modelMatrixFile('en')})`,
         `[Method Adoption](${adoptionFile('en')})`,
         `[Facet Index](library/by-facet.en.md)`,
-        `[Eval Recipes](library/evaluation-recipes.en.md)`,
         `[Opportunities](docs/opportunities.en.md)`,
         `[Interactive Explorer](explorer/README.md)`,
       ].join(' · ');
-
-  const quickExports=[
-    optLink('**BibTeX**','exports/benchmarks.bib'),
-    optLink('**CSV**','exports/benchmarks.csv'),
-    optLink('**llms.txt**','llms.txt'),
-  ].join(' · ');
-
-  const quickStart=zh
-    ? `| 🏆 核心基准与 SOTA | 🧩 模型 × 基准矩阵 | 🔬 论文方法与进展 | 🧭 交互看板与导出 |
-|---|---|---|---|
-| 直看下方[**${flagshipIds.length} 个旗舰基准总览**](#flagship-overview)与模型热力图，快速把握三领域进度与饱和度 | 查阅[**完整模型 × 基准矩阵**](${modelMatrixFile('zh')})（${withGroupCount} 基准 × ${matrixGroups.length} 模型族 · ${evalTotals.unique_models} 独立模型） | 浏览[**论文方法采用图谱**](${adoptionFile('zh')})（${evalTotals.benchmarks_with_results} 基准 · ${evalTotals.total_entries} 条成绩 · ${evalTotals.unique_methods} 种方法） | 启动[**零构建交互式看板**](explorer/README.md)，或一键获取 ${quickExports} |`
-    : `| 🏆 Flagship & SOTA | 🧩 Model × Benchmark | 🔬 Methods & Progress | 🧭 Explorer & Exports |
-|---|---|---|---|
-| Scan the [**${flagshipIds.length} flagship benchmarks**](#flagship-overview) & SOTA heatmap below for scores and saturation | Open the [**Model × Benchmark Matrix**](${modelMatrixFile('en')}) (${withGroupCount} benchmarks × ${matrixGroups.length} model families · ${evalTotals.unique_models} models) | Explore the [**Method Adoption Atlas**](${adoptionFile('en')}) (${evalTotals.benchmarks_with_results} benchmarks · ${evalTotals.total_entries} entries · ${evalTotals.unique_methods} methods) | Launch the [**zero-build Explorer**](explorer/README.md), or pull ${quickExports} |`;
 
   return `${anchor('top')}
 
@@ -232,16 +349,14 @@ ${ciBadge}
 ${exportBadge}
 ${contribBadge}
 
-${zh?'按时间与领域查找 Agent 评测基准，直接进入论文、代码与双语评测解读。':'Find agent benchmarks by date and research area, with direct links to papers, code, and bilingual evaluation notes.'}
+${zh?'按饱和度、领域与发布时间追踪 Agent 评测基准，直达论文、代码、成绩进展与双语解读。':'Track agent benchmarks by saturation, domain, and release date, with direct links to papers, code, scores, and bilingual notes.'}
 
-${zh?'[English](README.md) · **简体中文**':'**English** · [简体中文](README.zh-CN.md)'} · **${records.length} ${zh?'个基准':'benchmarks'}** · ${zh?'发现扫描':'Discovery scan'} **${period.asOf}**
+**${records.length} ${zh?'个基准':'benchmarks'}** · ${zh?'发现扫描':'Discovery scan'} **${period.asOf}**
 
 ${navPrimary}<br />
 ${navSecondary}
 
 </div>
-
-${quickStart}
 
 <div align="center">
 
@@ -249,7 +364,7 @@ ${pictureWithPrefix('overview',lang,overviewAlt)}
 
 </div>
 
-${zh?'名称链接到双语解读；论文、代码和数据可直接访问。':'Names open bilingual reading notes; papers, code, and datasets are directly accessible.'}`;
+${zh?'名称直达双语解读；饱和度条按各基准主可比轨道的原生指标计算。':'Names open bilingual reading notes; saturation bars track each benchmark\'s primary comparable metric.'}`;
 }
 function flagshipOverview(lang) {
   const zh=lang==='zh';
@@ -257,64 +372,37 @@ function flagshipOverview(lang) {
     ? 'Agent Benchmark Radar 模型家族 × 旗舰基准 SOTA 热力矩阵'
     : 'Agent Benchmark Radar model family by flagship benchmark SOTA heatmap';
   const hubLinks=zh
-    ? `[完整模型 × 基准矩阵 →](${modelMatrixFile('zh')}) · [论文方法图谱与图表 →](${adoptionFile('zh')}) · [启动交互式看板 →](explorer/README.md)`
-    : `[Full Model × Benchmark Matrix →](${modelMatrixFile('en')}) · [Method Adoption & Charts →](${adoptionFile('en')}) · [Launch Interactive Explorer →](explorer/README.md)`;
-
-  const rows=flagshipIds.map(id=>{
-    const x=byId.get(id), ev=evalBenchmarks[id];
-    const rIcon=roleEmoji[x.evolution_role]||'🔭';
-    const primaryEval=x.facet_assignments?.evaluator?.[0];
-    const stageEval=primaryEval?(evalShort[lang][primaryEval]||primaryEval):(roleShort[lang][x.evolution_role]||x.evolution_role);
-    let evalCell='—';
-    if(ev&&ev.entry_count>0){
-      evalCell=zh
-        ? `${ev.entry_count} 条${ev.unique_models>0?` / ${ev.unique_models} 模型`:''}`
-        : `${enCount(ev.entry_count,'entry','entries')}${ev.unique_models>0?` / ${enCount(ev.unique_models,'model','models')}`:''}`;
-    }
-    let bestCell='—';
-    if(ev?.best_recorded){
-      const best=ev.best_recorded;
-      const unit=ev.primary_track?.unit||'';
-      const range=ev.primary_track?.range;
-      const lb=ev.launch_baseline;
-      let prefix='';
-      if(lb&&typeof lb.score==='number'&&Number.isFinite(lb.score)&&Math.abs(lb.score-best.score)>1e-6){
-        const sameScale=!Array.isArray(range)||(lb.score>=range[0]&&lb.score<=range[1]);
-        if(sameScale) prefix=`${fmtScore(lb.score,unit)} → `;
-      }
-      const attr=bestAttribution(best,18,16);
-      const attrLink=best.source?`[${cleanLinkLabel(attr)}](${safeHref(best.source)})`:clean(attr);
-      bestCell=`${prefix}**${fmtScore(best.score,unit)}** (${attrLink})`;
-    }
-    return `| [**${clean(x.name)}**](${note(x,lang)})<br><sub>${short[lang][x.area]}</sub> | ${rIcon} ${clean(stageEval)} | ${resources(x,lang)} | ${evalCell} | ${bestCell} | ${saturationBar(ev)} |`;
-  });
+    ? `[完整模型 × 基准矩阵 (${withGroupCount} × ${matrixGroups.length}) →](${modelMatrixFile('zh')}) · [论文方法采用与进展 →](${adoptionFile('zh')}) · [启动交互式看板 →](explorer/README.md)`
+    : `[Full Model × Benchmark Matrix (${withGroupCount} × ${matrixGroups.length}) →](${modelMatrixFile('en')}) · [Paper / Method Adoption & Progress →](${adoptionFile('en')}) · [Launch Interactive Explorer →](explorer/README.md)`;
 
   return `${anchor('flagship-overview')}
-## ${zh?'核心基准总览与模型 SOTA':'Flagship Overview & Model SOTA'}
-
-${zh?`精选三领域共 **${flagshipIds.length} 个旗舰基准**（每领域 8 项），呈现主轨道已记录最佳成绩、被测覆盖度与原生指标饱和度（🏛️ 奠基 · ↗ 过渡 · 🔭 前沿）。`:`Curated **${flagshipIds.length} flagship benchmarks** (top 8 per domain) tracking primary-track recorded scores, evaluated breadth, and native-scale saturation (🏛️ Foundation · ↗ Transition · 🔭 Frontier).`}
+## ${zh?'模型 × 旗舰基准 SOTA 热力图':'Model × Flagship Benchmark SOTA'}
 
 ${pictureWithPrefix('model-matrix',lang,modelMatrixAlt)}
 
-${hubLinks}
-
-| ${zh?'基准 | 阶段与验证 | 资料 | 被测数 | 已记录最佳（模型 / 方法） | 饱和度':'Benchmark | Stage & Eval | Artifacts | Evaluated | Recorded Best (Model / Method) | Saturation'} |
-|---|---|---|---|---|---|
-${rows.join('\n')}
-
-${back(lang)}`;
+${hubLinks}`;
 }
 function recent(lang) {
-  const zh=lang==='zh', items=chronological(records).filter(x=>inReleaseWindow(x,period.recent));
-  const months=[...new Set(items.map(x=>releaseDate(x).date.slice(0,7)))];
+  const zh=lang==='zh';
   const latestAlt=zh
-    ? `最近六个月发布雷达（${isoDay(period.recent.start)} — ${period.asOf}，共 ${items.length} 项）`
-    : `Last six months release radar (${isoDay(period.recent.start)} — ${period.asOf}, ${items.length} records)`;
-  const table=months.map(month=>{
-    const subset=items.filter(x=>releaseDate(x).date.startsWith(month));
-    return `${anchor('month-'+month)}\n### ${month} · ${subset.length} ${zh?'项':subset.length===1?'record':'records'}\n\n| ${zh?'时间 | Benchmark | 考察内容 | 资&#8288;料':'Time | Benchmark | What it measures | Sources'} |\n|---|---|---|---|\n${subset.map(x=>`| ${dateCell(x,lang)} | ${identity(x,lang)}<br><sub>${short[lang][x.area]}</sub> | ${clean(summary(x,lang))} | ${resources(x,lang)} |`).join('\n')}`;
-  }).join('\n\n');
-  return `${anchor('release-timeline')}\n${anchor('timeline')}${anchor('latest')}${anchor('periods')}\n## ${zh?'最近六个月':'Last six months'}\n\n**${isoDay(period.recent.start)} — ${period.asOf}** · ${items.length} ${zh?'项；月份精度的边界记录按区间重叠纳入。':'records; month-only boundary records are included by interval overlap.'}\n\n${pictureWithPrefix('latest-radar',lang,latestAlt)}\n\n${months.map(m=>`[${m}](#month-${m})`).join(' · ')}\n\n${dateLegend(lang)}\n\n${block('TABLE-FIRST:RECENT',table)}\n\n${back(lang)}`;
+    ? `最近六个月发布雷达（${isoDay(period.recent.start)} — ${period.asOf}，共 ${recentItems.length} 项）`
+    : `Last six months release radar (${isoDay(period.recent.start)} — ${period.asOf}, ${recentItems.length} records)`;
+  const windowLine=zh
+    ? `**${isoDay(period.recent.start)} — ${period.asOf}** · ${recentItems.length} 项（在下文饱和度总表中均标记为 🆕）。`
+    : `**${isoDay(period.recent.start)} — ${period.asOf}** · ${recentItems.length} records (marked 🆕 in the saturation tables below).`;
+  const ctaLine=zh
+    ? `[打开近六个月按月完整评分表（共 ${recentItems.length} 项）→](${timelineFile('zh')})`
+    : `[Open Full 6-Month Monthly Scorecard (${recentItems.length} records by month) →](${timelineFile('en')})`;
+
+  return `${anchor('release-timeline')}
+${anchor('timeline')}${anchor('latest')}${anchor('periods')}
+## ${zh?'近六个月前沿雷达':'Recent 6-Month Radar'}
+
+${windowLine}
+
+${pictureWithPrefix('latest-radar',lang,latestAlt)}
+
+${ctaLine}`;
 }
 function fullTables(lang) {
   const zh=lang==='zh';
@@ -322,23 +410,39 @@ function fullTables(lang) {
   const dates=matched.map(x=>x.citations.updated_at).sort();
   const stamp=dates[0]===dates.at(-1)?dates[0]:`${dates[0]} — ${dates.at(-1)}`;
   const sourceNames=[...new Set(matched.map(x=>x.citations.source))].sort().map(s=>s==='openalex'?'OpenAlex':'Semantic Scholar').join(' / ')||'Semantic Scholar';
-  const colLabel=sourceNames==='Semantic Scholar'?(zh?'引用数 (S2)':'Citations (S2)'):(zh?'引用数':'Citations');
-  const landscapeAlt=zh
-    ? `Agent Benchmark Radar 三领域演进全景（${records.length} 个基准，覆盖奠基、过渡与前沿阶段）`
-    : `Agent Benchmark Radar three-domain evolution landscape (${records.length} benchmarks across foundation, transition, and frontier stages)`;
-  let text=`${anchor('field-map')}${anchor('all-benchmarks')}\n## ${zh?'按领域浏览全部基准':'All benchmarks by area'}\n\n${zh?`全部 ${records.length} 个基准均在本页，按日期倒序；旧基准不会因时间较早而被移除。`:`All ${records.length} benchmarks remain on this page, newest first. Older benchmarks are retained.`}\n\n${pictureWithPrefix('landscape',lang,landscapeAlt)}\n\n${block('CITATION-META',zh?`> [!NOTE]\n> 引用数来自 ${sourceNames}，已匹配记录的核验日期为 **${stamp}**。\`—\` 是未知，\`0\` 是已核验零引用；引用数仅供背景参考。`:`> [!NOTE]\n> Citations come from ${sourceNames}; matched records were checked **${stamp}**. \`—\` means unknown; \`0\` is a verified zero. Counts are background context, not a ranking.`)}\n\n`;
+
+  const allTiers=countTiers(records);
+  const overallSummary=zh
+    ? `**${records.length} 个基准** — 🔵 **${allTiers.frontier}** 前沿未解（<50%） · 🟡 **${allTiers.climbing}** 活跃攻坚（50–80%） · 🔴 **${allTiers.saturated}** 近饱和（≥80%） · ⚪ **${allTiers.unbounded}** 无界/纯协议`
+    : `**${records.length} benchmarks** — 🔵 **${allTiers.frontier}** Frontier (<50%) · 🟡 **${allTiers.climbing}** Active Climb (50–80%) · 🔴 **${allTiers.saturated}** Near-Saturated (≥80%) · ⚪ **${allTiers.unbounded}** Unbounded / Protocol`;
+
+  const citationMetaBody=zh
+    ? `> [!NOTE]\n> **图例：** 🔵 \`<50%\` 前沿未解 · 🟡 \`50–80%\` 活跃攻坚 · 🔴 \`≥80%\` 近饱和 · ⚪ 无界/纯协议 · 🆕 近六个月发布 · 🛡️ 越低越好（条形展示已解/防御比例） · **†** 首发时间待核验的历史记录 · \`—\` 未知或暂无记录（绝不代表 \`0\`）。\n>\n> **引用来源：** 来自 ${sourceNames}（核验日期 **${stamp}**）；引用数仅供背景参考，不作为排名依据。日期链接到原始出处，仅有月份时不补造日期。`
+    : `> [!NOTE]\n> **Legend:** 🔵 \`<50%\` Frontier · 🟡 \`50–80%\` Active Climb · 🔴 \`≥80%\` Near-Saturated · ⚪ Unbounded/Protocol · 🆕 Last 6m · 🛡️ Lower-is-better (bar tracks solved/defended progress) · **†** Unverified historical date · \`—\` Unknown/N/A, never \`0\`.\n>\n> **Citations:** Sourced from ${sourceNames} (checked **${stamp}**); background context, not a ranking. Dates link to sources and month-only dates retain their precision.`;
+
+  let text=`${anchor('field-map')}${anchor('all-benchmarks')}\n## ${zh?'全量 Benchmark 饱和度与进展总表':'Benchmark Saturation & Progress Registry'}\n\n${overallSummary}\n\n${block('CITATION-META',citationMetaBody)}\n\n`;
+
   for(const a of areas){
-    const subset=chronological(records.filter(x=>x.area===a));
-    const rows=subset.map(x=>{
-      const c=x.citations, cite=c?.status==='ok'?`[${c.count.toLocaleString('en-US')}](${c.url})`:'—';
-      return `| ${dateCell(x,lang)} | ${identity(x,lang)} | ${clean(summary(x,lang))} | ${resources(x,lang)} | ${cite} |`;
-    });
-    text+=`${anchor('benchmark-'+suffix[a])}${anchor('registry-'+suffix[a])}\n### ${dot[a]} ${names[a]} · ${subset.length}\n\n${block('TABLE-FIRST:AREA:'+a,`| ${zh?`时间 | Benchmark | 考察内容 | 资&#8288;料 | ${colLabel}`:`Time | Benchmark | What it measures | Sources | ${colLabel}`} |\n|---|---|---|---|---:|\n${rows.join('\n')}`)}\n\n${back(lang)}\n\n`;
+    const subset=records.filter(x=>x.area===a);
+    const areaTiers=countTiers(subset);
+    const areaBreakdown=zh
+      ? `🔵 ${areaTiers.frontier} 前沿 · 🟡 ${areaTiers.climbing} 攻坚 · 🔴 ${areaTiers.saturated} 近饱和 · ⚪ ${areaTiers.unbounded} 无界/协议 — [模型矩阵](${modelMatrixFile('zh')}#matrix-${suffix[a]}) · [方法图谱](${adoptionFile('zh')}#adoption-${suffix[a]})`
+      : `🔵 ${areaTiers.frontier} Frontier · 🟡 ${areaTiers.climbing} Climb · 🔴 ${areaTiers.saturated} Saturated · ⚪ ${areaTiers.unbounded} Unbounded — [Model Matrix](${modelMatrixFile('en')}#matrix-${suffix[a]}) · [Method Adoption](${adoptionFile('en')}#adoption-${suffix[a]})`;
+
+    const tierBlocks=[];
+    for(const tier of tierOrder){
+      const tierItems=chronological(subset.filter(x=>getSaturationTier(evalBenchmarks[x.id])===tier));
+      if(tierItems.length===0) continue;
+      const rows=tierItems.map(x=>scorecardRow(x,lang));
+      tierBlocks.push(`#### ${tierHeadings[lang][tier]} · ${tierItems.length}\n\n${scorecardHeader(lang)}\n${rows.join('\n')}`);
+    }
+
+    text+=`${anchor('benchmark-'+suffix[a])}${anchor('registry-'+suffix[a])}\n### ${dot[a]} ${names[a]} · ${subset.length}\n\n${areaBreakdown}\n\n${block('TABLE-FIRST:AREA:'+a,tierBlocks.join('\n\n'))}\n\n${back(lang)}\n\n`;
   }
   return text.trim();
 }
 function further(lang) {
-  const zh=lang==='zh', s=zh?'':'.en';
+  const zh=lang==='zh';
   const exportLinks=[
     optLink('BibTeX','exports/benchmarks.bib'),
     optLink('CSV','exports/benchmarks.csv'),
@@ -353,6 +457,7 @@ function further(lang) {
 
   const gridRows=zh
     ? [
+        `| [**近六个月按月发布时间轴**](${timelineFile('zh')}) | 近 6 个月 · ${recentItems.length} 个基准 | 按月份分组展示近六个月全部基准的 6 列饱和度与进展评分表 |`,
         `| [**模型 × 基准 SOTA 矩阵**](${modelMatrixFile('zh')}) | ${withGroupCount} 基准 × ${matrixGroups.length} 模型族 · ${evalTotals.unique_models} 独立模型 | 按三领域展开完整模型家族 SOTA 矩阵与单模型评测覆盖排行，每格直达原论文出处 |`,
         `| [**论文方法采用与进展图谱**](${adoptionFile('zh')}) | ${evalTotals.benchmarks_with_results} 基准 · ${evalTotals.total_entries} 条成绩 · ${evalTotals.unique_methods} 种方法 | 追踪跨基准论文方法覆盖广度，以及全部 ${evalTotals.benchmarks_with_results} 个基准的首发基线、最佳记录与独立图表 |`,
         `| [**零构建交互式评测看板**](explorer/README.md) | 本地 / GitHub Pages 零依赖 Web 看板 | 即时多维搜索筛选、交互式 SOTA 热力矩阵、单基准柱状图可视化与详情抽屉 |`,
@@ -366,6 +471,7 @@ function further(lang) {
         `| **机器可读导出** | ${exportLinks} | 面向论文引用、表格分析与 LLM 检索的标准导出格式 |`,
       ]
     : [
+        `| [**Last 6-Month Monthly Timeline**](${timelineFile('en')}) | Last 6 months · ${recentItems.length} benchmarks | Month-by-month 6-column saturation scorecard covering all recent benchmarks |`,
         `| [**Model × Benchmark SOTA Matrix**](${modelMatrixFile('en')}) | ${withGroupCount} benchmarks × ${matrixGroups.length} model families · ${evalTotals.unique_models} models | Full three-domain model-family SOTA matrices and individual model coverage leaderboard with primary sources |`,
         `| [**Paper / Method Adoption & Progress**](${adoptionFile('en')}) | ${evalTotals.benchmarks_with_results} benchmarks · ${evalTotals.total_entries} recorded results · ${evalTotals.unique_methods} methods | Cross-benchmark method adoption atlas plus per-benchmark launch baselines, best scores, and charts |`,
         `| [**Interactive Zero-Build Explorer**](explorer/README.md) | Local / GitHub Pages zero-dependency web app | Interactive search, multi-facet filters, clickable SOTA matrix, and per-benchmark score visualizer |`,
@@ -383,33 +489,11 @@ function further(lang) {
     ? '**Research Radar 姊妹库（专题方法）：** [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)'
     : '**Sibling Research Radars (methods):** [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)';
 
-  const dumbbellAlt=zh
-    ? 'Agent Benchmark Radar 核心基准首发基线与已记录最佳成绩演进哑铃图'
-    : 'Agent Benchmark Radar flagship benchmark launch baseline to recorded best progress dumbbell chart';
-  const adoptionAlt=zh
-    ? 'Agent Benchmark Radar 跨基准论文方法与框架覆盖广度图谱'
-    : 'Agent Benchmark Radar cross-benchmark paper and method adoption chart';
-  const matrixAlt=zh
-    ? 'Agent Benchmark Radar 评测验证方式与评测环境多维覆盖矩阵'
-    : 'Agent Benchmark Radar evaluator and environment taxonomy coverage matrix';
-
   return `${anchor('reading-paths')}
 ## ${zh?'选评测与深入阅读':'Selection and further reading'}
 
 > [!NOTE]
-> ${zh?'以下页面与图表为辅助阅读与检索工具，不是基准质量排名；正式实验仍需核对任务、模型、工具、预算和判分协议。':'These surfaces and charts are reading and navigation aids, not benchmark quality rankings. Verify tasks, models, tools, budgets, and scoring protocols before running an evaluation.'}
-
-### ${zh?'成绩演进：首发基线 → 已记录最佳':'Score Progress: Launch Baseline → Recorded Best'}
-
-${pictureWithPrefix('progress-dumbbell',lang,dumbbellAlt)}
-
-### ${zh?'跨基准论文方法与框架采用广度':'Cross-Benchmark Method & Framework Adoption'}
-
-${pictureWithPrefix('method-adoption',lang,adoptionAlt)}
-
-### ${zh?'验证方式与评测环境多维覆盖矩阵':'Evaluator & Environment Taxonomy Coverage'}
-
-${pictureWithPrefix('taxonomy-matrix',lang,matrixAlt)}
+> ${zh?'以下页面为辅助阅读与检索工具，不是基准质量排名；正式实验仍需核对任务、模型、工具、预算和判分协议。':'These surfaces are reading and navigation aids, not benchmark quality rankings. Verify tasks, models, tools, budgets, and scoring protocols before running an evaluation.'}
 
 ${anchor('evaluation-recipes')}${anchor('recipe-memory')}${anchor('recipe-rag')}${anchor('recipe-data')}
 ${anchor('frontier-signals')}${anchor('frontier')}${anchor('changes')}${anchor('evolution')}${anchor('evaluation-frontiers')}
@@ -428,11 +512,57 @@ ${zh?'README 现为主阅读入口；独立网站已停用。':'The README is th
 
 ${back(lang)}`;
 }
+function timelinePage(lang) {
+  const zh=lang==='zh', s=zh?'':'.en', readmeName=zh?'README.zh-CN.md':'README.md';
+  const items=recentItems;
+  const months=[...new Set(items.map(x=>releaseDate(x).date.slice(0,7)))];
+  const nav=[
+    `[${zh?'返回主入口':'Back to main README'}](../${readmeName}#release-timeline)`,
+    zh?'[English](timeline.en.md)':'[简体中文](timeline.md)',
+    `[${zh?'模型 × 基准矩阵':'Model × Benchmark'}](${modelMatrixFile(lang,'../')})`,
+    `[${zh?'论文方法图谱':'Method Adoption'}](${adoptionFile(lang,'../')})`,
+    `[${zh?'多维标签索引':'Facet Index'}](by-facet${s}.md)`,
+    `[${zh?'交互式看板':'Interactive Explorer'}](../explorer/README.md)`,
+  ].join(' · ');
+
+  const latestAlt=zh
+    ? `最近六个月发布雷达（${isoDay(period.recent.start)} — ${period.asOf}，共 ${items.length} 项）`
+    : `Last six months release radar (${isoDay(period.recent.start)} — ${period.asOf}, ${items.length} records)`;
+
+  const legend=zh
+    ? '> [!NOTE]\n> **图例：** 🔵 `<50%` 前沿未解 · 🟡 `50–80%` 活跃攻坚 · 🔴 `≥80%` 近饱和 · ⚪ 无界/纯协议 · 🛡️ 越低越好（条形展示已解/防御比例） · **†** 首发时间待核验的历史记录 · `—` 未知或暂无记录（绝不代表 `0`）。日期链接到原始出处，月份精度的边界记录按区间重叠纳入。'
+    : '> [!NOTE]\n> **Legend:** 🔵 `<50%` Frontier · 🟡 `50–80%` Active Climb · 🔴 `≥80%` Near-Saturated · ⚪ Unbounded/Protocol · 🛡️ Lower-is-better (bar tracks solved/defended progress) · **†** Unverified historical date · `—` Unknown/N/A, never `0`. Dates link to sources; month-only boundary records are included by interval overlap.';
+
+  const tables=months.map(month=>{
+    const subset=items.filter(x=>releaseDate(x).date.startsWith(month));
+    const rows=subset.map(x=>scorecardRow(x,lang,{prefix:'../',showDomain:true}));
+    return `${anchor('month-'+month)}\n### ${month} · ${subset.length} ${zh?'项':subset.length===1?'record':'records'}\n\n${scorecardHeader(lang)}\n${rows.join('\n')}`;
+  }).join('\n\n');
+
+  return `${anchor('top')}
+# ${zh?'近六个月基准发布时间轴':'Last Six Months Benchmark Timeline'}
+
+${nav}
+
+**${isoDay(period.recent.start)} — ${period.asOf}** · ${items.length} ${zh?'项；月份精度的边界记录按区间重叠纳入。':'records; month-only boundary records are included by interval overlap.'}
+
+${pictureWithPrefix('latest-radar',lang,latestAlt,'../')}
+
+${months.map(m=>`[${m}](#month-${m})`).join(' · ')}
+
+${legend}
+
+${block('TABLE-FIRST:RECENT',tables)}
+
+${back(lang)}
+`;
+}
 function recipePage(lang){
   const zh=lang==='zh', s=zh?'':'.en', filename=zh?'README.zh-CN.md':'README.md';
   const nav=[
     `[${zh?'返回主入口':'Back to main README'}](../${filename}#evaluation-recipes)`,
     zh?'[English](evaluation-recipes.en.md)':'[中文](evaluation-recipes.md)',
+    `[${zh?'近 6 月时间轴':'Last 6m Timeline'}](timeline${s}.md)`,
     `[${zh?'模型 × 基准矩阵':'Model × Benchmark'}](${modelMatrixFile(lang,'../')})`,
     `[${zh?'论文方法图谱':'Method Adoption'}](${adoptionFile(lang,'../')})`,
     `[${zh?'多维标签索引':'Facet index'}](by-facet${s}.md)`,
@@ -462,6 +592,7 @@ function resultPage(lang){
   const nav=[
     `[${zh?'返回主入口':'Back to main README'}](../${readmeName}#result-snapshots)`,
     zh?'[English](results.en.md)':'[中文](results.md)',
+    `[${zh?'近 6 月时间轴':'Last 6m Timeline'}](timeline${s}.md)`,
     `[${zh?'模型 × 基准矩阵':'Model × Benchmark'}](${modelMatrixFile(lang,'../')})`,
     `[${zh?'论文方法图谱':'Method Adoption'}](${adoptionFile(lang,'../')})`,
     `[${zh?'评测组合':'Evaluation recipes'}](evaluation-recipes${s}.md)`,
@@ -498,6 +629,7 @@ function facetPage(lang){
   const nav=[
     `[${zh?'返回主入口':'Back to main README'}](../${readmeName}#reading-paths)`,
     zh?'[English](by-facet.en.md)':'[中文](by-facet.md)',
+    `[${zh?'近 6 月时间轴':'Last 6m Timeline'}](timeline${s}.md)`,
     `[${zh?'模型 × 基准矩阵':'Model × Benchmark'}](${modelMatrixFile(lang,'../')})`,
     `[${zh?'论文方法图谱':'Method Adoption'}](${adoptionFile(lang,'../')})`,
     `[${zh?'评测组合':'Evaluation recipes'}](evaluation-recipes${s}.md)`,
@@ -582,6 +714,7 @@ function opportunitiesPage(lang){
   const nav=[
     `[${zh?'返回主入口':'Back to main README'}](../${readmeName}#evaluation-frontiers)`,
     zh?'[English](opportunities.en.md)':'[中文](opportunities.md)',
+    `[${zh?'近 6 月时间轴':'Last 6m Timeline'}](${timelineFile(lang,'../')})`,
     `[${zh?'模型 × 基准矩阵':'Model × Benchmark'}](${modelMatrixFile(lang,'../')})`,
     `[${zh?'论文方法图谱':'Method Adoption'}](${adoptionFile(lang,'../')})`,
     `[${zh?'编辑阅读指南':'Reading guide'}](reading-guide${s}.md)`,
@@ -681,6 +814,7 @@ function matrixModelPage(lang){
   const nav=[
     `[${zh?'返回主入口':'Back to main README'}](../${readmeName}#flagship-overview)`,
     zh?'[English](model-x-benchmark.md)':'[简体中文](model-x-benchmark.zh-CN.md)',
+    `[${zh?'近 6 月时间轴':'Last 6m Timeline'}](${timelineFile(lang,'../')})`,
     `[${zh?'论文方法图谱':'Method Adoption'}](${zh?'method-adoption.zh-CN.md':'method-adoption.md'})`,
     `[${zh?'结果来源索引':'Result Sources'}](../library/results${s}.md)`,
     `[${zh?'多维标签索引':'Facet Index'}](../library/by-facet${s}.md)`,
@@ -795,6 +929,7 @@ function matrixAdoptionPage(lang){
   const nav=[
     `[${zh?'返回主入口':'Back to main README'}](../${readmeName}#flagship-overview)`,
     zh?'[English](method-adoption.md)':'[简体中文](method-adoption.zh-CN.md)',
+    `[${zh?'近 6 月时间轴':'Last 6m Timeline'}](${timelineFile(lang,'../')})`,
     `[${zh?'模型 × 基准矩阵':'Model × Benchmark'}](${zh?'model-x-benchmark.zh-CN.md':'model-x-benchmark.md'})`,
     `[${zh?'结果来源索引':'Result Sources'}](../library/results${s}.md)`,
     `[${zh?'多维标签索引':'Facet Index'}](../library/by-facet${s}.md)`,
@@ -870,8 +1005,7 @@ function matrixAdoptionPage(lang){
         bestCol=`**${bestScore}**<br><sub>${sub}</sub>`;
       }
 
-      const hasChart=ev.has_chart===true&&Array.isArray(ev.primary_track?.entries)&&ev.primary_track.entries.some(e=>e&&typeof e.score==='number'&&Number.isFinite(e.score));
-      const chartCol=hasChart
+      const chartCol=hasBenchmarkChart(ev)
         ? `[📊 ${zh?'图表':'Chart'}](../assets/charts/${x.id}-light.svg) · [JSON](../data/results/${x.id}.json)`
         : `[JSON](../data/results/${x.id}.json)`;
       return `| ${col1} | ${testedCol} | ${sourcesCol} | ${launchCol} | ${bestCol} | ${chartCol} |`;
@@ -937,6 +1071,7 @@ for(const lang of ['zh','en']){
   const s=lang==='en'?'.en':'';
   const readmePath=lang==='zh'?'README.zh-CN.md':'README.md';
   outputs.set(readmePath,`${block('ONBOARDING',intro(lang))}\n\n${flagshipOverview(lang)}\n\n${recent(lang)}\n\n${fullTables(lang)}\n\n${further(lang)}\n`);
+  outputs.set(timelineFile(lang),timelinePage(lang));
   outputs.set(modelMatrixFile(lang),matrixModelPage(lang));
   outputs.set(adoptionFile(lang),matrixAdoptionPage(lang));
   outputs.set(`library/evaluation-recipes${s}.md`,recipePage(lang));

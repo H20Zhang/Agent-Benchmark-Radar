@@ -29,7 +29,11 @@ jobs:
         with:
           node-version: 24
       - name: Refresh citations or explicitly retain the last verified snapshot
-        run: python scripts/refresh_citations_safe.py
+        run: |
+          python scripts/refresh_citations_safe.py --no-render
+          python scripts/render-release-references.py --sync-evidence-hashes
+          node scripts/render-readme.mjs
+          python scripts/export_artifacts.py
         env:
           S2_API_KEY: ${{ secrets.S2_API_KEY }}
           OPENALEX_MAILTO: ${{ vars.OPENALEX_MAILTO }}
@@ -37,7 +41,9 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           node scripts/render-readme.mjs --check
+          python scripts/export_artifacts.py --check
           python scripts/validate_reading.py
+          python scripts/validate_detail_pages.py
           git diff --check
       - name: Commit verified data and all reader projections together
         shell: bash
@@ -46,6 +52,8 @@ jobs:
           paths=(
             data/benchmarks.json
             data/eval-summary.json
+            data/note-evidence.json
+            benchmarks/
             README.md
             README.zh-CN.md
             assets/

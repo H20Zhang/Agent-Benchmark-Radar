@@ -23,7 +23,11 @@
         "family": "safety-robustness",
         "label": "Leak@5",
         "unit": "score",
-        "direction": "lower"
+        "direction": "lower",
+        "range": [
+          0,
+          1
+        ]
       },
       "conditions": {
         "zh": "命中和旧事实可以同题同时发生；所有后端弃答率0，因此本次stale分母均为60。区间为Wilson二项式区间，但探针共享故事、不是独立样本，实际泛化不确定性可能更大。词元为字符数除4的近似，不是实际tokenizer计费。 每后端60探针、每套12，所有后端弃答为0；计数与冻结取整比例对应。",
