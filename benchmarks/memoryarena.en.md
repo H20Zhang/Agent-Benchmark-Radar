@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-02-18†` |
 | **Core Focus** | Evaluates memory inside multi-session Memory-Agent-Environment loops where earlier actions and feedback must be distilled and used to guide later actions. |
 | **Evaluation Facets** | `Long-term recall` · `Memory-driven action` · `User state and personalization` · `Conversation and long histories` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Retrieval quality` · `Execution success` · `Trajectory quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.16313) · [💻 Code](https://github.com/ZexueHe/MemoryArena) · [📊 Results JSON](../data/results/memoryarena.json) · [📚 Citations: 111](https://www.semanticscholar.org/paper/a7729d9ef14fdbf69ed1a53a0c75a70407760ca5) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.16313) · [💻 Code](https://github.com/ZexueHe/MemoryArena) · [📊 Results JSON](../data/results/memoryarena.json) · [📚 Citations: 131](https://openalex.org/W7130567193) |
 | **Related Benchmarks** | [Mem2ActBench](mem2actbench.en.md) · [PAST-Bench](past-bench.en.md) · [WorldMemArena](worldmemarena.en.md) · [DynamicMem](dynamicmem.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

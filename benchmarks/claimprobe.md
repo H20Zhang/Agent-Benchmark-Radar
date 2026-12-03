@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-12` |
 | **核心考察** | 固定检索证据，逐项核对论断与来源，审计无依据论断、引用错配、漏引支持和必要事实覆盖。 |
 | **评测维度** | `相关性与召回` · `轨迹诊断` · `文档与语料库` · `网页与实时搜索` · `代码与研究仓库` · `多模态与 GUI` · `检索质量` · `确定性指标` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.28643) · [💻 代码](https://github.com/SalesforceAIResearch/claimwriter-deep-research) · [📊 结构化结果 JSON](../data/results/claimprobe.json) · [📚 引用 0](https://www.semanticscholar.org/paper/8e5a72a020b385eafdf54a2d5806f660d2a3862c) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.28643) · [💻 代码](https://github.com/SalesforceAIResearch/claimwriter-deep-research) · [📊 结构化结果 JSON](../data/results/claimprobe.json) · [📚 引用 0](https://openalex.org/W7204957298) |
 | **相关评测** | [MC-Search](mc-search.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [BrowseComp-Plus](browsecomp-plus.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) |
 <!-- BENCHMARK-CARD:END -->
 

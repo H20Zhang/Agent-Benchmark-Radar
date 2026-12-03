@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-01†` |
 | **Core Focus** | Tests whether persistent agent memory preserves evolving authorization state and whether false permissions propagate into unauthorized downstream actions. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Authority and governance` · `Lifecycle integrity` · `Databases and tables` · `Execution success` · `Robustness and safety` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01836) · [📊 Results JSON](../data/results/eal-bench.json) · [📚 Citations: 15](https://www.semanticscholar.org/paper/321ff40ee3edf9c85616321af56a0e73615d689d) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01836) · [📊 Results JSON](../data/results/eal-bench.json) · [📚 Citations: 16](https://openalex.org/W7207550553) |
 | **Related Benchmarks** | [The Memory Trust Gap](memory-trust-gap.en.md) · [MemEvoBench](memevobench.en.md) · [MemGUI-Bench](memgui-bench.en.md) · [MemoryAgentBench](memoryagentbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

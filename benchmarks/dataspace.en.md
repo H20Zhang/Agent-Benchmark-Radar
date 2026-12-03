@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-08†` |
 | **Core Focus** | Evaluates verifiable analytics over heterogeneous workspaces where evidence spans databases, files, documents, and multimedia. |
 | **Evaluation Facets** | `Text-to-SQL` · `End-to-end analytics` · `Data understanding and exploration` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.03451) · [📊 Results JSON](../data/results/dataspace.json) · [📚 Citations: 5](https://www.semanticscholar.org/paper/9dc03f271a472e95ebd42d29e414e859a7235cb0) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.03451) · [📊 Results JSON](../data/results/dataspace.json) · [📚 Citations: 6](https://openalex.org/W7172507774) |
 | **Related Benchmarks** | [DSAgentBench](dsagentbench.en.md) · [DataClawBench](dataclawbench.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [FDABench](fdabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

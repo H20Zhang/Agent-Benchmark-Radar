@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-04-17†` |
 | **核心考察** | 追踪误导性记忆、噪声工具结果和偏置反馈在多轮写回中的安全性演变。 |
 | **评测维度** | `状态更新` · `记忆驱动行动` · `生命周期完整性` · `回答质量` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2604.15774) · [💻 代码](https://github.com/xiewwee11/MemEvoBench) · [📊 结构化结果 JSON](../data/results/memevobench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/e7fed24b1353cf82d465d68dbda87c2b7243c60a) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2604.15774) · [💻 代码](https://github.com/xiewwee11/MemEvoBench) · [📊 结构化结果 JSON](../data/results/memevobench.json) · [📚 引用 15](https://openalex.org/W7155011363) |
 | **相关评测** | [The Memory Trust Gap](memory-trust-gap.md) · [EAL-Bench](eal-bench.md) · [LongMemEval](longmemeval.md) · [The Compaction Cliff](compaction-cliff.md) |
 <!-- BENCHMARK-CARD:END -->
 

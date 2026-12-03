@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-09-01†` |
 | **核心考察** | 测持久记忆中的虚假权限形成，以及错误授权向下游越权行动的传播。 |
 | **评测维度** | `状态更新` · `记忆驱动行动` · `权限与治理` · `生命周期完整性` · `数据库与表格` · `执行成功` · `鲁棒性与安全` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.01836) · [📊 结构化结果 JSON](../data/results/eal-bench.json) · [📚 引用 15](https://www.semanticscholar.org/paper/321ff40ee3edf9c85616321af56a0e73615d689d) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.01836) · [📊 结构化结果 JSON](../data/results/eal-bench.json) · [📚 引用 16](https://openalex.org/W7207550553) |
 | **相关评测** | [The Memory Trust Gap](memory-trust-gap.md) · [MemEvoBench](memevobench.md) · [MemGUI-Bench](memgui-bench.md) · [MemoryAgentBench](memoryagentbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🏛️ 基石 (Foundation) · `2024-10†` |
 | **核心考察** | 长期助手历史中的信息抽取、跨会话推理、时间推理、知识更新和拒答。 |
 | **评测维度** | `长期召回` · `状态更新` · `记忆驱动行动` · `对话与长期历史` · `回答质量` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2410.10813) · [💻 代码](https://github.com/xiaowu0162/LongMemEval) · [📊 结构化结果 JSON](../data/results/longmemeval.json) · [📚 引用 1,024](https://www.semanticscholar.org/paper/fd48dc6b433cfcd220b6e769c6179d8ef6fcf862) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2410.10813) · [💻 代码](https://github.com/xiaowu0162/LongMemEval) · [📊 结构化结果 JSON](../data/results/longmemeval.json) · [📚 引用 1,112](https://openalex.org/W4403571340) |
 | **相关评测** | [LoCoMo](locomo.md) · [StateMemBench](statemembench.md) · [Beyond Goldfish Memory](beyond-goldfish-memory.md) · [membench (staleness)](membench-staleness.md) |
 <!-- BENCHMARK-CARD:END -->
 

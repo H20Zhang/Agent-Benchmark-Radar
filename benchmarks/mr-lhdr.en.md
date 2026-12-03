@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-10` |
 | **Core Focus** | Tests long-horizon multimodal research with final-answer accuracy and explicitly dependency-conditioned intermediate-conclusion coverage. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.11318) · [💻 Code](https://github.com/minghaoguo20/Mr-LHDR) · [📦 Data](https://huggingface.co/datasets/Henryeahhh/Mr-LHDR) · [📊 Results JSON](../data/results/mr-lhdr.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/b3756de559be1c40f7a91d5c83e63eff187e45e8) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.11318) · [💻 Code](https://github.com/minghaoguo20/Mr-LHDR) · [📦 Data](https://huggingface.co/datasets/Henryeahhh/Mr-LHDR) · [📊 Results JSON](../data/results/mr-lhdr.json) · [📚 Citations: 0](https://openalex.org/W7212195672) |
 | **Related Benchmarks** | [LoHoSearch](lohosearch.en.md) · [BrowseComp](browsecomp.en.md) · [GISA](gisa.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

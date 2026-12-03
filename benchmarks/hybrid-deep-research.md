@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-06` |
 | **核心考察** | 测智能体在 SQL 与网页证据之间传递实体、筛选条件和候选集合时，能否保持约束并完成端到端回答。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.09410) · [💻 代码](https://github.com/Snowflake-AI-Research/HybridDeepResearch) · [📦 数据](https://huggingface.co/datasets/Snowflake/HybridDeepResearch) · [📊 结构化结果 JSON](../data/results/hybrid-deep-research.json) · [📚 引用 4](https://www.semanticscholar.org/paper/a4e6a6812edb04784b020292a6fbdf4a4a1e5c8c) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.09410) · [💻 代码](https://github.com/Snowflake-AI-Research/HybridDeepResearch) · [📦 数据](https://huggingface.co/datasets/Snowflake/HybridDeepResearch) · [📊 结构化结果 JSON](../data/results/hybrid-deep-research.json) · [📚 引用 1](https://openalex.org/W7212185320) |
 | **相关评测** | [DataClawBench](dataclawbench.md) · [MLE-bench](mle-bench.md) · [Spider](spider.md) · [BIRD](bird.md) |
 <!-- BENCHMARK-CARD:END -->
 

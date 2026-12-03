@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-22` |
 | **Core Focus** | Diagnoses recursive retrieval feedback when model-authored sources displace independent evidence across rounds. |
 | **Evaluation Facets** | `Relevance and recall` · `Corpus state and feedback` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.22118) · [📊 Results JSON](../data/results/rag-collapse.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/eba9ce0d2a0c0accc93c7518ead27c857f6ee44a) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.22118) · [📊 Results JSON](../data/results/rag-collapse.json) · [📚 Citations: 3](https://openalex.org/W7204167062) |
 | **Related Benchmarks** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [KBGym / Training a Knowledge Base](kbgym.en.md) · [MC-Search](mc-search.en.md) · [MultiHop-RAG](multihop-rag.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

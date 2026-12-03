@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-28†` |
 | **Core Focus** | Evaluates multimodal memory over evolving action-world trajectories while separately inspecting writing, maintenance, retrieval, and use. |
 | **Evaluation Facets** | `Long-term recall` · `Multimodal memory` · `Memory-driven action` · `Lifecycle integrity` · `Conversation and long histories` · `Documents and corpora` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.29341) · [💻 Code](https://github.com/UCSB-AI/WorldMemArena) · [📦 Data](https://huggingface.co/datasets/LCZZZZ/WorldMemArena) · [📊 Results JSON](../data/results/worldmemarena.json) · [📚 Citations: 12](https://www.semanticscholar.org/paper/12e7f33a0cf266e4f76a57a206d76f26afda7ba3) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.29341) · [💻 Code](https://github.com/UCSB-AI/WorldMemArena) · [📦 Data](https://huggingface.co/datasets/LCZZZZ/WorldMemArena) · [📊 Results JSON](../data/results/worldmemarena.json) · [📚 Citations: 18](https://openalex.org/W7162780049) |
 | **Related Benchmarks** | [Mem-Gallery](mem-gallery.en.md) · [MemEye](memeye.en.md) · [MEMLENS](memlens.en.md) · [The Compaction Cliff](compaction-cliff.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

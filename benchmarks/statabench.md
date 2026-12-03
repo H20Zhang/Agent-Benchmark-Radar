@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-06-22†` |
 | **核心考察** | 同时评估统计知识、工具选择与参数设置，以及开放式建模和报告。 |
 | **评测维度** | `端到端分析` · `统计与因果` · `业务语义与交付` · `文档与语料库` · `回答质量` · `轨迹质量` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.22977) · [💻 代码](https://github.com/youxin01/StatABench) · [📊 结构化结果 JSON](../data/results/statabench.json) · [📚 引用 2](https://www.semanticscholar.org/paper/237728a651e017c40279683f250603ee1329c8cd) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.22977) · [💻 代码](https://github.com/youxin01/StatABench) · [📊 结构化结果 JSON](../data/results/statabench.json) · [📚 引用 4](https://openalex.org/W7165660474) |
 | **相关评测** | [CausalDS](causalds.md) · [TML-Bench](tml-bench.md) · [DSAEval](dsaeval.md) · [FDABench](fdabench.md) |
 <!-- BENCHMARK-CARD:END -->
 

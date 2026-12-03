@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-04-14†` |
 | **核心考察** | 考察企业式知识库中的检索、多文档推理、冲突处理、完整性和无答案识别。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `可靠性与鲁棒性` · `文档与语料库` · `多源与异构数据` · `回答质量` · `检索质量` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.05253) · [💻 代码](https://github.com/onyx-dot-app/EnterpriseRAG-Bench) · [📦 数据](https://huggingface.co/datasets/onyx-dot-app/EnterpriseRAG-Bench) · [📊 结构化结果 JSON](../data/results/enterpriserag-bench.json) · [📚 引用 17](https://www.semanticscholar.org/paper/5d41c21f0cf12c5f0822b81cb8f77a6e3067ece6) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.05253) · [💻 代码](https://github.com/onyx-dot-app/EnterpriseRAG-Bench) · [📦 数据](https://huggingface.co/datasets/onyx-dot-app/EnterpriseRAG-Bench) · [📊 结构化结果 JSON](../data/results/enterpriserag-bench.json) · [📚 引用 18](https://openalex.org/W7160659693) |
 | **相关评测** | [MERRIN](merrin.md) · [MC-Search](mc-search.md) · [T²-RAGBench](t2-ragbench.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) |
 <!-- BENCHMARK-CARD:END -->
 

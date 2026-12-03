@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-21` |
 | **Core Focus** | Multi-session software-agent benchmark where later coding tasks require non-inferable earlier-session evidence and hidden executable oracles test memory hygiene across retention, staleness, scope, authority, composition, source-of-truth, spurious-lesson rejection, and abstention. |
 | **Evaluation Facets** | `State update` · `Conversation and long histories` · `Databases and tables` · `Code and research workspaces` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.20664) · [💻 Code](https://github.com/iroiro147/dreambench-swe) · [📦 Data](https://github.com/iroiro147/dreambench-swe/releases/tag/v2.1.0) · [📊 Results JSON](../data/results/dreambench-swe.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/b69469610ce26c20718cedca8389cc20a0b94ea8) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.20664) · [💻 Code](https://github.com/iroiro147/dreambench-swe) · [📦 Data](https://github.com/iroiro147/dreambench-swe/releases/tag/v2.1.0) · [📊 Results JSON](../data/results/dreambench-swe.json) · [📚 Citations: 1](https://openalex.org/W7204116816) |
 | **Related Benchmarks** | [MemGUI-Bench](memgui-bench.en.md) · [membench (staleness)](membench-staleness.en.md) · [Agent Memory Bench (coding agents)](agent-memory-bench-coding.en.md) · [EAL-Bench](eal-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

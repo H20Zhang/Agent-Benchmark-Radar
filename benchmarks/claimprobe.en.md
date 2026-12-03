@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-12` |
 | **Core Focus** | Audits deep-research reports at claim-source granularity to distinguish unsupported claims, citation misattribution, uncited support, and missing necessary facts while holding retrieved evidence fixed for writer-side comparisons. |
 | **Evaluation Facets** | `Relevance and recall` · `Trajectory diagnosis` · `Documents and corpora` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Retrieval quality` · `Deterministic metric` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.28643) · [💻 Code](https://github.com/SalesforceAIResearch/claimwriter-deep-research) · [📊 Results JSON](../data/results/claimprobe.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/8e5a72a020b385eafdf54a2d5806f660d2a3862c) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.28643) · [💻 Code](https://github.com/SalesforceAIResearch/claimwriter-deep-research) · [📊 Results JSON](../data/results/claimprobe.json) · [📚 Citations: 0](https://openalex.org/W7204957298) |
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [BrowseComp-Plus](browsecomp-plus.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

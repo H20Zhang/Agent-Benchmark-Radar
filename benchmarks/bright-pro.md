@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-04-30†` |
 | **核心考察** | 考察推理密集型检索、推理要点覆盖，以及检索器在静态与智能体搜索中的实际效用。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `迭代式搜索` · `文档与语料库` · `代码与研究仓库` · `检索质量` · `确定性指标` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.1705/) · [💻 代码](https://github.com/yale-nlp/Bright-Pro) · [📦 数据](https://huggingface.co/datasets/yale-nlp/Bright-Pro) · [📊 结构化结果 JSON](../data/results/bright-pro.json) · [📚 引用 7](https://www.semanticscholar.org/paper/7da6291b9b411f15ea5a37ffea1dd21a7a44c08b) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.1705/) · [💻 代码](https://github.com/yale-nlp/Bright-Pro) · [📦 数据](https://huggingface.co/datasets/yale-nlp/Bright-Pro) · [📊 结构化结果 JSON](../data/results/bright-pro.json) · [📚 引用 7](https://openalex.org/W7166805344) |
 | **相关评测** | [BRIGHT](bright.md) · [MC-Search](mc-search.md) · [BEIR](beir.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) |
 <!-- BENCHMARK-CARD:END -->
 

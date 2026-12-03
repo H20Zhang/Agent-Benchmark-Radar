@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2024-01†` |
 | **Core Focus** | A RAG-specific benchmark requiring retrieval and reasoning over multiple pieces of supporting evidence. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Corpus state and feedback` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2401.15391) · [💻 Code](https://github.com/yixuantt/MultiHop-RAG) · [📊 Results JSON](../data/results/multihop-rag.json) · [📚 Citations: 375](https://www.semanticscholar.org/paper/4e71624e90960cb003e311a0fe3b8be4c2863239) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2401.15391) · [💻 Code](https://github.com/yixuantt/MultiHop-RAG) · [📊 Results JSON](../data/results/multihop-rag.json) · [📚 Citations: 472](https://openalex.org/W4391376072) |
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [HotpotQA](hotpotqa.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [MuDABench](mudabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · ↗ Transition · `2024-11†` |
 | **Core Focus** | Evaluates language models on realistic enterprise text-to-SQL workflows involving huge schemas, multiple SQL dialects, metadata, codebases, and cloud databases. |
 | **Evaluation Facets** | `Text-to-SQL` · `End-to-end analytics` · `Data understanding and exploration` · `Business semantics and delivery` · `Databases and tables` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2411.07763) · [📊 Results JSON](../data/results/spider-2.json) · [📚 Citations: 425](https://www.semanticscholar.org/paper/ab649ecce8e85a7ac00e1cce9c1e4b605c1d8d0a) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2411.07763) · [📊 Results JSON](../data/results/spider-2.json) · [📚 Citations: 492](https://openalex.org/W4404406411) |
 | **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Spider](spider.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [DataSpace](dataspace.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

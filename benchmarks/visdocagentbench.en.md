@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-18` |
 | **Core Focus** | Visual-document retrieval benchmark that compares static rankers and iterative visual/OCR agents under one ranked-page contract. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Multimodal retrieval` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Retrieval quality` · `Efficiency and cost` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.17889) · [💻 Code](https://github.com/hulx2002/VisDocAgentBench) · [📦 Data](https://huggingface.co/datasets/hulx2002/VisDocAgentBench) · [📊 Results JSON](../data/results/visdocagentbench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/c82c8f676c2bfd0e1c39bfb7cc167a3c317b4a94) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.17889) · [💻 Code](https://github.com/hulx2002/VisDocAgentBench) · [📦 Data](https://huggingface.co/datasets/hulx2002/VisDocAgentBench) · [📊 Results JSON](../data/results/visdocagentbench.json) · [📚 Citations: 3](https://openalex.org/W7203731714) |
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [Agent Retrieval Bench](agent-retrieval-bench.en.md) · [MAPLE](maple.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

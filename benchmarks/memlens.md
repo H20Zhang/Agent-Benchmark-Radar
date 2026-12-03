@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-05-14†` |
 | **核心考察** | 在 32K 到 256K 的多模态多会话历史中进行提取、更新、时间推理和拒答。 |
 | **评测维度** | `长期召回` · `状态更新` · `多模态记忆` · `记忆驱动行动` · `对话与长期历史` · `代码与研究仓库` · `多模态与 GUI` · `回答质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.14906) · [💻 代码](https://github.com/xrenaf/MEMLENS) · [📦 数据](https://huggingface.co/datasets/xiyuRenBill/MEMLENS) · [📊 结构化结果 JSON](../data/results/memlens.json) · [📚 引用 12](https://www.semanticscholar.org/paper/c868704871d238746bbb3b6c3b5549979558d41b) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.14906) · [💻 代码](https://github.com/xrenaf/MEMLENS) · [📦 数据](https://huggingface.co/datasets/xiyuRenBill/MEMLENS) · [📊 结构化结果 JSON](../data/results/memlens.json) · [📚 引用 26](https://openalex.org/W7161287275) |
 | **相关评测** | [WorldMemArena](worldmemarena.md) · [LongMemEval](longmemeval.md) · [LongMemEval-V2](longmemeval-v2.md) · [LoCoMo](locomo.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2025-12†` |
 | **Core Focus** | Benchmarks both repository-level data engineering and open-ended data analysis to cover a broader data-intelligence lifecycle. |
 | **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `Data engineering and warehouses` · `Business semantics and delivery` · `Code and research workspaces` · `Execution success` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2512.04324) · [💻 Code](https://github.com/ByteDance-Seed/DAComp) · [📊 Results JSON](../data/results/dacomp.json) · [📚 Citations: 23](https://www.semanticscholar.org/paper/3225bcfaed8f408d32912f1bf143bbb7fb238f3e) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2512.04324) · [💻 Code](https://github.com/ByteDance-Seed/DAComp) · [📊 Results JSON](../data/results/dacomp.json) · [📚 Citations: 35](https://openalex.org/W4417086569) |
 | **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Spider 2.0](spider-2.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [Data Exploration Benchmark](data-exploration-benchmark.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

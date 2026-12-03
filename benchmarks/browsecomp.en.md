@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2025-04†` |
 | **Core Focus** | Benchmarks browsing agents on hard-to-find questions that require persistent web navigation and creative information seeking. |
 | **Evaluation Facets** | `Iterative agentic search` · `Live and evolving corpora` · `Web and live search` · `Code and research workspaces` · `Answer quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2504.12516) · [💻 Code](https://github.com/openai/simple-evals) · [📊 Results JSON](../data/results/browsecomp.json) · [📚 Citations: 738](https://www.semanticscholar.org/paper/41d1ea36a9af136efc42f3c85516d00cc1d13458) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2504.12516) · [💻 Code](https://github.com/openai/simple-evals) · [📊 Results JSON](../data/results/browsecomp.json) · [📚 Citations: 844](https://openalex.org/W4417089504) |
 | **Related Benchmarks** | [LiveBrowseComp](livebrowsecomp.en.md) · [LoHoSearch](lohosearch.en.md) · [BrowseComp-Plus](browsecomp-plus.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

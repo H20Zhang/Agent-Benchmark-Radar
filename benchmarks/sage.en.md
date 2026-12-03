@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-02-05†` |
 | **Core Focus** | Benchmarks scientific-literature retrieval for deep-research agents on targeted paper finding and open-ended evidence collection over a controlled corpus. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Documents and corpora` · `Code and research workspaces` · `Retrieval quality` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.05975) · [💻 Code](https://github.com/HughieHu/Sage) · [📊 Results JSON](../data/results/sage.json) · [📚 Citations: 9](https://www.semanticscholar.org/paper/9ca391c5c9e7a7f482408a405f1eeea7dd2c02b7) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.05975) · [💻 Code](https://github.com/HughieHu/Sage) · [📊 Results JSON](../data/results/sage.json) · [📚 Citations: 22](https://openalex.org/W7127882076) |
 | **Related Benchmarks** | [Bright-Pro](bright-pro.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

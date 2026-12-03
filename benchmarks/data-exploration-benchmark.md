@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-08-17†` |
 | **核心考察** | 在下游分析前，构建包含逻辑表、列语义、键关系和质量信号的结构化数据理解产物。 |
 | **评测维度** | `端到端分析` · `数据理解与探索` · `业务语义与交付` · `数据库与表格` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.16045) · [💻 代码](https://github.com/coconut0621/walk-before-you-run) · [📚 引用 1](https://www.semanticscholar.org/paper/31ee11d6693100b69dba5b38e1e9d2af00bdca6f) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.16045) · [💻 代码](https://github.com/coconut0621/walk-before-you-run) · [📚 引用 1](https://openalex.org/W7203676856) |
 | **相关评测** | [AgenticDataBench](agenticdatabench.md) · [DataClawBench](dataclawbench.md) · [DAComp](dacomp.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

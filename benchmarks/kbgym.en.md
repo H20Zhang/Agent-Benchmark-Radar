@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-22` |
 | **Core Focus** | Evaluates a supervised curator that edits a persistent document store before a frozen reader is tested on coverage-stratified questions. |
 | **Evaluation Facets** | `Corpus state and feedback` · `Documents and corpora` · `Answer quality` · `Efficiency and cost` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.21829) · [📊 Results JSON](../data/results/kbgym.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/bdbd0b93dfc71b7bee33381d78350cc841877643) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.21829) · [📊 Results JSON](../data/results/kbgym.json) · [📚 Citations: 0](https://openalex.org/W7204162127) |
 | **Related Benchmarks** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [RAG Collapse](rag-collapse.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) · [SearchAuditBench](searchauditbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
