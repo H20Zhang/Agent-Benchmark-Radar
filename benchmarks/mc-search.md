@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-02-22†` |
 | **核心考察** | 考察多模态搜索规划、模态选择、逐跳证据检索和长链推理一致性。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `迭代式搜索` · `多模态检索` · `轨迹诊断` · `语料状态与反馈` · `文档与语料库` · `代码与研究仓库` · `多模态与 GUI` · `回答质量` · `检索质量` · `轨迹质量` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.00873) · [💻 代码](https://github.com/YennNing/MC-Search) · [📦 数据](https://huggingface.co/datasets/YennNing/MC-Search) · [📊 结构化结果 JSON](../data/results/mc-search.json) · [📚 引用 19](https://openalex.org/W7133324021) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.00873) · [💻 代码](https://github.com/YennNing/MC-Search) · [📦 数据](https://huggingface.co/datasets/YennNing/MC-Search) · [📊 结构化结果 JSON](../data/results/mc-search.json) · [📚 引用 17](https://www.semanticscholar.org/paper/45bce40ccf1997b960f08fc1f03d276ff3128c34) |
 | **相关评测** | [MERRIN](merrin.md) · [VisDocAgentBench](visdocagentbench.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [Bright-Pro](bright-pro.md) |
 <!-- BENCHMARK-CARD:END -->
 

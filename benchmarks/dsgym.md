@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-01-22†` |
 | **核心考察** | 在统一、隔离、可执行环境中评测经捷径过滤的数据分析、预测与领域任务。 |
 | **评测维度** | `端到端分析` · `ML Engineering` · `业务语义与交付` · `数据库与表格` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `轨迹质量` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2601.16344) · [💻 代码](https://github.com/fannie1208/DSGym) · [📦 数据](https://huggingface.co/DSGym) · [📊 结构化结果 JSON](../data/results/dsgym.json) · [📚 引用 26](https://openalex.org/W7125713569) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2601.16344) · [💻 代码](https://github.com/fannie1208/DSGym) · [📦 数据](https://huggingface.co/DSGym) · [📊 结构化结果 JSON](../data/results/dsgym.json) · [📚 引用 17](https://www.semanticscholar.org/paper/0ec6429df3255e645bfadb7169a2a6baff6865df) |
 | **相关评测** | [TML-Bench](tml-bench.md) · [DA-Code](da-code.md) · [Spider 2.0](spider-2.md) · [DeltaML-Bench](deltaml-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-04-15†` |
 | **Core Focus** | Evaluates search agents that must infer the needed modality, retrieve noisy or conflicting multimodal web evidence, and perform multi-hop reasoning. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Iterative agentic search` · `Live and evolving corpora` · `Multimodal retrieval` · `Reliability and robustness` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2604.13418) · [💻 Code](https://github.com/HanNight/MERRIN) · [📊 Results JSON](../data/results/merrin.json) · [📚 Citations: 4](https://openalex.org/W7154567443) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2604.13418) · [💻 Code](https://github.com/HanNight/MERRIN) · [📊 Results JSON](../data/results/merrin.json) · [📚 Citations: 6](https://www.semanticscholar.org/paper/13ae8d5aff5aa23ecc8b704711dbfe5e3120e2ba) |
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [VisDocAgentBench](visdocagentbench.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

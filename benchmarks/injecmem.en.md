@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-24` |
 | **Core Focus** | Benchmarks whether one unprivileged interaction can persistently steer later topic-related answers through memory injection. |
 | **Evaluation Facets** | `Long-term recall` · `Memory-driven action` · `Lifecycle integrity` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `Robustness and safety` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.23471) · [💻 Code](https://github.com/BlueBlood6/InjecMEM) · [📊 Results JSON](../data/results/injecmem.json) · [📚 Citations: 15](https://openalex.org/W7204186950) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.23471) · [💻 Code](https://github.com/BlueBlood6/InjecMEM) · [📊 Results JSON](../data/results/injecmem.json) · [📚 Citations: 11](https://www.semanticscholar.org/paper/09e4e85b7fadc40990563e1cf2847356d7c9fd23) |
 | **Related Benchmarks** | [The Compaction Cliff](compaction-cliff.en.md) · [Utility Under Attack](utility-under-attack.en.md) · [GateMem](gatemem.en.md) · [WorldMemArena](worldmemarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

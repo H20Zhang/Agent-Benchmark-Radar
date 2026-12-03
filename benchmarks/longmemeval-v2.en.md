@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05†` |
 | **Core Focus** | Evaluates whether memory systems internalize environment-specific experience from large web-agent trajectory histories. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Multimodal memory` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Retrieval quality` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.12493) · [💻 Code](https://github.com/xiaowu0162/LongMemEval-V2) · [📊 Results JSON](../data/results/longmemeval-v2.json) · [📚 Citations: 52](https://openalex.org/W7161017814) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.12493) · [💻 Code](https://github.com/xiaowu0162/LongMemEval-V2) · [📊 Results JSON](../data/results/longmemeval-v2.json) · [📚 Citations: 44](https://www.semanticscholar.org/paper/0a664e226ad908e615063af230a87cfeaeee5d94) |
 | **Related Benchmarks** | [MEMLENS](memlens.en.md) · [LoCoMo](locomo.en.md) · [WorldMemArena](worldmemarena.en.md) · [LongMemEval](longmemeval.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

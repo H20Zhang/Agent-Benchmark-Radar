@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · ↗ 过渡 (Transition) · `2024-07†` |
 | **核心考察** | 相关性判断本身需要推理的真实查询。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `文档与语料库` · `多源与异构数据` · `检索质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2407.12883) · [📊 结构化结果 JSON](../data/results/bright.json) · [📚 引用 306](https://openalex.org/W4406058578) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2407.12883) · [📊 结构化结果 JSON](../data/results/bright.json) · [📚 引用 253](https://www.semanticscholar.org/paper/d79927715a88825737d2ff44f70b1d6698e0bae9) |
 | **相关评测** | [Bright-Pro](bright-pro.md) · [BEIR](beir.md) · [BrowseComp-Plus](browsecomp-plus.md) · [EnterpriseRAG-Bench](enterpriserag-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

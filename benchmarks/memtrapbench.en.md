@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-20` |
 | **Core Focus** | Tests whether faithfully stored and semantically relevant memories harm current reasoning through reasoning fixation or belief distortion. |
 | **Evaluation Facets** | `State update` · `Lifecycle integrity` · `Conversation and long histories` · `Robustness and safety` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.20202) · [📊 Results JSON](../data/results/memtrapbench.json) · [📚 Citations: 4](https://openalex.org/W7203893428) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.20202) · [📊 Results JSON](../data/results/memtrapbench.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/736d61825a5afed4c85b227951a9880d01e2299f) |
 | **Related Benchmarks** | [PerMemSafe](permemsafe.en.md) · [EAL-Bench](eal-bench.en.md) · [MemEvoBench](memevobench.en.md) · [The Memory Trust Gap](memory-trust-gap.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

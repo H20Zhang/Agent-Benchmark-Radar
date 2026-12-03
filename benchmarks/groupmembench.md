@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-05-14†` |
 | **核心考察** | 多人群聊中的说话者信念、群体动态、术语差异和面向不同受众的表达。 |
 | **评测维度** | `状态更新` · `用户状态与个性化` · `对话与长期历史` · `代码与研究仓库` · `多模态与 GUI` · `多源与异构数据` · `回答质量` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.14498) · [💻 代码](https://github.com/UCSB-NLP-Chang/GroupMemBench) · [📊 结构化结果 JSON](../data/results/groupmembench.json) · [📚 引用 25](https://openalex.org/W7161246435) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.14498) · [💻 代码](https://github.com/UCSB-NLP-Chang/GroupMemBench) · [📊 结构化结果 JSON](../data/results/groupmembench.json) · [📚 引用 25](https://www.semanticscholar.org/paper/469cd86992948b1b4d4286d1bbf5a7e2a779ff33) |
 | **相关评测** | [Mem2ActBench](mem2actbench.md) · [MEMLENS](memlens.md) · [PerMemSafe](permemsafe.md) · [MedMemoryBench](medmemorybench.md) |
 <!-- BENCHMARK-CARD:END -->
 

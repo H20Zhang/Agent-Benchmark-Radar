@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-17` |
 | **核心考察** | 将嵌入模型分数与许可、查询格式、索引构造和部署成本绑定，审计检索结果的可复现性。 |
 | **评测维度** | `相关性与召回` · `轨迹诊断` · `文档与语料库` · `检索质量` · `效率与成本` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.16096) · [💻 代码](https://github.com/Toryx-AI/commercial-tax-multihop-retrieval) · [📦 数据](https://doi.org/10.5281/zenodo.21972866) · [📊 结构化结果 JSON](../data/results/commercial-tax.json) · [📚 引用 1](https://openalex.org/W7203715689) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.16096) · [💻 代码](https://github.com/Toryx-AI/commercial-tax-multihop-retrieval) · [📦 数据](https://doi.org/10.5281/zenodo.21972866) · [📊 结构化结果 JSON](../data/results/commercial-tax.json) · [📚 引用 0](https://www.semanticscholar.org/paper/dbf7381f90bc0603aa5f16c8e6ebb3c30f5fc8be) |
 | **相关评测** | [MC-Search](mc-search.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [ClaimProbe](claimprobe.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) |
 <!-- BENCHMARK-CARD:END -->
 

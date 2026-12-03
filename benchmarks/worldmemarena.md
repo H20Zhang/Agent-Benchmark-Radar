@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-05-28†` |
 | **核心考察** | 从多模态观察、行动和反馈中写入、维护、检索并使用不断变化的世界状态。 |
 | **评测维度** | `长期召回` · `多模态记忆` · `记忆驱动行动` · `生命周期完整性` · `对话与长期历史` · `文档与语料库` · `代码与研究仓库` · `多模态与 GUI` · `回答质量` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.29341) · [💻 代码](https://github.com/UCSB-AI/WorldMemArena) · [📦 数据](https://huggingface.co/datasets/LCZZZZ/WorldMemArena) · [📊 结构化结果 JSON](../data/results/worldmemarena.json) · [📚 引用 18](https://openalex.org/W7162780049) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.29341) · [💻 代码](https://github.com/UCSB-AI/WorldMemArena) · [📦 数据](https://huggingface.co/datasets/LCZZZZ/WorldMemArena) · [📊 结构化结果 JSON](../data/results/worldmemarena.json) · [📚 引用 12](https://www.semanticscholar.org/paper/12e7f33a0cf266e4f76a57a206d76f26afda7ba3) |
 | **相关评测** | [Mem-Gallery](mem-gallery.md) · [MemEye](memeye.md) · [MEMLENS](memlens.md) · [The Compaction Cliff](compaction-cliff.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-31` |
 | **Core Focus** | Tests text-question answering that requires multi-hop transitions between textual and visual evidence, with retrieval and answer metrics. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.05518) · [📊 Results JSON](../data/results/crossmodalqa.json) · [📚 Citations: 1](https://openalex.org/W7211995799) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.05518) · [📊 Results JSON](../data/results/crossmodalqa.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d6291c51fdc7df3438da4484359fca7779b5157a) |
 | **Related Benchmarks** | [HotpotQA](hotpotqa.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) · [BEIR](beir.en.md) · [KILT](kilt.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

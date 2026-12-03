@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-04-07†` |
 | **核心考察** | 考察攻击者从 RAG 数据库抽取文本内容的能力，以及不同管线和防御下的泄露风险。 |
 | **评测维度** | `相关性与召回` · `可靠性与鲁棒性` · `文档与语料库` · `数据库与表格` · `代码与研究仓库` · `回答质量` · `检索质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.findings-acl.287/) · [💻 代码](https://github.com/yeasen-z/LeakDojo) · [📊 结构化结果 JSON](../data/results/leakdojo.json) · [📚 引用 2](https://openalex.org/W7166854845) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.findings-acl.287/) · [💻 代码](https://github.com/yeasen-z/LeakDojo) · [📊 结构化结果 JSON](../data/results/leakdojo.json) · [📚 引用 0](https://www.semanticscholar.org/paper/824d4b562281ab3020e716cfff9db02f7f4e61a1) |
 | **相关评测** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [T²-RAGBench](t2-ragbench.md) · [Agent Retrieval Bench](agent-retrieval-bench.md) · [BEIR](beir.md) |
 <!-- BENCHMARK-CARD:END -->
 

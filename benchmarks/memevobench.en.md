@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-04-17†` |
 | **Core Focus** | Evaluates safety degradation as misleading memories, noisy tool outputs, and biased feedback accumulate through repeated memory updates. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Lifecycle integrity` · `Answer quality` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2604.15774) · [💻 Code](https://github.com/xiewwee11/MemEvoBench) · [📊 Results JSON](../data/results/memevobench.json) · [📚 Citations: 15](https://openalex.org/W7155011363) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2604.15774) · [💻 Code](https://github.com/xiewwee11/MemEvoBench) · [📊 Results JSON](../data/results/memevobench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/e7fed24b1353cf82d465d68dbda87c2b7243c60a) |
 | **Related Benchmarks** | [The Memory Trust Gap](memory-trust-gap.en.md) · [EAL-Bench](eal-bench.en.md) · [LongMemEval](longmemeval.en.md) · [The Compaction Cliff](compaction-cliff.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

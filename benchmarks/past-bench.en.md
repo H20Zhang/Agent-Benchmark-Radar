@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-04` |
 | **Core Focus** | Paired persistent-state benchmark that tests whether retained cross-episode experience causally improves later executable work. |
 | **Evaluation Facets** | `Long-term recall` · `Conversation and long histories` · `Databases and tables` · `Code and research workspaces` · `Retrieval quality` · `Execution success` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.04003) · [💻 Code](https://github.com/Gen-Verse/PAST-Bench) · [📊 Results JSON](../data/results/past-bench.json) · [📚 Citations: 25](https://openalex.org/W7172532696) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.04003) · [💻 Code](https://github.com/Gen-Verse/PAST-Bench) · [📊 Results JSON](../data/results/past-bench.json) · [📚 Citations: 18](https://www.semanticscholar.org/paper/86174fa6cbc829c87d1dae781e1282a751e9f6b5) |
 | **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [Mem2ActBench](mem2actbench.en.md) · [WorldMemArena](worldmemarena.en.md) · [SCALE-QA](scale-qa.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · ↗ Transition · `2025-10-18†` |
 | **Core Focus** | Benchmarks AI-only and human-AI collaborative performance on domain-specific predictive data-science challenges across six industries. |
 | **Evaluation Facets** | `Data understanding and exploration` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Executable verification` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.19005) · [📦 Data](https://huggingface.co/datasets/lainmn/AgentDS) · [🌐 Project](https://agentds.org/) · [📊 Results JSON](../data/results/agentds.json) · [📚 Citations: 9](https://openalex.org/W7139965416) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.19005) · [📦 Data](https://huggingface.co/datasets/lainmn/AgentDS) · [🌐 Project](https://agentds.org/) · [📊 Results JSON](../data/results/agentds.json) · [📚 Citations: 9](https://www.semanticscholar.org/paper/c8677d78a6989da7c8fc3166083c979ece5d4cda) |
 | **Related Benchmarks** | [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [KramaBench](kramabench.en.md) · [DataClawBench](dataclawbench.en.md) · [DataSpace](dataspace.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

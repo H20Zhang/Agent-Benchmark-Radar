@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-06†` |
 | **Core Focus** | Benchmarks lifelong digital companions through multi-session memory, user understanding, privacy control, and emotional-environment dynamics. |
 | **Evaluation Facets** | `State update` · `Authority and governance` · `Conversation and long histories` · `Code and research workspaces` · `Robustness and safety` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.04660) · [📊 Results JSON](../data/results/lifeside.json) · [📚 Citations: 6](https://openalex.org/W7163564277) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.04660) · [📊 Results JSON](../data/results/lifeside.json) · [📚 Citations: 3](https://www.semanticscholar.org/paper/4811050bc98910b84c48ee2092f959e70528de73) |
 | **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MemTrapBench](memtrapbench.en.md) · [DreamBench-SWE](dreambench-swe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-30` |
 | **Core Focus** | Audits whether adaptively selected evidence represents a fixed document pool, separating pool-direction estimation from paired search-policy effects. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.39026v1) · [📊 Results JSON](../data/results/cess-evidence-selection.json) · [📚 Citations: 1](https://openalex.org/W7215047298) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.39026v1) · [📊 Results JSON](../data/results/cess-evidence-selection.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/527d415968a102ee2b3f2061b62f4d9618f10f96) |
 | **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

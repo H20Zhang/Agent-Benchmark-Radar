@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-05-27†` |
 | **核心考察** | 考察智能体能否检索近期、低显著性的网络事实，而非只验证模型已有知识。 |
 | **评测维度** | `相关性与召回` · `迭代式搜索` · `实时与变化语料` · `网页与实时搜索` · `代码与研究仓库` · `多模态与 GUI` · `回答质量` · `检索质量` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.28721) · [📦 数据](https://huggingface.co/datasets/Forival/LiveBrowseComp) · [📊 结构化结果 JSON](../data/results/livebrowsecomp.json) · [📚 引用 11](https://openalex.org/W7162685862) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.28721) · [📦 数据](https://huggingface.co/datasets/Forival/LiveBrowseComp) · [📊 结构化结果 JSON](../data/results/livebrowsecomp.json) · [📚 引用 10](https://www.semanticscholar.org/paper/53fe805d0553478978e6d1cfc71ca904258b27bc) |
 | **相关评测** | [LoHoSearch](lohosearch.md) · [BrowseComp](browsecomp.md) · [MERRIN](merrin.md) · [EvoBrowseComp](evobrowsecomp.md) |
 <!-- BENCHMARK-CARD:END -->
 

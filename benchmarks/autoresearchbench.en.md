@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-04-01†` |
 | **Core Focus** | Evaluates autonomous scientific literature discovery through targeted paper finding and exhaustive set collection in a controlled full-text corpus. |
 | **Evaluation Facets** | `Relevance and recall` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2604.25256) · [💻 Code](https://github.com/CherYou/AutoResearchBench) · [📦 Data](https://huggingface.co/datasets/Lk123/AutoResearchBench) · [📊 Results JSON](../data/results/autoresearchbench.json) · [📚 Citations: 25](https://openalex.org/W7158365662) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2604.25256) · [💻 Code](https://github.com/CherYou/AutoResearchBench) · [📦 Data](https://huggingface.co/datasets/Lk123/AutoResearchBench) · [📊 Results JSON](../data/results/autoresearchbench.json) · [📚 Citations: 14](https://www.semanticscholar.org/paper/86f82b41dab50da936b9454d169a633e9051d361) |
 | **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [DeepResearch Bench](deepresearch-bench.en.md) · [MC-Search](mc-search.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

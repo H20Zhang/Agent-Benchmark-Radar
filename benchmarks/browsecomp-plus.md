@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · ↗ 过渡 (Transition) · `2025-08†` |
 | **核心考察** | 在固定语料上进行深度研究，并分析检索贡献和答案准确率。 |
 | **评测维度** | `相关性与召回` · `实时与变化语料` · `文档与语料库` · `网页与实时搜索` · `代码与研究仓库` · `回答质量` · `检索质量` · `确定性指标` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2508.06600) · [💻 代码](https://github.com/texttron/BrowseComp-Plus) · [📊 结构化结果 JSON](../data/results/browsecomp-plus.json) · [📚 引用 278](https://openalex.org/W4416176141) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2508.06600) · [💻 代码](https://github.com/texttron/BrowseComp-Plus) · [📊 结构化结果 JSON](../data/results/browsecomp-plus.json) · [📚 引用 260](https://www.semanticscholar.org/paper/a1b1590452727b80805cf9c90d4a181856267794) |
 | **相关评测** | [MERRIN](merrin.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [BrowseComp](browsecomp.md) · [EvoBrowseComp](evobrowsecomp.md) |
 <!-- BENCHMARK-CARD:END -->
 

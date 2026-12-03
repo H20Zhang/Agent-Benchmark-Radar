@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2025-05-14†` |
 | **Core Focus** | Evaluates end-to-end retrieval and numerical reasoning over real financial reports containing both text and tables, using context-independent questions. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Reliability and robustness` · `Documents and corpora` · `Databases and tables` · `Answer quality` · `Retrieval quality` · `Robustness and safety` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.eacl-long.8/) · [💻 Code](https://github.com/uhh-hcds/g4kmu-paper) · [📦 Data](https://huggingface.co/datasets/G4KMU/t2-ragbench) · [📊 Results JSON](../data/results/t2-ragbench.json) · [📚 Citations: 16](https://openalex.org/W7140119915) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.eacl-long.8/) · [💻 Code](https://github.com/uhh-hcds/g4kmu-paper) · [📦 Data](https://huggingface.co/datasets/G4KMU/t2-ragbench) · [📊 Results JSON](../data/results/t2-ragbench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/ddaa0ae18f1c2ae8f1e6633848ab883cb200f43e) |
 | **Related Benchmarks** | [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [LeakDojo](leakdojo.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [MERRIN](merrin.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

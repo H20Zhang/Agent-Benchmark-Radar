@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-09-03` |
 | **核心考察** | 在合成多模态生活相册中，测围绕同一人物的记忆召回、跨片段身份关联与长期画像推断。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.04438) · [💻 代码](https://github.com/Shidu-Ren/ICM-Bench) · [📦 数据](https://huggingface.co/datasets/ryanren0330/ICM-Bench) · [📊 结构化结果 JSON](../data/results/icm-bench.json) · [📚 引用 1](https://openalex.org/W7211904709) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.04438) · [💻 代码](https://github.com/Shidu-Ren/ICM-Bench) · [📦 数据](https://huggingface.co/datasets/ryanren0330/ICM-Bench) · [📊 结构化结果 JSON](../data/results/icm-bench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/9986817b7d76b625c7a864a02fa97307645a371b) |
 | **相关评测** | [DynamicMem](dynamicmem.md) · [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) · [MemoryAgentBench](memoryagentbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

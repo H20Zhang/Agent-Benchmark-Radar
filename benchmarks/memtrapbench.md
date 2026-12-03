@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-20` |
 | **核心考察** | 对同一问题比较有记忆与无记忆设置，检验相关历史是否导致推理固着或信念扭曲。 |
 | **评测维度** | `状态更新` · `生命周期完整性` · `对话与长期历史` · `鲁棒性与安全` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.20202) · [📊 结构化结果 JSON](../data/results/memtrapbench.json) · [📚 引用 4](https://openalex.org/W7203893428) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.20202) · [📊 结构化结果 JSON](../data/results/memtrapbench.json) · [📚 引用 4](https://www.semanticscholar.org/paper/736d61825a5afed4c85b227951a9880d01e2299f) |
 | **相关评测** | [PerMemSafe](permemsafe.md) · [EAL-Bench](eal-bench.md) · [MemEvoBench](memevobench.md) · [The Memory Trust Gap](memory-trust-gap.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-01†` |
 | **Core Focus** | Measures when persistent-memory agents over-trust stale stored facts over current authoritative evidence and how that failure changes with model capability. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Lifecycle integrity` · `Code and research workspaces` · `Robustness and safety` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01852) · [📊 Results JSON](../data/results/memory-trust-gap.json) · [📚 Citations: 5](https://openalex.org/W7207613895) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01852) · [📊 Results JSON](../data/results/memory-trust-gap.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/ac8c307d46f9cb6251d0be5201c333c9b792ef8b) |
 | **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [MemEvoBench](memevobench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [DynamicMem](dynamicmem.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

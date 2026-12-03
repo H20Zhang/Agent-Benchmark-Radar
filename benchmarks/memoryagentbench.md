@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · ↗ 过渡 (Transition) · `2025-07†` |
 | **核心考察** | 增量多轮交互中的检索、测试时学习、长程理解和选择性遗忘。 |
 | **评测维度** | `长期召回` · `状态更新` · `记忆驱动行动` · `权限与治理` · `检索质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2507.05257) · [💻 代码](https://github.com/HUST-AI-HYZ/MemoryAgentBench) · [📊 结构化结果 JSON](../data/results/memoryagentbench.json) · [📚 引用 385](https://openalex.org/W4415971869) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2507.05257) · [💻 代码](https://github.com/HUST-AI-HYZ/MemoryAgentBench) · [📊 结构化结果 JSON](../data/results/memoryagentbench.json) · [📚 引用 352](https://www.semanticscholar.org/paper/dc7c687809737422a7e2ce870ad55746675d60f2) |
 | **相关评测** | [StructMemEval](structmemeval.md) · [LongMemEval](longmemeval.md) · [MemBench](membench.md) · [EAL-Bench](eal-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

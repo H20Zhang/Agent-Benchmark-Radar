@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🏛️ 基石 (Foundation) · `2018-10†` |
 | **核心考察** | 在未见过的数据库模式上生成复杂的多表 SQL，并测试跨领域泛化。 |
 | **评测维度** | `Text-to-SQL` · `数据理解与探索` · `数据库与表格` · `代码与研究仓库` · `确定性指标` |
-| **原始资源** | [📄 论文](https://aclanthology.org/D18-1425/) · [📊 结构化结果 JSON](../data/results/spider.json) · [📚 引用 2,355](https://openalex.org/W2890431379) |
+| **原始资源** | [📄 论文](https://aclanthology.org/D18-1425/) · [📊 结构化结果 JSON](../data/results/spider.json) · [📚 引用 2,500](https://www.semanticscholar.org/paper/8e773b1840b894603c06b677a0f15ebcf0f26378) |
 | **相关评测** | [Spider 2.0](spider-2.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [WikiSQL](wikisql.md) · [DS-1000](ds-1000.md) |
 <!-- BENCHMARK-CARD:END -->
 
