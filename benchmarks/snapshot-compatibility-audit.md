@@ -19,16 +19,6 @@
 | **相关评测** | [KBGym / Training a Knowledge Base](kbgym.md) · [RAG Collapse](rag-collapse.md) · [AgenticRAGTracer](agenticragtracer.md) · [MC-Search](mc-search.md) |
 <!-- BENCHMARK-CARD:END -->
 
-<!-- BENCHMARK-SCORES:START -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/snapshot-compatibility-audit-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/snapshot-compatibility-audit-light.svg" />
-  <img alt="Snapshot Compatibility Audit 主轨道成绩对比图（Excess answer churn (pp)）" src="../assets/charts/snapshot-compatibility-audit-light.svg" width="100%" />
-</picture>
-
-<sub>Excess answer churn (pp) ↓ · 14 条已记录结果 · 2 个骨干模型 · 已记录最佳：8.75 pp（DeepResearchGym RAG (NQ-100 subset) / DeepSeek-V4-Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/snapshot-compatibility-audit.json)</sub>
-<!-- BENCHMARK-SCORES:END -->
-
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围与版本
 
@@ -91,6 +81,8 @@ EM为两次回答上的标准化精确匹配，变化/额外变动单位百分�
 | NQ子集／V4-Pro | 100 | 3.0 | 8.75 | 6/100 |
 
 事实来源：节 5.2–5.4; 表 4 · [论文](https://arxiv.org/pdf/2608.22856v1)
+
+同一批 100 道题上，V4-Flash 的语义额外变动为 9.25 个百分点。V4-Pro 减 V4-Flash 的配对区间为 [−6.75, 5.75] 个百分点，包含零；两者的服务配置和语义评判材料也不同，因此这组复核不能用于模型排名。
 <!-- EVIDENCE:result-2:END -->
 
 <!-- EVIDENCE:interpretation:START -->

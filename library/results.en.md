@@ -55,7 +55,7 @@
 | [MUSES / CiteRoots](../benchmarks/muses-citeroots.en.md) <!-- benchmark-id:muses-citeroots --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/muses-citeroots.json) |
 | [SCALE-QA](../benchmarks/scale-qa.en.md) <!-- benchmark-id:scale-qa --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/scale-qa.json) |
 | [InjecMEM](../benchmarks/injecmem.en.md) <!-- benchmark-id:injecmem --> | Paper snapshot | 4 | 2026-12-03 | [JSON](../data/results/injecmem.json) |
-| [Snapshot Compatibility Audit](../benchmarks/snapshot-compatibility-audit.en.md) <!-- benchmark-id:snapshot-compatibility-audit --> | Paper snapshot | 5 | 2026-12-03 | [JSON](../data/results/snapshot-compatibility-audit.json) |
+| [Snapshot Compatibility Audit](../benchmarks/snapshot-compatibility-audit.en.md) <!-- benchmark-id:snapshot-compatibility-audit --> | Paper snapshot | 6 | 2026-12-03 | [JSON](../data/results/snapshot-compatibility-audit.json) |
 | [The Compaction Cliff](../benchmarks/compaction-cliff.en.md) <!-- benchmark-id:compaction-cliff --> | Paper snapshot | 2 | 2026-09-30 | [JSON](../data/results/compaction-cliff.json) |
 | [Agent Memory Bench (coding agents)](../benchmarks/agent-memory-bench-coding.en.md) <!-- benchmark-id:agent-memory-bench-coding --> | Paper snapshot | 4 | 2026-12-03 | [JSON](../data/results/agent-memory-bench-coding.json) |
 | [KBGym / Training a Knowledge Base](../benchmarks/kbgym.en.md) <!-- benchmark-id:kbgym --> | Paper snapshot | 3 | 2026-12-03 | [JSON](../data/results/kbgym.json) |

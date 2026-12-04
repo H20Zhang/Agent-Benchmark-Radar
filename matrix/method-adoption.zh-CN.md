@@ -6,7 +6,7 @@
 | [🎯 按饱和度](../README.zh-CN.md) · [🔥 前沿 <50% (49)](../views/frontier.zh-CN.md) · [📅 按时间 (175)](../library/timeline.md) · [📈 热度/引用](../views/most-tested.zh-CN.md) · [⚙️ 可执行 (25)](../library/by-facet.md) | [🧩 模型 × 基准](../matrix/model-x-benchmark.zh-CN.md) · **🔬 方法图谱** · [🔭 研究空缺](../docs/opportunities.md) · [🌐 在线网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](method-adoption.md) |
 
 > [!NOTE]
-> **范围与证据边界：** 本页基于 `data/eval-summary.json` 汇总 **172 / 175** 个含结构化结果基准上的 **2818** 条评测记录与 **654** 种方法/框架。所有成绩均保留原生主轨道指标（`↓` 表示越低越好）并直达原始论文、官方榜单或第三方复现出处；覆盖基准数反映收录广度而非综合排名。
+> **范围与证据边界：** 本页基于 `data/eval-summary.json` 汇总 **172 / 175** 个含结构化结果基准上的 **2818** 条评测记录与 **653** 种方法/框架。所有成绩均保留原生主轨道指标（`↓` 表示越低越好）并直达原始论文、官方榜单或第三方复现出处；覆盖基准数反映收录广度而非综合排名。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/method-adoption-zh-dark.svg" />
@@ -181,7 +181,7 @@
 | [**Q2D-Web**](../benchmarks/q2d-web.md)<br><sub>Full Recall@1000</sub> | 31 条 | `官方榜` | — | **74.83%**<br><sub>[pplx-embed-v2-late-9B](https://huggingface.co/spaces/perplexity-ai/q2d-web-leaderboard)</sub> | [📊 图表](../assets/charts/q2d-web-light.svg) · [JSON](../data/results/q2d-web.json) |
 | [**CrossModalQA**](../benchmarks/crossmodalqa.md)<br><sub>Overall atom EM percent</sub> | 7 条<br><sub>1 模型</sub> | `原论文` | — | **24.3%**<br><sub>[Closed-book · GPT-4o](https://arxiv.org/pdf/2609.05518v1)</sub> | [📊 图表](../assets/charts/crossmodalqa-light.svg) · [JSON](../data/results/crossmodalqa.json) |
 | [**MUSES / CiteRoots**](../benchmarks/muses-citeroots.md)<br><sub>CiteNext Hit@100</sub> | 6 条 | `原论文` | — | **0.534 Hit@100**<br><sub>[MC-SPECTER2 K=16 · specter2_base](https://arxiv.org/pdf/2609.00313v1)</sub> | [📊 图表](../assets/charts/muses-citeroots-light.svg) · [JSON](../data/results/muses-citeroots.json) |
-| [**Snapshot Compatibility Audit**](../benchmarks/snapshot-compatibility-audit.md)<br><sub>Excess answer churn (pp) ↓</sub> | 14 条<br><sub>2 模型</sub> | `原论文` | — | **8.75 pp**<br><sub>[DeepResearchGym R… · DeepSeek-V4-Pro](https://arxiv.org/pdf/2608.22856v1)</sub> | [📊 图表](../assets/charts/snapshot-compatibility-audit-light.svg) · [JSON](../data/results/snapshot-compatibility-audit.json) |
+| [**Snapshot Compatibility Audit**](../benchmarks/snapshot-compatibility-audit.md)<br><sub>Excess answer churn (pp) ↓</sub> | 14 条<br><sub>2 模型</sub> | `原论文` | — | **10.25 pp**<br><sub>[DeepResearchGym R… · DeepSeek-V4-Fla…](https://arxiv.org/pdf/2608.22856v1)</sub> | [JSON](../data/results/snapshot-compatibility-audit.json) |
 | [**KBGym / Training a Knowledge Base**](../benchmarks/kbgym.md)<br><sub>Overall F1</sub> | 14 条<br><sub>1 模型</sub> | `原论文` | — | **0.908 F1**<br><sub>[HippoRAG2-style B3 · GPT-5-mini](https://arxiv.org/pdf/2608.21829v1)</sub> | [📊 图表](../assets/charts/kbgym-light.svg) · [JSON](../data/results/kbgym.json) |
 | [**RAG Collapse**](../benchmarks/rag-collapse.md)<br><sub>Collapsed at end (%) ↓</sub> | 10 条<br><sub>1 模型</sub> | `原论文` | — | **75.44%**<br><sub>[Search (editorial… · GPT-5.2](https://arxiv.org/pdf/2608.22118v1)</sub> | [📊 图表](../assets/charts/rag-collapse-light.svg) · [JSON](../data/results/rag-collapse.json) |
 | [**BrowseComp-Plus_CM**](../benchmarks/browsecomp-plus-cm.md)<br><sub>Evidence recall</sub> | 11 条<br><sub>3 模型</sub> | `原论文` | — | **21.4%**<br><sub>[PIIKA + Pyserini… · GPT-5.6 Sol](https://arxiv.org/abs/2608.20317)</sub> | [📊 图表](../assets/charts/browsecomp-plus-cm-light.svg) · [JSON](../data/results/browsecomp-plus-cm.json) |

@@ -4,8 +4,8 @@
   "verified_at": "2026-12-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表。将原先误作主轨道的快照内重复一致率（96.75% 随机噪声基线）移至非主参考轨道，主轨道改为确认性 NQ 跨快照语义额外变动（百分点，越低越兼容），并补全 DeepSeek-V4-Flash 与 DeepSeek-V4-Pro 骨干模型。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note. Replaces the within-snapshot stochastic repeat-agreement baseline (96.75%) with the benchmark's true cross-snapshot compatibility metric—confirmatory NQ semantic excess answer churn (pp, lower is better)—and attributes DeepSeek-V4-Flash and DeepSeek-V4-Pro."
+    "zh": "预注册 NQ-400 主研究与事后 NQ-100 复核分轨记录。样本、模型服务配置和语义评判材料不同，不能用两轨分数给模型排位。",
+    "en": "The preregistered NQ-400 study and post-hoc NQ-100 replication use separate tracks. Their cohorts, serving configurations and semantic judging packets differ; scores do not rank the models across tracks."
   },
   "tracks": [
     {
@@ -16,8 +16,8 @@
         "en": "Cross-snapshot semantic excess churn (confirmatory NQ, pp)"
       },
       "task": "Audits answer compatibility across nested corpus snapshots while subtracting within-snapshot stochastic disagreement.",
-      "split": "Tables 2 & 4 · Confirmatory NQ (1→7 FineWeb shards)",
-      "protocol_version": "arXiv v1, 2026-08-24 · Tables 2 & 4",
+      "split": "Preregistered NQ-400 · 1→7 FineWeb shards",
+      "protocol_version": "arXiv v1, 2026-08-24 · Table 2",
       "metric": {
         "id": "excess-answer-churn-pp",
         "family": "safety-robustness",
@@ -26,12 +26,12 @@
         "direction": "lower"
       },
       "conditions": {
-        "zh": "DeepResearchGym 嵌套 FineWeb 分片（1→7，每状态检索8段、独立生成2次），50,000次题簇bootstrap。额外变动 D = 快照内一致率 − 跨快照一致率（单位百分点，越低表示跨快照越兼容）。NQ主研究为400题（V4-Flash，95% CI [7.188, 13.438]）；V4-Pro为100题事后子集与同族模型/服务配置联合切换。支持性 TriviaQA（200题，V4-Flash 额外变动 2.125 pp）另列，不与 NQ 合并。",
-        "en": "DeepResearchGym nested FineWeb shards (1→7, 8 retrieved passages, 2 independent generations per state), 50,000 question-cluster bootstraps. Excess churn D = within-agreement minus cross-agreement in percentage points (lower means better cross-snapshot compatibility). Confirmatory NQ uses 400 questions for DeepSeek-V4-Flash (95% CI [7.188, 13.438]); DeepSeek-V4-Pro runs on a 100-question post-hoc subset with joint serving changes. Supportive TriviaQA (200 questions, 2.125 pp) is unpooled."
+        "zh": "DeepResearchGym 嵌套 FineWeb 分片（1→7，每状态检索8段、独立生成2次），50,000次题簇bootstrap。额外变动 D = 快照内一致率 − 跨快照一致率（单位百分点，越低表示跨快照越兼容）。NQ主研究为400题（V4-Flash，95% CI [7.188, 13.438]）。",
+        "en": "DeepResearchGym nested FineWeb shards (1→7, 8 retrieved passages, 2 independent generations per state), 50,000 question-cluster bootstraps. Excess churn D = within-agreement minus cross-agreement in percentage points (lower means better cross-snapshot compatibility). Confirmatory NQ uses 400 questions for DeepSeek-V4-Flash (95% CI [7.188, 13.438])."
       },
       "comparability_notes": {
-        "zh": "逐字提取自经核验的原始论文证据表（Tables 2 & 4），严格保留样本量与配置差异，不可跨协议混排。",
-        "en": "Extracted verbatim from source-reviewed primary paper tables (Tables 2 & 4); preserves sample-size and serving differences without cross-protocol ranking."
+        "zh": "仅收录预注册的 NQ-400 主研究。事后 NQ-100 复核和支持性 TriviaQA 研究不参与主轨道排名。",
+        "en": "Only the preregistered NQ-400 main study is ranked here. The post-hoc NQ-100 replication and supportive TriviaQA study are not pooled with it."
       },
       "entries": [
         {
@@ -41,11 +41,39 @@
           "score": 10.25,
           "date": "2026-08-24",
           "source": "https://arxiv.org/pdf/2608.22856v1",
-          "source_locator": "Tables 2 & 4",
+          "source_locator": "Table 2",
           "model_id": "deepseek-v4-flash",
           "method_name": "DeepResearchGym RAG (NQ-400)",
           "source_kind": "benchmark-paper"
-        },
+        }
+      ]
+    },
+    {
+      "track_id": "nq-100-post-hoc-replication",
+      "primary": false,
+      "label": {
+        "zh": "跨快照语义额外变动（事后 NQ-100 复核）",
+        "en": "Cross-snapshot semantic excess churn (post-hoc NQ-100 replication, pp)"
+      },
+      "task": "Audits answer compatibility across nested corpus snapshots while subtracting within-snapshot stochastic disagreement.",
+      "split": "Post-hoc NQ-100 subset · 1→7 FineWeb shards",
+      "protocol_version": "arXiv v1, 2026-08-24 · Section 5.2; Table 4",
+      "metric": {
+        "id": "excess-answer-churn-pp",
+        "family": "safety-robustness",
+        "label": "Excess answer churn (pp)",
+        "unit": "pp",
+        "direction": "lower"
+      },
+      "conditions": {
+        "zh": "从 NQ 主研究选取 100 道题，选题时未使用结果。V4-Pro 使用不同的模型与服务配置，语义评判材料每题含 4 个答案（V4-Flash 为 8 个）。",
+        "en": "An outcome-blind post-hoc subset of 100 main-study questions. V4-Pro changed the model and serving configuration; each semantic judging packet contained four answers versus eight for V4-Flash."
+      },
+      "comparability_notes": {
+        "zh": "同一批题上 V4-Flash 为 9.25 个百分点。V4-Pro 减 V4-Flash 的语义变动差值区间为 [−6.75, 5.75] 个百分点，包含零，且评判材料不同；仅作描述性对照。",
+        "en": "On the same 100 IDs, V4-Flash measured 9.25 pp. The paired Pro-minus-Flash semantic interval [−6.75, 5.75] pp includes zero, and judging packets differ. This is descriptive, not a ranking."
+      },
+      "entries": [
         {
           "id": "nq-100-deepseek-v4-pro",
           "method": "DeepResearchGym RAG (NQ-100 subset)",
@@ -53,7 +81,7 @@
           "score": 8.75,
           "date": "2026-08-24",
           "source": "https://arxiv.org/pdf/2608.22856v1",
-          "source_locator": "Table 4",
+          "source_locator": "Section 5.2; Table 4",
           "model_id": "deepseek-v4-pro",
           "method_name": "DeepResearchGym RAG (NQ-100 subset)",
           "source_kind": "benchmark-paper"

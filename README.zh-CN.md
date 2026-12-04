@@ -229,7 +229,7 @@
 | Benchmark & 核心考察 | 发布 & 阶段 | 资料 & 引用 | 被测广度 | 进展（首发 → 当前最佳） | 饱和度 |
 |---|---|---|---|---|---|
 | [**CESS / Evidence-selection audit**](benchmarks/cess-evidence-selection.md) <!-- benchmark-id:cess-evidence-selection --> 🆕<br><sub>审计自适应选择的证据能否代表固定文献池，区分候选池证据方向估计与搜索策略配对干预的效应。</sub> | [2026-09-30](https://arxiv.org/abs/2609.39026v1)<br><sub>🔭 前沿</sub> | [📄](https://arxiv.org/abs/2609.39026v1) [📊](assets/charts/cess-evidence-selection-light.svg)<br><sub>📚 [1](https://www.semanticscholar.org/paper/527d415968a102ee2b3f2061b62f4d9618f10f96)</sub> | 4 条<br><sub>1 模型</sub> | **0.229 MAE ↓**<br><sub>[CESS · Qwen2.5-32B](https://arxiv.org/html/2609.39026v1) · MAE</sub> | ⚪ — |
-| [**Snapshot Compatibility Audit**](benchmarks/snapshot-compatibility-audit.md) <!-- benchmark-id:snapshot-compatibility-audit --> 🆕<br><sub>语料快照增长时，在扣除同一快照内的随机分歧后，已有答案会发生多少额外翻转。</sub> | [2026-08-24](https://arxiv.org/abs/2608.22856)<br><sub>🔭 确定性指标</sub> | [📄](https://arxiv.org/abs/2608.22856) [📊](assets/charts/snapshot-compatibility-audit-light.svg)<br><sub>📚 [4](https://www.semanticscholar.org/paper/b57acad4dcfb773ba69da1f92b72cdb595b36f03)</sub> | 14 条<br><sub>2 模型</sub> | **8.75 pp ↓**<br><sub>[DeepResearchGym R… · DeepSeek-V4-Pro](https://arxiv.org/pdf/2608.22856v1) · Excess answer churn…</sub> | ⚪ — |
+| [**Snapshot Compatibility Audit**](benchmarks/snapshot-compatibility-audit.md) <!-- benchmark-id:snapshot-compatibility-audit --> 🆕<br><sub>语料快照增长时，在扣除同一快照内的随机分歧后，已有答案会发生多少额外翻转。</sub> | [2026-08-24](https://arxiv.org/abs/2608.22856)<br><sub>🔭 确定性指标</sub> | [📄](https://arxiv.org/abs/2608.22856)<br><sub>📚 [4](https://www.semanticscholar.org/paper/b57acad4dcfb773ba69da1f92b72cdb595b36f03)</sub> | 14 条<br><sub>2 模型</sub> | **10.25 pp ↓**<br><sub>[DeepResearchGym R… · DeepSeek-V4-Fla…](https://arxiv.org/pdf/2608.22856v1) · Excess answer churn…</sub> | ⚪ — |
 
 <!-- TABLE-FIRST:AREA:rag:END -->
 
@@ -331,7 +331,7 @@
 | [**📅 按发布时间浏览全部基准**](library/timeline.md) | 全部 175 项（近 6 月按月 + 历史按年） | 与首页完全一致的 6 列饱和度评分表，一键在「按饱和度」与「按时间」间切换 |
 | [**📈 按评测热度与引用排序**](views/most-tested.zh-CN.md) | Top 50 评测最热 + Top 50 最高引用 | 预排序对比社区最常评测的活跃基准与学术高引经典基石 |
 | [**模型 × 基准 SOTA 矩阵**](matrix/model-x-benchmark.zh-CN.md) | 140 基准 × 8 模型族 · 205 独立模型 | 按三领域展开完整模型家族 SOTA 矩阵与单模型评测覆盖排行，每格直达原论文出处 |
-| [**论文方法采用与进展图谱**](matrix/method-adoption.zh-CN.md) | 172 基准 · 2818 条成绩 · 654 种方法 | 追踪跨基准论文方法覆盖广度，以及全部 172 个基准的首发基线、最佳记录与独立图表 |
+| [**论文方法采用与进展图谱**](matrix/method-adoption.zh-CN.md) | 172 基准 · 2818 条成绩 · 653 种方法 | 追踪跨基准论文方法覆盖广度，以及全部 172 个基准的首发基线、最佳记录与独立图表 |
 | [**🌐 在线交互网页（GitHub Pages）**](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) | 零构建静态 Web 看板（[离线运行说明](explorer/README.md)） | 自由搜索、多维饱和度筛选、交互式 Model × Benchmark 热力图与单基准成绩可视化 |
 | [**按研究问题选评测**](library/evaluation-recipes.md) | 15 个评测组合 | 按研究主张给出 Core 与 Complement 组合、适用边界及下一步验证 |
 | [**多维标签与可执行索引**](library/by-facet.md) | 153 项已标注 · 25 项开源可执行 | 按验证方式、评测环境、评测目标与领域能力交叉检索 |

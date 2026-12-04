@@ -4,11 +4,11 @@
   "totals": {
     "benchmarks": 175,
     "benchmarks_with_results": 172,
-    "benchmarks_with_charts": 169,
-    "total_tracks": 529,
+    "benchmarks_with_charts": 168,
+    "total_tracks": 530,
     "total_entries": 2818,
     "unique_models": 205,
-    "unique_methods": 654,
+    "unique_methods": 653,
     "saturation_tiers": {
       "frontier": 49,
       "climbing": 83,
@@ -24708,7 +24708,7 @@
       "evolution_role": "frontier",
       "importance": 4,
       "has_results": true,
-      "has_chart": true,
+      "has_chart": false,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
       "primary_track": {
@@ -24721,23 +24721,8 @@
         "unit": "pp",
         "direction": "lower",
         "range": null,
-        "split": "Tables 2 & 4 · Confirmatory NQ (1→7 FineWeb shards)",
+        "split": "Preregistered NQ-400 · 1→7 FineWeb shards",
         "entries": [
-          {
-            "id": "nq-100-deepseek-v4-pro",
-            "method_name": "DeepResearchGym RAG (NQ-100 subset)",
-            "method": "DeepResearchGym RAG (NQ-100 subset)",
-            "model_id": "deepseek-v4-pro",
-            "model_display": "DeepSeek-V4-Pro",
-            "model_family": "DeepSeek",
-            "matrix_group": "deepseek",
-            "open_weights": true,
-            "score": 8.75,
-            "normalized_pct": null,
-            "date": "2026-08-24",
-            "source": "https://arxiv.org/pdf/2608.22856v1",
-            "source_kind": "benchmark-paper"
-          },
           {
             "id": "nq-400-deepseek-v4-flash",
             "method_name": "DeepResearchGym RAG (NQ-400)",
@@ -24763,11 +24748,11 @@
       ],
       "launch_baseline": null,
       "best_recorded": {
-        "score": 8.75,
+        "score": 10.25,
         "normalized_pct": null,
-        "method_name": "DeepResearchGym RAG (NQ-100 subset)",
-        "model_display": "DeepSeek-V4-Pro",
-        "model_id": "deepseek-v4-pro",
+        "method_name": "DeepResearchGym RAG (NQ-400)",
+        "model_display": "DeepSeek-V4-Flash",
+        "model_id": "deepseek-v4-flash",
         "source": "https://arxiv.org/pdf/2608.22856v1",
         "date": "2026-08-24",
         "source_kind": "benchmark-paper"
@@ -24776,25 +24761,17 @@
       "saturation_tier": "unbounded",
       "sota_by_group": {
         "deepseek": {
-          "score": 8.75,
+          "score": 10.25,
           "normalized_pct": null,
-          "method_name": "DeepResearchGym RAG (NQ-100 subset)",
-          "model_display": "DeepSeek-V4-Pro",
-          "model_id": "deepseek-v4-pro",
+          "method_name": "DeepResearchGym RAG (NQ-400)",
+          "model_display": "DeepSeek-V4-Flash",
+          "model_id": "deepseek-v4-flash",
           "source": "https://arxiv.org/pdf/2608.22856v1",
           "date": "2026-08-24",
           "source_kind": "benchmark-paper"
         }
       },
       "sota_by_model": {
-        "deepseek-v4-pro": {
-          "score": 8.75,
-          "normalized_pct": null,
-          "method_name": "DeepResearchGym RAG (NQ-100 subset)",
-          "source": "https://arxiv.org/pdf/2608.22856v1",
-          "date": "2026-08-24",
-          "source_kind": "benchmark-paper"
-        },
         "deepseek-v4-flash": {
           "score": 10.25,
           "normalized_pct": null,
@@ -45913,26 +45890,6 @@
           "model_id": null,
           "source": "https://bird-bench.github.io/",
           "source_kind": "official-leaderboard"
-        }
-      ]
-    },
-    {
-      "id": "deepresearchgym-rag-nq-100-subset",
-      "name": "DeepResearchGym RAG (NQ-100 subset)",
-      "benchmark_count": 1,
-      "benchmarks": [
-        {
-          "benchmark_id": "snapshot-compatibility-audit",
-          "benchmark_name": "Snapshot Compatibility Audit",
-          "area": "rag",
-          "score": 8.75,
-          "normalized_pct": null,
-          "unit": "pp",
-          "metric_label": "Excess answer churn (pp)",
-          "model_display": "DeepSeek-V4-Pro",
-          "model_id": "deepseek-v4-pro",
-          "source": "https://arxiv.org/pdf/2608.22856v1",
-          "source_kind": "benchmark-paper"
         }
       ]
     },

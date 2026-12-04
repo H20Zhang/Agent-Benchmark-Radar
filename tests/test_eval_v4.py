@@ -127,6 +127,23 @@ class EvalV4ContractTests(unittest.TestCase):
         )
         self.assertEqual(0, proc.returncode, proc.stdout + proc.stderr)
 
+    def test_snapshot_compatibility_ranks_only_preregistered_nq_400(self) -> None:
+        benchmark_id = "snapshot-compatibility-audit"
+        canonical = json.loads((ROOT / "data/results" / f"{benchmark_id}.json").read_text())
+        tracks = {track["track_id"]: track for track in canonical["tracks"]}
+        primary = next(track for track in tracks.values() if track["primary"])
+        self.assertEqual([entry["id"] for entry in primary["entries"]], ["nq-400-deepseek-v4-flash"])
+        replication = tracks["nq-100-post-hoc-replication"]
+        self.assertFalse(replication["primary"])
+        self.assertNotEqual(primary["split"], replication["split"])
+        self.assertEqual(replication["entries"][0]["score"], 8.75)
+
+        row = json.loads((ROOT / "data/eval-summary.json").read_text())["benchmarks"][benchmark_id]
+        for winner in (row["best_recorded"], row["sota_by_group"]["deepseek"]):
+            self.assertEqual(winner["model_id"], "deepseek-v4-flash")
+            self.assertEqual(winner["score"], 10.25)
+        self.assertNotIn("deepseek-v4-pro", row["sota_by_model"])
+
     def test_build_eval_index_check_and_summary_contract(self) -> None:
         proc = subprocess.run(
             [sys.executable, str(ROOT / "scripts/build_eval_index.py"), "--check"],

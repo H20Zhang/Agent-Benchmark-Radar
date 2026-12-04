@@ -19,16 +19,6 @@
 | **Related Benchmarks** | [KBGym / Training a Knowledge Base](kbgym.en.md) · [RAG Collapse](rag-collapse.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) · [MC-Search](mc-search.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
-<!-- BENCHMARK-SCORES:START -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/snapshot-compatibility-audit-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/charts/snapshot-compatibility-audit-light.svg" />
-  <img alt="Snapshot Compatibility Audit primary-track score comparison chart (Excess answer churn (pp))" src="../assets/charts/snapshot-compatibility-audit-light.svg" width="100%" />
-</picture>
-
-<sub>Excess answer churn (pp) ↓ · 14 recorded entries · 2 backbone models · Best recorded: 8.75 pp (DeepResearchGym RAG (NQ-100 subset) / DeepSeek-V4-Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/snapshot-compatibility-audit.json)</sub>
-<!-- BENCHMARK-SCORES:END -->
-
 <!-- EVIDENCE:reading:START -->
 ## Reading scope and version
 
@@ -89,6 +79,8 @@ EM averages normalized exact matches over two answers; changes/churn are percent
 | NQ / V4-Flash | 400 | -1.5 | 10.25 | 40/400 |
 | TriviaQA / V4-Flash | 200 | 1.25 | 2.125 | 5/200 |
 | NQ subset / V4-Pro | 100 | 3.0 | 8.75 | 6/100 |
+
+On the same 100 question IDs, V4-Flash had 9.25 pp of semantic excess churn. The paired Pro-minus-Flash interval [−6.75, 5.75] pp includes zero. The serving configurations and semantic judging packets also differ, so this replication does not rank the models.
 
 Source: Sections 5.2–5.4; Table 4 · [Paper](https://arxiv.org/pdf/2608.22856v1)
 <!-- EVIDENCE:result-2:END -->
