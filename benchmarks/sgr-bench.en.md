@@ -17,8 +17,8 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-05†` |
 | **Core Focus** | Benchmarks search agents when answer-bearing evidence appears only after the agent establishes the correct site-specific retrieval state. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Web and live search` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.22219) · [📦 Data](https://huggingface.co/datasets/PKUAIWeb/SGR-BENCH) · [📊 Results JSON](../data/results/sgr-bench.json) · [📚 Citations: 2](https://openalex.org/W7162133976) |
-| **Related Benchmarks** | [MERRIN](merrin.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) · [Bright-Pro](bright-pro.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.22219) · [📦 Data](https://huggingface.co/datasets/PKUAIWeb/SGR-BENCH) · [📊 Results JSON](../data/results/sgr-bench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/3f6def10f5444e66469fd5cd5d81800344096e53) |
+| **Related Benchmarks** | [MERRIN](merrin.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) · [CompareDR](comparedr.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

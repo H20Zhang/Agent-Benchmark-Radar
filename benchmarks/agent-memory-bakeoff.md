@@ -16,7 +16,7 @@
 | **核心考察** | 交叉比较检索策略与写入时的信息增强，评测合成组织记忆中的跨词汇检索。 |
 | **评测维度** | `长期召回` · `结构化记忆` · `文档与语料库` · `代码与研究仓库` · `检索质量` · `确定性指标` |
 | **原始资源** | [📦 仓库](https://github.com/JaysonRawlins/agent-memory-bakeoff) · [📊 结构化结果 JSON](../data/results/agent-memory-bakeoff.json) |
-| **相关评测** | [MEMPROBE](memprobe.md) · [WorldMemArena](worldmemarena.md) · [The Compaction Cliff](compaction-cliff.md) · [ImplicitMemBench](implicitmembench.md) |
+| **相关评测** | [MEMPROBE](memprobe.md) · [WorldMemArena](worldmemarena.md) · [DC-Bench](dc-bench.md) · [The Compaction Cliff](compaction-cliff.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

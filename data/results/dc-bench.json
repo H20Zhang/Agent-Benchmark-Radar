@@ -1,0 +1,439 @@
+{
+  "benchmark_id": "dc-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-04",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "逐字提取自 DC-Bench 论文表 2（800 组反事实轨迹对，Qwen3.8-27B 写入与 L2 策略、Qwen3.5-9B L1 读取器）。主轨道记录 L2 决策使用成对准确率（%），L1 信息可恢复成对准确率保留于辅助轨道。",
+    "en": "Extracted verbatim from DC-Bench Table 2 (800 counterfactual trajectory pairs; frozen Qwen3.8-27B writer/L2 policy and Qwen3.5-9B L1 reader). Primary track captures L2 paired decision accuracy (%); L1 paired recoverability accuracy is recorded on a secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "l2-paired-decision-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "L2 决策使用 · 成对准确率（%）",
+        "en": "L2 Decision Use · Paired accuracy (%)"
+      },
+      "task": "Evaluates whether agent memory enables choosing the right next action on both trajectories of 800 counterfactual pairs across web, desktop, mobile, and tool-use domains.",
+      "split": "Full DC-Bench (800 pairs: 500 Web, 100 Desktop, 100 Mobile, 100 Tool use)",
+      "protocol_version": "arXiv:2612.01503v1 · Table 2 (L2 Paired Accuracy, Qwen3.8-27B)",
+      "metric": {
+        "id": "l2-paired-accuracy",
+        "family": "task-success",
+        "label": "L2 Paired accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2（L2 决策使用）：800 组反事实轨迹对，成对准确率要求同一对两条历史均答对；记忆写入与 L2 策略固定使用 Qwen3.8-27B。",
+        "en": "Table 2 (L2 decision use): 800 counterfactual pairs requiring both histories in each pair to be answered correctly; frozen Qwen3.8-27B memory writer and L2 policy."
+      },
+      "entries": [
+        {
+          "id": "full-history-qwen3-8-27b",
+          "method": "Full history",
+          "model": "Qwen3.8-27B",
+          "score": 41.7,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L2 All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Full history"
+        },
+        {
+          "id": "dc-ledger-qwen3-8-27b",
+          "method": "DC-Ledger",
+          "model": "Qwen3.8-27B",
+          "score": 37.5,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L2 All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "DC-Ledger"
+        },
+        {
+          "id": "magentic-one-qwen3-8-27b",
+          "method": "Magentic-One",
+          "model": "Qwen3.8-27B",
+          "score": 27.9,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L2 All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Magentic-One"
+        },
+        {
+          "id": "memgpt-qwen3-8-27b",
+          "method": "MemGPT",
+          "model": "Qwen3.8-27B",
+          "score": 26.4,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L2 All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "MemGPT"
+        },
+        {
+          "id": "acon-qwen3-8-27b",
+          "method": "ACON",
+          "model": "Qwen3.8-27B",
+          "score": 23.1,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L2 All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "ACON"
+        },
+        {
+          "id": "agent-s3-qwen3-8-27b",
+          "method": "Agent-S3",
+          "model": "Qwen3.8-27B",
+          "score": 20.1,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L2 All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Agent-S3"
+        },
+        {
+          "id": "recent-6k-qwen3-8-27b",
+          "method": "Recent steps (6k)",
+          "model": "Qwen3.8-27B",
+          "score": 18.9,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L2 All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Recent steps (6k)"
+        },
+        {
+          "id": "resum-qwen3-8-27b",
+          "method": "ReSum",
+          "model": "Qwen3.8-27B",
+          "score": 14.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L2 All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "ReSum"
+        },
+        {
+          "id": "webvoyager-qwen3-8-27b",
+          "method": "WebVoyager",
+          "model": "Qwen3.8-27B",
+          "score": 9.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L2 All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "WebVoyager"
+        },
+        {
+          "id": "mem0-qwen3-8-27b",
+          "method": "Mem0",
+          "model": "Qwen3.8-27B",
+          "score": 8.1,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L2 All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Mem0"
+        },
+        {
+          "id": "bm25-qwen3-8-27b",
+          "method": "BM25 retrieval",
+          "model": "Qwen3.8-27B",
+          "score": 6.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L2 All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "BM25 retrieval"
+        },
+        {
+          "id": "dense-qwen3-8-27b",
+          "method": "Dense retrieval",
+          "model": "Qwen3.8-27B",
+          "score": 6.2,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L2 All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Dense retrieval"
+        },
+        {
+          "id": "step-qwen3-8-27b",
+          "method": "SteP",
+          "model": "Qwen3.8-27B",
+          "score": 4.1,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L2 All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "SteP"
+        },
+        {
+          "id": "mindact-qwen3-8-27b",
+          "method": "MindAct",
+          "model": "Qwen3.8-27B",
+          "score": 1.1,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L2 All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "MindAct"
+        },
+        {
+          "id": "webarena-qwen3-8-27b",
+          "method": "WebArena",
+          "model": "Qwen3.8-27B",
+          "score": 1.1,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L2 All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "WebArena"
+        }
+      ]
+    },
+    {
+      "track_id": "l1-paired-recoverability-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "L1 信息可恢复性 · 成对准确率（%）",
+        "en": "L1 Information Recoverability · Paired accuracy (%)"
+      },
+      "task": "Evaluates whether a fixed reader (Qwen3.5-9B) can recover decision-critical values from saved memory across both trajectories of all 800 DC-Bench pairs.",
+      "split": "Full DC-Bench (800 pairs)",
+      "protocol_version": "arXiv:2612.01503v1 · Table 2 (L1 Paired Accuracy, Qwen3.8-27B writer + Qwen3.5-9B reader)",
+      "metric": {
+        "id": "l1-paired-accuracy",
+        "family": "accuracy",
+        "label": "L1 Paired accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "l1-full-history",
+          "method": "Full history",
+          "model": "Qwen3.8-27B",
+          "score": 76.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L1 All)",
+          "conditions": "Memory writer Qwen3.8-27B; fixed L1 reader Qwen3.5-9B",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Full history"
+        },
+        {
+          "id": "l1-dc-ledger",
+          "method": "DC-Ledger",
+          "model": "Qwen3.8-27B",
+          "score": 64.6,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L1 All)",
+          "conditions": "Memory writer Qwen3.8-27B; fixed L1 reader Qwen3.5-9B",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "DC-Ledger"
+        },
+        {
+          "id": "l1-memgpt",
+          "method": "MemGPT",
+          "model": "Qwen3.8-27B",
+          "score": 57.5,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L1 All)",
+          "conditions": "Memory writer Qwen3.8-27B; fixed L1 reader Qwen3.5-9B",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "MemGPT"
+        },
+        {
+          "id": "l1-magentic-one",
+          "method": "Magentic-One",
+          "model": "Qwen3.8-27B",
+          "score": 54.2,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L1 All)",
+          "conditions": "Memory writer Qwen3.8-27B; fixed L1 reader Qwen3.5-9B",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Magentic-One"
+        },
+        {
+          "id": "l1-acon",
+          "method": "ACON",
+          "model": "Qwen3.8-27B",
+          "score": 53.9,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L1 All)",
+          "conditions": "Memory writer Qwen3.8-27B; fixed L1 reader Qwen3.5-9B",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "ACON"
+        },
+        {
+          "id": "l1-recent-6k",
+          "method": "Recent steps (6k)",
+          "model": "Qwen3.8-27B",
+          "score": 46.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L1 All)",
+          "conditions": "Memory writer Qwen3.8-27B; fixed L1 reader Qwen3.5-9B",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Recent steps (6k)"
+        },
+        {
+          "id": "l1-resum",
+          "method": "ReSum",
+          "model": "Qwen3.8-27B",
+          "score": 42.6,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L1 All)",
+          "conditions": "Memory writer Qwen3.8-27B; fixed L1 reader Qwen3.5-9B",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "ReSum"
+        },
+        {
+          "id": "l1-agent-s3",
+          "method": "Agent-S3",
+          "model": "Qwen3.8-27B",
+          "score": 40.7,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L1 All)",
+          "conditions": "Memory writer Qwen3.8-27B; fixed L1 reader Qwen3.5-9B",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Agent-S3"
+        },
+        {
+          "id": "l1-webvoyager",
+          "method": "WebVoyager",
+          "model": "Qwen3.8-27B",
+          "score": 28.7,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L1 All)",
+          "conditions": "Memory writer Qwen3.8-27B; fixed L1 reader Qwen3.5-9B",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "WebVoyager"
+        },
+        {
+          "id": "l1-mem0",
+          "method": "Mem0",
+          "model": "Qwen3.8-27B",
+          "score": 28.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L1 All)",
+          "conditions": "Memory writer Qwen3.8-27B; fixed L1 reader Qwen3.5-9B",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Mem0"
+        },
+        {
+          "id": "l1-step",
+          "method": "SteP",
+          "model": "Qwen3.8-27B",
+          "score": 25.9,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L1 All)",
+          "conditions": "Memory writer Qwen3.8-27B; fixed L1 reader Qwen3.5-9B",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "SteP"
+        },
+        {
+          "id": "l1-dense",
+          "method": "Dense retrieval",
+          "model": "Qwen3.8-27B",
+          "score": 20.4,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L1 All)",
+          "conditions": "Memory writer Qwen3.8-27B; fixed L1 reader Qwen3.5-9B",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Dense retrieval"
+        },
+        {
+          "id": "l1-bm25",
+          "method": "BM25 retrieval",
+          "model": "Qwen3.8-27B",
+          "score": 18.6,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L1 All)",
+          "conditions": "Memory writer Qwen3.8-27B; fixed L1 reader Qwen3.5-9B",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "BM25 retrieval"
+        },
+        {
+          "id": "l1-mindact",
+          "method": "MindAct",
+          "model": "Qwen3.8-27B",
+          "score": 6.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L1 All)",
+          "conditions": "Memory writer Qwen3.8-27B; fixed L1 reader Qwen3.5-9B",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "MindAct"
+        },
+        {
+          "id": "l1-webarena",
+          "method": "WebArena",
+          "model": "Qwen3.8-27B",
+          "score": 1.1,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2 (L1 All)",
+          "conditions": "Memory writer Qwen3.8-27B; fixed L1 reader Qwen3.5-9B",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "WebArena"
+        }
+      ]
+    }
+  ]
+}

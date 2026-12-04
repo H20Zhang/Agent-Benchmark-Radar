@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-04` |
 | **核心考察** | 针对同一篇论文，按动机、方法、结果等不同研究视角发起查询，评测能否持续将它检索出来。 |
 | **评测维度** | `相关性与召回` · `多模态检索` · `文档与语料库` · `数据库与表格` · `多模态与 GUI` · `回答质量` · `检索质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.15624) · [💻 代码](https://github.com/Ggballs/MAPLE) · [📦 数据](https://huggingface.co/datasets/kai-02/MAPLE) · [📊 结构化结果 JSON](../data/results/maple.json) · [📚 引用 0](https://openalex.org/W7203710409) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.15624) · [💻 代码](https://github.com/Ggballs/MAPLE) · [📦 数据](https://huggingface.co/datasets/kai-02/MAPLE) · [📊 结构化结果 JSON](../data/results/maple.json) · [📚 引用 0](https://www.semanticscholar.org/paper/d28f6919624b960ad5def90e854a522c55e0af51) |
 | **相关评测** | [MC-Search](mc-search.md) · [VisDocAgentBench](visdocagentbench.md) · [MERRIN](merrin.md) · [MuDABench](mudabench.md) |
 <!-- BENCHMARK-CARD:END -->
 

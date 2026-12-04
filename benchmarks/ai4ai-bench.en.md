@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-08-20` |
 | **Core Focus** | Evaluates agents that diagnose and modify learning algorithms inside frozen research repositories, with proxy-only exploration and a clean-start formal run behind a source-patch boundary. |
 | **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `ML engineering` · `Web and live search` · `Code and research workspaces` · `Multi-source and heterogeneous data` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.20318) · [💻 Code](https://github.com/Einsia/AI4AI-Bench) · [📦 Data](https://lab.einsia.ai/ai4ai/trajectories/) · [📊 Results JSON](../data/results/ai4ai-bench.json) · [📚 Citations: 30](https://openalex.org/W7203900641) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.20318) · [💻 Code](https://github.com/Einsia/AI4AI-Bench) · [📦 Data](https://lab.einsia.ai/ai4ai/trajectories/) · [📊 Results JSON](../data/results/ai4ai-bench.json) · [📚 Citations: 31](https://www.semanticscholar.org/paper/3a779ef95d25521f2859c5710184e96f473a3352) |
 | **Related Benchmarks** | [DeltaML-Bench](deltaml-bench.en.md) · [MLE-bench](mle-bench.en.md) · [Spider 2.0](spider-2.en.md) · [DataSpace](dataspace.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

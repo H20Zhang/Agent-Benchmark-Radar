@@ -1,7 +1,7 @@
 {
   "benchmark_id": "browsecomp-plus",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-12-03",
+  "verified_at": "2026-12-04",
   "tracks": [
     {
       "track_id": "fixed-corpus-agent-accuracy",
@@ -26,6 +26,18 @@
       },
       "entries": [
         {
+          "id": "soars-pi-serini-gpt55",
+          "method": "SOARS + Pi-Serini (BM25 + Jev)",
+          "model": "GPT-5.5",
+          "score": 91.1,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/abs/2611.32917v1",
+          "source_locator": "Table 2 (830 questions)",
+          "model_id": "gpt-5-5",
+          "method_name": "SOARS + Pi-Serini (BM25 + Jev)",
+          "source_kind": "method-paper"
+        },
+        {
           "id": "questions-gambit-pi-serini-gpt55",
           "method": "Question's Gambit + Pi-Serini (BM25)",
           "model": "GPT-5.5",
@@ -37,6 +49,30 @@
           "source_kind": "method-paper"
         },
         {
+          "id": "dr-tulu2-harness-gpt61-sol-bm25",
+          "method": "DR Tulu 2 harness (BM25) · GPT-6.1 Sol",
+          "model": "GPT-6.1 Sol",
+          "score": 87.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/abs/2612.02821v1",
+          "source_locator": "Table 1 & Table 3 (830 questions)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "DR Tulu 2 harness (BM25)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "soars-pi-serini-gpt54-mini",
+          "method": "SOARS + Pi-Serini (BM25 + Jev)",
+          "model": "GPT-5.4 Mini",
+          "score": 84.7,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/abs/2611.32917v1",
+          "source_locator": "Table 2 (830 questions)",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "SOARS + Pi-Serini (BM25 + Jev)",
+          "source_kind": "method-paper"
+        },
+        {
           "id": "pi-serini-gpt55",
           "method": "Pi-Serini (BM25)",
           "model": "GPT-5.5",
@@ -45,6 +81,30 @@
           "source": "https://arxiv.org/abs/2605.10848",
           "model_id": "gpt-5-5",
           "method_name": "Pi-Serini (BM25)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "soars-pi-serini-claude-opus-4-7",
+          "method": "SOARS + Pi-Serini (BM25 + Jev)",
+          "model": "Claude Opus 4.7",
+          "score": 82.7,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/abs/2611.32917v1",
+          "source_locator": "Table 2 (830 questions)",
+          "model_id": "claude-opus-4-7",
+          "method_name": "SOARS + Pi-Serini (BM25 + Jev)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "soars-pi-serini-claude-haiku-4-5",
+          "method": "SOARS + Pi-Serini (BM25 + Jev)",
+          "model": "Claude Haiku 4.5",
+          "score": 73.9,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/abs/2611.32917v1",
+          "source_locator": "Table 2 (830 questions)",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "SOARS + Pi-Serini (BM25 + Jev)",
           "source_kind": "method-paper"
         },
         {
@@ -81,6 +141,30 @@
           "source_kind": "benchmark-paper"
         },
         {
+          "id": "dr-tulu2-4b-bm25",
+          "method": "DR-Tulu2-4B (BM25)",
+          "model": "DR-Tulu2-4B",
+          "score": 53.1,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/abs/2612.02821v1",
+          "source_locator": "Table 1 & Table 3 (830 questions)",
+          "model_id": "dr-tulu2-4b",
+          "method_name": "BM25",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "soars-pi-serini-gemini-2-5-pro",
+          "method": "SOARS + Pi-Serini (BM25 + Jev)",
+          "model": "Gemini 2.5 Pro",
+          "score": 49.3,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/abs/2611.32917v1",
+          "source_locator": "Table 2 (830 questions)",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "SOARS + Pi-Serini (BM25 + Jev)",
+          "source_kind": "method-paper"
+        },
+        {
           "id": "o3-bm25",
           "method": "o3 + BM25",
           "model": "OpenAI o3",
@@ -90,6 +174,18 @@
           "model_id": "o3",
           "method_name": "BM25",
           "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "soars-pi-serini-gemini-2-5-flash",
+          "method": "SOARS + Pi-Serini (BM25 + Jev)",
+          "model": "Gemini 2.5 Flash",
+          "score": 47.5,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/abs/2611.32917v1",
+          "source_locator": "Table 2 (830 questions)",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "SOARS + Pi-Serini (BM25 + Jev)",
+          "source_kind": "method-paper"
         },
         {
           "id": "gpt-4-1-qwen3embed-getdoc",

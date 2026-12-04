@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-21` |
 | **Core Focus** | Tests whether each supplied memory proposition is ignored, used as bounded support, or allowed to control a response at its query-specific target level. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.24259) · [📦 Data](https://huggingface.co/datasets/ZiLaotou/MemCalib) · [🌐 Project](https://quark-medical.github.io/MemCalib-Project/) · [📊 Results JSON](../data/results/memcalib.json) · [📚 Citations: 5](https://openalex.org/W7214026958) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.24259) · [📦 Data](https://huggingface.co/datasets/ZiLaotou/MemCalib) · [🌐 Project](https://quark-medical.github.io/MemCalib-Project/) · [📊 Results JSON](../data/results/memcalib.json) · [📚 Citations: 3](https://www.semanticscholar.org/paper/75e5962fc293704efa13f2a16c27176b0dc4455c) |
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) · [MPBench](mpbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

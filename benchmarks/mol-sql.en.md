@@ -17,8 +17,8 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-11-17` |
 | **Core Focus** | A controlled factorial benchmark for Mixture-of-Language Text-to-SQL that independently varies question, schema, and stored-value languages across execution-verified English–Chinese database realizations. |
 | **Evaluation Facets** | `Text-to-SQL` · `Data understanding and exploration` · `Databases and tables` · `Execution success` · `Robustness and safety` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.22333v1) · [💻 Code](https://github.com/MoL-SQL/MoL-SQL) · [📊 Results JSON](../data/results/mol-sql.json) · [📚 Citations: 0](https://openalex.org/W7236239522) |
-| **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [BIRD](bird.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [Spider 2.0](spider-2.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.22333v1) · [💻 Code](https://github.com/MoL-SQL/MoL-SQL) · [📊 Results JSON](../data/results/mol-sql.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/18bcb8e27c8ce23a57cbdc8e461b8befa203df72) |
+| **Related Benchmarks** | [BIRD-FanOut & GrainTraps](bird-fanout-graintraps.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [BIRD](bird.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

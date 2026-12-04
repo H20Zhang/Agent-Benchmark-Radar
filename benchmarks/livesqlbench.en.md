@@ -16,7 +16,7 @@
 | **Core Focus** | Continuously evaluates SQL agents on evolving industrial databases, hierarchical knowledge, business-rule drift, and both query and management operations. |
 | **Evaluation Facets** | `Text-to-SQL` · `Data understanding and exploration` · `Business semantics and delivery` · `Web and live search` · `Databases and tables` · `Executable verification` |
 | **Primary Artifacts** | [💻 Code](https://github.com/bird-bench/livesqlbench) · [🌐 Project](https://livesqlbench.ai/) · [📊 Results JSON](../data/results/livesqlbench.json) |
-| **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Spider 2.0](spider-2.en.md) · [DDR-Bench](ddr-bench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) |
+| **Related Benchmarks** | [BIRD-FanOut & GrainTraps](bird-fanout-graintraps.en.md) · [LOCuST](locust.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Spider 2.0](spider-2.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

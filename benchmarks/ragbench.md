@@ -15,8 +15,8 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · ↗ 过渡 (Transition) · `2024-07†` |
 | **核心考察** | 跨行业场景的检索与生成质量标签，以及 RAG 评判器。 |
 | **评测维度** | `相关性与召回` · `回答质量` · `检索质量` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2407.11005) · [📦 数据](https://huggingface.co/datasets/rungalileo/ragbench) · [📊 结构化结果 JSON](../data/results/ragbench.json) · [📚 引用 228](https://openalex.org/W4403753183) |
-| **相关评测** | [BrowseComp-Plus](browsecomp-plus.md) · [EnterpriseRAG-Bench](enterpriserag-bench.md) · [MC-Search](mc-search.md) · [DRBench Pro](drbench-pro.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2407.11005) · [📦 数据](https://huggingface.co/datasets/rungalileo/ragbench) · [📊 结构化结果 JSON](../data/results/ragbench.json) · [📚 引用 172](https://www.semanticscholar.org/paper/1b0aba023d7aa5fb9853f9e942efb5c243dc1201) |
+| **相关评测** | [BrowseComp-Plus](browsecomp-plus.md) · [EnterpriseRAG-Bench](enterpriserag-bench.md) · [MC-Search](mc-search.md) · [CompareDR](comparedr.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -15,8 +15,8 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-06-22†` |
 | **Core Focus** | Evaluates statistical knowledge, tool-grounded practical analysis, and end-to-end open statistical modeling and reporting in one suite. |
 | **Evaluation Facets** | `End-to-end analytics` · `Statistics and causality` · `Business semantics and delivery` · `Documents and corpora` · `Answer quality` · `Trajectory quality` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.22977) · [💻 Code](https://github.com/youxin01/StatABench) · [📊 Results JSON](../data/results/statabench.json) · [📚 Citations: 4](https://openalex.org/W7165660474) |
-| **Related Benchmarks** | [CausalDS](causalds.en.md) · [TML-Bench](tml-bench.en.md) · [DSAEval](dsaeval.en.md) · [FDABench](fdabench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.22977) · [💻 Code](https://github.com/youxin01/StatABench) · [📊 Results JSON](../data/results/statabench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/237728a651e017c40279683f250603ee1329c8cd) |
+| **Related Benchmarks** | [CausalDS](causalds.en.md) · [DSArena](dsarena.en.md) · [TML-Bench](tml-bench.en.md) · [DSAEval](dsaeval.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

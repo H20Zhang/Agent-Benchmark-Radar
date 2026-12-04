@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-07-09†` |
 | **核心考察** | 在可执行数据科学环境中覆盖因果预测、识别、效应估计、反事实、不确定性与弃答。 |
 | **评测维度** | `统计与因果` · `业务语义与交付` · `文档与语料库` · `数据库与表格` · `代码与研究仓库` · `执行成功` · `轨迹质量` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.08093) · [💻 代码](https://github.com/andleb/causalds) · [📚 引用 4](https://openalex.org/W7167894926) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.08093) · [💻 代码](https://github.com/andleb/causalds) · [📚 引用 2](https://www.semanticscholar.org/paper/17ac315d0d108a1d9c08d2491721c2f84932ac5d) |
 | **相关评测** | [StatABench](statabench.md) · [DeltaML-Bench](deltaml-bench.md) · [DSGym](dsgym.md) · [DDR-Bench](ddr-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

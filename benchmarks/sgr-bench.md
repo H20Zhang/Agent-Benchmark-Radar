@@ -17,8 +17,8 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-05†` |
 | **核心考察** | 在证据受站点筛选、层级、范围或视图状态控制时完成搜索。 |
 | **评测维度** | `相关性与召回` · `迭代式搜索` · `网页与实时搜索` · `回答质量` · `检索质量` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.22219) · [📦 数据](https://huggingface.co/datasets/PKUAIWeb/SGR-BENCH) · [📊 结构化结果 JSON](../data/results/sgr-bench.json) · [📚 引用 2](https://openalex.org/W7162133976) |
-| **相关评测** | [MERRIN](merrin.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [LiveBrowseComp](livebrowsecomp.md) · [Bright-Pro](bright-pro.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.22219) · [📦 数据](https://huggingface.co/datasets/PKUAIWeb/SGR-BENCH) · [📊 结构化结果 JSON](../data/results/sgr-bench.json) · [📚 引用 2](https://www.semanticscholar.org/paper/3f6def10f5444e66469fd5cd5d81800344096e53) |
+| **相关评测** | [MERRIN](merrin.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [LiveBrowseComp](livebrowsecomp.md) · [CompareDR](comparedr.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

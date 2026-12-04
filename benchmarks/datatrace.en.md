@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-11-13` |
 | **Core Focus** | Benchmarks database agents on evidence-grounded root-cause localization over typed provenance graphs of data pipelines, scoring root-cause accuracy and supporting evidence-path coverage separately to expose lucky guesses. |
 | **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `Data engineering and warehouses` · `Databases and tables` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.18926v1) · [🌐 Project](https://hkustdial.github.io/datatrace/) · [📊 Results JSON](../data/results/datatrace.json) · [📚 Citations: 0](https://openalex.org/W7234845965) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.18926v1) · [🌐 Project](https://hkustdial.github.io/datatrace/) · [📊 Results JSON](../data/results/datatrace.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c1ebe56947e1f7e5d4971aff3eefb806679c2127) |
 | **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [DAComp](dacomp.en.md) · [KramaBench](kramabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

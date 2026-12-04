@@ -1,7 +1,7 @@
 {
   "benchmark_id": "longmemeval",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-12-03",
+  "verified_at": "2026-12-04",
   "tracks": [
     {
       "track_id": "hindsight-author-snapshot-overall",
@@ -206,6 +206,45 @@
       },
       "entries": [
         {
+          "id": "longmemos-deepseek-v4-1-flash",
+          "method": "LongMemOS",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 95.4,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04831v1",
+          "source_locator": "Table 2 (LongMemEval-S)",
+          "conditions": "477/500 accuracy; zero-LLM-write deterministic store; reader deepseek-v4-1-flash-261017; judge gpt-4o-2024-08-06",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "LongMemOS",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "contextfact-e-qwen3-5-27b",
+          "method": "ContextFact-E",
+          "model": "Qwen3.5-27B",
+          "score": 91.0,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29155v1",
+          "source_locator": "Table 2 (LongMemEval-S)",
+          "conditions": "500 questions; Qwen3.5-27B backbone; Qwen3-Embedding-8B + MemReranker-4B; GPT-4o-mini judge; mean 2,854 evidence tokens",
+          "model_id": "qwen3-5-27b",
+          "method_name": "ContextFact-E",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "memora-p-qwen3-5-27b",
+          "method": "Memora (P)",
+          "model": "Qwen3.5-27B",
+          "score": 89.2,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29155v1",
+          "source_locator": "Table 2 (LongMemEval-S)",
+          "conditions": "500 questions; Qwen3.5-27B backbone; GPT-4o-mini judge; mean 13,588 evidence tokens (reported in ContextFact Table 2)",
+          "model_id": "qwen3-5-27b",
+          "method_name": "Memora (P)",
+          "source_kind": "method-paper"
+        },
+        {
           "id": "smartsearch-indexfree-41mini",
           "method": "SmartSearch (index-free)",
           "model": "GPT-4.1-mini",
@@ -227,6 +266,19 @@
           "conditions": "GPT-4.1-mini answerer; GPT-4o-mini judge; ~3.4k tokens",
           "model_id": "gpt-4-1-mini",
           "method_name": "SmartSearch (indexed)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "contextfact-f-qwen3-5-27b",
+          "method": "ContextFact-F",
+          "model": "Qwen3.5-27B",
+          "score": 87.6,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29155v1",
+          "source_locator": "Table 2 (LongMemEval-S)",
+          "conditions": "500 questions; Qwen3.5-27B backbone; GPT-4o-mini judge; mean 974 evidence tokens",
+          "model_id": "qwen3-5-27b",
+          "method_name": "ContextFact-F",
           "source_kind": "method-paper"
         },
         {
@@ -419,6 +471,43 @@
           "conditions": "Zep paper baseline; GPT-4o-mini full context",
           "model_id": "gpt-4o-mini",
           "method_name": "Full Context",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "longmemeval-m-gpt4o-judge",
+      "primary": false,
+      "label": {
+        "zh": "LongMemEval-M（1.5M token）· 官方 GPT-4o 裁判",
+        "en": "LongMemEval-M (~1.5M tokens) · GPT-4o judge"
+      },
+      "task": "Long-term conversational memory over 500-session (~1.5M token) multi-session histories",
+      "split": "LongMemEval-M · 500 questions",
+      "protocol_version": "LongMemEval-M (500q) · gpt-4o-2024-08-06 official judge",
+      "metric": {
+        "id": "overall-accuracy",
+        "family": "task-success",
+        "label": "Overall accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "longmemos-lme-m-deepseek-v4-1-flash",
+          "method": "LongMemOS",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 92.4,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04831v1",
+          "source_locator": "Table 2 (LongMemEval-M)",
+          "conditions": "462/500 accuracy; zero-LLM-write deterministic store; reader deepseek-v4-1-flash-261017; judge gpt-4o-2024-08-06",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "LongMemOS",
           "source_kind": "method-paper"
         }
       ]

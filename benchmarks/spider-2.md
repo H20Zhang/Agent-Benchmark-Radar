@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · ↗ 过渡 (Transition) · `2024-11†` |
 | **核心考察** | 在大规模数据库模式、多种 SQL 方言、元数据、代码库和云数据库中完成企业 SQL 工作流。 |
 | **评测维度** | `Text-to-SQL` · `端到端分析` · `数据理解与探索` · `业务语义与交付` · `数据库与表格` · `代码与研究仓库` · `多源与异构数据` · `执行成功` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2411.07763) · [📊 结构化结果 JSON](../data/results/spider-2.json) · [📚 引用 492](https://openalex.org/W4404406411) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2411.07763) · [📊 结构化结果 JSON](../data/results/spider-2.json) · [📚 引用 426](https://www.semanticscholar.org/paper/ab649ecce8e85a7ac00e1cce9c1e4b605c1d8d0a) |
 | **相关评测** | [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [Spider](spider.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [DataSpace](dataspace.md) |
 <!-- BENCHMARK-CARD:END -->
 

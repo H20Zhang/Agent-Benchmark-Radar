@@ -1,0 +1,304 @@
+{
+  "benchmark_id": "locust",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-04",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 LOCuST（arXiv:2611.32646v1）表 V(a)–(b)，覆盖荷兰统计局 6 个保留测试域（英文 n=308、荷兰语 n=299）。主轨道记录英文端到端 QA（ColBERTv2 top-5 检索 + 2-shot 提示）的 Observation F1（obs F1）；次轨道记录荷兰语端到端 QA 及给定真实表的英/荷查询生成 obs F1。所有模型采用统一单轮 2-shot 提示并在 DuckDB 上执行。",
+    "en": "Extracted verbatim from LOCuST (arXiv:2611.32646v1) Table V(a)–(b) over six held-out Statistics Netherlands test domains (EN n=308, NL n=299). Primary track records English end-to-end QA (ColBERTv2 top-5 retrieval + 2-shot prompting) Observation F1 (obs F1); secondary tracks preserve Dutch end-to-end QA and oracle-table EN/NL query generation obs F1. All models run matched single-turn 2-shot prompts on DuckDB."
+  },
+  "tracks": [
+    {
+      "track_id": "e2e-en-obs-f1",
+      "primary": true,
+      "label": {
+        "zh": "端到端 QA · LOCuST-en（308 题，ColBERTv2 top-5）· Observation F1",
+        "en": "End-to-End QA · LOCuST-en (308 questions, ColBERTv2 top-5) · Observation F1"
+      },
+      "task": "End-to-end catalog-scale table retrieval plus DuckDB Text-to-SQL generation over English Statistics Netherlands OData3 Parquet tables with semantic knowledge-graph metadata.",
+      "split": "LOCuST-en test (6 held-out domains, 308 questions)",
+      "protocol_version": "arXiv:2611.32646v1 · Table V(b) (ColBERTv2 top-5 + 2-shot prompt, DuckDB)",
+      "metric": {
+        "id": "obs-f1",
+        "family": "accuracy",
+        "label": "Observation F1",
+        "unit": "0-1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 V(b)：LOCuST-en 保留测试域 n=308 题，ColBERTv2 top-5 检索 + 统一 2-shot 知识图谱提示，DuckDB 执行，报告 obs F1（0–1）。",
+        "en": "Table V(b): LOCuST-en held-out test domains n=308 questions, ColBERTv2 top-5 retrieval + matched 2-shot knowledge-graph prompt, DuckDB execution, reporting obs F1 (0–1)."
+      },
+      "entries": [
+        {
+          "id": "e2e-en-gpt-6-sol",
+          "method": "ColBERTv2 + 2-shot",
+          "model": "GPT-6 Sol",
+          "score": 0.62,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(b) (en End-to-end QA, obs F1; NF1=0.52, EX_S=0.10, EX_L=0.11)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-sol",
+          "method_name": "ColBERTv2 + 2-shot"
+        },
+        {
+          "id": "e2e-en-claude-sonnet-5",
+          "method": "ColBERTv2 + 2-shot",
+          "model": "Claude 5 Sonnet",
+          "score": 0.57,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(b) (en End-to-end QA, obs F1; NF1=0.42, EX_S=0.07, EX_L=0.11)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "ColBERTv2 + 2-shot"
+        },
+        {
+          "id": "e2e-en-qwen3-8-27b",
+          "method": "ColBERTv2 + 2-shot",
+          "model": "Qwen3.8-27B",
+          "score": 0.5,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(b) (en End-to-end QA, obs F1; NF1=0.38, EX_S=0.07, EX_L=0.09)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "ColBERTv2 + 2-shot"
+        },
+        {
+          "id": "e2e-en-llama-4-maverick",
+          "method": "ColBERTv2 + 2-shot",
+          "model": "Llama 4 Maverick",
+          "score": 0.47,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(b) (en End-to-end QA, obs F1; NF1=0.30, EX_S=0.05, EX_L=0.07)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-4-maverick",
+          "method_name": "ColBERTv2 + 2-shot"
+        }
+      ]
+    },
+    {
+      "track_id": "e2e-nl-obs-f1",
+      "primary": false,
+      "label": {
+        "zh": "端到端 QA · LOCuST-nl（299 题，ColBERTv2 top-5）· Observation F1",
+        "en": "End-to-End QA · LOCuST-nl (299 questions, ColBERTv2 top-5) · Observation F1"
+      },
+      "task": "End-to-end catalog-scale table retrieval plus DuckDB Text-to-SQL generation over Dutch Statistics Netherlands tables.",
+      "split": "LOCuST-nl test (6 held-out domains, 299 questions)",
+      "protocol_version": "arXiv:2611.32646v1 · Table V(b) (ColBERTv2 top-5 + 2-shot prompt, DuckDB)",
+      "metric": {
+        "id": "obs-f1",
+        "family": "accuracy",
+        "label": "Observation F1",
+        "unit": "0-1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "e2e-nl-gpt-6-sol",
+          "method": "ColBERTv2 + 2-shot",
+          "model": "GPT-6 Sol",
+          "score": 0.62,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(b) (nl End-to-end QA, obs F1; NF1=0.42, EX_S=0.03, EX_L=0.07)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-sol",
+          "method_name": "ColBERTv2 + 2-shot"
+        },
+        {
+          "id": "e2e-nl-claude-sonnet-5",
+          "method": "ColBERTv2 + 2-shot",
+          "model": "Claude 5 Sonnet",
+          "score": 0.54,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(b) (nl End-to-end QA, obs F1; NF1=0.31, EX_S=0.03, EX_L=0.07)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "ColBERTv2 + 2-shot"
+        },
+        {
+          "id": "e2e-nl-qwen3-8-27b",
+          "method": "ColBERTv2 + 2-shot",
+          "model": "Qwen3.8-27B",
+          "score": 0.49,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(b) (nl End-to-end QA, obs F1; NF1=0.30, EX_S=0.05, EX_L=0.08)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "ColBERTv2 + 2-shot"
+        },
+        {
+          "id": "e2e-nl-llama-4-maverick",
+          "method": "ColBERTv2 + 2-shot",
+          "model": "Llama 4 Maverick",
+          "score": 0.38,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(b) (nl End-to-end QA, obs F1; NF1=0.19, EX_S=0.03, EX_L=0.05)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-4-maverick",
+          "method_name": "ColBERTv2 + 2-shot"
+        }
+      ]
+    },
+    {
+      "track_id": "qgen-en-obs-f1",
+      "primary": false,
+      "label": {
+        "zh": "查询生成 · LOCuST-en（给定真实表，308 题）· Observation F1",
+        "en": "Query Generation · LOCuST-en (oracle tables, 308 questions) · Observation F1"
+      },
+      "task": "Text-to-SQL generation given oracle relevant tables and serialized semantic knowledge-graph metadata on LOCuST-en.",
+      "split": "LOCuST-en test (oracle tables, 308 questions)",
+      "protocol_version": "arXiv:2611.32646v1 · Table V(a) (oracle tables + 2-shot prompt, DuckDB)",
+      "metric": {
+        "id": "obs-f1",
+        "family": "accuracy",
+        "label": "Observation F1",
+        "unit": "0-1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "qgen-en-gpt-6-sol",
+          "method": "Oracle Tables + 2-shot",
+          "model": "GPT-6 Sol",
+          "score": 0.87,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(a) (en Query generation, obs F1; NF1=0.74, EX_S=0.10, EX_L=0.10)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-sol",
+          "method_name": "Oracle Tables + 2-shot"
+        },
+        {
+          "id": "qgen-en-claude-sonnet-5",
+          "method": "Oracle Tables + 2-shot",
+          "model": "Claude 5 Sonnet",
+          "score": 0.84,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(a) (en Query generation, obs F1; NF1=0.64, EX_S=0.12, EX_L=0.16)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Oracle Tables + 2-shot"
+        },
+        {
+          "id": "qgen-en-qwen3-8-27b",
+          "method": "Oracle Tables + 2-shot",
+          "model": "Qwen3.8-27B",
+          "score": 0.75,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(a) (en Query generation, obs F1; NF1=0.56, EX_S=0.09, EX_L=0.11)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Oracle Tables + 2-shot"
+        },
+        {
+          "id": "qgen-en-llama-4-maverick",
+          "method": "Oracle Tables + 2-shot",
+          "model": "Llama 4 Maverick",
+          "score": 0.73,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(a) (en Query generation, obs F1; NF1=0.50, EX_S=0.03, EX_L=0.06)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-4-maverick",
+          "method_name": "Oracle Tables + 2-shot"
+        }
+      ]
+    },
+    {
+      "track_id": "qgen-nl-obs-f1",
+      "primary": false,
+      "label": {
+        "zh": "查询生成 · LOCuST-nl（给定真实表，299 题）· Observation F1",
+        "en": "Query Generation · LOCuST-nl (oracle tables, 299 questions) · Observation F1"
+      },
+      "task": "Text-to-SQL generation given oracle relevant tables and serialized semantic knowledge-graph metadata on LOCuST-nl.",
+      "split": "LOCuST-nl test (oracle tables, 299 questions)",
+      "protocol_version": "arXiv:2611.32646v1 · Table V(a) (oracle tables + 2-shot prompt, DuckDB)",
+      "metric": {
+        "id": "obs-f1",
+        "family": "accuracy",
+        "label": "Observation F1",
+        "unit": "0-1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "qgen-nl-gpt-6-sol",
+          "method": "Oracle Tables + 2-shot",
+          "model": "GPT-6 Sol",
+          "score": 0.84,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(a) (nl Query generation, obs F1; NF1=0.64, EX_S=0.07, EX_L=0.10)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-sol",
+          "method_name": "Oracle Tables + 2-shot"
+        },
+        {
+          "id": "qgen-nl-claude-sonnet-5",
+          "method": "Oracle Tables + 2-shot",
+          "model": "Claude 5 Sonnet",
+          "score": 0.8,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(a) (nl Query generation, obs F1; NF1=0.54, EX_S=0.06, EX_L=0.10)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Oracle Tables + 2-shot"
+        },
+        {
+          "id": "qgen-nl-qwen3-8-27b",
+          "method": "Oracle Tables + 2-shot",
+          "model": "Qwen3.8-27B",
+          "score": 0.68,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(a) (nl Query generation, obs F1; NF1=0.45, EX_S=0.07, EX_L=0.08)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Oracle Tables + 2-shot"
+        },
+        {
+          "id": "qgen-nl-llama-4-maverick",
+          "method": "Oracle Tables + 2-shot",
+          "model": "Llama 4 Maverick",
+          "score": 0.65,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(a) (nl Query generation, obs F1; NF1=0.41, EX_S=0.06, EX_L=0.09)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-4-maverick",
+          "method_name": "Oracle Tables + 2-shot"
+        }
+      ]
+    }
+  ]
+}

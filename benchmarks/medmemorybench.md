@@ -15,8 +15,8 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-05-12†` |
 | **核心考察** | 在持续增长的医疗对话中追踪病情、时间变化和复杂临床信息，并观察记忆饱和。 |
 | **评测维度** | `状态更新` · `对话与长期历史` · `回答质量` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.11814) · [💻 代码](https://github.com/AQ-MedAI/MedMemoryBench) · [📦 数据](https://huggingface.co/datasets/Cyan27/MedMemoryBench) · [📊 结构化结果 JSON](../data/results/medmemorybench.json) · [📚 引用 7](https://openalex.org/W7161041920) |
-| **相关评测** | [GroupMemBench](groupmembench.md) · [LongMemEval](longmemeval.md) · [MEMLENS](memlens.md) · [StateMemBench](statemembench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.11814) · [💻 代码](https://github.com/AQ-MedAI/MedMemoryBench) · [📦 数据](https://huggingface.co/datasets/Cyan27/MedMemoryBench) · [📊 结构化结果 JSON](../data/results/medmemorybench.json) · [📚 引用 6](https://www.semanticscholar.org/paper/96cb8f53fbe9c1a06e107998c686d84ed7d2fe82) |
+| **相关评测** | [GroupMemBench](groupmembench.md) · [OmniMemBench](omnimembench.md) · [LongMemEval](longmemeval.md) · [MEMLENS](memlens.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

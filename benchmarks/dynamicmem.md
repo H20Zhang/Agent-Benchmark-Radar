@@ -15,8 +15,8 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-06-22†` |
 | **核心考察** | 从十五个月、多个应用的零散行为中推断并更新用户属性、习惯和偏好。 |
 | **评测维度** | `状态更新` · `记忆驱动行动` · `用户状态与个性化` · `鲁棒性与安全` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.22877) · [💻 代码](https://github.com/wenyaxie023/DynamicMem) · [📦 数据](https://huggingface.co/datasets/xiewenya/dynamicmem) · [📊 结构化结果 JSON](../data/results/dynamicmem.json) · [📚 引用 11](https://openalex.org/W7165636227) |
-| **相关评测** | [Mem2ActBench](mem2actbench.md) · [MemoryArena](memoryarena.md) · [MemoryDojo](memorydojo.md) · [PerMemSafe](permemsafe.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.22877) · [💻 代码](https://github.com/wenyaxie023/DynamicMem) · [📦 数据](https://huggingface.co/datasets/xiewenya/dynamicmem) · [📊 结构化结果 JSON](../data/results/dynamicmem.json) · [📚 引用 4](https://www.semanticscholar.org/paper/3ec6edd820d52abe3b15a6f25624be0997d2d39c) |
+| **相关评测** | [Mem2ActBench](mem2actbench.md) · [MemoryArena](memoryarena.md) · [R²-MobileMemory](r2-mobilememory.md) · [MemoryDojo](memorydojo.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

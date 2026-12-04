@@ -1,7 +1,7 @@
 {
   "benchmark_id": "memoryagentbench",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-12-03",
+  "verified_at": "2026-12-04",
   "comparability_notes": {
     "zh": "主轨道记录论文 v4 表 3 的四项核心能力（AR、TTL、LRU、SF）综合总分；FactConsolidation 仅为冲突消解（SF）子集，单跳高分（0.92）不代表全套件饱和。",
     "en": "The primary track reports the 4-competency overall score (AR, TTL, LRU, SF) from v4 Table 3; FactConsolidation tracks measure only the Selective Forgetting sub-split and do not indicate full-suite saturation."
@@ -29,6 +29,19 @@
         ]
       },
       "entries": [
+        {
+          "id": "longmemos-deepseek-v4-1-flash",
+          "method": "LongMemOS",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 63.64,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04831v1",
+          "source_locator": "Table 4 (Paper grouped w/ ReDial@5)",
+          "conditions": "Full 2,071 items; paper subtask-grouped 4-competency macro-avg with ReDial@5 = 63.6383% (ReDial@10 = 64.7529%; micro-avg = 75.9210%); deterministic (1,671) + gpt-4o-2024-08-06 (400); CR-SH 91.00%, CR-MH 10.00%",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "LongMemOS",
+          "source_kind": "method-paper"
+        },
         {
           "id": "lc-gpt5-mini",
           "method": "Long Context (400K)",

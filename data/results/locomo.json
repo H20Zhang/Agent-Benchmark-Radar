@@ -1,7 +1,7 @@
 {
   "benchmark_id": "locomo",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-12-03",
+  "verified_at": "2026-12-04",
   "tracks": [
     {
       "track_id": "hindsight-author-snapshot-overall-no-adversarial",
@@ -349,6 +349,19 @@
           "source_kind": "method-paper"
         },
         {
+          "id": "contextfact-e-gpt41mini",
+          "method": "ContextFact-E",
+          "model": "GPT-4.1-mini",
+          "score": 87.27,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29155v1",
+          "source_locator": "Table 1 (LoCoMo Cat 1–4)",
+          "conditions": "1,540 non-adversarial QA pairs; GPT-4.1-mini backbone; GPT-4o-mini judge; mean 4,139 evidence tokens",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "ContextFact-E",
+          "source_kind": "method-paper"
+        },
+        {
           "id": "evermemos-4omini",
           "method": "EverMemOS",
           "model": "GPT-4o-mini",
@@ -361,6 +374,19 @@
           "source_kind": "method-paper"
         },
         {
+          "id": "contextfact-e-qwen35-27b",
+          "method": "ContextFact-E",
+          "model": "Qwen3.5-27B",
+          "score": 86.49,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29155v1",
+          "source_locator": "Table 1 (LoCoMo Cat 1–4)",
+          "conditions": "1,540 non-adversarial QA pairs; Qwen3.5-27B backbone; GPT-4o-mini judge; mean 2,907 evidence tokens",
+          "model_id": "qwen3-5-27b",
+          "method_name": "ContextFact-E",
+          "source_kind": "method-paper"
+        },
+        {
           "id": "memora-p-41mini",
           "method": "Memora (P)",
           "model": "GPT-4.1-mini",
@@ -370,6 +396,19 @@
           "conditions": "Policy retriever; GPT-4.1-mini backbone; GPT-4o-mini judge",
           "model_id": "gpt-4-1-mini",
           "method_name": "Memora (P)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "contextfact-f-gpt41mini",
+          "method": "ContextFact-F",
+          "model": "GPT-4.1-mini",
+          "score": 85.58,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29155v1",
+          "source_locator": "Table 1 (LoCoMo Cat 1–4)",
+          "conditions": "1,540 non-adversarial QA pairs; GPT-4.1-mini backbone; GPT-4o-mini judge; mean 932 evidence tokens",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "ContextFact-F",
           "source_kind": "method-paper"
         },
         {
@@ -563,6 +602,43 @@
           "model_id": "gpt-3-5-turbo",
           "method_name": "Full Context (16K)",
           "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "academic-gpt4o-judge-overall",
+      "primary": false,
+      "label": {
+        "zh": "LoCoMo Cat 1–4 · 学术方法论文（GPT-4o 裁判）",
+        "en": "LoCoMo Cat 1–4 · academic method papers (GPT-4o judge)"
+      },
+      "task": "Multi-session conversational QA across 10 conversations excluding adversarial questions",
+      "split": "10 conversations, 1,540 non-adversarial QA pairs (Cat 1–4); GPT-4o judge",
+      "protocol_version": "academic-method-papers-gpt4o-judge",
+      "metric": {
+        "id": "overall-accuracy",
+        "family": "task-success",
+        "label": "Overall accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "longmemos-locomo-deepseek-v4-1-flash",
+          "method": "LongMemOS",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 92.86,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04831v1",
+          "source_locator": "Table 2 (LoCoMo Cat 1–4)",
+          "conditions": "1,430/1,540 Cat 1–4 (full 1,986 incl. Cat 5 = 86.61%, Cat 5 = 65.02%); reader deepseek-v4.1-flash-1017; judge gpt-4o-2024-08-06",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "LongMemOS",
+          "source_kind": "method-paper"
         }
       ]
     }

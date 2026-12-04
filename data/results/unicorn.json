@@ -1,0 +1,352 @@
+{
+  "benchmark_id": "unicorn",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-04",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "主轨道提取自 UniCoRn 表 18（17 数据集、12,775 查询集成测试，匹配约 75% 压缩率，固定 Qwen3.5-9B 读者与 Qwen3.5-35B-A3B 裁判；Comp-S/OSCAR 为 93.6% 固定压缩率）；辅助轨道提取表 6 动态系统测试（gpt-oss-120B 代理在 BrowseComp-Plus 上的 Rerank+Compress 准确率）。",
+    "en": "Primary track extracted from UniCoRn Table 18 (Integration Test over 17 datasets / 12,775 queries at ~75% target compression with Qwen3.5-9B reader and Qwen3.5-35B-A3B judge; Comp-S/OSCAR fixed at 93.6%); secondary track records Table 6 dynamic System Test accuracy on BrowseComp-Plus with gpt-oss-120B."
+  },
+  "tracks": [
+    {
+      "track_id": "integration-test-75comp-table18",
+      "primary": true,
+      "label": {
+        "zh": "表 18 · 集成测试（17 数据集约 75% 压缩）Judge 准确率",
+        "en": "Table 18 · Integration Test (17 Datasets, ~75% Compression) Mean Judge"
+      },
+      "task": "Joint reranking and context compression over fixed 50-document candidate pools spanning 17 datasets, 10 domains, and 5 languages.",
+      "split": "12,775 Integration Test queries across 17 datasets (Table 18)",
+      "protocol_version": "arXiv:2611.35302v1 · Table 18",
+      "metric": {
+        "id": "mean-judge-accuracy",
+        "family": "accuracy",
+        "label": "Mean Judge (0–1)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表18：UniCoRn 集成测试 17 个数据集（10 领域、5 语言、12,775 查询），固定 top-50 候选池重排取 top-5，读者为 Qwen3.5-9B（温度 0），裁判为 Qwen3.5-35B-A3B；各模型取最接近 75% 压缩率的配置（软压缩 Comp-S/OSCAR 固定 93.6%），报告压缩率 Ratio (%)、Judge 准确率 (0–1)、证据召回 Evi.Recall (%) 与重排 N@5 (%)。",
+        "en": "Table 18: UniCoRn Integration Test across 17 datasets (10 domains, 5 languages, 12,775 queries), fixed top-50 pool reranked to top-5, Qwen3.5-9B reader (temperature 0), Qwen3.5-35B-A3B judge; each method at threshold closest to 75% compression (soft compressors Comp-S/OSCAR fixed at 93.6%), reporting Ratio (%), Judge (0–1), Evi.Recall (%), and N@5 (%)."
+      },
+      "comparability_notes": {
+        "zh": "所有方法共享相同候选池、读者与裁判；无内置重排打分的压缩器统一以 BGE-M3 重排，Comp-S/OSCAR 压缩率固定为 93.6% 而非 ~75%。",
+        "en": "All methods share candidate pools, reader, and judge; compressors without native reranking scores use BGE-M3 reranking, and Comp-S/OSCAR operate at fixed 93.6% compression rather than ~75%."
+      },
+      "entries": [
+        {
+          "id": "unicorn-int-1",
+          "method": "Comp-H (t=0.2)",
+          "method_name": "Comp-H (t=0.2)",
+          "model": "Comp-H (t=0.2) (Qwen3.5-9B reader)",
+          "score": 0.63,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 18",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b"
+        },
+        {
+          "id": "unicorn-int-2",
+          "method": "Semantic HL (t=0.1)",
+          "method_name": "Semantic HL (t=0.1)",
+          "model": "Semantic HL (t=0.1) (Qwen3.5-9B reader)",
+          "score": 0.57,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 18",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b"
+        },
+        {
+          "id": "unicorn-int-3",
+          "method": "OpenProvence (t=0.2)",
+          "method_name": "OpenProvence (t=0.2)",
+          "model": "OpenProvence (t=0.2) (Qwen3.5-9B reader)",
+          "score": 0.56,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 18",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b"
+        },
+        {
+          "id": "unicorn-int-4",
+          "method": "DSLR-Zerank (t=0.5)",
+          "method_name": "DSLR-Zerank (t=0.5)",
+          "model": "DSLR-Zerank (t=0.5) (Qwen3.5-9B reader)",
+          "score": 0.51,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 18",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b"
+        },
+        {
+          "id": "unicorn-int-5",
+          "method": "Provence (t=0.1)",
+          "method_name": "Provence (t=0.1)",
+          "model": "Provence (t=0.1) (Qwen3.5-9B reader)",
+          "score": 0.51,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 18",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b"
+        },
+        {
+          "id": "unicorn-int-6",
+          "method": "Sentinel (t=0.1)",
+          "method_name": "Sentinel (t=0.1)",
+          "model": "Sentinel (t=0.1) (Qwen3.5-9B reader)",
+          "score": 0.46,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 18",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b"
+        },
+        {
+          "id": "unicorn-int-7",
+          "method": "RECOMP (t=0.6)",
+          "method_name": "RECOMP (t=0.6)",
+          "model": "RECOMP (t=0.6) (Qwen3.5-9B reader)",
+          "score": 0.42,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 18",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b"
+        },
+        {
+          "id": "unicorn-int-8",
+          "method": "XProvence (t=0.3)",
+          "method_name": "XProvence (t=0.3)",
+          "model": "XProvence (t=0.3) (Qwen3.5-9B reader)",
+          "score": 0.37,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 18",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b"
+        },
+        {
+          "id": "unicorn-int-9",
+          "method": "Comp-S (fixed)",
+          "method_name": "Comp-S (fixed)",
+          "model": "Comp-S (fixed) (Qwen3.5-9B reader)",
+          "score": 0.36,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 18",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b"
+        },
+        {
+          "id": "unicorn-int-10",
+          "method": "OSCAR (fixed)",
+          "method_name": "OSCAR (fixed)",
+          "model": "OSCAR (fixed) (Qwen3.5-9B reader)",
+          "score": 0.27,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 18",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b"
+        },
+        {
+          "id": "unicorn-int-11",
+          "method": "LLMLingua-2 (t=0.2)",
+          "method_name": "LLMLingua-2 (t=0.2)",
+          "model": "LLMLingua-2 (t=0.2) (Qwen3.5-9B reader)",
+          "score": 0.25,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 18",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b"
+        },
+        {
+          "id": "unicorn-int-12",
+          "method": "Keyword Snippet",
+          "method_name": "Keyword Snippet",
+          "model": "Keyword Snippet (Qwen3.5-9B reader)",
+          "score": 0.23,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 18",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b"
+        },
+        {
+          "id": "unicorn-int-13",
+          "method": "LongLLMLingua (t=0.1)",
+          "method_name": "LongLLMLingua (t=0.1)",
+          "model": "LongLLMLingua (t=0.1) (Qwen3.5-9B reader)",
+          "score": 0.19,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 18",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b"
+        }
+      ]
+    },
+    {
+      "track_id": "system-test-bcp-table6",
+      "primary": false,
+      "label": {
+        "zh": "表 6 辅轨 · 系统测试（BrowseComp-Plus, Rerank+Compr., gpt-oss-120B）",
+        "en": "Table 6 Secondary · System Test (BrowseComp-Plus, Rerank+Compr., gpt-oss-120B)"
+      },
+      "task": "Dynamic closed-loop reranking and context compression inside an iterative search agent on BrowseComp-Plus.",
+      "split": "BrowseComp-Plus System Test (Table 6, gpt-oss-120B)",
+      "protocol_version": "arXiv:2611.35302v1 · Table 6",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "BrowseComp-Plus Acc (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表6：UniCoRn 动态系统测试，使用 gpt-oss-120B 代理在 BrowseComp-Plus 上对比 Rerank+Compr. 与 Retrieval-only/Rerank-only 基线的端到端准确率（%）。",
+        "en": "Table 6: UniCoRn dynamic System Test with gpt-oss-120B on BrowseComp-Plus comparing Rerank+Compr. methods against Retrieval-only and Rerank-only baselines (%)."
+      },
+      "comparability_notes": {
+        "zh": "在闭环多轮搜索中，压缩器的输出直接影响代理下一步查询；LLMLingua-2 与 XProvence 完成率低于 90%。",
+        "en": "In closed-loop iterative search, compressor output shapes the agent's next query; LLMLingua-2 and XProvence drop below 90% completion."
+      },
+      "entries": [
+        {
+          "id": "unicorn-sys-1",
+          "method": "Comp-H (Rerank+Compr.) · gpt-oss-120B",
+          "method_name": "Comp-H (Rerank+Compr.)",
+          "model": "gpt-oss-120B",
+          "score": 64.1,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b"
+        },
+        {
+          "id": "unicorn-sys-2",
+          "method": "OpenProvence (Rerank+Compr.) · gpt-oss-120B",
+          "method_name": "OpenProvence (Rerank+Compr.)",
+          "model": "gpt-oss-120B",
+          "score": 56.3,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b"
+        },
+        {
+          "id": "unicorn-sys-3",
+          "method": "Provence (Rerank+Compr.) · gpt-oss-120B",
+          "method_name": "Provence (Rerank+Compr.)",
+          "model": "gpt-oss-120B",
+          "score": 52.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b"
+        },
+        {
+          "id": "unicorn-sys-4",
+          "method": "Semantic HL (Rerank+Compr.) · gpt-oss-120B",
+          "method_name": "Semantic HL (Rerank+Compr.)",
+          "model": "gpt-oss-120B",
+          "score": 48.9,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b"
+        },
+        {
+          "id": "unicorn-sys-5",
+          "method": "Rerank-only (BGE) · gpt-oss-120B",
+          "method_name": "Rerank-only (BGE)",
+          "model": "gpt-oss-120B",
+          "score": 45.9,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b"
+        },
+        {
+          "id": "unicorn-sys-6",
+          "method": "DSLR-Zerank (Rerank+Compr.) · gpt-oss-120B",
+          "method_name": "DSLR-Zerank (Rerank+Compr.)",
+          "model": "gpt-oss-120B",
+          "score": 44.6,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b"
+        },
+        {
+          "id": "unicorn-sys-7",
+          "method": "Retrieval-only Baseline · gpt-oss-120B",
+          "method_name": "Retrieval-only Baseline",
+          "model": "gpt-oss-120B",
+          "score": 40.8,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b"
+        },
+        {
+          "id": "unicorn-sys-8",
+          "method": "LongLLMLingua (Rerank+Compr.) · gpt-oss-120B",
+          "method_name": "LongLLMLingua (Rerank+Compr.)",
+          "model": "gpt-oss-120B",
+          "score": 28.3,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b"
+        },
+        {
+          "id": "unicorn-sys-9",
+          "method": "XProvence (Rerank+Compr.) · gpt-oss-120B",
+          "method_name": "XProvence (Rerank+Compr.)",
+          "model": "gpt-oss-120B",
+          "score": 23.1,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b"
+        },
+        {
+          "id": "unicorn-sys-10",
+          "method": "LLMLingua-2 (Rerank+Compr.) · gpt-oss-120B",
+          "method_name": "LLMLingua-2 (Rerank+Compr.)",
+          "model": "gpt-oss-120B",
+          "score": 23.1,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b"
+        }
+      ]
+    }
+  ]
+}

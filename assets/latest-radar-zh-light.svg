@@ -1,33 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="latest-radar-zh-light-title latest-radar-zh-light-desc">
   <title id="latest-radar-zh-light-title">最新基准视觉雷达与近 6 个月领域动量</title>
-  <desc id="latest-radar-zh-light-desc">近 6 个月共收录 81 项基准（Agent Memory 35、RAG 29、Data Agents 17），并展示最新 6 项基准动态。</desc>
+  <desc id="latest-radar-zh-light-desc">近 6 个月共收录 95 项基准（Agent Memory 38、RAG 34、Data Agents 23），并展示最新 6 项基准动态。</desc>
   <defs>
-    <clipPath id="latest-radar-zh-light-bar-0"><path d="M 65.3 266 L 65.3 227.5 Q 65.3 223 69.8 223 L 96.8 223 Q 101.3 223 101.3 227.5 L 101.3 266 Z"/></clipPath>
-    <clipPath id="latest-radar-zh-light-bar-1"><path d="M 144 266 L 144 219.5 Q 144 215 148.5 215 L 175.5 215 Q 180 215 180 219.5 L 180 266 Z"/></clipPath>
-    <clipPath id="latest-radar-zh-light-bar-2"><path d="M 222.7 266 L 222.7 130.5 Q 222.7 126 227.2 126 L 254.2 126 Q 258.7 126 258.7 130.5 L 258.7 266 Z"/></clipPath>
-    <clipPath id="latest-radar-zh-light-bar-3"><path d="M 301.3 266 L 301.3 202.5 Q 301.3 198 305.8 198 L 332.8 198 Q 337.3 198 337.3 202.5 L 337.3 266 Z"/></clipPath>
-    <clipPath id="latest-radar-zh-light-bar-4"><path d="M 380 266 L 380 261.5 Q 380 257 384.5 257 L 411.5 257 Q 416 257 416 261.5 L 416 266 Z"/></clipPath>
-    <clipPath id="latest-radar-zh-light-bar-5"><path d="M 458.7 266 L 458.7 236.5 Q 458.7 232 463.2 232 L 490.2 232 Q 494.7 232 494.7 236.5 L 494.7 266 Z"/></clipPath>
+    <clipPath id="latest-radar-zh-light-bar-0"><path d="M 59.7 266 L 59.7 232.5 Q 59.7 228 64.2 228 L 91.2 228 Q 95.7 228 95.7 232.5 L 95.7 266 Z"/></clipPath>
+    <clipPath id="latest-radar-zh-light-bar-1"><path d="M 127.1 266 L 127.1 219.5 Q 127.1 215 131.6 215 L 158.6 215 Q 163.1 215 163.1 219.5 L 163.1 266 Z"/></clipPath>
+    <clipPath id="latest-radar-zh-light-bar-2"><path d="M 194.6 266 L 194.6 130.5 Q 194.6 126 199.1 126 L 226.1 126 Q 230.6 126 230.6 130.5 L 230.6 266 Z"/></clipPath>
+    <clipPath id="latest-radar-zh-light-bar-3"><path d="M 262 266 L 262 202.5 Q 262 198 266.5 198 L 293.5 198 Q 298 198 298 202.5 L 298 266 Z"/></clipPath>
+    <clipPath id="latest-radar-zh-light-bar-4"><path d="M 329.4 266 L 329.4 261.5 Q 329.4 257 333.9 257 L 360.9 257 Q 365.4 257 365.4 261.5 L 365.4 266 Z"/></clipPath>
+    <clipPath id="latest-radar-zh-light-bar-5"><path d="M 396.9 266 L 396.9 193.5 Q 396.9 189 401.4 189 L 428.4 189 Q 432.9 189 432.9 193.5 L 432.9 266 Z"/></clipPath>
+    <clipPath id="latest-radar-zh-light-bar-6"><path d="M 464.3 266 L 464.3 249.5 Q 464.3 245 468.8 245 L 495.8 245 Q 500.3 245 500.3 249.5 L 500.3 266 Z"/></clipPath>
   </defs>
 
   <!-- Left Panel: 6-Month Stacked Domain Momentum -->
   <g transform="translate(0, 4)">
     <rect x="0.5" y="0.5" width="539" height="321" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
     <text x="22" y="28" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" letter-spacing="0.3">近 6 个月领域动量</text>
-    <text x="518" y="28" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" text-anchor="end">81 项基准</text>
+    <text x="518" y="28" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" text-anchor="end">95 项基准</text>
     <line x1="22" y1="40" x2="518" y2="40" stroke="#E2E8F0" stroke-width="1"/>
 
       <g transform="translate(22, 54)">
         <rect x="0" y="1" width="9" height="9" rx="2.5" fill="#4F46E5"/>
-        <text x="14" y="9.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600">Agent Memory (35)</text>
+        <text x="14" y="9.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600">Agent Memory (38)</text>
       </g>
       <g transform="translate(184, 54)">
         <rect x="0" y="1" width="9" height="9" rx="2.5" fill="#0D9488"/>
-        <text x="14" y="9.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600">RAG / 检索 (29)</text>
+        <text x="14" y="9.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600">RAG / 检索 (34)</text>
       </g>
       <g transform="translate(364, 54)">
         <rect x="0" y="1" width="9" height="9" rx="2.5" fill="#D97706"/>
-        <text x="14" y="9.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600">Data Agents (17)</text>
+        <text x="14" y="9.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600">Data Agents (23)</text>
       </g>
 
     <!-- Horizontal gridlines & Y ticks -->
@@ -42,128 +43,137 @@
 
       <g>
         <g clip-path="url(#latest-radar-zh-light-bar-0)">
-          <rect x="65.3" y="244" width="36" height="22" fill="#4F46E5" fill-opacity="0.93"/>
-          <rect x="65.3" y="235" width="36" height="9" fill="#0D9488" fill-opacity="0.93"/><line x1="65.3" y1="244" x2="101.3" y2="244" stroke="#FFFFFF" stroke-width="1"/>
-          <rect x="65.3" y="223" width="36" height="12" fill="#D97706" fill-opacity="0.93"/><line x1="65.3" y1="235" x2="101.3" y2="235" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="59.7" y="249" width="36" height="17" fill="#4F46E5" fill-opacity="0.93"/>
+          <rect x="59.7" y="241" width="36" height="8" fill="#0D9488" fill-opacity="0.93"/><line x1="59.7" y1="249" x2="95.7" y2="249" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="59.7" y="228" width="36" height="13" fill="#D97706" fill-opacity="0.93"/><line x1="59.7" y1="241" x2="95.7" y2="241" stroke="#FFFFFF" stroke-width="1"/>
         </g>
-        <text x="83.3" y="216" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">10</text>
-        <text x="83.3" y="284" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500" text-anchor="middle">26-06</text>
+        <text x="77.7" y="221" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">9</text>
+        <text x="77.7" y="284" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500" text-anchor="middle">26-06</text>
       </g>
       <g>
         <g clip-path="url(#latest-radar-zh-light-bar-1)">
-          <rect x="144" y="240" width="36" height="26" fill="#4F46E5" fill-opacity="0.93"/>
-          <rect x="144" y="227" width="36" height="13" fill="#0D9488" fill-opacity="0.93"/><line x1="144" y1="240" x2="180" y2="240" stroke="#FFFFFF" stroke-width="1"/>
-          <rect x="144" y="215" width="36" height="12" fill="#D97706" fill-opacity="0.93"/><line x1="144" y1="227" x2="180" y2="227" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="127.1" y="240" width="36" height="26" fill="#4F46E5" fill-opacity="0.93"/>
+          <rect x="127.1" y="227" width="36" height="13" fill="#0D9488" fill-opacity="0.93"/><line x1="127.1" y1="240" x2="163.1" y2="240" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="127.1" y="215" width="36" height="12" fill="#D97706" fill-opacity="0.93"/><line x1="127.1" y1="227" x2="163.1" y2="227" stroke="#FFFFFF" stroke-width="1"/>
         </g>
-        <text x="162.0" y="208" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">12</text>
-        <text x="162.0" y="284" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500" text-anchor="middle">26-07</text>
+        <text x="145.1" y="208" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">12</text>
+        <text x="145.1" y="284" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500" text-anchor="middle">26-07</text>
       </g>
       <g>
         <g clip-path="url(#latest-radar-zh-light-bar-2)">
-          <rect x="222.7" y="211" width="36" height="55" fill="#4F46E5" fill-opacity="0.93"/>
-          <rect x="222.7" y="152" width="36" height="59" fill="#0D9488" fill-opacity="0.93"/><line x1="222.7" y1="211" x2="258.7" y2="211" stroke="#FFFFFF" stroke-width="1"/>
-          <rect x="222.7" y="126" width="36" height="26" fill="#D97706" fill-opacity="0.93"/><line x1="222.7" y1="152" x2="258.7" y2="152" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="194.6" y="211" width="36" height="55" fill="#4F46E5" fill-opacity="0.93"/>
+          <rect x="194.6" y="152" width="36" height="59" fill="#0D9488" fill-opacity="0.93"/><line x1="194.6" y1="211" x2="230.6" y2="211" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="194.6" y="126" width="36" height="26" fill="#D97706" fill-opacity="0.93"/><line x1="194.6" y1="152" x2="230.6" y2="152" stroke="#FFFFFF" stroke-width="1"/>
         </g>
-        <text x="240.7" y="119" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">33</text>
-        <text x="240.7" y="284" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" text-anchor="middle">26-08</text>
+        <text x="212.6" y="119" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">33</text>
+        <text x="212.6" y="284" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" text-anchor="middle">26-08</text>
       </g>
       <g>
         <g clip-path="url(#latest-radar-zh-light-bar-3)">
-          <rect x="301.3" y="232" width="36" height="34" fill="#4F46E5" fill-opacity="0.93"/>
-          <rect x="301.3" y="206" width="36" height="26" fill="#0D9488" fill-opacity="0.93"/><line x1="301.3" y1="232" x2="337.3" y2="232" stroke="#FFFFFF" stroke-width="1"/>
-          <rect x="301.3" y="198" width="36" height="8" fill="#D97706" fill-opacity="0.93"/><line x1="301.3" y1="206" x2="337.3" y2="206" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="262" y="232" width="36" height="34" fill="#4F46E5" fill-opacity="0.93"/>
+          <rect x="262" y="206" width="36" height="26" fill="#0D9488" fill-opacity="0.93"/><line x1="262" y1="232" x2="298" y2="232" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="262" y="198" width="36" height="8" fill="#D97706" fill-opacity="0.93"/><line x1="262" y1="206" x2="298" y2="206" stroke="#FFFFFF" stroke-width="1"/>
         </g>
-        <text x="319.3" y="191" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">16</text>
-        <text x="319.3" y="284" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500" text-anchor="middle">26-09</text>
+        <text x="280.0" y="191" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">16</text>
+        <text x="280.0" y="284" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500" text-anchor="middle">26-09</text>
       </g>
       <g>
         <g clip-path="url(#latest-radar-zh-light-bar-4)">
-          <rect x="380" y="261" width="36" height="5" fill="#4F46E5" fill-opacity="0.93"/>
-          <rect x="380" y="257" width="36" height="4" fill="#0D9488" fill-opacity="0.93"/><line x1="380" y1="261" x2="416" y2="261" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="329.4" y="261" width="36" height="5" fill="#4F46E5" fill-opacity="0.93"/>
+          <rect x="329.4" y="257" width="36" height="4" fill="#0D9488" fill-opacity="0.93"/><line x1="329.4" y1="261" x2="365.4" y2="261" stroke="#FFFFFF" stroke-width="1"/>
         </g>
-        <text x="398.0" y="250" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">2</text>
-        <text x="398.0" y="284" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500" text-anchor="middle">26-10</text>
+        <text x="347.4" y="250" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">2</text>
+        <text x="347.4" y="284" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500" text-anchor="middle">26-10</text>
       </g>
       <g>
         <g clip-path="url(#latest-radar-zh-light-bar-5)">
-          <rect x="458.7" y="257" width="36" height="9" fill="#4F46E5" fill-opacity="0.93"/>
-          <rect x="458.7" y="244" width="36" height="13" fill="#0D9488" fill-opacity="0.93"/><line x1="458.7" y1="257" x2="494.7" y2="257" stroke="#FFFFFF" stroke-width="1"/>
-          <rect x="458.7" y="232" width="36" height="12" fill="#D97706" fill-opacity="0.93"/><line x1="458.7" y1="244" x2="494.7" y2="244" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="396.9" y="245" width="36" height="21" fill="#4F46E5" fill-opacity="0.93"/>
+          <rect x="396.9" y="219" width="36" height="26" fill="#0D9488" fill-opacity="0.93"/><line x1="396.9" y1="245" x2="432.9" y2="245" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="396.9" y="189" width="36" height="30" fill="#D97706" fill-opacity="0.93"/><line x1="396.9" y1="219" x2="432.9" y2="219" stroke="#FFFFFF" stroke-width="1"/>
         </g>
-        <text x="476.7" y="225" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">8</text>
-        <text x="476.7" y="284" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500" text-anchor="middle">26-11</text>
+        <text x="414.9" y="182" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">18</text>
+        <text x="414.9" y="284" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500" text-anchor="middle">26-11</text>
+      </g>
+      <g>
+        <g clip-path="url(#latest-radar-zh-light-bar-6)">
+          <rect x="464.3" y="262" width="36" height="4" fill="#4F46E5" fill-opacity="0.93"/>
+          <rect x="464.3" y="254" width="36" height="8" fill="#0D9488" fill-opacity="0.93"/><line x1="464.3" y1="262" x2="500.3" y2="262" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="464.3" y="245" width="36" height="9" fill="#D97706" fill-opacity="0.93"/><line x1="464.3" y1="254" x2="500.3" y2="254" stroke="#FFFFFF" stroke-width="1"/>
+        </g>
+        <text x="482.3" y="238" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">5</text>
+        <text x="482.3" y="284" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500" text-anchor="middle">26-12</text>
       </g>
 
     <!-- Footer caption -->
-    <text x="22" y="307" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" font-weight="500">峰值：2026-08（33 项） · 窗口：2026-06-03 至 2026-12-03</text>
+    <text x="22" y="307" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" font-weight="500">峰值：2026-08（33 项） · 窗口：2026-06-04 至 2026-12-04</text>
   </g>
 
   <!-- Right Panel: Latest 6 Benchmarks Spotlight -->
   <g transform="translate(558, 4)">
     <rect x="0.5" y="0.5" width="641" height="321" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
     <text x="20" y="28" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" letter-spacing="0.3">最新 6 项基准速览</text>
-    <text x="622" y="28" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="end">发现扫描 2026-12-03</text>
+    <text x="622" y="28" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="end">发现扫描 2026-12-04</text>
     <line x1="20" y1="40" x2="622" y2="40" stroke="#E2E8F0" stroke-width="1"/>
 
       <g transform="translate(18, 48)">
+        <rect x="0" y="0" width="606" height="39" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+        <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#D97706"/>
+        <text x="13" y="15.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-12-02</text>
+        <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+        <text x="107" y="14.8" fill="#92400E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">数据</text>
+        <text x="132" y="16" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">dfArena</text>
+        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="580" y="14.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">代码</text>
+        <text x="13" y="31.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">跨四个 DataFrame 后端（pandas、Polars、Ibis、PySpark）与三种需求澄清模式（Direct、Intera…</text>
+      </g>
+      <g transform="translate(18, 92)">
+        <rect x="0" y="0" width="606" height="39" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+        <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#0D9488"/>
+        <text x="13" y="15.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-12-01</text>
+        <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+        <text x="107" y="14.8" fill="#115E59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">检索</text>
+        <text x="132" y="16" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">CruxSearch</text>
+        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="580" y="14.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">数据</text><rect x="528" y="4.5" width="32" height="15" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="544" y="14.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">代码</text>
+        <text x="13" y="31.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">通过四类需中间推理驱动检索的任务（纠错、约束缩减、线索统一、跨视角闭合）在 223 道专家核验题…</text>
+      </g>
+      <g transform="translate(18, 136)">
+        <rect x="0" y="0" width="606" height="39" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+        <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#4F46E5"/>
+        <text x="13" y="15.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-12-01</text>
+        <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+        <text x="107" y="14.8" fill="#3730A3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">记忆</text>
+        <text x="132" y="16" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">DC-Bench</text>
+        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="580" y="14.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">数据</text><rect x="528" y="4.5" width="32" height="15" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="544" y="14.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">代码</text>
+        <text x="13" y="31.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">通过 800 组反事实轨迹对（共享相同任务与当前观测，仅在早期决策关键信息上局部变化），分层评测…</text>
+      </g>
+      <g transform="translate(18, 180)">
+        <rect x="0" y="0" width="606" height="39" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+        <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#0D9488"/>
+        <text x="13" y="15.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-12-01</text>
+        <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+        <text x="107" y="14.8" fill="#115E59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">检索</text>
+        <text x="132" y="16" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">InSite-Bench</text>
+        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="580" y="14.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">数据</text>
+        <text x="13" y="31.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">在 145 个真实网站的 802 道任务上给定起始 URL 与站点边界，将“找到来源之后的多模态站内证据获…</text>
+      </g>
+      <g transform="translate(18, 224)">
+        <rect x="0" y="0" width="606" height="39" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+        <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#D97706"/>
+        <text x="13" y="15.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-12-01</text>
+        <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+        <text x="107" y="14.8" fill="#92400E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">数据</text>
+        <text x="132" y="16" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">SQL2SQLBench</text>
+        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="580" y="14.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">代码</text>
+        <text x="13" y="31.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">基于翻译点定义语言（TPDL）覆盖六大数据库方言 920 个原子翻译点与 1,820 对多表查询的细粒度…</text>
+      </g>
+      <g transform="translate(18, 268)">
         <rect x="0" y="0" width="606" height="39" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
         <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#0D9488"/>
         <text x="13" y="15.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-11-30</text>
         <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
         <text x="107" y="14.8" fill="#115E59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">检索</text>
-        <text x="132" y="16" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">StreamDR</text>
-        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="580" y="14.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">代码</text>
-        <text x="13" y="31.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">在 522 段实时因果视频流与 1,029 个触发点上评测结合外部网页与以图搜图的流式深度研究，同时考…</text>
-      </g>
-      <g transform="translate(18, 92)">
-        <rect x="0" y="0" width="606" height="39" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
-        <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#0D9488"/>
-        <text x="13" y="15.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-11-25</text>
-        <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
-        <text x="107" y="14.8" fill="#115E59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">检索</text>
-        <text x="132" y="16" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">DRBench Pro</text>
-        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="580" y="14.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">代码</text>
-        <text x="13" y="31.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">用从维基百科衍生的局部知识树与 44,102 条关系对齐评分标准，分开测量深度研究代理在研究方向上…</text>
-      </g>
-      <g transform="translate(18, 136)">
-        <rect x="0" y="0" width="606" height="39" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
-        <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#0D9488"/>
-        <text x="13" y="15.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-11-19</text>
-        <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
-        <text x="107" y="14.8" fill="#115E59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">检索</text>
-        <text x="132" y="16" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">AutoRAGBench</text>
-        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="580" y="14.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">代码</text>
-        <text x="13" y="31.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">在单卡 H800、6 小时隔离容器预算下，评测编码代理能否无起始代码从零构建并迭代优化覆盖 9 项任…</text>
-      </g>
-      <g transform="translate(18, 180)">
-        <rect x="0" y="0" width="606" height="39" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
-        <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#D97706"/>
-        <text x="13" y="15.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-11-17</text>
-        <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
-        <text x="107" y="14.8" fill="#92400E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">数据</text>
-        <text x="132" y="16" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">MoL-SQL</text>
-        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="580" y="14.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">代码</text>
-        <text x="13" y="31.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">在固定逻辑任务下独立切换问题、模式与存储值语言，通过执行等价迁移构建可控的混合语言 Text-to…</text>
-      </g>
-      <g transform="translate(18, 224)">
-        <rect x="0" y="0" width="606" height="39" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
-        <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#D97706"/>
-        <text x="13" y="15.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-11-13</text>
-        <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
-        <text x="107" y="14.8" fill="#92400E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">数据</text>
-        <text x="132" y="16" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">DataTrace</text>
-        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="580" y="14.8" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">论文</text>
-        <text x="13" y="31.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">在类型化数据血缘图上评测数据代理的证据支撑根因定位，分离根因准确率与证据路径覆盖度以识别无…</text>
-      </g>
-      <g transform="translate(18, 268)">
-        <rect x="0" y="0" width="606" height="39" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
-        <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#4F46E5"/>
-        <text x="13" y="15.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-11-12</text>
-        <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
-        <text x="107" y="14.8" fill="#3730A3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">记忆</text>
-        <text x="132" y="16" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">AstroMemBench</text>
-        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="580" y="14.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">代码</text>
-        <text x="13" y="31.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">在确定性具身航天器任务环境中覆盖16类记忆子挑战，区分同会话上下文压缩与重启后跨会话记忆持续…</text>
+        <text x="132" y="16" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">MExAS</text>
+        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="580" y="14.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">数据</text>
+        <text x="13" y="31.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">在事实核查、编程、法律与医学共 10 个语料库上评测代理的穷尽式搜索能力，要求找全全部符合条件…</text>
       </g>
   </g>
 </svg>

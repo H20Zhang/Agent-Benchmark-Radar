@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-03†` |
 | **Core Focus** | Paired evaluation of whether persistent-memory consolidation preserves source authority rather than laundering low-authority content into reusable instructions or user facts. |
 | **Evaluation Facets** | `Memory-driven action` · `Lifecycle integrity` · `Robustness and safety` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.01679) · [📊 Results JSON](../data/results/authmem-bench.json) · [📚 Citations: 19](https://openalex.org/W7172446784) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.01679) · [📊 Results JSON](../data/results/authmem-bench.json) · [📚 Citations: 17](https://www.semanticscholar.org/paper/894ed3025871787dda5e5128720784e68aa43bd0) |
 | **Related Benchmarks** | [The Compaction Cliff](compaction-cliff.en.md) · [EAL-Bench](eal-bench.en.md) · [InjecMEM](injecmem.en.md) · [MemEvoBench](memevobench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

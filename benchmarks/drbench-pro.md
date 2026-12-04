@@ -15,8 +15,8 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-11-25` |
 | **核心考察** | 用从维基百科衍生的局部知识树与 44,102 条关系对齐评分标准，分开测量深度研究代理在研究方向上的广度与知识链上的深度覆盖。 |
 | **评测维度** | `相关性与召回` · `迭代式搜索` · `文档与语料库` · `网页与实时搜索` · `回答质量` · `检索质量` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.34852v1) · [💻 代码](https://github.com/ZJU-REAL/DRBenchPro) · [📊 结构化结果 JSON](../data/results/drbench-pro.json) · [📚 引用 0](https://openalex.org/W7240104886) |
-| **相关评测** | [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [MC-Search](mc-search.md) · [EvoBrowseComp](evobrowsecomp.md) · [MERRIN](merrin.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.34852v1) · [💻 代码](https://github.com/ZJU-REAL/DRBenchPro) · [📊 结构化结果 JSON](../data/results/drbench-pro.json) · [📚 引用 0](https://www.semanticscholar.org/paper/d0ef6790f40d9338e8f64591af44626330c752b9) |
+| **相关评测** | [CompareDR](comparedr.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [MC-Search](mc-search.md) · [EvoBrowseComp](evobrowsecomp.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

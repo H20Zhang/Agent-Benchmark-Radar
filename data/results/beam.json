@@ -1,7 +1,7 @@
 {
   "benchmark_id": "beam",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-12-03",
+  "verified_at": "2026-12-04",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -255,6 +255,80 @@
           "model_id": "gemini-3-1-pro",
           "method_name": "Hindsight",
           "source_kind": "third-party-audit"
+        }
+      ]
+    },
+    {
+      "track_id": "longmemos-2026-12-1m-gpt4o-judge",
+      "primary": false,
+      "label": {
+        "zh": "BEAM 1M · LongMemOS 评测（GPT-4o 裁判 · 平均量表分）",
+        "en": "BEAM 1M · LongMemOS evaluation (GPT-4o judge · Mean rubric score)"
+      },
+      "task": "Long-context conversational memory over 1M-token histories (35 conversations, 700 questions)",
+      "split": "BEAM 1M · 700 queries",
+      "protocol_version": "arXiv:2612.04831v1 (2026-12-03) · Table 2 & §4.4 (gpt-4o-2024-08-06 judge)",
+      "metric": {
+        "id": "mean-rubric-score",
+        "family": "accuracy",
+        "label": "Mean rubric score (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "longmemos-beam-1m-deepseek-v4-1-flash",
+          "method": "LongMemOS",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 0.6756,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04831v1",
+          "source_locator": "Table 2 & §4.4 (BEAM-1M)",
+          "conditions": "BEAM-1M (n=700): 67.56% mean rubric score (73.86% binary pass rate); reader deepseek-v4.1-flash-1017; judge gpt-4o-2024-08-06",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "LongMemOS",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "longmemos-2026-12-10m-gpt4o-judge",
+      "primary": false,
+      "label": {
+        "zh": "BEAM 10M · LongMemOS 评测（GPT-4o 裁判 · 平均量表分）",
+        "en": "BEAM 10M · LongMemOS evaluation (GPT-4o judge · Mean rubric score)"
+      },
+      "task": "Long-context conversational memory over 10M-token histories (10 conversations, 200 questions)",
+      "split": "BEAM 10M · 200 queries",
+      "protocol_version": "arXiv:2612.04831v1 (2026-12-03) · Table 2 & §4.4 (gpt-4o-2024-08-06 judge)",
+      "metric": {
+        "id": "mean-rubric-score",
+        "family": "accuracy",
+        "label": "Mean rubric score (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "longmemos-beam-10m-deepseek-v4-1-flash",
+          "method": "LongMemOS",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 0.5713,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04831v1",
+          "source_locator": "Table 2 & §4.4 (BEAM-10M)",
+          "conditions": "BEAM-10M (n=200): 57.13% mean rubric score (62.00% binary pass rate); reader deepseek-v4.1-flash-1017; judge gpt-4o-2024-08-06",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "LongMemOS",
+          "source_kind": "method-paper"
         }
       ]
     }

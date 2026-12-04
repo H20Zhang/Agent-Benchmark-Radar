@@ -15,8 +15,8 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-06-23†` |
 | **Core Focus** | Audits the final memory artifact left after ordinary assistance by reconstructing a simulated user's hidden structured state. |
 | **Evaluation Facets** | `Long-term recall` · `Structured memory` · `Memory-driven action` · `User state and personalization` · `Code and research workspaces` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.24595) · [💻 Code](https://github.com/sora1998/MemProbe) · [📊 Results JSON](../data/results/memprobe.json) · [📚 Citations: 15](https://openalex.org/W7165807432) |
-| **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [ImplicitMemBench](implicitmembench.en.md) · [WorldMemArena](worldmemarena.en.md) · [Agent Memory Bakeoff](agent-memory-bakeoff.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.24595) · [💻 Code](https://github.com/sora1998/MemProbe) · [📊 Results JSON](../data/results/memprobe.json) · [📚 Citations: 7](https://www.semanticscholar.org/paper/920cdbc37f0d3ba6c2a89851e53797a155d29e0c) |
+| **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [DC-Bench](dc-bench.en.md) · [R²-MobileMemory](r2-mobilememory.en.md) · [ImplicitMemBench](implicitmembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

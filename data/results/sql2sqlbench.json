@@ -1,0 +1,441 @@
+{
+  "benchmark_id": "sql2sqlbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-04",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 SQL2SQLBench（arXiv:2612.00785v1）表 5（1,820 对跨方言查询的语义等价翻译准确率 %）。原文按源方言分 6 列报告而未给合并均值；主轨道选取翻译点数最多（218/920 点）的 Oracle→* 源方言轨道，次轨道保留 PostgreSQL→*、MySQL→* 与 SQLite→* 以便完整对照。",
+    "en": "Extracted verbatim from SQL2SQLBench (arXiv:2612.00785v1) Table 5 (semantic equivalence translation accuracy % across 1,820 cross-dialect query pairs). Table 5 reports six per-source-dialect columns without a pooled scalar; the primary track records Oracle→* (the largest source dialect with 218/920 translation points), with PostgreSQL→*, MySQL→*, and SQLite→* preserved as secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "oracle-to-all-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "Oracle→* 源方言（218 翻译点）· 等价翻译准确率（%）",
+        "en": "Oracle→* source dialect (218 translation points) · Translation Accuracy (%)"
+      },
+      "task": "Cross-dialect SQL translation from Oracle 19c to MySQL, PostgreSQL, SQL Server, SQLite, and Snowflake under progressive execution + formal + manual equivalence verification.",
+      "split": "SQL2SQLBench Oracle→* subset (largest source dialect, 218/920 TPDL translation points)",
+      "protocol_version": "arXiv:2612.00785v1 · Table 5 (1,820 query pairs, progressive equivalence pipeline)",
+      "metric": {
+        "id": "translation-accuracy",
+        "family": "accuracy",
+        "label": "Oracle→* Translation Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 5（Oracle→*）：统一手工提示的 6 款 LLM、以 DeepSeek-R1 为骨干的 CrackSQL 与 Mallet，以及 3 款规则式翻译器，经渐进式等价验证流水线判定准确率（%）。",
+        "en": "Table 5 (Oracle→*): 6 LLMs under a unified prompt, DeepSeek-R1-backed CrackSQL and Mallet, and 3 rule-based translators verified by the progressive equivalence pipeline (%)."
+      },
+      "entries": [
+        {
+          "id": "oracle-deepseek-r1",
+          "method": "Direct",
+          "model": "DeepSeek-R1",
+          "score": 55.5,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (Oracle→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-r1",
+          "method_name": "Direct"
+        },
+        {
+          "id": "oracle-cracksql-deepseek-r1",
+          "method": "CrackSQL",
+          "model": "DeepSeek-R1",
+          "score": 54.3,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (Oracle→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-r1",
+          "method_name": "CrackSQL"
+        },
+        {
+          "id": "oracle-claude-sonnet-4-6",
+          "method": "Direct",
+          "model": "Claude Sonnet 4.6",
+          "score": 51.2,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (Oracle→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct"
+        },
+        {
+          "id": "oracle-deepseek-v3",
+          "method": "Direct",
+          "model": "DeepSeek-V3",
+          "score": 42.6,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (Oracle→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3",
+          "method_name": "Direct"
+        },
+        {
+          "id": "oracle-gpt-4o",
+          "method": "Direct",
+          "model": "GPT-4o",
+          "score": 40.4,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (Oracle→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Direct"
+        },
+        {
+          "id": "oracle-qwen3-30b-a3b",
+          "method": "Direct",
+          "model": "Qwen3-30B-A3B",
+          "score": 30.9,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (Oracle→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-30b-a3b",
+          "method_name": "Direct"
+        },
+        {
+          "id": "oracle-qwen3-coder-30b-a3b",
+          "method": "Direct",
+          "model": "Qwen3-Coder-30B-A3B-Instruct",
+          "score": 30.6,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (Oracle→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-coder",
+          "method_name": "Direct"
+        },
+        {
+          "id": "oracle-mallet-deepseek-r1",
+          "method": "Mallet",
+          "model": "DeepSeek-R1",
+          "score": 16.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (Oracle→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-r1",
+          "method_name": "Mallet"
+        },
+        {
+          "id": "oracle-sqlglot",
+          "method": "SQLGlot (rule-based)",
+          "score": 12.7,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (Oracle→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "SQLGlot (rule-based)"
+        },
+        {
+          "id": "oracle-sqlines",
+          "method": "SQLines (rule-based)",
+          "score": 11.7,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (Oracle→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "SQLines (rule-based)"
+        },
+        {
+          "id": "oracle-ora2pg",
+          "method": "Ora2Pg (rule-based)",
+          "score": 4.3,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (Oracle→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Ora2Pg (rule-based)"
+        }
+      ]
+    },
+    {
+      "track_id": "postgresql-to-all-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "PostgreSQL→* 源方言（161 翻译点）· 等价翻译准确率（%）",
+        "en": "PostgreSQL→* source dialect (161 translation points) · Translation Accuracy (%)"
+      },
+      "task": "Cross-dialect SQL translation from PostgreSQL 14 (+PostGIS) to other DBMS dialects.",
+      "split": "SQL2SQLBench PostgreSQL→* subset (161/920 TPDL translation points)",
+      "protocol_version": "arXiv:2612.00785v1 · Table 5 (PostgreSQL→*)",
+      "metric": {
+        "id": "translation-accuracy",
+        "family": "accuracy",
+        "label": "PostgreSQL→* Translation Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "pg-cracksql-deepseek-r1",
+          "method": "CrackSQL",
+          "model": "DeepSeek-R1",
+          "score": 57.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (PostgreSQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-r1",
+          "method_name": "CrackSQL"
+        },
+        {
+          "id": "pg-deepseek-r1",
+          "method": "Direct",
+          "model": "DeepSeek-R1",
+          "score": 50.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (PostgreSQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-r1",
+          "method_name": "Direct"
+        },
+        {
+          "id": "pg-claude-sonnet-4-6",
+          "method": "Direct",
+          "model": "Claude Sonnet 4.6",
+          "score": 50.1,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (PostgreSQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct"
+        },
+        {
+          "id": "pg-gpt-4o",
+          "method": "Direct",
+          "model": "GPT-4o",
+          "score": 40.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (PostgreSQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Direct"
+        },
+        {
+          "id": "pg-deepseek-v3",
+          "method": "Direct",
+          "model": "DeepSeek-V3",
+          "score": 38.2,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (PostgreSQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3",
+          "method_name": "Direct"
+        },
+        {
+          "id": "pg-qwen3-30b-a3b",
+          "method": "Direct",
+          "model": "Qwen3-30B-A3B",
+          "score": 34.6,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (PostgreSQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-30b-a3b",
+          "method_name": "Direct"
+        },
+        {
+          "id": "pg-qwen3-coder-30b-a3b",
+          "method": "Direct",
+          "model": "Qwen3-Coder-30B-A3B-Instruct",
+          "score": 28.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (PostgreSQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-coder",
+          "method_name": "Direct"
+        },
+        {
+          "id": "pg-mallet-deepseek-r1",
+          "method": "Mallet",
+          "model": "DeepSeek-R1",
+          "score": 20.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (PostgreSQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-r1",
+          "method_name": "Mallet"
+        },
+        {
+          "id": "pg-sqlglot",
+          "method": "SQLGlot (rule-based)",
+          "score": 15.5,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (PostgreSQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "SQLGlot (rule-based)"
+        },
+        {
+          "id": "pg-sqlines",
+          "method": "SQLines (rule-based)",
+          "score": 11.3,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (PostgreSQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "SQLines (rule-based)"
+        }
+      ]
+    },
+    {
+      "track_id": "mysql-to-all-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "MySQL→* 源方言（163 翻译点）· 等价翻译准确率（%）",
+        "en": "MySQL→* source dialect (163 translation points) · Translation Accuracy (%)"
+      },
+      "task": "Cross-dialect SQL translation from MySQL 8.0 to other DBMS dialects.",
+      "split": "SQL2SQLBench MySQL→* subset (163/920 TPDL translation points)",
+      "protocol_version": "arXiv:2612.00785v1 · Table 5 (MySQL→*)",
+      "metric": {
+        "id": "translation-accuracy",
+        "family": "accuracy",
+        "label": "MySQL→* Translation Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "mysql-claude-sonnet-4-6",
+          "method": "Direct",
+          "model": "Claude Sonnet 4.6",
+          "score": 63.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (MySQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct"
+        },
+        {
+          "id": "mysql-cracksql-deepseek-r1",
+          "method": "CrackSQL",
+          "model": "DeepSeek-R1",
+          "score": 63.5,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (MySQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-r1",
+          "method_name": "CrackSQL"
+        },
+        {
+          "id": "mysql-deepseek-r1",
+          "method": "Direct",
+          "model": "DeepSeek-R1",
+          "score": 62.5,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (MySQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-r1",
+          "method_name": "Direct"
+        },
+        {
+          "id": "mysql-deepseek-v3",
+          "method": "Direct",
+          "model": "DeepSeek-V3",
+          "score": 53.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (MySQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3",
+          "method_name": "Direct"
+        },
+        {
+          "id": "mysql-gpt-4o",
+          "method": "Direct",
+          "model": "GPT-4o",
+          "score": 53.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (MySQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Direct"
+        },
+        {
+          "id": "mysql-qwen3-30b-a3b",
+          "method": "Direct",
+          "model": "Qwen3-30B-A3B",
+          "score": 45.7,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (MySQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-30b-a3b",
+          "method_name": "Direct"
+        },
+        {
+          "id": "mysql-qwen3-coder-30b-a3b",
+          "method": "Direct",
+          "model": "Qwen3-Coder-30B-A3B-Instruct",
+          "score": 42.5,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (MySQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-coder",
+          "method_name": "Direct"
+        },
+        {
+          "id": "mysql-sqlines",
+          "method": "SQLines (rule-based)",
+          "score": 17.5,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (MySQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "SQLines (rule-based)"
+        },
+        {
+          "id": "mysql-sqlglot",
+          "method": "SQLGlot (rule-based)",
+          "score": 16.2,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5 (MySQL→*)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "SQLGlot (rule-based)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="474" viewBox="0 0 840 474" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-data-agent-benchmark-dark-title chart-data-agent-benchmark-dark-desc">
   <title id="chart-data-agent-benchmark-dark-title">Data Agent Benchmark (DAB) — Pass@1 (%)</title>
-  <desc id="chart-data-agent-benchmark-dark-desc">59 recorded entries (higher is better), showing top 12. Leaderboard snapshot; not an exhaustive leaderboard.</desc>
+  <desc id="chart-data-agent-benchmark-dark-desc">62 recorded entries (higher is better), showing top 12. Leaderboard snapshot; not an exhaustive leaderboard.</desc>
   <rect x="0.5" y="0.5" width="839" height="473" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
   <text x="18" y="27" fill="#F0F6FC" font-size="14" font-weight="700">Data Agent Benchmark (DAB)<tspan fill="#94A3B8" font-size="12" font-weight="500"> · Pass@1 (%)</tspan></text>
   <rect x="613" y="12" width="115" height="20" rx="10" fill="#022C22" stroke="#065F46" stroke-width="1"/>
@@ -35,8 +35,8 @@
     <rect x="300.0" y="281" width="411.8" height="16" rx="4" fill="#FBBF24" fill-opacity="0.82"/>
     <rect x="300.0" y="311" width="401.5" height="16" rx="4" fill="#38BDF8" fill-opacity="0.82"/>
     <rect x="300.0" y="341" width="394.2" height="16" rx="4" fill="#94A3B8" fill-opacity="0.82"/>
-    <rect x="300.0" y="371" width="386.5" height="16" rx="4" fill="#FBBF24" fill-opacity="0.82"/>
-    <rect x="300.0" y="401" width="385.3" height="16" rx="4" fill="#FBBF24" fill-opacity="0.82"/>
+    <rect x="300.0" y="371" width="392.9" height="16" rx="4" fill="#FBBF24" fill-opacity="0.82"/>
+    <rect x="300.0" y="401" width="386.5" height="16" rx="4" fill="#FBBF24" fill-opacity="0.82"/>
   </g>
   <g font-size="11.2">
     <text x="18" y="83" fill="#F0F6FC" font-weight="700">DataGallery + semantic…<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · Qwen3.8-Max</tspan></text>
@@ -49,13 +49,13 @@
     <text x="18" y="293" fill="#94A3B8" font-weight="600">Permute EQ · tuned · hints…<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · Claude Opus 5</tspan></text>
     <text x="18" y="323" fill="#94A3B8" font-weight="600">DUO (Greatyu × CUHK) ·…<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · DeepSeek-V4.1…</tspan></text>
     <text x="18" y="353" fill="#94A3B8" font-weight="600">Scout (OceanBase Lab) · tuned ·…<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · GLM-5.2</tspan></text>
-    <text x="18" y="383" fill="#94A3B8" font-weight="600">DataGallery · tuned ·…<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · Claude Opus 5.5</tspan></text>
-    <text x="18" y="413" fill="#94A3B8" font-weight="600">Scrybe (AlphaSygnal) ·…<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · Claude Opus 5.5</tspan></text>
+    <text x="18" y="383" fill="#94A3B8" font-weight="600">Alibaba QwenPaw-Data ·…<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · Claude Opus 5.5</tspan></text>
+    <text x="18" y="413" fill="#94A3B8" font-weight="600">DataGallery · tuned ·…<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · Claude Opus 5.5</tspan></text>
   </g>
   <line x1="465.3" y1="64" x2="465.3" y2="425" stroke="#FB7185" stroke-width="1.35" stroke-dasharray="3.5 2.5" stroke-opacity="0.88"/>
   <rect x="424.8" y="425" width="81" height="17" rx="8.5" fill="#2C1219" stroke="#881337" stroke-width="1"/>
   <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
-    <text x="779.0" y="25.3" fill="#C9D1D9" font-size="10" font-weight="600" text-anchor="middle">59 recorded</text>
+    <text x="779.0" y="25.3" fill="#C9D1D9" font-size="10" font-weight="600" text-anchor="middle">62 recorded</text>
     <g font-size="11.5" text-anchor="end">
       <text x="822" y="83" fill="#F0F6FC" font-weight="700">99.17%</text>
       <text x="822" y="113" fill="#94A3B8" font-weight="600">97.5%</text>
@@ -67,12 +67,12 @@
       <text x="822" y="293" fill="#94A3B8" font-weight="600">94.67%</text>
       <text x="822" y="323" fill="#94A3B8" font-weight="600">92.3%</text>
       <text x="822" y="353" fill="#94A3B8" font-weight="600">90.62%</text>
-      <text x="822" y="383" fill="#94A3B8" font-weight="600">88.86%</text>
-      <text x="822" y="413" fill="#94A3B8" font-weight="600">88.58%</text>
+      <text x="822" y="383" fill="#94A3B8" font-weight="600">90.33%</text>
+      <text x="822" y="413" fill="#94A3B8" font-weight="600">88.86%</text>
     </g>
     <text x="465.3" y="436.8" fill="#FDA4AF" font-size="9.5" font-weight="600" text-anchor="middle">Launch: 38%</text>
     <g fill="#8B949E" font-size="9.2" font-weight="500"><text x="300.0" y="437" text-anchor="start">0%</text><text x="735.0" y="437" text-anchor="end">100%</text></g>
-    <text x="822" y="464" fill="#94A3B8" font-size="9.8" font-weight="600" text-anchor="end">+47 more entries in JSON</text>
+    <text x="822" y="464" fill="#94A3B8" font-size="9.8" font-weight="600" text-anchor="end">+50 more entries in JSON</text>
   </g>
   <line x1="18" y1="448" x2="822" y2="448" stroke="#21262D" stroke-width="1"/>
   <text x="18" y="464" fill="#8B949E" font-size="9.8" font-weight="500">Leaderboard snapshot · 12 datasets · 54 queries · Not an exhaustive leaderboard</text>

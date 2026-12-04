@@ -15,8 +15,8 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-14†` |
 | **Core Focus** | Benchmarks visual-centric agent memory across fine-grained visual evidence and temporal visual-state synthesis while checking whether visual evidence is genuinely necessary. |
 | **Evaluation Facets** | `State update` · `Multimodal memory` · `Code and research workspaces` · `Multimodal and GUI` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.15128) · [💻 Code](https://github.com/MinghoKwok/MemEye) · [📊 Results JSON](../data/results/memeye.json) · [📚 Citations: 28](https://openalex.org/W7161314149) |
-| **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [Mem-Gallery](mem-gallery.en.md) · [MEMLENS](memlens.en.md) · [LongMemEval-V2](longmemeval-v2.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.15128) · [💻 Code](https://github.com/MinghoKwok/MemEye) · [📊 Results JSON](../data/results/memeye.json) · [📚 Citations: 19](https://www.semanticscholar.org/paper/e5766ec08844810e4772beb40fffd7c4cc3576e9) |
+| **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [Mem-Gallery](mem-gallery.en.md) · [MEMLENS](memlens.en.md) · [OmniMemBench](omnimembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

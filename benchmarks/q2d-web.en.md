@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-08` |
 | **Core Focus** | Tests document retrieval for agent-rewritten queries against a large production-derived corpus, with citation, production-ranking, and pooled relevance labels. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.08887) · [🏆 Leaderboard](https://huggingface.co/spaces/perplexity-ai/q2d-web-leaderboard) · [📊 Results JSON](../data/results/q2d-web.json) · [📚 Citations: 3](https://openalex.org/W7212073184) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.08887) · [🏆 Leaderboard](https://huggingface.co/spaces/perplexity-ai/q2d-web-leaderboard) · [📊 Results JSON](../data/results/q2d-web.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/6ec7cd479421e66a8393ec0c20f64a748dbc7bfe) |
 | **Related Benchmarks** | [OntologyBench](ontologybench.en.md) · [BRIGHT](bright.en.md) · [BEIR](beir.en.md) · [KILT](kilt.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -25,7 +25,7 @@
   <img alt="Q2D-Web primary-track score comparison chart (Full Recall@1000)" src="../assets/charts/q2d-web-light.svg" width="100%" />
 </picture>
 
-<sub>Full Recall@1000 (%) · 10 recorded entries · Best recorded: 69.11% (pplx-embed-v1-4b) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/q2d-web.json)</sub>
+<sub>Full Recall@1000 (%) · 31 recorded entries · Best recorded: 74.83% (pplx-embed-v2-late-9B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/q2d-web.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -2499,6 +2499,277 @@
         "MMDuet2",
         "mmduet2"
       ]
+    },
+    "qwen3-5-omni-plus": {
+      "display": "Qwen3.5-Omni-Plus",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "aliases": [
+        "Qwen3.5-Omni-Plus",
+        "qwen3.5-omni-plus"
+      ]
+    },
+    "qwen3-5-omni-flash": {
+      "display": "Qwen3.5-Omni-Flash",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "aliases": [
+        "Qwen3.5-Omni-Flash",
+        "qwen3.5-omni-flash"
+      ]
+    },
+    "claude-fable-5-1": {
+      "display": "Claude Fable 5.1",
+      "family": "Anthropic",
+      "matrix_group": "claude",
+      "open_weights": false,
+      "aliases": [
+        "Claude Fable 5.1",
+        "Fable 5.1",
+        "claude-fable-5.1"
+      ]
+    },
+    "gpt-6-1-terra": {
+      "display": "GPT-6.1 Terra",
+      "family": "OpenAI",
+      "matrix_group": "gpt-5",
+      "open_weights": false,
+      "aliases": [
+        "GPT-6.1 Terra",
+        "GPT-6.1-Terra",
+        "gpt-6.1-terra"
+      ]
+    },
+    "gemini-4-argon": {
+      "display": "Gemini 4 Argon",
+      "family": "Google",
+      "matrix_group": "gemini-3",
+      "open_weights": false,
+      "aliases": [
+        "Gemini 4 Argon",
+        "Gemini-4-Argon",
+        "gemini-4-argon"
+      ]
+    },
+    "gemini-4-carbon": {
+      "display": "Gemini 4 Carbon",
+      "family": "Google",
+      "matrix_group": "gemini-3",
+      "open_weights": false,
+      "aliases": [
+        "Gemini 4 Carbon",
+        "Gemini-4-Carbon",
+        "gemini-4-carbon"
+      ]
+    },
+    "ministral-3-14b": {
+      "display": "Ministral 3 14B",
+      "family": "Mistral",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Ministral 3 14B",
+        "Ministral-3-14B",
+        "ministral-3-14b"
+      ]
+    },
+    "nova-2-lite": {
+      "display": "Amazon Nova 2 Lite",
+      "family": "Amazon",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Nova 2 Lite",
+        "Amazon Nova 2 Lite",
+        "nova-2-lite"
+      ]
+    },
+    "gemini-3-7-flash": {
+      "display": "Gemini 3.7 Flash",
+      "family": "Google",
+      "matrix_group": "gemini-3",
+      "open_weights": false,
+      "aliases": [
+        "Gemini-3.7-Flash",
+        "Gemini 3.7 Flash",
+        "gemini-3.7-flash"
+      ]
+    },
+    "ui-venus-2-9b": {
+      "display": "UI-Venus-2-9B",
+      "family": "UI-Venus",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "UI-Venus-2-9B",
+        "ui-venus-2-9b"
+      ]
+    },
+    "minimax-m3-1-flash": {
+      "display": "MiniMax-M3.1-Flash",
+      "family": "MiniMax",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "MiniMax-M3.1-Flash",
+        "MiniMax M3.1 Flash",
+        "minimax-m3.1-flash"
+      ]
+    },
+    "glm-5-3-flashx": {
+      "display": "GLM-5.3-FlashX",
+      "family": "Zhipu",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "GLM-5.3-FlashX",
+        "GLM 5.3 FlashX",
+        "glm-5.3-flashx"
+      ]
+    },
+    "mimo-v2-6-pro": {
+      "display": "MiMo-V2.6-Pro",
+      "family": "Xiaomi",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "MiMo-V2.6-Pro",
+        "MiMo V2.6 Pro",
+        "mimo-v2.6-pro"
+      ]
+    },
+    "mimo-v2-6-flash": {
+      "display": "MiMo-V2.6-Flash",
+      "family": "Xiaomi",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "MiMo-V2.6-Flash",
+        "MiMo V2.6 Flash",
+        "mimo-v2.6-flash"
+      ]
+    },
+    "hy4": {
+      "display": "Hy4",
+      "family": "Tencent",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Hy4"
+      ]
+    },
+    "kimi-k3-1-pro": {
+      "display": "Kimi K3.1 Pro",
+      "family": "Moonshot",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Kimi K3.1 Pro",
+        "Kimi-K3.1-Pro",
+        "kimi-k3.1-pro"
+      ]
+    },
+    "sage-s2-1-flash": {
+      "display": "Sage S2.1 Flash",
+      "family": "Sage",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Sage S2.1 Flash",
+        "Sage-S2.1-Flash",
+        "sage-s2.1-flash"
+      ]
+    },
+    "bathys-27b": {
+      "display": "Bathys 27B",
+      "family": "Bathys",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Bathys 27B",
+        "Bathys-27B",
+        "bathys-27b"
+      ]
+    },
+    "bathys-9b": {
+      "display": "Bathys 9B",
+      "family": "Bathys",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Bathys 9B",
+        "Bathys-9B",
+        "bathys-9b"
+      ]
+    },
+    "dr-tulu2-4b": {
+      "display": "DR-Tulu2-4B",
+      "family": "AI2",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "DR-Tulu2-4B",
+        "dr-tulu2-4b"
+      ]
+    },
+    "qwen4-max": {
+      "display": "Qwen4-Max",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "aliases": [
+        "Qwen4-Max",
+        "Qwen 4 Max",
+        "qwen4-max"
+      ]
+    },
+    "gpt-5-6-terra": {
+      "display": "GPT-5.6 Terra",
+      "family": "OpenAI",
+      "matrix_group": "gpt-5",
+      "open_weights": false,
+      "aliases": [
+        "GPT-5.6 Terra",
+        "GPT-5.6-Terra",
+        "gpt-5.6-terra"
+      ]
+    },
+    "mimo-v2-5-pro": {
+      "display": "MiMo V2.5 Pro",
+      "family": "Xiaomi",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "MiMo V2.5 Pro",
+        "MiMo-V2.5-Pro",
+        "mimo-v2.5-pro"
+      ]
+    },
+    "gemma-4-26b": {
+      "display": "Gemma 4 26B A4B",
+      "family": "Google",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Gemma-4-26B",
+        "Gemma 4 26B",
+        "Gemma 4 26B A4B",
+        "gemma-4-26b"
+      ]
+    },
+    "nemotron-3-5-super-120b": {
+      "display": "Nemotron 3.5 Super",
+      "family": "NVIDIA",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "NVIDIA Nemotron 3.5 Super VL 120B-A12B",
+        "Nemotron 3.5 Super",
+        "Nemotron-3.5-Super",
+        "nemotron-3.5-super"
+      ]
     }
   }
 }

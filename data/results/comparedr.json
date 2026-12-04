@@ -1,0 +1,232 @@
+{
+  "benchmark_id": "comparedr",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-04",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "主轨道提取自 CompareDR 表 3（40 道中英任务、9 个深度研究系统、1,099 条冻结人工复核标准，使用全部题内报告对与 GPT-5.5 medium 混合裁判）；辅助轨道提取表 4 的 80 对人工盲评偏好一致率（%）。",
+    "en": "Primary track extracted from CompareDR Table 3 (40 bilingual queries, 9 deep-research systems, 1,099 frozen criteria, GPT-5.5 medium hybrid evaluator); secondary track records Table 4 meta-evaluation human preference agreement (%) on 80 blinded report pairs."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-score-table3",
+      "primary": true,
+      "label": {
+        "zh": "主表 3 · CompareDR 系统综合总分 (0–100)",
+        "en": "Main Table 3 · CompareDR System Total Score (0–100)"
+      },
+      "task": "Comparative and pointwise evaluation of long-form bilingual deep research reports across Responsiveness, Evidence, Reasoning, Synthesis, and Readability.",
+      "split": "40 bilingual queries × 9 systems (360 reports, all within-query pairs; Table 3)",
+      "protocol_version": "arXiv:2611.29549v1 · Table 3",
+      "metric": {
+        "id": "total-score",
+        "family": "score",
+        "label": "Total Score (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：CompareDR 全部 40 道中英任务（DRB-I 6 题、DRB-II 22 题、ResearchRubrics 12 题；9 个深度研究系统共 360 份报告、1,099 条冻结人工复核标准），使用 GPT-5.5 medium 混合裁判（逐篇审计 + 双向顺序互换的段落图成对比较 + 选择性证据核查）；指标为五维度得分及综合总分 Total（0–100）。",
+        "en": "Table 3: all 40 bilingual CompareDR tasks (6 DRB-I, 22 DRB-II, 12 ResearchRubrics; 360 reports from 9 systems, 1,099 frozen human-reviewed criteria) evaluated by the GPT-5.5 medium hybrid framework (pointwise audit + order-swapped passage-graph pairwise comparison + selective verification); reports five dimensions and Total Score (0–100)."
+      },
+      "comparability_notes": {
+        "zh": "全部 9 个系统共享 40 题、1,099 条冻结标准与双向混合裁判，但各商业与开源深度研究产品的底层检索工具与算力预算并不一致。",
+        "en": "All 9 systems share the 40 queries, 1,099 frozen criteria, and order-swapped hybrid evaluator, though underlying search tools and compute budgets differ across commercial and open systems."
+      },
+      "entries": [
+        {
+          "id": "cdr-1",
+          "method": "ChatGPT Deep Research · GPT-6",
+          "method_name": "ChatGPT Deep Research · GPT-6",
+          "model": "GPT-6",
+          "score": 83.08,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29549v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": null
+        },
+        {
+          "id": "cdr-2",
+          "method": "LongCat-DeepResearch · LongCat",
+          "method_name": "LongCat-DeepResearch · LongCat",
+          "model": "LongCat",
+          "score": 82.62,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29549v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": null
+        },
+        {
+          "id": "cdr-3",
+          "method": "Kimi Researcher · Kimi K3",
+          "method_name": "Kimi Researcher",
+          "model": "Kimi K3",
+          "score": 78.86,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29549v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3"
+        },
+        {
+          "id": "cdr-4",
+          "method": "Claude Research · Claude Opus 5",
+          "method_name": "Claude Research",
+          "model": "Claude Opus 5",
+          "score": 66.93,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29549v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5"
+        },
+        {
+          "id": "cdr-5",
+          "method": "MiniMax Agent · MiniMax M3",
+          "method_name": "MiniMax Agent",
+          "model": "MiniMax M3",
+          "score": 64.46,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29549v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3"
+        },
+        {
+          "id": "cdr-6",
+          "method": "GPT Researcher · GPT-5.5",
+          "method_name": "GPT Researcher",
+          "model": "GPT-5.5",
+          "score": 58.96,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29549v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5"
+        },
+        {
+          "id": "cdr-7",
+          "method": "DuMate Deep Research",
+          "method_name": "DuMate Deep Research",
+          "model": "Undisclosed",
+          "score": 56.06,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29549v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": null
+        },
+        {
+          "id": "cdr-8",
+          "method": "Gemini Deep Research · Gemini 3.7 Flash",
+          "method_name": "Gemini Deep Research",
+          "model": "Gemini 3.7 Flash",
+          "score": 51.22,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29549v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-7-flash"
+        },
+        {
+          "id": "cdr-9",
+          "method": "Qwen Deep Research · Qwen 3.8 Max",
+          "method_name": "Qwen Deep Research",
+          "model": "Qwen 3.8 Max",
+          "score": 38.45,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29549v1",
+          "source_locator": "Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max"
+        }
+      ]
+    },
+    {
+      "track_id": "human-agreement-table4",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · 80 对人工盲评偏好一致率 (%)",
+        "en": "Table 4 Secondary · Human Preference Agreement on 80 Pairs (%)"
+      },
+      "task": "Meta-evaluation of automated deep-research report evaluators against blinded three-class human preferences (A/tie/B).",
+      "split": "80 blinded human-annotated report pairs across 40 queries (Table 4)",
+      "protocol_version": "arXiv:2611.29549v1 · Table 4",
+      "metric": {
+        "id": "human-agreement",
+        "family": "accuracy",
+        "label": "Agreement (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4：80 对盲评人工标注报告对上的三分类严格一致率（%），对比 Hybrid framework、Direct、OpenRS 与 Source protocols。",
+        "en": "Table 4: strict three-class agreement (%) with blinded human preferences on 80 report pairs comparing Hybrid framework, Direct, OpenRS, and Source protocols."
+      },
+      "comparability_notes": {
+        "zh": "Hybrid、Direct 与 OpenRS 均采用 GPT-5.5 medium，Source protocols 沿用各源基准原始裁判配置。",
+        "en": "Hybrid, Direct, and OpenRS share GPT-5.5 medium; Source protocols retain each source benchmark's native judge setup."
+      },
+      "entries": [
+        {
+          "id": "cdr-meta-1",
+          "method": "CompareDR Hybrid framework · GPT-5.5",
+          "method_name": "CompareDR Hybrid framework",
+          "model": "GPT-5.5",
+          "score": 86.25,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29549v1",
+          "source_locator": "Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5"
+        },
+        {
+          "id": "cdr-meta-2",
+          "method": "Direct full-report judge · GPT-5.5",
+          "method_name": "Direct full-report judge",
+          "model": "GPT-5.5",
+          "score": 83.75,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29549v1",
+          "source_locator": "Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5"
+        },
+        {
+          "id": "cdr-meta-3",
+          "method": "OpenRS · GPT-5.5",
+          "method_name": "OpenRS",
+          "model": "GPT-5.5",
+          "score": 78.75,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29549v1",
+          "source_locator": "Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5"
+        },
+        {
+          "id": "cdr-meta-4",
+          "method": "Source protocols (DRB-I/II/ResearchRubrics)",
+          "method_name": "Source protocols (DRB-I/II/ResearchRubrics)",
+          "model": "Source-native judges",
+          "score": 63.75,
+          "date": "2026-11-22",
+          "source": "https://arxiv.org/html/2611.29549v1",
+          "source_locator": "Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": null
+        }
+      ]
+    }
+  ]
+}

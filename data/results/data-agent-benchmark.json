@@ -1,7 +1,7 @@
 {
   "benchmark_id": "data-agent-benchmark",
   "tracking_status": "live",
-  "verified_at": "2026-12-03",
+  "verified_at": "2026-12-04",
   "tracks": [
     {
       "track_id": "official-pass1-current-validators",
@@ -12,7 +12,7 @@
       },
       "task": "Enterprise data-agent queries across heterogeneous databases",
       "split": "12 datasets · 54 queries",
-      "protocol_version": "official-leaderboard-validators-2026-08-18; live-snapshot-2026-12-03",
+      "protocol_version": "official-leaderboard-validators-2026-08-18; live-snapshot-2026-12-04",
       "metric": {
         "id": "pass1",
         "family": "task-success",
@@ -132,6 +132,17 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "qwenpaw-data-opus55",
+          "method": "Alibaba QwenPaw-Data · Claude-Opus-5.5 · hints · n=5",
+          "score": 90.33,
+          "date": "2026-11-08",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/137",
+          "note": "Merged to official leaderboard via PR #153 (2026-12-03); highest untuned (general-purpose) entry on current validators.",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Alibaba QwenPaw-Data · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "datagallery-opus55-oct",
           "method": "DataGallery · Claude-Opus-5.5 · tuned · hints · n=5",
           "score": 88.86,
@@ -223,6 +234,18 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "qwenpaw-data-qwen4max",
+          "method": "Alibaba QwenPaw-Data · Qwen4-Max · hints · n=5",
+          "model": "Qwen4-Max",
+          "score": 85.62,
+          "date": "2026-11-25",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/148",
+          "note": "Merged to official leaderboard via PR #153 (2026-12-03); untuned general-purpose entry.",
+          "model_id": "qwen4-max",
+          "method_name": "Alibaba QwenPaw-Data · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "permute-core-opus5",
           "method": "Permute Core · Claude-Opus-5 · tuned · hints · n=5",
           "score": 84.13,
@@ -261,6 +284,17 @@
           "source": "https://github.com/ucbepic/DataAgentBench/pull/104",
           "model_id": "muse-spark-1-3",
           "method_name": "DataTrail v1 (medium effort) · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qwenpaw-data-qwen38max",
+          "method": "Alibaba QwenPaw-Data · Qwen3.8-Max · hints · n=5",
+          "score": 82.01,
+          "date": "2026-11-09",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/138",
+          "note": "Merged to official leaderboard via PR #153 (2026-12-03); untuned general-purpose entry.",
+          "model_id": "qwen3-8-max",
+          "method_name": "Alibaba QwenPaw-Data · hints · n=5",
           "source_kind": "official-leaderboard"
         },
         {

@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-11-12` |
 | **核心考察** | 在确定性具身航天器任务环境中覆盖16类记忆子挑战，区分同会话上下文压缩与重启后跨会话记忆持续执行能力。 |
 | **评测维度** | `长期召回` · `状态更新` · `多模态记忆` · `记忆驱动行动` · `对话与长期历史` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.16590v1) · [💻 代码](https://github.com/flyingView/AstroMemBench-v1) · [📊 结构化结果 JSON](../data/results/astromembench.json) · [📚 引用 0](https://openalex.org/W7226023322) |
-| **相关评测** | [MEMLENS](memlens.md) · [LongMemEval-V2](longmemeval-v2.md) · [WorldMemArena](worldmemarena.md) · [MemoryDojo](memorydojo.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.16590v1) · [💻 代码](https://github.com/flyingView/AstroMemBench-v1) · [📊 结构化结果 JSON](../data/results/astromembench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/fb02283a36bf8f3ab8f17b39843146e7e6cdf1b7) |
+| **相关评测** | [R²-MobileMemory](r2-mobilememory.md) · [RoboLiveMem](robolivemem.md) · [MEMLENS](memlens.md) · [LongMemEval-V2](longmemeval-v2.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

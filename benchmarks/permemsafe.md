@@ -15,8 +15,8 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-07†` |
 | **核心考察** | 能否从长期历史中识别隐含的个体风险，并在风险缓解后及时更新判断。 |
 | **评测维度** | `长期召回` · `状态更新` · `用户状态与个性化` · `生命周期完整性` · `对话与长期历史` · `检索质量` · `鲁棒性与安全` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.findings-acl.320/) · [💻 代码](https://github.com/Greysahy/permemsafe) · [📊 结构化结果 JSON](../data/results/permemsafe.json) · [📚 引用 6](https://openalex.org/W7166818556) |
-| **相关评测** | [InMind](inmind.md) · [LongMemEval](longmemeval.md) · [MPBench](mpbench.md) · [The Compaction Cliff](compaction-cliff.md) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.findings-acl.320/) · [💻 代码](https://github.com/Greysahy/permemsafe) · [📊 结构化结果 JSON](../data/results/permemsafe.json) · [📚 引用 4](https://www.semanticscholar.org/paper/e9ceaad85060375e02926322f959a6285a891cac) |
+| **相关评测** | [R²-MobileMemory](r2-mobilememory.md) · [InMind](inmind.md) · [LongMemEval](longmemeval.md) · [MPBench](mpbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

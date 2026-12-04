@@ -1,7 +1,7 @@
 {
   "benchmark_id": "browsecomp",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-12-03",
+  "verified_at": "2026-12-04",
   "comparability_notes": {
     "zh": "全部记录均针对 BrowseComp 原始 1,266 题英文发布集。不同厂商系统卡与论文的网页搜索工具、最大轮次、并行验证与推理计算预算未完全对齐，跨机构排名应结合检索预算与单/多智能体配置解读。",
     "en": "All entries evaluate on the original 1,266-question English BrowseComp release. Web search harnesses, turn/token caps, verification layers, and single- vs. multi-agent budgets differ across vendor system cards and method papers; interpret cross-provider rankings alongside those tool and compute budgets."
@@ -16,7 +16,7 @@
       },
       "task": "Hard-to-find web information seeking",
       "split": "BrowseComp 1,266-question release",
-      "protocol_version": "openai-browsecomp-1266-verified-2026-12-03",
+      "protocol_version": "openai-browsecomp-1266-verified-2026-12-04",
       "metric": {
         "id": "accuracy",
         "family": "task-success",
@@ -30,6 +30,102 @@
       },
       "entries": [
         {
+          "id": "deepseek-v4-1-flash-sage-react",
+          "method": "ReAct search harness · DeepSeek-V4.1-Flash-1017",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 93.8,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/abs/2611.21072v2",
+          "source_locator": "Table 2 & Appendix B.6",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "ReAct search harness",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "gpt-5-6-sol-sage-react",
+          "method": "ReAct search harness · GPT-5.6 Sol",
+          "model": "GPT-5.6 Sol",
+          "score": 92.2,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/abs/2611.21072v2",
+          "source_locator": "Table 2 & Appendix B.6",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "ReAct search harness",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "kimi-k3-1-pro-max",
+          "method": "Kimi K3.1 Pro (max, context compaction)",
+          "model": "Kimi K3.1 Pro",
+          "score": 92.1,
+          "date": "2026-10-24",
+          "source": "https://www.kimi.ai/blog/kimi-k3-1-pro",
+          "source_locator": "Agentic benchmark table (BrowseComp)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "max, context compaction",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "gpt-6-astra-browsing",
+          "method": "GPT-6 Astra · Browsing",
+          "model": "GPT-6 Astra",
+          "score": 91.5,
+          "date": "2026-11-17",
+          "source": "https://openai.com/index/gpt-6-astra/",
+          "source_locator": "Professional benchmarks table (BrowseComp)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Browsing",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "sage-s2-1-flash-react",
+          "method": "ReAct search harness · Sage S2.1 Flash",
+          "model": "Sage S2.1 Flash",
+          "score": 91.2,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/abs/2611.21072v2",
+          "source_locator": "Table 2 & Appendix B.6",
+          "model_id": "sage-s2-1-flash",
+          "method_name": "ReAct search harness",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "claude-opus-5-browsing",
+          "method": "Claude Opus 5 · Browsing",
+          "model": "Claude Opus 5",
+          "score": 90.8,
+          "date": "2026-11-17",
+          "source": "https://openai.com/index/gpt-6-astra/",
+          "source_locator": "Professional benchmarks table (BrowseComp)",
+          "model_id": "claude-opus-5",
+          "method_name": "Browsing",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "gpt-5-6-sol-browsing",
+          "method": "GPT-5.6 Sol · Browsing",
+          "model": "GPT-5.6 Sol",
+          "score": 90.4,
+          "date": "2026-11-17",
+          "source": "https://openai.com/index/gpt-6-astra/",
+          "source_locator": "Professional benchmarks table (BrowseComp)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Browsing",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "id": "cos-deepseek-v4-1-flash",
+          "method": "COS (Code as Orchestration) · DeepSeek-V4.1-Flash",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 89.65,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/abs/2612.03504v1",
+          "source_locator": "Table 2 & Table 14 (1,135/1,266)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "COS (Code as Orchestration)",
+          "source_kind": "method-paper"
+        },
+        {
           "id": "gpt-5-4-pro",
           "method": "GPT-5.4 Pro · Browsing",
           "model": "GPT-5.4 Pro",
@@ -39,6 +135,18 @@
           "model_id": "gpt-5-4-pro",
           "method_name": "Browsing",
           "source_kind": "third-party-audit"
+        },
+        {
+          "id": "glm-5-3-flash-sage-react",
+          "method": "ReAct search harness · GLM-5.3-Flash",
+          "model": "GLM-5.3-Flash",
+          "score": 88.3,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/abs/2611.21072v2",
+          "source_locator": "Table 2 & Appendix B.6",
+          "model_id": "glm-5-3-flash",
+          "method_name": "ReAct search harness",
+          "source_kind": "method-paper"
         },
         {
           "id": "mirothinker-h1",
@@ -96,6 +204,18 @@
           "source_kind": "third-party-audit"
         },
         {
+          "id": "bathys-27b-self-verify",
+          "method": "Bathys 27B (Hermes + self-verification)",
+          "model": "Bathys 27B",
+          "score": 80.49,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/abs/2611.32660v1",
+          "source_locator": "Table 1 (1,266 questions)",
+          "model_id": "bathys-27b",
+          "method_name": "Hermes + self-verification",
+          "source_kind": "method-paper"
+        },
+        {
           "id": "claude-opus-4-7",
           "method": "Single-agent search (max effort)",
           "model": "Claude Opus 4.7",
@@ -148,6 +268,18 @@
           "source": "https://arxiv.org/abs/2603.15726",
           "model_id": "qwen3-30b-a3b",
           "method_name": "MiroThinker-1.7-mini",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "bathys-9b-self-verify",
+          "method": "Bathys 9B (Hermes + self-verification)",
+          "model": "Bathys 9B",
+          "score": 66.51,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/abs/2611.32660v1",
+          "source_locator": "Table 1 (1,266 questions)",
+          "model_id": "bathys-9b",
+          "method_name": "Hermes + self-verification",
           "source_kind": "method-paper"
         },
         {
@@ -236,6 +368,18 @@
           "source": "https://arxiv.org/abs/2511.11793",
           "model_id": "qwen2-5-72b",
           "method_name": "MiroThinker v1.0 (72B)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "dr-tulu2-4b",
+          "method": "DR-Tulu2-4B (simulated RL)",
+          "model": "DR-Tulu2-4B",
+          "score": 44.6,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/abs/2612.02821v1",
+          "source_locator": "Table 1 & Table 3 (1,266 questions)",
+          "model_id": "dr-tulu2-4b",
+          "method_name": "simulated RL",
           "source_kind": "method-paper"
         },
         {

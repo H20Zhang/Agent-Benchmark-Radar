@@ -28,7 +28,7 @@
   <img alt="Data Agent Benchmark (DAB) primary-track score comparison chart (Pass@1)" src="../assets/charts/data-agent-benchmark-light.svg" width="100%" />
 </picture>
 
-<sub>Pass@1 (%) · 59 recorded entries · 24 backbone models · Best recorded: 99.17% (DataGallery + semantic layer · tuned · hints · n=5 / Qwen3.8-Max) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/data-agent-benchmark.json)</sub>
+<sub>Pass@1 (%) · 62 recorded entries · 25 backbone models · Best recorded: 99.17% (DataGallery + semantic layer · tuned · hints · n=5 / Qwen3.8-Max) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/data-agent-benchmark.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

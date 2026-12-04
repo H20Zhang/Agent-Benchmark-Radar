@@ -1,7 +1,7 @@
 {
   "benchmark_id": "mle-bench",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-12-03",
+  "verified_at": "2026-12-04",
   "tracks": [
     {
       "track_id": "official-main-all-any-medal",
@@ -12,7 +12,7 @@
       },
       "task": "Autonomous machine-learning engineering across Kaggle competitions",
       "split": "split75 / All · 75 competitions",
-      "protocol_version": "official-main-leaderboard-snapshot-2026-12-03 (submissions paused 2026-04-24); excludes Additional Leaderboard Submissions with test-set feedback",
+      "protocol_version": "official-main-leaderboard-plus-post-pause-75task-papers-2026-12-04 (official PRs paused 2026-04-24); excludes Additional Submissions with test-set feedback",
       "metric": {
         "id": "any-medal-percentage",
         "family": "success-rate",
@@ -25,6 +25,110 @@
         ]
       },
       "entries": [
+        {
+          "id": "hma-claude-opus5-gpt56sol",
+          "method": "HMA (Claude Opus 5 ↔ GPT-5.6-sol)",
+          "model": "Claude Opus 5 + GPT-5.6-sol",
+          "score": 78.2,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2610.13494v2",
+          "source_locator": "Table 2 & Appendix C Table 9 (75 tasks, 6h budget, 1x A10 GPU, 3 runs: 77.3%/78.7%/78.7%, SE 0.4%)",
+          "note": "Heterogeneous multi-agent session alternation (Claude Code ↔ Codex, k=5 cap, context reset, offline scoring with no test-set feedback); 6h budget (1/4 of 24h standard).",
+          "model_id": null,
+          "method_name": "HMA (Claude Opus 5 ↔ GPT-5.6-sol)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "hma-gpt56sol-claude-opus5",
+          "method": "HMA (GPT-5.6-sol ↔ Claude Opus 5)",
+          "model": "GPT-5.6-sol + Claude Opus 5",
+          "score": 76.9,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2610.13494v2",
+          "source_locator": "Table 2 & Appendix C Table 9 (75 tasks, 6h budget, 3 runs, SE 1.8%)",
+          "note": "Heterogeneous alternation starting with Codex (GPT-5.6-sol) then alternating with Claude Code (Claude Opus 5); 6h budget.",
+          "model_id": null,
+          "method_name": "HMA (GPT-5.6-sol ↔ Claude Opus 5)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "hma-within-family-claude-opus5",
+          "method": "Within-Family HMA (Claude Opus 5 → Claude Opus 5)",
+          "model": "Claude Opus 5",
+          "score": 76.0,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2610.13494v2",
+          "source_locator": "Table 2 (75 tasks, 6h budget, 1 run)",
+          "note": "Same-model session-reset alternation in Claude Code; 6h budget, single run.",
+          "model_id": "claude-opus-5",
+          "method_name": "Within-Family HMA ( → )",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "claude-code-goal-opus5",
+          "method": "Claude Code (/goal)",
+          "model": "Claude Opus 5",
+          "score": 72.4,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2610.13494v2",
+          "source_locator": "Table 2 & Table 7 (75 tasks, 6h budget, max reasoning effort, 3 runs, SE 1.6%)",
+          "note": "Single-agent native Claude Code harness baseline evaluated across all 75 competitions in 6h.",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (/goal)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "hma-gpt56sol-deepseek-v41-flash",
+          "method": "HMA (GPT-5.6-sol ↔ DeepSeek-V4.1-Flash)",
+          "model": "GPT-5.6-sol + DeepSeek-V4.1-Flash",
+          "score": 72.4,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2610.13494v2",
+          "source_locator": "Table 2 & Appendix C Table 9 (75 tasks, 6h budget, 3 runs, SE 0.4%)",
+          "note": "Heterogeneous alternation between Codex (GPT-5.6-sol) and DeepSeek Harness (DeepSeek-V4.1-Flash); 6h budget.",
+          "model_id": null,
+          "method_name": "HMA (GPT-5.6-sol ↔ DeepSeek-V4.1-Flash)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "scienceflow-deepseek-v4-flash-preview",
+          "method": "ScienceFlow",
+          "model": "DeepSeek-V4-Flash-Preview",
+          "score": 70.22,
+          "date": "2026-08-23",
+          "source": "https://arxiv.org/html/2608.14354v2",
+          "source_locator": "Table 1 & Table A3 (75 tasks, 24h budget, 3 runs, SEM 1.18%)",
+          "note": "Open-source long-horizon research agent with recoverable workspaces and ESTRA re-anchoring (24h, up to 2 GPUs).",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "ScienceFlow",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "codex-goal-gpt56sol",
+          "method": "Codex (/goal)",
+          "model": "GPT-5.6-sol",
+          "score": 68.0,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2610.13494v2",
+          "source_locator": "Table 2 & Table 7 (75 tasks, 6h budget, max reasoning effort, 3 runs, SE 1.3%)",
+          "note": "Single-agent native Codex harness baseline evaluated across all 75 competitions in 6h.",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (/goal)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mlevolve-gemini31pro-preview",
+          "method": "MLEvolve",
+          "model": "Gemini-3.1-Pro-preview",
+          "score": 65.3,
+          "date": "2026-10-22",
+          "source": "https://arxiv.org/html/2606.06473v2",
+          "source_locator": "Table 1 (75 tasks, 12h budget, 1x H200 GPU, 3 runs, SE 0.8%)",
+          "note": "Updated v2 full 75-task evaluation using Gemini-3.1-Pro-preview (12h budget, 3 runs).",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "MLEvolve",
+          "source_kind": "method-paper"
+        },
         {
           "id": "famou-agent20-gemini3pro",
           "method": "Famou-Agent 2.0",
@@ -81,6 +185,19 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "deepseek-harness-goal-v41flash",
+          "method": "DeepSeek Harness (/goal)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 61.3,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2610.13494v2",
+          "source_locator": "Table 2 & Table 7 (75 tasks, 6h budget, max reasoning effort, 3 runs, SE 4.1%)",
+          "note": "Single-agent native DeepSeek Harness baseline evaluated across all 75 competitions in 6h.",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DeepSeek Harness (/goal)",
+          "source_kind": "method-paper"
+        },
+        {
           "id": "famou-agent20-gemini25pro",
           "method": "Famou-Agent 2.0",
           "model": "Gemini-2.5-Pro",
@@ -112,6 +229,19 @@
           "model_id": "gemini-3-pro",
           "method_name": "CAIR MARS",
           "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "kimi-code-goal-k3",
+          "method": "Kimi Code (/goal)",
+          "model": "Kimi K3",
+          "score": 54.2,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2610.13494v2",
+          "source_locator": "Table 2 & Table 7 (75 tasks, 6h budget, max reasoning effort, 3 runs, SE 1.6%)",
+          "note": "Single-agent native Kimi Code harness baseline evaluated across all 75 competitions in 6h.",
+          "model_id": "kimi-k3",
+          "method_name": "Kimi Code (/goal)",
+          "source_kind": "method-paper"
         },
         {
           "id": "pievolve-12h-gemini3pro",
@@ -335,5 +465,9 @@
         }
       ]
     }
-  ]
+  ],
+  "comparability_notes": {
+    "zh": "官方 OpenAI 排行榜于 2026-04-24 暂停提交；主轨保留暂停前的全部官方主榜记录（source_kind=official-leaderboard），并追加暂停后遵循同一 75 题离线无测试集反馈（Any Medal %，3 次独立运行均值）协议的公开论文记录（Humanize MLE Agents arXiv:2610.13494v2 表 2、ScienceFlow arXiv:2608.14354v2 表 1、MLEvolve arXiv:2606.06473v2 表 1），排除含测试集反馈的 Additional Leaderboard Submissions 与 22 题 Lite 子集；各系统时间预算（6h/12h/24h）与硬件配置存在差异。",
+    "en": "Official OpenAI MLE-bench leaderboard submissions paused on 2026-04-24. The primary track retains all pre-pause official leaderboard entries (source_kind=official-leaderboard) and appends post-pause published method-paper evaluations strictly matching the 75-competition offline Any Medal (%) protocol without test-set feedback (Humanize MLE Agents arXiv:2610.13494v2 Table 2, ScienceFlow arXiv:2608.14354v2 Table 1, MLEvolve arXiv:2606.06473v2 Table 1), excluding test-feedback Additional Submissions and 22-task Lite subsets. Time budgets (6h/12h/24h) and hardware vary across systems."
+  }
 }

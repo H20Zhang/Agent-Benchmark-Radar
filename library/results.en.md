@@ -4,14 +4,29 @@
 [Back to main README](../README.md#result-snapshots) · [中文](results.md) · [Last 6m Timeline](timeline.en.md) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Evaluation recipes](evaluation-recipes.en.md) · [Facet index](by-facet.en.md) · [Opportunities & genealogy](../docs/opportunities.en.md)
 
 > [!NOTE]
-> 157 benchmarks have structured results. Open each note for scores, conditions, and limitations; JSON preserves the source and recorded conditions for each track. Verification dates are not live refresh times, and one recorded result is not a current best.
+> 172 benchmarks have structured results. Open each note for scores, conditions, and limitations; JSON preserves the source and recorded conditions for each track. Verification dates are not live refresh times, and one recorded result is not a current best.
 
-**Paper snapshot**: 124 · **Source snapshot**: 22 · **Leaderboard snapshot**: 11
+**Paper snapshot**: 136 · **Source snapshot**: 24 · **Leaderboard snapshot**: 12
 
 | Benchmark | Source type | Tracks | Result verified | Raw record |
 |---|---|---:|---|---|
+| [dfArena](../benchmarks/dfarena.en.md) <!-- benchmark-id:dfarena --> | Paper snapshot | 4 | 2026-12-04 | [JSON](../data/results/dfarena.json) |
+| [CruxSearch](../benchmarks/cruxsearch.en.md) <!-- benchmark-id:cruxsearch --> | Paper snapshot | 1 | 2026-12-04 | [JSON](../data/results/cruxsearch.json) |
+| [DC-Bench](../benchmarks/dc-bench.en.md) <!-- benchmark-id:dc-bench --> | Paper snapshot | 2 | 2026-12-04 | [JSON](../data/results/dc-bench.json) |
+| [InSite-Bench](../benchmarks/insite-bench.en.md) <!-- benchmark-id:insite-bench --> | Paper snapshot | 2 | 2026-12-04 | [JSON](../data/results/insite-bench.json) |
+| [SQL2SQLBench](../benchmarks/sql2sqlbench.en.md) <!-- benchmark-id:sql2sqlbench --> | Paper snapshot | 3 | 2026-12-04 | [JSON](../data/results/sql2sqlbench.json) |
+| [MExAS](../benchmarks/mexas.en.md) <!-- benchmark-id:mexas --> | Paper snapshot | 1 | 2026-12-04 | [JSON](../data/results/mexas.json) |
+| [OmniMemBench](../benchmarks/omnimembench.en.md) <!-- benchmark-id:omnimembench --> | Paper snapshot | 2 | 2026-12-04 | [JSON](../data/results/omnimembench.json) |
 | [StreamDR](../benchmarks/streamdr.en.md) <!-- benchmark-id:streamdr --> | Paper snapshot | 1 | 2026-12-03 | [JSON](../data/results/streamdr.json) |
+| [DSArena](../benchmarks/dsarena.en.md) <!-- benchmark-id:dsarena --> | Paper snapshot | 2 | 2026-12-04 | [JSON](../data/results/dsarena.json) |
+| [R²-MobileMemory](../benchmarks/r2-mobilememory.en.md) <!-- benchmark-id:r2-mobilememory --> | Paper snapshot | 3 | 2026-12-04 | [JSON](../data/results/r2-mobilememory.json) |
 | [DRBench Pro](../benchmarks/drbench-pro.en.md) <!-- benchmark-id:drbench-pro --> | Paper snapshot | 1 | 2026-12-03 | [JSON](../data/results/drbench-pro.json) |
+| [UniCoRn](../benchmarks/unicorn.en.md) <!-- benchmark-id:unicorn --> | Paper snapshot | 2 | 2026-12-04 | [JSON](../data/results/unicorn.json) |
+| [LOCuST](../benchmarks/locust.en.md) <!-- benchmark-id:locust --> | Paper snapshot | 4 | 2026-12-04 | [JSON](../data/results/locust.json) |
+| [RoboLiveMem](../benchmarks/robolivemem.en.md) <!-- benchmark-id:robolivemem --> | Paper snapshot | 2 | 2026-12-04 | [JSON](../data/results/robolivemem.json) |
+| [CompareDR](../benchmarks/comparedr.en.md) <!-- benchmark-id:comparedr --> | Paper snapshot | 2 | 2026-12-04 | [JSON](../data/results/comparedr.json) |
+| [BIRD-FanOut & GrainTraps](../benchmarks/bird-fanout-graintraps.en.md) <!-- benchmark-id:bird-fanout-graintraps --> | Paper snapshot | 3 | 2026-12-04 | [JSON](../data/results/bird-fanout-graintraps.json) |
+| [BIRD-Persona](../benchmarks/bird-persona.en.md) <!-- benchmark-id:bird-persona --> | Paper snapshot | 2 | 2026-12-04 | [JSON](../data/results/bird-persona.json) |
 | [AutoRAGBench](../benchmarks/autoragbench.en.md) <!-- benchmark-id:autoragbench --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/autoragbench.json) |
 | [MoL-SQL](../benchmarks/mol-sql.en.md) <!-- benchmark-id:mol-sql --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/mol-sql.json) |
 | [DataTrace](../benchmarks/datatrace.en.md) <!-- benchmark-id:datatrace --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/datatrace.json) |
@@ -24,12 +39,12 @@
 | [LongHarness Bench](../benchmarks/longharness.en.md) <!-- benchmark-id:longharness --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/longharness.json) |
 | [CUE-Mem](../benchmarks/cue-mem.en.md) <!-- benchmark-id:cue-mem --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/cue-mem.json) |
 | [MemProbe (stability–plasticity)](../benchmarks/memprobe-stability-plasticity.en.md) <!-- benchmark-id:memprobe-stability-plasticity --> | Paper snapshot | 8 | 2026-12-03 | [JSON](../data/results/memprobe-stability-plasticity.json) |
-| [DolphinBench](../benchmarks/dolphinbench.en.md) <!-- benchmark-id:dolphinbench --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/dolphinbench.json) |
+| [DolphinBench](../benchmarks/dolphinbench.en.md) <!-- benchmark-id:dolphinbench --> | Source snapshot | 3 | 2026-12-04 | [JSON](../data/results/dolphinbench.json) |
 | [MemCalib](../benchmarks/memcalib.en.md) <!-- benchmark-id:memcalib --> | Paper snapshot | 4 | 2026-12-03 | [JSON](../data/results/memcalib.json) |
 | [ChemCLIR-Bench](../benchmarks/chemclir-bench.en.md) <!-- benchmark-id:chemclir-bench --> | Paper snapshot | 3 | 2026-12-03 | [JSON](../data/results/chemclir-bench.json) |
 | [Mr.LHDR](../benchmarks/mr-lhdr.en.md) <!-- benchmark-id:mr-lhdr --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/mr-lhdr.json) |
 | [OntologyBench](../benchmarks/ontologybench.en.md) <!-- benchmark-id:ontologybench --> | Paper snapshot | 3 | 2026-12-03 | [JSON](../data/results/ontologybench.json) |
-| [Q2D-Web](../benchmarks/q2d-web.en.md) <!-- benchmark-id:q2d-web --> | Paper snapshot | 3 | 2026-12-03 | [JSON](../data/results/q2d-web.json) |
+| [Q2D-Web](../benchmarks/q2d-web.en.md) <!-- benchmark-id:q2d-web --> | Leaderboard snapshot | 4 | 2026-12-04 | [JSON](../data/results/q2d-web.json) |
 | [DI-Bench (Data Intelligence)](../benchmarks/di-bench-data-intelligence.en.md) <!-- benchmark-id:di-bench-data-intelligence --> | Paper snapshot | 3 | 2026-12-03 | [JSON](../data/results/di-bench-data-intelligence.json) |
 | [ICM-Bench](../benchmarks/icm-bench.en.md) <!-- benchmark-id:icm-bench --> | Paper snapshot | 4 | 2026-12-03 | [JSON](../data/results/icm-bench.json) |
 | [LoCoMo-Conv](../benchmarks/locomo-conv.en.md) <!-- benchmark-id:locomo-conv --> | Paper snapshot | 4 | 2026-12-03 | [JSON](../data/results/locomo-conv.json) |
@@ -109,12 +124,12 @@
 | [AutoResearchBench](../benchmarks/autoresearchbench.en.md) <!-- benchmark-id:autoresearchbench --> | Paper snapshot | 2 | 2026-09-04 | [JSON](../data/results/autoresearchbench.json) |
 | [AgentFuel](../benchmarks/agentfuel.en.md) <!-- benchmark-id:agentfuel --> | Paper snapshot | 3 | 2026-12-03 | [JSON](../data/results/agentfuel.json) |
 | [TML-Bench](../benchmarks/tml-bench.en.md) <!-- benchmark-id:tml-bench --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/tml-bench.json) |
-| [Data Agent Benchmark (DAB)](../benchmarks/data-agent-benchmark.en.md) <!-- benchmark-id:data-agent-benchmark --> | Leaderboard snapshot | 1 | 2026-12-03 | [JSON](../data/results/data-agent-benchmark.json) |
+| [Data Agent Benchmark (DAB)](../benchmarks/data-agent-benchmark.en.md) <!-- benchmark-id:data-agent-benchmark --> | Leaderboard snapshot | 1 | 2026-12-04 | [JSON](../data/results/data-agent-benchmark.json) |
 | [LifeBench](../benchmarks/lifebench.en.md) <!-- benchmark-id:lifebench --> | Source snapshot | 3 | 2026-12-03 | [JSON](../data/results/lifebench.json) |
 | [DARE-bench](../benchmarks/dare-bench.en.md) <!-- benchmark-id:dare-bench --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/dare-bench.json) |
 | [MTRAG-UN](../benchmarks/mtrag-un.en.md) <!-- benchmark-id:mtrag-un --> | Paper snapshot | 4 | 2026-12-03 | [JSON](../data/results/mtrag-un.json) |
 | [MC-Search](../benchmarks/mc-search.en.md) <!-- benchmark-id:mc-search --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/mc-search.json) |
-| [MemoryArena](../benchmarks/memoryarena.en.md) <!-- benchmark-id:memoryarena --> | Paper snapshot | 4 | 2026-12-03 | [JSON](../data/results/memoryarena.json) |
+| [MemoryArena](../benchmarks/memoryarena.en.md) <!-- benchmark-id:memoryarena --> | Source snapshot | 5 | 2026-12-04 | [JSON](../data/results/memoryarena.json) |
 | [LoCoMo-Plus](../benchmarks/locomo-plus.en.md) <!-- benchmark-id:locomo-plus --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/locomo-plus.json) |
 | [GISA](../benchmarks/gisa.en.md) <!-- benchmark-id:gisa --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/gisa.json) |
 | [SAGE](../benchmarks/sage.en.md) <!-- benchmark-id:sage --> | Paper snapshot | 3 | 2026-12-03 | [JSON](../data/results/sage.json) |
@@ -131,35 +146,35 @@
 | [DDR-Bench](../benchmarks/ddr-bench.en.md) <!-- benchmark-id:ddr-bench --> | Paper snapshot | 3 | 2026-12-03 | [JSON](../data/results/ddr-bench.json) |
 | [LIT-RAGBench](../benchmarks/lit-ragbench.en.md) <!-- benchmark-id:lit-ragbench --> | Paper snapshot | 3 | 2026-12-03 | [JSON](../data/results/lit-ragbench.json) |
 | [AgentDS](../benchmarks/agentds.en.md) <!-- benchmark-id:agentds --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/agentds.json) |
-| [BEAM](../benchmarks/beam.en.md) <!-- benchmark-id:beam --> | Source snapshot | 5 | 2026-12-03 | [JSON](../data/results/beam.json) |
+| [BEAM](../benchmarks/beam.en.md) <!-- benchmark-id:beam --> | Source snapshot | 7 | 2026-12-04 | [JSON](../data/results/beam.json) |
 | [RAGCap-Bench](../benchmarks/ragcap-bench.en.md) <!-- benchmark-id:ragcap-bench --> | Paper snapshot | 3 | 2026-09-03 | [JSON](../data/results/ragcap-bench.json) |
 | [FDABench](../benchmarks/fdabench.en.md) <!-- benchmark-id:fdabench --> | Paper snapshot | 3 | 2026-12-03 | [JSON](../data/results/fdabench.json) |
 | [LiveDRBench](../benchmarks/livedrbench.en.md) <!-- benchmark-id:livedrbench --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/livedrbench.json) |
-| [BrowseComp-Plus](../benchmarks/browsecomp-plus.en.md) <!-- benchmark-id:browsecomp-plus --> | Source snapshot | 1 | 2026-12-03 | [JSON](../data/results/browsecomp-plus.json) |
-| [MemoryAgentBench](../benchmarks/memoryagentbench.en.md) <!-- benchmark-id:memoryagentbench --> | Source snapshot | 5 | 2026-12-03 | [JSON](../data/results/memoryagentbench.json) |
+| [BrowseComp-Plus](../benchmarks/browsecomp-plus.en.md) <!-- benchmark-id:browsecomp-plus --> | Source snapshot | 1 | 2026-12-04 | [JSON](../data/results/browsecomp-plus.json) |
+| [MemoryAgentBench](../benchmarks/memoryagentbench.en.md) <!-- benchmark-id:memoryagentbench --> | Source snapshot | 5 | 2026-12-04 | [JSON](../data/results/memoryagentbench.json) |
 | [DABstep](../benchmarks/dabstep.en.md) <!-- benchmark-id:dabstep --> | Leaderboard snapshot | 9 | 2026-12-03 | [JSON](../data/results/dabstep.json) |
 | [KramaBench](../benchmarks/kramabench.en.md) <!-- benchmark-id:kramabench --> | Leaderboard snapshot | 3 | 2026-12-03 | [JSON](../data/results/kramabench.json) |
-| [DeepResearch Bench](../benchmarks/deepresearch-bench.en.md) <!-- benchmark-id:deepresearch-bench --> | Leaderboard snapshot | 4 | 2026-12-03 | [JSON](../data/results/deepresearch-bench.json) |
+| [DeepResearch Bench](../benchmarks/deepresearch-bench.en.md) <!-- benchmark-id:deepresearch-bench --> | Leaderboard snapshot | 4 | 2026-12-04 | [JSON](../data/results/deepresearch-bench.json) |
 | [MemBench](../benchmarks/membench.en.md) <!-- benchmark-id:membench --> | Paper snapshot | 4 | 2026-12-03 | [JSON](../data/results/membench.json) |
 | [LiveSQLBench](../benchmarks/livesqlbench.en.md) <!-- benchmark-id:livesqlbench --> | Leaderboard snapshot | 2 | 2026-12-03 | [JSON](../data/results/livesqlbench.json) |
 | [T²-RAGBench](../benchmarks/t2-ragbench.en.md) <!-- benchmark-id:t2-ragbench --> | Leaderboard snapshot | 1 | 2026-12-03 | [JSON](../data/results/t2-ragbench.json) |
 | [MLE-Dojo](../benchmarks/mle-dojo.en.md) <!-- benchmark-id:mle-dojo --> | Paper snapshot | 2 | 2026-12-03 | [JSON](../data/results/mle-dojo.json) |
-| [BrowseComp](../benchmarks/browsecomp.en.md) <!-- benchmark-id:browsecomp --> | Source snapshot | 1 | 2026-12-03 | [JSON](../data/results/browsecomp.json) |
+| [BrowseComp](../benchmarks/browsecomp.en.md) <!-- benchmark-id:browsecomp --> | Source snapshot | 1 | 2026-12-04 | [JSON](../data/results/browsecomp.json) |
 | [DataSciBench](../benchmarks/datascibench.en.md) <!-- benchmark-id:datascibench --> | Source snapshot | 3 | 2026-12-03 | [JSON](../data/results/datascibench.json) |
 | [Spider 2.0](../benchmarks/spider-2.en.md) <!-- benchmark-id:spider-2 --> | Leaderboard snapshot | 3 | 2026-12-03 | [JSON](../data/results/spider-2.json) |
-| [MLE-bench](../benchmarks/mle-bench.en.md) <!-- benchmark-id:mle-bench --> | Source snapshot | 1 | 2026-12-03 | [JSON](../data/results/mle-bench.json) |
+| [MLE-bench](../benchmarks/mle-bench.en.md) <!-- benchmark-id:mle-bench --> | Source snapshot | 1 | 2026-12-04 | [JSON](../data/results/mle-bench.json) |
 | [DA-Code](../benchmarks/da-code.en.md) <!-- benchmark-id:da-code --> | Source snapshot | 2 | 2026-12-03 | [JSON](../data/results/da-code.json) |
-| [LongMemEval](../benchmarks/longmemeval.en.md) <!-- benchmark-id:longmemeval --> | Source snapshot | 3 | 2026-12-03 | [JSON](../data/results/longmemeval.json) |
+| [LongMemEval](../benchmarks/longmemeval.en.md) <!-- benchmark-id:longmemeval --> | Source snapshot | 4 | 2026-12-04 | [JSON](../data/results/longmemeval.json) |
 | [BRIGHT](../benchmarks/bright.en.md) <!-- benchmark-id:bright --> | Leaderboard snapshot | 1 | 2026-12-03 | [JSON](../data/results/bright.json) |
 | [InsightBench](../benchmarks/insightbench.en.md) <!-- benchmark-id:insightbench --> | Paper snapshot | 2 | 2026-10-04 | [JSON](../data/results/insightbench.json) |
 | [RAGBench](../benchmarks/ragbench.en.md) <!-- benchmark-id:ragbench --> | Paper snapshot | 3 | 2026-09-03 | [JSON](../data/results/ragbench.json) |
 | [CRAG](../benchmarks/crag.en.md) <!-- benchmark-id:crag --> | Source snapshot | 3 | 2026-12-03 | [JSON](../data/results/crag.json) |
-| [LoCoMo](../benchmarks/locomo.en.md) <!-- benchmark-id:locomo --> | Source snapshot | 5 | 2026-12-03 | [JSON](../data/results/locomo.json) |
+| [LoCoMo](../benchmarks/locomo.en.md) <!-- benchmark-id:locomo --> | Source snapshot | 6 | 2026-12-04 | [JSON](../data/results/locomo.json) |
 | [MultiHop-RAG](../benchmarks/multihop-rag.en.md) <!-- benchmark-id:multihop-rag --> | Paper snapshot | 4 | 2026-12-03 | [JSON](../data/results/multihop-rag.json) |
 | [RAGTruth](../benchmarks/ragtruth.en.md) <!-- benchmark-id:ragtruth --> | Source snapshot | 2 | 2026-12-03 | [JSON](../data/results/ragtruth.json) |
 | [MLAgentBench](../benchmarks/mlagentbench.en.md) <!-- benchmark-id:mlagentbench --> | Paper snapshot | 1 | 2026-12-03 | [JSON](../data/results/mlagentbench.json) |
 | [RGB](../benchmarks/rgb.en.md) <!-- benchmark-id:rgb --> | Paper snapshot | 4 | 2026-12-03 | [JSON](../data/results/rgb.json) |
-| [BIRD](../benchmarks/bird.en.md) <!-- benchmark-id:bird --> | Leaderboard snapshot | 4 | 2026-12-03 | [JSON](../data/results/bird.json) |
+| [BIRD](../benchmarks/bird.en.md) <!-- benchmark-id:bird --> | Leaderboard snapshot | 4 | 2026-12-04 | [JSON](../data/results/bird.json) |
 | [DS-1000](../benchmarks/ds-1000.en.md) <!-- benchmark-id:ds-1000 --> | Source snapshot | 2 | 2026-12-03 | [JSON](../data/results/ds-1000.json) |
 | [Beyond Goldfish Memory](../benchmarks/beyond-goldfish-memory.en.md) <!-- benchmark-id:beyond-goldfish-memory --> | Paper snapshot | 4 | 2026-09-30 | [JSON](../data/results/beyond-goldfish-memory.json) |
 | [BEIR](../benchmarks/beir.en.md) <!-- benchmark-id:beir --> | Source snapshot | 6 | 2026-12-03 | [JSON](../data/results/beir.json) |

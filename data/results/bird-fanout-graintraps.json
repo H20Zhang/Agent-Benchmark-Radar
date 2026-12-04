@@ -1,0 +1,472 @@
+{
+  "benchmark_id": "bird-fanout-graintraps",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-04",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 BIRD-FanOut & GrainTraps（arXiv:2611.29009v2）附录 C 表 2–4（已知表 SQLite 智能体协议，每步可调 execute_sql 至多 50 步）。主轨道记录 BIRD-FanOut train 229 道审查失真题的正确题数（包含全部 8 款模型的无证据基线与 Grain-FD (tool) 臂）；次轨道分别记录 Grain-FD (tool) 下的广义扇出错误数（表 4，越低越好）及 GrainTraps 168 次无证据非控制运行的正确数（表 2/6）。",
+    "en": "Extracted verbatim from BIRD-FanOut & GrainTraps (arXiv:2611.29009v2) Appendix C Tables 2–4 under the known-tables SQLite agent harness (up to 50 execute_sql steps). Primary track records BIRD-FanOut train correct count (/229 reviewed distorted questions) for all 8 models across both no-evidence and Grain-FD (tool) arms; secondary tracks record Grain-FD (tool) fan-out errors (Table 4, lower is better) and GrainTraps no-evidence correct runs (/168, Table 2/6)."
+  },
+  "tracks": [
+    {
+      "track_id": "bird-fanout-train-correct",
+      "primary": true,
+      "label": {
+        "zh": "BIRD-FanOut train（229 道失真题）· 正确题数（/229）",
+        "en": "BIRD-FanOut train (229 distorted questions) · Correct (/229)"
+      },
+      "task": "Known-tables SQLite Text-to-SQL agent evaluation on 229 reviewed distorted BIRD train questions prone to join fan-out over-counting.",
+      "split": "BIRD-FanOut train distorted split (229 questions, 1 run/question)",
+      "protocol_version": "arXiv:2611.29009v2 · Appendix C Table 3 (known-tables SQL agent, no evidence & Grain-FD (tool))",
+      "metric": {
+        "id": "correct-count",
+        "family": "task-success",
+        "label": "Correct (/229)",
+        "unit": "tasks",
+        "direction": "higher",
+        "range": [
+          0,
+          229
+        ]
+      },
+      "conditions": {
+        "zh": "附录 C 表 3：BIRD-FanOut train 229 道审查失真题，已知表 SQLite 智能体协议，报告 no evidence 与 Grain-FD (tool) 两臂正确题数（/229）。",
+        "en": "Appendix C Table 3: BIRD-FanOut train 229 reviewed distorted questions, known-tables SQLite agent harness, reporting correct count (/229) under no evidence and Grain-FD (tool)."
+      },
+      "entries": [
+        {
+          "id": "bf-gfd-tool-claude-sonnet-5-5",
+          "method": "Grain-FD (tool)",
+          "model": "Claude Sonnet 5.5",
+          "score": 171,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (Grain-FD (tool), 171/229 correct; 8 exact / 10 judged fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Grain-FD (tool)"
+        },
+        {
+          "id": "bf-gfd-tool-gpt-5-6-luna",
+          "method": "Grain-FD (tool)",
+          "model": "GPT-5.6 Luna",
+          "score": 164,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (Grain-FD (tool), 164/229 correct; 7 exact / 11 judged fan-out errors; Grain-FD prompt reaches 171/229)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Grain-FD (tool)"
+        },
+        {
+          "id": "bf-noev-claude-haiku-5-5",
+          "method": "SQL Agent (no evidence)",
+          "model": "Claude Haiku 5.5",
+          "score": 152,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (no evidence, 152/229 correct; 22 exact / 32 judged fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "SQL Agent (no evidence)"
+        },
+        {
+          "id": "bf-noev-claude-sonnet-5-5",
+          "method": "SQL Agent (no evidence)",
+          "model": "Claude Sonnet 5.5",
+          "score": 151,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (no evidence, 151/229 correct; 26 exact / 31 judged fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "SQL Agent (no evidence)"
+        },
+        {
+          "id": "bf-gfd-tool-claude-haiku-5-5",
+          "method": "Grain-FD (tool)",
+          "model": "Claude Haiku 5.5",
+          "score": 150,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (Grain-FD (tool), 150/229 correct; 28 exact / 35 judged fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Grain-FD (tool)"
+        },
+        {
+          "id": "bf-gfd-tool-deepseek-v4-1-flash",
+          "method": "Grain-FD (tool)",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 150,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (Grain-FD (tool), 150/229 correct; 19 exact / 31 judged fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Grain-FD (tool)"
+        },
+        {
+          "id": "bf-noev-gpt-5-6-luna",
+          "method": "SQL Agent (no evidence)",
+          "model": "GPT-5.6 Luna",
+          "score": 148,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (no evidence, 148/229 correct; 22 exact / 37 judged fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "SQL Agent (no evidence)"
+        },
+        {
+          "id": "bf-gfd-tool-gpt-5-6-terra",
+          "method": "Grain-FD (tool)",
+          "model": "GPT-5.6 Terra",
+          "score": 147,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (Grain-FD (tool), 147/229 correct; 20 exact / 27 judged fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Grain-FD (tool)"
+        },
+        {
+          "id": "bf-noev-gpt-5-6-terra",
+          "method": "SQL Agent (no evidence)",
+          "model": "GPT-5.6 Terra",
+          "score": 142,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (no evidence, 142/229 correct; 28 exact / 43 judged fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "SQL Agent (no evidence)"
+        },
+        {
+          "id": "bf-noev-deepseek-v4-1-flash",
+          "method": "SQL Agent (no evidence)",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 140,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (no evidence, 140/229 correct; 27 exact / 36 judged fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "SQL Agent (no evidence)"
+        },
+        {
+          "id": "bf-noev-glm-5-3-flash",
+          "method": "SQL Agent (no evidence)",
+          "model": "GLM-5.3-Flash",
+          "score": 134,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (no evidence, 134/229 correct; 37 exact / 46 judged fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "SQL Agent (no evidence)"
+        },
+        {
+          "id": "bf-gfd-tool-gemini-3-5-flash-lite",
+          "method": "Grain-FD (tool)",
+          "model": "Gemini 3.5 Flash-Lite",
+          "score": 133,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (Grain-FD (tool), 133/229 correct; 34 exact / 45 judged fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Grain-FD (tool)"
+        },
+        {
+          "id": "bf-gfd-tool-glm-5-3-flash",
+          "method": "Grain-FD (tool)",
+          "model": "GLM-5.3-Flash",
+          "score": 130,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (Grain-FD (tool), 130/229 correct; 24 exact / 39 judged fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Grain-FD (tool)"
+        },
+        {
+          "id": "bf-noev-gemini-3-5-flash-lite",
+          "method": "SQL Agent (no evidence)",
+          "model": "Gemini 3.5 Flash-Lite",
+          "score": 122,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (no evidence, 122/229 correct; 45 exact / 64 judged fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "SQL Agent (no evidence)"
+        },
+        {
+          "id": "bf-noev-nemotron-3-5-super",
+          "method": "SQL Agent (no evidence)",
+          "model": "Nemotron 3.5 Super",
+          "score": 116,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (no evidence, 116/229 correct; 29 exact / 48 judged fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "nemotron-3-5-super-120b",
+          "method_name": "SQL Agent (no evidence)"
+        },
+        {
+          "id": "bf-gfd-tool-nemotron-3-5-super",
+          "method": "Grain-FD (tool)",
+          "model": "Nemotron 3.5 Super",
+          "score": 112,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 3 (Grain-FD (tool), 112/229 correct; 29 exact / 42 judged fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "nemotron-3-5-super-120b",
+          "method_name": "Grain-FD (tool)"
+        }
+      ]
+    },
+    {
+      "track_id": "bird-fanout-train-fanout-errors",
+      "primary": false,
+      "label": {
+        "zh": "BIRD-FanOut train（Grain-FD (tool)）· 扇出错误数（越低越好）",
+        "en": "BIRD-FanOut train (Grain-FD (tool)) · Fan-Out Errors (lower is better)"
+      },
+      "task": "Count of exact plus LLM-judged fan-out over-counting errors on 229 distorted BIRD train questions under Grain-FD (tool).",
+      "split": "BIRD-FanOut train distorted split (229 questions)",
+      "protocol_version": "arXiv:2611.29009v2 · Appendix C Table 4 (Grain-FD (tool))",
+      "metric": {
+        "id": "fanout-errors",
+        "family": "safety",
+        "label": "Fan-Out Errors (/229)",
+        "unit": "errors",
+        "direction": "lower",
+        "range": [
+          0,
+          229
+        ]
+      },
+      "entries": [
+        {
+          "id": "fo-gfd-tool-claude-sonnet-5-5",
+          "method": "Grain-FD (tool)",
+          "model": "Claude Sonnet 5.5",
+          "score": 10,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 4 (Grain-FD (tool) fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Grain-FD (tool)"
+        },
+        {
+          "id": "fo-gfd-tool-gpt-5-6-luna",
+          "method": "Grain-FD (tool)",
+          "model": "GPT-5.6 Luna",
+          "score": 11,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 4 (Grain-FD (tool) fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Grain-FD (tool)"
+        },
+        {
+          "id": "fo-gfd-tool-gpt-5-6-terra",
+          "method": "Grain-FD (tool)",
+          "model": "GPT-5.6 Terra",
+          "score": 27,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 4 (Grain-FD (tool) fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Grain-FD (tool)"
+        },
+        {
+          "id": "fo-gfd-tool-deepseek-v4-1-flash",
+          "method": "Grain-FD (tool)",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 31,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 4 (Grain-FD (tool) fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Grain-FD (tool)"
+        },
+        {
+          "id": "fo-gfd-tool-claude-haiku-5-5",
+          "method": "Grain-FD (tool)",
+          "model": "Claude Haiku 5.5",
+          "score": 35,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 4 (Grain-FD (tool) fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Grain-FD (tool)"
+        },
+        {
+          "id": "fo-gfd-tool-glm-5-3-flash",
+          "method": "Grain-FD (tool)",
+          "model": "GLM-5.3-Flash",
+          "score": 39,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 4 (Grain-FD (tool) fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Grain-FD (tool)"
+        },
+        {
+          "id": "fo-gfd-tool-nemotron-3-5-super",
+          "method": "Grain-FD (tool)",
+          "model": "Nemotron 3.5 Super",
+          "score": 42,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 4 (Grain-FD (tool) fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "nemotron-3-5-super-120b",
+          "method_name": "Grain-FD (tool)"
+        },
+        {
+          "id": "fo-gfd-tool-gemini-3-5-flash-lite",
+          "method": "Grain-FD (tool)",
+          "model": "Gemini 3.5 Flash-Lite",
+          "score": 45,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 4 (Grain-FD (tool) fan-out errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Grain-FD (tool)"
+        }
+      ]
+    },
+    {
+      "track_id": "graintraps-correct-no-evidence",
+      "primary": false,
+      "label": {
+        "zh": "GrainTraps（无证据，168 次非控制运行）· 正确数（/168）",
+        "en": "GrainTraps (no evidence, 168 non-control runs) · Correct (/168)"
+      },
+      "task": "Synthetic six-trap SQLite evaluation (56 non-control questions × 3 repeats = 168 runs/model) without data-derived evidence.",
+      "split": "GrainTraps 56 non-control questions × 3 runs (168 runs/model)",
+      "protocol_version": "arXiv:2611.29009v2 · Appendix C Table 2 & Appendix E Table 6 (no evidence)",
+      "metric": {
+        "id": "correct-count",
+        "family": "task-success",
+        "label": "Correct (/168)",
+        "unit": "runs",
+        "direction": "higher",
+        "range": [
+          0,
+          168
+        ]
+      },
+      "entries": [
+        {
+          "id": "gt-noev-claude-sonnet-5-5",
+          "method": "SQL Agent (no evidence)",
+          "model": "Claude Sonnet 5.5",
+          "score": 165,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 2 & Appendix E Table 6 (no evidence, 3 grain errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "SQL Agent (no evidence)"
+        },
+        {
+          "id": "gt-noev-claude-haiku-5-5",
+          "method": "SQL Agent (no evidence)",
+          "model": "Claude Haiku 5.5",
+          "score": 162,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 2 & Appendix E Table 6 (no evidence, 5 grain errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "SQL Agent (no evidence)"
+        },
+        {
+          "id": "gt-noev-gpt-5-6-luna",
+          "method": "SQL Agent (no evidence)",
+          "model": "GPT-5.6 Luna",
+          "score": 150,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 2 & Appendix E Table 6 (no evidence, 18 grain errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "SQL Agent (no evidence)"
+        },
+        {
+          "id": "gt-noev-deepseek-v4-1-flash",
+          "method": "SQL Agent (no evidence)",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 147,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 2 & Appendix E Table 6 (no evidence, 18 grain errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "SQL Agent (no evidence)"
+        },
+        {
+          "id": "gt-noev-gpt-5-6-terra",
+          "method": "SQL Agent (no evidence)",
+          "model": "GPT-5.6 Terra",
+          "score": 145,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 2 & Appendix E Table 6 (no evidence, 21 grain errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "SQL Agent (no evidence)"
+        },
+        {
+          "id": "gt-noev-glm-5-3-flash",
+          "method": "SQL Agent (no evidence)",
+          "model": "GLM-5.3-Flash",
+          "score": 130,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 2 & Appendix E Table 6 (no evidence, 32 grain errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "SQL Agent (no evidence)"
+        },
+        {
+          "id": "gt-noev-gemini-3-5-flash-lite",
+          "method": "SQL Agent (no evidence)",
+          "model": "Gemini 3.5 Flash-Lite",
+          "score": 88,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 2 & Appendix E Table 6 (no evidence, 67 grain errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "SQL Agent (no evidence)"
+        },
+        {
+          "id": "gt-noev-nemotron-3-5-super",
+          "method": "SQL Agent (no evidence)",
+          "model": "Nemotron 3.5 Super",
+          "score": 83,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Table 2 & Appendix E Table 6 (no evidence, 70 grain errors)",
+          "source_kind": "benchmark-paper",
+          "model_id": "nemotron-3-5-super-120b",
+          "method_name": "SQL Agent (no evidence)"
+        }
+      ]
+    }
+  ]
+}

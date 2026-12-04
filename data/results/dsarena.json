@@ -1,0 +1,348 @@
+{
+  "benchmark_id": "dsarena",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-04",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 DSArena（arXiv:2611.36888v1）附录表 3（2,038 次盲测人类投票，779 名用户，12 款 LLM 运行于统一 LAMBDA 框架）。主轨道记录论文官方对手校正 Bradley–Terry 评分（无界 Elo 标度，μ=1500, Δ=400, λ=0.5）；次轨道保留原始胜率（%）。注意各模型推理强度（如 Gemini 3.1 Pro 设为 Low）与视觉工具配置并未完全匹配。",
+    "en": "Extracted verbatim from DSArena (arXiv:2611.36888v1) Appendix Table 3 (2,038 blinded human votes from 779 users across 12 LLMs inside LAMBDA). Primary track records official opponent-adjusted Bradley–Terry ratings (unbounded Elo scale, μ=1500, Δ=400, λ=0.5); secondary track preserves raw win rates (%). Reasoning effort (e.g., Gemini 3.1 Pro at Low) and vision tooling are unmatched across models."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-bt-rating",
+      "primary": true,
+      "label": {
+        "zh": "全量盲测榜单（2,038 票）· Bradley–Terry 评分（Elo）",
+        "en": "Overall blinded arena (2,038 votes) · Bradley–Terry Rating (Elo)"
+      },
+      "task": "End-to-end data science workflow execution and analytical report generation evaluated via blinded pairwise human votes on user-submitted tasks and datasets.",
+      "split": "DSArena 4-month snapshot (2,038 votes, 779 users, 12 LLMs, 66 model pairs)",
+      "protocol_version": "arXiv:2611.36888v1 · Appendix Table 3 (LAMBDA runtime, λ=0.5, μ_S=1500, Δ_S=400)",
+      "metric": {
+        "id": "bt-rating",
+        "family": "elo-rating",
+        "label": "Bradley-Terry Rating (Elo)",
+        "unit": "Elo",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "附录表 3：12 款模型均在 LAMBDA（max tokens 32,768）中运行；GPT-5.6 Sol/Terra/Luna 与 Claude Opus 4.6-Thinking 为 High 推理，Gemini 3.1 Pro 为 Low 推理；DeepSeek V4 Pro/Flash 与 MiMo V2.5 Pro 外挂 GPT-5.6 Luna 视觉工具。",
+        "en": "Appendix Table 3: all 12 models run in LAMBDA (32,768 max tokens); GPT-5.6 Sol/Terra/Luna and Claude Opus 4.6-Thinking use High reasoning, Gemini 3.1 Pro uses Low; DeepSeek V4 Pro/Flash and MiMo V2.5 Pro use GPT-5.6 Luna as a vision tool."
+      },
+      "entries": [
+        {
+          "id": "lambda-claude-opus-5",
+          "method": "LAMBDA",
+          "model": "Claude Opus 5",
+          "score": 1858.2,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (366 battles, 324 wins, 95% CI [1812.9, 1912.9])",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "lambda-gpt-5-6-sol",
+          "method": "LAMBDA",
+          "model": "GPT-5.6 Sol",
+          "score": 1725.1,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (551 battles, 433 wins, 95% CI [1683.3, 1767.6])",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "lambda-deepseek-v4-1-flash",
+          "method": "LAMBDA",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 1640.2,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (147 battles, 105 wins, 95% CI [1571.1, 1713.1])",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "lambda-claude-sonnet-5",
+          "method": "LAMBDA",
+          "model": "Claude Sonnet 5",
+          "score": 1604.1,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (102 battles, 69 wins, 95% CI [1537.3, 1683.3])",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "lambda-gpt-5-6-terra",
+          "method": "LAMBDA",
+          "model": "GPT-5.6 Terra",
+          "score": 1481.1,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (476 battles, 238 wins, 95% CI [1447.8, 1519.0])",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "lambda-claude-opus-4-8",
+          "method": "LAMBDA",
+          "model": "Claude Opus 4.8",
+          "score": 1465.0,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (106 battles, 48 wins, 95% CI [1394.8, 1527.7])",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-8",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "lambda-claude-opus-4-6-thinking",
+          "method": "LAMBDA",
+          "model": "Claude Opus 4.6-Thinking",
+          "score": 1463.1,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (127 battles, 59 wins, 95% CI [1401.4, 1524.8])",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-6",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "lambda-deepseek-v4-pro",
+          "method": "LAMBDA",
+          "model": "DeepSeek V4 Pro",
+          "score": 1438.3,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (465 battles, 202 wins, 95% CI [1404.0, 1473.2])",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "lambda-mimo-v2-5-pro",
+          "method": "LAMBDA",
+          "model": "MiMo V2.5 Pro",
+          "score": 1410.8,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (449 battles, 171 wins, 95% CI [1372.7, 1444.1])",
+          "source_kind": "benchmark-paper",
+          "model_id": "mimo-v2-5-pro",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "lambda-gpt-5-6-luna",
+          "method": "LAMBDA",
+          "model": "GPT-5.6 Luna",
+          "score": 1399.7,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (463 battles, 180 wins, 95% CI [1360.9, 1433.6])",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "lambda-deepseek-v4-flash",
+          "method": "LAMBDA",
+          "model": "DeepSeek V4 Flash",
+          "score": 1350.3,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (527 battles, 166 wins, 95% CI [1312.2, 1385.8])",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "lambda-gemini-3-1-pro",
+          "method": "LAMBDA (Low reasoning)",
+          "model": "Gemini 3.1 Pro",
+          "score": 1164.2,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (297 battles, 43 wins, 95% CI [1106.9, 1213.4])",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "LAMBDA (Low reasoning)"
+        }
+      ]
+    },
+    {
+      "track_id": "overall-raw-win-rate",
+      "primary": false,
+      "label": {
+        "zh": "全量盲测榜单（2,038 票）· 原始胜率（%）",
+        "en": "Overall blinded arena (2,038 votes) · Raw Win Rate (%)"
+      },
+      "task": "Unadjusted pairwise human win rate across all battles.",
+      "split": "DSArena 4-month snapshot (2,038 votes, 12 LLMs)",
+      "protocol_version": "arXiv:2611.36888v1 · Appendix Table 3 (Raw Win Rate %)",
+      "metric": {
+        "id": "win-rate",
+        "family": "win-rate",
+        "label": "Raw Win Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "wr-claude-opus-5",
+          "method": "LAMBDA",
+          "model": "Claude Opus 5",
+          "score": 88.5,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (324/366)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "wr-gpt-5-6-sol",
+          "method": "LAMBDA",
+          "model": "GPT-5.6 Sol",
+          "score": 78.6,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (433/551)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "wr-deepseek-v4-1-flash",
+          "method": "LAMBDA",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 71.4,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (105/147)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "wr-claude-sonnet-5",
+          "method": "LAMBDA",
+          "model": "Claude Sonnet 5",
+          "score": 67.6,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (69/102)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "wr-gpt-5-6-terra",
+          "method": "LAMBDA",
+          "model": "GPT-5.6 Terra",
+          "score": 50.0,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (238/476)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "wr-claude-opus-4-6-thinking",
+          "method": "LAMBDA",
+          "model": "Claude Opus 4.6-Thinking",
+          "score": 46.5,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (59/127)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-6",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "wr-claude-opus-4-8",
+          "method": "LAMBDA",
+          "model": "Claude Opus 4.8",
+          "score": 45.3,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (48/106)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-8",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "wr-deepseek-v4-pro",
+          "method": "LAMBDA",
+          "model": "DeepSeek V4 Pro",
+          "score": 43.4,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (202/465)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "wr-gpt-5-6-luna",
+          "method": "LAMBDA",
+          "model": "GPT-5.6 Luna",
+          "score": 38.9,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (180/463)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "wr-mimo-v2-5-pro",
+          "method": "LAMBDA",
+          "model": "MiMo V2.5 Pro",
+          "score": 38.1,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (171/449)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mimo-v2-5-pro",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "wr-deepseek-v4-flash",
+          "method": "LAMBDA",
+          "model": "DeepSeek V4 Flash",
+          "score": 31.5,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (166/527)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "LAMBDA"
+        },
+        {
+          "id": "wr-gemini-3-1-pro",
+          "method": "LAMBDA (Low reasoning)",
+          "model": "Gemini 3.1 Pro",
+          "score": 14.5,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3 (43/297)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "LAMBDA (Low reasoning)"
+        }
+      ]
+    }
+  ]
+}

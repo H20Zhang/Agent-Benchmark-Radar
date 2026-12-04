@@ -1,0 +1,280 @@
+{
+  "benchmark_id": "bird-persona",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-04",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 BIRD-Persona（arXiv:2611.28542v1）表 5，在 1,517 项有效 BIRD-Python 任务 × 3 种用户画像（Original/Novice/Expert）× 3 种 Schema 表示（Original DDL/Schema/SchemaLLM）= 13,644 次运行/模型-范式上统计二元语义等价执行准确率（SE 均为 0.004）。主轨道记录汇总 SQL 执行准确率，次轨道记录匹配任务的汇总 pandas 执行准确率。",
+    "en": "Extracted verbatim from BIRD-Persona (arXiv:2611.28542v1) Table 5, measuring binary semantic-equivalence execution accuracy across 1,517 eligible BIRD-Python tasks × 3 personas (Original/Novice/Expert) × 3 schema variants (Original DDL/Schema/SchemaLLM) = 13,644 runs per model–paradigm pair (all SE=0.004). Primary track records pooled SQL accuracy; secondary track records matched pooled pandas accuracy."
+  },
+  "tracks": [
+    {
+      "track_id": "pooled-sql-execution-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "汇总 SQL 执行准确率（1,517 题 × 3 画像 × 3 Schema）",
+        "en": "Pooled SQL Execution Accuracy (1,517 tasks × 3 personas × 3 schemas)"
+      },
+      "task": "Single-turn SQLite SQL generation evaluated across Original, Novice, and Expert user phrasings and three schema representations.",
+      "split": "1,517 eligible BIRD-Persona tasks × 9 conditions (13,644 SQL evaluations/model)",
+      "protocol_version": "arXiv:2611.28542v1 · Table 5 (BIRD-Python semantic-equivalence execution protocol)",
+      "metric": {
+        "id": "execution-accuracy",
+        "family": "accuracy",
+        "label": "Execution Accuracy",
+        "unit": "0-1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 5：1,517 项有效任务 × 3 画像 × 3 Schema（13,644 次/模型），SQLite SQL 语义等价执行准确率（所有模型 SE=0.004）。",
+        "en": "Table 5: 1,517 eligible tasks × 3 personas × 3 schemas (13,644 runs/model), SQLite SQL semantic-equivalence execution accuracy (all SE=0.004)."
+      },
+      "entries": [
+        {
+          "id": "sql-gemini-2-5-pro",
+          "method": "Zero-Shot SQL (Pooled)",
+          "model": "Gemini-2.5-Pro",
+          "score": 0.765,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (SQL Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Zero-Shot SQL (Pooled)"
+        },
+        {
+          "id": "sql-gemini-2-5-flash",
+          "method": "Zero-Shot SQL (Pooled)",
+          "model": "Gemini-2.5-Flash",
+          "score": 0.741,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (SQL Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Zero-Shot SQL (Pooled)"
+        },
+        {
+          "id": "sql-gpt-5-1",
+          "method": "Zero-Shot SQL (Pooled)",
+          "model": "GPT-5.1",
+          "score": 0.721,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (SQL Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-1",
+          "method_name": "Zero-Shot SQL (Pooled)"
+        },
+        {
+          "id": "sql-gpt-5-mini",
+          "method": "Zero-Shot SQL (Pooled)",
+          "model": "GPT-5-Mini",
+          "score": 0.714,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (SQL Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-mini",
+          "method_name": "Zero-Shot SQL (Pooled)"
+        },
+        {
+          "id": "sql-qwen3-14b",
+          "method": "Zero-Shot SQL (Pooled)",
+          "model": "Qwen3-14B",
+          "score": 0.69,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (SQL Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-14b",
+          "method_name": "Zero-Shot SQL (Pooled)"
+        },
+        {
+          "id": "sql-qwen3-8b",
+          "method": "Zero-Shot SQL (Pooled)",
+          "model": "Qwen3-8B",
+          "score": 0.69,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (SQL Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8b",
+          "method_name": "Zero-Shot SQL (Pooled)"
+        },
+        {
+          "id": "sql-qwen3-coder-30b",
+          "method": "Zero-Shot SQL (Pooled)",
+          "model": "Qwen3-Coder-30B",
+          "score": 0.688,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (SQL Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-coder",
+          "method_name": "Zero-Shot SQL (Pooled)"
+        },
+        {
+          "id": "sql-gemma-4-26b",
+          "method": "Zero-Shot SQL (Pooled)",
+          "model": "Gemma-4-26B",
+          "score": 0.623,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (SQL Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-26b",
+          "method_name": "Zero-Shot SQL (Pooled)"
+        },
+        {
+          "id": "sql-glm-4-32b",
+          "method": "Zero-Shot SQL (Pooled)",
+          "model": "GLM-4-32B",
+          "score": 0.621,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (SQL Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4",
+          "method_name": "Zero-Shot SQL (Pooled)"
+        }
+      ]
+    },
+    {
+      "track_id": "pooled-pandas-execution-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "汇总 pandas 执行准确率（1,517 题 × 3 画像 × 3 Schema）",
+        "en": "Pooled pandas Execution Accuracy (1,517 tasks × 3 personas × 3 schemas)"
+      },
+      "task": "Single-turn CSV pandas analytics code generation on identical tasks, persona phrasings, and schema variants.",
+      "split": "1,517 eligible BIRD-Persona tasks × 9 conditions (13,644 pandas evaluations/model)",
+      "protocol_version": "arXiv:2611.28542v1 · Table 5 (BIRD-Python semantic-equivalence execution protocol)",
+      "metric": {
+        "id": "execution-accuracy",
+        "family": "accuracy",
+        "label": "Execution Accuracy",
+        "unit": "0-1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "pandas-gemini-2-5-pro",
+          "method": "Zero-Shot pandas (Pooled)",
+          "model": "Gemini-2.5-Pro",
+          "score": 0.714,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (pandas Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Zero-Shot pandas (Pooled)"
+        },
+        {
+          "id": "pandas-gemini-2-5-flash",
+          "method": "Zero-Shot pandas (Pooled)",
+          "model": "Gemini-2.5-Flash",
+          "score": 0.674,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (pandas Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Zero-Shot pandas (Pooled)"
+        },
+        {
+          "id": "pandas-gemma-4-26b",
+          "method": "Zero-Shot pandas (Pooled)",
+          "model": "Gemma-4-26B",
+          "score": 0.666,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (pandas Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-26b",
+          "method_name": "Zero-Shot pandas (Pooled)"
+        },
+        {
+          "id": "pandas-gpt-5-1",
+          "method": "Zero-Shot pandas (Pooled)",
+          "model": "GPT-5.1",
+          "score": 0.634,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (pandas Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-1",
+          "method_name": "Zero-Shot pandas (Pooled)"
+        },
+        {
+          "id": "pandas-gpt-5-mini",
+          "method": "Zero-Shot pandas (Pooled)",
+          "model": "GPT-5-Mini",
+          "score": 0.612,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (pandas Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-mini",
+          "method_name": "Zero-Shot pandas (Pooled)"
+        },
+        {
+          "id": "pandas-glm-4-32b",
+          "method": "Zero-Shot pandas (Pooled)",
+          "model": "GLM-4-32B",
+          "score": 0.587,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (pandas Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4",
+          "method_name": "Zero-Shot pandas (Pooled)"
+        },
+        {
+          "id": "pandas-qwen3-8b",
+          "method": "Zero-Shot pandas (Pooled)",
+          "model": "Qwen3-8B",
+          "score": 0.574,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (pandas Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8b",
+          "method_name": "Zero-Shot pandas (Pooled)"
+        },
+        {
+          "id": "pandas-qwen3-14b",
+          "method": "Zero-Shot pandas (Pooled)",
+          "model": "Qwen3-14B",
+          "score": 0.5,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (pandas Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-14b",
+          "method_name": "Zero-Shot pandas (Pooled)"
+        },
+        {
+          "id": "pandas-qwen3-coder-30b",
+          "method": "Zero-Shot pandas (Pooled)",
+          "model": "Qwen3-Coder-30B",
+          "score": 0.477,
+          "date": "2026-11-21",
+          "source": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Table 5 (pandas Execution Accuracy, SE=0.004)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-coder",
+          "method_name": "Zero-Shot pandas (Pooled)"
+        }
+      ]
+    }
+  ]
+}

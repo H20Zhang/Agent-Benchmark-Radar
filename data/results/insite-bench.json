@@ -1,0 +1,436 @@
+{
+  "benchmark_id": "insite-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-04",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 InSite-Bench 原文表 1（全部 802 题、145 个真实网站）；主轨道记录 LLM Judge 准确率（%），辅助轨道记录严格精确匹配 EM（%），两项均在正文证据表中完整保留。",
+    "en": "Extracted from InSite-Bench Table 1 (all 802 tasks across 145 real-world websites); primary track records LLM-judged accuracy (%) and secondary track records Exact Match EM (%), with both columns shown in the benchmark note."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-judge-accuracy-table1",
+      "primary": true,
+      "label": {
+        "zh": "主表 1 · Overall LLM-Judged Accuracy (%)",
+        "en": "Main Table 1 · Overall LLM-Judged Accuracy (%)"
+      },
+      "task": "Site-bounded multimodal evidence acquisition across 145 real-world websites (Data & Work, Media & Games, Spatial & 3D, Info & Services).",
+      "split": "Full 802 tasks (Table 1)",
+      "protocol_version": "arXiv:2612.02456v1 · Table 1",
+      "metric": {
+        "id": "judge-accuracy",
+        "family": "accuracy",
+        "label": "Overall Judge (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：InSite-Bench 全部 802 道任务（145 个真实网站，Data & Work 188、Media & Games 268、Spatial & 3D 118、Info & Services 228），All-in-One Sandbox 启用 Bash + Web Fetch + browser-use 且禁用开放网页搜索；EM 自动判对，非精确匹配由 GPT-5.6-Terra (high) 判定，同时报告总推理成本（USD）。",
+        "en": "Table 1: all 802 InSite-Bench tasks across 145 real-world websites (Data & Work 188, Media & Games 268, Spatial & 3D 118, Info & Services 228) in All-in-One Sandbox with Bash + Web Fetch + browser-use and web search disabled; Exact Match receives automatic credit and non-exact answers are judged by GPT-5.6-Terra (high), alongside total inference cost (USD)."
+      },
+      "comparability_notes": {
+        "zh": "全部 15 个模型共享 802 题、沙箱与统一裁判（表 5 跨裁判一致率 97.09%–99.42%），但 OpenAI 模型运行于 Codex 而其余模型运行于 Claude Code。",
+        "en": "All 15 models share the 802 tasks, sandbox, and judge (Table 5 shows 97.09%–99.42% cross-judge agreement), though OpenAI models run under Codex while the other 12 models run under Claude Code."
+      },
+      "entries": [
+        {
+          "id": "insite-1",
+          "method": "Claude Code · DS-V4.1-Flash",
+          "method_name": "Claude Code · DS-V4.1-Flash",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 87.53,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash"
+        },
+        {
+          "id": "insite-2",
+          "method": "Codex · GPT-6.1-Sol",
+          "method_name": "Codex",
+          "model": "GPT-6.1-Sol",
+          "score": 86.41,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol"
+        },
+        {
+          "id": "insite-3",
+          "method": "Claude Code · Hy4",
+          "method_name": "Claude Code",
+          "model": "Hy4",
+          "score": 85.54,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "hy4"
+        },
+        {
+          "id": "insite-4",
+          "method": "Claude Code · MiniMax M3.1 Flash",
+          "method_name": "Claude Code",
+          "model": "MiniMax M3.1 Flash",
+          "score": 82.17,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3-1-flash"
+        },
+        {
+          "id": "insite-5",
+          "method": "Claude Code · GLM-5.3-FlashX",
+          "method_name": "Claude Code",
+          "model": "GLM-5.3-FlashX",
+          "score": 81.3,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flashx"
+        },
+        {
+          "id": "insite-6",
+          "method": "Claude Code · MiMo-V2.6-Pro",
+          "method_name": "Claude Code",
+          "model": "MiMo-V2.6-Pro",
+          "score": 81.17,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "mimo-v2-6-pro"
+        },
+        {
+          "id": "insite-7",
+          "method": "Codex · GPT-6-Astra",
+          "method_name": "Codex",
+          "model": "GPT-6-Astra",
+          "score": 80.3,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra"
+        },
+        {
+          "id": "insite-8",
+          "method": "Codex · GPT-5.6-Sol",
+          "method_name": "Codex",
+          "model": "GPT-5.6-Sol",
+          "score": 78.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol"
+        },
+        {
+          "id": "insite-9",
+          "method": "Claude Code · MiMo-V2.6-Flash",
+          "method_name": "Claude Code",
+          "model": "MiMo-V2.6-Flash",
+          "score": 74.81,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "mimo-v2-6-flash"
+        },
+        {
+          "id": "insite-10",
+          "method": "Claude Code · DeepSeek-V4-Pro",
+          "method_name": "Claude Code",
+          "model": "DeepSeek-V4-Pro",
+          "score": 74.19,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro"
+        },
+        {
+          "id": "insite-11",
+          "method": "Claude Code · Qwen3.8-flash",
+          "method_name": "Claude Code",
+          "model": "Qwen3.8-flash",
+          "score": 74.06,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-flash"
+        },
+        {
+          "id": "insite-12",
+          "method": "Claude Code · Qwen3.8-max",
+          "method_name": "Claude Code",
+          "model": "Qwen3.8-max",
+          "score": 73.32,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max"
+        },
+        {
+          "id": "insite-13",
+          "method": "Claude Code · Claude Sonnet 5.5",
+          "method_name": "Claude Code",
+          "model": "Claude Sonnet 5.5",
+          "score": 71.82,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5"
+        },
+        {
+          "id": "insite-14",
+          "method": "Claude Code · GLM-5.3",
+          "method_name": "Claude Code",
+          "model": "GLM-5.3",
+          "score": 70.95,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3"
+        },
+        {
+          "id": "insite-15",
+          "method": "Claude Code · Claude Haiku 5.5",
+          "method_name": "Claude Code",
+          "model": "Claude Haiku 5.5",
+          "score": 64.59,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5"
+        }
+      ]
+    },
+    {
+      "track_id": "overall-em-table1",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · Overall Exact Match (%)",
+        "en": "Table 1 Secondary · Overall Exact Match (%)"
+      },
+      "task": "Site-bounded multimodal evidence acquisition scored by strict normalized Exact Match.",
+      "split": "Full 802 tasks (Table 1)",
+      "protocol_version": "arXiv:2612.02456v1 · Table 1 (EM)",
+      "metric": {
+        "id": "exact-match",
+        "family": "exact-match",
+        "label": "Overall EM (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同表 1 全部 802 道任务，采用严格归一化精确匹配率 EM（%）。",
+        "en": "Same 802 tasks as Table 1, evaluated strictly by normalized Exact Match (%)."
+      },
+      "comparability_notes": {
+        "zh": "无 LLM 裁判参与的确定性指标；与 Judge 轨道共同展示格式差异与真实内容错误。",
+        "en": "Deterministic metric without LLM judging; paired with Judge accuracy to separate formatting variance from acquisition failures."
+      },
+      "entries": [
+        {
+          "id": "insite-em-1",
+          "method": "Claude Code · DS-V4.1-Flash",
+          "method_name": "Claude Code · DS-V4.1-Flash",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 76.43,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash"
+        },
+        {
+          "id": "insite-em-2",
+          "method": "Codex · GPT-6.1-Sol",
+          "method_name": "Codex",
+          "model": "GPT-6.1-Sol",
+          "score": 71.07,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol"
+        },
+        {
+          "id": "insite-em-3",
+          "method": "Claude Code · Hy4",
+          "method_name": "Claude Code",
+          "model": "Hy4",
+          "score": 74.94,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "hy4"
+        },
+        {
+          "id": "insite-em-4",
+          "method": "Claude Code · MiniMax M3.1 Flash",
+          "method_name": "Claude Code",
+          "model": "MiniMax M3.1 Flash",
+          "score": 65.59,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3-1-flash"
+        },
+        {
+          "id": "insite-em-5",
+          "method": "Claude Code · GLM-5.3-FlashX",
+          "method_name": "Claude Code",
+          "model": "GLM-5.3-FlashX",
+          "score": 69.33,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flashx"
+        },
+        {
+          "id": "insite-em-6",
+          "method": "Claude Code · MiMo-V2.6-Pro",
+          "method_name": "Claude Code",
+          "model": "MiMo-V2.6-Pro",
+          "score": 71.82,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "mimo-v2-6-pro"
+        },
+        {
+          "id": "insite-em-7",
+          "method": "Codex · GPT-6-Astra",
+          "method_name": "Codex",
+          "model": "GPT-6-Astra",
+          "score": 67.08,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra"
+        },
+        {
+          "id": "insite-em-8",
+          "method": "Codex · GPT-5.6-Sol",
+          "method_name": "Codex",
+          "model": "GPT-5.6-Sol",
+          "score": 69.45,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol"
+        },
+        {
+          "id": "insite-em-9",
+          "method": "Claude Code · MiMo-V2.6-Flash",
+          "method_name": "Claude Code",
+          "model": "MiMo-V2.6-Flash",
+          "score": 64.46,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "mimo-v2-6-flash"
+        },
+        {
+          "id": "insite-em-10",
+          "method": "Claude Code · DeepSeek-V4-Pro",
+          "method_name": "Claude Code",
+          "model": "DeepSeek-V4-Pro",
+          "score": 63.09,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro"
+        },
+        {
+          "id": "insite-em-11",
+          "method": "Claude Code · Qwen3.8-flash",
+          "method_name": "Claude Code",
+          "model": "Qwen3.8-flash",
+          "score": 62.97,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-flash"
+        },
+        {
+          "id": "insite-em-12",
+          "method": "Claude Code · Qwen3.8-max",
+          "method_name": "Claude Code",
+          "model": "Qwen3.8-max",
+          "score": 64.34,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max"
+        },
+        {
+          "id": "insite-em-13",
+          "method": "Claude Code · Claude Sonnet 5.5",
+          "method_name": "Claude Code",
+          "model": "Claude Sonnet 5.5",
+          "score": 63.72,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5"
+        },
+        {
+          "id": "insite-em-14",
+          "method": "Claude Code · GLM-5.3",
+          "method_name": "Claude Code",
+          "model": "GLM-5.3",
+          "score": 60.6,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3"
+        },
+        {
+          "id": "insite-em-15",
+          "method": "Claude Code · Claude Haiku 5.5",
+          "method_name": "Claude Code",
+          "model": "Claude Haiku 5.5",
+          "score": 51.87,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5"
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-06-11†` |
 | **Core Focus** | Evaluates long-horizon web search on questions constructed to have large candidate spaces and structurally complex constraint graphs. |
 | **Evaluation Facets** | `Reasoning-intensive retrieval` · `Live and evolving corpora` · `Web and live search` · `Code and research workspaces` · `Deterministic metric` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.12837) · [📦 Data](https://huggingface.co/datasets/meituan-longcat/LoHoSearch) · [📊 Results JSON](../data/results/lohosearch.json) · [📚 Citations: 5](https://openalex.org/W7164571323) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.12837) · [📦 Data](https://huggingface.co/datasets/meituan-longcat/LoHoSearch) · [📊 Results JSON](../data/results/lohosearch.json) · [📚 Citations: 8](https://www.semanticscholar.org/paper/744f895e1aa9a6c1f919ac6d37beb03ca2424056) |
 | **Related Benchmarks** | [LiveBrowseComp](livebrowsecomp.en.md) · [BrowseComp](browsecomp.en.md) · [WANDR](wandr.en.md) · [MERRIN](merrin.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

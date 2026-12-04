@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-08-20` |
 | **核心考察** | 在冻结的训练仓库中诊断并修改学习算法，通过代理探索、源码交付与从干净状态启动的正式运行隔离成绩。 |
 | **评测维度** | `端到端分析` · `数据理解与探索` · `ML Engineering` · `网页与实时搜索` · `代码与研究仓库` · `多源与异构数据` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.20318) · [💻 代码](https://github.com/Einsia/AI4AI-Bench) · [📦 数据](https://lab.einsia.ai/ai4ai/trajectories/) · [📊 结构化结果 JSON](../data/results/ai4ai-bench.json) · [📚 引用 30](https://openalex.org/W7203900641) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.20318) · [💻 代码](https://github.com/Einsia/AI4AI-Bench) · [📦 数据](https://lab.einsia.ai/ai4ai/trajectories/) · [📊 结构化结果 JSON](../data/results/ai4ai-bench.json) · [📚 引用 31](https://www.semanticscholar.org/paper/3a779ef95d25521f2859c5710184e96f473a3352) |
 | **相关评测** | [DeltaML-Bench](deltaml-bench.md) · [MLE-bench](mle-bench.md) · [Spider 2.0](spider-2.md) · [DataSpace](dataspace.md) |
 <!-- BENCHMARK-CARD:END -->
 

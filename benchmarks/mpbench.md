@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · ↗ 过渡 (Transition) · `2026-06-03` |
 | **核心考察** | 跨会话持久记忆投毒的写入成功率、条件检索成功率，以及防御强度与可用性的取舍。 |
 | **评测维度** | `长期召回` · `生命周期完整性` · `对话与长期历史` · `网页与实时搜索` · `检索质量` · `鲁棒性与安全` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.04329) · [📊 结构化结果 JSON](../data/results/mpbench.json) · [📚 引用 64](https://openalex.org/W7163550999) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.04329) · [📊 结构化结果 JSON](../data/results/mpbench.json) · [📚 引用 55](https://www.semanticscholar.org/paper/469d4b8f7660de4bf1651a92bbc1ced997e631ec) |
 | **相关评测** | [InjecMEM](injecmem.md) · [PerMemSafe](permemsafe.md) · [The Compaction Cliff](compaction-cliff.md) · [Utility Under Attack](utility-under-attack.md) |
 <!-- BENCHMARK-CARD:END -->
 

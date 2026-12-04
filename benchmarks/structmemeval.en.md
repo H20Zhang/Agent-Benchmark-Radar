@@ -15,8 +15,8 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-02†` |
 | **Core Focus** | Tests whether agents organize memory into task-appropriate structures such as ledgers, lists, and trees rather than only retrieving facts. |
 | **Evaluation Facets** | `State update` · `Structured memory` · `Memory-driven action` · `Execution success` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.11243) · [📊 Results JSON](../data/results/structmemeval.json) · [📚 Citations: 12](https://openalex.org/W7128809068) |
-| **Related Benchmarks** | [MemoryAgentBench](memoryagentbench.en.md) · [MemBench](membench.en.md) · [EAL-Bench](eal-bench.en.md) · [MemGUI-Bench](memgui-bench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.11243) · [📊 Results JSON](../data/results/structmemeval.json) · [📚 Citations: 14](https://www.semanticscholar.org/paper/2891780dd30f854b2ae3d9124d64ad729f71d068) |
+| **Related Benchmarks** | [MemoryAgentBench](memoryagentbench.en.md) · [DC-Bench](dc-bench.en.md) · [MemBench](membench.en.md) · [EAL-Bench](eal-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

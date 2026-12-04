@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-21` |
 | **核心考察** | 通过隐藏的可执行判定规则，测多会话软件智能体的记忆保持、状态覆盖、作用域、权威冲突、组合、权威来源识别、错误经验拒绝与弃答。 |
 | **评测维度** | `状态更新` · `对话与长期历史` · `数据库与表格` · `代码与研究仓库` · `执行成功` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.20664) · [💻 代码](https://github.com/iroiro147/dreambench-swe) · [📦 数据](https://github.com/iroiro147/dreambench-swe/releases/tag/v2.1.0) · [📊 结构化结果 JSON](../data/results/dreambench-swe.json) · [📚 引用 1](https://openalex.org/W7204116816) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.20664) · [💻 代码](https://github.com/iroiro147/dreambench-swe) · [📦 数据](https://github.com/iroiro147/dreambench-swe/releases/tag/v2.1.0) · [📊 结构化结果 JSON](../data/results/dreambench-swe.json) · [📚 引用 1](https://www.semanticscholar.org/paper/b69469610ce26c20718cedca8389cc20a0b94ea8) |
 | **相关评测** | [MemGUI-Bench](memgui-bench.md) · [membench (staleness)](membench-staleness.md) · [Agent Memory Bench (coding agents)](agent-memory-bench-coding.md) · [EAL-Bench](eal-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

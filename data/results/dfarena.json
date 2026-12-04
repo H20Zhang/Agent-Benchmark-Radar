@@ -1,0 +1,328 @@
+{
+  "benchmark_id": "dfarena",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-04",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 dfArena（arXiv:2612.04701v1）表 IV（NLDG，DAB n=104 与 PrepBench n=295 跨 pandas/Polars/Ibis/PySpark 四后端 Pass@1）与表 V（PWM PandasBench n=73 代码转译三后端均值）。主轨道记录全部 5 款模型覆盖的 DAB Interactive 四后端均值；次轨道保留 DAB Clarified、PrepBench Interactive 与 PWM 代码转译成绩。全部模型固定 low 推理强度且受预算限制未纳入 Claude/Gemini 家族。",
+    "en": "Extracted verbatim from dfArena (arXiv:2612.04701v1) Table IV (NLDG Pass@1 across pandas, Polars, Ibis, PySpark on DAB n=104 and PrepBench n=295) and Table V (PWM PandasBench n=73 code transpilation 3-backend mean). Primary track records DAB Interactive 4-backend mean across all 5 evaluated models; secondary tracks preserve DAB Clarified, PrepBench Interactive, and PWM transpilation. All models use low reasoning effort; Claude/Gemini families are omitted due to API credit limits."
+  },
+  "tracks": [
+    {
+      "track_id": "nldg-dab-interactive-avg",
+      "primary": true,
+      "label": {
+        "zh": "NLDG · DAB Interactive（104 题 × 4 后端均值）· Pass@1（%）",
+        "en": "NLDG · DAB Interactive (104 tasks × 4-backend Avg) · Pass@1 (%)"
+      },
+      "task": "Multi-turn interactive natural-language DataFrame generation across pandas, Polars, Ibis, and PySpark on curated DataAgentBench workloads.",
+      "split": "DAB NLDG Interactive (104 tasks × 4 backends = 416 runs/model)",
+      "protocol_version": "arXiv:2612.04701v1 · Table IV (Interactive mode, low reasoning, GPT-6 Astra user simulator)",
+      "metric": {
+        "id": "pass-at-1",
+        "family": "task-success",
+        "label": "Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 IV：DAB n=104 题，Interactive 多轮澄清模式（GPT-6 Astra 用户模拟器），low 推理强度，四后端（pandas/Polars/Ibis/PySpark）均值 Pass@1（%）。",
+        "en": "Table IV: DAB n=104 tasks, Interactive multi-turn clarification mode (GPT-6 Astra user simulator), low reasoning effort, 4-backend mean Pass@1 (%)."
+      },
+      "entries": [
+        {
+          "id": "dab-interactive-gpt-6-astra",
+          "method": "Codex (Interactive)",
+          "model": "GPT-6 Astra",
+          "score": 76.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table IV (DAB Interactive Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (Interactive)"
+        },
+        {
+          "id": "dab-interactive-gpt-6-1-sol",
+          "method": "Codex (Interactive)",
+          "model": "GPT-6.1 Sol",
+          "score": 70.4,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table IV (DAB Interactive Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex (Interactive)"
+        },
+        {
+          "id": "dab-interactive-gpt-5-5",
+          "method": "Codex (Interactive)",
+          "model": "GPT-5.5",
+          "score": 61.1,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table IV (DAB Interactive Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "Codex (Interactive)"
+        },
+        {
+          "id": "dab-interactive-kimi-k3",
+          "method": "OpenCode (Interactive)",
+          "model": "Kimi K3",
+          "score": 59.4,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table IV (DAB Interactive Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "OpenCode (Interactive)"
+        },
+        {
+          "id": "dab-interactive-glm-5-3",
+          "method": "OpenCode (Interactive)",
+          "model": "GLM-5.3",
+          "score": 55.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table IV (DAB Interactive Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "OpenCode (Interactive)"
+        }
+      ]
+    },
+    {
+      "track_id": "nldg-dab-clarified-avg",
+      "primary": false,
+      "label": {
+        "zh": "NLDG · DAB Clarified（104 题 × 4 后端均值）· Pass@1（%）",
+        "en": "NLDG · DAB Clarified (104 tasks × 4-backend Avg) · Pass@1 (%)"
+      },
+      "task": "Natural-language DataFrame generation with complete curated requirements supplied upfront across four backends.",
+      "split": "DAB NLDG Clarified (104 tasks × 4 backends = 416 runs/model)",
+      "protocol_version": "arXiv:2612.04701v1 · Table IV (Clarified mode, low reasoning)",
+      "metric": {
+        "id": "pass-at-1",
+        "family": "task-success",
+        "label": "Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "dab-clarified-gpt-6-astra",
+          "method": "Codex (Clarified)",
+          "model": "GPT-6 Astra",
+          "score": 84.1,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table IV (DAB Clarified Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (Clarified)"
+        },
+        {
+          "id": "dab-clarified-gpt-6-1-sol",
+          "method": "Codex (Clarified)",
+          "model": "GPT-6.1 Sol",
+          "score": 79.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table IV (DAB Clarified Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex (Clarified)"
+        },
+        {
+          "id": "dab-clarified-gpt-5-5",
+          "method": "Codex (Clarified)",
+          "model": "GPT-5.5",
+          "score": 68.5,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table IV (DAB Clarified Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "Codex (Clarified)"
+        },
+        {
+          "id": "dab-clarified-kimi-k3",
+          "method": "OpenCode (Clarified)",
+          "model": "Kimi K3",
+          "score": 61.1,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table IV (DAB Clarified Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "OpenCode (Clarified)"
+        },
+        {
+          "id": "dab-clarified-glm-5-3",
+          "method": "OpenCode (Clarified)",
+          "model": "GLM-5.3",
+          "score": 60.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table IV (DAB Clarified Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "OpenCode (Clarified)"
+        }
+      ]
+    },
+    {
+      "track_id": "nldg-prepbench-interactive-avg",
+      "primary": false,
+      "label": {
+        "zh": "NLDG · PrepBench Interactive（295 题 × 4 后端均值）· Pass@1（%）",
+        "en": "NLDG · PrepBench Interactive (295 tasks × 4-backend Avg) · Pass@1 (%)"
+      },
+      "task": "Multi-turn interactive data preparation across four DataFrame backends on curated PrepBench workloads.",
+      "split": "PrepBench NLDG Interactive (295 tasks × 4 backends = 1,180 runs/model)",
+      "protocol_version": "arXiv:2612.04701v1 · Table IV (PrepBench Interactive mode)",
+      "metric": {
+        "id": "pass-at-1",
+        "family": "task-success",
+        "label": "Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "prepbench-interactive-gpt-6-astra",
+          "method": "Codex (Interactive)",
+          "model": "GPT-6 Astra",
+          "score": 94.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table IV (PrepBench Interactive Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (Interactive)"
+        },
+        {
+          "id": "prepbench-interactive-gpt-6-1-sol",
+          "method": "Codex (Interactive)",
+          "model": "GPT-6.1 Sol",
+          "score": 93.4,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table IV (PrepBench Interactive Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex (Interactive)"
+        },
+        {
+          "id": "prepbench-interactive-kimi-k3",
+          "method": "OpenCode (Interactive)",
+          "model": "Kimi K3",
+          "score": 68.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table IV (PrepBench Interactive Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "OpenCode (Interactive)"
+        },
+        {
+          "id": "prepbench-interactive-glm-5-3",
+          "method": "OpenCode (Interactive)",
+          "model": "GLM-5.3",
+          "score": 57.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table IV (PrepBench Interactive Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "OpenCode (Interactive)"
+        }
+      ]
+    },
+    {
+      "track_id": "pwm-pandasbench-transpile-avg",
+      "primary": false,
+      "label": {
+        "zh": "PWM · PandasBench 代码转译（73 题 × 3 目标后端均值）· 准确率（%）",
+        "en": "PWM · PandasBench Code Transpilation (73 tasks × 3 target backends Avg) · Accuracy (%)"
+      },
+      "task": "Migrating real Kaggle pandas workflows to Polars, Ibis, and PySpark via code transpilation.",
+      "split": "PandasBench PWM Code Transpilation (73 tasks × 3 target backends = 219 runs/model)",
+      "protocol_version": "arXiv:2612.04701v1 · Table V (Codex harness, post-review retained runs)",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "pwm-transpile-gpt-6-astra",
+          "method": "Codex (Code Transpilation)",
+          "model": "GPT-6 Astra",
+          "score": 94.5,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table V (Code transpilation Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (Code Transpilation)"
+        },
+        {
+          "id": "pwm-transpile-gpt-6-1-sol",
+          "method": "Codex (Code Transpilation)",
+          "model": "GPT-6.1 Sol",
+          "score": 84.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table V (Code transpilation Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex (Code Transpilation)"
+        },
+        {
+          "id": "pwm-transpile-kimi-k3",
+          "method": "Codex (Code Transpilation)",
+          "model": "Kimi K3",
+          "score": 48.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table V (Code transpilation Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "Codex (Code Transpilation)"
+        },
+        {
+          "id": "pwm-transpile-glm-5-3",
+          "method": "Codex (Code Transpilation)",
+          "model": "GLM-5.3",
+          "score": 34.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table V (Code transpilation Avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "Codex (Code Transpilation)"
+        }
+      ]
+    }
+  ]
+}

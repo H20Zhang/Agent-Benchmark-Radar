@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Data Agents · 🧩 先驱 (Precursor) · `2017-08†` |
 | **核心考察** | 根据自然语言问题，在单个 Wikipedia 表格上生成可执行 SQL。 |
 | **评测维度** | `Text-to-SQL` · `数据库与表格` · `回答质量` · `执行成功` · `确定性指标` · `可执行验证` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/1709.00103) · [📊 结构化结果 JSON](../data/results/wikisql.json) · [📚 引用 1,966](https://openalex.org/W2751448157) |
-| **相关评测** | [DS-1000](ds-1000.md) · [Spider](spider.md) · [DA-Code](da-code.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/1709.00103) · [📊 结构化结果 JSON](../data/results/wikisql.json) · [📚 引用 1,774](https://www.semanticscholar.org/paper/cbd569036fc72ae7ff747350b91816440282596b) |
+| **相关评测** | [DS-1000](ds-1000.md) · [Spider](spider.md) · [DA-Code](da-code.md) · [SQL2SQLBench](sql2sqlbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

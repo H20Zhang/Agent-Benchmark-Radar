@@ -15,8 +15,8 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-05†` |
 | **核心考察** | 大量网页智能体轨迹中的环境状态、操作流程和易错点。 |
 | **评测维度** | `长期召回` · `状态更新` · `多模态记忆` · `网页与实时搜索` · `多模态与 GUI` · `多源与异构数据` · `回答质量` · `检索质量` · `轨迹质量` · `效率与成本` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.12493) · [💻 代码](https://github.com/xiaowu0162/LongMemEval-V2) · [📊 结构化结果 JSON](../data/results/longmemeval-v2.json) · [📚 引用 52](https://openalex.org/W7161017814) |
-| **相关评测** | [AstroMemBench](astromembench.md) · [MEMLENS](memlens.md) · [LoCoMo](locomo.md) · [WorldMemArena](worldmemarena.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.12493) · [💻 代码](https://github.com/xiaowu0162/LongMemEval-V2) · [📊 结构化结果 JSON](../data/results/longmemeval-v2.json) · [📚 引用 44](https://www.semanticscholar.org/paper/0a664e226ad908e615063af230a87cfeaeee5d94) |
+| **相关评测** | [OmniMemBench](omnimembench.md) · [AstroMemBench](astromembench.md) · [R²-MobileMemory](r2-mobilememory.md) · [DC-Bench](dc-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

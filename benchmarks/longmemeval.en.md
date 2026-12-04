@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🏛️ Foundation · `2024-10†` |
 | **Core Focus** | Evaluates sustained chat-assistant memory across extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Memory-driven action` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2410.10813) · [💻 Code](https://github.com/xiaowu0162/LongMemEval) · [📊 Results JSON](../data/results/longmemeval.json) · [📚 Citations: 1,112](https://openalex.org/W4403571340) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2410.10813) · [💻 Code](https://github.com/xiaowu0162/LongMemEval) · [📊 Results JSON](../data/results/longmemeval.json) · [📚 Citations: 1,028](https://www.semanticscholar.org/paper/fd48dc6b433cfcd220b6e769c6179d8ef6fcf862) |
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [StateMemBench](statemembench.en.md) · [Beyond Goldfish Memory](beyond-goldfish-memory.en.md) · [membench (staleness)](membench-staleness.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="LongMemEval primary-track score comparison chart (Overall accuracy)" src="../assets/charts/longmemeval-light.svg" width="100%" />
 </picture>
 
-<sub>Overall accuracy (%) · 29 recorded entries · 9 backbone models · Best recorded: 91.4% (Hindsight / Gemini 3 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/longmemeval.json)</sub>
+<sub>Overall accuracy (%) · 34 recorded entries · 11 backbone models · Best recorded: 91.4% (Hindsight / Gemini 3 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/longmemeval.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

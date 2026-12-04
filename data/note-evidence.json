@@ -1100,8 +1100,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "72d0b9ab2ee5dce4d1c867b7793d9d3cffb83f4b01613b19e8979c8fdcdfd512",
-        "en": "11b37da3487d3ed779305e51f3b41b0944df62df362cf0604b1358af01dbc2d3"
+        "zh": "fdb73c7705a744734e3bf86def876961a597ea6ea75bde859639f521addc5bdd",
+        "en": "9d5423d51fa8e9b889191b775ceadb26e875a140b6a19bc5faa37858a1fb4fa5"
       }
     },
     "structmemeval": {
@@ -1233,8 +1233,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "cd887af5ee7cc05a67e31ec05a5f72db1e04e5d03fa58e8099cc0faaa0e2cfd5",
-        "en": "909ff311e379d7d670e0a1b45012d92f403531154822d99f6dd7c21b98119f44"
+        "zh": "8592a6d31fd5346471370e2fc3100308123079216e5c7e5e97b599702b2588b8",
+        "en": "e070921bb33dd2fcf05b43a8c197ee36c0823d52a3bcf1378992a9db575714e9"
       }
     },
     "claimprobe": {
@@ -1392,8 +1392,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "0d0daeb3af9f0d2ec6919ac0b67599551966602e0fc9ed920319fed9663e0753",
-        "en": "bf6b92444adf8e8e19716b8c65554ca4df49e5d132ea82bcf94be00893ecd177"
+        "zh": "8b0fcb1411a26ef88e5ef0a15303876447f9e6caa51d088d6c6df8c9155f4146",
+        "en": "6d408e455bd25a1e4e2b635f5fbc53720f4fb2d0889a6468d8684641f9dac074"
       }
     },
     "beir": {
@@ -1548,8 +1548,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "dd295d650804b53490b6489d28de90a798a3eb60922361e1147bc7a3f44ec1ec",
-        "en": "9a92b2fe47b11c0a3f4e49d7436b271bd52ebeb57e1927f60a482c98c00e6a6c"
+        "zh": "0af6841c4bf09c07be494ff0ba30717664445d9d2e1d4bb9bbd88d43e34d7ed5",
+        "en": "bfe9580f85650823922f37db4151f637e020197ff469ef78cd3266b8407303b0"
       }
     },
     "memprobe": {
@@ -1682,8 +1682,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "c0f1e151f28388006ca939243ba4b119ba3df33e4bcd266dad5534e2a64b2feb",
-        "en": "84c355065b80be409d05c875a4de1e64e39f31f224bc2f7b0a73d7267cf068ed"
+        "zh": "f9d266c177365d5091c0a9f9d3f892a35099ee536f1615c529890f88492769a9",
+        "en": "012959b1df2807baee00b717fa3832b7ae898418abc6305565732e04536e39a0"
       }
     },
     "hotpotqa": {
@@ -1814,8 +1814,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "9a7b07a5dc787852724bc46bb13c03e5f88b0238f4aa4b534bc44f86a679e129",
-        "en": "69dbe5cddb09ffd9b6c25e09150fcc015ee7d2fe29afe3b3c4eb94a9d2be8b33"
+        "zh": "bc9889ea031fc15a7affeac724ac620dc0ce9b4b043774283b39df98e86cb419",
+        "en": "2c6bbd2f4c1289b8a0eb7c4d69845343d547fcd60df3f77ba03b62ec8590bd18"
       }
     },
     "multihop-rag": {
@@ -1948,8 +1948,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "ad3a92f326987e4473a0b11627793a8e1a73b1215209584ba3ff3efd40a1eaed",
-        "en": "bbec91121763bca60768f4967bc4d008b6c3fd678e0d6b01d76112f4f37e0b76"
+        "zh": "daca6f3006ee370c3f739fa759cdafb8c6256ba861d85aac88350b9137fb8681",
+        "en": "79be95dd88271fcd9c544e9745a4b42081a41e7bf62a1fb4e72a1dd2f76b9ffe"
       }
     },
     "crag": {
@@ -2142,8 +2142,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "ae70783df600f9f9aee1bd1573beffa64330f9fec775e48091bb96a45d8582bd",
-        "en": "0ee582498a63c81cd63ea83fdfd8ae745802057756347d040c85589b29ee9c6b"
+        "zh": "d5a1b6779cf543b907c0c23464325e142527314b1356be0d65783df63cd97bce",
+        "en": "5948d5697570b062658251b5cd2651629c5fad3df7db2440053dcc727509fe5a"
       }
     },
     "ragbench": {
@@ -2271,8 +2271,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "7fa86f68edd9d45c8698f2d3736cd03750f0e8198f52d3258c60fc0689d359ff",
-        "en": "c7dc5a747919156fe65ead59c2a1267a492d542646a27a4ab6826d3e40adf9bd"
+        "zh": "024e039c1a91ce27a0f10ddaf113b8a99bcf9841786769be43ea9cfc3c86e9ee",
+        "en": "45eeb1db3bbd21f3a9587750dfbee3c2cface1fdb49b1ec398953d4865676726"
       }
     },
     "bright": {
@@ -2436,8 +2436,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "54207197ee87b2643b1478c96d7cfdf6440a1b1f8cdbc2b98f1f9f0dc81e7ab6",
-        "en": "2a96902f34e1b691decedbb99b04ce9ae995821194beaf056af762e033b9a90b"
+        "zh": "871761758809d8dbd2216d60094f134ae9143403c1bb2063f222791a3c1b5068",
+        "en": "5db9d83e077d206893ae4151afaeae2acff0095244c95e2d9dbd56e5e6a2768b"
       }
     },
     "rgb": {
@@ -2552,8 +2552,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "1300bdcf6e5597d3f75ee92dc201a22312e0e0633bb63525a761d587077015b1",
-        "en": "4c9c6370f6f5842c4ba79ed5b5462b05e6949b1db830a532233b5057e3dd5bf4"
+        "zh": "45b3179324d8fb80dbd8c1bbd6217f9a9de68c6f405f1d972667b5f89fcffc52",
+        "en": "781e69f8043b8f89c4730b10ada02c3fa1fe676d769235fa8810e7ecae6fb302"
       }
     },
     "ragtruth": {
@@ -2679,8 +2679,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "cccb3d7cedd59730cf36fe910d8e2b9b477e4e99f2423a0268b7a0b4c5f0bbc4",
-        "en": "4f6e63d21987bfccf474d485d43a9196cc8b5dad77e3deaab0eda62bd168e542"
+        "zh": "4f703a4fa54562d039c84bcb78b6c88ba0f8dd877f1491d119bddd8d629e5d3b",
+        "en": "acbd048976d3f478f7e33712c44dde204910dc5500c5ab9fda05068d682bf7a8"
       }
     },
     "browsecomp": {
@@ -2810,8 +2810,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "85dc16abea65d2ccdf76306bf9aae94ffaf5f7c39fbf24d3f161c8c6d7afa84d",
-        "en": "7f5bc17231edea0bb4e9f73fc223d3a3285c7156799f8fe1d4be68409bd04202"
+        "zh": "3ab4277bf30b08b59bf7147a7020fd1e3152fbbce01e98ef10748faa57f066c7",
+        "en": "df9a36f47a626cdb6d22dccae5ba09fbd09ee29a6ad3c3c39737fcbfcb7a1d67"
       }
     },
     "deepresearch-bench": {
@@ -2944,8 +2944,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "3d4da011500a379578b474abb8c3a93525d60659e33533da5f5c4fcc155c0d5e",
-        "en": "7555197a6ed3c3f38b269968befe5608f32bc035e1270c3cb6392a216da68b57"
+        "zh": "9098c0bb342e2c58679281210aaac329206d941195a5bcae9da8aba7e824b599",
+        "en": "fa9a32e7f256d605f7ced689b01b7e699de3420c1003fc12ec8b43b00db1a8f5"
       }
     },
     "browsecomp-plus": {
@@ -3112,8 +3112,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "c06b6204bba365a88184fedc98f8e4e747414772d3689cacfd0a200a4fecf446",
-        "en": "4d6d2c4cff699fc2f45617c2c293548ff78ff4084b8fb4a4ad529936aeaf3dd3"
+        "zh": "c516fbd27b3a31b50aba44384ad69d81c99df67daec90c31c272bcf0fb458f3e",
+        "en": "67b8633a0a273dec9c06b2de8730809eecac4139d6ac0e03fa7f0812b168f9b9"
       }
     },
     "bright-pro": {
@@ -3249,8 +3249,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "87a41acbedfba24e531788154f10a7febcaddcc2b4455192317b6808478390da",
-        "en": "eb1dd800e026ef554cbf4f64bd5982fdfa27364b240c630c0bb99c7cc93ac45b"
+        "zh": "c8e1040fb4b0b76b4db4d382b9dbe69418436a6432af10500b3a2068092a40ad",
+        "en": "49fe13ad319662c04ac1d63508b9fbf5f8d1d932c0f71cb25ad146614629ac9d"
       }
     },
     "sage": {
@@ -3380,8 +3380,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "68bb0748cfe3fecaa5e4984ca7c820c89f4ee85b61e21cc02eb754fae4040211",
-        "en": "f70e5608087da5b700f81e1679ba94857314e6e271a915e7fc1edca33caf87c6"
+        "zh": "890fc9bbe1bdb78a2e7104077ca35c1e45bd60795e5767cd11bf43fcee4c43f4",
+        "en": "02eb4fea36402d1fbdcf1c1607908dff49f567650abe04c86a5d9797c690054f"
       }
     },
     "gisa": {
@@ -3510,8 +3510,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "5a817f2298e5aff581a5c6115d3994c92dd9705aa5f8c9917b817e662f55ebf4",
-        "en": "e32d1ad71f6bfb67d8ab17cf5f0922b46e7fac29c38a8356bea8fdce2f5d5da7"
+        "zh": "ab2fcce7e3d3d36f36de8ca2a8819cdb9d6f472b7dc3cd35f7db20f957e71f9a",
+        "en": "b41d68e41db45c06a232badfced8c5becb1d1c0d3016a77bc879d425df7aa8b9"
       }
     },
     "mtrag-un": {
@@ -3648,8 +3648,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "c3ed1fe7cfdc25bb02753289b384987371ce1087ddac11240e304367a3f2999a",
-        "en": "7546ba15be10ad0f9e40f05793b86dafc6012d9e5884daa4332486c64aec8703"
+        "zh": "0d0b4fea53f7e87b5ad33bd7e7ec8475e9fd0ad8b116f2b7ba9701a1e639ccb8",
+        "en": "9696af1637356762aa841552efa82688369dd8eb4beb56440159769bc20829e7"
       }
     },
     "gatemem": {
@@ -3857,8 +3857,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "11a57081291d1fc5ccaefe9c581f84b894a8086e1717ea61f51605d1675707dc",
-        "en": "5d4795dc1fe7b6eae2026fa35cd68cef322d8cf8504adef830edd02d1067d6bc"
+        "zh": "0d981f2a16e64fbd863d2fecc8da1ea8053c18b92dfbde35a8f86c583df88f16",
+        "en": "858f81f5f8e7209bcc6b82338a1fe05512c758b394b38be229e6a8dce3088c7b"
       }
     },
     "memgui-bench": {
@@ -4059,8 +4059,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "a43373855f596ba0f3133d833a24f292ea36133f16e559c4a7d92c952acfdc45",
-        "en": "f9f7cd81dc814e6b6e22d303b850ece5fd84d8fe77c7b8e1a2dd28fb09a2f84b"
+        "zh": "2f854855779ba973df1e28a0d6d8ae96a09d08824c4722dfdda75040710e4efb",
+        "en": "7b43aaecb683b1e94a1dfc4c0587571a57694c05cebd9c5651bd63ca2e02771c"
       }
     },
     "worldmemarena": {
@@ -4199,8 +4199,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "7403e649214456d6997b1414eaa72585b4fb271f209222ca1cdb75cde09bd5f4",
-        "en": "e77454bec66b9b9de9d0e937f5605a68030397efbe52aa71a42e2ff85dc74ed1"
+        "zh": "aade6f5222b93b34c49cbf810c199d0e670dda19268a9d1f630fa47a89fa0a7d",
+        "en": "2c82bcabd992543729478ee98587635e0ebb580ec9591671ed1be27ced534f20"
       }
     },
     "dynamicmem": {
@@ -4389,8 +4389,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "69c17a0e66d89d5d3c8ec562dddf9e2cbe97781deae8af86fc91b64518993c69",
-        "en": "2d7cb68d488221fc51526f812749d769bcda3318fcf7764f0ae0d400cf2ea936"
+        "zh": "c3ab66379e833fbef2fc7bc9a6aadbb3e968f5d8b90339d43953b77e2b71303d",
+        "en": "3fef716db3bd8b9fe348bf7ff34029e7eaa2dd66b27114bd1d9b2952ac9f3adf"
       }
     },
     "locomo": {
@@ -4563,8 +4563,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "35af2d29bd1ac7dbbabcb92966562d8622623ad93fbaa8576cb174e16fb37487",
-        "en": "1728b41220a7a0235d3b5c129d723c455db8a9fdcaf3a9fa642c17e8f0df3b33"
+        "zh": "a4e1e50e541aa57343dbf4691ea4f1ee319898cf9c421d29eeb1dbb355ca77a8",
+        "en": "03f4d5a2be731ee6ab3a76e6d0908b88c0770df98ccd74c2abaf1629a4001ef7"
       }
     },
     "longmemeval": {
@@ -4726,8 +4726,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "2a747e18bf059cac84cc309a46ede4c71d99260d563f3c238dc9d620ba19bae7",
-        "en": "8c6cc2570cba5ce87fac7948160e84787344f3d0c80049e93e1e2c14235f034a"
+        "zh": "d0bc233e50d7c55923c191d0f37d5b9d7454e9653b9bce2d13c1303884868f99",
+        "en": "8d9cff849a7569e767f7e58f792b34713196fc96a4a3f89f74b44ed7173a6549"
       }
     },
     "memoryagentbench": {
@@ -4893,8 +4893,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "d37a6e31e1fa12a68e916e22c5c7643f79e2425b19072b7a29b81750f3ee101e",
-        "en": "d055a6e033033d39253689582aa923892cb70d119d40dfdf98cdc59e17b4a41e"
+        "zh": "7d077a6b5f3769718a1ac61e3123bbcb283da1528c51465a91bc6ee62c7a1118",
+        "en": "ef6a409378ff986e4a17fcb6f0b61410cebad48c493dfe347c8e094b46a50457"
       }
     },
     "ama-bench": {
@@ -5097,8 +5097,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "72b2be10998880407a47154b440a7fd7d227226a8e00dfe52283d5cbf6c9698f",
-        "en": "689baec9efec7eb2aa0286136874b5f2ab951e274fc1f6a1a6b125db76dd1143"
+        "zh": "40e0809cad86815682f48f2efd41aff77bf4673af56b0ef5cf8ce3f43211eade",
+        "en": "67e97b7abc171d1c5204498442315891f3497dfbded65ca634fbae49b5311378"
       }
     },
     "longmemeval-v2": {
@@ -5256,8 +5256,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "5d5ef19a58ba282ea22a1a11b6c103ec16d45492bb919e2784322fbd21c45ad6",
-        "en": "b616f4822a82c074fa45ac4de5b523b7089fb4a81943f4d1f88fc658689c1ac1"
+        "zh": "9955118fcdae4bbd77823891249ffaee4b4559f7d582f396fe02a6bffaab8527",
+        "en": "f3c26edba2550c6e72dbd742f8dde0925e85d8a1cfa850268438165f026546b6"
       }
     },
     "memoryarena": {
@@ -5424,8 +5424,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "ba2186e78540ad04559b580e967fa65bb4d9ba3a80f7666162f899769c8d25ed",
-        "en": "379ef87c166368c07b14de8afbbf1270e33e630a2972fd0d75afc719060d6913"
+        "zh": "38a22e301423887568d43ba4da523ee2048475821f42883659fa1e1902e70f8d",
+        "en": "d8165c146ffabaa6bf52dd28e0d6ee86418be98156db367da8bdcf82bebdb9ff"
       }
     },
     "mem2actbench": {
@@ -5779,8 +5779,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "288f71926350e9fe609e68a8ff09a9df07197717bfac76a39952ff0e849625f4",
-        "en": "692e64ff4941f0e581d6ac0079bfee8ff70ab10c25e394aeccdcf7ed83c7be5a"
+        "zh": "f430b61065231e63d6cfa0cc2d55219228c59c9bb326438e354c3feb9216ceeb",
+        "en": "0933ff6519b5e7084e2d0521aef0fa3734aa0770abcf68e294e41aeb8c908beb"
       }
     },
     "agent-memory-bench-coding": {
@@ -5997,8 +5997,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "5c5c0ebbf74fdbcb57f1ff0005653ec537d13c3810f73a9abb1f7bb5c5ba7ffa",
-        "en": "519750e09d14881084339a5f903661a7d8c0b3b43c2e289a7d1d9053e6c36e86"
+        "zh": "a7060be52c2c8fd7294ac63549ca7209713ea49793a87ebdc48c213ca9766ec2",
+        "en": "31d2bbbfc12b4c3a1921f0dfee85114930762ce53c788ebe500a77e256a8c52a"
       }
     },
     "memtrapbench": {
@@ -6200,8 +6200,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "f5b460a24d4a5c19fc2cfb2997de8146cdc994c8bcf2592dbe8777a168b6430e",
-        "en": "0d8924fee948095e5de24c8d80e37ed0f1e6ac9446090d5167b5d49d2a338114"
+        "zh": "ac49fce477c6d8d490aa1c3b759c43837f201c117ba41d0863feef39e6ad5cfc",
+        "en": "5b59a6157e50bb1412055bc99fce0feb08196e2bcce2503fab5b5ae29ccf4a1f"
       }
     },
     "injecmem": {
@@ -6392,8 +6392,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "30dba2e3bc5e1e4e1a084b96f14e97c40137b6ef29cd4401c100dd751bad613f",
-        "en": "0027438035a1c9d40d769e2e38cff944bc406bf267f7c234dd157d1d8f882025"
+        "zh": "9276d03c07fb93cb11b2af0a24891ebfeb5ff5382fcbe8130f62956f188de01e",
+        "en": "dc7a19b060a427f4af4e362673692151d8de13dc781cf3584f80a07407b7fbfc"
       }
     },
     "authmem-bench": {
@@ -6569,8 +6569,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "09902a350490add4c1da7858b8ff680700f6ec71a7723031458570df40e752da",
-        "en": "f1354ea4d8c4b45d4d2524b49519d595fea89ec65bf9b01bb03cb2d4cc58009c"
+        "zh": "02769ff66b3e044c12533325edd8cbfe2ae68609b045a415b8a6d78780bf30a0",
+        "en": "2bccfc1adda25a3dcf1254cd01de2ecd9fc405e3c784653524cac94eea116885"
       }
     },
     "pm-bench": {
@@ -6751,8 +6751,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "e0062a986d42c64f8bfca7c1be2c84f981d75fe8ef078367eb8c0672ecb526f4",
-        "en": "35970a148336057cc99ae511830ade5b6f3509b68840dabec13d3329d30b1c46"
+        "zh": "82a29ee6bf7ccbbab0602783b92830d7e3cb0d9ffd6a57c40993fe2f1f650a4f",
+        "en": "b124da4778d22dd9bb001740e8b2c89e43dc199e24de048e003a198fffb1fdb4"
       }
     },
     "eal-bench": {
@@ -6950,8 +6950,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "779811a6aa75299da3567a44e5f338d8fcea0d8268f3b2f4ba794b4b638fa6d8",
-        "en": "d9c954a1a223bd1a8b8072625fd63892bd0ce11f2bafe63cdc9b7696fd479098"
+        "zh": "21c3cd3363cb111bbd8f90d25f20242267736164938fcd1ec8e8c2af348007f0",
+        "en": "0664bf974a92895557d5da2943f217d19fd241cd65b700a6ab920b54ba9afc57"
       }
     },
     "spider": {
@@ -7062,8 +7062,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "6e6429b882eda832e1f8a6cdeeb7854b31d0766c54898cc4bf43710f2f4dc170",
-        "en": "06fbe2bd6b2d089f0b54d8ff67b5e01675d196447ae849cdc1c69328d13e394e"
+        "zh": "0e746b769472f4da8517f2ae85f1f09b0076fc9c3bd869dd28ae531aba07fc88",
+        "en": "34c65422e64d2ea529df6dab39ff1570ec2a76f85bca85a8124bca0f3aea7112"
       }
     },
     "wikisql": {
@@ -7154,8 +7154,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "97ff7ac4eeab8fe7816bb91139611b96aeb999b6f432e5d2b7b27dfdbd2177db",
-        "en": "92ed4c0316aafb0885a8b57ca7a6795216ddbe83b6d3d8a194e4e570c42c3111"
+        "zh": "dd0e13045b3a0aac5b6c57b32e90ad76965796b4c31f9a6aa2b81980dff7f2f2",
+        "en": "7e86d8057c4418300250edcc4f161aed67a9be1533417e967590ad4349a02b6d"
       }
     },
     "bird": {
@@ -7238,8 +7238,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "292bfa2e5477b2fa35fa43bd5885c9c28f75c4535afeba06d11003bc29c62249",
-        "en": "4d15a760fd397b7957d3b01d48f830e3127bfe555b982d3ca2a06f041bb3b2b9"
+        "zh": "a474b58c4f99a21922e7e831947b6a2c8a2f653af38764ba1a4e0fc9faa94fc1",
+        "en": "9cc1453a26d21d83e6594b8540e5b38c48f88f359433ab341e974eaf4a26f95a"
       }
     },
     "ds-1000": {
@@ -7319,8 +7319,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "72390ea9bb34bbe6338d9c8f97ffbace1bb84f5baa8ab885c65d20ef46914330",
-        "en": "55be61d0960797567a60db9df318f2d30a087c7c4248f141aa90ab38ebdc5b4d"
+        "zh": "6e7885faeb6b9d92574723a0825e656585aca9e166700d911a5699d5dabec42a",
+        "en": "997be5b9efc4452af649ba7908a31531f84ffe321b3736aab8d2e117c7541859"
       }
     },
     "kramabench": {
@@ -7402,8 +7402,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "1c0efd2f3262decf3b8ca08c4fb621ad59e513c89d36954bfced6926762a68f4",
-        "en": "a6f7bf9914b22e2d8e6bbfbdc8213dd3477402ffa0cb662f2667a8380211f986"
+        "zh": "b553418866f3ee489498909efd6aeb143b17b939c4e4e8f9e60d5b8676c94fe0",
+        "en": "ef625761bbc4ea6023457c3699d8a573594b9c9d7436057dbe63e1ec65f6ba86"
       }
     },
     "dabstep": {
@@ -7485,8 +7485,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "184bb0005bfb29981f2ed687451f017bb120db580e0d4c74a284144401fa6aad",
-        "en": "558b22cfa4ae2bb9409ac1fd50f0edc8be16f4a21877f80eaba575be934b063e"
+        "zh": "5ca367f66dd0cb31a4b786673176517d8237b8c617c806c1986edd886a9c9bb1",
+        "en": "0e76643bd9985d4ba1f5b6ec6aba60988091ca0c18825f50ab34130a8c223131"
       }
     },
     "agenticdatabench": {
@@ -7568,8 +7568,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "57f9792816995a208a0a0b4ae984dd7f8bdc2cf2e02c49866616754f5ddd3ad8",
-        "en": "d5247d946b292ce32c01d8e860122c39093db394f21066e241a0437fbba2bedf"
+        "zh": "e22bf94c8520697fc3c3f293d839cc5b07ab4cae438613b77af7c5863af32680",
+        "en": "165282c84bdc8c2897e3f5b5522edc00bd31296e64cbb02e68251df40d8d736a"
       }
     },
     "data-exploration-benchmark": {
@@ -7653,8 +7653,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "44e347ca5ee155f18d6e304caf7235fe8f0225ca8f943416339e211beebdc72d",
-        "en": "76163c6d4f4086e19d8358fe3141a4f4be5f1f3620b0fe86d14651ef3e8817f3"
+        "zh": "c7fd82be48d26878eb51e1afbc7a4d25dd61469c5803d1880ae1c9ca271a1fba",
+        "en": "394ea13d1b89b81507c4f7c430d66947c55f2d334f5160437af4cc34af18e09c"
       }
     },
     "dataspace": {
@@ -7738,8 +7738,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "7142e77bb8b68a8aa6107c93a63f06c5fde893899d10b064ebebb0d907c6f77c",
-        "en": "0fc959e96ac479dbd079aa48f30d654729596d1476a758fa852261829e5e9e45"
+        "zh": "a9c7ed667991e6763b6a7e1524408055df4cc19b352b2594b7f380e62d13d6a8",
+        "en": "54ddf69a26020d3d45308cfdcf118414e16f1a716bf3f8376efa910e9257fdb6"
       }
     },
     "irts-toolbench": {
@@ -7824,8 +7824,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "5e42c8b751ad5e7a333cbaa58469b648daab40e6634db773ebf88da442f0a5f4",
-        "en": "9af4d5e0cb115d4c2e3f38a789bd1cb0139953e90b9db5d9b15ff4f223394afc"
+        "zh": "fb9007a7ec2531eebbabdc47a71694b8f4cd9affbfb29c61bdf6ce80a2b6b503",
+        "en": "dd446657c5f11ae0d3aa2c1c5705e6c84bff10db18143d49a876ac776310d043"
       }
     },
     "datascibench": {
@@ -8179,8 +8179,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "577bbe552cf624576d4049f96973d5d5006876ab240198f4551f4f2953f3d3b4",
-        "en": "dd0474e21f37344e094bef8d759fe6d9f18d4509a1f0cd7b269212410412bc0e"
+        "zh": "991290a5e2e2dab524df7ba20ce8ae35d601dd539d9a945510cadb70f375a269",
+        "en": "fd3d2a60e759e8b6173d34a74bfdc58420aad2397951a14ae23bf60277b215db"
       }
     },
     "dacomp": {
@@ -8298,8 +8298,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "9e71a1157364639ce634981ee4b54ae4aeb3d5cb4045f3ba4afb058244ad1d78",
-        "en": "d1b78e3d07289968066426a22a8c13bc59251b21965476acc9bfb0c0bc65fd43"
+        "zh": "06b8a23005a4f4623a1067bb95aabc317a6d3b9bf4f3dfd4f2ffebc9ad9d8ce0",
+        "en": "0408be145b804d635ddb28067e000eab17005bb7394b6d0dbb0738e3558e6967"
       }
     },
     "livesqlbench": {
@@ -8376,8 +8376,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "3c76f62708e3a8b8e410b41ad5977720a5dacd4d86166831dbc0524e3524b1f7",
-        "en": "74a4c4490b9140e30535ceff24f8e266a6b69b65b5f9a43f118e58eef1781cfc"
+        "zh": "1301b5915803ba4c2b86e2d13d1f9eff8202ac1a4a23488fddb94a7cc995d28c",
+        "en": "21e843fd375f4a2f7cb8fa0cfbceaf621eef16d75c2f07355573f289dd4e9b15"
       }
     },
     "data-eng-bench": {
@@ -8424,8 +8424,8 @@
         "en": "Model-result gap: the official Harbor scores could not be retrieved, and the pinned repository contains no model-result rows; task counts and example configurations are not experimental scores."
       },
       "note_sha256": {
-        "zh": "f23bf2560121bceda878717c04bc67c46bb964fdfdac1d57be97aeb4c2d77434",
-        "en": "45c1638c6177921121256843b32140b5b1db58a9b4181bbbd739477c1175d3ee"
+        "zh": "64202a59e64285ee88bace506528219338f2bafcbf8c50153c535b6906a38cdb",
+        "en": "bafe3b9c15500ff8f952dd967d81b031510e0160cae39b263579af5be621b70e"
       }
     },
     "data-agent-benchmark": {
@@ -8547,8 +8547,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "0886023913f9f12a1120578c7a40cb14e753903c1148db33e93fffac0813bbb0",
-        "en": "936e9ef4f670d26cf21a3ee93d0afb95cb7d84ceeaf7f9893891b178c7488e13"
+        "zh": "241b8522b06fbd42cc82e26d6538e93737844871d5698c5ccf83921e664b4eef",
+        "en": "03edee4d663e58e24f5098a3e8549876733a341bd6369421a94e5faaa7899545"
       }
     },
     "dsagentbench": {
@@ -8662,8 +8662,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "88255dc1f59dee1953544848d671e842e7013e43ea6cb77245cc2b1176e06afe",
-        "en": "a4bf5c22b347db750e7b693c770c4a4ff317676bef2f904fe83af69d62e80eb0"
+        "zh": "16f7f0ff51f87492860b54f0494931eb0bd25c8293b47e8820669d8021e23b5a",
+        "en": "4b7897c87d2f90fed653b55c445cc5f95025545df334c2c59d68cb582196449a"
       }
     },
     "warehouse-reliability-bench": {
@@ -8781,8 +8781,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "ba7c02526dcee864b788ac26fd3787ec2a611c158acda1a3b812cf0ad1100b72",
-        "en": "69285657d621e0bed9fd552e1a5adc2a39fddeaa8ce0442579410072f43aebf0"
+        "zh": "d12459387a5c87ebc79dfa91d61267826c8185be433673ea8f78ae09112329f4",
+        "en": "b70225c1329c8fd40e3ba24549651d8be0cfd300c61a1a79ad742ffd01230716"
       }
     },
     "dataclawbench": {
@@ -8866,8 +8866,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "5a5d8331120adff6c7705504b293ddee4c0cee70f462ede4a5c5b27b89930fc1",
-        "en": "fdcca2550c091af6402e3b86d083a2f3d688624d77e2bcd9b910dcd879603f55"
+        "zh": "33bd27600c37178b39882a93ba030fdde187f70b006fcd163693dec73578f813",
+        "en": "ccdf12f047c038b7744135ee2556464ae35b4cac027c771a1ec55e5da13358b0"
       }
     },
     "hybrid-deep-research": {
@@ -9023,8 +9023,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "49cb7ebe5ee946f655310b5b906f99ebc491cd10df7a9403f2635f4d80d647fa",
-        "en": "78d945df2c737a80a3dd8a6d8dd2b8fb733bad184a8513aee14da73b2164dfe0"
+        "zh": "188337cb28b54482457409e622afe5ddf5e8143460576c5ff702dfe3c88a3f7b",
+        "en": "c7669df3c69ef16b3dfbbaa610bc723b50bad1143c23decfd9d091c98041581f"
       }
     },
     "di-bench-data-intelligence": {
@@ -9266,8 +9266,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "984bdd9b4acdedd05b4f0b76c7ed62f6f69222b38ba02bd9add777fb9a753583",
-        "en": "28fb97cdb7b267da9e99fe5b5842ae784ba8680c07242133520240f66322cb11"
+        "zh": "0cab3b4933feebb96ab9d2126742ef285db81971efc38466f4d5c5d65eae4869",
+        "en": "ac8171b3941231a1f44c008d5c40a8254e4e900c0d6b656dd8ab76279ae3ac28"
       }
     },
     "mlagentbench": {
@@ -9360,8 +9360,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "9e9113c6ecb42ac784aace7759e8c7721366c8d70a2848ef0542e83067a2c3fb",
-        "en": "d62cf58cff7cc6e0352880940397b34c46e710e63a03f8922f42e9d098072d8a"
+        "zh": "1fc8fb15515ebd1a1a15ed8bb193b795203601e28167e690e7568aa3579f1043",
+        "en": "a89da10e17cd240efedbd3be023fd430edff6682e23b9cdc1dcb693788f64d61"
       }
     },
     "tml-bench": {
@@ -9444,8 +9444,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "ad6b5ee31a39e2e87773bafc74212178f217599b1f627ac3b3974b87f0d5432e",
-        "en": "05711b613c634c12de03c5b25129f42bee4df970000ec0a1378b50a23a827a36"
+        "zh": "38e54eae6eda5af4ab8cd56b13b271acc8dfaea581f69d1c19d673c7fe95c4b0",
+        "en": "58217701f871367ead725f6ae99c78dbc7cb912d0ac2c159b0566d929cfd3fb7"
       }
     },
     "mle-bench": {
@@ -9528,8 +9528,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "ee2fb76efdb927f6784183aa0ad7059da5e19b6cde2c798a63574fdaa9514a35",
-        "en": "5c95cefad6c34430d8d8b30acc6c075818e9ac840e029f4e81f68db79315f398"
+        "zh": "4a66b097ca05e0b69f1290836b2d1825fb570bfab968abf6c74c5d231c991813",
+        "en": "77b6fa93508321c32a5da12e367623b611aa3cc5158fc6704fb646be7a307a8b"
       }
     },
     "mle-dojo": {
@@ -9693,8 +9693,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "2e25501c3f2266f69b56c6d7168b383f5b8fefb1e0654322e9834a3e7da4ff3b",
-        "en": "8829cffd223f439cc040c8497557ec47ef771b7a552136a9f7f4da3acc82c5a2"
+        "zh": "a31205674403435fb9a90225259a0f0f8dac5b8eab5d29747857a0496d8c6428",
+        "en": "f8a4304e85990d0147f6216f70cf13dda0984ce9bee6cc6ecfd341029e1904b3"
       }
     },
     "ai4ai-bench": {
@@ -9789,8 +9789,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "a1825736eb83f8f666e2f52145623ef7c10a409103bc52089a97aa92479a86b5",
-        "en": "12f78a5c41a3fbe797410649133bbd9399b7078984ec072e8c01ea8da17b16ff"
+        "zh": "84b23b80222caab4868e7fdd3b018db07458b440a465fe15d857b27d69e7942e",
+        "en": "59406a18b8831851bee4701d612200e6f4ac1ea0fa2599c85c76b90daa36d74a"
       }
     },
     "dare-bench": {
@@ -9883,8 +9883,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "913550caa7612958f4f2414786b63cd3f98f556848f0d882d5c24739751be764",
-        "en": "30c5bc81d1672728d721b7671d5ed50b994f1bcf98de1b913ad9847ff9c68745"
+        "zh": "117639d16dc6f1ccbee9a4b8cf5c5bddb0da8d07edf7d170cd668f6b8bcaa43c",
+        "en": "a5edc445b17f6f65e6b72827451b65a567b86ae7b946338210d3e894a70e3361"
       }
     },
     "dsgym": {
@@ -9967,8 +9967,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "53cd25b6e9ef1b22b2c3edc71ead64bdd2254a779e202982b76f31bd1bb8408b",
-        "en": "2c97aa8fa0abb18c422971d8bb4dc89dbd8a96a493f4f85bbcb76c20a22a3532"
+        "zh": "9891437699f9d33a03ef23ad76e24d189469e85758e532edfa587cc37f02298b",
+        "en": "c948b50847ecaeec528f30e70851397fe3dfcce7cfe1c1d9cd18bc1644036ed7"
       }
     },
     "causalds": {
@@ -10051,8 +10051,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "231b9a8771a178616fdcca1ce99ef9a720d787d8a890eb4837d0995d0ca97e51",
-        "en": "34545788420a15bdec60b01adf2017c2d4867298a33696669c721c4db415987b"
+        "zh": "57aa81493759a1952496648583cfcd9bfae19db04b4f9d0cd166bdbcce98b526",
+        "en": "893243de7ad3304144eba9132808fde2e3f43c18238a2c032b6e841485bfb1c4"
       }
     },
     "statabench": {
@@ -10138,8 +10138,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "218c020a24f5500d9f31b8e72fa7376e4aad11797bacfe8dbcba6d7659c1c1be",
-        "en": "c55ec403df3b863a41d3a6463b235e9d6d2794eb4b476cb59c95b85696118e10"
+        "zh": "b69b1cd08408f5d3d1fae2a827c1b75178b45f51d1df72bdf95ce9570d957f85",
+        "en": "8ca92ca5ed76231ff60ad17d97c5890a4b366189c06af588aa8c6896c5f7ac2c"
       }
     },
     "statformbench": {
@@ -10306,8 +10306,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "1bba41b4aa4aefb41157a371ba315089605dd300e3e5f9c016fc72dedac28da1",
-        "en": "c1268d21b89b242d7f416311b87cf9b6d6f8834f1a9fd52069c105d85cb26e24"
+        "zh": "580658a8b7bcab23ea2a6837bf73b3c6a2636c8383f47fef0898ee437568aa55",
+        "en": "48cc375c0f1bf38f62fe56dcedf91fe290484b24c7064872b1062300e808e8a8"
       }
     },
     "dsaeval": {
@@ -10474,8 +10474,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "e96b3c1eabcfd3dbd82d3094ac65007646a4b79768d43c6697ad7c068c049f1d",
-        "en": "293507ad6a78b19d21a0de76e34d446d0d841032e116cf741d75cecaef4dfc2f"
+        "zh": "c3ba97e0a42040d474426011ee576d6c93d0cc7db7d3a64cb90ccc4d12e763f5",
+        "en": "2e8cd8936f7fcca97e8a5ec6cf1c3a7018d2be5c37a50c8ea5033b3e9878d8b0"
       }
     },
     "agenticragtracer": {
@@ -10892,8 +10892,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "d5fbe7d99b8c911f05c07eb2cf6520a454299b59eb6f44da1f9d6ef4fc057767",
-        "en": "28fb6b795f74931e061b31fd54e21e8baf153fee9195173dbd7ee9dbcbc445a3"
+        "zh": "da0014bf4465c3648a253144ad1b925632f94a3b48d65e3fe0ad7336ce88ffa8",
+        "en": "d905c53367e7387dc470250176c56bf64960fdfd5dedcd24ffde70deb040aa24"
       }
     },
     "lit-ragbench": {
@@ -11149,8 +11149,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "749bd1dff479a94f872fe8dd46faab5b52047bd00a2779c7685f2f6db0e8c497",
-        "en": "793a92617b2e41ef55e0389f86d2e0741bef45fd0cd060bc1b51ab9070edfed0"
+        "zh": "ed0834121fbf921c37fe95bd54edb02e9c84d479972bd3e08fd3f063f7c373b0",
+        "en": "8355f95938fd0a9b94ff1c8bd80318a2ea768f62d5e604ea87d324fda3fbb89b"
       }
     },
     "mudabench": {
@@ -11442,8 +11442,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "452c063e8426e319404299ded188d6d9622f9ec448a53c63978f1e254d83575c",
-        "en": "d5200a49891793a248a659ee0967ab9f8b1ca5a89d7b22bc87fb8b4d271a29aa"
+        "zh": "9e9128afbb68ceca22f284472ff237a35bba096959c21ad84380c59702ed7327",
+        "en": "fb4fd1a7658d8db12419a48abd2d462ea6617bdbfb1eeeedece2daeb576dc535"
       }
     },
     "autoresearchbench": {
@@ -11572,8 +11572,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "57a7f1682babe6d59f6cb737e029c85580ff6005bf43932c6c89615c77898b8f",
-        "en": "0188992f660d239a675b65946bac2e33cc2d7c2559d46f798e98421d14759061"
+        "zh": "0c24904d532c2ce47533c55fc4d5fa479da41ec7ff176b5269571b043a602adb",
+        "en": "41bbca87026bb68c70037f1f68fa611a49a51426f9449ef1728d988e00cfe5d4"
       }
     },
     "livedrbench": {
@@ -11890,8 +11890,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "03682d58b5f5cd36ab4f31926fe284eb3817e848c4ecaccab2e08e258538f6d3",
-        "en": "383d1ad219dae534916cd74529626bf248faa7a5da9e719f84a74f5ac04fe944"
+        "zh": "1fd28d6cabc4b0f16c7deb8241bf00f2d3e36d62cc8f86561a19834aadb2910c",
+        "en": "e0c7af742e6575569aa7e4b7590b94c8d48118ed625f4f13ff69276bf8e4a730"
       }
     },
     "browsecomp-plus-cm": {
@@ -12025,8 +12025,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "bc5897701c1e50c3ac5ba654104f9db1b5903ccea01d41bd8d8fb4a1ddddba06",
-        "en": "3c214cde50d5c2477524805ca2481cf342ae5aa07c8dc8f5f8c18aedc4f729f5"
+        "zh": "080ab6381fecd9adad1fe3013e75095101537ded13a082fe9f6ac582d5720f8f",
+        "en": "bfb199bd7af180df224baa90ecc1afd6fc1f5db6c9ba671dd3d19c4731256a54"
       }
     },
     "kbgym": {
@@ -12162,8 +12162,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "2e26e2f487fd42b943a1bd55ce69a5f8df5a9417ff0c24375e8f2b235cef47e6",
-        "en": "6e5e9424e330075da528f188fda7212e7624d38fb118eea1ddc21add28df6cf9"
+        "zh": "cd37adb05b30aa71ccad176a2b1da3b3fd02f44d6f86de33298ff4851db3e40a",
+        "en": "0c9846febe6215391510f6c93874bac7519bcbd025573020ae1a7f90caa42b68"
       }
     },
     "snapshot-compatibility-audit": {
@@ -12300,8 +12300,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "beb4bd50ab8c720e88fa45f70fa441731955ca946faa35e17d45d30758e6ec14",
-        "en": "8d031a3834128dde640758d8e2653aed4584a6d507e772907f3c1f2a823e5efb"
+        "zh": "042e949545ac34d30a0c4e8ab9b01f1095e0ff878b4c1bf0f29ea94fd3f0f44e",
+        "en": "06dca3259a0d837315d509bfec1d9831affb96153d476b00b01ba19e29765b44"
       }
     },
     "litreview-arena": {
@@ -12482,8 +12482,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "d3d7136654c13fb11944f79b761c7855fe0fa1cb23ccfa43c94b7a6d96f823e0",
-        "en": "030fd9eb8738db1cf8cd09392716cc586a6aaa8cbc4784c1fd915540eddecf24"
+        "zh": "907beb24f0e7e0a8077a4528062fcaaf096e0a4e7a1b1214e9789a0e5202e75f",
+        "en": "c60c4666f1aab773e26b15566ddce432dfb9414677ccbfd9c2342081f0360122"
       }
     },
     "rag-collapse": {
@@ -12616,8 +12616,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "4d56939d5bcedd2f28f97fb9517186ae894951f932983eb39098923810607798",
-        "en": "559478efcefe94844b9512e7d8426a4d61a2a9d8406ec02ebc1b66d574f3fa2d"
+        "zh": "07abab2963dc6609889894bd163d90e2b40dc1092796748a7cc6cb2f79acea56",
+        "en": "43f54258f89145446cecde0d6596f78f218ef990a7b734565ed5ed3c095b5ea0"
       }
     },
     "agent-retrieval-bench": {
@@ -12800,8 +12800,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "fd3a8c7c8dc1976fae12efefa88818b617abdad4f5a114c006d23beb2446ac67",
-        "en": "d3a90ec9adb322f3e9b7aa7ca924b6d763c1ad9f0d25117046778431bc19df6e"
+        "zh": "1f048f00d392568da250d4523fdb9f0f2012661ae30a9dddb8f2ec9f101fb890",
+        "en": "958ea6161477625491386fe96515151fd78211e9a6e7f33436a8dfe936867917"
       }
     },
     "q2d-web": {
@@ -12932,8 +12932,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "d74462ee27506411bc9d823526731a67f06fffc7ffe301411c61a8cbaaee3e2b",
-        "en": "93e17a536d6df827cd10f4ead5566e1614b593f8501043db584e825274273a4d"
+        "zh": "29078e4e13d4f8492ee72825e19fcca1c6a6172d3ce978319bb4e2a660de1e94",
+        "en": "456b60fccaaafb5d3aa19edab908956c534d56c209435b6123655e1538d44289"
       }
     },
     "crossmodalqa": {
@@ -13067,8 +13067,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "5f2836d63c4982039f969eb40f0d097e0f0803741f04afd908dbcc088cedcb19",
-        "en": "fcd9c6eaa02d0b1a40d77fb9f2b2c5d403c592cd5d455fd0a0bf0f492b30ad05"
+        "zh": "4860c8379ea5555426c445d51c54eb4a7067d9f5b00a7f87e8a754ae8b8a58cb",
+        "en": "5b698628070d0c638c2c31aa3aac5fdb49b31fb4c36e970c88c2c47e69297d3e"
       }
     },
     "muses-citeroots": {
@@ -13203,8 +13203,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "00a8c724088d57490b19ae075efdf38cb9fda09b8aa580f5552c2d477ce857cb",
-        "en": "7ec6791e2abaa3f8ca264af986dee7db8eedc5a688875e507632813402aa227e"
+        "zh": "b1d114944cb6927aebccdcd70155b81caa8c4bb1ba3dc0fe54be92e63d4b976f",
+        "en": "c28c4155b4c452dd90b328bbc61a2485bd6e2bb93f6679cbbbb9ef475bd9f1ed"
       }
     },
     "ontologybench": {
@@ -13478,8 +13478,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "d1b75c3d1da90690a30281cead513a7c995f8a1db2cce64a5e5ba7936356528e",
-        "en": "12563d96ff602d29d480d5832de20b26524a9e510abe4a8c77918785a7e32c1c"
+        "zh": "64e2a2214d8ee1fdf3b686cbaed061a31a0366ad618d4089b24726d372eaa70e",
+        "en": "2ea0b8ddaf8f211744b82b7032fb8b26a82b918f165e08211e2107c53e2ce0d7"
       }
     },
     "chemclir-bench": {
@@ -13778,8 +13778,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "6f46c93863ec2420a6159ecf708d6f16e73e05e34f37c2d50e6ee899b46fe9c8",
-        "en": "3d7c7303b6b5d6b3b61d02bdbfc39a2f29f59f4a113a248a2222012168ad2e46"
+        "zh": "71b3a276a8d3a5089d102a798a94bfce5f7bc513f9d192a4e7febb8428e7eca3",
+        "en": "b48e5a24d8c77ee76bb8131d8d27f6a9757de8c6af345ea0998a2dcd2dfdd1ac"
       }
     },
     "icm-bench": {
@@ -13982,8 +13982,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "be2cfd4ea7dcca7647ab3bb525dae6d6930ec04e8b4129f185251c065b44cb07",
-        "en": "9b2e510016311638843676d6cbd8b5cdf1662be0c98e98f71f299439b098e196"
+        "zh": "08c4836608ed6e3c1c02c0c5c916b8284de371ef3cddb30a71ab872fe183fc83",
+        "en": "1ac10c44d3e2f3d2df6c71c4d25b4aa54c3d9db9211a5040c5597eaa3ba066c5"
       }
     },
     "memsecbench": {
@@ -14187,8 +14187,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "15296cca20d0a3ee2b6b524a12bd26be2bdc25a5f07f8ff33f09848828b6730d",
-        "en": "743f9801dc5be07bfc796351696219e36fed0b90f85fe9642a6094573d805c5b"
+        "zh": "8e9216fc48b926e3e15e7458a125d64e78b3661927779d95185cc2de87017902",
+        "en": "1b75d34c72c5290f46e9a615eb9b9d29743e445f4d4807934ef46833c67e38fd"
       }
     },
     "dolphinbench": {
@@ -14362,8 +14362,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "3bf24e1495e506a09f1bfe79e7afca79cc99a81d4a1576cdc09fbb65e9663e2f",
-        "en": "8b06ac792ad3939bcfa14df0a9e5439cd573e7dfd96a9cbadf1ebf26b3abe0a7"
+        "zh": "f50c6f183a9597a6373f7bc0399da61538c64b53a467f9094d0b4d06d6decef6",
+        "en": "9da290fce7d70552990d06d9672f48b2977a0123a508efac7b6934460f0c9c7d"
       }
     },
     "memcalib": {
@@ -14571,8 +14571,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "0c834526d2fb8c3818341918ea6bcef689e7e0cc7fdb82f47b1023f31cfcf7a7",
-        "en": "112b9964e38914a16d3e4fd1469c00cf7e022538963d651d8184719c08cd6fa2"
+        "zh": "f709a5405d0e4607310734abbf06d3a10bd9e97c20fb7585f972a17899aaa16c",
+        "en": "fb120450619b59da07b1be96769101ca05d4111c79c1333d9d0012269b5e6680"
       }
     },
     "locomo-conv": {
@@ -15054,8 +15054,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "06abb7c19ace59c95aeb94bdfe9012b9acdb4e2b930fd2040b346988e67cfd24",
-        "en": "4084355a4cffa82b72b659e77c88245f5fc977dbb114ab61f4ba360be8e043c5"
+        "zh": "7eb777808ffdc2d28c723a6d89c7672ab481a8b7841ee123c0d588762aa1bde0",
+        "en": "3ed0aeaa3b37d0063d308dcc3594b2cea814f366baa4962128a1a89829291bb2"
       }
     },
     "compaction-cliff": {
@@ -15493,8 +15493,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "7d749bcd7b3d3fdc18bf2f016a738a222c6ec3e04067ea50554d0f3e6be68671",
-        "en": "353e4fd8a8628c92fd790942b056a269d36124f1bb3f9acd3c1264cf3b0cfd09"
+        "zh": "29d0cb42b48c5dbd31b98ae5c982b311b41eb95220881fa692133cd13a0951b3",
+        "en": "12efa329e1bbfa6fbb256909f87aaa058e85c4137bc6f9d915a2533d17657f19"
       }
     },
     "membench-staleness": {
@@ -15916,8 +15916,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "89e48442b6a4bcad522923f488b18e66da725654fa1fada993fd382ebbe54809",
-        "en": "5ba95df459036ba8c8f0644fa6a078b44a0fbfe69521a95618e032d8285495cf"
+        "zh": "2bb90e70d50fdf171ff1276f8e3191516c5fd3c63cb404c3d915a88887013c2e",
+        "en": "41ccc83786ae5807f072663ff88452de6d0d5dea1eb171862e9989fd077e5045"
       }
     },
     "mpbench": {
@@ -16138,8 +16138,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "029c98f4c2ba2d695b3f5f4e67ce9407f682dafad166360532b8d798396cf985",
-        "en": "d8f2da82d23661b0f2fcdf7489bd6fa20fc0ff859f871db1735953fea1acee17"
+        "zh": "d79170cc9e4a815a0c70ca3cb7e6bd7fc44883c6eafda16c18c9fda8765d5dae",
+        "en": "531eb5222d6b60e1f8fb8a0ee31aae4fc70f6f7e8cde50da29121e9c849c3a4c"
       }
     },
     "membench": {
@@ -16232,8 +16232,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "c96798e6cd7cd723864c3b975d8953782a6be18a3ff7e68002512358b39a5bfc",
-        "en": "6e791fe958c3054c209a3da43337ac277c65f66f57bdb77f2ad939da14e08e6a"
+        "zh": "3a3686911a853be38c4bdb51a60ccf0c83408727339fda9c4d3bbf8c14b26690",
+        "en": "157c2c47374d080703b663fd5cb87c7377f4c0baa971423bf02e97b6281e627c"
       }
     },
     "lifebench": {
@@ -16320,8 +16320,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "c265e9766f436de1087ec444e80cef5545378a2463a0de5c93e34c4532e2fde0",
-        "en": "9fd29185b57387b1b503db883e01973f562ee48c6117478b8a182bd0e67ee2be"
+        "zh": "3c82abab71b06f8d9c81ef36c07aa10b0c86d81d32c0fd8eb31d42d9f5c9726c",
+        "en": "623c05a7c39cfa6fcdd1bb2036e43aee8fb7ad5a7cf162286237a02a2f4864fe"
       }
     },
     "beam": {
@@ -16414,8 +16414,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "662d49e931ae2c4dc3887d8732396d6dce4db5e560f20955e06737a5877e6e75",
-        "en": "62c4a36d584fd48d47baebccd0030f8a5f118c8bf8a17fe47a806efbd6c5fcef"
+        "zh": "a1c04e4d09638766c19e27b9dc989641c72ead6b487e0db6974fabb02f7caed7",
+        "en": "e179d700af92672485f4593b69f03885baf07741cd799d7cd59441650f63612d"
       }
     },
     "lifeside": {
@@ -16508,8 +16508,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "7483d36e5fcf6bb2f6970fa91e22297ef2514f07fd1c0e048d7e5b7372fa72b8",
-        "en": "f28032874c61ee51bf6b04907dd9888a5e5e5992f7eca59a9407ae4078c11244"
+        "zh": "acee35696cd4fb017ecf8a7ea6034082534440b1640b2f571b95feb946003630",
+        "en": "9812f08a31f42e3479b6fae69d1213ea510befbd5caea2575842a36c23686d0b"
       }
     },
     "locomo-plus": {
@@ -16787,8 +16787,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "8713bd81300de5be88b6715b754f8af818c3d53c22e32f9e3af315986166d77f",
-        "en": "3a10cca59e05ab4f71f167b9a4cf7fd4c10d2a7b5d587f8a5bb7adac6513208d"
+        "zh": "f6ec1ea0fc03a6610aa3d61a91c58aef58492bdd8370392cd9cd9b029775365d",
+        "en": "c634243eac216edd16dc1e559d9203c9c489f32d1c1dd94ce28887ee166748e8"
       }
     },
     "realmem": {
@@ -16878,8 +16878,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "e19da80d70116a173e493b2dda089e000c697853f013a6c5af74c9b515b3edf8",
-        "en": "f89bff5b725b01580d2ca8492a4d83ba50f18b8a01f4894f29c2600803244f42"
+        "zh": "3d21ddebec7a57e1793c71e1f4300187df37646eb28b037a04d4697db95f01e3",
+        "en": "c4c6358d279ddb0c6b25eca9bf2ec4c90d16e6c7e6340e31568731f4d7a0e47c"
       }
     },
     "implicitmembench": {
@@ -16969,8 +16969,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "122b832cbfd69f3b44deef92a62941791509df238f8d44275d5b8da74ea59123",
-        "en": "962d90b6d26501cd00e02bb56e17cc263f52d66ea0e26b1d801cb7e08ff7dc59"
+        "zh": "0449626a5a47188d0e6b057be1b4622c8d9f89e9e180351f137224fd8173de1c",
+        "en": "1f4563b46f1a1bc06514f4089c8aea3175553131db9821d1a5df54ac84ff7963"
       }
     },
     "memevobench": {
@@ -17060,8 +17060,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "2b3acd3911395f9d899aacfcdc46009276b0c6f5804cdd27393d7a07413d3e93",
-        "en": "8f3fc600c20dd8c9a9f2b478fbacc8ab70940f7e48b2eecf465204d7d7a1df63"
+        "zh": "a733852be7537ea117202a7fae2878d204e6ee68ce6f797c3fe3f93ae46b8eff",
+        "en": "0a529eee56132dc204fd5f37f5e23b60df17d75e9ca3d292aa6314ffdcd21f9e"
       }
     },
     "came-bench": {
@@ -17151,8 +17151,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "649c0d99ac0a81879c5c69c5cdae0256fb432ec18e10cc704ffe4830ae21f1d0",
-        "en": "5e1eca3dd559c572b6cb90f2e1e9a48548ba3538d4e1537ecb2ec20e447f4f9d"
+        "zh": "a91bd03d6fc9b7b11844ba9ae51cc80ae2a4dcb4d42daf980b798531bc549f2a",
+        "en": "1143eb79827be807e73dba25130116f2962b6f94d733ed103b5084644433e31a"
       }
     },
     "memlens": {
@@ -17242,8 +17242,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "1d2e72cacea306776bd355a91661bd6f15dc0d653a75da54189fc9c090ec06d6",
-        "en": "aba7d1fa1ade927a7cd362ef95ebdbb441f31693e861170817c1261c2f5fe915"
+        "zh": "5173bfbf27e1d554b77d84530b68567d457815a2f295603037227d09d109717f",
+        "en": "1c877b2fbb9022362efa570ec043f89a158800fdde7ba3a373bf5140909b3f64"
       }
     },
     "permemsafe": {
@@ -17333,8 +17333,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "f36834b5d29fc3f69076bba583b72eb4e1ca782fee08d318ade7203eac7aad10",
-        "en": "bf3c38d217d7a77ec8982c902380b329c5ac3d0e882d28bcf1f85c6ccd9127c0"
+        "zh": "498715ae4954121bd874acf00133081139e99f09835d3c94b7aacf0160e8213c",
+        "en": "5aabf5d9bbfef2782eaee9c22e56ef9a4c9cc4c861e9958fc646e0b2b1653709"
       }
     },
     "medmemorybench": {
@@ -17424,8 +17424,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "faaff2e666193322108cb1445fe0de45b89fc2fb0cf7f0e13e1f71adf7195bc3",
-        "en": "750a98523313e491a788eb271543928aebe5dad1a0e496f69757dcd426075747"
+        "zh": "029452174b54c3ac20a7d6dab6865a2294dc8dc52b0e40d143f8ce63e8a9aa25",
+        "en": "a1f62b8ffe919970713ab202c39b7d8ea4fad2af02c89334505f173127877b5e"
       }
     },
     "groupmembench": {
@@ -17515,8 +17515,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "d76cfddaeb009c2f74223bf91d3b75f40d7c015e5140671416f5f0932092c644",
-        "en": "b09095d63b5cb57d78416247fab02e577e9bed86e1f3aa35fa7d0885c40b9315"
+        "zh": "a8786c6a8dea4f89534b6f80e836e86d7dadad5df54ca7854125badaff429d08",
+        "en": "541d748120da8ab4ee8061dabfe63da8350281b6e513862ff186975111cabf5f"
       }
     },
     "memfusebench": {
@@ -17654,8 +17654,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "c5902651c1f7e46aae8707cd940bf8b8d6f65a4be7b824c0e3fc8a81f56ff444",
-        "en": "09933203fefdacfb96c057bf6888411fbff47318aa7fa823c93f58027d7e056a"
+        "zh": "b9f394e32162e62c527d847dae4fe4e646ca0cfff9e134ca4d86bc5b28fb8b02",
+        "en": "7aecf275487354c09717dcd6d21d998580dd78268f95be11c1163c3e93a5f4cf"
       }
     },
     "sp-mem": {
@@ -17834,8 +17834,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "f488a4de876cd8f116f4ee67f77e0934642f33987b00bab638883d790105f30a",
-        "en": "916622b675c6d095049ded46aa02be95c5e51dee8c6dcfad76b4736db077bca5"
+        "zh": "4c8307d7dc16d1a3f6eacb0d97e183df957791d932e5f09f79c09ee359ac3667",
+        "en": "54bb93b6780ca17d870ad4c8ae1e9c6785401d5ff84a41275e5ee883479d8650"
       }
     },
     "statemembench": {
@@ -17977,8 +17977,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "f214ecfdbc5da2044eec79de2aa2d54dbe1a4f93e2ab2e2bfea022f2eb2632a9",
-        "en": "aa2f320bab740f547d8980855669651eeab4ca448b40c00acab42b065b85ed57"
+        "zh": "b6ab4b7b6c0aa58a500a9eb17cdfccf9ba08c15b4dd8dd7014a13d5343a09959",
+        "en": "51f730963923d290fae93e25d4c515b4a37adcd7145cd3ca24624e2f7df2b9be"
       }
     },
     "dreambench-swe": {
@@ -18118,8 +18118,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "69ec3180fc9e11b0c0e110003bbf5b53877540bd2d6ab554c0e6ba8548aafc61",
-        "en": "84c323468de96584ea11ec98c392634e3fe3a3d1e3db9a085c069f8852f2d6ba"
+        "zh": "2aed9e394a407ac723079d0fa4f8a95425af4bb32d3956792365bd1af4e7beae",
+        "en": "d5e17d9bd57c4b906121e15aac17c38e14acd7695c5f5179b28a719e67114e7c"
       }
     },
     "utility-under-attack": {
@@ -18301,8 +18301,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "77b00cd41475ecba4e5703bd89c3a08c1fbb5954bd908e4dd959517d55a73657",
-        "en": "9368a46c08f90a20477d291fd199a5b5802c072799d873f52189a40ab4cc2285"
+        "zh": "3e4a8eb3949038c4d1ac7d8fb471d8cd21f679498fd6296641acea57b56f00b8",
+        "en": "5dcca2b597cfdee6bccb0a63bce3d6ff50209ca2e28ac743b6b29431bb5e43f7"
       }
     },
     "scale-qa": {
@@ -18602,8 +18602,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "df6f2482b633c17a39d81660d0d09de8832abd50c77d7413835535779c016eb5",
-        "en": "aa87cbb72c52c06c2589012a945cab4819d6e340c2e016779eb69aa81f226d38"
+        "zh": "eb3fcd71481c48467c73eaa9833b276b30e74943e0ef939504b88331d37877ab",
+        "en": "3f27ff5a1cfb7d81475843d750e569c73401ed9876a81247d1399678dd7235b3"
       }
     },
     "vakra": {
@@ -18725,8 +18725,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "b981665622b1dcf0a0954983d392e89713a28f46a095a98b6e19f362340093b7",
-        "en": "0cb5fbef2977118d290af10361cd5b4fcb20f25b98a2a120cf62d2717aa24e7e"
+        "zh": "6b09002dfe17ecb3261f458cfd4130b6ac935c7beb5fa906b4fbb4a12d0815f4",
+        "en": "ef0e8fc61d86c7807f022e31bc04a6b6fb182085381fabd31e1fab4b81f91773"
       }
     },
     "livebrowsecomp": {
@@ -18840,8 +18840,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "811ab48f06613b1df2cff1626bff4fa4ab4f2154d3cbf5400eda19a5a97e0781",
-        "en": "3933593741ed998fe16f190975603d65ad75d79f89d80370ad0c7ade38ca513b"
+        "zh": "2356c572e96e314f095bc6e46b6ef01c4d19836c71852b99f76f5021d773449a",
+        "en": "bf8d1f11471b9afc246a0ec89f4c750dfbcca601fa22ed32ddfd85366008df52"
       }
     },
     "lohosearch": {
@@ -18956,8 +18956,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "483453a1914c93df795dd397989caa9ba575b68cadd9bf01865179bbb2c6d926",
-        "en": "c3ff9f1170a2dc2ffdfad39b2939669857f8d4fc3ab16bce771e4eb1cea6e611"
+        "zh": "7c6dc03a03410a8eec8924ca481befe8515fa9e6b1efa2943708f0f1c70cbfab",
+        "en": "91faf79cfd7e79e0e0685ddd87289ec4c8a0a384cba6e63c32f62fd1d1611c14"
       }
     },
     "evobrowsecomp": {
@@ -19196,8 +19196,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "27a0210c2da7474bc74663463ee52a93b27c889350dd65731e8d5577a5066279",
-        "en": "d1190280ff99ef7968ea2e540d58bfb71f4c2de9d4e6603e503b41aeda0c2a04"
+        "zh": "c4ed3c6f038910d04598bb563397b65764c44bf5d2df3cf10249c281aebeefea",
+        "en": "cda2acbbfbb888405e7e0020777ca6dc3a790e3c82590881023ca4ff8002f5e1"
       }
     },
     "searchauditbench": {
@@ -19353,8 +19353,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "d9dd6721cdd2a8316327ad10c363c73d9c6c91c03c44ceb8ad0f654841be196f",
-        "en": "fc7638005160df73ba5f3e122e14055d9220f2a77263c8ede486e515bd39f8dc"
+        "zh": "616512b66fea754d096940db94f185f210d2773fed0ca251d84b7207fc74e099",
+        "en": "bd4b6507539cc0ff26c28560ccde16f96f53beb654973cbb357a5a69d3bb7680"
       }
     },
     "t2-ragbench": {
@@ -19475,8 +19475,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "6dd1a7bb08d4c5e4d99a16c4f2fa1f25ada983fb688cbafe450ec53525e6bbe0",
-        "en": "29d201dcf097c75093011f58ff00a97f37306344ab9a918ed52b12fdd5116380"
+        "zh": "c2413b999fcabde00e52c07d99ae4c13fc5f6feb3cf0b5b5731c90afe175408a",
+        "en": "88228c4f89fc1a6ff163d67a14de097503400ac02e41771c8ebc76240edc2a37"
       }
     },
     "leakdojo": {
@@ -19596,8 +19596,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "6214144becc5f43ae8c8fa67f623ede189c5a9cea794a84cb4c914eeb44c3c1c",
-        "en": "099b5ccfe6c80bc7392714b2c6cc66b7e3eabd942f7c354def904e089d17ad76"
+        "zh": "db4cd88381177f43984db601469c3d85d26bc1e979e483ba55354d3d37ec7f9c",
+        "en": "b5695a4cc63f11c2c2ebcd9184f655a2726b94f15bdbcf4f9954a081636b928f"
       }
     },
     "recall-trap": {
@@ -19721,8 +19721,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "78f709afdc3529824f836bbff9ac517f5e369a1d36db04f695e5caa7c5acc5c2",
-        "en": "399ab470266635b4bbd4e187494245c63744b88acaf50de8ce40b84970d17b09"
+        "zh": "00c39a65833379dcb7960a71167409512f18718b5f662eded3205872e592c11d",
+        "en": "222e579987aae06f764664ea20001516386cdc30aa8d558385fe7e8c84c0cf97"
       }
     },
     "visdocagentbench": {
@@ -19842,8 +19842,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "47c197779e71621490f7416ff0e38f2cf15ed71d8a9ce805255edfef22976bd4",
-        "en": "49b0efe8b1debc1ad36db1a29725342169e77b84f42a2b7f06ef4cf89cb89b30"
+        "zh": "2f0a23840edd100f847347f8b12ac745bd75a8c5a1cb0cb6c087967eb82dce52",
+        "en": "a53865125a6ecf15f639e8e7eba35c5fb4d323e9c77faac65fc5fc7fe40f8aea"
       }
     },
     "das-bench": {
@@ -19968,8 +19968,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "830ae7af24786034f969fed2b10cdece00f04f665ab291c7887a897f77a72d23",
-        "en": "844c9e84b7810b3abf028d0ab06d4dcda0c727503038238bd5d16bd0a3bccf90"
+        "zh": "79d3538e767d702a727eeb12fcfbbeef8af774bb3f80a5940561651572ee4600",
+        "en": "ea7d4c86b7f56c8b58737972b03a391e9108630b3284e88974b93cc374ae1f92"
       }
     },
     "wandr": {
@@ -20097,8 +20097,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "c5381ce8f9ecdf1fbd1b52cfd5371315b60672108206936fd58f37f45119d614",
-        "en": "7a3df821378c14f8b7c4d2cdbc8552daa4754accc4c2b583742a93d43f1c8f3c"
+        "zh": "50f280272addac1abe25532cc1c5e84220414316cfe1ed78e547313e50555d7e",
+        "en": "c2eec22e36766d0d12778c50789e61c6127ee614c4ceea42c584f8c33978cdf1"
       }
     },
     "maple": {
@@ -20185,8 +20185,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "d5bffc99beb96d173f9bf8b3a5fb8908b1be9ffce40e58968a61e51bb7866af1",
-        "en": "eed59f55d3adf4659b0c931d0dd5dbfad29ac90983663aed29c565870300d3e2"
+        "zh": "9984422c8c392884bc8fc6caf4628b23066865b0c24357a967de9c055e471c5b",
+        "en": "5cc7687da801ecb466b232de12bb3e05c9a7fa68d4f636da6df3e716b51f6afe"
       }
     },
     "cess-evidence-selection": {
@@ -20301,8 +20301,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "a9fbaf07243d4d9f474502171598977d017bfda342e41576ee95bc569c2e9dcb",
-        "en": "2cab06124c11694ab4e5a0299a89bf1795c0c142c92056d84a5ca012c5a24671"
+        "zh": "bb7e8be78974f61cb92e55ff9e80171543dcea7e8e515d55f8ea8a0f3811e36e",
+        "en": "1066542c48805b7f1458ccc67b7d36eecbc1b0ef2ccc586e904d149d6e7fc63e"
       }
     },
     "cue-mem": {
@@ -20369,8 +20369,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "d3b0bb35c3604254d6892581761cc888e873da13f5098468f42ba9f9ba963e4a",
-        "en": "f55b4873bf6fa19b65c437e02b035d45e85bd9528103ca5f2be807c01c420196"
+        "zh": "9dc3c0c4d492e3af2161c2a39ee0491b27bf161d29fae2277807de8772a677a4",
+        "en": "a7e0d7070ac3e8c0ad244b244d489d73465e05eaa0f26708021a47b2e15ef18b"
       }
     },
     "longharness": {
@@ -20442,8 +20442,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "b2be2b5d2a74b98697b95863f1f8c252ad2901b2affb6f426a15b32927dc3d57",
-        "en": "8b23bf9a2a9a14010e44b078836bc3d2bd7cc270026a606cb4db11ff920af7ba"
+        "zh": "11a23bf347eae5ecde769d204450200ecca9c93d6757cac8cabf055e23aa9f73",
+        "en": "2dafaaff81945f8908293778808c9db8bf84cd363233b524cf0e0a738ff35aa1"
       }
     },
     "scivaliditybench": {
@@ -20516,8 +20516,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "8c6698bbc5e70b21f64d4c831b0e2c7413d52080699a53df1e17a74f650c34d6",
-        "en": "d59c8c2a0af1bc3e6fe23988e627e132f5ba0ebb6a2281ca6aeffdc826ceca65"
+        "zh": "fd731fdb3ef66c7575b174c1477f7c851c700bc5b20101a32951ce375c8b7057",
+        "en": "fc384a25355a1addf64a6ed75d53f77fe53cdc7b74ff1765b6d22d15c81fb2df"
       }
     },
     "retailbridge": {
@@ -20586,8 +20586,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "a01d6810982063200060de834bb03b2934f3ff1db20b97de255f6b5c35cd06fa",
-        "en": "904c884e7029de9814a151bc2e3f34543eb37f9662c089e0bb50b4f6e21430cc"
+        "zh": "06db284b2360018087616165e55cda82d0f4067baf9b2507dfc48833a7ca4ad0",
+        "en": "bd1cb2db3f6ad4f630abd96d3d22e1ab215b87ac9b14e2217cad0b61f9a29bc7"
       }
     },
     "synthcorp": {
@@ -20653,8 +20653,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "fb7629318bd3da8b062d16f8f75b5ac38cc3b11ab1fce6dde8a50ed9ad4d9638",
-        "en": "3efbd8c6c1c581227b8c2919b087e19bd5af5223e001d7b7fc7f68a5d50646ed"
+        "zh": "05171d4384cc9dd1a8a6245a71815414e588055ddc0611c89605c114cd73ecbd",
+        "en": "795628fcc6f9268ed667353b46f24943178ffa4ff921dab34bbc51f742ee4013"
       }
     },
     "astromembench": {
@@ -20735,8 +20735,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "7fd005e05e13f671805f3e11aa2e53520f58226d05f7064cdf280971b60b4f77",
-        "en": "34f52c57cbabe10a4c8654cd9d4cc4d94a183d11d23a9fa965001c2c83e5f7c6"
+        "zh": "03b0055ea98538d8c001ac490f2a44d1fbcc12a06764750ce21426713225597d",
+        "en": "8500ab94db1502ad6602eaca53b3b6ae34a02cf9a2a8e85ea23e7bfe36794f27"
       }
     },
     "memorydojo": {
@@ -20808,8 +20808,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "e044913826daa1da090a473fb194813a5454c0f5fd0e168e27e7ce5fd78d0a8d",
-        "en": "b3d7d00cbda2c5138aa0d48b9827002fe2fe3805304436d57b506c086fe294aa"
+        "zh": "9609358370b45e77015a9a78e44cdfd8e9dbc905f7d54fbab24e064bc6f3b2eb",
+        "en": "6291a9d669538df7b4a2635367889ce7f1c0f0332f505f446e5063171ca95021"
       }
     },
     "datatrace": {
@@ -20901,8 +20901,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "d93db5bd60c6a0f82b6efc8f8232683b2f4c6fbc02f862b207bf27ac265b4d23",
-        "en": "d344488399169208c914f9e07e7b07e862ad3229130561f2aa1eb2d4431f25b9"
+        "zh": "a43fa474a4a3e89a192c46df6fecdee225fcd0614b49c63f6b0497f34195de1a",
+        "en": "925496e4461ee50220193994c58e9d8d277f93a95b5b3da50dc7c2221602dc1d"
       }
     },
     "mol-sql": {
@@ -20987,8 +20987,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "263a4f4abd7b9c929739657a422618efea06c9144fd5ae8116f3ddc9ccb1cf44",
-        "en": "86fd96ffba47cc18e00ca9f162abc958c166b591a0325fd5dab8cf7184abac2e"
+        "zh": "aea3e6dbdde4db6dc92bdd7a877d356c8e655c04bfd0f9792d27284accc9bb7c",
+        "en": "ebbd1184cd6e55f121574267d42b9673a0bf9582367399e75d27d891da31264b"
       }
     },
     "drbench-pro": {
@@ -21071,8 +21071,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "5f027e4b4f32b33cdcef487d7a9f8982a73ea95966d6805db4fda5a8986b424e",
-        "en": "4fc04373fcb7976567e9cb4f649f54c89bcc2a190774c13a532fe9b7020f1014"
+        "zh": "90e4f88a7ad3b7db802e92dd7e4ee5999625899fc2ecbb65b1eb864dd1199c5d",
+        "en": "86650b9e00e412a6bef565e0e11187928560ff3fc980fd52b82bf6d3feabd759"
       }
     },
     "streamdr": {
@@ -21147,8 +21147,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "1240bf51e14bd751ccff02b2ac6b5a1513f6c0003e5ad6678e50aa6b76a945fd",
-        "en": "466c6d6e4f9ff0978cea2a5f40fbc9cf232a6e5a771939f1f0428dbb5013a7b5"
+        "zh": "2a4c00b5977cb850f5c2caada00188531b29258676bee4eedfcaafbba1b63142",
+        "en": "013eaf9ae12fc58b843e055c0b7f190595748e760a3001fb8cf5c919e7402454"
       }
     },
     "autoragbench": {
@@ -21232,8 +21232,1334 @@
         }
       ],
       "note_sha256": {
-        "zh": "019951b33c5565357f70857a76b6a4eab1eaab38024f16ff2f56ab0123d79fa7",
-        "en": "7020f5b7a00b2ea01380211a0a62528514a9270dbb2474ffe6c01a82cf9acb5e"
+        "zh": "e14d6bcbeb3e36e8ef36ea63aff764be46afe944a4558be841e5b5578219bbe3",
+        "en": "2d0eebc90303ca98e137c576c94b0355801a15309d2df590a4bf996b06d95b00"
+      }
+    },
+    "dc-bench": {
+      "status": "full-text-reviewed",
+      "reviewed_at": "2026-12-04",
+      "status_text": {
+        "zh": "已阅读原文方法、反事实配对构造准则、实验协议、表 1–9 与局限性讨论，并核验官方项目页、GitHub 仓库与 HuggingFace 数据集均可访问；未复现实验，也未逐条人工抽查全部 800 组原始轨迹。",
+        "en": "Read the primary paper method, counterfactual pair construction criteria, experimental protocol, Tables 1–9, and Limitations section; verified the official project site, GitHub repository, and HuggingFace dataset respond online. No experiment reproduction or manual inspection of all 800 raw trajectory pairs."
+      },
+      "evidence_mode": "quantitative",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.01503v1",
+          "version": "arXiv:2612.01503v1",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        },
+        {
+          "url": "https://github.com/dc-bench-memory/dc-bench",
+          "version": "Official code",
+          "kind": "official-protocol",
+          "coverage": [
+            "experimental_setup"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/dc-bench-memory/dc-bench",
+          "version": "Official dataset",
+          "kind": "official-protocol",
+          "coverage": [
+            "experimental_setup"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/html/2612.01503v1",
+          "source_locator": "Table 2; Tables 3, 5, and 8",
+          "row_ids": [
+            "Full history",
+            "DC-Ledger",
+            "Magentic-One",
+            "MemGPT",
+            "ACON",
+            "Agent-S3",
+            "Recent steps (6k)",
+            "ReSum",
+            "WebVoyager",
+            "Mem0",
+            "BM25 retrieval",
+            "Dense retrieval",
+            "SteP",
+            "MindAct",
+            "WebArena"
+          ],
+          "conditions": {
+            "zh": "表2：DC-Bench 全部 800 组轨迹对（Web 500、Desktop 100、Mobile 100、Tool use 100）上的成对准确率（%）；写入与 L2 策略固定为 Qwen3.8-27B，L1 读取器固定为 Qwen3.5-9B，中位提示词长度为决策点总 token 数。",
+            "en": "Table 2: Paired accuracy (%) across all 800 DC-Bench pairs (500 Web, 100 Desktop, 100 Mobile, 100 Tool use); frozen Qwen3.8-27B writer/L2 policy and Qwen3.5-9B L1 reader, with median decision-point prompt tokens."
+          },
+          "metric_labels": {
+            "zh": [
+              "L1 成对准确率（%）",
+              "L2 成对准确率（%）",
+              "中位 Token"
+            ],
+            "en": [
+              "L1 Paired (%)",
+              "L2 Paired (%)",
+              "Median Tokens"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ],
+      "note_sha256": {
+        "zh": "51c170526d8c9284e0decbd9e93b90966b030d86ac2b9fb68c9e49e77294617e",
+        "en": "886173a67a0a57ba0742470f245b75dcda71e4710ebffd5ff9e02dfc8dda3a8f"
+      }
+    },
+    "omnimembench": {
+      "status": "full-text-reviewed",
+      "reviewed_at": "2026-12-04",
+      "status_text": {
+        "zh": "已阅读原文构造流程、防文本泄漏过滤规则、线索覆盖率/条目相关性评测协议、主实验与扩展/效率实验（表 1–10 及附录 B–H），并核验官方 GitHub 代码库与 HuggingFace 数据集可访问；未复现实验，也未人工抽检全部多模态素材。",
+        "en": "Read the primary paper construction pipeline, anti-leakage filters, Clue Coverage / Entry Relevance evaluation protocol, main and scaling/efficiency results (Tables 1–10 and Appendices B–H); verified the official GitHub repository and HuggingFace dataset respond online. No experiment reproduction or manual inspection of raw multimodal assets."
+      },
+      "evidence_mode": "quantitative",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.41580v1",
+          "version": "arXiv:2611.41580v1",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        },
+        {
+          "url": "https://github.com/jshmshijh/OmniMemBench",
+          "version": "Official code",
+          "kind": "official-protocol",
+          "coverage": [
+            "experimental_setup"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/jshmsjh/OmniMemBench",
+          "version": "Official dataset",
+          "kind": "official-protocol",
+          "coverage": [
+            "experimental_setup"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 2; Tables 3, 4, 8, and Figure 3",
+          "row_ids": [
+            "NaiveRAG c",
+            "MM-RAG c",
+            "UniversalRAG c",
+            "AUGUSTUS c",
+            "MM-RAG r",
+            "UniversalRAG r",
+            "AUGUSTUS r",
+            "NeuralGraph c",
+            "AMem c",
+            "NeuralGraph r",
+            "Mem0 c",
+            "Gen.Agents c",
+            "SlidingWin c"
+          ],
+          "conditions": {
+            "zh": "表2：128K 层级全集（103 角色、2,719 题）上 13 组流水线配置的 GLM-5.2 评判分数（0–1）；建库骨干固定为 Qwen3.5-35B-A3B，答题骨干固定为 Gemini-3-Flash，检索深度 K=10；c 为字幕转写模式，r 为原始多模态嵌入模式。",
+            "en": "Table 2: Main 128K pipeline results (103 characters, 2,719 QAs) judged by GLM-5.2 on 0–1; Qwen3.5-35B-A3B memorization backbone, Gemini-3-Flash QA backbone, K=10 retrieved entries; c = caption mode, r = raw-media embedding mode."
+          },
+          "metric_labels": {
+            "zh": [
+              "SH",
+              "MH",
+              "UPD",
+              "SUM",
+              "Overall"
+            ],
+            "en": [
+              "SH",
+              "MH",
+              "UPD",
+              "SUM",
+              "Overall"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ],
+      "note_sha256": {
+        "zh": "2db76dc53065a7333627adaf4643be97519018d2f630e3b1d8041ac61968e706",
+        "en": "4eeb374574c535066657d7891ea419b0bf6a252214d50447a49ac7638db8bf64"
+      }
+    },
+    "robolivemem": {
+      "status": "full-text-reviewed",
+      "reviewed_at": "2026-12-04",
+      "status_text": {
+        "zh": "已阅读原文实时记忆形式化定义、8 项实例检验条件（L1–L8）、三层模拟器设计、主表与归因分析（表 1–10 及附录 A–D），并核验官方项目页与 GitHub 代码仓库可访问；未复现仿真实验。",
+        "en": "Read the primary paper live-memory formulation, eight instance conditions (L1–L8), three-tier simulator architecture, main results and diagnostic ablations (Tables 1–10 and Appendices A–D); verified the official project page and GitHub repository respond online. No simulator reproduction."
+      },
+      "evidence_mode": "quantitative",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.30047v1",
+          "version": "arXiv:2611.30047v1",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        },
+        {
+          "url": "https://github.com/RoboLiveMem/RoboLiveMem",
+          "version": "Official code",
+          "kind": "official-protocol",
+          "coverage": [
+            "experimental_setup"
+          ]
+        },
+        {
+          "url": "https://robolivemem.github.io/",
+          "version": "Project page",
+          "kind": "official-protocol",
+          "coverage": [
+            "experimental_setup"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/html/2611.30047v1",
+          "source_locator": "Table 3; Tables 5 and 10",
+          "row_ids": [
+            "Claude Opus 5.5",
+            "GPT-6 Astra",
+            "Claude Fable 5.1",
+            "GPT-6.1 Terra",
+            "GPT-6.1 Sol",
+            "Claude Sonnet 5.5",
+            "Gemini 4 Argon",
+            "Claude Haiku 5.5",
+            "Grok 4.7",
+            "GPT-6 Luna",
+            "Kimi K2.5",
+            "Qwen3-VL-235B",
+            "Gemma 3 27B",
+            "Gemini 4 Carbon",
+            "Ministral 3 14B",
+            "Nova 2 Lite"
+          ],
+          "conditions": {
+            "zh": "表3：16 个模型在隐藏实时记忆任务族状态变化事件种子上的成功率（%）；P 为暂停时钟，L 为实时时钟，L-P 为实时落差；受控层（ManiSkill，65 种子）与半写实层（MuJoCo，84 种子）全模型共享同一底座，写实层（BEHAVIOR-1K，55–64 种子）前 8 模型运行于 Claude Code/Codex、后 8 模型运行于统一 API 智能体。",
+            "en": "Table 3: State-change event success (%) across 16 models under paused clock (P), live clock (L), and live drop (L-P); Controlled (ManiSkill, 65 seeds) and Semi-realistic (MuJoCo, 84 seeds) use one shared harness for all 16 models, whereas Realistic (BEHAVIOR-1K, 55–64 seeds) runs the first eight models in Claude Code/Codex and the remaining eight in the API agent."
+          },
+          "metric_labels": {
+            "zh": [
+              "写实层 P（%）",
+              "写实层 L（%）",
+              "受控层 L（%）"
+            ],
+            "en": [
+              "Realistic P (%)",
+              "Realistic L (%)",
+              "Controlled L (%)"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ],
+      "note_sha256": {
+        "zh": "1414dd10bd03d06c926c9aaa6f8a2b692d2a3e9e79369e53aeb95998e92d620e",
+        "en": "ae0fdac6a5d36ce984f250f952b1f1027592f71b5973f900fa2ee34e690936ed"
+      }
+    },
+    "r2-mobilememory": {
+      "status": "full-text-reviewed",
+      "reviewed_at": "2026-12-04",
+      "status_text": {
+        "zh": "已阅读原文时间分离建模、R²-Forge 世界到任务构造流程、实验协议、主表与消融分析（表 1–11 及附录 A–E）；确认论文未给出公开代码或数据集仓库链接，未复现实验。",
+        "en": "Read the primary paper temporal-separation formulation, R²-Forge world-to-task construction pipeline, experimental protocol, main and ablation results (Tables 1–11 and Appendices A–E); confirmed no public code or dataset link is released in v1. No experiment reproduction."
+      },
+      "evidence_mode": "quantitative",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.37136v1",
+          "version": "arXiv:2611.37136v1",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Tables 2–3 and Sections 4.2–4.5",
+          "row_ids": [
+            "A-MEM",
+            "NaiveRAG",
+            "HippoRAG2",
+            "EverMemOS",
+            "LangMem",
+            "Mem0g",
+            "Mem0",
+            "MemOS",
+            "No memory"
+          ],
+          "conditions": {
+            "zh": "表2（Qwen3.8-Max 主组）：R²-MobileMemory 全部 513 项可执行任务在 M_tau + App Search 设置下的任务成功率（%），按 4 类证据条件（HR 历史保留、CSJ 跨源联合、UC 更新当前、CS 当前充分）分解；所有记忆后端共享 Qwen3.6-27B 与 Qwen3-Embedding-8B 建库。",
+            "en": "Table 2 (Qwen3.8-Max group): Task Success Rate (%) across all 513 executable R²-MobileMemory tasks under M_tau + App Search, broken down by four Evidence Conditions (HR Historical Retention, CSJ Cross-Source Joint, UC Updated Current, CS Current Sufficient); all backends share Qwen3.6-27B and Qwen3-Embedding-8B for memory formation."
+          },
+          "metric_labels": {
+            "zh": [
+              "总体（%）",
+              "HR（%）",
+              "CSJ（%）",
+              "UC（%）",
+              "CS（%）"
+            ],
+            "en": [
+              "Overall (%)",
+              "HR (%)",
+              "CSJ (%)",
+              "UC (%)",
+              "CS (%)"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ],
+      "note_sha256": {
+        "zh": "f5ca6397289f29380ecd67c22289c316110461c215e000a0c5da883b366d2569",
+        "en": "e7bcf1dd891c6a517745b4bbbd92ae083cb4d4a4432fa97511cfb12a43787a46"
+      }
+    },
+    "mexas": {
+      "status": "full-text-reviewed",
+      "reviewed_at": "2026-12-04",
+      "status_text": {
+        "zh": "已阅读原文任务定义、10 个语料构造表 1、主结果表 12 与成本对照表 2、假阳性人工误差分析表 11 及 Limitations 章节，并核对 Hugging Face 公开数据集链接；未复现实验。",
+        "en": "Read the primary task formulation, 10-corpus Table 1, main results Table 12, cost comparison Table 2, false-positive error analysis Table 11, and Limitations section, and verified the public Hugging Face dataset link. No experiment reproduction."
+      },
+      "evidence_mode": "quantitative",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.41869v1",
+          "version": "arXiv:2611.41869v1",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/html/2611.41869v1",
+          "source_locator": "Table 12",
+          "row_ids": [
+            "Claude Code · Claude Opus 5.5",
+            "Codex · GPT-6-Astra",
+            "Codex · GPT-6.1-Sol"
+          ],
+          "conditions": {
+            "zh": "表12：MExAS 全部 10 个任务各 10 份随机 50% 子语料（共 100 次离线沙箱运行），统一 extra-high 推理档位、授予本地 shell 与代码执行权限并阻断互联网；报告宏平均精确率（P）、召回率（R）、F1（%）与 100 篇无检索对照 F1（%）。",
+            "en": "Table 12: all 10 MExAS tasks × 10 random 50% corpora (100 isolated offline sandbox runs per agent) at extra-high reasoning with local shell/code execution and no internet access; reports macro-averaged Precision (P), Recall (R), F1 (%), and 100-doc no-retrieval F1 (%)."
+          },
+          "metric_labels": {
+            "zh": [
+              "MExAS P (%)",
+              "MExAS R (%)",
+              "MExAS F1 (%)",
+              "100-doc F1 (%)"
+            ],
+            "en": [
+              "MExAS P (%)",
+              "MExAS R (%)",
+              "MExAS F1 (%)",
+              "100-doc F1 (%)"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ],
+      "note_sha256": {
+        "zh": "80a0e0dd46c290c20a421204662301fff468673c126b2a5921c4182fc702e5d0",
+        "en": "c0cf5386774d0e4dbe9e5ee8f9be4027f065ac72b5d3032d783e833a7f4a73dd"
+      }
+    },
+    "cruxsearch": {
+      "status": "full-text-reviewed",
+      "reviewed_at": "2026-12-04",
+      "status_text": {
+        "zh": "已阅读原文四类推理搜索任务构造、人工核验流程、实验设置 5.1、主结果表 2、推理预算分析表 4 及附录 S1–S4，并核对 GitHub 仓库与 Hugging Face 数据集链接；未复现实验。",
+        "en": "Read the primary four-family task formulation, human-verification pipeline, Section 5.1 setup, main results Table 2, thinking-budget Table 4, and Tables S1–S4, and verified the official GitHub and Hugging Face links. No experiment reproduction."
+      },
+      "evidence_mode": "quantitative",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.02042v2",
+          "version": "arXiv:2612.02042v2",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "row_ids": [
+            "Claude-Opus-5.5",
+            "GPT-6.1-sol",
+            "GPT-6-sol",
+            "Kimi-k3",
+            "Gemini-3.8-Flash",
+            "Claude-Sonnet-5.5",
+            "Gemini-3.5-Flash",
+            "GPT-5.6-sol",
+            "Qwen3.8-Max",
+            "DeepSeek-v4.1-Flash-1017",
+            "Qwen3.8-Flash",
+            "Claude-Haiku-5.5",
+            "MiniMax-M3.1-Flash",
+            "Gemini-3.1-Pro",
+            "GLM-5.3-Flash",
+            "Qwen3.8-27B",
+            "Qwen3.7-Plus",
+            "Qwen3.5-397B-A17B",
+            "Qwen3.5-27B"
+          ],
+          "conditions": {
+            "zh": "表2：CruxSearch 全部 223 道任务（Correction 59、Reduction 53、Clue Unification 94、X-View Closure 17），统一 50 轮 ReAct 多模态搜索接口（网页检索、网页抓取摘要、文搜图、以图搜图、图像裁剪，262,144 token 上下文上限），由 DeepSeek-v4.1-Flash（温度 0）评审；指标为整体准确率（Overall Acc, %）与均值轮数（Turn）。",
+            "en": "Table 2: all 223 CruxSearch tasks (Correction 59, Reduction 53, Clue Unification 94, X-View Closure 17) under a shared 50-turn ReAct multimodal interface (web search, webpage fetch/summarize, text-to-image, reverse image search, image cropping; 262,144-token context limit), scored by DeepSeek-v4.1-Flash (temperature 0); reports Overall Acc (%) and mean Turns."
+          },
+          "metric_labels": {
+            "zh": [
+              "Overall Acc (%)",
+              "Turn",
+              "Correction (%)",
+              "Reduction (%)",
+              "Unification (%)",
+              "X-View (%)"
+            ],
+            "en": [
+              "Overall Acc (%)",
+              "Turn",
+              "Correction (%)",
+              "Reduction (%)",
+              "Unification (%)",
+              "X-View (%)"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ],
+      "note_sha256": {
+        "zh": "d1cf06f7501c3fff04ebcc9dc823a89a68952a7cffdbfaa2697ed11bbc01d73f",
+        "en": "119da4e8d0e93b33b41c8cf062684d5448e055eac6ce999e1931688782d79ca6"
+      }
+    },
+    "insite-bench": {
+      "status": "full-text-reviewed",
+      "reviewed_at": "2026-12-04",
+      "status_text": {
+        "zh": "已阅读原文任务定义 3.1、评测协议 4.1、主结果表 1、工具/技能/脚手架/裁判消融表 2–5 及附录 S1–S3，并核对 Hugging Face 数据集链接；未复现实验。",
+        "en": "Read the primary task definition (Section 3.1), evaluation protocol (Section 4.1), main results Table 1, tool/skill/harness/judge ablations (Tables 2–5), and Tables S1–S3, and verified the Hugging Face dataset link. No experiment reproduction."
+      },
+      "evidence_mode": "quantitative",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.02456v1",
+          "version": "arXiv:2612.02456v1",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/html/2612.02456v1",
+          "source_locator": "Table 1",
+          "row_ids": [
+            "Claude Code · DS-V4.1-Flash",
+            "Codex · GPT-6.1-Sol",
+            "Claude Code · Hy4",
+            "Claude Code · MiniMax M3.1 Flash",
+            "Claude Code · GLM-5.3-FlashX",
+            "Claude Code · MiMo-V2.6-Pro",
+            "Codex · GPT-6-Astra",
+            "Codex · GPT-5.6-Sol",
+            "Claude Code · MiMo-V2.6-Flash",
+            "Claude Code · DeepSeek-V4-Pro",
+            "Claude Code · Qwen3.8-flash",
+            "Claude Code · Qwen3.8-max",
+            "Claude Code · Claude Sonnet 5.5",
+            "Claude Code · GLM-5.3",
+            "Claude Code · Claude Haiku 5.5"
+          ],
+          "conditions": {
+            "zh": "表1：InSite-Bench 全部 802 道任务（145 个真实网站，Data & Work 188、Media & Games 268、Spatial & 3D 118、Info & Services 228），All-in-One Sandbox 启用 Bash + Web Fetch + browser-use 且禁用开放网页搜索；EM 自动判对，非精确匹配由 GPT-5.6-Terra (high) 判定，同时报告总推理成本（USD）。",
+            "en": "Table 1: all 802 InSite-Bench tasks across 145 real-world websites (Data & Work 188, Media & Games 268, Spatial & 3D 118, Info & Services 228) in All-in-One Sandbox with Bash + Web Fetch + browser-use and web search disabled; Exact Match receives automatic credit and non-exact answers are judged by GPT-5.6-Terra (high), alongside total inference cost (USD)."
+          },
+          "metric_labels": {
+            "zh": [
+              "Overall EM (%)",
+              "Overall Judge (%)",
+              "Cost (USD)"
+            ],
+            "en": [
+              "Overall EM (%)",
+              "Overall Judge (%)",
+              "Cost (USD)"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ],
+      "note_sha256": {
+        "zh": "c3ceb00e052e2b6b0c96d0818d614641bae2c593a8ce1f1240667579c0d3bdcd",
+        "en": "baa1c410caea3687f6b4d46fcad0408ff6e0f0f15270ea147e60ce58a8101d72"
+      }
+    },
+    "unicorn": {
+      "status": "full-text-reviewed",
+      "reviewed_at": "2026-12-04",
+      "status_text": {
+        "zh": "已阅读原文三层评测架构（表 1–3）、重排–压缩对齐指标（表 11）、Unit/Integration/System 主结果（表 4–6、表 15、表 18–19）及 Limitations 章节，并核对官方 GitHub 仓库；未复现实验。",
+        "en": "Read the primary three-tier evaluation architecture (Tables 1–3), reranking–compression alignment diagnostics (Table 11), Unit/Integration/System results (Tables 4–6, 15, 18–19), and Limitations section, and verified the official GitHub repository. No experiment reproduction."
+      },
+      "evidence_mode": "quantitative",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.35302v1",
+          "version": "arXiv:2611.35302v1",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/html/2611.35302v1",
+          "source_locator": "Table 18",
+          "row_ids": [
+            "Comp-H (t=0.2)",
+            "Semantic HL (t=0.1)",
+            "OpenProvence (t=0.2)",
+            "DSLR-Zerank (t=0.5)",
+            "Provence (t=0.1)",
+            "Sentinel (t=0.1)",
+            "RECOMP (t=0.6)",
+            "XProvence (t=0.3)",
+            "Comp-S (fixed)",
+            "OSCAR (fixed)",
+            "LLMLingua-2 (t=0.2)",
+            "Keyword Snippet",
+            "LongLLMLingua (t=0.1)"
+          ],
+          "conditions": {
+            "zh": "表18：UniCoRn 集成测试 17 个数据集（10 领域、5 语言、12,775 查询），固定 top-50 候选池重排取 top-5，读者为 Qwen3.5-9B（温度 0），裁判为 Qwen3.5-35B-A3B；各模型取最接近 75% 压缩率的配置（软压缩 Comp-S/OSCAR 固定 93.6%），报告压缩率 Ratio (%)、Judge 准确率 (0–1)、证据召回 Evi.Recall (%) 与重排 N@5 (%)。",
+            "en": "Table 18: UniCoRn Integration Test across 17 datasets (10 domains, 5 languages, 12,775 queries), fixed top-50 pool reranked to top-5, Qwen3.5-9B reader (temperature 0), Qwen3.5-35B-A3B judge; each method at threshold closest to 75% compression (soft compressors Comp-S/OSCAR fixed at 93.6%), reporting Ratio (%), Judge (0–1), Evi.Recall (%), and N@5 (%)."
+          },
+          "metric_labels": {
+            "zh": [
+              "Ratio (%)",
+              "Judge (0–1)",
+              "Evi.Recall (%)",
+              "N@5 (%)"
+            ],
+            "en": [
+              "Ratio (%)",
+              "Judge (0–1)",
+              "Evi.Recall (%)",
+              "N@5 (%)"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ],
+      "note_sha256": {
+        "zh": "6afa228220c06e5d405e233895ed70add2d642687edf67ebee5e9f8dd868cddf",
+        "en": "0f0546877c82a9792e44ef9314df49918fd92ae571cbcffed3d18f409ab1669e"
+      }
+    },
+    "comparedr": {
+      "status": "full-text-reviewed",
+      "reviewed_at": "2026-12-04",
+      "status_text": {
+        "zh": "已阅读原文混合评估协议 3.4、任务与标准构成表 1–2、系统主表 3、人工偏好与修订敏感度表 4–5、组件与跨裁判消融表 6–8 及 Limitations 章节，并核对官方 GitHub 仓库；未复现实验。",
+        "en": "Read the primary hybrid evaluation protocol (Section 3.4), benchmark composition Tables 1–2, system results Table 3, human-preference and revision-sensitivity Tables 4–5, component and cross-judge ablations Tables 6–8, and Limitations section, and verified the official GitHub repository. No experiment reproduction."
+      },
+      "evidence_mode": "quantitative",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.29549v1",
+          "version": "arXiv:2611.29549v1",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/html/2611.29549v1",
+          "source_locator": "Table 3",
+          "row_ids": [
+            "ChatGPT Deep Research · GPT-6",
+            "LongCat-DeepResearch · LongCat",
+            "Kimi Researcher · Kimi K3",
+            "Claude Research · Claude Opus 5",
+            "MiniMax Agent · MiniMax M3",
+            "GPT Researcher · GPT-5.5",
+            "DuMate Deep Research",
+            "Gemini Deep Research · Gemini 3.7 Flash",
+            "Qwen Deep Research · Qwen 3.8 Max"
+          ],
+          "conditions": {
+            "zh": "表3：CompareDR 全部 40 道中英任务（DRB-I 6 题、DRB-II 22 题、ResearchRubrics 12 题；9 个深度研究系统共 360 份报告、1,099 条冻结人工复核标准），使用 GPT-5.5 medium 混合裁判（逐篇审计 + 双向顺序互换的段落图成对比较 + 选择性证据核查）；指标为五维度得分及综合总分 Total（0–100）。",
+            "en": "Table 3: all 40 bilingual CompareDR tasks (6 DRB-I, 22 DRB-II, 12 ResearchRubrics; 360 reports from 9 systems, 1,099 frozen human-reviewed criteria) evaluated by the GPT-5.5 medium hybrid framework (pointwise audit + order-swapped passage-graph pairwise comparison + selective verification); reports five dimensions and Total Score (0–100)."
+          },
+          "metric_labels": {
+            "zh": [
+              "Responsiveness",
+              "Evidence",
+              "Reasoning",
+              "Synthesis",
+              "Readability",
+              "Total"
+            ],
+            "en": [
+              "Responsiveness",
+              "Evidence",
+              "Reasoning",
+              "Synthesis",
+              "Readability",
+              "Total"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ],
+      "note_sha256": {
+        "zh": "be5a6e9d95d5ac827b1336bf2082a444cdd3602f6d23f0da6ea40cf09df418cc",
+        "en": "7329f0ec641ea324f7fdc88a95ad90b263b2076e2bac77bd09faa749db59bad6"
+      }
+    },
+    "dfarena": {
+      "status": "full-text-reviewed",
+      "reviewed_at": "2026-12-04",
+      "status_text": {
+        "zh": "已阅读原文完整 PDF/LaTeX 源码（摘要、引言、问题定义、472 项工作负载筛选与人工核验、RQ1–RQ3 全部实验表格与失败分类、讨论及附录结构），并核验官方 GitHub 仓库可访问（arXiv HTML 渲染在表 III 处截断，已通过原始 PDF 与 LaTeX 源码补全全量数值）；未复现实验。",
+        "en": "Read the complete primary PDF and LaTeX source (abstract, introduction, problem formulation, curation and manual verification of all 472 workloads, RQ1–RQ3 tables, failure taxonomies, cost analysis, and appendix structure) and verified the official GitHub repository responds online (arXiv HTML truncates at Table III, so all quantitative tables were verified directly from the official PDF/LaTeX source). No experiment reproduction."
+      },
+      "evidence_mode": "quantitative",
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2612.04701v1",
+          "version": "arXiv:2612.04701v1",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        },
+        {
+          "url": "https://github.com/luweizheng/dfArena",
+          "version": "Official code",
+          "kind": "official-protocol",
+          "coverage": [
+            "experimental_setup"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/pdf/2612.04701v1",
+          "source_locator": "Table IV; Tables V–VII and Sections IV-B through IV-D",
+          "row_ids": [
+            "GPT-6 Astra",
+            "GPT-6.1 Sol",
+            "GPT-5.5",
+            "Kimi K3",
+            "GLM-5.3"
+          ],
+          "conditions": {
+            "zh": "表IV（NLDG，DAB n=104 题，跨 pandas / Polars / Ibis / PySpark 四个后端）：5款模型在 low 推理强度下于 Direct、Interactive 与 Clarified 三种信息模式的四后端均值 Pass@1（%）及 Clarified 模式下四后端全通率 All 4（%）。",
+            "en": "Table IV (NLDG, DAB n=104 tasks across pandas, Polars, Ibis, and PySpark): 4-backend mean Pass@1 (%) for 5 models at low reasoning effort across Direct, Interactive, and Clarified modes, plus Clarified All-4 backend intersection pass rate (%)."
+          },
+          "metric_labels": {
+            "zh": [
+              "Direct 均值（%）",
+              "Interactive 均值（%）",
+              "Clarified 均值（%）",
+              "Clarified 四后端全通（%）"
+            ],
+            "en": [
+              "Direct Avg (%)",
+              "Interactive Avg (%)",
+              "Clarified Avg (%)",
+              "Clarified All 4 (%)"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ],
+      "note_sha256": {
+        "zh": "43c619b52e39482201cdc6cfcd5c74508eb59647272f0105dd9d95f530e1c9fe",
+        "en": "b149a94fa8bf04520100a3e1fbf09a852500f15183beee7e4ca5d5b27d9f293c"
+      }
+    },
+    "sql2sqlbench": {
+      "status": "full-text-reviewed",
+      "reviewed_at": "2026-12-04",
+      "status_text": {
+        "zh": "已阅读原文全部主文与附录（含数据库增强、TPDL 翻译点形式化、查询对合成算法、三级渐进式等价验证流水线、表 1–10 全部实验与敏感性分析），并核验官方 GitHub 仓库可访问；未复现实验，也未独立核验图表像素。",
+        "en": "Read the full primary paper and appendices (database augmentation, TPDL formalization, query-pair synthesis, three-stage progressive equivalence verification, Tables 1–10, and sensitivity studies) and verified the official GitHub repository responds online. No experiment reproduction or independent figure-pixel inspection."
+      },
+      "evidence_mode": "quantitative",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.00785v1",
+          "version": "arXiv:2612.00785v1",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        },
+        {
+          "url": "https://github.com/TsinghuaDatabaseGroup/SQL2SQLBench",
+          "version": "Official code",
+          "kind": "official-protocol",
+          "coverage": [
+            "experimental_setup"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/html/2612.00785v1",
+          "source_locator": "Table 5; Tables 4, 6–10 and Sections 5.2–5.5",
+          "row_ids": [
+            "CrackSQL (DeepSeek-R1)",
+            "Claude Sonnet 4.6",
+            "DeepSeek-R1",
+            "DeepSeek-V3",
+            "GPT-4o",
+            "Qwen3-30B-A3B",
+            "Qwen3-Coder-30B-A3B",
+            "Mallet (DeepSeek-R1)",
+            "SQLines",
+            "SQLGlot",
+            "Ora2Pg"
+          ],
+          "conditions": {
+            "zh": "表 5（SQL2SQLBench 1,820 对跨方言查询，覆盖 6 种数据库方言与 920 个 TPDL 翻译点）：11 款规则式与 LLM/框架式方言翻译器按源方言统计的等价翻译准确率（%，X→* 表示以 X 为源方言译至其余方言；– 表示该工具不支持该源方言）。",
+            "en": "Table 5 (SQL2SQLBench, 1,820 cross-dialect query pairs spanning 6 DBMS dialects and 920 TPDL translation points): semantic translation accuracy (%) for 11 rule-based and LLM-based translators grouped by source dialect (X→* denotes translating from dialect X to other dialects; – indicates unsupported dialect)."
+          },
+          "metric_labels": {
+            "zh": [
+              "MySQL→*（%）",
+              "PostgreSQL→*（%）",
+              "Oracle→*（%）",
+              "SQLite→*（%）",
+              "SQLServer→*（%）",
+              "Snowflake→*（%）"
+            ],
+            "en": [
+              "MySQL→* (%)",
+              "PostgreSQL→* (%)",
+              "Oracle→* (%)",
+              "SQLite→* (%)",
+              "SQLServer→* (%)",
+              "Snowflake→* (%)"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ],
+      "note_sha256": {
+        "zh": "5a4b14005e10d6a2099e01c0225ce804667cc988e83eb841e5508993ae4cc55c",
+        "en": "802ab58d2d37e7e6e50366ec98217a2777fb634a5d9d740bd594d2ac9a14b23f"
+      }
+    },
+    "dsarena": {
+      "status": "full-text-reviewed",
+      "reviewed_at": "2026-12-04",
+      "status_text": {
+        "zh": "已阅读原文全部主文与附录 A–C（包含在线盲测协议、正则化 Bradley–Terry 估计、协变量调整逻辑回归、人类 vs 三款 LLM 裁判 500 对对照实验及附录表 3–5 模型配置），并核验官方在线榜单页面可访问；未复现实验，也未独立检查图表像素。",
+        "en": "Read the complete primary paper and Appendices A–C (online blinded voting protocol, regularized Bradley–Terry modeling, covariate-adjusted logistic regressions, 500-pair human vs. three-LLM-judge study, and Appendix Tables 3–5 model configurations) and verified the official leaderboard URL responds online. No experiment reproduction or independent figure-pixel inspection."
+      },
+      "evidence_mode": "quantitative",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.36888v1",
+          "version": "arXiv:2611.36888v1",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        },
+        {
+          "url": "https://lambda.com.ai/dsarena",
+          "version": "Official leaderboard",
+          "kind": "official-protocol",
+          "coverage": [
+            "experimental_setup",
+            "results"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/html/2611.36888v1",
+          "source_locator": "Appendix Table 3; Tables 1, 4 and Sections 6.1–6.4",
+          "row_ids": [
+            "Claude Opus 5",
+            "GPT-5.6 Sol",
+            "DeepSeek V4.1 Flash",
+            "Claude Sonnet 5",
+            "GPT-5.6 Terra",
+            "Claude Opus 4.8",
+            "Claude Opus 4.6-Thinking",
+            "DeepSeek V4 Pro",
+            "MiMo V2.5 Pro",
+            "GPT-5.6 Luna",
+            "DeepSeek V4 Flash",
+            "Gemini 3.1 Pro"
+          ],
+          "conditions": {
+            "zh": "附录表 3（DSArena 全量榜单，2,038 次盲测人类投票，779 名用户，12 款模型运行于 LAMBDA 统一框架，λ=0.5, μ_S=1500, Δ_S=400）：各模型的 Bradley–Terry 评分、95% 自助法置信区间、对战场次、胜场与原始胜率（%）。",
+            "en": "Appendix Table 3 (DSArena overall leaderboard, 2,038 blinded human votes from 779 users across 12 LLMs inside LAMBDA, λ=0.5, μ_S=1500, Δ_S=400): Bradley–Terry rating, 95% bootstrap CI bounds, battle count, win count, and raw win rate (%)."
+          },
+          "metric_labels": {
+            "zh": [
+              "BT 评分",
+              "95% CI 下界",
+              "95% CI 上界",
+              "场次",
+              "胜场",
+              "原始胜率（%）"
+            ],
+            "en": [
+              "BT Rating",
+              "95% CI Low",
+              "95% CI High",
+              "Battles",
+              "Wins",
+              "Raw Win Rate (%)"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ],
+      "note_sha256": {
+        "zh": "fe641cdab312573dc01adf081cc6598fc66638110c68e6282f43e78e92058263",
+        "en": "be3f685b0bddfd4bac8660113fe8729737c76e5dca30ea99b189eeae6656aef7"
+      }
+    },
+    "locust": {
+      "status": "full-text-reviewed",
+      "reviewed_at": "2026-12-04",
+      "status_text": {
+        "zh": "已阅读原文完整 HTML 全文（摘要、引言、官方统计宽表与 OData3 语义知识图谱构造、表检索/查询生成/端到端三阶段任务定义、Observation F1 指标设计、表 I–X 全部实验结果、透视消融实验与讨论限制），并核验官方 GitHub 仓库可访问；未复现实验。",
+        "en": "Read the complete primary HTML paper (abstract, introduction, Statistics Netherlands OData3 catalog and semantic knowledge-graph construction, three-stage task definitions, observation F1 formulation, Tables I–X, pivoting ablation, and discussion/limitations) and verified the official GitHub repository responds online. No experiment reproduction."
+      },
+      "evidence_mode": "quantitative",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.32646v1",
+          "version": "arXiv:2611.32646v1",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        },
+        {
+          "url": "https://github.com/lagewel001/LOCuST",
+          "version": "Official code",
+          "kind": "official-protocol",
+          "coverage": [
+            "experimental_setup"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/html/2611.32646v1",
+          "source_locator": "Table V(b); Tables IV, V(a), and VI–X",
+          "row_ids": [
+            "GPT-6 Sol",
+            "Claude 5 Sonnet",
+            "Qwen3.8-27B",
+            "Llama 4 Maverick"
+          ],
+          "conditions": {
+            "zh": "表V(b)（LOCuST-en 保留测试域 n=308 题，端到端 QA：ColBERTv2 召回 top-5 表 + 2-shot 提示）：4款基线模型在 DuckDB 上的严格/宽松执行准确率（EX_S / EX_L）、数值 F1（NF1）及指标/维度/观测 F1（msr F1 / dim F1 / obs F1）。",
+            "en": "Table V(b) (LOCuST-en held-out test domains, n=308 questions, End-to-End QA using ColBERTv2 top-5 retrieval + 2-shot prompting): strict and lenient execution accuracy (EX_S / EX_L), numeric F1 (NF1), and measure/dimension/observation F1 (msr F1 / dim F1 / obs F1) across four baseline LLMs."
+          },
+          "metric_labels": {
+            "zh": [
+              "EX_S",
+              "EX_L",
+              "NF1",
+              "msr F1",
+              "dim F1",
+              "obs F1"
+            ],
+            "en": [
+              "EX_S",
+              "EX_L",
+              "NF1",
+              "msr F1",
+              "dim F1",
+              "obs F1"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ],
+      "note_sha256": {
+        "zh": "994c4731261af52f602fd31f92d2da526c294ad6b8ebb9ec29821c14eff98370",
+        "en": "d31a25b8b36b97331ca00d793fa07526256ad3727e46170782d498fec9188f5a"
+      }
+    },
+    "bird-persona": {
+      "status": "full-text-reviewed",
+      "reviewed_at": "2026-12-04",
+      "status_text": {
+        "zh": "已阅读原文完整 HTML 全文（摘要、引言、BIRD-Persona 改写与 Persona Score 定义、8 维 SQLGlot 结构复杂度特征、3 种 Schema 表示、混合效应逻辑回归建模、表 1–8 实验结果及附录盲审与局限性说明），并核验 Hugging Face 官方数据集页面可访问；未复现实验。",
+        "en": "Read the complete primary HTML paper (abstract, introduction, persona rewrite pipeline and Persona Score definition, 8-dimensional SQLGlot structural complexity annotations, three schema representations, mixed-effects logistic modeling, Tables 1–8, blind human audit, and limitations) and verified the official Hugging Face dataset page responds online. No experiment reproduction."
+      },
+      "evidence_mode": "quantitative",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.28542v1",
+          "version": "arXiv:2611.28542v1",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona",
+          "version": "HuggingFace Dataset",
+          "kind": "official-protocol",
+          "coverage": [
+            "experimental_setup"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/html/2611.28542v1",
+          "source_locator": "Tables 5 & 7; Tables 6, 8, and Section 3.5",
+          "row_ids": [
+            "Gemini-2.5-Pro",
+            "Gemini-2.5-Flash",
+            "GPT-5.1",
+            "GPT-5-Mini",
+            "Qwen3-14B",
+            "Qwen3-8B",
+            "Qwen3-Coder-30B",
+            "Gemma-4-26B",
+            "GLM-4-32B"
+          ],
+          "conditions": {
+            "zh": "表5与表7（BIRD-Persona 1,517 项有效任务 × 3 画像 × 3 Schema = 13,644 次/模型-范式）：9款 LLM 的汇总 SQL 执行准确率、汇总 pandas 执行准确率（括号内二项标准误均为 0.004）以及主混合效应逻辑回归中 pandas 相对 SQL 的主效应对数优势比（pandas log-odds）。",
+            "en": "Tables 5 & 7 (BIRD-Persona 1,517 eligible tasks × 3 personas × 3 schemas = 13,644 runs per model-paradigm): pooled SQL execution accuracy, pooled pandas execution accuracy (all binomial standard errors = 0.004), and primary mixed-effects logistic regression pandas-vs-SQL main effect (pandas log-odds)."
+          },
+          "metric_labels": {
+            "zh": [
+              "SQL 执行准确率",
+              "pandas 执行准确率",
+              "pandas 对数优势比"
+            ],
+            "en": [
+              "SQL Execution Accuracy",
+              "pandas Execution Accuracy",
+              "pandas Log-Odds"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ],
+      "note_sha256": {
+        "zh": "3cef6967b89a986f530ff548df2caaac5f9f2a074802000620bb8ef60dc8fc22",
+        "en": "13c0f27a35a57950ae5c8dd8a32145e4e3e1aeac23c973956f525a51a2b063d2"
+      }
+    },
+    "bird-fanout-graintraps": {
+      "status": "full-text-reviewed",
+      "reviewed_at": "2026-12-04",
+      "status_text": {
+        "zh": "已阅读原文完整 HTML 全文（摘要、引言、聚合粒度条件命题 2.1、8 个 SQLite 基准的数据落地扇出审计、BIRD-FanOut 与 GrainTraps 构造细节、8 款 LLM 智能体 × 7 种证据臂的 38,232 次实验与附录 A–E 全量表格及局限性），并核验官方 GitHub 仓库（misqal）可访问；未复现实验。",
+        "en": "Read the complete primary HTML paper (abstract, introduction, Proposition 2.1 grain condition, data-grounded fan-out audit across eight SQLite benchmarks, BIRD-FanOut and GrainTraps construction, 38,232-run controlled experiment across eight LLM agents and seven evidence arms, Appendices A–E tables, and limitations) and verified the official GitHub repository (`misqal`) responds online. No experiment reproduction."
+      },
+      "evidence_mode": "quantitative",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.29009v2",
+          "version": "arXiv:2611.29009v2",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        },
+        {
+          "url": "https://github.com/ahmed-mahran/misqal",
+          "version": "Official code",
+          "kind": "official-protocol",
+          "coverage": [
+            "experimental_setup"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/html/2611.29009v2",
+          "source_locator": "Appendix C Tables 2–4; Tables 1, 5–11, and Section 6",
+          "row_ids": [
+            "Claude Sonnet 5.5",
+            "Claude Haiku 5.5",
+            "GPT-5.6 Luna",
+            "DeepSeek V4.1 Flash",
+            "GPT-5.6 Terra",
+            "GLM-5.3-Flash",
+            "Gemini 3.5 Flash-Lite",
+            "Nemotron 3.5 Super"
+          ],
+          "conditions": {
+            "zh": "附录C表2、表3与表4（BIRD-FanOut train 229道审查失真题 & GrainTraps 168次非控制运行，已知表 SQL 智能体协议）：8款模型在 no evidence 与 Grain-FD (tool) 两臂上的 BIRD-FanOut 正确题数（/229）与扇出错误数（表4），以及无证据条件下的 GrainTraps 正确运行数（/168）。",
+            "en": "Appendix C Tables 2, 3, and 4 (BIRD-FanOut train, 229 reviewed distorted questions & GrainTraps, 168 non-control runs, known-tables SQL agent protocol): per-model BIRD-FanOut correct count (/229) and fan-out errors (Table 4) under no evidence and Grain-FD (tool), alongside GrainTraps no-evidence correct runs (/168)."
+          },
+          "metric_labels": {
+            "zh": [
+              "无证据正确（/229）",
+              "无证据扇出错误",
+              "Grain-FD (tool) 正确（/229）",
+              "Grain-FD (tool) 扇出错误",
+              "GrainTraps 无证据正确（/168）"
+            ],
+            "en": [
+              "No-Evidence Correct (/229)",
+              "No-Evidence Fan-Out Errors",
+              "Grain-FD (tool) Correct (/229)",
+              "Grain-FD (tool) Fan-Out Errors",
+              "GrainTraps No-Evidence Correct (/168)"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ],
+      "note_sha256": {
+        "zh": "a26b283db1ce33c4ff9ada315080064466b8d2fe2dbb8163c9f24461570b5e34",
+        "en": "130bd952c272af1f3574306254f6ebde9722fbbe573219287b4028aba8c7de26"
       }
     }
   }

@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-08†` |
 | **核心考察** | 使用笔记本、IDE、终端、浏览器和数据库完成完整数据科学工作流。 |
 | **评测维度** | `端到端分析` · `数据理解与探索` · `网页与实时搜索` · `数据库与表格` · `代码与研究仓库` · `多模态与 GUI` · `执行成功` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.10366) · [💻 代码](https://github.com/vis-nlp/DSAgentBench) · [📊 结构化结果 JSON](../data/results/dsagentbench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/17d10be4ee45da17329d978cd9836467338ec0d4) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.10366) · [💻 代码](https://github.com/vis-nlp/DSAgentBench) · [📊 结构化结果 JSON](../data/results/dsagentbench.json) · [📚 引用 2](https://www.semanticscholar.org/paper/17d10be4ee45da17329d978cd9836467338ec0d4) |
 | **相关评测** | [DataSpace](dataspace.md) · [DataClawBench](dataclawbench.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [KramaBench](kramabench.md) |
 <!-- BENCHMARK-CARD:END -->
 

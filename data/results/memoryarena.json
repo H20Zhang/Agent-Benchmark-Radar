@@ -1,7 +1,7 @@
 {
   "benchmark_id": "memoryarena",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-03",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-04",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -370,6 +370,151 @@
           "model_id": null,
           "method_name": "Progressive search",
           "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "leto-2026-11-gpt5-mini-all-task-sr",
+      "primary": false,
+      "label": {
+        "zh": "Leto（2026-11）独立受控评测 · GPT-5-mini 5 环境平均成功率",
+        "en": "Leto (2026-11) independent controlled comparison · GPT-5-mini 5-env All-Task SR"
+      },
+      "task": "Controlled 9-system evaluation across all 5 MemoryArena environments (Shopping, Travel, Search, Math, Physics; 4,850 graded subtasks) on GPT-5-mini.",
+      "split": "5 environments (4,850 subtasks); equal-weighted average SR across 5 environments",
+      "protocol_version": "arXiv:2611.33005v1 (2026-11-24) · Table 2 (GPT-5-mini, 5-env equal average SR)",
+      "metric": {
+        "id": "all-task-avg-sr",
+        "family": "task-success",
+        "label": "All-Task Avg SR",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "全部系统固定使用 GPT-5-mini；表中原始百分比已换算为 [0,1] 区间以对齐主轨道量纲。全链严格成功率最高仅 0.1833（Leto），证实 MemoryArena 仍处于 <20% 前沿难区。",
+        "en": "All systems share GPT-5-mini; Table 2 percentages converted to [0,1] to match primary-track scale. Strict full-chain SR tops out at 0.1833 (Leto), confirming MemoryArena remains below 20% frontier difficulty."
+      },
+      "entries": [
+        {
+          "id": "leto-gpt5-mini",
+          "method": "Leto",
+          "model": "GPT-5-mini",
+          "score": 0.1833,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.33005v1",
+          "source_locator": "Table 2 (MemoryArena Overall SR)",
+          "conditions": "GPT-5-mini across 5 MemoryArena environments (4,850 subtasks); PS 32.01%",
+          "model_id": "gpt-5-mini",
+          "method_name": "Leto",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "letta-gpt5-mini",
+          "method": "Letta",
+          "model": "GPT-5-mini",
+          "score": 0.1798,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.33005v1",
+          "source_locator": "Table 2 (MemoryArena Overall SR)",
+          "conditions": "GPT-5-mini across 5 MemoryArena environments (4,850 subtasks); PS 31.24%",
+          "model_id": "gpt-5-mini",
+          "method_name": "Letta",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "rag-gpt5-mini",
+          "method": "RAG",
+          "model": "GPT-5-mini",
+          "score": 0.1621,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.33005v1",
+          "source_locator": "Table 2 (MemoryArena Overall SR)",
+          "conditions": "GPT-5-mini across 5 MemoryArena environments (4,850 subtasks); PS 29.59%",
+          "model_id": "gpt-5-mini",
+          "method_name": "RAG",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "standalone-gpt5-mini",
+          "method": "Standalone (Full History)",
+          "model": "GPT-5-mini",
+          "score": 0.1477,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.33005v1",
+          "source_locator": "Table 2 (MemoryArena Overall SR)",
+          "conditions": "GPT-5-mini across 5 MemoryArena environments (4,850 subtasks); PS 30.34%",
+          "model_id": "gpt-5-mini",
+          "method_name": "Standalone (Full History)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mem0-gpt5-mini",
+          "method": "Mem0",
+          "model": "GPT-5-mini",
+          "score": 0.1476,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.33005v1",
+          "source_locator": "Table 2 (MemoryArena Overall SR)",
+          "conditions": "GPT-5-mini across 5 MemoryArena environments (4,850 subtasks); PS 27.02%",
+          "model_id": "gpt-5-mini",
+          "method_name": "Mem0",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "hindsight-gpt5-mini",
+          "method": "Hindsight",
+          "model": "GPT-5-mini",
+          "score": 0.1149,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.33005v1",
+          "source_locator": "Table 2 (MemoryArena Overall SR)",
+          "conditions": "GPT-5-mini across 5 MemoryArena environments (4,850 subtasks); PS 26.36%",
+          "model_id": "gpt-5-mini",
+          "method_name": "Hindsight",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "zep-gpt5-mini",
+          "method": "Zep",
+          "model": "GPT-5-mini",
+          "score": 0.1075,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.33005v1",
+          "source_locator": "Table 2 (MemoryArena Overall SR)",
+          "conditions": "GPT-5-mini across 5 MemoryArena environments (4,850 subtasks); PS 25.07%",
+          "model_id": "gpt-5-mini",
+          "method_name": "Zep",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "langmem-gpt5-mini",
+          "method": "LangMem",
+          "model": "GPT-5-mini",
+          "score": 0.0935,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.33005v1",
+          "source_locator": "Table 2 (MemoryArena Overall SR)",
+          "conditions": "GPT-5-mini across 5 MemoryArena environments (4,850 subtasks); PS 24.86%",
+          "model_id": "gpt-5-mini",
+          "method_name": "LangMem",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "memobase-gpt5-mini",
+          "method": "Memobase",
+          "model": "GPT-5-mini",
+          "score": 0.0681,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.33005v1",
+          "source_locator": "Table 2 (MemoryArena Overall SR)",
+          "conditions": "GPT-5-mini across 5 MemoryArena environments (4,850 subtasks); PS 24.97%",
+          "model_id": "gpt-5-mini",
+          "method_name": "Memobase",
+          "source_kind": "method-paper"
         }
       ]
     }

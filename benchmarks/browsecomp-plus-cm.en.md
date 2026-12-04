@@ -17,8 +17,8 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-18` |
 | **Core Focus** | Projects BrowseComp-Plus onto the independently assembled 553-million-document ClimbMix corpus so agentic-search retrieval can be tested at web-like scale with fixed questions and question-level relevance judgments. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Iterative agentic search` · `Trajectory diagnosis` · `Documents and corpora` · `Web and live search` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.20317) · [💻 Code](https://github.com/castorini/cmass) · [📦 Data](https://huggingface.co/datasets/castorini/cmass) · [📊 Results JSON](../data/results/browsecomp-plus-cm.json) · [📚 Citations: 3](https://openalex.org/W7203925863) |
-| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) · [Bright-Pro](bright-pro.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.20317) · [💻 Code](https://github.com/castorini/cmass) · [📦 Data](https://huggingface.co/datasets/castorini/cmass) · [📊 Results JSON](../data/results/browsecomp-plus-cm.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/73a1e136f0cd192cd654364386d81e0b0e61995f) |
+| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [CompareDR](comparedr.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

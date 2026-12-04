@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · ↗ 过渡 (Transition) · `2025-06-06†` |
 | **核心考察** | 在杂乱异构数据湖上完成发现、清洗、整合、分析与建模的端到端管线。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `数据理解与探索` · `数据库与表格` · `代码与研究仓库` · `多源与异构数据` · `回答质量` · `执行成功` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.06541) · [💻 代码](https://github.com/mitdbg/Kramabench) · [📦 数据](https://huggingface.co/datasets/eugenie-y/KramaBench) · [🌐 项目](https://kramabench.org/) · [📊 结构化结果 JSON](../data/results/kramabench.json) · [📚 引用 63](https://openalex.org/W4417119060) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.06541) · [💻 代码](https://github.com/mitdbg/Kramabench) · [📦 数据](https://huggingface.co/datasets/eugenie-y/KramaBench) · [🌐 项目](https://kramabench.org/) · [📊 结构化结果 JSON](../data/results/kramabench.json) · [📚 引用 60](https://www.semanticscholar.org/paper/80ef8f88487dadb5573e16af7d75fec35695955b) |
 | **相关评测** | [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [DA-Code](da-code.md) · [DataSciBench](datascibench.md) · [DataTrace](datatrace.md) |
 <!-- BENCHMARK-CARD:END -->
 

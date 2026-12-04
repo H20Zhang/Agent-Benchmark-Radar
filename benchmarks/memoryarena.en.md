@@ -15,8 +15,8 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-02-18†` |
 | **Core Focus** | Evaluates memory inside multi-session Memory-Agent-Environment loops where earlier actions and feedback must be distilled and used to guide later actions. |
 | **Evaluation Facets** | `Long-term recall` · `Memory-driven action` · `User state and personalization` · `Conversation and long histories` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Retrieval quality` · `Execution success` · `Trajectory quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.16313) · [💻 Code](https://github.com/ZexueHe/MemoryArena) · [📊 Results JSON](../data/results/memoryarena.json) · [📚 Citations: 131](https://openalex.org/W7130567193) |
-| **Related Benchmarks** | [Mem2ActBench](mem2actbench.en.md) · [PAST-Bench](past-bench.en.md) · [WorldMemArena](worldmemarena.en.md) · [DynamicMem](dynamicmem.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.16313) · [💻 Code](https://github.com/ZexueHe/MemoryArena) · [📊 Results JSON](../data/results/memoryarena.json) · [📚 Citations: 111](https://www.semanticscholar.org/paper/a7729d9ef14fdbf69ed1a53a0c75a70407760ca5) |
+| **Related Benchmarks** | [Mem2ActBench](mem2actbench.en.md) · [PAST-Bench](past-bench.en.md) · [R²-MobileMemory](r2-mobilememory.en.md) · [WorldMemArena](worldmemarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="MemoryArena primary-track score comparison chart (All-Task Avg SR)" src="../assets/charts/memoryarena-light.svg" width="100%" />
 </picture>
 
-<sub>All-Task Avg SR · 21 recorded entries · 5 backbone models · Best recorded: 0.2 (Text-Embedding-3-Small RAG) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memoryarena.json)</sub>
+<sub>All-Task Avg SR · 30 recorded entries · 6 backbone models · Best recorded: 0.2 (Text-Embedding-3-Small RAG) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memoryarena.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

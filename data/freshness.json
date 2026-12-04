@@ -1,5 +1,5 @@
 {
-  "discovery_scan_at": "2026-12-03",
+  "discovery_scan_at": "2026-12-04",
   "window_days": 30,
   "scope": [
     "agent-memory",
@@ -13,5 +13,5 @@
     "official leaderboard methodology and validator corrections"
   ],
   "inclusion_rule": "Reusable benchmark or evaluation contribution with a public primary source and a measurement object inside the Radar scope. Methods without a distinct evaluation contribution are excluded.",
-  "note": "Bounded primary-source discovery and multi-agent saturation/SOTA verification covered Agent Memory, RAG / Agentic Retrieval, and Data Agents through 2026-12-03 (UTC+8); this is not an exhaustive census. Seven new November 2026 benchmarks completed full-text review (AstroMemBench, MemoryDojo, DRBench Pro, StreamDR, AutoRAGBench, DataTrace, MoL-SQL), and all existing structured result tracks were audited for oracle/control isolation, metric direction, backbone model attribution, and verified live leaderboard updates. Citation refresh, source-result verification and discovery dates remain separate. No benchmark experiments were reproduced."
+  "note": "Bounded primary-source discovery and multi-agent saturation/SOTA verification covered Agent Memory, RAG / Agentic Retrieval, and Data Agents through 2026-12-04 (UTC+8); this is not an exhaustive census. Fifteen new late-November/early-December 2026 benchmarks completed full-text review (DC-Bench, OmniMemBench, RoboLiveMem, R²-MobileMemory, MExAS, CruxSearch, InSite-Bench, UniCoRn, CompareDR, dfArena, SQL2SQLBench, DSArena, LOCuST, BIRD-Persona, BIRD-FanOut & GrainTraps), and 13 existing structured result files were refreshed with verified primary-source SOTA and live-leaderboard updates while preserving strict protocol boundaries. Citation refresh, source-result verification and discovery dates remain separate. No benchmark experiments were reproduced."
 }

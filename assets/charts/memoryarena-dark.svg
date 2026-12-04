@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="467" viewBox="0 0 840 467" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-memoryarena-dark-title chart-memoryarena-dark-desc">
   <title id="chart-memoryarena-dark-title">MemoryArena — All-Task Avg SR</title>
-  <desc id="chart-memoryarena-dark-desc">13 recorded entries (higher is better), showing top 12. Paper snapshot; not an exhaustive leaderboard.</desc>
+  <desc id="chart-memoryarena-dark-desc">13 recorded entries (higher is better), showing top 12. Verified snapshot; not an exhaustive leaderboard.</desc>
   <rect x="0.5" y="0.5" width="839" height="466" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
   <text x="18" y="27" fill="#F0F6FC" font-size="14" font-weight="700">MemoryArena<tspan fill="#94A3B8" font-size="12" font-weight="500"> · All-Task Avg SR</tspan></text>
   <rect x="613" y="12" width="115" height="20" rx="10" fill="#022C22" stroke="#065F46" stroke-width="1"/>
@@ -72,5 +72,5 @@
     <text x="822" y="457" fill="#94A3B8" font-size="9.8" font-weight="600" text-anchor="end">+1 more entries in JSON</text>
   </g>
   <line x1="18" y1="441" x2="822" y2="441" stroke="#21262D" stroke-width="1"/>
-  <text x="18" y="457" fill="#8B949E" font-size="9.8" font-weight="500">Paper snapshot · 701 task groups across 5 environments (v2 Table 3) · Not an exhaustive leaderboard</text>
+  <text x="18" y="457" fill="#8B949E" font-size="9.8" font-weight="500">Verified snapshot · 701 task groups across 5 environments (v2 Table 3) · Not an exhaustive leaderboard</text>
 </svg>

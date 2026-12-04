@@ -1,0 +1,272 @@
+{
+  "benchmark_id": "cruxsearch",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-04",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 CruxSearch 原文表 2（全部 223 道专家核验多模态任务，共享 50 轮 5 工具 ReAct 接口与 DeepSeek-v4.1-Flash 温度 0 裁判）；包含 12 个闭源模型与 7 个开源模型。",
+    "en": "Extracted from CruxSearch Table 2 (all 223 expert-verified multimodal tasks under a shared 50-turn 5-tool ReAct interface and DeepSeek-v4.1-Flash temperature-0 judge), spanning 12 proprietary and 7 open-weight models."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-accuracy-table2",
+      "primary": true,
+      "label": {
+        "zh": "主表 2 · CruxSearch 整体准确率 (%)",
+        "en": "Main Table 2 · CruxSearch Overall Accuracy (%)"
+      },
+      "task": "Reasoning-in-the-Loop multimodal open-web search across Correction, Reduction, Clue Unification, and X-View Closure.",
+      "split": "Full 223 tasks (Table 2)",
+      "protocol_version": "arXiv:2612.02042v2 · Table 2",
+      "metric": {
+        "id": "overall-accuracy",
+        "family": "accuracy",
+        "label": "Overall Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：CruxSearch 全部 223 道任务（Correction 59、Reduction 53、Clue Unification 94、X-View Closure 17），统一 50 轮 ReAct 多模态搜索接口（网页检索、网页抓取摘要、文搜图、以图搜图、图像裁剪，262,144 token 上下文上限），由 DeepSeek-v4.1-Flash（温度 0）评审；指标为整体准确率（Overall Acc, %）与均值轮数（Turn）。",
+        "en": "Table 2: all 223 CruxSearch tasks (Correction 59, Reduction 53, Clue Unification 94, X-View Closure 17) under a shared 50-turn ReAct multimodal interface (web search, webpage fetch/summarize, text-to-image, reverse image search, image cropping; 262,144-token context limit), scored by DeepSeek-v4.1-Flash (temperature 0); reports Overall Acc (%) and mean Turns."
+      },
+      "comparability_notes": {
+        "zh": "全部 19 个模型共享相同 50 轮五工具接口与裁判，但各模型默认思考预算与轮次消耗差异显著（13.7–47.4 轮）。",
+        "en": "All 19 models share the 50-turn 5-tool interface and judge, though default thinking budgets and turn usage vary substantially (13.7–47.4 turns)."
+      },
+      "entries": [
+        {
+          "id": "crux-1",
+          "method": "ReAct Multimodal Search · Claude-Opus-5.5",
+          "method_name": "ReAct Multimodal Search",
+          "model": "Claude-Opus-5.5",
+          "score": 62.78,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5"
+        },
+        {
+          "id": "crux-2",
+          "method": "ReAct Multimodal Search · GPT-6.1-sol",
+          "method_name": "ReAct Multimodal Search",
+          "model": "GPT-6.1-sol",
+          "score": 61.88,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol"
+        },
+        {
+          "id": "crux-3",
+          "method": "ReAct Multimodal Search · GPT-6-sol",
+          "method_name": "ReAct Multimodal Search",
+          "model": "GPT-6-sol",
+          "score": 52.91,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-sol"
+        },
+        {
+          "id": "crux-4",
+          "method": "ReAct Multimodal Search · Kimi-k3",
+          "method_name": "ReAct Multimodal Search",
+          "model": "Kimi-k3",
+          "score": 51.12,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3"
+        },
+        {
+          "id": "crux-5",
+          "method": "ReAct Multimodal Search · Gemini-3.8-Flash",
+          "method_name": "ReAct Multimodal Search",
+          "model": "Gemini-3.8-Flash",
+          "score": 50.22,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash"
+        },
+        {
+          "id": "crux-6",
+          "method": "ReAct Multimodal Search · Claude-Sonnet-5.5",
+          "method_name": "ReAct Multimodal Search",
+          "model": "Claude-Sonnet-5.5",
+          "score": 49.33,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5"
+        },
+        {
+          "id": "crux-7",
+          "method": "ReAct Multimodal Search · Gemini-3.5-Flash",
+          "method_name": "ReAct Multimodal Search",
+          "model": "Gemini-3.5-Flash",
+          "score": 48.43,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash"
+        },
+        {
+          "id": "crux-8",
+          "method": "ReAct Multimodal Search · GPT-5.6-sol",
+          "method_name": "ReAct Multimodal Search",
+          "model": "GPT-5.6-sol",
+          "score": 47.09,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol"
+        },
+        {
+          "id": "crux-9",
+          "method": "ReAct Multimodal Search · Qwen3.8-Max",
+          "method_name": "ReAct Multimodal Search",
+          "model": "Qwen3.8-Max",
+          "score": 47.09,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max"
+        },
+        {
+          "id": "crux-10",
+          "method": "ReAct Multimodal Search · DeepSeek-v4.1-Flash-1017",
+          "method_name": "ReAct Multimodal Search",
+          "model": "DeepSeek-v4.1-Flash-1017",
+          "score": 45.74,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash"
+        },
+        {
+          "id": "crux-11",
+          "method": "ReAct Multimodal Search · Qwen3.8-Flash",
+          "method_name": "ReAct Multimodal Search",
+          "model": "Qwen3.8-Flash",
+          "score": 41.7,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-flash"
+        },
+        {
+          "id": "crux-12",
+          "method": "ReAct Multimodal Search · Claude-Haiku-5.5",
+          "method_name": "ReAct Multimodal Search",
+          "model": "Claude-Haiku-5.5",
+          "score": 41.26,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5"
+        },
+        {
+          "id": "crux-13",
+          "method": "ReAct Multimodal Search · MiniMax-M3.1-Flash",
+          "method_name": "ReAct Multimodal Search",
+          "model": "MiniMax-M3.1-Flash",
+          "score": 38.57,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3-1-flash"
+        },
+        {
+          "id": "crux-14",
+          "method": "ReAct Multimodal Search · Gemini-3.1-Pro",
+          "method_name": "ReAct Multimodal Search",
+          "model": "Gemini-3.1-Pro",
+          "score": 38.12,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro"
+        },
+        {
+          "id": "crux-15",
+          "method": "ReAct Multimodal Search · GLM-5.3-Flash",
+          "method_name": "ReAct Multimodal Search",
+          "model": "GLM-5.3-Flash",
+          "score": 36.77,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash"
+        },
+        {
+          "id": "crux-16",
+          "method": "ReAct Multimodal Search · Qwen3.8-27B",
+          "method_name": "ReAct Multimodal Search",
+          "model": "Qwen3.8-27B",
+          "score": 36.32,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b"
+        },
+        {
+          "id": "crux-17",
+          "method": "ReAct Multimodal Search · Qwen3.7-Plus",
+          "method_name": "ReAct Multimodal Search",
+          "model": "Qwen3.7-Plus",
+          "score": 27.35,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-7-plus"
+        },
+        {
+          "id": "crux-18",
+          "method": "ReAct Multimodal Search · Qwen3.5-397B-A17B",
+          "method_name": "ReAct Multimodal Search",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 23.77,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-397b-a17b"
+        },
+        {
+          "id": "crux-19",
+          "method": "ReAct Multimodal Search · Qwen3.5-27B",
+          "method_name": "ReAct Multimodal Search",
+          "model": "Qwen3.5-27B",
+          "score": 19.28,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.02042v2",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-27b"
+        }
+      ]
+    }
+  ]
+}

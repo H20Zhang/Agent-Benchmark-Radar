@@ -16,7 +16,7 @@
 | **Core Focus** | Executable benchmark for whether a pluggable memory layer causally helps Claude Code reuse prior repository-task experience under neutral feeds and proof-of-treatment gates. |
 | **Evaluation Facets** | `Memory-driven action` · `Conversation and long histories` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Execution success` · `Efficiency and cost` · `Executable verification` |
 | **Primary Artifacts** | [📦 Repo](https://github.com/GiulioDER/agent-memory-bench) · [📊 Results JSON](../data/results/agent-memory-bench-coding.json) |
-| **Related Benchmarks** | [MemGUI-Bench](memgui-bench.en.md) · [AstroMemBench](astromembench.en.md) · [MemoryArena](memoryarena.en.md) · [DreamBench-SWE](dreambench-swe.en.md) |
+| **Related Benchmarks** | [MemGUI-Bench](memgui-bench.en.md) · [AstroMemBench](astromembench.en.md) · [MemoryArena](memoryarena.en.md) · [RoboLiveMem](robolivemem.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

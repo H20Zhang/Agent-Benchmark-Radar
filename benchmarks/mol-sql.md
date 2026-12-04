@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-11-17` |
 | **核心考察** | 在固定逻辑任务下独立切换问题、模式与存储值语言，通过执行等价迁移构建可控的混合语言 Text-to-SQL 诊断基准。 |
 | **评测维度** | `Text-to-SQL` · `数据理解与探索` · `数据库与表格` · `执行成功` · `鲁棒性与安全` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.22333v1) · [💻 代码](https://github.com/MoL-SQL/MoL-SQL) · [📊 结构化结果 JSON](../data/results/mol-sql.json) · [📚 引用 0](https://openalex.org/W7236239522) |
-| **相关评测** | [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [BIRD](bird.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [Spider 2.0](spider-2.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.22333v1) · [💻 代码](https://github.com/MoL-SQL/MoL-SQL) · [📊 结构化结果 JSON](../data/results/mol-sql.json) · [📚 引用 0](https://www.semanticscholar.org/paper/18bcb8e27c8ce23a57cbdc8e461b8befa203df72) |
+| **相关评测** | [BIRD-FanOut & GrainTraps](bird-fanout-graintraps.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [BIRD](bird.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

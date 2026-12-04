@@ -17,8 +17,8 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-20` |
 | **Core Focus** | Isolates state tracking under cross-session revisions by scoring whether an answer uses the currently operative state, a superseded state, or fails for another reason. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.19652) · [📊 Results JSON](../data/results/statemembench.json) · [📚 Citations: 16](https://openalex.org/W7203859371) |
-| **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [membench (staleness)](membench-staleness.en.md) · [LongMemEval-V2](longmemeval-v2.en.md) · [MEMLENS](memlens.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.19652) · [📊 Results JSON](../data/results/statemembench.json) · [📚 Citations: 10](https://www.semanticscholar.org/paper/98c0706a65d781a3b7b726811151d0176e1cefb6) |
+| **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [membench (staleness)](membench-staleness.en.md) · [OmniMemBench](omnimembench.en.md) · [LongMemEval-V2](longmemeval-v2.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

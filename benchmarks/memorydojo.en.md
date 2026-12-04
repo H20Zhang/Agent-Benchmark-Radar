@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-11-06` |
 | **Core Focus** | Traces the multi-session lifecycle of indirect memory poisoning across five open-source memory architectures, measuring insertion, retrieval, persistence vs. propagation, downstream behavioral reach, and task/memory utility. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Lifecycle integrity` · `Conversation and long histories` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.09721v1) · [📊 Results JSON](../data/results/memorydojo.json) · [📚 Citations: 1](https://openalex.org/W7225613920) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.09721v1) · [📊 Results JSON](../data/results/memorydojo.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/803286ba66dcf47b849884243cfa6ab6568a7ec2) |
 | **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [AstroMemBench](astromembench.en.md) · [MemEvoBench](memevobench.en.md) · [MemGUI-Bench](memgui-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

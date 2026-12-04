@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · ↗ 过渡 (Transition) · `2025-04†` |
 | **核心考察** | 为寻找隐蔽答案持续浏览实时网页、改写查询并导航。 |
 | **评测维度** | `迭代式搜索` · `实时与变化语料` · `网页与实时搜索` · `代码与研究仓库` · `回答质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2504.12516) · [💻 代码](https://github.com/openai/simple-evals) · [📊 结构化结果 JSON](../data/results/browsecomp.json) · [📚 引用 844](https://openalex.org/W4417089504) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2504.12516) · [💻 代码](https://github.com/openai/simple-evals) · [📊 结构化结果 JSON](../data/results/browsecomp.json) · [📚 引用 741](https://www.semanticscholar.org/paper/41d1ea36a9af136efc42f3c85516d00cc1d13458) |
 | **相关评测** | [LiveBrowseComp](livebrowsecomp.md) · [LoHoSearch](lohosearch.md) · [BrowseComp-Plus](browsecomp-plus.md) · [EvoBrowseComp](evobrowsecomp.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="BrowseComp 主轨道成绩对比图（Accuracy）" src="../assets/charts/browsecomp-light.svg" width="100%" />
 </picture>
 
-<sub>Accuracy (%) · 24 条已记录结果 · 19 个骨干模型 · 已记录最佳：89.3%（Browsing / GPT-5.4 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/browsecomp.json)</sub>
+<sub>Accuracy (%) · 36 条已记录结果 · 29 个骨干模型 · 已记录最佳：93.8%（ReAct search harness / DeepSeek-V4.1-Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/browsecomp.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

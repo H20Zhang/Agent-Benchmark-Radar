@@ -1,0 +1,292 @@
+{
+  "benchmark_id": "omnimembench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-04",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "逐字提取自 OmniMemBench 论文表 2（103 角色、2,719 题 128K 全集流水线评测）与表 4（57 角色、1,453 题全模态全上下文轨道）；两轨道分母与输入形态不同，严格分轨记录。",
+    "en": "Extracted verbatim from OmniMemBench Table 2 (103 characters, 2,719 QAs 128K pipeline suite) and Table 4 (57 characters, 1,453 QAs Omni full-context track); the two tracks use different denominators and input formats and are kept strictly separate."
+  },
+  "tracks": [
+    {
+      "track_id": "pipeline-128k-overall",
+      "primary": true,
+      "label": {
+        "zh": "128K 全集流水线轨道（103 角色）· 综合得分（0–1）",
+        "en": "128K Full Pipeline Track (103 chars) · Overall score (0–1)"
+      },
+      "task": "Long-term omni-modal (text, image, audio, video) multi-session QA across 8 task types over 103 characters at 128K context.",
+      "split": "Full 128K tier (103 characters, 2,719 QAs)",
+      "protocol_version": "arXiv:2611.41580v1 · Table 2 (Qwen3.5-35B-A3B store, Gemini-3-Flash QA, K=10, GLM-5.2 judge)",
+      "metric": {
+        "id": "overall-score",
+        "family": "accuracy",
+        "label": "Overall score (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表2：103 角色、2,719 题（含 SUM）；建库模型固定 Qwen3.5-35B-A3B，答题骨干固定 Gemini-3-Flash，检索 K=10，GLM-5.2 裁判。",
+        "en": "Table 2: 103 characters, 2,719 QAs (including SUM); fixed Qwen3.5-35B-A3B store backbone, Gemini-3-Flash QA backbone, K=10, GLM-5.2 judge."
+      },
+      "entries": [
+        {
+          "id": "naiverag-c-gemini3flash",
+          "method": "NaiveRAG c",
+          "model": "Gemini 3 Flash",
+          "score": 0.606,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 2 (128K Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "NaiveRAG c"
+        },
+        {
+          "id": "mmrag-c-gemini3flash",
+          "method": "MM-RAG c",
+          "model": "Gemini 3 Flash",
+          "score": 0.603,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 2 (128K Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "MM-RAG c"
+        },
+        {
+          "id": "universalrag-c-gemini3flash",
+          "method": "UniversalRAG c",
+          "model": "Gemini 3 Flash",
+          "score": 0.528,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 2 (128K Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "UniversalRAG c"
+        },
+        {
+          "id": "augustus-c-gemini3flash",
+          "method": "AUGUSTUS c",
+          "model": "Gemini 3 Flash",
+          "score": 0.52,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 2 (128K Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "AUGUSTUS c"
+        },
+        {
+          "id": "mmrag-r-gemini3flash",
+          "method": "MM-RAG r",
+          "model": "Gemini 3 Flash",
+          "score": 0.476,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 2 (128K Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "MM-RAG r"
+        },
+        {
+          "id": "universalrag-r-gemini3flash",
+          "method": "UniversalRAG r",
+          "model": "Gemini 3 Flash",
+          "score": 0.466,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 2 (128K Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "UniversalRAG r"
+        },
+        {
+          "id": "augustus-r-gemini3flash",
+          "method": "AUGUSTUS r",
+          "model": "Gemini 3 Flash",
+          "score": 0.464,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 2 (128K Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "AUGUSTUS r"
+        },
+        {
+          "id": "neuralgraph-c-gemini3flash",
+          "method": "NeuralGraph c",
+          "model": "Gemini 3 Flash",
+          "score": 0.452,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 2 (128K Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "NeuralGraph c"
+        },
+        {
+          "id": "amem-c-gemini3flash",
+          "method": "AMem c",
+          "model": "Gemini 3 Flash",
+          "score": 0.438,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 2 (128K Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "AMem c"
+        },
+        {
+          "id": "neuralgraph-r-gemini3flash",
+          "method": "NeuralGraph r",
+          "model": "Gemini 3 Flash",
+          "score": 0.376,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 2 (128K Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "NeuralGraph r"
+        },
+        {
+          "id": "mem0-c-gemini3flash",
+          "method": "Mem0 c",
+          "model": "Gemini 3 Flash",
+          "score": 0.273,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 2 (128K Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "Mem0 c"
+        },
+        {
+          "id": "genagents-c-gemini3flash",
+          "method": "Gen.Agents c",
+          "model": "Gemini 3 Flash",
+          "score": 0.259,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 2 (128K Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "Gen.Agents c"
+        },
+        {
+          "id": "slidingwin-c-gemini3flash",
+          "method": "SlidingWin c",
+          "model": "Gemini 3 Flash",
+          "score": 0.21,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 2 (128K Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "SlidingWin c"
+        }
+      ]
+    },
+    {
+      "track_id": "omni-track-128k-overall",
+      "primary": false,
+      "label": {
+        "zh": "128K 全模态长上下文轨道（57 角色）· 综合得分（0–1）",
+        "en": "128K Omni Full-Context Track (57 chars) · Overall score (0–1)"
+      },
+      "task": "Native full-context omni-modal evaluation (raw audio, image, video, text) vs. caption-mode RAG/memory on 57 characters.",
+      "split": "Omni track 128K (57 characters, 1,453 QAs)",
+      "protocol_version": "arXiv:2611.41580v1 · Table 4 (Omni Track 128K, GLM-5.2 judge)",
+      "metric": {
+        "id": "overall-score",
+        "family": "accuracy",
+        "label": "Overall score (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "omni-gemini-3-1-pro",
+          "method": "Full Context (Raw Media)",
+          "model": "Gemini 3.1 Pro",
+          "score": 0.75,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 4 (Omni Track)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Full Context (Raw Media)"
+        },
+        {
+          "id": "omni-gemini-3-flash",
+          "method": "Full Context (Raw Media)",
+          "model": "Gemini 3 Flash",
+          "score": 0.698,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 4 (Omni Track)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "Full Context (Raw Media)"
+        },
+        {
+          "id": "omni-naiverag-c",
+          "method": "NaiveRAG c",
+          "model": "Gemini 3 Flash",
+          "score": 0.594,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 4 (Omni Track)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "NaiveRAG c"
+        },
+        {
+          "id": "omni-augustus-c",
+          "method": "AUGUSTUS c",
+          "model": "Gemini 3 Flash",
+          "score": 0.511,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 4 (Omni Track)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "AUGUSTUS c"
+        },
+        {
+          "id": "omni-qwen3-5-omni-plus",
+          "method": "Full Context (Raw Media)",
+          "model": "Qwen3.5-Omni-Plus",
+          "score": 0.473,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 4 (Omni Track)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-omni-plus",
+          "method_name": "Full Context (Raw Media)"
+        },
+        {
+          "id": "omni-qwen3-5-omni-flash",
+          "method": "Full Context (Raw Media)",
+          "model": "Qwen3.5-Omni-Flash",
+          "score": 0.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41580v1",
+          "source_locator": "Table 4 (Omni Track)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-omni-flash",
+          "method_name": "Full Context (Raw Media)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "benchmark_id": "dolphinbench",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-03",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-04",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -147,6 +147,47 @@
           "method_name": "Honcho",
           "model": "Claude Sonnet 5",
           "context": "Claude Code harness"
+        }
+      ]
+    },
+    {
+      "track_id": "hermes-gpt-6-luna-system-level",
+      "primary": false,
+      "label": {
+        "zh": "Hermes / GPT-6-Luna 系统级评测（600 任务）",
+        "en": "Hermes / GPT-6-Luna system-level runs (600 tasks)"
+      },
+      "task": "Full 600-task DolphinBench workplace execution in the Hermes harness using GPT-6-Luna and the official DolphinBench judge.",
+      "split": "Full DolphinBench (600 tasks across 3 personas)",
+      "protocol_version": "arXiv:2611.28231v1 (2026-11-20) · Table 1 (Hermes / GPT-6-Luna, max 6 iterations)",
+      "metric": {
+        "id": "task-success",
+        "family": "task-success",
+        "label": "Task success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "采用官方两阶段冻结记忆协议与官方裁判，但主模型升级为 GPT-6-Luna（medium reasoning、单会话最多 6 步迭代），故与表 2 的 GPT-5.6-Luna（最多 60 步）属跨骨干系统级对比。",
+        "en": "Uses DolphinBench's official two-stage frozen-memory protocol and official judge, but swaps the agent backbone to GPT-6-Luna (medium reasoning, max 6 iterations per conversation), making this a system-level comparison rather than a controlled backend swap against GPT-5.6-Luna."
+      },
+      "entries": [
+        {
+          "id": "memanto-gpt-6-luna",
+          "method": "Memanto",
+          "model": "GPT-6 Luna",
+          "score": 83.83,
+          "date": "2026-11-20",
+          "source": "https://arxiv.org/html/2611.28231v1",
+          "source_locator": "Table 1 (Hermes with GPT-6-Luna)",
+          "conditions": "503/600 tasks passed; Hermes harness; GPT-6-Luna (medium reasoning, max 6 iterations); total cost $10.86 ($2.17 agent + $8.69 memory); median latency 15.32s",
+          "model_id": "gpt-6-luna",
+          "method_name": "Memanto",
+          "source_kind": "method-paper"
         }
       ]
     }

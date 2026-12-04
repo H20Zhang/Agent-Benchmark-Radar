@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="model-matrix-zh-dark-title model-matrix-zh-dark-desc">
   <title id="model-matrix-zh-dark-title">模型家族 × 基准最佳成绩热力矩阵</title>
-  <desc id="model-matrix-zh-dark-desc">覆盖 14 项多模型基准与 8 大主流模型家族的主轨道最佳成绩热力矩阵，发现扫描 2026-12-03。</desc>
+  <desc id="model-matrix-zh-dark-desc">覆盖 14 项多模型基准与 8 大主流模型家族的主轨道最佳成绩热力矩阵，发现扫描 2026-12-04。</desc>
 
   <g transform="translate(0, 4)">
     <rect x="0.5" y="0.5" width="1199" height="531" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
     <text x="22" y="26" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.3">模型家族 × 基准最佳成绩热力矩阵</text>
-    <text x="1178" y="26" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="end">14 项多模型基准 · 8 大模型家族 · 扫描 2026-12-03</text>
+    <text x="1178" y="26" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="end">14 项多模型基准 · 8 大模型家族 · 扫描 2026-12-04</text>
     <line x1="20" y1="36" x2="1180" y2="36" stroke="#21262D" stroke-width="1"/>
 
     <!-- Header Legend Bar -->
@@ -40,11 +40,11 @@
       </g>
       <g>
         <text x="545" y="76" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="700" text-anchor="middle">Gemini 3</text>
-        <text x="545" y="88.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="600" text-anchor="middle">n=10</text>
+        <text x="545" y="88.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="600" text-anchor="middle">n=9</text>
       </g>
       <g>
         <text x="661" y="76" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="700" text-anchor="middle">o3 / o4-mini</text>
-        <text x="661" y="88.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="600" text-anchor="middle">n=8</text>
+        <text x="661" y="88.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="600" text-anchor="middle">n=9</text>
       </g>
       <g>
         <text x="777" y="76" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="700" text-anchor="middle">DeepSeek</text>
@@ -56,11 +56,11 @@
       </g>
       <g>
         <text x="1009" y="76" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="700" text-anchor="middle">GPT-4o / 4.1</text>
-        <text x="1009" y="88.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="600" text-anchor="middle">n=8</text>
+        <text x="1009" y="88.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="600" text-anchor="middle">n=9</text>
       </g>
       <g>
         <text x="1125" y="76" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="700" text-anchor="middle">Gemini 2.5</text>
-        <text x="1125" y="88.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="600" text-anchor="middle">n=8</text>
+        <text x="1125" y="88.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="600" text-anchor="middle">n=9</text>
       </g>
     <line x1="20" y1="94" x2="1180" y2="94" stroke="#21262D" stroke-width="1"/>
 
@@ -189,29 +189,26 @@
       <g>
         <circle cx="27" cy="173.5" r="6.5" fill="#818CF8" fill-opacity="0.16"/>
         <circle cx="27" cy="173.5" r="3.6" fill="#818CF8"/>
-        <text x="39" y="172.2" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">MemCalib</text>
-        <text x="39" y="183.2" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="500">SCS mean</text>
+        <text x="39" y="172.2" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">MemoryAgentBench</text>
+        <text x="39" y="183.2" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="500">Overall Score %</text>
 
           <g transform="translate(258, 160)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.47" stroke="#FDE047" stroke-opacity="0.9" stroke-width="1.35"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">46.3</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">GPT-5.6 Sol</text>
-            <text x="104.5" y="10.2" fill="#FDE047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.58" stroke="#818CF8" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">60.6%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Long Context…</text>
+
           </g>
           <g transform="translate(374, 160)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.4" stroke="#818CF8" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">36.4</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Claude Sonne…</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.5" stroke="#818CF8" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">49.6%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Long Context…</text>
 
           </g>
           <g transform="translate(490, 160)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.39" stroke="#818CF8" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">35.0</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Gemini 3.5…</text>
-
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
+            <text x="55" y="17.2" fill="#8B949E" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
           </g>
           <g transform="translate(606, 160)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
@@ -219,77 +216,83 @@
           </g>
           <g transform="translate(722, 160)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.38" stroke="#818CF8" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">33.7</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">DeepSeek-V4…</text>
-
-          </g>
-          <g transform="translate(838, 160)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.38" stroke="#818CF8" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">34.2</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Qwen3.8-Max</text>
-
-          </g>
-          <g transform="translate(954, 160)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
-            <text x="55" y="17.2" fill="#8B949E" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
-          </g>
-          <g transform="translate(1070, 160)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
-            <text x="55" y="17.2" fill="#8B949E" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
-          </g>
-      </g>
-
-      <g>
-        <circle cx="27" cy="204.0" r="6.5" fill="#818CF8" fill-opacity="0.16"/>
-        <circle cx="27" cy="204.0" r="3.6" fill="#818CF8"/>
-        <text x="39" y="202.7" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">MemoryAgentBench</text>
-        <text x="39" y="213.7" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="500">Overall Score %</text>
-
-          <g transform="translate(258, 190.5)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.58" stroke="#FDE047" stroke-opacity="0.9" stroke-width="1.35"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">60.6%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Long Context…</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.6" stroke="#FDE047" stroke-opacity="0.9" stroke-width="1.35"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">63.6%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">LongMemOS</text>
             <text x="104.5" y="10.2" fill="#FDE047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
           </g>
-          <g transform="translate(374, 190.5)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.5" stroke="#818CF8" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">49.6%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Long Context…</text>
-
-          </g>
-          <g transform="translate(490, 190.5)">
+          <g transform="translate(838, 160)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
             <text x="55" y="17.2" fill="#8B949E" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
           </g>
-          <g transform="translate(606, 190.5)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
-            <text x="55" y="17.2" fill="#8B949E" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
-          </g>
-          <g transform="translate(722, 190.5)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
-            <text x="55" y="17.2" fill="#8B949E" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
-          </g>
-          <g transform="translate(838, 190.5)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
-            <text x="55" y="17.2" fill="#8B949E" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
-          </g>
-          <g transform="translate(954, 190.5)">
+          <g transform="translate(954, 160)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.49" stroke="#818CF8" stroke-opacity="0.28" stroke-width="0.8"/>
             <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">48.8%</text>
             <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Long Context…</text>
 
           </g>
-          <g transform="translate(1070, 190.5)">
+          <g transform="translate(1070, 160)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.44" stroke="#818CF8" stroke-opacity="0.28" stroke-width="0.8"/>
             <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">42.4%</text>
             <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Long Context…</text>
 
+          </g>
+      </g>
+
+      <g>
+        <circle cx="27" cy="204.0" r="6.5" fill="#818CF8" fill-opacity="0.16"/>
+        <circle cx="27" cy="204.0" r="3.6" fill="#818CF8"/>
+        <text x="39" y="202.7" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">MemCalib</text>
+        <text x="39" y="213.7" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="500">SCS mean</text>
+
+          <g transform="translate(258, 190.5)">
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.47" stroke="#FDE047" stroke-opacity="0.9" stroke-width="1.35"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">46.3</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">GPT-5.6 Sol</text>
+            <text x="104.5" y="10.2" fill="#FDE047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
+          </g>
+          <g transform="translate(374, 190.5)">
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.4" stroke="#818CF8" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">36.4</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Claude Sonne…</text>
+
+          </g>
+          <g transform="translate(490, 190.5)">
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.39" stroke="#818CF8" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">35.0</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Gemini 3.5…</text>
+
+          </g>
+          <g transform="translate(606, 190.5)">
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
+            <text x="55" y="17.2" fill="#8B949E" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
+          </g>
+          <g transform="translate(722, 190.5)">
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.38" stroke="#818CF8" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">33.7</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">DeepSeek-V4…</text>
+
+          </g>
+          <g transform="translate(838, 190.5)">
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#818CF8" fill-opacity="0.38" stroke="#818CF8" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">34.2</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Qwen3.8-Max</text>
+
+          </g>
+          <g transform="translate(954, 190.5)">
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
+            <text x="55" y="17.2" fill="#8B949E" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
+          </g>
+          <g transform="translate(1070, 190.5)">
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
+            <text x="55" y="17.2" fill="#8B949E" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
           </g>
       </g>
       <line x1="20" y1="219.2" x2="1180" y2="219.2" stroke="#21262D" stroke-width="1" stroke-dasharray="3 3"/>
@@ -301,16 +304,16 @@
 
           <g transform="translate(258, 221)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.8" stroke="#B45309" stroke-opacity="0.9" stroke-width="1.35"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">89.3%</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Browsing</text>
-            <text x="104.5" y="10.2" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.82" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">92.2%</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">ReAct search…</text>
+
           </g>
           <g transform="translate(374, 221)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.78" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">86.6%</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Multi-agent…</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.81" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">90.8%</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Browsing</text>
 
           </g>
           <g transform="translate(490, 221)">
@@ -329,10 +332,10 @@
           </g>
           <g transform="translate(722, 221)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.51" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">51.4%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Web search</text>
-
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.83" stroke="#B45309" stroke-opacity="0.9" stroke-width="1.35"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">93.8%</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">ReAct search…</text>
+            <text x="104.5" y="10.2" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
           </g>
           <g transform="translate(838, 221)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
@@ -418,104 +421,107 @@
       <g>
         <circle cx="27" cy="295.5" r="6.5" fill="#2DD4BF" fill-opacity="0.16"/>
         <circle cx="27" cy="295.5" r="3.6" fill="#2DD4BF"/>
-        <text x="39" y="294.2" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">DRBench Pro</text>
-        <text x="39" y="305.2" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="500">Overall Cover…</text>
+        <text x="39" y="294.2" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">BrowseComp-Plus</text>
+        <text x="39" y="305.2" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="500">Acc %</text>
 
           <g transform="translate(258, 282)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.48" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">47.8%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Native Search</text>
-
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.81" stroke="#B45309" stroke-opacity="0.9" stroke-width="1.35"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">91.1%</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">SOARS + Pi-S…</text>
+            <text x="104.5" y="10.2" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
           </g>
           <g transform="translate(374, 282)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.55" stroke="#FDE047" stroke-opacity="0.9" stroke-width="1.35"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">57.0%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Native Search</text>
-            <text x="104.5" y="10.2" fill="#FDE047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.75" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">82.7%</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">SOARS + Pi-S…</text>
+
           </g>
           <g transform="translate(490, 282)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.47" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">45.5%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Native Search</text>
-
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
+            <text x="55" y="17.2" fill="#8B949E" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
           </g>
           <g transform="translate(606, 282)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.5" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">49.5%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Deep Research</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.6" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">63.5%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Qwen3-Embedd…</text>
 
           </g>
           <g transform="translate(722, 282)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.44" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">42.6%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Local Resear…</text>
-
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
+            <text x="55" y="17.2" fill="#8B949E" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
           </g>
           <g transform="translate(838, 282)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.39" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">36.1%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Local Resear…</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.2" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">10.4%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Qwen3-Embedd…</text>
 
           </g>
           <g transform="translate(954, 282)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
-            <text x="55" y="17.2" fill="#8B949E" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.45" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">43.6%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Qwen3-Embedd…</text>
+
           </g>
           <g transform="translate(1070, 282)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
-            <text x="55" y="17.2" fill="#8B949E" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.49" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">49.3%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">SOARS + Pi-S…</text>
+
           </g>
       </g>
 
       <g>
         <circle cx="27" cy="326.0" r="6.5" fill="#2DD4BF" fill-opacity="0.16"/>
         <circle cx="27" cy="326.0" r="3.6" fill="#2DD4BF"/>
-        <text x="39" y="324.7" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">SGR-Bench</text>
-        <text x="39" y="335.7" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="500">Item-F1 %</text>
+        <text x="39" y="324.7" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">DRBench Pro</text>
+        <text x="39" y="335.7" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="500">Overall Cover…</text>
 
           <g transform="translate(258, 312.5)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.62" stroke="#FDE047" stroke-opacity="0.9" stroke-width="1.35"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">66.2%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">GPT-5.5</text>
-            <text x="104.5" y="10.2" fill="#FDE047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.48" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">47.8%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Native Search</text>
+
           </g>
           <g transform="translate(374, 312.5)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.59" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">61.4%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Claude Opus…</text>
-
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.55" stroke="#FDE047" stroke-opacity="0.9" stroke-width="1.35"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">57.0%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Native Search</text>
+            <text x="104.5" y="10.2" fill="#FDE047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
           </g>
           <g transform="translate(490, 312.5)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.57" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">59.1%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Gemini 3.1 Pro</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.47" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">45.5%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Native Search</text>
 
           </g>
           <g transform="translate(606, 312.5)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117" fill-opacity="0.72" stroke="#21262D" stroke-opacity="0.72" stroke-width="0.8"/>
-            <text x="55" y="17.2" fill="#8B949E" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.5" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">49.5%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Deep Research</text>
+
           </g>
           <g transform="translate(722, 312.5)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.58" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">61.0%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">DeepSeek-V4…</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.44" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">42.6%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Local Resear…</text>
 
           </g>
           <g transform="translate(838, 312.5)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.4" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">36.9%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Qwen3.6-Plus</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.39" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">36.1%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Local Resear…</text>
 
           </g>
           <g transform="translate(954, 312.5)">
@@ -531,27 +537,27 @@
       <g>
         <circle cx="27" cy="356.5" r="6.5" fill="#2DD4BF" fill-opacity="0.16"/>
         <circle cx="27" cy="356.5" r="3.6" fill="#2DD4BF"/>
-        <text x="39" y="355.2" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">AutoResearchBench</text>
-        <text x="39" y="366.2" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="500">DR Acc %</text>
+        <text x="39" y="355.2" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">SGR-Bench</text>
+        <text x="39" y="366.2" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="500">Item-F1 %</text>
 
           <g transform="translate(258, 343)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.18" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">7.4%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">GPT-5.4</text>
-
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.62" stroke="#FDE047" stroke-opacity="0.9" stroke-width="1.35"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">66.2%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">GPT-5.5</text>
+            <text x="104.5" y="10.2" fill="#FDE047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
           </g>
           <g transform="translate(374, 343)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.19" stroke="#FDE047" stroke-opacity="0.9" stroke-width="1.35"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">9.4%</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.59" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">61.4%</text>
             <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Claude Opus…</text>
-            <text x="104.5" y="10.2" fill="#FDE047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
+
           </g>
           <g transform="translate(490, 343)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.18" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">7.9%</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.57" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">59.1%</text>
             <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Gemini 3.1 Pro</text>
 
           </g>
@@ -561,16 +567,16 @@
           </g>
           <g transform="translate(722, 343)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.15" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">4.2%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">DeepSeek-V3.2</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.58" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">61.0%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">DeepSeek-V4…</text>
 
           </g>
           <g transform="translate(838, 343)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.17" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">7.0%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Qwen3.5-397B…</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#2DD4BF" fill-opacity="0.4" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">36.9%</text>
+            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Qwen3.6-Plus</text>
 
           </g>
           <g transform="translate(954, 343)">
@@ -652,24 +658,24 @@
 
           <g transform="translate(258, 404)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#FBBF24" fill-opacity="0.49" stroke="#FBBF24" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">48.4%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Thesis</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#FBBF24" fill-opacity="0.64" stroke="#FBBF24" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">68.0%</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Codex (/goal)</text>
 
           </g>
           <g transform="translate(374, 404)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#FBBF24" fill-opacity="0.6" stroke="#FBBF24" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">63.1%</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">AIBuildAI</text>
-
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#FBBF24" fill-opacity="0.7" stroke="#0F766E" stroke-opacity="0.9" stroke-width="1.35"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">76.0%</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Within-Famil…</text>
+            <text x="104.5" y="10.2" fill="#0F766E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
           </g>
           <g transform="translate(490, 404)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#FBBF24" fill-opacity="0.61" stroke="#0F766E" stroke-opacity="0.9" stroke-width="1.35"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">64.4%</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Famou-Agent…</text>
-            <text x="104.5" y="10.2" fill="#0F766E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#FBBF24" fill-opacity="0.62" stroke="#FBBF24" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">65.3%</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">MLEvolve</text>
+
           </g>
           <g transform="translate(606, 404)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
@@ -680,9 +686,9 @@
           </g>
           <g transform="translate(722, 404)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#0D1117"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#FBBF24" fill-opacity="0.55" stroke="#FBBF24" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">56.4%</text>
-            <text x="55" y="22.8" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">ML-Master 2.0</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#FBBF24" fill-opacity="0.65" stroke="#FBBF24" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">70.2%</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">ScienceFlow</text>
 
           </g>
           <g transform="translate(838, 404)">

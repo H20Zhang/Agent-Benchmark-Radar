@@ -16,7 +16,7 @@
 | **核心考察** | 在持续演化的工业数据库与分层知识库上执行查询和管理类 SQL，并适应业务规则漂移。 |
 | **评测维度** | `Text-to-SQL` · `数据理解与探索` · `业务语义与交付` · `网页与实时搜索` · `数据库与表格` · `可执行验证` |
 | **原始资源** | [💻 代码](https://github.com/bird-bench/livesqlbench) · [🌐 项目](https://livesqlbench.ai/) · [📊 结构化结果 JSON](../data/results/livesqlbench.json) |
-| **相关评测** | [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [Spider 2.0](spider-2.md) · [DDR-Bench](ddr-bench.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) |
+| **相关评测** | [BIRD-FanOut & GrainTraps](bird-fanout-graintraps.md) · [LOCuST](locust.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [Spider 2.0](spider-2.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

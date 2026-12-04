@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-07-01` |
 | **Core Focus** | Evaluates literature-review drafts through topic-matched expert pairwise judgments and an expert-calibrated judge. |
 | **Evaluation Facets** | `Code and research workspaces` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.21374) · [💻 Code](https://github.com/VanellopeAsher/LitReview-Arena) · [📊 Results JSON](../data/results/litreview-arena.json) · [📚 Citations: 0](https://openalex.org/W7204199737) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.21374) · [💻 Code](https://github.com/VanellopeAsher/LitReview-Arena) · [📊 Results JSON](../data/results/litreview-arena.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/da4028dfa1824942b1d0cc86e10ad51f1af0f8d2) |
 | **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [Bright-Pro](bright-pro.en.md) · [LoHoSearch](lohosearch.en.md) · [ClaimProbe](claimprobe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

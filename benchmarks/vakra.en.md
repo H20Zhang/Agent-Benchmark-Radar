@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08†` |
 | **Core Focus** | Evaluates agents that must compose executable APIs, document retrieval, multi-hop reasoning, and natural-language tool-use policies. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Documents and corpora` · `Databases and tables` · `Multi-source and heterogeneous data` · `Retrieval quality` · `Execution success` · `Trajectory quality` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.12282) · [💻 Code](https://github.com/IBM/VAKRA) · [📦 Data](https://huggingface.co/datasets/ibm-research/VAKRA) · [📊 Results JSON](../data/results/vakra.json) · [📚 Citations: 0](https://openalex.org/W7202344962) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.12282) · [💻 Code](https://github.com/IBM/VAKRA) · [📦 Data](https://huggingface.co/datasets/ibm-research/VAKRA) · [📊 Results JSON](../data/results/vakra.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/550f6ebd4d60d5e5bb1be68330362c4314971dcd) |
 | **Related Benchmarks** | [AgenticRAGTracer](agenticragtracer.en.md) · [T²-RAGBench](t2-ragbench.en.md) · [AutoRAGBench](autoragbench.en.md) · [SearchAuditBench](searchauditbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

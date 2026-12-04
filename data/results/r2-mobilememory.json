@@ -1,0 +1,412 @@
+{
+  "benchmark_id": "r2-mobilememory",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-04",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "逐字提取自 R²-MobileMemory 论文表 2（513 项可执行移动 GUI 任务，M_tau + App Search 设置，统一 Qwen3.6-27B + Qwen3-Embedding-8B 建库）。主轨道记录最强骨干 Qwen3.8-Max，Gemini-3.7-Flash 与 UI-Venus-2-9B 分别保留于独立辅助轨道。",
+    "en": "Extracted verbatim from R²-MobileMemory Table 2 (513 executable mobile GUI tasks under M_tau + App Search; unified Qwen3.6-27B + Qwen3-Embedding-8B memory formation). Primary track records the strongest agent backbone (Qwen3.8-Max); Gemini-3.7-Flash and UI-Venus-2-9B are recorded on separate secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "qwen3-8-max-m-tau-app-search",
+      "primary": true,
+      "label": {
+        "zh": "M_tau + App Search（Qwen3.8-Max）· 任务成功率（%）",
+        "en": "M_tau + App Search (Qwen3.8-Max) · Task Success Rate (%)"
+      },
+      "task": "Evaluates recall-vs-recheck execution across 513 executable mobile GUI tasks spanning 10 year-long bilingual MobileGym worlds on Qwen3.8-Max.",
+      "split": "Full R²-MobileMemory (513 tasks across 10 worlds)",
+      "protocol_version": "arXiv:2611.37136v1 · Table 2 (Qwen3.8-Max, M_tau + App Search)",
+      "metric": {
+        "id": "task-success-rate",
+        "family": "task-success",
+        "label": "Task Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2（Qwen3.8-Max）：全部 8 个记忆后端统一使用 Qwen3.6-27B 与 Qwen3-Embedding-8B 建库，单任务上限 50 步。",
+        "en": "Table 2 (Qwen3.8-Max): all 8 memory backends share Qwen3.6-27B and Qwen3-Embedding-8B for memory formation; 50-step budget."
+      },
+      "entries": [
+        {
+          "id": "qwen38max-a-mem",
+          "method": "A-MEM",
+          "model": "Qwen3.8-Max",
+          "score": 57.5,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Qwen3.8-Max)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "A-MEM"
+        },
+        {
+          "id": "qwen38max-naiverag",
+          "method": "NaiveRAG",
+          "model": "Qwen3.8-Max",
+          "score": 56.3,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Qwen3.8-Max)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "NaiveRAG"
+        },
+        {
+          "id": "qwen38max-hipporag2",
+          "method": "HippoRAG2",
+          "model": "Qwen3.8-Max",
+          "score": 53.4,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Qwen3.8-Max)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "HippoRAG2"
+        },
+        {
+          "id": "qwen38max-evermemos",
+          "method": "EverMemOS",
+          "model": "Qwen3.8-Max",
+          "score": 48.9,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Qwen3.8-Max)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "EverMemOS"
+        },
+        {
+          "id": "qwen38max-langmem",
+          "method": "LangMem",
+          "model": "Qwen3.8-Max",
+          "score": 40.4,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Qwen3.8-Max)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "LangMem"
+        },
+        {
+          "id": "qwen38max-mem0g",
+          "method": "Mem0g",
+          "model": "Qwen3.8-Max",
+          "score": 38.2,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Qwen3.8-Max)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "Mem0g"
+        },
+        {
+          "id": "qwen38max-mem0",
+          "method": "Mem0",
+          "model": "Qwen3.8-Max",
+          "score": 37.4,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Qwen3.8-Max)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "Mem0"
+        },
+        {
+          "id": "qwen38max-memos",
+          "method": "MemOS",
+          "model": "Qwen3.8-Max",
+          "score": 36.3,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Qwen3.8-Max)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "MemOS"
+        },
+        {
+          "id": "qwen38max-no-memory",
+          "method": "No memory",
+          "model": "Qwen3.8-Max",
+          "score": 29.2,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Qwen3.8-Max)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "No memory"
+        }
+      ]
+    },
+    {
+      "track_id": "gemini-3-7-flash-m-tau-app-search",
+      "primary": false,
+      "label": {
+        "zh": "M_tau + App Search（Gemini-3.7-Flash）· 任务成功率（%）",
+        "en": "M_tau + App Search (Gemini-3.7-Flash) · Task Success Rate (%)"
+      },
+      "task": "Evaluates 8 memory backends + No memory on Gemini-3.7-Flash across 513 mobile GUI tasks.",
+      "split": "Full R²-MobileMemory (513 tasks)",
+      "protocol_version": "arXiv:2611.37136v1 · Table 2 (Gemini-3.7-Flash, M_tau + App Search)",
+      "metric": {
+        "id": "task-success-rate",
+        "family": "task-success",
+        "label": "Task Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "gem37f-evermemos",
+          "method": "EverMemOS",
+          "model": "Gemini-3.7-Flash",
+          "score": 32.7,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Gemini-3.7-Flash)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "EverMemOS"
+        },
+        {
+          "id": "gem37f-naiverag",
+          "method": "NaiveRAG",
+          "model": "Gemini-3.7-Flash",
+          "score": 32.6,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Gemini-3.7-Flash)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "NaiveRAG"
+        },
+        {
+          "id": "gem37f-a-mem",
+          "method": "A-MEM",
+          "model": "Gemini-3.7-Flash",
+          "score": 31.8,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Gemini-3.7-Flash)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "A-MEM"
+        },
+        {
+          "id": "gem37f-langmem",
+          "method": "LangMem",
+          "model": "Gemini-3.7-Flash",
+          "score": 27.5,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Gemini-3.7-Flash)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "LangMem"
+        },
+        {
+          "id": "gem37f-hipporag2",
+          "method": "HippoRAG2",
+          "model": "Gemini-3.7-Flash",
+          "score": 25.5,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Gemini-3.7-Flash)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "HippoRAG2"
+        },
+        {
+          "id": "gem37f-mem0g",
+          "method": "Mem0g",
+          "model": "Gemini-3.7-Flash",
+          "score": 24.2,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Gemini-3.7-Flash)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "Mem0g"
+        },
+        {
+          "id": "gem37f-memos",
+          "method": "MemOS",
+          "model": "Gemini-3.7-Flash",
+          "score": 23.2,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Gemini-3.7-Flash)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "MemOS"
+        },
+        {
+          "id": "gem37f-mem0",
+          "method": "Mem0",
+          "model": "Gemini-3.7-Flash",
+          "score": 18.5,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Gemini-3.7-Flash)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "Mem0"
+        },
+        {
+          "id": "gem37f-no-memory",
+          "method": "No memory",
+          "model": "Gemini-3.7-Flash",
+          "score": 17.7,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (Gemini-3.7-Flash)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "No memory"
+        }
+      ]
+    },
+    {
+      "track_id": "ui-venus-2-9b-m-tau-app-search",
+      "primary": false,
+      "label": {
+        "zh": "M_tau + App Search（UI-Venus-2-9B）· 任务成功率（%）",
+        "en": "M_tau + App Search (UI-Venus-2-9B) · Task Success Rate (%)"
+      },
+      "task": "Evaluates 8 memory backends + No memory on UI-Venus-2-9B across 513 mobile GUI tasks.",
+      "split": "Full R²-MobileMemory (513 tasks)",
+      "protocol_version": "arXiv:2611.37136v1 · Table 2 (UI-Venus-2-9B, M_tau + App Search)",
+      "metric": {
+        "id": "task-success-rate",
+        "family": "task-success",
+        "label": "Task Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "uivenus-evermemos",
+          "method": "EverMemOS",
+          "model": "UI-Venus-2-9B",
+          "score": 7.0,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (UI-Venus-2-9B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "EverMemOS"
+        },
+        {
+          "id": "uivenus-mem0",
+          "method": "Mem0",
+          "model": "UI-Venus-2-9B",
+          "score": 6.8,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (UI-Venus-2-9B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "Mem0"
+        },
+        {
+          "id": "uivenus-hipporag2",
+          "method": "HippoRAG2",
+          "model": "UI-Venus-2-9B",
+          "score": 6.4,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (UI-Venus-2-9B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "HippoRAG2"
+        },
+        {
+          "id": "uivenus-naiverag",
+          "method": "NaiveRAG",
+          "model": "UI-Venus-2-9B",
+          "score": 5.8,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (UI-Venus-2-9B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "NaiveRAG"
+        },
+        {
+          "id": "uivenus-mem0g",
+          "method": "Mem0g",
+          "model": "UI-Venus-2-9B",
+          "score": 5.3,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (UI-Venus-2-9B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "Mem0g"
+        },
+        {
+          "id": "uivenus-a-mem",
+          "method": "A-MEM",
+          "model": "UI-Venus-2-9B",
+          "score": 5.1,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (UI-Venus-2-9B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "A-MEM"
+        },
+        {
+          "id": "uivenus-no-memory",
+          "method": "No memory",
+          "model": "UI-Venus-2-9B",
+          "score": 5.1,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (UI-Venus-2-9B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "No memory"
+        },
+        {
+          "id": "uivenus-langmem",
+          "method": "LangMem",
+          "model": "UI-Venus-2-9B",
+          "score": 4.5,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (UI-Venus-2-9B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "LangMem"
+        },
+        {
+          "id": "uivenus-memos",
+          "method": "MemOS",
+          "model": "UI-Venus-2-9B",
+          "score": 3.3,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_locator": "Table 2 (UI-Venus-2-9B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "MemOS"
+        }
+      ]
+    }
+  ]
+}

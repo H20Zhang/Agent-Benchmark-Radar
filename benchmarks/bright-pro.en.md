@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-04-30†` |
 | **Core Focus** | Evaluates reasoning-intensive retrievers with expert-annotated reasoning aspects and evidence portfolios under both static ranking and retriever-in-the-loop agentic search. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Iterative agentic search` · `Documents and corpora` · `Code and research workspaces` · `Retrieval quality` · `Deterministic metric` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1705/) · [💻 Code](https://github.com/yale-nlp/Bright-Pro) · [📦 Data](https://huggingface.co/datasets/yale-nlp/Bright-Pro) · [📊 Results JSON](../data/results/bright-pro.json) · [📚 Citations: 7](https://openalex.org/W7166805344) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1705/) · [💻 Code](https://github.com/yale-nlp/Bright-Pro) · [📦 Data](https://huggingface.co/datasets/yale-nlp/Bright-Pro) · [📊 Results JSON](../data/results/bright-pro.json) · [📚 Citations: 7](https://www.semanticscholar.org/paper/7da6291b9b411f15ea5a37ffea1dd21a7a44c08b) |
 | **Related Benchmarks** | [BRIGHT](bright.en.md) · [MC-Search](mc-search.en.md) · [BEIR](beir.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

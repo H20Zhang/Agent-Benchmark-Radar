@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🏛️ Foundation · `2024-10-09` |
 | **Core Focus** | Evaluates from-scratch ML engineering on reconstructed Kaggle competitions with local grading and human-relative medal thresholds. |
 | **Evaluation Facets** | `End-to-end analytics` · `ML engineering` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2410.07095) · [💻 Code](https://github.com/openai/mle-bench) · [📊 Results JSON](../data/results/mle-bench.json) · [📚 Citations: 779](https://openalex.org/W4403345800) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2410.07095) · [💻 Code](https://github.com/openai/mle-bench) · [📊 Results JSON](../data/results/mle-bench.json) · [📚 Citations: 672](https://www.semanticscholar.org/paper/7c44b7fdcec2e517799f6c54f6ba42bf1a89d2e6) |
 | **Related Benchmarks** | [AI4AI-Bench](ai4ai-bench.en.md) · [DeltaML-Bench](deltaml-bench.en.md) · [Spider 2.0](spider-2.en.md) · [DABstep](dabstep.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="MLE-bench primary-track score comparison chart (Any Medal)" src="../assets/charts/mle-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Any Medal (%) · 28 recorded entries · 12 backbone models · Best recorded: 64.44% (Famou-Agent 2.0 / Gemini 3 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mle-bench.json)</sub>
+<sub>Any Medal (%) · 38 recorded entries · 18 backbone models · Best recorded: 78.2% (HMA (Claude Opus 5 ↔ GPT-5.6-sol) / Claude Opus 5 + GPT-5.6-sol) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mle-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

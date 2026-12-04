@@ -1,7 +1,7 @@
 {
   "benchmark_id": "bird",
   "tracking_status": "live",
-  "verified_at": "2026-12-03",
+  "verified_at": "2026-12-04",
   "tracks": [
     {
       "track_id": "official-overall-ex-test-oracle-knowledge",
@@ -12,7 +12,7 @@
       },
       "task": "Database-grounded text-to-SQL",
       "split": "official BIRD test leaderboard",
-      "protocol_version": "overall-oracle-knowledge-snapshot-2026-12-03",
+      "protocol_version": "overall-oracle-knowledge-snapshot-2026-12-04",
       "metric": {
         "id": "execution-accuracy",
         "family": "accuracy",
@@ -152,6 +152,28 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "trisql",
+          "method": "TriSQL",
+          "score": 78.31,
+          "date": "2026-11-06",
+          "source": "https://bird-bench.github.io/",
+          "note": "NetEase Efficiency Engineering Department official test submission (size UNK).",
+          "model_id": null,
+          "method_name": "TriSQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "datagallery-text2sql-4b",
+          "method": "DataGallery-Text2SQL-4B",
+          "score": 77.36,
+          "date": "2026-11-23",
+          "source": "https://bird-bench.github.io/",
+          "note": "Huawei 2012 Labs 4B parameter model official test submission (Dev EX 74.84%).",
+          "model_id": null,
+          "method_name": "DataGallery-Text2SQL-4B",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "deepeye-sql-gemini3pro",
           "method": "DeepEye-SQL + Gemini 3 Pro",
           "model": "Gemini 3 Pro",
@@ -226,7 +248,7 @@
       },
       "task": "Efficient database-grounded text-to-SQL",
       "split": "official BIRD test leaderboard",
-      "protocol_version": "overall-oracle-knowledge-rves-snapshot-2026-12-03",
+      "protocol_version": "overall-oracle-knowledge-rves-snapshot-2026-12-04",
       "metric": {
         "id": "r-ves",
         "family": "efficiency-adjusted-accuracy",
@@ -361,6 +383,17 @@
           "source": "https://bird-bench.github.io/",
           "model_id": null,
           "method_name": "XiYan-SQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "datagallery-text2sql-4b",
+          "method": "DataGallery-Text2SQL-4B",
+          "score": 70.77,
+          "date": "2026-11-23",
+          "source": "https://bird-bench.github.io/",
+          "note": "Huawei 2012 Labs 4B parameter model official R-VES test submission.",
+          "model_id": null,
+          "method_name": "DataGallery-Text2SQL-4B",
           "source_kind": "official-leaderboard"
         }
       ],

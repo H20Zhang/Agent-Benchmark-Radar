@@ -1,0 +1,80 @@
+{
+  "benchmark_id": "mexas",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-04",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 MExAS 原文表 12（10 个语料任务 × 各 10 份随机 50% 子语料 = 100 次离线沙箱运行）；同时在辅助轨道记录表 2 的成本–精确率–召回率对照（50% 抽样对比穷尽基线）。",
+    "en": "Extracted from MExAS Table 12 (10 tasks × 10 random 50% corpora = 100 offline sandbox runs per agent); Table 2 cost-vs-recall comparison on the 50% sample is kept on a secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-f1-table12",
+      "primary": true,
+      "label": {
+        "zh": "主表 12 · MExAS 全部 10 任务宏平均 F1 (%)",
+        "en": "Main Table 12 · MExAS 10-Task Macro Average F1 (%)"
+      },
+      "task": "Exhaustive set-complete document retrieval across 10 multi-domain corpora in an isolated offline workspace.",
+      "split": "10 tasks × 10 random 50% corpora (100 runs per agent; Table 12 bottom row)",
+      "protocol_version": "arXiv:2611.41869v1 · Table 12",
+      "metric": {
+        "id": "macro-f1",
+        "family": "f1",
+        "label": "MExAS Average F1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表12：MExAS 全部 10 个任务各 10 份随机 50% 子语料（共 100 次离线沙箱运行），统一 extra-high 推理档位、授予本地 shell 与代码执行权限并阻断互联网；报告宏平均精确率（P）、召回率（R）、F1（%）与 100 篇无检索对照 F1（%）。",
+        "en": "Table 12: all 10 MExAS tasks × 10 random 50% corpora (100 isolated offline sandbox runs per agent) at extra-high reasoning with local shell/code execution and no internet access; reports macro-averaged Precision (P), Recall (R), F1 (%), and 100-doc no-retrieval F1 (%)."
+      },
+      "comparability_notes": {
+        "zh": "三款代理共享全部 100 个离线语料实例与确定性集合 F1 评分，但 GPT-6.1-Sol/GPT-6-Astra 使用 Codex 脚手架，Opus 5.5 使用 Claude Code（子代理限 Haiku 5.5）且单次成本相差近九倍。",
+        "en": "All three agents share the 100 offline corpus runs and deterministic set F1 scoring, but GPT-6.1-Sol/GPT-6-Astra run in Codex whereas Opus 5.5 runs in Claude Code (sub-agents capped at Haiku 5.5) with nearly 9x cost difference."
+      },
+      "entries": [
+        {
+          "id": "mexas-opus-5-5",
+          "method": "Claude Code · Claude Opus 5.5",
+          "method_name": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 64.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41869v1",
+          "source_locator": "Table 12",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5"
+        },
+        {
+          "id": "mexas-gpt-6-astra",
+          "method": "Codex · GPT-6-Astra",
+          "method_name": "Codex",
+          "model": "GPT-6-Astra",
+          "score": 61.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41869v1",
+          "source_locator": "Table 12",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra"
+        },
+        {
+          "id": "mexas-gpt-6-1-sol",
+          "method": "Codex · GPT-6.1-Sol",
+          "method_name": "Codex",
+          "model": "GPT-6.1-Sol",
+          "score": 56.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41869v1",
+          "source_locator": "Table 12",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol"
+        }
+      ]
+    }
+  ]
+}

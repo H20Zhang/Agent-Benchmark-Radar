@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-01†` |
 | **Core Focus** | Evaluates long-term memory over project-oriented cross-session interactions whose goals, artifacts, and relevant state evolve over time. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Conversation and long histories` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.703/) · [💻 Code](https://github.com/AvatarMemory/RealMemBench) · [📊 Results JSON](../data/results/realmem.json) · [📚 Citations: 9](https://openalex.org/W7166819725) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.703/) · [💻 Code](https://github.com/AvatarMemory/RealMemBench) · [📊 Results JSON](../data/results/realmem.json) · [📚 Citations: 25](https://www.semanticscholar.org/paper/0ae281ed1924a8f79642f0828927790e515f0142) |
 | **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [MemGUI-Bench](memgui-bench.en.md) · [AstroMemBench](astromembench.en.md) · [MEMLENS](memlens.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -10,8 +10,23 @@
 
 | 时间 | Benchmark | 领域 | 角色 | 这次改变了什么 |
 |---:|---|---|---|---|
+| 2026-12-02 | [dfArena](https://arxiv.org/abs/2612.04701v1) · [解读](../benchmarks/dfarena.md) <!-- benchmark-id:dfarena --> | Data Agents | 🔭 前沿 | 将472项经核验的数据框任务统一映射到pandas、Polars、Ibis与PySpark四后端，并对比直出、交互调试与需求澄清三协议。 |
+| 2026-12-01 | [CruxSearch](https://arxiv.org/abs/2612.02042v2) · [解读](../benchmarks/cruxsearch.md) <!-- benchmark-id:cruxsearch --> | RAG / Agentic Retrieval | 🔭 前沿 | 构建223道专家核验的多模态开放网页任务，考核推理与视觉工具交错的闭环搜索能力而非单轮图文问答。 |
+| 2026-12-01 | [DC-Bench](https://arxiv.org/abs/2612.01503v1) · [解读](../benchmarks/dc-bench.md) <!-- benchmark-id:dc-bench --> | Agent Memory | 🔭 前沿 | 用800组反事实轨迹对把“记忆可恢复性（L1）”与“实际决策采纳（L2）”解耦，直接暴露上下文压缩与记忆改写对行动的隐性损伤。 |
+| 2026-12-01 | [InSite-Bench](https://arxiv.org/abs/2612.02456v1) · [解读](../benchmarks/insite-bench.md) <!-- benchmark-id:insite-bench --> | RAG / Agentic Retrieval | 🔭 前沿 | 把站内发现后的多模态网页深度导航与站内证据获取从开放网页搜索中分离，在145个真实网站与802项任务上做细粒度诊断。 |
+| 2026-12-01 | [SQL2SQLBench](https://arxiv.org/abs/2612.00785v1) · [解读](../benchmarks/sql2sqlbench.md) <!-- benchmark-id:sql2sqlbench --> | Data Agents | 🔭 前沿 | 覆盖6类主流数据库方言与920个细粒度TPDL语言点，以渐进执行、形式化等价验证与人工复核评测多表SQL方言转换。 |
+| 2026-11-30 | [MExAS](https://arxiv.org/abs/2611.41869v1) · [解读](../benchmarks/mexas.md) <!-- benchmark-id:mexas --> | RAG / Agentic Retrieval | 🔭 前沿 | 把代理式搜索从寻找单个答案推进到跨10个多领域语料的穷尽式全集检索，并用无检索对照分离信息收集与推理瓶颈。 |
+| 2026-11-30 | [OmniMemBench](https://arxiv.org/abs/2611.41580v1) · [解读](../benchmarks/omnimembench.md) <!-- benchmark-id:omnimembench --> | Agent Memory | 🔭 前沿 | 将长时记忆推进至文本/图像/音频/视频四模态与128K–1M固定证据尺度，并通过线索覆盖率与条目相关性定位检索与写入瓶颈。 |
 | 2026-11-30 | [StreamDR](https://arxiv.org/abs/2611.41405v1) · [解读](../benchmarks/streamdr.md) <!-- benchmark-id:streamdr --> | RAG / Agentic Retrieval | 🔭 前沿 | 在 522 段实时因果视频流与 1,029 个触发点上评测结合外部网页与以图搜图的流式深度研究，同时考核回答正确性与触发时机。 |
+| 2026-11-27 | [DSArena](https://arxiv.org/abs/2611.36888v1) · [解读](../benchmarks/dsarena.md) <!-- benchmark-id:dsarena --> | Data Agents | 🔭 前沿 | 通过真实用户779人、2,038票双盲成对投票与500对LLM裁判审计，为端到端数据科学代理建立实时人类偏好Bradley-Terry竞技场。 |
+| 2026-11-27 | [R²-MobileMemory](https://arxiv.org/abs/2611.37136v1) · [解读](../benchmarks/r2-mobilememory.md) <!-- benchmark-id:r2-mobilememory --> | Agent Memory | 🔭 前沿 | 在跨一年的双语移动世界（23款应用、513项可执行GUI任务）中显式解耦持久化历史记忆与实时应用环境状态，用配对消融验证协同需求。 |
 | 2026-11-25 | [DRBench Pro](https://arxiv.org/abs/2611.34852v1) · [解读](../benchmarks/drbench-pro.md) <!-- benchmark-id:drbench-pro --> | RAG / Agentic Retrieval | 🔭 前沿 | 用从维基百科衍生的局部知识树与 44,102 条关系对齐评分标准，分开测量深度研究代理在研究方向上的广度与知识链上的深度覆盖。 |
+| 2026-11-25 | [UniCoRn](https://arxiv.org/abs/2611.35302v1) · [解读](../benchmarks/unicorn.md) <!-- benchmark-id:unicorn --> | RAG / Agentic Retrieval | 🔭 前沿 | 以单元、集成与动态代理系统三层架构统一评测检索上下文压缩与重排，暴露高压缩率下的延迟与保留率权衡。 |
+| 2026-11-24 | [LOCuST](https://arxiv.org/abs/2611.32646v1) · [解读](../benchmarks/locust.md) <!-- benchmark-id:locust --> | Data Agents | 🔭 前沿 | 在2,241张荷兰国家统计局宽表与820万三元组语义知识图谱上评测英/荷双语目录级官方统计Text-to-SQL，直面长尾表发现与编码映射难题。 |
+| 2026-11-23 | [RoboLiveMem](https://arxiv.org/abs/2611.30047v1) · [解读](../benchmarks/robolivemem.md) <!-- benchmark-id:robolivemem --> | Agent Memory | 🔭 前沿 | 在34,176条具身仿真回合中对比暂停与实时流逝时钟，直接测量多模态模型在动态环境漂移、干扰物与双胞胎混淆下的在线工作记忆。 |
+| 2026-11-22 | [CompareDR](https://arxiv.org/abs/2611.29549v1) · [解读](../benchmarks/comparedr.md) <!-- benchmark-id:comparedr --> | RAG / Agentic Retrieval | 🔭 前沿 | 结合逐点清单与基于段落证据图的成对比较协议，在40道双语深度研究任务与80对盲审人类偏好上提供可复现的高一致性报告评测。 |
+| 2026-11-21 | [BIRD-FanOut & GrainTraps](https://arxiv.org/abs/2611.29009v2) · [解读](../benchmarks/bird-fanout-graintraps.md) <!-- benchmark-id:bird-fanout-graintraps --> | Data Agents | 🔭 前沿 | 联合486道复核BIRD任务与59道合成粒度陷阱任务（38,232次代理运行），将多表连接扇出膨胀与粒度错配确立为独立SQL代理诊断对象。 |
+| 2026-11-21 | [BIRD-Persona](https://arxiv.org/abs/2611.28542v1) · [解读](../benchmarks/bird-persona.md) <!-- benchmark-id:bird-persona --> | Data Agents | 🔭 前沿 | 在1,517道配对任务上交叉3类用户画像、3种模式规范度与SQL/pandas双模态（245,592次运行），量化提问风格与工具范式的系统性差距。 |
 | 2026-11-19 | [AutoRAGBench](https://arxiv.org/abs/2611.25582v1) · [解读](../benchmarks/autoragbench.md) <!-- benchmark-id:autoragbench --> | RAG / Agentic Retrieval | 🔭 前沿 | 在单卡 H800、6 小时隔离容器预算下，评测编码代理能否无起始代码从零构建并迭代优化覆盖 9 项任务的端到端 RAG 系统。 |
 | 2026-11-17 | [MoL-SQL](https://arxiv.org/abs/2611.22333v1) · [解读](../benchmarks/mol-sql.md) <!-- benchmark-id:mol-sql --> | Data Agents | 🔭 前沿 | 在固定逻辑任务下独立切换问题、模式与存储值语言，通过执行等价迁移构建可控的混合语言 Text-to-SQL 诊断基准。 |
 | 2026-11-13 | [DataTrace](https://arxiv.org/abs/2611.18926v1) · [解读](../benchmarks/datatrace.md) <!-- benchmark-id:datatrace --> | Data Agents | 🔭 前沿 | 在类型化数据血缘图上评测数据代理的证据支撑根因定位，分离根因准确率与证据路径覆盖度以识别无依据的侥幸猜中。 |
@@ -240,6 +255,10 @@
 | 🔭 前沿 | [SciValidityBench](https://arxiv.org/abs/2610.34767v1) · [解读](../benchmarks/scivaliditybench.md) <!-- benchmark-id:scivaliditybench --> | 2026-10-26 | 将正确记忆是否适合当前科学决策变成可执行测试；编译状态的收益不等于图结构或长程记忆普遍更优。 | 将科学使用约束与事实召回分开；编译器与reader贡献仍需隔离。 |
 | 🔭 前沿 | [MemoryDojo](https://arxiv.org/abs/2611.09721v1) · [解读](../benchmarks/memorydojo.md) <!-- benchmark-id:memorydojo --> | 2026-11-06 | 在五类开源记忆架构与四类工具域的长程多会话轨迹上追踪记忆投毒全生命周期，分阶段度量写入、检索、持久化/传播与跨会话行为影响。 | 在五类开源记忆架构与四类工具域的长程多会话轨迹上追踪记忆投毒全生命周期，分阶段度量写入、检索、持久化/传播与跨会话行为影响。 |
 | 🔭 前沿 | [AstroMemBench](https://arxiv.org/abs/2611.16590v1) · [解读](../benchmarks/astromembench.md) <!-- benchmark-id:astromembench --> | 2026-11-12 | 在确定性具身航天器任务环境中覆盖16类记忆子挑战，区分同会话上下文压缩与重启后跨会话记忆持续执行能力。 | 在确定性具身航天器任务环境中覆盖16类记忆子挑战，区分同会话上下文压缩与重启后跨会话记忆持续执行能力。 |
+| 🔭 前沿 | [RoboLiveMem](https://arxiv.org/abs/2611.30047v1) · [解读](../benchmarks/robolivemem.md) <!-- benchmark-id:robolivemem --> | 2026-11-23 | 将同一具身记忆任务在“思考时世界暂停”与“思考时世界持续运行”两种时钟下成对评测，配合无害诱饵、无变化种子与可见孪生对照，分离遗忘、延迟与陈旧帧决策。 | 在34,176条具身仿真回合中对比暂停与实时流逝时钟，直接测量多模态模型在动态环境漂移、干扰物与双胞胎混淆下的在线工作记忆。 |
+| 🔭 前沿 | [R²-MobileMemory](https://arxiv.org/abs/2611.37136v1) · [解读](../benchmarks/r2-mobilememory.md) <!-- benchmark-id:r2-mobilememory --> | 2026-11-27 | 在长达一年的演化移动应用世界中显式分离早期持久化记忆与当前设备应用状态，检验智能体何时该回忆历史、何时该复查设备或联合两者完成可执行 GUI 任务。 | 在跨一年的双语移动世界（23款应用、513项可执行GUI任务）中显式解耦持久化历史记忆与实时应用环境状态，用配对消融验证协同需求。 |
+| 🔭 前沿 | [OmniMemBench](https://arxiv.org/abs/2611.41580v1) · [解读](../benchmarks/omnimembench.md) <!-- benchmark-id:omnimembench --> | 2026-11-30 | 在交错文本、图像、音频与视频的多会话对话中评测全模态长程记忆，支持 128K 至 1M 固定证据长度扩展，并以线索覆盖率（CC）与条目相关性（ER）解耦检索与作答误差。 | 将长时记忆推进至文本/图像/音频/视频四模态与128K–1M固定证据尺度，并通过线索覆盖率与条目相关性定位检索与写入瓶颈。 |
+| 🔭 前沿 | [DC-Bench](https://arxiv.org/abs/2612.01503v1) · [解读](../benchmarks/dc-bench.md) <!-- benchmark-id:dc-bench --> | 2026-12-01 | 通过 800 组反事实轨迹对（共享相同任务与当前观测，仅在早期决策关键信息上局部变化），分层评测智能体记忆的信息可恢复性（L1）与下一步动作决策使用（L2）。 | 用800组反事实轨迹对把“记忆可恢复性（L1）”与“实际决策采纳（L2）”解耦，直接暴露上下文压缩与记忆改写对行动的隐性损伤。 |
 
 <!-- COMPLETE-MAP:agent-memory:END -->
 
@@ -308,8 +327,13 @@
 | 🔭 前沿 | [CESS / Evidence-selection audit](https://arxiv.org/abs/2609.39026v1) · [解读](../benchmarks/cess-evidence-selection.md) <!-- benchmark-id:cess-evidence-selection --> | 2026-09-30 | 审计自适应选择的证据能否代表固定文献池，区分候选池证据方向估计与搜索策略配对干预的效应。 | 把报告与引用评价延伸到固定候选池的证据代表性；公式协议可复用，可执行发布未核实。 |
 | 🔭 前沿 | [RetailBridge](https://arxiv.org/abs/2610.25096v1) · [解读](../benchmarks/retailbridge.md) <!-- benchmark-id:retailbridge --> | 2026-10-18 | 测试模拟零售数据库与文本之间的来源路由和证据串联，分开观察推理深度、多源性与证据模态。 | 显式组合SQL与文本证据链；harness差异限制纯模型及等预算归因。 |
 | 🔭 前沿 | [AutoRAGBench](https://arxiv.org/abs/2611.25582v1) · [解读](../benchmarks/autoragbench.md) <!-- benchmark-id:autoragbench --> | 2026-11-19 | 在单卡 H800、6 小时隔离容器预算下，评测编码代理能否无起始代码从零构建并迭代优化覆盖 9 项任务的端到端 RAG 系统。 | 在单卡 H800、6 小时隔离容器预算下，评测编码代理能否无起始代码从零构建并迭代优化覆盖 9 项任务的端到端 RAG 系统。 |
+| 🔭 前沿 | [CompareDR](https://arxiv.org/abs/2611.29549v1) · [解读](../benchmarks/comparedr.md) <!-- benchmark-id:comparedr --> | 2026-11-22 | 将任务级逐篇审计与基于段落关联图的成对比较及选择性证据核查结合，在 40 道中英任务、360 份报告与 80 对人工盲评上度量深度研究报告的相对优劣。 | 结合逐点清单与基于段落证据图的成对比较协议，在40道双语深度研究任务与80对盲审人类偏好上提供可复现的高一致性报告评测。 |
 | 🔭 前沿 | [DRBench Pro](https://arxiv.org/abs/2611.34852v1) · [解读](../benchmarks/drbench-pro.md) <!-- benchmark-id:drbench-pro --> | 2026-11-25 | 用从维基百科衍生的局部知识树与 44,102 条关系对齐评分标准，分开测量深度研究代理在研究方向上的广度与知识链上的深度覆盖。 | 用从维基百科衍生的局部知识树与 44,102 条关系对齐评分标准，分开测量深度研究代理在研究方向上的广度与知识链上的深度覆盖。 |
+| 🔭 前沿 | [UniCoRn](https://arxiv.org/abs/2611.35302v1) · [解读](../benchmarks/unicorn.md) <!-- benchmark-id:unicorn --> | 2026-11-25 | 通过单元测试、17 数据集固定池集成测试与动态搜索代理系统测试三层架构，联合评测 RAG 上下文压缩、重排–剪枝一致性与关键证据保留率。 | 以单元、集成与动态代理系统三层架构统一评测检索上下文压缩与重排，暴露高压缩率下的延迟与保留率权衡。 |
+| 🔭 前沿 | [MExAS](https://arxiv.org/abs/2611.41869v1) · [解读](../benchmarks/mexas.md) <!-- benchmark-id:mexas --> | 2026-11-30 | 在事实核查、编程、法律与医学共 10 个语料库上评测代理的穷尽式搜索能力，要求找全全部符合条件的目标文档而非仅定位单个答案。 | 把代理式搜索从寻找单个答案推进到跨10个多领域语料的穷尽式全集检索，并用无检索对照分离信息收集与推理瓶颈。 |
 | 🔭 前沿 | [StreamDR](https://arxiv.org/abs/2611.41405v1) · [解读](../benchmarks/streamdr.md) <!-- benchmark-id:streamdr --> | 2026-11-30 | 在 522 段实时因果视频流与 1,029 个触发点上评测结合外部网页与以图搜图的流式深度研究，同时考核回答正确性与触发时机。 | 在 522 段实时因果视频流与 1,029 个触发点上评测结合外部网页与以图搜图的流式深度研究，同时考核回答正确性与触发时机。 |
+| 🔭 前沿 | [CruxSearch](https://arxiv.org/abs/2612.02042v2) · [解读](../benchmarks/cruxsearch.md) <!-- benchmark-id:cruxsearch --> | 2026-12-01 | 通过四类需中间推理驱动检索的任务（纠错、约束缩减、线索统一、跨视角闭合）在 223 道专家核验题上评测多模态代理的推理在环开放网页搜索能力。 | 构建223道专家核验的多模态开放网页任务，考核推理与视觉工具交错的闭环搜索能力而非单轮图文问答。 |
+| 🔭 前沿 | [InSite-Bench](https://arxiv.org/abs/2612.02456v1) · [解读](../benchmarks/insite-bench.md) <!-- benchmark-id:insite-bench --> | 2026-12-01 | 在 145 个真实网站的 802 道任务上给定起始 URL 与站点边界，将“找到来源之后的多模态站内证据获取”从开放网页搜源中剥离评测。 | 把站内发现后的多模态网页深度导航与站内证据获取从开放网页搜索中分离，在145个真实网站与802项任务上做细粒度诊断。 |
 
 <!-- COMPLETE-MAP:rag:END -->
 
@@ -363,6 +387,12 @@
 | 🔭 前沿 | [SynthCorp](https://arxiv.org/abs/2611.14765v1) · [解读](../benchmarks/synthcorp.md) <!-- benchmark-id:synthcorp --> | 2026-11-10 | 通过模拟业务事件生成数据库与文档，并借助来源日志核验可执行参考程序，构造可控的数据代理基准。 | 将业务元数据与数据访问接口做成可控变量；公开可执行发布仍待核验。 |
 | 🔭 前沿 | [DataTrace](https://arxiv.org/abs/2611.18926v1) · [解读](../benchmarks/datatrace.md) <!-- benchmark-id:datatrace --> | 2026-11-13 | 在类型化数据血缘图上评测数据代理的证据支撑根因定位，分离根因准确率与证据路径覆盖度以识别无依据的侥幸猜中。 | 在类型化数据血缘图上评测数据代理的证据支撑根因定位，分离根因准确率与证据路径覆盖度以识别无依据的侥幸猜中。 |
 | 🔭 前沿 | [MoL-SQL](https://arxiv.org/abs/2611.22333v1) · [解读](../benchmarks/mol-sql.md) <!-- benchmark-id:mol-sql --> | 2026-11-17 | 在固定逻辑任务下独立切换问题、模式与存储值语言，通过执行等价迁移构建可控的混合语言 Text-to-SQL 诊断基准。 | 在固定逻辑任务下独立切换问题、模式与存储值语言，通过执行等价迁移构建可控的混合语言 Text-to-SQL 诊断基准。 |
+| 🔭 前沿 | [BIRD-FanOut & GrainTraps](https://arxiv.org/abs/2611.29009v2) · [解读](../benchmarks/bird-fanout-graintraps.md) <!-- benchmark-id:bird-fanout-graintraps --> | 2026-11-21 | 面向 Text-to-SQL 连接扇出重复计数与六类粒度陷阱的双评测套件（BIRD-FanOut 486 题 + GrainTraps 59 题）及数据落地粒度审计框架，系统对比 7 种数据证据臂。 | 联合486道复核BIRD任务与59道合成粒度陷阱任务（38,232次代理运行），将多表连接扇出膨胀与粒度错配确立为独立SQL代理诊断对象。 |
+| 🔭 前沿 | [BIRD-Persona](https://arxiv.org/abs/2611.28542v1) · [解读](../benchmarks/bird-persona.md) <!-- benchmark-id:bird-persona --> | 2026-11-21 | 在 1,534 项对齐 SQL 与 pandas 参考实现的 BIRD-Python 任务上扩展新手/专家用户画像改写、三类 Schema 表示与 8 维查询结构复杂度的跨范式分析代码诊断基准。 | 在1,517道配对任务上交叉3类用户画像、3种模式规范度与SQL/pandas双模态（245,592次运行），量化提问风格与工具范式的系统性差距。 |
+| 🔭 前沿 | [LOCuST](https://arxiv.org/abs/2611.32646v1) · [解读](../benchmarks/locust.md) <!-- benchmark-id:locust --> | 2026-11-24 | 面向官方统计局 2,241 张英荷双语宽编码 Parquet 表与 820 万三元组语义知识图谱的目录级检索与 DuckDB Text-to-SQL 基准。 | 在2,241张荷兰国家统计局宽表与820万三元组语义知识图谱上评测英/荷双语目录级官方统计Text-to-SQL，直面长尾表发现与编码映射难题。 |
+| 🔭 前沿 | [DSArena](https://arxiv.org/abs/2611.36888v1) · [解读](../benchmarks/dsarena.md) <!-- benchmark-id:dsarena --> | 2026-11-27 | 基于真实用户自带数据集与开放式分析任务的端到端数据科学智能体盲测人类偏好竞技场，并量化人类偏好与 LLM 裁判的系统性分歧。 | 通过真实用户779人、2,038票双盲成对投票与500对LLM裁判审计，为端到端数据科学代理建立实时人类偏好Bradley-Terry竞技场。 |
+| 🔭 前沿 | [SQL2SQLBench](https://arxiv.org/abs/2612.00785v1) · [解读](../benchmarks/sql2sqlbench.md) <!-- benchmark-id:sql2sqlbench --> | 2026-12-01 | 基于翻译点定义语言（TPDL）覆盖六大数据库方言 920 个原子翻译点与 1,820 对多表查询的细粒度 SQL 方言翻译基准，配备三级渐进式语义等价验证流水线。 | 覆盖6类主流数据库方言与920个细粒度TPDL语言点，以渐进执行、形式化等价验证与人工复核评测多表SQL方言转换。 |
+| 🔭 前沿 | [dfArena](https://arxiv.org/abs/2612.04701v1) · [解读](../benchmarks/dfarena.md) <!-- benchmark-id:dfarena --> | 2026-12-02 | 跨四个 DataFrame 后端（pandas、Polars、Ibis、PySpark）与三种需求澄清模式（Direct、Interactive、Clarified）的容器化数据编程智能体评测框架。 | 将472项经核验的数据框任务统一映射到pandas、Polars、Ibis与PySpark四后端，并对比直出、交互调试与需求澄清三协议。 |
 
 <!-- COMPLETE-MAP:data-agent:END -->
 

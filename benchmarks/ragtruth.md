@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · ↗ 过渡 (Transition) · `2024-01†` |
 | **核心考察** | RAG 输出中的样例级、词级幻觉和依据错误。 |
 | **评测维度** | `文档与语料库` · `代码与研究仓库` · `回答质量` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2401.00396) · [📊 结构化结果 JSON](../data/results/ragtruth.json) · [📚 引用 547](https://www.semanticscholar.org/paper/cfce709a65f90312d2bdc1a6cf0380c19becf694) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2401.00396) · [📊 结构化结果 JSON](../data/results/ragtruth.json) · [📚 引用 548](https://www.semanticscholar.org/paper/cfce709a65f90312d2bdc1a6cf0380c19becf694) |
 | **相关评测** | [BrowseComp-Plus](browsecomp-plus.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [DAS-Bench / DAS-Eval](das-bench.md) · [DeepResearch Bench](deepresearch-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
