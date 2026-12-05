@@ -175,7 +175,7 @@
           "source": "https://arxiv.org/html/2611.29009v2",
           "source_locator": "Appendix C Table 3 (Grain-FD (tool), 133/229 correct; 34 exact / 45 judged fan-out errors)",
           "source_kind": "benchmark-paper",
-          "model_id": "gemini-3-5-flash",
+          "model_id": "gemini-3-5-flash-lite",
           "method_name": "Grain-FD (tool)"
         },
         {
@@ -199,7 +199,7 @@
           "source": "https://arxiv.org/html/2611.29009v2",
           "source_locator": "Appendix C Table 3 (no evidence, 122/229 correct; 45 exact / 64 judged fan-out errors)",
           "source_kind": "benchmark-paper",
-          "model_id": "gemini-3-5-flash",
+          "model_id": "gemini-3-5-flash-lite",
           "method_name": "SQL Agent (no evidence)"
         },
         {
@@ -343,7 +343,7 @@
           "source": "https://arxiv.org/html/2611.29009v2",
           "source_locator": "Appendix C Table 4 (Grain-FD (tool) fan-out errors)",
           "source_kind": "benchmark-paper",
-          "model_id": "gemini-3-5-flash",
+          "model_id": "gemini-3-5-flash-lite",
           "method_name": "Grain-FD (tool)"
         }
       ]
@@ -451,7 +451,7 @@
           "source": "https://arxiv.org/html/2611.29009v2",
           "source_locator": "Appendix C Table 2 & Appendix E Table 6 (no evidence, 67 grain errors)",
           "source_kind": "benchmark-paper",
-          "model_id": "gemini-3-5-flash",
+          "model_id": "gemini-3-5-flash-lite",
           "method_name": "SQL Agent (no evidence)"
         },
         {

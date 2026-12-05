@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-02` |
 | **Core Focus** | A containerized evaluation framework for agentic DataFrame programming across four execution backends (pandas, Polars, Ibis, PySpark), three requirement-clarification modes (Direct, Interactive, Clarified), and pandas workflow migration. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `Data engineering and warehouses` · `Databases and tables` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.04701v1) · [💻 Code](https://github.com/luweizheng/dfArena) · [📊 Results JSON](../data/results/dfarena.json) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.04701v1) · [💻 Code](https://github.com/luweizheng/dfArena) · [📊 Results JSON](../data/results/dfarena.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/e6ffe1e77d7ed1ad5fa2598ae45030d0447cccf7) |
 | **Related Benchmarks** | [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [DA-Code](da-code.en.md) · [KramaBench](kramabench.en.md) · [DataTrace](datatrace.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

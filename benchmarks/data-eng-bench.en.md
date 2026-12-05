@@ -16,7 +16,7 @@
 | **Core Focus** | Executable data-engineering benchmark for repository-scale dbt transformations with hidden row-level verification on DuckDB and Snowflake. |
 | **Evaluation Facets** | `Data engineering and warehouses` · `Databases and tables` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Executable verification` |
 | **Primary Artifacts** | [📦 Repo](https://github.com/Snowflake-Labs/data-eng-bench) |
-| **Related Benchmarks** | [DataTrace](datatrace.en.md) · [dfArena](dfarena.en.md) · [SQL2SQLBench](sql2sqlbench.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) |
+| **Related Benchmarks** | [DataTrace](datatrace.en.md) · [Agent Blast Radius](agent-blast-radius.en.md) · [dfArena](dfarena.en.md) · [SQL2SQLBench](sql2sqlbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- EVIDENCE:reading:START -->

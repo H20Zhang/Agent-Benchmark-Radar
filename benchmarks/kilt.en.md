@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🏛️ Foundation · `2020-09†` |
 | **Core Focus** | Unifies knowledge-intensive tasks against one Wikipedia snapshot and evaluates downstream task quality together with provenance. |
 | **Evaluation Facets** | `Relevance and recall` · `Live and evolving corpora` · `Answer quality` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2009.02252) · [💻 Code](https://github.com/facebookresearch/KILT) · [📊 Results JSON](../data/results/kilt.json) · [📚 Citations: 971](https://www.semanticscholar.org/paper/3af229f3da1bd24378fd8d76c88fd393b4464058) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2009.02252) · [💻 Code](https://github.com/facebookresearch/KILT) · [📊 Results JSON](../data/results/kilt.json) · [📚 Citations: 972](https://www.semanticscholar.org/paper/3af229f3da1bd24378fd8d76c88fd393b4464058) |
 | **Related Benchmarks** | [HotpotQA](hotpotqa.en.md) · [BEIR](beir.en.md) · [BrowseComp-Plus](browsecomp-plus.en.md) · [CRAG](crag.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

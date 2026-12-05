@@ -16,7 +16,7 @@
 | **核心考察** | 用可验证真值同时评估机器学习建模效果与对指定数据科学流程的遵循。 |
 | **评测维度** | `数据代码生成` · `ML Engineering` · `文档与语料库` · `代码与研究仓库` · `确定性指标` · `LLM Judge` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2602.24288) · [💻 代码](https://github.com/Snowflake-Labs/dare-bench) · [📊 结构化结果 JSON](../data/results/dare-bench.json) · [📚 引用 5](https://www.semanticscholar.org/paper/c3a6d001f6970d3c53c4d7b21a0218e727a38ac9) |
-| **相关评测** | [DA-Code](da-code.md) · [DDR-Bench](ddr-bench.md) · [DABstep](dabstep.md) · [DeltaML-Bench](deltaml-bench.md) |
+| **相关评测** | [DA-Code](da-code.md) · [BuggyMLE (BuggyMLEBench-Lite)](buggymle.md) · [RecurSciBench](recurscibench.md) · [DDR-Bench](ddr-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

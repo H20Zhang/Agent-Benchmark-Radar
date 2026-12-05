@@ -16,7 +16,7 @@
 | **核心考察** | 在回合内与跨回合、知识型与执行型两条轴上统一比较记忆系统。 |
 | **评测维度** | `记忆驱动行动` · `文档与语料库` · `网页与实时搜索` · `回答质量` · `执行成功` · `轨迹质量` · `效率与成本` · `确定性指标` · `可执行验证` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2605.18421) · [💻 代码](https://github.com/DSAIL-Memory/EvoMemBench) · [📊 结构化结果 JSON](../data/results/evomembench.json) · [📚 引用 23](https://www.semanticscholar.org/paper/7fd669266b5a08fcfbf2a5838c68e14590ac9eb0) |
-| **相关评测** | [DC-Bench](dc-bench.md) · [MemoryArena](memoryarena.md) · [AstroMemBench](astromembench.md) · [AMA-Bench](ama-bench.md) |
+| **相关评测** | [CompAct-Bench](compact-bench.md) · [DC-Bench](dc-bench.md) · [MemoryArena](memoryarena.md) · [AstroMemBench](astromembench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

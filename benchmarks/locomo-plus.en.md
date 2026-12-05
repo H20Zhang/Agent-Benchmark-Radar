@@ -15,8 +15,8 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-02-11` |
 | **Core Focus** | Evaluates cognitive memory where agents must retain and apply latent user constraints even when later cues are semantically disconnected. |
 | **Evaluation Facets** | `Long-term recall` · `User state and personalization` · `Conversation and long histories` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1150/) · [💻 Code](https://github.com/xjtuleeyf/Locomo-Plus) · [📊 Results JSON](../data/results/locomo-plus.json) · [📚 Citations: 32](https://www.semanticscholar.org/paper/301809842a80f6231a8d00883f92290b62e65d97) |
-| **Related Benchmarks** | [InMind](inmind.en.md) · [MemoryArena](memoryarena.en.md) · [PerMemSafe](permemsafe.en.md) · [ImplicitMemBench](implicitmembench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.1150/) · [💻 Code](https://github.com/xjtuleeyf/Locomo-Plus) · [📊 Results JSON](../data/results/locomo-plus.json) · [📚 Citations: 33](https://www.semanticscholar.org/paper/301809842a80f6231a8d00883f92290b62e65d97) |
+| **Related Benchmarks** | [HEAMS](heams.en.md) · [InMind](inmind.en.md) · [MemoryArena](memoryarena.en.md) · [PerMemSafe](permemsafe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

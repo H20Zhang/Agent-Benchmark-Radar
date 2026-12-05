@@ -16,7 +16,7 @@
 | **Core Focus** | Cross-source memory benchmark for linking, causal fusion, conflict arbitration, and provenance over heterogeneous event streams. |
 | **Evaluation Facets** | `Long-term recall` · `Lifecycle integrity` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Retrieval quality` · `Deterministic metric` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.18704) · [📦 Data](https://github.com/Darwin-Agent/Mi-Memory/tree/master/MemFuse/MemFuseBench) · [📊 Results JSON](../data/results/memfusebench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/660441819b931d4b953873222bdc9c34c7641a9b) |
-| **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [Utility Under Attack](utility-under-attack.en.md) · [PerMemSafe](permemsafe.en.md) |
+| **Related Benchmarks** | [HEAMS](heams.en.md) · [WorldMemArena](worldmemarena.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [Utility Under Attack](utility-under-attack.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

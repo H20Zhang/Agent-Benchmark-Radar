@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · ↗ 过渡 (Transition) · `2025-04†` |
 | **核心考察** | 为寻找隐蔽答案持续浏览实时网页、改写查询并导航。 |
 | **评测维度** | `迭代式搜索` · `实时与变化语料` · `网页与实时搜索` · `代码与研究仓库` · `回答质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2504.12516) · [💻 代码](https://github.com/openai/simple-evals) · [📊 结构化结果 JSON](../data/results/browsecomp.json) · [📚 引用 741](https://www.semanticscholar.org/paper/41d1ea36a9af136efc42f3c85516d00cc1d13458) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2504.12516) · [💻 代码](https://github.com/openai/simple-evals) · [📊 结构化结果 JSON](../data/results/browsecomp.json) · [📚 引用 742](https://www.semanticscholar.org/paper/41d1ea36a9af136efc42f3c85516d00cc1d13458) |
 | **相关评测** | [LiveBrowseComp](livebrowsecomp.md) · [LoHoSearch](lohosearch.md) · [BrowseComp-Plus](browsecomp-plus.md) · [EvoBrowseComp](evobrowsecomp.md) |
 <!-- BENCHMARK-CARD:END -->
 

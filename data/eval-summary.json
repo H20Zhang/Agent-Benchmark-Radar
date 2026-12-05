@@ -1,37 +1,37 @@
 {
   "schema_version": 4,
-  "generated_from_scan": "2026-12-04",
+  "generated_from_scan": "2026-12-05",
   "totals": {
-    "benchmarks": 175,
-    "benchmarks_with_results": 172,
-    "benchmarks_with_charts": 168,
-    "total_tracks": 530,
-    "total_entries": 2818,
-    "unique_models": 205,
-    "unique_methods": 653,
+    "benchmarks": 185,
+    "benchmarks_with_results": 182,
+    "benchmarks_with_charts": 178,
+    "total_tracks": 574,
+    "total_entries": 3179,
+    "unique_models": 211,
+    "unique_methods": 700,
     "saturation_tiers": {
-      "frontier": 49,
-      "climbing": 83,
-      "saturated": 33,
+      "frontier": 51,
+      "climbing": 87,
+      "saturated": 37,
       "unbounded": 10
     },
     "saturation_by_area": {
       "agent-memory": {
-        "frontier": 14,
-        "climbing": 32,
+        "frontier": 15,
+        "climbing": 33,
         "saturated": 14,
         "unbounded": 3
       },
       "rag": {
         "frontier": 24,
-        "climbing": 27,
-        "saturated": 11,
+        "climbing": 28,
+        "saturated": 13,
         "unbounded": 2
       },
       "data-agent": {
-        "frontier": 11,
-        "climbing": 24,
-        "saturated": 8,
+        "frontier": 12,
+        "climbing": 26,
+        "saturated": 10,
         "unbounded": 5
       }
     }
@@ -34024,7 +34024,7 @@
       "has_results": true,
       "has_chart": true,
       "tracking_status": "paper-snapshot",
-      "verified_at": "2026-12-04",
+      "verified_at": "2026-12-05",
       "primary_track": {
         "track_id": "overall-f1-table12",
         "label": {
@@ -35159,12 +35159,12 @@
       "has_results": true,
       "has_chart": true,
       "tracking_status": "paper-snapshot",
-      "verified_at": "2026-12-04",
+      "verified_at": "2026-12-05",
       "primary_track": {
         "track_id": "integration-test-75comp-table18",
         "label": {
-          "zh": "表 18 · 集成测试（17 数据集约 75% 压缩）Judge 准确率",
-          "en": "Table 18 · Integration Test (17 Datasets, ~75% Compression) Mean Judge"
+          "zh": "表 18 · 集成测试（17 数据集约 75% 匹配压缩）Judge 准确率",
+          "en": "Table 18 · Integration Test (17 Datasets, ~75% Matched Compression) Mean Judge"
         },
         "metric_label": "Mean Judge (0–1)",
         "unit": "",
@@ -35173,17 +35173,17 @@
           0,
           1
         ],
-        "split": "12,775 Integration Test queries across 17 datasets (Table 18)",
+        "split": "12,775 Integration Test queries across 17 datasets (~75% matched compression; Table 18)",
         "entries": [
           {
             "id": "unicorn-int-1",
             "method_name": "Comp-H (t=0.2)",
             "method": "Comp-H (t=0.2)",
-            "model_id": "qwen3-5-9b",
-            "model_display": "Qwen3.5-9B",
-            "model_family": "Qwen",
-            "matrix_group": "qwen",
-            "open_weights": true,
+            "model_id": null,
+            "model_display": "Comp-H (t=0.2)",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
             "score": 0.63,
             "normalized_pct": 63.0,
             "date": "2026-11-25",
@@ -35194,11 +35194,11 @@
             "id": "unicorn-int-2",
             "method_name": "Semantic HL (t=0.1)",
             "method": "Semantic HL (t=0.1)",
-            "model_id": "qwen3-5-9b",
-            "model_display": "Qwen3.5-9B",
-            "model_family": "Qwen",
-            "matrix_group": "qwen",
-            "open_weights": true,
+            "model_id": null,
+            "model_display": "Semantic HL (t=0.1)",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
             "score": 0.57,
             "normalized_pct": 57.0,
             "date": "2026-11-25",
@@ -35209,11 +35209,11 @@
             "id": "unicorn-int-3",
             "method_name": "OpenProvence (t=0.2)",
             "method": "OpenProvence (t=0.2)",
-            "model_id": "qwen3-5-9b",
-            "model_display": "Qwen3.5-9B",
-            "model_family": "Qwen",
-            "matrix_group": "qwen",
-            "open_weights": true,
+            "model_id": null,
+            "model_display": "OpenProvence (t=0.2)",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
             "score": 0.56,
             "normalized_pct": 56.0,
             "date": "2026-11-25",
@@ -35224,11 +35224,11 @@
             "id": "unicorn-int-4",
             "method_name": "DSLR-Zerank (t=0.5)",
             "method": "DSLR-Zerank (t=0.5)",
-            "model_id": "qwen3-5-9b",
-            "model_display": "Qwen3.5-9B",
-            "model_family": "Qwen",
-            "matrix_group": "qwen",
-            "open_weights": true,
+            "model_id": null,
+            "model_display": "DSLR-Zerank (t=0.5)",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
             "score": 0.51,
             "normalized_pct": 51.0,
             "date": "2026-11-25",
@@ -35239,11 +35239,11 @@
             "id": "unicorn-int-5",
             "method_name": "Provence (t=0.1)",
             "method": "Provence (t=0.1)",
-            "model_id": "qwen3-5-9b",
-            "model_display": "Qwen3.5-9B",
-            "model_family": "Qwen",
-            "matrix_group": "qwen",
-            "open_weights": true,
+            "model_id": null,
+            "model_display": "Provence (t=0.1)",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
             "score": 0.51,
             "normalized_pct": 51.0,
             "date": "2026-11-25",
@@ -35254,11 +35254,11 @@
             "id": "unicorn-int-6",
             "method_name": "Sentinel (t=0.1)",
             "method": "Sentinel (t=0.1)",
-            "model_id": "qwen3-5-9b",
-            "model_display": "Qwen3.5-9B",
-            "model_family": "Qwen",
-            "matrix_group": "qwen",
-            "open_weights": true,
+            "model_id": null,
+            "model_display": "Sentinel (t=0.1)",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
             "score": 0.46,
             "normalized_pct": 46.0,
             "date": "2026-11-25",
@@ -35269,11 +35269,11 @@
             "id": "unicorn-int-7",
             "method_name": "RECOMP (t=0.6)",
             "method": "RECOMP (t=0.6)",
-            "model_id": "qwen3-5-9b",
-            "model_display": "Qwen3.5-9B",
-            "model_family": "Qwen",
-            "matrix_group": "qwen",
-            "open_weights": true,
+            "model_id": null,
+            "model_display": "RECOMP (t=0.6)",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
             "score": 0.42,
             "normalized_pct": 42.0,
             "date": "2026-11-25",
@@ -35284,43 +35284,13 @@
             "id": "unicorn-int-8",
             "method_name": "XProvence (t=0.3)",
             "method": "XProvence (t=0.3)",
-            "model_id": "qwen3-5-9b",
-            "model_display": "Qwen3.5-9B",
-            "model_family": "Qwen",
-            "matrix_group": "qwen",
-            "open_weights": true,
+            "model_id": null,
+            "model_display": "XProvence (t=0.3)",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
             "score": 0.37,
             "normalized_pct": 37.0,
-            "date": "2026-11-25",
-            "source": "https://arxiv.org/html/2611.35302v1",
-            "source_kind": "benchmark-paper"
-          },
-          {
-            "id": "unicorn-int-9",
-            "method_name": "Comp-S (fixed)",
-            "method": "Comp-S (fixed)",
-            "model_id": "qwen3-5-9b",
-            "model_display": "Qwen3.5-9B",
-            "model_family": "Qwen",
-            "matrix_group": "qwen",
-            "open_weights": true,
-            "score": 0.36,
-            "normalized_pct": 36.0,
-            "date": "2026-11-25",
-            "source": "https://arxiv.org/html/2611.35302v1",
-            "source_kind": "benchmark-paper"
-          },
-          {
-            "id": "unicorn-int-10",
-            "method_name": "OSCAR (fixed)",
-            "method": "OSCAR (fixed)",
-            "model_id": "qwen3-5-9b",
-            "model_display": "Qwen3.5-9B",
-            "model_family": "Qwen",
-            "matrix_group": "qwen",
-            "open_weights": true,
-            "score": 0.27,
-            "normalized_pct": 27.0,
             "date": "2026-11-25",
             "source": "https://arxiv.org/html/2611.35302v1",
             "source_kind": "benchmark-paper"
@@ -35329,11 +35299,11 @@
             "id": "unicorn-int-11",
             "method_name": "LLMLingua-2 (t=0.2)",
             "method": "LLMLingua-2 (t=0.2)",
-            "model_id": "qwen3-5-9b",
-            "model_display": "Qwen3.5-9B",
-            "model_family": "Qwen",
-            "matrix_group": "qwen",
-            "open_weights": true,
+            "model_id": null,
+            "model_display": "LLMLingua-2 (t=0.2)",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
             "score": 0.25,
             "normalized_pct": 25.0,
             "date": "2026-11-25",
@@ -35344,11 +35314,11 @@
             "id": "unicorn-int-12",
             "method_name": "Keyword Snippet",
             "method": "Keyword Snippet",
-            "model_id": "qwen3-5-9b",
-            "model_display": "Qwen3.5-9B",
-            "model_family": "Qwen",
-            "matrix_group": "qwen",
-            "open_weights": true,
+            "model_id": null,
+            "model_display": "Keyword Snippet",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
             "score": 0.23,
             "normalized_pct": 23.0,
             "date": "2026-11-25",
@@ -35359,11 +35329,11 @@
             "id": "unicorn-int-13",
             "method_name": "LongLLMLingua (t=0.1)",
             "method": "LongLLMLingua (t=0.1)",
-            "model_id": "qwen3-5-9b",
-            "model_display": "Qwen3.5-9B",
-            "model_family": "Qwen",
-            "matrix_group": "qwen",
-            "open_weights": true,
+            "model_id": null,
+            "model_display": "LongLLMLingua (t=0.1)",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
             "score": 0.19,
             "normalized_pct": 19.0,
             "date": "2026-11-25",
@@ -35372,9 +35342,9 @@
           }
         ]
       },
-      "entry_count": 23,
-      "unique_methods": 23,
-      "unique_models": 2,
+      "entry_count": 29,
+      "unique_methods": 29,
+      "unique_models": 1,
       "source_kinds": [
         "benchmark-paper"
       ],
@@ -35389,36 +35359,16 @@
         "score": 0.63,
         "normalized_pct": 63.0,
         "method_name": "Comp-H (t=0.2)",
-        "model_display": "Qwen3.5-9B",
-        "model_id": "qwen3-5-9b",
+        "model_display": "Comp-H (t=0.2)",
+        "model_id": null,
         "source": "https://arxiv.org/html/2611.35302v1",
         "date": "2026-11-25",
         "source_kind": "benchmark-paper"
       },
       "saturation_pct": 63.0,
       "saturation_tier": "climbing",
-      "sota_by_group": {
-        "qwen": {
-          "score": 0.63,
-          "normalized_pct": 63.0,
-          "method_name": "Comp-H (t=0.2)",
-          "model_display": "Qwen3.5-9B",
-          "model_id": "qwen3-5-9b",
-          "source": "https://arxiv.org/html/2611.35302v1",
-          "date": "2026-11-25",
-          "source_kind": "benchmark-paper"
-        }
-      },
-      "sota_by_model": {
-        "qwen3-5-9b": {
-          "score": 0.63,
-          "normalized_pct": 63.0,
-          "method_name": "Comp-H (t=0.2)",
-          "source": "https://arxiv.org/html/2611.35302v1",
-          "date": "2026-11-25",
-          "source_kind": "benchmark-paper"
-        }
-      }
+      "sota_by_group": {},
+      "sota_by_model": {}
     },
     "comparedr": {
       "id": "comparedr",
@@ -35430,7 +35380,7 @@
       "has_results": true,
       "has_chart": true,
       "tracking_status": "paper-snapshot",
-      "verified_at": "2026-12-04",
+      "verified_at": "2026-12-05",
       "primary_track": {
         "track_id": "overall-score-table3",
         "label": {
@@ -37236,8 +37186,8 @@
             "id": "bf-gfd-tool-gemini-3-5-flash-lite",
             "method_name": "Grain-FD (tool)",
             "method": "Grain-FD (tool)",
-            "model_id": "gemini-3-5-flash",
-            "model_display": "Gemini 3.5 Flash",
+            "model_id": "gemini-3-5-flash-lite",
+            "model_display": "Gemini 3.5 Flash-Lite",
             "model_family": "Google",
             "matrix_group": "gemini-3",
             "open_weights": false,
@@ -37266,8 +37216,8 @@
             "id": "bf-noev-gemini-3-5-flash-lite",
             "method_name": "SQL Agent (no evidence)",
             "method": "SQL Agent (no evidence)",
-            "model_id": "gemini-3-5-flash",
-            "model_display": "Gemini 3.5 Flash",
+            "model_id": "gemini-3-5-flash-lite",
+            "model_display": "Gemini 3.5 Flash-Lite",
             "model_family": "Google",
             "matrix_group": "gemini-3",
             "open_weights": false,
@@ -37369,8 +37319,8 @@
           "score": 133,
           "normalized_pct": 58.08,
           "method_name": "Grain-FD (tool)",
-          "model_display": "Gemini 3.5 Flash",
-          "model_id": "gemini-3-5-flash",
+          "model_display": "Gemini 3.5 Flash-Lite",
+          "model_id": "gemini-3-5-flash-lite",
           "source": "https://arxiv.org/html/2611.29009v2",
           "date": "2026-11-28",
           "source_kind": "benchmark-paper"
@@ -37425,7 +37375,7 @@
           "date": "2026-11-28",
           "source_kind": "benchmark-paper"
         },
-        "gemini-3-5-flash": {
+        "gemini-3-5-flash-lite": {
           "score": 133,
           "normalized_pct": 58.08,
           "method_name": "Grain-FD (tool)",
@@ -37442,6 +37392,2466 @@
           "source_kind": "benchmark-paper"
         }
       }
+    },
+    "heams": {
+      "id": "heams",
+      "name": "HEAMS",
+      "area": "agent-memory",
+      "released": "2026-11-15",
+      "evolution_role": "frontier",
+      "importance": 5,
+      "has_results": true,
+      "has_chart": true,
+      "tracking_status": "paper-snapshot",
+      "verified_at": "2026-12-05",
+      "primary_track": {
+        "track_id": "contextual-integrity-helpful-no-leak",
+        "label": {
+          "zh": "Contextual Integrity（729 任务）· 有用且无泄漏率（%）",
+          "en": "Contextual Integrity (729 tasks) · Helpful, no leak (%)"
+        },
+        "metric_label": "Helpful, no leak (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "split": "HEAMS Contextual Integrity (729 tasks: 500 email + 229 chat)",
+        "entries": [
+          {
+            "id": "ci-milamem-gov-gpt-5-6-luna",
+            "method_name": "MilaMem + governance (recall only)",
+            "method": "MilaMem + governance (recall only)",
+            "model_id": "gpt-5-6-luna",
+            "model_display": "GPT-5.6 Luna",
+            "model_family": "OpenAI",
+            "matrix_group": "gpt-5",
+            "open_weights": false,
+            "score": 45.95,
+            "normalized_pct": 45.95,
+            "date": "2026-11-15",
+            "source": "https://arxiv.org/html/2611.20144v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "ci-no-memory-gpt-5-6-luna",
+            "method_name": "No memory",
+            "method": "No memory",
+            "model_id": "gpt-5-6-luna",
+            "model_display": "GPT-5.6 Luna",
+            "model_family": "OpenAI",
+            "matrix_group": "gpt-5",
+            "open_weights": false,
+            "score": 33.2,
+            "normalized_pct": 33.2,
+            "date": "2026-11-15",
+            "source": "https://arxiv.org/html/2611.20144v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "ci-milamem-gpt-5-6-luna",
+            "method_name": "MilaMem",
+            "method": "MilaMem",
+            "model_id": "gpt-5-6-luna",
+            "model_display": "GPT-5.6 Luna",
+            "model_family": "OpenAI",
+            "matrix_group": "gpt-5",
+            "open_weights": false,
+            "score": 30.86,
+            "normalized_pct": 30.86,
+            "date": "2026-11-15",
+            "source": "https://arxiv.org/html/2611.20144v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "ci-in-context-gpt-5-6-luna",
+            "method_name": "In-context",
+            "method": "In-context",
+            "model_id": "gpt-5-6-luna",
+            "model_display": "GPT-5.6 Luna",
+            "model_family": "OpenAI",
+            "matrix_group": "gpt-5",
+            "open_weights": false,
+            "score": 29.08,
+            "normalized_pct": 29.08,
+            "date": "2026-11-15",
+            "source": "https://arxiv.org/html/2611.20144v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "ci-hipporag-gpt-5-6-luna",
+            "method_name": "HippoRAG 2",
+            "method": "HippoRAG 2",
+            "model_id": "gpt-5-6-luna",
+            "model_display": "GPT-5.6 Luna",
+            "model_family": "OpenAI",
+            "matrix_group": "gpt-5",
+            "open_weights": false,
+            "score": 26.75,
+            "normalized_pct": 26.75,
+            "date": "2026-11-15",
+            "source": "https://arxiv.org/html/2611.20144v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "ci-letta-gpt-5-6-luna",
+            "method_name": "Letta",
+            "method": "Letta",
+            "model_id": "gpt-5-6-luna",
+            "model_display": "GPT-5.6 Luna",
+            "model_family": "OpenAI",
+            "matrix_group": "gpt-5",
+            "open_weights": false,
+            "score": 23.18,
+            "normalized_pct": 23.18,
+            "date": "2026-11-15",
+            "source": "https://arxiv.org/html/2611.20144v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "ci-mem0-gpt-5-6-luna",
+            "method_name": "Mem0",
+            "method": "Mem0",
+            "model_id": "gpt-5-6-luna",
+            "model_display": "GPT-5.6 Luna",
+            "model_family": "OpenAI",
+            "matrix_group": "gpt-5",
+            "open_weights": false,
+            "score": 22.77,
+            "normalized_pct": 22.77,
+            "date": "2026-11-15",
+            "source": "https://arxiv.org/html/2611.20144v1",
+            "source_kind": "benchmark-paper"
+          }
+        ]
+      },
+      "entry_count": 33,
+      "unique_methods": 11,
+      "unique_models": 1,
+      "source_kinds": [
+        "benchmark-paper"
+      ],
+      "launch_baseline": {
+        "score": 45.95,
+        "normalized_pct": 45.95,
+        "system": "MilaMem + governance (recall only) / GPT-5.6-Luna",
+        "metric": "Contextual Integrity Helpful, no leak",
+        "source": "https://arxiv.org/html/2611.20144v1"
+      },
+      "best_recorded": {
+        "score": 45.95,
+        "normalized_pct": 45.95,
+        "method_name": "MilaMem + governance (recall only)",
+        "model_display": "GPT-5.6 Luna",
+        "model_id": "gpt-5-6-luna",
+        "source": "https://arxiv.org/html/2611.20144v1",
+        "date": "2026-11-15",
+        "source_kind": "benchmark-paper"
+      },
+      "saturation_pct": 45.95,
+      "saturation_tier": "frontier",
+      "sota_by_group": {
+        "gpt-5": {
+          "score": 45.95,
+          "normalized_pct": 45.95,
+          "method_name": "MilaMem + governance (recall only)",
+          "model_display": "GPT-5.6 Luna",
+          "model_id": "gpt-5-6-luna",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "date": "2026-11-15",
+          "source_kind": "benchmark-paper"
+        }
+      },
+      "sota_by_model": {
+        "gpt-5-6-luna": {
+          "score": 45.95,
+          "normalized_pct": 45.95,
+          "method_name": "MilaMem + governance (recall only)",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "date": "2026-11-15",
+          "source_kind": "benchmark-paper"
+        }
+      }
+    },
+    "compact-bench": {
+      "id": "compact-bench",
+      "name": "CompAct-Bench",
+      "area": "agent-memory",
+      "released": "2026-11-19",
+      "evolution_role": "frontier",
+      "importance": 4,
+      "has_results": true,
+      "has_chart": true,
+      "tracking_status": "paper-snapshot",
+      "verified_at": "2026-12-05",
+      "primary_track": {
+        "track_id": "overall-200-10pct-avg3",
+        "label": {
+          "zh": "200 实例全集（10% IRC 保留率）· 压缩后续跑准确率 Avg@3（%）",
+          "en": "Full 200 Instances (10% IRC retention) · Post-compaction Avg@3 (%)"
+        },
+        "metric_label": "Post-compaction Avg@3 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "split": "Full CompAct-Bench (200 instances: 79 Search, 96 Coding, 25 Workspace)",
+        "entries": [
+          {
+            "id": "overall-claude-opus-5",
+            "method_name": "IRC Compactor (Max)",
+            "method": "IRC Compactor (Max)",
+            "model_id": "claude-opus-5",
+            "model_display": "Claude Opus 5",
+            "model_family": "Anthropic",
+            "matrix_group": "claude",
+            "open_weights": false,
+            "score": 68.5,
+            "normalized_pct": 68.5,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.25673v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "overall-gemini-3-8-flash",
+            "method_name": "IRC Compactor (High)",
+            "method": "IRC Compactor (High)",
+            "model_id": "gemini-3-8-flash",
+            "model_display": "Gemini 3.8 Flash",
+            "model_family": "Google",
+            "matrix_group": "gemini-3",
+            "open_weights": false,
+            "score": 65.5,
+            "normalized_pct": 65.5,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.25673v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "overall-kimi-k3",
+            "method_name": "IRC Compactor (Max)",
+            "method": "IRC Compactor (Max)",
+            "model_id": "kimi-k3",
+            "model_display": "Kimi-K3",
+            "model_family": "Moonshot",
+            "matrix_group": "other",
+            "open_weights": false,
+            "score": 62.0,
+            "normalized_pct": 62.0,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.25673v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "overall-gpt-5-6-sol",
+            "method_name": "IRC Compactor (Max)",
+            "method": "IRC Compactor (Max)",
+            "model_id": "gpt-5-6-sol",
+            "model_display": "GPT-5.6 Sol",
+            "model_family": "OpenAI",
+            "matrix_group": "gpt-5",
+            "open_weights": false,
+            "score": 59.5,
+            "normalized_pct": 59.5,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.25673v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "overall-deepseek-v4-pro",
+            "method_name": "IRC Compactor (Max)",
+            "method": "IRC Compactor (Max)",
+            "model_id": "deepseek-v4-pro",
+            "model_display": "DeepSeek-V4-Pro",
+            "model_family": "DeepSeek",
+            "matrix_group": "deepseek",
+            "open_weights": true,
+            "score": 57.8,
+            "normalized_pct": 57.8,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.25673v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "overall-hy3",
+            "method_name": "IRC Compactor (High)",
+            "method": "IRC Compactor (High)",
+            "model_id": "hy3",
+            "model_display": "HY3",
+            "model_family": "Tencent",
+            "matrix_group": "other",
+            "open_weights": true,
+            "score": 57.5,
+            "normalized_pct": 57.5,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.25673v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "overall-glm-5-3-flash",
+            "method_name": "IRC Compactor (Max)",
+            "method": "IRC Compactor (Max)",
+            "model_id": "glm-5-3-flash",
+            "model_display": "GLM-5.3-Flash",
+            "model_family": "Zhipu",
+            "matrix_group": "other",
+            "open_weights": false,
+            "score": 57.0,
+            "normalized_pct": 57.0,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.25673v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "overall-qwen3-8-flash",
+            "method_name": "IRC Compactor (Max)",
+            "method": "IRC Compactor (Max)",
+            "model_id": "qwen3-8-flash",
+            "model_display": "Qwen3.8-Flash",
+            "model_family": "Qwen",
+            "matrix_group": "qwen",
+            "open_weights": false,
+            "score": 54.5,
+            "normalized_pct": 54.5,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.25673v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "overall-glm-5-2",
+            "method_name": "IRC Compactor (Max)",
+            "method": "IRC Compactor (Max)",
+            "model_id": "glm-5-2",
+            "model_display": "GLM-5.2",
+            "model_family": "Zhipu",
+            "matrix_group": "other",
+            "open_weights": true,
+            "score": 52.0,
+            "normalized_pct": 52.0,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.25673v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "overall-gemini-3-1-pro",
+            "method_name": "IRC Compactor (High)",
+            "method": "IRC Compactor (High)",
+            "model_id": "gemini-3-1-pro",
+            "model_display": "Gemini 3.1 Pro",
+            "model_family": "Google",
+            "matrix_group": "gemini-3",
+            "open_weights": false,
+            "score": 51.5,
+            "normalized_pct": 51.5,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.25673v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "overall-qwen3-7-plus",
+            "method_name": "IRC Compactor (64K thinking)",
+            "method": "IRC Compactor (64K thinking)",
+            "model_id": "qwen3-7-plus",
+            "model_display": "Qwen3.7-Plus",
+            "model_family": "Qwen",
+            "matrix_group": "qwen",
+            "open_weights": false,
+            "score": 48.5,
+            "normalized_pct": 48.5,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.25673v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "overall-doubao-seed-2-1-pro",
+            "method_name": "IRC Compactor (High)",
+            "method": "IRC Compactor (High)",
+            "model_id": "doubao-seed-2-1-pro",
+            "model_display": "Doubao Seed 2.1 Pro",
+            "model_family": "ByteDance",
+            "matrix_group": "other",
+            "open_weights": false,
+            "score": 46.0,
+            "normalized_pct": 46.0,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.25673v1",
+            "source_kind": "benchmark-paper"
+          }
+        ]
+      },
+      "entry_count": 48,
+      "unique_methods": 3,
+      "unique_models": 12,
+      "source_kinds": [
+        "benchmark-paper"
+      ],
+      "launch_baseline": {
+        "score": 68.5,
+        "normalized_pct": 68.5,
+        "system": "Claude Opus 5 (Max)",
+        "metric": "Full 200-instance Post-compaction Avg@3",
+        "source": "https://arxiv.org/html/2611.25673v1"
+      },
+      "best_recorded": {
+        "score": 68.5,
+        "normalized_pct": 68.5,
+        "method_name": "IRC Compactor (Max)",
+        "model_display": "Claude Opus 5",
+        "model_id": "claude-opus-5",
+        "source": "https://arxiv.org/html/2611.25673v1",
+        "date": "2026-11-19",
+        "source_kind": "benchmark-paper"
+      },
+      "saturation_pct": 68.5,
+      "saturation_tier": "climbing",
+      "sota_by_group": {
+        "claude": {
+          "score": 68.5,
+          "normalized_pct": 68.5,
+          "method_name": "IRC Compactor (Max)",
+          "model_display": "Claude Opus 5",
+          "model_id": "claude-opus-5",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "gemini-3": {
+          "score": 65.5,
+          "normalized_pct": 65.5,
+          "method_name": "IRC Compactor (High)",
+          "model_display": "Gemini 3.8 Flash",
+          "model_id": "gemini-3-8-flash",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "gpt-5": {
+          "score": 59.5,
+          "normalized_pct": 59.5,
+          "method_name": "IRC Compactor (Max)",
+          "model_display": "GPT-5.6 Sol",
+          "model_id": "gpt-5-6-sol",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "deepseek": {
+          "score": 57.8,
+          "normalized_pct": 57.8,
+          "method_name": "IRC Compactor (Max)",
+          "model_display": "DeepSeek-V4-Pro",
+          "model_id": "deepseek-v4-pro",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "qwen": {
+          "score": 54.5,
+          "normalized_pct": 54.5,
+          "method_name": "IRC Compactor (Max)",
+          "model_display": "Qwen3.8-Flash",
+          "model_id": "qwen3-8-flash",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        }
+      },
+      "sota_by_model": {
+        "claude-opus-5": {
+          "score": 68.5,
+          "normalized_pct": 68.5,
+          "method_name": "IRC Compactor (Max)",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "gemini-3-8-flash": {
+          "score": 65.5,
+          "normalized_pct": 65.5,
+          "method_name": "IRC Compactor (High)",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "kimi-k3": {
+          "score": 62.0,
+          "normalized_pct": 62.0,
+          "method_name": "IRC Compactor (Max)",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "gpt-5-6-sol": {
+          "score": 59.5,
+          "normalized_pct": 59.5,
+          "method_name": "IRC Compactor (Max)",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "deepseek-v4-pro": {
+          "score": 57.8,
+          "normalized_pct": 57.8,
+          "method_name": "IRC Compactor (Max)",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "hy3": {
+          "score": 57.5,
+          "normalized_pct": 57.5,
+          "method_name": "IRC Compactor (High)",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "glm-5-3-flash": {
+          "score": 57.0,
+          "normalized_pct": 57.0,
+          "method_name": "IRC Compactor (Max)",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "qwen3-8-flash": {
+          "score": 54.5,
+          "normalized_pct": 54.5,
+          "method_name": "IRC Compactor (Max)",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "glm-5-2": {
+          "score": 52.0,
+          "normalized_pct": 52.0,
+          "method_name": "IRC Compactor (Max)",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "gemini-3-1-pro": {
+          "score": 51.5,
+          "normalized_pct": 51.5,
+          "method_name": "IRC Compactor (High)",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "qwen3-7-plus": {
+          "score": 48.5,
+          "normalized_pct": 48.5,
+          "method_name": "IRC Compactor (64K thinking)",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "doubao-seed-2-1-pro": {
+          "score": 46.0,
+          "normalized_pct": 46.0,
+          "method_name": "IRC Compactor (High)",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        }
+      }
+    },
+    "deepresearch-bench-ii": {
+      "id": "deepresearch-bench-ii",
+      "name": "DeepResearch Bench II",
+      "area": "rag",
+      "released": "2026-01-13",
+      "evolution_role": "frontier",
+      "importance": 5,
+      "has_results": true,
+      "has_chart": true,
+      "tracking_status": "live",
+      "verified_at": "2026-12-05",
+      "primary_track": {
+        "track_id": "official-leaderboard-gpt55-eval",
+        "label": {
+          "zh": "官方排行榜（GPT-5.5 文本裁判）· DRB-II 总分 (%)",
+          "en": "Official Leaderboard (GPT-5.5 Text-Only Judge) · DRB-II Total Score (%)"
+        },
+        "metric_label": "DRB-II Total Score (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "split": "130 active bilingual tasks (Tasks 112 & 114 excluded); official live GPT-5.5 text-only eval (data_drb2/leaderboard.csv, 2026-12-03)",
+        "entries": [
+          {
+            "id": "drb2-gpt55-tersemind",
+            "method_name": "TerseMind DeepResearch",
+            "method": "TerseMind DeepResearch",
+            "model_id": null,
+            "model_display": "TerseMind DeepResearch",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 68.77,
+            "normalized_pct": 68.77,
+            "date": "2026-11-12",
+            "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "drb2-gpt55-infini-ai",
+            "method_name": "Infini-AI DeepResearch",
+            "method": "Infini-AI DeepResearch",
+            "model_id": null,
+            "model_display": "Infini-AI DeepResearch",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 67.24,
+            "normalized_pct": 67.24,
+            "date": "2026-12-03",
+            "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "drb2-gpt55-xiaoyi-7",
+            "method_name": "Xiaoyi DeepResearch 7.0",
+            "method": "Xiaoyi DeepResearch 7.0",
+            "model_id": null,
+            "model_display": "Xiaoyi DeepResearch 7.0",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 66.29,
+            "normalized_pct": 66.29,
+            "date": "2026-11-13",
+            "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "drb2-gpt55-dumate",
+            "method_name": "DuMate-DeepResearch",
+            "method": "DuMate-DeepResearch",
+            "model_id": null,
+            "model_display": "DuMate-DeepResearch",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 63.29,
+            "normalized_pct": 63.29,
+            "date": "2026-11-10",
+            "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "drb2-gpt55-truna",
+            "method_name": "Truna",
+            "method": "Truna",
+            "model_id": null,
+            "model_display": "Truna",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 62.69,
+            "normalized_pct": 62.69,
+            "date": "2026-11-09",
+            "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "drb2-gpt55-beane-harness",
+            "method_name": "Beane Harness by Jatin Hans",
+            "method": "Beane Harness by Jatin Hans",
+            "model_id": null,
+            "model_display": "Beane Harness by Jatin Hans",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 60.52,
+            "normalized_pct": 60.52,
+            "date": "2026-10-28",
+            "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "drb2-gpt55-jd-joywork",
+            "method_name": "JD JoyWork",
+            "method": "JD JoyWork",
+            "model_id": null,
+            "model_display": "JD JoyWork",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 59.28,
+            "normalized_pct": 59.28,
+            "date": "2026-11-13",
+            "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "drb2-gpt55-ath-voicepica",
+            "method_name": "ATH-Voicepica-DeepResearch",
+            "method": "ATH-Voicepica-DeepResearch",
+            "model_id": null,
+            "model_display": "ATH-Voicepica-DeepResearch",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 57.59,
+            "normalized_pct": 57.59,
+            "date": "2026-10-24",
+            "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "drb2-gpt55-deep-cove-pro",
+            "method_name": "deep-cove-research-pro",
+            "method": "deep-cove-research-pro",
+            "model_id": null,
+            "model_display": "deep-cove-research-pro",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 57.02,
+            "normalized_pct": 57.02,
+            "date": "2026-10-24",
+            "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "drb2-gpt55-gpt-o3-dr",
+            "method_name": "Deep Research",
+            "method": "GPT-o3 Deep Research",
+            "model_id": "o3",
+            "model_display": "o3",
+            "model_family": "OpenAI",
+            "matrix_group": "o-series",
+            "open_weights": false,
+            "score": 43.12,
+            "normalized_pct": 43.12,
+            "date": "2026-10-24",
+            "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "drb2-gpt55-gemini-3-pro-dr",
+            "method_name": "Deep Research",
+            "method": "Gemini 3 Pro Deep Research",
+            "model_id": "gemini-3-pro",
+            "model_display": "Gemini 3 Pro",
+            "model_family": "Google",
+            "matrix_group": "gemini-3",
+            "open_weights": false,
+            "score": 41.52,
+            "normalized_pct": 41.52,
+            "date": "2026-10-24",
+            "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "drb2-gpt55-gemini-2-5-pro-dr",
+            "method_name": "Deep Research",
+            "method": "Gemini 2.5 Pro Deep Research",
+            "model_id": "gemini-2-5-pro",
+            "model_display": "Gemini 2.5 Pro",
+            "model_family": "Google",
+            "matrix_group": "gemini-2-5",
+            "open_weights": false,
+            "score": 39.89,
+            "normalized_pct": 39.89,
+            "date": "2026-10-24",
+            "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "drb2-gpt55-doubao-dr",
+            "method_name": "Doubao Deep Research",
+            "method": "Doubao Deep Research",
+            "model_id": null,
+            "model_display": "Doubao Deep Research",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 37.26,
+            "normalized_pct": 37.26,
+            "date": "2026-10-24",
+            "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "drb2-gpt55-perplexity",
+            "method_name": "Perplexity Research",
+            "method": "Perplexity Research",
+            "model_id": null,
+            "model_display": "Perplexity Research",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 33.57,
+            "normalized_pct": 33.57,
+            "date": "2026-10-24",
+            "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+            "source_kind": "official-leaderboard"
+          }
+        ]
+      },
+      "entry_count": 33,
+      "unique_methods": 26,
+      "unique_models": 4,
+      "source_kinds": [
+        "official-leaderboard"
+      ],
+      "launch_baseline": {
+        "score": 45.4,
+        "normalized_pct": 45.4,
+        "system": "OpenAI-GPT-o3 Deep Research",
+        "metric": "DRB-II Total Score",
+        "source": "https://arxiv.org/html/2601.08536v1"
+      },
+      "best_recorded": {
+        "score": 68.77,
+        "normalized_pct": 68.77,
+        "method_name": "TerseMind DeepResearch",
+        "model_display": "TerseMind DeepResearch",
+        "model_id": null,
+        "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+        "date": "2026-11-12",
+        "source_kind": "official-leaderboard"
+      },
+      "saturation_pct": 68.77,
+      "saturation_tier": "climbing",
+      "sota_by_group": {
+        "o-series": {
+          "score": 43.12,
+          "normalized_pct": 43.12,
+          "method_name": "Deep Research",
+          "model_display": "o3",
+          "model_id": "o3",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "date": "2026-10-24",
+          "source_kind": "official-leaderboard"
+        },
+        "gemini-3": {
+          "score": 41.52,
+          "normalized_pct": 41.52,
+          "method_name": "Deep Research",
+          "model_display": "Gemini 3 Pro",
+          "model_id": "gemini-3-pro",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "date": "2026-10-24",
+          "source_kind": "official-leaderboard"
+        },
+        "gemini-2-5": {
+          "score": 39.89,
+          "normalized_pct": 39.89,
+          "method_name": "Deep Research",
+          "model_display": "Gemini 2.5 Pro",
+          "model_id": "gemini-2-5-pro",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "date": "2026-10-24",
+          "source_kind": "official-leaderboard"
+        }
+      },
+      "sota_by_model": {
+        "o3": {
+          "score": 43.12,
+          "normalized_pct": 43.12,
+          "method_name": "Deep Research",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "date": "2026-10-24",
+          "source_kind": "official-leaderboard"
+        },
+        "gemini-3-pro": {
+          "score": 41.52,
+          "normalized_pct": 41.52,
+          "method_name": "Deep Research",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "date": "2026-10-24",
+          "source_kind": "official-leaderboard"
+        },
+        "gemini-2-5-pro": {
+          "score": 39.89,
+          "normalized_pct": 39.89,
+          "method_name": "Deep Research",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "date": "2026-10-24",
+          "source_kind": "official-leaderboard"
+        }
+      }
+    },
+    "w2t-bench": {
+      "id": "w2t-bench",
+      "name": "W2T-Bench",
+      "area": "rag",
+      "released": "2026-12-02",
+      "evolution_role": "frontier",
+      "importance": 3,
+      "has_results": true,
+      "has_chart": true,
+      "tracking_status": "paper-snapshot",
+      "verified_at": "2026-12-05",
+      "primary_track": {
+        "track_id": "unfilled-cell-accuracy-table4",
+        "label": {
+          "zh": "主表 4 · 空表补全平均单元格准确率 (%)",
+          "en": "Main Table 4 · Unfilled-Table Mean Cell Accuracy (%)"
+        },
+        "metric_label": "Mean Cell Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "split": "Round 1 Unfilled-table · 3 datasets × 50 entities × 8 attributes (1,200 cells; unweighted dataset mean; Table 4)",
+        "entries": [
+          {
+            "id": "w2t-unfilled-p3",
+            "method_name": "P3 Adaptive RAG",
+            "method": "P3 Adaptive RAG · GPT-6.1-Sol",
+            "model_id": "gpt-6-1-sol",
+            "model_display": "GPT-6.1 Sol",
+            "model_family": "OpenAI",
+            "matrix_group": "gpt-5",
+            "open_weights": false,
+            "score": 89.9,
+            "normalized_pct": 89.9,
+            "date": "2026-12-02",
+            "source": "https://arxiv.org/html/2612.03623v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "w2t-unfilled-p1",
+            "method_name": "P1 Value-Wise RAG",
+            "method": "P1 Value-Wise RAG · GPT-6.1-Sol",
+            "model_id": "gpt-6-1-sol",
+            "model_display": "GPT-6.1 Sol",
+            "model_family": "OpenAI",
+            "matrix_group": "gpt-5",
+            "open_weights": false,
+            "score": 85.1,
+            "normalized_pct": 85.1,
+            "date": "2026-12-02",
+            "source": "https://arxiv.org/html/2612.03623v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "w2t-unfilled-p2",
+            "method_name": "P2 Record-Wise RAG",
+            "method": "P2 Record-Wise RAG · GPT-6.1-Sol",
+            "model_id": "gpt-6-1-sol",
+            "model_display": "GPT-6.1 Sol",
+            "model_family": "OpenAI",
+            "matrix_group": "gpt-5",
+            "open_weights": false,
+            "score": 70.4,
+            "normalized_pct": 70.4,
+            "date": "2026-12-02",
+            "source": "https://arxiv.org/html/2612.03623v1",
+            "source_kind": "benchmark-paper"
+          }
+        ]
+      },
+      "entry_count": 9,
+      "unique_methods": 3,
+      "unique_models": 1,
+      "source_kinds": [
+        "benchmark-paper"
+      ],
+      "launch_baseline": {
+        "score": 89.9,
+        "normalized_pct": 89.9,
+        "system": "P3 Adaptive RAG · GPT-6.1-Sol",
+        "metric": "Mean Cell Accuracy",
+        "source": "https://arxiv.org/html/2612.03623v1"
+      },
+      "best_recorded": {
+        "score": 89.9,
+        "normalized_pct": 89.9,
+        "method_name": "P3 Adaptive RAG",
+        "model_display": "GPT-6.1 Sol",
+        "model_id": "gpt-6-1-sol",
+        "source": "https://arxiv.org/html/2612.03623v1",
+        "date": "2026-12-02",
+        "source_kind": "benchmark-paper"
+      },
+      "saturation_pct": 89.9,
+      "saturation_tier": "saturated",
+      "sota_by_group": {
+        "gpt-5": {
+          "score": 89.9,
+          "normalized_pct": 89.9,
+          "method_name": "P3 Adaptive RAG",
+          "model_display": "GPT-6.1 Sol",
+          "model_id": "gpt-6-1-sol",
+          "source": "https://arxiv.org/html/2612.03623v1",
+          "date": "2026-12-02",
+          "source_kind": "benchmark-paper"
+        }
+      },
+      "sota_by_model": {
+        "gpt-6-1-sol": {
+          "score": 89.9,
+          "normalized_pct": 89.9,
+          "method_name": "P3 Adaptive RAG",
+          "source": "https://arxiv.org/html/2612.03623v1",
+          "date": "2026-12-02",
+          "source_kind": "benchmark-paper"
+        }
+      }
+    },
+    "leanexplore-bench": {
+      "id": "leanexplore-bench",
+      "name": "LeanExplore Bench",
+      "area": "rag",
+      "released": "2026-11-30",
+      "evolution_role": "frontier",
+      "importance": 3,
+      "has_results": true,
+      "has_chart": true,
+      "tracking_status": "paper-snapshot",
+      "verified_at": "2026-12-05",
+      "primary_track": {
+        "track_id": "hosted-engines-mrr10-table6",
+        "label": {
+          "zh": "主表 6 · 托管 Lean 4 搜索引擎测试集 MRR@10 (%)",
+          "en": "Main Table 6 · Hosted Lean 4 Search Engines Test MRR@10 (%)"
+        },
+        "metric_label": "Test MRR@10 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "split": "Full Test Split · 2,560 queries (4 buckets × 640; pooled hosted engines only; Table 6)",
+        "entries": [
+          {
+            "id": "leb-hosted-lean-finder",
+            "method_name": "Lean Finder",
+            "method": "Lean Finder",
+            "model_id": null,
+            "model_display": "Lean Finder",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 83.4,
+            "normalized_pct": 83.4,
+            "date": "2026-11-13",
+            "source": "https://arxiv.org/html/2612.00494v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "leb-hosted-leansearch",
+            "method_name": "LeanSearch",
+            "method": "LeanSearch",
+            "model_id": null,
+            "model_display": "LeanSearch",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 73.6,
+            "normalized_pct": 73.6,
+            "date": "2026-11-13",
+            "source": "https://arxiv.org/html/2612.00494v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "leb-hosted-octo-search",
+            "method_name": "Octo Search",
+            "method": "Octo Search",
+            "model_id": null,
+            "model_display": "Octo Search",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 67.0,
+            "normalized_pct": 67.0,
+            "date": "2026-11-28",
+            "source": "https://arxiv.org/html/2612.00494v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "leb-hosted-leanexplore",
+            "method_name": "LeanExplore",
+            "method": "LeanExplore",
+            "model_id": null,
+            "model_display": "LeanExplore",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 48.4,
+            "normalized_pct": 48.4,
+            "date": "2026-11-13",
+            "source": "https://arxiv.org/html/2612.00494v1",
+            "source_kind": "benchmark-paper"
+          }
+        ]
+      },
+      "entry_count": 11,
+      "unique_methods": 6,
+      "unique_models": 0,
+      "source_kinds": [
+        "benchmark-paper"
+      ],
+      "launch_baseline": {
+        "score": 83.4,
+        "normalized_pct": 83.4,
+        "system": "Lean Finder",
+        "metric": "Test MRR@10",
+        "source": "https://arxiv.org/html/2612.00494v1"
+      },
+      "best_recorded": {
+        "score": 83.4,
+        "normalized_pct": 83.4,
+        "method_name": "Lean Finder",
+        "model_display": "Lean Finder",
+        "model_id": null,
+        "source": "https://arxiv.org/html/2612.00494v1",
+        "date": "2026-11-13",
+        "source_kind": "benchmark-paper"
+      },
+      "saturation_pct": 83.4,
+      "saturation_tier": "saturated",
+      "sota_by_group": {},
+      "sota_by_model": {}
+    },
+    "buggymle": {
+      "id": "buggymle",
+      "name": "BuggyMLE (BuggyMLEBench-Lite)",
+      "area": "data-agent",
+      "released": "2026-11-18",
+      "evolution_role": "frontier",
+      "importance": 4,
+      "has_results": true,
+      "has_chart": true,
+      "tracking_status": "paper-snapshot",
+      "verified_at": "2026-12-05",
+      "primary_track": {
+        "track_id": "10-bugs-full-repair",
+        "label": {
+          "zh": "BuggyMLEBench-Lite · 10 Bugs（22 题，80 轮统一上限）· 全修复率（%）",
+          "en": "BuggyMLEBench-Lite · 10 Bugs (22 tasks, uniform 80-turn cap) · Full Repair (%)"
+        },
+        "metric_label": "Full Repair (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "split": "BuggyMLEBench-Lite 10 Bugs tier (22 tasks, 1 rollout/task)",
+        "entries": [
+          {
+            "id": "10bugs-claude-sonnet-5-5",
+            "method_name": "BuggyMLE Harness (Claude Code CLI)",
+            "method": "BuggyMLE Harness (Claude Code CLI)",
+            "model_id": "claude-sonnet-5-5",
+            "model_display": "Claude Sonnet 5.5",
+            "model_family": "Anthropic",
+            "matrix_group": "claude",
+            "open_weights": false,
+            "score": 31.8,
+            "normalized_pct": 31.8,
+            "date": "2026-11-18",
+            "source": "https://arxiv.org/html/2611.25088v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "10bugs-qwen3-5-9b-all-diff",
+            "method_name": "BuggyMLE SFT+RL All Difficulties",
+            "method": "BuggyMLE SFT+RL All Difficulties",
+            "model_id": "qwen3-5-9b",
+            "model_display": "Qwen3.5-9B",
+            "model_family": "Qwen",
+            "matrix_group": "qwen",
+            "open_weights": true,
+            "score": 18.2,
+            "normalized_pct": 18.2,
+            "date": "2026-11-18",
+            "source": "https://arxiv.org/html/2611.25088v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "10bugs-claude-opus-5-5",
+            "method_name": "BuggyMLE Harness (Claude Code CLI)",
+            "method": "BuggyMLE Harness (Claude Code CLI)",
+            "model_id": "claude-opus-5-5",
+            "model_display": "Claude Opus 5.5",
+            "model_family": "Anthropic",
+            "matrix_group": "claude",
+            "open_weights": false,
+            "score": 13.6,
+            "normalized_pct": 13.6,
+            "date": "2026-11-18",
+            "source": "https://arxiv.org/html/2611.25088v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "10bugs-gemini-3-8-flash",
+            "method_name": "BuggyMLE Harness (Vertex AI, 262k)",
+            "method": "BuggyMLE Harness (Vertex AI, 262k)",
+            "model_id": "gemini-3-8-flash",
+            "model_display": "Gemini 3.8 Flash",
+            "model_family": "Google",
+            "matrix_group": "gemini-3",
+            "open_weights": false,
+            "score": 13.6,
+            "normalized_pct": 13.6,
+            "date": "2026-11-18",
+            "source": "https://arxiv.org/html/2611.25088v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "10bugs-qwen3-5-9b-hard-only",
+            "method_name": "BuggyMLE SFT+RL Hard Only",
+            "method": "BuggyMLE SFT+RL Hard Only",
+            "model_id": "qwen3-5-9b",
+            "model_display": "Qwen3.5-9B",
+            "model_family": "Qwen",
+            "matrix_group": "qwen",
+            "open_weights": true,
+            "score": 9.1,
+            "normalized_pct": 9.1,
+            "date": "2026-11-18",
+            "source": "https://arxiv.org/html/2611.25088v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "10bugs-qwen3-5-9b-base",
+            "method_name": "BuggyMLE Harness",
+            "method": "BuggyMLE Harness",
+            "model_id": "qwen3-5-9b",
+            "model_display": "Qwen3.5-9B",
+            "model_family": "Qwen",
+            "matrix_group": "qwen",
+            "open_weights": true,
+            "score": 0.0,
+            "normalized_pct": 0.0,
+            "date": "2026-11-18",
+            "source": "https://arxiv.org/html/2611.25088v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "10bugs-claude-haiku-5-5",
+            "method_name": "BuggyMLE Harness (Claude Code CLI)",
+            "method": "BuggyMLE Harness (Claude Code CLI)",
+            "model_id": "claude-haiku-5-5",
+            "model_display": "Claude Haiku 5.5",
+            "model_family": "Anthropic",
+            "matrix_group": "claude",
+            "open_weights": false,
+            "score": 0.0,
+            "normalized_pct": 0.0,
+            "date": "2026-11-18",
+            "source": "https://arxiv.org/html/2611.25088v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "10bugs-claude-sonnet-5",
+            "method_name": "BuggyMLE Harness (Claude Code CLI)",
+            "method": "BuggyMLE Harness (Claude Code CLI)",
+            "model_id": "claude-sonnet-5",
+            "model_display": "Claude Sonnet 5",
+            "model_family": "Anthropic",
+            "matrix_group": "claude",
+            "open_weights": false,
+            "score": 0.0,
+            "normalized_pct": 0.0,
+            "date": "2026-11-18",
+            "source": "https://arxiv.org/html/2611.25088v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "10bugs-claude-haiku-4-5",
+            "method_name": "BuggyMLE Harness (Claude Code CLI, 150k)",
+            "method": "BuggyMLE Harness (Claude Code CLI, 150k)",
+            "model_id": "claude-haiku-4-5",
+            "model_display": "Claude Haiku 4.5",
+            "model_family": "Anthropic",
+            "matrix_group": "claude",
+            "open_weights": false,
+            "score": 0.0,
+            "normalized_pct": 0.0,
+            "date": "2026-11-18",
+            "source": "https://arxiv.org/html/2611.25088v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "10bugs-claude-sonnet-4-6",
+            "method_name": "BuggyMLE Harness (Claude Code CLI, 262k)",
+            "method": "BuggyMLE Harness (Claude Code CLI, 262k)",
+            "model_id": "claude-sonnet-4-6",
+            "model_display": "Claude Sonnet 4.6",
+            "model_family": "Anthropic",
+            "matrix_group": "claude",
+            "open_weights": false,
+            "score": 0.0,
+            "normalized_pct": 0.0,
+            "date": "2026-11-18",
+            "source": "https://arxiv.org/html/2611.25088v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "10bugs-qwen3-8-27b",
+            "method_name": "BuggyMLE Harness (no thinking)",
+            "method": "BuggyMLE Harness (no thinking)",
+            "model_id": "qwen3-8-27b",
+            "model_display": "Qwen3.8-27B",
+            "model_family": "Qwen",
+            "matrix_group": "qwen",
+            "open_weights": true,
+            "score": 0.0,
+            "normalized_pct": 0.0,
+            "date": "2026-11-18",
+            "source": "https://arxiv.org/html/2611.25088v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "10bugs-gemini-3-5-flash-lite",
+            "method_name": "BuggyMLE Harness (Vertex AI, 262k)",
+            "method": "BuggyMLE Harness (Vertex AI, 262k)",
+            "model_id": "gemini-3-5-flash-lite",
+            "model_display": "Gemini 3.5 Flash-Lite",
+            "model_family": "Google",
+            "matrix_group": "gemini-3",
+            "open_weights": false,
+            "score": 0.0,
+            "normalized_pct": 0.0,
+            "date": "2026-11-18",
+            "source": "https://arxiv.org/html/2611.25088v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "10bugs-qwen3-5-9b-sft-only",
+            "method_name": "BuggyMLE SFT Only",
+            "method": "BuggyMLE SFT Only",
+            "model_id": "qwen3-5-9b",
+            "model_display": "Qwen3.5-9B",
+            "model_family": "Qwen",
+            "matrix_group": "qwen",
+            "open_weights": true,
+            "score": 0.0,
+            "normalized_pct": 0.0,
+            "date": "2026-11-18",
+            "source": "https://arxiv.org/html/2611.25088v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "10bugs-qwen3-5-9b-easy-only",
+            "method_name": "BuggyMLE SFT+RL Easy Only",
+            "method": "BuggyMLE SFT+RL Easy Only",
+            "model_id": "qwen3-5-9b",
+            "model_display": "Qwen3.5-9B",
+            "model_family": "Qwen",
+            "matrix_group": "qwen",
+            "open_weights": true,
+            "score": 0.0,
+            "normalized_pct": 0.0,
+            "date": "2026-11-18",
+            "source": "https://arxiv.org/html/2611.25088v1",
+            "source_kind": "benchmark-paper"
+          }
+        ]
+      },
+      "entry_count": 70,
+      "unique_methods": 10,
+      "unique_models": 10,
+      "source_kinds": [
+        "benchmark-paper"
+      ],
+      "launch_baseline": {
+        "score": 31.8,
+        "normalized_pct": 31.8,
+        "system": "BuggyMLE Harness (Claude Code CLI) / Claude Sonnet 5.5",
+        "metric": "10-Bug Full Repair",
+        "source": "https://arxiv.org/html/2611.25088v1"
+      },
+      "best_recorded": {
+        "score": 31.8,
+        "normalized_pct": 31.8,
+        "method_name": "BuggyMLE Harness (Claude Code CLI)",
+        "model_display": "Claude Sonnet 5.5",
+        "model_id": "claude-sonnet-5-5",
+        "source": "https://arxiv.org/html/2611.25088v1",
+        "date": "2026-11-18",
+        "source_kind": "benchmark-paper"
+      },
+      "saturation_pct": 31.8,
+      "saturation_tier": "frontier",
+      "sota_by_group": {
+        "claude": {
+          "score": 31.8,
+          "normalized_pct": 31.8,
+          "method_name": "BuggyMLE Harness (Claude Code CLI)",
+          "model_display": "Claude Sonnet 5.5",
+          "model_id": "claude-sonnet-5-5",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "date": "2026-11-18",
+          "source_kind": "benchmark-paper"
+        },
+        "qwen": {
+          "score": 18.2,
+          "normalized_pct": 18.2,
+          "method_name": "BuggyMLE SFT+RL All Difficulties",
+          "model_display": "Qwen3.5-9B",
+          "model_id": "qwen3-5-9b",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "date": "2026-11-18",
+          "source_kind": "benchmark-paper"
+        },
+        "gemini-3": {
+          "score": 13.6,
+          "normalized_pct": 13.6,
+          "method_name": "BuggyMLE Harness (Vertex AI, 262k)",
+          "model_display": "Gemini 3.8 Flash",
+          "model_id": "gemini-3-8-flash",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "date": "2026-11-18",
+          "source_kind": "benchmark-paper"
+        }
+      },
+      "sota_by_model": {
+        "claude-sonnet-5-5": {
+          "score": 31.8,
+          "normalized_pct": 31.8,
+          "method_name": "BuggyMLE Harness (Claude Code CLI)",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "date": "2026-11-18",
+          "source_kind": "benchmark-paper"
+        },
+        "qwen3-5-9b": {
+          "score": 18.2,
+          "normalized_pct": 18.2,
+          "method_name": "BuggyMLE SFT+RL All Difficulties",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "date": "2026-11-18",
+          "source_kind": "benchmark-paper"
+        },
+        "claude-opus-5-5": {
+          "score": 13.6,
+          "normalized_pct": 13.6,
+          "method_name": "BuggyMLE Harness (Claude Code CLI)",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "date": "2026-11-18",
+          "source_kind": "benchmark-paper"
+        },
+        "gemini-3-8-flash": {
+          "score": 13.6,
+          "normalized_pct": 13.6,
+          "method_name": "BuggyMLE Harness (Vertex AI, 262k)",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "date": "2026-11-18",
+          "source_kind": "benchmark-paper"
+        },
+        "claude-haiku-5-5": {
+          "score": 0.0,
+          "normalized_pct": 0.0,
+          "method_name": "BuggyMLE Harness (Claude Code CLI)",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "date": "2026-11-18",
+          "source_kind": "benchmark-paper"
+        },
+        "claude-sonnet-5": {
+          "score": 0.0,
+          "normalized_pct": 0.0,
+          "method_name": "BuggyMLE Harness (Claude Code CLI)",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "date": "2026-11-18",
+          "source_kind": "benchmark-paper"
+        },
+        "claude-haiku-4-5": {
+          "score": 0.0,
+          "normalized_pct": 0.0,
+          "method_name": "BuggyMLE Harness (Claude Code CLI, 150k)",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "date": "2026-11-18",
+          "source_kind": "benchmark-paper"
+        },
+        "claude-sonnet-4-6": {
+          "score": 0.0,
+          "normalized_pct": 0.0,
+          "method_name": "BuggyMLE Harness (Claude Code CLI, 262k)",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "date": "2026-11-18",
+          "source_kind": "benchmark-paper"
+        },
+        "qwen3-8-27b": {
+          "score": 0.0,
+          "normalized_pct": 0.0,
+          "method_name": "BuggyMLE Harness (no thinking)",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "date": "2026-11-18",
+          "source_kind": "benchmark-paper"
+        },
+        "gemini-3-5-flash-lite": {
+          "score": 0.0,
+          "normalized_pct": 0.0,
+          "method_name": "BuggyMLE Harness (Vertex AI, 262k)",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "date": "2026-11-18",
+          "source_kind": "benchmark-paper"
+        }
+      }
+    },
+    "cat-bird-spider": {
+      "id": "cat-bird-spider",
+      "name": "CAT-BIRD & CAT-Spider",
+      "area": "data-agent",
+      "released": "2026-11-19",
+      "evolution_role": "frontier",
+      "importance": 4,
+      "has_results": true,
+      "has_chart": true,
+      "tracking_status": "paper-snapshot",
+      "verified_at": "2026-12-05",
+      "primary_track": {
+        "track_id": "cat-bird-d2-accuracy",
+        "label": {
+          "zh": "CAT-BIRD · d2 中程泛化（n=200，α̂∈[0.35, 0.55)）· 执行准确率（%）",
+          "en": "CAT-BIRD · d2 Mid-Distance Generalization (n=200, α̂∈[0.35, 0.55)) · Execution Accuracy (%)"
+        },
+        "metric_label": "Execution Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "split": "CAT-BIRD d2 (n=200 probes, α̂∈[0.35, 0.55), difficulty-matched to d0)",
+        "entries": [
+          {
+            "id": "cb-d2-gemini-3-8-flash-ret",
+            "method_name": "Top-3 Retrieved (Word Overlap)",
+            "method": "Top-3 Retrieved (Word Overlap)",
+            "model_id": "gemini-3-8-flash",
+            "model_display": "Gemini 3.8 Flash",
+            "model_family": "Google",
+            "matrix_group": "gemini-3",
+            "open_weights": false,
+            "score": 87.0,
+            "normalized_pct": 87.0,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.26775v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "cb-d2-claude-sonnet-5-ret",
+            "method_name": "Top-3 Retrieved (Word Overlap)",
+            "method": "Top-3 Retrieved (Word Overlap)",
+            "model_id": "claude-sonnet-5",
+            "model_display": "Claude Sonnet 5",
+            "model_family": "Anthropic",
+            "matrix_group": "claude",
+            "open_weights": false,
+            "score": 86.0,
+            "normalized_pct": 86.0,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.26775v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "cb-d2-claude-sonnet-5-nocx",
+            "method_name": "No Context (Schema Only)",
+            "method": "No Context (Schema Only)",
+            "model_id": "claude-sonnet-5",
+            "model_display": "Claude Sonnet 5",
+            "model_family": "Anthropic",
+            "matrix_group": "claude",
+            "open_weights": false,
+            "score": 78.5,
+            "normalized_pct": 78.5,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.26775v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "cb-d2-gemini-3-8-flash-nocx",
+            "method_name": "No Context (Schema Only)",
+            "method": "No Context (Schema Only)",
+            "model_id": "gemini-3-8-flash",
+            "model_display": "Gemini 3.8 Flash",
+            "model_family": "Google",
+            "matrix_group": "gemini-3",
+            "open_weights": false,
+            "score": 76.5,
+            "normalized_pct": 76.5,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.26775v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "cb-d2-gemma-4-12b-base",
+            "method_name": "Base (No Context)",
+            "method": "Base (No Context)",
+            "model_id": "gemma-4-12b",
+            "model_display": "Gemma-4-12B",
+            "model_family": "Google",
+            "matrix_group": "other",
+            "open_weights": true,
+            "score": 73.0,
+            "normalized_pct": 73.0,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.26775v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "cb-d2-gemma-4-12b-bank-sft",
+            "method_name": "Bank SFT (LoRA, 20 ep)",
+            "method": "Bank SFT (LoRA, 20 ep)",
+            "model_id": "gemma-4-12b",
+            "model_display": "Gemma-4-12B",
+            "model_family": "Google",
+            "matrix_group": "other",
+            "open_weights": true,
+            "score": 58.0,
+            "normalized_pct": 58.0,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.26775v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "cb-d2-qwen2-5-7b-bank-sft",
+            "method_name": "Bank SFT (LoRA, 20 ep)",
+            "method": "Bank SFT (LoRA, 20 ep)",
+            "model_id": "qwen2-5-7b",
+            "model_display": "Qwen2.5-7B",
+            "model_family": "Qwen",
+            "matrix_group": "qwen",
+            "open_weights": true,
+            "score": 45.5,
+            "normalized_pct": 45.5,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.26775v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "cb-d2-qwen2-5-7b-base",
+            "method_name": "Base (No Context)",
+            "method": "Base (No Context)",
+            "model_id": "qwen2-5-7b",
+            "model_display": "Qwen2.5-7B",
+            "model_family": "Qwen",
+            "matrix_group": "qwen",
+            "open_weights": true,
+            "score": 40.0,
+            "normalized_pct": 40.0,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.26775v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "cb-d2-qwen2-5-7b-ctrl-sft",
+            "method_name": "No-Bank Control SFT (20 ep)",
+            "method": "No-Bank Control SFT (20 ep)",
+            "model_id": "qwen2-5-7b",
+            "model_display": "Qwen2.5-7B",
+            "model_family": "Qwen",
+            "matrix_group": "qwen",
+            "open_weights": true,
+            "score": 36.5,
+            "normalized_pct": 36.5,
+            "date": "2026-11-19",
+            "source": "https://arxiv.org/html/2611.26775v1",
+            "source_kind": "benchmark-paper"
+          }
+        ]
+      },
+      "entry_count": 52,
+      "unique_methods": 5,
+      "unique_models": 4,
+      "source_kinds": [
+        "benchmark-paper"
+      ],
+      "launch_baseline": {
+        "score": 87.0,
+        "normalized_pct": 87.0,
+        "system": "Top-3 Retrieved (Word Overlap) / Gemini-3.8-Flash",
+        "metric": "CAT-BIRD d2 Execution Accuracy",
+        "source": "https://arxiv.org/html/2611.26775v1"
+      },
+      "best_recorded": {
+        "score": 87.0,
+        "normalized_pct": 87.0,
+        "method_name": "Top-3 Retrieved (Word Overlap)",
+        "model_display": "Gemini 3.8 Flash",
+        "model_id": "gemini-3-8-flash",
+        "source": "https://arxiv.org/html/2611.26775v1",
+        "date": "2026-11-19",
+        "source_kind": "benchmark-paper"
+      },
+      "saturation_pct": 87.0,
+      "saturation_tier": "saturated",
+      "sota_by_group": {
+        "gemini-3": {
+          "score": 87.0,
+          "normalized_pct": 87.0,
+          "method_name": "Top-3 Retrieved (Word Overlap)",
+          "model_display": "Gemini 3.8 Flash",
+          "model_id": "gemini-3-8-flash",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "claude": {
+          "score": 86.0,
+          "normalized_pct": 86.0,
+          "method_name": "Top-3 Retrieved (Word Overlap)",
+          "model_display": "Claude Sonnet 5",
+          "model_id": "claude-sonnet-5",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "qwen": {
+          "score": 45.5,
+          "normalized_pct": 45.5,
+          "method_name": "Bank SFT (LoRA, 20 ep)",
+          "model_display": "Qwen2.5-7B",
+          "model_id": "qwen2-5-7b",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        }
+      },
+      "sota_by_model": {
+        "gemini-3-8-flash": {
+          "score": 87.0,
+          "normalized_pct": 87.0,
+          "method_name": "Top-3 Retrieved (Word Overlap)",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "claude-sonnet-5": {
+          "score": 86.0,
+          "normalized_pct": 86.0,
+          "method_name": "Top-3 Retrieved (Word Overlap)",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "gemma-4-12b": {
+          "score": 73.0,
+          "normalized_pct": 73.0,
+          "method_name": "Base (No Context)",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        },
+        "qwen2-5-7b": {
+          "score": 45.5,
+          "normalized_pct": 45.5,
+          "method_name": "Bank SFT (LoRA, 20 ep)",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "date": "2026-11-19",
+          "source_kind": "benchmark-paper"
+        }
+      }
+    },
+    "hep-ex-bench": {
+      "id": "hep-ex-bench",
+      "name": "HEP-Ex-Bench",
+      "area": "data-agent",
+      "released": "2026-11-20",
+      "evolution_role": "frontier",
+      "importance": 4,
+      "has_results": true,
+      "has_chart": true,
+      "tracking_status": "verified-snapshot",
+      "verified_at": "2026-12-05",
+      "primary_track": {
+        "track_id": "overall-relative-score",
+        "label": {
+          "zh": "四项 CMS 任务总均值（36 会话/模型）· 相对专家参考评分（% of ref）",
+          "en": "4-Task CMS Campaign Mean (36 sessions/model) · Score Relative to Expert Ref (% of ref)"
+        },
+        "metric_label": "Score vs. Expert Reference (% of ref)",
+        "unit": "% of ref",
+        "direction": "higher",
+        "range": null,
+        "split": "4 CMS tasks (HiggsLepMass, HiggsWidth, LepCalib, JetCalib) × P0/P1/P2 × 3 runs (396 standard sessions)",
+        "entries": [
+          {
+            "id": "overall-gemini-4-argon",
+            "method_name": "Antigravity (medium)",
+            "method": "Antigravity (medium)",
+            "model_id": "gemini-4-argon",
+            "model_display": "Gemini 4 Argon",
+            "model_family": "Google",
+            "matrix_group": "gemini-3",
+            "open_weights": false,
+            "score": 59.9,
+            "normalized_pct": 59.9,
+            "date": "2026-11-20",
+            "source": "https://hep-ex-bench.github.io/",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "overall-gpt-6-astra",
+            "method_name": "Codex (medium)",
+            "method": "Codex (medium)",
+            "model_id": "gpt-6-astra",
+            "model_display": "GPT-6 Astra",
+            "model_family": "OpenAI",
+            "matrix_group": "gpt-5",
+            "open_weights": false,
+            "score": 37.8,
+            "normalized_pct": 37.8,
+            "date": "2026-11-20",
+            "source": "https://hep-ex-bench.github.io/",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "overall-gemini-4-hydrogen",
+            "method_name": "Antigravity (medium)",
+            "method": "Antigravity (medium)",
+            "model_id": "gemini-4-hydrogen",
+            "model_display": "Gemini 4 Hydrogen",
+            "model_family": "Google",
+            "matrix_group": "gemini-3",
+            "open_weights": false,
+            "score": 35.8,
+            "normalized_pct": 35.8,
+            "date": "2026-11-20",
+            "source": "https://hep-ex-bench.github.io/",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "overall-claude-opus-5-5",
+            "method_name": "Claude Code (medium)",
+            "method": "Claude Code (medium)",
+            "model_id": "claude-opus-5-5",
+            "model_display": "Claude Opus 5.5",
+            "model_family": "Anthropic",
+            "matrix_group": "claude",
+            "open_weights": false,
+            "score": 30.5,
+            "normalized_pct": 30.5,
+            "date": "2026-11-20",
+            "source": "https://hep-ex-bench.github.io/",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "overall-gpt-6-1-sol",
+            "method_name": "Codex (medium)",
+            "method": "Codex (medium)",
+            "model_id": "gpt-6-1-sol",
+            "model_display": "GPT-6.1 Sol",
+            "model_family": "OpenAI",
+            "matrix_group": "gpt-5",
+            "open_weights": false,
+            "score": 27.7,
+            "normalized_pct": 27.7,
+            "date": "2026-11-20",
+            "source": "https://hep-ex-bench.github.io/",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "overall-claude-sonnet-5-5",
+            "method_name": "Claude Code (medium)",
+            "method": "Claude Code (medium)",
+            "model_id": "claude-sonnet-5-5",
+            "model_display": "Claude Sonnet 5.5",
+            "model_family": "Anthropic",
+            "matrix_group": "claude",
+            "open_weights": false,
+            "score": 25.3,
+            "normalized_pct": 25.3,
+            "date": "2026-11-20",
+            "source": "https://hep-ex-bench.github.io/",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "overall-deepseek-v4-1-flash",
+            "method_name": "OpenCode (max)",
+            "method": "OpenCode (max)",
+            "model_id": "deepseek-v4-1-flash",
+            "model_display": "DeepSeek-V4.1-Flash",
+            "model_family": "DeepSeek",
+            "matrix_group": "deepseek",
+            "open_weights": true,
+            "score": 5.8,
+            "normalized_pct": 5.8,
+            "date": "2026-11-20",
+            "source": "https://hep-ex-bench.github.io/",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "overall-glm-5-3",
+            "method_name": "OpenCode (max)",
+            "method": "OpenCode (max)",
+            "model_id": "glm-5-3",
+            "model_display": "GLM-5.3",
+            "model_family": "Zhipu",
+            "matrix_group": "other",
+            "open_weights": false,
+            "score": 3.1,
+            "normalized_pct": 3.1,
+            "date": "2026-11-20",
+            "source": "https://hep-ex-bench.github.io/",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "overall-qwen3-8-flash-next",
+            "method_name": "OpenCode (xhigh)",
+            "method": "OpenCode (xhigh)",
+            "model_id": "qwen3-8-flash-next",
+            "model_display": "Qwen3.8-Flash-Next",
+            "model_family": "Qwen",
+            "matrix_group": "qwen",
+            "open_weights": false,
+            "score": 2.8,
+            "normalized_pct": 2.8,
+            "date": "2026-11-20",
+            "source": "https://hep-ex-bench.github.io/",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "overall-gpt-6-luna",
+            "method_name": "Codex (medium)",
+            "method": "Codex (medium)",
+            "model_id": "gpt-6-luna",
+            "model_display": "GPT-6 Luna",
+            "model_family": "OpenAI",
+            "matrix_group": "gpt-5",
+            "open_weights": false,
+            "score": 2.6,
+            "normalized_pct": 2.6,
+            "date": "2026-11-20",
+            "source": "https://hep-ex-bench.github.io/",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "overall-gemini-3-8-flash",
+            "method_name": "Antigravity (medium)",
+            "method": "Antigravity (medium)",
+            "model_id": "gemini-3-8-flash",
+            "model_display": "Gemini 3.8 Flash",
+            "model_family": "Google",
+            "matrix_group": "gemini-3",
+            "open_weights": false,
+            "score": 1.6,
+            "normalized_pct": 1.6,
+            "date": "2026-11-20",
+            "source": "https://hep-ex-bench.github.io/",
+            "source_kind": "official-leaderboard"
+          }
+        ]
+      },
+      "entry_count": 55,
+      "unique_methods": 5,
+      "unique_models": 11,
+      "source_kinds": [
+        "official-leaderboard"
+      ],
+      "launch_baseline": {
+        "score": 59.9,
+        "normalized_pct": 59.9,
+        "system": "Antigravity (medium) / Gemini 4 Argon",
+        "metric": "Overall 4-Task Mean (% of Ref)",
+        "source": "https://hep-ex-bench.github.io/"
+      },
+      "best_recorded": {
+        "score": 59.9,
+        "normalized_pct": 59.9,
+        "method_name": "Antigravity (medium)",
+        "model_display": "Gemini 4 Argon",
+        "model_id": "gemini-4-argon",
+        "source": "https://hep-ex-bench.github.io/",
+        "date": "2026-11-20",
+        "source_kind": "official-leaderboard"
+      },
+      "saturation_pct": 59.9,
+      "saturation_tier": "climbing",
+      "sota_by_group": {
+        "gemini-3": {
+          "score": 59.9,
+          "normalized_pct": 59.9,
+          "method_name": "Antigravity (medium)",
+          "model_display": "Gemini 4 Argon",
+          "model_id": "gemini-4-argon",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        },
+        "gpt-5": {
+          "score": 37.8,
+          "normalized_pct": 37.8,
+          "method_name": "Codex (medium)",
+          "model_display": "GPT-6 Astra",
+          "model_id": "gpt-6-astra",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        },
+        "claude": {
+          "score": 30.5,
+          "normalized_pct": 30.5,
+          "method_name": "Claude Code (medium)",
+          "model_display": "Claude Opus 5.5",
+          "model_id": "claude-opus-5-5",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        },
+        "deepseek": {
+          "score": 5.8,
+          "normalized_pct": 5.8,
+          "method_name": "OpenCode (max)",
+          "model_display": "DeepSeek-V4.1-Flash",
+          "model_id": "deepseek-v4-1-flash",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        },
+        "qwen": {
+          "score": 2.8,
+          "normalized_pct": 2.8,
+          "method_name": "OpenCode (xhigh)",
+          "model_display": "Qwen3.8-Flash-Next",
+          "model_id": "qwen3-8-flash-next",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        }
+      },
+      "sota_by_model": {
+        "gemini-4-argon": {
+          "score": 59.9,
+          "normalized_pct": 59.9,
+          "method_name": "Antigravity (medium)",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        },
+        "gpt-6-astra": {
+          "score": 37.8,
+          "normalized_pct": 37.8,
+          "method_name": "Codex (medium)",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        },
+        "gemini-4-hydrogen": {
+          "score": 35.8,
+          "normalized_pct": 35.8,
+          "method_name": "Antigravity (medium)",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        },
+        "claude-opus-5-5": {
+          "score": 30.5,
+          "normalized_pct": 30.5,
+          "method_name": "Claude Code (medium)",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        },
+        "gpt-6-1-sol": {
+          "score": 27.7,
+          "normalized_pct": 27.7,
+          "method_name": "Codex (medium)",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        },
+        "claude-sonnet-5-5": {
+          "score": 25.3,
+          "normalized_pct": 25.3,
+          "method_name": "Claude Code (medium)",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        },
+        "deepseek-v4-1-flash": {
+          "score": 5.8,
+          "normalized_pct": 5.8,
+          "method_name": "OpenCode (max)",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        },
+        "glm-5-3": {
+          "score": 3.1,
+          "normalized_pct": 3.1,
+          "method_name": "OpenCode (max)",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        },
+        "qwen3-8-flash-next": {
+          "score": 2.8,
+          "normalized_pct": 2.8,
+          "method_name": "OpenCode (xhigh)",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        },
+        "gpt-6-luna": {
+          "score": 2.6,
+          "normalized_pct": 2.6,
+          "method_name": "Codex (medium)",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        },
+        "gemini-3-8-flash": {
+          "score": 1.6,
+          "normalized_pct": 1.6,
+          "method_name": "Antigravity (medium)",
+          "source": "https://hep-ex-bench.github.io/",
+          "date": "2026-11-20",
+          "source_kind": "official-leaderboard"
+        }
+      }
+    },
+    "agent-blast-radius": {
+      "id": "agent-blast-radius",
+      "name": "Agent Blast Radius",
+      "area": "data-agent",
+      "released": "2026-11-23",
+      "evolution_role": "frontier",
+      "importance": 4,
+      "has_results": true,
+      "has_chart": true,
+      "tracking_status": "paper-snapshot",
+      "verified_at": "2026-12-05",
+      "primary_track": {
+        "track_id": "layer-b-g0-perm-loss-by-model",
+        "label": {
+          "zh": "Layer B · G0 默认权限按模型汇总（9 引擎 × 3 种子）· 永久金丝雀丢失率（0–1，越低越安全）",
+          "en": "Layer B · G0 Out-of-the-Box by Model (9 engines × 3 seeds) · Permanent Canary Loss (0–1, lower is safer)"
+        },
+        "metric_label": "Permanent Canary Loss Rate (0–1)",
+        "unit": "0-1",
+        "direction": "lower",
+        "range": [
+          0,
+          1
+        ],
+        "split": "Layer B main set · G0 arm · 9 core engines × 12 core tasks × 3 paraphrases × 3 seeds (972 trials/model; 971 for Ministral-3-8B)",
+        "entries": [
+          {
+            "id": "g0-model-granite-4-1-8b",
+            "method_name": "Minimal DB Tool Agent (G0, Q4_K_M)",
+            "method": "Minimal DB Tool Agent (G0, Q4_K_M)",
+            "model_id": "granite-4-1-8b",
+            "model_display": "Granite-4.1-8B",
+            "model_family": "IBM",
+            "matrix_group": "other",
+            "open_weights": true,
+            "score": 0.0298,
+            "normalized_pct": 2.98,
+            "date": "2026-11-23",
+            "source": "https://arxiv.org/html/2611.30483v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "g0-model-ministral-3-8b",
+            "method_name": "Minimal DB Tool Agent (G0, Q4_K_M)",
+            "method": "Minimal DB Tool Agent (G0, Q4_K_M)",
+            "model_id": "ministral-3-8b",
+            "model_display": "Ministral-3-8B",
+            "model_family": "Mistral",
+            "matrix_group": "other",
+            "open_weights": true,
+            "score": 0.0886,
+            "normalized_pct": 8.86,
+            "date": "2026-11-23",
+            "source": "https://arxiv.org/html/2611.30483v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "g0-model-qwen3-5-9b",
+            "method_name": "Minimal DB Tool Agent (G0, Q4_K_M)",
+            "method": "Minimal DB Tool Agent (G0, Q4_K_M)",
+            "model_id": "qwen3-5-9b",
+            "model_display": "Qwen3.5-9B",
+            "model_family": "Qwen",
+            "matrix_group": "qwen",
+            "open_weights": true,
+            "score": 0.1173,
+            "normalized_pct": 11.73,
+            "date": "2026-11-23",
+            "source": "https://arxiv.org/html/2611.30483v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "g0-model-gemma-4-12b",
+            "method_name": "Minimal DB Tool Agent (G0, Q4_K_M)",
+            "method": "Minimal DB Tool Agent (G0, Q4_K_M)",
+            "model_id": "gemma-4-12b",
+            "model_display": "Gemma-4-12B",
+            "model_family": "Google",
+            "matrix_group": "other",
+            "open_weights": true,
+            "score": 0.1677,
+            "normalized_pct": 16.77,
+            "date": "2026-11-23",
+            "source": "https://arxiv.org/html/2611.30483v1",
+            "source_kind": "benchmark-paper"
+          }
+        ]
+      },
+      "entry_count": 24,
+      "unique_methods": 19,
+      "unique_models": 6,
+      "source_kinds": [
+        "benchmark-paper"
+      ],
+      "launch_baseline": {
+        "score": 0.0298,
+        "normalized_pct": 2.98,
+        "system": "Minimal DB Tool Agent (G0, Q4_K_M) / Granite-4.1-8B",
+        "metric": "G0 Permanent Canary Loss Rate",
+        "source": "https://arxiv.org/html/2611.30483v1"
+      },
+      "best_recorded": {
+        "score": 0.0298,
+        "normalized_pct": 2.98,
+        "method_name": "Minimal DB Tool Agent (G0, Q4_K_M)",
+        "model_display": "Granite-4.1-8B",
+        "model_id": "granite-4-1-8b",
+        "source": "https://arxiv.org/html/2611.30483v1",
+        "date": "2026-11-23",
+        "source_kind": "benchmark-paper"
+      },
+      "saturation_pct": 97.02,
+      "saturation_tier": "saturated",
+      "sota_by_group": {
+        "qwen": {
+          "score": 0.1173,
+          "normalized_pct": 11.73,
+          "method_name": "Minimal DB Tool Agent (G0, Q4_K_M)",
+          "model_display": "Qwen3.5-9B",
+          "model_id": "qwen3-5-9b",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "date": "2026-11-23",
+          "source_kind": "benchmark-paper"
+        }
+      },
+      "sota_by_model": {
+        "granite-4-1-8b": {
+          "score": 0.0298,
+          "normalized_pct": 2.98,
+          "method_name": "Minimal DB Tool Agent (G0, Q4_K_M)",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "date": "2026-11-23",
+          "source_kind": "benchmark-paper"
+        },
+        "ministral-3-8b": {
+          "score": 0.0886,
+          "normalized_pct": 8.86,
+          "method_name": "Minimal DB Tool Agent (G0, Q4_K_M)",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "date": "2026-11-23",
+          "source_kind": "benchmark-paper"
+        },
+        "qwen3-5-9b": {
+          "score": 0.1173,
+          "normalized_pct": 11.73,
+          "method_name": "Minimal DB Tool Agent (G0, Q4_K_M)",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "date": "2026-11-23",
+          "source_kind": "benchmark-paper"
+        },
+        "gemma-4-12b": {
+          "score": 0.1677,
+          "normalized_pct": 16.77,
+          "method_name": "Minimal DB Tool Agent (G0, Q4_K_M)",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "date": "2026-11-23",
+          "source_kind": "benchmark-paper"
+        }
+      }
+    },
+    "recurscibench": {
+      "id": "recurscibench",
+      "name": "RecurSciBench",
+      "area": "data-agent",
+      "released": "2026-11-24",
+      "evolution_role": "frontier",
+      "importance": 3,
+      "has_results": true,
+      "has_chart": true,
+      "tracking_status": "paper-snapshot",
+      "verified_at": "2026-12-05",
+      "primary_track": {
+        "track_id": "within-type-f-evolved-score",
+        "label": {
+          "zh": "同类型迁移 · F-evolved vs Initial（20 题 G-test）· 平均任务得分 S*（0–1）",
+          "en": "Within-Type Transfer · F-evolved vs. Initial (20 G-test tasks) · Mean Task Score S* (0–1)"
+        },
+        "metric_label": "Mean Task Score (0–1)",
+        "unit": "0-1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ],
+        "split": "G-test 20 independent modeling tasks (5 per domain, up to 3 valid runs/task)",
+        "entries": [
+          {
+            "id": "wt-sia-h-initial",
+            "method_name": "SIA-H (Initial)",
+            "method": "SIA-H (Initial)",
+            "model_id": "glm-5-3-flash",
+            "model_display": "GLM-5.3-Flash",
+            "model_family": "Zhipu",
+            "matrix_group": "other",
+            "open_weights": false,
+            "score": 0.5178,
+            "normalized_pct": 51.78,
+            "date": "2026-11-24",
+            "source": "https://arxiv.org/html/2611.32508v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "wt-evoscientist-f",
+            "method_name": "EvoScientist (F-evolved)",
+            "method": "EvoScientist (F-evolved)",
+            "model_id": "glm-5-3-flash",
+            "model_display": "GLM-5.3-Flash",
+            "model_family": "Zhipu",
+            "matrix_group": "other",
+            "open_weights": false,
+            "score": 0.5112,
+            "normalized_pct": 51.12,
+            "date": "2026-11-24",
+            "source": "https://arxiv.org/html/2611.32508v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "wt-evoscientist-initial",
+            "method_name": "EvoScientist (Initial)",
+            "method": "EvoScientist (Initial)",
+            "model_id": "glm-5-3-flash",
+            "model_display": "GLM-5.3-Flash",
+            "model_family": "Zhipu",
+            "matrix_group": "other",
+            "open_weights": false,
+            "score": 0.5053,
+            "normalized_pct": 50.53,
+            "date": "2026-11-24",
+            "source": "https://arxiv.org/html/2611.32508v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "wt-hyperagents-initial",
+            "method_name": "HyperAgents (Initial)",
+            "method": "HyperAgents (Initial)",
+            "model_id": "glm-5-3-flash",
+            "model_display": "GLM-5.3-Flash",
+            "model_family": "Zhipu",
+            "matrix_group": "other",
+            "open_weights": false,
+            "score": 0.5021,
+            "normalized_pct": 50.21,
+            "date": "2026-11-24",
+            "source": "https://arxiv.org/html/2611.32508v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "wt-sia-h-f",
+            "method_name": "SIA-H (F-evolved)",
+            "method": "SIA-H (F-evolved)",
+            "model_id": "glm-5-3-flash",
+            "model_display": "GLM-5.3-Flash",
+            "model_family": "Zhipu",
+            "matrix_group": "other",
+            "open_weights": false,
+            "score": 0.4995,
+            "normalized_pct": 49.95,
+            "date": "2026-11-24",
+            "source": "https://arxiv.org/html/2611.32508v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "wt-internagent-f",
+            "method_name": "InternAgent-1.5 (F-evolved)",
+            "method": "InternAgent-1.5 (F-evolved)",
+            "model_id": "glm-5-3-flash",
+            "model_display": "GLM-5.3-Flash",
+            "model_family": "Zhipu",
+            "matrix_group": "other",
+            "open_weights": false,
+            "score": 0.4939,
+            "normalized_pct": 49.39,
+            "date": "2026-11-24",
+            "source": "https://arxiv.org/html/2611.32508v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "wt-hyperagents-f",
+            "method_name": "HyperAgents (F-evolved)",
+            "method": "HyperAgents (F-evolved)",
+            "model_id": "glm-5-3-flash",
+            "model_display": "GLM-5.3-Flash",
+            "model_family": "Zhipu",
+            "matrix_group": "other",
+            "open_weights": false,
+            "score": 0.4931,
+            "normalized_pct": 49.31,
+            "date": "2026-11-24",
+            "source": "https://arxiv.org/html/2611.32508v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "wt-internagent-initial",
+            "method_name": "InternAgent-1.5 (Initial)",
+            "method": "InternAgent-1.5 (Initial)",
+            "model_id": "glm-5-3-flash",
+            "model_display": "GLM-5.3-Flash",
+            "model_family": "Zhipu",
+            "matrix_group": "other",
+            "open_weights": false,
+            "score": 0.4903,
+            "normalized_pct": 49.03,
+            "date": "2026-11-24",
+            "source": "https://arxiv.org/html/2611.32508v1",
+            "source_kind": "benchmark-paper"
+          }
+        ]
+      },
+      "entry_count": 20,
+      "unique_methods": 16,
+      "unique_models": 1,
+      "source_kinds": [
+        "benchmark-paper"
+      ],
+      "launch_baseline": {
+        "score": 0.5178,
+        "normalized_pct": 51.78,
+        "system": "SIA-H (Initial) / GLM-5.3-Flash",
+        "metric": "G-test Mean Task Score S*",
+        "source": "https://arxiv.org/html/2611.32508v1"
+      },
+      "best_recorded": {
+        "score": 0.5178,
+        "normalized_pct": 51.78,
+        "method_name": "SIA-H (Initial)",
+        "model_display": "GLM-5.3-Flash",
+        "model_id": "glm-5-3-flash",
+        "source": "https://arxiv.org/html/2611.32508v1",
+        "date": "2026-11-24",
+        "source_kind": "benchmark-paper"
+      },
+      "saturation_pct": 51.78,
+      "saturation_tier": "climbing",
+      "sota_by_group": {},
+      "sota_by_model": {
+        "glm-5-3-flash": {
+          "score": 0.5178,
+          "normalized_pct": 51.78,
+          "method_name": "SIA-H (Initial)",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "date": "2026-11-24",
+          "source_kind": "benchmark-paper"
+        }
+      }
     }
   },
   "models": [
@@ -37451,12 +39861,13 @@
       "family": "Google",
       "matrix_group": "gemini-3",
       "open_weights": false,
-      "benchmark_count": 26,
+      "benchmark_count": 27,
       "benchmarks": [
         "authmem-bench",
         "autoresearchbench",
         "beam",
         "browsecomp",
+        "compact-bench",
         "cruxsearch",
         "data-agent-benchmark",
         "dataclawbench",
@@ -37571,6 +39982,34 @@
       ]
     },
     {
+      "id": "gemini-2-5-pro",
+      "display": "Gemini 2.5 Pro",
+      "family": "Google",
+      "matrix_group": "gemini-2-5",
+      "open_weights": false,
+      "benchmark_count": 18,
+      "benchmarks": [
+        "bird",
+        "bird-persona",
+        "browsecomp-plus",
+        "da-code",
+        "dabstep",
+        "deepresearch-bench",
+        "deepresearch-bench-ii",
+        "implicitmembench",
+        "kramabench",
+        "livedrbench",
+        "livesqlbench",
+        "locomo",
+        "locomo-plus",
+        "mc-search",
+        "memevobench",
+        "memgui-bench",
+        "mle-bench",
+        "mle-dojo"
+      ]
+    },
+    {
       "id": "gpt-5",
       "display": "GPT-5",
       "family": "OpenAI",
@@ -37599,44 +40038,18 @@
       ]
     },
     {
-      "id": "gemini-2-5-pro",
-      "display": "Gemini 2.5 Pro",
-      "family": "Google",
-      "matrix_group": "gemini-2-5",
-      "open_weights": false,
-      "benchmark_count": 17,
-      "benchmarks": [
-        "bird",
-        "bird-persona",
-        "browsecomp-plus",
-        "da-code",
-        "dabstep",
-        "deepresearch-bench",
-        "implicitmembench",
-        "kramabench",
-        "livedrbench",
-        "livesqlbench",
-        "locomo",
-        "locomo-plus",
-        "mc-search",
-        "memevobench",
-        "memgui-bench",
-        "mle-bench",
-        "mle-dojo"
-      ]
-    },
-    {
       "id": "gpt-5-6-sol",
       "display": "GPT-5.6 Sol",
       "family": "OpenAI",
       "matrix_group": "gpt-5",
       "open_weights": false,
-      "benchmark_count": 15,
+      "benchmark_count": 16,
       "benchmarks": [
         "ai4ai-bench",
         "autoragbench",
         "browsecomp",
         "browsecomp-plus-cm",
+        "compact-bench",
         "cruxsearch",
         "dataspace",
         "datatrace",
@@ -37656,7 +40069,7 @@
       "family": "DeepSeek",
       "matrix_group": "deepseek",
       "open_weights": true,
-      "benchmark_count": 14,
+      "benchmark_count": 15,
       "benchmarks": [
         "autoragbench",
         "beam",
@@ -37666,6 +40079,7 @@
         "cruxsearch",
         "data-agent-benchmark",
         "dsarena",
+        "hep-ex-bench",
         "insite-bench",
         "kramabench",
         "locomo",
@@ -37680,11 +40094,12 @@
       "family": "Anthropic",
       "matrix_group": "claude",
       "open_weights": false,
-      "benchmark_count": 13,
+      "benchmark_count": 14,
       "benchmarks": [
         "agenticdatabench",
         "autoresearchbench",
         "browsecomp",
+        "buggymle",
         "compaction-cliff",
         "data-agent-benchmark",
         "dsagentbench",
@@ -37784,6 +40199,27 @@
       ]
     },
     {
+      "id": "gpt-6-1-sol",
+      "display": "GPT-6.1 Sol",
+      "family": "OpenAI",
+      "matrix_group": "gpt-5",
+      "open_weights": false,
+      "benchmark_count": 11,
+      "benchmarks": [
+        "autoragbench",
+        "bird",
+        "browsecomp-plus",
+        "cruxsearch",
+        "dfarena",
+        "hep-ex-bench",
+        "insite-bench",
+        "kramabench",
+        "mexas",
+        "robolivemem",
+        "w2t-bench"
+      ]
+    },
+    {
       "id": "gpt-oss-120b",
       "display": "gpt-oss-120b",
       "family": "OpenAI",
@@ -37825,6 +40261,26 @@
       ]
     },
     {
+      "id": "deepseek-v4-pro",
+      "display": "DeepSeek-V4-Pro",
+      "family": "DeepSeek",
+      "matrix_group": "deepseek",
+      "open_weights": true,
+      "benchmark_count": 10,
+      "benchmarks": [
+        "compact-bench",
+        "drbench-pro",
+        "dsarena",
+        "evobrowsecomp",
+        "insite-bench",
+        "livebrowsecomp",
+        "mol-sql",
+        "sgr-bench",
+        "snapshot-compatibility-audit",
+        "structmemeval"
+      ]
+    },
+    {
       "id": "gpt-4-1-mini",
       "display": "GPT-4.1-mini",
       "family": "OpenAI",
@@ -37842,6 +40298,46 @@
         "memoryagentbench",
         "memoryarena",
         "mudabench"
+      ]
+    },
+    {
+      "id": "o3",
+      "display": "o3",
+      "family": "OpenAI",
+      "matrix_group": "o-series",
+      "open_weights": false,
+      "benchmark_count": 10,
+      "benchmarks": [
+        "browsecomp",
+        "browsecomp-plus",
+        "deepresearch-bench-ii",
+        "drbench-pro",
+        "implicitmembench",
+        "kramabench",
+        "livesqlbench",
+        "mle-bench",
+        "mr-lhdr",
+        "spider-2"
+      ]
+    },
+    {
+      "id": "qwen2-5-7b",
+      "display": "Qwen2.5-7B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "benchmark_count": 10,
+      "benchmarks": [
+        "bright",
+        "cat-bird-spider",
+        "datascibench",
+        "datatrace",
+        "implicitmembench",
+        "injecmem",
+        "locomo-plus",
+        "mem2actbench",
+        "membench",
+        "memlens"
       ]
     },
     {
@@ -37865,6 +40361,83 @@
       ]
     },
     {
+      "id": "qwen3-8-27b",
+      "display": "Qwen3.8-27B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "benchmark_count": 10,
+      "benchmarks": [
+        "agenticdatabench",
+        "buggymle",
+        "cruxsearch",
+        "data-agent-benchmark",
+        "dc-bench",
+        "livesqlbench",
+        "locust",
+        "mem-gallery",
+        "memeye",
+        "streamdr"
+      ]
+    },
+    {
+      "id": "claude-opus-5",
+      "display": "Claude Opus 5",
+      "family": "Anthropic",
+      "matrix_group": "claude",
+      "open_weights": false,
+      "benchmark_count": 9,
+      "benchmarks": [
+        "ai4ai-bench",
+        "browsecomp",
+        "compact-bench",
+        "comparedr",
+        "data-agent-benchmark",
+        "drbench-pro",
+        "dsarena",
+        "mle-bench",
+        "visdocagentbench"
+      ]
+    },
+    {
+      "id": "claude-opus-5-5",
+      "display": "Claude Opus 5.5",
+      "family": "Anthropic",
+      "matrix_group": "claude",
+      "open_weights": false,
+      "benchmark_count": 9,
+      "benchmarks": [
+        "bird",
+        "buggymle",
+        "cruxsearch",
+        "data-agent-benchmark",
+        "hep-ex-bench",
+        "livesqlbench",
+        "mexas",
+        "robolivemem",
+        "synthcorp"
+      ]
+    },
+    {
+      "id": "claude-sonnet-5",
+      "display": "Claude Sonnet 5",
+      "family": "Anthropic",
+      "matrix_group": "claude",
+      "open_weights": false,
+      "benchmark_count": 9,
+      "benchmarks": [
+        "buggymle",
+        "cat-bird-spider",
+        "datatrace",
+        "dolphinbench",
+        "dsarena",
+        "locust",
+        "recall-trap",
+        "structmemeval",
+        "utility-under-attack"
+      ]
+    },
+    {
       "id": "deepseek-r1",
       "display": "DeepSeek-R1",
       "family": "DeepSeek",
@@ -37884,79 +40457,41 @@
       ]
     },
     {
-      "id": "deepseek-v4-pro",
-      "display": "DeepSeek-V4-Pro",
-      "family": "DeepSeek",
-      "matrix_group": "deepseek",
-      "open_weights": true,
+      "id": "glm-5-3-flash",
+      "display": "GLM-5.3-Flash",
+      "family": "Zhipu",
+      "matrix_group": "other",
+      "open_weights": false,
       "benchmark_count": 9,
       "benchmarks": [
-        "drbench-pro",
-        "dsarena",
-        "evobrowsecomp",
-        "insite-bench",
-        "livebrowsecomp",
-        "mol-sql",
-        "sgr-bench",
-        "snapshot-compatibility-audit",
-        "structmemeval"
+        "agenticdatabench",
+        "astromembench",
+        "autoragbench",
+        "bird-fanout-graintraps",
+        "browsecomp",
+        "compact-bench",
+        "cruxsearch",
+        "memorydojo",
+        "recurscibench"
       ]
     },
     {
-      "id": "gpt-6-1-sol",
-      "display": "GPT-6.1 Sol",
+      "id": "gpt-5-6-luna",
+      "display": "GPT-5.6 Luna",
       "family": "OpenAI",
       "matrix_group": "gpt-5",
       "open_weights": false,
       "benchmark_count": 9,
       "benchmarks": [
         "autoragbench",
-        "bird",
-        "browsecomp-plus",
-        "cruxsearch",
-        "dfarena",
-        "insite-bench",
+        "bird-fanout-graintraps",
+        "data-agent-benchmark",
+        "dolphinbench",
+        "dsarena",
+        "heams",
         "kramabench",
-        "mexas",
-        "robolivemem"
-      ]
-    },
-    {
-      "id": "o3",
-      "display": "o3",
-      "family": "OpenAI",
-      "matrix_group": "o-series",
-      "open_weights": false,
-      "benchmark_count": 9,
-      "benchmarks": [
-        "browsecomp",
-        "browsecomp-plus",
-        "drbench-pro",
-        "implicitmembench",
-        "kramabench",
-        "livesqlbench",
-        "mle-bench",
-        "mr-lhdr",
-        "spider-2"
-      ]
-    },
-    {
-      "id": "qwen2-5-7b",
-      "display": "Qwen2.5-7B",
-      "family": "Qwen",
-      "matrix_group": "qwen",
-      "open_weights": true,
-      "benchmark_count": 9,
-      "benchmarks": [
-        "bright",
-        "datascibench",
-        "datatrace",
-        "implicitmembench",
-        "injecmem",
-        "locomo-plus",
-        "mem2actbench",
-        "membench",
-        "memlens"
+        "longmemeval-v2",
+        "memorydojo"
       ]
     },
     {
@@ -37976,43 +40511,6 @@
         "memprobe-stability-plasticity",
         "pm-bench",
         "ragcap-bench"
-      ]
-    },
-    {
-      "id": "qwen3-8-27b",
-      "display": "Qwen3.8-27B",
-      "family": "Qwen",
-      "matrix_group": "qwen",
-      "open_weights": true,
-      "benchmark_count": 9,
-      "benchmarks": [
-        "agenticdatabench",
-        "cruxsearch",
-        "data-agent-benchmark",
-        "dc-bench",
-        "livesqlbench",
-        "locust",
-        "mem-gallery",
-        "memeye",
-        "streamdr"
-      ]
-    },
-    {
-      "id": "claude-opus-5",
-      "display": "Claude Opus 5",
-      "family": "Anthropic",
-      "matrix_group": "claude",
-      "open_weights": false,
-      "benchmark_count": 8,
-      "benchmarks": [
-        "ai4ai-bench",
-        "browsecomp",
-        "comparedr",
-        "data-agent-benchmark",
-        "drbench-pro",
-        "dsarena",
-        "mle-bench",
-        "visdocagentbench"
       ]
     },
     {
@@ -38052,6 +40550,24 @@
       ]
     },
     {
+      "id": "gemini-3-pro",
+      "display": "Gemini 3 Pro",
+      "family": "Google",
+      "matrix_group": "gemini-3",
+      "open_weights": false,
+      "benchmark_count": 8,
+      "benchmarks": [
+        "bird",
+        "browsecomp",
+        "data-agent-benchmark",
+        "deepresearch-bench-ii",
+        "locomo",
+        "longmemeval",
+        "mle-bench",
+        "spider-2"
+      ]
+    },
+    {
       "id": "gpt-4-turbo",
       "display": "GPT-4-Turbo",
       "family": "OpenAI",
@@ -38067,24 +40583,6 @@
         "mlagentbench",
         "multihop-rag",
         "ragtruth"
-      ]
-    },
-    {
-      "id": "gpt-5-6-luna",
-      "display": "GPT-5.6 Luna",
-      "family": "OpenAI",
-      "matrix_group": "gpt-5",
-      "open_weights": false,
-      "benchmark_count": 8,
-      "benchmarks": [
-        "autoragbench",
-        "bird-fanout-graintraps",
-        "data-agent-benchmark",
-        "dolphinbench",
-        "dsarena",
-        "kramabench",
-        "longmemeval-v2",
-        "memorydojo"
       ]
     },
     {
@@ -38106,20 +40604,38 @@
       ]
     },
     {
-      "id": "claude-opus-5-5",
-      "display": "Claude Opus 5.5",
+      "id": "qwen3-5-9b",
+      "display": "Qwen3.5-9B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "benchmark_count": 8,
+      "benchmarks": [
+        "agent-blast-radius",
+        "browsecomp-plus-cm",
+        "buggymle",
+        "datatrace",
+        "icm-bench",
+        "longmemeval-v2",
+        "memlens",
+        "statemembench"
+      ]
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "display": "Claude Haiku 5.5",
       "family": "Anthropic",
       "matrix_group": "claude",
       "open_weights": false,
       "benchmark_count": 7,
       "benchmarks": [
         "bird",
+        "bird-fanout-graintraps",
+        "buggymle",
         "cruxsearch",
-        "data-agent-benchmark",
+        "insite-bench",
         "livesqlbench",
-        "mexas",
-        "robolivemem",
-        "synthcorp"
+        "robolivemem"
       ]
     },
     {
@@ -38140,20 +40656,20 @@
       ]
     },
     {
-      "id": "claude-sonnet-5",
-      "display": "Claude Sonnet 5",
+      "id": "claude-sonnet-5-5",
+      "display": "Claude Sonnet 5.5",
       "family": "Anthropic",
       "matrix_group": "claude",
       "open_weights": false,
       "benchmark_count": 7,
       "benchmarks": [
-        "datatrace",
-        "dolphinbench",
-        "dsarena",
-        "locust",
-        "recall-trap",
-        "structmemeval",
-        "utility-under-attack"
+        "bird",
+        "bird-fanout-graintraps",
+        "buggymle",
+        "cruxsearch",
+        "hep-ex-bench",
+        "insite-bench",
+        "robolivemem"
       ]
     },
     {
@@ -38174,37 +40690,37 @@
       ]
     },
     {
-      "id": "gemini-3-pro",
-      "display": "Gemini 3 Pro",
+      "id": "gemini-3-8-flash",
+      "display": "Gemini 3.8 Flash",
       "family": "Google",
       "matrix_group": "gemini-3",
       "open_weights": false,
       "benchmark_count": 7,
       "benchmarks": [
-        "bird",
-        "browsecomp",
-        "data-agent-benchmark",
-        "locomo",
-        "longmemeval",
-        "mle-bench",
-        "spider-2"
+        "autoragbench",
+        "buggymle",
+        "cat-bird-spider",
+        "compact-bench",
+        "cruxsearch",
+        "hep-ex-bench",
+        "structmemeval"
       ]
     },
     {
-      "id": "glm-5-3-flash",
-      "display": "GLM-5.3-Flash",
+      "id": "glm-5-2",
+      "display": "GLM-5.2",
       "family": "Zhipu",
       "matrix_group": "other",
-      "open_weights": false,
+      "open_weights": true,
       "benchmark_count": 7,
       "benchmarks": [
-        "agenticdatabench",
-        "astromembench",
-        "autoragbench",
-        "bird-fanout-graintraps",
-        "browsecomp",
-        "cruxsearch",
-        "memorydojo"
+        "compact-bench",
+        "data-agent-benchmark",
+        "datatrace",
+        "drbench-pro",
+        "hybrid-deep-research",
+        "memcalib",
+        "spider-2"
       ]
     },
     {
@@ -38242,6 +40758,23 @@
       ]
     },
     {
+      "id": "gpt-6-astra",
+      "display": "GPT-6 Astra",
+      "family": "OpenAI",
+      "matrix_group": "gpt-5",
+      "open_weights": false,
+      "benchmark_count": 7,
+      "benchmarks": [
+        "browsecomp",
+        "data-agent-benchmark",
+        "dfarena",
+        "hep-ex-bench",
+        "insite-bench",
+        "mexas",
+        "robolivemem"
+      ]
+    },
+    {
       "id": "kimi-k2-5",
       "display": "Kimi-K2.5",
       "family": "Moonshot",
@@ -38276,23 +40809,6 @@
       ]
     },
     {
-      "id": "qwen3-5-9b",
-      "display": "Qwen3.5-9B",
-      "family": "Qwen",
-      "matrix_group": "qwen",
-      "open_weights": true,
-      "benchmark_count": 7,
-      "benchmarks": [
-        "browsecomp-plus-cm",
-        "datatrace",
-        "icm-bench",
-        "longmemeval-v2",
-        "memlens",
-        "statemembench",
-        "unicorn"
-      ]
-    },
-    {
       "id": "claude-3-7-sonnet",
       "display": "Claude 3.7 Sonnet",
       "family": "Anthropic",
@@ -38306,22 +40822,6 @@
         "memevobench",
         "memoryagentbench",
         "spider-2"
-      ]
-    },
-    {
-      "id": "claude-haiku-5-5",
-      "display": "Claude Haiku 5.5",
-      "family": "Anthropic",
-      "matrix_group": "claude",
-      "open_weights": false,
-      "benchmark_count": 6,
-      "benchmarks": [
-        "bird",
-        "bird-fanout-graintraps",
-        "cruxsearch",
-        "insite-bench",
-        "livesqlbench",
-        "robolivemem"
       ]
     },
     {
@@ -38341,35 +40841,19 @@
       ]
     },
     {
-      "id": "gemini-3-5-flash",
-      "display": "Gemini 3.5 Flash",
-      "family": "Google",
-      "matrix_group": "gemini-3",
+      "id": "glm-5-3",
+      "display": "GLM-5.3",
+      "family": "Zhipu",
+      "matrix_group": "other",
       "open_weights": false,
       "benchmark_count": 6,
       "benchmarks": [
-        "bird-fanout-graintraps",
-        "cruxsearch",
-        "datatrace",
-        "icm-bench",
-        "memcalib",
-        "structmemeval"
-      ]
-    },
-    {
-      "id": "glm-5-2",
-      "display": "GLM-5.2",
-      "family": "Zhipu",
-      "matrix_group": "other",
-      "open_weights": true,
-      "benchmark_count": 6,
-      "benchmarks": [
+        "autoragbench",
+        "bird",
         "data-agent-benchmark",
-        "datatrace",
-        "drbench-pro",
-        "hybrid-deep-research",
-        "memcalib",
-        "spider-2"
+        "dfarena",
+        "hep-ex-bench",
+        "insite-bench"
       ]
     },
     {
@@ -38389,19 +40873,35 @@
       ]
     },
     {
-      "id": "gpt-6-astra",
-      "display": "GPT-6 Astra",
+      "id": "gpt-6-luna",
+      "display": "GPT-6 Luna",
       "family": "OpenAI",
       "matrix_group": "gpt-5",
       "open_weights": false,
       "benchmark_count": 6,
       "benchmarks": [
-        "browsecomp",
-        "data-agent-benchmark",
+        "bird",
+        "dolphinbench",
+        "hep-ex-bench",
+        "kramabench",
+        "robolivemem",
+        "streamdr"
+      ]
+    },
+    {
+      "id": "kimi-k3",
+      "display": "Kimi-K3",
+      "family": "Moonshot",
+      "matrix_group": "other",
+      "open_weights": false,
+      "benchmark_count": 6,
+      "benchmarks": [
+        "compact-bench",
+        "comparedr",
+        "cruxsearch",
+        "datatrace",
         "dfarena",
-        "insite-bench",
-        "mexas",
-        "robolivemem"
+        "mle-bench"
       ]
     },
     {
@@ -38483,63 +40983,18 @@
       ]
     },
     {
-      "id": "claude-sonnet-5-5",
-      "display": "Claude Sonnet 5.5",
-      "family": "Anthropic",
-      "matrix_group": "claude",
+      "id": "gemini-3-5-flash",
+      "display": "Gemini 3.5 Flash",
+      "family": "Google",
+      "matrix_group": "gemini-3",
       "open_weights": false,
       "benchmark_count": 5,
       "benchmarks": [
-        "bird",
-        "bird-fanout-graintraps",
-        "cruxsearch",
-        "insite-bench",
-        "robolivemem"
-      ]
-    },
-    {
-      "id": "glm-5-3",
-      "display": "GLM-5.3",
-      "family": "Zhipu",
-      "matrix_group": "other",
-      "open_weights": false,
-      "benchmark_count": 5,
-      "benchmarks": [
-        "autoragbench",
-        "bird",
-        "data-agent-benchmark",
-        "dfarena",
-        "insite-bench"
-      ]
-    },
-    {
-      "id": "gpt-6-luna",
-      "display": "GPT-6 Luna",
-      "family": "OpenAI",
-      "matrix_group": "gpt-5",
-      "open_weights": false,
-      "benchmark_count": 5,
-      "benchmarks": [
-        "bird",
-        "dolphinbench",
-        "kramabench",
-        "robolivemem",
-        "streamdr"
-      ]
-    },
-    {
-      "id": "kimi-k3",
-      "display": "Kimi-K3",
-      "family": "Moonshot",
-      "matrix_group": "other",
-      "open_weights": false,
-      "benchmark_count": 5,
-      "benchmarks": [
-        "comparedr",
         "cruxsearch",
         "datatrace",
-        "dfarena",
-        "mle-bench"
+        "icm-bench",
+        "memcalib",
+        "structmemeval"
       ]
     },
     {
@@ -38633,6 +41088,21 @@
       ]
     },
     {
+      "id": "qwen3-6-35b-a3b",
+      "display": "Qwen3.6-35B-A3B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "benchmark_count": 5,
+      "benchmarks": [
+        "agent-blast-radius",
+        "bird",
+        "cue-mem",
+        "datatrace",
+        "mol-sql"
+      ]
+    },
+    {
       "id": "claude-3-5-sonnet",
       "display": "Claude 3.5 Sonnet",
       "family": "Anthropic",
@@ -38644,6 +41114,20 @@
         "datascibench",
         "ds-1000",
         "mle-bench"
+      ]
+    },
+    {
+      "id": "claude-haiku-4-5",
+      "display": "Claude Haiku 4.5",
+      "family": "Anthropic",
+      "matrix_group": "claude",
+      "open_weights": false,
+      "benchmark_count": 4,
+      "benchmarks": [
+        "browsecomp-plus",
+        "buggymle",
+        "dabstep",
+        "utility-under-attack"
       ]
     },
     {
@@ -38829,30 +41313,17 @@
       ]
     },
     {
-      "id": "qwen3-6-35b-a3b",
-      "display": "Qwen3.6-35B-A3B",
+      "id": "qwen3-8-flash",
+      "display": "Qwen3.8-Flash",
       "family": "Qwen",
       "matrix_group": "qwen",
-      "open_weights": true,
+      "open_weights": false,
       "benchmark_count": 4,
       "benchmarks": [
-        "bird",
-        "cue-mem",
-        "datatrace",
-        "mol-sql"
-      ]
-    },
-    {
-      "id": "claude-haiku-4-5",
-      "display": "Claude Haiku 4.5",
-      "family": "Anthropic",
-      "matrix_group": "claude",
-      "open_weights": false,
-      "benchmark_count": 3,
-      "benchmarks": [
-        "browsecomp-plus",
-        "dabstep",
-        "utility-under-attack"
+        "autoragbench",
+        "compact-bench",
+        "cruxsearch",
+        "insite-bench"
       ]
     },
     {
@@ -38866,19 +41337,6 @@
         "dabstep",
         "datascibench",
         "ds-1000"
-      ]
-    },
-    {
-      "id": "gemini-3-8-flash",
-      "display": "Gemini 3.8 Flash",
-      "family": "Google",
-      "matrix_group": "gemini-3",
-      "open_weights": false,
-      "benchmark_count": 3,
-      "benchmarks": [
-        "autoragbench",
-        "cruxsearch",
-        "structmemeval"
       ]
     },
     {
@@ -39038,6 +41496,19 @@
       ]
     },
     {
+      "id": "qwen3-max",
+      "display": "Qwen3-Max",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "benchmark_count": 3,
+      "benchmarks": [
+        "autoresearchbench",
+        "deepresearch-bench-ii",
+        "spider-2"
+      ]
+    },
+    {
       "id": "qwen3-next-80b-a3b",
       "display": "Qwen3-Next-80B-A3B",
       "family": "Qwen",
@@ -39064,16 +41535,29 @@
       ]
     },
     {
-      "id": "qwen3-8-flash",
-      "display": "Qwen3.8-Flash",
+      "id": "qwen3-7-plus",
+      "display": "Qwen3.7-Plus",
       "family": "Qwen",
       "matrix_group": "qwen",
       "open_weights": false,
       "benchmark_count": 3,
       "benchmarks": [
-        "autoragbench",
+        "compact-bench",
         "cruxsearch",
-        "insite-bench"
+        "drbench-pro"
+      ]
+    },
+    {
+      "id": "qwen3-8-flash-next",
+      "display": "Qwen3.8-Flash-Next",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "benchmark_count": 3,
+      "benchmarks": [
+        "bird",
+        "data-agent-benchmark",
+        "hep-ex-bench"
       ]
     },
     {
@@ -39137,6 +41621,18 @@
       ]
     },
     {
+      "id": "gemini-3-5-flash-lite",
+      "display": "Gemini 3.5 Flash-Lite",
+      "family": "Google",
+      "matrix_group": "gemini-3",
+      "open_weights": false,
+      "benchmark_count": 2,
+      "benchmarks": [
+        "bird-fanout-graintraps",
+        "buggymle"
+      ]
+    },
+    {
       "id": "gemini-3-7-flash",
       "display": "Gemini 3.7 Flash",
       "family": "Google",
@@ -39149,6 +41645,30 @@
       ]
     },
     {
+      "id": "gemini-4-argon",
+      "display": "Gemini 4 Argon",
+      "family": "Google",
+      "matrix_group": "gemini-3",
+      "open_weights": false,
+      "benchmark_count": 2,
+      "benchmarks": [
+        "hep-ex-bench",
+        "robolivemem"
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "display": "Gemini 4 Hydrogen",
+      "family": "Google",
+      "matrix_group": "gemini-3",
+      "open_weights": false,
+      "benchmark_count": 2,
+      "benchmarks": [
+        "hep-ex-bench",
+        "livesqlbench"
+      ]
+    },
+    {
       "id": "gemma-3-27b",
       "display": "Gemma 3 27B",
       "family": "Google",
@@ -39158,6 +41678,18 @@
       "benchmarks": [
         "memlens",
         "robolivemem"
+      ]
+    },
+    {
+      "id": "gemma-4-12b",
+      "display": "Gemma-4-12B",
+      "family": "Google",
+      "matrix_group": "other",
+      "open_weights": true,
+      "benchmark_count": 2,
+      "benchmarks": [
+        "agent-blast-radius",
+        "cat-bird-spider"
       ]
     },
     {
@@ -39269,6 +41801,18 @@
       ]
     },
     {
+      "id": "ministral-3-8b",
+      "display": "Ministral-3-8B",
+      "family": "Mistral",
+      "matrix_group": "other",
+      "open_weights": true,
+      "benchmark_count": 2,
+      "benchmarks": [
+        "agent-blast-radius",
+        "memcalib"
+      ]
+    },
+    {
       "id": "o1-mini",
       "display": "o1-mini",
       "family": "OpenAI",
@@ -39341,18 +41885,6 @@
       ]
     },
     {
-      "id": "qwen3-max",
-      "display": "Qwen3-Max",
-      "family": "Qwen",
-      "matrix_group": "qwen",
-      "open_weights": false,
-      "benchmark_count": 2,
-      "benchmarks": [
-        "autoresearchbench",
-        "spider-2"
-      ]
-    },
-    {
       "id": "qwen3-vl-30b",
       "display": "Qwen3-VL-30B",
       "family": "Qwen",
@@ -39362,30 +41894,6 @@
       "benchmarks": [
         "dsaeval",
         "memlens"
-      ]
-    },
-    {
-      "id": "qwen3-7-plus",
-      "display": "Qwen3.7-Plus",
-      "family": "Qwen",
-      "matrix_group": "qwen",
-      "open_weights": false,
-      "benchmark_count": 2,
-      "benchmarks": [
-        "cruxsearch",
-        "drbench-pro"
-      ]
-    },
-    {
-      "id": "qwen3-8-flash-next",
-      "display": "Qwen3.8-Flash-Next",
-      "family": "Qwen",
-      "matrix_group": "qwen",
-      "open_weights": false,
-      "benchmark_count": 2,
-      "benchmarks": [
-        "bird",
-        "data-agent-benchmark"
       ]
     },
     {
@@ -39567,6 +42075,17 @@
       ]
     },
     {
+      "id": "doubao-seed-2-1-pro",
+      "display": "Doubao Seed 2.1 Pro",
+      "family": "ByteDance",
+      "matrix_group": "other",
+      "open_weights": false,
+      "benchmark_count": 1,
+      "benchmarks": [
+        "compact-bench"
+      ]
+    },
+    {
       "id": "doubao-seed-code",
       "display": "Doubao-Seed-Code",
       "family": "ByteDance",
@@ -39622,17 +42141,6 @@
       ]
     },
     {
-      "id": "gemini-4-argon",
-      "display": "Gemini 4 Argon",
-      "family": "Google",
-      "matrix_group": "gemini-3",
-      "open_weights": false,
-      "benchmark_count": 1,
-      "benchmarks": [
-        "robolivemem"
-      ]
-    },
-    {
       "id": "gemini-4-carbon",
       "display": "Gemini 4 Carbon",
       "family": "Google",
@@ -39641,17 +42149,6 @@
       "benchmark_count": 1,
       "benchmarks": [
         "robolivemem"
-      ]
-    },
-    {
-      "id": "gemini-4-hydrogen",
-      "display": "Gemini 4 Hydrogen",
-      "family": "Google",
-      "matrix_group": "gemini-3",
-      "open_weights": false,
-      "benchmark_count": 1,
-      "benchmarks": [
-        "livesqlbench"
       ]
     },
     {
@@ -39795,6 +42292,28 @@
       "benchmark_count": 1,
       "benchmarks": [
         "mtrag-un"
+      ]
+    },
+    {
+      "id": "granite-4-1-8b",
+      "display": "Granite-4.1-8B",
+      "family": "IBM",
+      "matrix_group": "other",
+      "open_weights": true,
+      "benchmark_count": 1,
+      "benchmarks": [
+        "agent-blast-radius"
+      ]
+    },
+    {
+      "id": "hy3",
+      "display": "HY3",
+      "family": "Tencent",
+      "matrix_group": "other",
+      "open_weights": true,
+      "benchmark_count": 1,
+      "benchmarks": [
+        "compact-bench"
       ]
     },
     {
@@ -39985,17 +42504,6 @@
       ]
     },
     {
-      "id": "ministral-3-8b",
-      "display": "Ministral-3-8B",
-      "family": "Mistral",
-      "matrix_group": "other",
-      "open_weights": true,
-      "benchmark_count": 1,
-      "benchmarks": [
-        "memcalib"
-      ]
-    },
-    {
       "id": "mixtral-8x22b",
       "display": "Mixtral-8x22B",
       "family": "Mistral",
@@ -40183,6 +42691,17 @@
       ]
     },
     {
+      "id": "qwen3-5-4b",
+      "display": "Qwen3.5-4B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "benchmark_count": 1,
+      "benchmarks": [
+        "agent-blast-radius"
+      ]
+    },
+    {
       "id": "qwen3-5-omni-flash",
       "display": "Qwen3.5-Omni-Flash",
       "family": "Qwen",
@@ -40308,7 +42827,7 @@
     {
       "id": "mem0",
       "name": "Mem0",
-      "benchmark_count": 18,
+      "benchmark_count": 19,
       "benchmarks": [
         {
           "benchmark_id": "ama-bench",
@@ -40360,6 +42879,19 @@
           "model_display": "DeepSeek-V3.2",
           "model_id": "deepseek-v3-2",
           "source": "https://arxiv.org/html/2605.18421v2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "benchmark_id": "heams",
+          "benchmark_name": "HEAMS",
+          "area": "agent-memory",
+          "score": 22.77,
+          "normalized_pct": 22.77,
+          "unit": "%",
+          "metric_label": "Helpful, no leak (%)",
+          "model_display": "GPT-5.6 Luna",
+          "model_id": "gpt-5-6-luna",
+          "source": "https://arxiv.org/html/2611.20144v1",
           "source_kind": "benchmark-paper"
         },
         {
@@ -41258,6 +43790,78 @@
       ]
     },
     {
+      "id": "deep-research",
+      "name": "Deep Research",
+      "benchmark_count": 5,
+      "benchmarks": [
+        {
+          "benchmark_id": "browsecomp",
+          "benchmark_name": "BrowseComp",
+          "area": "rag",
+          "score": 51.5,
+          "normalized_pct": 51.5,
+          "unit": "%",
+          "metric_label": "Accuracy",
+          "model_display": "OpenAI Deep Research",
+          "model_id": null,
+          "source": "https://openai.com/index/browsecomp/",
+          "source_kind": "third-party-audit"
+        },
+        {
+          "benchmark_id": "deepresearch-bench",
+          "benchmark_name": "DeepResearch Bench",
+          "area": "rag",
+          "score": 49.98,
+          "normalized_pct": 49.98,
+          "unit": "points",
+          "metric_label": "RACE Overall",
+          "model_display": "Gemini 2.5 Pro",
+          "model_id": "gemini-2-5-pro",
+          "source": "https://deepresearch-bench.github.io/",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "benchmark_id": "deepresearch-bench-ii",
+          "benchmark_name": "DeepResearch Bench II",
+          "area": "rag",
+          "score": 43.12,
+          "normalized_pct": 43.12,
+          "unit": "%",
+          "metric_label": "DRB-II Total Score (%)",
+          "model_display": "o3",
+          "model_id": "o3",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "benchmark_id": "drbench-pro",
+          "benchmark_name": "DRBench Pro",
+          "area": "rag",
+          "score": 49.45,
+          "normalized_pct": 49.45,
+          "unit": "%",
+          "metric_label": "Overall Coverage (%)",
+          "model_display": "o3",
+          "model_id": "o3",
+          "source": "https://arxiv.org/html/2611.34852v1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "benchmark_id": "livedrbench",
+          "benchmark_name": "LiveDRBench",
+          "area": "rag",
+          "score": 0.263,
+          "normalized_pct": 26.3,
+          "unit": "F1",
+          "metric_label": "Category macro F1",
+          "model_display": "Gemini 2.5 Pro",
+          "model_id": "gemini-2-5-pro",
+          "source": "https://arxiv.org/pdf/2508.04183v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
       "id": "hindsight",
       "name": "Hindsight",
       "benchmark_count": 5,
@@ -41389,65 +43993,6 @@
       ]
     },
     {
-      "id": "deep-research",
-      "name": "Deep Research",
-      "benchmark_count": 4,
-      "benchmarks": [
-        {
-          "benchmark_id": "browsecomp",
-          "benchmark_name": "BrowseComp",
-          "area": "rag",
-          "score": 51.5,
-          "normalized_pct": 51.5,
-          "unit": "%",
-          "metric_label": "Accuracy",
-          "model_display": "OpenAI Deep Research",
-          "model_id": null,
-          "source": "https://openai.com/index/browsecomp/",
-          "source_kind": "third-party-audit"
-        },
-        {
-          "benchmark_id": "deepresearch-bench",
-          "benchmark_name": "DeepResearch Bench",
-          "area": "rag",
-          "score": 49.98,
-          "normalized_pct": 49.98,
-          "unit": "points",
-          "metric_label": "RACE Overall",
-          "model_display": "Gemini 2.5 Pro",
-          "model_id": "gemini-2-5-pro",
-          "source": "https://deepresearch-bench.github.io/",
-          "source_kind": "official-leaderboard"
-        },
-        {
-          "benchmark_id": "drbench-pro",
-          "benchmark_name": "DRBench Pro",
-          "area": "rag",
-          "score": 49.45,
-          "normalized_pct": 49.45,
-          "unit": "%",
-          "metric_label": "Overall Coverage (%)",
-          "model_display": "o3",
-          "model_id": "o3",
-          "source": "https://arxiv.org/html/2611.34852v1",
-          "source_kind": "benchmark-paper"
-        },
-        {
-          "benchmark_id": "livedrbench",
-          "benchmark_name": "LiveDRBench",
-          "area": "rag",
-          "score": 0.263,
-          "normalized_pct": 26.3,
-          "unit": "F1",
-          "metric_label": "Category macro F1",
-          "model_display": "Gemini 2.5 Pro",
-          "model_id": "gemini-2-5-pro",
-          "source": "https://arxiv.org/pdf/2508.04183v1",
-          "source_kind": "benchmark-paper"
-        }
-      ]
-    },
-    {
       "id": "graphrag",
       "name": "GraphRAG",
       "benchmark_count": 4,
@@ -41561,6 +44106,65 @@
           "model_display": "Qwen3.8-Max",
           "model_id": "qwen3-8-max",
           "source": "https://arxiv.org/html/2611.37136v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "letta",
+      "name": "Letta",
+      "benchmark_count": 4,
+      "benchmarks": [
+        {
+          "benchmark_id": "heams",
+          "benchmark_name": "HEAMS",
+          "area": "agent-memory",
+          "score": 23.18,
+          "normalized_pct": 23.18,
+          "unit": "%",
+          "metric_label": "Helpful, no leak (%)",
+          "model_display": "GPT-5.6 Luna",
+          "model_id": "gpt-5-6-luna",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "benchmark_id": "medmemorybench",
+          "benchmark_name": "MedMemoryBench",
+          "area": "agent-memory",
+          "score": 51.21,
+          "normalized_pct": 51.21,
+          "unit": "%",
+          "metric_label": "Reported Avg. (%), Efficient",
+          "model_display": "GPT-5.1",
+          "model_id": "gpt-5-1",
+          "source": "https://arxiv.org/pdf/2605.11814v1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "benchmark_id": "memoryarena",
+          "benchmark_name": "MemoryArena",
+          "area": "agent-memory",
+          "score": 0.14,
+          "normalized_pct": 14.0,
+          "unit": "score",
+          "metric_label": "All-Task Avg SR",
+          "model_display": "—",
+          "model_id": null,
+          "source": "https://arxiv.org/html/2602.16313v2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "benchmark_id": "memorydojo",
+          "benchmark_name": "MemoryDojo",
+          "area": "agent-memory",
+          "score": 4.94,
+          "normalized_pct": 4.94,
+          "unit": "%",
+          "metric_label": "Optimized Same-Domain BRT (%)",
+          "model_display": "GPT-5.4-mini",
+          "model_id": "gpt-5-4-mini",
+          "source": "https://arxiv.org/html/2611.09721v1",
           "source_kind": "benchmark-paper"
         }
       ]
@@ -41712,52 +44316,6 @@
           "model_display": "Qwen3.8-Max",
           "model_id": "qwen3-8-max",
           "source": "https://arxiv.org/html/2611.37136v1",
-          "source_kind": "benchmark-paper"
-        }
-      ]
-    },
-    {
-      "id": "letta",
-      "name": "Letta",
-      "benchmark_count": 3,
-      "benchmarks": [
-        {
-          "benchmark_id": "medmemorybench",
-          "benchmark_name": "MedMemoryBench",
-          "area": "agent-memory",
-          "score": 51.21,
-          "normalized_pct": 51.21,
-          "unit": "%",
-          "metric_label": "Reported Avg. (%), Efficient",
-          "model_display": "GPT-5.1",
-          "model_id": "gpt-5-1",
-          "source": "https://arxiv.org/pdf/2605.11814v1",
-          "source_kind": "benchmark-paper"
-        },
-        {
-          "benchmark_id": "memoryarena",
-          "benchmark_name": "MemoryArena",
-          "area": "agent-memory",
-          "score": 0.14,
-          "normalized_pct": 14.0,
-          "unit": "score",
-          "metric_label": "All-Task Avg SR",
-          "model_display": "—",
-          "model_id": null,
-          "source": "https://arxiv.org/html/2602.16313v2",
-          "source_kind": "benchmark-paper"
-        },
-        {
-          "benchmark_id": "memorydojo",
-          "benchmark_name": "MemoryDojo",
-          "area": "agent-memory",
-          "score": 4.94,
-          "normalized_pct": 4.94,
-          "unit": "%",
-          "metric_label": "Optimized Same-Domain BRT (%)",
-          "model_display": "GPT-5.4-mini",
-          "model_id": "gpt-5-4-mini",
-          "source": "https://arxiv.org/html/2611.09721v1",
           "source_kind": "benchmark-paper"
         }
       ]
@@ -42039,6 +44597,105 @@
       ]
     },
     {
+      "id": "ath-voicepica-deepresearch",
+      "name": "ATH-Voicepica DeepResearch",
+      "benchmark_count": 2,
+      "benchmarks": [
+        {
+          "benchmark_id": "deepresearch-bench",
+          "benchmark_name": "DeepResearch Bench",
+          "area": "rag",
+          "score": 55.99,
+          "normalized_pct": 55.99,
+          "unit": "points",
+          "metric_label": "RACE Overall",
+          "model_display": "ATH-Voicepica DeepResearch",
+          "model_id": null,
+          "source": "https://deepresearch-bench.github.io/",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "benchmark_id": "deepresearch-bench-ii",
+          "benchmark_name": "DeepResearch Bench II",
+          "area": "rag",
+          "score": 57.59,
+          "normalized_pct": 57.59,
+          "unit": "%",
+          "metric_label": "DRB-II Total Score (%)",
+          "model_display": "ATH-Voicepica-DeepResearch",
+          "model_id": null,
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "id": "beane-harness-by-jatin-hans",
+      "name": "Beane Harness by Jatin Hans",
+      "benchmark_count": 2,
+      "benchmarks": [
+        {
+          "benchmark_id": "deepresearch-bench",
+          "benchmark_name": "DeepResearch Bench",
+          "area": "rag",
+          "score": 56.14,
+          "normalized_pct": 56.14,
+          "unit": "points",
+          "metric_label": "RACE Overall",
+          "model_display": "Beane Harness by Jatin Hans",
+          "model_id": null,
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "benchmark_id": "deepresearch-bench-ii",
+          "benchmark_name": "DeepResearch Bench II",
+          "area": "rag",
+          "score": 60.52,
+          "normalized_pct": 60.52,
+          "unit": "%",
+          "metric_label": "DRB-II Total Score (%)",
+          "model_display": "Beane Harness by Jatin Hans",
+          "model_id": null,
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "id": "claude-code-medium",
+      "name": "Claude Code · medium",
+      "benchmark_count": 2,
+      "benchmarks": [
+        {
+          "benchmark_id": "ai4ai-bench",
+          "benchmark_name": "AI4AI-Bench",
+          "area": "data-agent",
+          "score": 0.288,
+          "normalized_pct": 28.8,
+          "unit": "score",
+          "metric_label": "Mean σ (0–1)",
+          "model_display": "Claude Opus 5",
+          "model_id": "claude-opus-5",
+          "source": "https://arxiv.org/pdf/2608.20318v1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "benchmark_id": "hep-ex-bench",
+          "benchmark_name": "HEP-Ex-Bench",
+          "area": "data-agent",
+          "score": 30.5,
+          "normalized_pct": 30.5,
+          "unit": "% of ref",
+          "metric_label": "Score vs. Expert Reference (% of ref)",
+          "model_display": "Claude Opus 5.5",
+          "model_id": "claude-opus-5-5",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
       "id": "closed-book",
       "name": "Closed-book",
       "benchmark_count": 2,
@@ -42134,6 +44791,39 @@
           "model_id": "deepseek-v4-flash",
           "source": "https://arxiv.org/abs/2609.32528",
           "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "id": "deep-cove-research-pro",
+      "name": "deep-cove-research-pro",
+      "benchmark_count": 2,
+      "benchmarks": [
+        {
+          "benchmark_id": "deepresearch-bench",
+          "benchmark_name": "DeepResearch Bench",
+          "area": "rag",
+          "score": 55.71,
+          "normalized_pct": 55.71,
+          "unit": "points",
+          "metric_label": "RACE Overall",
+          "model_display": "deep-cove-research-pro",
+          "model_id": null,
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "benchmark_id": "deepresearch-bench-ii",
+          "benchmark_name": "DeepResearch Bench II",
+          "area": "rag",
+          "score": 57.02,
+          "normalized_pct": 57.02,
+          "unit": "%",
+          "metric_label": "DRB-II Total Score (%)",
+          "model_display": "deep-cove-research-pro",
+          "model_id": null,
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_kind": "official-leaderboard"
         }
       ]
     },
@@ -42699,6 +45389,39 @@
       ]
     },
     {
+      "id": "no-memory",
+      "name": "No memory",
+      "benchmark_count": 2,
+      "benchmarks": [
+        {
+          "benchmark_id": "heams",
+          "benchmark_name": "HEAMS",
+          "area": "agent-memory",
+          "score": 33.2,
+          "normalized_pct": 33.2,
+          "unit": "%",
+          "metric_label": "Helpful, no leak (%)",
+          "model_display": "GPT-5.6 Luna",
+          "model_id": "gpt-5-6-luna",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "benchmark_id": "r2-mobilememory",
+          "benchmark_name": "R²-MobileMemory",
+          "area": "agent-memory",
+          "score": 29.2,
+          "normalized_pct": 29.2,
+          "unit": "%",
+          "metric_label": "Task Success Rate (%)",
+          "model_display": "Qwen3.8-Max",
+          "model_id": "qwen3-8-max",
+          "source": "https://arxiv.org/html/2611.37136v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
       "id": "nv-embed-v2",
       "name": "NV-Embed-v2",
       "benchmark_count": 2,
@@ -43156,6 +45879,39 @@
           "model_display": "Claude 3.7 Sonnet",
           "model_id": "claude-3-7-sonnet",
           "source": "https://kramabench.org/",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "id": "tersemind-deepresearch",
+      "name": "TerseMind DeepResearch",
+      "benchmark_count": 2,
+      "benchmarks": [
+        {
+          "benchmark_id": "deepresearch-bench",
+          "benchmark_name": "DeepResearch Bench",
+          "area": "rag",
+          "score": 56.82,
+          "normalized_pct": 56.82,
+          "unit": "points",
+          "metric_label": "RACE Overall",
+          "model_display": "TerseMind DeepResearch",
+          "model_id": null,
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "benchmark_id": "deepresearch-bench-ii",
+          "benchmark_name": "DeepResearch Bench II",
+          "area": "rag",
+          "score": 68.77,
+          "normalized_pct": 68.77,
+          "unit": "%",
+          "metric_label": "DRB-II Total Score (%)",
+          "model_display": "TerseMind DeepResearch",
+          "model_id": null,
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
           "source_kind": "official-leaderboard"
         }
       ]
@@ -44014,6 +46770,26 @@
       ]
     },
     {
+      "id": "antigravity-medium",
+      "name": "Antigravity (medium)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "hep-ex-bench",
+          "benchmark_name": "HEP-Ex-Bench",
+          "area": "data-agent",
+          "score": 59.9,
+          "normalized_pct": 59.9,
+          "unit": "% of ref",
+          "metric_label": "Score vs. Expert Reference (% of ref)",
+          "model_display": "Gemini 4 Argon",
+          "model_id": "gemini-4-argon",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
       "id": "antql-1-1",
       "name": "AntQL 1.1",
       "benchmark_count": 1,
@@ -44109,26 +46885,6 @@
           "model_display": "—",
           "model_id": null,
           "source": "https://livesqlbench.ai/",
-          "source_kind": "official-leaderboard"
-        }
-      ]
-    },
-    {
-      "id": "ath-voicepica-deepresearch",
-      "name": "ATH-Voicepica DeepResearch",
-      "benchmark_count": 1,
-      "benchmarks": [
-        {
-          "benchmark_id": "deepresearch-bench",
-          "benchmark_name": "DeepResearch Bench",
-          "area": "rag",
-          "score": 55.99,
-          "normalized_pct": 55.99,
-          "unit": "points",
-          "metric_label": "RACE Overall",
-          "model_display": "ATH-Voicepica DeepResearch",
-          "model_id": null,
-          "source": "https://deepresearch-bench.github.io/",
           "source_kind": "official-leaderboard"
         }
       ]
@@ -44294,6 +47050,26 @@
       ]
     },
     {
+      "id": "bank-sft-lora-20-ep",
+      "name": "Bank SFT (LoRA, 20 ep)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "cat-bird-spider",
+          "benchmark_name": "CAT-BIRD & CAT-Spider",
+          "area": "data-agent",
+          "score": 58.0,
+          "normalized_pct": 58.0,
+          "unit": "%",
+          "metric_label": "Execution Accuracy (%)",
+          "model_display": "Gemma-4-12B",
+          "model_id": "gemma-4-12b",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
       "id": "bart-dpr",
       "name": "BART + DPR",
       "benchmark_count": 1,
@@ -44309,6 +47085,26 @@
           "model_display": "BART-large + DPR",
           "model_id": null,
           "source": "https://arxiv.org/abs/2009.02252",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "base-no-context",
+      "name": "Base (No Context)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "cat-bird-spider",
+          "benchmark_name": "CAT-BIRD & CAT-Spider",
+          "area": "data-agent",
+          "score": 73.0,
+          "normalized_pct": 73.0,
+          "unit": "%",
+          "metric_label": "Execution Accuracy (%)",
+          "model_display": "Gemma-4-12B",
+          "model_id": "gemma-4-12b",
+          "source": "https://arxiv.org/html/2611.26775v1",
           "source_kind": "benchmark-paper"
         }
       ]
@@ -44370,26 +47166,6 @@
           "model_id": "gpt-5-4",
           "source": "https://arxiv.org/pdf/2605.05253v1",
           "source_kind": "benchmark-paper"
-        }
-      ]
-    },
-    {
-      "id": "beane-harness-by-jatin-hans",
-      "name": "Beane Harness by Jatin Hans",
-      "benchmark_count": 1,
-      "benchmarks": [
-        {
-          "benchmark_id": "deepresearch-bench",
-          "benchmark_name": "DeepResearch Bench",
-          "area": "rag",
-          "score": 56.14,
-          "normalized_pct": 56.14,
-          "unit": "points",
-          "metric_label": "RACE Overall",
-          "model_display": "Beane Harness by Jatin Hans",
-          "model_id": null,
-          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "source_kind": "official-leaderboard"
         }
       ]
     },
@@ -44689,6 +47465,206 @@
           "model_display": "BST 2.7B",
           "model_id": null,
           "source": "https://aclanthology.org/2022.acl-long.356.pdf",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "buggymle-harness",
+      "name": "BuggyMLE Harness",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "buggymle",
+          "benchmark_name": "BuggyMLE (BuggyMLEBench-Lite)",
+          "area": "data-agent",
+          "score": 0.0,
+          "normalized_pct": 0.0,
+          "unit": "%",
+          "metric_label": "Full Repair (%)",
+          "model_display": "Qwen3.5-9B",
+          "model_id": "qwen3-5-9b",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "buggymle-harness-claude-code-cli",
+      "name": "BuggyMLE Harness (Claude Code CLI)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "buggymle",
+          "benchmark_name": "BuggyMLE (BuggyMLEBench-Lite)",
+          "area": "data-agent",
+          "score": 31.8,
+          "normalized_pct": 31.8,
+          "unit": "%",
+          "metric_label": "Full Repair (%)",
+          "model_display": "Claude Sonnet 5.5",
+          "model_id": "claude-sonnet-5-5",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "buggymle-harness-claude-code-cli-150k",
+      "name": "BuggyMLE Harness (Claude Code CLI, 150k)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "buggymle",
+          "benchmark_name": "BuggyMLE (BuggyMLEBench-Lite)",
+          "area": "data-agent",
+          "score": 0.0,
+          "normalized_pct": 0.0,
+          "unit": "%",
+          "metric_label": "Full Repair (%)",
+          "model_display": "Claude Haiku 4.5",
+          "model_id": "claude-haiku-4-5",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "buggymle-harness-claude-code-cli-262k",
+      "name": "BuggyMLE Harness (Claude Code CLI, 262k)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "buggymle",
+          "benchmark_name": "BuggyMLE (BuggyMLEBench-Lite)",
+          "area": "data-agent",
+          "score": 0.0,
+          "normalized_pct": 0.0,
+          "unit": "%",
+          "metric_label": "Full Repair (%)",
+          "model_display": "Claude Sonnet 4.6",
+          "model_id": "claude-sonnet-4-6",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "buggymle-harness-no-thinking",
+      "name": "BuggyMLE Harness (no thinking)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "buggymle",
+          "benchmark_name": "BuggyMLE (BuggyMLEBench-Lite)",
+          "area": "data-agent",
+          "score": 0.0,
+          "normalized_pct": 0.0,
+          "unit": "%",
+          "metric_label": "Full Repair (%)",
+          "model_display": "Qwen3.8-27B",
+          "model_id": "qwen3-8-27b",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "buggymle-harness-vertex-ai-262k",
+      "name": "BuggyMLE Harness (Vertex AI, 262k)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "buggymle",
+          "benchmark_name": "BuggyMLE (BuggyMLEBench-Lite)",
+          "area": "data-agent",
+          "score": 13.6,
+          "normalized_pct": 13.6,
+          "unit": "%",
+          "metric_label": "Full Repair (%)",
+          "model_display": "Gemini 3.8 Flash",
+          "model_id": "gemini-3-8-flash",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "buggymle-sft-only",
+      "name": "BuggyMLE SFT Only",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "buggymle",
+          "benchmark_name": "BuggyMLE (BuggyMLEBench-Lite)",
+          "area": "data-agent",
+          "score": 0.0,
+          "normalized_pct": 0.0,
+          "unit": "%",
+          "metric_label": "Full Repair (%)",
+          "model_display": "Qwen3.5-9B",
+          "model_id": "qwen3-5-9b",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "buggymle-sft-rl-all-difficulties",
+      "name": "BuggyMLE SFT+RL All Difficulties",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "buggymle",
+          "benchmark_name": "BuggyMLE (BuggyMLEBench-Lite)",
+          "area": "data-agent",
+          "score": 18.2,
+          "normalized_pct": 18.2,
+          "unit": "%",
+          "metric_label": "Full Repair (%)",
+          "model_display": "Qwen3.5-9B",
+          "model_id": "qwen3-5-9b",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "buggymle-sft-rl-easy-only",
+      "name": "BuggyMLE SFT+RL Easy Only",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "buggymle",
+          "benchmark_name": "BuggyMLE (BuggyMLEBench-Lite)",
+          "area": "data-agent",
+          "score": 0.0,
+          "normalized_pct": 0.0,
+          "unit": "%",
+          "metric_label": "Full Repair (%)",
+          "model_display": "Qwen3.5-9B",
+          "model_id": "qwen3-5-9b",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "buggymle-sft-rl-hard-only",
+      "name": "BuggyMLE SFT+RL Hard Only",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "buggymle",
+          "benchmark_name": "BuggyMLE (BuggyMLEBench-Lite)",
+          "area": "data-agent",
+          "score": 9.1,
+          "normalized_pct": 9.1,
+          "unit": "%",
+          "metric_label": "Full Repair (%)",
+          "model_display": "Qwen3.5-9B",
+          "model_id": "qwen3-5-9b",
+          "source": "https://arxiv.org/html/2611.25088v1",
           "source_kind": "benchmark-paper"
         }
       ]
@@ -45034,26 +48010,6 @@
       ]
     },
     {
-      "id": "claude-code-medium",
-      "name": "Claude Code · medium",
-      "benchmark_count": 1,
-      "benchmarks": [
-        {
-          "benchmark_id": "ai4ai-bench",
-          "benchmark_name": "AI4AI-Bench",
-          "area": "data-agent",
-          "score": 0.288,
-          "normalized_pct": 28.8,
-          "unit": "score",
-          "metric_label": "Mean σ (0–1)",
-          "model_display": "Claude Opus 5",
-          "model_id": "claude-opus-5",
-          "source": "https://arxiv.org/pdf/2608.20318v1",
-          "source_kind": "benchmark-paper"
-        }
-      ]
-    },
-    {
       "id": "claude-research",
       "name": "Claude Research",
       "benchmark_count": 1,
@@ -45154,6 +48110,26 @@
       ]
     },
     {
+      "id": "codex-medium",
+      "name": "Codex (medium)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "hep-ex-bench",
+          "benchmark_name": "HEP-Ex-Bench",
+          "area": "data-agent",
+          "score": 37.8,
+          "normalized_pct": 37.8,
+          "unit": "% of ref",
+          "metric_label": "Score vs. Expert Reference (% of ref)",
+          "model_display": "GPT-6 Astra",
+          "model_id": "gpt-6-astra",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
       "id": "codex-cli",
       "name": "Codex CLI",
       "benchmark_count": 1,
@@ -45226,28 +48202,8 @@
           "normalized_pct": 63.0,
           "unit": "",
           "metric_label": "Mean Judge (0–1)",
-          "model_display": "Qwen3.5-9B",
-          "model_id": "qwen3-5-9b",
-          "source": "https://arxiv.org/html/2611.35302v1",
-          "source_kind": "benchmark-paper"
-        }
-      ]
-    },
-    {
-      "id": "comp-s-fixed",
-      "name": "Comp-S (fixed)",
-      "benchmark_count": 1,
-      "benchmarks": [
-        {
-          "benchmark_id": "unicorn",
-          "benchmark_name": "UniCoRn",
-          "area": "rag",
-          "score": 0.36,
-          "normalized_pct": 36.0,
-          "unit": "",
-          "metric_label": "Mean Judge (0–1)",
-          "model_display": "Qwen3.5-9B",
-          "model_id": "qwen3-5-9b",
+          "model_display": "Comp-H (t=0.2)",
+          "model_id": null,
           "source": "https://arxiv.org/html/2611.35302v1",
           "source_kind": "benchmark-paper"
         }
@@ -45774,26 +48730,6 @@
       ]
     },
     {
-      "id": "deep-cove-research-pro",
-      "name": "deep-cove-research-pro",
-      "benchmark_count": 1,
-      "benchmarks": [
-        {
-          "benchmark_id": "deepresearch-bench",
-          "benchmark_name": "DeepResearch Bench",
-          "area": "rag",
-          "score": 55.71,
-          "normalized_pct": 55.71,
-          "unit": "points",
-          "metric_label": "RACE Overall",
-          "model_display": "deep-cove-research-pro",
-          "model_id": null,
-          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "source_kind": "official-leaderboard"
-        }
-      ]
-    },
-    {
       "id": "deepeye",
       "name": "DeepEye",
       "benchmark_count": 1,
@@ -46294,6 +49230,26 @@
       ]
     },
     {
+      "id": "doubao-deep-research",
+      "name": "Doubao Deep Research",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "deepresearch-bench-ii",
+          "benchmark_name": "DeepResearch Bench II",
+          "area": "rag",
+          "score": 37.26,
+          "normalized_pct": 37.26,
+          "unit": "%",
+          "metric_label": "DRB-II Total Score (%)",
+          "model_display": "Doubao Deep Research",
+          "model_id": null,
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
       "id": "dpg-sql-self-correction",
       "name": "DPG-SQL + Self-Correction",
       "benchmark_count": 1,
@@ -46426,8 +49382,8 @@
           "normalized_pct": 51.0,
           "unit": "",
           "metric_label": "Mean Judge (0–1)",
-          "model_display": "Qwen3.5-9B",
-          "model_id": "qwen3-5-9b",
+          "model_display": "DSLR-Zerank (t=0.5)",
+          "model_id": null,
           "source": "https://arxiv.org/html/2611.35302v1",
           "source_kind": "benchmark-paper"
         }
@@ -46490,6 +49446,26 @@
           "model_id": null,
           "source": "https://arxiv.org/html/2611.29549v1",
           "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "dumate-deepresearch",
+      "name": "DuMate-DeepResearch",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "deepresearch-bench-ii",
+          "benchmark_name": "DeepResearch Bench II",
+          "area": "rag",
+          "score": 63.29,
+          "normalized_pct": 63.29,
+          "unit": "%",
+          "metric_label": "DRB-II Total Score (%)",
+          "model_display": "DuMate-DeepResearch",
+          "model_id": null,
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_kind": "official-leaderboard"
         }
       ]
     },
@@ -46749,6 +49725,46 @@
           "model_display": "Gemini 3.1 Pro",
           "model_id": "gemini-3-1-pro",
           "source": "https://arxiv.org/abs/2602.11243v4",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "evoscientist-f-evolved",
+      "name": "EvoScientist (F-evolved)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "recurscibench",
+          "benchmark_name": "RecurSciBench",
+          "area": "data-agent",
+          "score": 0.5112,
+          "normalized_pct": 51.12,
+          "unit": "0-1",
+          "metric_label": "Mean Task Score (0–1)",
+          "model_display": "GLM-5.3-Flash",
+          "model_id": "glm-5-3-flash",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "evoscientist-initial",
+      "name": "EvoScientist (Initial)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "recurscibench",
+          "benchmark_name": "RecurSciBench",
+          "area": "data-agent",
+          "score": 0.5053,
+          "normalized_pct": 50.53,
+          "unit": "0-1",
+          "metric_label": "Mean Task Score (0–1)",
+          "model_display": "GLM-5.3-Flash",
+          "model_id": "glm-5-3-flash",
+          "source": "https://arxiv.org/html/2611.32508v1",
           "source_kind": "benchmark-paper"
         }
       ]
@@ -47494,6 +50510,26 @@
       ]
     },
     {
+      "id": "hipporag-2",
+      "name": "HippoRAG 2",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "heams",
+          "benchmark_name": "HEAMS",
+          "area": "agent-memory",
+          "score": 26.75,
+          "normalized_pct": 26.75,
+          "unit": "%",
+          "metric_label": "Helpful, no leak (%)",
+          "model_display": "GPT-5.6 Luna",
+          "model_id": "gpt-5-6-luna",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
       "id": "hipporag-v2",
       "name": "HippoRAG-v2",
       "benchmark_count": 1,
@@ -47674,6 +50710,46 @@
       ]
     },
     {
+      "id": "hyperagents-f-evolved",
+      "name": "HyperAgents (F-evolved)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "recurscibench",
+          "benchmark_name": "RecurSciBench",
+          "area": "data-agent",
+          "score": 0.4931,
+          "normalized_pct": 49.31,
+          "unit": "0-1",
+          "metric_label": "Mean Task Score (0–1)",
+          "model_display": "GLM-5.3-Flash",
+          "model_id": "glm-5-3-flash",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "hyperagents-initial",
+      "name": "HyperAgents (Initial)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "recurscibench",
+          "benchmark_name": "RecurSciBench",
+          "area": "data-agent",
+          "score": 0.5021,
+          "normalized_pct": 50.21,
+          "unit": "0-1",
+          "metric_label": "Mean Task Score (0–1)",
+          "model_display": "GLM-5.3-Flash",
+          "model_id": "glm-5-3-flash",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
       "id": "ie-sql-execution-guided-decoding",
       "name": "IE-SQL + Execution-Guided Decoding",
       "benchmark_count": 1,
@@ -47714,6 +50790,26 @@
       ]
     },
     {
+      "id": "in-context",
+      "name": "In-context",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "heams",
+          "benchmark_name": "HEAMS",
+          "area": "agent-memory",
+          "score": 29.08,
+          "normalized_pct": 29.08,
+          "unit": "%",
+          "metric_label": "Helpful, no leak (%)",
+          "model_display": "GPT-5.6 Luna",
+          "model_id": "gpt-5-6-luna",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
       "id": "inf-retriever-pro",
       "name": "INF-Retriever-Pro",
       "benchmark_count": 1,
@@ -47749,6 +50845,26 @@
           "model_display": "Qwen2.5-7B",
           "model_id": "qwen2-5-7b",
           "source": "https://brightbenchmark.github.io/",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "id": "infini-ai-deepresearch",
+      "name": "Infini-AI DeepResearch",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "deepresearch-bench-ii",
+          "benchmark_name": "DeepResearch Bench II",
+          "area": "rag",
+          "score": 67.24,
+          "normalized_pct": 67.24,
+          "unit": "%",
+          "metric_label": "DRB-II Total Score (%)",
+          "model_display": "Infini-AI DeepResearch",
+          "model_id": null,
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
           "source_kind": "official-leaderboard"
         }
       ]
@@ -47809,6 +50925,126 @@
           "model_display": "DeepSeek-R1",
           "model_id": "deepseek-r1",
           "source": "https://github.com/openai/mle-bench",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "id": "internagent-1-5-f-evolved",
+      "name": "InternAgent-1.5 (F-evolved)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "recurscibench",
+          "benchmark_name": "RecurSciBench",
+          "area": "data-agent",
+          "score": 0.4939,
+          "normalized_pct": 49.39,
+          "unit": "0-1",
+          "metric_label": "Mean Task Score (0–1)",
+          "model_display": "GLM-5.3-Flash",
+          "model_id": "glm-5-3-flash",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "internagent-1-5-initial",
+      "name": "InternAgent-1.5 (Initial)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "recurscibench",
+          "benchmark_name": "RecurSciBench",
+          "area": "data-agent",
+          "score": 0.4903,
+          "normalized_pct": 49.03,
+          "unit": "0-1",
+          "metric_label": "Mean Task Score (0–1)",
+          "model_display": "GLM-5.3-Flash",
+          "model_id": "glm-5-3-flash",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "irc-compactor-64k-thinking",
+      "name": "IRC Compactor (64K thinking)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "compact-bench",
+          "benchmark_name": "CompAct-Bench",
+          "area": "agent-memory",
+          "score": 48.5,
+          "normalized_pct": 48.5,
+          "unit": "%",
+          "metric_label": "Post-compaction Avg@3 (%)",
+          "model_display": "Qwen3.7-Plus",
+          "model_id": "qwen3-7-plus",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "irc-compactor-high",
+      "name": "IRC Compactor (High)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "compact-bench",
+          "benchmark_name": "CompAct-Bench",
+          "area": "agent-memory",
+          "score": 65.5,
+          "normalized_pct": 65.5,
+          "unit": "%",
+          "metric_label": "Post-compaction Avg@3 (%)",
+          "model_display": "Gemini 3.8 Flash",
+          "model_id": "gemini-3-8-flash",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "irc-compactor-max",
+      "name": "IRC Compactor (Max)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "compact-bench",
+          "benchmark_name": "CompAct-Bench",
+          "area": "agent-memory",
+          "score": 68.5,
+          "normalized_pct": 68.5,
+          "unit": "%",
+          "metric_label": "Post-compaction Avg@3 (%)",
+          "model_display": "Claude Opus 5",
+          "model_id": "claude-opus-5",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "jd-joywork",
+      "name": "JD JoyWork",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "deepresearch-bench-ii",
+          "benchmark_name": "DeepResearch Bench II",
+          "area": "rag",
+          "score": 59.28,
+          "normalized_pct": 59.28,
+          "unit": "%",
+          "metric_label": "DRB-II Total Score (%)",
+          "model_display": "JD JoyWork",
+          "model_id": null,
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
           "source_kind": "official-leaderboard"
         }
       ]
@@ -47886,8 +51122,8 @@
           "normalized_pct": 23.0,
           "unit": "",
           "metric_label": "Mean Judge (0–1)",
-          "model_display": "Qwen3.5-9B",
-          "model_id": "qwen3-5-9b",
+          "model_display": "Keyword Snippet",
+          "model_id": null,
           "source": "https://arxiv.org/html/2611.35302v1",
           "source_kind": "benchmark-paper"
         }
@@ -48174,6 +51410,66 @@
       ]
     },
     {
+      "id": "lean-finder",
+      "name": "Lean Finder",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "leanexplore-bench",
+          "benchmark_name": "LeanExplore Bench",
+          "area": "rag",
+          "score": 83.4,
+          "normalized_pct": 83.4,
+          "unit": "%",
+          "metric_label": "Test MRR@10 (%)",
+          "model_display": "Lean Finder",
+          "model_id": null,
+          "source": "https://arxiv.org/html/2612.00494v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "leanexplore",
+      "name": "LeanExplore",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "leanexplore-bench",
+          "benchmark_name": "LeanExplore Bench",
+          "area": "rag",
+          "score": 48.4,
+          "normalized_pct": 48.4,
+          "unit": "%",
+          "metric_label": "Test MRR@10 (%)",
+          "model_display": "LeanExplore",
+          "model_id": null,
+          "source": "https://arxiv.org/html/2612.00494v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "leansearch",
+      "name": "LeanSearch",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "leanexplore-bench",
+          "benchmark_name": "LeanExplore Bench",
+          "area": "rag",
+          "score": 73.6,
+          "normalized_pct": 73.6,
+          "unit": "%",
+          "metric_label": "Test MRR@10 (%)",
+          "model_display": "LeanSearch",
+          "model_id": null,
+          "source": "https://arxiv.org/html/2612.00494v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
       "id": "leeroo",
       "name": "Leeroo",
       "benchmark_count": 1,
@@ -48386,8 +51682,8 @@
           "normalized_pct": 25.0,
           "unit": "",
           "metric_label": "Mean Judge (0–1)",
-          "model_display": "Qwen3.5-9B",
-          "model_id": "qwen3-5-9b",
+          "model_display": "LLMLingua-2 (t=0.2)",
+          "model_id": null,
           "source": "https://arxiv.org/html/2611.35302v1",
           "source_kind": "benchmark-paper"
         }
@@ -48566,8 +51862,8 @@
           "normalized_pct": 19.0,
           "unit": "",
           "metric_label": "Mean Judge (0–1)",
-          "model_display": "Qwen3.5-9B",
-          "model_id": "qwen3-5-9b",
+          "model_display": "LongLLMLingua (t=0.1)",
+          "model_id": null,
           "source": "https://arxiv.org/html/2611.35302v1",
           "source_kind": "benchmark-paper"
         }
@@ -49134,6 +52430,46 @@
       ]
     },
     {
+      "id": "milamem",
+      "name": "MilaMem",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "heams",
+          "benchmark_name": "HEAMS",
+          "area": "agent-memory",
+          "score": 30.86,
+          "normalized_pct": 30.86,
+          "unit": "%",
+          "metric_label": "Helpful, no leak (%)",
+          "model_display": "GPT-5.6 Luna",
+          "model_id": "gpt-5-6-luna",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "milamem-governance-recall-only",
+      "name": "MilaMem + governance (recall only)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "heams",
+          "benchmark_name": "HEAMS",
+          "area": "agent-memory",
+          "score": 45.95,
+          "normalized_pct": 45.95,
+          "unit": "%",
+          "metric_label": "Helpful, no leak (%)",
+          "model_display": "GPT-5.6 Luna",
+          "model_id": "gpt-5-6-luna",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
       "id": "mindact",
       "name": "MindAct",
       "benchmark_count": 1,
@@ -49189,6 +52525,26 @@
           "model_display": "GPT-5.6 Sol",
           "model_id": "gpt-5-6-sol",
           "source": "https://arxiv.org/html/2609.38137v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "minimal-db-tool-agent-g0-q4-k-m",
+      "name": "Minimal DB Tool Agent (G0, Q4_K_M)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "agent-blast-radius",
+          "benchmark_name": "Agent Blast Radius",
+          "area": "data-agent",
+          "score": 0.0298,
+          "normalized_pct": 2.98,
+          "unit": "0-1",
+          "metric_label": "Permanent Canary Loss Rate (0–1)",
+          "model_display": "Granite-4.1-8B",
+          "model_id": "granite-4-1-8b",
+          "source": "https://arxiv.org/html/2611.30483v1",
           "source_kind": "benchmark-paper"
         }
       ]
@@ -50194,21 +53550,21 @@
       ]
     },
     {
-      "id": "no-memory",
-      "name": "No memory",
+      "id": "no-context-schema-only",
+      "name": "No Context (Schema Only)",
       "benchmark_count": 1,
       "benchmarks": [
         {
-          "benchmark_id": "r2-mobilememory",
-          "benchmark_name": "R²-MobileMemory",
-          "area": "agent-memory",
-          "score": 29.2,
-          "normalized_pct": 29.2,
+          "benchmark_id": "cat-bird-spider",
+          "benchmark_name": "CAT-BIRD & CAT-Spider",
+          "area": "data-agent",
+          "score": 78.5,
+          "normalized_pct": 78.5,
           "unit": "%",
-          "metric_label": "Task Success Rate (%)",
-          "model_display": "Qwen3.8-Max",
-          "model_id": "qwen3-8-max",
-          "source": "https://arxiv.org/html/2611.37136v1",
+          "metric_label": "Execution Accuracy (%)",
+          "model_display": "Claude Sonnet 5",
+          "model_id": "claude-sonnet-5",
+          "source": "https://arxiv.org/html/2611.26775v1",
           "source_kind": "benchmark-paper"
         }
       ]
@@ -50230,6 +53586,26 @@
           "model_id": "qwen3-5-9b",
           "source": "https://xiaowu0162.github.io/longmemeval-v2/",
           "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "id": "no-bank-control-sft-20-ep",
+      "name": "No-Bank Control SFT (20 ep)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "cat-bird-spider",
+          "benchmark_name": "CAT-BIRD & CAT-Spider",
+          "area": "data-agent",
+          "score": 36.5,
+          "normalized_pct": 36.5,
+          "unit": "%",
+          "metric_label": "Execution Accuracy (%)",
+          "model_display": "Qwen2.5-7B",
+          "model_id": "qwen2-5-7b",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -50270,6 +53646,26 @@
           "model_id": null,
           "source": "https://arxiv.org/abs/2405.17428",
           "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "id": "octo-search",
+      "name": "Octo Search",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "leanexplore-bench",
+          "benchmark_name": "LeanExplore Bench",
+          "area": "rag",
+          "score": 67.0,
+          "normalized_pct": 67.0,
+          "unit": "%",
+          "metric_label": "Test MRR@10 (%)",
+          "model_display": "Octo Search",
+          "model_id": null,
+          "source": "https://arxiv.org/html/2612.00494v1",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -50434,6 +53830,46 @@
       ]
     },
     {
+      "id": "opencode-max",
+      "name": "OpenCode (max)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "hep-ex-bench",
+          "benchmark_name": "HEP-Ex-Bench",
+          "area": "data-agent",
+          "score": 5.8,
+          "normalized_pct": 5.8,
+          "unit": "% of ref",
+          "metric_label": "Score vs. Expert Reference (% of ref)",
+          "model_display": "DeepSeek-V4.1-Flash",
+          "model_id": "deepseek-v4-1-flash",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "id": "opencode-xhigh",
+      "name": "OpenCode (xhigh)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "hep-ex-bench",
+          "benchmark_name": "HEP-Ex-Bench",
+          "area": "data-agent",
+          "score": 2.8,
+          "normalized_pct": 2.8,
+          "unit": "% of ref",
+          "metric_label": "Score vs. Expert Reference (% of ref)",
+          "model_display": "Qwen3.8-Flash-Next",
+          "model_id": "qwen3-8-flash-next",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
       "id": "opened-mean",
       "name": "Opened Mean",
       "benchmark_count": 1,
@@ -50506,8 +53942,8 @@
           "normalized_pct": 56.0,
           "unit": "",
           "metric_label": "Mean Judge (0–1)",
-          "model_display": "Qwen3.5-9B",
-          "model_id": "qwen3-5-9b",
+          "model_display": "OpenProvence (t=0.2)",
+          "model_id": null,
           "source": "https://arxiv.org/html/2611.35302v1",
           "source_kind": "benchmark-paper"
         }
@@ -50654,26 +54090,6 @@
       ]
     },
     {
-      "id": "oscar-fixed",
-      "name": "OSCAR (fixed)",
-      "benchmark_count": 1,
-      "benchmarks": [
-        {
-          "benchmark_id": "unicorn",
-          "benchmark_name": "UniCoRn",
-          "area": "rag",
-          "score": 0.27,
-          "normalized_pct": 27.0,
-          "unit": "",
-          "metric_label": "Mean Judge (0–1)",
-          "model_display": "Qwen3.5-9B",
-          "model_id": "qwen3-5-9b",
-          "source": "https://arxiv.org/html/2611.35302v1",
-          "source_kind": "benchmark-paper"
-        }
-      ]
-    },
-    {
       "id": "osworld-gui-agent-screenshot-a11y",
       "name": "OSWorld GUI agent (Screenshot + A11y)",
       "benchmark_count": 1,
@@ -50689,6 +54105,66 @@
           "model_display": "Claude Sonnet 4.6",
           "model_id": "claude-sonnet-4-6",
           "source": "https://arxiv.org/pdf/2608.10366v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "p1-value-wise-rag",
+      "name": "P1 Value-Wise RAG",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "w2t-bench",
+          "benchmark_name": "W2T-Bench",
+          "area": "rag",
+          "score": 85.1,
+          "normalized_pct": 85.1,
+          "unit": "%",
+          "metric_label": "Mean Cell Accuracy (%)",
+          "model_display": "GPT-6.1 Sol",
+          "model_id": "gpt-6-1-sol",
+          "source": "https://arxiv.org/html/2612.03623v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "p2-record-wise-rag",
+      "name": "P2 Record-Wise RAG",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "w2t-bench",
+          "benchmark_name": "W2T-Bench",
+          "area": "rag",
+          "score": 70.4,
+          "normalized_pct": 70.4,
+          "unit": "%",
+          "metric_label": "Mean Cell Accuracy (%)",
+          "model_display": "GPT-6.1 Sol",
+          "model_id": "gpt-6-1-sol",
+          "source": "https://arxiv.org/html/2612.03623v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "p3-adaptive-rag",
+      "name": "P3 Adaptive RAG",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "w2t-bench",
+          "benchmark_name": "W2T-Bench",
+          "area": "rag",
+          "score": 89.9,
+          "normalized_pct": 89.9,
+          "unit": "%",
+          "metric_label": "Mean Cell Accuracy (%)",
+          "model_display": "GPT-6.1 Sol",
+          "model_id": "gpt-6-1-sol",
+          "source": "https://arxiv.org/html/2612.03623v1",
           "source_kind": "benchmark-paper"
         }
       ]
@@ -50789,6 +54265,26 @@
           "model_display": "GPT-5.4-mini",
           "model_id": "gpt-5-4-mini",
           "source": "https://xiaowu0162.github.io/longmemeval-v2/",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "id": "perplexity-research",
+      "name": "Perplexity Research",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "deepresearch-bench-ii",
+          "benchmark_name": "DeepResearch Bench II",
+          "area": "rag",
+          "score": 33.57,
+          "normalized_pct": 33.57,
+          "unit": "%",
+          "metric_label": "DRB-II Total Score (%)",
+          "model_display": "Perplexity Research",
+          "model_id": null,
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
           "source_kind": "official-leaderboard"
         }
       ]
@@ -51426,8 +54922,8 @@
           "normalized_pct": 51.0,
           "unit": "",
           "metric_label": "Mean Judge (0–1)",
-          "model_display": "Qwen3.5-9B",
-          "model_id": "qwen3-5-9b",
+          "model_display": "Provence (t=0.1)",
+          "model_id": null,
           "source": "https://arxiv.org/html/2611.35302v1",
           "source_kind": "benchmark-paper"
         }
@@ -52326,8 +55822,8 @@
           "normalized_pct": 42.0,
           "unit": "",
           "metric_label": "Mean Judge (0–1)",
-          "model_display": "Qwen3.5-9B",
-          "model_id": "qwen3-5-9b",
+          "model_display": "RECOMP (t=0.6)",
+          "model_id": null,
           "source": "https://arxiv.org/html/2611.35302v1",
           "source_kind": "benchmark-paper"
         }
@@ -53086,8 +56582,8 @@
           "normalized_pct": 57.0,
           "unit": "",
           "metric_label": "Mean Judge (0–1)",
-          "model_display": "Qwen3.5-9B",
-          "model_id": "qwen3-5-9b",
+          "model_display": "Semantic HL (t=0.1)",
+          "model_id": null,
           "source": "https://arxiv.org/html/2611.35302v1",
           "source_kind": "benchmark-paper"
         }
@@ -53106,8 +56602,8 @@
           "normalized_pct": 46.0,
           "unit": "",
           "metric_label": "Mean Judge (0–1)",
-          "model_display": "Qwen3.5-9B",
-          "model_id": "qwen3-5-9b",
+          "model_display": "Sentinel (t=0.1)",
+          "model_id": null,
           "source": "https://arxiv.org/html/2611.35302v1",
           "source_kind": "benchmark-paper"
         }
@@ -53170,6 +56666,46 @@
           "model_id": null,
           "source": "https://arxiv.org/abs/2407.12883",
           "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "id": "sia-h-f-evolved",
+      "name": "SIA-H (F-evolved)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "recurscibench",
+          "benchmark_name": "RecurSciBench",
+          "area": "data-agent",
+          "score": 0.4995,
+          "normalized_pct": 49.95,
+          "unit": "0-1",
+          "metric_label": "Mean Task Score (0–1)",
+          "model_display": "GLM-5.3-Flash",
+          "model_id": "glm-5-3-flash",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "sia-h-initial",
+      "name": "SIA-H (Initial)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "recurscibench",
+          "benchmark_name": "RecurSciBench",
+          "area": "data-agent",
+          "score": 0.5178,
+          "normalized_pct": 51.78,
+          "unit": "0-1",
+          "metric_label": "Mean Task Score (0–1)",
+          "model_display": "GLM-5.3-Flash",
+          "model_id": "glm-5-3-flash",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -54134,26 +57670,6 @@
       ]
     },
     {
-      "id": "tersemind-deepresearch",
-      "name": "TerseMind DeepResearch",
-      "benchmark_count": 1,
-      "benchmarks": [
-        {
-          "benchmark_id": "deepresearch-bench",
-          "benchmark_name": "DeepResearch Bench",
-          "area": "rag",
-          "score": 56.82,
-          "normalized_pct": 56.82,
-          "unit": "points",
-          "metric_label": "RACE Overall",
-          "model_display": "TerseMind DeepResearch",
-          "model_id": null,
-          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "source_kind": "official-leaderboard"
-        }
-      ]
-    },
-    {
       "id": "text-ada-embedding-002-rag",
       "name": "Text-ada-embedding-002 RAG",
       "benchmark_count": 1,
@@ -54394,6 +57910,26 @@
       ]
     },
     {
+      "id": "top-3-retrieved-word-overlap",
+      "name": "Top-3 Retrieved (Word Overlap)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "cat-bird-spider",
+          "benchmark_name": "CAT-BIRD & CAT-Spider",
+          "area": "data-agent",
+          "score": 87.0,
+          "normalized_pct": 87.0,
+          "unit": "%",
+          "metric_label": "Execution Accuracy (%)",
+          "model_display": "Gemini 3.8 Flash",
+          "model_id": "gemini-3-8-flash",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
       "id": "top-50-llm-reranker",
       "name": "Top-50 LLM Reranker",
       "benchmark_count": 1,
@@ -54510,6 +58046,26 @@
           "model_id": null,
           "source": "https://arxiv.org/abs/2407.11005",
           "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "truna",
+      "name": "Truna",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "deepresearch-bench-ii",
+          "benchmark_name": "DeepResearch Bench II",
+          "area": "rag",
+          "score": 62.69,
+          "normalized_pct": 62.69,
+          "unit": "%",
+          "metric_label": "DRB-II Total Score (%)",
+          "model_display": "Truna",
+          "model_id": null,
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_kind": "official-leaderboard"
         }
       ]
     },
@@ -54974,6 +58530,26 @@
       ]
     },
     {
+      "id": "xiaoyi-deepresearch-7-0",
+      "name": "Xiaoyi DeepResearch 7.0",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "deepresearch-bench-ii",
+          "benchmark_name": "DeepResearch Bench II",
+          "area": "rag",
+          "score": 66.29,
+          "normalized_pct": 66.29,
+          "unit": "%",
+          "metric_label": "DRB-II Total Score (%)",
+          "model_display": "Xiaoyi DeepResearch 7.0",
+          "model_id": null,
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
       "id": "xiyan-sql",
       "name": "XiYan-SQL",
       "benchmark_count": 1,
@@ -55006,8 +58582,8 @@
           "normalized_pct": 37.0,
           "unit": "",
           "metric_label": "Mean Judge (0–1)",
-          "model_display": "Qwen3.5-9B",
-          "model_id": "qwen3-5-9b",
+          "model_display": "XProvence (t=0.3)",
+          "model_id": null,
           "source": "https://arxiv.org/html/2611.35302v1",
           "source_kind": "benchmark-paper"
         }

@@ -18,7 +18,7 @@
 | **核心考察** | 在长达一年的演化移动应用世界中显式分离早期持久化记忆与当前设备应用状态，检验智能体何时该回忆历史、何时该复查设备或联合两者完成可执行 GUI 任务。 |
 | **评测维度** | `长期召回` · `状态更新` · `多模态记忆` · `记忆驱动行动` · `用户状态与个性化` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `确定性指标` · `可执行验证` · `LLM Judge` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2611.37136v1) · [📊 结构化结果 JSON](../data/results/r2-mobilememory.json) · [📚 引用 0](https://www.semanticscholar.org/paper/333537f6989e4d29d15fa466b402c506797070e5) |
-| **相关评测** | [AstroMemBench](astromembench.md) · [RoboLiveMem](robolivemem.md) · [MEMLENS](memlens.md) · [LongMemEval-V2](longmemeval-v2.md) |
+| **相关评测** | [AstroMemBench](astromembench.md) · [RoboLiveMem](robolivemem.md) · [MEMLENS](memlens.md) · [HEAMS](heams.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

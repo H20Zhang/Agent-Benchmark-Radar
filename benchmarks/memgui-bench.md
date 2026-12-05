@@ -16,7 +16,7 @@
 | **核心考察** | 移动端操作中的跨步骤保持、跨应用迁移、跨会话学习和失败恢复。 |
 | **评测维度** | `状态更新` · `记忆驱动行动` · `对话与长期历史` · `数据库与表格` · `多模态与 GUI` · `执行成功` · `轨迹质量` · `可执行验证` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2602.06075) · [💻 代码](https://github.com/lgy0404/MemGUI-Bench) · [📦 数据](https://huggingface.co/datasets/lgy0404/MemGUI-Bench) · [📊 结构化结果 JSON](../data/results/memgui-bench.json) · [📚 引用 27](https://www.semanticscholar.org/paper/5b037191c54cab52e9df3aadba62c140fdf4a51d) |
-| **相关评测** | [AstroMemBench](astromembench.md) · [MemoryDojo](memorydojo.md) · [EAL-Bench](eal-bench.md) · [R²-MobileMemory](r2-mobilememory.md) |
+| **相关评测** | [AstroMemBench](astromembench.md) · [MemoryDojo](memorydojo.md) · [EAL-Bench](eal-bench.md) · [CompAct-Bench](compact-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

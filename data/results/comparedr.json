@@ -1,11 +1,11 @@
 {
   "benchmark_id": "comparedr",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-04",
+  "verified_at": "2026-12-05",
   "extraction_source": "primary-paper",
   "comparability_notes": {
-    "zh": "主轨道提取自 CompareDR 表 3（40 道中英任务、9 个深度研究系统、1,099 条冻结人工复核标准，使用全部题内报告对与 GPT-5.5 medium 混合裁判）；辅助轨道提取表 4 的 80 对人工盲评偏好一致率（%）。",
-    "en": "Primary track extracted from CompareDR Table 3 (40 bilingual queries, 9 deep-research systems, 1,099 frozen criteria, GPT-5.5 medium hybrid evaluator); secondary track records Table 4 meta-evaluation human preference agreement (%) on 80 blinded report pairs."
+    "zh": "主轨道提取自 CompareDR 表 3（40 道中英任务、9 个深度研究系统、1,099 条冻结人工复核标准，使用全部题内报告对与 GPT-5.5 medium 混合裁判）；表 4 的 80 对人工盲评偏好一致率按裁判一致性严格分轨：同用 GPT-5.5 medium 的 3 种评测器列于表 4 主元评估辅轨，沿用异构源基准原生裁判（DRB-I 用 GPT-5.5、DRB-II/ResearchRubrics 用 Gemini 2.5 Pro）的 Source protocols 独立分轨。",
+    "en": "Primary track extracted from CompareDR Table 3 (40 bilingual queries, 9 deep-research systems, 1,099 frozen criteria, GPT-5.5 medium hybrid evaluator). Table 4 meta-evaluation human preference agreement (%) on 80 blinded report pairs is split by judge comparability: the 3 evaluators sharing GPT-5.5 medium are kept together, while heterogeneous Source protocols (GPT-5.5 medium on DRB-I; Gemini 2.5 Pro on DRB-II/ResearchRubrics) are isolated on a separate non-primary reference track."
   },
   "tracks": [
     {
@@ -152,12 +152,12 @@
       "track_id": "human-agreement-table4",
       "primary": false,
       "label": {
-        "zh": "表 4 辅轨 · 80 对人工盲评偏好一致率 (%)",
-        "en": "Table 4 Secondary · Human Preference Agreement on 80 Pairs (%)"
+        "zh": "表 4 辅轨 · 80 对人工盲评偏好一致率（同用 GPT-5.5 medium 裁判, %）",
+        "en": "Table 4 Secondary · Human Preference Agreement on 80 Pairs (Matched GPT-5.5 Medium Judge, %)"
       },
       "task": "Meta-evaluation of automated deep-research report evaluators against blinded three-class human preferences (A/tie/B).",
-      "split": "80 blinded human-annotated report pairs across 40 queries (Table 4)",
-      "protocol_version": "arXiv:2611.29549v1 · Table 4",
+      "split": "80 blinded human-annotated report pairs across 40 queries (Table 4, GPT-5.5 medium judge)",
+      "protocol_version": "arXiv:2611.29549v1 · Table 4 (GPT-5.5 medium)",
       "metric": {
         "id": "human-agreement",
         "family": "accuracy",
@@ -170,12 +170,12 @@
         ]
       },
       "conditions": {
-        "zh": "表4：80 对盲评人工标注报告对上的三分类严格一致率（%），对比 Hybrid framework、Direct、OpenRS 与 Source protocols。",
-        "en": "Table 4: strict three-class agreement (%) with blinded human preferences on 80 report pairs comparing Hybrid framework, Direct, OpenRS, and Source protocols."
+        "zh": "表4：80 对盲评人工标注报告对上的三分类严格一致率（%），仅对比共享 GPT-5.5 medium 裁判的 Hybrid framework、Direct 与 OpenRS；异构源协议（Source protocols）分列独立参考轨。",
+        "en": "Table 4: strict three-class agreement (%) with blinded human preferences on 80 report pairs comparing the three evaluators sharing GPT-5.5 medium (Hybrid framework, Direct, OpenRS); heterogeneous Source protocols are placed on a separate reference track."
       },
       "comparability_notes": {
-        "zh": "Hybrid、Direct 与 OpenRS 均采用 GPT-5.5 medium，Source protocols 沿用各源基准原始裁判配置。",
-        "en": "Hybrid, Direct, and OpenRS share GPT-5.5 medium; Source protocols retain each source benchmark's native judge setup."
+        "zh": "三条记录均使用相同 GPT-5.5 medium 裁判与相同 80 对报告；采用源基准原生异构裁判的 Source protocols 不与此轨混排。",
+        "en": "All three entries share GPT-5.5 medium and the exact 80 pairs; Source protocols using heterogeneous native judges are separated."
       },
       "entries": [
         {
@@ -213,7 +213,39 @@
           "source_locator": "Table 4",
           "source_kind": "benchmark-paper",
           "model_id": "gpt-5-5"
-        },
+        }
+      ]
+    },
+    {
+      "track_id": "human-agreement-source-native-table4",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · 源基准原生协议人工偏好一致率（异构裁判对照, %）",
+        "en": "Table 4 Secondary · Source-Native Protocols Human Agreement (Heterogeneous Judges Reference, %)"
+      },
+      "task": "Reference meta-evaluation of source-native benchmark evaluators (DRB-I, DRB-II, ResearchRubrics) on the 80 blinded CompareDR pairs.",
+      "split": "80 blinded human-annotated report pairs (Table 4; source-native judges per query provenance)",
+      "protocol_version": "arXiv:2611.29549v1 · Table 4 & Appendix B (Source protocols)",
+      "metric": {
+        "id": "human-agreement",
+        "family": "accuracy",
+        "label": "Agreement (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4与附录B：按题目来源沿用各源基准原生裁判与评分协议（DRB-I 6 题用 GPT-5.5 medium，DRB-II 22 题与 ResearchRubrics 12 题用 Gemini 2.5 Pro 且输出上限不同）；因裁判模型与评分范式均不统一，与 GPT-5.5 medium 统一评测轨严格分列。",
+        "en": "Table 4 & Appendix B: retains each source benchmark's native protocol and judge by query provenance (GPT-5.5 medium for 6 DRB-I queries; Gemini 2.5 Pro with differing output ceilings for 22 DRB-II and 12 ResearchRubrics queries); isolated from the unified GPT-5.5 medium evaluator track."
+      },
+      "comparability_notes": {
+        "zh": "跨源异构裁判参考基线，不与统一 GPT-5.5 medium 评测器混排。",
+        "en": "Heterogeneous cross-benchmark reference baseline; not pooled with the unified GPT-5.5 medium evaluator track."
+      },
+      "entries": [
         {
           "id": "cdr-meta-4",
           "method": "Source protocols (DRB-I/II/ResearchRubrics)",
@@ -222,7 +254,7 @@
           "score": 63.75,
           "date": "2026-11-22",
           "source": "https://arxiv.org/html/2611.29549v1",
-          "source_locator": "Table 4",
+          "source_locator": "Table 4; Appendix B",
           "source_kind": "benchmark-paper",
           "model_id": null
         }

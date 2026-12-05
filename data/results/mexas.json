@@ -1,11 +1,11 @@
 {
   "benchmark_id": "mexas",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-04",
+  "verified_at": "2026-12-05",
   "extraction_source": "primary-paper",
   "comparability_notes": {
-    "zh": "提取自 MExAS 原文表 12（10 个语料任务 × 各 10 份随机 50% 子语料 = 100 次离线沙箱运行）；同时在辅助轨道记录表 2 的成本–精确率–召回率对照（50% 抽样对比穷尽基线）。",
-    "en": "Extracted from MExAS Table 12 (10 tasks × 10 random 50% corpora = 100 offline sandbox runs per agent); Table 2 cost-vs-recall comparison on the 50% sample is kept on a secondary track."
+    "zh": "提取自 MExAS 原文表 12（全部 10 个语料任务 × 各 10 份随机 50% 子语料 = 100 次离线沙箱运行的宏平均 F1）；表 2 的穷尽代理成本–召回对照（50% 抽样）因缺少 F1 列且含脚手架与成本差异，仅在评测笔记中文字说明而不混入主轨道。",
+    "en": "Extracted from MExAS Table 12 (all 10 tasks × 10 random 50% corpora = 100 isolated offline sandbox runs per agent, reporting macro-averaged F1); Table 2 cost-vs-recall comparison against the exhaustive baseline is discussed in the benchmark note rather than pooled into this track."
   },
   "tracks": [
     {

@@ -18,7 +18,7 @@
 | **核心考察** | 考察英语和中文智能体对持续变化网络知识的广度搜索与多步推理。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `迭代式搜索` · `实时与变化语料` · `网页与实时搜索` · `代码与研究仓库` · `回答质量` · `检索质量` · `LLM Judge` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2606.13120) · [📦 数据](https://huggingface.co/datasets/Krystalan/EvoBrowseComp) · [📊 结构化结果 JSON](../data/results/evobrowsecomp.json) · [📚 引用 6](https://www.semanticscholar.org/paper/8124c517b2796aa05341ba452e8964cd9c5e274d) |
-| **相关评测** | [MERRIN](merrin.md) · [LiveBrowseComp](livebrowsecomp.md) · [MC-Search](mc-search.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) |
+| **相关评测** | [MERRIN](merrin.md) · [LiveBrowseComp](livebrowsecomp.md) · [MC-Search](mc-search.md) · [DeepResearch Bench II](deepresearch-bench-ii.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

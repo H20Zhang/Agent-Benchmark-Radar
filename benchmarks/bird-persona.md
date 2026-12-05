@@ -18,7 +18,7 @@
 | **核心考察** | 在 1,534 项对齐 SQL 与 pandas 参考实现的 BIRD-Python 任务上扩展新手/专家用户画像改写、三类 Schema 表示与 8 维查询结构复杂度的跨范式分析代码诊断基准。 |
 | **评测维度** | `Text-to-SQL` · `数据代码生成` · `业务语义与交付` · `数据库与表格` · `执行成功` · `鲁棒性与安全` · `可执行验证` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2611.28542v1) · [📊 结构化结果 JSON](../data/results/bird-persona.json) · [📚 引用 0](https://www.semanticscholar.org/paper/4e2895548b3aea2b06dc48facd812f63a3fdcd63) |
-| **相关评测** | [BIRD-FanOut & GrainTraps](bird-fanout-graintraps.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [DDR-Bench](ddr-bench.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) |
+| **相关评测** | [BIRD-FanOut & GrainTraps](bird-fanout-graintraps.md) · [CAT-BIRD & CAT-Spider](cat-bird-spider.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [DDR-Bench](ddr-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

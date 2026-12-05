@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🏛️ Foundation · `2023-09†` |
 | **Core Focus** | Decomposes retrieval-augmented generation into noise robustness, negative rejection, information integration, and counterfactual robustness. |
 | **Evaluation Facets** | `Relevance and recall` · `Reliability and robustness` · `Answer quality` · `Retrieval quality` · `Robustness and safety` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2309.01431) · [📊 Results JSON](../data/results/rgb.json) · [📚 Citations: 789](https://www.semanticscholar.org/paper/28e2ecb4183ebc0eec504b12dddc677f8aef8745) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2309.01431) · [📊 Results JSON](../data/results/rgb.json) · [📚 Citations: 790](https://www.semanticscholar.org/paper/28e2ecb4183ebc0eec504b12dddc677f8aef8745) |
 | **Related Benchmarks** | [T²-RAGBench](t2-ragbench.en.md) · [LeakDojo](leakdojo.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [BEIR](beir.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

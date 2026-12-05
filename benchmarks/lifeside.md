@@ -16,7 +16,7 @@
 | **核心考察** | 跨会话记忆、用户理解、隐私控制，以及情绪与环境的互动。 |
 | **评测维度** | `状态更新` · `权限与治理` · `对话与长期历史` · `代码与研究仓库` · `鲁棒性与安全` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2606.04660) · [📊 结构化结果 JSON](../data/results/lifeside.json) · [📚 引用 3](https://www.semanticscholar.org/paper/4811050bc98910b84c48ee2092f959e70528de73) |
-| **相关评测** | [EAL-Bench](eal-bench.md) · [MemoryAgentBench](memoryagentbench.md) · [MemTrapBench](memtrapbench.md) · [AstroMemBench](astromembench.md) |
+| **相关评测** | [HEAMS](heams.md) · [EAL-Bench](eal-bench.md) · [MemoryAgentBench](memoryagentbench.md) · [MemTrapBench](memtrapbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -16,7 +16,7 @@
 | **Core Focus** | Evaluates general information-seeking assistants on human-authored stable and live web queries with structured answers and complete human search trajectories. |
 | **Evaluation Facets** | `Reasoning-intensive retrieval` · `Iterative agentic search` · `Live and evolving corpora` · `Trajectory diagnosis` · `Web and live search` · `Databases and tables` · `Multi-source and heterogeneous data` · `Answer quality` · `Trajectory quality` · `Deterministic metric` · `Human evaluation` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.08543) · [💻 Code](https://github.com/RUC-NLPIR/GISA) · [📦 Data](https://huggingface.co/datasets/RUC-NLPIR/GISA) · [📊 Results JSON](../data/results/gisa.json) · [📚 Citations: 7](https://www.semanticscholar.org/paper/85dbc02766ab1e47b63a4422e5392694fe31e49f) |
-| **Related Benchmarks** | [MERRIN](merrin.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [MC-Search](mc-search.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
+| **Related Benchmarks** | [MERRIN](merrin.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [W2T-Bench](w2t-bench.en.md) · [MC-Search](mc-search.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

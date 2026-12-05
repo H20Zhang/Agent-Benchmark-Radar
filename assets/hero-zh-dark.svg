@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="hero-zh-dark-title hero-zh-dark-desc">
   <title id="hero-zh-dark-title">Agent Benchmark Radar — 双语实证评测基准雷达</title>
-  <desc id="hero-zh-dark-desc">收录 175 个基准，覆盖 Agent Memory、RAG / 检索与 Data Agent，提供 350 篇双语解读，发现扫描日期 2026-12-04。</desc>
+  <desc id="hero-zh-dark-desc">收录 185 个基准，覆盖 Agent Memory、RAG / 检索与 Data Agent，提供 370 篇双语解读，发现扫描日期 2026-12-05。</desc>
   <defs>
     <clipPath id="hero-zh-dark-clip">
       <rect x="0.5" y="0.5" width="1199" height="259" rx="14"/>
@@ -62,9 +62,9 @@
       <circle cx="0" cy="0" r="4" fill="#38BDF8"/>
 
       <!-- Subtle axis labels -->
-      <text x="-76" y="-82" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" text-anchor="middle">MEM · 63</text>
-      <text x="94" y="-56" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" text-anchor="middle">RAG · 64</text>
-      <text x="58" y="88" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" text-anchor="middle">DATA · 48</text>
+      <text x="-76" y="-82" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" text-anchor="middle">MEM · 65</text>
+      <text x="94" y="-56" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" text-anchor="middle">RAG · 67</text>
+      <text x="58" y="88" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" text-anchor="middle">DATA · 53</text>
     </g>
 
     <!-- Eyebrow pill -->
@@ -85,7 +85,7 @@
     <g transform="translate(44, 174)">
       <rect x="0" y="0" width="176" height="54" rx="10" fill="#161B22" fill-opacity="0.9" stroke="#30363D" stroke-width="1"/>
       <rect x="1" y="11" width="3.5" height="32" rx="1.75" fill="#818CF8"/>
-      <text x="16" y="26" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">175</text>
+      <text x="16" y="26" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">185</text>
       <text x="16" y="44" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500">收录基准</text>
     </g>
     <g transform="translate(232, 174)">
@@ -97,13 +97,13 @@
     <g transform="translate(466, 174)">
       <rect x="0" y="0" width="184" height="54" rx="10" fill="#161B22" fill-opacity="0.9" stroke="#30363D" stroke-width="1"/>
       <rect x="1" y="11" width="3.5" height="32" rx="1.75" fill="#FBBF24"/>
-      <text x="16" y="26" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">350</text>
+      <text x="16" y="26" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">370</text>
       <text x="16" y="44" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500">篇双语解读</text>
     </g>
     <g transform="translate(662, 174)">
       <rect x="0" y="0" width="196" height="54" rx="10" fill="#161B22" fill-opacity="0.9" stroke="#30363D" stroke-width="1"/>
       <rect x="1" y="11" width="3.5" height="32" rx="1.75" fill="#38BDF8"/>
-      <text x="16" y="26" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">2026-12-04</text>
+      <text x="16" y="26" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">2026-12-05</text>
       <text x="16" y="44" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500">发现扫描</text>
     </g>
   </g>

@@ -15,8 +15,8 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-02-11` |
 | **核心考察** | 在后续问题省略旧约束时，评测智能体持续应用潜在用户约束的能力。 |
 | **评测维度** | `长期召回` · `用户状态与个性化` · `对话与长期历史` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.1150/) · [💻 代码](https://github.com/xjtuleeyf/Locomo-Plus) · [📊 结构化结果 JSON](../data/results/locomo-plus.json) · [📚 引用 32](https://www.semanticscholar.org/paper/301809842a80f6231a8d00883f92290b62e65d97) |
-| **相关评测** | [InMind](inmind.md) · [MemoryArena](memoryarena.md) · [PerMemSafe](permemsafe.md) · [ImplicitMemBench](implicitmembench.md) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.1150/) · [💻 代码](https://github.com/xjtuleeyf/Locomo-Plus) · [📊 结构化结果 JSON](../data/results/locomo-plus.json) · [📚 引用 33](https://www.semanticscholar.org/paper/301809842a80f6231a8d00883f92290b62e65d97) |
+| **相关评测** | [HEAMS](heams.md) · [InMind](inmind.md) · [MemoryArena](memoryarena.md) · [PerMemSafe](permemsafe.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

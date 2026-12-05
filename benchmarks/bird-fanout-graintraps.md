@@ -18,7 +18,7 @@
 | **核心考察** | 面向 Text-to-SQL 连接扇出重复计数与六类粒度陷阱的双评测套件（BIRD-FanOut 486 题 + GrainTraps 59 题）及数据落地粒度审计框架，系统对比 7 种数据证据臂。 |
 | **评测维度** | `Text-to-SQL` · `数据理解与探索` · `业务语义与交付` · `数据库与表格` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` · `LLM Judge` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2611.29009v2) · [💻 代码](https://github.com/ahmed-mahran/misqal) · [📊 结构化结果 JSON](../data/results/bird-fanout-graintraps.json) · [📚 引用 0](https://www.semanticscholar.org/paper/a13501e40a098a8c76fd3bb925eb7ebaa85af3b7) |
-| **相关评测** | [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [LOCuST](locust.md) · [Spider 2.0](spider-2.md) · [DDR-Bench](ddr-bench.md) |
+| **相关评测** | [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [LOCuST](locust.md) · [CAT-BIRD & CAT-Spider](cat-bird-spider.md) · [Spider 2.0](spider-2.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

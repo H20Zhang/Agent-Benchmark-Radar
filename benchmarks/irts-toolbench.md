@@ -16,7 +16,7 @@
 | **核心考察** | 在异步、缺失且采样频率不一的非规则时间序列上选择工具并完成可核验问答。 |
 | **评测维度** | `端到端分析` · `回答质量` · `确定性指标` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2606.15107) · [💻 代码](https://github.com/SanhornC/IRTS-ToolBench) · [📊 结构化结果 JSON](../data/results/irts-toolbench.json) · [📚 引用 2](https://www.semanticscholar.org/paper/db7f79b56c8dbb846510867063c07a20bdd29b23) |
-| **相关评测** | [DA-Code](da-code.md) · [DataClawBench](dataclawbench.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [StatABench](statabench.md) |
+| **相关评测** | [DA-Code](da-code.md) · [DataClawBench](dataclawbench.md) · [HEP-Ex-Bench](hep-ex-bench.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

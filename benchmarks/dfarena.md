@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-02` |
 | **核心考察** | 跨四个 DataFrame 后端（pandas、Polars、Ibis、PySpark）与三种需求澄清模式（Direct、Interactive、Clarified）的容器化数据编程智能体评测框架。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `数据工程与 Warehouse` · `数据库与表格` · `代码与研究仓库` · `执行成功` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.04701v1) · [💻 代码](https://github.com/luweizheng/dfArena) · [📊 结构化结果 JSON](../data/results/dfarena.json) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.04701v1) · [💻 代码](https://github.com/luweizheng/dfArena) · [📊 结构化结果 JSON](../data/results/dfarena.json) · [📚 引用 0](https://www.semanticscholar.org/paper/e6ffe1e77d7ed1ad5fa2598ae45030d0447cccf7) |
 | **相关评测** | [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [DA-Code](da-code.md) · [KramaBench](kramabench.md) · [DataTrace](datatrace.md) |
 <!-- BENCHMARK-CARD:END -->
 

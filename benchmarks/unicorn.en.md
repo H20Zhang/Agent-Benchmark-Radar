@@ -28,7 +28,7 @@
   <img alt="UniCoRn primary-track score comparison chart (Mean Judge (0–1))" src="../assets/charts/unicorn-light.svg" width="100%" />
 </picture>
 
-<sub>Mean Judge (0–1) · 23 recorded entries · 2 backbone models · Best recorded: 0.63 (Comp-H (t=0.2) / Qwen3.5-9B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/unicorn.json)</sub>
+<sub>Mean Judge (0–1) · 29 recorded entries · 1 backbone model · Best recorded: 0.63 (Comp-H (t=0.2)) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/unicorn.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

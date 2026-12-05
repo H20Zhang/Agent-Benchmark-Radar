@@ -1,0 +1,472 @@
+{
+  "benchmark_id": "deepresearch-bench-ii",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "官方排行榜已于 2026 年 8–10 月将 DeepResearch Bench II 默认裁判从原论文的 Gemini 2.5 Pro 迁移至 GPT-5.5 文本裁判（并暂时剔除存在问题的第 112、114 题，仅在剩余 130 题上评测）。主轨道记录现行官方 GPT-5.5 文本裁判排行榜（14 个系统），历史 Gemini 2.5 Pro 裁判排行榜（19 个系统，含原论文 v1/v3 表 3 全部 8 个系统）完整保留在独立非主轨道中，严禁跨裁判混排。",
+    "en": "In Aug–Oct 2026, the official DeepResearch Bench II leaderboard migrated its default evaluator from Gemini 2.5 Pro to a strict text-only GPT-5.5 judge (temporarily excluding Tasks 112 and 114, scoring over the remaining 130 active tasks). The primary track records the current official GPT-5.5 leaderboard (14 systems), while the historical Gemini 2.5 Pro leaderboard (19 systems, including all 8 original paper v1/v3 Table 3 baselines verbatim) is kept strictly separate."
+  },
+  "tracks": [
+    {
+      "track_id": "official-leaderboard-gpt55-eval",
+      "primary": true,
+      "label": {
+        "zh": "官方排行榜（GPT-5.5 文本裁判）· DRB-II 总分 (%)",
+        "en": "Official Leaderboard (GPT-5.5 Text-Only Judge) · DRB-II Total Score (%)"
+      },
+      "task": "Evaluate long-form deep research reports against fine-grained binary rubrics extracted from expert review articles across Information Recall, Analysis, and Presentation.",
+      "split": "130 active bilingual tasks (Tasks 112 & 114 excluded); official live GPT-5.5 text-only eval (data_drb2/leaderboard.csv, 2026-12-03)",
+      "protocol_version": "official-leaderboard-2026-12-05-drb2-gpt-5.5-text-only",
+      "metric": {
+        "id": "rubric-pass-rate",
+        "family": "score",
+        "label": "DRB-II Total Score (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方 Hugging Face Space（muset-ai/DeepResearch-Bench-Leaderboard，data_drb2/leaderboard.csv）：严格纯文本 GPT-5.5 裁判（忽略 DOCX 内嵌图片、剔除纯 PDF 报告），每批 50 条细则三值打分（1/0/-1，引用封禁源文章记 -1）；因第 112、114 题暂时剔除，按其余 130 题有效结果平均（其中 10 个系统 valid_tasks=130，4 个早期系统因纯 PDF 报告剔除为 125–129 题）。",
+        "en": "Official Hugging Face Space (muset-ai/DeepResearch-Bench-Leaderboard, data_drb2/leaderboard.csv): strict text-only GPT-5.5 judge (DOCX embedded images ignored; PDF-only reports excluded), 50-rubric batches with 3-way scoring (1/0/-1, penalizing citations of blocked source articles); Tasks 112 and 114 temporarily excluded, averaged over each system's valid tasks among the remaining 130 (10 systems have 130 valid tasks; 4 legacy systems have 125–129 due to PDF-only exclusions)."
+      },
+      "comparability_notes": {
+        "zh": "所有 14 个系统由维护者统一以 GPT-5.5 文本裁判复核，但各商业/自研深度研究系统的检索后端、成本预算与源文章封禁执行严格度不同，且 4 个早期系统有效题数为 125–129（而非 130）。",
+        "en": "All 14 systems are verified by the maintainers under the GPT-5.5 text-only judge, though commercial/custom DRA search backends, compute budgets, and blocked-source enforcement differ, and 4 legacy systems have 125–129 valid tasks rather than 130."
+      },
+      "entries": [
+        {
+          "id": "drb2-gpt55-tersemind",
+          "method": "TerseMind DeepResearch",
+          "model": "TerseMind DeepResearch",
+          "score": 68.77,
+          "date": "2026-11-12",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard.csv",
+          "model_id": null,
+          "method_name": "TerseMind DeepResearch",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-gpt55-infini-ai",
+          "method": "Infini-AI DeepResearch",
+          "model": "Infini-AI DeepResearch",
+          "score": 67.24,
+          "date": "2026-12-03",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard.csv",
+          "model_id": null,
+          "method_name": "Infini-AI DeepResearch",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-gpt55-xiaoyi-7",
+          "method": "Xiaoyi DeepResearch 7.0",
+          "model": "Xiaoyi DeepResearch 7.0",
+          "score": 66.29,
+          "date": "2026-11-13",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard.csv",
+          "model_id": null,
+          "method_name": "Xiaoyi DeepResearch 7.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-gpt55-dumate",
+          "method": "DuMate-DeepResearch",
+          "model": "DuMate-DeepResearch",
+          "score": 63.29,
+          "date": "2026-11-10",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard.csv",
+          "model_id": null,
+          "method_name": "DuMate-DeepResearch",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-gpt55-truna",
+          "method": "Truna",
+          "model": "Truna",
+          "score": 62.69,
+          "date": "2026-11-09",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard.csv",
+          "model_id": null,
+          "method_name": "Truna",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-gpt55-beane-harness",
+          "method": "Beane Harness by Jatin Hans",
+          "model": "Beane Harness by Jatin Hans",
+          "score": 60.52,
+          "date": "2026-10-28",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard.csv",
+          "model_id": null,
+          "method_name": "Beane Harness by Jatin Hans",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-gpt55-jd-joywork",
+          "method": "JD JoyWork",
+          "model": "JD JoyWork",
+          "score": 59.28,
+          "date": "2026-11-13",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard.csv",
+          "model_id": null,
+          "method_name": "JD JoyWork",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-gpt55-ath-voicepica",
+          "method": "ATH-Voicepica-DeepResearch",
+          "model": "ATH-Voicepica-DeepResearch",
+          "score": 57.59,
+          "date": "2026-10-24",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard.csv",
+          "model_id": null,
+          "method_name": "ATH-Voicepica-DeepResearch",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-gpt55-deep-cove-pro",
+          "method": "deep-cove-research-pro",
+          "model": "deep-cove-research-pro",
+          "score": 57.02,
+          "date": "2026-10-24",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard.csv",
+          "model_id": null,
+          "method_name": "deep-cove-research-pro",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-gpt55-gpt-o3-dr",
+          "method": "GPT-o3 Deep Research",
+          "model": "o3",
+          "score": 43.12,
+          "date": "2026-10-24",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard.csv",
+          "model_id": "o3",
+          "method_name": "Deep Research",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-gpt55-gemini-3-pro-dr",
+          "method": "Gemini 3 Pro Deep Research",
+          "model": "Gemini 3 Pro",
+          "score": 41.52,
+          "date": "2026-10-24",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard.csv",
+          "model_id": "gemini-3-pro",
+          "method_name": "Deep Research",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-gpt55-gemini-2-5-pro-dr",
+          "method": "Gemini 2.5 Pro Deep Research",
+          "model": "Gemini 2.5 Pro",
+          "score": 39.89,
+          "date": "2026-10-24",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard.csv",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Deep Research",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-gpt55-doubao-dr",
+          "method": "Doubao Deep Research",
+          "model": "Doubao Deep Research",
+          "score": 37.26,
+          "date": "2026-10-24",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard.csv",
+          "model_id": null,
+          "method_name": "Doubao Deep Research",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-gpt55-perplexity",
+          "method": "Perplexity Research",
+          "model": "Perplexity Research",
+          "score": 33.57,
+          "date": "2026-10-24",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard.csv",
+          "model_id": null,
+          "method_name": "Perplexity Research",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "official-leaderboard-gemini25-historical",
+      "primary": false,
+      "label": {
+        "zh": "历史官方排行榜（Gemini-2.5-Pro 裁判）· 全部 132 题总分 (%)",
+        "en": "Historical Official Leaderboard (Gemini-2.5-Pro Judge) · Full 132 Tasks (%)"
+      },
+      "task": "Evaluate long-form deep research reports across all 132 tasks and 9,430 expert-refined rubrics under the original Gemini-2.5-Pro multimodal judge.",
+      "split": "All 132 bilingual tasks / 9,430 rubrics; historical Gemini-2.5-Pro eval (data_drb2/leaderboard_gemini25.csv; includes all 8 Paper Table 3 baselines verbatim)",
+      "protocol_version": "official-leaderboard-historical-drb2-gemini-2.5-pro-judge",
+      "metric": {
+        "id": "rubric-pass-rate",
+        "family": "score",
+        "label": "DRB-II Total Score (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "原论文 v1/v3 表 3 与官方历史榜（data_drb2/leaderboard_gemini25.csv）：全部 132 题（中英文各 66 题、22 领域）、9,430 条细粒度二元细则，采用 Gemini-2.5-Pro 裁判按每批 50 条评分（支持 PDF/DOCX/Markdown/HTML 输入）；现已冻结为历史视图，不可与主轨道 GPT-5.5 文本裁判分数混排。",
+        "en": "Original paper v1/v3 Table 3 and historical official leaderboard (data_drb2/leaderboard_gemini25.csv): all 132 tasks (66 EN, 66 ZH; 22 domains) and 9,430 fine-grained binary rubrics scored by Gemini-2.5-Pro in 50-rubric batches (supporting PDF/DOCX/Markdown/HTML); now frozen as a historical view and must not be pooled with GPT-5.5 scores."
+      },
+      "comparability_notes": {
+        "zh": "后 8 个基线与 arXiv:2601.08536v1/v3 表 3 逐字一致，前 11 个为 2026 年 2–10 月官方历史榜新增提交；源文章泄露率在原论文 8 系统中均值为 3.64%（0.24%–13.20%）。",
+        "en": "The bottom 8 baselines match arXiv:2601.08536v1/v3 Table 3 verbatim, with 11 subsequent official submissions prior to the Oct 2026 judge migration; paper Table 10 reports 0.24%–13.20% source-article leakage (mean 3.64%) across the 8 initial systems."
+      },
+      "entries": [
+        {
+          "id": "drb2-g25-ai21",
+          "method": "AI21-DeepResearch",
+          "model": "AI21-DeepResearch",
+          "score": 64.38,
+          "date": "2026-10-11",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv",
+          "model_id": null,
+          "method_name": "AI21-DeepResearch",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-dalpha",
+          "method": "Dalpha DeepResearch",
+          "model": "Dalpha DeepResearch",
+          "score": 61.01,
+          "date": "2026-10-11",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv",
+          "model_id": null,
+          "method_name": "Dalpha DeepResearch",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-whalecloud",
+          "method": "WhaleCloud-DocChain",
+          "model": "WhaleCloud-DocChain",
+          "score": 60.94,
+          "date": "2026-10-11",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv",
+          "model_id": null,
+          "method_name": "WhaleCloud-DocChain",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-iflow",
+          "method": "iFlow-Researcher",
+          "model": "iFlow-Researcher",
+          "score": 59.91,
+          "date": "2026-10-11",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv",
+          "model_id": null,
+          "method_name": "iFlow-Researcher",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-xiaoyi-6",
+          "method": "Xiaoyi DeepResearch 6.0",
+          "model": "Xiaoyi DeepResearch 6.0",
+          "score": 58.72,
+          "date": "2026-10-11",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv",
+          "model_id": null,
+          "method_name": "Xiaoyi DeepResearch 6.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-hermes-ultra",
+          "method": "Hermes Ultra",
+          "model": "Hermes Ultra",
+          "score": 55.64,
+          "date": "2026-10-11",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv",
+          "model_id": null,
+          "method_name": "Hermes Ultra",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-octen",
+          "method": "Octen Deep Research",
+          "model": "Octen Deep Research",
+          "score": 55.58,
+          "date": "2026-10-11",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv",
+          "model_id": null,
+          "method_name": "Octen Deep Research",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-cmcc",
+          "method": "CMCC-DeepInsight",
+          "model": "CMCC-DeepInsight",
+          "score": 55.39,
+          "date": "2026-10-11",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv",
+          "model_id": null,
+          "method_name": "CMCC-DeepInsight",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-gtht",
+          "method": "GTHT-DeepResearch",
+          "model": "GTHT-DeepResearch",
+          "score": 54.72,
+          "date": "2026-10-11",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv",
+          "model_id": null,
+          "method_name": "GTHT-DeepResearch",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-nvidia-aiq",
+          "method": "nvidia-aiq (Nemotron 3, Opus 4.6)",
+          "model": "nvidia-aiq multi-model ensemble",
+          "score": 54.5,
+          "date": "2026-10-11",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv",
+          "model_id": null,
+          "method_name": "nvidia-aiq (Nemotron 3, Opus 4.6)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-hermes-agent",
+          "method": "Hermes Agent",
+          "model": "Hermes Agent",
+          "score": 51.88,
+          "date": "2026-10-11",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv",
+          "model_id": null,
+          "method_name": "Hermes Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-openai-o3",
+          "method": "OpenAI Deep Research · GPT-o3",
+          "model": "o3",
+          "score": 45.4,
+          "date": "2026-01-13",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv; arXiv:2601.08536v1 Table 3",
+          "model_id": "o3",
+          "method_name": "OpenAI Deep Research",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-gemini-3-pro",
+          "method": "Gemini-3-Pro Deep Research",
+          "model": "Gemini 3 Pro",
+          "score": 44.6,
+          "date": "2026-01-13",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv; arXiv:2601.08536v1 Table 3",
+          "model_id": "gemini-3-pro",
+          "method_name": "Deep Research",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-gemini-2-5-pro",
+          "method": "Gemini-2.5-Pro Deep Research",
+          "model": "Gemini 2.5 Pro",
+          "score": 41.98,
+          "date": "2026-01-13",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv; arXiv:2601.08536v1 Table 3",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Deep Research",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-doubao",
+          "method": "Doubao Deep Research",
+          "model": "Doubao Deep Research",
+          "score": 40.99,
+          "date": "2026-01-13",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv; arXiv:2601.08536v1 Table 3",
+          "model_id": null,
+          "method_name": "Doubao Deep Research",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-qwen3-max",
+          "method": "Qwen3-Max Deep Research",
+          "model": "Qwen3-Max",
+          "score": 39.25,
+          "date": "2026-01-13",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv; arXiv:2601.08536v1 Table 3",
+          "model_id": "qwen3-max",
+          "method_name": "Deep Research",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-grok",
+          "method": "Grok Deep Search",
+          "model": "Grok Deep Search",
+          "score": 39.23,
+          "date": "2026-01-13",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv; arXiv:2601.08536v1 Table 3",
+          "model_id": null,
+          "method_name": "Grok Deep Search",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-perplexity",
+          "method": "Perplexity Research",
+          "model": "Perplexity Research",
+          "score": 38.58,
+          "date": "2026-01-13",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv; arXiv:2601.08536v1 Table 3",
+          "model_id": null,
+          "method_name": "Perplexity Research",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "drb2-g25-tongyi",
+          "method": "Tongyi Deep Research",
+          "model": "Tongyi Deep Research",
+          "score": 29.89,
+          "date": "2026-01-13",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard_gemini25.csv; arXiv:2601.08536v1 Table 3",
+          "model_id": null,
+          "method_name": "Tongyi Deep Research",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

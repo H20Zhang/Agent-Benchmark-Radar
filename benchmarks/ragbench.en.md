@@ -16,7 +16,7 @@
 | **Core Focus** | A large-scale labeled benchmark for explainable evaluation of RAG systems across industry-oriented domains. |
 | **Evaluation Facets** | `Relevance and recall` · `Answer quality` · `Retrieval quality` · `LLM judge` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2407.11005) · [📦 Data](https://huggingface.co/datasets/rungalileo/ragbench) · [📊 Results JSON](../data/results/ragbench.json) · [📚 Citations: 172](https://www.semanticscholar.org/paper/1b0aba023d7aa5fb9853f9e942efb5c243dc1201) |
-| **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [MC-Search](mc-search.en.md) · [CompareDR](comparedr.en.md) |
+| **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [DeepResearch Bench II](deepresearch-bench-ii.en.md) · [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [MC-Search](mc-search.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

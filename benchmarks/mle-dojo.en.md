@@ -16,7 +16,7 @@
 | **Core Focus** | Provides Gym-style ML-engineering environments with iterative code execution, score feedback, and train/evaluation task splits. |
 | **Evaluation Facets** | `ML engineering` · `Conversation and long histories` · `Code and research workspaces` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Executable verification` · `Human evaluation` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2505.07782) · [💻 Code](https://github.com/MLE-Dojo/MLE-Dojo) · [📊 Results JSON](../data/results/mle-dojo.json) · [📚 Citations: 43](https://www.semanticscholar.org/paper/13b3a820b0d8cf00d20ce647761e736db5c9876c) |
-| **Related Benchmarks** | [DA-Code](da-code.en.md) · [DeltaML-Bench](deltaml-bench.en.md) · [DSGym](dsgym.en.md) · [TML-Bench](tml-bench.en.md) |
+| **Related Benchmarks** | [DA-Code](da-code.en.md) · [DeltaML-Bench](deltaml-bench.en.md) · [DSGym](dsgym.en.md) · [RecurSciBench](recurscibench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

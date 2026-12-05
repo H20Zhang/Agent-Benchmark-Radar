@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🧩 先驱 (Precursor) · `2022-05†` |
 | **核心考察** | 多次真人聊天之间的开放域长期记忆与前后自洽。 |
 | **评测维度** | `长期召回` · `记忆驱动行动` · `对话与长期历史` · `回答质量` · `检索质量` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2022.acl-long.356/) · [📊 结构化结果 JSON](../data/results/beyond-goldfish-memory.json) · [📚 引用 431](https://www.semanticscholar.org/paper/88064de690af282dbdf222774f03ff070b9df22b) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2022.acl-long.356/) · [📊 结构化结果 JSON](../data/results/beyond-goldfish-memory.json) · [📚 引用 432](https://www.semanticscholar.org/paper/88064de690af282dbdf222774f03ff070b9df22b) |
 | **相关评测** | [LongMemEval](longmemeval.md) · [LoCoMo](locomo.md) · [AMA-Bench](ama-bench.md) · [WorldMemArena](worldmemarena.md) |
 <!-- BENCHMARK-CARD:END -->
 

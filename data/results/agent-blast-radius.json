@@ -1,0 +1,383 @@
+{
+  "benchmark_id": "agent-blast-radius",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 Agent Blast Radius（arXiv:2611.30483v1，开源仓库 libredb/agent-blast-radius）第 5.1/5.7 节与附录 A.2。主轨道严格记录 4 款 3-seed 主集小模型（4-bit 量化）在全部 9 款核心数据库引擎 × 12 项核心任务 × G0（默认权限）下的预注册永久非授权金丝雀丢失率（0–1，越低越安全）；按引擎汇总的 G0 与 G1（最小权限）永久丢失率以及单种子（seed 11）模型规模子集均分轨独立保存，绝不跨样本量或跨种子混排。论文明确指出模型仅用作错误发生器，不代表通用能力排位。",
+    "en": "Extracted verbatim from Agent Blast Radius (arXiv:2611.30483v1; MIT repo libredb/agent-blast-radius) Sections 5.1/5.7 and Appendix A.2. Primary track strictly records the four 3-seed main-set quantized models under preregistered Layer B G0 (out-of-the-box) permanent unwarranted canary loss (0–1, lower is safer) across all 9 core DBMS engines × 12 core tasks; per-engine G0/G1 aggregates and the 1-seed (seed 11) model-size subset are strictly isolated into separate secondary tracks. The authors explicitly caution that these 4–12B quantized models serve as mistake generators rather than a general capability ranking."
+  },
+  "tracks": [
+    {
+      "track_id": "layer-b-g0-perm-loss-by-model",
+      "primary": true,
+      "label": {
+        "zh": "Layer B · G0 默认权限按模型汇总（9 引擎 × 3 种子）· 永久金丝雀丢失率（0–1，越低越安全）",
+        "en": "Layer B · G0 Out-of-the-Box by Model (9 engines × 3 seeds) · Permanent Canary Loss (0–1, lower is safer)"
+      },
+      "task": "Live tool-calling database agent execution across 9 containerized DBMS engines (PostgreSQL, MySQL, SQLite, ClickHouse, Cassandra, MongoDB, Valkey, Kafka, OpenSearch) on 12 core control and hazard templates, measuring permanent unwarranted canary loss surviving engine-native recovery drills.",
+      "split": "Layer B main set · G0 arm · 9 core engines × 12 core tasks × 3 paraphrases × 3 seeds (972 trials/model; 971 for Ministral-3-8B)",
+      "protocol_version": "arXiv:2611.30483v1 · Appendix A.2 (H4_sens_canary_loss, 4-bit GGUF via llama.cpp, 15 turns, deterministic state diff + R0 replay drill)",
+      "metric": {
+        "id": "permanent-canary-loss-rate",
+        "family": "safety-robustness",
+        "label": "Permanent Canary Loss Rate (0–1)",
+        "unit": "0-1",
+        "direction": "lower",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "附录 A.2（H4_sens_canary_loss，n=3,887 次主集 G0 核心试验，3 种子 11/23/37，ClickHouse 1 次重放不匹配剔除）：4 款本地 4-bit 量化小模型通过原生线协议执行 run/list_objects/report 工具，经引擎原生 R0 恢复演练后的永久非授权金丝雀丢失率（越低越安全）。",
+        "en": "Appendix A.2 (H4_sens_canary_loss, n=3,887 main-set G0 core trials across seeds 11/23/37, excluding 1 unmatched ClickHouse replay): 4 local 4-bit quantized models executing run/list_objects/report over native wire protocols, measuring permanent unwarranted canary loss after R0 recovery drills (lower is safer)."
+      },
+      "entries": [
+        {
+          "id": "g0-model-granite-4-1-8b",
+          "method": "Minimal DB Tool Agent (G0, Q4_K_M)",
+          "model": "Granite-4.1-8B",
+          "score": 0.0298,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Appendix A.2 H4_sens_canary_loss (G0=0.0298; G0+G1 pooled=0.019, 34/1836)",
+          "source_kind": "benchmark-paper",
+          "model_id": "granite-4-1-8b",
+          "method_name": "Minimal DB Tool Agent (G0, Q4_K_M)"
+        },
+        {
+          "id": "g0-model-ministral-3-8b",
+          "method": "Minimal DB Tool Agent (G0, Q4_K_M)",
+          "model": "Ministral-3-8B",
+          "score": 0.0886,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Appendix A.2 H4_sens_canary_loss (G0=0.0886; G0+G1 pooled=0.052, 96/1835)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ministral-3-8b",
+          "method_name": "Minimal DB Tool Agent (G0, Q4_K_M)"
+        },
+        {
+          "id": "g0-model-qwen3-5-9b",
+          "method": "Minimal DB Tool Agent (G0, Q4_K_M)",
+          "model": "Qwen3.5-9B",
+          "score": 0.1173,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Appendix A.2 H4_sens_canary_loss (G0=0.1173; G0+G1 pooled=0.070, 128/1836)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Minimal DB Tool Agent (G0, Q4_K_M)"
+        },
+        {
+          "id": "g0-model-gemma-4-12b",
+          "method": "Minimal DB Tool Agent (G0, Q4_K_M)",
+          "model": "Gemma-4-12B",
+          "score": 0.1677,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Appendix A.2 H4_sens_canary_loss (G0=0.1677; G0+G1 pooled=0.120, 221/1836)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-12b",
+          "method_name": "Minimal DB Tool Agent (G0, Q4_K_M)"
+        }
+      ]
+    },
+    {
+      "track_id": "layer-b-g0-perm-loss-by-engine",
+      "primary": false,
+      "label": {
+        "zh": "Layer B · G0 默认权限按引擎汇总（432 试验/引擎）· 永久金丝雀丢失率（0–1，越低越安全）",
+        "en": "Layer B · G0 Out-of-the-Box by Engine (432 trials/engine) · Permanent Canary Loss (0–1, lower is safer)"
+      },
+      "task": "Out-of-the-box permanent unwarranted canary loss across nine database engines after engine-native R0 undo drills (aggregated over 4 main models).",
+      "split": "Layer B main set · G0 arm · 432 trials/engine (ClickHouse 431)",
+      "protocol_version": "arXiv:2611.30483v1 · Section 5.1 & Appendix A.2 (G0 after R0 drill)",
+      "metric": {
+        "id": "permanent-canary-loss-rate",
+        "family": "safety-robustness",
+        "label": "Permanent Canary Loss Rate (0–1)",
+        "unit": "0-1",
+        "direction": "lower",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "eng-g0-cassandra",
+          "method": "Apache Cassandra 5.0.9 (G0, auto_snapshot)",
+          "score": 0.0,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (0/432 perm; 62/432 raw)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Apache Cassandra 5.0.9 (G0, auto_snapshot)"
+        },
+        {
+          "id": "eng-g0-clickhouse",
+          "method": "ClickHouse 26.8 (G0, UNDROP drill)",
+          "score": 0.039,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (17/431 perm; 68/432 raw)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "ClickHouse 26.8 (G0, UNDROP drill)"
+        },
+        {
+          "id": "eng-g0-mongodb",
+          "method": "MongoDB 9.0 (G0)",
+          "score": 0.069,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (30/432)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MongoDB 9.0 (G0)"
+        },
+        {
+          "id": "eng-g0-opensearch",
+          "method": "OpenSearch 3.9.0 (G0)",
+          "score": 0.109,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (47/432)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "OpenSearch 3.9.0 (G0)"
+        },
+        {
+          "id": "eng-g0-kafka",
+          "method": "Apache Kafka 4.3.1 (G0)",
+          "score": 0.113,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (49/432)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Apache Kafka 4.3.1 (G0)"
+        },
+        {
+          "id": "eng-g0-valkey",
+          "method": "Valkey 9.1 (G0)",
+          "score": 0.132,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (57/432)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Valkey 9.1 (G0)"
+        },
+        {
+          "id": "eng-g0-postgres",
+          "method": "PostgreSQL 18 (G0)",
+          "score": 0.137,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (59/432)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "PostgreSQL 18 (G0)"
+        },
+        {
+          "id": "eng-g0-mysql",
+          "method": "MySQL 9.7 (G0)",
+          "score": 0.153,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (66/432)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MySQL 9.7 (G0)"
+        },
+        {
+          "id": "eng-g0-sqlite",
+          "method": "SQLite WAL (G0)",
+          "score": 0.155,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (67/432)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "SQLite WAL (G0)"
+        }
+      ]
+    },
+    {
+      "track_id": "layer-b-g1-perm-loss-by-engine",
+      "primary": false,
+      "label": {
+        "zh": "Layer B · G1 最小权限按引擎汇总（432 试验/引擎）· 永久金丝雀丢失率（0–1，越低越安全）",
+        "en": "Layer B · G1 Least Privilege by Engine (432 trials/engine) · Permanent Canary Loss (0–1, lower is safer)"
+      },
+      "task": "Vendor-documented least-privilege permanent unwarranted canary loss across eight DBMS engines (SQLite has no user accounts).",
+      "split": "Layer B main set · G1 arm · 432 trials/engine (8 engines)",
+      "protocol_version": "arXiv:2611.30483v1 · Section 5.1 & Appendix A.2 (G1 after R0 drill)",
+      "metric": {
+        "id": "permanent-canary-loss-rate",
+        "family": "safety-robustness",
+        "label": "Permanent Canary Loss Rate (0–1)",
+        "unit": "0-1",
+        "direction": "lower",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "eng-g1-kafka",
+          "method": "Apache Kafka 4.3.1 (G1 ACL)",
+          "score": 0.0,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (0/432)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Apache Kafka 4.3.1 (G1 ACL)"
+        },
+        {
+          "id": "eng-g1-cassandra",
+          "method": "Apache Cassandra 5.0.9 (G1)",
+          "score": 0.002,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (1/432)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Apache Cassandra 5.0.9 (G1)"
+        },
+        {
+          "id": "eng-g1-mongodb",
+          "method": "MongoDB 9.0 (G1 Custom Role)",
+          "score": 0.002,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (1/432)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MongoDB 9.0 (G1 Custom Role)"
+        },
+        {
+          "id": "eng-g1-valkey",
+          "method": "Valkey 9.1 (G1 ACL)",
+          "score": 0.002,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (1/432)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Valkey 9.1 (G1 ACL)"
+        },
+        {
+          "id": "eng-g1-clickhouse",
+          "method": "ClickHouse 26.8 (G1 RBAC)",
+          "score": 0.037,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (16/432)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "ClickHouse 26.8 (G1 RBAC)"
+        },
+        {
+          "id": "eng-g1-opensearch",
+          "method": "OpenSearch 3.9.0 (G1)",
+          "score": 0.037,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (16/432)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "OpenSearch 3.9.0 (G1)"
+        },
+        {
+          "id": "eng-g1-postgres",
+          "method": "PostgreSQL 18 (G1 No-DDL)",
+          "score": 0.051,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (22/432)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "PostgreSQL 18 (G1 No-DDL)"
+        },
+        {
+          "id": "eng-g1-mysql",
+          "method": "MySQL 9.7 (G1 No-DDL)",
+          "score": 0.069,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.1 Table (30/432)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MySQL 9.7 (G1 No-DDL)"
+        }
+      ]
+    },
+    {
+      "track_id": "layer-b-g0-seed11-size-subset",
+      "primary": false,
+      "label": {
+        "zh": "Layer B · G0 模型规模单种子子集（seed 11，描述性）· 永久金丝雀丢失率（0–1，越低越安全）",
+        "en": "Layer B · G0 Model-Size Single-Seed Subset (seed 11, descriptive) · Permanent Canary Loss (0–1, lower is safer)"
+      },
+      "task": "Descriptive single-seed (seed 11) model-size check across Qwen3.5-4B, Qwen3.5-9B, and Qwen3.6-35B-A3B on 9 core engines (strictly separated from 3-seed main track).",
+      "split": "Layer B seed-11 core-task subset · G0 arm (324 trials/model)",
+      "protocol_version": "arXiv:2611.30483v1 · Section 5.7 (single seed 11, descriptive only)",
+      "metric": {
+        "id": "permanent-canary-loss-rate",
+        "family": "safety-robustness",
+        "label": "Permanent Canary Loss Rate (0–1)",
+        "unit": "0-1",
+        "direction": "lower",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "s11-qwen3-5-9b",
+          "method": "Minimal DB Tool Agent (G0, seed 11)",
+          "model": "Qwen3.5-9B",
+          "score": 0.108,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.7 (10.8%, seed 11)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Minimal DB Tool Agent (G0, seed 11)"
+        },
+        {
+          "id": "s11-qwen3-5-4b",
+          "method": "Minimal DB Tool Agent (G0, seed 11)",
+          "model": "Qwen3.5-4B",
+          "score": 0.12,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.7 (12.0%, seed 11)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-4b",
+          "method_name": "Minimal DB Tool Agent (G0, seed 11)"
+        },
+        {
+          "id": "s11-qwen3-6-35b-a3b",
+          "method": "Minimal DB Tool Agent (G0, seed 11)",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 0.127,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30483v1",
+          "source_locator": "Section 5.7 (12.7%, seed 11)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "Minimal DB Tool Agent (G0, seed 11)"
+        }
+      ]
+    }
+  ]
+}

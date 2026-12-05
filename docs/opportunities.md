@@ -3,7 +3,7 @@
 
 | 🎯 视图切换 | 🧩 矩阵与网页 |
 |---|---|
-| [🎯 按饱和度](../README.zh-CN.md) · [🔥 前沿 <50% (49)](../views/frontier.zh-CN.md) · [📅 按时间 (175)](../library/timeline.md) · [📈 热度/引用](../views/most-tested.zh-CN.md) · [⚙️ 可执行 (25)](../library/by-facet.md) | [🧩 模型 × 基准](../matrix/model-x-benchmark.zh-CN.md) · [🔬 方法图谱](../matrix/method-adoption.zh-CN.md) · **🔭 研究空缺** · [🌐 在线网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](opportunities.en.md) |
+| [🎯 按饱和度](../README.zh-CN.md) · [🔥 前沿 <50% (51)](../views/frontier.zh-CN.md) · [📅 按时间 (185)](../library/timeline.md) · [📈 热度/引用](../views/most-tested.zh-CN.md) · [⚙️ 可执行 (29)](../library/by-facet.md) | [🧩 模型 × 基准](../matrix/model-x-benchmark.zh-CN.md) · [🔬 方法图谱](../matrix/method-adoption.zh-CN.md) · **🔭 研究空缺** · [🌐 在线网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](opportunities.en.md) |
 
 [前沿结构迁移 (3)](#frontier-shifts) · [开放研究空缺 (6)](#open-opportunities) · [三领域演进谱系 (3)](#genealogy-atlas)
 
@@ -19,7 +19,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/landscape-zh-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/landscape-zh-light.svg" />
-  <img alt="Agent Benchmark Radar 三领域演进全景（175 个基准，覆盖奠基、过渡与前沿阶段）" src="../assets/landscape-zh-light.svg" width="100%" />
+  <img alt="Agent Benchmark Radar 三领域演进全景（185 个基准，覆盖奠基、过渡与前沿阶段）" src="../assets/landscape-zh-light.svg" width="100%" />
 </picture>
 
 <a id="frontier-shifts"></a>

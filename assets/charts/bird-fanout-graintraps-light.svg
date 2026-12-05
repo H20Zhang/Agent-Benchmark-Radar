@@ -50,7 +50,7 @@
     <text x="18" y="323" fill="#475569" font-weight="600">SQL Agent (no evidence)<tspan fill="#64748B" font-weight="400" font-size="10.4"> · GPT-5.6 Terra</tspan></text>
     <text x="18" y="353" fill="#475569" font-weight="600">SQL Agent (no evidence)<tspan fill="#64748B" font-weight="400" font-size="10.4"> · DeepSeek-V4.1…</tspan></text>
     <text x="18" y="383" fill="#475569" font-weight="600">SQL Agent (no evidence)<tspan fill="#64748B" font-weight="400" font-size="10.4"> · GLM-5.3-Flash</tspan></text>
-    <text x="18" y="413" fill="#475569" font-weight="600">Grain-FD (tool)<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Gemini 3.5 Flash</tspan></text>
+    <text x="18" y="413" fill="#475569" font-weight="600">Grain-FD (tool)<tspan fill="#64748B" font-weight="400" font-size="10.4"> · Gemini 3.5 Flash-Lite</tspan></text>
   </g>
   <line x1="695.5" y1="64" x2="695.5" y2="425" stroke="#E11D48" stroke-width="1.35" stroke-dasharray="3.5 2.5" stroke-opacity="0.88"/>
   <rect x="654.0" y="425" width="81" height="17" rx="8.5" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>

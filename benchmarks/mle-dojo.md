@@ -16,7 +16,7 @@
 | **核心考察** | 在 Gym 风格环境中，利用代码执行、错误和 HumanRank 反馈迭代机器学习工程任务。 |
 | **评测维度** | `ML Engineering` · `对话与长期历史` · `代码与研究仓库` · `执行成功` · `轨迹质量` · `效率与成本` · `可执行验证` · `人工评估` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2505.07782) · [💻 代码](https://github.com/MLE-Dojo/MLE-Dojo) · [📊 结构化结果 JSON](../data/results/mle-dojo.json) · [📚 引用 43](https://www.semanticscholar.org/paper/13b3a820b0d8cf00d20ce647761e736db5c9876c) |
-| **相关评测** | [DA-Code](da-code.md) · [DeltaML-Bench](deltaml-bench.md) · [DSGym](dsgym.md) · [TML-Bench](tml-bench.md) |
+| **相关评测** | [DA-Code](da-code.md) · [DeltaML-Bench](deltaml-bench.md) · [DSGym](dsgym.md) · [RecurSciBench](recurscibench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

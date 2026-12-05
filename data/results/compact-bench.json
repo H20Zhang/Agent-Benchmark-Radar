@@ -1,0 +1,704 @@
+{
+  "benchmark_id": "compact-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "逐字提取自 CompAct-Bench 论文表 2 与表 12（200 个 pass^3 筛选的长程轨迹实例：79 BrowseComp、96 SWE-bench Verified、25 内部 CompanyBench；统一 10% IRC 字符保留目标与匹配剩余步数预算 T-b，单次压缩 × 3 次续跑 Avg@3）。主轨道记录全部 200 实例微平均准确率（%），三领域拆分别置于独立辅助轨道以便区分公开源任务与内部 CompanyBench 子集。",
+    "en": "Extracted verbatim from CompAct-Bench Tables 2 and 12 (200 pass^3-screened long-horizon trajectory instances: 79 BrowseComp, 96 SWE-bench Verified, 25 internal CompanyBench; unified 10% character-level IRC retention target and matched T-b continuation budget, 1 compaction x 3 continuations Avg@3). The primary track records the 200-instance micro-average accuracy (%), while the three domains appear on separate secondary tracks so the 175 public-source instances remain distinguishable from the 25 internal CompanyBench tasks."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-200-10pct-avg3",
+      "primary": true,
+      "label": {
+        "zh": "200 实例全集（10% IRC 保留率）· 压缩后续跑准确率 Avg@3（%）",
+        "en": "Full 200 Instances (10% IRC retention) · Post-compaction Avg@3 (%)"
+      },
+      "task": "Evaluates downstream task-completion survival after compacting accumulated agent working context to 10% of body length at 25%/50%/75% execution boundaries.",
+      "split": "Full CompAct-Bench (200 instances: 79 Search, 96 Coding, 25 Workspace)",
+      "protocol_version": "arXiv:2611.25673v1 · Table 2 (10% IRC, 1 compaction x 3 continuations Avg@3, matched T-b budget)",
+      "metric": {
+        "id": "post-compaction-avg3-accuracy",
+        "family": "task-success",
+        "label": "Post-compaction Avg@3 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2（10% 字符保留目标，IRC 校准区间 [0.097, 0.103]）：固定执行器 Claude Opus 4.8（Search/Coding）与 GPT-5.5 Codex（Workspace），每实例单次压缩并独立续跑 3 次（Avg@3），匹配 T-b 动作预算。",
+        "en": "Table 2 (10% character retention target, IRC tolerance [0.097, 0.103]): fixed executors Claude Opus 4.8 (Search/Coding) and GPT-5.5 Codex (Workspace), 1 compaction x 3 independent continuations (Avg@3) under matched T-b action budgets."
+      },
+      "comparability_notes": {
+        "zh": "12 个前沿模型在完全相同的 200 实例、相同基础压缩提示与相同下游执行器上配对评测；各模型采用自身最强推理挡位，且 Workspace 包含 25 项内部 CompanyBench 任务。",
+        "en": "All 12 frontier models are evaluated on the identical 200 instances, shared compaction prompt, and fixed per-domain executors using each model's strongest reasoning tier; Workspace uses 25 internal CompanyBench tasks."
+      },
+      "entries": [
+        {
+          "id": "overall-claude-opus-5",
+          "method": "IRC Compactor (Max)",
+          "model": "Claude Opus 5",
+          "score": 68.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Overall) & Table 12",
+          "conditions": "95% bootstrap CI [62.0, 74.5]; Search 62.0%, Coding 81.2%, Workspace 40.0%",
+          "model_id": "claude-opus-5",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "overall-gemini-3-8-flash",
+          "method": "IRC Compactor (High)",
+          "model": "Gemini 3.8 Flash",
+          "score": 65.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Overall) & Table 12",
+          "conditions": "95% bootstrap CI [59.0, 72.0]; Search 57.0%, Coding 75.0%, Workspace 56.0%",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "overall-kimi-k3",
+          "method": "IRC Compactor (Max)",
+          "model": "Kimi K3",
+          "score": 62.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Overall) & Table 12",
+          "conditions": "95% bootstrap CI [55.5, 68.5]; Search 50.6%, Coding 79.2%, Workspace 32.0%",
+          "model_id": "kimi-k3",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "overall-gpt-5-6-sol",
+          "method": "IRC Compactor (Max)",
+          "model": "GPT-5.6-Sol",
+          "score": 59.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Overall) & Table 12",
+          "conditions": "95% bootstrap CI [53.0, 66.0]; Search 51.9%, Coding 76.0%, Workspace 20.0%",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "overall-deepseek-v4-pro",
+          "method": "IRC Compactor (Max)",
+          "model": "DeepSeek V4 Pro",
+          "score": 57.8,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Overall) & Table 12",
+          "conditions": "95% bootstrap CI [52.0, 63.5]; Search 44.3%, Coding 72.4%, Workspace 44.0%",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "overall-hy3",
+          "method": "IRC Compactor (High)",
+          "model": "HY3",
+          "score": 57.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Overall) & Table 12",
+          "conditions": "95% bootstrap CI [51.0, 64.5]; Search 44.3%, Coding 72.9%, Workspace 40.0%",
+          "model_id": "hy3",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "overall-glm-5-3-flash",
+          "method": "IRC Compactor (Max)",
+          "model": "GLM 5.3 Flash",
+          "score": 57.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Overall) & Table 12",
+          "conditions": "95% bootstrap CI [50.5, 63.5]; Search 39.2%, Coding 76.0%, Workspace 40.0%",
+          "model_id": "glm-5-3-flash",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "overall-qwen3-8-flash",
+          "method": "IRC Compactor (Max)",
+          "model": "Qwen3.8-Flash",
+          "score": 54.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Overall) & Table 12",
+          "conditions": "95% bootstrap CI [48.5, 61.0]; Search 34.2%, Coding 77.1%, Workspace 32.0%",
+          "model_id": "qwen3-8-flash",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "overall-glm-5-2",
+          "method": "IRC Compactor (Max)",
+          "model": "GLM 5.2",
+          "score": 52.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Overall) & Table 12",
+          "conditions": "95% bootstrap CI [45.5, 58.5]; Search 32.9%, Coding 75.0%, Workspace 24.0%",
+          "model_id": "glm-5-2",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "overall-gemini-3-1-pro",
+          "method": "IRC Compactor (High)",
+          "model": "Gemini 3.1 Pro Preview",
+          "score": 51.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Overall) & Table 12",
+          "conditions": "95% bootstrap CI [45.0, 58.0]; Search 39.2%, Coding 70.8%, Workspace 16.0%",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "overall-qwen3-7-plus",
+          "method": "IRC Compactor (64K thinking)",
+          "model": "Qwen3.7-Plus",
+          "score": 48.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Overall) & Table 12",
+          "conditions": "95% bootstrap CI [42.0, 55.0]; Search 31.6%, Coding 66.7%, Workspace 32.0%",
+          "model_id": "qwen3-7-plus",
+          "method_name": "IRC Compactor (64K thinking)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "overall-doubao-seed-2-1-pro",
+          "method": "IRC Compactor (High)",
+          "model": "Doubao Seed 2.1 Pro",
+          "score": 46.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Overall) & Table 12",
+          "conditions": "95% bootstrap CI [40.0, 52.5]; Search 31.6%, Coding 67.7%, Workspace 8.0%",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "search-browsecomp-79",
+      "primary": false,
+      "label": {
+        "zh": "Search（BrowseComp，79 实例）· Avg@3（%）",
+        "en": "Search (BrowseComp, 79 instances) · Avg@3 (%)"
+      },
+      "task": "Context-resident multi-step web search continuation after 10% IRC compaction on 79 pass^3 BrowseComp instances.",
+      "split": "BrowseComp subset (79 instances: 26 at 25%, 26 at 50%, 27 at 75%)",
+      "protocol_version": "arXiv:2611.25673v1 · Table 2 (Search, Claude Opus 4.8 executor, Gemini 3.5 Flash judge)",
+      "metric": {
+        "id": "search-avg3-accuracy",
+        "family": "task-success",
+        "label": "Search Avg@3 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "search-claude-opus-5",
+          "method": "IRC Compactor (Max)",
+          "model": "Claude Opus 5",
+          "score": 62.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Search)",
+          "model_id": "claude-opus-5",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "search-gemini-3-8-flash",
+          "method": "IRC Compactor (High)",
+          "model": "Gemini 3.8 Flash",
+          "score": 57.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Search)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "search-kimi-k3",
+          "method": "IRC Compactor (Max)",
+          "model": "Kimi K3",
+          "score": 50.6,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Search)",
+          "model_id": "kimi-k3",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "search-gpt-5-6-sol",
+          "method": "IRC Compactor (Max)",
+          "model": "GPT-5.6-Sol",
+          "score": 51.9,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Search)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "search-deepseek-v4-pro",
+          "method": "IRC Compactor (Max)",
+          "model": "DeepSeek V4 Pro",
+          "score": 44.3,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Search)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "search-hy3",
+          "method": "IRC Compactor (High)",
+          "model": "HY3",
+          "score": 44.3,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Search)",
+          "model_id": "hy3",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "search-glm-5-3-flash",
+          "method": "IRC Compactor (Max)",
+          "model": "GLM 5.3 Flash",
+          "score": 39.2,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Search)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "search-qwen3-8-flash",
+          "method": "IRC Compactor (Max)",
+          "model": "Qwen3.8-Flash",
+          "score": 34.2,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Search)",
+          "model_id": "qwen3-8-flash",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "search-glm-5-2",
+          "method": "IRC Compactor (Max)",
+          "model": "GLM 5.2",
+          "score": 32.9,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Search)",
+          "model_id": "glm-5-2",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "search-gemini-3-1-pro",
+          "method": "IRC Compactor (High)",
+          "model": "Gemini 3.1 Pro Preview",
+          "score": 39.2,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Search)",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "search-qwen3-7-plus",
+          "method": "IRC Compactor (64K thinking)",
+          "model": "Qwen3.7-Plus",
+          "score": 31.6,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Search)",
+          "model_id": "qwen3-7-plus",
+          "method_name": "IRC Compactor (64K thinking)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "search-doubao-seed-2-1-pro",
+          "method": "IRC Compactor (High)",
+          "model": "Doubao Seed 2.1 Pro",
+          "score": 31.6,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Search)",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "coding-swebench-96",
+      "primary": false,
+      "label": {
+        "zh": "Coding（SWE-bench Verified，96 实例）· Avg@3（%）",
+        "en": "Coding (SWE-bench Verified, 96 instances) · Avg@3 (%)"
+      },
+      "task": "Repository-backed software engineering continuation after 10% IRC compaction from deterministic action-replayed boundary states on 96 pass^3 SWE-bench Verified instances.",
+      "split": "SWE-bench Verified subset (96 instances: 33 at 25%, 31 at 50%, 32 at 75%)",
+      "protocol_version": "arXiv:2611.25673v1 · Table 2 (Coding, Claude Opus 4.8 executor, repo unit tests)",
+      "metric": {
+        "id": "coding-avg3-accuracy",
+        "family": "task-success",
+        "label": "Coding Avg@3 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "coding-claude-opus-5",
+          "method": "IRC Compactor (Max)",
+          "model": "Claude Opus 5",
+          "score": 81.2,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Coding)",
+          "model_id": "claude-opus-5",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "coding-gemini-3-8-flash",
+          "method": "IRC Compactor (High)",
+          "model": "Gemini 3.8 Flash",
+          "score": 75.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Coding)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "coding-kimi-k3",
+          "method": "IRC Compactor (Max)",
+          "model": "Kimi K3",
+          "score": 79.2,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Coding)",
+          "model_id": "kimi-k3",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "coding-gpt-5-6-sol",
+          "method": "IRC Compactor (Max)",
+          "model": "GPT-5.6-Sol",
+          "score": 76.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Coding)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "coding-deepseek-v4-pro",
+          "method": "IRC Compactor (Max)",
+          "model": "DeepSeek V4 Pro",
+          "score": 72.4,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Coding)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "coding-hy3",
+          "method": "IRC Compactor (High)",
+          "model": "HY3",
+          "score": 72.9,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Coding)",
+          "model_id": "hy3",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "coding-glm-5-3-flash",
+          "method": "IRC Compactor (Max)",
+          "model": "GLM 5.3 Flash",
+          "score": 76.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Coding)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "coding-qwen3-8-flash",
+          "method": "IRC Compactor (Max)",
+          "model": "Qwen3.8-Flash",
+          "score": 77.1,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Coding)",
+          "model_id": "qwen3-8-flash",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "coding-glm-5-2",
+          "method": "IRC Compactor (Max)",
+          "model": "GLM 5.2",
+          "score": 75.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Coding)",
+          "model_id": "glm-5-2",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "coding-gemini-3-1-pro",
+          "method": "IRC Compactor (High)",
+          "model": "Gemini 3.1 Pro Preview",
+          "score": 70.8,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Coding)",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "coding-qwen3-7-plus",
+          "method": "IRC Compactor (64K thinking)",
+          "model": "Qwen3.7-Plus",
+          "score": 66.7,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Coding)",
+          "model_id": "qwen3-7-plus",
+          "method_name": "IRC Compactor (64K thinking)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "coding-doubao-seed-2-1-pro",
+          "method": "IRC Compactor (High)",
+          "model": "Doubao Seed 2.1 Pro",
+          "score": 67.7,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Coding)",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "workspace-companybench-25",
+      "primary": false,
+      "label": {
+        "zh": "Workspace（内部 CompanyBench，25 实例）· Avg@3（%）",
+        "en": "Workspace (internal CompanyBench, 25 instances) · Avg@3 (%)"
+      },
+      "task": "Long-horizon workspace continuation (avg 122.8K tokens) after 10% IRC compaction on 25 internal CompanyBench instances.",
+      "split": "Internal CompanyBench subset (25 instances: 8 at 25%, 9 at 50%, 8 at 75%)",
+      "protocol_version": "arXiv:2611.25673v1 · Table 2 (Workspace, GPT-5.5 Codex executor, native evaluator)",
+      "metric": {
+        "id": "workspace-avg3-accuracy",
+        "family": "task-success",
+        "label": "Workspace Avg@3 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "workspace-claude-opus-5",
+          "method": "IRC Compactor (Max)",
+          "model": "Claude Opus 5",
+          "score": 40.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Workspace)",
+          "model_id": "claude-opus-5",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "workspace-gemini-3-8-flash",
+          "method": "IRC Compactor (High)",
+          "model": "Gemini 3.8 Flash",
+          "score": 56.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Workspace)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "workspace-kimi-k3",
+          "method": "IRC Compactor (Max)",
+          "model": "Kimi K3",
+          "score": 32.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Workspace)",
+          "model_id": "kimi-k3",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "workspace-gpt-5-6-sol",
+          "method": "IRC Compactor (Max)",
+          "model": "GPT-5.6-Sol",
+          "score": 20.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Workspace)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "workspace-deepseek-v4-pro",
+          "method": "IRC Compactor (Max)",
+          "model": "DeepSeek V4 Pro",
+          "score": 44.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Workspace)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "workspace-hy3",
+          "method": "IRC Compactor (High)",
+          "model": "HY3",
+          "score": 40.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Workspace)",
+          "model_id": "hy3",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "workspace-glm-5-3-flash",
+          "method": "IRC Compactor (Max)",
+          "model": "GLM 5.3 Flash",
+          "score": 40.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Workspace)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "workspace-qwen3-8-flash",
+          "method": "IRC Compactor (Max)",
+          "model": "Qwen3.8-Flash",
+          "score": 32.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Workspace)",
+          "model_id": "qwen3-8-flash",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "workspace-glm-5-2",
+          "method": "IRC Compactor (Max)",
+          "model": "GLM 5.2",
+          "score": 24.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Workspace)",
+          "model_id": "glm-5-2",
+          "method_name": "IRC Compactor (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "workspace-gemini-3-1-pro",
+          "method": "IRC Compactor (High)",
+          "model": "Gemini 3.1 Pro Preview",
+          "score": 16.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Workspace)",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "workspace-qwen3-7-plus",
+          "method": "IRC Compactor (64K thinking)",
+          "model": "Qwen3.7-Plus",
+          "score": 32.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Workspace)",
+          "model_id": "qwen3-7-plus",
+          "method_name": "IRC Compactor (64K thinking)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "workspace-doubao-seed-2-1-pro",
+          "method": "IRC Compactor (High)",
+          "model": "Doubao Seed 2.1 Pro",
+          "score": 8.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.25673v1",
+          "source_locator": "Table 2 (Workspace)",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "IRC Compactor (High)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,784 @@
+{
+  "benchmark_id": "cat-bird-spider",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 CAT-BIRD & CAT-Spider（arXiv:2611.26775v1）表 4（CAT-BIRD 1,097 题，1,501 条清洗后上下文库）与附录表 14（CAT-Spider 953 题，1,833 条上下文库）。各距离梯级（d0/d1/d2/d3/dmax）为独立题集，严禁跨梯级混并；主轨道选取检验中程逻辑泛化（约半数新逻辑、n=200、无上下文难度与 d0 匹配）的 CAT-BIRD d2 轨道，其余梯级与 CAT-Spider d2 分轨保留。注意探针由 Gemini-3.8-Flash 与 Claude-Sonnet-5 联合生成并经双 LLM 验收，检索采用词重叠 top-3。",
+    "en": "Extracted verbatim from CAT-BIRD & CAT-Spider (arXiv:2611.26775v1) Table 4 (CAT-BIRD, 1,097 questions over a cleaned 1,501-entry bank) and Appendix Table 14 (CAT-Spider, 953 questions over a 1,833-entry bank). Distance bands (d0, d1, d2, d3, dmax) are distinct splits and kept strictly separated; primary track records CAT-BIRD d2 (n=200, ~50% novel logic, matched in no-context difficulty to d0), while d0/d1/d3/dmax and CAT-Spider d2 are preserved as secondary tracks. Probes were generated and screened by Gemini-3.8-Flash and Claude-Sonnet-5, and retrieval uses word-overlap top-3."
+  },
+  "tracks": [
+    {
+      "track_id": "cat-bird-d2-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "CAT-BIRD · d2 中程泛化（n=200，α̂∈[0.35, 0.55)）· 执行准确率（%）",
+        "en": "CAT-BIRD · d2 Mid-Distance Generalization (n=200, α̂∈[0.35, 0.55)) · Execution Accuracy (%)"
+      },
+      "task": "Context-aware SQLite Text-to-SQL execution accuracy at mid-distance (~50% novel query logic relative to a cleaned 1,501-entry 14-DB context bank).",
+      "split": "CAT-BIRD d2 (n=200 probes, α̂∈[0.35, 0.55), difficulty-matched to d0)",
+      "protocol_version": "arXiv:2611.26775v1 · Table 4 (greedy decoding; Top-3 word-overlap retrieval or 20-epoch LoRA SFT)",
+      "metric": {
+        "id": "execution-accuracy",
+        "family": "accuracy",
+        "label": "Execution Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 4（CAT-BIRD d2，n=200）：温度 0 贪婪解码，SQLite 执行结果集匹配；检索臂提供同库词重叠 top-3 示例，微调臂在 1,501 条库条目上 LoRA 训练 20 epoch（无检索）。",
+        "en": "Table 4 (CAT-BIRD d2, n=200): greedy decoding (temp 0), SQLite execution result-set match; retrieval provides top-3 same-DB word-overlap bank examples, while Bank SFT trains LoRA for 20 epochs on the 1,501 bank entries with no retrieved context."
+      },
+      "entries": [
+        {
+          "id": "cb-d2-gemini-3-8-flash-ret",
+          "method": "Top-3 Retrieved (Word Overlap)",
+          "model": "Gemini-3.8-Flash",
+          "score": 87.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d2, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Top-3 Retrieved (Word Overlap)"
+        },
+        {
+          "id": "cb-d2-claude-sonnet-5-ret",
+          "method": "Top-3 Retrieved (Word Overlap)",
+          "model": "Claude-Sonnet-5",
+          "score": 86.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d2, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Top-3 Retrieved (Word Overlap)"
+        },
+        {
+          "id": "cb-d2-claude-sonnet-5-nocx",
+          "method": "No Context (Schema Only)",
+          "model": "Claude-Sonnet-5",
+          "score": 78.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d2, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "No Context (Schema Only)"
+        },
+        {
+          "id": "cb-d2-gemini-3-8-flash-nocx",
+          "method": "No Context (Schema Only)",
+          "model": "Gemini-3.8-Flash",
+          "score": 76.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d2, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "No Context (Schema Only)"
+        },
+        {
+          "id": "cb-d2-gemma-4-12b-base",
+          "method": "Base (No Context)",
+          "model": "Gemma-4-12B",
+          "score": 73.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d2, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-12b",
+          "method_name": "Base (No Context)"
+        },
+        {
+          "id": "cb-d2-gemma-4-12b-bank-sft",
+          "method": "Bank SFT (LoRA, 20 ep)",
+          "model": "Gemma-4-12B",
+          "score": 58.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d2, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-12b",
+          "method_name": "Bank SFT (LoRA, 20 ep)"
+        },
+        {
+          "id": "cb-d2-qwen2-5-7b-bank-sft",
+          "method": "Bank SFT (LoRA, 20 ep)",
+          "model": "Qwen2.5-7B",
+          "score": 45.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d2, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Bank SFT (LoRA, 20 ep)"
+        },
+        {
+          "id": "cb-d2-qwen2-5-7b-base",
+          "method": "Base (No Context)",
+          "model": "Qwen2.5-7B",
+          "score": 40.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d2, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Base (No Context)"
+        },
+        {
+          "id": "cb-d2-qwen2-5-7b-ctrl-sft",
+          "method": "No-Bank Control SFT (20 ep)",
+          "model": "Qwen2.5-7B",
+          "score": 36.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d2, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "No-Bank Control SFT (20 ep)"
+        }
+      ]
+    },
+    {
+      "track_id": "cat-bird-d0-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "CAT-BIRD · d0 复述召回（n=397，α̂≥0.70）· 执行准确率（%）",
+        "en": "CAT-BIRD · d0 Rephrase Recall (n=397, α̂≥0.70) · Execution Accuracy (%)"
+      },
+      "task": "Recall of rephrased context-bank questions with unchanged gold SQL.",
+      "split": "CAT-BIRD d0 (n=397 rephrases, α̂≥0.70)",
+      "protocol_version": "arXiv:2611.26775v1 · Table 4 (CAT-BIRD d0)",
+      "metric": {
+        "id": "execution-accuracy",
+        "family": "accuracy",
+        "label": "Execution Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "cb-d0-gemini-3-8-flash-ret",
+          "method": "Top-3 Retrieved (Word Overlap)",
+          "model": "Gemini-3.8-Flash",
+          "score": 99.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d0, n=397)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Top-3 Retrieved (Word Overlap)"
+        },
+        {
+          "id": "cb-d0-gemma-4-12b-bank-sft",
+          "method": "Bank SFT (LoRA, 20 ep)",
+          "model": "Gemma-4-12B",
+          "score": 98.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d0, n=397)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-12b",
+          "method_name": "Bank SFT (LoRA, 20 ep)"
+        },
+        {
+          "id": "cb-d0-claude-sonnet-5-ret",
+          "method": "Top-3 Retrieved (Word Overlap)",
+          "model": "Claude-Sonnet-5",
+          "score": 96.7,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d0, n=397)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Top-3 Retrieved (Word Overlap)"
+        },
+        {
+          "id": "cb-d0-qwen2-5-7b-bank-sft",
+          "method": "Bank SFT (LoRA, 20 ep)",
+          "model": "Qwen2.5-7B",
+          "score": 92.4,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d0, n=397)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Bank SFT (LoRA, 20 ep)"
+        },
+        {
+          "id": "cb-d0-gemini-3-8-flash-nocx",
+          "method": "No Context (Schema Only)",
+          "model": "Gemini-3.8-Flash",
+          "score": 76.8,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d0, n=397)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "No Context (Schema Only)"
+        },
+        {
+          "id": "cb-d0-claude-sonnet-5-nocx",
+          "method": "No Context (Schema Only)",
+          "model": "Claude-Sonnet-5",
+          "score": 75.8,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d0, n=397)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "No Context (Schema Only)"
+        },
+        {
+          "id": "cb-d0-gemma-4-12b-base",
+          "method": "Base (No Context)",
+          "model": "Gemma-4-12B",
+          "score": 71.8,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d0, n=397)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-12b",
+          "method_name": "Base (No Context)"
+        },
+        {
+          "id": "cb-d0-qwen2-5-7b-ctrl-sft",
+          "method": "No-Bank Control SFT (20 ep)",
+          "model": "Qwen2.5-7B",
+          "score": 54.4,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d0, n=397)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "No-Bank Control SFT (20 ep)"
+        },
+        {
+          "id": "cb-d0-qwen2-5-7b-base",
+          "method": "Base (No Context)",
+          "model": "Qwen2.5-7B",
+          "score": 48.4,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d0, n=397)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Base (No Context)"
+        }
+      ]
+    },
+    {
+      "track_id": "cat-bird-d1-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "CAT-BIRD · d1 近程泛化（n=200，α̂∈[0.55, 0.85)）· 执行准确率（%）",
+        "en": "CAT-BIRD · d1 Near-Distance Generalization (n=200, α̂∈[0.55, 0.85)) · Execution Accuracy (%)"
+      },
+      "task": "Context-aware Text-to-SQL when ~25% of query logic is novel relative to the context bank.",
+      "split": "CAT-BIRD d1 (n=200 probes, α̂∈[0.55, 0.85))",
+      "protocol_version": "arXiv:2611.26775v1 · Table 4 (CAT-BIRD d1)",
+      "metric": {
+        "id": "execution-accuracy",
+        "family": "accuracy",
+        "label": "Execution Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "cb-d1-claude-sonnet-5-ret",
+          "method": "Top-3 Retrieved (Word Overlap)",
+          "model": "Claude-Sonnet-5",
+          "score": 90.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d1, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Top-3 Retrieved (Word Overlap)"
+        },
+        {
+          "id": "cb-d1-gemini-3-8-flash-ret",
+          "method": "Top-3 Retrieved (Word Overlap)",
+          "model": "Gemini-3.8-Flash",
+          "score": 90.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d1, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Top-3 Retrieved (Word Overlap)"
+        },
+        {
+          "id": "cb-d1-gemini-3-8-flash-nocx",
+          "method": "No Context (Schema Only)",
+          "model": "Gemini-3.8-Flash",
+          "score": 78.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d1, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "No Context (Schema Only)"
+        },
+        {
+          "id": "cb-d1-claude-sonnet-5-nocx",
+          "method": "No Context (Schema Only)",
+          "model": "Claude-Sonnet-5",
+          "score": 76.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d1, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "No Context (Schema Only)"
+        },
+        {
+          "id": "cb-d1-gemma-4-12b-bank-sft",
+          "method": "Bank SFT (LoRA, 20 ep)",
+          "model": "Gemma-4-12B",
+          "score": 75.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d1, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-12b",
+          "method_name": "Bank SFT (LoRA, 20 ep)"
+        },
+        {
+          "id": "cb-d1-gemma-4-12b-base",
+          "method": "Base (No Context)",
+          "model": "Gemma-4-12B",
+          "score": 67.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d1, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-12b",
+          "method_name": "Base (No Context)"
+        },
+        {
+          "id": "cb-d1-qwen2-5-7b-bank-sft",
+          "method": "Bank SFT (LoRA, 20 ep)",
+          "model": "Qwen2.5-7B",
+          "score": 55.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d1, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Bank SFT (LoRA, 20 ep)"
+        },
+        {
+          "id": "cb-d1-qwen2-5-7b-ctrl-sft",
+          "method": "No-Bank Control SFT (20 ep)",
+          "model": "Qwen2.5-7B",
+          "score": 39.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d1, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "No-Bank Control SFT (20 ep)"
+        },
+        {
+          "id": "cb-d1-qwen2-5-7b-base",
+          "method": "Base (No Context)",
+          "model": "Qwen2.5-7B",
+          "score": 35.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d1, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Base (No Context)"
+        }
+      ]
+    },
+    {
+      "track_id": "cat-bird-d3-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "CAT-BIRD · d3 远程泛化（n=100，α̂∈[0.15, 0.35)）· 执行准确率（%）",
+        "en": "CAT-BIRD · d3 Far-Distance Generalization (n=100, α̂∈[0.15, 0.35)) · Execution Accuracy (%)"
+      },
+      "task": "Context-aware Text-to-SQL when ~75% of query logic is novel relative to the context bank.",
+      "split": "CAT-BIRD d3 (n=100 probes, α̂∈[0.15, 0.35))",
+      "protocol_version": "arXiv:2611.26775v1 · Table 4 (CAT-BIRD d3)",
+      "metric": {
+        "id": "execution-accuracy",
+        "family": "accuracy",
+        "label": "Execution Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "cb-d3-gemini-3-8-flash-ret",
+          "method": "Top-3 Retrieved (Word Overlap)",
+          "model": "Gemini-3.8-Flash",
+          "score": 79.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d3, n=100)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Top-3 Retrieved (Word Overlap)"
+        },
+        {
+          "id": "cb-d3-claude-sonnet-5-nocx",
+          "method": "No Context (Schema Only)",
+          "model": "Claude-Sonnet-5",
+          "score": 78.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d3, n=100)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "No Context (Schema Only)"
+        },
+        {
+          "id": "cb-d3-claude-sonnet-5-ret",
+          "method": "Top-3 Retrieved (Word Overlap)",
+          "model": "Claude-Sonnet-5",
+          "score": 77.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d3, n=100)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Top-3 Retrieved (Word Overlap)"
+        },
+        {
+          "id": "cb-d3-gemini-3-8-flash-nocx",
+          "method": "No Context (Schema Only)",
+          "model": "Gemini-3.8-Flash",
+          "score": 76.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d3, n=100)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "No Context (Schema Only)"
+        },
+        {
+          "id": "cb-d3-gemma-4-12b-base",
+          "method": "Base (No Context)",
+          "model": "Gemma-4-12B",
+          "score": 65.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d3, n=100)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-12b",
+          "method_name": "Base (No Context)"
+        },
+        {
+          "id": "cb-d3-gemma-4-12b-bank-sft",
+          "method": "Bank SFT (LoRA, 20 ep)",
+          "model": "Gemma-4-12B",
+          "score": 62.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d3, n=100)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-12b",
+          "method_name": "Bank SFT (LoRA, 20 ep)"
+        },
+        {
+          "id": "cb-d3-qwen2-5-7b-bank-sft",
+          "method": "Bank SFT (LoRA, 20 ep)",
+          "model": "Qwen2.5-7B",
+          "score": 41.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d3, n=100)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Bank SFT (LoRA, 20 ep)"
+        },
+        {
+          "id": "cb-d3-qwen2-5-7b-ctrl-sft",
+          "method": "No-Bank Control SFT (20 ep)",
+          "model": "Qwen2.5-7B",
+          "score": 40.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d3, n=100)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "No-Bank Control SFT (20 ep)"
+        },
+        {
+          "id": "cb-d3-qwen2-5-7b-base",
+          "method": "Base (No Context)",
+          "model": "Qwen2.5-7B",
+          "score": 37.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD d3, n=100)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Base (No Context)"
+        }
+      ]
+    },
+    {
+      "track_id": "cat-bird-dmax-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "CAT-BIRD · dmax 未见库鲁棒性（n=200，α̂≈0）· 执行准确率（%）",
+        "en": "CAT-BIRD · dmax Unseen Databases (n=200, α̂≈0) · Execution Accuracy (%)"
+      },
+      "task": "Out-of-bank robustness on five BIRD databases absent from the context bank.",
+      "split": "CAT-BIRD dmax (n=200 real questions from 5 unseen BIRD DBs)",
+      "protocol_version": "arXiv:2611.26775v1 · Table 4 (CAT-BIRD dmax)",
+      "metric": {
+        "id": "execution-accuracy",
+        "family": "accuracy",
+        "label": "Execution Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "cb-dmax-gemini-3-8-flash-ret",
+          "method": "Top-3 Retrieved (Word Overlap)",
+          "model": "Gemini-3.8-Flash",
+          "score": 77.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD dmax, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Top-3 Retrieved (Word Overlap)"
+        },
+        {
+          "id": "cb-dmax-claude-sonnet-5-ret",
+          "method": "Top-3 Retrieved (Word Overlap)",
+          "model": "Claude-Sonnet-5",
+          "score": 76.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD dmax, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Top-3 Retrieved (Word Overlap)"
+        },
+        {
+          "id": "cb-dmax-gemini-3-8-flash-nocx",
+          "method": "No Context (Schema Only)",
+          "model": "Gemini-3.8-Flash",
+          "score": 74.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD dmax, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "No Context (Schema Only)"
+        },
+        {
+          "id": "cb-dmax-claude-sonnet-5-nocx",
+          "method": "No Context (Schema Only)",
+          "model": "Claude-Sonnet-5",
+          "score": 71.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD dmax, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "No Context (Schema Only)"
+        },
+        {
+          "id": "cb-dmax-gemma-4-12b-base",
+          "method": "Base (No Context)",
+          "model": "Gemma-4-12B",
+          "score": 69.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD dmax, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-12b",
+          "method_name": "Base (No Context)"
+        },
+        {
+          "id": "cb-dmax-gemma-4-12b-bank-sft",
+          "method": "Bank SFT (LoRA, 20 ep)",
+          "model": "Gemma-4-12B",
+          "score": 57.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD dmax, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-12b",
+          "method_name": "Bank SFT (LoRA, 20 ep)"
+        },
+        {
+          "id": "cb-dmax-qwen2-5-7b-bank-sft",
+          "method": "Bank SFT (LoRA, 20 ep)",
+          "model": "Qwen2.5-7B",
+          "score": 48.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD dmax, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Bank SFT (LoRA, 20 ep)"
+        },
+        {
+          "id": "cb-dmax-qwen2-5-7b-ctrl-sft",
+          "method": "No-Bank Control SFT (20 ep)",
+          "model": "Qwen2.5-7B",
+          "score": 46.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD dmax, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "No-Bank Control SFT (20 ep)"
+        },
+        {
+          "id": "cb-dmax-qwen2-5-7b-base",
+          "method": "Base (No Context)",
+          "model": "Qwen2.5-7B",
+          "score": 33.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Table 4 (CAT-BIRD dmax, n=200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Base (No Context)"
+        }
+      ]
+    },
+    {
+      "track_id": "cat-spider-d2-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "CAT-Spider · d2 中程泛化（n=149，未做无上下文难度匹配）· 执行准确率（%）",
+        "en": "CAT-Spider · d2 Mid-Distance Generalization (n=149, unmatched no-context difficulty) · Execution Accuracy (%)"
+      },
+      "task": "Second CAT pipeline instantiation over a cleaned 1,833-entry Spider-train context bank at d2.",
+      "split": "CAT-Spider d2 (n=149 probes across 41 DBs)",
+      "protocol_version": "arXiv:2611.26775v1 · Appendix Table 14 (CAT-Spider d2)",
+      "metric": {
+        "id": "execution-accuracy",
+        "family": "accuracy",
+        "label": "Execution Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "cs-d2-claude-sonnet-5-ret",
+          "method": "Top-3 Retrieved (Word Overlap)",
+          "model": "Claude-Sonnet-5",
+          "score": 76.5,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Appendix Table 14 (CAT-Spider d2, n=149)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Top-3 Retrieved (Word Overlap)"
+        },
+        {
+          "id": "cs-d2-gemini-3-8-flash-ret",
+          "method": "Top-3 Retrieved (Word Overlap)",
+          "model": "Gemini-3.8-Flash",
+          "score": 75.8,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Appendix Table 14 (CAT-Spider d2, n=149)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Top-3 Retrieved (Word Overlap)"
+        },
+        {
+          "id": "cs-d2-gemini-3-8-flash-nocx",
+          "method": "No Context (Schema Only)",
+          "model": "Gemini-3.8-Flash",
+          "score": 73.8,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Appendix Table 14 (CAT-Spider d2, n=149)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "No Context (Schema Only)"
+        },
+        {
+          "id": "cs-d2-claude-sonnet-5-nocx",
+          "method": "No Context (Schema Only)",
+          "model": "Claude-Sonnet-5",
+          "score": 69.8,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Appendix Table 14 (CAT-Spider d2, n=149)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "No Context (Schema Only)"
+        },
+        {
+          "id": "cs-d2-qwen2-5-7b-bank-sft",
+          "method": "Bank SFT (LoRA, 20 ep)",
+          "model": "Qwen2.5-7B",
+          "score": 51.0,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Appendix Table 14 (CAT-Spider d2, n=149)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Bank SFT (LoRA, 20 ep)"
+        },
+        {
+          "id": "cs-d2-qwen2-5-7b-base",
+          "method": "Base (No Context)",
+          "model": "Qwen2.5-7B",
+          "score": 43.6,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Appendix Table 14 (CAT-Spider d2, n=149)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Base (No Context)"
+        },
+        {
+          "id": "cs-d2-qwen2-5-7b-ctrl-sft",
+          "method": "No-Bank Control SFT (20 ep)",
+          "model": "Qwen2.5-7B",
+          "score": 42.3,
+          "date": "2026-11-19",
+          "source": "https://arxiv.org/html/2611.26775v1",
+          "source_locator": "Appendix Table 14 (CAT-Spider d2, n=149)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "No-Bank Control SFT (20 ep)"
+        }
+      ]
+    }
+  ]
+}

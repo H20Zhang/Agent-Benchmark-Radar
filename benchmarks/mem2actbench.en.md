@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07†` |
 | **Core Focus** | Evaluates whether long-term memory is proactively used for tool selection and parameter grounding during tool-based assistant actions. |
 | **Evaluation Facets** | `Memory-driven action` · `User state and personalization` · `Conversation and long histories` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` · `Trajectory quality` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.370/) · [💻 Code](https://github.com/Cantaloupe-M/Mem2ActBench) · [📊 Results JSON](../data/results/mem2actbench.json) · [📚 Citations: 54](https://www.semanticscholar.org/paper/c8e2417a59515b4f74dec06f631cc0a2280cbf60) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.acl-long.370/) · [💻 Code](https://github.com/Cantaloupe-M/Mem2ActBench) · [📊 Results JSON](../data/results/mem2actbench.json) · [📚 Citations: 55](https://www.semanticscholar.org/paper/c8e2417a59515b4f74dec06f631cc0a2280cbf60) |
 | **Related Benchmarks** | [MemoryArena](memoryarena.en.md) · [PAST-Bench](past-bench.en.md) · [DynamicMem](dynamicmem.en.md) · [GroupMemBench](groupmembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

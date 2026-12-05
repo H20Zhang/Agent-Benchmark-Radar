@@ -4,31 +4,40 @@
 [返回主入口](../README.zh-CN.md#result-snapshots) · [English](results.en.md) · [近 6 月时间轴](timeline.md) · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [论文方法图谱](../matrix/method-adoption.zh-CN.md) · [评测组合](evaluation-recipes.md) · [多维标签索引](by-facet.md) · [研究空缺与谱系](../docs/opportunities.md)
 
 > [!NOTE]
-> 172 个基准已有结构化结果。点击基准名称阅读分数、适用条件及局限；JSON 保留各轨道的原始来源与已记录条件。核验日期不等于榜单实时更新，单条结果不代表当前最佳。
+> 182 个基准已有结构化结果。点击基准名称阅读分数、适用条件及局限；JSON 保留各轨道的原始来源与已记录条件。核验日期不等于榜单实时更新，单条结果不代表当前最佳。
 
-**论文快照**: 136 · **来源快照**: 24 · **榜单快照**: 12
+**论文快照**: 144 · **来源快照**: 25 · **榜单快照**: 13
 
 | Benchmark | 来源类型 | 轨道数 | 结果核验 | 原始记录 |
 |---|---|---:|---|---|
 | [dfArena](../benchmarks/dfarena.md) <!-- benchmark-id:dfarena --> | 论文快照 | 4 | 2026-12-04 | [JSON](../data/results/dfarena.json) |
+| [W2T-Bench](../benchmarks/w2t-bench.md) <!-- benchmark-id:w2t-bench --> | 论文快照 | 3 | 2026-12-05 | [JSON](../data/results/w2t-bench.json) |
 | [CruxSearch](../benchmarks/cruxsearch.md) <!-- benchmark-id:cruxsearch --> | 论文快照 | 1 | 2026-12-04 | [JSON](../data/results/cruxsearch.json) |
 | [DC-Bench](../benchmarks/dc-bench.md) <!-- benchmark-id:dc-bench --> | 论文快照 | 2 | 2026-12-04 | [JSON](../data/results/dc-bench.json) |
 | [InSite-Bench](../benchmarks/insite-bench.md) <!-- benchmark-id:insite-bench --> | 论文快照 | 2 | 2026-12-04 | [JSON](../data/results/insite-bench.json) |
 | [SQL2SQLBench](../benchmarks/sql2sqlbench.md) <!-- benchmark-id:sql2sqlbench --> | 论文快照 | 3 | 2026-12-04 | [JSON](../data/results/sql2sqlbench.json) |
-| [MExAS](../benchmarks/mexas.md) <!-- benchmark-id:mexas --> | 论文快照 | 1 | 2026-12-04 | [JSON](../data/results/mexas.json) |
+| [LeanExplore Bench](../benchmarks/leanexplore-bench.md) <!-- benchmark-id:leanexplore-bench --> | 论文快照 | 3 | 2026-12-05 | [JSON](../data/results/leanexplore-bench.json) |
+| [MExAS](../benchmarks/mexas.md) <!-- benchmark-id:mexas --> | 论文快照 | 1 | 2026-12-05 | [JSON](../data/results/mexas.json) |
 | [OmniMemBench](../benchmarks/omnimembench.md) <!-- benchmark-id:omnimembench --> | 论文快照 | 2 | 2026-12-04 | [JSON](../data/results/omnimembench.json) |
 | [StreamDR](../benchmarks/streamdr.md) <!-- benchmark-id:streamdr --> | 论文快照 | 1 | 2026-12-03 | [JSON](../data/results/streamdr.json) |
 | [DSArena](../benchmarks/dsarena.md) <!-- benchmark-id:dsarena --> | 论文快照 | 2 | 2026-12-04 | [JSON](../data/results/dsarena.json) |
 | [R²-MobileMemory](../benchmarks/r2-mobilememory.md) <!-- benchmark-id:r2-mobilememory --> | 论文快照 | 3 | 2026-12-04 | [JSON](../data/results/r2-mobilememory.json) |
 | [DRBench Pro](../benchmarks/drbench-pro.md) <!-- benchmark-id:drbench-pro --> | 论文快照 | 1 | 2026-12-03 | [JSON](../data/results/drbench-pro.json) |
-| [UniCoRn](../benchmarks/unicorn.md) <!-- benchmark-id:unicorn --> | 论文快照 | 2 | 2026-12-04 | [JSON](../data/results/unicorn.json) |
+| [UniCoRn](../benchmarks/unicorn.md) <!-- benchmark-id:unicorn --> | 论文快照 | 3 | 2026-12-05 | [JSON](../data/results/unicorn.json) |
 | [LOCuST](../benchmarks/locust.md) <!-- benchmark-id:locust --> | 论文快照 | 4 | 2026-12-04 | [JSON](../data/results/locust.json) |
+| [RecurSciBench](../benchmarks/recurscibench.md) <!-- benchmark-id:recurscibench --> | 论文快照 | 4 | 2026-12-05 | [JSON](../data/results/recurscibench.json) |
+| [Agent Blast Radius](../benchmarks/agent-blast-radius.md) <!-- benchmark-id:agent-blast-radius --> | 论文快照 | 4 | 2026-12-05 | [JSON](../data/results/agent-blast-radius.json) |
 | [RoboLiveMem](../benchmarks/robolivemem.md) <!-- benchmark-id:robolivemem --> | 论文快照 | 2 | 2026-12-04 | [JSON](../data/results/robolivemem.json) |
-| [CompareDR](../benchmarks/comparedr.md) <!-- benchmark-id:comparedr --> | 论文快照 | 2 | 2026-12-04 | [JSON](../data/results/comparedr.json) |
+| [CompareDR](../benchmarks/comparedr.md) <!-- benchmark-id:comparedr --> | 论文快照 | 3 | 2026-12-05 | [JSON](../data/results/comparedr.json) |
 | [BIRD-FanOut & GrainTraps](../benchmarks/bird-fanout-graintraps.md) <!-- benchmark-id:bird-fanout-graintraps --> | 论文快照 | 3 | 2026-12-04 | [JSON](../data/results/bird-fanout-graintraps.json) |
 | [BIRD-Persona](../benchmarks/bird-persona.md) <!-- benchmark-id:bird-persona --> | 论文快照 | 2 | 2026-12-04 | [JSON](../data/results/bird-persona.json) |
+| [HEP-Ex-Bench](../benchmarks/hep-ex-bench.md) <!-- benchmark-id:hep-ex-bench --> | 来源快照 | 5 | 2026-12-05 | [JSON](../data/results/hep-ex-bench.json) |
 | [AutoRAGBench](../benchmarks/autoragbench.md) <!-- benchmark-id:autoragbench --> | 论文快照 | 2 | 2026-12-03 | [JSON](../data/results/autoragbench.json) |
+| [CAT-BIRD & CAT-Spider](../benchmarks/cat-bird-spider.md) <!-- benchmark-id:cat-bird-spider --> | 论文快照 | 6 | 2026-12-05 | [JSON](../data/results/cat-bird-spider.json) |
+| [CompAct-Bench](../benchmarks/compact-bench.md) <!-- benchmark-id:compact-bench --> | 论文快照 | 4 | 2026-12-05 | [JSON](../data/results/compact-bench.json) |
+| [BuggyMLE (BuggyMLEBench-Lite)](../benchmarks/buggymle.md) <!-- benchmark-id:buggymle --> | 论文快照 | 5 | 2026-12-05 | [JSON](../data/results/buggymle.json) |
 | [MoL-SQL](../benchmarks/mol-sql.md) <!-- benchmark-id:mol-sql --> | 论文快照 | 2 | 2026-12-03 | [JSON](../data/results/mol-sql.json) |
+| [HEAMS](../benchmarks/heams.md) <!-- benchmark-id:heams --> | 论文快照 | 6 | 2026-12-05 | [JSON](../data/results/heams.json) |
 | [DataTrace](../benchmarks/datatrace.md) <!-- benchmark-id:datatrace --> | 论文快照 | 2 | 2026-12-03 | [JSON](../data/results/datatrace.json) |
 | [AstroMemBench](../benchmarks/astromembench.md) <!-- benchmark-id:astromembench --> | 论文快照 | 2 | 2026-12-03 | [JSON](../data/results/astromembench.json) |
 | [SynthCorp](../benchmarks/synthcorp.md) <!-- benchmark-id:synthcorp --> | 论文快照 | 1 | 2026-12-03 | [JSON](../data/results/synthcorp.json) |
@@ -140,6 +149,7 @@
 | [DSGym](../benchmarks/dsgym.md) <!-- benchmark-id:dsgym --> | 论文快照 | 2 | 2026-12-03 | [JSON](../data/results/dsgym.json) |
 | [DSAEval](../benchmarks/dsaeval.md) <!-- benchmark-id:dsaeval --> | 论文快照 | 2 | 2026-12-03 | [JSON](../data/results/dsaeval.json) |
 | [CAME-Bench](../benchmarks/came-bench.md) <!-- benchmark-id:came-bench --> | 论文快照 | 3 | 2026-12-03 | [JSON](../data/results/came-bench.json) |
+| [DeepResearch Bench II](../benchmarks/deepresearch-bench-ii.md) <!-- benchmark-id:deepresearch-bench-ii --> | 榜单快照 | 2 | 2026-12-05 | [JSON](../data/results/deepresearch-bench-ii.json) |
 | [Mem-Gallery](../benchmarks/mem-gallery.md) <!-- benchmark-id:mem-gallery --> | 来源快照 | 5 | 2026-12-03 | [JSON](../data/results/mem-gallery.json) |
 | [RealMem](../benchmarks/realmem.md) <!-- benchmark-id:realmem --> | 论文快照 | 2 | 2026-12-03 | [JSON](../data/results/realmem.json) |
 | [DAComp](../benchmarks/dacomp.md) <!-- benchmark-id:dacomp --> | 论文快照 | 2 | 2026-12-03 | [JSON](../data/results/dacomp.json) |

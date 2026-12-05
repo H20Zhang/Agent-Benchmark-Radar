@@ -18,7 +18,7 @@
 | **Core Focus** | Evaluates memory in multi-party conversations where answers depend on speaker-grounded beliefs, group dynamics, and audience-specific language. |
 | **Evaluation Facets** | `State update` · `User state and personalization` · `Conversation and long histories` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `LLM judge` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.14498) · [💻 Code](https://github.com/UCSB-NLP-Chang/GroupMemBench) · [📊 Results JSON](../data/results/groupmembench.json) · [📚 Citations: 25](https://www.semanticscholar.org/paper/469cd86992948b1b4d4286d1bbf5a7e2a779ff33) |
-| **Related Benchmarks** | [R²-MobileMemory](r2-mobilememory.en.md) · [Mem2ActBench](mem2actbench.en.md) · [OmniMemBench](omnimembench.en.md) · [MEMLENS](memlens.en.md) |
+| **Related Benchmarks** | [HEAMS](heams.en.md) · [R²-MobileMemory](r2-mobilememory.en.md) · [Mem2ActBench](mem2actbench.en.md) · [OmniMemBench](omnimembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

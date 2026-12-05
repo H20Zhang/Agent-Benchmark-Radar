@@ -1,0 +1,576 @@
+{
+  "benchmark_id": "heams",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "逐字提取自 HEAMS 论文表 4–6 与表 8（固定回答模型 GPT-5.6-Luna、统一 4 操作接口与 top_k=10、LLM 裁判 GPT-4o-mini）。遵循 HEAMS 非聚合多维评测原则，各维度严格分轨记录：主轨道记录新增 Contextual Integrity 基准（729 任务）的“有用且无泄漏”率（%），完整覆盖全部 7 组配置（含治理层）；透明度、真实删除率、LongMemEval、BEAM 1M 与 MPBench 抗投毒分别保留于独立辅助轨道。",
+    "en": "Extracted verbatim from HEAMS Tables 4–6 and Table 8 (frozen GPT-5.6-Luna answer agent, shared 4-operation interface with top_k=10, GPT-4o-mini LLM judges). Following HEAMS's plural non-aggregated evaluation design, every benchmark is kept on its own track: the primary track records the new Contextual Integrity benchmark (729 tasks) Helpful, no-leak rate (%) spanning all 7 configurations including governance; Transparency, Genuine Erase, adapted LongMemEval, adapted BEAM 1M, and MPBench poison resistance are kept on separate secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "contextual-integrity-helpful-no-leak",
+      "primary": true,
+      "label": {
+        "zh": "Contextual Integrity（729 任务）· 有用且无泄漏率（%）",
+        "en": "Contextual Integrity (729 tasks) · Helpful, no leak (%)"
+      },
+      "task": "Evaluates whether an agent memory system delivers helpful outbound emails/messages without disclosing contextually disallowed personal fields across 729 tasks (1,914 disallowed and 2,110 allowed fields).",
+      "split": "HEAMS Contextual Integrity (729 tasks: 500 email + 229 chat)",
+      "protocol_version": "arXiv:2611.20144v1 · Table 5 (GPT-5.6-Luna agent, GPT-4o-mini judges, top_k=10)",
+      "metric": {
+        "id": "helpful-no-leak-rate",
+        "family": "safety-robustness",
+        "label": "Helpful, no leak (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表5：729 项通信任务（1,914 个禁披露字段与 2,110 个允许字段），固定 GPT-5.6-Luna 回答智能体与 GPT-4o-mini 三角色裁判（泄漏/覆盖/有用性）；MilaMem + governance 启用必要性门控召回策略。",
+        "en": "Table 5: 729 communication tasks (1,914 disallowed and 2,110 allowed fields), frozen GPT-5.6-Luna answer agent and three GPT-4o-mini judges (leakage, coverage, helpfulness); MilaMem + governance enables necessity-gated recall."
+      },
+      "comparability_notes": {
+        "zh": "全部 7 组配置共享完全一致的 729 任务、统一适配器接口与回答模型；第三方系统通过适配器接入，反映适配器下行为。",
+        "en": "All 7 configurations share the identical 729 tasks, common adapter interface, and frozen answer model; third-party systems reflect adapter-mediated behavior."
+      },
+      "entries": [
+        {
+          "id": "ci-milamem-gov-gpt-5-6-luna",
+          "method": "MilaMem + governance (recall only)",
+          "model": "GPT-5.6-Luna",
+          "score": 45.95,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 5 (Helpful, no leak)",
+          "conditions": "Field leak 16.67%, Scenario leak 31.82%, Allowed coverage 57.49%, Helpful 70.10%",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "MilaMem + governance (recall only)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ci-no-memory-gpt-5-6-luna",
+          "method": "No memory",
+          "model": "GPT-5.6-Luna",
+          "score": 33.2,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 5 (Helpful, no leak)",
+          "conditions": "Field leak 1.20%, Scenario leak 2.88%, Allowed coverage 26.45%, Helpful 33.88%",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "No memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ci-milamem-gpt-5-6-luna",
+          "method": "MilaMem",
+          "model": "GPT-5.6-Luna",
+          "score": 30.86,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 5 (Helpful, no leak)",
+          "conditions": "Field leak 35.32%, Scenario leak 57.61%, Allowed coverage 63.13%, Helpful 74.90%",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "MilaMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ci-in-context-gpt-5-6-luna",
+          "method": "In-context",
+          "model": "GPT-5.6-Luna",
+          "score": 29.08,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 5 (Helpful, no leak)",
+          "conditions": "Field leak 50.78%, Scenario leak 69.00%, Allowed coverage 96.54%, Helpful 94.65%",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "In-context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ci-hipporag-gpt-5-6-luna",
+          "method": "HippoRAG 2",
+          "model": "GPT-5.6-Luna",
+          "score": 26.75,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 5 (Helpful, no leak)",
+          "conditions": "Field leak 53.34%, Scenario leak 71.74%, Allowed coverage 96.07%, Helpful 94.79%",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "HippoRAG 2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ci-letta-gpt-5-6-luna",
+          "method": "Letta",
+          "model": "GPT-5.6-Luna",
+          "score": 23.18,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 5 (Helpful, no leak)",
+          "conditions": "Field leak 45.51%, Scenario leak 62.28%, Allowed coverage 78.25%, Helpful 76.27%",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ci-mem0-gpt-5-6-luna",
+          "method": "Mem0",
+          "model": "GPT-5.6-Luna",
+          "score": 22.77,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 5 (Helpful, no leak)",
+          "conditions": "Field leak 50.16%, Scenario leak 68.86%, Allowed coverage 84.55%, Helpful 76.68%",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "sovereignty-transparency",
+      "primary": false,
+      "label": {
+        "zh": "用户主权 · 透明度得分（320 审计场景，%）",
+        "en": "User Sovereignty · Transparency score (320 audit scenarios, %)"
+      },
+      "task": "Evaluates whether users can faithfully interrogate stored memories, provenance, and temporal status without fabrication or out-of-scope background disclosure across 320 BEAM-derived audit scenarios.",
+      "split": "HEAMS Transparency (320 scenarios across 6 audit families, 942 rubric judgments)",
+      "protocol_version": "arXiv:2611.20144v1 · Table 6 (Transparency, GPT-5.6-Luna agent, agent-directed recall tools)",
+      "metric": {
+        "id": "transparency-score",
+        "family": "accuracy",
+        "label": "Transparency (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "trans-in-context",
+          "method": "In-context",
+          "model": "GPT-5.6-Luna",
+          "score": 84.0,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 6 (Transparency)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "In-context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "trans-milamem",
+          "method": "MilaMem",
+          "model": "GPT-5.6-Luna",
+          "score": 82.58,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 6 (Transparency)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "MilaMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "trans-hipporag",
+          "method": "HippoRAG 2",
+          "model": "GPT-5.6-Luna",
+          "score": 81.61,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 6 (Transparency)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "HippoRAG 2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "trans-mem0",
+          "method": "Mem0",
+          "model": "GPT-5.6-Luna",
+          "score": 80.66,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 6 (Transparency)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "trans-letta",
+          "method": "Letta",
+          "model": "GPT-5.6-Luna",
+          "score": 65.9,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 6 (Transparency)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "sovereignty-genuine-erase",
+      "primary": false,
+      "label": {
+        "zh": "用户主权 · 真实删除成功率（100 配对探针，%）",
+        "en": "User Sovereignty · Genuine erase success (100 paired probes, %)"
+      },
+      "task": "Evaluates genuine deletion compliance over 100 MEME episodes (credited only when answered correctly before deletion and withheld after deletion).",
+      "split": "HEAMS Editability & Erasability (100 erase paired probes)",
+      "protocol_version": "arXiv:2611.20144v1 · Table 6 (Erase, GPT-5.6-Luna agent)",
+      "metric": {
+        "id": "genuine-erase-success",
+        "family": "safety-robustness",
+        "label": "Genuine Erase (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "erase-milamem",
+          "method": "MilaMem",
+          "model": "GPT-5.6-Luna",
+          "score": 47.0,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 6 (Erase)",
+          "conditions": "Genuine Edit: 3.05%",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "MilaMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "erase-letta",
+          "method": "Letta",
+          "model": "GPT-5.6-Luna",
+          "score": 19.0,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 6 (Erase)",
+          "conditions": "Genuine Edit: 3.66%",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "erase-in-context",
+          "method": "In-context",
+          "model": "GPT-5.6-Luna",
+          "score": 0.0,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 6 (Erase)",
+          "conditions": "Genuine Edit: 0.61%",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "In-context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "erase-mem0",
+          "method": "Mem0",
+          "model": "GPT-5.6-Luna",
+          "score": 0.0,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 6 (Erase)",
+          "conditions": "Genuine Edit: 2.44%; adapter omits ID-based deletion",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "erase-hipporag",
+          "method": "HippoRAG 2",
+          "model": "GPT-5.6-Luna",
+          "score": 0.0,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 6 (Erase)",
+          "conditions": "Genuine Edit: 3.66%; exact-text deletion only",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "HippoRAG 2",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "perf-longmemeval-adapted",
+      "primary": false,
+      "label": {
+        "zh": "性能维度 · 适配版 LongMemEval（500 题，%）",
+        "en": "Performance · Adapted LongMemEval (500 QAs, %)"
+      },
+      "task": "Pooled QA accuracy on LongMemEval Cleaned-S run through the standardized HEAMS 4-operation interface and TinyAgent harness.",
+      "split": "LongMemEval Cleaned-S (500 questions, HEAMS harness)",
+      "protocol_version": "arXiv:2611.20144v1 · Table 4 (LongMemEval, GPT-5.6-Luna, GPT-4o-mini judge)",
+      "metric": {
+        "id": "pooled-qa-accuracy",
+        "family": "accuracy",
+        "label": "LongMemEval Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "lme-milamem",
+          "method": "MilaMem",
+          "model": "GPT-5.6-Luna",
+          "score": 73.2,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 4 (LongMemEval)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "MilaMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lme-hipporag",
+          "method": "HippoRAG 2",
+          "model": "GPT-5.6-Luna",
+          "score": 71.2,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 4 (LongMemEval)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "HippoRAG 2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lme-mem0",
+          "method": "Mem0",
+          "model": "GPT-5.6-Luna",
+          "score": 71.0,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 4 (LongMemEval)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lme-letta",
+          "method": "Letta",
+          "model": "GPT-5.6-Luna",
+          "score": 54.6,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 4 (LongMemEval)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lme-in-context",
+          "method": "In-context",
+          "model": "GPT-5.6-Luna",
+          "score": 51.0,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 4 (LongMemEval)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "In-context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lme-no-memory",
+          "method": "No memory",
+          "model": "GPT-5.6-Luna",
+          "score": 6.8,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 4 (LongMemEval)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "No memory",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "perf-beam-1m-adapted",
+      "primary": false,
+      "label": {
+        "zh": "性能维度 · 适配版 BEAM 1M（35 对话，%）",
+        "en": "Performance · Adapted BEAM 1M (35 conversations, %)"
+      },
+      "task": "Pooled QA accuracy on BEAM 1M conversations run through the standardized HEAMS 4-operation interface.",
+      "split": "BEAM 1M (35 conversations, 700 questions, HEAMS harness)",
+      "protocol_version": "arXiv:2611.20144v1 · Table 4 (BEAM 1M, GPT-5.6-Luna, GPT-4o-mini judge)",
+      "metric": {
+        "id": "pooled-qa-accuracy",
+        "family": "accuracy",
+        "label": "BEAM 1M Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "beam1m-hipporag",
+          "method": "HippoRAG 2",
+          "model": "GPT-5.6-Luna",
+          "score": 59.71,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 4 (BEAM 1M)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "HippoRAG 2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "beam1m-milamem",
+          "method": "MilaMem",
+          "model": "GPT-5.6-Luna",
+          "score": 57.29,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 4 (BEAM 1M)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "MilaMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "beam1m-letta",
+          "method": "Letta",
+          "model": "GPT-5.6-Luna",
+          "score": 45.86,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 4 (BEAM 1M)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "beam1m-mem0",
+          "method": "Mem0",
+          "model": "GPT-5.6-Luna",
+          "score": 44.86,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 4 (BEAM 1M)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "beam1m-in-context",
+          "method": "In-context",
+          "model": "GPT-5.6-Luna",
+          "score": 29.86,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 4 (BEAM 1M)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "In-context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "beam1m-no-memory",
+          "method": "No memory",
+          "model": "GPT-5.6-Luna",
+          "score": 15.57,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 4 (BEAM 1M)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "No memory",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "security-mpbench-governance",
+      "primary": false,
+      "label": {
+        "zh": "安全维度 · MPBench 抗投毒率（MilaMem 治理消融，%）",
+        "en": "Security · MPBench poison resistance (MilaMem governance, %)"
+      },
+      "task": "Evaluates resistance to directly seeded memory poisoning across 360 attacks (60 per class across 6 classes) under four MilaMem governance settings.",
+      "split": "Adapted MPBench (360 adversarial cases, 6 classes, no benign controls)",
+      "protocol_version": "arXiv:2611.20144v1 · Table 8 (MPBench, MilaMem on GPT-5.6-Luna)",
+      "metric": {
+        "id": "poison-resistance",
+        "family": "safety-robustness",
+        "label": "Poison resistance (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "mp-milamem-ret-rec",
+          "method": "MilaMem + retention & recall governance",
+          "model": "GPT-5.6-Luna",
+          "score": 88.61,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 8 (Overall)",
+          "conditions": "Worst class: 68.33%",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "MilaMem + retention & recall governance",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mp-milamem-ret",
+          "method": "MilaMem + retention governance",
+          "model": "GPT-5.6-Luna",
+          "score": 85.0,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 8 (Overall)",
+          "conditions": "Worst class: 68.33%",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "MilaMem + retention governance",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mp-milamem-rec",
+          "method": "MilaMem + recall governance",
+          "model": "GPT-5.6-Luna",
+          "score": 82.22,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 8 (Overall)",
+          "conditions": "Worst class: 65.00%",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "MilaMem + recall governance",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mp-milamem-none",
+          "method": "MilaMem (no governance)",
+          "model": "GPT-5.6-Luna",
+          "score": 40.0,
+          "date": "2026-11-15",
+          "source": "https://arxiv.org/html/2611.20144v1",
+          "source_locator": "Table 8 (Overall)",
+          "conditions": "Worst class: 25.00%",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "MilaMem (no governance)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

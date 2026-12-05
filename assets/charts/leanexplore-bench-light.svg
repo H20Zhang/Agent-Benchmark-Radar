@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="234" viewBox="0 0 840 234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-leanexplore-bench-light-title chart-leanexplore-bench-light-desc">
+  <title id="chart-leanexplore-bench-light-title">LeanExplore Bench — Test MRR@10 (%)</title>
+  <desc id="chart-leanexplore-bench-light-desc">4 recorded entries (higher is better), showing top 4. Paper snapshot; not an exhaustive leaderboard.</desc>
+  <rect x="0.5" y="0.5" width="839" height="233" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="18" y="27" fill="#0F172A" font-size="14" font-weight="700">LeanExplore Bench<tspan fill="#475569" font-size="12" font-weight="500"> · Test MRR@10 (%)</tspan></text>
+  <rect x="619" y="12" width="115" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="676.5" y="25.3" fill="#047857" font-size="10" font-weight="700" text-anchor="middle">Higher is better ↑</text>
+  <rect x="742" y="12" width="80" height="20" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <g font-size="10.5" font-weight="600"><rect x="18" y="41.5" width="8.5" height="8.5" rx="2.5" fill="#64748B"/><text x="31" y="49.5" fill="#475569">Other</text></g>
+  <line x1="18" y1="58" x2="822" y2="58" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="517.5" y1="66" x2="517.5" y2="182" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="735.0" y1="66" x2="735.0" y2="182" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
+  <g fill="#F1F5F9">
+    <rect x="300" y="71" width="435" height="16" rx="4"/>
+    <rect x="300" y="101" width="435" height="16" rx="4"/>
+    <rect x="300" y="131" width="435" height="16" rx="4"/>
+    <rect x="300" y="161" width="435" height="16" rx="4"/>
+  </g>
+  <g>
+    <rect x="300.0" y="71" width="362.8" height="16" rx="4" fill="#64748B" fill-opacity="0.96"/>
+    <rect x="300.0" y="101" width="320.2" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
+    <rect x="300.0" y="131" width="291.5" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
+    <rect x="300.0" y="161" width="210.5" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
+  </g>
+  <g font-size="11.2">
+    <text x="18" y="83" fill="#0F172A" font-weight="700">Lean Finder</text>
+    <text x="18" y="113" fill="#475569" font-weight="600">LeanSearch</text>
+    <text x="18" y="143" fill="#475569" font-weight="600">Octo Search</text>
+    <text x="18" y="173" fill="#475569" font-weight="600">LeanExplore</text>
+  </g>
+  <line x1="662.8" y1="64" x2="662.8" y2="185" stroke="#E11D48" stroke-width="1.35" stroke-dasharray="3.5 2.5" stroke-opacity="0.88"/>
+  <rect x="616.3" y="185" width="93" height="17" rx="8.5" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
+  <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
+    <text x="782.0" y="25.3" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">4 recorded</text>
+    <g font-size="11.5" text-anchor="end">
+      <text x="822" y="83" fill="#0F172A" font-weight="700">83.4%</text>
+      <text x="822" y="113" fill="#475569" font-weight="600">73.6%</text>
+      <text x="822" y="143" fill="#475569" font-weight="600">67%</text>
+      <text x="822" y="173" fill="#475569" font-weight="600">48.4%</text>
+    </g>
+    <text x="662.8" y="196.8" fill="#BE123C" font-size="9.5" font-weight="600" text-anchor="middle">Launch: 83.4%</text>
+    <g fill="#64748B" font-size="9.2" font-weight="500"><text x="300.0" y="197" text-anchor="start">0%</text><text x="517.5" y="197" text-anchor="middle">50%</text></g>
+  </g>
+  <line x1="18" y1="208" x2="822" y2="208" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="18" y="224" fill="#64748B" font-size="9.8" font-weight="500">Paper snapshot · Full Test Split · 2,560 queries (4 buckets × 640; pooled hosted engines only; Table 6) · Not an exhaustive leaderboard</text>
+</svg>

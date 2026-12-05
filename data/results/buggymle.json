@@ -1,0 +1,976 @@
+{
+  "benchmark_id": "buggymle",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 BuggyMLE（arXiv:2611.25088v1）表 2 与附录表 22（BuggyMLEBench-Lite 四个难度层级：1/5/10/50 Bugs，每层 22 项多文件 ML 仓库任务，单次 rollout）。主轨道记录全部 14 款模型统一使用 80 轮预算且区分度最高的 10 Bugs 全修复率（Full Repair %：需同时满足指标恢复≥0.99、路由完整性及 Claude Haiku 5.5 逐 bug 核验）；1/5/50 Bugs 全修复率及 10 Bugs 指标恢复率分轨保留。注意 4 款商用基线使用了更宽上下文窗口（150k/262k vs 98k），且 Anthropic 与 Gemini 分别经由 Claude Code CLI 与 Vertex AI 接口调用。",
+    "en": "Extracted verbatim from BuggyMLE (arXiv:2611.25088v1) Table 2 and Appendix Table 22 across the four BuggyMLEBench-Lite difficulty tiers (1, 5, 10, and 50 Bugs; 22 multi-file ML repositories per tier, 1 rollout/task). Primary track records the 10 Bugs Full Repair (%) tier, which shares a uniform 80-turn cap across all 14 models and provides the clearest separation (requiring metric recovery ≥0.99, routing integrity, and Claude Haiku 5.5 per-bug oracle verification); 1/5/50 Bugs Full Repair and 10 Bugs Recovery (%) are preserved in separate secondary tracks. Four hosted baselines used expanded context windows (150k/262k vs. 98k), and Anthropic vs. Gemini models used distinct inference interfaces (Claude Code CLI vs. Vertex AI)."
+  },
+  "tracks": [
+    {
+      "track_id": "10-bugs-full-repair",
+      "primary": true,
+      "label": {
+        "zh": "BuggyMLEBench-Lite · 10 Bugs（22 题，80 轮统一上限）· 全修复率（%）",
+        "en": "BuggyMLEBench-Lite · 10 Bugs (22 tasks, uniform 80-turn cap) · Full Repair (%)"
+      },
+      "task": "Multi-file ML repository debugging across 22 MLE-Bench Lite competitions with 10 oracle-verified injected defects per repository in an unrestricted GPU Docker shell.",
+      "split": "BuggyMLEBench-Lite 10 Bugs tier (22 tasks, 1 rollout/task)",
+      "protocol_version": "arXiv:2611.25088v1 · Table 2 & Appendix E (uniform 80 turns, temp 0.7, Claude Haiku 5.5 per-bug oracle judge)",
+      "metric": {
+        "id": "full-repair-rate",
+        "family": "task-success",
+        "label": "Full Repair (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2（10 Bugs，n=22 仓库）：全部 14 款模型统一 80 轮上限、温度 0.7；全修复需同时满足指标恢复≥0.99、入口路由未绕过及 Claude Haiku 5.5 逐 bug 确认修复。Qwen3.8-27B 关闭思考模式；4 款基线启用 150k/262k 扩展上下文。",
+        "en": "Table 2 (10 Bugs, n=22 repos): uniform 80-turn cap and temperature 0.7 across all 14 models; Full Repair requires recovery ≥0.99, routing integrity, and per-bug resolution verified by Claude Haiku 5.5. Qwen3.8-27B runs with thinking disabled; four baselines use 150k/262k context."
+      },
+      "entries": [
+        {
+          "id": "10bugs-claude-sonnet-5-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Sonnet 5.5",
+          "score": 31.8,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "10bugs-qwen3-5-9b-all-diff",
+          "method": "BuggyMLE SFT+RL All Difficulties",
+          "model": "Qwen3.5-9B",
+          "score": 18.2,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT+RL All Difficulties"
+        },
+        {
+          "id": "10bugs-claude-opus-5-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Opus 5.5",
+          "score": 13.6,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "10bugs-gemini-3-8-flash",
+          "method": "BuggyMLE Harness (Vertex AI, 262k)",
+          "model": "Gemini 3.8 Flash",
+          "score": 13.6,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "BuggyMLE Harness (Vertex AI, 262k)"
+        },
+        {
+          "id": "10bugs-qwen3-5-9b-hard-only",
+          "method": "BuggyMLE SFT+RL Hard Only",
+          "model": "Qwen3.5-9B",
+          "score": 9.1,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT+RL Hard Only"
+        },
+        {
+          "id": "10bugs-claude-haiku-4-5",
+          "method": "BuggyMLE Harness (Claude Code CLI, 150k)",
+          "model": "Claude Haiku 4.5",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI, 150k)"
+        },
+        {
+          "id": "10bugs-claude-haiku-5-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Haiku 5.5",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "10bugs-claude-sonnet-4-6",
+          "method": "BuggyMLE Harness (Claude Code CLI, 262k)",
+          "model": "Claude Sonnet 4.6",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "BuggyMLE Harness (Claude Code CLI, 262k)"
+        },
+        {
+          "id": "10bugs-claude-sonnet-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Sonnet 5",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "10bugs-gemini-3-5-flash-lite",
+          "method": "BuggyMLE Harness (Vertex AI, 262k)",
+          "model": "Gemini 3.5 Flash-Lite",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash-lite",
+          "method_name": "BuggyMLE Harness (Vertex AI, 262k)"
+        },
+        {
+          "id": "10bugs-qwen3-5-9b-base",
+          "method": "BuggyMLE Harness",
+          "model": "Qwen3.5-9B",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE Harness"
+        },
+        {
+          "id": "10bugs-qwen3-5-9b-easy-only",
+          "method": "BuggyMLE SFT+RL Easy Only",
+          "model": "Qwen3.5-9B",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT+RL Easy Only"
+        },
+        {
+          "id": "10bugs-qwen3-5-9b-sft-only",
+          "method": "BuggyMLE SFT Only",
+          "model": "Qwen3.5-9B",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT Only"
+        },
+        {
+          "id": "10bugs-qwen3-8-27b",
+          "method": "BuggyMLE Harness (no thinking)",
+          "model": "Qwen3.8-27B",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "BuggyMLE Harness (no thinking)"
+        }
+      ]
+    },
+    {
+      "track_id": "1-bug-full-repair",
+      "primary": false,
+      "label": {
+        "zh": "BuggyMLEBench-Lite · 1 Bug（22 题）· 全修复率（%）",
+        "en": "BuggyMLEBench-Lite · 1 Bug (22 tasks) · Full Repair (%)"
+      },
+      "task": "Single-bug multi-file ML repository debugging across 22 MLE-Bench Lite competitions.",
+      "split": "BuggyMLEBench-Lite 1 Bug tier (22 tasks, 1 rollout/task)",
+      "protocol_version": "arXiv:2611.25088v1 · Table 2 (40 or 80 turn cap per Table 21)",
+      "metric": {
+        "id": "full-repair-rate",
+        "family": "task-success",
+        "label": "Full Repair (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "1bug-claude-opus-5-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Opus 5.5",
+          "score": 95.5,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (1 Bug Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "1bug-claude-sonnet-5-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Sonnet 5.5",
+          "score": 90.9,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (1 Bug Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "1bug-claude-haiku-5-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Haiku 5.5",
+          "score": 77.3,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (1 Bug Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "1bug-qwen3-5-9b-all-diff",
+          "method": "BuggyMLE SFT+RL All Difficulties",
+          "model": "Qwen3.5-9B",
+          "score": 72.7,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (1 Bug Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT+RL All Difficulties"
+        },
+        {
+          "id": "1bug-claude-sonnet-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Sonnet 5",
+          "score": 63.6,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (1 Bug Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "1bug-qwen3-5-9b-easy-only",
+          "method": "BuggyMLE SFT+RL Easy Only",
+          "model": "Qwen3.5-9B",
+          "score": 50.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (1 Bug Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT+RL Easy Only"
+        },
+        {
+          "id": "1bug-qwen3-5-9b-sft-only",
+          "method": "BuggyMLE SFT Only",
+          "model": "Qwen3.5-9B",
+          "score": 50.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (1 Bug Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT Only"
+        },
+        {
+          "id": "1bug-qwen3-8-27b",
+          "method": "BuggyMLE Harness (no thinking)",
+          "model": "Qwen3.8-27B",
+          "score": 40.9,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (1 Bug Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "BuggyMLE Harness (no thinking)"
+        },
+        {
+          "id": "1bug-claude-sonnet-4-6",
+          "method": "BuggyMLE Harness (Claude Code CLI, 262k)",
+          "model": "Claude Sonnet 4.6",
+          "score": 27.3,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (1 Bug Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "BuggyMLE Harness (Claude Code CLI, 262k)"
+        },
+        {
+          "id": "1bug-gemini-3-8-flash",
+          "method": "BuggyMLE Harness (Vertex AI, 262k)",
+          "model": "Gemini 3.8 Flash",
+          "score": 27.3,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (1 Bug Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "BuggyMLE Harness (Vertex AI, 262k)"
+        },
+        {
+          "id": "1bug-qwen3-5-9b-hard-only",
+          "method": "BuggyMLE SFT+RL Hard Only",
+          "model": "Qwen3.5-9B",
+          "score": 22.7,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (1 Bug Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT+RL Hard Only"
+        },
+        {
+          "id": "1bug-qwen3-5-9b-base",
+          "method": "BuggyMLE Harness",
+          "model": "Qwen3.5-9B",
+          "score": 13.6,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (1 Bug Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE Harness"
+        },
+        {
+          "id": "1bug-claude-haiku-4-5",
+          "method": "BuggyMLE Harness (Claude Code CLI, 150k)",
+          "model": "Claude Haiku 4.5",
+          "score": 9.1,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (1 Bug Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI, 150k)"
+        },
+        {
+          "id": "1bug-gemini-3-5-flash-lite",
+          "method": "BuggyMLE Harness (Vertex AI, 262k)",
+          "model": "Gemini 3.5 Flash-Lite",
+          "score": 4.5,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (1 Bug Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash-lite",
+          "method_name": "BuggyMLE Harness (Vertex AI, 262k)"
+        }
+      ]
+    },
+    {
+      "track_id": "5-bugs-full-repair",
+      "primary": false,
+      "label": {
+        "zh": "BuggyMLEBench-Lite · 5 Bugs（22 题）· 全修复率（%）",
+        "en": "BuggyMLEBench-Lite · 5 Bugs (22 tasks) · Full Repair (%)"
+      },
+      "task": "Five-bug multi-file ML repository debugging across 22 MLE-Bench Lite competitions.",
+      "split": "BuggyMLEBench-Lite 5 Bugs tier (22 tasks, 1 rollout/task)",
+      "protocol_version": "arXiv:2611.25088v1 · Table 2 (60 or 80 turn cap per Table 21)",
+      "metric": {
+        "id": "full-repair-rate",
+        "family": "task-success",
+        "label": "Full Repair (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "5bugs-claude-opus-5-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Opus 5.5",
+          "score": 31.8,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (5 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "5bugs-claude-sonnet-5-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Sonnet 5.5",
+          "score": 27.3,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (5 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "5bugs-qwen3-5-9b-all-diff",
+          "method": "BuggyMLE SFT+RL All Difficulties",
+          "model": "Qwen3.5-9B",
+          "score": 22.7,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (5 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT+RL All Difficulties"
+        },
+        {
+          "id": "5bugs-claude-haiku-5-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Haiku 5.5",
+          "score": 18.2,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (5 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "5bugs-qwen3-5-9b-hard-only",
+          "method": "BuggyMLE SFT+RL Hard Only",
+          "model": "Qwen3.5-9B",
+          "score": 18.2,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (5 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT+RL Hard Only"
+        },
+        {
+          "id": "5bugs-gemini-3-8-flash",
+          "method": "BuggyMLE Harness (Vertex AI, 262k)",
+          "model": "Gemini 3.8 Flash",
+          "score": 13.6,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (5 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "BuggyMLE Harness (Vertex AI, 262k)"
+        },
+        {
+          "id": "5bugs-claude-sonnet-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Sonnet 5",
+          "score": 4.5,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (5 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "5bugs-qwen3-5-9b-sft-only",
+          "method": "BuggyMLE SFT Only",
+          "model": "Qwen3.5-9B",
+          "score": 4.5,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (5 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT Only"
+        },
+        {
+          "id": "5bugs-qwen3-8-27b",
+          "method": "BuggyMLE Harness (no thinking)",
+          "model": "Qwen3.8-27B",
+          "score": 4.5,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (5 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "BuggyMLE Harness (no thinking)"
+        },
+        {
+          "id": "5bugs-claude-haiku-4-5",
+          "method": "BuggyMLE Harness (Claude Code CLI, 150k)",
+          "model": "Claude Haiku 4.5",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (5 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI, 150k)"
+        },
+        {
+          "id": "5bugs-claude-sonnet-4-6",
+          "method": "BuggyMLE Harness (Claude Code CLI, 262k)",
+          "model": "Claude Sonnet 4.6",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (5 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "BuggyMLE Harness (Claude Code CLI, 262k)"
+        },
+        {
+          "id": "5bugs-gemini-3-5-flash-lite",
+          "method": "BuggyMLE Harness (Vertex AI, 262k)",
+          "model": "Gemini 3.5 Flash-Lite",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (5 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash-lite",
+          "method_name": "BuggyMLE Harness (Vertex AI, 262k)"
+        },
+        {
+          "id": "5bugs-qwen3-5-9b-base",
+          "method": "BuggyMLE Harness",
+          "model": "Qwen3.5-9B",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (5 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE Harness"
+        },
+        {
+          "id": "5bugs-qwen3-5-9b-easy-only",
+          "method": "BuggyMLE SFT+RL Easy Only",
+          "model": "Qwen3.5-9B",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (5 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT+RL Easy Only"
+        }
+      ]
+    },
+    {
+      "track_id": "50-bugs-full-repair",
+      "primary": false,
+      "label": {
+        "zh": "BuggyMLEBench-Lite · 50 Bugs（22 扩展仓库，23–60 bugs）· 全修复率（%）",
+        "en": "BuggyMLEBench-Lite · 50 Bugs (22 expanded repos, 23–60 bugs) · Full Repair (%)"
+      },
+      "task": "High-complexity multi-file ML repository debugging on ~2x expanded repositories with 23–60 injected bugs.",
+      "split": "BuggyMLEBench-Lite 50 Bugs tier (22 expanded repos, 1 rollout/task)",
+      "protocol_version": "arXiv:2611.25088v1 · Table 2 (uniform 80-turn cap)",
+      "metric": {
+        "id": "full-repair-rate",
+        "family": "task-success",
+        "label": "Full Repair (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "50bugs-claude-opus-5-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Opus 5.5",
+          "score": 9.1,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (50 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "50bugs-gemini-3-8-flash",
+          "method": "BuggyMLE Harness (Vertex AI, 262k)",
+          "model": "Gemini 3.8 Flash",
+          "score": 4.5,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (50 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "BuggyMLE Harness (Vertex AI, 262k)"
+        },
+        {
+          "id": "50bugs-claude-haiku-4-5",
+          "method": "BuggyMLE Harness (Claude Code CLI, 150k)",
+          "model": "Claude Haiku 4.5",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (50 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI, 150k)"
+        },
+        {
+          "id": "50bugs-claude-haiku-5-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Haiku 5.5",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (50 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "50bugs-claude-sonnet-4-6",
+          "method": "BuggyMLE Harness (Claude Code CLI, 262k)",
+          "model": "Claude Sonnet 4.6",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (50 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "BuggyMLE Harness (Claude Code CLI, 262k)"
+        },
+        {
+          "id": "50bugs-claude-sonnet-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Sonnet 5",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (50 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "50bugs-claude-sonnet-5-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Sonnet 5.5",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (50 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "50bugs-gemini-3-5-flash-lite",
+          "method": "BuggyMLE Harness (Vertex AI, 262k)",
+          "model": "Gemini 3.5 Flash-Lite",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (50 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash-lite",
+          "method_name": "BuggyMLE Harness (Vertex AI, 262k)"
+        },
+        {
+          "id": "50bugs-qwen3-5-9b-all-diff",
+          "method": "BuggyMLE SFT+RL All Difficulties",
+          "model": "Qwen3.5-9B",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (50 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT+RL All Difficulties"
+        },
+        {
+          "id": "50bugs-qwen3-5-9b-base",
+          "method": "BuggyMLE Harness",
+          "model": "Qwen3.5-9B",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (50 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE Harness"
+        },
+        {
+          "id": "50bugs-qwen3-5-9b-easy-only",
+          "method": "BuggyMLE SFT+RL Easy Only",
+          "model": "Qwen3.5-9B",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (50 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT+RL Easy Only"
+        },
+        {
+          "id": "50bugs-qwen3-5-9b-hard-only",
+          "method": "BuggyMLE SFT+RL Hard Only",
+          "model": "Qwen3.5-9B",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (50 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT+RL Hard Only"
+        },
+        {
+          "id": "50bugs-qwen3-5-9b-sft-only",
+          "method": "BuggyMLE SFT Only",
+          "model": "Qwen3.5-9B",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (50 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT Only"
+        },
+        {
+          "id": "50bugs-qwen3-8-27b",
+          "method": "BuggyMLE Harness (no thinking)",
+          "model": "Qwen3.8-27B",
+          "score": 0.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (50 Bugs Full Repair %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "BuggyMLE Harness (no thinking)"
+        }
+      ]
+    },
+    {
+      "track_id": "10-bugs-recovery",
+      "primary": false,
+      "label": {
+        "zh": "BuggyMLEBench-Lite · 10 Bugs（22 题）· 平均指标恢复率（%）",
+        "en": "BuggyMLEBench-Lite · 10 Bugs (22 tasks) · Mean Recovery (%)"
+      },
+      "task": "Mean clipped recovery ratio (m_fixed / m_baseline) on the 10 Bugs tier without requiring per-bug judge clearance.",
+      "split": "BuggyMLEBench-Lite 10 Bugs tier (22 tasks, 1 rollout/task)",
+      "protocol_version": "arXiv:2611.25088v1 · Table 2 (10 Bugs Recovery %)",
+      "metric": {
+        "id": "metric-recovery",
+        "family": "accuracy",
+        "label": "Recovery (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "10bugs-rec-claude-opus-5-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Opus 5.5",
+          "score": 92.2,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Recovery %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "10bugs-rec-claude-sonnet-5-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Sonnet 5.5",
+          "score": 86.4,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Recovery %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "10bugs-rec-qwen3-5-9b-all-diff",
+          "method": "BuggyMLE SFT+RL All Difficulties",
+          "model": "Qwen3.5-9B",
+          "score": 81.1,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Recovery %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT+RL All Difficulties"
+        },
+        {
+          "id": "10bugs-rec-claude-haiku-5-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Haiku 5.5",
+          "score": 71.1,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Recovery %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "10bugs-rec-qwen3-5-9b-hard-only",
+          "method": "BuggyMLE SFT+RL Hard Only",
+          "model": "Qwen3.5-9B",
+          "score": 59.6,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Recovery %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT+RL Hard Only"
+        },
+        {
+          "id": "10bugs-rec-claude-sonnet-5",
+          "method": "BuggyMLE Harness (Claude Code CLI)",
+          "model": "Claude Sonnet 5",
+          "score": 53.7,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Recovery %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI)"
+        },
+        {
+          "id": "10bugs-rec-qwen3-8-27b",
+          "method": "BuggyMLE Harness (no thinking)",
+          "model": "Qwen3.8-27B",
+          "score": 53.1,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Recovery %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "BuggyMLE Harness (no thinking)"
+        },
+        {
+          "id": "10bugs-rec-qwen3-5-9b-base",
+          "method": "BuggyMLE Harness",
+          "model": "Qwen3.5-9B",
+          "score": 48.8,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Recovery %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE Harness"
+        },
+        {
+          "id": "10bugs-rec-qwen3-5-9b-easy-only",
+          "method": "BuggyMLE SFT+RL Easy Only",
+          "model": "Qwen3.5-9B",
+          "score": 48.0,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Recovery %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT+RL Easy Only"
+        },
+        {
+          "id": "10bugs-rec-qwen3-5-9b-sft-only",
+          "method": "BuggyMLE SFT Only",
+          "model": "Qwen3.5-9B",
+          "score": 43.4,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Recovery %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "BuggyMLE SFT Only"
+        },
+        {
+          "id": "10bugs-rec-claude-sonnet-4-6",
+          "method": "BuggyMLE Harness (Claude Code CLI, 262k)",
+          "model": "Claude Sonnet 4.6",
+          "score": 30.1,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Recovery %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "BuggyMLE Harness (Claude Code CLI, 262k)"
+        },
+        {
+          "id": "10bugs-rec-claude-haiku-4-5",
+          "method": "BuggyMLE Harness (Claude Code CLI, 150k)",
+          "model": "Claude Haiku 4.5",
+          "score": 18.7,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Recovery %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "BuggyMLE Harness (Claude Code CLI, 150k)"
+        },
+        {
+          "id": "10bugs-rec-gemini-3-8-flash",
+          "method": "BuggyMLE Harness (Vertex AI, 262k)",
+          "model": "Gemini 3.8 Flash",
+          "score": 18.5,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Recovery %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "BuggyMLE Harness (Vertex AI, 262k)"
+        },
+        {
+          "id": "10bugs-rec-gemini-3-5-flash-lite",
+          "method": "BuggyMLE Harness (Vertex AI, 262k)",
+          "model": "Gemini 3.5 Flash-Lite",
+          "score": 6.9,
+          "date": "2026-11-18",
+          "source": "https://arxiv.org/html/2611.25088v1",
+          "source_locator": "Table 2 & Appendix Table 22 (10 Bugs Recovery %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash-lite",
+          "method_name": "BuggyMLE Harness (Vertex AI, 262k)"
+        }
+      ]
+    }
+  ]
+}

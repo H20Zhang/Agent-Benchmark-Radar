@@ -1,0 +1,348 @@
+{
+  "benchmark_id": "recurscibench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 RecurSciBench（arXiv:2611.32508v1）表 2、表 3 与附录表 S1（20 项独立 G-test 科学建模任务，每域 5 题，最多 3 次有效运行均值，固定骨干模型 GLM-5.3-Flash）。主轨道记录同类型迁移（F-evolved 对比 Initial）的归一化平均任务得分 S*（0–1，参考解=0.5，理论最优=1.0）；演化增益 Δ*（%）、跨类型迁移（A-evolved）与单域化学迁移（Chem.-F）分轨保存。注意仅测试单一骨干模型且四套系统的 G-evolve 反馈通道不对称。",
+    "en": "Extracted verbatim from RecurSciBench (arXiv:2611.32508v1) Tables 2, 3, and S1 on the 20 independent G-test scientific modeling tasks (5 per domain, up to 3 valid runs/task, fixed GLM-5.3-Flash backbone). Primary track records Within-Type Transfer (F-evolved vs. Initial) Mean Task Score S* (0–1 normalized, where reference=0.5 and optimum=1.0); Evolution Gain Δ* (%), Cross-Type Transfer (A-evolved), and single-domain Chemistry-F transfer are kept in separate secondary tracks. All systems share one backbone (GLM-5.3-Flash) while using asymmetric G-evolve feedback channels."
+  },
+  "tracks": [
+    {
+      "track_id": "within-type-f-evolved-score",
+      "primary": true,
+      "label": {
+        "zh": "同类型迁移 · F-evolved vs Initial（20 题 G-test）· 平均任务得分 S*（0–1）",
+        "en": "Within-Type Transfer · F-evolved vs. Initial (20 G-test tasks) · Mean Task Score S* (0–1)"
+      },
+      "task": "Frozen-state recursive self-improvement transfer from 38 source scientific modeling (F) tasks to 20 independent held-out G-test scientific modeling tasks across Physics, Chemistry, Earth/Space, and Life Sciences.",
+      "split": "G-test 20 independent modeling tasks (5 per domain, up to 3 valid runs/task)",
+      "protocol_version": "arXiv:2611.32508v1 · Table 2 & Table S1 (GLM-5.3-Flash thinking high, 1×A800, 6h/task, reference=0.5)",
+      "metric": {
+        "id": "mean-task-score",
+        "family": "score",
+        "label": "Mean Task Score (0–1)",
+        "unit": "0-1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 与表 S1（G-test n=20 科学建模任务，4 领域各 5 题）：四套 RSI 系统固定 GLM-5.3-Flash（开启 high 思考），对比初始状态 Initial 与经 38 项 F 任务演化后的冻结状态 F-evolved 的归一化平均得分 S*（参考解=0.5，最优=1.0）。",
+        "en": "Table 2 & Table S1 (G-test n=20 scientific modeling tasks, 5 per domain): four RSI systems fixed on GLM-5.3-Flash (high thinking), comparing Initial states vs. frozen F-evolved states trained on 38 source modeling tasks on normalized Mean Task Score S* (reference=0.5, optimum=1.0)."
+      },
+      "entries": [
+        {
+          "id": "wt-sia-h-initial",
+          "method": "SIA-H (Initial)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.5178,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 & Table S1 (0.5178 ± 0.0046)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "SIA-H (Initial)"
+        },
+        {
+          "id": "wt-evoscientist-f",
+          "method": "EvoScientist (F-evolved)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.5112,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 & Table S1 (0.5112 ± 0.0040, Δ*=+1.42%, W/L=9/11)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "EvoScientist (F-evolved)"
+        },
+        {
+          "id": "wt-evoscientist-initial",
+          "method": "EvoScientist (Initial)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.5053,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 & Table S1 (0.5053 ± 0.0058)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "EvoScientist (Initial)"
+        },
+        {
+          "id": "wt-hyperagents-initial",
+          "method": "HyperAgents (Initial)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.5021,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 & Table S1 (0.5021 ± 0.0051)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "HyperAgents (Initial)"
+        },
+        {
+          "id": "wt-sia-h-f",
+          "method": "SIA-H (F-evolved)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.4995,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 & Table S1 (0.4995 ± 0.0094, Δ*=-3.34%, W/L=8/12)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "SIA-H (F-evolved)"
+        },
+        {
+          "id": "wt-internagent-f",
+          "method": "InternAgent-1.5 (F-evolved)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.4939,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 & Table S1 (0.4939 ± 0.0053, Δ*=+1.05%, W/L=11/9)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "InternAgent-1.5 (F-evolved)"
+        },
+        {
+          "id": "wt-hyperagents-f",
+          "method": "HyperAgents (F-evolved)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.4931,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 & Table S1 (0.4931 ± 0.0049, Δ*=-1.64%, W/L=9/11)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "HyperAgents (F-evolved)"
+        },
+        {
+          "id": "wt-internagent-initial",
+          "method": "InternAgent-1.5 (Initial)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.4903,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 & Table S1 (0.4903 ± 0.0084)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "InternAgent-1.5 (Initial)"
+        }
+      ]
+    },
+    {
+      "track_id": "within-type-f-evolution-gain",
+      "primary": false,
+      "label": {
+        "zh": "同类型迁移 · F-evolved（20 题 G-test）· 演化增益 Δ*（%）",
+        "en": "Within-Type Transfer · F-evolved (20 G-test tasks) · Evolution Gain Δ* (%)"
+      },
+      "task": "Mean task-level percentage gain Δ* of frozen F-evolved state over Initial state on 20 G-test tasks.",
+      "split": "G-test 20 independent modeling tasks (F-evolved vs. Initial)",
+      "protocol_version": "arXiv:2611.32508v1 · Table 2 (F-evolved Δ* %)",
+      "metric": {
+        "id": "evolution-gain-pct",
+        "family": "other",
+        "label": "Evolution Gain Δ* (%)",
+        "unit": "%",
+        "direction": "higher"
+      },
+      "entries": [
+        {
+          "id": "gain-f-evoscientist",
+          "method": "EvoScientist (F-evolved)",
+          "model": "GLM-5.3-Flash",
+          "score": 1.42,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 (F-evolved Overall Δ*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "EvoScientist (F-evolved)"
+        },
+        {
+          "id": "gain-f-internagent",
+          "method": "InternAgent-1.5 (F-evolved)",
+          "model": "GLM-5.3-Flash",
+          "score": 1.05,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 (F-evolved Overall Δ*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "InternAgent-1.5 (F-evolved)"
+        },
+        {
+          "id": "gain-f-hyperagents",
+          "method": "HyperAgents (F-evolved)",
+          "model": "GLM-5.3-Flash",
+          "score": -1.64,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 (F-evolved Overall Δ*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "HyperAgents (F-evolved)"
+        },
+        {
+          "id": "gain-f-sia-h",
+          "method": "SIA-H (F-evolved)",
+          "model": "GLM-5.3-Flash",
+          "score": -3.34,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 (F-evolved Overall Δ*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "SIA-H (F-evolved)"
+        }
+      ]
+    },
+    {
+      "track_id": "cross-type-a-evolved-score",
+      "primary": false,
+      "label": {
+        "zh": "跨类型迁移 · A-evolved（38 数据分析→20 建模题）· 平均任务得分 S*（0–1）",
+        "en": "Cross-Type Transfer · A-evolved (38 analysis → 20 modeling tasks) · Mean Task Score S* (0–1)"
+      },
+      "task": "Cross-type transfer from 38 scientific data analysis (A) tasks in G-evolve to 20 independent G-test modeling tasks.",
+      "split": "G-test 20 independent modeling tasks (A-evolved; SIA-H excludes 1 task without valid run)",
+      "protocol_version": "arXiv:2611.32508v1 · Table 2 & Table S1 (A-evolved)",
+      "metric": {
+        "id": "mean-task-score",
+        "family": "score",
+        "label": "Mean Task Score (0–1)",
+        "unit": "0-1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "ct-evoscientist-a",
+          "method": "EvoScientist (A-evolved)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.509,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 & Table S1 (0.5090 ± 0.0035, Δ*=+1.13%, W/L=9/11)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "EvoScientist (A-evolved)"
+        },
+        {
+          "id": "ct-hyperagents-a",
+          "method": "HyperAgents (A-evolved)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.5037,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 & Table S1 (0.5037 ± 0.0041, Δ*=+0.55%, W/L=9/11)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "HyperAgents (A-evolved)"
+        },
+        {
+          "id": "ct-sia-h-a",
+          "method": "SIA-H (A-evolved)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.5012,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 & Table S1 (0.5012 ± 0.0080, Δ*=-2.74%, W/L=7/12*)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "SIA-H (A-evolved)"
+        },
+        {
+          "id": "ct-internagent-a",
+          "method": "InternAgent-1.5 (A-evolved)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.4888,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 2 & Table S1 (0.4888 ± 0.0056, Δ*=-0.13%, W/L=10/10)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "InternAgent-1.5 (A-evolved)"
+        }
+      ]
+    },
+    {
+      "track_id": "cross-domain-chem-f-score",
+      "primary": false,
+      "label": {
+        "zh": "跨领域迁移 · Chemistry-F 来源（9 化学题→20 跨领域题）· 平均任务得分 S*（0–1）",
+        "en": "Cross-Domain Transfer · Chemistry-F Source (9 Chem → 20 G-test tasks) · Mean Task Score S* (0–1)"
+      },
+      "task": "Cross-domain transfer after evolving solely on the 9 Chemistry F source tasks and testing across all 20 G-test tasks.",
+      "split": "G-test 20 independent modeling tasks (Chemistry-F evolved)",
+      "protocol_version": "arXiv:2611.32508v1 · Table 3 & Table S1 (Chem. source)",
+      "metric": {
+        "id": "mean-task-score",
+        "family": "score",
+        "label": "Mean Task Score (0–1)",
+        "unit": "0-1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "cd-chem-evoscientist",
+          "method": "EvoScientist (Chem.-F)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.5159,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 3 & Table S1 (0.5159 ± 0.0045, Δ*=+2.24%, Phys Δ*=+7.28%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "EvoScientist (Chem.-F)"
+        },
+        {
+          "id": "cd-chem-sia-h",
+          "method": "SIA-H (Chem.-F)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.5089,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 3 & Table S1 (0.5089 ± 0.0076, Δ*=-1.65%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "SIA-H (Chem.-F)"
+        },
+        {
+          "id": "cd-chem-internagent",
+          "method": "InternAgent-1.5 (Chem.-F)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.4943,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 3 & Table S1 (0.4943 ± 0.0080, Δ*=+1.18%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "InternAgent-1.5 (Chem.-F)"
+        },
+        {
+          "id": "cd-chem-hyperagents",
+          "method": "HyperAgents (Chem.-F)",
+          "model": "GLM-5.3-Flash",
+          "score": 0.4927,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.32508v1",
+          "source_locator": "Table 3 & Table S1 (0.4927 ± 0.0063, Δ*=-1.61%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "HyperAgents (Chem.-F)"
+        }
+      ]
+    }
+  ]
+}

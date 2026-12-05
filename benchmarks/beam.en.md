@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · ↗ Transition · `2025-10†` |
 | **Core Focus** | Tests long-term memory on coherent conversations extending from million-token to multi-million-token horizons. |
 | **Evaluation Facets** | `Long-term recall` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2510.27246) · [📊 Results JSON](../data/results/beam.json) · [📚 Citations: 94](https://www.semanticscholar.org/paper/de7d68cf4796d23ffa562bcde4c4cbc903e16923) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2510.27246) · [📊 Results JSON](../data/results/beam.json) · [📚 Citations: 97](https://www.semanticscholar.org/paper/de7d68cf4796d23ffa562bcde4c4cbc903e16923) |
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [SCALE-QA](scale-qa.en.md) · [AMA-Bench](ama-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

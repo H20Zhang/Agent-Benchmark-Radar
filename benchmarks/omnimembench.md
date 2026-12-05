@@ -18,7 +18,7 @@
 | **核心考察** | 在交错文本、图像、音频与视频的多会话对话中评测全模态长程记忆，支持 128K 至 1M 固定证据长度扩展，并以线索覆盖率（CC）与条目相关性（ER）解耦检索与作答误差。 |
 | **评测维度** | `长期召回` · `状态更新` · `多模态记忆` · `对话与长期历史` · `多模态与 GUI` · `多源与异构数据` · `回答质量` · `检索质量` · `效率与成本` · `LLM Judge` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2611.41580v1) · [💻 代码](https://github.com/jshmshijh/OmniMemBench) · [📦 数据](https://huggingface.co/datasets/jshmsjh/OmniMemBench) · [📊 结构化结果 JSON](../data/results/omnimembench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/c5a8f9fc09c1a73a467b397e8d5a660ddafe0629) |
-| **相关评测** | [LongMemEval-V2](longmemeval-v2.md) · [AstroMemBench](astromembench.md) · [MEMLENS](memlens.md) · [R²-MobileMemory](r2-mobilememory.md) |
+| **相关评测** | [LongMemEval-V2](longmemeval-v2.md) · [AstroMemBench](astromembench.md) · [HEAMS](heams.md) · [MEMLENS](memlens.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

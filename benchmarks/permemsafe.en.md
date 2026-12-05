@@ -16,7 +16,7 @@
 | **Core Focus** | Evaluates whether evolving user memory makes an agent recognize implicit personalized risks and correctly track when those risks change or resolve. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `User state and personalization` · `Lifecycle integrity` · `Conversation and long histories` · `Retrieval quality` · `Robustness and safety` · `Deterministic metric` · `LLM judge` |
 | **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.320/) · [💻 Code](https://github.com/Greysahy/permemsafe) · [📊 Results JSON](../data/results/permemsafe.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/e9ceaad85060375e02926322f959a6285a891cac) |
-| **Related Benchmarks** | [R²-MobileMemory](r2-mobilememory.en.md) · [InMind](inmind.en.md) · [LongMemEval](longmemeval.en.md) · [MPBench](mpbench.en.md) |
+| **Related Benchmarks** | [HEAMS](heams.en.md) · [R²-MobileMemory](r2-mobilememory.en.md) · [InMind](inmind.en.md) · [CompAct-Bench](compact-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🏛️ Foundation · `2021-04†` |
 | **Core Focus** | A heterogeneous benchmark for zero-shot information retrieval generalization across diverse domains and retrieval tasks. |
 | **Evaluation Facets** | `Relevance and recall` · `Reliability and robustness` · `Documents and corpora` · `Multi-source and heterogeneous data` · `Retrieval quality` · `Robustness and safety` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2104.08663) · [💻 Code](https://github.com/beir-cellar/beir) · [📊 Results JSON](../data/results/beir.json) · [📚 Citations: 2,390](https://www.semanticscholar.org/paper/807600ef43073cd9c59d4208ee710e90cf14efa8) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2104.08663) · [💻 Code](https://github.com/beir-cellar/beir) · [📊 Results JSON](../data/results/beir.json) · [📚 Citations: 2,397](https://www.semanticscholar.org/paper/807600ef43073cd9c59d4208ee710e90cf14efa8) |
 | **Related Benchmarks** | [BRIGHT](bright.en.md) · [Bright-Pro](bright-pro.en.md) · [HotpotQA](hotpotqa.en.md) · [EnterpriseRAG-Bench](enterpriserag-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

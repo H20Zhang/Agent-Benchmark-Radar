@@ -1,0 +1,240 @@
+{
+  "benchmark_id": "leanexplore-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "主轨道提取自 LeanExplore Bench 原文表 6（全部 2,560 道测试查询、4 类等权子集、经 Claude Opus 5.5 多答案入池评审的 4 款公开发布托管引擎）；作者基于开发集调优且共享描述词面的未发布开发版 Lumen 与未入池评审（仅作下界）的 BM25 基线严格分列至非主参考轨道，另附无描述重叠偏置的真实 Zulip 提问子集辅助轨道。",
+    "en": "Primary track extracted from LeanExplore Bench Table 6 (all 2,560 test queries, equal mean over 4 buckets, covering the 4 public hosted engines with Claude Opus 5.5 pooled multi-answer relevance grading). The unreleased dev-tuned Lumen system (which searches descriptions seen by the query writer on written buckets) and unpooled lower-bound BM25 are strictly separated onto a non-primary reference track, alongside a secondary track for the Real Zulip Questions bucket."
+  },
+  "tracks": [
+    {
+      "track_id": "hosted-engines-mrr10-table6",
+      "primary": true,
+      "label": {
+        "zh": "主表 6 · 托管 Lean 4 搜索引擎测试集 MRR@10 (%)",
+        "en": "Main Table 6 · Hosted Lean 4 Search Engines Test MRR@10 (%)"
+      },
+      "task": "Lean 4 Mathlib declaration retrieval across names/keywords, natural language, formal statements/proof states, and real Zulip questions.",
+      "split": "Full Test Split · 2,560 queries (4 buckets × 640; pooled hosted engines only; Table 6)",
+      "protocol_version": "arXiv:2612.00494v1 · Table 6 (Hosted Engines, Pooled)",
+      "metric": {
+        "id": "mrr-10",
+        "family": "retrieval",
+        "label": "Test MRR@10 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 6（2,560 道测试查询，四类各 640 题等权平均）：所有目标声明均限定于 2026 年 1 月已存在的 Mathlib 声明；前 10 条结果中首次命中 2/3 级相关声明记 1/n（MRR@10，百分数，附 10,000 次 bootstrap 95% 区间）。全部 4 款公开发布托管引擎均参与了 Claude Opus 5.5 盲评入池（共新增 2,026 个额外正确答案）。",
+        "en": "Table 6 (2,560 test queries, unweighted mean across four 640-query buckets): all target declarations existed in Mathlib by Jan 2026; MRR@10 (%) over top-10 results crediting grade 2 or 3 answers with 10,000-resample 95% bootstrap intervals. All 4 public hosted engines contributed to blinded Claude Opus 5.5 pooling (2,026 added answers)."
+      },
+      "comparability_notes": {
+        "zh": "4 款托管引擎均经多答案入池评审且相邻差距均超过 95% 置信区间，但各自索引的 Mathlib 版本不同（Octo Search 含 7.4%、LeanSearch 含 7.0%、Lean Finder 含 3.9% 的 2026 年 7 月语料外结果），且测试日期为 2026-11-11 至 11-28。",
+        "en": "All 4 hosted engines share pooled multi-answer grading and separate beyond 95% bootstrap CIs, though their Mathlib index dates differ (7.4% of Octo Search, 7.0% of LeanSearch, and 3.9% of Lean Finder results lie outside the July 2026 corpus) and scores reflect hosted services on Nov 11–28, 2026."
+      },
+      "entries": [
+        {
+          "id": "leb-hosted-lean-finder",
+          "method": "Lean Finder",
+          "model": "Lean Finder",
+          "score": 83.4,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2612.00494v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "Lean Finder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "leb-hosted-leansearch",
+          "method": "LeanSearch",
+          "model": "LeanSearch",
+          "score": 73.6,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2612.00494v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "LeanSearch",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "leb-hosted-octo-search",
+          "method": "Octo Search",
+          "model": "Octo Search",
+          "score": 67.0,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2612.00494v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "Octo Search",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "leb-hosted-leanexplore",
+          "method": "LeanExplore",
+          "model": "LeanExplore",
+          "score": 48.4,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2612.00494v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "LeanExplore",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "dev-tuned-and-unpooled-reference-table6",
+      "primary": false,
+      "label": {
+        "zh": "表 6 辅轨 · 开发版 Lumen 与未入池 BM25 对照 MRR@10 (%)",
+        "en": "Table 6 Secondary · Dev-Tuned Lumen & Unpooled BM25 Reference MRR@10 (%)"
+      },
+      "task": "Reference scores on the 2,560-query test split for the authors' unreleased development engine (Lumen) and unpooled lexical baseline (BM25).",
+      "split": "Full Test Split · 2,560 queries (non-comparable reference arms; Table 6)",
+      "protocol_version": "arXiv:2612.00494v1 · Table 6 (Reference Arms)",
+      "metric": {
+        "id": "mrr-10",
+        "family": "retrieval",
+        "label": "Test MRR@10 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同表 6 测试集，但与主轨道存在结构性不可比：Lumen 为作者在开发集上调优的未发布管线（Qwen3-Embedding-8B + BM25 + LightGBM + Qwen3-Reranker-4B + 闭源 Jev 1.14.0），且索引了前三类合成查询生成时所见的 LeanExplore 声明描述；BM25 结果未参与额外答案入池评审，分数仅为下界。",
+        "en": "Same 2,560-query test split, separated from Track 1 due to non-comparable controls: Lumen is the authors' unreleased dev-tuned pipeline (Qwen3-Embedding-8B + BM25 + LightGBM + Qwen3-Reranker-4B + proprietary Jev 1.14.0) that searches the LeanExplore descriptions seen by the query writer on the 3 written buckets, while BM25 was not graded for extra pooled answers (lower bound only)."
+      },
+      "comparability_notes": {
+        "zh": "仅作上下界与开发参考，不与 4 款公开发布托管引擎混排。",
+        "en": "Reference arms only; must not be ranked together with the 4 hosted engines in Track 1."
+      },
+      "entries": [
+        {
+          "id": "leb-ref-lumen",
+          "method": "Lumen (dev version of LeanExplore)",
+          "model": "Lumen (Qwen3-Embedding-8B + LightGBM + Qwen3-Reranker-4B + Jev 1.14.0)",
+          "score": 92.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00494v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "Lumen (dev version of LeanExplore)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "leb-ref-bm25",
+          "method": "BM25 (unpooled lower bound)",
+          "model": "BM25",
+          "score": 31.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00494v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "BM25 (unpooled lower bound)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "real-questions-zulip-mrr10-table6",
+      "primary": false,
+      "label": {
+        "zh": "表 6 辅轨 · 真实 Zulip 提问子集 MRR@10 (%)",
+        "en": "Table 6 Secondary · Real Zulip Questions Bucket MRR@10 (%)"
+      },
+      "task": "Lean 4 Mathlib declaration search on real questions derived from Lean Zulip threads (no LeanExplore description overlap).",
+      "split": "Real Questions Bucket · 640 test queries (5 pooled systems; Table 6)",
+      "protocol_version": "arXiv:2612.00494v1 · Table 6 (Real Questions)",
+      "metric": {
+        "id": "mrr-10",
+        "family": "retrieval",
+        "label": "Real Questions MRR@10 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 6 第四类子集（640 道源自真实 Lean Zulip 讨论的测试查询，平均 2.4 个正确答案），所有 5 个入池系统（含 Lumen，排除未入池的 BM25）在该子集上均不涉及 LeanExplore 描述词面重叠。",
+        "en": "Table 6 Real Questions bucket (640 test queries from Lean Zulip threads, averaging 2.4 answers/query) across all 5 pooled systems (including Lumen; excluding unpooled BM25), where queries share no wording with LeanExplore descriptions."
+      },
+      "comparability_notes": {
+        "zh": "真实提问是最难子集（64/640 题全部四款托管引擎均未命中），但原论文指出部分 Zulip 讨论可能落入 Lean Finder 未公开训练数据。",
+        "en": "Real questions are the hardest bucket (64/640 unanswered by all 4 hosted engines); the paper notes some Zulip threads may overlap with Lean Finder's unreleased training data."
+      },
+      "entries": [
+        {
+          "id": "leb-real-lumen",
+          "method": "Lumen (dev version of LeanExplore)",
+          "model": "Lumen (Qwen3-Embedding-8B + LightGBM + Qwen3-Reranker-4B + Jev 1.14.0)",
+          "score": 81.2,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00494v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "Lumen (dev version of LeanExplore)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "leb-real-lean-finder",
+          "method": "Lean Finder",
+          "model": "Lean Finder",
+          "score": 66.0,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2612.00494v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "Lean Finder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "leb-real-leansearch",
+          "method": "LeanSearch",
+          "model": "LeanSearch",
+          "score": 57.7,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2612.00494v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "LeanSearch",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "leb-real-octo-search",
+          "method": "Octo Search",
+          "model": "Octo Search",
+          "score": 51.7,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2612.00494v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "Octo Search",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "leb-real-leanexplore",
+          "method": "LeanExplore",
+          "model": "LeanExplore",
+          "score": 36.2,
+          "date": "2026-11-13",
+          "source": "https://arxiv.org/html/2612.00494v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "LeanExplore",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

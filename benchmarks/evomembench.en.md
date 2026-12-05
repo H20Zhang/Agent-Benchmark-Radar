@@ -16,7 +16,7 @@
 | **Core Focus** | Standardizes memory-system comparison across in-episode and cross-episode scope and across knowledge-oriented and execution-oriented content. |
 | **Evaluation Facets** | `Memory-driven action` · `Documents and corpora` · `Web and live search` · `Answer quality` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.18421) · [💻 Code](https://github.com/DSAIL-Memory/EvoMemBench) · [📊 Results JSON](../data/results/evomembench.json) · [📚 Citations: 23](https://www.semanticscholar.org/paper/7fd669266b5a08fcfbf2a5838c68e14590ac9eb0) |
-| **Related Benchmarks** | [DC-Bench](dc-bench.en.md) · [MemoryArena](memoryarena.en.md) · [AstroMemBench](astromembench.en.md) · [AMA-Bench](ama-bench.en.md) |
+| **Related Benchmarks** | [CompAct-Bench](compact-bench.en.md) · [DC-Bench](dc-bench.en.md) · [MemoryArena](memoryarena.en.md) · [AstroMemBench](astromembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

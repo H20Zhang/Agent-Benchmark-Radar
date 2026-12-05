@@ -1,0 +1,216 @@
+{
+  "benchmark_id": "w2t-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 W2T-Bench 原文表 4（第 1 轮评测，3 个领域共 1,200 单元格，空表补全为主轨道，50% 半填充补全与空表整行完全正确率分列于独立非主轨道）；所有管线共享 GPT-6.1-Sol、Exa 检索 API（排除参考来源域名）、实体匹配、纯证据抽取与 PyDI 确定性融合，无 LLM 裁判参与评分。",
+    "en": "Extracted from W2T-Bench Table 4 (Round 1 across 3 datasets / 1,200 cells; Unfilled-table mean cell accuracy on the primary track, with 50% Partially-filled cell accuracy and Unfilled fully-correct row rate on separate secondary tracks). All pipelines share GPT-6.1-Sol, Exa search (excluding reference domains), entity matching, evidence-only extraction, PyDI deterministic fusion, and rule-based scoring with no LLM judge."
+  },
+  "tracks": [
+    {
+      "track_id": "unfilled-cell-accuracy-table4",
+      "primary": true,
+      "label": {
+        "zh": "主表 4 · 空表补全平均单元格准确率 (%)",
+        "en": "Main Table 4 · Unfilled-Table Mean Cell Accuracy (%)"
+      },
+      "task": "Web-based RAG table completion over 3 domains (Product, City, 2026 Winter Olympics Athlete) with multi-hop attributes, time-sensitive facts, and excluded reference domains.",
+      "split": "Round 1 Unfilled-table · 3 datasets × 50 entities × 8 attributes (1,200 cells; unweighted dataset mean; Table 4)",
+      "protocol_version": "arXiv:2612.03623v1 · Table 4 (Unfilled, Round 1)",
+      "metric": {
+        "id": "cell-accuracy",
+        "family": "accuracy",
+        "label": "Mean Cell Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 4（空表设置，第 1 轮）：Product/City/Athlete 各 50 实体 × 8 属性（共 1,200 单元格，含 24 个真值缺失单元格），排除 wikipedia/wikidata/wikimedia 及各领域参考站点；统一使用 GPT-6.1-Sol 与 Exa top-5 检索（P3 预算上限每实体 6 次检索、QE=2/QC=2），代码化确定性指标按非空参考单元格计算各属性准确率均值并在三数据集间等权平均。",
+        "en": "Table 4 (Unfilled-table setting, Round 1): 3 domains × 50 entities × 8 attributes (1,200 cells including 24 null-reference cells), excluding wikipedia/wikidata/wikimedia and domain reference sites; all pipelines share GPT-6.1-Sol and Exa top-5 search (P3 capped at 6 searches/entity, QE=2/QC=2); deterministic code-computed cell accuracy over non-null references macro-averaged across attributes and unweighted across the 3 datasets."
+      },
+      "comparability_notes": {
+        "zh": "三条管线共享同一天实时检索缓存、同一 LLM（GPT-6.1-Sol）与确定性评估代码，但每数据集检索次数差异显著（P2=50、P3=235、P1=400），且单模型设置无法直接推广到其他骨干 LLM。",
+        "en": "All three pipelines share same-day web search runs, one LLM backbone (GPT-6.1-Sol), and deterministic code evaluation, though search volume varies sharply (P2=50, P3=235, P1=400 searches/dataset) and single-LLM coverage does not generalize across backbones."
+      },
+      "entries": [
+        {
+          "id": "w2t-unfilled-p3",
+          "method": "P3 Adaptive RAG · GPT-6.1-Sol",
+          "model": "GPT-6.1-Sol",
+          "score": 89.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03623v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "P3 Adaptive RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "w2t-unfilled-p1",
+          "method": "P1 Value-Wise RAG · GPT-6.1-Sol",
+          "model": "GPT-6.1-Sol",
+          "score": 85.1,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03623v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "P1 Value-Wise RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "w2t-unfilled-p2",
+          "method": "P2 Record-Wise RAG · GPT-6.1-Sol",
+          "model": "GPT-6.1-Sol",
+          "score": 70.4,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03623v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "P2 Record-Wise RAG",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "partially-filled-cell-accuracy-table4",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · 50% 半填充表平均单元格准确率 (%)",
+        "en": "Table 4 Secondary · Partially Filled-Table (50%) Mean Cell Accuracy (%)"
+      },
+      "task": "Web-based RAG table completion when 50% of cells per coverage × difficulty stratum are prefilled as disambiguation context.",
+      "split": "Round 1 Partially filled-table · 200 open cells × 3 datasets (600 cells; Table 4)",
+      "protocol_version": "arXiv:2612.03623v1 · Table 4 (Partially filled, Round 1)",
+      "metric": {
+        "id": "cell-accuracy",
+        "family": "accuracy",
+        "label": "Mean Cell Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 4（50% 半填充设置，第 1 轮）：按覆盖层级 × 属性难度分层随机遮蔽 50% 单元格（每数据集 200 待填单元格，共 600 单元格），其余协议与空表轨道一致。",
+        "en": "Table 4 (50% partially filled-table setting, Round 1): half of cells masked at random per coverage × difficulty stratum (200 open cells/dataset, 600 total); all other settings identical to the unfilled track."
+      },
+      "comparability_notes": {
+        "zh": "已知属性值作为查询消歧后缀提供，与空表轨道输入条件不同，单独分轨记录。",
+        "en": "Prefilled attribute values serve as query-disambiguation context; kept on a separate track from the unfilled-table setting."
+      },
+      "entries": [
+        {
+          "id": "w2t-partial-p3",
+          "method": "P3 Adaptive RAG · GPT-6.1-Sol",
+          "model": "GPT-6.1-Sol",
+          "score": 91.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03623v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "P3 Adaptive RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "w2t-partial-p1",
+          "method": "P1 Value-Wise RAG · GPT-6.1-Sol",
+          "model": "GPT-6.1-Sol",
+          "score": 84.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03623v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "P1 Value-Wise RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "w2t-partial-p2",
+          "method": "P2 Record-Wise RAG · GPT-6.1-Sol",
+          "model": "GPT-6.1-Sol",
+          "score": 70.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03623v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "P2 Record-Wise RAG",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "unfilled-fully-correct-rate-table4",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · 空表整行完全正确率 (%)",
+        "en": "Table 4 Secondary · Unfilled-Table Fully-Correct Row Rate (%)"
+      },
+      "task": "Strict entity-level completeness: share of entities whose every cell (including true nulls) is answered without error.",
+      "split": "Round 1 Unfilled-table · 150 entities across 3 datasets (Table 4)",
+      "protocol_version": "arXiv:2612.03623v1 · Table 4 (Fully-correct rate)",
+      "metric": {
+        "id": "fully-correct-rate",
+        "family": "exact-match",
+        "label": "Fully-Correct Row Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 4（空表设置，第 1 轮）：按实体统计 8 个属性全部正确（含真值缺失留空）的整行完全正确率，三数据集等权平均。",
+        "en": "Table 4 (Unfilled-table setting, Round 1): entity-level percentage where all 8 cells (including confirmed nulls left empty) are correct, unweighted mean across the 3 datasets."
+      },
+      "comparability_notes": {
+        "zh": "任一多跳或时变属性出错/留空即判定整行失败，显著放大静态与自适应检索策略间的差距。",
+        "en": "Any single missed or erroneous multi-hop/time-sensitive cell fails the entire row, sharply separating adaptive retrieval from static pipelines."
+      },
+      "entries": [
+        {
+          "id": "w2t-fcr-p3",
+          "method": "P3 Adaptive RAG · GPT-6.1-Sol",
+          "model": "GPT-6.1-Sol",
+          "score": 56.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03623v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "P3 Adaptive RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "w2t-fcr-p1",
+          "method": "P1 Value-Wise RAG · GPT-6.1-Sol",
+          "model": "GPT-6.1-Sol",
+          "score": 36.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03623v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "P1 Value-Wise RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "w2t-fcr-p2",
+          "method": "P2 Record-Wise RAG · GPT-6.1-Sol",
+          "model": "GPT-6.1-Sol",
+          "score": 7.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03623v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "P2 Record-Wise RAG",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

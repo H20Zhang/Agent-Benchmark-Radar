@@ -16,7 +16,7 @@
 | **核心考察** | 跨异构事件流的来源连接、因果融合、冲突裁决与溯源记忆基准。 |
 | **评测维度** | `长期召回` · `生命周期完整性` · `代码与研究仓库` · `多源与异构数据` · `检索质量` · `确定性指标` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2608.18704) · [📦 数据](https://github.com/Darwin-Agent/Mi-Memory/tree/master/MemFuse/MemFuseBench) · [📊 结构化结果 JSON](../data/results/memfusebench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/660441819b931d4b953873222bdc9c34c7641a9b) |
-| **相关评测** | [WorldMemArena](worldmemarena.md) · [The Compaction Cliff](compaction-cliff.md) · [Utility Under Attack](utility-under-attack.md) · [PerMemSafe](permemsafe.md) |
+| **相关评测** | [HEAMS](heams.md) · [WorldMemArena](worldmemarena.md) · [The Compaction Cliff](compaction-cliff.md) · [Utility Under Attack](utility-under-attack.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

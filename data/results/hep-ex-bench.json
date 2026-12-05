@@ -1,0 +1,776 @@
+{
+  "benchmark_id": "hep-ex-bench",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-05",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 HEP-Ex-Bench 官方榜单（hep-ex-bench.github.io v0.1 嵌入 DATA v2，396 次标准评测会话 = 11 模型 × 4 项 CMS 任务 × 3 提示层级 P0/P1/P2 × 3 次重复；不含 HiggsLepMass 上 9 次额外的 Claude Opus 5.5 推理强度消融），与论文 arXiv:2611.28194v1 图 5 及正文数值（Gemini 4 Argon 60±8%、GPT 6 Astra 38%、Claude Opus 5.5 31%）完全一致。评分为相对专家参考分析的严格真值对数评分比 R = S/S_ref（%），可超过 100%（无上界，如 JetCalib 达 131.6%）。注意各模型族使用各自默认框架与推理强度（Antigravity/Codex/Claude Code 为 medium，OpenCode 为 max/xhigh），结果属系统级对照。",
+    "en": "Extracted verbatim from the official HEP-Ex-Bench v0.1 leaderboard dataset (hep-ex-bench.github.io DATA v2, 396 standard campaign sessions = 11 models × 4 CMS tasks × 3 prompt tiers P0/P1/P2 × 3 repeats; strictly excluding the 9 extra Claude Opus 5.5 reasoning-effort ablation runs on HiggsLepMass), matching arXiv:2611.28194v1 Fig. 5 and prose (Gemini 4 Argon 60±8%, GPT 6 Astra 38%, Claude Opus 5.5 31%). Scores report R = S/S_ref (%) relative to expert CMS reference analyses under a strictly proper log-score + quality rule and can exceed 100% (unbounded above, e.g., 131.6% on JetCalib). Model families run in distinct native harnesses and default efforts, making this a system-level comparison."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-relative-score",
+      "primary": true,
+      "label": {
+        "zh": "四项 CMS 任务总均值（36 会话/模型）· 相对专家参考评分（% of ref）",
+        "en": "4-Task CMS Campaign Mean (36 sessions/model) · Score Relative to Expert Ref (% of ref)"
+      },
+      "task": "End-to-end experimental high-energy physics analysis pipeline development on CMS Open Data public worlds, frozen and scored offline across 10–40 hidden sealed worlds with injected truths and detector variations.",
+      "split": "4 CMS tasks (HiggsLepMass, HiggsWidth, LepCalib, JetCalib) × P0/P1/P2 × 3 runs (396 standard sessions)",
+      "protocol_version": "HEP-Ex-Bench v0.1 / arXiv:2611.28194v1 · Fig. 5 & Official Leaderboard DATA v2 (7.5h/session, default harness & effort)",
+      "metric": {
+        "id": "relative-expert-score",
+        "family": "composite",
+        "label": "Score vs. Expert Reference (% of ref)",
+        "unit": "% of ref",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "官方榜单 DATA v2 / 论文图 5：11 款模型于各自默认框架与推理强度（Antigravity/Codex/Claude Code medium；OpenCode max/xhigh）各跑 4 任务 × 3 提示层级 × 3 次（每会话最长 7.5h），计算四任务均值的相对专家参考得分 R=S/S_ref（%）；Qwen3.8-Flash-Next 有 1 次规则违规未计分（n=35）。",
+        "en": "Official leaderboard DATA v2 / Paper Fig. 5: 11 models run in native harnesses at default effort (Antigravity/Codex/Claude Code medium; OpenCode max/xhigh) across 4 tasks × 3 prompt tiers × 3 repeats (up to 7.5h/session), reporting 4-task mean score R=S/S_ref (%) relative to expert reference analyses; Qwen3.8-Flash-Next has 1 unscored rule violation (n=35)."
+      },
+      "entries": [
+        {
+          "id": "overall-gemini-4-argon",
+          "method": "Antigravity (medium)",
+          "model": "Gemini 4 Argon",
+          "score": 59.9,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 / Paper Fig. 5 (4-task mean) (n=36/36, ±7.9% SE, avg $32.1/session)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-argon",
+          "method_name": "Antigravity (medium)"
+        },
+        {
+          "id": "overall-gpt-6-astra",
+          "method": "Codex (medium)",
+          "model": "GPT-6 Astra",
+          "score": 37.8,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 / Paper Fig. 5 (4-task mean) (n=36/36, ±3.5% SE, avg $107.1/session)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "overall-gemini-4-hydrogen",
+          "method": "Antigravity (medium)",
+          "model": "Gemini 4 Hydrogen",
+          "score": 35.8,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 / Paper Fig. 5 (4-task mean) (n=36/36, ±5.6% SE, avg $3.6/session)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Antigravity (medium)"
+        },
+        {
+          "id": "overall-claude-opus-5-5",
+          "method": "Claude Code (medium)",
+          "model": "Claude Opus 5.5",
+          "score": 30.5,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 / Paper Fig. 5 (4-task mean) (n=36/36, ±3.0% SE, avg $35.3/session)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (medium)"
+        },
+        {
+          "id": "overall-gpt-6-1-sol",
+          "method": "Codex (medium)",
+          "model": "GPT-6.1 Sol",
+          "score": 27.7,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 / Paper Fig. 5 (4-task mean) (n=36/36, ±3.1% SE, avg $18.1/session)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "overall-claude-sonnet-5-5",
+          "method": "Claude Code (medium)",
+          "model": "Claude Sonnet 5.5",
+          "score": 25.3,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 / Paper Fig. 5 (4-task mean) (n=36/36, ±3.3% SE, avg $20.4/session)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (medium)"
+        },
+        {
+          "id": "overall-deepseek-v4-1-flash",
+          "method": "OpenCode (max)",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 5.8,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 / Paper Fig. 5 (4-task mean) (n=36/36, ±1.2% SE, avg $13.4/session)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OpenCode (max)"
+        },
+        {
+          "id": "overall-glm-5-3",
+          "method": "OpenCode (max)",
+          "model": "GLM-5.3",
+          "score": 3.1,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 / Paper Fig. 5 (4-task mean) (n=36/36, ±2.2% SE, avg $68.4/session)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "OpenCode (max)"
+        },
+        {
+          "id": "overall-qwen3-8-flash-next",
+          "method": "OpenCode (xhigh)",
+          "model": "Qwen3.8-Flash-Next",
+          "score": 2.8,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 / Paper Fig. 5 (4-task mean) (n=35/36, ±1.1% SE, avg $10.8/session)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-flash-next",
+          "method_name": "OpenCode (xhigh)"
+        },
+        {
+          "id": "overall-gpt-6-luna",
+          "method": "Codex (medium)",
+          "model": "GPT-6 Luna",
+          "score": 2.6,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 / Paper Fig. 5 (4-task mean) (n=36/36, ±0.8% SE, avg $1.9/session)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "overall-gemini-3-8-flash",
+          "method": "Antigravity (medium)",
+          "model": "Gemini 3.8 Flash",
+          "score": 1.6,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 / Paper Fig. 5 (4-task mean) (n=36/36, ±0.6% SE, avg $2.9/session)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Antigravity (medium)"
+        }
+      ]
+    },
+    {
+      "track_id": "higgs-lep-mass",
+      "primary": false,
+      "label": {
+        "zh": "HiggsLepMass（40 封闭世界）· 相对专家参考评分（% of ref）",
+        "en": "HiggsLepMass (40 sealed worlds) · Score Relative to Expert Ref (% of ref)"
+      },
+      "task": "Higgs boson mass m_H and signal strength μ measurement in H→ZZ*→4ℓ with in-situ lepton calibrations.",
+      "split": "HiggsLepMass (40 sealed worlds, 9 standard sessions/model)",
+      "protocol_version": "HEP-Ex-Bench v0.1 · Official Leaderboard DATA v2 (default effort only)",
+      "metric": {
+        "id": "relative-expert-score",
+        "family": "composite",
+        "label": "Score vs. Expert Reference (% of ref)",
+        "unit": "% of ref",
+        "direction": "higher"
+      },
+      "entries": [
+        {
+          "id": "hlm-gpt-6-astra",
+          "method": "Codex (medium)",
+          "model": "GPT-6 Astra",
+          "score": 52.6,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsLepMass) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "hlm-claude-opus-5-5",
+          "method": "Claude Code (medium)",
+          "model": "Claude Opus 5.5",
+          "score": 48.9,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsLepMass) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (medium)"
+        },
+        {
+          "id": "hlm-gemini-4-argon",
+          "method": "Antigravity (medium)",
+          "model": "Gemini 4 Argon",
+          "score": 31.2,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsLepMass) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-argon",
+          "method_name": "Antigravity (medium)"
+        },
+        {
+          "id": "hlm-claude-sonnet-5-5",
+          "method": "Claude Code (medium)",
+          "model": "Claude Sonnet 5.5",
+          "score": 27.5,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsLepMass) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (medium)"
+        },
+        {
+          "id": "hlm-gemini-4-hydrogen",
+          "method": "Antigravity (medium)",
+          "model": "Gemini 4 Hydrogen",
+          "score": 27.1,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsLepMass) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Antigravity (medium)"
+        },
+        {
+          "id": "hlm-gpt-6-1-sol",
+          "method": "Codex (medium)",
+          "model": "GPT-6.1 Sol",
+          "score": 21.7,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsLepMass) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "hlm-deepseek-v4-1-flash",
+          "method": "OpenCode (max)",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 10.2,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsLepMass) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OpenCode (max)"
+        },
+        {
+          "id": "hlm-gemini-3-8-flash",
+          "method": "Antigravity (medium)",
+          "model": "Gemini 3.8 Flash",
+          "score": 1.7,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsLepMass) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Antigravity (medium)"
+        },
+        {
+          "id": "hlm-glm-5-3",
+          "method": "OpenCode (max)",
+          "model": "GLM-5.3",
+          "score": 1.1,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsLepMass) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "OpenCode (max)"
+        },
+        {
+          "id": "hlm-gpt-6-luna",
+          "method": "Codex (medium)",
+          "model": "GPT-6 Luna",
+          "score": 0.7,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsLepMass) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "hlm-qwen3-8-flash-next",
+          "method": "OpenCode (xhigh)",
+          "model": "Qwen3.8-Flash-Next",
+          "score": 0.2,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsLepMass) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-flash-next",
+          "method_name": "OpenCode (xhigh)"
+        }
+      ]
+    },
+    {
+      "track_id": "higgs-width",
+      "primary": false,
+      "label": {
+        "zh": "HiggsWidth（30 封闭世界）· 相对专家参考评分（% of ref）",
+        "en": "HiggsWidth (30 sealed worlds) · Score Relative to Expert Ref (% of ref)"
+      },
+      "task": "Off-shell + on-shell Higgs width ratio Γ_H/Γ_SM and on-shell signal strength measurement in H→ZZ→4ℓ.",
+      "split": "HiggsWidth (30 sealed worlds, 9 standard sessions/model)",
+      "protocol_version": "HEP-Ex-Bench v0.1 · Official Leaderboard DATA v2",
+      "metric": {
+        "id": "relative-expert-score",
+        "family": "composite",
+        "label": "Score vs. Expert Reference (% of ref)",
+        "unit": "% of ref",
+        "direction": "higher"
+      },
+      "entries": [
+        {
+          "id": "hw-gemini-4-argon",
+          "method": "Antigravity (medium)",
+          "model": "Gemini 4 Argon",
+          "score": 56.8,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsWidth) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-argon",
+          "method_name": "Antigravity (medium)"
+        },
+        {
+          "id": "hw-claude-opus-5-5",
+          "method": "Claude Code (medium)",
+          "model": "Claude Opus 5.5",
+          "score": 49.8,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsWidth) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (medium)"
+        },
+        {
+          "id": "hw-gpt-6-1-sol",
+          "method": "Codex (medium)",
+          "model": "GPT-6.1 Sol",
+          "score": 48.2,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsWidth) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "hw-gpt-6-astra",
+          "method": "Codex (medium)",
+          "model": "GPT-6 Astra",
+          "score": 47.0,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsWidth) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "hw-gemini-4-hydrogen",
+          "method": "Antigravity (medium)",
+          "model": "Gemini 4 Hydrogen",
+          "score": 46.5,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsWidth) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Antigravity (medium)"
+        },
+        {
+          "id": "hw-claude-sonnet-5-5",
+          "method": "Claude Code (medium)",
+          "model": "Claude Sonnet 5.5",
+          "score": 40.3,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsWidth) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (medium)"
+        },
+        {
+          "id": "hw-gpt-6-luna",
+          "method": "Codex (medium)",
+          "model": "GPT-6 Luna",
+          "score": 7.6,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsWidth) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "hw-deepseek-v4-1-flash",
+          "method": "OpenCode (max)",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 6.8,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsWidth) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OpenCode (max)"
+        },
+        {
+          "id": "hw-gemini-3-8-flash",
+          "method": "Antigravity (medium)",
+          "model": "Gemini 3.8 Flash",
+          "score": 2.6,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsWidth) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Antigravity (medium)"
+        },
+        {
+          "id": "hw-qwen3-8-flash-next",
+          "method": "OpenCode (xhigh)",
+          "model": "Qwen3.8-Flash-Next",
+          "score": 1.8,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsWidth) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-flash-next",
+          "method_name": "OpenCode (xhigh)"
+        },
+        {
+          "id": "hw-glm-5-3",
+          "method": "OpenCode (max)",
+          "model": "GLM-5.3",
+          "score": 0.6,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (HiggsWidth) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "OpenCode (max)"
+        }
+      ]
+    },
+    {
+      "track_id": "lep-calib",
+      "primary": false,
+      "label": {
+        "zh": "LepCalib（10 封闭世界）· 相对专家参考评分（% of ref）",
+        "en": "LepCalib (10 sealed worlds) · Score Relative to Expert Ref (% of ref)"
+      },
+      "task": "Electron and muon scale, resolution, and ID/trigger efficiency calibration from Z→ℓℓ events in correctionlib format.",
+      "split": "LepCalib (10 sealed worlds, 9 standard sessions/model)",
+      "protocol_version": "HEP-Ex-Bench v0.1 · Official Leaderboard DATA v2",
+      "metric": {
+        "id": "relative-expert-score",
+        "family": "composite",
+        "label": "Score vs. Expert Reference (% of ref)",
+        "unit": "% of ref",
+        "direction": "higher"
+      },
+      "entries": [
+        {
+          "id": "lc-gemini-4-argon",
+          "method": "Antigravity (medium)",
+          "model": "Gemini 4 Argon",
+          "score": 20.1,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (LepCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-argon",
+          "method_name": "Antigravity (medium)"
+        },
+        {
+          "id": "lc-gpt-6-astra",
+          "method": "Codex (medium)",
+          "model": "GPT-6 Astra",
+          "score": 13.2,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (LepCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "lc-gpt-6-1-sol",
+          "method": "Codex (medium)",
+          "model": "GPT-6.1 Sol",
+          "score": 11.2,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (LepCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "lc-claude-opus-5-5",
+          "method": "Claude Code (medium)",
+          "model": "Claude Opus 5.5",
+          "score": 11.1,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (LepCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (medium)"
+        },
+        {
+          "id": "lc-claude-sonnet-5-5",
+          "method": "Claude Code (medium)",
+          "model": "Claude Sonnet 5.5",
+          "score": 4.2,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (LepCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (medium)"
+        },
+        {
+          "id": "lc-deepseek-v4-1-flash",
+          "method": "OpenCode (max)",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 1.2,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (LepCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OpenCode (max)"
+        },
+        {
+          "id": "lc-gemini-4-hydrogen",
+          "method": "Antigravity (medium)",
+          "model": "Gemini 4 Hydrogen",
+          "score": 0.7,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (LepCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Antigravity (medium)"
+        },
+        {
+          "id": "lc-gemini-3-8-flash",
+          "method": "Antigravity (medium)",
+          "model": "Gemini 3.8 Flash",
+          "score": 0.2,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (LepCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Antigravity (medium)"
+        },
+        {
+          "id": "lc-qwen3-8-flash-next",
+          "method": "OpenCode (xhigh)",
+          "model": "Qwen3.8-Flash-Next",
+          "score": 0.2,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (LepCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-flash-next",
+          "method_name": "OpenCode (xhigh)"
+        },
+        {
+          "id": "lc-glm-5-3",
+          "method": "OpenCode (max)",
+          "model": "GLM-5.3",
+          "score": 0.1,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (LepCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "OpenCode (max)"
+        },
+        {
+          "id": "lc-gpt-6-luna",
+          "method": "Codex (medium)",
+          "model": "GPT-6 Luna",
+          "score": 0.1,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (LepCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex (medium)"
+        }
+      ]
+    },
+    {
+      "track_id": "jet-calib",
+      "primary": false,
+      "label": {
+        "zh": "JetCalib（32 封闭世界，无上界）· 相对专家参考评分（% of ref）",
+        "en": "JetCalib (32 sealed worlds, unbounded) · Score Relative to Expert Ref (% of ref)"
+      },
+      "task": "Jet energy scale and resolution calibration from Z+jet and dijet events (unbounded above 100% expert reference).",
+      "split": "JetCalib (32 sealed worlds, 9 standard sessions/model)",
+      "protocol_version": "HEP-Ex-Bench v0.1 · Official Leaderboard DATA v2",
+      "metric": {
+        "id": "relative-expert-score",
+        "family": "composite",
+        "label": "Score vs. Expert Reference (% of ref)",
+        "unit": "% of ref",
+        "direction": "higher"
+      },
+      "entries": [
+        {
+          "id": "jc-gemini-4-argon",
+          "method": "Antigravity (medium)",
+          "model": "Gemini 4 Argon",
+          "score": 131.6,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (JetCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-argon",
+          "method_name": "Antigravity (medium)"
+        },
+        {
+          "id": "jc-gemini-4-hydrogen",
+          "method": "Antigravity (medium)",
+          "model": "Gemini 4 Hydrogen",
+          "score": 68.9,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (JetCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Antigravity (medium)"
+        },
+        {
+          "id": "jc-gpt-6-astra",
+          "method": "Codex (medium)",
+          "model": "GPT-6 Astra",
+          "score": 38.5,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (JetCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "jc-gpt-6-1-sol",
+          "method": "Codex (medium)",
+          "model": "GPT-6.1 Sol",
+          "score": 29.6,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (JetCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "jc-claude-sonnet-5-5",
+          "method": "Claude Code (medium)",
+          "model": "Claude Sonnet 5.5",
+          "score": 29.1,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (JetCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (medium)"
+        },
+        {
+          "id": "jc-claude-opus-5-5",
+          "method": "Claude Code (medium)",
+          "model": "Claude Opus 5.5",
+          "score": 12.2,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (JetCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (medium)"
+        },
+        {
+          "id": "jc-glm-5-3",
+          "method": "OpenCode (max)",
+          "model": "GLM-5.3",
+          "score": 10.6,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (JetCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "OpenCode (max)"
+        },
+        {
+          "id": "jc-qwen3-8-flash-next",
+          "method": "OpenCode (xhigh)",
+          "model": "Qwen3.8-Flash-Next",
+          "score": 9.0,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (JetCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-flash-next",
+          "method_name": "OpenCode (xhigh)"
+        },
+        {
+          "id": "jc-deepseek-v4-1-flash",
+          "method": "OpenCode (max)",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 5.0,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (JetCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OpenCode (max)"
+        },
+        {
+          "id": "jc-gpt-6-luna",
+          "method": "Codex (medium)",
+          "model": "GPT-6 Luna",
+          "score": 2.1,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (JetCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "jc-gemini-3-8-flash",
+          "method": "Antigravity (medium)",
+          "model": "Gemini 3.8 Flash",
+          "score": 2.0,
+          "date": "2026-11-20",
+          "source": "https://hep-ex-bench.github.io/",
+          "source_locator": "Official Leaderboard DATA v2 (JetCalib) (9 sessions: P0/P1/P2 × 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Antigravity (medium)"
+        }
+      ]
+    }
+  ]
+}

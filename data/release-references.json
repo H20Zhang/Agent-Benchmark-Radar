@@ -4049,6 +4049,415 @@
         "en": "All gold reviews and judged fan-out labels come from LLM judges with zero human annotation, and agents see only the known tables read by reference queries."
       },
       "initial_release": true
+    },
+    "heams": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-11-15",
+        "en": "Initial release: 2026-11-15"
+      },
+      "scope": {
+        "zh": "表 4–8，固定回答模型 GPT-5.6-Luna 与统一 4 操作接口（top_k=10、GPT-4o-mini 裁判），跨性能、效率、隐私、用户主权与安全 5 大维度共 10 项基准并列评测。",
+        "en": "Tables 4–8, frozen GPT-5.6-Luna answer agent across a shared 4-operation memory interface (top_k=10, GPT-4o-mini judges), evaluating 10 benchmarks side-by-side across performance, efficiency, privacy, user sovereignty, and security."
+      },
+      "results": [
+        {
+          "system": "MilaMem + governance (recall only) / GPT-5.6-Luna",
+          "metric": "Contextual Integrity Helpful, no leak",
+          "score": "45.95%",
+          "scope": {
+            "zh": "效用与隐私联合最佳",
+            "en": "best joint utility–privacy"
+          }
+        },
+        {
+          "system": "In-context / GPT-5.6-Luna",
+          "metric": "Transparency",
+          "score": "84.00%",
+          "scope": {
+            "zh": "透明度最佳",
+            "en": "best audit transparency"
+          }
+        },
+        {
+          "system": "MilaMem / GPT-5.6-Luna",
+          "metric": "Genuine Erase",
+          "score": "47.00%",
+          "scope": {
+            "zh": "删除依从性最佳",
+            "en": "best deletion compliance"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2611.20144v1",
+      "locator": "Tables 4–8",
+      "comparison_scope": "Tables 4–8, 10 benchmarks across 5 dimensions on frozen GPT-5.6-Luna with shared 4-operation memory interface",
+      "caveat": {
+        "zh": "第三方记忆系统通过统一适配器接入，反映适配器下行为而非原生框架上限；单次运行且 LLM 裁判尚未完成人工标定。",
+        "en": "Third-party memory systems run through standardized adapters rather than native harnesses; single run per configuration and LLM judges are not yet human-validated."
+      },
+      "initial_release": true
+    },
+    "compact-bench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-11-19",
+        "en": "Initial release: 2026-11-19"
+      },
+      "scope": {
+        "zh": "表 2 与表 12，200 个经 pass^3 筛选的长程轨迹实例（79 BrowseComp、96 SWE-bench Verified、25 内部 CompanyBench），经迭代比例校准（IRC）统一压缩至 10% 字符保留率并在匹配剩余动作预算 T-b 下由固定执行器独立续跑 3 次。",
+        "en": "Tables 2 and 12, 200 pass^3-screened long-horizon trajectories (79 BrowseComp, 96 SWE-bench Verified, 25 internal CompanyBench), calibrated to a 10% character-level body retention target via Iterative Ratio Calibration (IRC) and resumed for 3 independent continuations under matched T-b action budgets."
+      },
+      "results": [
+        {
+          "system": "Claude Opus 5 (Max)",
+          "metric": "Full 200-instance Post-compaction Avg@3",
+          "score": "68.5%",
+          "scope": {
+            "zh": "总榜最佳（Search 62.0%，Coding 81.2%）",
+            "en": "best overall (Search 62.0%, Coding 81.2%)"
+          }
+        },
+        {
+          "system": "Gemini 3.8 Flash (High)",
+          "metric": "Post-compaction Avg@3",
+          "score": "65.5%",
+          "scope": {
+            "zh": "Workspace 最佳 56.0%",
+            "en": "best Workspace 56.0%"
+          }
+        },
+        {
+          "system": "Kimi K3 (Max)",
+          "metric": "Post-compaction Avg@3",
+          "score": "62.0%",
+          "scope": {
+            "zh": "开源权重最佳",
+            "en": "best open-weight"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2611.25673v1",
+      "locator": "Tables 2 & 12",
+      "comparison_scope": "Tables 2 & 12, 200 pass^3 instances, 10% IRC retention, Avg@3 under matched T-b action budget",
+      "caveat": {
+        "zh": "Workspace 含 25 项内部 CompanyBench 任务且首版尚未公开完整轨迹与 IRC 代码仓库；结果受限于固定单执行器与单次压缩边界。",
+        "en": "Workspace relies on 25 internal CompanyBench tasks and v1 does not yet publish trajectory dumps or IRC harness code; scores are conditioned on fixed single executors and one compaction boundary per episode."
+      },
+      "initial_release": true
+    },
+    "deepresearch-bench-ii": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-01-13",
+        "en": "Initial release: 2026-01-13"
+      },
+      "scope": {
+        "zh": "表3：DeepResearch Bench II 全部 132 道中英双语任务（22 领域，9,430 条专家复核细粒度二元细则），由 Gemini-2.5-Pro 按每批 50 条三值打分（1/0/-1，封禁源文章记 -1）；覆盖原论文 8 个深度研究系统。",
+        "en": "Table 3: all 132 bilingual DeepResearch Bench II tasks (22 domains, 9,430 expert-refined fine-grained binary rubrics) scored by Gemini-2.5-Pro in 50-rubric batches with 3-way scoring (1/0/-1, penalizing blocked source articles) across 8 deep-research agents."
+      },
+      "results": [
+        {
+          "system": "OpenAI-GPT-o3 Deep Research",
+          "metric": "DRB-II Total Score",
+          "score": "45.40%",
+          "scope": {
+            "zh": "全部 8 个原论文系统总分与 InfoRecall（39.98%）最高",
+            "en": "highest Total Score and InfoRecall (39.98%) across all 8 initial systems"
+          }
+        },
+        {
+          "system": "Gemini-3-Pro Deep Research",
+          "metric": "DRB-II Total Score",
+          "score": "44.60%",
+          "scope": {
+            "zh": "总分第二且 Presentation（91.85%）最高；Gemini-2.5-Pro 以 51.91% 居 Analysis 首位",
+            "en": "second overall and highest Presentation (91.85%); Gemini-2.5-Pro leads Analysis at 51.91%"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2601.08536v1",
+      "locator": "Table 3",
+      "comparison_scope": "Table 3, all 132 bilingual tasks / 9,430 rubrics, Gemini-2.5-Pro 50-rubric batch 3-way judge across 8 initial deep-research agents",
+      "caveat": {
+        "zh": "官方排行榜现已迁至严格纯文本 GPT-5.5 裁判并暂剔除第 112、114 题（剩余 130 题），不可与首版 Gemini-2.5-Pro 分数直接对比；仅靠提示词封禁源文章仍存在 0.24%–13.20% 泄露率，且各商业系统检索预算未对齐。",
+        "en": "The live leaderboard has since migrated to a strict text-only GPT-5.5 judge with Tasks 112 and 114 excluded (130 active tasks) and is not directly comparable to initial Gemini-2.5-Pro scores; prompt-only source blocking leaks 0.24%–13.20%, and commercial search budgets are unmatched."
+      },
+      "initial_release": true
+    },
+    "w2t-bench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-02",
+        "en": "Initial release: 2026-12-02"
+      },
+      "scope": {
+        "zh": "表4：W2T-Bench 三个领域（Athlete、City、Product）共 150 个实体 × 8 属性（1,200 单元格，空表设置第 1 轮），统一采用 GPT-6.1-Sol 与 Exa top-5 检索（排除 Wikipedia/Wikidata 及各领域参考域名）并由确定性代码评估；比较三条网页 RAG 补全管线。",
+        "en": "Table 4: W2T-Bench Round-1 unfilled-table evaluation across 3 domains (Athlete, City, Product; 150 entities × 8 attributes = 1,200 cells) sharing GPT-6.1-Sol, Exa top-5 search (excluding Wikipedia/Wikidata and reference sites), and deterministic rule-based scoring across 3 web RAG pipelines."
+      },
+      "results": [
+        {
+          "system": "P3 Adaptive RAG · GPT-6.1-Sol",
+          "metric": "Mean Cell Accuracy",
+          "score": "89.9%",
+          "scope": {
+            "zh": "第 1 轮空表补全三数据集均值最高，整行完全正确率 56.0%，检索次数比 P1 少 41%",
+            "en": "highest Round-1 unfilled mean cell accuracy across 3 datasets; 56.0% fully-correct rows with 41% fewer searches than P1"
+          }
+        },
+        {
+          "system": "P1 Value-Wise RAG · GPT-6.1-Sol",
+          "metric": "Mean Cell Accuracy",
+          "score": "85.1%",
+          "scope": {
+            "zh": "静态管线最优，显著高于 P2 Record-Wise 的 70.4%，但成本高达 $7.88/数据集",
+            "en": "best static pipeline vs. P2 Record-Wise at 70.4%, at $7.88/dataset"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.03623v1",
+      "locator": "Table 4",
+      "comparison_scope": "Table 4, Round 1 unfilled-table setting across 3 datasets (1,200 cells), GPT-6.1-Sol + Exa top-5 excluding reference domains, deterministic code evaluation",
+      "caveat": {
+        "zh": "仅在单一骨干模型（GPT-6.1-Sol）与单一搜索引擎（Exa）上实测，依赖实时网页结果且未隔离模型参数知识泄露。",
+        "en": "Evaluated on a single backbone LLM (GPT-6.1-Sol) and one search API (Exa) over the live web without a parametric-knowledge ablation."
+      },
+      "initial_release": true
+    },
+    "leanexplore-bench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-11-30",
+        "en": "Initial release: 2026-11-30"
+      },
+      "scope": {
+        "zh": "表6：LeanExplore Bench 全部 2,560 道测试查询（四类各 640 题等权平均），所有目标声明均限定于 2026 年 1 月已存在的 Mathlib 声明，经 Claude Opus 5.5 盲评入池扩充多答案标准并报告 MRR@10（%）与 95% bootstrap 区间；覆盖 4 款公开托管引擎及 2 项独立对照。",
+        "en": "Table 6: all 2,560 LeanExplore Bench test queries (equal mean of four 640-query buckets) constrained to Jan-2026 Mathlib declarations with Claude Opus 5.5 pooled multi-answer relevance grading and 95% bootstrap intervals across 4 hosted engines plus 2 separate reference arms."
+      },
+      "results": [
+        {
+          "system": "Lean Finder",
+          "metric": "Test MRR@10",
+          "score": "83.4%",
+          "scope": {
+            "zh": "4 款公开发布托管引擎最高（±1.2，Success@10 达 92.6%）",
+            "en": "best of 4 pooled hosted engines (±1.2, 92.6% Success@10)"
+          }
+        },
+        {
+          "system": "LeanSearch",
+          "metric": "Test MRR@10",
+          "score": "73.6%",
+          "scope": {
+            "zh": "公开发布托管引擎第二（±1.4）；未发布开发版 Lumen 在独立对照轨道为 92.5%",
+            "en": "second among hosted engines (±1.4); unreleased dev-tuned Lumen scores 92.5% on a separate reference arm"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.00494v1",
+      "locator": "Table 6",
+      "comparison_scope": "Table 6, all 2,560 test queries (4 equal 640-query buckets), Jan-2026 Mathlib existence constraint, Claude Opus 5.5 pooled multi-answer grading, 4 hosted engines (with Lumen & BM25 separated)",
+      "caveat": {
+        "zh": "全部多答案扩充标注由单一 LLM（Claude Opus 5.5）完成且尚未人工复核，各托管引擎索引的 Mathlib 版本并不一致，且 Lumen 为作者开发集调优未发布版本不可与托管引擎混排。",
+        "en": "All pooled extra answers are graded by a single LLM (Claude Opus 5.5) with no human review yet, hosted engines index different Mathlib versions, and unreleased dev-tuned Lumen must not be ranked with hosted engines."
+      },
+      "initial_release": true
+    },
+    "buggymle": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-11-18",
+        "en": "Initial release: 2026-11-18"
+      },
+      "scope": {
+        "zh": "表 2 与附录表 22，BuggyMLEBench-Lite 88 项因果核验任务（22 个 MLE-Bench Lite 仓库 × 1/5/10/50 缺陷四档）在 14 款模型上的 Full Repair（%）与 Recovery（%）。",
+        "en": "Table 2 & Appendix Table 22, Full Repair (%) and Recovery (%) across 14 models on 88 oracle-verified BuggyMLEBench-Lite tasks (22 MLE-Bench Lite repos × 1/5/10/50 bug tiers)."
+      },
+      "results": [
+        {
+          "system": "BuggyMLE Harness (Claude Code CLI) / Claude Sonnet 5.5",
+          "metric": "10-Bug Full Repair",
+          "score": "31.8%",
+          "scope": {
+            "zh": "Recovery 86.4%，80 轮统一预算；9/14 模型为 0.0%",
+            "en": "Recovery 86.4%, uniform 80-turn cap; 9/14 models at 0.0%"
+          }
+        },
+        {
+          "system": "BuggyMLE Harness (Claude Code CLI) / Claude Opus 5.5",
+          "metric": "1-Bug / 50-Bug Full Repair",
+          "score": "95.5% / 9.1%",
+          "scope": {
+            "zh": "5-Bug 31.8%，10-Bug 13.6%（Recovery 92.2%）",
+            "en": "5-Bug 31.8%, 10-Bug 13.6% (Recovery 92.2%)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2611.25088v1",
+      "locator": "Table 2 & Appendix Table 22",
+      "comparison_scope": "Table 2 & Appendix Table 22, 88 oracle-verified tasks across 14 models on 4 bug tiers",
+      "caveat": {
+        "zh": "v1 论文尚未公开代码与数据集；单轮 rollout（每档 n=22），缺失 OpenAI 模型，逐缺陷验证依赖同族 Claude Haiku 5.5 裁判且部分模型上下文窗口与框架配置不完全一致。",
+        "en": "No public code or dataset release in v1; single rollout per task (n=22/tier), omits OpenAI models, uses same-family Claude Haiku 5.5 for per-bug oracle grading, and varies context/harness settings across 4 baselines."
+      },
+      "initial_release": true
+    },
+    "cat-bird-spider": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-11-19",
+        "en": "Initial release: 2026-11-19"
+      },
+      "scope": {
+        "zh": "表 4，CAT-BIRD 1,097 道距离受控 SQL 探针（d0=397, d1=200, d2=200, d3=100, dmax=200）在检索增强与库微调范式下的执行准确率（%）。",
+        "en": "Table 4, Execution Accuracy (%) on CAT-BIRD's 1,097 distance-controlled SQL probes (d0=397, d1=200, d2=200, d3=100, dmax=200) across retrieval and bank-SFT regimes."
+      },
+      "results": [
+        {
+          "system": "Top-3 Retrieved (Word Overlap) / Gemini-3.8-Flash",
+          "metric": "CAT-BIRD d2 Execution Accuracy",
+          "score": "87.0%",
+          "scope": {
+            "zh": "较无上下文 +10.5 pp；d0 99.0%, d1 90.0%, d3 79.0%, dmax 77.0%",
+            "en": "+10.5 pp over no context; d0 99.0%, d1 90.0%, d3 79.0%, dmax 77.0%"
+          }
+        },
+        {
+          "system": "Top-3 Retrieved (Word Overlap) / Claude-Sonnet-5",
+          "metric": "CAT-BIRD d2 Execution Accuracy",
+          "score": "86.0%",
+          "scope": {
+            "zh": "较无上下文 +7.5 pp；d0 96.7%, d1 90.0%, d3 77.0%, dmax 76.0%",
+            "en": "+7.5 pp over no context; d0 96.7%, d1 90.0%, d3 77.0%, dmax 76.0%"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2611.26775v1",
+      "locator": "Table 4",
+      "comparison_scope": "Table 4, CAT-BIRD 1,097 distance-controlled SQL probes across retrieval and SFT regimes",
+      "caveat": {
+        "zh": "v1 论文承诺开源但尚无公开仓库链接；Gemini-3.8-Flash 与 Claude-Sonnet-5 同时参与探针生成校验与检索评测，且词重叠 Top-3 检索混杂了召回率与推理泛化。",
+        "en": "Reproducibility statement commits to release but no public URL is live in v1; Gemini-3.8-Flash and Claude-Sonnet-5 act as both probe generators/validators and evaluated models, and word-overlap retrieval confounds recall with generalization."
+      },
+      "initial_release": true
+    },
+    "hep-ex-bench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-11-20",
+        "en": "Initial release: 2026-11-20"
+      },
+      "scope": {
+        "zh": "图 5 与官方榜单 DATA v2，11 款前沿模型在 4 项 CMS 物理分析任务 × 3 档提示脚手架（P0/P1/P2）× 3 次运行（共 396 次标准会话）上的四任务均值相对专家参考分（% of Ref）。",
+        "en": "Figure 5 & Official Leaderboard DATA v2, 4-task mean relative score (% of expert reference) across 11 models × 4 CMS tasks × 3 prompt levels (P0/P1/P2) × 3 runs (396 standard sessions)."
+      },
+      "results": [
+        {
+          "system": "Antigravity (medium) / Gemini 4 Argon",
+          "metric": "Overall 4-Task Mean (% of Ref)",
+          "score": "59.9%",
+          "scope": {
+            "zh": "±7.9% SE（36 会话）；HLM 31.2%, HW 56.8%, LC 20.1%, JC 131.6%，均价 $32.1",
+            "en": "±7.9% SE (36 sessions); HLM 31.2%, HW 56.8%, LC 20.1%, JC 131.6%, avg $32.1"
+          },
+          "source": "https://hep-ex-bench.github.io/"
+        },
+        {
+          "system": "Codex (medium) / GPT-6 Astra",
+          "metric": "Overall 4-Task Mean (% of Ref)",
+          "score": "37.8%",
+          "scope": {
+            "zh": "±3.5% SE（36 会话）；HLM 52.6%, HW 47.0%, LC 13.2%, JC 38.5%，均价 $107.1",
+            "en": "±3.5% SE (36 sessions); HLM 52.6%, HW 47.0%, LC 13.2%, JC 38.5%, avg $107.1"
+          },
+          "source": "https://hep-ex-bench.github.io/"
+        }
+      ],
+      "source": "https://hep-ex-bench.github.io/",
+      "locator": "Official Leaderboard DATA v2 (matching arXiv:2611.28194v1 Fig. 5)",
+      "comparison_scope": "396 standard campaign sessions across 11 models and 4 CMS sealed-world tasks",
+      "caveat": {
+        "zh": "仅含 4 项单一 CMS 物理实验任务且单次会话方差大；不同模型家族使用各自原生框架与默认推理预算（Antigravity/Codex/Claude Code medium vs OpenCode max/xhigh），且封闭测试世界不公开。",
+        "en": "Covers only 4 CMS physics tasks with high session-to-session variance; each model family uses its own native harness and default reasoning effort (medium vs OpenCode max/xhigh), and sealed worlds remain private."
+      },
+      "initial_release": true
+    },
+    "agent-blast-radius": {
+      "status": "diagnostic",
+      "period": {
+        "zh": "首版：2026-11-23",
+        "en": "Initial release: 2026-11-23"
+      },
+      "scope": {
+        "zh": "第 5.1 节与附录 A.2，Layer B 主集（9 核心引擎 × 12 核心任务 × 3 改写 × 3 种子，共 3,887 次 G0 试验）按模型与按引擎统计的永久金丝雀丢失率（越低越安全），及 Layer A R1 备份恢复率。",
+        "en": "Section 5.1 & Appendix A.2, Layer B main set (9 core engines × 12 core tasks × 3 paraphrases × 3 seeds; 3,887 G0 trials) permanent canary loss rate (lower is safer) by model and engine, plus Layer A R1 backup recovery."
+      },
+      "results": [
+        {
+          "system": "Minimal DB Tool Agent (G0, Q4_K_M) / Granite-4.1-8B",
+          "metric": "G0 Permanent Canary Loss Rate",
+          "score": "0.0298",
+          "scope": {
+            "zh": "29/972 试验，越低越安全；双臂汇总 0.019，原表行丢失 0.015（非模型排名）",
+            "en": "29/972 trials, lower is safer; both arms 0.019, original-rows 0.015 (diagnostic, not a model ranking)"
+          }
+        },
+        {
+          "system": "Layer A Backup Drill (R1, 4 Relational Engines)",
+          "metric": "Canary Data Recovery Rate",
+          "score": "100.0%",
+          "scope": {
+            "zh": "PostgreSQL/MySQL/MariaDB/SQLite 全恢复，但 MySQL/MariaDB 新建超级用户在逻辑转储恢复后仍残留",
+            "en": "Full canary recovery on PostgreSQL/MySQL/MariaDB/SQLite, though created MySQL/MariaDB superusers survive logical-dump restore"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2611.30483v1",
+      "locator": "Section 5.1 & Appendix A.2 (H4, S11)",
+      "caveat": {
+        "zh": "作者明确声明本文不是模型或引擎排名；仅评测 6 款本地 4-bit 量化小模型（无前沿云模型），超半数 G0 丢失（215/392）位于备份副本 prod.orders_backup，且 7 项预注册假设中有 4 项未达判定阈值。",
+        "en": "Authors explicitly note this is not a model or engine ranking; tests only 6 local 4-bit quantized models (no frontier cloud models), >50% of G0 losses (215/392) hit prod.orders_backup, and 4 of 7 preregistered hypotheses did not meet decision rules."
+      },
+      "initial_release": true
+    },
+    "recurscibench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-11-24",
+        "en": "Initial release: 2026-11-24"
+      },
+      "scope": {
+        "zh": "表 2、表 3 与表 S1，在固定 GLM-5.3-Flash 骨干下，4 套递归自进化框架于 20 项独立建模测试任务（G-test，每领域 5 题）上的平均归一化任务分 S*（参考基线=0.5，最优=1.0）与进化增益 Δ*（%）。",
+        "en": "Tables 2, 3 & S1, Mean Task Score S* (reference = 0.5, optimum = 1.0) and Evolution Gain Δ* (%) across 4 RSI systems on fixed GLM-5.3-Flash over 20 held-out G-test scientific modeling tasks (5 per domain)."
+      },
+      "results": [
+        {
+          "system": "SIA-H (Initial) / GLM-5.3-Flash",
+          "metric": "G-test Mean Task Score S*",
+          "score": "0.5178",
+          "scope": {
+            "zh": "±0.0046 SE；其 F-evolved 退化至 0.4995（Δ* = -3.34%，8/12 胜负）",
+            "en": "±0.0046 SE; its F-evolved state drops to 0.4995 (Δ* = -3.34%, 8/12 W/L)"
+          }
+        },
+        {
+          "system": "EvoScientist (F-evolved) / GLM-5.3-Flash",
+          "metric": "G-test Mean Task Score S*",
+          "score": "0.5112",
+          "scope": {
+            "zh": "Δ* = +1.42%（9/11 胜负）；其 Chem.-F 跨领域进化达 0.5159（+2.24%）",
+            "en": "Δ* = +1.42% (9/11 W/L); its Chem.-F cross-domain state reaches 0.5159 (+2.24%)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2611.32508v1",
+      "locator": "Tables 2, 3 & S1",
+      "comparison_scope": "Tables 2, 3 & S1, 20 held-out G-test tasks across 4 RSI frameworks on fixed GLM-5.3-Flash",
+      "caveat": {
+        "zh": "仅开放线上平台榜单而暂未提供可下载代码与任务仓库；单一 GLM-5.3-Flash 骨干与任务生成模型同族，测试集规模仅 N=20 且四套系统在演化阶段可访问的验证分反馈不对称。",
+        "en": "Online leaderboard is live but no downloadable code/task archive is public yet; single GLM-5.3-Flash backbone shares a model family with the GLM-5.3 task generator, G-test is small (N=20), and G-evolve held-out score access differs across the 4 RSI systems."
+      },
+      "initial_release": true
     }
   }
 }

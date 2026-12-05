@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Data Agents · ↗ 过渡 (Transition) · `2024-10†` |
 | **核心考察** | 在真实数据上完成数据整理、EDA、机器学习规划和可执行代码生成。 |
 | **评测维度** | `Text-to-SQL` · `数据代码生成` · `端到端分析` · `ML Engineering` · `数据库与表格` · `代码与研究仓库` · `回答质量` · `执行成功` · `轨迹质量` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2024.emnlp-main.748/) · [💻 代码](https://github.com/yiyihum/dabench) · [📊 结构化结果 JSON](../data/results/da-code.json) · [📚 引用 80](https://www.semanticscholar.org/paper/0e28243cc36df0dfa857770e5a0a560275b225bf) |
-| **相关评测** | [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [DDR-Bench](ddr-bench.md) · [KramaBench](kramabench.md) · [DS-1000](ds-1000.md) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2024.emnlp-main.748/) · [💻 代码](https://github.com/yiyihum/dabench) · [📊 结构化结果 JSON](../data/results/da-code.json) · [📚 引用 81](https://www.semanticscholar.org/paper/0e28243cc36df0dfa857770e5a0a560275b225bf) |
+| **相关评测** | [RecurSciBench](recurscibench.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [DDR-Bench](ddr-bench.md) · [KramaBench](kramabench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
