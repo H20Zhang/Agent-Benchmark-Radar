@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · ↗ 过渡 (Transition) · `2025-04-02` |
 | **核心考察** | Mind2Web 的在线实时演进基准，在 136 个真实热门网站上精选 300 项无 CAPTCHA 的分层任务（Easy/Medium/Hard），配套独立人工核验榜单与关键截图自动裁判 WebJudge。 |
 | **评测维度** | `网页交互执行` · `视觉定位与元素识别` · `动态界面与安全鲁棒` · `长程多步界面规划` · `网页与实时搜索` · `多模态与 GUI` · `回答质量` · `执行成功` · `效率与成本` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2504.01382) · [💻 代码](https://github.com/OSU-NLP-Group/Online-Mind2Web) · [📦 数据](https://huggingface.co/datasets/osunlp/Online-Mind2Web) · [🏆 榜单](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) · [📊 结构化结果 JSON](../data/results/online-mind2web.json) · [📚 引用 224](https://www.semanticscholar.org/paper/e17d67990721add9597890e777cb337ef9a20973) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2504.01382) · [💻 代码](https://github.com/OSU-NLP-Group/Online-Mind2Web) · [📦 数据](https://huggingface.co/datasets/osunlp/Online-Mind2Web) · [🏆 榜单](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) · [📊 结构化结果 JSON](../data/results/online-mind2web.json) · [📚 引用 228](https://openalex.org/W4417233452) |
 | **相关评测** | [Odysseys](odysseys.md) · [WebVoyager](webvoyager.md) · [CAP](cap.md) · [VisualWebArena](visualwebarena.md) |
 <!-- BENCHMARK-CARD:END -->
 

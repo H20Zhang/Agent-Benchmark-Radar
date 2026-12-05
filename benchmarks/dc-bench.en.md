@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-12-01` |
 | **Core Focus** | Evaluates whether agent memory retains and uses decision-critical past information across 800 counterfactual trajectory pairs spanning web, desktop, mobile, and tool use, separating recoverability (L1) from next-action selection (L2). |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Structured memory` · `Memory-driven action` · `Web and live search` · `Multimodal and GUI` · `Offline execution traces` · `Answer quality` · `Execution success` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.01503v1) · [💻 Code](https://github.com/dc-bench-memory/dc-bench) · [📦 Data](https://huggingface.co/datasets/dc-bench-memory/dc-bench) · [🌐 Project](https://dc-bench-memory.github.io/) · [📊 Results JSON](../data/results/dc-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/dff6057770bebd86fffbc6438911a66eaab1791a) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.01503v1) · [💻 Code](https://github.com/dc-bench-memory/dc-bench) · [📦 Data](https://huggingface.co/datasets/dc-bench-memory/dc-bench) · [🌐 Project](https://dc-bench-memory.github.io/) · [📊 Results JSON](../data/results/dc-bench.json) · [📚 Citations: 0](https://openalex.org/W7242205424) |
 | **Related Benchmarks** | [AstroMemBench](astromembench.en.md) · [CompAct-Bench](compact-bench.en.md) · [R²-MobileMemory](r2-mobilememory.en.md) · [RoboLiveMem](robolivemem.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

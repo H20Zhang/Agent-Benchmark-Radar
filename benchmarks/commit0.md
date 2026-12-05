@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · ↗ 过渡 (Transition) · `2024-12-02` |
 | **核心考察** | 移除 54 个 Python 开源库的全部核心实现，仅保留公共 API 骨架、PDF 规格文档与完整测试套件，检验智能体从 commit 0 构建整库并借助测试/静态分析迭代修复的能力。 |
 | **评测维度** | `仓库级工程与特性` · `测试生成与验证` · `架构重构与审查` · `文档与语料库` · `代码与研究仓库` · `执行成功` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2412.01769) · [💻 代码](https://github.com/commit-0/commit0) · [🌐 项目](https://commit-0.github.io/) · [📊 结构化结果 JSON](../data/results/commit0.json) · [📚 引用 71](https://www.semanticscholar.org/paper/f93b19c880c8e98fb8f49556fb65f6d0c7aa8d72) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2412.01769) · [💻 代码](https://github.com/commit-0/commit0) · [🌐 项目](https://commit-0.github.io/) · [📊 结构化结果 JSON](../data/results/commit0.json) · [📚 引用 107](https://openalex.org/W4405035083) |
 | **相关评测** | [MergeReady-Bench](mergeready-bench.md) · [SWE Refactor Bench](swe-refactor-bench.md) · [SWE-Lancer](swe-lancer.md) · [TestSuiteBench](testsuitebench.md) |
 <!-- BENCHMARK-CARD:END -->
 

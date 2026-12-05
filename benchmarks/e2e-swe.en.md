@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-09-29` |
 | **Core Focus** | Meta FAIR's 186-task greenfield benchmark across 11 languages and 13 categories requiring agents to build complete repositories from scratch (median 7,360 LoC, 46 files, 38 hidden tests) in offline Harbor containers, paired with a 12-gram contamination audit. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Repo-scale engineering and features` · `Multi-language engineering` · `Architecture refactoring and review` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.38335v1) · [💻 Code](https://github.com/facebookresearch/E2E-SWE) · [📊 Results JSON](../data/results/e2e-swe.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/bd9f959eeb018277b91227f79f00bd0b3a0cca44) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.38335v1) · [💻 Code](https://github.com/facebookresearch/E2E-SWE) · [📊 Results JSON](../data/results/e2e-swe.json) · [📚 Citations: 1](https://openalex.org/W7215088421) |
 | **Related Benchmarks** | [LSCBench](lscbench.en.md) · [SWE-bench Pro](swe-bench-pro.en.md) · [SWE Refactor Bench](swe-refactor-bench.en.md) · [WideSWE](wideswe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

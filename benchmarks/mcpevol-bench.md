@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-07-16` |
 | **核心考察** | 基于对 1,869 个远程端点与 515 个 NPM MCP 仓库（9,273 历史版本）的实证演化分析，构建覆盖 123 台多版本 MCP 服务器、1,272 个工具与 201 项跨服务器任务的 11 类源码级变异基准，以演化胜任分（ECS）评测 12 个模型跨版本工作流稳定性。 |
 | **评测维度** | `函数与 API 调用` · `MCP 与多工具编排` · `多步 API 组合编程` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `可执行验证` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.14642v1) · [💻 代码](https://github.com/Octobrist/MCPEvol-Bench) · [📊 结构化结果 JSON](../data/results/mcpevol-bench.json) · [📚 引用 3](https://www.semanticscholar.org/paper/c137925d1721ea02176f9de716fe67e16d239d78) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.14642v1) · [💻 代码](https://github.com/Octobrist/MCPEvol-Bench) · [📊 结构化结果 JSON](../data/results/mcpevol-bench.json) · [📚 引用 5](https://openalex.org/W7169622190) |
 | **相关评测** | [DynamicMCPBench](dynamicmcpbench.md) · [MCP-Atlas](mcp-atlas.md) · [MCP-Bench](mcp-bench.md) · [MCP-Universe](mcp-universe.md) |
 <!-- BENCHMARK-CARD:END -->
 

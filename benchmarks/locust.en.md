@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-11-24` |
 | **Core Focus** | A bilingual (English and Dutch) catalog-scale Text-to-SQL benchmark over 2,241 wide coded official-statistics Parquet tables from Statistics Netherlands paired with a publisher-native semantic knowledge graph and DuckDB execution. |
 | **Evaluation Facets** | `Text-to-SQL` · `Data understanding and exploration` · `Business semantics and delivery` · `Databases and tables` · `Multi-source and heterogeneous data` · `Retrieval quality` · `Execution success` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.32646v1) · [💻 Code](https://github.com/lagewel001/LOCuST) · [📊 Results JSON](../data/results/locust.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/baccfcf270c68da22c1cd35683af06e0e6667b6a) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.32646v1) · [💻 Code](https://github.com/lagewel001/LOCuST) · [📊 Results JSON](../data/results/locust.json) · [📚 Citations: 0](https://openalex.org/W7239808114) |
 | **Related Benchmarks** | [BIRD-FanOut & GrainTraps](bird-fanout-graintraps.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Spider 2.0](spider-2.en.md) · [DDR-Bench](ddr-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

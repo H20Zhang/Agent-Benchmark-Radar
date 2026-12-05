@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-06-11†` |
 | **核心考察** | 考察超大候选空间、复杂约束结构、长程搜索和上下文管理。 |
 | **评测维度** | `推理密集检索` · `实时与变化语料` · `网页与实时搜索` · `代码与研究仓库` · `确定性指标` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.12837) · [📦 数据](https://huggingface.co/datasets/meituan-longcat/LoHoSearch) · [📊 结构化结果 JSON](../data/results/lohosearch.json) · [📚 引用 8](https://www.semanticscholar.org/paper/744f895e1aa9a6c1f919ac6d37beb03ca2424056) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.12837) · [📦 数据](https://huggingface.co/datasets/meituan-longcat/LoHoSearch) · [📊 结构化结果 JSON](../data/results/lohosearch.json) · [📚 引用 5](https://openalex.org/W7164571323) |
 | **相关评测** | [LiveBrowseComp](livebrowsecomp.md) · [BrowseComp](browsecomp.md) · [WANDR](wandr.md) · [MERRIN](merrin.md) |
 <!-- BENCHMARK-CARD:END -->
 

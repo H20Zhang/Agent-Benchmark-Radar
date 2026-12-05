@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-04-14†` |
 | **Core Focus** | Evaluates enterprise-style RAG over a coherent synthetic company corpus containing multiple source types, duplicates, noise, conflicts, and absent information. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Reliability and robustness` · `Documents and corpora` · `Multi-source and heterogeneous data` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.05253) · [💻 Code](https://github.com/onyx-dot-app/EnterpriseRAG-Bench) · [📦 Data](https://huggingface.co/datasets/onyx-dot-app/EnterpriseRAG-Bench) · [📊 Results JSON](../data/results/enterpriserag-bench.json) · [📚 Citations: 19](https://www.semanticscholar.org/paper/5d41c21f0cf12c5f0822b81cb8f77a6e3067ece6) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.05253) · [💻 Code](https://github.com/onyx-dot-app/EnterpriseRAG-Bench) · [📦 Data](https://huggingface.co/datasets/onyx-dot-app/EnterpriseRAG-Bench) · [📊 Results JSON](../data/results/enterpriserag-bench.json) · [📚 Citations: 19](https://openalex.org/W7160659693) |
 | **Related Benchmarks** | [UniCoRn](unicorn.en.md) · [MERRIN](merrin.en.md) · [MC-Search](mc-search.en.md) · [T²-RAGBench](t2-ragbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

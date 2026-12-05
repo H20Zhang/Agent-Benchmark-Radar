@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-02-27†` |
 | **Core Focus** | Evaluates verifiable machine-learning modeling and instruction fidelity, including whether agents follow prescribed data-science processes rather than only obtain a plausible score. |
 | **Evaluation Facets** | `Data code generation` · `ML engineering` · `Documents and corpora` · `Code and research workspaces` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.24288) · [💻 Code](https://github.com/Snowflake-Labs/dare-bench) · [📊 Results JSON](../data/results/dare-bench.json) · [📚 Citations: 5](https://www.semanticscholar.org/paper/c3a6d001f6970d3c53c4d7b21a0218e727a38ac9) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.24288) · [💻 Code](https://github.com/Snowflake-Labs/dare-bench) · [📊 Results JSON](../data/results/dare-bench.json) · [📚 Citations: 5](https://openalex.org/W7133198560) |
 | **Related Benchmarks** | [DA-Code](da-code.en.md) · [BuggyMLE (BuggyMLEBench-Lite)](buggymle.en.md) · [RecurSciBench](recurscibench.en.md) · [DDR-Bench](ddr-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

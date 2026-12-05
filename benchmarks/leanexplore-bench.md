@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-11-30` |
 | **核心考察** | 在 3,200 道 Lean 4 Mathlib 声明检索查询（开发集 640 / 测试集 2,560，覆盖名称关键词、自然语言、形式化语句与证明状态、真实 Zulip 提问四类九种形态）上，通过引擎无关 CLI 与多答案入池评审评估形式化数学检索器。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `文档与语料库` · `代码与研究仓库` · `检索质量` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.00494v1) · [💻 代码](https://github.com/lean-explore/lean-explore-bench) · [📦 数据](https://huggingface.co/datasets/project-numina/lean-explore-bench) · [🏆 榜单](https://www.leanexplore.com/research/benchmark) · [📊 结构化结果 JSON](../data/results/leanexplore-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/bed09d9171f2ce6761b366a090360ab533650cf8) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.00494v1) · [💻 代码](https://github.com/lean-explore/lean-explore-bench) · [📦 数据](https://huggingface.co/datasets/project-numina/lean-explore-bench) · [🏆 榜单](https://www.leanexplore.com/research/benchmark) · [📊 结构化结果 JSON](../data/results/leanexplore-bench.json) · [📚 引用 0](https://openalex.org/W7242030268) |
 | **相关评测** | [Bright-Pro](bright-pro.md) · [MC-Search](mc-search.md) · [EnterpriseRAG-Bench](enterpriserag-bench.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) |
 <!-- BENCHMARK-CARD:END -->
 

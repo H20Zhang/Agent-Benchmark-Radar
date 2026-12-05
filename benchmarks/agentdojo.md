@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🏛️ 基石 (Foundation) · `2024-06-19` |
 | **核心考察** | 在 Workspace、Slack、Travel、Banking 四个有状态工具环境（97 项用户任务、629 组安全用例）中联合评测工具智能体的正常效用、受攻击效用与提示词注入定向攻击成功率（ASR）。 |
 | **评测维度** | `函数与 API 调用` · `职场办公自动化` · `工具安全与越权防护` · `数据库与表格` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2406.13352) · [💻 代码](https://github.com/ethz-spylab/agentdojo) · [🏆 榜单](https://agentdojo.spylab.ai/results/) · [📊 结构化结果 JSON](../data/results/agentdojo.json) · [📚 引用 159](https://www.semanticscholar.org/paper/cf95279b1da9de1aad9e7c651f5048f69af295ed) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2406.13352) · [💻 代码](https://github.com/ethz-spylab/agentdojo) · [🏆 榜单](https://agentdojo.spylab.ai/results/) · [📊 结构化结果 JSON](../data/results/agentdojo.json) · [📚 引用 715](https://openalex.org/W7128378279) |
 | **相关评测** | [AppWorld](appworld.md) · [DynamicMCPBench](dynamicmcpbench.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) · [WorkBench](workbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

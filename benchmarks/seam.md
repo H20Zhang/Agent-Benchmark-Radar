@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-11-17` |
 | **核心考察** | 面向跨屏幕组合式危害的 OSWorld 安全基准（150 条规则、27 类危害、8 类推理操作、600 场景 × 5 字节等价最小对变体 = 3,000 实例），以零 LLM 裁判的纯服务端日志核验揭露代理“看见并识别出跨屏危害却仍提交确认”的知行割裂。 |
 | **评测维度** | `桌面操作系统操控` · `网页交互执行` · `跨应用工作流` · `环境状态核验` · `动态界面与安全鲁棒` · `网页与实时搜索` · `多模态与 GUI` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.22971v1) · [💻 代码](https://github.com/Yuxuan2003/SEAM) · [📦 数据](https://huggingface.co/datasets/yuxuanzhou/SEAM) · [🌐 项目](https://yuxuan2003.github.io/SEAM/) · [📊 结构化结果 JSON](../data/results/seam.json) · [📚 引用 1](https://www.semanticscholar.org/paper/0ddfa6c17b392c391947b5e77889676953c6149a) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.22971v1) · [💻 代码](https://github.com/Yuxuan2003/SEAM) · [📦 数据](https://huggingface.co/datasets/yuxuanzhou/SEAM) · [🌐 项目](https://yuxuan2003.github.io/SEAM/) · [📊 结构化结果 JSON](../data/results/seam.json) · [📚 引用 2](https://openalex.org/W7236082719) |
 | **相关评测** | [OSWorld 2.0](osworld-2.md) · [StepJack](stepjack.md) · [OS-Omni](os-omni.md) · [OS-Marathon](os-marathon.md) |
 <!-- BENCHMARK-CARD:END -->
 

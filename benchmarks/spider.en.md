@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🏛️ Foundation · `2018-10†` |
 | **Core Focus** | A foundational cross-domain text-to-SQL benchmark requiring generalization to unseen database schemas and complex multi-table SQL. |
 | **Evaluation Facets** | `Text-to-SQL` · `Data understanding and exploration` · `Databases and tables` · `Code and research workspaces` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/D18-1425/) · [📊 Results JSON](../data/results/spider.json) · [📚 Citations: 2,509](https://www.semanticscholar.org/paper/8e773b1840b894603c06b677a0f15ebcf0f26378) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/D18-1425/) · [📊 Results JSON](../data/results/spider.json) · [📚 Citations: 2,370](https://openalex.org/W2890431379) |
 | **Related Benchmarks** | [Spider 2.0](spider-2.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [WikiSQL](wikisql.en.md) · [DS-1000](ds-1000.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-01-13` |
 | **核心考察** | 基于 132 篇 CC 许可专家综述文章构建 9,430 条细粒度二元评分细则，从信息召回、深度分析与呈现质量三维度评估中英双语深度研究智能体（DRA）的长篇调查报告。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `迭代式搜索` · `文档与语料库` · `网页与实时搜索` · `回答质量` · `检索质量` · `鲁棒性与安全` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2601.08536v3) · [💻 代码](https://github.com/imlrz/DeepResearch-Bench-II) · [📦 数据](https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-II-Dataset) · [🏆 榜单](https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard) · [📊 结构化结果 JSON](../data/results/deepresearch-bench-ii.json) · [📚 引用 44](https://www.semanticscholar.org/paper/5b22355ffe8731534d50270d6df3a1fac4fda00e) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2601.08536v3) · [💻 代码](https://github.com/imlrz/DeepResearch-Bench-II) · [📦 数据](https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-II-Dataset) · [🏆 榜单](https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard) · [📊 结构化结果 JSON](../data/results/deepresearch-bench-ii.json) · [📚 引用 49](https://openalex.org/W7124180632) |
 | **相关评测** | [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [Bright-Pro](bright-pro.md) · [MC-Search](mc-search.md) · [MERRIN](merrin.md) |
 <!-- BENCHMARK-CARD:END -->
 

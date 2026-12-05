@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-11-02` |
 | **Core Focus** | Built inside the open-source pi coding-agent harness, ARCBench evaluates operating-rule compliance after context compaction across 17 OWASP-mapped cases (Data, Access, Action, Control), crossing 4 rule-delivery channels, 10 compaction strategies, 5 token budgets, 6 compactor-targeted attacks, and 4 defenses with deterministic tool-call violation@k grading. |
 | **Evaluation Facets** | `Policy and rule compliance` · `Workplace automation` · `Tool safety and injection defense` · `Conversation and long histories` · `Documents and corpora` · `Code and research workspaces` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.03223v1) · [💻 Code](https://github.com/VUAISec/ARCBench) · [📊 Results JSON](../data/results/arcbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/baf89363433e840404eebd508d0be0ea921f90c1) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.03223v1) · [💻 Code](https://github.com/VUAISec/ARCBench) · [📊 Results JSON](../data/results/arcbench.json) · [📚 Citations: 0](https://openalex.org/W7225196179) |
 | **Related Benchmarks** | [CoworkerBench](coworkerbench.en.md) · [CRMArena-Pro](crmarena-pro.en.md) · [CRM-Agent-Bench](crm-agent-bench.en.md) · [MAC-Bench](mac-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

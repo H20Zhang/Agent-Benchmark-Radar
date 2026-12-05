@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2025-05-15` |
 | **Core Focus** | Outcome-verified CLI and DevOps agent benchmark testing autonomous execution in containerized Linux terminals across system administration, kernel/compiler builds, security, scientific computing, and debugging, spanning Terminal-Bench 1.0/2.0 (89 triple-verified tasks) through live Terminal-Bench 4.1 on tbench.ai. |
 | **Evaluation Facets** | `Repo-scale engineering and features` · `Terminal and DevOps` · `Debugging and defect repair` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.11868) · [💻 Code](https://github.com/harbor-framework/terminal-bench) · [🌐 Project](https://www.tbench.ai/news/announcement) · [🏆 Leaderboard](https://www.tbench.ai/leaderboard/terminal-bench/2.0) · [📊 Results JSON](../data/results/terminal-bench.json) · [📚 Citations: 846](https://www.semanticscholar.org/paper/ef0fcf2f99c74918ceed21f529c1b99f782ac33e) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.11868) · [💻 Code](https://github.com/harbor-framework/terminal-bench) · [🌐 Project](https://www.tbench.ai/news/announcement) · [🏆 Leaderboard](https://www.tbench.ai/leaderboard/terminal-bench/2.0) · [📊 Results JSON](../data/results/terminal-bench.json) · [📚 Citations: 782](https://openalex.org/W7125193990) |
 | **Related Benchmarks** | [Long-Horizon-Terminal-Bench](long-horizon-terminal-bench.en.md) · [SREGym](sregym.en.md) · [SWE-Lancer](swe-lancer.en.md) · [Terminal-Bench 2.1](terminal-bench-2-1.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

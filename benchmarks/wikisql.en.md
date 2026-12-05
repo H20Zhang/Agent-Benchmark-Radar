@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🧩 Precursor · `2017-08†` |
 | **Core Focus** | A large early benchmark for translating natural-language questions into executable SQL over individual Wikipedia tables. |
 | **Evaluation Facets** | `Text-to-SQL` · `Databases and tables` · `Answer quality` · `Execution success` · `Deterministic metric` · `Executable verification` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/1709.00103) · [📊 Results JSON](../data/results/wikisql.json) · [📚 Citations: 1,774](https://www.semanticscholar.org/paper/cbd569036fc72ae7ff747350b91816440282596b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/1709.00103) · [📊 Results JSON](../data/results/wikisql.json) · [📚 Citations: 1,972](https://openalex.org/W2751448157) |
 | **Related Benchmarks** | [DS-1000](ds-1000.en.md) · [Spider](spider.en.md) · [DA-Code](da-code.en.md) · [SQL2SQLBench](sql2sqlbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

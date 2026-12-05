@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · ↗ 过渡 (Transition) · `2025-10-18†` |
 | **核心考察** | 在六个行业的领域预测任务上比较纯 AI 与人机协作方案。 |
 | **评测维度** | `数据理解与探索` · `多模态与 GUI` · `多源与异构数据` · `可执行验证` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.19005) · [📦 数据](https://huggingface.co/datasets/lainmn/AgentDS) · [🌐 项目](https://agentds.org/) · [📊 结构化结果 JSON](../data/results/agentds.json) · [📚 引用 9](https://www.semanticscholar.org/paper/c8677d78a6989da7c8fc3166083c979ece5d4cda) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.19005) · [📦 数据](https://huggingface.co/datasets/lainmn/AgentDS) · [🌐 项目](https://agentds.org/) · [📊 结构化结果 JSON](../data/results/agentds.json) · [📚 引用 9](https://openalex.org/W7139965416) |
 | **相关评测** | [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [KramaBench](kramabench.md) · [DataClawBench](dataclawbench.md) · [DataSpace](dataspace.md) |
 <!-- BENCHMARK-CARD:END -->
 

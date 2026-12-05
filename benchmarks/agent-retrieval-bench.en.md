@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-07-27†` |
 | **Core Focus** | File-level context-acquisition benchmark for coding agents, where relevance is defined by the repository context an agent needs next rather than direct query–file semantic similarity. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Reliability and robustness` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Efficiency and cost` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.24882) · [💻 Code](https://github.com/eyuansu62/agent-retrieval-bench) · [📊 Results JSON](../data/results/agent-retrieval-bench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/5768d95e0c95f00e94bda9d434eca2f1dc0f0714) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.24882) · [💻 Code](https://github.com/eyuansu62/agent-retrieval-bench) · [📊 Results JSON](../data/results/agent-retrieval-bench.json) · [📚 Citations: 5](https://openalex.org/W7171670812) |
 | **Related Benchmarks** | [MExAS](mexas.en.md) · [UniCoRn](unicorn.en.md) · [MERRIN](merrin.en.md) · [LeakDojo](leakdojo.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-04-02` |
 | **核心考察** | 围绕风险来源（8类）、失效模式（14类）与现实危害（10类）三正交维度构建 1,000 条经五人全量人工审计的长程工具调用轨迹（503 安全 / 497 不安全、均值 9.01 轮 / 3.95k tokens、覆盖 2,084 可用工具与延迟触发协议），同步评测 17 个通用前沿与专用护栏模型的粗粒度检测（ATBench-C）与细粒度因果诊断（ATBench-F）。 |
 | **评测维度** | `函数与 API 调用` · `业务规则与合规执行` · `工具安全与越权防护` · `多源与异构数据` · `离线执行轨迹` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2604.02022v1) · [💻 代码](https://github.com/AI45Lab/AgentDoG) · [📦 数据](https://huggingface.co/datasets/AI45Research/ATBench) · [📊 结构化结果 JSON](../data/results/atbench.json) · [📚 引用 43](https://www.semanticscholar.org/paper/a1192e0d8e5d6f2563a10515118b34b4167b27d2) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2604.02022v1) · [💻 代码](https://github.com/AI45Lab/AgentDoG) · [📦 数据](https://huggingface.co/datasets/AI45Research/ATBench) · [📊 结构化结果 JSON](../data/results/atbench.json) · [📚 引用 69](https://openalex.org/W7148937781) |
 | **相关评测** | [AuthGateBench](authgatebench.md) · [CRM-Agent-Bench](crm-agent-bench.md) · [DynamicMCPBench](dynamicmcpbench.md) · [CoworkerBench](coworkerbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

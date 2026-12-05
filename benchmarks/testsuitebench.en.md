@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-10-09` |
 | **Core Focus** | ETH Zurich SRI's repository-scale spec-to-test-suite benchmark across 165 compiled Rust/Go/C/C++ CLI apps (median 5,635-word spec, 67 targeted single-requirement mutants), exposing the 36–49 pp gap between building software (92% ref pass) and verifying it (55.5% mutation score). |
 | **Evaluation Facets** | `Repo-scale engineering and features` · `Multi-language engineering` · `Test generation and verification` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.13065v1) · [💻 Code](https://github.com/eth-sri/testsuitebench) · [🌐 Project](https://testsuitebench.com/) · [📊 Results JSON](../data/results/testsuitebench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/e74c822b27bbf5768e04009150ca159c2a9e99a0) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.13065v1) · [💻 Code](https://github.com/eth-sri/testsuitebench) · [🌐 Project](https://testsuitebench.com/) · [📊 Results JSON](../data/results/testsuitebench.json) · [📚 Citations: 2](https://openalex.org/W7221568600) |
 | **Related Benchmarks** | [SWE Refactor Bench](swe-refactor-bench.en.md) · [MergeReady-Bench](mergeready-bench.en.md) · [E2E-SWE](e2e-swe.en.md) · [LSCBench](lscbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

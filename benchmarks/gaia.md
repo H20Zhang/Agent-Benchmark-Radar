@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🏛️ 基石 (Foundation) · `2023-11-21` |
 | **核心考察** | 用 466 道概念直观但需联网浏览、多模态文件解析、代码计算与多工具协同的真实问答任务评测通用 AI 助手，按 Level 1–3 难度以准精确匹配自动判分。 |
 | **评测维度** | `函数与 API 调用` · `职场办公自动化` · `文档与语料库` · `网页与实时搜索` · `多模态与 GUI` · `多源与异构数据` · `回答质量` · `执行成功` · `效率与成本` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2311.12983) · [📦 数据](https://huggingface.co/datasets/gaia-benchmark/GAIA) · [🏆 榜单](https://huggingface.co/spaces/gaia-benchmark/leaderboard) · [📊 结构化结果 JSON](../data/results/gaia.json) · [📚 引用 1,505](https://www.semanticscholar.org/paper/ab8169d6e4dfabfe7c30ebec1bb871bf3e1551cd) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2311.12983) · [📦 数据](https://huggingface.co/datasets/gaia-benchmark/GAIA) · [🏆 榜单](https://huggingface.co/spaces/gaia-benchmark/leaderboard) · [📊 结构化结果 JSON](../data/results/gaia.json) · [📚 引用 1,751](https://openalex.org/W4388964563) |
 | **相关评测** | [AssistantBench](assistantbench.md) · [MCP-Bench](mcp-bench.md) · [MCP-Universe](mcp-universe.md) · [FrontierCowork](frontiercowork.md) |
 <!-- BENCHMARK-CARD:END -->
 

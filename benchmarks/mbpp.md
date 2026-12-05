@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🧩 先驱 (Precursor) · `2021-08-16` |
 | **核心考察** | 由 974 道众包入门级 Python 编程题组成，每题配有自然语言描述与 3 条断言测试，系统检验少样本/微调代码合成、提示清晰度敏感性与人机协作纠错。 |
 | **评测维度** | `代码生成与算法` · `代码与研究仓库` · `执行成功` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2108.07732) · [💻 代码](https://github.com/google-research/google-research/tree/master/mbpp) · [🏆 榜单](https://evalplus.github.io/leaderboard.html) · [📊 结构化结果 JSON](../data/results/mbpp.json) · [📚 引用 5,264](https://www.semanticscholar.org/paper/a38e0f993e4805ba8a9beae4c275c91ffcec01df) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2108.07732) · [💻 代码](https://github.com/google-research/google-research/tree/master/mbpp) · [🏆 榜单](https://evalplus.github.io/leaderboard.html) · [📊 结构化结果 JSON](../data/results/mbpp.json) · [📚 引用 6,047](https://openalex.org/W3195140297) |
 | **相关评测** | [HumanEval](humaneval.md) · [LiveCodeBench](livecodebench.md) · [E2E-SWE](e2e-swe.md) · [FeatureBench](featurebench.md) |
 <!-- BENCHMARK-CARD:END -->
 

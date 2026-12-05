@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-10-10` |
 | **Core Focus** | Alibaba's Last Secure Code Benchmark measuring secure-by-default engineering across 150 real CVE scenarios × 3 granularities (Function, File, Repo = 450 tasks) in 7 languages and 24 CWEs using neutral functional specs and isolated Harbor PoC verification. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Repo-scale engineering and features` · `Multi-language engineering` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.14766v1) · [💻 Code](https://github.com/alibaba/last-secure-code-benchmark) · [🌐 Project](https://last-secure-code-benchmark.github.io/) · [📊 Results JSON](../data/results/lscbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/327ef846f4548c27df64eaf1c52dfb9cad768617) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.14766v1) · [💻 Code](https://github.com/alibaba/last-secure-code-benchmark) · [🌐 Project](https://last-secure-code-benchmark.github.io/) · [📊 Results JSON](../data/results/lscbench.json) · [📚 Citations: 2](https://openalex.org/W7221798944) |
 | **Related Benchmarks** | [E2E-SWE](e2e-swe.en.md) · [SWE-bench-Live](swe-bench-live.en.md) · [SWE-bench Pro](swe-bench-pro.en.md) · [SWE-rebench V2](swe-rebench-v2.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

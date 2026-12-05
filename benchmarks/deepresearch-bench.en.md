@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2025-06†` |
 | **Core Focus** | Evaluates deep-research agents on multi-step web research, evidence collection, citation quality, and long-form report synthesis. |
 | **Evaluation Facets** | `Relevance and recall` · `Documents and corpora` · `Web and live search` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.11763) · [💻 Code](https://github.com/Ayanami0730/deep_research_bench) · [📊 Results JSON](../data/results/deepresearch-bench.json) · [📚 Citations: 306](https://www.semanticscholar.org/paper/cca73506ab839718879a49ccce389d33907aa053) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.11763) · [💻 Code](https://github.com/Ayanami0730/deep_research_bench) · [📊 Results JSON](../data/results/deepresearch-bench.json) · [📚 Citations: 367](https://openalex.org/W4415069437) |
 | **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [AutoResearchBench](autoresearchbench.en.md) · [MC-Search](mc-search.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-09-29` |
 | **核心考察** | 在四类长上下文任务中，检验随证据变化的检索、候选核验和已有计算复用，同时记录精确答案与控制框架资源消耗。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.38137v1) · [💻 代码](https://github.com/StringNLPLAB/longharness) · [📦 数据](https://huggingface.co/datasets/StringNLP/longharness) · [📊 结构化结果 JSON](../data/results/longharness.json) · [📚 引用 0](https://www.semanticscholar.org/paper/9f896b998660b0962d4f14b671dbe3959fff4911) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.38137v1) · [💻 代码](https://github.com/StringNLPLAB/longharness) · [📦 数据](https://huggingface.co/datasets/StringNLP/longharness) · [📊 结构化结果 JSON](../data/results/longharness.json) · [📚 引用 0](https://openalex.org/W7214918558) |
 | **相关评测** | [BEIR](beir.md) · [KILT](kilt.md) · [RGB](rgb.md) · [BRIGHT](bright.md) |
 <!-- BENCHMARK-CARD:END -->
 

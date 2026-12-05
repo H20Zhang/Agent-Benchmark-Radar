@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-03-13` |
 | **核心考察** | ServiceNow Research 与 Mila 推出的容器化企业沙箱，包含 164 张高外键关联数据库表、512 个工具与横跨 CSM/HR/ITSM/协同办公/混合八大垂直域的 1,150 项专家任务，以手写 SQL 验证目标、完整性与不可行拒答。 |
 | **评测维度** | `MCP 与多工具编排` · `业务规则与合规执行` · `企业业务流与 CRM` · `职场办公自动化` · `多步 API 组合编程` · `工具安全与越权防护` · `数据库与表格` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.13594v1) · [💻 代码](https://github.com/ServiceNow/EnterpriseOps-Gym) · [🌐 项目](https://enterpriseops-gym.github.io) · [📊 结构化结果 JSON](../data/results/enterpriseops-gym.json) · [📚 引用 25](https://www.semanticscholar.org/paper/a3393690aab9e45f7ebdfd290a4a69859b387dd5) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.13594v1) · [💻 代码](https://github.com/ServiceNow/EnterpriseOps-Gym) · [🌐 项目](https://enterpriseops-gym.github.io) · [📊 结构化结果 JSON](../data/results/enterpriseops-gym.json) · [📚 引用 32](https://openalex.org/W7138308002) |
 | **相关评测** | [EnterpriseSim](enterprisesim.md) · [FrontierCowork](frontiercowork.md) · [Thinkingbox](thinkingbox.md) · [MS-Eval](ms-eval.md) |
 <!-- BENCHMARK-CARD:END -->
 

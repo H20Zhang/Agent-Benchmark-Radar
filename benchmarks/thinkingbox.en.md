@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-08-20` |
 | **Core Focus** | Microsoft's MCP-compatible tool-agent-user sandbox and 507-task stateful business workflow benchmark across 5 domains (retail, booking, auto insurance, neobank IT, consulting IT/HR), running N=20 repeated trials per task with backend side-effect checks to expose the discovery-reliability gap. |
 | **Evaluation Facets** | `MCP and multi-tool orchestration` · `Policy and rule compliance` · `Multi-turn user collaboration` · `Enterprise workflows and CRM` · `Multi-step API composition` · `Conversation and long histories` · `Databases and tables` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.19741v1) · [💻 Code](https://github.com/microsoft/thinkingbox) · [📊 Results JSON](../data/results/thinkingbox.json) · [📚 Citations: 7](https://www.semanticscholar.org/paper/80fe8a01cb89f44051c54f0097cbe0ad979ef82b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.19741v1) · [💻 Code](https://github.com/microsoft/thinkingbox) · [📊 Results JSON](../data/results/thinkingbox.json) · [📚 Citations: 7](https://openalex.org/W7203928100) |
 | **Related Benchmarks** | [EnterpriseSim](enterprisesim.en.md) · [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [τ²-Bench](tau2-bench.en.md) · [CRM-Agent-Bench](crm-agent-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

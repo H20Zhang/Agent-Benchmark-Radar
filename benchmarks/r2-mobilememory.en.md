@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-11-27` |
 | **Core Focus** | Separates earlier persistent memory from the current evolving mobile app state across 10 year-long bilingual worlds, testing when agents must recall, recheck live state, or combine both to complete executable GUI tasks. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Multimodal memory` · `Memory-driven action` · `User state and personalization` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.37136v1) · [📊 Results JSON](../data/results/r2-mobilememory.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/333537f6989e4d29d15fa466b402c506797070e5) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.37136v1) · [📊 Results JSON](../data/results/r2-mobilememory.json) · [📚 Citations: 0](https://openalex.org/W7241580231) |
 | **Related Benchmarks** | [AstroMemBench](astromembench.en.md) · [RoboLiveMem](robolivemem.en.md) · [MEMLENS](memlens.en.md) · [HEAMS](heams.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2025-08†` |
 | **Core Focus** | Recasts deep-research evaluation over a fixed, curated corpus to isolate retriever and agent contributions and improve fairness and reproducibility. |
 | **Evaluation Facets** | `Relevance and recall` · `Live and evolving corpora` · `Documents and corpora` · `Web and live search` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2508.06600) · [💻 Code](https://github.com/texttron/BrowseComp-Plus) · [📊 Results JSON](../data/results/browsecomp-plus.json) · [📚 Citations: 261](https://www.semanticscholar.org/paper/a1b1590452727b80805cf9c90d4a181856267794) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2508.06600) · [💻 Code](https://github.com/texttron/BrowseComp-Plus) · [📊 Results JSON](../data/results/browsecomp-plus.json) · [📚 Citations: 282](https://openalex.org/W4416176141) |
 | **Related Benchmarks** | [MERRIN](merrin.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [BrowseComp](browsecomp.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

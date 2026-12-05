@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · ↗ 过渡 (Transition) · `2025-01-17` |
 | **核心考察** | 清华 THUDM 发布的 128K 长上下文复杂函数调用基准，包含 1,000 条真实旅行预订多步 API 样本，重点检验约束推理、超长加密参数回填与跨领域组合调用。 |
 | **评测维度** | `函数与 API 调用` · `多步 API 组合编程` · `文档与语料库` · `网页与实时搜索` · `回答质量` · `执行成功` · `轨迹质量` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2501.10132) · [💻 代码](https://github.com/THUDM/ComplexFuncBench) · [📊 结构化结果 JSON](../data/results/complexfuncbench.json) · [📚 引用 67](https://www.semanticscholar.org/paper/3898d9cd946fd5bbc4ee50ce2a71834d9e2663fd) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2501.10132) · [💻 代码](https://github.com/THUDM/ComplexFuncBench) · [📊 结构化结果 JSON](../data/results/complexfuncbench.json) · [📚 引用 84](https://openalex.org/W4406604156) |
 | **相关评测** | [MCP-Bench](mcp-bench.md) · [MCP-Atlas](mcp-atlas.md) · [ToolBench (ToolLLM)](toolbench.md) · [DynamicMCPBench](dynamicmcpbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

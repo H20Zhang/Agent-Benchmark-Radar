@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-06-28` |
 | **核心考察** | 在31个自托管有状态网站与25款桌面应用构成的可复现Ubuntu环境中，通过108项中位人类耗时1.6小时的长程真实工作流、10类挑战现象、细粒度检查点与8项安全副作用审计评测计算机操控代理。 |
 | **评测维度** | `桌面操作系统操控` · `网页交互执行` · `跨应用工作流` · `环境状态核验` · `动态界面与安全鲁棒` · `长程多步界面规划` · `网页与实时搜索` · `代码与研究仓库` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.29537v1) · [💻 代码](https://github.com/xlang-ai/OSWorld-V2) · [📦 数据](https://huggingface.co/datasets/xlangai/osworld_v2_tasks) · [🌐 项目](https://osworld-v2.xlang.ai) · [📊 结构化结果 JSON](../data/results/osworld-2.json) · [📚 引用 77](https://www.semanticscholar.org/paper/91522113ac6b81e4b6acdab8a8e612557d53449c) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.29537v1) · [💻 代码](https://github.com/xlang-ai/OSWorld-V2) · [📦 数据](https://huggingface.co/datasets/xlangai/osworld_v2_tasks) · [🌐 项目](https://osworld-v2.xlang.ai) · [📊 结构化结果 JSON](../data/results/osworld-2.json) · [📚 引用 116](https://openalex.org/W7166727921) |
 | **相关评测** | [MyPCBench](mypcbench.md) · [OS-Omni](os-omni.md) · [OS-Marathon](os-marathon.md) · [Seam](seam.md) |
 <!-- BENCHMARK-CARD:END -->
 

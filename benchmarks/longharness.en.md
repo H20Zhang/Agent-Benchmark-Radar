@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-09-29` |
 | **Core Focus** | Tests adaptive evidence search, verification and computation reuse across four long-context tasks, reporting exact answers alongside harness resource use. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.38137v1) · [💻 Code](https://github.com/StringNLPLAB/longharness) · [📦 Data](https://huggingface.co/datasets/StringNLP/longharness) · [📊 Results JSON](../data/results/longharness.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/9f896b998660b0962d4f14b671dbe3959fff4911) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.38137v1) · [💻 Code](https://github.com/StringNLPLAB/longharness) · [📦 Data](https://huggingface.co/datasets/StringNLP/longharness) · [📊 Results JSON](../data/results/longharness.json) · [📚 Citations: 0](https://openalex.org/W7214918558) |
 | **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

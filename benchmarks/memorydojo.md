@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-11-06` |
 | **核心考察** | 在五类开源记忆架构与四类工具域的长程多会话轨迹上追踪记忆投毒全生命周期，分阶段度量写入、检索、持久化/传播与跨会话行为影响。 |
 | **评测维度** | `状态更新` · `记忆驱动行动` · `生命周期完整性` · `对话与长期历史` · `多源与异构数据` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.09721v1) · [📊 结构化结果 JSON](../data/results/memorydojo.json) · [📚 引用 1](https://www.semanticscholar.org/paper/803286ba66dcf47b849884243cfa6ab6568a7ec2) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.09721v1) · [📊 结构化结果 JSON](../data/results/memorydojo.json) · [📚 引用 1](https://openalex.org/W7225613920) |
 | **相关评测** | [CompAct-Bench](compact-bench.md) · [EAL-Bench](eal-bench.md) · [AstroMemBench](astromembench.md) · [MemEvoBench](memevobench.md) |
 <!-- BENCHMARK-CARD:END -->
 

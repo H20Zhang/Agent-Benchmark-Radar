@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-06-15` |
 | **Core Focus** | Tests computer-use agents as personal assistants inside a reproducible Ubuntu desktop populated with 17 pre-logged-in Next.js consumer web clones and ~42,000 cross-app consistent persona records across 184 OpenClaw-derived tasks with rubric and Trajectory Efficiency grading. |
 | **Evaluation Facets** | `Desktop OS control` · `Web action execution` · `Cross-app workflow` · `Environment state verification` · `Long-horizon UI planning` · `Web and live search` · `Databases and tables` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.16748v1) · [💻 Code](https://github.com/ljang0/MyPCBench) · [📦 Data](https://huggingface.co/datasets/ljang0/mypcbench-qemu-baseline) · [🌐 Project](https://mypcbench.com) · [📊 Results JSON](../data/results/mypcbench.json) · [📚 Citations: 13](https://www.semanticscholar.org/paper/c7319bf318f09a0e7a429e98045856e240b25bc5) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.16748v1) · [💻 Code](https://github.com/ljang0/MyPCBench) · [📦 Data](https://huggingface.co/datasets/ljang0/mypcbench-qemu-baseline) · [🌐 Project](https://mypcbench.com) · [📊 Results JSON](../data/results/mypcbench.json) · [📚 Citations: 14](https://openalex.org/W7164880355) |
 | **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [OS-Omni](os-omni.en.md) · [OS-Marathon](os-marathon.en.md) · [WindowsWorld](windowsworld.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

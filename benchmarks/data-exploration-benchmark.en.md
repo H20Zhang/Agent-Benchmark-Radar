@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-08-17†` |
 | **Core Focus** | Evaluates whether an agent can first construct a structured, source-grounded understanding of a complex workbook before attempting downstream analysis. |
 | **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `Business semantics and delivery` · `Databases and tables` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.16045) · [💻 Code](https://github.com/coconut0621/walk-before-you-run) · [📚 Citations: 1](https://www.semanticscholar.org/paper/31ee11d6693100b69dba5b38e1e9d2af00bdca6f) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.16045) · [💻 Code](https://github.com/coconut0621/walk-before-you-run) · [📚 Citations: 1](https://openalex.org/W7203676856) |
 | **Related Benchmarks** | [AgenticDataBench](agenticdatabench.en.md) · [DataClawBench](dataclawbench.en.md) · [DAComp](dacomp.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

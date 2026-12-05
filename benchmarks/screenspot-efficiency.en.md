@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-11-30` |
 | **Core Focus** | Large-scale GUI grounding efficiency benchmark of 9,160 real screen-recording tasks (5,149 routine + 4,011 time-sensitive) across 6 platforms, 5 UI languages, and 238 apps, pairing 11-expert per-task timing with the H-GATE accuracy-latency metric across 38 open models and 7 GPUs. |
 | **Evaluation Facets** | `Desktop OS control` · `Web action execution` · `Mobile GUI control` · `Visual grounding and element localization` · `Dynamic UI and safety robustness` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Offline execution traces` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.41659v1) · [💻 Code](https://github.com/DANG-ai/ScreenSpot-Efficiency-Code) · [📦 Data](https://huggingface.co/datasets/DDAI-D/ScreenSpot-Efficiency) · [🌐 Project](https://dang-ai.github.io/ScreenSpot-Efficiency) · [📊 Results JSON](../data/results/screenspot-efficiency.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/53e5fc279649269ec636d3204f29c8678922a8c5) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.41659v1) · [💻 Code](https://github.com/DANG-ai/ScreenSpot-Efficiency-Code) · [📦 Data](https://huggingface.co/datasets/DDAI-D/ScreenSpot-Efficiency) · [🌐 Project](https://dang-ai.github.io/ScreenSpot-Efficiency) · [📊 Results JSON](../data/results/screenspot-efficiency.json) · [📚 Citations: 0](https://openalex.org/W7241944241) |
 | **Related Benchmarks** | [ScreenSpot](screenspot.en.md) · [OSWorld 2.0](osworld-2.en.md) · [Online-Mind2Web](online-mind2web.en.md) · [OS-Omni](os-omni.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-08-09` |
 | **核心考察** | 覆盖 108 个真实网站、24 个领域的 420 项跨站浏览器代理基准（192 公开 / 228 私有），基于 58 类复杂 UI 交互动作与 50 类视觉感知构建站点卡片，并以可验证 Agent-as-a-Judge 层级量规树（人工一致率 96%）联合诊断执行与感知瓶颈。 |
 | **评测维度** | `网页交互执行` · `视觉定位与元素识别` · `跨应用工作流` · `长程多步界面规划` · `网页与实时搜索` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `轨迹质量` · `效率与成本` · `可执行验证` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.08392v1) · [💻 代码](https://github.com/WarriorXu0302/CAP-Bench) · [📦 数据](https://huggingface.co/datasets/Warrior0302/CAP-Bench) · [🌐 项目](https://warriorxu0302.github.io/CAP-Bench/) · [🏆 榜单](https://warriorxu0302.github.io/CAP-Bench/leaderboard.html) · [📊 结构化结果 JSON](../data/results/cap.json) · [📚 引用 3](https://www.semanticscholar.org/paper/b125c45a36afd7126f279ecdc2ff08fb9cec8de2) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.08392v1) · [💻 代码](https://github.com/WarriorXu0302/CAP-Bench) · [📦 数据](https://huggingface.co/datasets/Warrior0302/CAP-Bench) · [🌐 项目](https://warriorxu0302.github.io/CAP-Bench/) · [🏆 榜单](https://warriorxu0302.github.io/CAP-Bench/leaderboard.html) · [📊 结构化结果 JSON](../data/results/cap.json) · [📚 引用 3](https://openalex.org/W7202205692) |
 | **相关评测** | [Odysseys](odysseys.md) · [OSWorld 2.0](osworld-2.md) · [MyPCBench](mypcbench.md) · [Online-Mind2Web](online-mind2web.md) |
 <!-- BENCHMARK-CARD:END -->
 

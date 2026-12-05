@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🧩 Precursor · `2018-02-24` |
 | **Core Focus** | Interactive suite of 100+ synthetic HTML/JS micro-web environments with sparse binary rewards that pioneered programmatic browser-agent evaluation across layout randomization, natural-language goals, and multi-target widgets. |
 | **Evaluation Facets** | `Web action execution` · `Environment state verification` · `Dynamic UI and safety robustness` · `Web and live search` · `Multimodal and GUI` · `Execution success` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/1802.08802) · [💻 Code](https://github.com/Farama-Foundation/miniwob-plusplus) · [🌐 Project](https://miniwob.farama.org/) · [🏆 Leaderboard](https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard) · [📊 Results JSON](../data/results/miniwob-plus-plus.json) · [📚 Citations: 399](https://www.semanticscholar.org/paper/bde33decb6279e3bd9ffa37928b2eb89418cc614) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/1802.08802) · [💻 Code](https://github.com/Farama-Foundation/miniwob-plusplus) · [🌐 Project](https://miniwob.farama.org/) · [🏆 Leaderboard](https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard) · [📊 Results JSON](../data/results/miniwob-plus-plus.json) · [📚 Citations: 414](https://openalex.org/W2786616516) |
 | **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [Seam](seam.en.md) · [IGG](igg.en.md) · [StepJack](stepjack.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

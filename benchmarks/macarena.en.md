@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-06-04` |
 | **Core Focus** | Online macOS computer-use benchmark of 421 human-verified tasks across 50 apps running on Apple's native Virtualization framework (Apple Silicon), combining OSWorld ports, macOSWorld tasks, and 49 native macOS tasks to expose cross-OS ranking inversions. |
 | **Evaluation Facets** | `Desktop OS control` · `Visual grounding and element localization` · `Cross-app workflow` · `Environment state verification` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.06560v1) · [💻 Code](https://github.com/MacPaw/MacArena) · [📊 Results JSON](../data/results/macarena.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/13298225f1b3fa32fa3cd339321c5b2de3dae2b8) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.06560v1) · [💻 Code](https://github.com/MacPaw/MacArena) · [📊 Results JSON](../data/results/macarena.json) · [📚 Citations: 4](https://openalex.org/W7163893052) |
 | **Related Benchmarks** | [OSWorld](osworld.en.md) · [OSWorld-Verified](osworld-verified.en.md) · [OSWorld 2.0](osworld-2.en.md) · [MacAgentBench](macagentbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

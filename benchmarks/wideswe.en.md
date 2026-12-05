@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-09-27` |
 | **Core Focus** | A cross-repository software engineering benchmark of 120 real multi-repo tasks (60 bugfix, 60 feature) spanning 253 target repositories and 41 ecosystems (up to 20 context repos), requiring conjunctive F2P/P2P passage across every affected repository. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Repo-scale engineering and features` · `Multi-language engineering` · `Architecture refactoring and review` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.33382v1) · [💻 Code](https://github.com/ZJU-ACES-ISE/WideSWE) · [📊 Results JSON](../data/results/wideswe.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/008876c2fdc37b7c912ee5e2eec8c59fcaf482ec) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.33382v1) · [💻 Code](https://github.com/ZJU-ACES-ISE/WideSWE) · [📊 Results JSON](../data/results/wideswe.json) · [📚 Citations: 0](https://openalex.org/W7214715891) |
 | **Related Benchmarks** | [SWE-bench Pro](swe-bench-pro.en.md) · [SWE-Lancer](swe-lancer.en.md) · [MergeReady-Bench](mergeready-bench.en.md) · [Multi-SWE-bench](multi-swe-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

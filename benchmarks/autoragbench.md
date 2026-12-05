@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-11-19` |
 | **核心考察** | 在单卡 H800、6 小时隔离容器预算下，评测编码代理能否无起始代码从零构建并迭代优化覆盖 9 项任务的端到端 RAG 系统。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `迭代式搜索` · `文档与语料库` · `代码与研究仓库` · `回答质量` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.25582v1) · [💻 代码](https://github.com/ZhanGHanG9991/AutoRAGBench) · [📊 结构化结果 JSON](../data/results/autoragbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/22a71a2f2e96415912c975703f7cc12db2705c3b) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.25582v1) · [💻 代码](https://github.com/ZhanGHanG9991/AutoRAGBench) · [📊 结构化结果 JSON](../data/results/autoragbench.json) · [📚 引用 0](https://openalex.org/W7237114921) |
 | **相关评测** | [MC-Search](mc-search.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [Bright-Pro](bright-pro.md) · [MERRIN](merrin.md) |
 <!-- BENCHMARK-CARD:END -->
 

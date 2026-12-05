@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · ↗ Transition · `2024-06-22` |
 | **Core Focus** | Evaluates practical Python code generation requiring complex instruction following and compositional tool use across 1,140 tasks spanning 139 libraries and 723 function calls in both Complete (docstring) and Instruct (NL) modes, plus a 148-task Hard subset. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Code and research workspaces` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2406.15877) · [💻 Code](https://github.com/bigcode-project/bigcodebench) · [📦 Data](https://huggingface.co/datasets/bigcode/bigcodebench) · [🏆 Leaderboard](https://bigcode-bench.github.io/) · [📊 Results JSON](../data/results/bigcodebench.json) · [📚 Citations: 820](https://www.semanticscholar.org/paper/f2e0b3d6a02dac33872f0a0b42affdcf454715cb) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2406.15877) · [💻 Code](https://github.com/bigcode-project/bigcodebench) · [📦 Data](https://huggingface.co/datasets/bigcode/bigcodebench) · [🏆 Leaderboard](https://bigcode-bench.github.io/) · [📊 Results JSON](../data/results/bigcodebench.json) · [📚 Citations: 908](https://openalex.org/W4400023054) |
 | **Related Benchmarks** | [LiveCodeBench](livecodebench.en.md) · [E2E-SWE](e2e-swe.en.md) · [FeatureBench](featurebench.en.md) · [LSCBench](lscbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

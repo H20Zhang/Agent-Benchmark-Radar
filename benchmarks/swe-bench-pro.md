@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2025-09-21` |
 | **核心考察** | 跨 41 个仓库的 1,865 道企业级长程多文件工程题（公开 GPL 731 题 + 留出 858 题 + 18 家初创商业私有 276 题），配人工需求与接口规范，确立抗污染企业 SWE 前沿标尺。 |
 | **评测维度** | `Issue 修复与补丁` · `仓库级工程与特性` · `多语言代码工程` · `架构重构与审查` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2509.16941) · [💻 代码](https://github.com/scaleapi/SWE-bench_Pro-os) · [📦 数据](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro) · [🏆 榜单](https://scale.com/leaderboard/swe_bench_pro_public) · [📊 结构化结果 JSON](../data/results/swe-bench-pro.json) · [📚 引用 426](https://www.semanticscholar.org/paper/4b83aa6340be8e0e59309d37ac4a3c9ae1ece14e) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2509.16941) · [💻 代码](https://github.com/scaleapi/SWE-bench_Pro-os) · [📦 数据](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro) · [🏆 榜单](https://scale.com/leaderboard/swe_bench_pro_public) · [📊 结构化结果 JSON](../data/results/swe-bench-pro.json) · [📚 引用 602](https://openalex.org/W4415252687) |
 | **相关评测** | [WideSWE](wideswe.md) · [E2E-SWE](e2e-swe.md) · [MergeReady-Bench](mergeready-bench.md) · [SWE-bench-Live](swe-bench-live.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-08-17` |
 | **Core Focus** | Privacy-aware memory benchmark that jointly measures response quality, personalization, consent handling, exact-value exposure, and cost. |
 | **Evaluation Facets** | `User state and personalization` · `Authority and governance` · `Lifecycle integrity` · `Robustness and safety` · `Efficiency and cost` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.16551) · [💻 Code](https://github.com/Jensassss/SP-Mem) · [📊 Results JSON](../data/results/sp-mem.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/5e223c2c94b112dda6df62c7a869d48cddd0e9f0) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.16551) · [💻 Code](https://github.com/Jensassss/SP-Mem) · [📊 Results JSON](../data/results/sp-mem.json) · [📚 Citations: 3](https://openalex.org/W7203669991) |
 | **Related Benchmarks** | [HEAMS](heams.en.md) · [PerMemSafe](permemsafe.en.md) · [EAL-Bench](eal-bench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

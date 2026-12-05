@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-02-27` |
 | **核心考察** | 语言无关自动化构建的 20 语言超大规模容器化 SWE 任务库与诊断体系（32,079 个带预构建镜像的稳定任务 + 120,000+ PR 任务，附 A/B* 混杂诊断标签）。 |
 | **评测维度** | `Issue 修复与补丁` · `仓库级工程与特性` · `多语言代码工程` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.23866v2) · [📊 结构化结果 JSON](../data/results/swe-rebench-v2.json) · [📚 引用 48](https://www.semanticscholar.org/paper/8bff3fa8e598b9d0d48aec015965a0c752327792) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.23866v2) · [📊 结构化结果 JSON](../data/results/swe-rebench-v2.json) · [📚 引用 58](https://openalex.org/W7133192316) |
 | **相关评测** | [SWE-bench-Live](swe-bench-live.md) · [SWE-bench Pro](swe-bench-pro.md) · [Multi-SWE-bench](multi-swe-bench.md) · [SWE-bench Multilingual](swe-bench-multilingual.md) |
 <!-- BENCHMARK-CARD:END -->
 

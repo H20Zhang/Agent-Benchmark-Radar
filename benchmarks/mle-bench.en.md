@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🏛️ Foundation · `2024-10-09` |
 | **Core Focus** | Evaluates from-scratch ML engineering on reconstructed Kaggle competitions with local grading and human-relative medal thresholds. |
 | **Evaluation Facets** | `End-to-end analytics` · `ML engineering` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2410.07095) · [💻 Code](https://github.com/openai/mle-bench) · [📊 Results JSON](../data/results/mle-bench.json) · [📚 Citations: 678](https://www.semanticscholar.org/paper/7c44b7fdcec2e517799f6c54f6ba42bf1a89d2e6) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2410.07095) · [💻 Code](https://github.com/openai/mle-bench) · [📊 Results JSON](../data/results/mle-bench.json) · [📚 Citations: 800](https://openalex.org/W4403345800) |
 | **Related Benchmarks** | [AI4AI-Bench](ai4ai-bench.en.md) · [DeltaML-Bench](deltaml-bench.en.md) · [Spider 2.0](spider-2.en.md) · [DABstep](dabstep.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

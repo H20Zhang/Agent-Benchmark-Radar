@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🏛️ Foundation · `2024-10†` |
 | **Core Focus** | Evaluates sustained chat-assistant memory across extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Memory-driven action` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2410.10813) · [💻 Code](https://github.com/xiaowu0162/LongMemEval) · [📊 Results JSON](../data/results/longmemeval.json) · [📚 Citations: 1,034](https://www.semanticscholar.org/paper/fd48dc6b433cfcd220b6e769c6179d8ef6fcf862) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2410.10813) · [💻 Code](https://github.com/xiaowu0162/LongMemEval) · [📊 Results JSON](../data/results/longmemeval.json) · [📚 Citations: 1,126](https://openalex.org/W4403571340) |
 | **Related Benchmarks** | [LoCoMo](locomo.en.md) · [StateMemBench](statemembench.en.md) · [Beyond Goldfish Memory](beyond-goldfish-memory.en.md) · [membench (staleness)](membench-staleness.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

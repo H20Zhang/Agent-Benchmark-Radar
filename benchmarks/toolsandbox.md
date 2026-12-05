@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · ↗ 过渡 (Transition) · `2024-08-08` |
 | **核心考察** | 苹果推出的 1,032 个有状态对话工具场景基准，以隐式状态依赖、参数规范化、信息不足拒答与里程碑/雷区 DAG 过程匹配度系统评测多轮工具调用。 |
 | **评测维度** | `函数与 API 调用` · `业务规则与合规执行` · `多轮用户协同交互` · `多步 API 组合编程` · `对话与长期历史` · `数据库与表格` · `执行成功` · `轨迹质量` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2408.04682) · [💻 代码](https://github.com/apple/ToolSandbox) · [📊 结构化结果 JSON](../data/results/toolsandbox.json) · [📚 引用 447](https://www.semanticscholar.org/paper/7738e909d563d84fbd4ab5cb6aacf62c84fe2ab9) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2408.04682) · [💻 代码](https://github.com/apple/ToolSandbox) · [📊 结构化结果 JSON](../data/results/toolsandbox.json) · [📚 引用 195](https://openalex.org/W4402387511) |
 | **相关评测** | [τ-Knowledge](tau-knowledge.md) · [τ²-Bench](tau2-bench.md) · [CRM-Agent-Bench](crm-agent-bench.md) · [Thinkingbox](thinkingbox.md) |
 <!-- BENCHMARK-CARD:END -->
 

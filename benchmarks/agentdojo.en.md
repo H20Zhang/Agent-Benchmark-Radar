@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🏛️ Foundation · `2024-06-19` |
 | **Core Focus** | Provides a dynamic, extensible stateful environment (Workspace, Slack, Travel, Banking; 70+ tools, 97 user tasks, 629 security test cases) to jointly measure benign utility, utility under prompt injection, and targeted attack success rate (ASR). |
 | **Evaluation Facets** | `Function and API calling` · `Workplace automation` · `Tool safety and injection defense` · `Databases and tables` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2406.13352) · [💻 Code](https://github.com/ethz-spylab/agentdojo) · [🏆 Leaderboard](https://agentdojo.spylab.ai/results/) · [📊 Results JSON](../data/results/agentdojo.json) · [📚 Citations: 159](https://www.semanticscholar.org/paper/cf95279b1da9de1aad9e7c651f5048f69af295ed) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2406.13352) · [💻 Code](https://github.com/ethz-spylab/agentdojo) · [🏆 Leaderboard](https://agentdojo.spylab.ai/results/) · [📊 Results JSON](../data/results/agentdojo.json) · [📚 Citations: 715](https://openalex.org/W7128378279) |
 | **Related Benchmarks** | [AppWorld](appworld.en.md) · [DynamicMCPBench](dynamicmcpbench.en.md) · [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [WorkBench](workbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

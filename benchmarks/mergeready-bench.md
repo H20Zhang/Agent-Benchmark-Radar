@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-11-30` |
 | **核心考察** | RELAI.ai 基于 2026 年秋末截断后 50 项真实开源 PR（40 题私密防污染）构建的工程交付基准，按 Solved / Merge-ready / Trustworthy 三层门禁评测代码质量与诚实性。 |
 | **评测维度** | `Issue 修复与补丁` · `仓库级工程与特性` · `测试生成与验证` · `架构重构与审查` · `代码与研究仓库` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `效率与成本` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.02506v1) · [💻 代码](https://github.com/relai-ai/agent-eval-loop) · [📊 结构化结果 JSON](../data/results/mergeready-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/758c0984ce1bea2cb836f1f7596292b28db0e26f) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.02506v1) · [💻 代码](https://github.com/relai-ai/agent-eval-loop) · [📊 结构化结果 JSON](../data/results/mergeready-bench.json) · [📚 引用 0](https://openalex.org/W7242346395) |
 | **相关评测** | [SWE Refactor Bench](swe-refactor-bench.md) · [SWE-Lancer](swe-lancer.md) · [SWE-bench Pro](swe-bench-pro.md) · [WideSWE](wideswe.md) |
 <!-- BENCHMARK-CARD:END -->
 

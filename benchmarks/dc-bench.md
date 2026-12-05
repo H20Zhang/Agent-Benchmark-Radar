@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-12-01` |
 | **核心考察** | 通过 800 组反事实轨迹对（共享相同任务与当前观测，仅在早期决策关键信息上局部变化），分层评测智能体记忆的信息可恢复性（L1）与下一步动作决策使用（L2）。 |
 | **评测维度** | `长期召回` · `状态更新` · `结构化记忆` · `记忆驱动行动` · `网页与实时搜索` · `多模态与 GUI` · `离线执行轨迹` · `回答质量` · `执行成功` · `效率与成本` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.01503v1) · [💻 代码](https://github.com/dc-bench-memory/dc-bench) · [📦 数据](https://huggingface.co/datasets/dc-bench-memory/dc-bench) · [🌐 项目](https://dc-bench-memory.github.io/) · [📊 结构化结果 JSON](../data/results/dc-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/dff6057770bebd86fffbc6438911a66eaab1791a) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.01503v1) · [💻 代码](https://github.com/dc-bench-memory/dc-bench) · [📦 数据](https://huggingface.co/datasets/dc-bench-memory/dc-bench) · [🌐 项目](https://dc-bench-memory.github.io/) · [📊 结构化结果 JSON](../data/results/dc-bench.json) · [📚 引用 0](https://openalex.org/W7242205424) |
 | **相关评测** | [AstroMemBench](astromembench.md) · [CompAct-Bench](compact-bench.md) · [R²-MobileMemory](r2-mobilememory.md) · [RoboLiveMem](robolivemem.md) |
 <!-- BENCHMARK-CARD:END -->
 

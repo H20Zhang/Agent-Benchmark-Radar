@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · ↗ 过渡 (Transition) · `2025-05-14†` |
 | **核心考察** | 考察真实财务报告中的文本与表格检索，以及检索后的数值推理。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `可靠性与鲁棒性` · `文档与语料库` · `数据库与表格` · `回答质量` · `检索质量` · `鲁棒性与安全` · `可执行验证` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.eacl-long.8/) · [💻 代码](https://github.com/uhh-hcds/g4kmu-paper) · [📦 数据](https://huggingface.co/datasets/G4KMU/t2-ragbench) · [📊 结构化结果 JSON](../data/results/t2-ragbench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/ddaa0ae18f1c2ae8f1e6633848ab883cb200f43e) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.eacl-long.8/) · [💻 代码](https://github.com/uhh-hcds/g4kmu-paper) · [📦 数据](https://huggingface.co/datasets/G4KMU/t2-ragbench) · [📊 结构化结果 JSON](../data/results/t2-ragbench.json) · [📚 引用 16](https://openalex.org/W7140119915) |
 | **相关评测** | [EnterpriseRAG-Bench](enterpriserag-bench.md) · [LeakDojo](leakdojo.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [MERRIN](merrin.md) |
 <!-- BENCHMARK-CARD:END -->
 

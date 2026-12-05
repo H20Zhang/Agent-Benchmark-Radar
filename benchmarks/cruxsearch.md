@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-12-01` |
 | **核心考察** | 通过四类需中间推理驱动检索的任务（纠错、约束缩减、线索统一、跨视角闭合）在 223 道专家核验题上评测多模态代理的推理在环开放网页搜索能力。 |
 | **评测维度** | `推理密集检索` · `迭代式搜索` · `多模态检索` · `网页与实时搜索` · `多模态与 GUI` · `回答质量` · `轨迹质量` · `效率与成本` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.02042v2) · [💻 代码](https://github.com/cruxsearch/CruxSearch) · [📦 数据](https://huggingface.co/datasets/sunminhao/CruxSearch) · [📊 结构化结果 JSON](../data/results/cruxsearch.json) · [📚 引用 0](https://www.semanticscholar.org/paper/e38fad829b5b7870c7bf92bb497bc812c9b7e6bc) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.02042v2) · [💻 代码](https://github.com/cruxsearch/CruxSearch) · [📦 数据](https://huggingface.co/datasets/sunminhao/CruxSearch) · [📊 结构化结果 JSON](../data/results/cruxsearch.json) · [📚 引用 1](https://openalex.org/W7242172900) |
 | **相关评测** | [StreamDR](streamdr.md) · [MC-Search](mc-search.md) · [InSite-Bench](insite-bench.md) · [MERRIN](merrin.md) |
 <!-- BENCHMARK-CARD:END -->
 

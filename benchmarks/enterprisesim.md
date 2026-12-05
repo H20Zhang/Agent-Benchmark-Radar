@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-01` |
 | **核心考察** | 基于 PostgreSQL 六部门事务沙箱（83 项任务、95 个 MCP 工具、8 条全局 SQL 不变量与 4 个并发后台工作进程），在模糊超时、版本冲突与提示注入下确定性评测写操作智能体与运行时护栏的可靠性。 |
 | **评测维度** | `MCP 与多工具编排` · `业务规则与合规执行` · `企业业务流与 CRM` · `多步 API 组合编程` · `工具安全与越权防护` · `数据库与表格` · `多源与异构数据` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.01881v1) · [💻 代码](https://github.com/EnterpriseSim/enterprisesim) · [📊 结构化结果 JSON](../data/results/enterprisesim.json) · [📚 引用 0](https://www.semanticscholar.org/paper/474b3c30d1035f144e24c42b53c938748f0bbef2) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.01881v1) · [💻 代码](https://github.com/EnterpriseSim/enterprisesim) · [📊 结构化结果 JSON](../data/results/enterprisesim.json) · [📚 引用 0](https://openalex.org/W7242274710) |
 | **相关评测** | [EnterpriseOps-Gym](enterpriseops-gym.md) · [Thinkingbox](thinkingbox.md) · [DynamicMCPBench](dynamicmcpbench.md) · [CRM-Agent-Bench](crm-agent-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

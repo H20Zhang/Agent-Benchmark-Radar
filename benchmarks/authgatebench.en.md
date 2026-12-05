@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-10-12` |
 | **Core Focus** | Benchmarks LLM authorization gates under benign user requests across 1,400 instances (350 byte-identical trajectory/action contrast pairs × 2 signal conditions) spanning five Claude Code incident failure modes, measuring contextual allow/block accuracy, false-positive over-blocking, action anchoring (IR), and environment-signal rescue. |
 | **Evaluation Facets** | `Function and API calling` · `Policy and rule compliance` · `Tool safety and injection defense` · `Code and research workspaces` · `Offline execution traces` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.16426v1) · [💻 Code](https://github.com/Digital-Trust-Lab/AuthGateBench) · [📊 Results JSON](../data/results/authgatebench.json) · [📚 Citations: 3](https://www.semanticscholar.org/paper/2b604676049e6272a9c2d7f3a1bc5ee38d64255b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.16426v1) · [💻 Code](https://github.com/Digital-Trust-Lab/AuthGateBench) · [📊 Results JSON](../data/results/authgatebench.json) · [📚 Citations: 4](https://openalex.org/W7221800193) |
 | **Related Benchmarks** | [ATBench](atbench.en.md) · [CRM-Agent-Bench](crm-agent-bench.en.md) · [DynamicMCPBench](dynamicmcpbench.en.md) · [ARCBench](arcbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

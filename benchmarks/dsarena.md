@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-11-27` |
 | **核心考察** | 基于真实用户自带数据集与开放式分析任务的端到端数据科学智能体盲测人类偏好竞技场，并量化人类偏好与 LLM 裁判的系统性分歧。 |
 | **评测维度** | `端到端分析` · `数据理解与探索` · `业务语义与交付` · `代码与研究仓库` · `多源与异构数据` · `回答质量` · `轨迹质量` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.36888v1) · [🌐 项目](https://lambda.com.ai/) · [🏆 榜单](https://lambda.com.ai/dsarena) · [📊 结构化结果 JSON](../data/results/dsarena.json) · [📚 引用 0](https://www.semanticscholar.org/paper/10415e44d89af8d4bdeb501f9482c3b648b90931) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.36888v1) · [🌐 项目](https://lambda.com.ai/) · [🏆 榜单](https://lambda.com.ai/dsarena) · [📊 结构化结果 JSON](../data/results/dsarena.json) · [📚 引用 0](https://openalex.org/W7241599431) |
 | **相关评测** | [Spider 2.0](spider-2.md) · [DAComp](dacomp.md) · [Data Exploration Benchmark](data-exploration-benchmark.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

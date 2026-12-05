@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-10-09` |
 | **核心考察** | ETH Zurich SRI 面向 165 个 Rust/Go/C/C++ CLI 应用的仓库级规格到测试套件基准，以定向单需求变异杀死率 M 对照实现通过率 R 量化“能写却测不出”的断层。 |
 | **评测维度** | `仓库级工程与特性` · `多语言代码工程` · `测试生成与验证` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.13065v1) · [💻 代码](https://github.com/eth-sri/testsuitebench) · [🌐 项目](https://testsuitebench.com/) · [📊 结构化结果 JSON](../data/results/testsuitebench.json) · [📚 引用 2](https://www.semanticscholar.org/paper/e74c822b27bbf5768e04009150ca159c2a9e99a0) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.13065v1) · [💻 代码](https://github.com/eth-sri/testsuitebench) · [🌐 项目](https://testsuitebench.com/) · [📊 结构化结果 JSON](../data/results/testsuitebench.json) · [📚 引用 2](https://openalex.org/W7221568600) |
 | **相关评测** | [SWE Refactor Bench](swe-refactor-bench.md) · [MergeReady-Bench](mergeready-bench.md) · [E2E-SWE](e2e-swe.md) · [LSCBench](lscbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

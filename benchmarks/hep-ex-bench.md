@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-11-20` |
 | **核心考察** | 基于 CMS 开放数据的高能物理盲分析与统计建模评测基准：智能体构建端到端数据分析管线（run.sh），冻结后在 10–40 个含隐藏真值的封闭世界（sealed worlds）上以严格恰当的对数与不确定度校准规则客观计分。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `统计与因果` · `代码与研究仓库` · `回答质量` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.28194v1) · [💻 代码](https://github.com/hep-ex-bench/hep-ex-bench) · [📦 数据](https://huggingface.co/hep-ex-bench) · [🏆 榜单](https://hep-ex-bench.github.io/) · [📊 结构化结果 JSON](../data/results/hep-ex-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/e3382365eef9391c85d59f3a2144f859300702c0) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.28194v1) · [💻 代码](https://github.com/hep-ex-bench/hep-ex-bench) · [📦 数据](https://huggingface.co/hep-ex-bench) · [🏆 榜单](https://hep-ex-bench.github.io/) · [📊 结构化结果 JSON](../data/results/hep-ex-bench.json) · [📚 引用 0](https://openalex.org/W7239419830) |
 | **相关评测** | [RecurSciBench](recurscibench.md) · [DA-Code](da-code.md) · [DataSciBench](datascibench.md) · [KramaBench](kramabench.md) |
 <!-- BENCHMARK-CARD:END -->
 

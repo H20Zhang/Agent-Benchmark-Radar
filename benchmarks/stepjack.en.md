@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-08-06` |
 | **Core Focus** | Computer-use agent security benchmark of 480 test examples on the RedTeamCUA/OSWorld sandbox testing multi-step indirect prompt injection, where adversarial CIA goals are decomposed into innocuous sub-steps distributed across reference-nested pages (k=1,2,3). |
 | **Evaluation Facets** | `Desktop OS control` · `Web action execution` · `Environment state verification` · `Dynamic UI and safety robustness` · `Web and live search` · `Multimodal and GUI` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.06477v1) · [💻 Code](https://github.com/BorealisAI/StepJack) · [📊 Results JSON](../data/results/stepjack.json) · [📚 Citations: 10](https://www.semanticscholar.org/paper/c9e82109a3730d313d4d670d349c96672cbee009) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.06477v1) · [💻 Code](https://github.com/BorealisAI/StepJack) · [📊 Results JSON](../data/results/stepjack.json) · [📚 Citations: 10](https://openalex.org/W7202139345) |
 | **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [Seam](seam.en.md) · [OS-Omni](os-omni.en.md) · [MiniWoB++](miniwob-plus-plus.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

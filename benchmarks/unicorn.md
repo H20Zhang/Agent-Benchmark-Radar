@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-11-25` |
 | **核心考察** | 通过单元测试、17 数据集固定池集成测试与动态搜索代理系统测试三层架构，联合评测 RAG 上下文压缩、重排–剪枝一致性与关键证据保留率。 |
 | **评测维度** | `相关性与召回` · `迭代式搜索` · `可靠性与鲁棒性` · `文档与语料库` · `多源与异构数据` · `回答质量` · `检索质量` · `效率与成本` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.35302v1) · [💻 代码](https://github.com/byunsj/unicorn-benchmark) · [📊 结构化结果 JSON](../data/results/unicorn.json) · [📚 引用 0](https://www.semanticscholar.org/paper/76ef5a64d5674151657a1af6722058bec37bcbf7) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.35302v1) · [💻 代码](https://github.com/byunsj/unicorn-benchmark) · [📊 结构化结果 JSON](../data/results/unicorn.json) · [📚 引用 0](https://openalex.org/W7241585195) |
 | **相关评测** | [Agent Retrieval Bench](agent-retrieval-bench.md) · [MExAS](mexas.md) · [EnterpriseRAG-Bench](enterpriserag-bench.md) · [MERRIN](merrin.md) |
 <!-- BENCHMARK-CARD:END -->
 

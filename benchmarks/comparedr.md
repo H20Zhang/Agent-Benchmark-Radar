@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-11-22` |
 | **核心考察** | 将任务级逐篇审计与基于段落关联图的成对比较及选择性证据核查结合，在 40 道中英任务、360 份报告与 80 对人工盲评上度量深度研究报告的相对优劣。 |
 | **评测维度** | `相关性与召回` · `迭代式搜索` · `轨迹诊断` · `文档与语料库` · `网页与实时搜索` · `回答质量` · `检索质量` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.29549v1) · [💻 代码](https://github.com/CompareDR/CompareDR) · [📊 结构化结果 JSON](../data/results/comparedr.json) · [📚 引用 0](https://www.semanticscholar.org/paper/c8dba320ac5db0e0ae3a447b0cc9e4fea995f242) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.29549v1) · [💻 代码](https://github.com/CompareDR/CompareDR) · [📊 结构化结果 JSON](../data/results/comparedr.json) · [📚 引用 0](https://openalex.org/W7239366269) |
 | **相关评测** | [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [MC-Search](mc-search.md) · [DeepResearch Bench II](deepresearch-bench-ii.md) · [DRBench Pro](drbench-pro.md) |
 <!-- BENCHMARK-CARD:END -->
 

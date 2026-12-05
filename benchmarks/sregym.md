@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-05-08` |
 | **核心考察** | 基于实时 Kubernetes 集群、47 种故障原语（含 eBPF/亚稳态故障）、背景噪声注入与 MCP 接口的云原生 SRE 诊断缓解基准（90 题 × 3 轮）。 |
 | **评测维度** | `终端与系统运维` · `调试与缺陷修复` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.07161v4) · [💻 代码](https://github.com/SREGym/SREGym) · [📊 结构化结果 JSON](../data/results/sregym.json) · [📚 引用 22](https://www.semanticscholar.org/paper/22e9c3d3b34aa9442cb5c639998be48c03248f09) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.07161v4) · [💻 代码](https://github.com/SREGym/SREGym) · [📊 结构化结果 JSON](../data/results/sregym.json) · [📚 引用 20](https://openalex.org/W7160843318) |
 | **相关评测** | [Terminal-Bench](terminal-bench.md) · [Terminal-Bench 2.1](terminal-bench-2-1.md) · [Long-Horizon-Terminal-Bench](long-horizon-terminal-bench.md) · [SecPRBench](secprbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

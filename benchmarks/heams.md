@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-11-15` |
 | **核心考察** | 将智能体记忆系统视为用户持久化信息的托管者，在统一 4 操作接口与可选治理封装下，跨性能、效率、隐私、用户主权与安全 5 大维度并列评测 10 项基准，揭示能力与保护责任之间的权衡。 |
 | **评测维度** | `长期召回` · `状态更新` · `用户状态与个性化` · `权限与治理` · `生命周期完整性` · `对话与长期历史` · `多源与异构数据` · `回答质量` · `检索质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.20144v1) · [💻 代码](https://github.com/milatechtransfer/heams) · [🌐 项目](https://milatechtransfer.github.io/heams/) · [📊 结构化结果 JSON](../data/results/heams.json) · [📚 引用 1](https://www.semanticscholar.org/paper/c787a2fdead70f0e4c06f0a8ceaa3ee2fc7dd454) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.20144v1) · [💻 代码](https://github.com/milatechtransfer/heams) · [🌐 项目](https://milatechtransfer.github.io/heams/) · [📊 结构化结果 JSON](../data/results/heams.json) · [📚 引用 0](https://openalex.org/W7235032319) |
 | **相关评测** | [PerMemSafe](permemsafe.md) · [OmniMemBench](omnimembench.md) · [R²-MobileMemory](r2-mobilememory.md) · [SP-Mem Privacy-Aware Memory Benchmark](sp-mem.md) |
 <!-- BENCHMARK-CARD:END -->
 

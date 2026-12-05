@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · ↗ Transition · `2025-07†` |
 | **Core Focus** | Evaluates memory agents under incremental multi-turn interaction across retrieval, test-time learning, long-range understanding, and selective forgetting. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Memory-driven action` · `Authority and governance` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2507.05257) · [💻 Code](https://github.com/HUST-AI-HYZ/MemoryAgentBench) · [📊 Results JSON](../data/results/memoryagentbench.json) · [📚 Citations: 355](https://www.semanticscholar.org/paper/dc7c687809737422a7e2ce870ad55746675d60f2) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2507.05257) · [💻 Code](https://github.com/HUST-AI-HYZ/MemoryAgentBench) · [📊 Results JSON](../data/results/memoryagentbench.json) · [📚 Citations: 391](https://openalex.org/W4415971869) |
 | **Related Benchmarks** | [StructMemEval](structmemeval.en.md) · [LongMemEval](longmemeval.en.md) · [HEAMS](heams.en.md) · [MemBench](membench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

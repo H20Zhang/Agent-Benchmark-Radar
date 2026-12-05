@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-02†` |
 | **Core Focus** | Evaluates long-horizon memory over real and synthetic agent-environment trajectories rather than dialogue-only histories. |
 | **Evaluation Facets** | `Long-term recall` · `Memory-driven action` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `Trajectory quality` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.22769) · [📊 Results JSON](../data/results/ama-bench.json) · [📚 Citations: 71](https://www.semanticscholar.org/paper/9fadf4b306ecf6195cd23e59e140afbc95f9334b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.22769) · [📊 Results JSON](../data/results/ama-bench.json) · [📚 Citations: 79](https://openalex.org/W7131825876) |
 | **Related Benchmarks** | [Beyond Goldfish Memory](beyond-goldfish-memory.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryArena](memoryarena.en.md) · [WorldMemArena](worldmemarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

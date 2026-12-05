@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · ↗ Transition · `2024-12-02` |
 | **Core Focus** | Evaluates agents on generating 54 complete Python libraries from scratch ('commit 0') given stripped API skeletons, multi-hundred-page PDF specifications, and interactive unit-test, lint, and coverage feedback. |
 | **Evaluation Facets** | `Repo-scale engineering and features` · `Test generation and verification` · `Architecture refactoring and review` · `Documents and corpora` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2412.01769) · [💻 Code](https://github.com/commit-0/commit0) · [🌐 Project](https://commit-0.github.io/) · [📊 Results JSON](../data/results/commit0.json) · [📚 Citations: 71](https://www.semanticscholar.org/paper/f93b19c880c8e98fb8f49556fb65f6d0c7aa8d72) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2412.01769) · [💻 Code](https://github.com/commit-0/commit0) · [🌐 Project](https://commit-0.github.io/) · [📊 Results JSON](../data/results/commit0.json) · [📚 Citations: 107](https://openalex.org/W4405035083) |
 | **Related Benchmarks** | [MergeReady-Bench](mergeready-bench.en.md) · [SWE Refactor Bench](swe-refactor-bench.en.md) · [SWE-Lancer](swe-lancer.en.md) · [TestSuiteBench](testsuitebench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

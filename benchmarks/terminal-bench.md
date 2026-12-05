@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2025-05-15` |
 | **核心考察** | 面向真实 Linux 命令行容器环境的端到端状态验收基准（始于 2025-05-15 Core-v0，演进至 2.0 论文 89 题与 tbench.ai 实时 4.1 榜单），覆盖系统运维、源码编译、安全与科学计算。 |
 | **评测维度** | `仓库级工程与特性` · `终端与系统运维` · `调试与缺陷修复` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `轨迹质量` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2601.11868) · [💻 代码](https://github.com/harbor-framework/terminal-bench) · [🌐 项目](https://www.tbench.ai/news/announcement) · [🏆 榜单](https://www.tbench.ai/leaderboard/terminal-bench/2.0) · [📊 结构化结果 JSON](../data/results/terminal-bench.json) · [📚 引用 846](https://www.semanticscholar.org/paper/ef0fcf2f99c74918ceed21f529c1b99f782ac33e) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2601.11868) · [💻 代码](https://github.com/harbor-framework/terminal-bench) · [🌐 项目](https://www.tbench.ai/news/announcement) · [🏆 榜单](https://www.tbench.ai/leaderboard/terminal-bench/2.0) · [📊 结构化结果 JSON](../data/results/terminal-bench.json) · [📚 引用 782](https://openalex.org/W7125193990) |
 | **相关评测** | [Long-Horizon-Terminal-Bench](long-horizon-terminal-bench.md) · [SREGym](sregym.md) · [SWE-Lancer](swe-lancer.md) · [Terminal-Bench 2.1](terminal-bench-2-1.md) |
 <!-- BENCHMARK-CARD:END -->
 

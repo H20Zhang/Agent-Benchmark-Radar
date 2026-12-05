@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-09-27` |
 | **核心考察** | 跨 41 个软件生态、253 个目标仓库的 120 项真实多仓库协同 Bugfix 与 Feature 基准（最高 20 个上下文仓库，要求全部目标仓 F2P/P2P 联合全通）。 |
 | **评测维度** | `Issue 修复与补丁` · `仓库级工程与特性` · `多语言代码工程` · `架构重构与审查` · `代码与研究仓库` · `执行成功` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.33382v1) · [💻 代码](https://github.com/ZJU-ACES-ISE/WideSWE) · [📊 结构化结果 JSON](../data/results/wideswe.json) · [📚 引用 0](https://www.semanticscholar.org/paper/008876c2fdc37b7c912ee5e2eec8c59fcaf482ec) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.33382v1) · [💻 代码](https://github.com/ZJU-ACES-ISE/WideSWE) · [📊 结构化结果 JSON](../data/results/wideswe.json) · [📚 引用 0](https://openalex.org/W7214715891) |
 | **相关评测** | [SWE-bench Pro](swe-bench-pro.md) · [SWE-Lancer](swe-lancer.md) · [MergeReady-Bench](mergeready-bench.md) · [Multi-SWE-bench](multi-swe-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🏛️ Foundation · `2024-06-17` |
 | **Core Focus** | Evaluates conversational tool-using agents interacting with LLM-simulated users under strict retail (115 tasks) and airline (50 tasks) business policies, graded via final database state comparison and multi-trial pass^k consistency. |
 | **Evaluation Facets** | `Function and API calling` · `Policy and rule compliance` · `Multi-turn user collaboration` · `Enterprise workflows and CRM` · `Conversation and long histories` · `Databases and tables` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2406.12045) · [💻 Code](https://github.com/sierra-research/tau-bench) · [📊 Results JSON](../data/results/tau-bench.json) · [📚 Citations: 1,969](https://www.semanticscholar.org/paper/70aa016c1f68fd5c0261f26ad20017b8307650af) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2406.12045) · [💻 Code](https://github.com/sierra-research/tau-bench) · [📊 Results JSON](../data/results/tau-bench.json) · [📚 Citations: 1,994](https://openalex.org/W4399836817) |
 | **Related Benchmarks** | [CRM-Agent-Bench](crm-agent-bench.en.md) · [τ²-Bench](tau2-bench.en.md) · [τ-Knowledge](tau-knowledge.en.md) · [Thinkingbox](thinkingbox.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2025-05-24` |
 | **Core Focus** | Holistically evaluates LLM agents across 4,280 queries (2,140 B2B + 2,140 B2C), 19 expert-validated tasks covering Sales, Service, and CPQ inside 25 interconnected Salesforce objects, adding persona-driven multi-turn interactions and explicit confidentiality-awareness refusal tests. |
 | **Evaluation Facets** | `Policy and rule compliance` · `Multi-turn user collaboration` · `Enterprise workflows and CRM` · `Workplace automation` · `Tool safety and injection defense` · `Conversation and long histories` · `Documents and corpora` · `Databases and tables` · `Answer quality` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2505.18878) · [💻 Code](https://github.com/SalesforceAIResearch/CRMArena) · [📦 Data](https://huggingface.co/datasets/Salesforce/CRMArenaPro) · [📊 Results JSON](../data/results/crmarena-pro.json) · [📚 Citations: 79](https://www.semanticscholar.org/paper/994dbc15a4b2e92d0cea50a063813038b9b94ffe) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2505.18878) · [💻 Code](https://github.com/SalesforceAIResearch/CRMArena) · [📦 Data](https://huggingface.co/datasets/Salesforce/CRMArenaPro) · [📊 Results JSON](../data/results/crmarena-pro.json) · [📚 Citations: 100](https://openalex.org/W4414581779) |
 | **Related Benchmarks** | [CoworkerBench](coworkerbench.en.md) · [CRM-Agent-Bench](crm-agent-bench.en.md) · [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [τ²-Bench](tau2-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

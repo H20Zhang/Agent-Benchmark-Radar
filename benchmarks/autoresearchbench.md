@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-04-01†` |
 | **核心考察** | 考察科学文献中的目标论文追踪、条件约束、开放集合搜集和停止判断。 |
 | **评测维度** | `相关性与召回` · `文档与语料库` · `代码与研究仓库` · `回答质量` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2604.25256) · [💻 代码](https://github.com/CherYou/AutoResearchBench) · [📦 数据](https://huggingface.co/datasets/Lk123/AutoResearchBench) · [📊 结构化结果 JSON](../data/results/autoresearchbench.json) · [📚 引用 14](https://www.semanticscholar.org/paper/86f82b41dab50da936b9454d169a633e9051d361) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2604.25256) · [💻 代码](https://github.com/CherYou/AutoResearchBench) · [📦 数据](https://huggingface.co/datasets/Lk123/AutoResearchBench) · [📊 结构化结果 JSON](../data/results/autoresearchbench.json) · [📚 引用 25](https://openalex.org/W7158365662) |
 | **相关评测** | [BrowseComp-Plus](browsecomp-plus.md) · [DeepResearch Bench](deepresearch-bench.md) · [MC-Search](mc-search.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) |
 <!-- BENCHMARK-CARD:END -->
 

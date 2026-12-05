@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-11-19` |
 | **Core Focus** | A context-bank hygiene audit (Bank Health Index, semantic-unit ACN scorer, two-track cleaning) paired with Context-Aware Testing (CAT-BIRD: 1,097 probes; CAT-Spider: 953 probes), a distance-controlled Text-to-SQL generalization ladder (d0 to dmax) that separates lookup memorization from compositional convention transfer. |
 | **Evaluation Facets** | `Text-to-SQL` · `Business semantics and delivery` · `Databases and tables` · `Retrieval quality` · `Execution success` · `Robustness and safety` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.26775v1) · [📊 Results JSON](../data/results/cat-bird-spider.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/92a551022d0dfe3fb174420cf525ca7b4d8957ac) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.26775v1) · [📊 Results JSON](../data/results/cat-bird-spider.json) · [📚 Citations: 0](https://openalex.org/W7238789504) |
 | **Related Benchmarks** | [BIRD-FanOut & GrainTraps](bird-fanout-graintraps.en.md) · [BIRD-Persona](bird-persona.en.md) · [LOCuST](locust.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

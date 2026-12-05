@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-11-21` |
 | **Core Focus** | A dual Text-to-SQL diagnostic suite (BIRD-FanOut: 486 reviewed BIRD questions; GrainTraps: 59 synthetic six-trap questions) and data-grounded grain audit measuring silent join fan-out over-counting and Grain-FD mitigation across SQL agents. |
 | **Evaluation Facets** | `Text-to-SQL` · `Data understanding and exploration` · `Business semantics and delivery` · `Databases and tables` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.29009v2) · [💻 Code](https://github.com/ahmed-mahran/misqal) · [📊 Results JSON](../data/results/bird-fanout-graintraps.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/a13501e40a098a8c76fd3bb925eb7ebaa85af3b7) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.29009v2) · [💻 Code](https://github.com/ahmed-mahran/misqal) · [📊 Results JSON](../data/results/bird-fanout-graintraps.json) · [📚 Citations: 0](https://openalex.org/W7239386124) |
 | **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [LOCuST](locust.en.md) · [CAT-BIRD & CAT-Spider](cat-bird-spider.en.md) · [Spider 2.0](spider-2.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

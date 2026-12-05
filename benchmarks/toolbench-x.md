@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-06-24` |
 | **核心考察** | 包含 7 大现实主题的 1,106 项可执行多步任务与 4,956 个确定性 Python 工具，向干净工具环境系统注入五类可恢复可靠性危害（规范漂移、调用错误、执行失败、输出漂移、跨源冲突），以精确状态与标准答案匹配量化故障诊断与恢复能力。 |
 | **评测维度** | `函数与 API 调用` · `多步 API 组合编程` · `工具安全与越权防护` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.25819v1) · [💻 代码](https://github.com/Foreverskyou/ToolBench-X) · [📊 结构化结果 JSON](../data/results/toolbench-x.json) · [📚 引用 17](https://www.semanticscholar.org/paper/b148ad26d43b02426c7a12bbb6fcfeb270ef03c5) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.25819v1) · [💻 代码](https://github.com/Foreverskyou/ToolBench-X) · [📊 结构化结果 JSON](../data/results/toolbench-x.json) · [📚 引用 19](https://openalex.org/W7165870665) |
 | **相关评测** | [DynamicMCPBench](dynamicmcpbench.md) · [AppWorld](appworld.md) · [EnterpriseSim](enterprisesim.md) · [MCPEvol-Bench](mcpevol-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🏛️ Foundation · `2023-07-25` |
 | **Core Focus** | Reproducible self-hosted Docker web benchmark spanning e-commerce, GitLab, Reddit-like forums, CMS admin, OpenStreetMap, and Wikipedia with 812 long-horizon tasks graded by programmatic state and functional correctness checks. |
 | **Evaluation Facets** | `Web action execution` · `Cross-app workflow` · `Environment state verification` · `Long-horizon UI planning` · `Web and live search` · `Multimodal and GUI` · `Answer quality` · `Execution success` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2307.13854) · [💻 Code](https://github.com/web-arena-x/webarena) · [🌐 Project](https://webarena.dev/) · [🏆 Leaderboard](https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?usp=sharing) · [📊 Results JSON](../data/results/webarena.json) · [📚 Citations: 2,681](https://www.semanticscholar.org/paper/e41482f4ee984f17382f6cdd900df094d928be06) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2307.13854) · [💻 Code](https://github.com/web-arena-x/webarena) · [🌐 Project](https://webarena.dev/) · [🏆 Leaderboard](https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?usp=sharing) · [📊 Results JSON](../data/results/webarena.json) · [📚 Citations: 1,555](https://openalex.org/W4385327683) |
 | **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [OS-Omni](os-omni.en.md) · [WorkArena++](workarena-plus-plus.en.md) · [MyPCBench](mypcbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · ↗ 过渡 (Transition) · `2025-02-17` |
 | **核心考察** | 基于 Expensify 全栈仓库 1,488 项真实 Upwork 外包任务（总报酬 100 万美元，开源 Diamond 502 题），通过端到端 Playwright 测试与技术方案评审直接衡量真实经济价值。 |
 | **评测维度** | `Issue 修复与补丁` · `仓库级工程与特性` · `调试与缺陷修复` · `架构重构与审查` · `网页与实时搜索` · `代码与研究仓库` · `执行成功` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2502.12115) · [💻 代码](https://github.com/openai/preparedness/tree/main/project/swelancer) · [📊 结构化结果 JSON](../data/results/swe-lancer.json) · [📚 引用 155](https://www.semanticscholar.org/paper/431b9e03d31a98ed424c5e4b2e3a5e5d570be96b) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2502.12115) · [💻 代码](https://github.com/openai/preparedness/tree/main/project/swelancer) · [📊 结构化结果 JSON](../data/results/swe-lancer.json) · [📚 引用 189](https://openalex.org/W4407759089) |
 | **相关评测** | [MergeReady-Bench](mergeready-bench.md) · [WideSWE](wideswe.md) · [Multi-SWE-bench](multi-swe-bench.md) · [SWE-bench](swe-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

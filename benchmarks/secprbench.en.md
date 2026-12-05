@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-10-24` |
 | **Core Focus** | A pre-merge agentic security code review benchmark of 265 real bug-introducing commits paired with 265 fixed companions across 9 critical C/C++/Rust systems (FFmpeg, V8, SQLite, OpenSSL, Firefox, curl, Redis, FreeType, Wasmtime). |
 | **Evaluation Facets** | `Debugging and defect repair` · `Multi-language engineering` · `Test generation and verification` · `Architecture refactoring and review` · `Code and research workspaces` · `Robustness and safety` · `Efficiency and cost` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.33509v2) · [💻 Code](https://github.com/secprbench/secprbench) · [🌐 Project](https://secprbench.github.io/) · [📊 Results JSON](../data/results/secprbench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/655a1d9ab0303d2c7a25d3bdf116d2a9951bf2dc) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.33509v2) · [💻 Code](https://github.com/secprbench/secprbench) · [🌐 Project](https://secprbench.github.io/) · [📊 Results JSON](../data/results/secprbench.json) · [📚 Citations: 1](https://openalex.org/W7224137982) |
 | **Related Benchmarks** | [SWE Refactor Bench](swe-refactor-bench.en.md) · [PatchBench](patchbench.en.md) · [MergeReady-Bench](mergeready-bench.en.md) · [TestSuiteBench](testsuitebench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

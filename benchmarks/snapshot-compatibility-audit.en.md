@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-24` |
 | **Core Focus** | Audits answer compatibility across nested corpus snapshots while subtracting within-snapshot stochastic disagreement. |
 | **Evaluation Facets** | `Relevance and recall` · `Live and evolving corpora` · `Trajectory diagnosis` · `Corpus state and feedback` · `Reliability and robustness` · `Documents and corpora` · `Web and live search` · `Databases and tables` · `Answer quality` · `Retrieval quality` · `Robustness and safety` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.22856) · [📊 Results JSON](../data/results/snapshot-compatibility-audit.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/b57acad4dcfb773ba69da1f92b72cdb595b36f03) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.22856) · [📊 Results JSON](../data/results/snapshot-compatibility-audit.json) · [📚 Citations: 3](https://openalex.org/W7204169843) |
 | **Related Benchmarks** | [KBGym / Training a Knowledge Base](kbgym.en.md) · [RAG Collapse](rag-collapse.en.md) · [AgenticRAGTracer](agenticragtracer.en.md) · [MC-Search](mc-search.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · ↗ Transition · `2024-03-12` |
 | **Core Focus** | Enterprise SaaS web-agent benchmark on live ServiceNow instances comprising 33 atomic knowledge-work task templates (~19,912 instances) across forms, list filtering/sorting, dashboards, knowledge bases, and service catalogs, introduced alongside BrowserGym. |
 | **Evaluation Facets** | `Web action execution` · `Environment state verification` · `Web and live search` · `Multimodal and GUI` · `Execution success` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2403.07718) · [💻 Code](https://github.com/ServiceNow/WorkArena) · [🌐 Project](https://servicenow.github.io/WorkArena/) · [🏆 Leaderboard](https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard) · [📊 Results JSON](../data/results/workarena.json) · [📚 Citations: 482](https://www.semanticscholar.org/paper/fa96417f8766568ba570088513940bbf14e3b356) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2403.07718) · [💻 Code](https://github.com/ServiceNow/WorkArena) · [🌐 Project](https://servicenow.github.io/WorkArena/) · [🏆 Leaderboard](https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard) · [📊 Results JSON](../data/results/workarena.json) · [📚 Citations: 584](https://openalex.org/W4392781346) |
 | **Related Benchmarks** | [WorkArena++](workarena-plus-plus.en.md) · [WebArena](webarena.en.md) · [VisualWebArena](visualwebarena.en.md) · [OS-Omni](os-omni.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

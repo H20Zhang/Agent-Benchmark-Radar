@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-05-19†` |
 | **Core Focus** | Benchmarks iterative academic paper search as intent-conditioned set retrieval over a shared arXiv-scale backend and citation graph. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Documents and corpora` · `Answer quality` · `Retrieval quality` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.20235) · [💻 Code](https://github.com/pty12345/ScholarQuest) · [📊 Results JSON](../data/results/scholarquest.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d28ae019fc3e3d737353e14f322c658719d3789c) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.20235) · [💻 Code](https://github.com/pty12345/ScholarQuest) · [📊 Results JSON](../data/results/scholarquest.json) · [📚 Citations: 0](https://openalex.org/W7165399758) |
 | **Related Benchmarks** | [UniCoRn](unicorn.en.md) · [MC-Search](mc-search.en.md) · [Agent Retrieval Bench](agent-retrieval-bench.en.md) · [AutoRAGBench](autoragbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

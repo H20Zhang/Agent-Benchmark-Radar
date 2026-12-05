@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-11-30` |
 | **核心考察** | 涵盖办公文档、邮件沟通、研究分析、工程修复、业务运营与媒体设计六大领域的 120 项容器化专业任务，围绕时间与空间六类协同挑战，通过隐藏程序化验证器评估真实原生工作交付物。 |
 | **评测维度** | `业务规则与合规执行` · `企业业务流与 CRM` · `职场办公自动化` · `多步 API 组合编程` · `文档与语料库` · `数据库与表格` · `代码与研究仓库` · `多模态与 GUI` · `多源与异构数据` · `回答质量` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.41685v1) · [💻 代码](https://github.com/nf202/FrontierCowork) · [📊 结构化结果 JSON](../data/results/frontiercowork.json) · [📚 引用 0](https://www.semanticscholar.org/paper/9106d1380df08ba3dcebca566896089321a4e312) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.41685v1) · [💻 代码](https://github.com/nf202/FrontierCowork) · [📊 结构化结果 JSON](../data/results/frontiercowork.json) · [📚 引用 0](https://openalex.org/W7242006100) |
 | **相关评测** | [EnterpriseOps-Gym](enterpriseops-gym.md) · [MS-Eval](ms-eval.md) · [TheAgentCompany](theagentcompany.md) · [CoworkerBench](coworkerbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

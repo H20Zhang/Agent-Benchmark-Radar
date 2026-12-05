@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-09-29` |
 | **核心考察** | Meta FAIR 推出的 11 语言 186 项离线从零构建完整软件仓库基准（中位数 7,360 行代码、仅 2.2% 缺陷率），附 12-gram 代码包含度污染审计。 |
 | **评测维度** | `代码生成与算法` · `仓库级工程与特性` · `多语言代码工程` · `架构重构与审查` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.38335v1) · [💻 代码](https://github.com/facebookresearch/E2E-SWE) · [📊 结构化结果 JSON](../data/results/e2e-swe.json) · [📚 引用 1](https://www.semanticscholar.org/paper/bd9f959eeb018277b91227f79f00bd0b3a0cca44) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.38335v1) · [💻 代码](https://github.com/facebookresearch/E2E-SWE) · [📊 结构化结果 JSON](../data/results/e2e-swe.json) · [📚 引用 1](https://openalex.org/W7215088421) |
 | **相关评测** | [LSCBench](lscbench.md) · [SWE-bench Pro](swe-bench-pro.md) · [SWE Refactor Bench](swe-refactor-bench.md) · [WideSWE](wideswe.md) |
 <!-- BENCHMARK-CARD:END -->
 

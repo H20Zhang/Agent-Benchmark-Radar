@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🏛️ 基石 (Foundation) · `2023-07-25` |
 | **核心考察** | 基于自托管 Docker 真实开源网站（电商、GitLab、论坛、CMS 与地图）构建的 812 题可复现网页智能体基准，以程序化后端状态与功能正确性检查确立现代在线评测标准。 |
 | **评测维度** | `网页交互执行` · `跨应用工作流` · `环境状态核验` · `长程多步界面规划` · `网页与实时搜索` · `多模态与 GUI` · `回答质量` · `执行成功` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2307.13854) · [💻 代码](https://github.com/web-arena-x/webarena) · [🌐 项目](https://webarena.dev/) · [🏆 榜单](https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?usp=sharing) · [📊 结构化结果 JSON](../data/results/webarena.json) · [📚 引用 2,681](https://www.semanticscholar.org/paper/e41482f4ee984f17382f6cdd900df094d928be06) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2307.13854) · [💻 代码](https://github.com/web-arena-x/webarena) · [🌐 项目](https://webarena.dev/) · [🏆 榜单](https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?usp=sharing) · [📊 结构化结果 JSON](../data/results/webarena.json) · [📚 引用 1,555](https://openalex.org/W4385327683) |
 | **相关评测** | [OSWorld 2.0](osworld-2.md) · [OS-Omni](os-omni.md) · [WorkArena++](workarena-plus-plus.md) · [MyPCBench](mypcbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

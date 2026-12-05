@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-11-24` |
 | **Core Focus** | A benchmark evaluating frozen-state transfer of recursive self-improvement (RSI) agents on data-driven scientific research across 58 task families (96 executable tasks in Physics, Chemistry, Earth & Space, and Life Sciences) under within-type, cross-type, and cross-domain transfer protocols. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `ML engineering` · `Code and research workspaces` · `Answer quality` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.32508v1) · [🏆 Leaderboard](https://www.scihorizon.cn/SelfEvolution) · [📊 Results JSON](../data/results/recurscibench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/0cf0991f255d50cfe1146e15563061d08a0955b8) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.32508v1) · [🏆 Leaderboard](https://www.scihorizon.cn/SelfEvolution) · [📊 Results JSON](../data/results/recurscibench.json) · [📚 Citations: 0](https://openalex.org/W7239734871) |
 | **Related Benchmarks** | [DA-Code](da-code.en.md) · [HEP-Ex-Bench](hep-ex-bench.en.md) · [TML-Bench](tml-bench.en.md) · [DataSciBench](datascibench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

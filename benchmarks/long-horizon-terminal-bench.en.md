@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-07-09` |
 | **Core Focus** | A 46-task containerized Harbor benchmark across 9 domains testing 90-minute long-horizon terminal persistence (avg 239 episodes, 9.79M tokens, $10.79/task) with deterministic dense subtask rewards R in [0,1] and strict Pass@1 at R>=0.95. |
 | **Evaluation Facets** | `Repo-scale engineering and features` · `Terminal and DevOps` · `Debugging and defect repair` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.08964v3) · [🌐 Project](https://zli12321.github.io/LHTB/) · [📊 Results JSON](../data/results/long-horizon-terminal-bench.json) · [📚 Citations: 50](https://www.semanticscholar.org/paper/e00f9866d6bd7a031e0ee992462a1bd0d581b5e8) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.08964v3) · [🌐 Project](https://zli12321.github.io/LHTB/) · [📊 Results JSON](../data/results/long-horizon-terminal-bench.json) · [📚 Citations: 52](https://openalex.org/W7168172066) |
 | **Related Benchmarks** | [Terminal-Bench](terminal-bench.en.md) · [SWE-Lancer](swe-lancer.en.md) · [SREGym](sregym.en.md) · [Terminal-Bench 2.1](terminal-bench-2-1.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

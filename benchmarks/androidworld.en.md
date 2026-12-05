@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🏛️ Foundation · `2024-05-23` |
 | **Core Focus** | Foundational live Android emulator benchmark of 116 dynamically parameterized tasks across 20 real Android apps with durable SQLite/filesystem/system-state verification, officially archived at 100% saturation in November 2026. |
 | **Evaluation Facets** | `Mobile GUI control` · `Cross-app workflow` · `Environment state verification` · `Long-horizon UI planning` · `Multimodal and GUI` · `Execution success` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2405.14573) · [💻 Code](https://github.com/google-research/android_world) · [🌐 Project](https://google-research.github.io/android_world/) · [🏆 Leaderboard](https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0) · [📊 Results JSON](../data/results/androidworld.json) · [📚 Citations: 583](https://www.semanticscholar.org/paper/d1b2eaf7aaebbd3d847272da04be180e35c7b68b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2405.14573) · [💻 Code](https://github.com/google-research/android_world) · [🌐 Project](https://google-research.github.io/android_world/) · [🏆 Leaderboard](https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0) · [📊 Results JSON](../data/results/androidworld.json) · [📚 Citations: 777](https://openalex.org/W4398836283) |
 | **Related Benchmarks** | [OS-Omni](os-omni.en.md) · [AndroidDaily](androiddaily.en.md) · [OSWorld](osworld.en.md) · [WebArena](webarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

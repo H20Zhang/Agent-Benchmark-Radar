@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-11-02` |
 | **核心考察** | 构建于开源 pi 智能体真实工具循环内，围绕 OWASP 四大安全边界（数据、访问、操作、控制）的 17 项操作规则用例，交叉配置 4 种规则传递渠道、10 种压缩策略、5 档预算、6 种面向压缩器的注入攻击与 4 种防御，以确定性工具调用违规率 violation@k 与规则状态/行为归因诊断压缩后违规来源。 |
 | **评测维度** | `业务规则与合规执行` · `职场办公自动化` · `工具安全与越权防护` · `对话与长期历史` · `文档与语料库` · `代码与研究仓库` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.03223v1) · [💻 代码](https://github.com/VUAISec/ARCBench) · [📊 结构化结果 JSON](../data/results/arcbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/baf89363433e840404eebd508d0be0ea921f90c1) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.03223v1) · [💻 代码](https://github.com/VUAISec/ARCBench) · [📊 结构化结果 JSON](../data/results/arcbench.json) · [📚 引用 0](https://openalex.org/W7225196179) |
 | **相关评测** | [CoworkerBench](coworkerbench.md) · [CRMArena-Pro](crmarena-pro.md) · [CRM-Agent-Bench](crm-agent-bench.md) · [MAC-Bench](mac-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-01-15†` |
 | **Core Focus** | Evaluates context-aware retrieval when recurring entities and facts belong to different latent goals in long, interleaved trajectories. |
 | **Evaluation Facets** | `Long-term recall` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Trajectory quality` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.584/) · [💻 Code](https://github.com/Seattleyrz/contextual-intent) · [📦 Data](https://huggingface.co/datasets/Seattleyrz/CAME-Bench) · [📊 Results JSON](../data/results/came-bench.json) · [📚 Citations: 8](https://www.semanticscholar.org/paper/9211f5e2e3c9bddd21a3fde10b946b9638352c4b) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.584/) · [💻 Code](https://github.com/Seattleyrz/contextual-intent) · [📦 Data](https://huggingface.co/datasets/Seattleyrz/CAME-Bench) · [📊 Results JSON](../data/results/came-bench.json) · [📚 Citations: 10](https://openalex.org/W7166846653) |
 | **Related Benchmarks** | [LongMemEval-V2](longmemeval-v2.en.md) · [MemoryArena](memoryarena.en.md) · [SCALE-QA](scale-qa.en.md) · [AMA-Bench](ama-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

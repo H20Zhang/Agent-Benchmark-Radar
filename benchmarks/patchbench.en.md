@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-09-03` |
 | **Core Focus** | An anti-memorization C/C++ vulnerability patching benchmark of 213 off-crash-stack tasks across 32 OSS projects and 16 CWEs, enforcing multi-PoC fuzzing Security Validation and 3-part Semantic Validation to eliminate 1.83x single-PoC inflation. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Debugging and defect repair` · `Multi-language engineering` · `Test generation and verification` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.04075v1) · [💻 Code](https://github.com/ai-sec-lab/PatchBench) · [📊 Results JSON](../data/results/patchbench.json) · [📚 Citations: 6](https://www.semanticscholar.org/paper/6e04e2127d22055f16a99317bd5c3636d3403ad2) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.04075v1) · [💻 Code](https://github.com/ai-sec-lab/PatchBench) · [📊 Results JSON](../data/results/patchbench.json) · [📚 Citations: 6](https://openalex.org/W7208838823) |
 | **Related Benchmarks** | [SWE-bench-Live](swe-bench-live.en.md) · [SWE-Bench Pro V2](swe-bench-pro-v2.en.md) · [SWE-bench Multilingual](swe-bench-multilingual.en.md) · [SecPRBench](secprbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

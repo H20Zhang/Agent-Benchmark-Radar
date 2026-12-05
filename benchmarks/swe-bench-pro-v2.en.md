@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-09-22` |
 | **Core Focus** | Scale AI and Reflection AI's 404-hour human overhaul of SWE-Bench Pro Public (642 clean Py/Go/JS/TS tasks + 51 Hard split; 391 repaired, 89 discarded) with locked-network clean-container re-grading—reaching 99.4% saturation on late-2026 frontier models. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Debugging and defect repair` · `Multi-language engineering` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.24206v2) · [💻 Code](https://github.com/scaleapi/SWE-bench_Pro-os) · [🏆 Leaderboard](https://scale.com/leaderboard/swe_bench_pro_public) · [📊 Results JSON](../data/results/swe-bench-pro-v2.json) · [📚 Citations: 9](https://www.semanticscholar.org/paper/e3743f41775248cd409b0695c79d59e700547b9c) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.24206v2) · [💻 Code](https://github.com/scaleapi/SWE-bench_Pro-os) · [🏆 Leaderboard](https://scale.com/leaderboard/swe_bench_pro_public) · [📊 Results JSON](../data/results/swe-bench-pro-v2.json) · [📚 Citations: 7](https://openalex.org/W7223019374) |
 | **Related Benchmarks** | [PatchBench](patchbench.en.md) · [SWE-bench-Live](swe-bench-live.en.md) · [SWE-bench Multilingual](swe-bench-multilingual.en.md) · [Multi-SWE-bench](multi-swe-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

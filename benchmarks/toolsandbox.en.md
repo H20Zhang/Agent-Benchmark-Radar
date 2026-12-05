@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · ↗ Transition · `2024-08-08` |
 | **Core Focus** | Evaluates conversational LLM tool use over 1,032 stateful scenarios and 34 device/personal-assistant tools with implicit state dependencies, parameter canonicalization, insufficient-information detection, and milestone/minefield DAG trajectory grading. |
 | **Evaluation Facets** | `Function and API calling` · `Policy and rule compliance` · `Multi-turn user collaboration` · `Multi-step API composition` · `Conversation and long histories` · `Databases and tables` · `Execution success` · `Trajectory quality` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2408.04682) · [💻 Code](https://github.com/apple/ToolSandbox) · [📊 Results JSON](../data/results/toolsandbox.json) · [📚 Citations: 447](https://www.semanticscholar.org/paper/7738e909d563d84fbd4ab5cb6aacf62c84fe2ab9) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2408.04682) · [💻 Code](https://github.com/apple/ToolSandbox) · [📊 Results JSON](../data/results/toolsandbox.json) · [📚 Citations: 195](https://openalex.org/W4402387511) |
 | **Related Benchmarks** | [τ-Knowledge](tau-knowledge.en.md) · [τ²-Bench](tau2-bench.en.md) · [CRM-Agent-Bench](crm-agent-bench.en.md) · [Thinkingbox](thinkingbox.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

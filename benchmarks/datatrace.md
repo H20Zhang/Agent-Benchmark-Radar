@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-11-13` |
 | **核心考察** | 在类型化数据血缘图上评测数据代理的证据支撑根因定位，分离根因准确率与证据路径覆盖度以识别无依据的侥幸猜中。 |
 | **评测维度** | `端到端分析` · `数据理解与探索` · `数据工程与 Warehouse` · `数据库与表格` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.18926v1) · [🌐 项目](https://hkustdial.github.io/datatrace/) · [📊 结构化结果 JSON](../data/results/datatrace.json) · [📚 引用 0](https://www.semanticscholar.org/paper/c1ebe56947e1f7e5d4971aff3eefb806679c2127) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.18926v1) · [🌐 项目](https://hkustdial.github.io/datatrace/) · [📊 结构化结果 JSON](../data/results/datatrace.json) · [📚 引用 0](https://openalex.org/W7234845965) |
 | **相关评测** | [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [DAComp](dacomp.md) · [KramaBench](kramabench.md) |
 <!-- BENCHMARK-CARD:END -->
 

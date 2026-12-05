@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-06-24` |
 | **Core Focus** | Evaluates multi-step tool-using agents across 1,106 executable tasks and 4,956 deterministic Python tools spanning sequential, parallel, and mixed workflows under five recoverable tool-environment reliability hazards with exact backend-state and canonical-answer grading. |
 | **Evaluation Facets** | `Function and API calling` · `Multi-step API composition` · `Tool safety and injection defense` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.25819v1) · [💻 Code](https://github.com/Foreverskyou/ToolBench-X) · [📊 Results JSON](../data/results/toolbench-x.json) · [📚 Citations: 17](https://www.semanticscholar.org/paper/b148ad26d43b02426c7a12bbb6fcfeb270ef03c5) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.25819v1) · [💻 Code](https://github.com/Foreverskyou/ToolBench-X) · [📊 Results JSON](../data/results/toolbench-x.json) · [📚 Citations: 19](https://openalex.org/W7165870665) |
 | **Related Benchmarks** | [DynamicMCPBench](dynamicmcpbench.en.md) · [AppWorld](appworld.en.md) · [EnterpriseSim](enterprisesim.en.md) · [MCPEvol-Bench](mcpevol-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

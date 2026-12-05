@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-11-20` |
 | **Core Focus** | A blind scientific data-analysis and statistical-modeling benchmark over CMS Open Data physics events where agents build end-to-end analysis pipelines evaluated offline on 10–40 hidden sealed worlds with injected truths and a strictly proper uncertainty-aware logarithmic scoring rule. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `Statistics and causality` · `Code and research workspaces` · `Answer quality` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.28194v1) · [💻 Code](https://github.com/hep-ex-bench/hep-ex-bench) · [📦 Data](https://huggingface.co/hep-ex-bench) · [🏆 Leaderboard](https://hep-ex-bench.github.io/) · [📊 Results JSON](../data/results/hep-ex-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/e3382365eef9391c85d59f3a2144f859300702c0) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.28194v1) · [💻 Code](https://github.com/hep-ex-bench/hep-ex-bench) · [📦 Data](https://huggingface.co/hep-ex-bench) · [🏆 Leaderboard](https://hep-ex-bench.github.io/) · [📊 Results JSON](../data/results/hep-ex-bench.json) · [📚 Citations: 0](https://openalex.org/W7239419830) |
 | **Related Benchmarks** | [RecurSciBench](recurscibench.en.md) · [DA-Code](da-code.en.md) · [DataSciBench](datascibench.en.md) · [KramaBench](kramabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

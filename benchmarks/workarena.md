@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · ↗ 过渡 (Transition) · `2024-03-12` |
 | **核心考察** | 基于真实 ServiceNow 企业平台的 33 类原子知识工作任务（19,912 个参数化实例），覆盖表单、列表筛选排序、仪表盘与服务目录，并同步推出统一网页智能体框架 BrowserGym。 |
 | **评测维度** | `网页交互执行` · `环境状态核验` · `网页与实时搜索` · `多模态与 GUI` · `执行成功` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2403.07718) · [💻 代码](https://github.com/ServiceNow/WorkArena) · [🌐 项目](https://servicenow.github.io/WorkArena/) · [🏆 榜单](https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard) · [📊 结构化结果 JSON](../data/results/workarena.json) · [📚 引用 482](https://www.semanticscholar.org/paper/fa96417f8766568ba570088513940bbf14e3b356) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2403.07718) · [💻 代码](https://github.com/ServiceNow/WorkArena) · [🌐 项目](https://servicenow.github.io/WorkArena/) · [🏆 榜单](https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard) · [📊 结构化结果 JSON](../data/results/workarena.json) · [📚 引用 584](https://openalex.org/W4392781346) |
 | **相关评测** | [WorkArena++](workarena-plus-plus.md) · [WebArena](webarena.md) · [VisualWebArena](visualwebarena.md) · [OS-Omni](os-omni.md) |
 <!-- BENCHMARK-CARD:END -->
 

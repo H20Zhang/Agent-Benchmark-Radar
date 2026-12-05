@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-01-31` |
 | **核心考察** | Scale AI 构建的 1,000 项跨服务器真实 MCP 工具调用基准（36 台生产 MCP 服务器、220 个工具，含 500 公开 + 500 私有留出题），在不提及工具名的自然语言请求与干扰工具池下以原子声明覆盖率判分。 |
 | **评测维度** | `函数与 API 调用` · `MCP 与多工具编排` · `多步 API 组合编程` · `网页与实时搜索` · `数据库与表格` · `代码与研究仓库` · `多源与异构数据` · `回答质量` · `执行成功` · `轨迹质量` · `效率与成本` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.00933v1) · [💻 代码](https://github.com/scaleapi/mcp-atlas) · [📦 数据](https://huggingface.co/datasets/ScaleAI/MCP-Atlas) · [🏆 榜单](https://scale.com/leaderboard/mcp_atlas) · [📊 结构化结果 JSON](../data/results/mcp-atlas.json) · [📚 引用 70](https://www.semanticscholar.org/paper/ca23c337b804f33f8a11f50edda785b8d6b860fa) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.00933v1) · [💻 代码](https://github.com/scaleapi/mcp-atlas) · [📦 数据](https://huggingface.co/datasets/ScaleAI/MCP-Atlas) · [🏆 榜单](https://scale.com/leaderboard/mcp_atlas) · [📊 结构化结果 JSON](../data/results/mcp-atlas.json) · [📚 引用 95](https://openalex.org/W7127367462) |
 | **相关评测** | [DynamicMCPBench](dynamicmcpbench.md) · [MCP-Bench](mcp-bench.md) · [MCP-Universe](mcp-universe.md) · [MCPEvol-Bench](mcpevol-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

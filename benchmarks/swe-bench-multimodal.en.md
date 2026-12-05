@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · ↗ Transition · `2024-10-04` |
 | **Core Focus** | Evaluates multimodal software engineering agents on 619 real GitHub issues (517 test, 100 dev) containing visual assets across 17 user-facing JavaScript/TypeScript/HTML/CSS repositories spanning UI design, visualization, and web tooling. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Debugging and defect repair` · `Multi-language engineering` · `Code and research workspaces` · `Multimodal and GUI` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2410.03859) · [💻 Code](https://github.com/SWE-bench/SWE-bench) · [📦 Data](https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal) · [🏆 Leaderboard](https://www.swebench.com/) · [📊 Results JSON](../data/results/swe-bench-multimodal.json) · [📚 Citations: 284](https://www.semanticscholar.org/paper/1d59c7a29723aa56271ff0252b79fb378655cf21) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2410.03859) · [💻 Code](https://github.com/SWE-bench/SWE-bench) · [📦 Data](https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal) · [🏆 Leaderboard](https://www.swebench.com/) · [📊 Results JSON](../data/results/swe-bench-multimodal.json) · [📚 Citations: 329](https://openalex.org/W4403322180) |
 | **Related Benchmarks** | [SWE-bench Multilingual](swe-bench-multilingual.en.md) · [PatchBench](patchbench.en.md) · [SWE-bench-Live](swe-bench-live.en.md) · [SWE-Bench Pro V2](swe-bench-pro-v2.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

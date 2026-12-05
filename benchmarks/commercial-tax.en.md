@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-08-17` |
 | **Core Focus** | Retrieval reproducibility audit that binds raw embedder scores to licensing, query formatting, index construction, and deployment cost. |
 | **Evaluation Facets** | `Relevance and recall` · `Trajectory diagnosis` · `Documents and corpora` · `Retrieval quality` · `Efficiency and cost` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.16096) · [💻 Code](https://github.com/Toryx-AI/commercial-tax-multihop-retrieval) · [📦 Data](https://doi.org/10.5281/zenodo.21972866) · [📊 Results JSON](../data/results/commercial-tax.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/dbf7381f90bc0603aa5f16c8e6ebb3c30f5fc8be) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.16096) · [💻 Code](https://github.com/Toryx-AI/commercial-tax-multihop-retrieval) · [📦 Data](https://doi.org/10.5281/zenodo.21972866) · [📊 Results JSON](../data/results/commercial-tax.json) · [📚 Citations: 1](https://openalex.org/W7203715689) |
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [ClaimProbe](claimprobe.en.md) · [CompareDR](comparedr.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🏛️ 基石 (Foundation) · `2024-05-23` |
 | **核心考察** | Google Research 推出的实时 Android 模拟器基石基准，覆盖 20 款真实应用上的 116 类动态参数化任务与 SQLite/文件系统状态验证，已于 2026 年 11 月因多支系统达 100% 饱和正式归档。 |
 | **评测维度** | `移动端 GUI 操控` · `跨应用工作流` · `环境状态核验` · `长程多步界面规划` · `多模态与 GUI` · `执行成功` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2405.14573) · [💻 代码](https://github.com/google-research/android_world) · [🌐 项目](https://google-research.github.io/android_world/) · [🏆 榜单](https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0) · [📊 结构化结果 JSON](../data/results/androidworld.json) · [📚 引用 583](https://www.semanticscholar.org/paper/d1b2eaf7aaebbd3d847272da04be180e35c7b68b) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2405.14573) · [💻 代码](https://github.com/google-research/android_world) · [🌐 项目](https://google-research.github.io/android_world/) · [🏆 榜单](https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0) · [📊 结构化结果 JSON](../data/results/androidworld.json) · [📚 引用 777](https://openalex.org/W4398836283) |
 | **相关评测** | [OS-Omni](os-omni.md) · [AndroidDaily](androiddaily.md) · [OSWorld](osworld.md) · [WebArena](webarena.md) |
 <!-- BENCHMARK-CARD:END -->
 

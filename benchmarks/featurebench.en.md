@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-02-11` |
 | **Core Focus** | An execution-based, continually updatable benchmark for complex end-to-end feature development (L1 incremental and L2 from-scratch) featuring 200 multi-file tasks (avg 790.2 LoC, 15.7 files) and 3,825 Docker environments across 24 Python repos. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Repo-scale engineering and features` · `Code and research workspaces` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.10975v1) · [💻 Code](https://github.com/LiberCoders/FeatureBench) · [🏆 Leaderboard](https://libercoders.github.io/FeatureBench/) · [📊 Results JSON](../data/results/featurebench.json) · [📚 Citations: 58](https://www.semanticscholar.org/paper/3da0ac2c5c9252d3374a9e563ef49be61bd93b44) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.10975v1) · [💻 Code](https://github.com/LiberCoders/FeatureBench) · [🏆 Leaderboard](https://libercoders.github.io/FeatureBench/) · [📊 Results JSON](../data/results/featurebench.json) · [📚 Citations: 62](https://openalex.org/W7128715130) |
 | **Related Benchmarks** | [E2E-SWE](e2e-swe.en.md) · [LSCBench](lscbench.en.md) · [LiveCodeBench](livecodebench.en.md) · [SWE-bench](swe-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

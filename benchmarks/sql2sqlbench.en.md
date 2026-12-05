@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-01` |
 | **Core Focus** | A fine-grained SQL dialect translation benchmark spanning six DBMS dialects via 920 formal TPDL translation points, 1,820 multi-table query pairs, and a three-stage progressive semantic equivalence verification pipeline. |
 | **Evaluation Facets** | `Text-to-SQL` · `Data engineering and warehouses` · `Databases and tables` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.00785v1) · [💻 Code](https://github.com/TsinghuaDatabaseGroup/SQL2SQLBench) · [📊 Results JSON](../data/results/sql2sqlbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/fa90fb5879d28e7f8e6b93f6f1bc98c88d667941) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.00785v1) · [💻 Code](https://github.com/TsinghuaDatabaseGroup/SQL2SQLBench) · [📊 Results JSON](../data/results/sql2sqlbench.json) · [📚 Citations: 0](https://openalex.org/W7242085231) |
 | **Related Benchmarks** | [Agent Blast Radius](agent-blast-radius.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [WikiSQL](wikisql.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

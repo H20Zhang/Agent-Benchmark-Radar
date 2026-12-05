@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🧩 Precursor · `2021-08-16` |
 | **Core Focus** | Crowd-sourced benchmark of 974 entry-level Python programming tasks pairing short natural-language descriptions with three assertion test cases, evaluating few-shot and fine-tuned program synthesis alongside interactive refinement. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Code and research workspaces` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2108.07732) · [💻 Code](https://github.com/google-research/google-research/tree/master/mbpp) · [🏆 Leaderboard](https://evalplus.github.io/leaderboard.html) · [📊 Results JSON](../data/results/mbpp.json) · [📚 Citations: 5,264](https://www.semanticscholar.org/paper/a38e0f993e4805ba8a9beae4c275c91ffcec01df) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2108.07732) · [💻 Code](https://github.com/google-research/google-research/tree/master/mbpp) · [🏆 Leaderboard](https://evalplus.github.io/leaderboard.html) · [📊 Results JSON](../data/results/mbpp.json) · [📚 Citations: 6,047](https://openalex.org/W3195140297) |
 | **Related Benchmarks** | [HumanEval](humaneval.en.md) · [LiveCodeBench](livecodebench.en.md) · [E2E-SWE](e2e-swe.en.md) · [FeatureBench](featurebench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

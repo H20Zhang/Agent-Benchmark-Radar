@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-02-06†` |
 | **核心考察** | 考察真实信息需求下的搜索规划、纵向推理、横向汇总和结构化作答。 |
 | **评测维度** | `推理密集检索` · `迭代式搜索` · `实时与变化语料` · `轨迹诊断` · `网页与实时搜索` · `数据库与表格` · `多源与异构数据` · `回答质量` · `轨迹质量` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.08543) · [💻 代码](https://github.com/RUC-NLPIR/GISA) · [📦 数据](https://huggingface.co/datasets/RUC-NLPIR/GISA) · [📊 结构化结果 JSON](../data/results/gisa.json) · [📚 引用 7](https://www.semanticscholar.org/paper/85dbc02766ab1e47b63a4422e5392694fe31e49f) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.08543) · [💻 代码](https://github.com/RUC-NLPIR/GISA) · [📦 数据](https://huggingface.co/datasets/RUC-NLPIR/GISA) · [📊 结构化结果 JSON](../data/results/gisa.json) · [📚 引用 11](https://openalex.org/W7128510489) |
 | **相关评测** | [MERRIN](merrin.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [W2T-Bench](w2t-bench.md) · [MC-Search](mc-search.md) |
 <!-- BENCHMARK-CARD:END -->
 

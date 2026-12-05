@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · ↗ Transition · `2025-04-02` |
 | **Core Focus** | Live-web evolution of Mind2Web comprising 300 audited, non-CAPTCHA tasks across 136 popular real websites (Easy/Medium/Hard) paired with independent human verification and the WebJudge key-screenshot auto-evaluator. |
 | **Evaluation Facets** | `Web action execution` · `Visual grounding and element localization` · `Dynamic UI and safety robustness` · `Long-horizon UI planning` · `Web and live search` · `Multimodal and GUI` · `Answer quality` · `Execution success` · `Efficiency and cost` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2504.01382) · [💻 Code](https://github.com/OSU-NLP-Group/Online-Mind2Web) · [📦 Data](https://huggingface.co/datasets/osunlp/Online-Mind2Web) · [🏆 Leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) · [📊 Results JSON](../data/results/online-mind2web.json) · [📚 Citations: 224](https://www.semanticscholar.org/paper/e17d67990721add9597890e777cb337ef9a20973) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2504.01382) · [💻 Code](https://github.com/OSU-NLP-Group/Online-Mind2Web) · [📦 Data](https://huggingface.co/datasets/osunlp/Online-Mind2Web) · [🏆 Leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) · [📊 Results JSON](../data/results/online-mind2web.json) · [📚 Citations: 228](https://openalex.org/W4417233452) |
 | **Related Benchmarks** | [Odysseys](odysseys.en.md) · [WebVoyager](webvoyager.en.md) · [CAP](cap.en.md) · [VisualWebArena](visualwebarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

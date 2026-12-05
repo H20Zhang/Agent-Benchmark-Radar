@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🧩 Precursor · `2021-07-07` |
 | **Core Focus** | Evaluates functional correctness of standalone Python function synthesis from docstrings across 164 hand-written problems using sandboxed unit-test execution and the unbiased pass@k estimator. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Code and research workspaces` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2107.03374) · [💻 Code](https://github.com/openai/human-eval) · [🏆 Leaderboard](https://evalplus.github.io/leaderboard.html) · [📊 Results JSON](../data/results/humaneval.json) · [📚 Citations: 13,233](https://www.semanticscholar.org/paper/acbdbf49f9bc3f151b93d9ca9a06009f4f6eb269) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2107.03374) · [💻 Code](https://github.com/openai/human-eval) · [🏆 Leaderboard](https://evalplus.github.io/leaderboard.html) · [📊 Results JSON](../data/results/humaneval.json) · [📚 Citations: 16,132](https://openalex.org/W3177813494) |
 | **Related Benchmarks** | [MBPP](mbpp.en.md) · [LiveCodeBench](livecodebench.en.md) · [E2E-SWE](e2e-swe.en.md) · [FeatureBench](featurebench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

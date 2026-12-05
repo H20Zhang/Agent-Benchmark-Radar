@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🧩 Precursor · `2023-07-31` |
 | **Core Focus** | Evaluates multi-step real-world REST API tool selection, retrieval, and execution across 16,464 RapidAPI endpoints in 49 categories using ChatGPT-based ToolEval Pass Rate and Win Rate. |
 | **Evaluation Facets** | `Function and API calling` · `Multi-step API composition` · `Web and live search` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Trajectory quality` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2307.16789) · [💻 Code](https://github.com/OpenBMB/ToolBench) · [📊 Results JSON](../data/results/toolbench.json) · [📚 Citations: 2,758](https://www.semanticscholar.org/paper/0bfc804e31eecfd77f45e4ee7f4d629fffdcd628) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2307.16789) · [💻 Code](https://github.com/OpenBMB/ToolBench) · [📊 Results JSON](../data/results/toolbench.json) · [📚 Citations: 2,886](https://openalex.org/W4385474529) |
 | **Related Benchmarks** | [MCP-Atlas](mcp-atlas.en.md) · [ComplexFuncBench](complexfuncbench.en.md) · [MCP-Bench](mcp-bench.en.md) · [DynamicMCPBench](dynamicmcpbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

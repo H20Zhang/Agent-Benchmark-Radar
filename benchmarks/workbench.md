@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · ↗ 过渡 (Transition) · `2024-05-01` |
 | **核心考察** | 在涵盖邮件、日历、网站分析、CRM 与项目管理的 5 数据库 26 工具职场沙箱中构造 690 项任务，以结果导向的数据库终态对比与副作用率评测智能体。 |
 | **评测维度** | `函数与 API 调用` · `企业业务流与 CRM` · `职场办公自动化` · `数据库与表格` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2405.00823) · [💻 代码](https://github.com/olly-styles/WorkBench) · [📊 结构化结果 JSON](../data/results/workbench.json) · [📚 引用 75](https://www.semanticscholar.org/paper/4c6fd0ef6ff1acb313f208a98d80f454a8317234) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2405.00823) · [💻 代码](https://github.com/olly-styles/WorkBench) · [📊 结构化结果 JSON](../data/results/workbench.json) · [📚 引用 86](https://openalex.org/W4396653533) |
 | **相关评测** | [CRMArena](crmarena.md) · [AgentDojo](agentdojo.md) · [AppWorld](appworld.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) |
 <!-- BENCHMARK-CARD:END -->
 
