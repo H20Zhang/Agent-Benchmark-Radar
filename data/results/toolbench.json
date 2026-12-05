@@ -1,0 +1,307 @@
+{
+  "benchmark_id": "toolbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-14",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 ToolLLM 原文表 4（6 组测试子集 I1-Inst/Tool/Cat、I2-Inst/Cat、I3-Inst 的平均 Pass Rate 与相对 ChatGPT-ReACT 的 Win Rate，ToolEval ChatGPT 裁判）。除 ToolLLaMA + DFSDT-Retriever 外其余行均使用 Oracle API 候选集合。",
+    "en": "Extracted verbatim from ToolLLM Table 4 (average Pass Rate and Win Rate vs. ChatGPT-ReACT across 6 splits I1-Inst/Tool/Cat, I2-Inst/Cat, I3-Inst via ChatGPT ToolEval). All rows except ToolLLaMA + DFSDT-Retriever receive oracle candidate APIs."
+  },
+  "tracks": [
+    {
+      "track_id": "paper-table4-avg-pass-rate",
+      "primary": true,
+      "label": {
+        "zh": "表 4 · 6 组泛化测试平均通过率 (%)",
+        "en": "Table 4 · 6-Split Average Pass Rate (%)"
+      },
+      "task": "Multi-step real-world RapidAPI REST tool invocation across single-tool (I1), intra-category multi-tool (I2), and intra-collection cross-category (I3) instructions.",
+      "split": "6 test splits average (I1-Inst, I1-Tool, I1-Cat, I2-Inst, I2-Cat, I3-Inst)",
+      "protocol_version": "arXiv:2307.16789 · Table 4 (ToolEval Pass Rate)",
+      "metric": {
+        "id": "avg-pass-rate",
+        "family": "task-success",
+        "label": "Average Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 4：在 6 组 RapidAPI 泛化子集上采用 ToolEval（ChatGPT 裁判）评测平均通过率（%）；ReACT 为单路径执行，DFSDT 为深度优先决策树搜索。",
+        "en": "Table 4: Average Pass Rate (%) across 6 RapidAPI generalization splits graded by ChatGPT-based ToolEval; ReACT uses single-path execution while DFSDT uses depth-first search decision trees."
+      },
+      "comparability_notes": {
+        "zh": "DFSDT 消耗显著高于 ReACT 的搜索步数；ToolLLaMA + DFSDT-Retriever 采用神经检索器选 API 而非 Oracle API。",
+        "en": "DFSDT uses substantially more search steps than ReACT; ToolLLaMA + DFSDT-Retriever uses a neural API retriever rather than oracle candidate APIs."
+      },
+      "entries": [
+        {
+          "id": "gpt4-dfsdt",
+          "method": "DFSDT",
+          "model": "GPT-4",
+          "score": 71.1,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "DFSDT"
+        },
+        {
+          "id": "toolllama-dfsdt-retriever",
+          "method": "DFSDT-Retriever",
+          "model": "ToolLLaMA-2-7B",
+          "score": 67.3,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "toolllama-2-7b",
+          "method_name": "DFSDT-Retriever"
+        },
+        {
+          "id": "toolllama-dfsdt",
+          "method": "DFSDT",
+          "model": "ToolLLaMA-2-7B",
+          "score": 66.7,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "toolllama-2-7b",
+          "method_name": "DFSDT"
+        },
+        {
+          "id": "chatgpt-dfsdt",
+          "method": "DFSDT",
+          "model": "ChatGPT (GPT-3.5-Turbo)",
+          "score": 64.8,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "DFSDT"
+        },
+        {
+          "id": "gpt4-react",
+          "method": "ReACT",
+          "model": "GPT-4",
+          "score": 57.2,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "ReACT"
+        },
+        {
+          "id": "davinci003-dfsdt",
+          "method": "DFSDT",
+          "model": "Text-Davinci-003",
+          "score": 43.1,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "text-davinci-003",
+          "method_name": "DFSDT"
+        },
+        {
+          "id": "chatgpt-react",
+          "method": "ReACT",
+          "model": "ChatGPT (GPT-3.5-Turbo)",
+          "score": 40.2,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "ReACT"
+        },
+        {
+          "id": "toolllama-react",
+          "method": "ReACT",
+          "model": "ToolLLaMA-2-7B",
+          "score": 29.0,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "toolllama-2-7b",
+          "method_name": "ReACT"
+        },
+        {
+          "id": "claude2-dfsdt",
+          "method": "DFSDT",
+          "model": "Claude-2",
+          "score": 22.6,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-2",
+          "method_name": "DFSDT"
+        },
+        {
+          "id": "davinci003-react",
+          "method": "ReACT",
+          "model": "Text-Davinci-003",
+          "score": 16.5,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "text-davinci-003",
+          "method_name": "ReACT"
+        },
+        {
+          "id": "claude2-react",
+          "method": "ReACT",
+          "model": "Claude-2",
+          "score": 6.8,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-2",
+          "method_name": "ReACT"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table4-avg-win-rate",
+      "primary": false,
+      "label": {
+        "zh": "表 4 · 相对 ChatGPT-ReACT 平均胜率 (%)",
+        "en": "Table 4 · Average Win Rate vs. ChatGPT-ReACT (%)"
+      },
+      "task": "Pairwise preference win rate judged by ChatGPT ToolEval against ChatGPT-ReACT reference trajectories.",
+      "split": "6 test splits average (I1-Inst, I1-Tool, I1-Cat, I2-Inst, I2-Cat, I3-Inst)",
+      "protocol_version": "arXiv:2307.16789 · Table 4 (ToolEval Win Rate)",
+      "metric": {
+        "id": "avg-win-rate",
+        "family": "win-rate",
+        "label": "Average Win Rate vs. ChatGPT-ReACT (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 4：与 ChatGPT-ReACT 路径成对比较的平均胜率（%，>50% 表示优于基线）。",
+        "en": "Table 4: Pairwise average win rate (%) against ChatGPT-ReACT (>50% outperforms baseline)."
+      },
+      "comparability_notes": {
+        "zh": "成对胜率反映相对偏好而非绝对可执行正确性，不应与 Pass Rate 混排。",
+        "en": "Pairwise win rate reflects relative preference rather than absolute completion and must not be pooled with Pass Rate."
+      },
+      "entries": [
+        {
+          "id": "win-gpt4-dfsdt",
+          "method": "DFSDT",
+          "model": "GPT-4",
+          "score": 70.4,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Win)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "DFSDT"
+        },
+        {
+          "id": "win-gpt4-react",
+          "method": "ReACT",
+          "model": "GPT-4",
+          "score": 64.4,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Win)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "ReACT"
+        },
+        {
+          "id": "win-chatgpt-dfsdt",
+          "method": "DFSDT",
+          "model": "ChatGPT (GPT-3.5-Turbo)",
+          "score": 64.3,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Win)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "DFSDT"
+        },
+        {
+          "id": "win-toolllama-dfsdt-retriever",
+          "method": "DFSDT-Retriever",
+          "model": "ToolLLaMA-2-7B",
+          "score": 63.1,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Win)",
+          "source_kind": "benchmark-paper",
+          "model_id": "toolllama-2-7b",
+          "method_name": "DFSDT-Retriever"
+        },
+        {
+          "id": "win-toolllama-dfsdt",
+          "method": "DFSDT",
+          "model": "ToolLLaMA-2-7B",
+          "score": 60.0,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Win)",
+          "source_kind": "benchmark-paper",
+          "model_id": "toolllama-2-7b",
+          "method_name": "DFSDT"
+        },
+        {
+          "id": "win-toolllama-react",
+          "method": "ReACT",
+          "model": "ToolLLaMA-2-7B",
+          "score": 47.0,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Win)",
+          "source_kind": "benchmark-paper",
+          "model_id": "toolllama-2-7b",
+          "method_name": "ReACT"
+        },
+        {
+          "id": "win-davinci003-dfsdt",
+          "method": "DFSDT",
+          "model": "Text-Davinci-003",
+          "score": 46.3,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Win)",
+          "source_kind": "benchmark-paper",
+          "model_id": "text-davinci-003",
+          "method_name": "DFSDT"
+        },
+        {
+          "id": "win-claude2-dfsdt",
+          "method": "DFSDT",
+          "model": "Claude-2",
+          "score": 43.5,
+          "date": "2023-07-31",
+          "source": "https://arxiv.org/html/2307.16789",
+          "source_locator": "Table 4 (Average Win)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-2",
+          "method_name": "DFSDT"
+        }
+      ]
+    }
+  ]
+}

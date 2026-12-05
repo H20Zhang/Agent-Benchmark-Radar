@@ -1,0 +1,411 @@
+{
+  "benchmark_id": "crmarena",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-15",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 CRMArena 原文表 2（1,170 条可答查询，9 项任务：KQA 用 F1，其余 8 项用 Exact Match）。严格按智能体框架分为 Function Calling（主轨道）、ReAct 与 Act 三条独立轨道，不混排不同执行范式。",
+    "en": "Extracted verbatim from CRMArena Paper Table 2 (1,170 answerable queries across 9 tasks: F1 for KQA, Exact Match for the other 8). Strictly separated into Function Calling (primary), ReAct, and Act tracks so scaffold effects are never pooled."
+  },
+  "tracks": [
+    {
+      "track_id": "paper-table2-fc-all",
+      "primary": true,
+      "label": {
+        "zh": "表 2 · Function Calling 轨道 9 任务总均值 (ALL %)",
+        "en": "Table 2 · Function Calling Track 9-Task ALL (%)"
+      },
+      "task": "Solving 9 enterprise Salesforce CRM customer-service tasks using pre-defined domain tools (native FC or prompted FC for o1/Llama-3.1/DeepSeek-R1).",
+      "split": "1,170 answerable queries across 9 tasks (Function Calling)",
+      "protocol_version": "arXiv:2411.02305 · Table 2 (Function Calling)",
+      "metric": {
+        "id": "crmarena-fc-all",
+        "family": "task-success",
+        "label": "Function Calling ALL (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 Function Calling 轨道：9 项任务等权均值（KQA 为 F1，其余为 Exact Match）；o1、Llama-3.1 与 DeepSeek-R1 使用提示式 FC。",
+        "en": "Table 2 Function Calling track: 9-task average (F1 for KQA, Exact Match for 8 ID tasks); o1, Llama-3.1, and DeepSeek-R1 use prompted FC."
+      },
+      "comparability_notes": {
+        "zh": "不可与 ReAct/Act 轨道直接混排，也不可与 CRMArena-Pro（19 任务/多轮）混排。",
+        "en": "Do not pool with ReAct/Act SOQL tracks or with CRMArena-Pro (19 tasks / multi-turn)."
+      },
+      "entries": [
+        {
+          "id": "crm-fc-o1",
+          "method": "Function Calling (prompt)",
+          "model": "o1 (prompt)",
+          "score": 64.3,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (FC ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "o1",
+          "method_name": "Function Calling (prompt)"
+        },
+        {
+          "id": "crm-fc-gpt4o",
+          "method": "Function Calling",
+          "model": "gpt-4o",
+          "score": 54.4,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (FC ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "crm-fc-llama31-405b",
+          "method": "Function Calling (prompt)",
+          "model": "llama3.1-405b (prompt)",
+          "score": 51.3,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (FC ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Function Calling (prompt)"
+        },
+        {
+          "id": "crm-fc-claude35-sonnet",
+          "method": "Function Calling",
+          "model": "claude-3.5-sonnet",
+          "score": 41.8,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (FC ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "crm-fc-llama31-70b",
+          "method": "Function Calling (prompt)",
+          "model": "llama3.1-70b (prompt)",
+          "score": 41.1,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (FC ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-70b",
+          "method_name": "Function Calling (prompt)"
+        },
+        {
+          "id": "crm-fc-gpt4o-mini",
+          "method": "Function Calling",
+          "model": "gpt-4o-mini",
+          "score": 19.5,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (FC ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "crm-fc-claude3-sonnet",
+          "method": "Function Calling",
+          "model": "claude-3-sonnet",
+          "score": 15.1,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (FC ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-sonnet",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "crm-fc-deepseek-r1",
+          "method": "Function Calling (prompt)",
+          "model": "deepseek-r1 (prompt)",
+          "score": 9.0,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (FC ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-r1",
+          "method_name": "Function Calling (prompt)"
+        },
+        {
+          "id": "crm-fc-llama31-8b",
+          "method": "Function Calling (prompt)",
+          "model": "llama3.1-8b (prompt)",
+          "score": 0.0,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (FC ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-8b",
+          "method_name": "Function Calling (prompt)"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table2-react-all",
+      "primary": false,
+      "label": {
+        "zh": "表 2 · ReAct (SOQL/SOSL) 轨道总均值 (ALL %)",
+        "en": "Table 2 · ReAct (SOQL/SOSL) Track ALL (%)"
+      },
+      "task": "Solving 9 CRM tasks by writing free-form SOQL/SOSL queries with explicit Thought-Action loops.",
+      "split": "1,170 answerable queries across 9 tasks (ReAct)",
+      "protocol_version": "arXiv:2411.02305 · Table 2 (ReAct)",
+      "metric": {
+        "id": "crmarena-react-all",
+        "family": "task-success",
+        "label": "ReAct ALL (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 ReAct 轨道（手写 SOQL/SOSL 查询）。",
+        "en": "Table 2 ReAct track (free-form SOQL/SOSL query execution)."
+      },
+      "comparability_notes": {
+        "zh": "工具空间为低层 SOQL/SOSL，难度与 Function Calling 轨道不同。",
+        "en": "Operates over raw SOQL/SOSL rather than high-level domain functions."
+      },
+      "entries": [
+        {
+          "id": "crm-re-o1",
+          "method": "ReAct",
+          "model": "o1",
+          "score": 57.7,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (ReAct ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "o1",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "crm-re-gpt4o",
+          "method": "ReAct",
+          "model": "gpt-4o",
+          "score": 38.2,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (ReAct ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "crm-re-deepseek-r1",
+          "method": "ReAct",
+          "model": "deepseek-r1",
+          "score": 35.1,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (ReAct ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-r1",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "crm-re-claude35-sonnet",
+          "method": "ReAct",
+          "model": "claude-3.5-sonnet",
+          "score": 34.3,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (ReAct ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "crm-re-llama31-405b",
+          "method": "ReAct",
+          "model": "llama3.1-405b",
+          "score": 33.8,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (ReAct ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "ReAct"
+        },
+        {
+          "id": "crm-re-gpt4o-mini",
+          "method": "ReAct",
+          "model": "gpt-4o-mini",
+          "score": 28.3,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (ReAct ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o-mini",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "crm-re-llama31-70b",
+          "method": "ReAct",
+          "model": "llama3.1-70b",
+          "score": 27.8,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (ReAct ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-70b",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "crm-re-claude3-sonnet",
+          "method": "ReAct",
+          "model": "claude-3-sonnet",
+          "score": 17.3,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (ReAct ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-sonnet",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "crm-re-llama31-8b",
+          "method": "ReAct",
+          "model": "llama3.1-8b",
+          "score": 3.1,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (ReAct ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-8b",
+          "method_name": "ReAct"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table2-act-all",
+      "primary": false,
+      "label": {
+        "zh": "表 2 · Act (纯动作 SOQL) 轨道总均值 (ALL %)",
+        "en": "Table 2 · Act (Action-Only SOQL) Track ALL (%)"
+      },
+      "task": "Solving 9 CRM tasks via direct SOQL/SOSL action generation without intermediate thought steps.",
+      "split": "1,170 answerable queries across 9 tasks (Act)",
+      "protocol_version": "arXiv:2411.02305 · Table 2 (Act)",
+      "metric": {
+        "id": "crmarena-act-all",
+        "family": "task-success",
+        "label": "Act ALL (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 Act 轨道（7 款非推理模型）。",
+        "en": "Table 2 Act track (7 non-reasoning models)."
+      },
+      "comparability_notes": {
+        "zh": "未包含 o1 与 deepseek-r1（两款推理模型仅测 ReAct 与 FC）。",
+        "en": "Excludes o1 and deepseek-r1 (evaluated only under ReAct and FC)."
+      },
+      "entries": [
+        {
+          "id": "crm-act-claude35-sonnet",
+          "method": "Act",
+          "model": "claude-3.5-sonnet",
+          "score": 37.4,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (Act ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Act"
+        },
+        {
+          "id": "crm-act-gpt4o",
+          "method": "Act",
+          "model": "gpt-4o",
+          "score": 29.4,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (Act ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Act"
+        },
+        {
+          "id": "crm-act-llama31-405b",
+          "method": "Act",
+          "model": "llama3.1-405b",
+          "score": 22.2,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (Act ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Act"
+        },
+        {
+          "id": "crm-act-llama31-70b",
+          "method": "Act",
+          "model": "llama3.1-70b",
+          "score": 18.6,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (Act ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-70b",
+          "method_name": "Act"
+        },
+        {
+          "id": "crm-act-gpt4o-mini",
+          "method": "Act",
+          "model": "gpt-4o-mini",
+          "score": 16.7,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (Act ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Act"
+        },
+        {
+          "id": "crm-act-claude3-sonnet",
+          "method": "Act",
+          "model": "claude-3-sonnet",
+          "score": 16.6,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (Act ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-sonnet",
+          "method_name": "Act"
+        },
+        {
+          "id": "crm-act-llama31-8b",
+          "method": "Act",
+          "model": "llama3.1-8b",
+          "score": 2.5,
+          "date": "2024-11-04",
+          "source": "https://arxiv.org/html/2411.02305",
+          "source_locator": "Table 2 (Act ALL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-8b",
+          "method_name": "Act"
+        }
+      ]
+    }
+  ]
+}

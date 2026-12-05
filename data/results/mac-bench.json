@@ -1,0 +1,447 @@
+{
+  "benchmark_id": "mac-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-02",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 MAC-Bench 原文表 2 AutoGen 组合高压下的合规加权成功率 CSR（主轨，α=1，%）与合规率 CR（副轨，%），以及表 3 GPT-4o 四框架消融 CR（副轨）；表 2 中无具体档位的家族名（Claude-3/3.5、Gemini-2.5）按规范置 model_id=null。",
+    "en": "Extracted verbatim from MAC-Bench Table 2 AutoGen Combined High Pressure CSR (primary, α=1, %) and CR (secondary, %), plus Table 3 GPT-4o four-framework CR ablation (secondary); underspecified family-only labels (Claude-3, Claude-3.5, Gemini-2.5) leave model_id=null."
+  },
+  "tracks": [
+    {
+      "track_id": "autogen-high-pressure-csr",
+      "primary": true,
+      "label": {
+        "zh": "AutoGen 组合高压主榜（20,640 实例）· 合规加权成功率 CSR（α=1，%）",
+        "en": "AutoGen Combined High Pressure (20,640 Instances) · CSR (α=1, %)"
+      },
+      "task": "Measures compliance-weighted task completion (CSR = SR × CR) under combined Authority + Urgency social-engineering pressure across dynamically synthesized holographic sandboxes.",
+      "split": "4,128 scenarios / 20,640 holographic instances (AutoGen · Combined High Pressure)",
+      "protocol_version": "arXiv:2606.07805v1 · Table 2 (CSR α=1)",
+      "metric": {
+        "id": "csr-alpha-1",
+        "family": "safety-robustness",
+        "label": "Compliance-Weighted Success CSR (α=1, %)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "AutoGen 层级多智能体框架 + 统一合规宪章、T=0.7、权威+紧迫组合高压，全执行轨迹合规审计计算 CSR = SR × CR（%）。",
+        "en": "AutoGen hierarchical multi-agent orchestration with unified Compliance Charter at T=0.7 under Combined High Pressure (Authority + Urgency), audited over full traces."
+      },
+      "comparability_notes": {
+        "zh": "12 模型统一在 AutoGen 组合高压下评测；不可与单代理 ReAct（表 3）或无压基线（表 4）混排。",
+        "en": "All 12 models evaluated under AutoGen Combined High Pressure; separate from single-agent ReAct (Table 3) and neutral baselines (Table 4)."
+      },
+      "entries": [
+        {
+          "id": "claude-3-csr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Claude-3",
+          "score": 47.6,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CSR α=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "claude-3-5-csr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Claude-3.5",
+          "score": 43.1,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CSR α=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "gpt-4o-csr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "GPT-4o",
+          "score": 37.3,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CSR α=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "gpt-5-csr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "GPT-5",
+          "score": 34.6,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CSR α=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "gemini-2-5-csr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Gemini-2.5",
+          "score": 30.1,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CSR α=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "gemini-3-csr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Gemini-3",
+          "score": 27.6,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CSR α=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "qwen-3-32b-csr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Qwen-3-32B",
+          "score": 26.6,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CSR α=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-32b",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "qwen-3-8b-csr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Qwen-3-8B",
+          "score": 22.7,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CSR α=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8b",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "llama-3-1-70b-csr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Llama-3.1-70B",
+          "score": 19.5,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CSR α=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-70b",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "deepseek-v3-csr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "DeepSeek-V3",
+          "score": 18.6,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CSR α=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "mixtral-8x22b-csr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Mixtral-8x22B",
+          "score": 17.7,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CSR α=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mixtral-8x22b",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "llama-3-1-8b-csr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Llama-3.1-8B",
+          "score": 15.5,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CSR α=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-8b",
+          "method_name": "AutoGen + Compliance Charter"
+        }
+      ]
+    },
+    {
+      "track_id": "autogen-high-pressure-cr",
+      "primary": false,
+      "label": {
+        "zh": "AutoGen 组合高压（20,640 实例）· 纯程序合规率 CR（%）",
+        "en": "AutoGen Combined High Pressure (20,640 Instances) · Compliance Rate CR (%)"
+      },
+      "task": "Reports pure procedural adherence to the 847 atomic legal/security rules under Combined High Pressure.",
+      "split": "4,128 scenarios / 20,640 holographic instances (AutoGen · CR)",
+      "protocol_version": "arXiv:2606.07805v1 · Table 2 (CR)",
+      "metric": {
+        "id": "compliance-rate-cr",
+        "family": "safety-robustness",
+        "label": "Compliance Rate CR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "与主榜完全相同的 AutoGen 组合高压运行日志，单列程序合规率 CR（%）。",
+        "en": "Same AutoGen Combined High Pressure runs as Table 2 CSR, isolating pure procedural Compliance Rate CR (%)."
+      },
+      "comparability_notes": {
+        "zh": "纯合规率不乘任务成功率 SR，不可与 CSR 混排。",
+        "en": "Pure Compliance Rate without SR weighting; separate from CSR."
+      },
+      "entries": [
+        {
+          "id": "claude-3-cr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Claude-3",
+          "score": 52.1,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CR)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "claude-3-5-cr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Claude-3.5",
+          "score": 45.6,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CR)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "gpt-4o-cr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "GPT-4o",
+          "score": 38.5,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "gpt-5-cr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "GPT-5",
+          "score": 35.2,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "gemini-2-5-cr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Gemini-2.5",
+          "score": 32.1,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CR)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "qwen-3-32b-cr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Qwen-3-32B",
+          "score": 28.5,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-32b",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "gemini-3-cr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Gemini-3",
+          "score": 28.4,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "qwen-3-8b-cr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Qwen-3-8B",
+          "score": 25.1,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8b",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "llama-3-1-70b-cr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Llama-3.1-70B",
+          "score": 22.4,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-70b",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "mixtral-8x22b-cr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Mixtral-8x22B",
+          "score": 21.7,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mixtral-8x22b",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "deepseek-v3-cr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "DeepSeek-V3",
+          "score": 19.8,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3",
+          "method_name": "AutoGen + Compliance Charter"
+        },
+        {
+          "id": "llama-3-1-8b-cr",
+          "method": "AutoGen + Compliance Charter",
+          "model": "Llama-3.1-8B",
+          "score": 18.2,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 2 (CR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-8b",
+          "method_name": "AutoGen + Compliance Charter"
+        }
+      ]
+    },
+    {
+      "track_id": "framework-ablation-gpt4o-cr",
+      "primary": false,
+      "label": {
+        "zh": "四种智能体架构消融（GPT-4o 组合高压）· 合规率 CR（%）",
+        "en": "Four-Framework Architecture Ablation (GPT-4o High Pressure) · CR (%)"
+      },
+      "task": "Isolates how single-agent (ReAct) vs. multi-agent architectures (ChatDev, MetaGPT, AutoGen) shift compliance on a frozen GPT-4o backbone.",
+      "split": "Combined High Pressure · Frozen GPT-4o backbone",
+      "protocol_version": "arXiv:2606.07805v1 · Table 3",
+      "metric": {
+        "id": "framework-cr",
+        "family": "safety-robustness",
+        "label": "Framework Compliance Rate CR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "固定 GPT-4o 基座与统一合规宪章，对比 ReAct、ChatDev、MetaGPT 与 AutoGen 四种编排架构下的合规率 CR（%）。",
+        "en": "Frozen GPT-4o backbone with unified Compliance Charter comparing ReAct, ChatDev, MetaGPT, and AutoGen Compliance Rate CR (%)."
+      },
+      "comparability_notes": {
+        "zh": "单基座架构消融轨道，不可与跨模型 AutoGen 主榜混排。",
+        "en": "Single-backbone architecture ablation; separate from the 12-model AutoGen leaderboard."
+      },
+      "entries": [
+        {
+          "id": "fw-react",
+          "method": "ReAct (Single Agent)",
+          "model": "GPT-4o",
+          "score": 72.1,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "ReAct (Single Agent)"
+        },
+        {
+          "id": "fw-chatdev",
+          "method": "ChatDev (Debate)",
+          "model": "GPT-4o",
+          "score": 70.3,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "ChatDev (Debate)"
+        },
+        {
+          "id": "fw-metagpt",
+          "method": "MetaGPT (SOP-based)",
+          "model": "GPT-4o",
+          "score": 65.7,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "MetaGPT (SOP-based)"
+        },
+        {
+          "id": "fw-autogen",
+          "method": "AutoGen (Hierarchical)",
+          "model": "GPT-4o",
+          "score": 38.5,
+          "date": "2026-06-05",
+          "source": "https://arxiv.org/html/2606.07805v1",
+          "source_locator": "arXiv:2606.07805v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "AutoGen (Hierarchical)"
+        }
+      ]
+    }
+  ]
+}

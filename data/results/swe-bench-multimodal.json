@@ -1,0 +1,247 @@
+{
+  "benchmark_id": "swe-bench-multimodal",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-19",
+  "extraction_source": "swebench-official-leaderboards-json",
+  "comparability_notes": {
+    "zh": "主轨道直接提取自官方 swebench.com Multimodal 实时榜单（517 道测试题，单次尝试）；原论文表 3（2024-10）五套初始基线保留于独立辅助轨道。",
+    "en": "Primary track captures official swebench.com Multimodal live leaderboard entries (517 test tasks, single attempt); original Paper Table 3 baselines are preserved on a secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "swebench-multimodal-live",
+      "primary": true,
+      "label": {
+        "zh": "官方 Multimodal 榜单（517 测试题）· 解决率（%）",
+        "en": "Official Multimodal Leaderboard (517 test tasks) · % Resolved"
+      },
+      "task": "Multimodal frontend JavaScript/TypeScript GitHub issue resolution across 517 test instances from 12 visual software repositories.",
+      "split": "Test split (517 instances across 12 JS repositories, Attempts=1)",
+      "protocol_version": "swebench.com Multimodal Leaderboard (leaderboards.json)",
+      "metric": {
+        "id": "multimodal-resolved",
+        "family": "task-success",
+        "label": "% Resolved",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方 swebench.com Multimodal 榜单，517 道含视觉截图/图表的前端 JS 测试实例（单次尝试）；部分系统集成视觉浏览器复现工具。",
+        "en": "Official swebench.com Multimodal leaderboard across 517 visual frontend JS test instances (single attempt); systems vary in visual/browser tooling."
+      },
+      "entries": [
+        {
+          "id": "sbm-guirepair-o3",
+          "method": "GUIRepair + o3",
+          "model": "o3",
+          "score": 35.98,
+          "date": "2025-07-01",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multimodal Leaderboard (n=517, checked)",
+          "model_id": "o3",
+          "method_name": "GUIRepair",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbm-codefuse-o3",
+          "method": "Codefuse_Pycfuse_SVR + o3",
+          "model": "o3",
+          "score": 35.98,
+          "date": "2025-11-17",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multimodal Leaderboard (n=517, checked)",
+          "model_id": "o3",
+          "method_name": "Codefuse_Pycfuse_SVR",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbm-refact-c4s",
+          "method": "Refact.ai Agent + Claude 4 Sonnet",
+          "model": "Claude 4 Sonnet",
+          "score": 35.59,
+          "date": "2025-06-11",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multimodal Leaderboard (n=517)",
+          "model_id": "claude-sonnet-4",
+          "method_name": "Refact.ai Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbm-ohversa-c4s",
+          "method": "OpenHands-Versa + Claude 4 Sonnet",
+          "model": "Claude 4 Sonnet",
+          "score": 34.43,
+          "date": "2025-05-28",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multimodal Leaderboard (n=517, checked)",
+          "model_id": "claude-sonnet-4",
+          "method_name": "OpenHands-Versa",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbm-guirepair-o4mini",
+          "method": "GUIRepair + o4-mini",
+          "model": "o4-mini",
+          "score": 33.85,
+          "date": "2025-05-31",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multimodal Leaderboard (n=517, checked)",
+          "model_id": "o4-mini",
+          "method_name": "GUIRepair",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbm-ohversa-c37",
+          "method": "OpenHands-Versa + Claude 3.7 Sonnet",
+          "model": "Claude 3.7 Sonnet",
+          "score": 31.33,
+          "date": "2025-05-09",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multimodal Leaderboard (n=517, checked)",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "OpenHands-Versa",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbm-guirepair-gpt41",
+          "method": "GUIRepair + GPT-4.1",
+          "model": "GPT-4.1",
+          "score": 31.14,
+          "date": "2025-05-31",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multimodal Leaderboard (n=517, checked)",
+          "model_id": "gpt-4-1",
+          "method_name": "GUIRepair",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbm-guirepair-gpt4o",
+          "method": "GUIRepair + GPT-4o",
+          "model": "GPT-4o",
+          "score": 30.37,
+          "date": "2025-05-31",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multimodal Leaderboard (n=517, checked)",
+          "model_id": "gpt-4o",
+          "method_name": "GUIRepair",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbm-agentless-c35",
+          "method": "Agentless Lite + Claude 3.5 Sonnet",
+          "model": "Claude 3.5 Sonnet",
+          "score": 25.34,
+          "date": "2025-02-26",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multimodal Leaderboard (n=517, checked)",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Agentless Lite",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbm-sweagentm-gpt4o",
+          "method": "SWE-agent Multimodal + GPT-4o",
+          "model": "GPT-4o",
+          "score": 12.19,
+          "date": "2024-10-06",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multimodal Leaderboard (n=517, checked)",
+          "model_id": "gpt-4o",
+          "method_name": "SWE-agent Multimodal",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "swebench-multimodal-paper-table3",
+      "primary": false,
+      "label": {
+        "zh": "原论文表 3 基线（2024-10，517 测试题）· 解决率（%）",
+        "en": "Original Paper Table 3 Baselines (Oct 2024, 517 tasks) · % Resolved"
+      },
+      "task": "Paper launch baselines evaluating SWE-agent variants, Agentless JS, and RAG on 517 test instances.",
+      "split": "Test split (517 instances, paper Table 3)",
+      "protocol_version": "arXiv:2410.03859v1 · Table 3",
+      "metric": {
+        "id": "paper-multimodal-resolved",
+        "family": "task-success",
+        "label": "Paper % Resolved",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "sbm-p3-sweagentm-gpt4o",
+          "method": "SWE-agent M + GPT-4o",
+          "model": "GPT-4o",
+          "score": 12.2,
+          "date": "2024-10-04",
+          "source": "https://arxiv.org/html/2410.03859v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-4o",
+          "method_name": "SWE-agent M",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbm-p3-sweagentb-c35",
+          "method": "SWE-agent Base + Claude 3.5 Sonnet",
+          "model": "Claude 3.5 Sonnet",
+          "score": 12.2,
+          "date": "2024-10-04",
+          "source": "https://arxiv.org/html/2410.03859v1",
+          "source_locator": "Table 3",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "SWE-agent Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbm-p3-sweagentjs-c35",
+          "method": "SWE-agent JS + Claude 3.5 Sonnet",
+          "model": "Claude 3.5 Sonnet",
+          "score": 12.0,
+          "date": "2024-10-04",
+          "source": "https://arxiv.org/html/2410.03859v1",
+          "source_locator": "Table 3",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "SWE-agent JS",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbm-p3-agentless-c35",
+          "method": "Agentless JS + Claude 3.5 Sonnet",
+          "model": "Claude 3.5 Sonnet",
+          "score": 6.2,
+          "date": "2024-10-04",
+          "source": "https://arxiv.org/html/2410.03859v1",
+          "source_locator": "Table 3",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Agentless JS",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbm-p3-rag-gpt4o",
+          "method": "RAG + GPT-4o",
+          "model": "GPT-4o",
+          "score": 6.0,
+          "date": "2024-10-04",
+          "source": "https://arxiv.org/html/2410.03859v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-4o",
+          "method_name": "RAG",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

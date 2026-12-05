@@ -1,0 +1,367 @@
+{
+  "benchmark_id": "thinkingbox",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-23",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 Thinkingbox 原文表 4（507 题 × N=20 微平均 pass@1）与表 11（严格 20/20 可靠性 pass^20），按指标严格分轨。",
+    "en": "Extracted verbatim from Thinkingbox Table 4 (507 tasks × N=20 micro-averaged pass@1) and Table 11 (strict 20/20 reliability pass^20), separated into distinct tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "pass-at-1-507-tasks-n20",
+      "primary": true,
+      "label": {
+        "zh": "507 项有状态业务流（N=20 微平均）· pass@1（%）",
+        "en": "507 Stateful Business Workflows (N=20 Avg) · pass@1 (%)"
+      },
+      "task": "Evaluates policy-conditioned multi-turn business workflows over isolated MCP servers across Retail, Booking, Auto Insurance, Neobank IT, and Consulting IT/HR.",
+      "split": "Full 507 tasks (N=20 repeated trials, micro-avg)",
+      "protocol_version": "arXiv:2608.19741v1 · Table 4 (pass@1)",
+      "metric": {
+        "id": "pass-at-1",
+        "family": "task-success",
+        "label": "pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4：T=1.0、medium 推理、GPT-5.4-mini 用户模拟器、终端数据库状态与副作用合取验证，每题 20 次试验微平均。",
+        "en": "Table 4: T=1.0, medium reasoning, GPT-5.4-mini user simulator, conjunctive terminal DB and side-effect checks micro-averaged over N=20 trials."
+      },
+      "comparability_notes": {
+        "zh": "o3-pro 剔除了 636 次框架异常试验；不可与 pass^20 轨道混排。",
+        "en": "o3-pro excludes 636 harness-error trials; separate from pass^20 reliability track."
+      },
+      "entries": [
+        {
+          "id": "tb-gpt-5-4",
+          "method": "Thinkingbox Sandbox",
+          "model": "GPT-5.4",
+          "score": 65.36,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-claude-sonnet-4-6",
+          "method": "Thinkingbox Sandbox",
+          "model": "Claude Sonnet 4.6",
+          "score": 58.45,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-gpt-5-2",
+          "method": "Thinkingbox Sandbox",
+          "model": "GPT-5.2",
+          "score": 46.28,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-deepseek-v4-pro",
+          "method": "Thinkingbox Sandbox",
+          "model": "DeepSeek-V4-Pro",
+          "score": 43.26,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-claude-opus-4-6",
+          "method": "Thinkingbox Sandbox",
+          "model": "Claude Opus 4.6",
+          "score": 37.91,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-kimi-k2-6",
+          "method": "Thinkingbox Sandbox",
+          "model": "Kimi-K2.6",
+          "score": 37.66,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-6",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-glm-5-1",
+          "method": "Thinkingbox Sandbox",
+          "model": "GLM-5.1",
+          "score": 33.19,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-1",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-qwen3-6-27b",
+          "method": "Thinkingbox Sandbox",
+          "model": "Qwen3.6-27B",
+          "score": 32.94,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-27b",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-o3-pro",
+          "method": "Thinkingbox Sandbox",
+          "model": "o3-pro",
+          "score": 20.6,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "o3-pro",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-grok-4-3",
+          "method": "Thinkingbox Sandbox",
+          "model": "Grok-4.3",
+          "score": 14.38,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "grok-4-3",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-qwen3-5-9b",
+          "method": "Thinkingbox Sandbox",
+          "model": "Qwen3.5-9B",
+          "score": 5.41,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-mistral-large-3",
+          "method": "Thinkingbox Sandbox",
+          "model": "Mistral-Large-3",
+          "score": 4.66,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mistral-large-3",
+          "method_name": "Thinkingbox Sandbox"
+        }
+      ]
+    },
+    {
+      "track_id": "pass-hat-20-reliability",
+      "primary": false,
+      "label": {
+        "zh": "507 项有状态业务流（20/20 全通过）· pass^20（%）",
+        "en": "507 Stateful Business Workflows (20/20 Strict) · pass^20 (%)"
+      },
+      "task": "Measures strict deployment dependability requiring all 20 independent attempts on a task to pass every backend state and side-effect check.",
+      "split": "Full 507 tasks (strict 20/20 passes)",
+      "protocol_version": "arXiv:2608.19741v1 · Table 11 (pass^20)",
+      "metric": {
+        "id": "pass-hat-20",
+        "family": "task-success",
+        "label": "pass^20 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表11：同一 507 题 N=20 次试验，仅 20/20 全部成功计通过。",
+        "en": "Table 11: Same 507 tasks × N=20 trials, counting only tasks succeeding on all 20 attempts."
+      },
+      "comparability_notes": {
+        "zh": "严苛 20 次一致可靠性指标，显著低于单次 pass@1。",
+        "en": "Strict 20/20 reliability metric; separate from pass@1."
+      },
+      "entries": [
+        {
+          "id": "tb20-gpt-5-4",
+          "method": "Thinkingbox Sandbox",
+          "model": "GPT-5.4",
+          "score": 25.25,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 11 (pass^20)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-claude-sonnet-4-6",
+          "method": "Thinkingbox Sandbox",
+          "model": "Claude Sonnet 4.6",
+          "score": 20.12,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 11 (pass^20)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-claude-opus-4-6",
+          "method": "Thinkingbox Sandbox",
+          "model": "Claude Opus 4.6",
+          "score": 13.81,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 11 (pass^20)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-gpt-5-2",
+          "method": "Thinkingbox Sandbox",
+          "model": "GPT-5.2",
+          "score": 8.68,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 11 (pass^20)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-deepseek-v4-pro",
+          "method": "Thinkingbox Sandbox",
+          "model": "DeepSeek-V4-Pro",
+          "score": 3.55,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 11 (pass^20)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-kimi-k2-6",
+          "method": "Thinkingbox Sandbox",
+          "model": "Kimi-K2.6",
+          "score": 3.16,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 11 (pass^20)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-6",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-glm-5-1",
+          "method": "Thinkingbox Sandbox",
+          "model": "GLM-5.1",
+          "score": 2.76,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 11 (pass^20)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-1",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-qwen3-6-27b",
+          "method": "Thinkingbox Sandbox",
+          "model": "Qwen3.6-27B",
+          "score": 2.37,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 11 (pass^20)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-27b",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-o3-pro",
+          "method": "Thinkingbox Sandbox",
+          "model": "o3-pro",
+          "score": 1.65,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 11 (pass^20)",
+          "source_kind": "benchmark-paper",
+          "model_id": "o3-pro",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-qwen3-5-9b",
+          "method": "Thinkingbox Sandbox",
+          "model": "Qwen3.5-9B",
+          "score": 0.03,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 11 (pass^20)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-grok-4-3",
+          "method": "Thinkingbox Sandbox",
+          "model": "Grok-4.3",
+          "score": 0.0,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 11 (pass^20)",
+          "source_kind": "benchmark-paper",
+          "model_id": "grok-4-3",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-mistral-large-3",
+          "method": "Thinkingbox Sandbox",
+          "model": "Mistral-Large-3",
+          "score": 0.0,
+          "date": "2026-08-20",
+          "source": "https://arxiv.org/html/2608.19741v1",
+          "source_locator": "arXiv:2608.19741v1 · Table 11 (pass^20)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mistral-large-3",
+          "method_name": "Thinkingbox Sandbox"
+        }
+      ]
+    }
+  ]
+}

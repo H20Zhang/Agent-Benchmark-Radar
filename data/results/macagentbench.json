@@ -1,0 +1,295 @@
+{
+  "benchmark_id": "macagentbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "逐字提取自 MacAgentBench 论文表 3（676 项任务，50 步上限）。主轨道记录系统级框架增强（OpenClaw / AgentS3）Pass@1，纯 GUI 基线（/）单独保留在次轨道，严禁将带预置技能库与无框架纯 GUI 混为一谈。",
+    "en": "Extracted verbatim from MacAgentBench Table 3 (676 tasks, 50-step cap). Primary track records framework-augmented (OpenClaw / AgentS3) Pass@1; pure-GUI baselines (/) are isolated on a separate secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-framework-augmented-pass1",
+      "primary": true,
+      "label": {
+        "zh": "表3（框架增强 OpenClaw / AgentS3，676题）· Pass@1（%）",
+        "en": "Table 3 (Framework-Augmented OpenClaw / AgentS3, 676 tasks) · Pass@1 (%)"
+      },
+      "task": "Evaluates hybrid GUI+CLI macOS automation across 676 tasks with framework orchestration (OpenClaw or AgentS3).",
+      "split": "Full test set (676 tasks, 50 steps, framework-augmented)",
+      "protocol_version": "arXiv:2606.22557v1 · Table 3 (OpenClaw & AgentS3)",
+      "metric": {
+        "id": "pass-at-1",
+        "family": "task-success",
+        "label": "Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3（OpenClaw 与 AgentS3 轨道，50 步上限）：OpenClaw 配备预置技能库，AgentS3 为多智能体协作框架。",
+        "en": "Table 3 (OpenClaw & AgentS3 tracks, 50-step cap): OpenClaw includes pre-built skills while AgentS3 uses multi-agent orchestration."
+      },
+      "comparability_notes": {
+        "zh": "系统级框架+模型对比；注意 OpenClaw 优势主要来自预置技能库覆盖（表 4）。",
+        "en": "System-level framework + model comparison; OpenClaw gains stem primarily from skill-library coverage (Table 4)."
+      },
+      "entries": [
+        {
+          "id": "openclaw-claude-opus-4-6",
+          "method": "OpenClaw",
+          "model": "Claude Opus 4.6",
+          "score": 73.7,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (OpenClaw)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-6",
+          "method_name": "OpenClaw"
+        },
+        {
+          "id": "agents3-claude-opus-4-6",
+          "method": "AgentS3",
+          "model": "Claude Opus 4.6",
+          "score": 66.9,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (AgentS3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-6",
+          "method_name": "AgentS3"
+        },
+        {
+          "id": "openclaw-gemini-3-1-pro",
+          "method": "OpenClaw",
+          "model": "Gemini 3.1 Pro",
+          "score": 63.3,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (OpenClaw)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "OpenClaw"
+        },
+        {
+          "id": "openclaw-gpt-5-4",
+          "method": "OpenClaw",
+          "model": "GPT-5.4",
+          "score": 60.7,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (OpenClaw)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "OpenClaw"
+        },
+        {
+          "id": "agents3-gpt-5-4",
+          "method": "AgentS3",
+          "model": "GPT-5.4",
+          "score": 58.9,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (AgentS3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "AgentS3"
+        },
+        {
+          "id": "agents3-gemini-3-1-pro",
+          "method": "AgentS3",
+          "model": "Gemini 3.1 Pro",
+          "score": 54.3,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (AgentS3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "AgentS3"
+        },
+        {
+          "id": "agents3-qwen3vl-235b",
+          "method": "AgentS3",
+          "model": "Qwen3VL-235B-A22B",
+          "score": 46.7,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (AgentS3)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "AgentS3"
+        },
+        {
+          "id": "openclaw-qwen3vl-235b",
+          "method": "OpenClaw",
+          "model": "Qwen3VL-235B-A22B",
+          "score": 46.0,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (OpenClaw)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "OpenClaw"
+        },
+        {
+          "id": "agents3-qwen3vl-32b",
+          "method": "AgentS3",
+          "model": "Qwen3VL-32B",
+          "score": 37.4,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (AgentS3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-vl-32b",
+          "method_name": "AgentS3"
+        },
+        {
+          "id": "openclaw-qwen3vl-32b",
+          "method": "OpenClaw",
+          "model": "Qwen3VL-32B",
+          "score": 33.7,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (OpenClaw)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-vl-32b",
+          "method_name": "OpenClaw"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-pure-gui-baseline-pass1",
+      "primary": false,
+      "label": {
+        "zh": "表3（纯 GUI 无框架基线，676题）· Pass@1（%）",
+        "en": "Table 3 (Pure GUI Baseline, 676 tasks) · Pass@1 (%)"
+      },
+      "task": "Evaluates raw screenshot-and-GUI-only baseline execution without AgentS3 or OpenClaw augmentation.",
+      "split": "Full test set (676 tasks, 50 steps, pure GUI)",
+      "protocol_version": "arXiv:2606.22557v1 · Table 3 (Pure GUI /)",
+      "metric": {
+        "id": "pass-at-1",
+        "family": "task-success",
+        "label": "Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3（纯 GUI 无框架基线，仅截图与键鼠动作，50 步上限）。",
+        "en": "Table 3 (Pure GUI baseline without framework augmentation, 50-step cap)."
+      },
+      "comparability_notes": {
+        "zh": "纯 GUI 独立轨道，覆盖通用 VLM 与原生 GUI 模型。",
+        "en": "Pure-GUI track comparing general VLMs and native GUI models under identical observation/action constraints."
+      },
+      "entries": [
+        {
+          "id": "pure-gui-gpt-5-4",
+          "method": "Pure GUI",
+          "model": "GPT-5.4",
+          "score": 58.4,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (Pure GUI)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "Pure GUI"
+        },
+        {
+          "id": "pure-gui-claude-opus-4-6",
+          "method": "Pure GUI",
+          "model": "Claude Opus 4.6",
+          "score": 39.2,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (Pure GUI)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Pure GUI"
+        },
+        {
+          "id": "pure-gui-gemini-3-1-pro",
+          "method": "Pure GUI",
+          "model": "Gemini 3.1 Pro",
+          "score": 34.2,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (Pure GUI)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Pure GUI"
+        },
+        {
+          "id": "pure-gui-qwen3vl-235b",
+          "method": "Pure GUI",
+          "model": "Qwen3VL-235B-A22B",
+          "score": 21.6,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (Pure GUI)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Pure GUI"
+        },
+        {
+          "id": "pure-gui-qwen3vl-32b",
+          "method": "Pure GUI",
+          "model": "Qwen3VL-32B",
+          "score": 21.3,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (Pure GUI)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-vl-32b",
+          "method_name": "Pure GUI"
+        },
+        {
+          "id": "pure-gui-opencua-32b",
+          "method": "Pure GUI",
+          "model": "OpenCUA-32B",
+          "score": 18.8,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (Pure GUI)",
+          "source_kind": "benchmark-paper",
+          "model_id": "opencua-32b",
+          "method_name": "Pure GUI"
+        },
+        {
+          "id": "pure-gui-gui-owl-1-5-32b",
+          "method": "Pure GUI",
+          "model": "GUI-Owl-1.5-32B",
+          "score": 17.2,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (Pure GUI)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-32b",
+          "method_name": "Pure GUI"
+        },
+        {
+          "id": "pure-gui-ui-tars-72b-dpo",
+          "method": "Pure GUI",
+          "model": "UI-TARS-72B-DPO",
+          "score": 13.2,
+          "date": "2026-06-21",
+          "source": "https://arxiv.org/html/2606.22557v1",
+          "source_locator": "Table 3 (Pure GUI)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-72b-dpo",
+          "method_name": "Pure GUI"
+        }
+      ]
+    }
+  ]
+}

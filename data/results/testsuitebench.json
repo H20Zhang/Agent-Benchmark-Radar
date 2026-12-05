@@ -1,0 +1,215 @@
+{
+  "benchmark_id": "testsuitebench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-24",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 TestSuiteBench 原文表 2（arXiv:2610.13065v1，165 个编译型 CLI 应用，厂商推荐脚手架与默认推理档位）。主轨道为测试套件变异杀死率 M (%)，辅助轨道为同规格代码实现参考测试通过率 R (%)，直观呈现“能实现但测不出”的 36–49 pp 鸿沟。",
+    "en": "Extracted verbatim from TestSuiteBench Table 2 (arXiv:2610.13065v1, 165 compiled CLI apps, vendor-recommended harnesses). Primary track records test-suite Mutation Score M (%); secondary track records paired Implementation Reference Pass R (%) exposing the 36–49 pp build-vs-verify gap."
+  },
+  "tracks": [
+    {
+      "track_id": "spec-to-test-mutation-score-165",
+      "primary": true,
+      "label": {
+        "zh": "规格到测试套件生成（165 个 CLI 应用）· 变异得分 M (%)",
+        "en": "Spec-to-Test-Suite Generation (165 CLI apps) · Mutation Score M (%)"
+      },
+      "task": "Generate full black-box test suites solely from natural-language specifications across 165 compiled Rust/Go/C/C++ CLI applications and kill targeted single-requirement mutants.",
+      "split": "Full 165 compiled CLI apps (avg 74 mutants/app)",
+      "protocol_version": "arXiv:2610.13065v1 · Table 2 (Mutation Score M)",
+      "metric": {
+        "id": "mutation-score",
+        "family": "pass-rate",
+        "label": "Mutation Score M (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：165 个 Rust/Go/C/C++ CLI 应用从纯规格生成测试套件的定向变异杀死率 M（%）。",
+        "en": "Table 2: targeted mutant kill rate M (%) for test suites generated solely from specifications across 165 CLI apps."
+      },
+      "entries": [
+        {
+          "id": "vendor-harness-claude-opus-5",
+          "method": "Vendor harness",
+          "model": "Claude Opus 5",
+          "score": 55.5,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.13065v1",
+          "source_locator": "Table 2 (Mutation Score M)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Vendor harness"
+        },
+        {
+          "id": "vendor-harness-gpt-6-astra",
+          "method": "Vendor harness",
+          "model": "GPT-6 Astra",
+          "score": 50.1,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.13065v1",
+          "source_locator": "Table 2 (Mutation Score M)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "Vendor harness"
+        },
+        {
+          "id": "vendor-harness-gemini-3-8-flash",
+          "method": "Vendor harness",
+          "model": "Gemini 3.8 Flash",
+          "score": 37.9,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.13065v1",
+          "source_locator": "Table 2 (Mutation Score M)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Vendor harness"
+        },
+        {
+          "id": "vendor-harness-gpt-5-6-sol",
+          "method": "Vendor harness",
+          "model": "GPT-5.6 Sol",
+          "score": 37.7,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.13065v1",
+          "source_locator": "Table 2 (Mutation Score M)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Vendor harness"
+        },
+        {
+          "id": "vendor-harness-deepseek-v4-flash",
+          "method": "Vendor harness",
+          "model": "DeepSeek V4 Flash",
+          "score": 28.6,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.13065v1",
+          "source_locator": "Table 2 (Mutation Score M)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Vendor harness"
+        },
+        {
+          "id": "vendor-harness-gpt-5-6-luna",
+          "method": "Vendor harness",
+          "model": "GPT-5.6 Luna",
+          "score": 19.3,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.13065v1",
+          "source_locator": "Table 2 (Mutation Score M)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Vendor harness"
+        }
+      ]
+    },
+    {
+      "track_id": "paired-impl-ref-pass-165",
+      "primary": false,
+      "label": {
+        "zh": "同规格应用实现对照（165 应用）· 参考测试通过率 R (%)",
+        "en": "Paired Spec-to-Implementation Control (165 apps) · Ref Pass R (%)"
+      },
+      "task": "Implement the same 165 CLI applications from the identical specifications and measure reference test suite pass rate R (%).",
+      "split": "Full 165 compiled CLI apps (paired implementation control)",
+      "protocol_version": "arXiv:2610.13065v1 · Table 2 (Reference Pass R)",
+      "metric": {
+        "id": "impl-ref-pass",
+        "family": "pass-rate",
+        "label": "Implementation Ref Pass R (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：同一智能体按同规格实现应用程序通过参考测试套件的比例 R（%）。",
+        "en": "Table 2: reference test pass rate R (%) when the same agents build the apps from the identical specs."
+      },
+      "entries": [
+        {
+          "id": "vendor-harness-gpt-6-astra",
+          "method": "Vendor harness",
+          "model": "GPT-6 Astra",
+          "score": 92.7,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.13065v1",
+          "source_locator": "Table 2 (Reference Pass R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "Vendor harness"
+        },
+        {
+          "id": "vendor-harness-claude-opus-5",
+          "method": "Vendor harness",
+          "model": "Claude Opus 5",
+          "score": 91.8,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.13065v1",
+          "source_locator": "Table 2 (Reference Pass R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Vendor harness"
+        },
+        {
+          "id": "vendor-harness-gpt-5-6-sol",
+          "method": "Vendor harness",
+          "model": "GPT-5.6 Sol",
+          "score": 86.9,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.13065v1",
+          "source_locator": "Table 2 (Reference Pass R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Vendor harness"
+        },
+        {
+          "id": "vendor-harness-gemini-3-8-flash",
+          "method": "Vendor harness",
+          "model": "Gemini 3.8 Flash",
+          "score": 86.2,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.13065v1",
+          "source_locator": "Table 2 (Reference Pass R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Vendor harness"
+        },
+        {
+          "id": "vendor-harness-deepseek-v4-flash",
+          "method": "Vendor harness",
+          "model": "DeepSeek V4 Flash",
+          "score": 66.8,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.13065v1",
+          "source_locator": "Table 2 (Reference Pass R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Vendor harness"
+        },
+        {
+          "id": "vendor-harness-gpt-5-6-luna",
+          "method": "Vendor harness",
+          "model": "GPT-5.6 Luna",
+          "score": 65.4,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.13065v1",
+          "source_locator": "Table 2 (Reference Pass R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Vendor harness"
+        }
+      ]
+    }
+  ]
+}

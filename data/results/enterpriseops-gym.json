@@ -1,0 +1,239 @@
+{
+  "benchmark_id": "enterpriseops-gym",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-29",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 EnterpriseOps-Gym 原文表 2（1,150 项任务、oracle 工具模式、3 次平均严格 SQL pass@1）。第三方独立榜单（如 Artificial Analysis）因配置不同未混入本轨道。",
+    "en": "Extracted verbatim from EnterpriseOps-Gym Table 2 (1,150 tasks, oracle-tool ReAct mode, 3-run averaged strict SQL pass@1). Independent third-party leaderboards are kept separate."
+  },
+  "tracks": [
+    {
+      "track_id": "oracle-tool-pass-at-1-1150",
+      "primary": true,
+      "label": {
+        "zh": "1,150 项企业任务（Oracle 工具模式）· 平均 pass@1（%）",
+        "en": "1,150 Enterprise Tasks (Oracle Tool Mode) · Avg. pass@1 (%)"
+      },
+      "task": "Evaluates stateful long-horizon planning, relational database manipulation, and policy compliance across 8 enterprise verticals (CSM, HR, ITSM, Email, Calendar, Teams, Drive, Hybrid).",
+      "split": "Full 1,150 tasks (oracle-tool mode, 3 runs avg)",
+      "protocol_version": "arXiv:2603.13594v1 · Table 2",
+      "metric": {
+        "id": "avg-pass-at-1",
+        "family": "task-success",
+        "label": "Avg. pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：统一 ReAct 循环、oracle 工具子集、164 张数据库表、手写 SQL outcome/integrity/policy 严苛全过验证，3 次运行平均。",
+        "en": "Table 2: Unified ReAct loop, oracle tool subset over 164 DB tables, strict conjunctive hand-written SQL verification averaged over 3 runs."
+      },
+      "comparability_notes": {
+        "zh": "同协议 16 组配置直接可比；不可与人类计划条件执行（表 3）或全 512 工具检索模式混排。",
+        "en": "Matched across 16 configurations in oracle-tool mode; not comparable to Human-Plan conditioned runs (Table 3)."
+      },
+      "entries": [
+        {
+          "id": "eog-claude-opus-4-5",
+          "method": "ReAct (Oracle Tools)",
+          "model": "Claude Opus 4.5",
+          "score": 37.4,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-5",
+          "method_name": "ReAct (Oracle Tools)"
+        },
+        {
+          "id": "eog-gemini-3-flash",
+          "method": "ReAct (Oracle Tools)",
+          "model": "Gemini 3 Flash",
+          "score": 31.9,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "ReAct (Oracle Tools)"
+        },
+        {
+          "id": "eog-gpt-5-2-high",
+          "method": "ReAct (Oracle Tools, High)",
+          "model": "GPT-5.2",
+          "score": 31.8,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "ReAct (Oracle Tools, High)"
+        },
+        {
+          "id": "eog-claude-sonnet-4-5",
+          "method": "ReAct (Oracle Tools)",
+          "model": "Claude Sonnet 4.5",
+          "score": 30.9,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "ReAct (Oracle Tools)"
+        },
+        {
+          "id": "eog-gpt-5",
+          "method": "ReAct (Oracle Tools)",
+          "model": "GPT-5",
+          "score": 29.8,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "ReAct (Oracle Tools)"
+        },
+        {
+          "id": "eog-gemini-3-pro",
+          "method": "ReAct (Oracle Tools)",
+          "model": "Gemini 3 Pro",
+          "score": 28.0,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-pro",
+          "method_name": "ReAct (Oracle Tools)"
+        },
+        {
+          "id": "eog-deepseek-v3-2-high",
+          "method": "ReAct (Oracle Tools, High)",
+          "model": "DeepSeek-V3.2",
+          "score": 24.5,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3-2",
+          "method_name": "ReAct (Oracle Tools, High)"
+        },
+        {
+          "id": "eog-gpt-oss-120b-high",
+          "method": "ReAct (Oracle Tools, High)",
+          "model": "GPT-OSS-120B",
+          "score": 23.7,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b",
+          "method_name": "ReAct (Oracle Tools, High)"
+        },
+        {
+          "id": "eog-deepseek-v3-2-med",
+          "method": "ReAct (Oracle Tools, Medium)",
+          "model": "DeepSeek-V3.2",
+          "score": 22.3,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3-2",
+          "method_name": "ReAct (Oracle Tools, Medium)"
+        },
+        {
+          "id": "eog-gpt-5-2-low",
+          "method": "ReAct (Oracle Tools, Low)",
+          "model": "GPT-5.2",
+          "score": 21.9,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "ReAct (Oracle Tools, Low)"
+        },
+        {
+          "id": "eog-gpt-5-mini",
+          "method": "ReAct (Oracle Tools)",
+          "model": "GPT-5-mini",
+          "score": 21.3,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-mini",
+          "method_name": "ReAct (Oracle Tools)"
+        },
+        {
+          "id": "eog-kimi-k2-thinking",
+          "method": "ReAct (Oracle Tools)",
+          "model": "Kimi-K2-Thinking",
+          "score": 19.5,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2",
+          "method_name": "ReAct (Oracle Tools)"
+        },
+        {
+          "id": "eog-gemini-2-5-pro",
+          "method": "ReAct (Oracle Tools)",
+          "model": "Gemini 2.5 Pro",
+          "score": 18.2,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "ReAct (Oracle Tools)"
+        },
+        {
+          "id": "eog-qwen3-30b-think",
+          "method": "ReAct (Oracle Tools, Think)",
+          "model": "Qwen3-30B-A3B",
+          "score": 16.8,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-30b-a3b",
+          "method_name": "ReAct (Oracle Tools, Think)"
+        },
+        {
+          "id": "eog-qwen3-235b-inst",
+          "method": "ReAct (Oracle Tools, Inst)",
+          "model": "Qwen3-235B-A22B",
+          "score": 16.1,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-235b-a22b",
+          "method_name": "ReAct (Oracle Tools, Inst)"
+        },
+        {
+          "id": "eog-qwen3-4b-think",
+          "method": "ReAct (Oracle Tools, Think)",
+          "model": "Qwen3-4B",
+          "score": 13.7,
+          "date": "2026-03-13",
+          "source": "https://arxiv.org/html/2603.13594v1",
+          "source_locator": "arXiv:2603.13594v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-4b",
+          "method_name": "ReAct (Oracle Tools, Think)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "benchmark_id": "workarena-plus-plus",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-13",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "主轨道采用 BrowserGym 官方 WorkArena-L2 排行榜（严格协议 followed_evaluation_protocol=Yes，2026-12-05 核验）；更困难的隐式规程 WorkArena-L3 单独置于次级轨道并明确区分 50 步与 100 步预算。",
+    "en": "Primary track uses the official BrowserGym WorkArena-L2 leaderboard (strict protocol, verified 2026-12-05); implicit-SOP WorkArena-L3 is kept on a separate secondary track with explicit 50-step vs. 100-step budget tags."
+  },
+  "tracks": [
+    {
+      "track_id": "browsergym-workarena-l2-sr",
+      "primary": true,
+      "label": {
+        "zh": "BrowserGym WorkArena-L2（严格协议）· 成功率（%）",
+        "en": "BrowserGym WorkArena-L2 (Strict Protocol) · Success Rate (%)"
+      },
+      "task": "Compositional multi-step enterprise workflows with explicit goals across 5 cognitive skill categories on ServiceNow.",
+      "split": "WorkArena L2 (235 curriculum / 341 full, strict protocol)",
+      "protocol_version": "ServiceNow/browsergym-leaderboard (2026-12-05 · L2)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "WorkArena-L2 SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "BrowserGym 官方 L2 排行榜（followed_evaluation_protocol=Yes，人类参考 93.9%）；A3-Qwen3.5-9B 评测全量 341 题，其余为 235 题标准课程。",
+        "en": "Official BrowserGym L2 leaderboard (followed_evaluation_protocol=Yes; human reference 93.9%); A3-Qwen3.5-9B ran on all 341 tasks while others used the 235-task curriculum."
+      },
+      "comparability_notes": {
+        "zh": "仅收录 L2 严格协议成绩；隐式 SOP 的 L3 轨道单独呈现。",
+        "en": "Strict L2 protocol entries only; implicit-SOP L3 is tracked separately below."
+      },
+      "entries": [
+        {
+          "id": "bg-l2-gpt-5",
+          "method": "GenericAgent",
+          "model": "GPT-5",
+          "score": 69.4,
+          "date": "2025-08-07",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-GPT-5/workarena-l2.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "bg-l2-gpt-5-mini",
+          "method": "GenericAgent",
+          "model": "GPT-5-mini",
+          "score": 47.7,
+          "date": "2025-08-07",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-GPT-5-mini/workarena-l2.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-mini",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "bg-l2-claude-4-sonnet",
+          "method": "GenericAgent",
+          "model": "Claude Sonnet 4",
+          "score": 40.4,
+          "date": "2025-08-07",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-Claude-4-Sonnet/workarena-l2.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "bg-l2-claude-3-5-sonnet",
+          "method": "GenericAgent",
+          "model": "Claude 3.5 Sonnet",
+          "score": 39.1,
+          "date": "2024-10-24",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-Claude-3.5-Sonnet/workarena-l2.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "bg-l2-o1-mini",
+          "method": "GenericAgent",
+          "model": "o1-mini",
+          "score": 14.9,
+          "date": "2024-10-24",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-GPT-o1-mini/workarena-l2.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "o1-mini",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "bg-l2-gpt-oss-120b",
+          "method": "GenericAgent",
+          "model": "gpt-oss-120b",
+          "score": 11.5,
+          "date": "2025-08-07",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-GPT-oss-120b/workarena-l2.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-oss-120b",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "bg-l2-a3-qwen3-5-9b",
+          "method": "A3 (341 tasks)",
+          "model": "Qwen3.5-9B",
+          "score": 10.6,
+          "date": "2026-04-06",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/A3-Qwen3.5-9B/workarena-l2.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-5-9b",
+          "method_name": "A3 (341 tasks)"
+        },
+        {
+          "id": "bg-l2-gpt-4o",
+          "method": "GenericAgent",
+          "model": "GPT-4o",
+          "score": 8.5,
+          "date": "2024-10-24",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-GPT-4o/workarena-l2.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "bg-l2-llama-3-1-405b",
+          "method": "GenericAgent",
+          "model": "Llama 3.1 405B",
+          "score": 7.2,
+          "date": "2024-11-29",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-Llama-3.1-405b/workarena-l2.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "llama-3-1-405b",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "paper-l2-gpt-4o-v",
+          "method": "BrowserGym Agent",
+          "model": "GPT-4o",
+          "score": 3.8,
+          "date": "2024-07-07",
+          "source": "https://arxiv.org/html/2407.05291",
+          "source_locator": "Table 2 (WorkArena L2, GPT-4o-v)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "BrowserGym Agent"
+        }
+      ]
+    },
+    {
+      "track_id": "browsergym-workarena-l3-sr",
+      "primary": false,
+      "label": {
+        "zh": "BrowserGym WorkArena-L3（隐式 SOP 规程）· 成功率（%）",
+        "en": "BrowserGym WorkArena-L3 (Implicit SOP) · Success Rate (%)"
+      },
+      "task": "Implicit enterprise tickets requiring autonomous retrieval and execution of company knowledge-base SOP protocols.",
+      "split": "WorkArena L3 (235 curriculum)",
+      "protocol_version": "ServiceNow/browsergym-leaderboard (2026-12-05 · L3)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "WorkArena-L3 SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "WorkArena-L3 隐式规程轨道（人类参考 93.9%）；GPT-5 使用 max_steps=100（放宽协议），其余遵循标准 50 步。",
+        "en": "WorkArena-L3 implicit-SOP track (human 93.9%); GPT-5 used max_steps=100 (relaxed) while all other entries followed the standard 50-step cap."
+      },
+      "comparability_notes": {
+        "zh": "GPT-5 (100 steps) 与标准 50 步提交步数预算不同。",
+        "en": "GPT-5 (100 steps) uses a doubled step budget relative to standard 50-step runs."
+      },
+      "entries": [
+        {
+          "id": "bg-l3-gpt-5-100s",
+          "method": "GenericAgent (100 steps)",
+          "model": "GPT-5",
+          "score": 11.5,
+          "date": "2025-08-07",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-GPT-5/workarena-l3.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "GenericAgent (100 steps)"
+        },
+        {
+          "id": "bg-l3-claude-3-5-sonnet",
+          "method": "GenericAgent (50 steps)",
+          "model": "Claude 3.5 Sonnet",
+          "score": 0.4,
+          "date": "2024-10-24",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-Claude-3.5-Sonnet/workarena-l3.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "GenericAgent (50 steps)"
+        },
+        {
+          "id": "bg-l3-gpt-4o",
+          "method": "GenericAgent (50 steps)",
+          "model": "GPT-4o",
+          "score": 0.0,
+          "date": "2024-10-24",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-GPT-4o/workarena-l3.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "GenericAgent (50 steps)"
+        }
+      ]
+    }
+  ]
+}

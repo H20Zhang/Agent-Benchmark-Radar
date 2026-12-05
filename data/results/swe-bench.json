@@ -1,0 +1,317 @@
+{
+  "benchmark_id": "swe-bench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-18",
+  "extraction_source": "swebench-official-leaderboards-json",
+  "comparability_notes": {
+    "zh": "主轨道直接提取自官方 swebench.com Test 榜单（完整 2,294 实例，系统级端到端解决率，含单次与多次尝试差异须审慎解读）；原论文表 5 无交互 BM25 基线与官方 SWE-bench Lite（300 题）分别保留在独立辅助轨道。",
+    "en": "Primary track captures official swebench.com Test leaderboard results across all 2,294 full instances (system-level resolve rate; note single vs. multi-attempt flags); original paper Table 5 BM25 baselines and official SWE-bench Lite (300 instances) are separated onto secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "swebench-full-test-live",
+      "primary": true,
+      "label": {
+        "zh": "官方 Test 完整集（2,294 实例）· 解决率（%）",
+        "en": "Official Full Test (2,294 instances) · % Resolved"
+      },
+      "task": "End-to-end GitHub issue resolution across all 2,294 full SWE-bench test instances.",
+      "split": "Full Test (2,294 instances across 12 Python repositories)",
+      "protocol_version": "swebench.com Test Leaderboard (leaderboards.json)",
+      "metric": {
+        "id": "resolved-rate",
+        "family": "task-success",
+        "label": "% Resolved",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方 swebench.com Test 完整集（2,294 实例）实时榜单；不同提交包含各自定制 Agent 脚手架与单次/多次尝试设置，属系统级比较。",
+        "en": "Official swebench.com Full Test (2,294 instances) leaderboard; submissions vary in agent scaffolds and attempt counts (system-level comparison)."
+      },
+      "entries": [
+        {
+          "id": "sb-test-sonar-opus45",
+          "method": "Sonar Foundation Agent + Claude 4.5 Opus",
+          "model": "Claude 4.5 Opus",
+          "score": 52.62,
+          "date": "2025-12-19",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Test Leaderboard (n=2,294)",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Sonar Foundation Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-test-sage",
+          "method": "Salesforce AI Research SAGE (bash-only, 2+ attempts)",
+          "model": "Claude 4.5 Sonnet + GPT-5",
+          "score": 44.25,
+          "date": "2025-10-27",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Test Leaderboard (n=2,294)",
+          "model_id": null,
+          "method_name": "Salesforce AI Research SAGE (bash-only, 2+ attempts)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-test-rovo-dev",
+          "method": "Atlassian Rovo Dev (2025-06-05)",
+          "score": 41.98,
+          "date": "2025-06-05",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Test Leaderboard (n=2,294)",
+          "model_id": null,
+          "method_name": "Atlassian Rovo Dev (2025-06-05)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-test-amazon-q",
+          "method": "Amazon Q Developer Agent (v20250405-dev, 2+ attempts)",
+          "score": 37.1,
+          "date": "2025-05-22",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Test Leaderboard (n=2,294)",
+          "model_id": null,
+          "method_name": "Amazon Q Developer Agent (v20250405-dev, 2+ attempts)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-test-sweagent-c37",
+          "method": "SWE-agent 1.0 + Claude 3.7 Sonnet",
+          "model": "Claude 3.7 Sonnet",
+          "score": 33.83,
+          "date": "2025-02-27",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Test Leaderboard (n=2,294, checked)",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "SWE-agent 1.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-test-openhands-c35",
+          "method": "OpenHands + CodeAct v2.1 + Claude 3.5 Sonnet",
+          "model": "Claude 3.5 Sonnet",
+          "score": 29.38,
+          "date": "2024-11-03",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Test Leaderboard (n=2,294, checked)",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "OpenHands + CodeAct v2.1",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-test-acr-c35",
+          "method": "AutoCodeRover-v2.0 + Claude 3.5 Sonnet",
+          "model": "Claude 3.5 Sonnet",
+          "score": 24.89,
+          "date": "2024-11-21",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Test Leaderboard (n=2,294)",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "AutoCodeRover-v2.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-test-acr-gpt4o",
+          "method": "AutoCodeRover (v20240620) + GPT-4o",
+          "model": "GPT-4o",
+          "score": 18.83,
+          "date": "2024-06-28",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Test Leaderboard (n=2,294)",
+          "model_id": "gpt-4o",
+          "method_name": "AutoCodeRover (v20240620)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-test-sweagent-c35",
+          "method": "SWE-agent + Claude 3.5 Sonnet",
+          "model": "Claude 3.5 Sonnet",
+          "score": 18.13,
+          "date": "2024-06-20",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Test Leaderboard (n=2,294, checked)",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "SWE-agent",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "swebench-paper-table5-bm25",
+      "primary": false,
+      "label": {
+        "zh": "原论文表 5（BM25 检索，2,294 实例）· 解决率（%）",
+        "en": "Original Paper Table 5 (BM25 Retrieval, 2,294 instances) · % Resolved"
+      },
+      "task": "Single-turn BM25 file retrieval + unified diff patch generation across 2,294 SWE-bench Test instances.",
+      "split": "Full Test (2,294 instances, BM25 retrieval)",
+      "protocol_version": "arXiv:2310.06770v3 · Table 5",
+      "metric": {
+        "id": "bm25-resolved-rate",
+        "family": "task-success",
+        "label": "% Resolved (BM25)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "sb-p5-claude3-opus",
+          "method": "BM25 + Claude 3 Opus",
+          "model": "Claude 3 Opus",
+          "score": 3.79,
+          "date": "2024-04-01",
+          "source": "https://arxiv.org/html/2310.06770v3",
+          "source_locator": "Table 5 (Full SWE-bench)",
+          "model_id": "claude-3-opus",
+          "method_name": "BM25",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-p5-claude2",
+          "method": "BM25 + Claude 2",
+          "model": "Claude 2",
+          "score": 1.97,
+          "date": "2023-10-10",
+          "source": "https://arxiv.org/html/2310.06770v3",
+          "source_locator": "Table 5 (Full SWE-bench)",
+          "model_id": "claude-2",
+          "method_name": "BM25",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-p5-gpt4-turbo",
+          "method": "BM25 + GPT-4-Turbo",
+          "model": "GPT-4-Turbo",
+          "score": 1.31,
+          "date": "2024-04-01",
+          "source": "https://arxiv.org/html/2310.06770v3",
+          "source_locator": "Table 5 (Full SWE-bench)",
+          "model_id": "gpt-4-turbo",
+          "method_name": "BM25",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-p5-swellama-13b",
+          "method": "BM25 + SWE-Llama 13B",
+          "model": "SWE-Llama 13B",
+          "score": 0.7,
+          "date": "2023-10-10",
+          "source": "https://arxiv.org/html/2310.06770v3",
+          "source_locator": "Table 5 (Full SWE-bench)",
+          "model_id": "swe-llama-13b",
+          "method_name": "BM25",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-p5-swellama-7b",
+          "method": "BM25 + SWE-Llama 7B",
+          "model": "SWE-Llama 7B",
+          "score": 0.7,
+          "date": "2023-10-10",
+          "source": "https://arxiv.org/html/2310.06770v3",
+          "source_locator": "Table 5 (Full SWE-bench)",
+          "model_id": "swe-llama-7b",
+          "method_name": "BM25",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-p5-chatgpt35",
+          "method": "BM25 + GPT-3.5-Turbo",
+          "model": "GPT-3.5-Turbo",
+          "score": 0.17,
+          "date": "2023-10-10",
+          "source": "https://arxiv.org/html/2310.06770v3",
+          "source_locator": "Table 5 (Full SWE-bench, ChatGPT-3.5)",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "BM25",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "swebench-lite-live",
+      "primary": false,
+      "label": {
+        "zh": "官方 Lite 子集（300 实例）· 解决率（%）",
+        "en": "Official Lite Subset (300 instances) · % Resolved"
+      },
+      "task": "Self-contained functional bug-fix subset of 300 SWE-bench instances.",
+      "split": "SWE-bench Lite (300 instances)",
+      "protocol_version": "swebench.com Lite Leaderboard (leaderboards.json)",
+      "metric": {
+        "id": "lite-resolved-rate",
+        "family": "task-success",
+        "label": "Lite % Resolved",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "sb-lite-experepair-c4",
+          "method": "ExpeRepair-v1.0 + Claude 4 Sonnet (2+ attempts)",
+          "model": "Claude 4 Sonnet",
+          "score": 60.33,
+          "date": "2025-06-25",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Lite Leaderboard (n=300)",
+          "model_id": "claude-sonnet-4",
+          "method_name": "ExpeRepair-v1.0 + (2+ attempts)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-lite-kgcompass-c4",
+          "method": "KGCompass + Claude 4 Sonnet (2+ attempts)",
+          "model": "Claude 4 Sonnet",
+          "score": 58.33,
+          "date": "2025-09-06",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Lite Leaderboard (n=300)",
+          "model_id": "claude-sonnet-4",
+          "method_name": "KGCompass + (2+ attempts)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-lite-sweagent-c4",
+          "method": "SWE-agent + Claude 4 Sonnet",
+          "model": "Claude 4 Sonnet",
+          "score": 56.67,
+          "date": "2025-05-26",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Lite Leaderboard (n=300)",
+          "model_id": "claude-sonnet-4",
+          "method_name": "SWE-agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sb-lite-sweagent-c37",
+          "method": "SWE-agent + Claude 3.7 Sonnet",
+          "model": "Claude 3.7 Sonnet",
+          "score": 48.0,
+          "date": "2025-02-26",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Lite Leaderboard (n=300)",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "SWE-agent",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

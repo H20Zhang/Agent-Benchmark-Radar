@@ -1,0 +1,271 @@
+{
+  "benchmark_id": "odysseys",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-30",
+  "extraction_source": "benchmark-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 Odysseys 首版论文表 2（200 项实时开放互联网任务，OSWorld Ubuntu Chrome）；主轨为量规完美通过率（Rubrics Perfect %），副轨记录量规均分（Rubrics Averaged %）与轨迹效率（Traj. Eff. %），严格锁定 v1 不混入后续版本。",
+    "en": "Extracted verbatim from Odysseys v1 Table 2 (200 live-internet tasks in OSWorld Ubuntu Chrome); primary track records Rubrics Perfect (%), while secondary tracks record Rubrics Averaged (%) and Trajectory Efficiency (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-rubrics-perfect",
+      "primary": true,
+      "label": {
+        "zh": "表2 全集（200项开放互联网长程任务）· 量规完美通过率（%）",
+        "en": "Table 2 Full Suite (200 Live-Web Tasks) · Rubrics Perfect (%)"
+      },
+      "task": "Strict binary completion requiring every annotated rubric criterion (avg 6.1/task) to be satisfied across 200 multi-site live-web tasks.",
+      "split": "Full suite (200 tasks: 45 Easy, 46 Medium, 109 Hard)",
+      "protocol_version": "arXiv:2604.24964v1 · Table 2 (Rubrics Perfect)",
+      "metric": {
+        "id": "rubrics-perfect",
+        "family": "task-success",
+        "label": "Rubrics Perfect (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "实时开放互联网，OSWorld Ubuntu 虚拟机 Chrome 环境，各模型采用官方推荐 CUA 配置。",
+        "en": "Live open Internet inside OSWorld Ubuntu VMs with Chrome, using each model's recommended CUA settings."
+      },
+      "comparability_notes": {
+        "zh": "不同模型采用各自推荐 CUA 脚手架且实时网页随时间变化，仅限同期系统级对照。",
+        "en": "Models use distinct recommended CUA setups on live websites; interpret as contemporaneous system-level comparisons."
+      },
+      "entries": [
+        {
+          "id": "claude-opus-4-6",
+          "method": "Claude Opus 4.6",
+          "model": "Claude Opus 4.6",
+          "score": 44.5,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gpt-5-4",
+          "method": "GPT-5.4",
+          "model": "GPT-5.4",
+          "score": 33.5,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "claude-sonnet-4-6",
+          "method": "Claude Sonnet 4.6",
+          "model": "Claude Sonnet 4.6",
+          "score": 31.0,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen-3-5-9b",
+          "method": "Qwen-3.5-9B",
+          "model": "Qwen-3.5-9B",
+          "score": 13.5,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen-3-5-4b",
+          "method": "Qwen-3.5-4B",
+          "model": "Qwen-3.5-4B",
+          "score": 10.7,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-4b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gpt-5-4-mini",
+          "method": "GPT-5.4-mini",
+          "model": "GPT-5.4-mini",
+          "score": 10.5,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen-3-5-35b-a3b",
+          "method": "Qwen-3.5-35B-A3B",
+          "model": "Qwen-3.5-35B-A3B",
+          "score": 6.5,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "ui-tars-1-5-7b",
+          "method": "UI-TARS-1.5-7B",
+          "model": "UI-TARS-1.5-7B",
+          "score": 1.0,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-1-5-7b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-rubrics-averaged",
+      "primary": false,
+      "label": {
+        "zh": "表2 全集 · 量规平均分（Rubrics Averaged %）",
+        "en": "Table 2 Full Suite · Rubrics Averaged (%)"
+      },
+      "task": "Partial-credit fraction of satisfied rubrics averaged across all 200 tasks.",
+      "split": "Full suite (200 tasks)",
+      "protocol_version": "arXiv:2604.24964v1 · Table 2 (Rubrics Averaged)",
+      "metric": {
+        "id": "rubrics-averaged",
+        "family": "task-success",
+        "label": "Rubrics Averaged (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同表 2 主轨运行，报告按量规条目的部分得分。",
+        "en": "Same Table 2 rollouts reporting partial-credit rubric satisfaction."
+      },
+      "comparability_notes": {
+        "zh": "部分得分轨道，不与严格完美通过率混排。",
+        "en": "Partial-credit track; kept separate from strict Rubrics Perfect."
+      },
+      "entries": [
+        {
+          "id": "claude-opus-4-6-avg",
+          "method": "Claude Opus 4.6",
+          "model": "Claude Opus 4.6",
+          "score": 68.9,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2 (Averaged)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gpt-5-4-avg",
+          "method": "GPT-5.4",
+          "model": "GPT-5.4",
+          "score": 55.4,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2 (Averaged)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "claude-sonnet-4-6-avg",
+          "method": "Claude Sonnet 4.6",
+          "model": "Claude Sonnet 4.6",
+          "score": 49.8,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2 (Averaged)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen-3-5-4b-avg",
+          "method": "Qwen-3.5-4B",
+          "model": "Qwen-3.5-4B",
+          "score": 42.9,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2 (Averaged)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-4b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen-3-5-9b-avg",
+          "method": "Qwen-3.5-9B",
+          "model": "Qwen-3.5-9B",
+          "score": 42.6,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2 (Averaged)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gpt-5-4-mini-avg",
+          "method": "GPT-5.4-mini",
+          "model": "GPT-5.4-mini",
+          "score": 38.4,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2 (Averaged)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen-3-5-35b-avg",
+          "method": "Qwen-3.5-35B-A3B",
+          "model": "Qwen-3.5-35B-A3B",
+          "score": 28.5,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2 (Averaged)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "ui-tars-1-5-7b-avg",
+          "method": "UI-TARS-1.5-7B",
+          "model": "UI-TARS-1.5-7B",
+          "score": 10.0,
+          "date": "2026-04-27",
+          "source": "https://arxiv.org/html/2604.24964v1",
+          "source_locator": "Table 2 (Averaged)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-1-5-7b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    }
+  ]
+}

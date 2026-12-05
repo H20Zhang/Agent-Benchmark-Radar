@@ -1,0 +1,295 @@
+{
+  "benchmark_id": "androiddaily",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-31",
+  "extraction_source": "benchmark-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 AndroidDaily 论文表 2（350 项真实闭源 Android 应用任务，真机 ADB、60 步上限、pass@1，GRADE-Gemini-3-Pro 裁判）；各模型使用官方或调优后推理协议，属端到端系统级对比。",
+    "en": "Extracted verbatim from AndroidDaily Table 2 (350 real closed-source Android tasks via ADB, 60-step cap, pass@1, GRADE with Gemini 3 Pro judge); models run their official or tuned protocols, making comparisons system-level."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-overall-success-rate",
+      "primary": true,
+      "label": {
+        "zh": "表2 全集（350项闭源应用任务）· 总体成功率（%）",
+        "en": "Table 2 Full Suite (350 Closed-Source App Tasks) · Overall SR (%)"
+      },
+      "task": "End-to-end daily mobile GUI task completion across 94 real closed-source Android apps scored by GRADE.",
+      "split": "Full suite (350 tasks, 94 apps, pass@1, 60 steps)",
+      "protocol_version": "arXiv:2605.27761v1 · Table 2 (GRADE / Gemini 3 Pro)",
+      "metric": {
+        "id": "success-rate",
+        "family": "task-success",
+        "label": "Overall Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "真机 ADB 闭环执行（60 步 / 40 分钟上限，pass@1），GRADE 三层准则自动轨迹核验。",
+        "en": "Physical Android devices via ADB (60-step / 40-min cap, pass@1), verified by GRADE three-tier trajectory evaluator."
+      },
+      "comparability_notes": {
+        "zh": "包含通用 VLM 与 GUI 专用模型两类范式；商业应用界面可能随时间更新。",
+        "en": "Spans both general-purpose VLMs and GUI-specialized models; live commercial app UIs evolve over time."
+      },
+      "entries": [
+        {
+          "id": "gemini-3-flash",
+          "method": "Gemini 3 Flash",
+          "model": "Gemini 3 Flash",
+          "score": 62.0,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gemini-3-pro",
+          "method": "Gemini 3 Pro",
+          "model": "Gemini 3 Pro",
+          "score": 58.6,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-pro",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "seed1-8",
+          "method": "Seed1.8",
+          "model": "Seed1.8",
+          "score": 46.3,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "seed-1-8",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "seed2-0-pro",
+          "method": "Seed2.0 Pro",
+          "model": "Seed2.0 Pro",
+          "score": 45.4,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Seed2.0 Pro"
+        },
+        {
+          "id": "ui-tars-1-5",
+          "method": "UI-TARS-1.5",
+          "model": "UI-TARS-1.5",
+          "score": 42.3,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-1-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "glm-4-6v",
+          "method": "GLM-4.6V",
+          "model": "GLM-4.6V",
+          "score": 33.1,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-6v",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "step-gui-30a3",
+          "method": "Step-GUI-30A3",
+          "model": "Step-GUI-30A3",
+          "score": 29.7,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "step-gui-30a3",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "step-gui-8b",
+          "method": "Step-GUI-8B",
+          "model": "Step-GUI-8B",
+          "score": 29.1,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "step-gui-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "ui-venus-1-5-8b",
+          "method": "UI-Venus-1.5-8B",
+          "model": "UI-Venus-1.5-8B",
+          "score": 22.9,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-1-5-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gui-owl-1-5-32b-think",
+          "method": "GUI-Owl-1.5-32B-Think",
+          "model": "GUI-Owl-1.5-32B",
+          "score": 21.6,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-32b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gui-owl-1-5-8b-think",
+          "method": "GUI-Owl-1.5-8B-Think",
+          "model": "GUI-Owl-1.5-8B",
+          "score": 19.0,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "mai-ui-8b",
+          "method": "MAI-UI-8B",
+          "model": "MAI-UI-8B",
+          "score": 9.7,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "mai-ui-8b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-cross-app-2plus",
+      "primary": false,
+      "label": {
+        "zh": "表2 跨应用子集（2+ Apps）· 成功率（%）",
+        "en": "Table 2 Cross-App Slice (2+ Apps) · Success Rate (%)"
+      },
+      "task": "Cross-application mobile workflows spanning two or more closed-source Android apps.",
+      "split": "2+ Apps slice (Table 2)",
+      "protocol_version": "arXiv:2605.27761v1 · Table 2 (2+ Apps)",
+      "metric": {
+        "id": "cross-app-success-rate",
+        "family": "task-success",
+        "label": "2+ Apps Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "AndroidDaily 跨 2 款及以上商业应用子集，沿用主表真机 ADB 与 GRADE 协议。",
+        "en": "AndroidDaily multi-app subset spanning 2+ commercial apps under the main ADB + GRADE protocol."
+      },
+      "comparability_notes": {
+        "zh": "子集切片轨道，不可与总体 350 项主轨混排。",
+        "en": "Subset slice track; not directly comparable with full 350-task overall scores."
+      },
+      "entries": [
+        {
+          "id": "gemini-3-flash-xapp",
+          "method": "Gemini 3 Flash",
+          "model": "Gemini 3 Flash",
+          "score": 59.5,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2 (2+ Apps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "seed2-0-pro-xapp",
+          "method": "Seed2.0 Pro",
+          "model": "Seed2.0 Pro",
+          "score": 43.2,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2 (2+ Apps)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Seed2.0 Pro"
+        },
+        {
+          "id": "gemini-3-pro-xapp",
+          "method": "Gemini 3 Pro",
+          "model": "Gemini 3 Pro",
+          "score": 41.9,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2 (2+ Apps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-pro",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "seed1-8-xapp",
+          "method": "Seed1.8",
+          "model": "Seed1.8",
+          "score": 36.5,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2 (2+ Apps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "seed-1-8",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "ui-tars-1-5-xapp",
+          "method": "UI-TARS-1.5",
+          "model": "UI-TARS-1.5",
+          "score": 24.3,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2 (2+ Apps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-1-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "mai-ui-8b-xapp",
+          "method": "MAI-UI-8B",
+          "model": "MAI-UI-8B",
+          "score": 1.4,
+          "date": "2026-05-26",
+          "source": "https://arxiv.org/html/2605.27761v1",
+          "source_locator": "Table 2 (2+ Apps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mai-ui-8b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    }
+  ]
+}

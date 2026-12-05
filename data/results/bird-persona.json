@@ -118,7 +118,7 @@
           "source": "https://arxiv.org/html/2611.28542v1",
           "source_locator": "Table 5 (SQL Execution Accuracy, SE=0.004)",
           "source_kind": "benchmark-paper",
-          "model_id": "qwen3-coder",
+          "model_id": "qwen3-coder-30b",
           "method_name": "Zero-Shot SQL (Pooled)"
         },
         {
@@ -274,7 +274,7 @@
           "source": "https://arxiv.org/html/2611.28542v1",
           "source_locator": "Table 5 (pandas Execution Accuracy, SE=0.004)",
           "source_kind": "benchmark-paper",
-          "model_id": "qwen3-coder",
+          "model_id": "qwen3-coder-30b",
           "method_name": "Zero-Shot pandas (Pooled)"
         }
       ]

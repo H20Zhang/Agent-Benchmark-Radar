@@ -1,0 +1,363 @@
+{
+  "benchmark_id": "osworld",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-15",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "记录原始 369 题 OSWorld 时代的官方排行榜快照（截至 2025-07 迁移至 OSWorld-Verified 前）：主轨道为纯截图自报榜单（显式标注 15/50/100/200 步预算），次级轨道保留 NeurIPS 2024 原文表 5 受控 15 步基线与 Screenshot+A11y 榜单。2025-07 后的 361 题验证成绩全部独立记录于 osworld-verified。",
+    "en": "Captures the original 369-task OSWorld era (through July 2025 prior to OSWorld-Verified migration): primary track records official Screenshot self-reported entries with explicit 15/50/100/200 step caps; secondary tracks preserve NeurIPS 2024 Table 5 (15 steps) and Screenshot+A11y entries. Post-July-2025 361-task verified runs live under osworld-verified."
+  },
+  "tracks": [
+    {
+      "track_id": "osworld-369-screenshot-pre-verified",
+      "primary": true,
+      "label": {
+        "zh": "原始 OSWorld（369 题 · 纯截图自报赛道）· 成功率（%）",
+        "en": "Original OSWorld (369 Tasks · Screenshot Self-Reported) · Success Rate (%)"
+      },
+      "task": "Pure-screenshot real Ubuntu OS control across the original 369 OSWorld tasks prior to the OSWorld-Verified overhaul.",
+      "split": "Original 369 Ubuntu tasks (Screenshot-only, 15–200 steps)",
+      "protocol_version": "os-world.github.io self_reported_results.xlsx (pre-Verified 369-task era)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "OSWorld 官方 self_reported_results.xlsx 纯截图轨道（369 题历史周期，人类基线 72.36%）；各条目步数预算（15/50/100/200 步）均已显式标出。",
+        "en": "Official OSWorld self_reported_results.xlsx Screenshot track (369-task pre-Verified era; human 72.36%); per-entry step budgets (15/50/100/200) are explicitly tagged."
+      },
+      "comparability_notes": {
+        "zh": "注意步数上限差异（50 vs. 100 vs. 200 步）；2025-07 后的 361 题云端验证结果见 osworld-verified。",
+        "en": "Note varying step budgets (50 vs. 100 vs. 200 steps); post-July-2025 361-task verified leaderboard is tracked under osworld-verified."
+      },
+      "entries": [
+        {
+          "id": "gta1-o3-100s",
+          "method": "GTA1 (100 steps)",
+          "model": "o3",
+          "score": 45.2,
+          "date": "2025-07-07",
+          "source": "https://os-world.github.io/",
+          "source_locator": "self_reported_results.xlsx (Screenshot)",
+          "source_kind": "official-leaderboard",
+          "model_id": "o3",
+          "method_name": "GTA1 (100 steps)"
+        },
+        {
+          "id": "openai-cua-o3-200s",
+          "method": "OpenAI CUA (200 steps)",
+          "model": "o3",
+          "score": 42.9,
+          "date": "2025-05-23",
+          "source": "https://os-world.github.io/",
+          "source_locator": "self_reported_results.xlsx (Screenshot)",
+          "source_kind": "official-leaderboard",
+          "model_id": "o3",
+          "method_name": "OpenAI CUA (200 steps)"
+        },
+        {
+          "id": "ui-tars-1-5-100s",
+          "method": "UI-TARS-1.5 (100 steps)",
+          "model": "UI-TARS-1.5",
+          "score": 42.5,
+          "date": "2025-04-17",
+          "source": "https://os-world.github.io/",
+          "source_locator": "self_reported_results.xlsx (Screenshot)",
+          "source_kind": "official-leaderboard",
+          "model_id": "ui-tars-1-5",
+          "method_name": "100 steps"
+        },
+        {
+          "id": "agent-s2-gemini-2-5-50s",
+          "method": "Agent S2 (50 steps)",
+          "model": "Gemini 2.5 Pro",
+          "score": 41.4,
+          "date": "2025-04-18",
+          "source": "https://os-world.github.io/",
+          "source_locator": "self_reported_results.xlsx (Screenshot)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Agent S2 (50 steps)"
+        },
+        {
+          "id": "openai-cua-4o-200s",
+          "method": "OpenAI CUA (200 steps)",
+          "model": "OpenAI CUA",
+          "score": 38.1,
+          "date": "2025-01-24",
+          "source": "https://os-world.github.io/",
+          "source_locator": "self_reported_results.xlsx (Screenshot)",
+          "source_kind": "official-leaderboard",
+          "model_id": "openai-cua",
+          "method_name": "200 steps"
+        },
+        {
+          "id": "infantagent-50s",
+          "method": "InfantAgent (50 steps)",
+          "model": "InfantAgent",
+          "score": 35.27,
+          "date": "2025-04-30",
+          "source": "https://os-world.github.io/",
+          "source_locator": "self_reported_results.xlsx (Screenshot)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "InfantAgent (50 steps)"
+        },
+        {
+          "id": "agent-s2-claude-3-7-50s",
+          "method": "Agent S2 (50 steps)",
+          "model": "Claude 3.7 Sonnet",
+          "score": 34.5,
+          "date": "2025-03-13",
+          "source": "https://os-world.github.io/",
+          "source_locator": "self_reported_results.xlsx (Screenshot)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "Agent S2 (50 steps)"
+        },
+        {
+          "id": "jedi-7b-gpt-4o-100s",
+          "method": "Jedi-7B (100 steps)",
+          "model": "GPT-4o",
+          "score": 27.04,
+          "date": "2025-05-09",
+          "source": "https://os-world.github.io/",
+          "source_locator": "self_reported_results.xlsx (Screenshot)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "Jedi-7B (100 steps)"
+        },
+        {
+          "id": "osworld-paper-gpt-4v-screen",
+          "method": "OSWorld Baseline (15 steps)",
+          "model": "GPT-4V",
+          "score": 5.26,
+          "date": "2024-04-11",
+          "source": "https://arxiv.org/html/2404.07972",
+          "source_locator": "Table 5 (Screenshot)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4v",
+          "method_name": "OSWorld Baseline (15 steps)"
+        },
+        {
+          "id": "osworld-paper-gpt-4o-screen",
+          "method": "OSWorld Baseline (15 steps)",
+          "model": "GPT-4o",
+          "score": 5.03,
+          "date": "2024-05-20",
+          "source": "https://arxiv.org/html/2404.07972",
+          "source_locator": "Table 5 (Screenshot)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "OSWorld Baseline (15 steps)"
+        }
+      ]
+    },
+    {
+      "track_id": "osworld-369-screenshot-a11y",
+      "primary": false,
+      "label": {
+        "zh": "原始 OSWorld（Screenshot + A11y Tree）· 成功率（%）",
+        "en": "Original OSWorld (Screenshot + A11y Tree) · Success Rate (%)"
+      },
+      "task": "Multimodal Screenshot + Accessibility Tree evaluation on original 369 Ubuntu OSWorld tasks.",
+      "split": "Original 369 Ubuntu tasks (Screenshot + A11y Tree)",
+      "protocol_version": "os-world.github.io self_reported_results.xlsx (Screenshot_A11y_tree)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同时提供桌面截图与 Ubuntu 无障碍树（Screenshot + A11y tree）。",
+        "en": "Combined screenshot plus Ubuntu accessibility-tree observation."
+      },
+      "comparability_notes": {
+        "zh": "辅助无障碍树轨道，不可与纯截图轨道混排。",
+        "en": "A11y-assisted track; do not mix with screenshot-only scores."
+      },
+      "entries": [
+        {
+          "id": "agentstore-gpt-4o-sa",
+          "method": "AgentStore (AgentToken)",
+          "model": "GPT-4o",
+          "score": 23.85,
+          "date": "2024-10-24",
+          "source": "https://os-world.github.io/",
+          "source_locator": "self_reported_results.xlsx (Screenshot_A11y_tree)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "AgentStore (AgentToken)"
+        },
+        {
+          "id": "agent-s-gpt-4o-sa",
+          "method": "Agent S",
+          "model": "GPT-4o",
+          "score": 20.58,
+          "date": "2024-10-11",
+          "source": "https://os-world.github.io/",
+          "source_locator": "self_reported_results.xlsx (Screenshot_A11y_tree)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "Agent S"
+        },
+        {
+          "id": "agent-s-claude-3-5-sa",
+          "method": "Agent S",
+          "model": "Claude 3.5 Sonnet",
+          "score": 20.48,
+          "date": "2024-10-11",
+          "source": "https://os-world.github.io/",
+          "source_locator": "self_reported_results.xlsx (Screenshot_A11y_tree)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Agent S"
+        },
+        {
+          "id": "rmcts-gpt-4o-sa",
+          "method": "R-MCTS",
+          "model": "GPT-4o",
+          "score": 19.39,
+          "date": "2025-01-14",
+          "source": "https://os-world.github.io/",
+          "source_locator": "self_reported_results.xlsx (Screenshot_A11y_tree)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "R-MCTS"
+        },
+        {
+          "id": "osworld-paper-gpt-4v-sa",
+          "method": "OSWorld Baseline (15 steps)",
+          "model": "GPT-4V",
+          "score": 12.17,
+          "date": "2024-04-11",
+          "source": "https://arxiv.org/html/2404.07972",
+          "source_locator": "Table 5 (Screenshot + A11y)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4v",
+          "method_name": "OSWorld Baseline (15 steps)"
+        },
+        {
+          "id": "osworld-paper-gpt-4o-sa",
+          "method": "OSWorld Baseline (15 steps)",
+          "model": "GPT-4o",
+          "score": 11.21,
+          "date": "2024-05-20",
+          "source": "https://arxiv.org/html/2404.07972",
+          "source_locator": "Table 5 (Screenshot + A11y)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "OSWorld Baseline (15 steps)"
+        }
+      ]
+    },
+    {
+      "track_id": "osworld-369-paper-table5-a11y",
+      "primary": false,
+      "label": {
+        "zh": "原始 OSWorld（NeurIPS 2024 表 5 · A11y Tree 15 步）· 成功率（%）",
+        "en": "Original OSWorld (NeurIPS 2024 Table 5 · A11y Tree 15 Steps) · Success Rate (%)"
+      },
+      "task": "Original paper 15-step A11y-tree baseline comparison across 369 Ubuntu tasks.",
+      "split": "Original 369 Ubuntu tasks (A11y tree, 15 steps)",
+      "protocol_version": "arXiv:2404.07972v2 · Table 5 (A11y tree)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Success Rate (15-step, %)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "NeurIPS 2024 原文受控 15 步 A11y Tree 基线。",
+        "en": "Controlled 15-step A11y-tree baselines from NeurIPS 2024 Table 5."
+      },
+      "comparability_notes": {
+        "zh": "历史受控 15 步基线。",
+        "en": "Historical controlled 15-step baselines."
+      },
+      "entries": [
+        {
+          "id": "osw-t5-gpt-4",
+          "method": "OSWorld A11y (15 steps)",
+          "model": "GPT-4",
+          "score": 12.24,
+          "date": "2024-04-11",
+          "source": "https://arxiv.org/html/2404.07972",
+          "source_locator": "Table 5 (A11y tree)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "OSWorld A11y (15 steps)"
+        },
+        {
+          "id": "osw-t5-gpt-4o",
+          "method": "OSWorld A11y (15 steps)",
+          "model": "GPT-4o",
+          "score": 11.36,
+          "date": "2024-05-20",
+          "source": "https://arxiv.org/html/2404.07972",
+          "source_locator": "Table 5 (A11y tree)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "OSWorld A11y (15 steps)"
+        },
+        {
+          "id": "osw-t5-qwen-max",
+          "method": "OSWorld A11y (15 steps)",
+          "model": "Qwen-Max",
+          "score": 6.87,
+          "date": "2024-05-22",
+          "source": "https://arxiv.org/html/2404.07972",
+          "source_locator": "Table 5 (A11y tree)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen-max",
+          "method_name": "OSWorld A11y (15 steps)"
+        },
+        {
+          "id": "osw-t5-gemini-1-5-pro",
+          "method": "OSWorld A11y (15 steps)",
+          "model": "Gemini 1.5 Pro",
+          "score": 4.81,
+          "date": "2024-05-03",
+          "source": "https://arxiv.org/html/2404.07972",
+          "source_locator": "Table 5 (A11y tree)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "OSWorld A11y (15 steps)"
+        },
+        {
+          "id": "osw-t5-mixtral-8x7b",
+          "method": "OSWorld A11y (15 steps)",
+          "model": "Mixtral-8x7B",
+          "score": 2.98,
+          "date": "2024-04-11",
+          "source": "https://arxiv.org/html/2404.07972",
+          "source_locator": "Table 5 (A11y tree)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mixtral-8x7b",
+          "method_name": "OSWorld A11y (15 steps)"
+        }
+      ]
+    }
+  ]
+}

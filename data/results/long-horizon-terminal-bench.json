@@ -1,0 +1,599 @@
+{
+  "benchmark_id": "long-horizon-terminal-bench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-15",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "提取自 LHTB arXiv v3 与官方实时榜单 script.js（2026-12-05 核验），全部 22 条已验证记录共享 46 题 × 90 分钟预算（21 条用 Terminus-2，GPT-5.3 Codex 用 Codex；4 款 Anthropic 模型由 Lehigh 大学核验提交）。主轨道为严格通过率 Pass@1 (R≥0.95, %)，辅助轨道为平均密集子任务奖励 R (0–1)。",
+    "en": "Extracted from LHTB arXiv v3 and official live leaderboard script.js (verified 2026-12-05); all 22 verified entries share the 46-task 90-minute protocol (21 on Terminus-2, GPT-5.3 Codex on Codex; 4 Anthropic models Lehigh-verified). Primary track records strict Pass@1 (R≥0.95, %); secondary track records Mean Normalized Reward R (0–1)."
+  },
+  "tracks": [
+    {
+      "track_id": "official-pass1-r095",
+      "primary": true,
+      "label": {
+        "zh": "官方验证榜（46 题，90 分钟）· Pass@1 (R≥0.95, %)",
+        "en": "Official Verified Board (46 tasks, 90 min) · Pass@1 (R≥0.95, %)"
+      },
+      "task": "Complete 46 long-horizon containerized Harbor terminal tasks within 90 minutes, achieving dense deterministic subtask reward R >= 0.95.",
+      "split": "Full 46 tasks (90-min budget)",
+      "protocol_version": "arXiv:2607.08964v3 & official live leaderboard (script.js v53)",
+      "metric": {
+        "id": "pass1-r095",
+        "family": "pass-at-k",
+        "label": "Pass@1 at R≥0.95 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "46 项 90 分钟 Harbor 长程任务，确定性密集奖励 R≥0.95 通过率（%）。",
+        "en": "46 containerized 90-minute Harbor tasks, strict Pass@1 (%) at deterministic reward R >= 0.95."
+      },
+      "entries": [
+        {
+          "id": "terminus-2-grok-4-5",
+          "method": "Terminus-2",
+          "model": "Grok 4.5",
+          "score": 28.3,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-5",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-claude-fable-5",
+          "method": "Terminus-2 (Lehigh verified)",
+          "model": "Claude Fable 5",
+          "score": 26.1,
+          "date": "2026-07-01",
+          "source": "https://zli12321.github.io/LHTB/",
+          "source_locator": "Official leaderboard script.js (Lehigh)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-fable-5",
+          "method_name": "Terminus-2 (Lehigh verified)"
+        },
+        {
+          "id": "terminus-2-claude-opus-4-8",
+          "method": "Terminus-2 (Lehigh verified)",
+          "model": "Claude Opus 4.8",
+          "score": 19.6,
+          "date": "2026-07-01",
+          "source": "https://zli12321.github.io/LHTB/",
+          "source_locator": "Official leaderboard script.js (Lehigh)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Terminus-2 (Lehigh verified)"
+        },
+        {
+          "id": "terminus-2-claude-sonnet-5",
+          "method": "Terminus-2 (Lehigh verified)",
+          "model": "Claude Sonnet 5",
+          "score": 17.4,
+          "date": "2026-07-01",
+          "source": "https://zli12321.github.io/LHTB/",
+          "source_locator": "Official leaderboard script.js (Lehigh)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Terminus-2 (Lehigh verified)"
+        },
+        {
+          "id": "terminus-2-gpt-5-6-sol",
+          "method": "Terminus-2",
+          "model": "GPT-5.6-sol",
+          "score": 15.2,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-gpt-5-5",
+          "method": "Terminus-2",
+          "model": "GPT-5.5",
+          "score": 15.2,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-5",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-kimi-k3",
+          "method": "Terminus-2",
+          "model": "Kimi K3",
+          "score": 13.0,
+          "date": "2026-07-22",
+          "source": "https://zli12321.github.io/LHTB/",
+          "source_locator": "Official leaderboard COMMUNITY (Tencent)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-claude-sonnet-4-6",
+          "method": "Terminus-2 (Lehigh verified)",
+          "model": "Claude Sonnet 4.6",
+          "score": 8.7,
+          "date": "2026-07-01",
+          "source": "https://zli12321.github.io/LHTB/",
+          "source_locator": "Official leaderboard script.js (Lehigh)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Terminus-2 (Lehigh verified)"
+        },
+        {
+          "id": "terminus-2-minimax-m3",
+          "method": "Terminus-2",
+          "model": "MiniMax M3",
+          "score": 6.5,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "minimax-m3",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-kimi-k2-7-code",
+          "method": "Terminus-2",
+          "model": "Kimi K2.7 Code",
+          "score": 6.5,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k2-7-code",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-deepseek-v4-pro",
+          "method": "Terminus-2",
+          "model": "DeepSeek V4 Pro",
+          "score": 6.5,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-qwen3-7-max",
+          "method": "Terminus-2",
+          "model": "Qwen3.7 Max",
+          "score": 4.3,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-doubao-seed-2-1-pro",
+          "method": "Terminus-2",
+          "model": "Doubao Seed 2.1 Pro",
+          "score": 4.3,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-gemini-3-1-pro",
+          "method": "Terminus-2",
+          "model": "Gemini 3.1 Pro",
+          "score": 4.3,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-glm-5-1",
+          "method": "Terminus-2",
+          "model": "GLM 5.1",
+          "score": 4.3,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-1",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "codex-gpt-5-3-codex",
+          "method": "Codex",
+          "model": "GPT-5.3 Codex",
+          "score": 4.3,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-3-codex",
+          "method_name": "Codex"
+        },
+        {
+          "id": "terminus-2-glm-5-2",
+          "method": "Terminus-2",
+          "model": "GLM 5.2",
+          "score": 2.2,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-2",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-qwen3-6-plus",
+          "method": "Terminus-2",
+          "model": "Qwen3.6 Plus",
+          "score": 2.2,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-6-plus",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-hy3",
+          "method": "Terminus-2",
+          "model": "Hy3",
+          "score": 2.2,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "hy3",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-gpt-5-4",
+          "method": "Terminus-2",
+          "model": "GPT-5.4",
+          "score": 2.2,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-4",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-kimi-k2-6",
+          "method": "Terminus-2",
+          "model": "Kimi K2.6",
+          "score": 0.0,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k2-6",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-grok-4-20",
+          "method": "Terminus-2",
+          "model": "Grok 4.20",
+          "score": 0.0,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-20",
+          "method_name": "Terminus-2"
+        }
+      ]
+    },
+    {
+      "track_id": "official-mean-reward-01",
+      "primary": false,
+      "label": {
+        "zh": "官方验证榜（46 题）· 平均归一化子任务奖励 R (0–1)",
+        "en": "Official Verified Board (46 tasks) · Mean Subtask Reward R (0–1)"
+      },
+      "task": "Mean deterministic normalized subtask reward R in [0, 1] averaged across all 46 long-horizon terminal tasks.",
+      "split": "Full 46 tasks (90-min budget)",
+      "protocol_version": "arXiv:2607.08964v3 & official live leaderboard (script.js v53)",
+      "metric": {
+        "id": "mean-subtask-reward",
+        "family": "task-progress",
+        "label": "Mean Subtask Reward R (0–1)",
+        "unit": "ratio",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "同 22 条官方验证记录在 46 项任务上的平均确定性子任务进度奖励 R（0–1）。",
+        "en": "Mean deterministic subtask progress reward R (0–1) across the same 22 verified entries."
+      },
+      "entries": [
+        {
+          "id": "terminus-2-grok-4-5",
+          "method": "Terminus-2",
+          "model": "Grok 4.5",
+          "score": 0.505,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-5",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-claude-sonnet-5",
+          "method": "Terminus-2 (Lehigh verified)",
+          "model": "Claude Sonnet 5",
+          "score": 0.497,
+          "date": "2026-07-01",
+          "source": "https://zli12321.github.io/LHTB/",
+          "source_locator": "Official leaderboard script.js (Lehigh)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Terminus-2 (Lehigh verified)"
+        },
+        {
+          "id": "terminus-2-claude-opus-4-8",
+          "method": "Terminus-2 (Lehigh verified)",
+          "model": "Claude Opus 4.8",
+          "score": 0.492,
+          "date": "2026-07-01",
+          "source": "https://zli12321.github.io/LHTB/",
+          "source_locator": "Official leaderboard script.js (Lehigh)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Terminus-2 (Lehigh verified)"
+        },
+        {
+          "id": "terminus-2-claude-fable-5",
+          "method": "Terminus-2 (Lehigh verified)",
+          "model": "Claude Fable 5",
+          "score": 0.487,
+          "date": "2026-07-01",
+          "source": "https://zli12321.github.io/LHTB/",
+          "source_locator": "Official leaderboard script.js (Lehigh)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-fable-5",
+          "method_name": "Terminus-2 (Lehigh verified)"
+        },
+        {
+          "id": "terminus-2-gpt-5-6-sol",
+          "method": "Terminus-2",
+          "model": "GPT-5.6-sol",
+          "score": 0.451,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-gpt-5-5",
+          "method": "Terminus-2",
+          "model": "GPT-5.5",
+          "score": 0.445,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-5",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-minimax-m3",
+          "method": "Terminus-2",
+          "model": "MiniMax M3",
+          "score": 0.385,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "minimax-m3",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-kimi-k3",
+          "method": "Terminus-2",
+          "model": "Kimi K3",
+          "score": 0.378,
+          "date": "2026-07-22",
+          "source": "https://zli12321.github.io/LHTB/",
+          "source_locator": "Official leaderboard COMMUNITY (Tencent)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-claude-sonnet-4-6",
+          "method": "Terminus-2 (Lehigh verified)",
+          "model": "Claude Sonnet 4.6",
+          "score": 0.373,
+          "date": "2026-07-01",
+          "source": "https://zli12321.github.io/LHTB/",
+          "source_locator": "Official leaderboard script.js (Lehigh)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Terminus-2 (Lehigh verified)"
+        },
+        {
+          "id": "terminus-2-kimi-k2-7-code",
+          "method": "Terminus-2",
+          "model": "Kimi K2.7 Code",
+          "score": 0.367,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k2-7-code",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-glm-5-2",
+          "method": "Terminus-2",
+          "model": "GLM 5.2",
+          "score": 0.316,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-2",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-qwen3-6-plus",
+          "method": "Terminus-2",
+          "model": "Qwen3.6 Plus",
+          "score": 0.313,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-6-plus",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-deepseek-v4-pro",
+          "method": "Terminus-2",
+          "model": "DeepSeek V4 Pro",
+          "score": 0.307,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-qwen3-7-max",
+          "method": "Terminus-2",
+          "model": "Qwen3.7 Max",
+          "score": 0.296,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-hy3",
+          "method": "Terminus-2",
+          "model": "Hy3",
+          "score": 0.288,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "hy3",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-doubao-seed-2-1-pro",
+          "method": "Terminus-2",
+          "model": "Doubao Seed 2.1 Pro",
+          "score": 0.286,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-gemini-3-1-pro",
+          "method": "Terminus-2",
+          "model": "Gemini 3.1 Pro",
+          "score": 0.279,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-gpt-5-4",
+          "method": "Terminus-2",
+          "model": "GPT-5.4",
+          "score": 0.272,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-4",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-glm-5-1",
+          "method": "Terminus-2",
+          "model": "GLM 5.1",
+          "score": 0.267,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-1",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-kimi-k2-6",
+          "method": "Terminus-2",
+          "model": "Kimi K2.6",
+          "score": 0.255,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k2-6",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "codex-gpt-5-3-codex",
+          "method": "Codex",
+          "model": "GPT-5.3 Codex",
+          "score": 0.215,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-3-codex",
+          "method_name": "Codex"
+        },
+        {
+          "id": "terminus-2-grok-4-20",
+          "method": "Terminus-2",
+          "model": "Grok 4.20",
+          "score": 0.102,
+          "date": "2026-07-09",
+          "source": "https://arxiv.org/html/2607.08964v3",
+          "source_locator": "arXiv v3 & script.js",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-20",
+          "method_name": "Terminus-2"
+        }
+      ]
+    }
+  ]
+}

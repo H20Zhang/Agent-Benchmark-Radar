@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🧩 先驱 (Precursor) · `2018-10†` |
 | **核心考察** | 从多个 Wikipedia 文档中找证据、组合推理，并标出支撑事实。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `文档与语料库` · `代码与研究仓库` · `回答质量` · `检索质量` |
-| **原始资源** | [📄 论文](https://aclanthology.org/D18-1259/) · [📊 结构化结果 JSON](../data/results/hotpotqa.json) · [📚 引用 6,312](https://www.semanticscholar.org/paper/22655979df781d222eaf812b0d325fa9adf11594) |
+| **原始资源** | [📄 论文](https://aclanthology.org/D18-1259/) · [📊 结构化结果 JSON](../data/results/hotpotqa.json) · [📚 引用 6,316](https://www.semanticscholar.org/paper/22655979df781d222eaf812b0d325fa9adf11594) |
 | **相关评测** | [MultiHop-RAG](multihop-rag.md) · [BEIR](beir.md) · [KILT](kilt.md) · [MC-Search](mc-search.md) |
 <!-- BENCHMARK-CARD:END -->
 

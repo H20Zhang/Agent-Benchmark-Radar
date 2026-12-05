@@ -1,0 +1,175 @@
+{
+  "benchmark_id": "igg",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-03",
+  "extraction_source": "benchmark-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 IGG 论文表 2（全部 601 项交互式定位任务，Playwright Chromium 1440×900 纯截图观测，8 步动作预算，贪婪解码）；副轨记录最具挑战性的可拖动遮挡子类型（CT3-3）定位准确率。",
+    "en": "Extracted verbatim from IGG Table 2 (full 601 interactive grounding tasks in Playwright Chromium 1440x900, screenshot-only, 8-action budget, greedy decoding); secondary track captures the hardest Movable Occlusion (CT3-3) subtype."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-overall-grounding-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "表2 全集（601项可见性恢复定位任务）· 总体定位准确率 GA（%）",
+        "en": "Table 2 Full Suite (601 Visibility-Recovery Tasks) · Overall GA (%)"
+      },
+      "task": "Evaluates interactive GUI grounding (visibility recovery + final target click) across 16 controllable Playwright environments and 7 visibility constraints.",
+      "split": "Full suite (601 tasks, 1440x900, 8-action budget)",
+      "protocol_version": "arXiv:2610.32536v1 · Table 2 (Overall)",
+      "metric": {
+        "id": "grounding-accuracy",
+        "family": "grounding-accuracy",
+        "label": "Grounding Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Playwright Chromium 1440×900 纯截图输入、5 动作极简空间、8 步预算、贪婪解码（21 题人类标定 94.6%）。",
+        "en": "Playwright Chromium 1440x900 screenshot-only, 5-action space, 8-action budget, greedy decoding (21-task human solvability reference: 94.6%)."
+      },
+      "comparability_notes": {
+        "zh": "统一受控模拟器与严格相同动作预算，具备高内部可比性。",
+        "en": "Unified deterministic Playwright evaluator and matched 8-action budget across all baselines."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-5",
+          "method": "GPT-5.5",
+          "model": "GPT-5.5",
+          "score": 79.4,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32536v1",
+          "source_locator": "Table 2 (Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gui-owl-1-5-8b",
+          "method": "GUI-Owl-1.5-8B",
+          "model": "GUI-Owl-1.5-8B",
+          "score": 31.6,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32536v1",
+          "source_locator": "Table 2 (Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-vl-8b",
+          "method": "Qwen3-VL-8B",
+          "model": "Qwen3-VL-8B",
+          "score": 30.8,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32536v1",
+          "source_locator": "Table 2 (Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen2-5-vl-7b",
+          "method": "Qwen2.5-VL-7B",
+          "model": "Qwen2.5-VL-7B",
+          "score": 22.3,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32536v1",
+          "source_locator": "Table 2 (Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-ct3-3-movable-occlusion",
+      "primary": false,
+      "label": {
+        "zh": "表2 可拖动遮挡子类型（CT3-3）· 定位准确率 GA（%）",
+        "en": "Table 2 Movable Occlusion (CT3-3) · Grounding Accuracy (%)"
+      },
+      "task": "Measures drag-based occlusion removal prior to clicking the revealed target.",
+      "split": "CT3-3 Movable Occlusion subtype (Table 2)",
+      "protocol_version": "arXiv:2610.32536v1 · Table 2 (CT3-3)",
+      "metric": {
+        "id": "movable-occlusion-ga",
+        "family": "grounding-accuracy",
+        "label": "CT3-3 Movable Occlusion GA (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "需通过 Drag 移开遮挡物再点击目标的困难子类型（人类 21 题子集 CT3-3 为 88.9%）。",
+        "en": "Hard spatial-manipulation subtype requiring Drag before Click (human reference on CT3-3: 88.9%)."
+      },
+      "comparability_notes": {
+        "zh": "单子类型诊断轨道，不可与总体 601 题主轨混排。",
+        "en": "Single-subtype diagnostic track; separate from 601-task overall scores."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-5-ct33",
+          "method": "GPT-5.5",
+          "model": "GPT-5.5",
+          "score": 40.0,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32536v1",
+          "source_locator": "Table 2 (CT3-3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gui-owl-1-5-8b-ct33",
+          "method": "GUI-Owl-1.5-8B",
+          "model": "GUI-Owl-1.5-8B",
+          "score": 1.7,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32536v1",
+          "source_locator": "Table 2 (CT3-3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-vl-8b-ct33",
+          "method": "Qwen3-VL-8B",
+          "model": "Qwen3-VL-8B",
+          "score": 1.7,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32536v1",
+          "source_locator": "Table 2 (CT3-3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen2-5-vl-7b-ct33",
+          "method": "Qwen2.5-VL-7B",
+          "model": "Qwen2.5-VL-7B",
+          "score": 1.7,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32536v1",
+          "source_locator": "Table 2 (CT3-3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    }
+  ]
+}

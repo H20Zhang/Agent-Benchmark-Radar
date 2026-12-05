@@ -90,154 +90,154 @@
         <rect x="1114" y="114.0" width="64" height="17" rx="4.5" fill="#1E1B4B" stroke="#3730A3" stroke-width="1"/><text x="1146" y="125.9" fill="#C7D2FE" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+19.4</text>
       </g>
 
-
+      <line x1="20" y1="135" x2="1180" y2="135" stroke="#21262D" stroke-opacity="0.7" stroke-width="0.9"/>
       <g>
-        <circle cx="27" cy="147.5" r="3.6" fill="#818CF8"/>
-        <text x="38" y="151.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">AMA-Bench</text>
+        <circle cx="27" cy="147.5" r="3.6" fill="#2DD4BF"/>
+        <text x="38" y="151.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">BrowseComp</text>
         <text x="276" y="150.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Acc %</text>
         <rect x="290" y="146.5" width="654" height="2" rx="1" fill="#21262D"/>
 
-        <rect x="664.1" y="145.1" width="82.4" height="4.8" rx="2.4" fill="#818CF8" fill-opacity="0.86"/>
-        <polyline points="734.0,144.7 737.7,147.5 734.0,150.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="664.1" cy="147.5" r="4.6" fill="#161B22" stroke="#818CF8" stroke-width="2"/>
-        <circle cx="746.5" cy="147.5" r="5.4" fill="#818CF8" stroke="#161B22" stroke-width="1.4"/>
-        <text x="1104" y="151.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">57.2%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">69.8%</tspan></text>
-        <rect x="1114" y="139.0" width="64" height="17" rx="4.5" fill="#1E1B4B" stroke="#3730A3" stroke-width="1"/><text x="1146" y="150.9" fill="#C7D2FE" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+12.5</text>
+        <rect x="626.8" y="145.1" width="276.7" height="4.8" rx="2.4" fill="#2DD4BF" fill-opacity="0.86"/>
+        <polyline points="891.0,144.7 894.7,147.5 891.0,150.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="626.8" cy="147.5" r="4.6" fill="#161B22" stroke="#2DD4BF" stroke-width="2"/>
+        <circle cx="903.5" cy="147.5" r="5.4" fill="#2DD4BF" stroke="#161B22" stroke-width="1.4"/>
+        <text x="1104" y="151.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">51.5%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">93.8%</tspan></text>
+        <rect x="1114" y="139.0" width="64" height="17" rx="4.5" fill="#042F2E" stroke="#115E59" stroke-width="1"/><text x="1146" y="150.9" fill="#99F6E4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+42.3</text>
       </g>
       <rect x="16" y="161" width="1168" height="23" rx="4" fill="#0D1117" fill-opacity="0.55"/>
 
       <g>
-        <circle cx="27" cy="172.5" r="3.6" fill="#818CF8"/>
-        <text x="38" y="176.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">MemoryAgentBench</text>
-        <text x="276" y="175.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Overall Sco…</text>
+        <circle cx="27" cy="172.5" r="3.6" fill="#2DD4BF"/>
+        <text x="38" y="176.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">BrowseComp-Plus</text>
+        <text x="276" y="175.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Acc %</text>
         <rect x="290" y="171.5" width="654" height="2" rx="1" fill="#21262D"/>
 
-        <rect x="686.3" y="170.1" width="19.6" height="4.8" rx="2.4" fill="#818CF8" fill-opacity="0.86"/>
-
-        <circle cx="686.3" cy="172.5" r="4.6" fill="#161B22" stroke="#818CF8" stroke-width="2"/>
-        <circle cx="705.9" cy="172.5" r="5.4" fill="#818CF8" stroke="#161B22" stroke-width="1.4"/>
-        <text x="1104" y="176.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">60.6%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">63.6%</tspan></text>
-        <rect x="1114" y="164.0" width="64" height="17" rx="4.5" fill="#1E1B4B" stroke="#3730A3" stroke-width="1"/><text x="1146" y="175.9" fill="#C7D2FE" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+3.0</text>
+        <rect x="748.5" y="170.1" width="137.3" height="4.8" rx="2.4" fill="#2DD4BF" fill-opacity="0.86"/>
+        <polyline points="873.3,169.7 877.0,172.5 873.3,175.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="748.5" cy="172.5" r="4.6" fill="#161B22" stroke="#2DD4BF" stroke-width="2"/>
+        <circle cx="885.8" cy="172.5" r="5.4" fill="#2DD4BF" stroke="#161B22" stroke-width="1.4"/>
+        <text x="1104" y="176.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">70.1%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">91.1%</tspan></text>
+        <rect x="1114" y="164.0" width="64" height="17" rx="4.5" fill="#042F2E" stroke="#115E59" stroke-width="1"/><text x="1146" y="175.9" fill="#99F6E4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+21.0</text>
       </g>
 
       <line x1="20" y1="185" x2="1180" y2="185" stroke="#21262D" stroke-opacity="0.7" stroke-width="0.9"/>
       <g>
-        <circle cx="27" cy="197.5" r="3.6" fill="#2DD4BF"/>
-        <text x="38" y="201.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">BrowseComp</text>
-        <text x="276" y="200.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Acc %</text>
+        <circle cx="27" cy="197.5" r="3.6" fill="#FBBF24"/>
+        <text x="38" y="201.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">Spider 2.0</text>
+        <text x="276" y="200.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Score %</text>
         <rect x="290" y="196.5" width="654" height="2" rx="1" fill="#21262D"/>
 
-        <rect x="626.8" y="195.1" width="276.7" height="4.8" rx="2.4" fill="#2DD4BF" fill-opacity="0.86"/>
-        <polyline points="891.0,194.7 894.7,197.5 891.0,200.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="626.8" cy="197.5" r="4.6" fill="#161B22" stroke="#2DD4BF" stroke-width="2"/>
-        <circle cx="903.5" cy="197.5" r="5.4" fill="#2DD4BF" stroke="#161B22" stroke-width="1.4"/>
-        <text x="1104" y="201.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">51.5%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">93.8%</tspan></text>
-        <rect x="1114" y="189.0" width="64" height="17" rx="4.5" fill="#042F2E" stroke="#115E59" stroke-width="1"/><text x="1146" y="200.9" fill="#99F6E4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+42.3</text>
+        <rect x="401.2" y="195.1" width="521.2" height="4.8" rx="2.4" fill="#FBBF24" fill-opacity="0.86"/>
+        <polyline points="909.9,194.7 913.6,197.5 909.9,200.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="401.2" cy="197.5" r="4.6" fill="#161B22" stroke="#FBBF24" stroke-width="2"/>
+        <circle cx="922.4" cy="197.5" r="5.4" fill="#FBBF24" stroke="#161B22" stroke-width="1.4"/>
+        <text x="1104" y="201.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">17.0%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">96.7%</tspan></text>
+        <rect x="1114" y="189.0" width="64" height="17" rx="4.5" fill="#451A03" stroke="#92400E" stroke-width="1"/><text x="1146" y="200.9" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+79.7</text>
       </g>
       <rect x="16" y="211" width="1168" height="23" rx="4" fill="#0D1117" fill-opacity="0.55"/>
 
       <g>
-        <circle cx="27" cy="222.5" r="3.6" fill="#2DD4BF"/>
-        <text x="38" y="226.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">BrowseComp-Plus</text>
-        <text x="276" y="225.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Acc %</text>
+        <circle cx="27" cy="222.5" r="3.6" fill="#FBBF24"/>
+        <text x="38" y="226.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">Spider</text>
+        <text x="276" y="225.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Exec Acc %</text>
         <rect x="290" y="221.5" width="654" height="2" rx="1" fill="#21262D"/>
 
-        <rect x="748.5" y="220.1" width="137.3" height="4.8" rx="2.4" fill="#2DD4BF" fill-opacity="0.86"/>
-        <polyline points="873.3,219.7 877.0,222.5 873.3,225.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="748.5" cy="222.5" r="4.6" fill="#161B22" stroke="#2DD4BF" stroke-width="2"/>
-        <circle cx="885.8" cy="222.5" r="5.4" fill="#2DD4BF" stroke="#161B22" stroke-width="1.4"/>
-        <text x="1104" y="226.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">70.1%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">91.1%</tspan></text>
-        <rect x="1114" y="214.0" width="64" height="17" rx="4.5" fill="#042F2E" stroke="#115E59" stroke-width="1"/><text x="1146" y="225.9" fill="#99F6E4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+21.0</text>
+        <rect x="383.5" y="220.1" width="502.9" height="4.8" rx="2.4" fill="#FBBF24" fill-opacity="0.86"/>
+        <polyline points="873.9,219.7 877.6,222.5 873.9,225.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="383.5" cy="222.5" r="4.6" fill="#161B22" stroke="#FBBF24" stroke-width="2"/>
+        <circle cx="886.4" cy="222.5" r="5.4" fill="#FBBF24" stroke="#161B22" stroke-width="1.4"/>
+        <text x="1104" y="226.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">14.3%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">91.2%</tspan></text>
+        <rect x="1114" y="214.0" width="64" height="17" rx="4.5" fill="#451A03" stroke="#92400E" stroke-width="1"/><text x="1146" y="225.9" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+76.9</text>
       </g>
 
-
+      <line x1="20" y1="235" x2="1180" y2="235" stroke="#21262D" stroke-opacity="0.7" stroke-width="0.9"/>
       <g>
-        <circle cx="27" cy="247.5" r="3.6" fill="#2DD4BF"/>
-        <text x="38" y="251.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">KILT</text>
-        <text x="276" y="250.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">KILT-EM %</text>
+        <circle cx="27" cy="247.5" r="3.6" fill="#60A5FA"/>
+        <text x="38" y="251.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">HumanEval</text>
+        <text x="276" y="250.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Pass@1 %</text>
         <rect x="290" y="246.5" width="654" height="2" rx="1" fill="#21262D"/>
 
-        <rect x="486.9" y="245.1" width="88.2" height="4.8" rx="2.4" fill="#2DD4BF" fill-opacity="0.86"/>
-        <polyline points="562.6,244.7 566.3,247.5 562.6,250.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="486.9" cy="247.5" r="4.6" fill="#161B22" stroke="#2DD4BF" stroke-width="2"/>
-        <circle cx="575.1" cy="247.5" r="5.4" fill="#2DD4BF" stroke="#161B22" stroke-width="1.4"/>
-        <text x="1104" y="251.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">30.1%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">43.6%</tspan></text>
-        <rect x="1114" y="239.0" width="64" height="17" rx="4.5" fill="#042F2E" stroke="#115E59" stroke-width="1"/><text x="1146" y="250.9" fill="#99F6E4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+13.5</text>
+        <rect x="478.4" y="245.1" width="441.4" height="4.8" rx="2.4" fill="#60A5FA" fill-opacity="0.86"/>
+        <polyline points="907.3,244.7 911.0,247.5 907.3,250.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="478.4" cy="247.5" r="4.6" fill="#161B22" stroke="#60A5FA" stroke-width="2"/>
+        <circle cx="919.8" cy="247.5" r="5.4" fill="#60A5FA" stroke="#161B22" stroke-width="1.4"/>
+        <text x="1104" y="251.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">28.8%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">96.3%</tspan></text>
+        <rect x="1114" y="239.0" width="64" height="17" rx="4.5" fill="#172554" stroke="#1E40AF" stroke-width="1"/><text x="1146" y="250.9" fill="#BFDBFE" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+67.5</text>
       </g>
       <rect x="16" y="261" width="1168" height="23" rx="4" fill="#0D1117" fill-opacity="0.55"/>
 
       <g>
-        <circle cx="27" cy="272.5" r="3.6" fill="#2DD4BF"/>
-        <text x="38" y="276.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">DeepResearch Bench</text>
-        <text x="276" y="275.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">RACE pts</text>
+        <circle cx="27" cy="272.5" r="3.6" fill="#60A5FA"/>
+        <text x="38" y="276.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">SWE-bench-Live</text>
+        <text x="276" y="275.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Lite % Reso…</text>
         <rect x="290" y="271.5" width="654" height="2" rx="1" fill="#21262D"/>
 
-        <rect x="609.8" y="270.1" width="51.7" height="4.8" rx="2.4" fill="#2DD4BF" fill-opacity="0.86"/>
-        <polyline points="649.0,269.7 652.7,272.5 649.0,275.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="609.8" cy="272.5" r="4.6" fill="#161B22" stroke="#2DD4BF" stroke-width="2"/>
-        <circle cx="661.5" cy="272.5" r="5.4" fill="#2DD4BF" stroke="#161B22" stroke-width="1.4"/>
-        <text x="1104" y="276.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">48.9%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">56.8%</tspan></text>
-        <rect x="1114" y="264.0" width="64" height="17" rx="4.5" fill="#042F2E" stroke="#115E59" stroke-width="1"/><text x="1146" y="275.9" fill="#99F6E4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+7.9</text>
+        <rect x="416.2" y="270.1" width="338.1" height="4.8" rx="2.4" fill="#60A5FA" fill-opacity="0.86"/>
+        <polyline points="741.8,269.7 745.5,272.5 741.8,275.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="416.2" cy="272.5" r="4.6" fill="#161B22" stroke="#60A5FA" stroke-width="2"/>
+        <circle cx="754.3" cy="272.5" r="5.4" fill="#60A5FA" stroke="#161B22" stroke-width="1.4"/>
+        <text x="1104" y="276.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">19.3%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">71.0%</tspan></text>
+        <rect x="1114" y="264.0" width="64" height="17" rx="4.5" fill="#172554" stroke="#1E40AF" stroke-width="1"/><text x="1146" y="275.9" fill="#BFDBFE" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+51.8</text>
       </g>
 
       <line x1="20" y1="285" x2="1180" y2="285" stroke="#21262D" stroke-opacity="0.7" stroke-width="0.9"/>
       <g>
-        <circle cx="27" cy="297.5" r="3.6" fill="#FBBF24"/>
-        <text x="38" y="301.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">Spider 2.0</text>
-        <text x="276" y="300.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Score %</text>
+        <circle cx="27" cy="297.5" r="3.6" fill="#F472B6"/>
+        <text x="38" y="301.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">WebArena</text>
+        <text x="276" y="300.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Success %</text>
         <rect x="290" y="296.5" width="654" height="2" rx="1" fill="#21262D"/>
 
-        <rect x="401.2" y="295.1" width="521.2" height="4.8" rx="2.4" fill="#FBBF24" fill-opacity="0.86"/>
-        <polyline points="909.9,294.7 913.6,297.5 909.9,300.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="401.2" cy="297.5" r="4.6" fill="#161B22" stroke="#FBBF24" stroke-width="2"/>
-        <circle cx="922.4" cy="297.5" r="5.4" fill="#FBBF24" stroke="#161B22" stroke-width="1.4"/>
-        <text x="1104" y="301.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">17.0%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">96.7%</tspan></text>
-        <rect x="1114" y="289.0" width="64" height="17" rx="4.5" fill="#451A03" stroke="#92400E" stroke-width="1"/><text x="1146" y="300.9" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+79.7</text>
+        <rect x="384.2" y="295.1" width="468.9" height="4.8" rx="2.4" fill="#F472B6" fill-opacity="0.86"/>
+        <polyline points="840.6,294.7 844.3,297.5 840.6,300.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="384.2" cy="297.5" r="4.6" fill="#161B22" stroke="#F472B6" stroke-width="2"/>
+        <circle cx="853.1" cy="297.5" r="5.4" fill="#F472B6" stroke="#161B22" stroke-width="1.4"/>
+        <text x="1104" y="301.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">14.4%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">86.1%</tspan></text>
+        <rect x="1114" y="289.0" width="64" height="17" rx="4.5" fill="#500724" stroke="#9D174D" stroke-width="1"/><text x="1146" y="300.9" fill="#FBCFE8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+71.7</text>
       </g>
       <rect x="16" y="311" width="1168" height="23" rx="4" fill="#0D1117" fill-opacity="0.55"/>
 
       <g>
-        <circle cx="27" cy="322.5" r="3.6" fill="#FBBF24"/>
-        <text x="38" y="326.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">Spider</text>
-        <text x="276" y="325.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Exec Acc %</text>
+        <circle cx="27" cy="322.5" r="3.6" fill="#F472B6"/>
+        <text x="38" y="326.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">AndroidWorld</text>
+        <text x="276" y="325.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Pass@1 %</text>
         <rect x="290" y="321.5" width="654" height="2" rx="1" fill="#21262D"/>
 
-        <rect x="383.5" y="320.1" width="502.9" height="4.8" rx="2.4" fill="#FBBF24" fill-opacity="0.86"/>
-        <polyline points="873.9,319.7 877.6,322.5 873.9,325.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="383.5" cy="322.5" r="4.6" fill="#161B22" stroke="#FBBF24" stroke-width="2"/>
-        <circle cx="886.4" cy="322.5" r="5.4" fill="#FBBF24" stroke="#161B22" stroke-width="1.4"/>
-        <text x="1104" y="326.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">14.3%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">91.2%</tspan></text>
-        <rect x="1114" y="314.0" width="64" height="17" rx="4.5" fill="#451A03" stroke="#92400E" stroke-width="1"/><text x="1146" y="325.9" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+76.9</text>
+        <rect x="490.1" y="320.1" width="453.9" height="4.8" rx="2.4" fill="#F472B6" fill-opacity="0.86"/>
+        <polyline points="931.5,319.7 935.2,322.5 931.5,325.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="490.1" cy="322.5" r="4.6" fill="#161B22" stroke="#F472B6" stroke-width="2"/>
+        <circle cx="944" cy="322.5" r="5.4" fill="#F472B6" stroke="#161B22" stroke-width="1.4"/>
+        <text x="1104" y="326.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">30.6%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">100.0%</tspan></text>
+        <rect x="1114" y="314.0" width="64" height="17" rx="4.5" fill="#500724" stroke="#9D174D" stroke-width="1"/><text x="1146" y="325.9" fill="#FBCFE8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+69.4</text>
       </g>
 
-
+      <line x1="20" y1="335" x2="1180" y2="335" stroke="#21262D" stroke-opacity="0.7" stroke-width="0.9"/>
       <g>
-        <circle cx="27" cy="347.5" r="3.6" fill="#FBBF24"/>
-        <text x="38" y="351.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">DABstep</text>
-        <text x="276" y="350.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Hard Acc %</text>
+        <circle cx="27" cy="347.5" r="3.6" fill="#A3E635"/>
+        <text x="38" y="351.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">AppWorld</text>
+        <text x="276" y="350.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Test-Challe…</text>
         <rect x="290" y="346.5" width="654" height="2" rx="1" fill="#21262D"/>
 
-        <rect x="385.5" y="345.1" width="493.1" height="4.8" rx="2.4" fill="#FBBF24" fill-opacity="0.86"/>
-        <polyline points="866.1,344.7 869.8,347.5 866.1,350.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="385.5" cy="347.5" r="4.6" fill="#161B22" stroke="#FBBF24" stroke-width="2"/>
-        <circle cx="878.6" cy="347.5" r="5.4" fill="#FBBF24" stroke="#161B22" stroke-width="1.4"/>
-        <text x="1104" y="351.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">14.6%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">90.0%</tspan></text>
-        <rect x="1114" y="339.0" width="64" height="17" rx="4.5" fill="#451A03" stroke="#92400E" stroke-width="1"/><text x="1146" y="350.9" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+75.4</text>
+        <rect x="487.5" y="345.1" width="409.4" height="4.8" rx="2.4" fill="#A3E635" fill-opacity="0.86"/>
+        <polyline points="884.4,344.7 888.1,347.5 884.4,350.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="487.5" cy="347.5" r="4.6" fill="#161B22" stroke="#A3E635" stroke-width="2"/>
+        <circle cx="896.9" cy="347.5" r="5.4" fill="#A3E635" stroke="#161B22" stroke-width="1.4"/>
+        <text x="1104" y="351.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">30.2%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">92.8%</tspan></text>
+        <rect x="1114" y="339.0" width="64" height="17" rx="4.5" fill="#1A2E05" stroke="#3F6212" stroke-width="1"/><text x="1146" y="350.9" fill="#D9F99D" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+62.6</text>
       </g>
       <rect x="16" y="361" width="1168" height="23" rx="4" fill="#0D1117" fill-opacity="0.55"/>
 
       <g>
-        <circle cx="27" cy="372.5" r="3.6" fill="#FBBF24"/>
-        <text x="38" y="376.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">MLE-bench</text>
-        <text x="276" y="375.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">Any Medal %</text>
+        <circle cx="27" cy="372.5" r="3.6" fill="#A3E635"/>
+        <text x="38" y="376.3" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">τ²-Bench</text>
+        <text x="276" y="375.9" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="500" text-anchor="end">3-Domain Avg…</text>
         <rect x="290" y="371.5" width="654" height="2" rx="1" fill="#21262D"/>
 
-        <rect x="400.5" y="370.1" width="400.9" height="4.8" rx="2.4" fill="#FBBF24" fill-opacity="0.86"/>
-        <polyline points="788.9,369.7 792.6,372.5 788.9,375.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="400.5" cy="372.5" r="4.6" fill="#161B22" stroke="#FBBF24" stroke-width="2"/>
-        <circle cx="801.4" cy="372.5" r="5.4" fill="#FBBF24" stroke="#161B22" stroke-width="1.4"/>
-        <text x="1104" y="376.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">16.9%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">78.2%</tspan></text>
-        <rect x="1114" y="364.0" width="64" height="17" rx="4.5" fill="#451A03" stroke="#92400E" stroke-width="1"/><text x="1146" y="375.9" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+61.3</text>
+        <rect x="694.2" y="370.1" width="170.7" height="4.8" rx="2.4" fill="#A3E635" fill-opacity="0.86"/>
+        <polyline points="852.4,369.7 856.1,372.5 852.4,375.3" fill="none" stroke="#161B22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="694.2" cy="372.5" r="4.6" fill="#161B22" stroke="#A3E635" stroke-width="2"/>
+        <circle cx="864.9" cy="372.5" r="5.4" fill="#A3E635" stroke="#161B22" stroke-width="1.4"/>
+        <text x="1104" y="376.1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" text-anchor="end"><tspan fill="#8B949E">61.8%</tspan><tspan fill="#8B949E"> → </tspan><tspan fill="#F0F6FC" font-weight="700">87.9%</tspan></text>
+        <rect x="1114" y="364.0" width="64" height="17" rx="4.5" fill="#1A2E05" stroke="#3F6212" stroke-width="1"/><text x="1146" y="375.9" fill="#D9F99D" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="700" text-anchor="middle">+26.1</text>
       </g>
 
     <!-- Footer captions -->

@@ -1,0 +1,367 @@
+{
+  "benchmark_id": "mcpevol-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-31",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 MCPEvol-Bench 原文表 3 的跨版本演化胜任分 ECS（主轨，0–10）与 Late 阶段 5 轮变异 Task Fulfillment（副轨，0–10）；两者指标定义不同严格分轨。",
+    "en": "Extracted verbatim from MCPEvol-Bench Table 3 reporting cross-stage Evolutionary Competency Score ECS (primary, 0–10) and Late-stage 5-round Task Fulfillment (secondary, 0–10); strictly separated."
+  },
+  "tracks": [
+    {
+      "track_id": "evolutionary-competency-score-ecs",
+      "primary": true,
+      "label": {
+        "zh": "201 题三阶段演化主榜 · 演化胜任分 ECS（0–10）",
+        "en": "201-Task Three-Stage Evolution · Evolutionary Competency Score (ECS, 0–10)"
+      },
+      "task": "Measures combined task fulfillment and cross-version stability across Early (0), Middle (3), and Late (5) MCP server mutation stages.",
+      "split": "201 cross-server tasks × 3 evolution stages (123 MCP servers)",
+      "protocol_version": "arXiv:2607.14642v1 · Table 3",
+      "metric": {
+        "id": "ecs-score",
+        "family": "task-success",
+        "label": "Evolutionary Competency Score (ECS, 0–10)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          10
+        ]
+      },
+      "conditions": {
+        "zh": "固定候选 MCP 服务器池、多轮 ReAct 工具循环、DeepSeek-Chat 1–10 标度裁判，按 ECS = μ_TF × (1 - σ/μ) 汇总三阶段。",
+        "en": "Fixed candidate MCP servers, multi-turn ReAct tool loop, DeepSeek-Chat 1–10 rubric judge aggregated across 3 stages via ECS = μ_TF × (1 - σ/μ)."
+      },
+      "comparability_notes": {
+        "zh": "12 模型在相同三代变异 NPM MCP 套件与同一裁判下评测；不可与 50 历史版本子集（表 5）混排。",
+        "en": "All 12 models evaluated on identical mutated NPM MCP bundles with the same judge; not comparable to the 50-server historical subset (Table 5)."
+      },
+      "entries": [
+        {
+          "id": "claude-opus-4-6-ecs",
+          "method": "Multi-turn MCP Loop",
+          "model": "Claude-Opus-4-6",
+          "score": 6.09,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "claude-sonnet-4-6-ecs",
+          "method": "Multi-turn MCP Loop",
+          "model": "Claude-Sonnet-4-6",
+          "score": 5.22,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "gpt-5-4-ecs",
+          "method": "Multi-turn MCP Loop",
+          "model": "GPT-5.4",
+          "score": 5.2,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "claude-sonnet-4-5-thinking-ecs",
+          "method": "Multi-turn MCP Loop (Thinking)",
+          "model": "Claude-Sonnet-4-5-thinking",
+          "score": 4.52,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Multi-turn MCP Loop (Thinking)"
+        },
+        {
+          "id": "gemma-4-31b-it-ecs",
+          "method": "Multi-turn MCP Loop",
+          "model": "Gemma-4-31B-it",
+          "score": 4.45,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-31b",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "gpt-5-1-ecs",
+          "method": "Multi-turn MCP Loop",
+          "model": "GPT-5.1",
+          "score": 4.32,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-1",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "o3-ecs",
+          "method": "Multi-turn MCP Loop",
+          "model": "o3",
+          "score": 4.24,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "o3",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "gemini-2-5-pro-ecs",
+          "method": "Multi-turn MCP Loop",
+          "model": "Gemini-2.5-pro",
+          "score": 3.84,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "gpt-4o-ecs",
+          "method": "Multi-turn MCP Loop",
+          "model": "GPT-4o",
+          "score": 3.8,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "qwen3-5-27b-ecs",
+          "method": "Multi-turn MCP Loop",
+          "model": "Qwen3.5-27B",
+          "score": 3.78,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-27b",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "llama-3-3-70b-ecs",
+          "method": "Multi-turn MCP Loop",
+          "model": "Llama-3.3-70B",
+          "score": 3.56,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-3-70b",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "qwen3-5-9b-ecs",
+          "method": "Multi-turn MCP Loop",
+          "model": "Qwen3.5-9B",
+          "score": 3.2,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Multi-turn MCP Loop"
+        }
+      ]
+    },
+    {
+      "track_id": "late-stage-task-fulfillment",
+      "primary": false,
+      "label": {
+        "zh": "Late 阶段（5 轮演化后）· 任务完成度 Task Fulfillment（0–10）",
+        "en": "Late Stage (5 Evolution Rounds) · Task Fulfillment (0–10)"
+      },
+      "task": "Measures post-evolution task fulfillment after five iterative AST-anchored source mutations to the MCP servers.",
+      "split": "201 cross-server tasks · Late Stage (5 mutation rounds)",
+      "protocol_version": "arXiv:2607.14642v1 · Table 3 (Late Stage)",
+      "metric": {
+        "id": "late-task-fulfillment",
+        "family": "task-success",
+        "label": "Late-Stage Task Fulfillment (0–10)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          10
+        ]
+      },
+      "conditions": {
+        "zh": "表 3 Late Stage（5 轮变异后）DeepSeek-Chat 1–10 任务完成度评分。",
+        "en": "Table 3 Late Stage (after 5 mutation rounds) DeepSeek-Chat 1–10 Task Fulfillment score."
+      },
+      "comparability_notes": {
+        "zh": "单阶段完成度分值，不含跨版本波动惩罚，不可与 ECS 混排。",
+        "en": "Single-stage fulfillment score without cross-version stability penalty; separate from ECS."
+      },
+      "entries": [
+        {
+          "id": "claude-opus-4-6-late",
+          "method": "Multi-turn MCP Loop",
+          "model": "Claude-Opus-4-6",
+          "score": 6.77,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3 (Late Stage)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "gpt-5-4-late",
+          "method": "Multi-turn MCP Loop",
+          "model": "GPT-5.4",
+          "score": 6.24,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3 (Late Stage)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "claude-sonnet-4-6-late",
+          "method": "Multi-turn MCP Loop",
+          "model": "Claude-Sonnet-4-6",
+          "score": 6.18,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3 (Late Stage)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "claude-sonnet-4-5-thinking-late",
+          "method": "Multi-turn MCP Loop (Thinking)",
+          "model": "Claude-Sonnet-4-5-thinking",
+          "score": 5.72,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3 (Late Stage)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Multi-turn MCP Loop (Thinking)"
+        },
+        {
+          "id": "gpt-5-1-late",
+          "method": "Multi-turn MCP Loop",
+          "model": "GPT-5.1",
+          "score": 5.32,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3 (Late Stage)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-1",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "gemma-4-31b-it-late",
+          "method": "Multi-turn MCP Loop",
+          "model": "Gemma-4-31B-it",
+          "score": 5.16,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3 (Late Stage)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-31b",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "o3-late",
+          "method": "Multi-turn MCP Loop",
+          "model": "o3",
+          "score": 5.07,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3 (Late Stage)",
+          "source_kind": "benchmark-paper",
+          "model_id": "o3",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "gemini-2-5-pro-late",
+          "method": "Multi-turn MCP Loop",
+          "model": "Gemini-2.5-pro",
+          "score": 4.96,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3 (Late Stage)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "gpt-4o-late",
+          "method": "Multi-turn MCP Loop",
+          "model": "GPT-4o",
+          "score": 4.43,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3 (Late Stage)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "qwen3-5-27b-late",
+          "method": "Multi-turn MCP Loop",
+          "model": "Qwen3.5-27B",
+          "score": 4.13,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3 (Late Stage)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-27b",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "llama-3-3-70b-late",
+          "method": "Multi-turn MCP Loop",
+          "model": "Llama-3.3-70B",
+          "score": 3.93,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3 (Late Stage)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-3-70b",
+          "method_name": "Multi-turn MCP Loop"
+        },
+        {
+          "id": "qwen3-5-9b-late",
+          "method": "Multi-turn MCP Loop",
+          "model": "Qwen3.5-9B",
+          "score": 3.41,
+          "date": "2026-07-16",
+          "source": "https://arxiv.org/html/2607.14642v1",
+          "source_locator": "arXiv:2607.14642v1 · Table 3 (Late Stage)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Multi-turn MCP Loop"
+        }
+      ]
+    }
+  ]
+}

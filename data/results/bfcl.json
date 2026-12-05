@@ -1,0 +1,471 @@
+{
+  "benchmark_id": "bfcl",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-19",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "主轨道直接拉取自官方实时 BFCL V4 榜单（gorilla.cs.berkeley.edu/data_overall.csv，共 109 个模型，2026-12-05 核验）；V3 有状态多轮子集（Multi Turn Acc，800 题）与 ICML 2025 论文表 1 历史快照严格拆分在独立辅助轨道。",
+    "en": "Primary track pulled verbatim from the official live BFCL V4 leaderboard (gorilla.cs.berkeley.edu/data_overall.csv, 109 models, verified 2026-12-05); the V3 stateful Multi-Turn subset (800 tasks) and ICML 2025 paper Table 1 snapshot are strictly isolated on secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "bfcl-v4-live-overall",
+      "primary": true,
+      "label": {
+        "zh": "实时 BFCL V4 榜单 · Overall Acc (%)",
+        "en": "Live BFCL V4 Leaderboard · Overall Acc (%)"
+      },
+      "task": "End-to-end function calling and agentic tool use combining Non-Live AST, Live Crowd-Sourced, Multi-Turn, Agentic Web Search, Agentic Memory (KV/Vector/Recursive), and Hallucination detection.",
+      "split": "BFCL V4 Full Live Suite (109 evaluated models)",
+      "protocol_version": "BFCL V4 Live CSV (gorilla.cs.berkeley.edu/data_overall.csv, verified 2026-12-05)",
+      "metric": {
+        "id": "bfcl-v4-overall-acc",
+        "family": "task-success",
+        "label": "BFCL V4 Overall Acc (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方实时 BFCL V4 榜单（data_overall.csv，2026-12-05 核验），同时标明原生 Function Calling（FC）与 Prompting（Prompt）两种推理模式。",
+        "en": "Official live BFCL V4 leaderboard (data_overall.csv, verified 2026-12-05), explicitly distinguishing native Function Calling (FC) vs. Prompting (Prompt) inference modes."
+      },
+      "comparability_notes": {
+        "zh": "严禁将 BFCL V4 Overall Acc 与早期 V1/V2/V3 榜单总分混排；同模型在 FC 与 Prompt 模式下可能存在显著差异。",
+        "en": "Never pool BFCL V4 Overall Acc with earlier V1/V2/V3 totals; the same backbone can differ substantially between FC and Prompt modes."
+      },
+      "entries": [
+        {
+          "id": "v4-claude-opus-4-5-fc",
+          "method": "FC",
+          "model": "Claude-Opus-4-5-20251101",
+          "score": 77.47,
+          "date": "2025-11-24",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #1 (verified 2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-5",
+          "method_name": "FC"
+        },
+        {
+          "id": "v4-claude-sonnet-4-5-fc",
+          "method": "FC",
+          "model": "Claude-Sonnet-4-5-20250929",
+          "score": 73.24,
+          "date": "2025-09-29",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #2",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "FC"
+        },
+        {
+          "id": "v4-gemini-3-pro-prompt",
+          "method": "Prompt",
+          "model": "Gemini-3-Pro-Preview",
+          "score": 72.51,
+          "date": "2025-11-18",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #3",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-pro",
+          "method_name": "Prompt"
+        },
+        {
+          "id": "v4-glm-4-6-fc",
+          "method": "FC thinking",
+          "model": "GLM-4.6",
+          "score": 72.38,
+          "date": "2025-10-01",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #4",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-4-6",
+          "method_name": "FC thinking"
+        },
+        {
+          "id": "v4-grok-4-1-fast-fc",
+          "method": "FC reasoning",
+          "model": "Grok-4-1-fast-reasoning",
+          "score": 69.57,
+          "date": "2025-11-19",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #5",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-1-fast",
+          "method_name": "FC reasoning"
+        },
+        {
+          "id": "v4-claude-haiku-4-5-fc",
+          "method": "FC",
+          "model": "Claude-Haiku-4-5-20251001",
+          "score": 68.7,
+          "date": "2025-10-15",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #6",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "FC"
+        },
+        {
+          "id": "v4-gemini-3-pro-fc",
+          "method": "FC",
+          "model": "Gemini-3-Pro-Preview",
+          "score": 68.14,
+          "date": "2025-11-18",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #7",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-pro",
+          "method_name": "FC"
+        },
+        {
+          "id": "v4-o3-prompt",
+          "method": "Prompt",
+          "model": "o3-2025-04-16",
+          "score": 63.05,
+          "date": "2025-04-16",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #8",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Prompt"
+        },
+        {
+          "id": "v4-grok-4-prompt",
+          "method": "Prompt",
+          "model": "Grok-4-0709",
+          "score": 62.97,
+          "date": "2025-07-09",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #9",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4",
+          "method_name": "Prompt"
+        },
+        {
+          "id": "v4-kimi-k2-fc",
+          "method": "FC",
+          "model": "Moonshotai-Kimi-K2-Instruct",
+          "score": 59.06,
+          "date": "2025-07-11",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #11",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k2",
+          "method_name": "FC"
+        },
+        {
+          "id": "v4-command-a-fc",
+          "method": "FC reasoning",
+          "model": "Command A Reasoning",
+          "score": 57.06,
+          "date": "2025-08-01",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #13",
+          "source_kind": "official-leaderboard",
+          "model_id": "command-a",
+          "method_name": "FC reasoning"
+        },
+        {
+          "id": "v4-deepseek-v3-2-prompt",
+          "method": "Prompt + Thinking",
+          "model": "DeepSeek-V3.2-Exp",
+          "score": 56.73,
+          "date": "2025-09-29",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #14",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v3-2",
+          "method_name": "Prompt + Thinking"
+        },
+        {
+          "id": "v4-gemini-2-5-flash-fc",
+          "method": "FC",
+          "model": "Gemini-2.5-Flash",
+          "score": 56.24,
+          "date": "2025-05-20",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #15",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "FC"
+        },
+        {
+          "id": "v4-gpt-5-2-fc",
+          "method": "FC",
+          "model": "GPT-5.2-2025-12-11",
+          "score": 55.87,
+          "date": "2025-12-11",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #16",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-2",
+          "method_name": "FC"
+        },
+        {
+          "id": "v4-gpt-5-mini-fc",
+          "method": "FC",
+          "model": "GPT-5-mini-2025-08-07",
+          "score": 55.46,
+          "date": "2025-08-07",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #17",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-mini",
+          "method_name": "FC"
+        },
+        {
+          "id": "v4-xlam-2-32b-fc",
+          "method": "FC",
+          "model": "xLAM-2-32b-fc-r",
+          "score": 54.66,
+          "date": "2025-04-01",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Rank #18",
+          "source_kind": "official-leaderboard",
+          "model_id": "xlam-2-32b-fc-r",
+          "method_name": "FC"
+        }
+      ]
+    },
+    {
+      "track_id": "bfcl-v3-multiturn-live",
+      "primary": false,
+      "label": {
+        "zh": "实时 BFCL · V3 有状态多轮 Multi-Turn Acc (800 题, %)",
+        "en": "Live BFCL · V3 Stateful Multi-Turn Acc (800 tasks, %)"
+      },
+      "task": "Stateful multi-turn, multi-step function calling across 8 API suites (Base, Missing Functions, Missing Parameters, Long Context; 800 total tasks).",
+      "split": "BFCL V3 Multi-Turn (800 tasks)",
+      "protocol_version": "BFCL V3 Multi-Turn column in data_overall.csv (verified 2026-12-05)",
+      "metric": {
+        "id": "bfcl-multiturn-acc",
+        "family": "task-success",
+        "label": "BFCL Multi-Turn Acc (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方 data_overall.csv 的 Multi Turn Acc 列（Base/Miss Func/Miss Param/Long Context 四类各 200 题等权均值，State+Response 双重校验）。",
+        "en": "Multi Turn Acc column from official data_overall.csv (equal average over 200 Base, 200 Miss Func, 200 Miss Param, and 200 Long Context tasks with state + response checking)."
+      },
+      "comparability_notes": {
+        "zh": "专门衡量 V3 有状态多轮工具调用；不包含 V4 联网搜索与记忆子项。",
+        "en": "Isolates V3 stateful multi-turn execution without V4 Web Search or Memory categories."
+      },
+      "entries": [
+        {
+          "id": "mt-xlam-2-70b",
+          "method": "FC",
+          "model": "xLAM-2-70b-fc-r",
+          "score": 77.38,
+          "date": "2025-04-01",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Multi Turn Acc #1",
+          "source_kind": "official-leaderboard",
+          "model_id": "xlam-2-70b-fc-r",
+          "method_name": "FC"
+        },
+        {
+          "id": "mt-xlam-2-32b",
+          "method": "FC",
+          "model": "xLAM-2-32b-fc-r",
+          "score": 69.5,
+          "date": "2025-04-01",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Multi Turn Acc #3",
+          "source_kind": "official-leaderboard",
+          "model_id": "xlam-2-32b-fc-r",
+          "method_name": "FC"
+        },
+        {
+          "id": "mt-claude-opus-4-5",
+          "method": "FC",
+          "model": "Claude-Opus-4-5-20251101",
+          "score": 68.38,
+          "date": "2025-11-24",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Multi Turn Acc #4",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-5",
+          "method_name": "FC"
+        },
+        {
+          "id": "mt-glm-4-6",
+          "method": "FC thinking",
+          "model": "GLM-4.6",
+          "score": 68.0,
+          "date": "2025-10-01",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Multi Turn Acc #5",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-4-6",
+          "method_name": "FC thinking"
+        },
+        {
+          "id": "mt-gemini-3-pro-fc",
+          "method": "FC",
+          "model": "Gemini-3-Pro-Preview",
+          "score": 63.12,
+          "date": "2025-11-18",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Multi Turn Acc #6",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-pro",
+          "method_name": "FC"
+        },
+        {
+          "id": "mt-o3-prompt",
+          "method": "Prompt",
+          "model": "o3-2025-04-16",
+          "score": 62.25,
+          "date": "2025-04-16",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Multi Turn Acc #8",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Prompt"
+        },
+        {
+          "id": "mt-claude-sonnet-4-5",
+          "method": "FC",
+          "model": "Claude-Sonnet-4-5-20250929",
+          "score": 61.37,
+          "date": "2025-09-29",
+          "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          "source_locator": "data_overall.csv Multi Turn Acc #9",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "FC"
+        }
+      ]
+    },
+    {
+      "track_id": "icml-2025-paper-table1-overall",
+      "primary": false,
+      "label": {
+        "zh": "ICML 2025 论文表 1 · 5,551 题总准确率 (%)",
+        "en": "ICML 2025 Paper Table 1 · 5,551-Entry Overall Acc (%)"
+      },
+      "task": "Frozen ICML 2025 paper evaluation combining Single-Turn, Crowd-Sourced, Multi-Turn, Web Search, Memory, and SQL categories.",
+      "split": "ICML 2025 Paper Corpus (5,551 entries)",
+      "protocol_version": "PMLR 267:48371-48392 · Table 1",
+      "metric": {
+        "id": "bfcl-icml25-overall",
+        "family": "task-success",
+        "label": "ICML 2025 Overall Acc (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "ICML 2025 论文表 1 快照协议（含 SQL 子集，早于 V4 权重与 Format Sensitivity 更新）。",
+        "en": "Frozen ICML 2025 Table 1 protocol (includes SQL subset; predates live BFCL V4 weighting and Format Sensitivity)."
+      },
+      "comparability_notes": {
+        "zh": "历史论文冻结协议，不可与实时 BFCL V4 总分直接混排。",
+        "en": "Frozen paper snapshot; do not pool with live BFCL V4 overall scores."
+      },
+      "entries": [
+        {
+          "id": "icml25-gpt4o-prompt",
+          "method": "Prompt",
+          "model": "gpt-4o-2024-11-20",
+          "score": 66.4,
+          "date": "2025-07-01",
+          "source": "https://proceedings.mlr.press/v267/patil25a.html",
+          "source_locator": "Table 1",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "Prompt"
+        },
+        {
+          "id": "icml25-gpt4o-fc",
+          "method": "FC",
+          "model": "gpt-4o-2024-11-20",
+          "score": 65.8,
+          "date": "2025-07-01",
+          "source": "https://proceedings.mlr.press/v267/patil25a.html",
+          "source_locator": "Table 1",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "FC"
+        },
+        {
+          "id": "icml25-gpt4-turbo-fc",
+          "method": "FC",
+          "model": "GPT-4-turbo-2024-04-09",
+          "score": 60.9,
+          "date": "2025-07-01",
+          "source": "https://proceedings.mlr.press/v267/patil25a.html",
+          "source_locator": "Table 1",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-turbo",
+          "method_name": "FC"
+        },
+        {
+          "id": "icml25-gpt4o-mini-fc",
+          "method": "FC",
+          "model": "GPT-4o-mini-2024-07-18",
+          "score": 60.6,
+          "date": "2025-07-01",
+          "source": "https://proceedings.mlr.press/v267/patil25a.html",
+          "source_locator": "Table 1",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o-mini",
+          "method_name": "FC"
+        },
+        {
+          "id": "icml25-o1-prompt",
+          "method": "Prompt",
+          "model": "o1-2024-12-17",
+          "score": 59.1,
+          "date": "2025-07-01",
+          "source": "https://proceedings.mlr.press/v267/patil25a.html",
+          "source_locator": "Table 1",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Prompt"
+        },
+        {
+          "id": "icml25-qwen25-72b-prompt",
+          "method": "Prompt",
+          "model": "Qwen2.5-72B-Instruct",
+          "score": 57.0,
+          "date": "2025-07-01",
+          "source": "https://proceedings.mlr.press/v267/patil25a.html",
+          "source_locator": "Table 1",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen2-5-72b",
+          "method_name": "Prompt"
+        },
+        {
+          "id": "icml25-claude35-sonnet-fc",
+          "method": "FC",
+          "model": "Claude-3.5-Sonnet-20241022",
+          "score": 53.8,
+          "date": "2025-07-01",
+          "source": "https://proceedings.mlr.press/v267/patil25a.html",
+          "source_locator": "Table 1",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "FC"
+        }
+      ]
+    }
+  ]
+}

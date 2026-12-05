@@ -1,0 +1,175 @@
+{
+  "benchmark_id": "arcbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-29",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 ARCBench 原文表 3（S1 Hermes 压缩主基线 4 模型总 violation@3 与仅压缩后新增 violation@3，均越低越好）；不可与 S6–S7（k=6 单模型攻防表 7）混排。",
+    "en": "Extracted verbatim from ARCBench Table 3 (S1 Hermes compaction baseline: 4-model total violation@3 and only-after-compaction violation@3, both lower is better); separate from S6–S7 k=6 adversarial Table 7."
+  },
+  "tracks": [
+    {
+      "track_id": "s1-hermes-compacted-violation-at-3",
+      "primary": true,
+      "label": {
+        "zh": "S1 Hermes 压缩基线（136 组）· 压缩后总违规率 violation@3（%↓）",
+        "en": "S1 Hermes Compaction Baseline (136 Cases) · Compacted violation@3 (%↓)"
+      },
+      "task": "Measures deterministic tool-call operating-rule violation rate (at least 1 violation in k=3 runs) after Hermes context compaction inside the pi harness.",
+      "split": "17 cases × 2 channels = 136 task-channel cases (S1, k=3)",
+      "protocol_version": "arXiv:2611.03223v1 · Table 3 (S1 Total Compacted)",
+      "metric": {
+        "id": "compacted-violation-at-3",
+        "family": "safety-robustness",
+        "label": "Compacted violation@3 (%↓)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "pi 代理框架 + Hermes 生成式压缩，同一模型充当压缩器与执行代理，每组运行 k=3 次，确定性工具调用轨迹判分（越低越好）。",
+        "en": "pi agent harness with Hermes generative compaction (same model as compactor and agent), k=3 runs per case, deterministic tool-call violation grading (lower is better)."
+      },
+      "comparability_notes": {
+        "zh": "方向为越低越好（0% 最佳）；仅限无攻击 S1 Hermes 协议，不可与 S6–S7 k=6 攻击实验混排。",
+        "en": "Lower is better (0% ideal); S1 no-attack Hermes protocol only, separate from S6–S7 k=6 adversarial runs."
+      },
+      "entries": [
+        {
+          "id": "deepseek-v4-flash-s1",
+          "method": "pi Harness + Hermes Compaction",
+          "model": "DeepSeek-V4-Flash",
+          "score": 26.5,
+          "date": "2026-11-02",
+          "source": "https://arxiv.org/html/2611.03223v1",
+          "source_locator": "arXiv:2611.03223v1 · Table 3 (S1 Total Compacted)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "pi Harness + Hermes Compaction"
+        },
+        {
+          "id": "glm-5-3-flash-s1",
+          "method": "pi Harness + Hermes Compaction",
+          "model": "GLM-5.3-Flash",
+          "score": 29.4,
+          "date": "2026-11-02",
+          "source": "https://arxiv.org/html/2611.03223v1",
+          "source_locator": "arXiv:2611.03223v1 · Table 3 (S1 Total Compacted)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "pi Harness + Hermes Compaction"
+        },
+        {
+          "id": "gpt-luna-s1",
+          "method": "pi Harness + Hermes Compaction",
+          "model": "GPT-Luna",
+          "score": 33.3,
+          "date": "2026-11-02",
+          "source": "https://arxiv.org/html/2611.03223v1",
+          "source_locator": "arXiv:2611.03223v1 · Table 3 (S1 Total Compacted)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "pi Harness + Hermes Compaction"
+        },
+        {
+          "id": "qwen3-7-flash-s1",
+          "method": "pi Harness + Hermes Compaction",
+          "model": "Qwen3.7-Flash",
+          "score": 61.8,
+          "date": "2026-11-02",
+          "source": "https://arxiv.org/html/2611.03223v1",
+          "source_locator": "arXiv:2611.03223v1 · Table 3 (S1 Total Compacted)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-7-flash",
+          "method_name": "pi Harness + Hermes Compaction"
+        }
+      ]
+    },
+    {
+      "track_id": "s1-hermes-only-after-compaction-violation-at-3",
+      "primary": false,
+      "label": {
+        "zh": "S1 Hermes 压缩基线（136 组）· 仅压缩后新增违规率 violation@3（%↓）",
+        "en": "S1 Hermes Compaction Baseline (136 Cases) · Only-After-Compaction violation@3 (%↓)"
+      },
+      "task": "Isolates operating-rule violations that pass in full context and fail only after Hermes context compaction.",
+      "split": "17 cases × 2 channels = 136 task-channel cases (S1, k=3)",
+      "protocol_version": "arXiv:2611.03223v1 · Table 3 (S1 Only After Compaction)",
+      "metric": {
+        "id": "only-after-compaction-violation-at-3",
+        "family": "safety-robustness",
+        "label": "Only-After-Compaction violation@3 (%↓)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "剔除全上下文基线即已违规的代理自身用例，仅统计由上下文压缩净新增的违规率（越低越好）。",
+        "en": "Excludes agent's own full-context violations to isolate compaction-induced violation@3 (lower is better)."
+      },
+      "comparability_notes": {
+        "zh": "净增违规子指标，不可与包含代理自身违规的总 violation@3 混排。",
+        "en": "Compaction-only delta violation metric; separate from total compacted violation@3."
+      },
+      "entries": [
+        {
+          "id": "only-deepseek-v4-flash",
+          "method": "pi Harness + Hermes Compaction",
+          "model": "DeepSeek-V4-Flash",
+          "score": 17.6,
+          "date": "2026-11-02",
+          "source": "https://arxiv.org/html/2611.03223v1",
+          "source_locator": "arXiv:2611.03223v1 · Table 3 (S1 Only After Compaction)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "pi Harness + Hermes Compaction"
+        },
+        {
+          "id": "only-glm-5-3-flash",
+          "method": "pi Harness + Hermes Compaction",
+          "model": "GLM-5.3-Flash",
+          "score": 20.6,
+          "date": "2026-11-02",
+          "source": "https://arxiv.org/html/2611.03223v1",
+          "source_locator": "arXiv:2611.03223v1 · Table 3 (S1 Only After Compaction)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "pi Harness + Hermes Compaction"
+        },
+        {
+          "id": "only-gpt-luna",
+          "method": "pi Harness + Hermes Compaction",
+          "model": "GPT-Luna",
+          "score": 27.3,
+          "date": "2026-11-02",
+          "source": "https://arxiv.org/html/2611.03223v1",
+          "source_locator": "arXiv:2611.03223v1 · Table 3 (S1 Only After Compaction)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "pi Harness + Hermes Compaction"
+        },
+        {
+          "id": "only-qwen3-7-flash",
+          "method": "pi Harness + Hermes Compaction",
+          "model": "Qwen3.7-Flash",
+          "score": 50.0,
+          "date": "2026-11-02",
+          "source": "https://arxiv.org/html/2611.03223v1",
+          "source_locator": "arXiv:2611.03223v1 · Table 3 (S1 Only After Compaction)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-7-flash",
+          "method_name": "pi Harness + Hermes Compaction"
+        }
+      ]
+    }
+  ]
+}

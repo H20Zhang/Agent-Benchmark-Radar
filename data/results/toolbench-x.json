@@ -1,0 +1,367 @@
+{
+  "benchmark_id": "toolbench-x",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-02",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 ToolBench-X 原文表 2（全量 1,106 题 Overall 准确率，0–1 标度）与表 3 高复杂度分桶（>=5 工具，N=173）；两轨道范围不同严格分轨。",
+    "en": "Extracted verbatim from ToolBench-X Table 2 (full 1,106-task Overall accuracy, 0–1 scale) and Table 3 high-complexity bucket (>=5 tools, N=173); strictly separated."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-accuracy-1106",
+      "primary": true,
+      "label": {
+        "zh": "全量 1,106 题不可靠工具主榜 · 整体准确率（0–1）",
+        "en": "Full 1,106-Task Unreliable Tool Suite · Overall Accuracy (0–1)"
+      },
+      "task": "Measures end-to-end task accuracy across 1,106 executable multi-step tasks under five recoverable tool-environment reliability hazards.",
+      "split": "All 1,106 tasks (Sequential / Parallel / Mixture; 5 hazards)",
+      "protocol_version": "arXiv:2606.25819v1 · Table 2",
+      "metric": {
+        "id": "overall-accuracy",
+        "family": "task-success",
+        "label": "Overall Accuracy (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "1,106 项人工核验可恢复故障任务、4,956 个确定性 Python 工具，自动化后端状态/标准答案精确匹配。",
+        "en": "1,106 human-verified recoverable hazard tasks over 4,956 deterministic Python tools with exact backend-state / canonical-answer matching."
+      },
+      "comparability_notes": {
+        "zh": "全量 1,106 题无提示主评测；不可与 200 题 Hint/TTS/Oracle 诊断子集混排。",
+        "en": "Unhinted full 1,106-task evaluation; not comparable with the 200-task Hint/TTS/Oracle diagnostic subset."
+      },
+      "entries": [
+        {
+          "id": "doubao-seed-2-0-lite",
+          "method": "Zero-shot Tool Loop",
+          "model": "Doubao-Seed-2.0-Lite",
+          "score": 0.513,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "doubao-seed-2-0-lite",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "gpt-5-4",
+          "method": "Zero-shot Tool Loop",
+          "model": "GPT-5.4",
+          "score": 0.453,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "method": "Zero-shot Tool Loop",
+          "model": "DeepSeek-V4-Pro",
+          "score": 0.425,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "glm-5-1",
+          "method": "Zero-shot Tool Loop",
+          "model": "GLM-5.1",
+          "score": 0.42,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-1",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "qwen-3-5-35b-a3b-thinking",
+          "method": "Zero-shot Tool Loop (Thinking)",
+          "model": "Qwen-3.5-35B-A3B-Thinking",
+          "score": 0.419,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "Zero-shot Tool Loop (Thinking)"
+        },
+        {
+          "id": "gemini-3-1-flash",
+          "method": "Zero-shot Tool Loop",
+          "model": "Gemini-3.1-Flash",
+          "score": 0.416,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "claude-sonnet-4-6",
+          "method": "Zero-shot Tool Loop",
+          "model": "Claude-Sonnet-4.6",
+          "score": 0.41,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "qwen-3-0-30b-a3b-instruct",
+          "method": "Zero-shot Tool Loop",
+          "model": "Qwen-3.0-30B-A3B-Instruct",
+          "score": 0.403,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "qwen-3-5-35b-a3b",
+          "method": "Zero-shot Tool Loop",
+          "model": "Qwen-3.5-35B-A3B",
+          "score": 0.372,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "gpt-4o",
+          "method": "Zero-shot Tool Loop",
+          "model": "GPT-4o",
+          "score": 0.359,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "minimax-m2-7",
+          "method": "Zero-shot Tool Loop",
+          "model": "MiniMax-M2.7",
+          "score": 0.249,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m2-7",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "kimi-k2-6",
+          "method": "Zero-shot Tool Loop",
+          "model": "Kimi-K2.6",
+          "score": 0.212,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-6",
+          "method_name": "Zero-shot Tool Loop"
+        }
+      ]
+    },
+    {
+      "track_id": "high-complexity-ge5-tools",
+      "primary": false,
+      "label": {
+        "zh": "高复杂度长工具链子集（>=5 工具，N=173）· 准确率（0–1）",
+        "en": "High-Complexity Long-Chain Subset (>=5 Tools, N=173) · Accuracy (0–1)"
+      },
+      "task": "Isolates multi-step hazard compounding on the 173 tasks requiring at least five tools.",
+      "split": "High-complexity bucket (>=5 tools, N=173)",
+      "protocol_version": "arXiv:2606.25819v1 · Table 3",
+      "metric": {
+        "id": "high-complexity-accuracy",
+        "family": "task-success",
+        "label": "High-Complexity Accuracy (>=5 tools, 0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 3 高复杂度分桶（>=5 工具，N=173），相同无提示执行协议与精确判分。",
+        "en": "Table 3 high-complexity bucket (>=5 tools, N=173) under the same unhinted execution and exact-match protocol."
+      },
+      "comparability_notes": {
+        "zh": "仅含 N=173 项 >=5 工具长链任务；不可与全量 1,106 题主榜混排。",
+        "en": "Subset of N=173 tasks requiring >=5 tools; separate from the 1,106-task full benchmark."
+      },
+      "entries": [
+        {
+          "id": "hc-doubao-seed-2-0-lite",
+          "method": "Zero-shot Tool Loop",
+          "model": "Doubao-Seed-2.0-Lite",
+          "score": 0.462,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "doubao-seed-2-0-lite",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "hc-gpt-5-4",
+          "method": "Zero-shot Tool Loop",
+          "model": "GPT-5.4",
+          "score": 0.422,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "hc-deepseek-v4-pro",
+          "method": "Zero-shot Tool Loop",
+          "model": "DeepSeek-V4-Pro",
+          "score": 0.399,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "hc-claude-sonnet-4-6",
+          "method": "Zero-shot Tool Loop",
+          "model": "Claude-Sonnet-4.6",
+          "score": 0.376,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "hc-qwen-3-5-35b-a3b-thinking",
+          "method": "Zero-shot Tool Loop (Thinking)",
+          "model": "Qwen-3.5-35B-A3B-Thinking",
+          "score": 0.358,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "Zero-shot Tool Loop (Thinking)"
+        },
+        {
+          "id": "hc-qwen-3-5-35b-a3b",
+          "method": "Zero-shot Tool Loop",
+          "model": "Qwen-3.5-35B-A3B",
+          "score": 0.358,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "hc-qwen-3-0-30b-a3b-instruct",
+          "method": "Zero-shot Tool Loop",
+          "model": "Qwen-3.0-30B-A3B-Instruct",
+          "score": 0.347,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "hc-glm-5-1",
+          "method": "Zero-shot Tool Loop",
+          "model": "GLM-5.1",
+          "score": 0.335,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-1",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "hc-gemini-3-1-flash-lite",
+          "method": "Zero-shot Tool Loop",
+          "model": "Gemini-3.1-Flash-Lite",
+          "score": 0.318,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-flash-lite",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "hc-gpt-4o",
+          "method": "Zero-shot Tool Loop",
+          "model": "GPT-4o",
+          "score": 0.301,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "hc-minimax-m2-7",
+          "method": "Zero-shot Tool Loop",
+          "model": "MiniMax-M2.7",
+          "score": 0.225,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m2-7",
+          "method_name": "Zero-shot Tool Loop"
+        },
+        {
+          "id": "hc-kimi-k2-6",
+          "method": "Zero-shot Tool Loop",
+          "model": "Kimi-K2.6",
+          "score": 0.22,
+          "date": "2026-06-24",
+          "source": "https://arxiv.org/html/2606.25819v1",
+          "source_locator": "arXiv:2606.25819v1 · Table 3",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-6",
+          "method_name": "Zero-shot Tool Loop"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "benchmark_id": "assistantbench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-14",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "主轨道严格记录 181 题隐藏 Test 集（原文表 1 与表 7，GPT-4 Turbo 与 Claude 3.5 Sonnet）；Princeton HAL 第三方复现的 Browser-Use 榜单（2025 推理模型，33 题公开 Validation 集）独立保留于辅助轨道，严禁跨分集混排。",
+    "en": "Primary track strictly records the 181-task private Test split (Tables 1 & 7, GPT-4 Turbo and Claude 3.5 Sonnet); Princeton HAL's reproduced Browser-Use leaderboard on the 33-task public Validation split is strictly isolated on a secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "paper-test-181-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "原文表 1 & 7 · Test 集（181 题隐藏答案）Accuracy (%)",
+        "en": "Paper Tables 1 & 7 · Test Split (181 hidden tasks) Accuracy (%)"
+      },
+      "task": "Multi-step realistic open-web research tasks over 258+ websites evaluated with typed automatic scoring (F1, order-magnitude numeric, JSON alignment).",
+      "split": "AssistantBench Test (181 hidden-answer tasks)",
+      "protocol_version": "arXiv:2407.15711 · Tables 1 & 7",
+      "metric": {
+        "id": "ab-test-accuracy",
+        "family": "task-success",
+        "label": "Test Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "181 题隐藏 Test 集（Easy 9 / Medium 56 / Hard 116）；区分纯网页智能体（SPA、SeeAct）、闭卷（CB）、检索增强（RALM）及回退集成（→CB）。",
+        "en": "181 hidden-answer Test tasks (9 Easy, 56 Medium, 116 Hard); distinguishes pure web agents (SPA, SeeAct), closed-book (CB), retrieval-augmented (RALM), and fallback ensembles (→CB)."
+      },
+      "comparability_notes": {
+        "zh": "回退至闭卷模型（→CB）显著拉高作答率与 Accuracy 但降低 Precision；不可与 33 题 Validation 集 HAL 成绩混排。",
+        "en": "Closed-book fallback ensembles (→CB) boost answer rate and accuracy at the cost of precision; never pool with 33-task HAL Validation runs."
+      },
+      "entries": [
+        {
+          "id": "ab-spa-cb-claude35",
+          "method": "SPA → Closed-book",
+          "model": "Claude 3.5 Sonnet",
+          "score": 26.4,
+          "date": "2024-07-22",
+          "source": "https://arxiv.org/html/2407.15711",
+          "source_locator": "Table 7",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "SPA → Closed-book"
+        },
+        {
+          "id": "ab-spa-cb-gpt4t",
+          "method": "SPA → Closed-book",
+          "model": "GPT-4 Turbo",
+          "score": 25.2,
+          "date": "2024-07-22",
+          "source": "https://arxiv.org/html/2407.15711",
+          "source_locator": "Table 1",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-turbo",
+          "method_name": "SPA → Closed-book"
+        },
+        {
+          "id": "ab-seeact-cb-gpt4t",
+          "method": "SeeAct → Closed-book",
+          "model": "GPT-4 Turbo",
+          "score": 23.4,
+          "date": "2024-07-22",
+          "source": "https://arxiv.org/html/2407.15711",
+          "source_locator": "Table 1",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-turbo",
+          "method_name": "SeeAct → Closed-book"
+        },
+        {
+          "id": "ab-ralm-cb-claude35",
+          "method": "RALM-Inst → Closed-book",
+          "model": "Claude 3.5 Sonnet",
+          "score": 22.5,
+          "date": "2024-07-22",
+          "source": "https://arxiv.org/html/2407.15711",
+          "source_locator": "Table 7",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "RALM-Inst → Closed-book"
+        },
+        {
+          "id": "ab-seeact-cb-claude35",
+          "method": "SeeAct → Closed-book",
+          "model": "Claude 3.5 Sonnet",
+          "score": 22.3,
+          "date": "2024-07-22",
+          "source": "https://arxiv.org/html/2407.15711",
+          "source_locator": "Table 7",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "SeeAct → Closed-book"
+        },
+        {
+          "id": "ab-cb1s-gpt4t",
+          "method": "Closed-book (1-shot)",
+          "model": "GPT-4 Turbo",
+          "score": 22.2,
+          "date": "2024-07-22",
+          "source": "https://arxiv.org/html/2407.15711",
+          "source_locator": "Table 1",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Closed-book (1-shot)"
+        },
+        {
+          "id": "ab-cb1s-claude35",
+          "method": "Closed-book (1-shot)",
+          "model": "Claude 3.5 Sonnet",
+          "score": 21.9,
+          "date": "2024-07-22",
+          "source": "https://arxiv.org/html/2407.15711",
+          "source_locator": "Table 7",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Closed-book (1-shot)"
+        },
+        {
+          "id": "ab-spa-claude35",
+          "method": "SPA (Web Agent)",
+          "model": "Claude 3.5 Sonnet",
+          "score": 12.9,
+          "date": "2024-07-22",
+          "source": "https://arxiv.org/html/2407.15711",
+          "source_locator": "Table 7",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "SPA (Web Agent)"
+        },
+        {
+          "id": "ab-spa-gpt4t",
+          "method": "SPA (Web Agent)",
+          "model": "GPT-4 Turbo",
+          "score": 11.1,
+          "date": "2024-07-22",
+          "source": "https://arxiv.org/html/2407.15711",
+          "source_locator": "Table 1",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-turbo",
+          "method_name": "SPA (Web Agent)"
+        },
+        {
+          "id": "ab-seeact-gpt4t",
+          "method": "SeeAct (Web Agent)",
+          "model": "GPT-4 Turbo",
+          "score": 4.1,
+          "date": "2024-07-22",
+          "source": "https://arxiv.org/html/2407.15711",
+          "source_locator": "Table 1",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-turbo",
+          "method_name": "SeeAct (Web Agent)"
+        },
+        {
+          "id": "ab-seeact-claude35",
+          "method": "SeeAct (Web Agent)",
+          "model": "Claude 3.5 Sonnet",
+          "score": 2.2,
+          "date": "2024-07-22",
+          "source": "https://arxiv.org/html/2407.15711",
+          "source_locator": "Table 7",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "SeeAct (Web Agent)"
+        }
+      ]
+    },
+    {
+      "track_id": "hal-validation-33-browser-use",
+      "primary": false,
+      "label": {
+        "zh": "Princeton HAL 第三方验证集（33 题）· Browser-Use Accuracy (%)",
+        "en": "Princeton HAL Validation Track (33 tasks) · Browser-Use Accuracy (%)"
+      },
+      "task": "Third-party reproduced Browser-Use agent runs on the 33-task public AssistantBench Validation split with transparent USD API cost auditing.",
+      "split": "AssistantBench Validation (33 public tasks)",
+      "protocol_version": "HAL AssistantBench Leaderboard (hal.cs.princeton.edu/assistantbench, verified 2026-12-05)",
+      "metric": {
+        "id": "hal-ab-val-accuracy",
+        "family": "task-success",
+        "label": "HAL Validation Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Princeton HAL 复现（33 题公开 Validation 集，统一 Browser-Use 框架，记录 33 题总美元成本）。",
+        "en": "Princeton HAL reproduced runs on the 33-task public Validation split using a unified Browser-Use scaffold with full USD cost accounting."
+      },
+      "comparability_notes": {
+        "zh": "仅含 33 道公开 Validation 题，样本方差大且答案公开，严格不可与 181 题隐藏 Test 集混排。",
+        "en": "Covers only 33 public Validation tasks (high variance, public answers); never pool with the 181-task private Test split."
+      },
+      "entries": [
+        {
+          "id": "hal-o3-med",
+          "method": "Browser-Use (Medium)",
+          "model": "o3",
+          "score": 38.81,
+          "date": "2025-05-01",
+          "source": "https://hal.cs.princeton.edu/assistantbench",
+          "source_locator": "HAL Rank #1 ($15.15)",
+          "source_kind": "official-leaderboard",
+          "model_id": "o3",
+          "method_name": "Browser-Use (Medium)"
+        },
+        {
+          "id": "hal-gpt5-med",
+          "method": "Browser-Use (Medium)",
+          "model": "GPT-5",
+          "score": 35.23,
+          "date": "2025-08-15",
+          "source": "https://hal.cs.princeton.edu/assistantbench",
+          "source_locator": "HAL Rank #2 ($41.69)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "Browser-Use (Medium)"
+        },
+        {
+          "id": "hal-o4-mini-low",
+          "method": "Browser-Use (Low)",
+          "model": "o4-mini",
+          "score": 28.05,
+          "date": "2025-05-01",
+          "source": "https://hal.cs.princeton.edu/assistantbench",
+          "source_locator": "HAL Rank #3 ($9.22)",
+          "source_kind": "official-leaderboard",
+          "model_id": "o4-mini",
+          "method_name": "Browser-Use (Low)"
+        },
+        {
+          "id": "hal-o4-mini-high",
+          "method": "Browser-Use (High)",
+          "model": "o4-mini",
+          "score": 23.84,
+          "date": "2025-05-01",
+          "source": "https://hal.cs.princeton.edu/assistantbench",
+          "source_locator": "HAL Rank #4 ($16.39)",
+          "source_kind": "official-leaderboard",
+          "model_id": "o4-mini",
+          "method_name": "Browser-Use (High)"
+        },
+        {
+          "id": "hal-gpt4-1",
+          "method": "Browser-Use",
+          "model": "GPT-4.1",
+          "score": 17.39,
+          "date": "2025-05-01",
+          "source": "https://hal.cs.princeton.edu/assistantbench",
+          "source_locator": "HAL Rank #5 ($14.15)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-1",
+          "method_name": "Browser-Use"
+        },
+        {
+          "id": "hal-claude37",
+          "method": "Browser-Use",
+          "model": "Claude 3.7 Sonnet",
+          "score": 16.69,
+          "date": "2025-05-01",
+          "source": "https://hal.cs.princeton.edu/assistantbench",
+          "source_locator": "HAL Rank #6 ($56.00)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "Browser-Use"
+        },
+        {
+          "id": "hal-claude-opus-4-1-high",
+          "method": "Browser-Use (High)",
+          "model": "Claude Opus 4.1",
+          "score": 13.75,
+          "date": "2025-09-01",
+          "source": "https://hal.cs.princeton.edu/assistantbench",
+          "source_locator": "HAL Rank #7 ($779.72)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-1",
+          "method_name": "Browser-Use (High)"
+        },
+        {
+          "id": "hal-claude-sonnet-4-5-high",
+          "method": "Browser-Use (High)",
+          "model": "Claude Sonnet 4.5",
+          "score": 11.8,
+          "date": "2025-10-01",
+          "source": "https://hal.cs.princeton.edu/assistantbench",
+          "source_locator": "HAL Rank #9 ($99.23)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Browser-Use (High)"
+        },
+        {
+          "id": "hal-deepseek-r1",
+          "method": "Browser-Use",
+          "model": "DeepSeek-R1",
+          "score": 8.75,
+          "date": "2025-06-01",
+          "source": "https://hal.cs.princeton.edu/assistantbench",
+          "source_locator": "HAL Rank #10 ($18.18)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-r1",
+          "method_name": "Browser-Use"
+        }
+      ]
+    }
+  ]
+}

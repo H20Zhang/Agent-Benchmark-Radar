@@ -1,0 +1,307 @@
+{
+  "benchmark_id": "osworld-science",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-17",
+  "extraction_source": "official-leaderboard-and-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 OSWorld-Science 论文 Section 4 / 图 3(b) 及官方项目页 v2026.09 榜单（results_146.json，146 题）。主轨道记录平均部分分（%），次轨道记录严格二值通过率（%）。",
+    "en": "Extracted verbatim from OSWorld-Science Section 4 / Fig. 3(b) and official v2026.09 leaderboard (`results_146.json`, 146 tasks). Primary track records Mean Partial Score (%); secondary track records strict Binary Accuracy (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "v2026-09-146-partial-score",
+      "primary": true,
+      "label": {
+        "zh": "v2026.09（146 题）· 平均部分分（%）",
+        "en": "v2026.09 (146 tasks) · Mean Partial Score (%)"
+      },
+      "task": "Evaluates hybrid GUI+CLI scientific software operation across 146 expert-curated tasks with artifact partial-credit grading.",
+      "split": "Full v2026.09 suite (146 tasks, 7 scientific domains)",
+      "protocol_version": "arXiv:2609.39903v1 · v2026.09 Official Leaderboard (146 tasks)",
+      "metric": {
+        "id": "partial-score",
+        "family": "task-success",
+        "label": "Mean Partial Score (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v2026.09 全集 146 题，默认推理强度，VOID 运行计 0 分；GPT-5.6 sol 缺 6 题 QGIS。",
+        "en": "Full v2026.09 146-task suite, default reasoning effort, VOID runs scored 0; GPT-5.6 sol omits 6 QGIS tasks."
+      },
+      "comparability_notes": {
+        "zh": "共享 OSWorld 科学脚手架与默认推理强度；注意 83.6% 任务允许 CLI 混合执行。",
+        "en": "Shared OSWorld scientific harness at default reasoning effort; 83.6% of tasks allow CLI+GUI execution."
+      },
+      "entries": [
+        {
+          "id": "claude-fable-5-1-partial",
+          "method": "OSWorld-Science Harness",
+          "model": "Claude Fable 5.1",
+          "score": 73.7,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json / Fig. 3(b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-fable-5-1",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "claude-opus-5-partial",
+          "method": "OSWorld-Science Harness",
+          "model": "Claude Opus 5",
+          "score": 57.9,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json / Fig. 3(b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "gpt-6-astra-partial",
+          "method": "OSWorld-Science Harness",
+          "model": "GPT-6 Astra",
+          "score": 57.4,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json / Fig. 3(b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "gpt-5-6-sol-partial",
+          "method": "OSWorld-Science Harness",
+          "model": "GPT-5.6 sol",
+          "score": 50.1,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json / Fig. 3(b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "gpt-5-6-terra-partial",
+          "method": "OSWorld-Science Harness",
+          "model": "GPT-5.6 terra",
+          "score": 31.8,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json / Fig. 3(b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "kimi-k3-partial",
+          "method": "OSWorld-Science Harness",
+          "model": "Kimi K3",
+          "score": 30.2,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json / Fig. 3(b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "claude-sonnet-5-partial",
+          "method": "OSWorld-Science Harness",
+          "model": "Claude Sonnet 5",
+          "score": 26.3,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json / Fig. 3(b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-5",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "gpt-5-6-luna-partial",
+          "method": "OSWorld-Science Harness",
+          "model": "GPT-5.6 luna",
+          "score": 22.6,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json / Fig. 3(b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "gemini-3-1-pro-partial",
+          "method": "OSWorld-Science Harness",
+          "model": "Gemini 3.1 Pro",
+          "score": 17.2,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json / Fig. 3(b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "qwen-cua-partial",
+          "method": "OSWorld-Science Harness",
+          "model": "Qwen-CUA",
+          "score": 15.8,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json / Fig. 3(b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen-cua",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "qwen3-7-plus-partial",
+          "method": "OSWorld-Science Harness",
+          "model": "Qwen3.7-Plus",
+          "score": 15.2,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json / Fig. 3(b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-7-plus",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "minimax-m3-partial",
+          "method": "OSWorld-Science Harness",
+          "model": "MiniMax M3",
+          "score": 13.0,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json / Fig. 3(b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "minimax-m3",
+          "method_name": "OSWorld-Science Harness"
+        }
+      ]
+    },
+    {
+      "track_id": "v2026-09-146-binary-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "v2026.09（146 题）· 严格二值通过率（%）",
+        "en": "v2026.09 (146 tasks) · Strict Binary Accuracy (%)"
+      },
+      "task": "Strict full-credit (score = 1.0) completion rate across all 146 OSWorld-Science tasks.",
+      "split": "Full v2026.09 suite (146 tasks, binary)",
+      "protocol_version": "arXiv:2609.39903v1 · v2026.09 Official Leaderboard (Binary)",
+      "metric": {
+        "id": "binary-accuracy",
+        "family": "task-success",
+        "label": "Binary Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v2026.09 全集 146 题严格满分率（score=1.0）。",
+        "en": "Full v2026.09 146-task strict full-credit rate (score=1.0)."
+      },
+      "comparability_notes": {
+        "zh": "严格二值指标独立轨道。",
+        "en": "Strict binary-completion secondary track."
+      },
+      "entries": [
+        {
+          "id": "claude-fable-5-1-binary",
+          "method": "OSWorld-Science Harness",
+          "model": "Claude Fable 5.1",
+          "score": 56.8,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json (binaryAccuracy)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-fable-5-1",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "claude-opus-5-binary",
+          "method": "OSWorld-Science Harness",
+          "model": "Claude Opus 5",
+          "score": 46.6,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json (binaryAccuracy)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "gpt-6-astra-binary",
+          "method": "OSWorld-Science Harness",
+          "model": "GPT-6 Astra",
+          "score": 45.9,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json (binaryAccuracy)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "gpt-5-6-sol-binary",
+          "method": "OSWorld-Science Harness",
+          "model": "GPT-5.6 sol",
+          "score": 39.7,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json (binaryAccuracy)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "kimi-k3-binary",
+          "method": "OSWorld-Science Harness",
+          "model": "Kimi K3",
+          "score": 22.6,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json (binaryAccuracy)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "gpt-5-6-terra-binary",
+          "method": "OSWorld-Science Harness",
+          "model": "GPT-5.6 terra",
+          "score": 20.5,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json (binaryAccuracy)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "OSWorld-Science Harness"
+        },
+        {
+          "id": "claude-sonnet-5-binary",
+          "method": "OSWorld-Science Harness",
+          "model": "Claude Sonnet 5",
+          "score": 20.5,
+          "date": "2026-09-30",
+          "source": "https://discoailab.github.io/osworld-science-page/",
+          "source_locator": "results_146.json (binaryAccuracy)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-5",
+          "method_name": "OSWorld-Science Harness"
+        }
+      ]
+    }
+  ]
+}

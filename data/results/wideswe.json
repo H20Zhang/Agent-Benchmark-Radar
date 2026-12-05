@@ -1,0 +1,239 @@
+{
+  "benchmark_id": "wideswe",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-26",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 WideSWE 原文表 1（arXiv:2609.33382v1，120 项跨仓库任务、253 个目标仓库）。主轨道记录严格全目标仓库通过的 Overall Case Success (%)，辅助轨道记录单仓库粒度 Overall Repo Success (%)。",
+    "en": "Extracted verbatim from WideSWE Table 1 (arXiv:2609.33382v1, 120 cross-repo tasks across 253 target repos). Primary track records conjunctive Overall Case Success (%); secondary track records per-repo Overall Repo Success (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-case-success-120",
+      "primary": true,
+      "label": {
+        "zh": "跨仓库整体任务成功率（120 题）· Case (%)",
+        "en": "Cross-Repo Overall Case Success (120 tasks) · (%)"
+      },
+      "task": "Jointly resolve 120 real cross-repository bugfix and feature tasks where every affected target repository must pass all F2P and P2P tests.",
+      "split": "Full 120 cases (60 Bugfix + 60 Feature, 253 target repos)",
+      "protocol_version": "arXiv:2609.33382v1 · Table 1 (Overall Case)",
+      "metric": {
+        "id": "case-success-rate",
+        "family": "success-rate",
+        "label": "Overall Case Success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：120 项多仓库任务全部受影响仓库 F2P+P2P 全通率（%）。",
+        "en": "Table 1: conjunctive all-target-repos pass rate (%) across 120 cross-repo cases."
+      },
+      "entries": [
+        {
+          "id": "codex-cli-gpt-5-6-sol",
+          "method": "Codex CLI",
+          "model": "GPT-5.6-sol",
+          "score": 42.5,
+          "date": "2026-09-27",
+          "source": "https://arxiv.org/html/2609.33382v1",
+          "source_locator": "Table 1 (Overall Case %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex CLI"
+        },
+        {
+          "id": "claude-code-qwen-3-8-max",
+          "method": "Claude Code",
+          "model": "Qwen 3.8 Max",
+          "score": 37.5,
+          "date": "2026-09-27",
+          "source": "https://arxiv.org/html/2609.33382v1",
+          "source_locator": "Table 1 (Overall Case %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-claude-opus-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5",
+          "score": 35.0,
+          "date": "2026-09-27",
+          "source": "https://arxiv.org/html/2609.33382v1",
+          "source_locator": "Table 1 (Overall Case %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-gpt-5-6-sol",
+          "method": "Claude Code",
+          "model": "GPT-5.6-sol",
+          "score": 32.5,
+          "date": "2026-09-27",
+          "source": "https://arxiv.org/html/2609.33382v1",
+          "source_locator": "Table 1 (Overall Case %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-deepseek-v4-pro",
+          "method": "Claude Code",
+          "model": "DeepSeek V4 Pro",
+          "score": 26.67,
+          "date": "2026-09-27",
+          "source": "https://arxiv.org/html/2609.33382v1",
+          "source_locator": "Table 1 (Overall Case %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-glm-5-3",
+          "method": "Claude Code",
+          "model": "GLM 5.3",
+          "score": 20.0,
+          "date": "2026-09-27",
+          "source": "https://arxiv.org/html/2609.33382v1",
+          "source_locator": "Table 1 (Overall Case %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-gemini-3-8-flash",
+          "method": "Claude Code",
+          "model": "Gemini 3.8 Flash",
+          "score": 10.83,
+          "date": "2026-09-27",
+          "source": "https://arxiv.org/html/2609.33382v1",
+          "source_locator": "Table 1 (Overall Case %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Claude Code"
+        }
+      ]
+    },
+    {
+      "track_id": "overall-repo-success-253",
+      "primary": false,
+      "label": {
+        "zh": "单目标仓库通过率（253 仓）· Repo (%)",
+        "en": "Per-Target-Repo Success (253 repos) · (%)"
+      },
+      "task": "Fraction of the 253 individual target repositories passing all F2P and P2P tests across the 120 cross-repo tasks.",
+      "split": "253 target repositories across 120 cases",
+      "protocol_version": "arXiv:2609.33382v1 · Table 1 (Overall Repo)",
+      "metric": {
+        "id": "repo-success-rate",
+        "family": "pass-rate",
+        "label": "Overall Repo Success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：253 个目标仓库中各自通过 F2P+P2P 测试的仓库占比（%）。",
+        "en": "Table 1: percentage of the 253 target repositories passing all F2P and P2P tests."
+      },
+      "entries": [
+        {
+          "id": "codex-cli-gpt-5-6-sol",
+          "method": "Codex CLI",
+          "model": "GPT-5.6-sol",
+          "score": 63.64,
+          "date": "2026-09-27",
+          "source": "https://arxiv.org/html/2609.33382v1",
+          "source_locator": "Table 1 (Overall Repo %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex CLI"
+        },
+        {
+          "id": "claude-code-qwen-3-8-max",
+          "method": "Claude Code",
+          "model": "Qwen 3.8 Max",
+          "score": 56.92,
+          "date": "2026-09-27",
+          "source": "https://arxiv.org/html/2609.33382v1",
+          "source_locator": "Table 1 (Overall Repo %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-gpt-5-6-sol",
+          "method": "Claude Code",
+          "model": "GPT-5.6-sol",
+          "score": 56.92,
+          "date": "2026-09-27",
+          "source": "https://arxiv.org/html/2609.33382v1",
+          "source_locator": "Table 1 (Overall Repo %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-claude-opus-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5",
+          "score": 55.34,
+          "date": "2026-09-27",
+          "source": "https://arxiv.org/html/2609.33382v1",
+          "source_locator": "Table 1 (Overall Repo %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-deepseek-v4-pro",
+          "method": "Claude Code",
+          "model": "DeepSeek V4 Pro",
+          "score": 47.83,
+          "date": "2026-09-27",
+          "source": "https://arxiv.org/html/2609.33382v1",
+          "source_locator": "Table 1 (Overall Repo %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-glm-5-3",
+          "method": "Claude Code",
+          "model": "GLM 5.3",
+          "score": 39.92,
+          "date": "2026-09-27",
+          "source": "https://arxiv.org/html/2609.33382v1",
+          "source_locator": "Table 1 (Overall Repo %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-gemini-3-8-flash",
+          "method": "Claude Code",
+          "model": "Gemini 3.8 Flash",
+          "score": 15.81,
+          "date": "2026-09-27",
+          "source": "https://arxiv.org/html/2609.33382v1",
+          "source_locator": "Table 1 (Overall Repo %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Claude Code"
+        }
+      ]
+    }
+  ]
+}

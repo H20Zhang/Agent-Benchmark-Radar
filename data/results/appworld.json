@@ -1,0 +1,356 @@
+{
+  "benchmark_id": "appworld",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "quarterly",
+  "next_sota_check_at": "2027-03-13",
+  "sota_check_override": "quarterly",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "提取自 AppWorld 官方实时 JSON 榜单（appworld.dev/appworld/leaderboard.json，26 条记录，截至 2026-10-28，2026-12-05 核验）。主轨道记录更具泛化区分度的未见应用 Test-Challenge TGC（417 题），Test-Normal TGC（168 题）保留于独立辅助轨道。",
+    "en": "Extracted verbatim from the official live AppWorld leaderboard JSON (appworld.dev/appworld/leaderboard.json, 26 entries through 2026-10-28, verified 2026-12-05). Unseen-app Test-Challenge TGC (417 tasks) is the primary track; Test-Normal TGC (168 tasks) is strictly separated onto a secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "live-leaderboard-test-challenge-tgc",
+      "primary": true,
+      "label": {
+        "zh": "官方榜单 · Test-Challenge（417 题未见应用）TGC (%)",
+        "en": "Official Leaderboard · Test-Challenge (417 unseen-app tasks) TGC (%)"
+      },
+      "task": "Interactive Python coding and cross-app API orchestration across unseen applications/scenarios, evaluated by programmatic database-state unit tests (Task Goal Completion %).",
+      "split": "AppWorld Test-Challenge (417 tasks, 139 scenarios)",
+      "protocol_version": "appworld.dev/appworld/leaderboard.json (verified 2026-12-05)",
+      "metric": {
+        "id": "appworld-test-challenge-tgc",
+        "family": "task-success",
+        "label": "Test-Challenge TGC (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方实时榜单 Test-Challenge TGC（417 题，含未见应用与平均 46.8 次 API 调用）；部分条目（如 SynthAPI、AgentRL、LOOP）使用了领域微调或 RL，与纯推理框架存在范式差异。",
+        "en": "Official live leaderboard Test-Challenge TGC (417 tasks involving unseen apps and avg 46.8 API calls); includes both general agent scaffolds and domain-trained/RL systems (SynthAPI, AgentRL, LOOP)."
+      },
+      "comparability_notes": {
+        "zh": "Test-Challenge 与 Test-Normal 严格分轨；更严苛的对比集全对率 SGC 见正文表格。",
+        "en": "Test-Challenge and Test-Normal are strictly separated; stricter contrast-set SGC scores are reported alongside in the note table."
+      },
+      "entries": [
+        {
+          "id": "aw-c-cuga-glm53-flash",
+          "method": "IBM CUGA",
+          "model": "GLM-5.3-Flash",
+          "score": 92.8,
+          "date": "2026-09-07",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json Rank #1 (Test-Challenge TGC)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3-flash",
+          "method_name": "IBM CUGA"
+        },
+        {
+          "id": "aw-c-atlas-glm53",
+          "method": "AtlasHarness",
+          "model": "GLM-5.3",
+          "score": 89.5,
+          "date": "2026-10-21",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json Rank #2",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "AtlasHarness"
+        },
+        {
+          "id": "aw-c-lara-opus47",
+          "method": "LARA MAS",
+          "model": "Claude Opus 4.7",
+          "score": 85.6,
+          "date": "2026-09-02",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json Rank #3",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-7",
+          "method_name": "LARA MAS"
+        },
+        {
+          "id": "aw-c-synthapi-qwen35-27b",
+          "method": "SynthAPI (finetuned)",
+          "model": "Qwen3.5-27B",
+          "score": 83.7,
+          "date": "2026-10-28",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json Rank #4",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-5-27b",
+          "method_name": "SynthAPI (finetuned)"
+        },
+        {
+          "id": "aw-c-capybara-gpt56-luna",
+          "method": "kecaipan capybara",
+          "model": "GPT-5.6-Luna",
+          "score": 73.4,
+          "date": "2026-08-08",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json Rank #5",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "kecaipan capybara"
+        },
+        {
+          "id": "aw-c-button-opus46",
+          "method": "Button Agent",
+          "model": "Claude Opus 4.6",
+          "score": 72.4,
+          "date": "2026-03-23",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json Rank #6",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Button Agent"
+        },
+        {
+          "id": "aw-c-apsara-qwen3-14b",
+          "method": "ApsaraLab AgentRL",
+          "model": "Qwen3-14B",
+          "score": 67.6,
+          "date": "2026-02-15",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json Rank #7",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-14b",
+          "method_name": "ApsaraLab AgentRL"
+        },
+        {
+          "id": "aw-c-cuga-gpt41",
+          "method": "IBM CUGA",
+          "model": "GPT-4.1",
+          "score": 57.6,
+          "date": "2025-07-12",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json Rank #8",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-1",
+          "method_name": "IBM CUGA"
+        },
+        {
+          "id": "aw-c-loop-qwen25-32b",
+          "method": "LOOP",
+          "model": "Qwen2.5-32B",
+          "score": 47.2,
+          "date": "2025-04-09",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json Rank #9",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen2-5-32b",
+          "method_name": "LOOP"
+        },
+        {
+          "id": "aw-c-setbsr-gpt4o",
+          "method": "ReAct + 2 SetBSR Demos",
+          "model": "GPT-4o",
+          "score": 38.9,
+          "date": "2025-07-13",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json Rank #10",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "ReAct + 2 SetBSR Demos"
+        },
+        {
+          "id": "aw-c-lara-gpt41-mini",
+          "method": "LARA MAS",
+          "model": "GPT-4.1-mini",
+          "score": 37.6,
+          "date": "2026-08-19",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json Rank #11",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "LARA MAS"
+        },
+        {
+          "id": "aw-c-react-gpt4o",
+          "method": "ReAct",
+          "model": "GPT-4o",
+          "score": 30.2,
+          "date": "2024-07-26",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "Paper Table 3 & leaderboard.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "aw-c-planexec-gpt4o",
+          "method": "PlanExec",
+          "model": "GPT-4o",
+          "score": 19.7,
+          "date": "2024-07-26",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "Paper Table 3 & leaderboard.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "PlanExec"
+        },
+        {
+          "id": "aw-c-react-gpt4-turbo",
+          "method": "ReAct",
+          "model": "GPT-4 Turbo",
+          "score": 17.5,
+          "date": "2024-07-26",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "Paper Table 3 & leaderboard.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-turbo",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "aw-c-fullcode-llama3-70b",
+          "method": "FullCodeRefl",
+          "model": "Llama-3-70B",
+          "score": 7.0,
+          "date": "2024-07-26",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "Paper Table 3 & leaderboard.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "llama-3-70b",
+          "method_name": "FullCodeRefl"
+        }
+      ]
+    },
+    {
+      "track_id": "live-leaderboard-test-normal-tgc",
+      "primary": false,
+      "label": {
+        "zh": "官方榜单 · Test-Normal（168 题同分布应用）TGC (%)",
+        "en": "Official Leaderboard · Test-Normal (168 seen-app tasks) TGC (%)"
+      },
+      "task": "In-distribution seen-application Test-Normal split (168 tasks, 56 scenarios).",
+      "split": "AppWorld Test-Normal (168 tasks)",
+      "protocol_version": "appworld.dev/appworld/leaderboard.json (Test-Normal)",
+      "metric": {
+        "id": "appworld-test-normal-tgc",
+        "family": "task-success",
+        "label": "Test-Normal TGC (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Test-Normal 同分布 168 题 TGC（%）。",
+        "en": "In-distribution Test-Normal 168-task TGC (%)."
+      },
+      "comparability_notes": {
+        "zh": "与未见应用的 Test-Challenge 分集难度不同，严禁混排。",
+        "en": "Easier seen-app split; never pool with Test-Challenge."
+      },
+      "entries": [
+        {
+          "id": "aw-n-atlas-glm53",
+          "method": "AtlasHarness",
+          "model": "GLM-5.3",
+          "score": 94.0,
+          "date": "2026-10-21",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json (Test-Normal TGC)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "AtlasHarness"
+        },
+        {
+          "id": "aw-n-cuga-glm53-flash",
+          "method": "IBM CUGA",
+          "model": "GLM-5.3-Flash",
+          "score": 93.5,
+          "date": "2026-09-07",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json (Test-Normal TGC)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3-flash",
+          "method_name": "IBM CUGA"
+        },
+        {
+          "id": "aw-n-button-opus46",
+          "method": "Button Agent",
+          "model": "Claude Opus 4.6",
+          "score": 91.1,
+          "date": "2026-03-23",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json (Test-Normal TGC)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Button Agent"
+        },
+        {
+          "id": "aw-n-lara-opus47",
+          "method": "LARA MAS",
+          "model": "Claude Opus 4.7",
+          "score": 88.7,
+          "date": "2026-09-02",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json (Test-Normal TGC)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-7",
+          "method_name": "LARA MAS"
+        },
+        {
+          "id": "aw-n-synthapi-qwen35-27b",
+          "method": "SynthAPI",
+          "model": "Qwen3.5-27B",
+          "score": 88.7,
+          "date": "2026-10-28",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json (Test-Normal TGC)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-5-27b",
+          "method_name": "SynthAPI"
+        },
+        {
+          "id": "aw-n-apsara-qwen3-14b",
+          "method": "ApsaraLab AgentRL",
+          "model": "Qwen3-14B",
+          "score": 86.9,
+          "date": "2026-02-15",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json (Test-Normal TGC)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-14b",
+          "method_name": "ApsaraLab AgentRL"
+        },
+        {
+          "id": "aw-n-cuga-gpt41",
+          "method": "IBM CUGA",
+          "model": "GPT-4.1",
+          "score": 73.2,
+          "date": "2025-07-12",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "leaderboard.json (Test-Normal TGC)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-1",
+          "method_name": "IBM CUGA"
+        },
+        {
+          "id": "aw-n-react-gpt4o",
+          "method": "ReAct",
+          "model": "GPT-4o",
+          "score": 48.8,
+          "date": "2024-07-26",
+          "source": "https://appworld.dev/appworld/leaderboard",
+          "source_locator": "Paper Table 3 (Test-Normal TGC)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "ReAct"
+        }
+      ]
+    }
+  ]
+}

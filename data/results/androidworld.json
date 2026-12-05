@@ -1,0 +1,247 @@
+{
+  "benchmark_id": "androidworld",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "提取自 AndroidWorld 官方 Google Sheet 排行榜（2026 年 11 月因多支系统达 100.0% 饱和正式归档，故 SOTA 巡检置为 paused）。主轨道记录官方 pass@1 总榜（含截图+A11y 与纯截图），纯截图视觉轨道与 ICLR 2025 原文基线清晰分离。",
+    "en": "Extracted verbatim from the official AndroidWorld Google Sheet leaderboard (archived Nov 2026 at 100.0% saturation; cadence set to paused). Primary track records official pass@1 leaderboard entries; pure-screenshot entries are also isolated on a dedicated secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "official-archived-leaderboard-pass1",
+      "primary": true,
+      "label": {
+        "zh": "官方归档榜（116 题 · pass@1）· 成功率（%）",
+        "en": "Official Archived Leaderboard (116 Tasks · pass@1) · Success Rate (%)"
+      },
+      "task": "Live Android emulator task completion across 116 dynamically parameterized tasks in 20 real Android apps (archived Nov 2026).",
+      "split": "Full 116 tasks (pass@1, Nov 2026 archive)",
+      "protocol_version": "Official AndroidWorld Leaderboard (Archived Nov 2026)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Success Rate (pass@1, %)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "AndroidWorld 全部 116 项动态参数化任务 pass@1 成功率（人类基线 80.0%）；含 Screenshot+A11y tree 与纯 Screenshot 两类系统（已于 2026-11 饱和归档）。",
+        "en": "pass@1 success rate across all 116 parameterized AndroidWorld tasks (human 80.0%); includes Screenshot+A11y tree and Screenshot-only systems (archived Nov 2026)."
+      },
+      "comparability_notes": {
+        "zh": "系统级归档总榜；纯视觉无 A11y 轨道单列于次级轨道。",
+        "en": "System-level archived leaderboard; pure-screenshot runs are also isolated on the secondary track."
+      },
+      "entries": [
+        {
+          "id": "aw-mobilerun-gpt-6-astra",
+          "method": "MobileRun (Screen+A11y)",
+          "model": "GPT-6 Astra",
+          "score": 100.0,
+          "date": "2026-09-30",
+          "source": "https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0",
+          "source_locator": "Archived Sheet (Rank 1, MobileRun)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "MobileRun (Screen+A11y)"
+        },
+        {
+          "id": "aw-vostride-gpt-6-sol",
+          "method": "agent-qa (Screen+A11y)",
+          "model": "GPT-6-Sol",
+          "score": 100.0,
+          "date": "2026-09-01",
+          "source": "https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0",
+          "source_locator": "Archived Sheet (Rank 1, agent-qa by Vostride AI)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-sol",
+          "method_name": "agent-qa (Screen+A11y)"
+        },
+        {
+          "id": "aw-agi-0-screenshot",
+          "method": "AGI-0 (Screenshot-only)",
+          "model": "AGI-AW",
+          "score": 100.0,
+          "date": "2026-09-01",
+          "source": "https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0",
+          "source_locator": "Archived Sheet (Rank 1, AGI-0)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "AGI-0 (Screenshot-only)"
+        },
+        {
+          "id": "aw-fluizai",
+          "method": "FluizAI (Screen+A11y)",
+          "model": "GPT-4o + GPT-5.6 Sol",
+          "score": 100.0,
+          "date": "2026-08-01",
+          "source": "https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0",
+          "source_locator": "Archived Sheet (Rank 1, FluizAI)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "FluizAI (Screen+A11y)"
+        },
+        {
+          "id": "aw-qalion-claude-haiku-5-5",
+          "method": "Qalion (Screen+A11y)",
+          "model": "Claude Haiku 5.5",
+          "score": 99.1,
+          "date": "2026-10-01",
+          "source": "https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0",
+          "source_locator": "Archived Sheet (Rank 6, Qalion)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Qalion (Screen+A11y)"
+        },
+        {
+          "id": "aw-mobileuseagent-seed1-8-gui",
+          "method": "MobileUseAgent (Screenshot-only)",
+          "model": "Seed1.8-GUI",
+          "score": 97.4,
+          "date": "2026-02-01",
+          "source": "https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0",
+          "source_locator": "Archived Sheet (Rank 8, MobileUseAgent)",
+          "source_kind": "official-leaderboard",
+          "model_id": "seed1-8-gui",
+          "method_name": "MobileUseAgent (Screenshot-only)"
+        },
+        {
+          "id": "aw-midscene-gemini-3-5-flash",
+          "method": "Midscene.js (Screenshot-only)",
+          "model": "Gemini 3.5 Flash",
+          "score": 93.1,
+          "date": "2026-06-01",
+          "source": "https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0",
+          "source_locator": "Archived Sheet (Rank 12, Midscene.js)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Midscene.js (Screenshot-only)"
+        },
+        {
+          "id": "aw-autoglm-mobile-9b",
+          "method": "AutoGLM-Mobile (Screen+A11y)",
+          "model": "AutoGLM-Mobile (9B)",
+          "score": 80.2,
+          "date": "2025-09-26",
+          "source": "https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0",
+          "source_locator": "Archived Sheet (Rank 17, AutoGLM-Mobile)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "AutoGLM-Mobile (Screen+A11y)"
+        },
+        {
+          "id": "aw-m3a-gpt-4-turbo",
+          "method": "M3A (a11y tree)",
+          "model": "GPT-4-Turbo",
+          "score": 30.6,
+          "date": "2024-05-23",
+          "source": "https://arxiv.org/abs/2405.14573",
+          "source_locator": "Table 3 (M3A a11y tree)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4-turbo",
+          "method_name": "M3A (a11y tree)"
+        },
+        {
+          "id": "aw-m3a-gemini-1-5-pro-som",
+          "method": "M3A (SoM)",
+          "model": "Gemini 1.5 Pro",
+          "score": 22.8,
+          "date": "2024-05-23",
+          "source": "https://arxiv.org/abs/2405.14573",
+          "source_locator": "Table 3 (M3A SoM)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "M3A (SoM)"
+        }
+      ]
+    },
+    {
+      "track_id": "official-archived-screenshot-only",
+      "primary": false,
+      "label": {
+        "zh": "官方归档榜（纯截图无 A11y）· 成功率（%）",
+        "en": "Official Archived Leaderboard (Screenshot-only) · Success Rate (%)"
+      },
+      "task": "Pure screenshot mobile GUI control without Android accessibility-tree input.",
+      "split": "Full 116 tasks (Screenshot-only, pass@1)",
+      "protocol_version": "Official AndroidWorld Leaderboard (Archived Nov 2026 · Screenshot-only)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Success Rate (Screenshot-only, %)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "仅输入屏幕截图、禁用 Android 无障碍树。",
+        "en": "Screenshot-only observation with Android accessibility tree disabled."
+      },
+      "comparability_notes": {
+        "zh": "纯视觉无障碍树禁用轨道。",
+        "en": "Pure-vision track excluding accessibility-tree inputs."
+      },
+      "entries": [
+        {
+          "id": "aw-ss-agi-0",
+          "method": "AGI-0",
+          "model": "AGI-AW",
+          "score": 100.0,
+          "date": "2026-09-01",
+          "source": "https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0",
+          "source_locator": "Archived Sheet (Rank 1, AGI-0)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "AGI-0"
+        },
+        {
+          "id": "aw-ss-seed1-8-gui",
+          "method": "MobileUseAgent",
+          "model": "Seed1.8-GUI",
+          "score": 97.4,
+          "date": "2026-02-01",
+          "source": "https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0",
+          "source_locator": "Archived Sheet (Rank 8, MobileUseAgent)",
+          "source_kind": "official-leaderboard",
+          "model_id": "seed1-8-gui",
+          "method_name": "MobileUseAgent"
+        },
+        {
+          "id": "aw-ss-midscene-gemini-3-5",
+          "method": "Midscene.js",
+          "model": "Gemini 3.5 Flash",
+          "score": 93.1,
+          "date": "2026-06-01",
+          "source": "https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0",
+          "source_locator": "Archived Sheet (Rank 12, Midscene.js)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Midscene.js"
+        },
+        {
+          "id": "aw-ss-surfer2",
+          "method": "Surfer 2",
+          "model": "o3 + holo1.5-72b",
+          "score": 87.1,
+          "date": "2025-10-01",
+          "source": "https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0",
+          "source_locator": "Archived Sheet (Rank 15, Surfer 2)",
+          "source_kind": "official-leaderboard",
+          "model_id": "o3",
+          "method_name": "Surfer 2"
+        }
+      ]
+    }
+  ]
+}

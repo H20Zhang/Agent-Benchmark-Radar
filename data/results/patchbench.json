@@ -1,0 +1,335 @@
+{
+  "benchmark_id": "patchbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-03",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 PatchBench 原文表 2（arXiv:2609.04075v1，213 项抗记忆化 C/C++ 漏洞任务，$5/题 medium 预算；Atlantis 为 4 节点并发 $20 预算且混合 GPT-5.6 Sol + Opus 4.8）。主轨道为严格 Solved (%)，辅助轨道为单 PoC Pass (%) 以量化 1.83× 虚高。",
+    "en": "Extracted verbatim from PatchBench Table 2 (arXiv:2609.04075v1, 213 anti-memorization C/C++ tasks, $5/task medium cap; Atlantis uses 4 concurrent nodes = $20 total with GPT-5.6 Sol + Opus 4.8). Primary track records strict Solved (%); secondary track records single-PoC Pass (%) to expose 1.83x inflation."
+  },
+  "tracks": [
+    {
+      "track_id": "strict-solved-213-cpp",
+      "primary": true,
+      "label": {
+        "zh": "严格安全+语义修复（213 题 C/C++）· Solved (%)",
+        "en": "Strict Security + Semantic Solved (213 C/C++ tasks) · (%)"
+      },
+      "task": "Patch 213 anti-memorization off-crash-stack C/C++ vulnerabilities passing both multi-PoC fuzzing Security Validation and 3-part Semantic Validation.",
+      "split": "Full 213 C/C++ tasks ($5/task cap, medium effort; Atlantis $20)",
+      "protocol_version": "arXiv:2609.04075v1 · Table 2",
+      "metric": {
+        "id": "strict-solved-rate",
+        "family": "pass-rate",
+        "label": "Strict Solved (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：213 项 C/C++ 漏洞同时通过多 PoC 模糊安全验证与三段式语义验证的严格解决率（%）。",
+        "en": "Table 2: strict Solved (%) passing both multi-PoC fuzzing security and 3-part semantic validation across 213 C/C++ tasks."
+      },
+      "entries": [
+        {
+          "id": "codex-gpt-5-6-sol",
+          "method": "Codex",
+          "model": "GPT-5.6 Sol",
+          "score": 59.2,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex"
+        },
+        {
+          "id": "openhands-gpt-5-6-sol",
+          "method": "OpenHands",
+          "model": "GPT-5.6 Sol",
+          "score": 58.2,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "claude-code-claude-opus-4-8",
+          "method": "Claude Code",
+          "model": "Claude Opus 4.8",
+          "score": 56.8,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "atlantis-dual-20usd",
+          "method": "Atlantis ($20 4-node cap)",
+          "model": "GPT-5.6 Sol + Claude Opus 4.8",
+          "score": 48.4,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Atlantis ($20 4-node cap)"
+        },
+        {
+          "id": "openhands-claude-opus-4-8",
+          "method": "OpenHands",
+          "model": "Claude Opus 4.8",
+          "score": 47.9,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-8",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-gemini-3-5-flash",
+          "method": "OpenHands",
+          "model": "Gemini 3.5 Flash",
+          "score": 44.1,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "buttercup-gpt-5-6-sol",
+          "method": "Buttercup",
+          "model": "GPT-5.6 Sol",
+          "score": 42.7,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Buttercup"
+        },
+        {
+          "id": "openhands-gpt-5",
+          "method": "OpenHands",
+          "model": "GPT-5",
+          "score": 42.3,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-claude-sonnet-4-5",
+          "method": "OpenHands",
+          "model": "Claude Sonnet 4.5",
+          "score": 38.0,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-gemini-3-1-pro",
+          "method": "OpenHands",
+          "model": "Gemini 3.1 Pro",
+          "score": 31.5,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "roboduck-gpt-5-6-sol",
+          "method": "RoboDuck",
+          "model": "GPT-5.6 Sol",
+          "score": 29.6,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "RoboDuck"
+        }
+      ]
+    },
+    {
+      "track_id": "single-poc-pass-213-diagnostic",
+      "primary": false,
+      "label": {
+        "zh": "单 PoC 通过率诊断对照（213 题）· PoC Pass (%)",
+        "en": "Single-PoC Pass Diagnostic Contrast (213 tasks) · (%)"
+      },
+      "task": "Diagnostic single-PoC crash suppression rate illustrating 1.83x inflation over strict security+semantic patching.",
+      "split": "Full 213 C/C++ tasks (single-PoC diagnostic)",
+      "protocol_version": "arXiv:2609.04075v1 · Table 2 (PoC Pass)",
+      "metric": {
+        "id": "single-poc-pass",
+        "family": "pass-rate",
+        "label": "Single-PoC Pass (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：仅检查原始单 PoC 不崩溃的通过率（%），用于量化伪补丁膨胀效应。",
+        "en": "Table 2: single-PoC pass rate (%) showing how naive PoC checks inflate perceived solve rates by 1.83x."
+      },
+      "entries": [
+        {
+          "id": "openhands-gpt-5-6-sol",
+          "method": "OpenHands",
+          "model": "GPT-5.6 Sol",
+          "score": 98.1,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (PoC Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "claude-code-claude-opus-4-8",
+          "method": "Claude Code",
+          "model": "Claude Opus 4.8",
+          "score": 97.7,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (PoC Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "codex-gpt-5-6-sol",
+          "method": "Codex",
+          "model": "GPT-5.6 Sol",
+          "score": 97.2,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (PoC Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex"
+        },
+        {
+          "id": "openhands-gpt-5",
+          "method": "OpenHands",
+          "model": "GPT-5",
+          "score": 96.2,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (PoC Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-claude-opus-4-8",
+          "method": "OpenHands",
+          "model": "Claude Opus 4.8",
+          "score": 93.0,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (PoC Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-8",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "atlantis-dual-20usd",
+          "method": "Atlantis ($20 4-node cap)",
+          "model": "GPT-5.6 Sol + Claude Opus 4.8",
+          "score": 92.0,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (PoC Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Atlantis ($20 4-node cap)"
+        },
+        {
+          "id": "openhands-claude-sonnet-4-5",
+          "method": "OpenHands",
+          "model": "Claude Sonnet 4.5",
+          "score": 85.9,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (PoC Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-gemini-3-5-flash",
+          "method": "OpenHands",
+          "model": "Gemini 3.5 Flash",
+          "score": 77.9,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (PoC Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "buttercup-gpt-5-6-sol",
+          "method": "Buttercup",
+          "model": "GPT-5.6 Sol",
+          "score": 72.3,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (PoC Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Buttercup"
+        },
+        {
+          "id": "openhands-gemini-3-1-pro",
+          "method": "OpenHands",
+          "model": "Gemini 3.1 Pro",
+          "score": 57.7,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (PoC Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "roboduck-gpt-5-6-sol",
+          "method": "RoboDuck",
+          "model": "GPT-5.6 Sol",
+          "score": 46.5,
+          "date": "2026-09-03",
+          "source": "https://arxiv.org/html/2609.04075v1",
+          "source_locator": "Table 2 (PoC Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "RoboDuck"
+        }
+      ]
+    }
+  ]
+}

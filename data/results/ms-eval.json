@@ -1,0 +1,351 @@
+{
+  "benchmark_id": "ms-eval",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-01",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 MS-Eval 原文表 1(b) 8 模型 MAD-SAE (Spec) 综合 MSQ 指数（主轨）、子代理命中 F1_hit（副轨）及表 1(a) DeepSeek-V4-Flash-0731 四类变体对比（副轨），三条轨道严格分轨。",
+    "en": "Extracted verbatim from MS-Eval Table 1(b) 8-model MAD-SAE (Spec) MSQ index (primary), Sub-agent Hit F1_hit (secondary), and Table 1(a) four-variant ablation on DeepSeek-V4-Flash-0731 (secondary); strictly separated."
+  },
+  "tracks": [
+    {
+      "track_id": "mad-sae-spec-msq-166",
+      "primary": true,
+      "label": {
+        "zh": "166 题 MAD-SAE (Spec) 主榜 · 综合委派质量 MSQ（%）",
+        "en": "166-Task MAD-SAE (Spec) · MAD-SAE Quality MSQ (%)"
+      },
+      "task": "Evaluates joint sub-agent delegation appropriateness and normalized performance/efficiency/cost orchestration utility over Single-Agent across 166 MCP-intensive tasks.",
+      "split": "All 166 tasks (89 D_need + 77 D_no-need, Spec variant)",
+      "protocol_version": "arXiv:2610.22869v1 · Table 1(b)",
+      "metric": {
+        "id": "msq-index",
+        "family": "composite",
+        "label": "MAD-SAE Quality MSQ (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Kimi-Code 受控框架、MAD-SAE Spec 领域专业化子代理配置、128K 上下文 / 100 步 / 7,200 秒预算，MSQ = F1_hit × avg(U_p, U_e, U_c)。",
+        "en": "Controlled Kimi-Code harness under MAD-SAE Spec (domain-specialized sub-agents), 128K context / 100 steps / 7,200s cap, MSQ = F1_hit × avg(U_p, U_e, U_c)."
+      },
+      "comparability_notes": {
+        "zh": "8 个模型均采用相同 Spec 协议与单代理对照；不可与注入黄金先验的 Oracle 变体（表 1a，39.1%）混排。",
+        "en": "All 8 models evaluated under the same Spec protocol against matched SA runs; separate from the golden-prior Oracle reference (Table 1a, 39.1%)."
+      },
+      "entries": [
+        {
+          "id": "glm-5-3-spec",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "GLM-5.3",
+          "score": 24.6,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        },
+        {
+          "id": "qwen-3-8-max-spec",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "Qwen-3.8-Max",
+          "score": 22.7,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        },
+        {
+          "id": "deepseek-v4-flash-0731-spec",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "DeepSeek-V4-Flash-0731",
+          "score": 20.8,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        },
+        {
+          "id": "kimi-k3-spec",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "Kimi-K3",
+          "score": 17.9,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        },
+        {
+          "id": "glm-5-3-flash-spec",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "GLM-5.3-Flash",
+          "score": 16.9,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        },
+        {
+          "id": "gpt-5-6-sol-spec",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "GPT-5.6-Sol",
+          "score": 15.6,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        },
+        {
+          "id": "claude-sonnet-5-spec",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "Claude-Sonnet-5",
+          "score": 13.2,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        },
+        {
+          "id": "minimax-m3-spec",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "MiniMax-M3",
+          "score": 6.3,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3",
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        }
+      ]
+    },
+    {
+      "track_id": "mad-sae-spec-f1-hit-166",
+      "primary": false,
+      "label": {
+        "zh": "166 题 MAD-SAE (Spec) · 委派命中 F1_hit（%）",
+        "en": "166-Task MAD-SAE (Spec) · Sub-Agent Hit F1_hit (%)"
+      },
+      "task": "Measures fine-grained wave-level bipartite matching quality between executed sub-agents and annotated golden delegation units.",
+      "split": "All 166 tasks (Spec variant · Delegation Appropriateness)",
+      "protocol_version": "arXiv:2610.22869v1 · Table 1(b)",
+      "metric": {
+        "id": "sub-agent-f1-hit",
+        "family": "quality",
+        "label": "Sub-Agent Hit F1_hit (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "由 DeepSeek-V4.1-Flash 按 24 类功能标签标注后在波次内做最大二分图匹配计算 F1_hit。",
+        "en": "Wave-bounded maximum bipartite matching over 24 functional labels tagged by DeepSeek-V4.1-Flash."
+      },
+      "comparability_notes": {
+        "zh": "纯委派匹配指标，不含单代理效用折扣；不可与综合 MSQ 混排。",
+        "en": "Pure delegation-matching F1 without orchestration-utility discounting; separate from composite MSQ."
+      },
+      "entries": [
+        {
+          "id": "f1-glm-5-3",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "GLM-5.3",
+          "score": 51.1,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        },
+        {
+          "id": "f1-qwen-3-8-max",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "Qwen-3.8-Max",
+          "score": 47.6,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        },
+        {
+          "id": "f1-deepseek-v4-flash-0731",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "DeepSeek-V4-Flash-0731",
+          "score": 47.4,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        },
+        {
+          "id": "f1-gpt-5-6-sol",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "GPT-5.6-Sol",
+          "score": 41.0,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        },
+        {
+          "id": "f1-glm-5-3-flash",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "GLM-5.3-Flash",
+          "score": 37.0,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        },
+        {
+          "id": "f1-kimi-k3",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "Kimi-K3",
+          "score": 34.1,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        },
+        {
+          "id": "f1-claude-sonnet-5",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "Claude-Sonnet-5",
+          "score": 31.4,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        },
+        {
+          "id": "f1-minimax-m3",
+          "method": "MAD-SAE (Spec · Kimi-Code)",
+          "model": "MiniMax-M3",
+          "score": 15.5,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3",
+          "method_name": "MAD-SAE (Spec · Kimi-Code)"
+        }
+      ]
+    },
+    {
+      "track_id": "mad-sae-variants-deepseek-v4-flash",
+      "primary": false,
+      "label": {
+        "zh": "四类 MAD-SAE 变体对比（DeepSeek-V4-Flash-0731）· MSQ（%）",
+        "en": "Four MAD-SAE Variants (DeepSeek-V4-Flash-0731) · MSQ (%)"
+      },
+      "task": "Compares Gen, Spec, Plan-1st, and golden-prior Oracle MAD-SAE variants on a fixed backbone.",
+      "split": "166 tasks · Fixed backbone DeepSeek-V4-Flash-0731",
+      "protocol_version": "arXiv:2610.22869v1 · Table 1(a)",
+      "metric": {
+        "id": "variant-msq",
+        "family": "composite",
+        "label": "Variant MSQ (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "固定基座 DeepSeek-V4-Flash-0731 对比 Gen、Spec、Plan-1st 与注入黄金先验的 Oracle 上界。",
+        "en": "Frozen DeepSeek-V4-Flash-0731 comparing Gen, Spec, Plan-1st, and golden-prior Oracle."
+      },
+      "comparability_notes": {
+        "zh": "含注入真值先验的 Oracle 上界参考；不可与无先验跨模型主榜混排。",
+        "en": "Includes the golden-prior Oracle reference; separate from the prior-free cross-model Spec track."
+      },
+      "entries": [
+        {
+          "id": "var-oracle",
+          "method": "MAD-SAE (Oracle · Golden Prior)",
+          "model": "DeepSeek-V4-Flash-0731",
+          "score": 39.1,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(a)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "MAD-SAE (Oracle · Golden Prior)"
+        },
+        {
+          "id": "var-spec",
+          "method": "MAD-SAE (Spec)",
+          "model": "DeepSeek-V4-Flash-0731",
+          "score": 20.8,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(a)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "MAD-SAE (Spec)"
+        },
+        {
+          "id": "var-plan-1st",
+          "method": "MAD-SAE (Plan-1st)",
+          "model": "DeepSeek-V4-Flash-0731",
+          "score": 17.6,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(a)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "MAD-SAE (Plan-1st)"
+        },
+        {
+          "id": "var-gen",
+          "method": "MAD-SAE (Gen)",
+          "model": "DeepSeek-V4-Flash-0731",
+          "score": 11.6,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.22869v1",
+          "source_locator": "arXiv:2610.22869v1 · Table 1(a)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "MAD-SAE (Gen)"
+        }
+      ]
+    }
+  ]
+}

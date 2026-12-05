@@ -1,0 +1,283 @@
+{
+  "benchmark_id": "multi-swe-bench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-14",
+  "extraction_source": "multiswebench-official-leaderboard-json",
+  "comparability_notes": {
+    "zh": "主轨道直接提取自官方 multi-swe-bench/experiments dist/leaderboard-mini.json（Multi-SWE-bench-Mini 400 题跨语言综合榜单）；官方 Flash（300 题）综合榜单保留在独立辅助轨道。",
+    "en": "Primary track extracted verbatim from official multi-swe-bench/experiments dist/leaderboard-mini.json (Multi-SWE-bench-Mini 400-task multilingual aggregate); official Flash (300-task) board is preserved on a secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "multiswebench-mini-400-live",
+      "primary": true,
+      "label": {
+        "zh": "官方 Multi-SWE-bench-Mini（400 题跨语言综合）· 解决率（%）",
+        "en": "Official Multi-SWE-bench-Mini (400 multilingual tasks) · % Resolved"
+      },
+      "task": "Balanced multilingual repository issue resolution across 400 verified tasks spanning non-Python ecosystems.",
+      "split": "Multi-SWE-bench-Mini Verified (400 instances)",
+      "protocol_version": "multi-swe-bench.github.io leaderboard-mini.json",
+      "metric": {
+        "id": "mini-resolved-rate",
+        "family": "task-success",
+        "label": "Mini % Resolved",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方 leaderboard-mini.json 均衡跨语言 400 题综合解决率（%），对比 MopenHands、MSWE-agent 与 MagentLess 脚手架。",
+        "en": "Official leaderboard-mini.json aggregate resolution rate (%) across 400 balanced multilingual tasks using MopenHands, MSWE-agent, and MagentLess."
+      },
+      "entries": [
+        {
+          "id": "msb-mini-oh-qwen3coder",
+          "method": "MopenHands + Qwen3-Coder-480B-A35B",
+          "model": "Qwen3-Coder-480B-A35B",
+          "score": 25.75,
+          "date": "2025-07-25",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-mini.json (103/400)",
+          "model_id": "qwen3-coder",
+          "method_name": "MopenHands",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-mini-oh-c37",
+          "method": "MopenHands + Claude 3.7 Sonnet",
+          "model": "Claude 3.7 Sonnet",
+          "score": 18.25,
+          "date": "2025-03-29",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-mini.json (73/400)",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "MopenHands",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-mini-oh-gem25pro",
+          "method": "MopenHands + Gemini 2.5 Pro",
+          "model": "Gemini 2.5 Pro",
+          "score": 18.0,
+          "date": "2025-04-26",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-mini.json (72/400)",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "MopenHands",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-mini-swe-c37",
+          "method": "MSWE-agent + Claude 3.7 Sonnet",
+          "model": "Claude 3.7 Sonnet",
+          "score": 15.25,
+          "date": "2025-03-29",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-mini.json (61/400)",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "MSWE-agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-mini-oh-c35",
+          "method": "MopenHands + Claude 3.5 Sonnet",
+          "model": "Claude 3.5 Sonnet",
+          "score": 12.25,
+          "date": "2025-03-29",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-mini.json (49/400)",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "MopenHands",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-mini-ag-gem25pro",
+          "method": "MagentLess + Gemini 2.5 Pro",
+          "model": "Gemini 2.5 Pro",
+          "score": 12.25,
+          "date": "2025-04-26",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-mini.json (49/400)",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "MagentLess",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-mini-ag-o1",
+          "method": "MagentLess + o1",
+          "model": "o1",
+          "score": 10.75,
+          "date": "2025-03-29",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-mini.json (43/400)",
+          "model_id": "o1",
+          "method_name": "MagentLess",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-mini-ag-llama4m",
+          "method": "MagentLess + Llama-4-Maverick",
+          "model": "Llama-4-Maverick",
+          "score": 10.25,
+          "date": "2025-04-26",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-mini.json (41/400)",
+          "model_id": "llama-4-maverick",
+          "method_name": "MagentLess",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-mini-ag-dsr1",
+          "method": "MagentLess + DeepSeek-R1",
+          "model": "DeepSeek-R1",
+          "score": 10.0,
+          "date": "2025-03-29",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-mini.json (40/400)",
+          "model_id": "deepseek-r1",
+          "method_name": "MagentLess",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "multiswebench-flash-300-live",
+      "primary": false,
+      "label": {
+        "zh": "官方 Multi-SWE-bench-Flash（300 题，统一 MopenHands）· 解决率（%）",
+        "en": "Official Multi-SWE-bench-Flash (300 tasks, MopenHands) · % Resolved"
+      },
+      "task": "Fast 300-task multilingual evaluation subset under uniform MopenHands scaffolding.",
+      "split": "Multi-SWE-bench-Flash Verified (300 instances, MopenHands)",
+      "protocol_version": "multi-swe-bench.github.io leaderboard-flash.json",
+      "metric": {
+        "id": "flash-resolved-rate",
+        "family": "task-success",
+        "label": "Flash % Resolved",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "msb-fl-qwen3coder",
+          "method": "MopenHands + Qwen3-Coder-480B-A35B",
+          "model": "Qwen3-Coder-480B-A35B",
+          "score": 25.33,
+          "date": "2025-07-25",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-flash.json (76/300)",
+          "model_id": "qwen3-coder",
+          "method_name": "MopenHands",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-fl-c4s",
+          "method": "MopenHands + Claude 4 Sonnet",
+          "model": "Claude 4 Sonnet",
+          "score": 25.0,
+          "date": "2025-07-12",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-flash.json (75/300)",
+          "model_id": "claude-sonnet-4",
+          "method_name": "MopenHands",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-fl-o3",
+          "method": "MopenHands + o3",
+          "model": "o3",
+          "score": 23.67,
+          "date": "2025-07-12",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-flash.json (71/300)",
+          "model_id": "o3",
+          "method_name": "MopenHands",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-fl-c37",
+          "method": "MopenHands + Claude 3.7 Sonnet",
+          "model": "Claude 3.7 Sonnet",
+          "score": 21.33,
+          "date": "2025-07-12",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-flash.json (64/300)",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "MopenHands",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-fl-kimi-k2",
+          "method": "MopenHands + Kimi-K2",
+          "model": "Kimi-K2",
+          "score": 18.33,
+          "date": "2025-07-18",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-flash.json (55/300)",
+          "model_id": "kimi-k2",
+          "method_name": "MopenHands",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-fl-doubao16",
+          "method": "MopenHands + Doubao-1.6-pro",
+          "model": "Doubao-1.6-pro",
+          "score": 17.0,
+          "date": "2025-07-12",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-flash.json (51/300)",
+          "model_id": "doubao-1-6-pro",
+          "method_name": "MopenHands",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-fl-gem25pro",
+          "method": "MopenHands + Gemini 2.5 Pro",
+          "model": "Gemini 2.5 Pro",
+          "score": 15.67,
+          "date": "2025-07-12",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-flash.json (47/300)",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "MopenHands",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-fl-dsr1",
+          "method": "MopenHands + DeepSeek-R1-0528",
+          "model": "DeepSeek-R1",
+          "score": 15.33,
+          "date": "2025-07-12",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-flash.json (46/300)",
+          "model_id": "deepseek-r1",
+          "method_name": "MopenHands",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "msb-fl-gpt41",
+          "method": "MopenHands + GPT-4.1",
+          "model": "GPT-4.1",
+          "score": 14.33,
+          "date": "2025-07-12",
+          "source": "https://multi-swe-bench.github.io/",
+          "source_locator": "leaderboard-flash.json (43/300)",
+          "model_id": "gpt-4-1",
+          "method_name": "MopenHands",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

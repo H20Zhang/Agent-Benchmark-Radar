@@ -1,0 +1,591 @@
+{
+  "benchmark_id": "mcp-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-16",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 MCP-Bench 原文表 3–5（20 款模型，28 个实时 MCP 服务器 / 250 个工具，104 项任务）。主轨道记录表 3 单/多服务器综合总分（0–1），辅助轨道分别保留表 4 单服务器（56 题）与表 5 多服务器（48 题）总分。",
+    "en": "Extracted verbatim from MCP-Bench Paper Tables 3–5 (20 models, 28 live MCP servers / 250 tools, 104 tasks). Primary track captures Table 3 composite Overall Score (0–1); secondary tracks isolate Single-Server (Table 4, 56 tasks) and Multi-Server (Table 5, 48 tasks) scores."
+  },
+  "tracks": [
+    {
+      "track_id": "paper-table3-overall-score",
+      "primary": true,
+      "label": {
+        "zh": "表 3 · 单/多服务器综合总分 (Overall Score, 0–1)",
+        "en": "Table 3 · Combined Overall Score (0–1)"
+      },
+      "task": "Complex fuzzy-instruction multi-hop tool orchestration averaged across 56 single-server and 48 multi-server tasks over 28 live MCP servers (250 tools).",
+      "split": "All 104 tasks (56 single-server + 48 multi-server)",
+      "protocol_version": "arXiv:2508.20453 · Table 3 (rule checks + shuffled o4-mini rubric judge)",
+      "metric": {
+        "id": "mcpb-overall",
+        "family": "composite-score",
+        "label": "Overall Score (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 3：20 款模型在 104 项任务上的综合总分（0–1），融合规则校验（工具名、Schema 合规、执行成功）与乱序均值化 o4-mini 六维量表评分。",
+        "en": "Table 3: Composite Overall Score (0–1) across 20 models over 104 tasks combining rule-based tool/schema/execution checks and prompt-shuffled o4-mini 6-dimension rubric judging."
+      },
+      "comparability_notes": {
+        "zh": "量纲为 0–1 综合分（含高基线规则项），不可与 MCP-Universe 的严格全过二进制成功率直接比大小。",
+        "en": "Composite 0–1 score including high-baseline schema checks; not directly comparable to MCP-Universe's strict binary task pass rate."
+      },
+      "entries": [
+        {
+          "id": "mcpb-ov-gpt5",
+          "method": "MCP Agent Loop",
+          "model": "gpt-5",
+          "score": 0.749,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-o3",
+          "method": "MCP Agent Loop",
+          "model": "o3",
+          "score": 0.715,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "o3",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-gptoss120b",
+          "method": "MCP Agent Loop",
+          "model": "gpt-oss-120b",
+          "score": 0.692,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-gem25p",
+          "method": "MCP Agent Loop",
+          "model": "gemini-2.5-pro",
+          "score": 0.69,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-c4s",
+          "method": "MCP Agent Loop",
+          "model": "claude-sonnet-4",
+          "score": 0.681,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-qwen3-235b",
+          "method": "MCP Agent Loop",
+          "model": "qwen3-235b-a22b-2507",
+          "score": 0.678,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-235b-a22b",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-glm45",
+          "method": "MCP Agent Loop",
+          "model": "glm-4.5",
+          "score": 0.668,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-5",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-gptoss20b",
+          "method": "MCP Agent Loop",
+          "model": "gpt-oss-20b",
+          "score": 0.654,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-20b",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-kimik2",
+          "method": "MCP Agent Loop",
+          "model": "kimi-k2",
+          "score": 0.629,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-qwen3-30b",
+          "method": "MCP Agent Loop",
+          "model": "qwen3-30b-a3b-instruct-2507",
+          "score": 0.627,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-30b-a3b",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-gem25fl",
+          "method": "MCP Agent Loop",
+          "model": "gemini-2.5-flash-lite",
+          "score": 0.598,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-gpt4o",
+          "method": "MCP Agent Loop",
+          "model": "gpt-4o",
+          "score": 0.595,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-gemma3-27b",
+          "method": "MCP Agent Loop",
+          "model": "gemma-3-27b-it",
+          "score": 0.582,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-3-27b",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-llama33-70b",
+          "method": "MCP Agent Loop",
+          "model": "llama-3-3-70b-instruct",
+          "score": 0.558,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-gpt4o-mini",
+          "method": "MCP Agent Loop",
+          "model": "gpt-4o-mini",
+          "score": 0.557,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o-mini",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-mistral-s",
+          "method": "MCP Agent Loop",
+          "model": "mistral-small-2503",
+          "score": 0.53,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mistral-small-2503",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-llama31-70b",
+          "method": "MCP Agent Loop",
+          "model": "llama-3-1-70b-instruct",
+          "score": 0.51,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-novamicro",
+          "method": "MCP Agent Loop",
+          "model": "nova-micro-v1",
+          "score": 0.508,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "nova-micro",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-llama32-90b",
+          "method": "MCP Agent Loop",
+          "model": "llama-3-2-90b-vision-instruct",
+          "score": 0.495,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-2-90b-vision",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ov-llama31-8b",
+          "method": "MCP Agent Loop",
+          "model": "llama-3-1-8b-instruct",
+          "score": 0.428,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 3 (Overall Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MCP Agent Loop"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table5-multi-server",
+      "primary": false,
+      "label": {
+        "zh": "表 5 · 跨多服务器编排子集总分 (Multi-Server, 0–1)",
+        "en": "Table 5 · Multi-Server Orchestration Split (0–1)"
+      },
+      "task": "Cross-domain orchestration across 2 to 3 live MCP servers simultaneously (48 multi-server tasks).",
+      "split": "48 multi-server tasks (30 two-server + 18 three-server)",
+      "protocol_version": "arXiv:2508.20453 · Table 5 (Multi-Server)",
+      "metric": {
+        "id": "mcpb-multi",
+        "family": "composite-score",
+        "label": "Multi-Server Overall Score (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 5：48 道跨 2–3 个 MCP 服务器编排任务总分（0–1）。",
+        "en": "Table 5: Overall Score (0–1) on the 48 multi-server (2–3 server) orchestration tasks."
+      },
+      "comparability_notes": {
+        "zh": "跨服务器高难度子集，大多数模型较单服务器下降 0.02–0.07。",
+        "en": "Harder cross-server subset where most models drop 0.02–0.07 vs. single-server."
+      },
+      "entries": [
+        {
+          "id": "mcpb-ms-gpt5",
+          "method": "MCP Agent Loop",
+          "model": "gpt-5",
+          "score": 0.75,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 5 (Multi-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ms-o3",
+          "method": "MCP Agent Loop",
+          "model": "o3",
+          "score": 0.71,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 5 (Multi-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "o3",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ms-c4s",
+          "method": "MCP Agent Loop",
+          "model": "claude-sonnet-4",
+          "score": 0.678,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 5 (Multi-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ms-gptoss120b",
+          "method": "MCP Agent Loop",
+          "model": "gpt-oss-120b",
+          "score": 0.675,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 5 (Multi-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ms-gem25p",
+          "method": "MCP Agent Loop",
+          "model": "gemini-2.5-pro",
+          "score": 0.673,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 5 (Multi-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ms-gptoss20b",
+          "method": "MCP Agent Loop",
+          "model": "gpt-oss-20b",
+          "score": 0.656,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 5 (Multi-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-20b",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ms-qwen3-235b",
+          "method": "MCP Agent Loop",
+          "model": "qwen3-235b-a22b-2507",
+          "score": 0.649,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 5 (Multi-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-235b-a22b",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ms-glm45",
+          "method": "MCP Agent Loop",
+          "model": "glm-4.5",
+          "score": 0.648,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 5 (Multi-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-5",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ms-kimik2",
+          "method": "MCP Agent Loop",
+          "model": "kimi-k2",
+          "score": 0.61,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 5 (Multi-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ms-gpt4o",
+          "method": "MCP Agent Loop",
+          "model": "gpt-4o",
+          "score": 0.581,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 5 (Multi-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "MCP Agent Loop"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table4-single-server",
+      "primary": false,
+      "label": {
+        "zh": "表 4 · 单服务器复杂任务子集总分 (Single-Server, 0–1)",
+        "en": "Table 4 · Single-Server Split (0–1)"
+      },
+      "task": "Multi-step tool coordination within a single rich MCP server (56 tasks).",
+      "split": "56 single-server tasks",
+      "protocol_version": "arXiv:2508.20453 · Table 4 (Single-Server)",
+      "metric": {
+        "id": "mcpb-single",
+        "family": "composite-score",
+        "label": "Single-Server Overall Score (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 4：56 道单服务器任务总分（0–1）。",
+        "en": "Table 4: Overall Score (0–1) on the 56 single-server tasks."
+      },
+      "comparability_notes": {
+        "zh": "单服务器子集，不可与跨服务器子集混排。",
+        "en": "Single-server subset; keep distinct from multi-server orchestration."
+      },
+      "entries": [
+        {
+          "id": "mcpb-ss-gpt5",
+          "method": "MCP Agent Loop",
+          "model": "gpt-5",
+          "score": 0.749,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 4 (Single-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ss-o3",
+          "method": "MCP Agent Loop",
+          "model": "o3",
+          "score": 0.72,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 4 (Single-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "o3",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ss-gptoss120b",
+          "method": "MCP Agent Loop",
+          "model": "gpt-oss-120b",
+          "score": 0.706,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 4 (Single-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ss-gem25p",
+          "method": "MCP Agent Loop",
+          "model": "gemini-2.5-pro",
+          "score": 0.704,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 4 (Single-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ss-qwen3-235b",
+          "method": "MCP Agent Loop",
+          "model": "qwen3-235b-a22b-2507",
+          "score": 0.702,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 4 (Single-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-235b-a22b",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ss-glm45",
+          "method": "MCP Agent Loop",
+          "model": "glm-4.5",
+          "score": 0.685,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 4 (Single-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-5",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ss-c4s",
+          "method": "MCP Agent Loop",
+          "model": "claude-sonnet-4",
+          "score": 0.684,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 4 (Single-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ss-gptoss20b",
+          "method": "MCP Agent Loop",
+          "model": "gpt-oss-20b",
+          "score": 0.652,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 4 (Single-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-20b",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ss-kimik2",
+          "method": "MCP Agent Loop",
+          "model": "kimi-k2",
+          "score": 0.645,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 4 (Single-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2",
+          "method_name": "MCP Agent Loop"
+        },
+        {
+          "id": "mcpb-ss-gpt4o",
+          "method": "MCP Agent Loop",
+          "model": "gpt-4o",
+          "score": 0.607,
+          "date": "2025-08-28",
+          "source": "https://arxiv.org/html/2508.20453",
+          "source_locator": "Table 4 (Single-Server Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "MCP Agent Loop"
+        }
+      ]
+    }
+  ]
+}

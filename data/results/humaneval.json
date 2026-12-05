@@ -1,0 +1,355 @@
+{
+  "benchmark_id": "humaneval",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "evalplus-leaderboard-and-paper",
+  "comparability_notes": {
+    "zh": "主轨道采用 EvalPlus 统一评测框架下的标准 HumanEval Base（164 题贪婪解码 Pass@1）以反映现代模型在原始题集上的饱和水平；原始 Codex 论文表 1（2021，T=0.2）与 EvalPlus 80 倍增强测试集 HumanEval+ 分别保留在独立辅助轨道，避免混排不同解码或测试套件。",
+    "en": "Primary track records standardized greedy Pass@1 on the original 164 HumanEval base tests from EvalPlus to reflect modern saturation; original Codex Table 1 (2021, T=0.2) and EvalPlus 80x-amplified HumanEval+ are kept on separate secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "evalplus-humaneval-base-pass1",
+      "primary": true,
+      "label": {
+        "zh": "EvalPlus 统一评测 · HumanEval Base Pass@1（%）",
+        "en": "EvalPlus Standardized · HumanEval Base Pass@1 (%)"
+      },
+      "task": "Zero-shot standalone Python function synthesis from docstrings across all 164 original HumanEval problems.",
+      "split": "Full test set (164 problems, original base tests, greedy Pass@1)",
+      "protocol_version": "EvalPlus standardized harness (evalplus.github.io/results.json)",
+      "metric": {
+        "id": "pass-at-1",
+        "family": "pass@k",
+        "label": "Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "EvalPlus 统一贪婪解码 Pass@1（164 题原始 HumanEval 单元测试），经统一代码清洗提取后在隔离沙箱执行。",
+        "en": "EvalPlus standardized greedy Pass@1 across all 164 original HumanEval unit-test suites with unified code sanitization."
+      },
+      "entries": [
+        {
+          "id": "ep-o1-preview",
+          "method": "o1-preview",
+          "model": "o1-preview",
+          "score": 96.3,
+          "date": "2024-09-12",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval Base Pass@1",
+          "model_id": "o1-preview",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ep-o1-mini",
+          "method": "o1-mini",
+          "model": "o1-mini",
+          "score": 96.3,
+          "date": "2024-09-12",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval Base Pass@1",
+          "model_id": "o1-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ep-gpt-4o",
+          "method": "GPT-4o-2024-08-06",
+          "model": "GPT-4o",
+          "score": 92.7,
+          "date": "2024-08-06",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval Base Pass@1",
+          "model_id": "gpt-4o",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ep-qwen2-5-coder-32b",
+          "method": "Qwen2.5-Coder-32B-Instruct",
+          "model": "Qwen2.5-Coder-32B-Instruct",
+          "score": 92.1,
+          "date": "2024-11-12",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval Base Pass@1",
+          "model_id": "qwen2-5-coder-32b",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ep-deepseek-v3",
+          "method": "DeepSeek-V3",
+          "model": "DeepSeek-V3",
+          "score": 91.5,
+          "date": "2024-12-26",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval Base Pass@1",
+          "model_id": "deepseek-v3",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ep-gpt-4-turbo",
+          "method": "GPT-4-Turbo-2024-04-09",
+          "model": "GPT-4-Turbo",
+          "score": 90.2,
+          "date": "2024-04-09",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval Base Pass@1",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ep-deepseek-v2-5",
+          "method": "DeepSeek-V2.5",
+          "model": "DeepSeek-V2.5",
+          "score": 90.2,
+          "date": "2024-11-01",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval Base Pass@1",
+          "model_id": "deepseek-v2-5",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ep-gemini-1-5-pro",
+          "method": "Gemini 1.5 Pro",
+          "model": "Gemini 1.5 Pro",
+          "score": 89.0,
+          "date": "2024-09-24",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval Base Pass@1 (002)",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "evalplus-humaneval-plus-pass1",
+      "primary": false,
+      "label": {
+        "zh": "EvalPlus 增强测试 · HumanEval+ Pass@1（%）",
+        "en": "EvalPlus Amplified · HumanEval+ Pass@1 (%)"
+      },
+      "task": "Functional correctness on the same 164 HumanEval problems under EvalPlus 80x-amplified edge-case unit tests.",
+      "split": "Full test set (164 problems, HumanEval+ amplified tests, greedy Pass@1)",
+      "protocol_version": "EvalPlus HumanEval+ (80x tests)",
+      "metric": {
+        "id": "humaneval-plus-pass1",
+        "family": "pass@k",
+        "label": "HumanEval+ Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "epp-o1-preview",
+          "method": "o1-preview",
+          "model": "o1-preview",
+          "score": 89.0,
+          "date": "2024-09-12",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval+ Pass@1",
+          "model_id": "o1-preview",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "epp-o1-mini",
+          "method": "o1-mini",
+          "model": "o1-mini",
+          "score": 89.0,
+          "date": "2024-09-12",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval+ Pass@1",
+          "model_id": "o1-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "epp-gpt-4o",
+          "method": "GPT-4o-2024-08-06",
+          "model": "GPT-4o",
+          "score": 87.2,
+          "date": "2024-08-06",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval+ Pass@1",
+          "model_id": "gpt-4o",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "epp-qwen2-5-coder-32b",
+          "method": "Qwen2.5-Coder-32B-Instruct",
+          "model": "Qwen2.5-Coder-32B-Instruct",
+          "score": 87.2,
+          "date": "2024-11-12",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval+ Pass@1",
+          "model_id": "qwen2-5-coder-32b",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "epp-deepseek-v3",
+          "method": "DeepSeek-V3",
+          "model": "DeepSeek-V3",
+          "score": 86.6,
+          "date": "2024-12-26",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval+ Pass@1",
+          "model_id": "deepseek-v3",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "epp-gpt-4-turbo",
+          "method": "GPT-4-Turbo-2024-04-09",
+          "model": "GPT-4-Turbo",
+          "score": 86.6,
+          "date": "2024-04-09",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval+ Pass@1",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "epp-deepseek-v2-5",
+          "method": "DeepSeek-V2.5",
+          "model": "DeepSeek-V2.5",
+          "score": 83.5,
+          "date": "2024-11-01",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval+ Pass@1",
+          "model_id": "deepseek-v2-5",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "epp-gemini-1-5-pro",
+          "method": "Gemini 1.5 Pro",
+          "model": "Gemini 1.5 Pro",
+          "score": 79.3,
+          "date": "2024-09-24",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "HumanEval+ Pass@1 (002)",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "codex-paper-table1-pass1",
+      "primary": false,
+      "label": {
+        "zh": "原论文表 1（2021）· Pass@1（%）",
+        "en": "Original Paper Table 1 (2021) · Pass@1 (%)"
+      },
+      "task": "Historical 2021 Codex launch baselines on 164 HumanEval problems (top-p=0.95, T=0.2).",
+      "split": "Full test set (164 problems, original Codex sampling protocol)",
+      "protocol_version": "arXiv:2107.03374v2 · Table 1",
+      "metric": {
+        "id": "paper-pass1",
+        "family": "pass@k",
+        "label": "Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "p1-codex-12b",
+          "method": "Codex-12B",
+          "model": "Codex-12B",
+          "score": 28.81,
+          "date": "2021-07-07",
+          "source": "https://arxiv.org/html/2107.03374v2",
+          "source_locator": "Table 1 (Pass@1)",
+          "model_id": "codex-12b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "p1-codex-2-5b",
+          "method": "Codex-2.5B",
+          "model": "Codex-2.5B",
+          "score": 21.36,
+          "date": "2021-07-07",
+          "source": "https://arxiv.org/html/2107.03374v2",
+          "source_locator": "Table 1 (Pass@1)",
+          "model_id": "codex-2-5b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "p1-codex-679m",
+          "method": "Codex-679M",
+          "model": "Codex-679M",
+          "score": 16.22,
+          "date": "2021-07-07",
+          "source": "https://arxiv.org/html/2107.03374v2",
+          "source_locator": "Table 1 (Pass@1)",
+          "model_id": "codex-679m",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "p1-codex-300m",
+          "method": "Codex-300M",
+          "model": "Codex-300M",
+          "score": 13.17,
+          "date": "2021-07-07",
+          "source": "https://arxiv.org/html/2107.03374v2",
+          "source_locator": "Table 1 (Pass@1)",
+          "model_id": "codex-300m",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "p1-gpt-j-6b",
+          "method": "GPT-J 6B",
+          "model": "GPT-J 6B",
+          "score": 11.62,
+          "date": "2021-07-07",
+          "source": "https://arxiv.org/html/2107.03374v2",
+          "source_locator": "Table 1 (Pass@1)",
+          "model_id": "gpt-j-6b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "p1-gpt-neo-2-7b",
+          "method": "GPT-Neo 2.7B",
+          "model": "GPT-Neo 2.7B",
+          "score": 6.41,
+          "date": "2021-07-07",
+          "source": "https://arxiv.org/html/2107.03374v2",
+          "source_locator": "Table 1 (Pass@1)",
+          "model_id": "gpt-neo-2-7b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

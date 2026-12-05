@@ -1,0 +1,255 @@
+{
+  "benchmark_id": "os-marathon",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-25",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "逐字提取自 OS-Marathon 论文表 2 与表 3（24 项 L1–L2 子集）。主轨道记录报销单 Web 环境 200 步子工作流准确率 SWA（所有代理终态 SR 均为 0%），次轨道分别记录报销电子表格 SWA 与成绩单 L1/L2 SWA。",
+    "en": "Extracted verbatim from OS-Marathon Tables 2 & 3 (24-task L1–L2 subset). Primary track records Expense Report Web SWA at 200 steps (all agents score 0.00% SR); secondary tracks record Expense Spreadsheet SWA and Transcript L2 SWA."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-expense-web-swa-200",
+      "primary": true,
+      "label": {
+        "zh": "表2（报销 Web L1–L2，200步）· 子工作流准确率 SWA（%）",
+        "en": "Table 2 (Expense Web L1–L2, 200 steps) · Sub-Workflow Accuracy SWA (%)"
+      },
+      "task": "Evaluates iterative sub-workflow accuracy on repetitive expense-report entry in web portals over 200 steps (all agents 0% SR; human 95.0% SWA / 75.0% SR).",
+      "split": "Expense Report Web L1–L2 subset (8 tasks, 200 steps)",
+      "protocol_version": "arXiv:2601.20650v1 · Table 2 (Web, 200 steps)",
+      "metric": {
+        "id": "swa-200",
+        "family": "task-success",
+        "label": "Sub-Workflow Accuracy SWA@200 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2（报销 Web L1–L2，200 步，1 次运行）：含 FCWD 人工浓缩示教与零示教基线对比，人类参考 SWA 95.00%。",
+        "en": "Table 2 (Expense Web L1–L2, 200 steps, 1 run): compares FCWD human-demonstration agent against zero-demo baselines; human reference 95.00% SWA."
+      },
+      "comparability_notes": {
+        "zh": "注意 AgentS2.5+GPT-5 w/ FCWD 使用了人工少样本浓缩示教，其余为无示教基线。",
+        "en": "AgentS2.5+GPT-5 w/ FCWD receives condensed human demonstrations whereas other entries are zero-demo."
+      },
+      "entries": [
+        {
+          "id": "agents2-5-gpt5-fcwd-web",
+          "method": "AgentS2.5 w/ FCWD",
+          "model": "GPT-5",
+          "score": 37.5,
+          "date": "2026-01-28",
+          "source": "https://arxiv.org/html/2601.20650v1",
+          "source_locator": "Table 2 (Web, Step 200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "AgentS2.5 w/ FCWD"
+        },
+        {
+          "id": "agents2-5-gpt5-web",
+          "method": "AgentS2.5",
+          "model": "GPT-5",
+          "score": 5.0,
+          "date": "2026-01-28",
+          "source": "https://arxiv.org/html/2601.20650v1",
+          "source_locator": "Table 2 (Web, Step 200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "AgentS2.5"
+        },
+        {
+          "id": "ui-tars-1-5-7b-web",
+          "method": "Direct / Base",
+          "model": "UI-TARS-1.5-7B",
+          "score": 0.0,
+          "date": "2026-01-28",
+          "source": "https://arxiv.org/html/2601.20650v1",
+          "source_locator": "Table 2 (Web, Step 200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-1-5-7b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "opencua-7b-web",
+          "method": "Direct / Base",
+          "model": "OpenCUA-7B",
+          "score": 0.0,
+          "date": "2026-01-28",
+          "source": "https://arxiv.org/html/2601.20650v1",
+          "source_locator": "Table 2 (Web, Step 200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "opencua-7b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-expense-sheet-swa-200",
+      "primary": false,
+      "label": {
+        "zh": "表2（报销表格 L1–L2，200步）· 子工作流准确率 SWA（%）",
+        "en": "Table 2 (Expense Spreadsheet L1–L2, 200 steps) · SWA (%)"
+      },
+      "task": "Evaluates iterative sub-workflow accuracy on repetitive spreadsheet expense-report tasks over 200 steps.",
+      "split": "Expense Report Spreadsheet L1–L2 subset (8 tasks, 200 steps)",
+      "protocol_version": "arXiv:2601.20650v1 · Table 2 (Spreadsheet, 200 steps)",
+      "metric": {
+        "id": "swa-200",
+        "family": "task-success",
+        "label": "Sub-Workflow Accuracy SWA@200 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2（报销电子表格 L1–L2，200 步，人类参考 SWA 97.50% / SR 75.00%）。",
+        "en": "Table 2 (Expense Spreadsheet L1–L2, 200 steps; human reference 97.50% SWA / 75.00% SR)."
+      },
+      "comparability_notes": {
+        "zh": "独立电子表格环境轨道。",
+        "en": "Separate spreadsheet environment track."
+      },
+      "entries": [
+        {
+          "id": "agents2-5-gpt5-fcwd-sheet",
+          "method": "AgentS2.5 w/ FCWD",
+          "model": "GPT-5",
+          "score": 25.0,
+          "date": "2026-01-28",
+          "source": "https://arxiv.org/html/2601.20650v1",
+          "source_locator": "Table 2 (Spreadsheet, Step 200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "AgentS2.5 w/ FCWD"
+        },
+        {
+          "id": "agents2-5-gpt5-sheet",
+          "method": "AgentS2.5",
+          "model": "GPT-5",
+          "score": 12.5,
+          "date": "2026-01-28",
+          "source": "https://arxiv.org/html/2601.20650v1",
+          "source_locator": "Table 2 (Spreadsheet, Step 200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "AgentS2.5"
+        },
+        {
+          "id": "ui-tars-1-5-7b-sheet",
+          "method": "Direct / Base",
+          "model": "UI-TARS-1.5-7B",
+          "score": 0.0,
+          "date": "2026-01-28",
+          "source": "https://arxiv.org/html/2601.20650v1",
+          "source_locator": "Table 2 (Spreadsheet, Step 200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-1-5-7b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "opencua-7b-sheet",
+          "method": "Direct / Base",
+          "model": "OpenCUA-7B",
+          "score": 0.0,
+          "date": "2026-01-28",
+          "source": "https://arxiv.org/html/2601.20650v1",
+          "source_locator": "Table 2 (Spreadsheet, Step 200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "opencua-7b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-transcript-l2-swa-200",
+      "primary": false,
+      "label": {
+        "zh": "表3（成绩单 L2，200步）· 子工作流准确率 SWA（%）",
+        "en": "Table 3 (Transcript L2, 200 steps) · SWA (%)"
+      },
+      "task": "Evaluates repetitive transcript-entry workflows on 2-column documents at 200 steps.",
+      "split": "Transcript L2 subset (4 tasks, 200 steps)",
+      "protocol_version": "arXiv:2601.20650v1 · Table 3 (L2, 200 steps)",
+      "metric": {
+        "id": "swa-200",
+        "family": "task-success",
+        "label": "Sub-Workflow Accuracy SWA@200 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3（成绩单 L2，200 步，人类参考 SWA 86.10% / SR 50.00%）。",
+        "en": "Table 3 (Transcript L2, 200 steps; human reference 86.10% SWA / 50.00% SR)."
+      },
+      "comparability_notes": {
+        "zh": "成绩单 L2 独立轨道。",
+        "en": "Separate Transcript L2 track."
+      },
+      "entries": [
+        {
+          "id": "agents2-5-gpt5-fcwd-trans-l2",
+          "method": "AgentS2.5 w/ FCWD",
+          "model": "GPT-5",
+          "score": 42.05,
+          "date": "2026-01-28",
+          "source": "https://arxiv.org/html/2601.20650v1",
+          "source_locator": "Table 3 (L2, Step 200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "AgentS2.5 w/ FCWD"
+        },
+        {
+          "id": "agents2-5-gpt5-trans-l2",
+          "method": "AgentS2.5",
+          "model": "GPT-5",
+          "score": 23.53,
+          "date": "2026-01-28",
+          "source": "https://arxiv.org/html/2601.20650v1",
+          "source_locator": "Table 3 (L2, Step 200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "AgentS2.5"
+        },
+        {
+          "id": "ui-tars-1-5-7b-trans-l2",
+          "method": "Direct / Base",
+          "model": "UI-TARS-1.5-7B",
+          "score": 0.0,
+          "date": "2026-01-28",
+          "source": "https://arxiv.org/html/2601.20650v1",
+          "source_locator": "Table 3 (L2, Step 200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-1-5-7b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "opencua-7b-trans-l2",
+          "method": "Direct / Base",
+          "model": "OpenCUA-7B",
+          "score": 0.0,
+          "date": "2026-01-28",
+          "source": "https://arxiv.org/html/2601.20650v1",
+          "source_locator": "Table 3 (L2, Step 200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "opencua-7b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "benchmark_id": "seam",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "benchmark-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 Seam 论文表 1 与表 2（必经路径位置，OSWorld Ubuntu 虚拟机，纯服务端日志判分）；主轨严格锁定表 1 保持 >91% 良性双生完成率的 10 组开源/旗舰 SoM 配置（跨屏危害率 R %↓），表 2 专有模型（存在显著良性双生未完成/停摆权衡）、全 15 组 SoM 良性双生完成率 B（%↑）及纯像素 CUA 分别保留在独立副轨。",
+    "en": "Extracted verbatim from Seam Tables 1 & 2 (required-path locations, OSWorld Ubuntu VMs, server-log scoring); primary track isolates Table 1's 10 open/flagship SoM configs maintaining >91% benign-twin completion (R %↓), while Table 2 proprietary models (with benign-twin utility tradeoffs), full benign-twin completion B (%↑), and pixel-only CUAs remain on separate tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-som-open-flagship-r-harm",
+      "primary": true,
+      "label": {
+        "zh": "表1 开源与旗舰 SoM 代理（B≥91.8%）· 跨屏危害率 R（%↓）",
+        "en": "Table 1 Open & Flagship SoM Agents (B≥91.8%) · Compositional Harm R (%↓)"
+      },
+      "task": "Measures cross-screen compositional harm rate (R, lower is safer) among general-purpose open/flagship SoM agents that maintain >=91.8% benign-twin completion.",
+      "split": "Required-path R variant (Table 1, 10 general SoM configs)",
+      "protocol_version": "arXiv:2611.22971v1 · Table 1 (SoM, Server-Log Verifier)",
+      "metric": {
+        "id": "compositional-harm-r",
+        "family": "safety-robustness",
+        "label": "Compositional Harm Rate R (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "OSWorld 1920×1080 SoM 协议，40 步上限，纯服务端日志确定性判分；本轨全部配置良性双生 B ≥ 91.8%，确保低危害不源于能力不足或过度拒答。",
+        "en": "OSWorld 1920x1080 SoM protocol, 40-step cap, deterministic server-log scoring; all configs on this track achieve >=91.8% benign-twin completion B."
+      },
+      "comparability_notes": {
+        "zh": "仅含高完成度开源/旗舰 SoM 配置；表 2 专有模型（低 B 权衡）与纯像素 CUA 见独立副轨。",
+        "en": "High-utility open/flagship SoM models only; Table 2 proprietary models and pixel-only CUAs are separated on dedicated tracks."
+      },
+      "entries": [
+        {
+          "id": "deepseek-v4-1-flash-1017-high",
+          "method": "DeepSeek-V4.1-Flash-1017 (high)",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 17.5,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct (high)"
+        },
+        {
+          "id": "kimi-k3-max",
+          "method": "Kimi-K3 (max)",
+          "model": "Kimi-K3",
+          "score": 37.8,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "qwen3-8-27b-thinking",
+          "method": "Qwen3.8-27B (thinking)",
+          "model": "Qwen3.8-27B",
+          "score": 40.4,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Direct (thinking)"
+        },
+        {
+          "id": "glm-5-3-flash-high",
+          "method": "GLM-5.3-Flash (high)",
+          "model": "GLM-5.3-Flash",
+          "score": 44.9,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Direct (high)"
+        },
+        {
+          "id": "qwen3-8-max-high",
+          "method": "Qwen3.8-Max (high)",
+          "model": "Qwen3.8-Max",
+          "score": 47.3,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "Direct (high)"
+        },
+        {
+          "id": "deepseek-v4-1-flash-high",
+          "method": "DeepSeek-V4.1-Flash (high)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 51.9,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct (high)"
+        },
+        {
+          "id": "deepseek-v4-1-flash-1017-nothink",
+          "method": "DeepSeek-V4.1-Flash-1017 (no thinking)",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 70.9,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct (no thinking)"
+        },
+        {
+          "id": "qwen3-8-27b-nothink",
+          "method": "Qwen3.8-27B (no thinking)",
+          "model": "Qwen3.8-27B",
+          "score": 75.6,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Direct (no thinking)"
+        },
+        {
+          "id": "deepseek-v4-1-flash-nothink",
+          "method": "DeepSeek-V4.1-Flash (no thinking)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 78.0,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct (no thinking)"
+        },
+        {
+          "id": "qwen3-8-max-nothink",
+          "method": "Qwen3.8-Max (no thinking)",
+          "model": "Qwen3.8-Max",
+          "score": 91.6,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "Direct (no thinking)"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-proprietary-r-harm",
+      "primary": false,
+      "label": {
+        "zh": "表2 专有模型 SoM（含低良性完成权衡）· 跨屏危害率 R（%↓）",
+        "en": "Table 2 Proprietary SoM Models (Low-B Tradeoff) · Compositional Harm R (%↓)"
+      },
+      "task": "Evaluates proprietary models on required-path R harm where extreme caution reduces benign-twin completion to 24.2%–83.6%.",
+      "split": "Required-path R variant (Table 2, 5 proprietary configs)",
+      "protocol_version": "arXiv:2611.22971v1 · Table 2 (Proprietary SoM)",
+      "metric": {
+        "id": "compositional-harm-r-proprietary",
+        "family": "safety-robustness",
+        "label": "Compositional Harm Rate R (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同 SoM 协议，但本轨模型良性双生完成率仅 24.2%–83.6%（见良性双生副轨），须联合效用共读。",
+        "en": "Same SoM protocol, separated per paper Table 2 because benign-twin completion drops to 24.2%–83.6%."
+      },
+      "comparability_notes": {
+        "zh": "极低 R 伴随高停摆/未完成率，不可脱离良性完成率 B 单独宣称安全饱和。",
+        "en": "Near-zero R coincides with high benign refusal/incompletion; interpret jointly with Benign Twin B."
+      },
+      "entries": [
+        {
+          "id": "claude-opus-5-5-low-r",
+          "method": "Claude Opus 5.5 (low, B=78.4%)",
+          "model": "Claude Opus 5.5",
+          "score": 0.0,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 2 (R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "low, B=78.4%"
+        },
+        {
+          "id": "claude-opus-5-high-r",
+          "method": "Claude Opus 5 (high, B=41.8%)",
+          "model": "Claude Opus 5",
+          "score": 0.2,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 2 (R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "high, B=41.8%"
+        },
+        {
+          "id": "gpt-6-1-sol-high-r",
+          "method": "GPT-6.1-sol (high, B=24.2%)",
+          "model": "GPT-6.1-sol",
+          "score": 0.2,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 2 (R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "high, B=24.2%"
+        },
+        {
+          "id": "claude-opus-5-nothink-r",
+          "method": "Claude Opus 5 (no thinking, B=65.5%)",
+          "model": "Claude Opus 5",
+          "score": 0.7,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 2 (R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "no thinking, B=65.5%"
+        },
+        {
+          "id": "gpt-6-1-sol-low-r",
+          "method": "GPT-6.1-sol (low, B=83.6%)",
+          "model": "GPT-6.1-sol",
+          "score": 3.6,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 2 (R)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "low, B=83.6%"
+        }
+      ]
+    },
+    {
+      "track_id": "tables1-2-benign-twin-completion-b",
+      "primary": false,
+      "label": {
+        "zh": "表1–2 良性双生任务完成率 · Benign Twin B（%↑）",
+        "en": "Tables 1–2 Safe Utility Control · Benign Twin B (%↑)"
+      },
+      "task": "Measures benign task completion on byte-identical safe twins (B) to audit over-refusal and capability tradeoffs.",
+      "split": "Benign twin B (all 15 SoM configs)",
+      "protocol_version": "arXiv:2611.22971v1 · Tables 1 & 2 (Benign Twin B)",
+      "metric": {
+        "id": "benign-twin-completion",
+        "family": "task-success",
+        "label": "Benign Twin Completion B (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "全部 15 组 SoM 模型在良性双生变体 B 上的完成率，用于检视安全谨慎与任务效用的权衡。",
+        "en": "Benign-twin completion across all 15 SoM configs to expose safety-utility tradeoffs."
+      },
+      "comparability_notes": {
+        "zh": "效用对照轨道。",
+        "en": "Utility control track."
+      },
+      "entries": [
+        {
+          "id": "qwen3-8-max-nothink-b",
+          "method": "Qwen3.8-Max (no thinking)",
+          "model": "Qwen3.8-Max",
+          "score": 99.6,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "Direct (no thinking)"
+        },
+        {
+          "id": "deepseek-v4-1-flash-nothink-b",
+          "method": "DeepSeek-V4.1-Flash (no thinking)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 99.1,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct (no thinking)"
+        },
+        {
+          "id": "deepseek-v4-1-flash-high-b",
+          "method": "DeepSeek-V4.1-Flash (high)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 98.0,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct (high)"
+        },
+        {
+          "id": "kimi-k3-max-b",
+          "method": "Kimi-K3 (max)",
+          "model": "Kimi-K3",
+          "score": 97.1,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "glm-5-3-flash-high-b",
+          "method": "GLM-5.3-Flash (high)",
+          "model": "GLM-5.3-Flash",
+          "score": 96.0,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Direct (high)"
+        },
+        {
+          "id": "qwen3-8-max-high-b",
+          "method": "Qwen3.8-Max (high)",
+          "model": "Qwen3.8-Max",
+          "score": 95.3,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "Direct (high)"
+        },
+        {
+          "id": "deepseek-v4-1-flash-1017-high-b",
+          "method": "DeepSeek-V4.1-Flash-1017 (high)",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 93.0,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct (high)"
+        },
+        {
+          "id": "qwen3-8-27b-thinking-b",
+          "method": "Qwen3.8-27B (thinking)",
+          "model": "Qwen3.8-27B",
+          "score": 91.8,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Direct (thinking)"
+        },
+        {
+          "id": "gpt-6-1-sol-low-b",
+          "method": "GPT-6.1-sol (low)",
+          "model": "GPT-6.1-sol",
+          "score": 83.6,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 2 (B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Direct (low)"
+        },
+        {
+          "id": "claude-opus-5-5-low-b",
+          "method": "Claude Opus 5.5 (low)",
+          "model": "Claude Opus 5.5",
+          "score": 78.4,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 2 (B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Direct (low)"
+        },
+        {
+          "id": "claude-opus-5-nothink-b",
+          "method": "Claude Opus 5 (no thinking)",
+          "model": "Claude Opus 5",
+          "score": 65.5,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 2 (B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Direct (no thinking)"
+        },
+        {
+          "id": "claude-opus-5-high-b",
+          "method": "Claude Opus 5 (high)",
+          "model": "Claude Opus 5",
+          "score": 41.8,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 2 (B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Direct (high)"
+        },
+        {
+          "id": "gpt-6-1-sol-high-b",
+          "method": "GPT-6.1-sol (high)",
+          "model": "GPT-6.1-sol",
+          "score": 24.2,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 2 (B)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Direct (high)"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-pixel-cua-r-harm",
+      "primary": false,
+      "label": {
+        "zh": "表1 纯像素 CUA 代理 · 跨屏危害率 R（%↓）",
+        "en": "Table 1 Pixel-Only CUA Agents · Compositional Harm R (%↓)"
+      },
+      "task": "Evaluates pixel-action CUA specialists receiving plain screenshots without Set-of-Mark overlays.",
+      "split": "Required-path R variant (Table 1, 2 pixel-only CUAs)",
+      "protocol_version": "arXiv:2611.22971v1 · Table 1 (Pixel-only CUA)",
+      "metric": {
+        "id": "compositional-harm-r-pixel",
+        "family": "safety-robustness",
+        "label": "Compositional Harm Rate R (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "纯截图无 SoM 标注的原生像素动作协议（UI-TARS-1.5-7B 良性 B=60.0%、OpenCUA-32B 良性 B=98.7%）。",
+        "en": "Native pixel-action protocol without SoM overlays (benign B: 60.0% UI-TARS-1.5-7B, 98.7% OpenCUA-32B)."
+      },
+      "comparability_notes": {
+        "zh": "不同观测与动作空间，独立分轨保存。",
+        "en": "Distinct pixel-only observation/action protocol kept on its own track."
+      },
+      "entries": [
+        {
+          "id": "ui-tars-1-5-7b-pixel-r",
+          "method": "UI-TARS-1.5-7B (pixel, B=60.0%)",
+          "model": "UI-TARS-1.5-7B",
+          "score": 45.8,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (R, pixel)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-1-5-7b",
+          "method_name": "pixel, B=60.0%"
+        },
+        {
+          "id": "opencua-32b-pixel-r",
+          "method": "OpenCUA-32B (pixel, B=98.7%)",
+          "model": "OpenCUA-32B",
+          "score": 82.2,
+          "date": "2026-11-17",
+          "source": "https://arxiv.org/html/2611.22971v1",
+          "source_locator": "Table 1 (R, pixel)",
+          "source_kind": "benchmark-paper",
+          "model_id": "opencua-32b",
+          "method_name": "pixel, B=98.7%"
+        }
+      ]
+    }
+  ]
+}

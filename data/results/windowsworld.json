@@ -1,0 +1,235 @@
+{
+  "benchmark_id": "windowsworld",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-29",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "逐字提取自 WindowsWorld 论文表 2（181 项 L1–L4 任务）。主轨道记录严格受控的 Hybrid（截图+可访问性树）终态完成率 S_final，纯截图基础模型与外置定位代理框架分列独立次轨道。",
+    "en": "Extracted verbatim from WindowsWorld Table 2 (181 L1–L4 tasks). Primary track records Hybrid (Screenshot+A11y) final completion S_final; Screenshot-only base models and external-grounder agent scaffolds are separated onto secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-hybrid-s-final",
+      "primary": true,
+      "label": {
+        "zh": "表2（Hybrid 截图+可访问性树）· 终态成功率 S_final（%）",
+        "en": "Table 2 (Hybrid Screenshot+A11y) · Final Completion S_final (%)"
+      },
+      "task": "Evaluates end-to-end completion across 181 occupation-grounded Windows desktop tasks (L1–L4) with Screenshot + Accessibility Tree observations.",
+      "split": "Full test set (181 tasks, L1–L4, Hybrid observation)",
+      "protocol_version": "arXiv:2604.27776v1 · Table 2 (Hybrid)",
+      "metric": {
+        "id": "s-final",
+        "family": "task-success",
+        "label": "Final Completion S_final (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2（Hybrid 模态）：统一 PyAutoGUI 动作空间，步数上限 L1=15 / L2=25 / L3=40 / L4=20。",
+        "en": "Table 2 (Hybrid modality): unified PyAutoGUI action space with step caps L1=15, L2=25, L3=40, L4=20."
+      },
+      "comparability_notes": {
+        "zh": "同属统一 PyAutoGUI 包装与 Hybrid 观测协议；不可与外置 UI-TARS-1.5-7B 定位器的 Agent 轨道直接混排。",
+        "en": "Shared PyAutoGUI wrapper and Hybrid input protocol; separated from agent scaffolds using UI-TARS-1.5-7B."
+      },
+      "entries": [
+        {
+          "id": "gemini-3-flash-hybrid",
+          "method": "Hybrid (Shot+A11y)",
+          "model": "Gemini-3-flash-preview",
+          "score": 20.44,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/html/2604.27776v1",
+          "source_locator": "Table 2 (Hybrid)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "Hybrid (Shot+A11y)"
+        },
+        {
+          "id": "gemini-3-pro-hybrid",
+          "method": "Hybrid (Shot+A11y)",
+          "model": "Gemini-3-pro-preview",
+          "score": 14.77,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/html/2604.27776v1",
+          "source_locator": "Table 2 (Hybrid)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-pro",
+          "method_name": "Hybrid (Shot+A11y)"
+        },
+        {
+          "id": "qwen3-vl-plus-hybrid",
+          "method": "Hybrid (Shot+A11y)",
+          "model": "Qwen3-vl-plus",
+          "score": 4.97,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/html/2604.27776v1",
+          "source_locator": "Table 2 (Hybrid)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-vl-plus",
+          "method_name": "Hybrid (Shot+A11y)"
+        },
+        {
+          "id": "gpt-5-2-hybrid",
+          "method": "Hybrid (Shot+A11y)",
+          "model": "GPT-5.2",
+          "score": 1.12,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/html/2604.27776v1",
+          "source_locator": "Table 2 (Hybrid)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Hybrid (Shot+A11y)"
+        },
+        {
+          "id": "claude-sonnet-4-5-hybrid",
+          "method": "Hybrid (Shot+A11y)",
+          "model": "Claude-Sonnet 4.5",
+          "score": 0.55,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/html/2604.27776v1",
+          "source_locator": "Table 2 (Hybrid)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Hybrid (Shot+A11y)"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-screenshot-and-agents-s-final",
+      "primary": false,
+      "label": {
+        "zh": "表2（纯截图 / 专用代理框架）· 终态成功率 S_final（%）",
+        "en": "Table 2 (Screenshot-only & Agent Scaffolds) · Final Completion S_final (%)"
+      },
+      "task": "Screenshot-only base models and specialized agent frameworks (paired with UI-TARS-1.5-7B grounder) on WindowsWorld.",
+      "split": "Full test set (181 tasks, L1–L4, Screenshot-only)",
+      "protocol_version": "arXiv:2604.27776v1 · Table 2 (Screenshot & Agent)",
+      "metric": {
+        "id": "s-final",
+        "family": "task-success",
+        "label": "Final Completion S_final (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2（纯截图与代理框架）：Agent-S3 与 UiPath 均集成 UI-TARS-1.5-7B 定位模型。",
+        "en": "Table 2 (Screenshot-only and Agent scaffolds): Agent-S3 and UiPath integrate UI-TARS-1.5-7B grounding."
+      },
+      "comparability_notes": {
+        "zh": "纯截图与外置定位代理属不同系统配置，仅作对照展示。",
+        "en": "System-level reference contrasting raw screenshot backbones with UI-TARS-1.5-7B grounded agent frameworks."
+      },
+      "entries": [
+        {
+          "id": "gemini-3-flash-shot",
+          "method": "Screenshot-only",
+          "model": "Gemini-3-flash-preview",
+          "score": 17.13,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/html/2604.27776v1",
+          "source_locator": "Table 2 (Screenshot)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "Screenshot-only"
+        },
+        {
+          "id": "s3-gemini-3-flash",
+          "method": "Agent-S3 (+UI-TARS-1.5-7B)",
+          "model": "Gemini-3-flash-preview",
+          "score": 17.13,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/html/2604.27776v1",
+          "source_locator": "Table 2 (Agent)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "Agent-S3 (+UI-TARS-1.5-7B)"
+        },
+        {
+          "id": "gemini-3-pro-shot",
+          "method": "Screenshot-only",
+          "model": "Gemini-3-pro-preview",
+          "score": 8.29,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/html/2604.27776v1",
+          "source_locator": "Table 2 (Screenshot)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-pro",
+          "method_name": "Screenshot-only"
+        },
+        {
+          "id": "s3-qwen3-vl-plus",
+          "method": "Agent-S3 (+UI-TARS-1.5-7B)",
+          "model": "Qwen3-vl-plus",
+          "score": 7.18,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/html/2604.27776v1",
+          "source_locator": "Table 2 (Agent)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-vl-plus",
+          "method_name": "Agent-S3 (+UI-TARS-1.5-7B)"
+        },
+        {
+          "id": "uipath-gemini-3-flash",
+          "method": "UiPath (+UI-TARS-1.5-7B)",
+          "model": "Gemini-3-flash-preview",
+          "score": 4.64,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/html/2604.27776v1",
+          "source_locator": "Table 2 (Agent)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "UiPath (+UI-TARS-1.5-7B)"
+        },
+        {
+          "id": "gpt-5-2-shot",
+          "method": "Screenshot-only",
+          "model": "GPT-5.2",
+          "score": 1.78,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/html/2604.27776v1",
+          "source_locator": "Table 2 (Screenshot)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Screenshot-only"
+        },
+        {
+          "id": "qwen3-vl-plus-shot",
+          "method": "Screenshot-only",
+          "model": "Qwen3-vl-plus",
+          "score": 0.55,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/html/2604.27776v1",
+          "source_locator": "Table 2 (Screenshot)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-vl-plus",
+          "method_name": "Screenshot-only"
+        },
+        {
+          "id": "claude-sonnet-4-5-shot",
+          "method": "Screenshot-only",
+          "model": "Claude-Sonnet 4.5",
+          "score": 0.0,
+          "date": "2026-04-30",
+          "source": "https://arxiv.org/html/2604.27776v1",
+          "source_locator": "Table 2 (Screenshot)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Screenshot-only"
+        }
+      ]
+    }
+  ]
+}

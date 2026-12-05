@@ -1,0 +1,223 @@
+{
+  "benchmark_id": "windowsagentarena",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-19",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "主轨道 verbatim 提取自 WindowsAgentArena（ICML 2025）表 4 全部 154 题受控 Navi 消融（UIA 树 × 视觉解析器 × 4 模型）；无 UIA 纯视觉解析轨道单独列于次级轨道以维持模态可比性。",
+    "en": "Primary track extracts verbatim 154-task Navi results with Windows UIA tree from WindowsAgentArena (ICML 2025) Table 4; no-UIA pure-vision parser runs are separated onto a secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "paper-table4-navi-with-uia-154",
+      "primary": true,
+      "label": {
+        "zh": "原文表 4（Navi + UIA 树 · 154 题）· 成功率（%）",
+        "en": "Paper Table 4 (Navi + UIA Tree · 154 Tasks) · Success Rate (%)"
+      },
+      "task": "Real Windows 11 OS task completion across 154 tasks using Windows UIA tree plus visual screen parsing.",
+      "split": "Full 154 Windows 11 tasks (UIA tree enabled)",
+      "protocol_version": "arXiv:2409.08264v2 · Table 4 (UIA=Yes)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4（UIA=Yes，人类基线 74.5%）：全部 154 题 Windows 11 任务，对比 OmniParser、OneOCR 与 Pytesseract+Grounding DINO 解析器。",
+        "en": "Table 4 (UIA=Yes, human 74.5%): all 154 Windows 11 tasks comparing OmniParser, OneOCR, and Pytesseract+Grounding DINO parsers."
+      },
+      "comparability_notes": {
+        "zh": "UIA 树开启受控轨道；无 UIA 纯视觉轨道独立置于次级轨道。",
+        "en": "UIA-enabled controlled track; pure-vision no-UIA runs are tracked separately below."
+      },
+      "entries": [
+        {
+          "id": "waa-uia-omniparser-gpt-4v",
+          "method": "Navi (UIA + OmniParser)",
+          "model": "GPT-4V",
+          "score": 19.5,
+          "date": "2024-09-12",
+          "source": "https://arxiv.org/html/2409.08264",
+          "source_locator": "Table 4 (UIA + OmniParser)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4v",
+          "method_name": "Navi (UIA + OmniParser)"
+        },
+        {
+          "id": "waa-uia-oneocr-gpt-4o",
+          "method": "Navi (UIA + OneOCR)",
+          "model": "GPT-4o",
+          "score": 13.3,
+          "date": "2024-09-12",
+          "source": "https://arxiv.org/html/2409.08264",
+          "source_locator": "Table 4 (UIA + OneOCR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Navi (UIA + OneOCR)"
+        },
+        {
+          "id": "waa-uia-oneocr-gpt-4v",
+          "method": "Navi (UIA + OneOCR)",
+          "model": "GPT-4V",
+          "score": 13.1,
+          "date": "2024-09-12",
+          "source": "https://arxiv.org/html/2409.08264",
+          "source_locator": "Table 4 (UIA + OneOCR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4v",
+          "method_name": "Navi (UIA + OneOCR)"
+        },
+        {
+          "id": "waa-uia-pytess-gpt-4v",
+          "method": "Navi (UIA + Pytesseract/GDINO)",
+          "model": "GPT-4V",
+          "score": 13.1,
+          "date": "2024-09-12",
+          "source": "https://arxiv.org/html/2409.08264",
+          "source_locator": "Table 4 (UIA + Pytesseract)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4v",
+          "method_name": "Navi (UIA + Pytesseract/GDINO)"
+        },
+        {
+          "id": "waa-uia-pytess-gpt-4o",
+          "method": "Navi (UIA + Pytesseract/GDINO)",
+          "model": "GPT-4o",
+          "score": 9.8,
+          "date": "2024-09-12",
+          "source": "https://arxiv.org/html/2409.08264",
+          "source_locator": "Table 4 (UIA + Pytesseract)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Navi (UIA + Pytesseract/GDINO)"
+        },
+        {
+          "id": "waa-uia-omniparser-gpt-4o",
+          "method": "Navi (UIA + OmniParser)",
+          "model": "GPT-4o",
+          "score": 8.6,
+          "date": "2024-09-12",
+          "source": "https://arxiv.org/html/2409.08264",
+          "source_locator": "Table 4 (UIA + OmniParser)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Navi (UIA + OmniParser)"
+        },
+        {
+          "id": "waa-uia-oneocr-gpt-4o-mini",
+          "method": "Navi (UIA + OneOCR)",
+          "model": "GPT-4o-mini",
+          "score": 7.3,
+          "date": "2024-09-12",
+          "source": "https://arxiv.org/html/2409.08264",
+          "source_locator": "Table 4 (UIA + OneOCR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Navi (UIA + OneOCR)"
+        },
+        {
+          "id": "waa-uia-oneocr-phi3v",
+          "method": "Navi (UIA + OneOCR)",
+          "model": "Phi3-V",
+          "score": 4.0,
+          "date": "2024-09-12",
+          "source": "https://arxiv.org/html/2409.08264",
+          "source_locator": "Table 4 (UIA + OneOCR)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Navi (UIA + OneOCR)"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table4-navi-no-uia-154",
+      "primary": false,
+      "label": {
+        "zh": "原文表 4（Navi 无 UIA 纯视觉解析 · 154 题）· 成功率（%）",
+        "en": "Paper Table 4 (Navi No-UIA Vision-only · 154 Tasks) · Success Rate (%)"
+      },
+      "task": "Windows 11 task completion without Windows UIA tree using pure visual OCR/icon parsers.",
+      "split": "Full 154 Windows 11 tasks (UIA tree disabled)",
+      "protocol_version": "arXiv:2409.08264v2 · Table 4 (UIA=No)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Success Rate (No-UIA, %)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4（UIA=No）：禁用 Windows UIA 树，仅用屏幕视觉解析器。",
+        "en": "Table 4 (UIA=No): Windows UIA tree disabled; screen-only visual parsers."
+      },
+      "comparability_notes": {
+        "zh": "纯视觉解析轨道，不可与 UIA 开启轨道混排。",
+        "en": "Pure-vision parser track separated from UIA-assisted runs."
+      },
+      "entries": [
+        {
+          "id": "waa-nouia-omniparser-gpt-4v",
+          "method": "Navi (OmniParser, No UIA)",
+          "model": "GPT-4V",
+          "score": 12.5,
+          "date": "2024-09-12",
+          "source": "https://arxiv.org/html/2409.08264",
+          "source_locator": "Table 4 (No UIA + OmniParser)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4v",
+          "method_name": "Navi (OmniParser, No UIA)"
+        },
+        {
+          "id": "waa-nouia-oneocr-gpt-4v",
+          "method": "Navi (OneOCR, No UIA)",
+          "model": "GPT-4V",
+          "score": 11.3,
+          "date": "2024-09-12",
+          "source": "https://arxiv.org/html/2409.08264",
+          "source_locator": "Table 4 (No UIA + OneOCR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4v",
+          "method_name": "Navi (OneOCR, No UIA)"
+        },
+        {
+          "id": "waa-nouia-omniparser-gpt-4o",
+          "method": "Navi (OmniParser, No UIA)",
+          "model": "GPT-4o",
+          "score": 9.4,
+          "date": "2024-09-12",
+          "source": "https://arxiv.org/html/2409.08264",
+          "source_locator": "Table 4 (No UIA + OmniParser)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Navi (OmniParser, No UIA)"
+        },
+        {
+          "id": "waa-nouia-oneocr-gpt-4o",
+          "method": "Navi (OneOCR, No UIA)",
+          "model": "GPT-4o",
+          "score": 9.3,
+          "date": "2024-09-12",
+          "source": "https://arxiv.org/html/2409.08264",
+          "source_locator": "Table 4 (No UIA + OneOCR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Navi (OneOCR, No UIA)"
+        }
+      ]
+    }
+  ]
+}

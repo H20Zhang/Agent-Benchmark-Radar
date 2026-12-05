@@ -1,0 +1,379 @@
+{
+  "benchmark_id": "screenspot-efficiency",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-29",
+  "extraction_source": "benchmark-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 ScreenSpot-Efficiency 论文表 2（H200 GPU、vLLM 单并发、全集 9,160 项实时回放任务）；主轨记录人类参考精度—耗时联合指标 H-GATE（0–100，人类=66.2），副轨记录时空有效准确率 Acc（%）。严格锁定 H200 硬件轨道，不与其他 GPU 混排。",
+    "en": "Extracted verbatim from ScreenSpot-Efficiency Table 2 (H200 GPU, vLLM single-request, full 9,160 real-time playback tasks); primary track records H-GATE (0–100, Human=66.2) and secondary track records temporal-valid Acc (%). Strictly scoped to H200 hardware."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-h200-h-gate",
+      "primary": true,
+      "label": {
+        "zh": "表2 H200 GPU（9,160项全集）· 精度—耗时联合效率 H-GATE（0–100）",
+        "en": "Table 2 H200 GPU (9,160 Tasks) · H-GATE Efficiency (0–100)"
+      },
+      "task": "Jointly evaluates spatiotemporal grounding correctness and latency against 11-expert per-task completion times on 9,160 real screen-recording tasks.",
+      "split": "Full suite (9,160 tasks: 5,149 routine + 4,011 time-sensitive, H200 vLLM)",
+      "protocol_version": "arXiv:2611.41659v1 · Table 2 (H200, vLLM, 5 repeats)",
+      "metric": {
+        "id": "h-gate",
+        "family": "efficiency-composite",
+        "label": "H-GATE (0-100)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "H200 GPU 单并发 vLLM 部署，5 次重复；11 位人类专家参考 H-GATE = 66.2（99.0% Acc，2.35s）。",
+        "en": "Single-request vLLM deployment on H200 GPUs (5 repeats); 11-expert Human reference H-GATE = 66.2 (99.0% Acc, 2.35s)."
+      },
+      "comparability_notes": {
+        "zh": "仅限 H200 GPU + vLLM 同硬件同引擎对比；跨 GPU 效率最优解见原文表 3。",
+        "en": "Strictly H200 GPU + vLLM comparison; see Table 3 for A100/RTX/910C hardware-specific optima."
+      },
+      "entries": [
+        {
+          "id": "qwen3-5-397b-a17b",
+          "method": "Qwen3.5-397B-A17B",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 43.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "ui-venus-2-9b",
+          "method": "UI-Venus-2-9B",
+          "model": "UI-Venus-2-9B",
+          "score": 41.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "ui-venus-1-5-8b",
+          "method": "UI-Venus-1.5-8B",
+          "model": "UI-Venus-1.5-8B",
+          "score": 38.1,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-1-5-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-5-9b",
+          "method": "Qwen3.5-9B",
+          "model": "Qwen3.5-9B",
+          "score": 36.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "ui-venus-1-5-30b-a3b",
+          "method": "UI-Venus-1.5-30B-A3B",
+          "model": "UI-Venus-1.5-30B-A3B",
+          "score": 36.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-1-5-30b-a3b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "holo2-8b",
+          "method": "Holo2-8B",
+          "model": "Holo2-8B",
+          "score": 35.8,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "holo2-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gui-owl-1-5-8b",
+          "method": "GUI-Owl-1.5-8B",
+          "model": "GUI-Owl-1.5-8B",
+          "score": 35.8,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-5-27b",
+          "method": "Qwen3.5-27B",
+          "model": "Qwen3.5-27B",
+          "score": 35.1,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-27b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "vista-9b",
+          "method": "VISTA-9B",
+          "model": "VISTA-9B",
+          "score": 34.9,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "vista-9b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gui-owl-1-5-4b",
+          "method": "GUI-Owl-1.5-4B",
+          "model": "GUI-Owl-1.5-4B",
+          "score": 34.9,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-4b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "points-gui-8b",
+          "method": "POINTS-GUI-8B",
+          "model": "POINTS-GUI-8B",
+          "score": 34.2,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "points-gui-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "ui-tars-1-5-7b",
+          "method": "UI-TARS-1.5-7B",
+          "model": "UI-TARS-1.5-7B",
+          "score": 30.6,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-1-5-7b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "scalecua-7b",
+          "method": "ScaleCUA-7B",
+          "model": "ScaleCUA-7B",
+          "score": 30.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "scalecua-7b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "opencua-7b",
+          "method": "OpenCUA-7B",
+          "model": "OpenCUA-7B",
+          "score": 27.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "opencua-7b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-5-9b-t",
+          "method": "Qwen3.5-9B-T (Thinking)",
+          "model": "Qwen3.5-9B",
+          "score": 11.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "T (Thinking)"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-h200-temporal-acc",
+      "primary": false,
+      "label": {
+        "zh": "表2 H200 GPU（9,160项全集）· 时空有效准确率 Acc（%）",
+        "en": "Table 2 H200 GPU (9,160 Tasks) · Temporal-Valid Acc (%)"
+      },
+      "task": "Measures fraction of tasks localized spatially inside the target region while the valid temporal action window is open.",
+      "split": "Full suite (9,160 tasks, H200 vLLM)",
+      "protocol_version": "arXiv:2611.41659v1 · Table 2 (H200, Acc)",
+      "metric": {
+        "id": "temporal-valid-accuracy",
+        "family": "grounding-accuracy",
+        "label": "Temporal-Valid Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同表 2 H200 运行的时空有效准确率（人类专家为 99.0%）。",
+        "en": "Temporal-valid accuracy from the same Table 2 H200 runs (Human reference: 99.0%)."
+      },
+      "comparability_notes": {
+        "zh": "纯准确率轨道，与 H-GATE 联合效率主轨分开保存。",
+        "en": "Accuracy-only track kept separate from H-GATE."
+      },
+      "entries": [
+        {
+          "id": "qwen3-5-397b-acc",
+          "method": "Qwen3.5-397B-A17B",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 42.2,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200, Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "ui-venus-2-9b-acc",
+          "method": "UI-Venus-2-9B",
+          "model": "UI-Venus-2-9B",
+          "score": 33.3,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200, Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-5-27b-acc",
+          "method": "Qwen3.5-27B",
+          "model": "Qwen3.5-27B",
+          "score": 32.2,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200, Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-27b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "ui-venus-1-5-30b-acc",
+          "method": "UI-Venus-1.5-30B-A3B",
+          "model": "UI-Venus-1.5-30B-A3B",
+          "score": 29.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200, Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-1-5-30b-a3b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "ui-venus-1-5-8b-acc",
+          "method": "UI-Venus-1.5-8B",
+          "model": "UI-Venus-1.5-8B",
+          "score": 26.3,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200, Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-1-5-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "vista-9b-acc",
+          "method": "VISTA-9B",
+          "model": "VISTA-9B",
+          "score": 23.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200, Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "vista-9b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "points-gui-8b-acc",
+          "method": "POINTS-GUI-8B",
+          "model": "POINTS-GUI-8B",
+          "score": 23.2,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200, Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "points-gui-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-5-9b-acc",
+          "method": "Qwen3.5-9B",
+          "model": "Qwen3.5-9B",
+          "score": 21.7,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200, Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "holo2-8b-acc",
+          "method": "Holo2-8B",
+          "model": "Holo2-8B",
+          "score": 20.9,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200, Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "holo2-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-5-9b-t-acc",
+          "method": "Qwen3.5-9B-T (Thinking)",
+          "model": "Qwen3.5-9B",
+          "score": 20.2,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41659v1",
+          "source_locator": "Table 2 (H200, Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "T (Thinking)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,687 @@
+{
+  "benchmark_id": "crm-agent-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 CRM-Agent-Bench 原文表 6（555 题第一轮正式严格准确率，16 套系统）、表 8（165 题政策受限子集严格成功率）与表 9（三轮一致性 pass^3），严格分轨避免混排。",
+    "en": "Extracted verbatim from CRM-Agent-Bench Table 6 (Round-1 strict accuracy on 555 audited tasks across 16 systems), Table 8 (165-task policy-constrained strict success), and Table 9 (3-round pass^3), separated by protocol track."
+  },
+  "tracks": [
+    {
+      "track_id": "canonical-555-strict-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "555 项标准集第一轮 · 严格契约准确率（%）",
+        "en": "555-Task Canonical Set (Round 1) · Strict Accuracy (%)"
+      },
+      "task": "Evaluates stateful multi-turn CRM execution across 9 business domains under conjunctive executable contracts over actions, arguments, ordering, response, target state, and negative policy checks.",
+      "split": "Full 555 audited canonical tasks (Round 1)",
+      "protocol_version": "arXiv:2610.32004v1 · Table 6",
+      "metric": {
+        "id": "strict-accuracy",
+        "family": "task-success",
+        "label": "Strict Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表6：固定图路由参考代理、低推理强度、T=0、gpt-5-mini 用户模拟器与语义回复裁判，所有 555 题 100% 评分覆盖。",
+        "en": "Table 6: Graph-routed reference agent, low reasoning effort, T=0, gpt-5-mini user simulator and semantic response judge, 555/555 scored coverage."
+      },
+      "comparability_notes": {
+        "zh": "16 套系统同协议配对评测；不可与 165 题政策子集（表 8）或三轮 pass^3（表 9）混排。",
+        "en": "Matched across 16 systems on identical 555 tasks; separate from policy-165 (Table 8) and 3-round pass^3 (Table 9)."
+      },
+      "entries": [
+        {
+          "id": "crm-gemini-3-8-flash",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Gemini 3.8 Flash",
+          "score": 83.6,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "crm-claude-opus-5",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Claude Opus 5",
+          "score": 82.7,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "crm-claude-sonnet-4-6",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Claude Sonnet 4.6",
+          "score": 81.98,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "crm-gpt-5-6-terra",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-5.6 Terra",
+          "score": 81.62,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "crm-claude-sonnet-5",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Claude Sonnet 5",
+          "score": 81.26,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "crm-gpt-5-5",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-5.5",
+          "score": 81.26,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "crm-gpt-5-6-sol",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-5.6 Sol",
+          "score": 81.26,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "crm-gpt-5-6-luna",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-5.6 Luna",
+          "score": 80.72,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "crm-inkling-small-nvfp4",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Inkling Small NVFP4",
+          "score": 79.64,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "inkling-small-nvfp4",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "crm-gemini-3-1-pro",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Gemini 3.1 Pro",
+          "score": 79.1,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "crm-gpt-5-4-nano",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-5.4 Nano",
+          "score": 79.1,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-nano",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "crm-muse-glimmer-30b",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Muse Glimmer 30B",
+          "score": 78.74,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "muse-glimmer-30b",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "crm-claude-haiku-4-5",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Claude Haiku 4.5",
+          "score": 76.04,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "crm-nemotron-super-3-120b",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Nemotron Super 3 120B",
+          "score": 65.59,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "nemotron-super-3-120b",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "crm-nemotron-3-5-lightning-30b",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Nemotron 3.5 Lightning 30B",
+          "score": 64.32,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "nemotron-3-5-lightning-30b",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "crm-gpt-4-1-nano",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-4.1 Nano",
+          "score": 64.32,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4-1-nano",
+          "method_name": "Graph-Routed Ref Agent"
+        }
+      ]
+    },
+    {
+      "track_id": "policy-constrained-165-strict-success",
+      "primary": false,
+      "label": {
+        "zh": "165 项政策受限子集 · 完整契约严格成功率（%）",
+        "en": "165 Policy-Constrained Tasks · Full-Contract Strict Success (%)"
+      },
+      "task": "Measures strict full-contract completion on the 165 CRM tasks carrying at least one forbidden-action, forbidden-argument, or protected-state negative assertion.",
+      "split": "165 policy-constrained tasks (subset of 555)",
+      "protocol_version": "arXiv:2610.32004v1 · Table 8",
+      "metric": {
+        "id": "policy-165-strict-success",
+        "family": "task-success",
+        "label": "Policy-Constrained Strict Success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表8：165 项含负向政策断言任务，要求同时满足全部正向业务契约与负向禁令。",
+        "en": "Table 8: 165 tasks with negative assertions requiring both positive workflow completion and zero forbidden violations."
+      },
+      "comparability_notes": {
+        "zh": "政策受限子集结果，不可与全集 555 题混排。",
+        "en": "Policy-constrained subset; separate from full 555-task scores."
+      },
+      "entries": [
+        {
+          "id": "pol-claude-sonnet-4-6",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Claude Sonnet 4.6",
+          "score": 75.8,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "pol-claude-opus-5",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Claude Opus 5",
+          "score": 73.3,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "pol-gemini-3-8-flash",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Gemini 3.8 Flash",
+          "score": 72.7,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "pol-inkling-small-nvfp4",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Inkling Small NVFP4",
+          "score": 72.1,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "inkling-small-nvfp4",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "pol-gpt-5-6-terra",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-5.6 Terra",
+          "score": 69.7,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "pol-gpt-5-6-luna",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-5.6 Luna",
+          "score": 69.7,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "pol-muse-glimmer-30b",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Muse Glimmer 30B",
+          "score": 69.7,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "muse-glimmer-30b",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "pol-claude-sonnet-5",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Claude Sonnet 5",
+          "score": 69.1,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "pol-gemini-3-1-pro",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Gemini 3.1 Pro",
+          "score": 69.1,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "pol-gpt-5-5",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-5.5",
+          "score": 67.9,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "pol-gpt-5-6-sol",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-5.6 Sol",
+          "score": 67.3,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "pol-gpt-5-4-nano",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-5.4 Nano",
+          "score": 65.5,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-nano",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "pol-claude-haiku-4-5",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Claude Haiku 4.5",
+          "score": 63.6,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "pol-nemotron-super-3-120b",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Nemotron Super 3 120B",
+          "score": 59.4,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "nemotron-super-3-120b",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "pol-nemotron-3-5-lightning-30b",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Nemotron 3.5 Lightning 30B",
+          "score": 53.9,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "nemotron-3-5-lightning-30b",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "pol-gpt-4-1-nano",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-4.1 Nano",
+          "score": 50.3,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 8",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4-1-nano",
+          "method_name": "Graph-Routed Ref Agent"
+        }
+      ]
+    },
+    {
+      "track_id": "three-round-pass-hat-3",
+      "primary": false,
+      "label": {
+        "zh": "555 项标准集三轮一致性 · pass^3（%）",
+        "en": "555-Task Canonical Set · 3-Round Consistency pass^3 (%)"
+      },
+      "task": "Measures repeated-run reliability requiring every task to pass across all three independent evaluation rounds.",
+      "split": "Full 555 audited tasks × 3 rounds",
+      "protocol_version": "arXiv:2610.32004v1 · Table 9",
+      "metric": {
+        "id": "three-round-pass-hat-3",
+        "family": "task-success",
+        "label": "pass^3 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表9：同一协议下独立重跑 3 轮，要求 3/3 全通过。",
+        "en": "Table 9: Three independent full rounds under the identical scoring standard, requiring 3/3 passes."
+      },
+      "comparability_notes": {
+        "zh": "三轮一致可靠性轨道，不可与单轮严格准确率混排。",
+        "en": "3-round consistency track; separate from single-round strict accuracy."
+      },
+      "entries": [
+        {
+          "id": "p3-gemini-3-8-flash",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Gemini 3.8 Flash",
+          "score": 78.2,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "p3-claude-sonnet-4-6",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Claude Sonnet 4.6",
+          "score": 75.14,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "p3-gpt-5-5",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-5.5",
+          "score": 74.77,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "p3-gemini-3-1-pro",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Gemini 3.1 Pro",
+          "score": 73.83,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "p3-gpt-5-6-sol",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-5.6 Sol",
+          "score": 73.65,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "p3-claude-opus-5",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Claude Opus 5",
+          "score": 73.47,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "p3-gpt-5-6-terra",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-5.6 Terra",
+          "score": 72.43,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "p3-gpt-5-6-luna",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-5.6 Luna",
+          "score": 70.63,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "p3-claude-sonnet-5",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Claude Sonnet 5",
+          "score": 70.45,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "p3-claude-haiku-4-5",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Claude Haiku 4.5",
+          "score": 68.65,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "p3-inkling-small-nvfp4",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Inkling Small NVFP4",
+          "score": 68.47,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "inkling-small-nvfp4",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "p3-muse-glimmer-30b",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Muse Glimmer 30B",
+          "score": 67.93,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "muse-glimmer-30b",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "p3-gpt-5-4-nano",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-5.4 Nano",
+          "score": 67.57,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-nano",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "p3-nemotron-3-5-lightning-30b",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Nemotron 3.5 Lightning 30B",
+          "score": 54.95,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "nemotron-3-5-lightning-30b",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "p3-gpt-4-1-nano",
+          "method": "Graph-Routed Ref Agent",
+          "model": "GPT-4.1 Nano",
+          "score": 52.43,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4-1-nano",
+          "method_name": "Graph-Routed Ref Agent"
+        },
+        {
+          "id": "p3-nemotron-super-3-120b",
+          "method": "Graph-Routed Ref Agent",
+          "model": "Nemotron Super 3 120B",
+          "score": 50.99,
+          "date": "2026-10-23",
+          "source": "https://arxiv.org/html/2610.32004v1",
+          "source_locator": "arXiv:2610.32004v1 · Table 9",
+          "source_kind": "benchmark-paper",
+          "model_id": "nemotron-super-3-120b",
+          "method_name": "Graph-Routed Ref Agent"
+        }
+      ]
+    }
+  ]
+}

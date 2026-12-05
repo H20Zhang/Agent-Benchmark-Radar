@@ -1,0 +1,308 @@
+{
+  "benchmark_id": "livecodebench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "quarterly",
+  "next_sota_check_at": "2027-03-14",
+  "sota_check_override": "quarterly",
+  "extraction_source": "livecodebench-official-performances-json",
+  "comparability_notes": {
+    "zh": "主轨道直接从官方 livecodebench.github.io/performances_generation.json 按 v6 防污染时间窗（2024-08-01 至 2025-05-01，n=454 题）精确聚合 Pass@1；全量 1,055 题（2023-05 至 2025-04）与原论文 v2 表 3（2024-06）分别保留于独立辅助轨道。",
+    "en": "Primary track is computed directly from official livecodebench.github.io/performances_generation.json over the v6 contamination-resistant window (Aug 2024–May 2025, n=454); all 1,055 problems and paper v2 Table 3 are kept on separate secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "lcb-v6-aug24-may25-pass1",
+      "primary": true,
+      "label": {
+        "zh": "官方榜单 v6 防污染窗（2024-08–2025-05，454 题）· Pass@1（%）",
+        "en": "Official Leaderboard v6 Window (Aug 2024–May 2025, n=454) · Pass@1 (%)"
+      },
+      "task": "Contamination-resistant competitive-programming code generation across 454 LeetCode, AtCoder, and CodeForces problems released from August 2024 onward.",
+      "split": "Release v6 recent window (2024-08-01 to 2025-05-01, n=454)",
+      "protocol_version": "livecodebench.github.io v6 (performances_generation.json)",
+      "metric": {
+        "id": "lcb-v6-pass1",
+        "family": "pass@k",
+        "label": "Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方 performances_generation.json，2024-08-01 至 2025-05-01 发布的 454 道防污染竞赛题 Pass@1。",
+        "en": "Official performances_generation.json across 454 post-August-2024 contamination-free contest problems (Pass@1)."
+      },
+      "entries": [
+        {
+          "id": "lcb-v6-o4mini-high",
+          "method": "o4-mini (High)",
+          "model": "o4-mini",
+          "score": 80.18,
+          "date": "2025-05-01",
+          "source": "https://livecodebench.github.io/leaderboard.html",
+          "source_locator": "v6 window (Aug 2024–May 2025, n=454)",
+          "model_id": "o4-mini",
+          "method_name": "Direct (High)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lcb-v6-o3-high",
+          "method": "o3 (High)",
+          "model": "o3",
+          "score": 75.77,
+          "date": "2025-05-01",
+          "source": "https://livecodebench.github.io/leaderboard.html",
+          "source_locator": "v6 window (Aug 2024–May 2025, n=454)",
+          "model_id": "o3",
+          "method_name": "Direct (High)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lcb-v6-o4mini-med",
+          "method": "o4-mini (Medium)",
+          "model": "o4-mini",
+          "score": 74.23,
+          "date": "2025-05-01",
+          "source": "https://livecodebench.github.io/leaderboard.html",
+          "source_locator": "v6 window (Aug 2024–May 2025, n=454)",
+          "model_id": "o4-mini",
+          "method_name": "Direct (Medium)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lcb-v6-gemini25pro-0605",
+          "method": "Gemini 2.5 Pro-2025-06-05",
+          "model": "Gemini 2.5 Pro",
+          "score": 73.57,
+          "date": "2025-06-05",
+          "source": "https://livecodebench.github.io/leaderboard.html",
+          "source_locator": "v6 window (Aug 2024–May 2025, n=454)",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lcb-v6-deepseek-r1-0528",
+          "method": "DeepSeek-R1-0528",
+          "model": "DeepSeek-R1",
+          "score": 73.06,
+          "date": "2025-05-28",
+          "source": "https://livecodebench.github.io/leaderboard.html",
+          "source_locator": "v6 window (Aug 2024–May 2025, n=454)",
+          "model_id": "deepseek-r1",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lcb-v6-exaone4-32b",
+          "method": "EXAONE-4.0-32B",
+          "model": "EXAONE-4.0-32B",
+          "score": 70.04,
+          "date": "2025-07-01",
+          "source": "https://livecodebench.github.io/leaderboard.html",
+          "source_locator": "v6 window (Aug 2024–May 2025, n=454)",
+          "model_id": "exaone-4-0-32b",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lcb-v6-nemotron-32b",
+          "method": "OpenReasoning-Nemotron-32B",
+          "model": "OpenReasoning-Nemotron-32B",
+          "score": 69.8,
+          "date": "2025-07-01",
+          "source": "https://livecodebench.github.io/leaderboard.html",
+          "source_locator": "v6 window (Aug 2024–May 2025, n=454)",
+          "model_id": "openreasoning-nemotron-32b",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lcb-v6-o3mini-high",
+          "method": "o3-mini (High)",
+          "model": "o3-mini",
+          "score": 67.4,
+          "date": "2025-01-31",
+          "source": "https://livecodebench.github.io/leaderboard.html",
+          "source_locator": "v6 window (Aug 2024–May 2025, n=454)",
+          "model_id": "o3-mini",
+          "method_name": "Direct (High)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lcb-v6-qwen3-235b",
+          "method": "Qwen3-235B-A22B",
+          "model": "Qwen3-235B-A22B",
+          "score": 65.86,
+          "date": "2025-04-29",
+          "source": "https://livecodebench.github.io/leaderboard.html",
+          "source_locator": "v6 window (Aug 2024–May 2025, n=454)",
+          "model_id": "qwen3-235b-a22b",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "lcb-v6-all-1055-pass1",
+      "primary": false,
+      "label": {
+        "zh": "官方榜单 v6 全量（2023-05–2025-04，1,055 题）· Pass@1（%）",
+        "en": "Official Leaderboard v6 All Problems (May 2023–Apr 2025, n=1,055) · Pass@1 (%)"
+      },
+      "task": "Full 1,055-problem LiveCodeBench v6 pool (includes pre-cutoff problems for newer models).",
+      "split": "Release v6 All (n=1,055)",
+      "protocol_version": "livecodebench.github.io v6 All (performances_generation.json)",
+      "metric": {
+        "id": "lcb-all-pass1",
+        "family": "pass@k",
+        "label": "All-Problems Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "lcb-all-o4mini-high",
+          "method": "o4-mini (High)",
+          "model": "o4-mini",
+          "score": 87.3,
+          "date": "2025-05-01",
+          "source": "https://livecodebench.github.io/leaderboard.html",
+          "source_locator": "All 1,055 problems",
+          "model_id": "o4-mini",
+          "method_name": "Direct (High)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lcb-all-o3-high",
+          "method": "o3 (High)",
+          "model": "o3",
+          "score": 84.74,
+          "date": "2025-05-01",
+          "source": "https://livecodebench.github.io/leaderboard.html",
+          "source_locator": "All 1,055 problems",
+          "model_id": "o3",
+          "method_name": "Direct (High)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lcb-all-deepseek-r1-0528",
+          "method": "DeepSeek-R1-0528",
+          "model": "DeepSeek-R1",
+          "score": 84.36,
+          "date": "2025-05-28",
+          "source": "https://livecodebench.github.io/leaderboard.html",
+          "source_locator": "All 1,055 problems",
+          "model_id": "deepseek-r1",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lcb-all-gemini25pro-0605",
+          "method": "Gemini 2.5 Pro-2025-06-05",
+          "model": "Gemini 2.5 Pro",
+          "score": 84.27,
+          "date": "2025-06-05",
+          "source": "https://livecodebench.github.io/leaderboard.html",
+          "source_locator": "All 1,055 problems",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lcb-all-qwen3-235b",
+          "method": "Qwen3-235B-A22B",
+          "model": "Qwen3-235B-A22B",
+          "score": 80.38,
+          "date": "2025-04-29",
+          "source": "https://livecodebench.github.io/leaderboard.html",
+          "source_locator": "All 1,055 problems",
+          "model_id": "qwen3-235b-a22b",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "lcb-paper-v2-table3",
+      "primary": false,
+      "label": {
+        "zh": "原论文 v2 表 3（2024-06，防污染 349 题）· Pass@1（%）",
+        "en": "Original Paper v2 Table 3 (Jun 2024, n=349) · Pass@1 (%)"
+      },
+      "task": "Original paper v2 code generation baselines across pre-reasoning LLMs.",
+      "split": "Paper v2 post-Sep-2023 subset (n=349)",
+      "protocol_version": "arXiv:2403.07974v2 · Table 3",
+      "metric": {
+        "id": "lcb-v2-pass1",
+        "family": "pass@k",
+        "label": "Paper v2 Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "lcb-v2-gpt4o",
+          "method": "GPT-4o-2024-05-13",
+          "model": "GPT-4o",
+          "score": 41.9,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2403.07974v2",
+          "source_locator": "Table 3 (Total)",
+          "model_id": "gpt-4o",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lcb-v2-gpt4-turbo",
+          "method": "GPT-4-Turbo-2024-04-09",
+          "model": "GPT-4-Turbo",
+          "score": 41.1,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2403.07974v2",
+          "source_locator": "Table 3 (Total)",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lcb-v2-gemini15pro",
+          "method": "Gemini 1.5 Pro",
+          "model": "Gemini 1.5 Pro",
+          "score": 33.0,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2403.07974v2",
+          "source_locator": "Table 3 (Total, May 2024)",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lcb-v2-claude3-opus",
+          "method": "Claude 3 Opus",
+          "model": "Claude 3 Opus",
+          "score": 32.8,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2403.07974v2",
+          "source_locator": "Table 3 (Total)",
+          "model_id": "claude-3-opus",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

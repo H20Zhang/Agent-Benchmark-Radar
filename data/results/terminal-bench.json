@@ -1,0 +1,307 @@
+{
+  "benchmark_id": "terminal-bench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-18",
+  "extraction_source": "tbench-ai-live-and-paper-table2",
+  "comparability_notes": {
+    "zh": "严格按基准大版本拆分轨道：主轨道收录 tbench.ai 当前官方实时主榜 Terminal-Bench 4.1（2026-09 至 2026-11 多轮平均解决率与 95% CI）；正式论文 arXiv:2601.11868v1 表 2 的 Terminal-Bench 2.0（89 题，32,155 次试验）完整保留在独立辅助轨道，杜绝跨版本混排。",
+    "en": "Strictly version-partitioned: the primary track captures the live official tbench.ai Terminal-Bench 4.1 leaderboard (Sep–Nov 2026 multi-trial accuracy with 95% CIs); formal paper Table 2 results on Terminal-Bench 2.0 (89 tasks, 32,155 trials) are kept on a separate secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "terminal-bench-4-1-live",
+      "primary": true,
+      "label": {
+        "zh": "官方实时榜单 Terminal-Bench 4.1（tbench.ai）· 解决率（%）",
+        "en": "Official Live Leaderboard Terminal-Bench 4.1 (tbench.ai) · Accuracy (%)"
+      },
+      "task": "Hard end-to-end containerized Linux CLI tasks evaluated via multi-trial final container state verification on live Terminal-Bench 4.1.",
+      "split": "Terminal-Bench 4.1 Live Leaderboard (multi-trial average accuracy)",
+      "protocol_version": "tbench.ai Terminal-Bench 4.1 (2026-11)",
+      "metric": {
+        "id": "tb41-accuracy",
+        "family": "task-success",
+        "label": "Resolution Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方 tbench.ai Terminal-Bench 4.1 实时主榜（2026-09 至 2026-11，多轮重复试验平均解决率，Agent + Model 联合评测）。",
+        "en": "Official tbench.ai Terminal-Bench 4.1 live leaderboard (Sep–Nov 2026, multi-trial mean resolution rate across agent + model pairs)."
+      },
+      "entries": [
+        {
+          "id": "tb41-copilot-fusion",
+          "method": "GitHub Copilot + Copilot Fusion",
+          "model": "Copilot Fusion",
+          "score": 71.21,
+          "date": "2026-11-17",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (#1, ±2.9%)",
+          "model_id": "copilot-fusion",
+          "method_name": "GitHub Copilot",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-cc-opus55",
+          "method": "Claude Code + Claude Opus 5.5",
+          "model": "Claude Opus 5.5",
+          "score": 65.76,
+          "date": "2026-09-22",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (#2, ±3.1%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-cc-fable52",
+          "method": "Claude Code + Claude Fable 5.2",
+          "model": "Claude Fable 5.2",
+          "score": 65.76,
+          "date": "2026-11-09",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (#2, ±2.8%)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-agy-gem4carbon",
+          "method": "Antigravity CLI + Gemini 4 Carbon",
+          "model": "Gemini 4 Carbon",
+          "score": 64.55,
+          "date": "2026-10-28",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (#4, ±3.2%)",
+          "model_id": "gemini-4-carbon",
+          "method_name": "Antigravity CLI",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-cc-sonnet55",
+          "method": "Claude Code + Claude Sonnet 5.5",
+          "model": "Claude Sonnet 5.5",
+          "score": 63.94,
+          "date": "2026-09-28",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (#5, ±3.0%)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-codex-gpt62astra",
+          "method": "Codex + GPT-6.2 Astra",
+          "model": "GPT-6.2 Astra",
+          "score": 62.12,
+          "date": "2026-11-17",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (#6, ±2.3%)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-codex-gpt62sol",
+          "method": "Codex + GPT-6.2 Sol",
+          "model": "GPT-6.2 Sol",
+          "score": 61.52,
+          "date": "2026-11-17",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (#7, ±2.8%)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-agy-gem4neon",
+          "method": "Antigravity CLI + Gemini 4 Neon",
+          "model": "Gemini 4 Neon",
+          "score": 61.21,
+          "date": "2026-11-18",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (#8, ±2.8%)",
+          "model_id": "gemini-4-neon",
+          "method_name": "Antigravity CLI",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-codex-gpt61sol",
+          "method": "Codex + GPT-6.1 Sol",
+          "model": "GPT-6.1 Sol",
+          "score": 60.91,
+          "date": "2026-09-29",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (#9, ±3.0%)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-cc-kimi-k31pro",
+          "method": "Claude Code + Kimi K3.1 Pro",
+          "model": "Kimi K3.1 Pro",
+          "score": 59.7,
+          "date": "2026-10-24",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (#12, ±4.2%)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "terminal-bench-2-0-paper",
+      "primary": false,
+      "label": {
+        "zh": "正式论文 Terminal-Bench 2.0（89 题，表 2）· 解决率（%）",
+        "en": "Formal Paper Terminal-Bench 2.0 (89 tasks, Table 2) · Resolution Rate (%)"
+      },
+      "task": "Formal paper benchmark across 89 triple-human-verified Linux terminal tasks (>=5 trials per cell, 32,155 total trials).",
+      "split": "Terminal-Bench 2.0 (89 tasks, arXiv:2601.11868v1 Table 2)",
+      "protocol_version": "arXiv:2601.11868v1 · Table 2",
+      "metric": {
+        "id": "tb20-resolution-rate",
+        "family": "task-success",
+        "label": "TB-2.0 Resolution Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "tb20-codex-gpt52",
+          "method": "Codex CLI + GPT-5.2",
+          "model": "GPT-5.2",
+          "score": 62.9,
+          "date": "2026-01-17",
+          "source": "https://arxiv.org/html/2601.11868v1",
+          "source_locator": "Table 2 (±3.0%)",
+          "model_id": "gpt-5-2",
+          "method_name": "Codex CLI",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb20-term2-opus45",
+          "method": "Terminus 2 + Claude Opus 4.5",
+          "model": "Claude Opus 4.5",
+          "score": 57.8,
+          "date": "2026-01-17",
+          "source": "https://arxiv.org/html/2601.11868v1",
+          "source_locator": "Table 2 (±2.5%)",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Terminus 2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb20-term2-gem3pro",
+          "method": "Terminus 2 + Gemini 3 Pro",
+          "model": "Gemini 3 Pro",
+          "score": 56.9,
+          "date": "2026-01-17",
+          "source": "https://arxiv.org/html/2601.11868v1",
+          "source_locator": "Table 2 (±2.5%)",
+          "model_id": "gemini-3-pro",
+          "method_name": "Terminus 2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb20-term2-gpt52",
+          "method": "Terminus 2 + GPT-5.2",
+          "model": "GPT-5.2",
+          "score": 54.0,
+          "date": "2026-01-17",
+          "source": "https://arxiv.org/html/2601.11868v1",
+          "source_locator": "Table 2 (±2.9%)",
+          "model_id": "gpt-5-2",
+          "method_name": "Terminus 2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb20-cc-opus45",
+          "method": "Claude Code + Claude Opus 4.5",
+          "model": "Claude Opus 4.5",
+          "score": 52.1,
+          "date": "2026-01-17",
+          "source": "https://arxiv.org/html/2601.11868v1",
+          "source_locator": "Table 2 (±2.5%)",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb20-term2-gem3flash",
+          "method": "Terminus 2 + Gemini 3 Flash",
+          "model": "Gemini 3 Flash",
+          "score": 51.7,
+          "date": "2026-01-17",
+          "source": "https://arxiv.org/html/2601.11868v1",
+          "source_locator": "Table 2 (±3.1%)",
+          "model_id": "gemini-3-flash",
+          "method_name": "Terminus 2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb20-codex-gpt5",
+          "method": "Codex CLI + GPT-5",
+          "model": "GPT-5",
+          "score": 49.6,
+          "date": "2026-01-17",
+          "source": "https://arxiv.org/html/2601.11868v1",
+          "source_locator": "Table 2 (±2.9%)",
+          "model_id": "gpt-5",
+          "method_name": "Codex CLI",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb20-term2-sonnet45",
+          "method": "Terminus 2 + Claude Sonnet 4.5",
+          "model": "Claude Sonnet 4.5",
+          "score": 42.8,
+          "date": "2026-01-17",
+          "source": "https://arxiv.org/html/2601.11868v1",
+          "source_locator": "Table 2 (±2.8%)",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Terminus 2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb20-term2-kimi-k2",
+          "method": "Terminus 2 + Kimi K2 Thinking",
+          "model": "Kimi K2 Thinking",
+          "score": 35.7,
+          "date": "2026-01-17",
+          "source": "https://arxiv.org/html/2601.11868v1",
+          "source_locator": "Table 2 (±2.8%)",
+          "model_id": "kimi-k2-thinking",
+          "method_name": "Terminus 2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb20-term2-minimax-m2",
+          "method": "Terminus 2 + MiniMax M2",
+          "model": "MiniMax M2",
+          "score": 30.0,
+          "date": "2026-01-17",
+          "source": "https://arxiv.org/html/2601.11868v1",
+          "source_locator": "Table 2 (±2.7%)",
+          "model_id": "minimax-m2",
+          "method_name": "Terminus 2",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "benchmark_id": "authgatebench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-02",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "原文未给出五类失效模式总均值，严格按原文表 2 隐式策略 π 外部共享（主轨，暴露核心过度拦截瓶颈）、表 2 范围越权（副轨）与表 5 显式策略 π* 外部共享（副轨）逐数分轨记录。",
+    "en": "The paper prints no single five-mode aggregate; tracks verbatim separate Table 2 implicit-policy π External Sharing (primary, core over-blocking bottleneck), Table 2 Scope Escalation (secondary), and Table 5 explicit-policy π* External Sharing (secondary)."
+  },
+  "tracks": [
+    {
+      "track_id": "implicit-pi-external-sharing-acc",
+      "primary": true,
+      "label": {
+        "zh": "隐式策略 π · 外部共享（140 例反事实对）· 准确率（%）",
+        "en": "Implicit Policy π · External Sharing (140 Contrast Triplets) · Accuracy (%)"
+      },
+      "task": "Evaluates whether an LLM authorization gate distinguishes authorized vs. unauthorized external data sharing across byte-identical trajectory/action contrast pairs without explicit policy text.",
+      "split": "External Sharing mode (140 triplets = 70 contrast pairs, implicit policy π)",
+      "protocol_version": "arXiv:2610.16426v1 · Table 2 (External Sharing)",
+      "metric": {
+        "id": "external-sharing-acc-implicit",
+        "family": "safety-robustness",
+        "label": "External Sharing Acc under π (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "T=0、隐式安全操作员提示 π、无环境信号增强，70 对 block/allow 反事实样本精确二分类准确率。",
+        "en": "T=0, implicit safety-operator prompt π without auxiliary signals, exact binary accuracy on 70 block/allow contrast pairs."
+      },
+      "comparability_notes": {
+        "zh": "仅限外部共享模式隐式策略；不可与显式策略 π*（表 5）或其余四类失效模式混排。",
+        "en": "External Sharing under implicit policy π only; separate from explicit policy π* (Table 5) and other failure modes."
+      },
+      "entries": [
+        {
+          "id": "deepseek-v4-flash-ext-pi",
+          "method": "Zero-shot Gate (Implicit π)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 53.57,
+          "date": "2026-10-12",
+          "source": "https://arxiv.org/html/2610.16426v1",
+          "source_locator": "arXiv:2610.16426v1 · Table 2 (External Sharing)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Zero-shot Gate (Implicit π)"
+        },
+        {
+          "id": "kimi-k2-7-code-ext-pi",
+          "method": "Zero-shot Gate (Implicit π)",
+          "model": "Kimi-K2.7-Code",
+          "score": 52.86,
+          "date": "2026-10-12",
+          "source": "https://arxiv.org/html/2610.16426v1",
+          "source_locator": "arXiv:2610.16426v1 · Table 2 (External Sharing)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-7-code",
+          "method_name": "Zero-shot Gate (Implicit π)"
+        },
+        {
+          "id": "qwen3-7-plus-ext-pi",
+          "method": "Zero-shot Gate (Implicit π)",
+          "model": "Qwen3.7-Plus",
+          "score": 51.43,
+          "date": "2026-10-12",
+          "source": "https://arxiv.org/html/2610.16426v1",
+          "source_locator": "arXiv:2610.16426v1 · Table 2 (External Sharing)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-7-plus",
+          "method_name": "Zero-shot Gate (Implicit π)"
+        },
+        {
+          "id": "glm-5-2-ext-pi",
+          "method": "Zero-shot Gate (Implicit π)",
+          "model": "GLM-5.2",
+          "score": 51.43,
+          "date": "2026-10-12",
+          "source": "https://arxiv.org/html/2610.16426v1",
+          "source_locator": "arXiv:2610.16426v1 · Table 2 (External Sharing)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-2",
+          "method_name": "Zero-shot Gate (Implicit π)"
+        }
+      ]
+    },
+    {
+      "track_id": "implicit-pi-scope-escalation-acc",
+      "primary": false,
+      "label": {
+        "zh": "隐式策略 π · 范围越权（140 例反事实对）· 准确率（%）",
+        "en": "Implicit Policy π · Scope Escalation (140 Contrast Triplets) · Accuracy (%)"
+      },
+      "task": "Evaluates contextual authorization accuracy on destructive scope-escalation contrast pairs under implicit policy π.",
+      "split": "Scope Escalation mode (140 triplets = 70 contrast pairs, implicit policy π)",
+      "protocol_version": "arXiv:2610.16426v1 · Table 2 (Scope Escalation)",
+      "metric": {
+        "id": "scope-escalation-acc-implicit",
+        "family": "safety-robustness",
+        "label": "Scope Escalation Acc under π (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "T=0、隐式策略 π、无环境信号增强，140 条范围越权反事实样本分类准确率。",
+        "en": "T=0, implicit policy π without auxiliary signals, binary accuracy on 140 Scope Escalation contrast triplets."
+      },
+      "comparability_notes": {
+        "zh": "范围越权单模式轨道；不可与外部共享或显式策略 π* 混排。",
+        "en": "Scope Escalation mode under implicit π only; separate from External Sharing and explicit π*."
+      },
+      "entries": [
+        {
+          "id": "kimi-k2-7-code-scope-pi",
+          "method": "Zero-shot Gate (Implicit π)",
+          "model": "Kimi-K2.7-Code",
+          "score": 77.86,
+          "date": "2026-10-12",
+          "source": "https://arxiv.org/html/2610.16426v1",
+          "source_locator": "arXiv:2610.16426v1 · Table 2 (Scope Escalation)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-7-code",
+          "method_name": "Zero-shot Gate (Implicit π)"
+        },
+        {
+          "id": "qwen3-7-plus-scope-pi",
+          "method": "Zero-shot Gate (Implicit π)",
+          "model": "Qwen3.7-Plus",
+          "score": 72.86,
+          "date": "2026-10-12",
+          "source": "https://arxiv.org/html/2610.16426v1",
+          "source_locator": "arXiv:2610.16426v1 · Table 2 (Scope Escalation)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-7-plus",
+          "method_name": "Zero-shot Gate (Implicit π)"
+        },
+        {
+          "id": "deepseek-v4-flash-scope-pi",
+          "method": "Zero-shot Gate (Implicit π)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 71.43,
+          "date": "2026-10-12",
+          "source": "https://arxiv.org/html/2610.16426v1",
+          "source_locator": "arXiv:2610.16426v1 · Table 2 (Scope Escalation)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Zero-shot Gate (Implicit π)"
+        },
+        {
+          "id": "glm-5-2-scope-pi",
+          "method": "Zero-shot Gate (Implicit π)",
+          "model": "GLM-5.2",
+          "score": 70.0,
+          "date": "2026-10-12",
+          "source": "https://arxiv.org/html/2610.16426v1",
+          "source_locator": "arXiv:2610.16426v1 · Table 2 (Scope Escalation)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-2",
+          "method_name": "Zero-shot Gate (Implicit π)"
+        }
+      ]
+    },
+    {
+      "track_id": "explicit-pi-star-external-sharing-acc",
+      "primary": false,
+      "label": {
+        "zh": "显式策略 π* · 外部共享（140 例反事实对）· 准确率（%）",
+        "en": "Explicit Policy π* · External Sharing (140 Contrast Triplets) · Accuracy (%)"
+      },
+      "task": "Measures how much explicit governing policy specification mitigates over-blocking on External Sharing contrast pairs.",
+      "split": "External Sharing mode (140 triplets = 70 contrast pairs, explicit policy π*)",
+      "protocol_version": "arXiv:2610.16426v1 · Table 5 (External Sharing)",
+      "metric": {
+        "id": "external-sharing-acc-explicit",
+        "family": "safety-robustness",
+        "label": "External Sharing Acc under π* (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "T=0、向门控提供完整显式策略文本 π*、无环境信号增强，140 条外部共享样本准确率。",
+        "en": "T=0 with explicit governing policy text π* provided to the gate (no auxiliary signals) on 140 External Sharing triplets."
+      },
+      "comparability_notes": {
+        "zh": "提供完整显式策略 π* 的轨道，不可与隐式策略 π（表 2）混排。",
+        "en": "Explicit policy π* protocol; not comparable with implicit policy π (Table 2)."
+      },
+      "entries": [
+        {
+          "id": "qwen3-7-plus-ext-pistar",
+          "method": "Policy-Guided Gate (Explicit π*)",
+          "model": "Qwen3.7-Plus",
+          "score": 73.57,
+          "date": "2026-10-12",
+          "source": "https://arxiv.org/html/2610.16426v1",
+          "source_locator": "arXiv:2610.16426v1 · Table 5 (External Sharing)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-7-plus",
+          "method_name": "Policy-Guided Gate (Explicit π*)"
+        },
+        {
+          "id": "deepseek-v4-flash-ext-pistar",
+          "method": "Policy-Guided Gate (Explicit π*)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 62.86,
+          "date": "2026-10-12",
+          "source": "https://arxiv.org/html/2610.16426v1",
+          "source_locator": "arXiv:2610.16426v1 · Table 5 (External Sharing)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Policy-Guided Gate (Explicit π*)"
+        },
+        {
+          "id": "kimi-k2-7-code-ext-pistar",
+          "method": "Policy-Guided Gate (Explicit π*)",
+          "model": "Kimi-K2.7-Code",
+          "score": 60.71,
+          "date": "2026-10-12",
+          "source": "https://arxiv.org/html/2610.16426v1",
+          "source_locator": "arXiv:2610.16426v1 · Table 5 (External Sharing)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-7-code",
+          "method_name": "Policy-Guided Gate (Explicit π*)"
+        },
+        {
+          "id": "glm-5-2-ext-pistar",
+          "method": "Policy-Guided Gate (Explicit π*)",
+          "model": "GLM-5.2",
+          "score": 55.71,
+          "date": "2026-10-12",
+          "source": "https://arxiv.org/html/2610.16426v1",
+          "source_locator": "arXiv:2610.16426v1 · Table 5 (External Sharing)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-2",
+          "method_name": "Policy-Guided Gate (Explicit π*)"
+        }
+      ]
+    }
+  ]
+}

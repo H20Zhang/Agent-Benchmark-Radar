@@ -1,0 +1,199 @@
+{
+  "benchmark_id": "workbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-14",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 WorkBench 原文表 5（690 项职场任务，ReAct 架构）。全量 26 工具设定为主轨道，仅提供任务必需工具的 Oracle 工具子集设定保留于独立辅助轨道。",
+    "en": "Extracted verbatim from WorkBench Table 5 (690 workplace tasks, ReAct harness). The realistic all-26-tools setting is the primary track; the oracle required-tools setting is stored on a separate secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "paper-table5-all-tools-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "表 5 · 全量 26 工具结果导向准确率 (%)",
+        "en": "Table 5 · All-26-Tools Outcome Accuracy (%)"
+      },
+      "task": "Outcome-centric workplace task execution across 5 sandbox databases (Email, Calendar, Analytics, CRM, Project Management) when all 26 tools are exposed.",
+      "split": "Full 690 tasks (all 26 tools provided)",
+      "protocol_version": "arXiv:2405.00823 · Table 5 (All tools)",
+      "metric": {
+        "id": "outcome-accuracy-all-tools",
+        "family": "task-success",
+        "label": "Outcome Accuracy (All Tools, %)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 5（All tools）：690 项任务（69 个模板）全部暴露 26 个工具，ReAct 框架，按 5 个沙箱数据库终态精确比对判分。",
+        "en": "Table 5 (All tools): All 26 tools exposed across 690 tasks (69 templates) under ReAct, graded by exact end-state diff across all five sandbox databases."
+      },
+      "comparability_notes": {
+        "zh": "GPT-3.5 与 Llama-2-70B 因上下文窗口不足以容纳 26 个工具描述而得 0%。",
+        "en": "GPT-3.5 and Llama-2-70B score 0% because their context windows cannot fit all 26 tool descriptions."
+      },
+      "entries": [
+        {
+          "id": "all-gpt4",
+          "method": "ReAct",
+          "model": "GPT-4",
+          "score": 43.0,
+          "date": "2024-05-01",
+          "source": "https://arxiv.org/html/2405.00823",
+          "source_locator": "Table 5 (all tools)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "all-claude2",
+          "method": "ReAct",
+          "model": "Claude-2",
+          "score": 26.0,
+          "date": "2024-05-01",
+          "source": "https://arxiv.org/html/2405.00823",
+          "source_locator": "Table 5 (all tools)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-2",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "all-mixtral-8x7b",
+          "method": "ReAct",
+          "model": "Mixtral-8x7B",
+          "score": 16.0,
+          "date": "2024-05-01",
+          "source": "https://arxiv.org/html/2405.00823",
+          "source_locator": "Table 5 (all tools)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mixtral-8x7b",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "all-gpt35",
+          "method": "ReAct",
+          "model": "GPT-3.5",
+          "score": 0.0,
+          "date": "2024-05-01",
+          "source": "https://arxiv.org/html/2405.00823",
+          "source_locator": "Table 5 (all tools)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "all-llama2-70b",
+          "method": "ReAct",
+          "model": "Llama-2-70B",
+          "score": 0.0,
+          "date": "2024-05-01",
+          "source": "https://arxiv.org/html/2405.00823",
+          "source_locator": "Table 5 (all tools)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-2-70b",
+          "method_name": "ReAct"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table5-required-tools-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "表 5 · 仅提供必需工具准确率 (%)",
+        "en": "Table 5 · Required-Tools-Only Outcome Accuracy (%)"
+      },
+      "task": "Outcome-centric workplace execution when only the domain/task-required tool subset is provided in context.",
+      "split": "Full 690 tasks (required tools only)",
+      "protocol_version": "arXiv:2405.00823 · Table 5 (Required tools)",
+      "metric": {
+        "id": "outcome-accuracy-req-tools",
+        "family": "task-success",
+        "label": "Outcome Accuracy (Required Tools, %)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 5（Required tools）：仅向智能体提供完成当前任务所需的工具子集，用于隔离工具选择与上下文窗口限制。",
+        "en": "Table 5 (Required tools): Exposes only the required subset of tools to isolate tool selection and context-length bottlenecks."
+      },
+      "comparability_notes": {
+        "zh": "Oracle 工具过滤设定显著简化工具选择，不可与全量 26 工具结果混排。",
+        "en": "Oracle tool filtering simplifies tool selection and must not be pooled with all-26-tools accuracy."
+      },
+      "entries": [
+        {
+          "id": "req-gpt4",
+          "method": "ReAct",
+          "model": "GPT-4",
+          "score": 49.0,
+          "date": "2024-05-01",
+          "source": "https://arxiv.org/html/2405.00823",
+          "source_locator": "Table 5 (required tools)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "req-claude2",
+          "method": "ReAct",
+          "model": "Claude-2",
+          "score": 23.0,
+          "date": "2024-05-01",
+          "source": "https://arxiv.org/html/2405.00823",
+          "source_locator": "Table 5 (required tools)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-2",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "req-mixtral-8x7b",
+          "method": "ReAct",
+          "model": "Mixtral-8x7B",
+          "score": 20.0,
+          "date": "2024-05-01",
+          "source": "https://arxiv.org/html/2405.00823",
+          "source_locator": "Table 5 (required tools)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mixtral-8x7b",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "req-gpt35",
+          "method": "ReAct",
+          "model": "GPT-3.5",
+          "score": 14.0,
+          "date": "2024-05-01",
+          "source": "https://arxiv.org/html/2405.00823",
+          "source_locator": "Table 5 (required tools)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "req-llama2-70b",
+          "method": "ReAct",
+          "model": "Llama-2-70B",
+          "score": 3.0,
+          "date": "2024-05-01",
+          "source": "https://arxiv.org/html/2405.00823",
+          "source_locator": "Table 5 (required tools)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-2-70b",
+          "method_name": "ReAct"
+        }
+      ]
+    }
+  ]
+}

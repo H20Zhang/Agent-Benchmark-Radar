@@ -1,0 +1,615 @@
+{
+  "benchmark_id": "mcp-universe",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-16",
+  "extraction_source": "leaderboard-api",
+  "comparability_notes": {
+    "zh": "直接抓取自官方实时榜单页面（https://mcp-universe.github.io/，截至 2026-12-05）。严格保留官方三轨划分：主轨道为原生工具接口 LLM (w/ Function Calls) 总体成功率（%），辅助轨道分别为 LLM (w/ ReAct)（含论文首发表 3 的 GPT-5-Medium 43.72%）与企业 Agent Framework 轨道。",
+    "en": "Extracted verbatim from the official live leaderboard (https://mcp-universe.github.io/, checked 2026-12-05). Preserves the exact three-track separation: Primary track = LLM (w/ Function Calls) Overall Success Rate (%); secondary tracks = LLM (w/ ReAct) (including paper Table 3 launch best GPT-5-Medium 43.72%) and Enterprise Agent Frameworks."
+  },
+  "tracks": [
+    {
+      "track_id": "live-fc-overall-sr",
+      "primary": true,
+      "label": {
+        "zh": "官方实时榜单 · LLM (w/ Function Calls) 总成功率 (%)",
+        "en": "Official Live · LLM (w/ Function Calls) Overall Success Rate (%)"
+      },
+      "task": "Solving 231 execution-verified tasks across 6 domains and 11 live MCP servers using native model function calling.",
+      "split": "All 231 tasks across 6 domains (Function Calls track)",
+      "protocol_version": "MCP-Universe Official Leaderboard · Function Calls (2026-12-05)",
+      "metric": {
+        "id": "mcpu-fc-sr",
+        "family": "task-success",
+        "label": "Overall Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方榜单表 2（LLM w/ Function Calls）：全量 231 题严格全过成功率（%），全部采用代码执行级 Format + Static + Dynamic 校验器。",
+        "en": "Official Leaderboard Table 2 (LLM w/ Function Calls): strict end-to-end Overall Success Rate (%) over 231 tasks graded by Format + Static + Dynamic execution evaluators."
+      },
+      "comparability_notes": {
+        "zh": "与 ReAct 文本解析轨道严格分离，不可跨轨道直接混排。",
+        "en": "Strictly isolated from the ReAct text-parsing track and custom enterprise agent frameworks."
+      },
+      "entries": [
+        {
+          "id": "mcpu-fc-gem3p",
+          "method": "Native Function Calls",
+          "model": "Gemini-3-Pro-Preview",
+          "score": 44.59,
+          "date": "2025-11-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-pro",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-gpt5m",
+          "method": "Native Function Calls",
+          "model": "GPT-5-Medium",
+          "score": 41.99,
+          "date": "2025-10-01",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-grok41f",
+          "method": "Native Function Calls",
+          "model": "Grok-4.1-Fast",
+          "score": 40.69,
+          "date": "2025-11-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-1-fast",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-c45s",
+          "method": "Native Function Calls",
+          "model": "Claude-4.5-Sonnet",
+          "score": 35.06,
+          "date": "2025-10-05",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-c40s",
+          "method": "Native Function Calls",
+          "model": "Claude-4.0-Sonnet",
+          "score": 32.9,
+          "date": "2025-10-01",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-grok4f",
+          "method": "Native Function Calls",
+          "model": "Grok-4-Fast",
+          "score": 32.47,
+          "date": "2025-10-01",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-fast",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-c40st",
+          "method": "Native Function Calls (Thinking)",
+          "model": "Claude-4.0-Sonnet-Thinking",
+          "score": 31.6,
+          "date": "2025-10-01",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Native Function Calls (Thinking)"
+        },
+        {
+          "id": "mcpu-fc-kimik2t",
+          "method": "Native Function Calls",
+          "model": "Kimi-K2-Thinking",
+          "score": 26.41,
+          "date": "2025-11-10",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k2",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-c45h",
+          "method": "Native Function Calls",
+          "model": "Claude-4.5-Haiku",
+          "score": 26.41,
+          "date": "2025-10-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-gptoss120b",
+          "method": "Native Function Calls",
+          "model": "GPT-OSS-120B",
+          "score": 25.54,
+          "date": "2025-10-01",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-oss-120b",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-grokcode",
+          "method": "Native Function Calls",
+          "model": "Grok-Code-Fast-1",
+          "score": 24.68,
+          "date": "2025-10-01",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-code-fast-1",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-glm46",
+          "method": "Native Function Calls",
+          "model": "GLM-4.6",
+          "score": 20.78,
+          "date": "2025-10-05",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-4-6",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-gpt41",
+          "method": "Native Function Calls",
+          "model": "GPT-4.1",
+          "score": 19.91,
+          "date": "2025-10-01",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-1",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-glm45",
+          "method": "Native Function Calls",
+          "model": "GLM-4.5",
+          "score": 19.91,
+          "date": "2025-10-01",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-4-5",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-ds31",
+          "method": "Native Function Calls",
+          "model": "DeepSeek-V3.1",
+          "score": 19.91,
+          "date": "2025-10-01",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v3-1",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-kimik2",
+          "method": "Native Function Calls",
+          "model": "Kimi-K2-0905",
+          "score": 19.48,
+          "date": "2025-10-01",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k2",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-qwen3max",
+          "method": "Native Function Calls",
+          "model": "Qwen3-Max-Preview (Instruct)",
+          "score": 17.32,
+          "date": "2025-10-01",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-max",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-ds32",
+          "method": "Native Function Calls",
+          "model": "DeepSeek-V3.2-Exp",
+          "score": 15.58,
+          "date": "2025-10-15",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v3-2",
+          "method_name": "Native Function Calls"
+        },
+        {
+          "id": "mcpu-fc-gpt4o",
+          "method": "Native Function Calls",
+          "model": "GPT-4o-2024-08-06",
+          "score": 13.42,
+          "date": "2025-10-01",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 2 (Function Calls)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "Native Function Calls"
+        }
+      ]
+    },
+    {
+      "track_id": "live-react-overall-sr",
+      "primary": false,
+      "label": {
+        "zh": "官方实时榜单 · LLM (w/ ReAct) 总成功率 (%)",
+        "en": "Official Live · LLM (w/ ReAct) Overall Success Rate (%)"
+      },
+      "task": "Solving all 231 MCP-Universe tasks under the unified ReAct agent pipeline (including initial paper Table 3 baselines).",
+      "split": "All 231 tasks across 6 domains (ReAct track)",
+      "protocol_version": "MCP-Universe Official Leaderboard · ReAct (Paper Table 3 + Live Updates)",
+      "metric": {
+        "id": "mcpu-react-sr",
+        "family": "task-success",
+        "label": "ReAct Overall Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方榜单表 1（LLM w/ ReAct）：包含原文表 3 首发基线及后续扩充模型。",
+        "en": "Official Leaderboard Table 1 (LLM w/ ReAct): includes initial paper Table 3 baselines plus live additions."
+      },
+      "comparability_notes": {
+        "zh": "ReAct 提示框架轨道，不与原生 Function Calls 轨道混排。",
+        "en": "ReAct prompting track; do not pool with native Function Calls."
+      },
+      "entries": [
+        {
+          "id": "mcpu-re-gpt5h",
+          "method": "ReAct",
+          "model": "GPT-5-High",
+          "score": 44.16,
+          "date": "2025-09-15",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-gpt5m",
+          "method": "ReAct",
+          "model": "GPT-5-Medium",
+          "score": 43.72,
+          "date": "2025-08-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Paper Table 3 / Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-grok4",
+          "method": "ReAct",
+          "model": "Grok-4",
+          "score": 33.33,
+          "date": "2025-08-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Paper Table 3 / Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-c40st",
+          "method": "ReAct (Thinking)",
+          "model": "Claude-4.0-Sonnet-Thinking",
+          "score": 30.3,
+          "date": "2025-09-15",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "ReAct (Thinking)"
+        },
+        {
+          "id": "mcpu-re-c41o",
+          "method": "ReAct",
+          "model": "Claude-4.1-Opus",
+          "score": 29.44,
+          "date": "2025-09-15",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-1",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-c40s",
+          "method": "ReAct",
+          "model": "Claude-4.0-Sonnet",
+          "score": 29.44,
+          "date": "2025-08-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Paper Table 3 / Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-c40o",
+          "method": "ReAct",
+          "model": "Claude-4.0-Opus",
+          "score": 28.14,
+          "date": "2025-09-15",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-grok4f",
+          "method": "ReAct",
+          "model": "Grok-4-Fast",
+          "score": 27.27,
+          "date": "2025-09-25",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-fast",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-o3m",
+          "method": "ReAct",
+          "model": "o3-Medium",
+          "score": 26.41,
+          "date": "2025-08-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Paper Table 3 / Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-o4mm",
+          "method": "ReAct",
+          "model": "o4-mini-Medium",
+          "score": 25.97,
+          "date": "2025-08-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Paper Table 3 / Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": "o4-mini",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-glm46",
+          "method": "ReAct",
+          "model": "GLM-4.6",
+          "score": 25.97,
+          "date": "2025-10-05",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-4-6",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-glm45",
+          "method": "ReAct",
+          "model": "GLM-4.5",
+          "score": 24.68,
+          "date": "2025-08-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Paper Table 3 / Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-4-5",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-c37s",
+          "method": "ReAct",
+          "model": "Claude-3.7-Sonnet",
+          "score": 24.24,
+          "date": "2025-08-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Paper Table 3 / Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-qwen3coder",
+          "method": "ReAct",
+          "model": "Qwen3-Coder-480B-A35B-Instruct",
+          "score": 22.94,
+          "date": "2025-09-15",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-coder",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-gem25p",
+          "method": "ReAct",
+          "model": "Gemini-2.5-Pro",
+          "score": 22.08,
+          "date": "2025-08-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Paper Table 3 / Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-ds31",
+          "method": "ReAct",
+          "model": "DeepSeek-V3.1",
+          "score": 22.08,
+          "date": "2025-09-15",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v3-1",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-gpt41",
+          "method": "ReAct",
+          "model": "GPT-4.1",
+          "score": 18.18,
+          "date": "2025-08-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Paper Table 3 / Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-1",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-re-gpt4o",
+          "method": "ReAct",
+          "model": "GPT-4o-2024-08-06",
+          "score": 15.58,
+          "date": "2025-08-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Paper Table 3 / Leaderboard Table 1 (ReAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "ReAct"
+        }
+      ]
+    },
+    {
+      "track_id": "live-agent-framework-sr",
+      "primary": false,
+      "label": {
+        "zh": "官方实时榜单 · 企业 Agent 框架轨总成功率 (%)",
+        "en": "Official Live · Enterprise Agent Framework Track (%)"
+      },
+      "task": "Comparing commercial/enterprise agent harnesses (OpenAI Agent SDK, Cursor Agent, HarmonyReAct) on identical MCP-Universe tasks.",
+      "split": "All 231 tasks (Agent Framework track)",
+      "protocol_version": "MCP-Universe Official Leaderboard · Table 3 (Agent Frameworks)",
+      "metric": {
+        "id": "mcpu-agent-sr",
+        "family": "task-success",
+        "label": "Agent Framework Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方榜单表 3（企业 Agent 框架对比）。",
+        "en": "Official Leaderboard Table 3 (Enterprise Agent Framework comparison)."
+      },
+      "comparability_notes": {
+        "zh": "耦合特定商业/开源 Agent 编排脚手架，与裸模型轨道分列。",
+        "en": "Couples model weights with specific enterprise harnesses; kept separate from raw LLM tracks."
+      },
+      "entries": [
+        {
+          "id": "mcpu-ag-react-gpt5m",
+          "method": "ReAct",
+          "model": "GPT-5-Medium",
+          "score": 43.72,
+          "date": "2025-08-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 3 (Agent)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "ReAct"
+        },
+        {
+          "id": "mcpu-ag-oaisdk-o3",
+          "method": "OpenAI Agent SDK",
+          "model": "o3-Medium",
+          "score": 31.6,
+          "date": "2025-08-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 3 (Agent)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "OpenAI Agent SDK"
+        },
+        {
+          "id": "mcpu-ag-harm-120b",
+          "method": "HarmonyReAct",
+          "model": "GPT-OSS-120B",
+          "score": 31.17,
+          "date": "2025-09-15",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 3 (Agent)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-oss-120b",
+          "method_name": "HarmonyReAct"
+        },
+        {
+          "id": "mcpu-ag-cursor-c40st",
+          "method": "Cursor Agent 1.4.5",
+          "model": "Claude-4.0-Sonnet-Thinking",
+          "score": 26.41,
+          "date": "2025-08-20",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 3 (Agent)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Cursor Agent 1.4.5"
+        },
+        {
+          "id": "mcpu-ag-harm-20b",
+          "method": "HarmonyReAct",
+          "model": "GPT-OSS-20B",
+          "score": 24.24,
+          "date": "2025-09-15",
+          "source": "https://mcp-universe.github.io/",
+          "source_locator": "Leaderboard Table 3 (Agent)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-oss-20b",
+          "method_name": "HarmonyReAct"
+        }
+      ]
+    }
+  ]
+}

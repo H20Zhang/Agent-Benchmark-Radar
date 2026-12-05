@@ -1,0 +1,295 @@
+{
+  "benchmark_id": "swe-lancer",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-15",
+  "extraction_source": "benchmark-paper-tables-1-and-11",
+  "comparability_notes": {
+    "zh": "提取自 SWE-Lancer 论文 v4 表 1 与附录表 11。主轨道聚焦公开发布的 IC SWE (Diamond)（237 项端到端编码实现，启用 User Tool，Pass@1）；SWE Manager (Diamond)（265 项方案评审）与 Full 完整集（1,488 项 $1M）分别保留在独立辅助轨道，绝不混排编码与管理选择题分数。",
+    "en": "Extracted verbatim from SWE-Lancer v4 Tables 1 & 11. Primary track captures public IC SWE (Diamond, 237 E2E coding tasks, User Tool enabled, Pass@1); SWE Manager (Diamond, 265 proposal-selection tasks) and Full Combined (1,488 tasks, $1M) are separated onto secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "swelancer-ic-swe-diamond-pass1",
+      "primary": true,
+      "label": {
+        "zh": "IC SWE (Diamond, 237 题) · 端到端编码 Pass@1（%）",
+        "en": "IC SWE (Diamond, 237 tasks) · E2E Coding Pass@1 (%)"
+      },
+      "task": "Individual Contributor full-stack software engineering implementation on 237 triple-verified Expensify Upwork tasks ($236.3k total), graded via Playwright E2E tests.",
+      "split": "IC SWE Diamond (237 tasks, User Tool enabled, Pass@1)",
+      "protocol_version": "arXiv:2502.12115v4 · Tables 1 & 11",
+      "metric": {
+        "id": "ic-swe-pass1",
+        "family": "pass@k",
+        "label": "IC SWE Diamond Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "论文表 1 与表 11，IC SWE (Diamond) 237 题，无联网 Docker 容器，启用 Playwright User Tool，单次尝试 Pass@1。",
+        "en": "Paper Tables 1 & 11 on IC SWE (Diamond, 237 tasks) inside offline Docker containers with Playwright User Tool enabled, Pass@1."
+      },
+      "entries": [
+        {
+          "id": "swel-ic-claude35",
+          "method": "SWE-Lancer Scaffold + Claude 3.5 Sonnet",
+          "model": "Claude 3.5 Sonnet",
+          "score": 26.2,
+          "date": "2025-02-17",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 1 ($58k / $236k)",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "SWE-Lancer Scaffold",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "swel-ic-o1-high",
+          "method": "SWE-Lancer Scaffold + o1 (High)",
+          "model": "o1",
+          "score": 16.5,
+          "date": "2025-02-17",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 1 ($29k / $236k)",
+          "model_id": "o1",
+          "method_name": "SWE-Lancer Scaffold + (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "swel-ic-o1-med",
+          "method": "SWE-Lancer Scaffold + o1 (Medium)",
+          "model": "o1",
+          "score": 15.6,
+          "date": "2025-02-17",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 1 ($24k / $236k)",
+          "model_id": "o1",
+          "method_name": "SWE-Lancer Scaffold + (Medium)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "swel-ic-o1-low",
+          "method": "SWE-Lancer Scaffold + o1 (Low)",
+          "model": "o1",
+          "score": 9.3,
+          "date": "2025-02-17",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 1 ($16k / $236k)",
+          "model_id": "o1",
+          "method_name": "SWE-Lancer Scaffold + (Low)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "swel-ic-gpt4o",
+          "method": "SWE-Lancer Scaffold + GPT-4o",
+          "model": "GPT-4o",
+          "score": 8.0,
+          "date": "2025-02-17",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 1 ($14k / $236k)",
+          "model_id": "gpt-4o",
+          "method_name": "SWE-Lancer Scaffold",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "swel-ic-llama33",
+          "method": "SWE-Lancer Scaffold + Llama 3.3 70B",
+          "model": "Llama 3.3 70B",
+          "score": 4.6,
+          "date": "2025-05-29",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 11 ($5k / $236k)",
+          "model_id": "llama-3-3-70b",
+          "method_name": "SWE-Lancer Scaffold",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "swel-ic-deepseek-r1",
+          "method": "SWE-Lancer Scaffold + DeepSeek-R1",
+          "model": "DeepSeek-R1",
+          "score": 3.8,
+          "date": "2025-05-29",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 11 ($4k / $236k)",
+          "model_id": "deepseek-r1",
+          "method_name": "SWE-Lancer Scaffold",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "swelancer-manager-diamond-pass1",
+      "primary": false,
+      "label": {
+        "zh": "SWE Manager (Diamond, 265 题) · 方案评审 Pass@1（%）",
+        "en": "SWE Manager (Diamond, 265 tasks) · Proposal Selection Pass@1 (%)"
+      },
+      "task": "Technical-lead proposal review selecting the winning engineering design among real Upwork proposals across 265 Diamond tasks ($264.5k).",
+      "split": "SWE Manager Diamond (265 tasks, Pass@1)",
+      "protocol_version": "arXiv:2502.12115v4 · Tables 1 & 11",
+      "metric": {
+        "id": "swe-manager-pass1",
+        "family": "pass@k",
+        "label": "SWE Manager Diamond Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "swel-mgr-claude35",
+          "method": "SWE-Lancer Manager + Claude 3.5 Sonnet",
+          "model": "Claude 3.5 Sonnet",
+          "score": 44.9,
+          "date": "2025-02-17",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 1 ($150k / $265k)",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "SWE-Lancer Manager",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "swel-mgr-o1-high",
+          "method": "SWE-Lancer Manager + o1 (High)",
+          "model": "o1",
+          "score": 41.5,
+          "date": "2025-02-17",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 1 ($137k / $265k)",
+          "model_id": "o1",
+          "method_name": "SWE-Lancer Manager + (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "swel-mgr-deepseek-r1",
+          "method": "SWE-Lancer Manager + DeepSeek-R1",
+          "model": "DeepSeek-R1",
+          "score": 40.4,
+          "date": "2025-05-29",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 11 ($121k / $265k)",
+          "model_id": "deepseek-r1",
+          "method_name": "SWE-Lancer Manager",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "swel-mgr-llama33",
+          "method": "SWE-Lancer Manager + Llama 3.3 70B",
+          "model": "Llama 3.3 70B",
+          "score": 40.4,
+          "date": "2025-05-29",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 11 ($120k / $265k)",
+          "model_id": "llama-3-3-70b",
+          "method_name": "SWE-Lancer Manager",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "swel-mgr-gpt4o",
+          "method": "SWE-Lancer Manager + GPT-4o",
+          "model": "GPT-4o",
+          "score": 37.0,
+          "date": "2025-02-17",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 1 ($125k / $265k)",
+          "model_id": "gpt-4o",
+          "method_name": "SWE-Lancer Manager",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "swelancer-full-combined-pass1",
+      "primary": false,
+      "label": {
+        "zh": "SWE-Lancer Full 完整集（1,488 题，$1M）· 综合 Pass@1（%）",
+        "en": "SWE-Lancer Full Combined (1,488 tasks, $1M) · Overall Pass@1 (%)"
+      },
+      "task": "Combined pass@1 across all 764 IC SWE + 724 SWE Manager tasks worth $1,000,000.",
+      "split": "Full Set (1,488 tasks, $1M total)",
+      "protocol_version": "arXiv:2502.12115v4 · Tables 1 & 11",
+      "metric": {
+        "id": "full-combined-pass1",
+        "family": "pass@k",
+        "label": "Full Combined Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "swel-full-claude35",
+          "method": "SWE-Lancer Full + Claude 3.5 Sonnet",
+          "model": "Claude 3.5 Sonnet",
+          "score": 33.7,
+          "date": "2025-02-17",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 1 ($403k / $1M)",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "SWE-Lancer Full",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "swel-full-o1-high",
+          "method": "SWE-Lancer Full + o1 (High)",
+          "model": "o1",
+          "score": 32.9,
+          "date": "2025-02-17",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 1 ($380k / $1M)",
+          "model_id": "o1",
+          "method_name": "SWE-Lancer Full + (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "swel-full-deepseek-r1",
+          "method": "SWE-Lancer Full + DeepSeek-R1",
+          "model": "DeepSeek-R1",
+          "score": 25.4,
+          "date": "2025-05-29",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 11 ($293k / $1M)",
+          "model_id": "deepseek-r1",
+          "method_name": "SWE-Lancer Full",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "swel-full-llama33",
+          "method": "SWE-Lancer Full + Llama 3.3 70B",
+          "model": "Llama 3.3 70B",
+          "score": 24.5,
+          "date": "2025-05-29",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 11 ($277k / $1M)",
+          "model_id": "llama-3-3-70b",
+          "method_name": "SWE-Lancer Full",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "swel-full-gpt4o",
+          "method": "SWE-Lancer Full + GPT-4o",
+          "model": "GPT-4o",
+          "score": 23.3,
+          "date": "2025-02-17",
+          "source": "https://arxiv.org/html/2502.12115v4",
+          "source_locator": "Table 1 ($304k / $1M)",
+          "model_id": "gpt-4o",
+          "method_name": "SWE-Lancer Full",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

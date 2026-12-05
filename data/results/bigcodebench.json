@@ -1,0 +1,439 @@
+{
+  "benchmark_id": "bigcodebench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-16",
+  "extraction_source": "bigcodebench-official-results-json",
+  "comparability_notes": {
+    "zh": "提取自官方 bigcode-bench.github.io/results.json 与 results-hard.json。主轨道记录 Full Complete（1,140 题，校准贪婪 Pass@1），Full Instruct（1,140 题）、Hard Complete（148 题）与 Hard Instruct（148 题）分别保留在独立辅助轨道。",
+    "en": "Extracted verbatim from official bigcode-bench.github.io/results.json and results-hard.json. Primary track captures Full Complete (1,140 tasks, calibrated greedy Pass@1); Full Instruct, Hard Complete (148), and Hard Instruct (148) are kept on separate secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "bcb-full-complete-pass1",
+      "primary": true,
+      "label": {
+        "zh": "Full Complete（1,140 题）· 校准 Pass@1（%）",
+        "en": "Full Complete (1,140 tasks) · Calibrated Pass@1 (%)"
+      },
+      "task": "Docstring-conditioned multi-library Python synthesis across all 1,140 BigCodeBench tasks.",
+      "split": "Full Complete (1,140 tasks, calibrated greedy Pass@1)",
+      "protocol_version": "bigcode-bench.github.io/results.json (v0.1.1+)",
+      "metric": {
+        "id": "bcb-complete-pass1",
+        "family": "pass@k",
+        "label": "Complete Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方 bigcode-bench.github.io/results.json，1,140 题 Full Complete 校准贪婪 Pass@1。",
+        "en": "Official bigcode-bench.github.io/results.json across all 1,140 Full Complete tasks (calibrated greedy Pass@1)."
+      },
+      "entries": [
+        {
+          "id": "bcb-fc-gemini-exp-1206",
+          "method": "Gemini-Exp-1206",
+          "model": "Gemini-Exp-1206",
+          "score": 62.4,
+          "date": "2024-12-06",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results.json (Full Complete)",
+          "model_id": "gemini-exp-1206",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-fc-deepseek-v3",
+          "method": "DeepSeek-V3",
+          "model": "DeepSeek-V3",
+          "score": 62.2,
+          "date": "2024-12-26",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results.json (Full Complete)",
+          "model_id": "deepseek-v3",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-fc-llama4-maverick",
+          "method": "Llama-4-Maverick",
+          "model": "Llama-4-Maverick",
+          "score": 61.4,
+          "date": "2025-04-05",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results.json (Full Complete)",
+          "model_id": "llama-4-maverick",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-fc-gpt4o",
+          "method": "GPT-4o-2024-05-13",
+          "model": "GPT-4o",
+          "score": 61.1,
+          "date": "2024-05-13",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results.json (Full Complete)",
+          "model_id": "gpt-4o",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-fc-gemini20-flash",
+          "method": "Gemini-2.0-Flash-Exp",
+          "model": "Gemini 2.0 Flash",
+          "score": 59.9,
+          "date": "2025-02-05",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results.json (Full Complete)",
+          "model_id": "gemini-2-0-flash",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-fc-dscoder-v2",
+          "method": "DeepSeek-Coder-V2-Instruct",
+          "model": "DeepSeek-Coder-V2-Instruct",
+          "score": 59.7,
+          "date": "2024-06-17",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results.json (Full Complete)",
+          "model_id": "deepseek-coder-v2",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-fc-claude35-haiku",
+          "method": "Claude 3.5 Haiku-20241022",
+          "model": "Claude 3.5 Haiku",
+          "score": 59.0,
+          "date": "2024-10-22",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results.json (Full Complete)",
+          "model_id": "claude-3-5-haiku",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-fc-claude35-sonnet",
+          "method": "Claude 3.5 Sonnet-20240620",
+          "model": "Claude 3.5 Sonnet",
+          "score": 58.6,
+          "date": "2024-06-20",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results.json (Full Complete)",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-fc-qwen25-coder-32b",
+          "method": "Qwen2.5-Coder-32B-Instruct",
+          "model": "Qwen2.5-Coder-32B-Instruct",
+          "score": 58.0,
+          "date": "2024-09-19",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results.json (Full Complete)",
+          "model_id": "qwen2-5-coder-32b",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "bcb-full-instruct-pass1",
+      "primary": false,
+      "label": {
+        "zh": "Full Instruct（1,140 题）· 校准 Pass@1（%）",
+        "en": "Full Instruct (1,140 tasks) · Calibrated Pass@1 (%)"
+      },
+      "task": "Natural-language instruction-conditioned multi-library Python synthesis across all 1,140 tasks.",
+      "split": "Full Instruct (1,140 tasks, calibrated greedy Pass@1)",
+      "protocol_version": "bigcode-bench.github.io/results.json",
+      "metric": {
+        "id": "bcb-instruct-pass1",
+        "family": "pass@k",
+        "label": "Instruct Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "bcb-fi-gpt4o",
+          "method": "GPT-4o-2024-05-13",
+          "model": "GPT-4o",
+          "score": 51.1,
+          "date": "2024-05-13",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results.json (Full Instruct)",
+          "model_id": "gpt-4o",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-fi-deepseek-v3",
+          "method": "DeepSeek-V3",
+          "model": "DeepSeek-V3",
+          "score": 50.0,
+          "date": "2024-12-26",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results.json (Full Instruct)",
+          "model_id": "deepseek-v3",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-fi-llama4-maverick",
+          "method": "Llama-4-Maverick",
+          "model": "Llama-4-Maverick",
+          "score": 49.7,
+          "date": "2025-04-05",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results.json (Full Instruct)",
+          "model_id": "llama-4-maverick",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-fi-qwen25-coder-32b",
+          "method": "Qwen2.5-Coder-32B-Instruct",
+          "model": "Qwen2.5-Coder-32B-Instruct",
+          "score": 49.0,
+          "date": "2024-09-19",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results.json (Full Instruct)",
+          "model_id": "qwen2-5-coder-32b",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-fi-gpt41-mini",
+          "method": "GPT-4.1-mini-2025-04-14",
+          "model": "GPT-4.1-mini",
+          "score": 48.9,
+          "date": "2025-04-14",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results.json (Full Instruct)",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-fi-claude35-sonnet",
+          "method": "Claude 3.5 Sonnet-20240620",
+          "model": "Claude 3.5 Sonnet",
+          "score": 46.8,
+          "date": "2024-06-20",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results.json (Full Instruct)",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "bcb-hard-complete-pass1",
+      "primary": false,
+      "label": {
+        "zh": "Hard Complete（148 题）· 校准 Pass@1（%）",
+        "en": "Hard Complete (148 tasks) · Calibrated Pass@1 (%)"
+      },
+      "task": "148 hardest multi-library composition tasks in BigCodeBench-Hard (Complete split).",
+      "split": "Hard Complete (148 tasks)",
+      "protocol_version": "bigcode-bench.github.io/results-hard.json",
+      "metric": {
+        "id": "bcb-hard-complete-pass1",
+        "family": "pass@k",
+        "label": "Hard Complete Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "bcb-hc-deepseek-r1",
+          "method": "DeepSeek-R1",
+          "model": "DeepSeek-R1",
+          "score": 40.5,
+          "date": "2025-01-20",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results-hard.json (Hard Complete)",
+          "model_id": "deepseek-r1",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-hc-deepseek-v3",
+          "method": "DeepSeek-V3",
+          "model": "DeepSeek-V3",
+          "score": 40.5,
+          "date": "2024-12-26",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results-hard.json (Hard Complete)",
+          "model_id": "deepseek-v3",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-hc-gemini-exp-1206",
+          "method": "Gemini-Exp-1206",
+          "model": "Gemini-Exp-1206",
+          "score": 40.5,
+          "date": "2024-12-06",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results-hard.json (Hard Complete)",
+          "model_id": "gemini-exp-1206",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-hc-claude37",
+          "method": "Claude 3.7 Sonnet (thinking)",
+          "model": "Claude 3.7 Sonnet",
+          "score": 39.2,
+          "date": "2025-02-19",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results-hard.json (Hard Complete, reasoning=3200)",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "Direct (thinking)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-hc-o1-low",
+          "method": "o1 (low)",
+          "model": "o1",
+          "score": 39.2,
+          "date": "2024-12-17",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results-hard.json (Hard Complete, low reasoning)",
+          "model_id": "o1",
+          "method_name": "Direct (low)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-hc-grok3",
+          "method": "Grok-3",
+          "model": "Grok-3",
+          "score": 39.2,
+          "date": "2025-04-11",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results-hard.json (Hard Complete, Grok-3-Beta)",
+          "model_id": "grok-3",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-hc-o3mini-med",
+          "method": "o3-mini (medium)",
+          "model": "o3-mini",
+          "score": 37.8,
+          "date": "2025-01-31",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results-hard.json (Hard Complete)",
+          "model_id": "o3-mini",
+          "method_name": "Direct (medium)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "bcb-hard-instruct-pass1",
+      "primary": false,
+      "label": {
+        "zh": "Hard Instruct（148 题）· 校准 Pass@1（%）",
+        "en": "Hard Instruct (148 tasks) · Calibrated Pass@1 (%)"
+      },
+      "task": "148 hardest multi-library tasks under conversational natural-language instructions.",
+      "split": "Hard Instruct (148 tasks)",
+      "protocol_version": "bigcode-bench.github.io/results-hard.json",
+      "metric": {
+        "id": "bcb-hard-instruct-pass1",
+        "family": "pass@k",
+        "label": "Hard Instruct Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "bcb-hi-o3mini-med",
+          "method": "o3-mini (medium)",
+          "model": "o3-mini",
+          "score": 33.1,
+          "date": "2025-01-31",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results-hard.json (Hard Instruct)",
+          "model_id": "o3-mini",
+          "method_name": "Direct (medium)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-hi-o1-high",
+          "method": "o1 (high)",
+          "model": "o1",
+          "score": 32.4,
+          "date": "2024-12-17",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results-hard.json (Hard Instruct, high reasoning)",
+          "model_id": "o1",
+          "method_name": "Direct (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-hi-claude37",
+          "method": "Claude 3.7 Sonnet (thinking)",
+          "model": "Claude 3.7 Sonnet",
+          "score": 32.4,
+          "date": "2025-02-19",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results-hard.json (Hard Instruct, reasoning=3200)",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "Direct (thinking)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-hi-gpt41",
+          "method": "GPT-4.1-2025-04-14",
+          "model": "GPT-4.1",
+          "score": 31.8,
+          "date": "2025-04-14",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results-hard.json (Hard Instruct)",
+          "model_id": "gpt-4-1",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "bcb-hi-deepseek-r1",
+          "method": "DeepSeek-R1",
+          "model": "DeepSeek-R1",
+          "score": 29.7,
+          "date": "2025-01-20",
+          "source": "https://bigcode-bench.github.io/",
+          "source_locator": "results-hard.json (Hard Instruct)",
+          "model_id": "deepseek-r1",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

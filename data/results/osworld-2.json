@@ -1,0 +1,315 @@
+{
+  "benchmark_id": "osworld-2",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-19",
+  "extraction_source": "official-leaderboard-and-paper",
+  "comparability_notes": {
+    "zh": "主轨道记录官方实时榜单 v2.1 全集 500 步完全通过率（更新至 2026-12-01）；论文首版 v2026.06.24（表 3）与 v2026.08.08 分别保留在独立历史轨道，严格防止跨版本与跨脚手架混排。",
+    "en": "Primary track records the live official leaderboard v2.1 full-suite 500-step binary completion (updated 2026-12-01); initial paper release v2026.06.24 (Table 3) and v2026.08.08 are kept on separate tracks to enforce strict version comparability."
+  },
+  "tracks": [
+    {
+      "track_id": "v2-1-official-leaderboard-500-step-binary",
+      "primary": true,
+      "label": {
+        "zh": "官方榜单 v2.1（500步）· 完全通过率（%）",
+        "en": "Official Leaderboard v2.1 (500 steps) · Binary Accuracy (%)"
+      },
+      "task": "Evaluates end-to-end binary completion across 108 long-horizon real-world desktop workflows under a 500-step budget.",
+      "split": "Full suite (v2.1, 108 tasks, 500 steps)",
+      "protocol_version": "OSWorld 2.0 v2.1 Official Leaderboard (updated 2026-12-01)",
+      "metric": {
+        "id": "binary-accuracy",
+        "family": "task-success",
+        "label": "Binary Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "OSWorld 2.0 官方实时榜单 v2.1 全集（108 项任务、500 步上限），包含端到端模型与外置多智能体脚手架（NOCA、Sai）。",
+        "en": "OSWorld 2.0 live official leaderboard v2.1 full split (108 tasks, 500-step cap), covering end-to-end models and agent scaffolds (NOCA, Sai)."
+      },
+      "comparability_notes": {
+        "zh": "仅限 v2.1 全集 500 步成绩；注意 NOCA 与 Sai 为外置代理脚手架（agent），与纯端到端模型（e2e）属系统级对比。",
+        "en": "Scoped strictly to v2.1 full-split 500-step submissions; NOCA and Sai are external agent scaffolds rather than pure e2e models."
+      },
+      "entries": [
+        {
+          "id": "noca-claude-opus-5-5-v2-1",
+          "method": "NVIDIA Open Computer Agent (NOCA)",
+          "model": "Claude Opus 5.5",
+          "score": 44.44,
+          "date": "2026-12-01",
+          "source": "https://osworld-v2.xlang.ai",
+          "source_locator": "official-results.json (v2.1, full, 500 steps)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "NVIDIA Open Computer Agent (NOCA)"
+        },
+        {
+          "id": "claude-opus-5-max-v2-1",
+          "method": "Claude Opus 5 (max)",
+          "model": "Claude Opus 5",
+          "score": 44.33,
+          "date": "2026-12-01",
+          "source": "https://osworld-v2.xlang.ai",
+          "source_locator": "official-results.json (v2.1, full, 500 steps)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "sai-claude-opus-5-v2-1",
+          "method": "Sai (max)",
+          "model": "Claude Opus 5",
+          "score": 41.67,
+          "date": "2026-12-01",
+          "source": "https://osworld-v2.xlang.ai",
+          "source_locator": "official-results.json (v2.1, full, 500 steps)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5",
+          "method_name": "Sai (max)"
+        },
+        {
+          "id": "musespark-1-3-max-v2-1",
+          "method": "MuseSpark 1.3 (max)",
+          "model": "MuseSpark 1.3",
+          "score": 39.25,
+          "date": "2026-12-01",
+          "source": "https://osworld-v2.xlang.ai",
+          "source_locator": "official-results.json (v2.1, full, 500 steps)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "MuseSpark 1.3 (max)"
+        },
+        {
+          "id": "musespark-1-2-xhigh-v2-1",
+          "method": "MuseSpark 1.2 (xhigh)",
+          "model": "MuseSpark 1.2",
+          "score": 15.84,
+          "date": "2026-12-01",
+          "source": "https://osworld-v2.xlang.ai",
+          "source_locator": "official-results.json (v2.1, full, 500 steps)",
+          "source_kind": "official-leaderboard",
+          "model_id": "muse-spark-1-2",
+          "method_name": "Direct (xhigh)"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-v2026-06-24-table3-500-step-binary",
+      "primary": false,
+      "label": {
+        "zh": "论文首版 v2026.06.24（表3，500步）· 完全通过率（%）",
+        "en": "Paper v2026.06.24 (Table 3, 500 steps) · Binary Accuracy (%)"
+      },
+      "task": "Initial release baseline evaluation across 108 long-horizon desktop workflows (v2026.06.24, 500-step budget).",
+      "split": "Full suite (v2026.06.24, 108 tasks, 500 steps)",
+      "protocol_version": "arXiv:2606.29537v1 · Table 3 (v2026.06.24)",
+      "metric": {
+        "id": "binary-accuracy",
+        "family": "task-success",
+        "label": "Binary Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "论文表 3（v2026.06.24，500 步上限）：包含 Batched（批量调用）与 Single（单步调用）两组配置。",
+        "en": "Paper Table 3 (v2026.06.24, 500-step budget): includes both Batched and Single-action tool-use regimes."
+      },
+      "comparability_notes": {
+        "zh": "首版冻结基准协议，不与 v2026.08.08 或 v2.1 混排。",
+        "en": "Frozen initial-release protocol; not directly comparable with v2026.08.08 or v2.1 scores."
+      },
+      "entries": [
+        {
+          "id": "opus-4-8-batched-v1",
+          "method": "Batched (max)",
+          "model": "Claude Opus 4.8",
+          "score": 20.6,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/html/2606.29537v1",
+          "source_locator": "Table 3 (Batched)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Batched (max)"
+        },
+        {
+          "id": "opus-4-8-single-v1",
+          "method": "Single (max)",
+          "model": "Claude Opus 4.8",
+          "score": 18.5,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/html/2606.29537v1",
+          "source_locator": "Table 3 (Single)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Single (max)"
+        },
+        {
+          "id": "opus-4-7-batched-v1",
+          "method": "Batched (max)",
+          "model": "Claude Opus 4.7",
+          "score": 18.2,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/html/2606.29537v1",
+          "source_locator": "Table 3 (Batched)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Batched (max)"
+        },
+        {
+          "id": "opus-4-7-single-v1",
+          "method": "Single (max)",
+          "model": "Claude Opus 4.7",
+          "score": 13.9,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/html/2606.29537v1",
+          "source_locator": "Table 3 (Single)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Single (max)"
+        },
+        {
+          "id": "gpt-5-5-batched-v1",
+          "method": "Batched (xhigh)",
+          "model": "GPT-5.5",
+          "score": 13.0,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/html/2606.29537v1",
+          "source_locator": "Table 3 (Batched)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-5",
+          "method_name": "Batched (xhigh)"
+        },
+        {
+          "id": "sonnet-4-6-single-v1",
+          "method": "Single (max)",
+          "model": "Claude Sonnet 4.6",
+          "score": 8.3,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/html/2606.29537v1",
+          "source_locator": "Table 3 (Single)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Single (max)"
+        },
+        {
+          "id": "minimax-m3-single-v1",
+          "method": "Single (thinking)",
+          "model": "MiniMax M3",
+          "score": 4.6,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/html/2606.29537v1",
+          "source_locator": "Table 3 (Single)",
+          "source_kind": "official-leaderboard",
+          "model_id": "minimax-m3",
+          "method_name": "Single (thinking)"
+        },
+        {
+          "id": "kimi-2-6-single-v1",
+          "method": "Single (thinking)",
+          "model": "Kimi 2.6",
+          "score": 4.6,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/html/2606.29537v1",
+          "source_locator": "Table 3 (Single)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Single (thinking)"
+        },
+        {
+          "id": "qwen-3-7-plus-single-v1",
+          "method": "Single",
+          "model": "Qwen 3.7-Plus",
+          "score": 2.8,
+          "date": "2026-06-28",
+          "source": "https://arxiv.org/html/2606.29537v1",
+          "source_locator": "Table 3 (Single)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Single"
+        }
+      ]
+    },
+    {
+      "track_id": "v2026-08-08-official-leaderboard-500-step-binary",
+      "primary": false,
+      "label": {
+        "zh": "官方榜单 v2026.08.08（500步）· 完全通过率（%）",
+        "en": "Official Leaderboard v2026.08.08 (500 steps) · Binary Accuracy (%)"
+      },
+      "task": "Mid-2026 revision official leaderboard full-suite 500-step binary completion.",
+      "split": "Full suite (v2026.08.08, 108 tasks, 500 steps)",
+      "protocol_version": "OSWorld 2.0 v2026.08.08 Official Leaderboard",
+      "metric": {
+        "id": "binary-accuracy",
+        "family": "task-success",
+        "label": "Binary Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方榜单 v2026.08.08 全集 500 步上限。",
+        "en": "Official leaderboard v2026.08.08 full split at 500-step budget."
+      },
+      "comparability_notes": {
+        "zh": "v2026.08.08 独立版本轨道。",
+        "en": "Separate v2026.08.08 version track."
+      },
+      "entries": [
+        {
+          "id": "claude-opus-5-max-v0808",
+          "method": "Claude Opus 5 (max)",
+          "model": "Claude Opus 5",
+          "score": 31.43,
+          "date": "2026-08-08",
+          "source": "https://osworld-v2.xlang.ai",
+          "source_locator": "official-results.json (v2026.08.08, full, 500 steps)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "gpt-5-6-sol-max-v0808",
+          "method": "GPT-5.6 Sol (max)",
+          "model": "GPT-5.6 Sol",
+          "score": 27.34,
+          "date": "2026-08-08",
+          "source": "https://osworld-v2.xlang.ai",
+          "source_locator": "official-results.json (v2026.08.08, full, 500 steps)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "minimax-m3-1-flash-v0808",
+          "method": "MiniMax M3.1 Flash (adaptive)",
+          "model": "MiniMax M3.1 Flash",
+          "score": 26.85,
+          "date": "2026-12-01",
+          "source": "https://osworld-v2.xlang.ai",
+          "source_locator": "official-results.json (v2026.08.08, full, 500 steps)",
+          "source_kind": "official-leaderboard",
+          "model_id": "minimax-m3-1-flash",
+          "method_name": "adaptive"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "benchmark_id": "webarena",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "quarterly",
+  "next_sota_check_at": "2027-03-15",
+  "sota_check_override": "quarterly",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "主轨道提取自 WebArena 官方 Google Sheet 实时排行榜（812 题全集，2026-12-05 核验），已突破 80% 饱和线但作为经典活跃榜单保留 quarterly 复核；BrowserGym 标准化通用脚手架轨道与 ICLR 2024 原文表 2 轨道分别隔离保留。",
+    "en": "Primary track extracts the official WebArena Google Sheet live leaderboard (all 812 tasks, verified 2026-12-05; crossed 80% saturation with quarterly iconic-board override). Standardized BrowserGym generic-scaffold runs and ICLR 2024 Table 2 baselines are separated onto secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "official-leaderboard-812-sr",
+      "primary": true,
+      "label": {
+        "zh": "官方实时排行榜（812 题）· 任务成功率（%）",
+        "en": "Official Live Leaderboard (812 Tasks) · Success Rate (%)"
+      },
+      "task": "End-to-end functional task completion across 812 self-hosted multi-site WebArena tasks.",
+      "split": "Full 812 tasks",
+      "protocol_version": "Official WebArena Google Sheet (2026-12-05)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "WebArena 官方社区排行榜 812 题全集；涵盖不同代理框架、多模态输入及代码/API 混合脚手架（系统级对比）。",
+        "en": "Official WebArena community leaderboard over all 812 tasks; spans diverse agent scaffolds, multimodal inputs, and code/API hybrids (system-level comparison)."
+      },
+      "comparability_notes": {
+        "zh": "系统级榜单：Narada AI Code、Claude Code + GBOX MCP 等允许代码/工具增强，与纯浏览器通用框架（见 BrowserGym 轨道）协议不同。",
+        "en": "System-level board: Narada AI Code and Claude Code + GBOX MCP include code/MCP tool augmentation and are not directly comparable to browser-only generic scaffolds."
+      },
+      "entries": [
+        {
+          "id": "narada-ai-code",
+          "method": "Narada AI Code",
+          "model": "Narada AI Code",
+          "score": 86.1,
+          "date": "2026-09-01",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?usp=sharing",
+          "source_locator": "WebArena sheet (Row 2)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Narada AI Code"
+        },
+        {
+          "id": "webtactix-deepseek-v3-2",
+          "method": "WebTactix",
+          "model": "DeepSeek-V3.2",
+          "score": 74.3,
+          "date": "2026-02-01",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?usp=sharing",
+          "source_locator": "WebArena sheet (Row 3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v3-2",
+          "method_name": "WebTactix"
+        },
+        {
+          "id": "opagent",
+          "method": "OpAgent",
+          "model": "OpAgent",
+          "score": 71.6,
+          "date": "2026-01-01",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?usp=sharing",
+          "source_locator": "WebArena sheet (Row 4)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "OpAgent"
+        },
+        {
+          "id": "colorbrowseragent",
+          "method": "ColorBrowserAgent",
+          "model": "ColorBrowserAgent",
+          "score": 71.2,
+          "date": "2025-12-01",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?usp=sharing",
+          "source_locator": "WebArena sheet (Row 5)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "ColorBrowserAgent"
+        },
+        {
+          "id": "claude-code-gbox-mcp",
+          "method": "Claude Code + GBOX MCP",
+          "model": "Claude Code",
+          "score": 68.0,
+          "date": "2025-10-25",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?usp=sharing",
+          "source_locator": "WebArena sheet (Row 6)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Claude Code + GBOX MCP"
+        },
+        {
+          "id": "deepsky-agent",
+          "method": "DeepSky Agent",
+          "model": "DeepSky Agent",
+          "score": 66.9,
+          "date": "2025-09-01",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?usp=sharing",
+          "source_locator": "WebArena sheet (Row 7)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "DeepSky Agent"
+        },
+        {
+          "id": "ibm-cuga",
+          "method": "IBM CUGA",
+          "model": "IBM CUGA",
+          "score": 61.7,
+          "date": "2025-02-17",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?usp=sharing",
+          "source_locator": "WebArena sheet (Row 9)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "IBM CUGA"
+        },
+        {
+          "id": "openai-operator",
+          "method": "OpenAI Operator",
+          "model": "OpenAI CUA",
+          "score": 58.1,
+          "date": "2025-01-01",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?usp=sharing",
+          "source_locator": "WebArena sheet (Row 10)",
+          "source_kind": "official-leaderboard",
+          "model_id": "openai-cua",
+          "method_name": "OpenAI Operator"
+        },
+        {
+          "id": "weboperator-gpt-4o",
+          "method": "WebOperator",
+          "model": "GPT-4o",
+          "score": 54.6,
+          "date": "2025-12-01",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?usp=sharing",
+          "source_locator": "WebArena sheet (Row 13)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "WebOperator"
+        },
+        {
+          "id": "a3-qwen3-5-9b-wa",
+          "method": "A3",
+          "model": "Qwen3.5-9B",
+          "score": 42.1,
+          "date": "2026-04-01",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?usp=sharing",
+          "source_locator": "WebArena sheet (Row 18)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-5-9b",
+          "method_name": "A3"
+        },
+        {
+          "id": "gpt-4-0613-release",
+          "method": "WebArena CoT (no UA hint)",
+          "model": "GPT-4",
+          "score": 14.41,
+          "date": "2023-07-25",
+          "source": "https://arxiv.org/html/2307.13854",
+          "source_locator": "Table 2 (GPT-4 CoT, no UA hint)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4",
+          "method_name": "WebArena CoT (no UA hint)"
+        }
+      ]
+    },
+    {
+      "track_id": "browsergym-standardized-812-sr",
+      "primary": false,
+      "label": {
+        "zh": "BrowserGym 统一通用脚手架 · 成功率（%）",
+        "en": "BrowserGym Standardized Generic Scaffold · Success Rate (%)"
+      },
+      "task": "Controlled browser-only generalist evaluation on 812 WebArena tasks inside BrowserGym.",
+      "split": "Full 812 tasks (BrowserGym harness)",
+      "protocol_version": "ServiceNow/browsergym-leaderboard (2026-12-05)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "BrowserGym 统一浏览器脚手架，不含站点专用规则或代码执行工具。",
+        "en": "Unified BrowserGym browser-only harness without site-specific rules or code execution tools."
+      },
+      "comparability_notes": {
+        "zh": "受控通用浏览器轨道，与开放社区榜单严格分离。",
+        "en": "Controlled generic-browser track separated from the open community leaderboard."
+      },
+      "entries": [
+        {
+          "id": "bg-claude-3-7-sonnet",
+          "method": "GenericAgent",
+          "model": "Claude 3.7 Sonnet",
+          "score": 44.6,
+          "date": "2025-08-07",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-Claude-3.7-Sonnet/webarena.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "bg-a3-qwen3-5-9b",
+          "method": "A3",
+          "model": "Qwen3.5-9B",
+          "score": 42.1,
+          "date": "2026-03-10",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/A3-Qwen3.5-9B/webarena.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-5-9b",
+          "method_name": "A3"
+        },
+        {
+          "id": "bg-claude-3-5-sonnet",
+          "method": "GenericAgent",
+          "model": "Claude 3.5 Sonnet",
+          "score": 36.2,
+          "date": "2024-11-29",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-Claude-3.5-Sonnet/webarena.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "bg-gpt-4o",
+          "method": "GenericAgent",
+          "model": "GPT-4o",
+          "score": 31.4,
+          "date": "2024-11-29",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-GPT-4o/webarena.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "bg-gpt-4-1-mini",
+          "method": "GenericAgent",
+          "model": "GPT-4.1-mini",
+          "score": 30.7,
+          "date": "2025-08-07",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-GPT-4.1-Mini/webarena.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "bg-o1-mini",
+          "method": "GenericAgent",
+          "model": "o1-mini",
+          "score": 28.6,
+          "date": "2024-11-30",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-GPT-o1-mini/webarena.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "o1-mini",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "bg-llama-3-1-405b",
+          "method": "GenericAgent",
+          "model": "Llama 3.1 405B",
+          "score": 24.0,
+          "date": "2024-12-01",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-Llama-3.1-405b/webarena.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "llama-3-1-405b",
+          "method_name": "GenericAgent"
+        }
+      ]
+    }
+  ]
+}

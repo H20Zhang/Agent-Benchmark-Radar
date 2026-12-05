@@ -1,0 +1,259 @@
+{
+  "benchmark_id": "aider-polyglot",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "aider-official-polyglot-leaderboard-yml",
+  "comparability_notes": {
+    "zh": "提取自官方 Aider-AI/aider 仓库 polyglot_leaderboard.yml（69 条单/双模型记录）。主轨道严格筛选单模型记录的 2-try pass_rate_2（剔除 o3+gpt-4.1 等双模型 architect 组合以保持单模型口径）；2024-12 首版基线保留在独立辅助轨道。",
+    "en": "Extracted verbatim from official Aider-AI/aider polyglot_leaderboard.yml. Primary track restricts to single-model 2-try pass_rate_2 scores (excluding two-model architect pairs like o3+gpt-4.1); Dec 2024 launch baselines are kept on a secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "aider-polyglot-single-model-pass2",
+      "primary": true,
+      "label": {
+        "zh": "官方单模型榜单（225 题，2 次尝试）· Pass Rate 2（%）",
+        "en": "Official Single-Model Leaderboard (225 tasks, 2 tries) · Pass Rate 2 (%)"
+      },
+      "task": "Two-attempt multilingual code editing across 225 hardest Exercism problems in C++, Go, Java, JavaScript, Python, and Rust.",
+      "split": "Full 225-problem polyglot suite (single-model runs, pass_rate_2)",
+      "protocol_version": "aider.chat polyglot_leaderboard.yml",
+      "metric": {
+        "id": "pass-rate-2",
+        "family": "task-success",
+        "label": "Pass Rate 2 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方 polyglot_leaderboard.yml 单模型记录（225 题，含测试报错后第二次修复机会，模型采用各自适配的 diff/diff-fenced 编辑格式）。",
+        "en": "Official polyglot_leaderboard.yml single-model runs on 225 tasks (up to 2 attempts with test feedback, using each model's matched diff/diff-fenced edit format)."
+      },
+      "entries": [
+        {
+          "id": "ap-gpt5-high",
+          "method": "Aider (diff) + GPT-5 (high)",
+          "model": "GPT-5",
+          "score": 88.0,
+          "date": "2025-08-23",
+          "source": "https://aider.chat/docs/leaderboards/",
+          "source_locator": "polyglot_leaderboard.yml (pass_rate_2, $29.08)",
+          "model_id": "gpt-5",
+          "method_name": "Aider (diff) + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ap-gpt5-med",
+          "method": "Aider (diff) + GPT-5 (medium)",
+          "model": "GPT-5",
+          "score": 86.7,
+          "date": "2025-08-25",
+          "source": "https://aider.chat/docs/leaderboards/",
+          "source_locator": "polyglot_leaderboard.yml (pass_rate_2, $17.69)",
+          "model_id": "gpt-5",
+          "method_name": "Aider (diff) + (medium)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ap-o3pro-high",
+          "method": "Aider (diff) + o3-pro (high)",
+          "model": "o3-pro",
+          "score": 84.9,
+          "date": "2025-06-28",
+          "source": "https://aider.chat/docs/leaderboards/",
+          "source_locator": "polyglot_leaderboard.yml (pass_rate_2, $146.32)",
+          "model_id": "o3-pro",
+          "method_name": "Aider (diff) + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ap-gem25pro-0605",
+          "method": "Aider (diff-fenced) + Gemini 2.5 Pro (32k think)",
+          "model": "Gemini 2.5 Pro",
+          "score": 83.1,
+          "date": "2025-06-06",
+          "source": "https://aider.chat/docs/leaderboards/",
+          "source_locator": "polyglot_leaderboard.yml (06-05, pass_rate_2, $49.88)",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Aider (diff-fenced) + (32k think)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ap-o3-high",
+          "method": "Aider (diff) + o3 (high)",
+          "model": "o3",
+          "score": 81.3,
+          "date": "2025-06-25",
+          "source": "https://aider.chat/docs/leaderboards/",
+          "source_locator": "polyglot_leaderboard.yml (pass_rate_2, $21.23)",
+          "model_id": "o3",
+          "method_name": "Aider (diff) + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ap-grok4-high",
+          "method": "Aider (diff) + Grok-4 (high)",
+          "model": "Grok-4",
+          "score": 79.6,
+          "date": "2025-07-11",
+          "source": "https://aider.chat/docs/leaderboards/",
+          "source_locator": "polyglot_leaderboard.yml (pass_rate_2, $59.62)",
+          "model_id": "grok-4",
+          "method_name": "Aider (diff) + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ap-deepseek-v32",
+          "method": "Aider (diff) + DeepSeek-V3.2-Exp (Reasoner)",
+          "model": "DeepSeek-V3.2",
+          "score": 74.2,
+          "date": "2025-10-03",
+          "source": "https://aider.chat/docs/leaderboards/",
+          "source_locator": "polyglot_leaderboard.yml (pass_rate_2, $1.30)",
+          "model_id": "deepseek-v3-2",
+          "method_name": "Aider (diff) + (Reasoner)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ap-o4mini-high",
+          "method": "Aider (diff) + o4-mini (high)",
+          "model": "o4-mini",
+          "score": 72.0,
+          "date": "2025-04-16",
+          "source": "https://aider.chat/docs/leaderboards/",
+          "source_locator": "polyglot_leaderboard.yml (pass_rate_2, $19.64)",
+          "model_id": "o4-mini",
+          "method_name": "Aider (diff) + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ap-claude-opus4",
+          "method": "Aider (diff) + Claude Opus 4 (32k think)",
+          "model": "Claude Opus 4",
+          "score": 72.0,
+          "date": "2025-05-25",
+          "source": "https://aider.chat/docs/leaderboards/",
+          "source_locator": "polyglot_leaderboard.yml (pass_rate_2, $65.75)",
+          "model_id": "claude-opus-4",
+          "method_name": "Aider (diff) + (32k think)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "aider-polyglot-launch-2024",
+      "primary": false,
+      "label": {
+        "zh": "首版基线（2024-12，225 题）· Pass Rate 2（%）",
+        "en": "Launch Baselines (Dec 2024, 225 tasks) · Pass Rate 2 (%)"
+      },
+      "task": "Initial Dec 21, 2024 launch snapshot across 10 baseline models.",
+      "split": "Full 225-problem polyglot suite (Dec 2024 launch)",
+      "protocol_version": "aider.chat/2024/12/21/polyglot.html",
+      "metric": {
+        "id": "launch-pass-rate-2",
+        "family": "task-success",
+        "label": "Launch Pass Rate 2 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "ap-init-o1",
+          "method": "Aider (diff) + o1 (high)",
+          "model": "o1",
+          "score": 61.7,
+          "date": "2024-12-21",
+          "source": "https://aider.chat/2024/12/21/polyglot.html",
+          "source_locator": "Results table",
+          "model_id": "o1",
+          "method_name": "Aider (diff) + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ap-init-c35s",
+          "method": "Aider (diff) + Claude 3.5 Sonnet",
+          "model": "Claude 3.5 Sonnet",
+          "score": 45.3,
+          "date": "2024-12-21",
+          "source": "https://aider.chat/2024/12/21/polyglot.html",
+          "source_locator": "Results table",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Aider (diff)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ap-init-gem1206",
+          "method": "Aider (whole) + Gemini-Exp-1206",
+          "model": "Gemini-Exp-1206",
+          "score": 38.2,
+          "date": "2024-12-21",
+          "source": "https://aider.chat/2024/12/21/polyglot.html",
+          "source_locator": "Results table",
+          "model_id": "gemini-exp-1206",
+          "method_name": "Aider (whole)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ap-init-o1mini",
+          "method": "Aider (whole) + o1-mini",
+          "model": "o1-mini",
+          "score": 32.9,
+          "date": "2024-12-21",
+          "source": "https://aider.chat/2024/12/21/polyglot.html",
+          "source_locator": "Results table",
+          "model_id": "o1-mini",
+          "method_name": "Aider (whole)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ap-init-ds25",
+          "method": "Aider (diff) + DeepSeek-V2.5",
+          "model": "DeepSeek-V2.5",
+          "score": 17.8,
+          "date": "2024-12-21",
+          "source": "https://aider.chat/2024/12/21/polyglot.html",
+          "source_locator": "Results table",
+          "model_id": "deepseek-v2-5",
+          "method_name": "Aider (diff)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ap-init-gpt4o",
+          "method": "Aider (diff) + GPT-4o",
+          "model": "GPT-4o",
+          "score": 15.1,
+          "date": "2024-12-21",
+          "source": "https://aider.chat/2024/12/21/polyglot.html",
+          "source_locator": "Results table",
+          "model_id": "gpt-4o",
+          "method_name": "Aider (diff)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ap-init-qwen32b",
+          "method": "Aider (diff) + Qwen2.5-Coder-32B-Instruct",
+          "model": "Qwen2.5-Coder-32B-Instruct",
+          "score": 8.0,
+          "date": "2024-12-21",
+          "source": "https://aider.chat/2024/12/21/polyglot.html",
+          "source_locator": "Results table",
+          "model_id": "qwen2-5-coder-32b",
+          "method_name": "Aider (diff)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

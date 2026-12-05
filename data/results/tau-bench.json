@@ -1,0 +1,375 @@
+{
+  "benchmark_id": "tau-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-18",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 τ-bench 原文表 2（12 款模型，GPT-4 用户模拟器）。主轨道为按领域等权平均 pass^1，τ-retail（115 题）与 τ-airline（50 题）严格拆分于独立辅助轨道；τ²-Bench 修复后任务集的后续榜单成绩另建于 tau2-bench.json。",
+    "en": "Extracted verbatim from τ-bench Table 2 (12 models, GPT-4 user simulator). Domain-averaged pass^1 is the primary track while τ-retail (115 tasks) and τ-airline (50 tasks) are strictly separated onto dedicated tracks; post-fix leaderboard submissions live in tau2-bench.json."
+  },
+  "tracks": [
+    {
+      "track_id": "paper-table2-domain-avg-pass1",
+      "primary": true,
+      "label": {
+        "zh": "表 2 · 零售/航空领域等权平均 pass^1 (%)",
+        "en": "Table 2 · Retail/Airline Domain-Averaged pass^1 (%)"
+      },
+      "task": "Multi-turn policy-constrained customer service across τ-retail (115 tasks) and τ-airline (50 tasks) evaluated by final database hash and communication assertions.",
+      "split": "τ-retail (115) + τ-airline (50), unweighted 2-domain average",
+      "protocol_version": "arXiv:2406.12045 · Table 2 (v1 tasks, GPT-4 user sim)",
+      "metric": {
+        "id": "tau-v1-avg-pass1",
+        "family": "task-success",
+        "label": "Domain-Averaged pass^1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2：原生 Function Calling（Llama-3-70B 使用 text-ReAct），按 retail 与 airline 两领域等权平均 pass^1（%）。",
+        "en": "Table 2: Native function calling (text-ReAct for Llama-3-70B), unweighted average of retail and airline pass^1 (%)."
+      },
+      "comparability_notes": {
+        "zh": "不可与 τ²-Bench 修复后的任务集或新版用户模拟器（GPT-4.1 / GPT-5.2）成绩混排。",
+        "en": "Must not be pooled with patched τ²-Bench task sets or newer user simulators (GPT-4.1 / GPT-5.2)."
+      },
+      "entries": [
+        {
+          "id": "t1-gpt4o",
+          "method": "Function Calling",
+          "model": "gpt-4o",
+          "score": 48.2,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "t1-gpt4-turbo",
+          "method": "Function Calling",
+          "model": "gpt-4-turbo",
+          "score": 45.1,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "t1-gpt4-32k",
+          "method": "Function Calling",
+          "model": "gpt-4-32k",
+          "score": 44.8,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "t1-claude3-opus",
+          "method": "Function Calling",
+          "model": "claude-3-opus",
+          "score": 39.5,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-opus",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "t1-claude3-sonnet",
+          "method": "Function Calling",
+          "model": "claude-3-sonnet",
+          "score": 27.0,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-sonnet",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "t1-mistral-large",
+          "method": "Function Calling",
+          "model": "mistral-large",
+          "score": 26.6,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mistral-large",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "t1-mixtral-8x22b",
+          "method": "Function Calling",
+          "model": "mixtral-8x22b",
+          "score": 24.7,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mixtral-8x22b",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "t1-gemini15-flash",
+          "method": "Function Calling",
+          "model": "gemini-1.5-flash",
+          "score": 21.7,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-1-5-flash",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "t1-gemini15-pro",
+          "method": "Function Calling",
+          "model": "gemini-1.5-pro",
+          "score": 17.9,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "t1-claude3-haiku",
+          "method": "Function Calling",
+          "model": "claude-3-haiku",
+          "score": 16.7,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-haiku",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "t1-gpt35-turbo",
+          "method": "Function Calling",
+          "model": "gpt-3.5-turbo",
+          "score": 15.4,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "t1-llama3-70b",
+          "method": "text-ReAct",
+          "model": "meta-llama-3-70B",
+          "score": 14.6,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (avg)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-70b",
+          "method_name": "text-ReAct"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table2-retail-pass1",
+      "primary": false,
+      "label": {
+        "zh": "表 2 · τ-retail（115 题）pass^1 (%)",
+        "en": "Table 2 · τ-retail (115 tasks) pass^1 (%)"
+      },
+      "task": "Isolated τ-retail customer support domain (115 tasks, 15 APIs).",
+      "split": "τ-retail (115 tasks)",
+      "protocol_version": "arXiv:2406.12045 · Table 2 (retail)",
+      "metric": {
+        "id": "tau-retail-pass1",
+        "family": "task-success",
+        "label": "τ-retail pass^1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 τ-retail 分项（115 题）。",
+        "en": "Table 2 τ-retail split (115 tasks)."
+      },
+      "comparability_notes": {
+        "zh": "单域轨道，不可与 τ-airline 或 τ²-Bench 修复集混排。",
+        "en": "Single-domain track; do not pool with τ-airline or patched τ²-Bench."
+      },
+      "entries": [
+        {
+          "id": "ret-gpt4o",
+          "method": "Function Calling",
+          "model": "gpt-4o",
+          "score": 61.2,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (retail)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "ret-gpt4-turbo",
+          "method": "Function Calling",
+          "model": "gpt-4-turbo",
+          "score": 57.7,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (retail)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "ret-claude3-opus",
+          "method": "Function Calling",
+          "model": "claude-3-opus",
+          "score": 44.2,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (retail)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-opus",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "ret-mistral-large",
+          "method": "Function Calling",
+          "model": "mistral-large",
+          "score": 30.7,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (retail)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mistral-large",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "ret-llama3-70b",
+          "method": "text-ReAct",
+          "model": "meta-llama-3-70B",
+          "score": 14.8,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (retail)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-70b",
+          "method_name": "text-ReAct"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table2-airline-pass1",
+      "primary": false,
+      "label": {
+        "zh": "表 2 · τ-airline（50 题）pass^1 (%)",
+        "en": "Table 2 · τ-airline (50 tasks) pass^1 (%)"
+      },
+      "task": "Isolated τ-airline booking & policy compliance domain (50 tasks, 13 APIs).",
+      "split": "τ-airline (50 tasks)",
+      "protocol_version": "arXiv:2406.12045 · Table 2 (airline)",
+      "metric": {
+        "id": "tau-airline-pass1",
+        "family": "task-success",
+        "label": "τ-airline pass^1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 τ-airline 分项（50 题）。",
+        "en": "Table 2 τ-airline split (50 tasks)."
+      },
+      "comparability_notes": {
+        "zh": "单域轨道，不可与 τ-retail 或 τ²-Bench 修复集混排。",
+        "en": "Single-domain track; do not pool with τ-retail or patched τ²-Bench."
+      },
+      "entries": [
+        {
+          "id": "air-gpt4o",
+          "method": "Function Calling",
+          "model": "gpt-4o",
+          "score": 35.2,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (airline)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "air-claude3-opus",
+          "method": "Function Calling",
+          "model": "claude-3-opus",
+          "score": 34.7,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (airline)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-opus",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "air-gpt4-turbo",
+          "method": "Function Calling",
+          "model": "gpt-4-turbo",
+          "score": 32.4,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (airline)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "air-mixtral-8x22b",
+          "method": "Function Calling",
+          "model": "mixtral-8x22b",
+          "score": 31.6,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (airline)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mixtral-8x22b",
+          "method_name": "Function Calling"
+        },
+        {
+          "id": "air-llama3-70b",
+          "method": "text-ReAct",
+          "model": "meta-llama-3-70B",
+          "score": 14.4,
+          "date": "2024-06-17",
+          "source": "https://arxiv.org/html/2406.12045",
+          "source_locator": "Table 2 (airline)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-70b",
+          "method_name": "text-ReAct"
+        }
+      ]
+    }
+  ]
+}

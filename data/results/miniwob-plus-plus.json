@@ -1,0 +1,235 @@
+{
+  "benchmark_id": "miniwob-plus-plus",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-18",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "主轨道采用 ServiceNow BrowserGym 官方排行榜的标准化全量 125 题 MiniWoB++ 协议（followed_evaluation_protocol=Yes，每任务多种子均值）；原论文 ICLR 2018 表 1 的 11 题监督+强化学习基线保留于次级历史轨道。",
+    "en": "Primary track uses the standardized full 125-task MiniWoB++ protocol on the official ServiceNow BrowserGym Leaderboard (followed_evaluation_protocol=Yes); original ICLR 2018 Table 1 demonstration-RL scores are preserved on a separate historical track."
+  },
+  "tracks": [
+    {
+      "track_id": "browsergym-125-tasks-sr",
+      "primary": true,
+      "label": {
+        "zh": "BrowserGym 125 题全集 · 任务成功率（%）",
+        "en": "BrowserGym Full 125 Tasks · Success Rate (%)"
+      },
+      "task": "Generalist browser agent evaluation across all 125 MiniWoB++ synthetic web environments under unified BrowserGym protocol.",
+      "split": "Full 125 MiniWoB++ tasks (5 seeds/task, strict protocol)",
+      "protocol_version": "ServiceNow/browsergym-leaderboard (2026-12-05)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "BrowserGym 官方榜单全量 125 项 MiniWoB++ 任务，统一 AXTree/DOM 观测与标准动作空间，followed_evaluation_protocol=Yes。",
+        "en": "Official BrowserGym Leaderboard across all 125 MiniWoB++ tasks with unified AXTree/DOM observation and standard action space, followed_evaluation_protocol=Yes."
+      },
+      "comparability_notes": {
+        "zh": "仅收录严格遵循 BrowserGym 125 题标准协议的公开提交；不可与历史上 35/45/56 题子集分数混排。",
+        "en": "Includes only official BrowserGym submissions following the standardized 125-task protocol; not comparable to legacy 35/45/56-task subset scores."
+      },
+      "entries": [
+        {
+          "id": "orbyagent-claude-3-5-sonnet",
+          "method": "OrbyAgent",
+          "model": "Claude 3.5 Sonnet",
+          "score": 74.9,
+          "date": "2025-02-21",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/OrbyAgent-Claude-3.5-Sonnet/miniwob.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "OrbyAgent"
+        },
+        {
+          "id": "genericagent-gpt-5",
+          "method": "GenericAgent",
+          "model": "GPT-5",
+          "score": 71.5,
+          "date": "2025-08-07",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-GPT-5/miniwob.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "genericagent-gpt-5-mini",
+          "method": "GenericAgent",
+          "model": "GPT-5-mini",
+          "score": 71.0,
+          "date": "2025-08-07",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-GPT-5-mini/miniwob.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-mini",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "genericagent-claude-4-sonnet",
+          "method": "GenericAgent",
+          "model": "Claude Sonnet 4",
+          "score": 70.7,
+          "date": "2025-08-07",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-Claude-4-Sonnet/miniwob.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "genericagent-claude-3-5-sonnet",
+          "method": "GenericAgent",
+          "model": "Claude 3.5 Sonnet",
+          "score": 69.8,
+          "date": "2024-10-25",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-Claude-3.5-Sonnet/miniwob.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "a3-qwen3-5-9b",
+          "method": "A3 (SFT)",
+          "model": "Qwen3.5-9B",
+          "score": 69.0,
+          "date": "2026-03-16",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/A3-Qwen3.5-9B/miniwob.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-5-9b",
+          "method_name": "A3 (SFT)"
+        },
+        {
+          "id": "genericagent-o1-mini",
+          "method": "GenericAgent",
+          "model": "o1-mini",
+          "score": 67.8,
+          "date": "2024-10-25",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-GPT-o1-mini/miniwob.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "o1-mini",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "genericagent-gpt-oss-120b",
+          "method": "GenericAgent",
+          "model": "gpt-oss-120b",
+          "score": 66.4,
+          "date": "2025-08-07",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-GPT-oss-120b/miniwob.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-oss-120b",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "genericagent-llama-3-1-405b",
+          "method": "GenericAgent",
+          "model": "Llama 3.1 405B",
+          "score": 64.6,
+          "date": "2024-11-29",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-Llama-3.1-405b/miniwob.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "llama-3-1-405b",
+          "method_name": "GenericAgent"
+        },
+        {
+          "id": "genericagent-gpt-4o",
+          "method": "GenericAgent",
+          "model": "GPT-4o",
+          "score": 63.8,
+          "date": "2024-10-25",
+          "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "source_locator": "results/GenericAgent-GPT-4o/miniwob.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "GenericAgent"
+        }
+      ]
+    },
+    {
+      "track_id": "iclr2018-table1-11tasks-demo-rl",
+      "primary": false,
+      "label": {
+        "zh": "ICLR 2018 原文 11 题 · 10-demo RL 均值（%）",
+        "en": "ICLR 2018 Paper 11 Tasks · 10-demo RL Mean (%)"
+      },
+      "task": "Per-task demonstration-guided reinforcement learning on 11 core and MiniWoB++ extension tasks under strict binary reward.",
+      "split": "11 tasks in Table 1 (3 MiniWoB + 8 MiniWoB++)",
+      "protocol_version": "arXiv:1802.08802v1 · Table 1",
+      "metric": {
+        "id": "mean-success-rate",
+        "family": "success-rate",
+        "label": "Mean Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "每任务 10 条人工演示、关闭部分奖励（严格 +1/-1）。",
+        "en": "10 human demonstrations per task with partial rewards disabled (strict +1/-1)."
+      },
+      "comparability_notes": {
+        "zh": "监督+强化学习历史参考轨道，不可与零样本 LLM BrowserGym 轨道混排。",
+        "en": "Historical demonstration-RL reference; not comparable to zero-shot BrowserGym LLM scores."
+      },
+      "entries": [
+        {
+          "id": "domnet-wge-2018",
+          "method": "DOMnet+WGE",
+          "model": "DOMnet",
+          "score": 79.0,
+          "date": "2018-02-24",
+          "source": "https://arxiv.org/html/1802.08802",
+          "source_locator": "Table 1 (mean across 11 tasks)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "DOMnet+WGE"
+        },
+        {
+          "id": "domnet-bc-rl-2018",
+          "method": "DOMnet+BC+RL",
+          "model": "DOMnet",
+          "score": 37.3,
+          "date": "2018-02-24",
+          "source": "https://arxiv.org/html/1802.08802",
+          "source_locator": "Table 1 (mean across 11 tasks)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "DOMnet+BC+RL"
+        },
+        {
+          "id": "pi-w-only-2018",
+          "method": "Workflow policy (pi_w only)",
+          "model": "Workflow policy",
+          "score": 24.3,
+          "date": "2018-02-24",
+          "source": "https://arxiv.org/html/1802.08802",
+          "source_locator": "Table 1 (mean across 11 tasks)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Workflow policy (pi_w only)"
+        }
+      ]
+    }
+  ]
+}

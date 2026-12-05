@@ -1,0 +1,403 @@
+{
+  "benchmark_id": "theagentcompany",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-13",
+  "extraction_source": "leaderboard-api",
+  "comparability_notes": {
+    "zh": "直接抓取自官方榜单前端数据（https://the-agent-company.com/，共 17 条 verified 记录，截至 2026-12-05）。主轨道为 175 题完全解决率（Resolved %），辅助轨道为检查点加权部分完成分（Partial Score %）。注意前两名（TTE-MatrixAgent 与 MUSE）更换了默认 Claude 3.5 Sonnet 环境模型。",
+    "en": "Pulled verbatim from the official leaderboard bundle (https://the-agent-company.com/, 17 verified entries as of 2026-12-05). Primary track records Full Resolution Rate (%) across 175 tasks; secondary track records Partial Completion Score (%). Note that top-2 entries replaced the default Claude 3.5 Sonnet environment model."
+  },
+  "tracks": [
+    {
+      "track_id": "live-full-resolution-rate",
+      "primary": true,
+      "label": {
+        "zh": "官方实时榜单 · 完全解决率 (Resolved %)",
+        "en": "Official Live Leaderboard · Full Resolution Rate (%)"
+      },
+      "task": "End-to-end completion of 175 workplace tasks across GitLab, ownCloud, Plane, RocketChat, and local Docker workspace.",
+      "split": "All 175 tasks (verified leaderboard submissions)",
+      "protocol_version": "TheAgentCompany v1.0.0 · Official Leaderboard (2026-12-05)",
+      "metric": {
+        "id": "tac-resolved",
+        "family": "task-success",
+        "label": "Full Resolution Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方榜单 17 条经轨迹校验记录的全量 175 题完全解决率（%）。前两项采用非默认环境模型（Qwen_Plus / GPT-4o），其余 15 项统一采用 Claude 3.5 Sonnet 环境模型。",
+        "en": "Full Resolution Rate (%) across all 175 tasks for all 17 trajectory-verified submissions. Top 2 entries use non-default environment models (Qwen_Plus / GPT-4o); remaining 15 use Claude 3.5 Sonnet."
+      },
+      "comparability_notes": {
+        "zh": "严格对比基座模型时应锚定相同脚手架与默认 Claude 3.5 Sonnet 环境模型子集。",
+        "en": "For controlled backbone comparisons, anchor on matching scaffolds and the standard Claude 3.5 Sonnet environment subset."
+      },
+      "entries": [
+        {
+          "id": "tac-res-matrix-ds32",
+          "method": "TTE-MatrixAgent (env: Qwen_Plus)",
+          "model": "DeepSeek-V3.2",
+          "score": 42.86,
+          "date": "2025-11-10",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #1 (20251110_TTE-MatrixAgent-Deepseek-V3.2)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v3-2",
+          "method_name": "TTE-MatrixAgent (env: Qwen_Plus)"
+        },
+        {
+          "id": "tac-res-muse-gem25f",
+          "method": "MUSE (env: GPT-4o)",
+          "model": "Gemini 2.5 Flash",
+          "score": 41.14,
+          "date": "2025-10-13",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #2 (20251013_MUSE-gemini-2.5-flash)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "MUSE (env: GPT-4o)"
+        },
+        {
+          "id": "tac-res-ohv-c4s",
+          "method": "OpenHands-Versa",
+          "model": "Claude Sonnet 4",
+          "score": 33.14,
+          "date": "2025-06-14",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #3 (20250614_OpenHands-Versa-claude-sonnet-4)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4",
+          "method_name": "OpenHands-Versa"
+        },
+        {
+          "id": "tac-res-ohv-c37s",
+          "method": "OpenHands-Versa",
+          "model": "Claude 3.7 Sonnet",
+          "score": 30.86,
+          "date": "2025-06-14",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #4 (20250614_OpenHands-Versa-claude-3.7-sonnet)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "OpenHands-Versa"
+        },
+        {
+          "id": "tac-res-oh-gem25p",
+          "method": "OpenHands 0.28.1",
+          "model": "Gemini 2.5 Pro",
+          "score": 30.29,
+          "date": "2025-05-10",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #5 (20250510_OpenHands-0.28.1-gemini-2.5-pro)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "OpenHands 0.28.1"
+        },
+        {
+          "id": "tac-res-oh-c37s",
+          "method": "OpenHands 0.28.1",
+          "model": "Claude 3.7 Sonnet",
+          "score": 26.29,
+          "date": "2025-05-10",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #6 (20250510_OpenHands-0.28.1-sonnet-20250219)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "OpenHands 0.28.1"
+        },
+        {
+          "id": "tac-res-oh-c35s",
+          "method": "OpenHands 0.14.2",
+          "model": "Claude 3.5 Sonnet",
+          "score": 24.0,
+          "date": "2024-12-17",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #7 (20241217_OpenHands-0.14.2-sonnet-20241022)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "OpenHands 0.14.2"
+        },
+        {
+          "id": "tac-res-oh-gem20f",
+          "method": "OpenHands 0.14.2",
+          "model": "Gemini 2.0 Flash",
+          "score": 11.4,
+          "date": "2024-12-17",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #8 (20241217_OpenHands-0.14.2-gemini-2.0-flash)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-0-flash",
+          "method_name": "OpenHands 0.14.2"
+        },
+        {
+          "id": "tac-res-oh-gpt4o",
+          "method": "OpenHands 0.14.2",
+          "model": "GPT-4o",
+          "score": 8.6,
+          "date": "2024-12-17",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #9 (20241217_OpenHands-0.14.2-gpt-4o-2024-08-06)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "OpenHands 0.14.2"
+        },
+        {
+          "id": "tac-res-oh-llama31-405b",
+          "method": "OpenHands 0.14.2",
+          "model": "Llama-3.1-405B",
+          "score": 7.4,
+          "date": "2024-12-17",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #10 (20241217_OpenHands-0.14.2-llama-3.1-405b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "llama-3-1-405b",
+          "method_name": "OpenHands 0.14.2"
+        },
+        {
+          "id": "tac-res-oh-llama33-70b",
+          "method": "OpenHands 0.14.2",
+          "model": "Llama-3.3-70B",
+          "score": 6.9,
+          "date": "2024-12-17",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #11 (20241217_OpenHands-0.14.2-llama-3.3-70b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "llama-3-3-70b",
+          "method_name": "OpenHands 0.14.2"
+        },
+        {
+          "id": "tac-res-oh-qwen25-72b",
+          "method": "OpenHands 0.14.2",
+          "model": "Qwen-2.5-72B",
+          "score": 5.7,
+          "date": "2024-12-17",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #12 (20241217_OpenHands-0.14.2-qwen2.5-72b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen2-5-72b",
+          "method_name": "OpenHands 0.14.2"
+        },
+        {
+          "id": "tac-res-owl",
+          "method": "OWL RolePlay",
+          "model": "GPT-4o / o3-mini",
+          "score": 4.0,
+          "date": "2025-05-10",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #13 (20250510_OWL-RolePlay-gpt-4o-o3-mini)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "OWL RolePlay"
+        },
+        {
+          "id": "tac-res-oh-gem15p",
+          "method": "OpenHands 0.14.2",
+          "model": "Gemini 1.5 Pro",
+          "score": 3.4,
+          "date": "2024-12-17",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #14 (20241217_OpenHands-0.14.2-gemini-1.5-pro)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "OpenHands 0.14.2"
+        },
+        {
+          "id": "tac-res-oh-nova-pro",
+          "method": "OpenHands 0.14.2",
+          "model": "Amazon Nova Pro v1",
+          "score": 1.7,
+          "date": "2024-12-17",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #15 (20241217_OpenHands-0.14.2-nova-pro-v1:0)",
+          "source_kind": "official-leaderboard",
+          "model_id": "nova-pro",
+          "method_name": "OpenHands 0.14.2"
+        },
+        {
+          "id": "tac-res-oh-llama31-70b",
+          "method": "OpenHands 0.14.2",
+          "model": "Llama-3.1-70B",
+          "score": 1.7,
+          "date": "2024-12-17",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #16 (20241217_OpenHands-0.14.2-llama-3.1-70b)",
+          "source_kind": "official-leaderboard",
+          "model_id": "llama-3-1-70b",
+          "method_name": "OpenHands 0.14.2"
+        },
+        {
+          "id": "tac-res-oh-qwen2-72b",
+          "method": "OpenHands 0.14.2",
+          "model": "Qwen-2-72B",
+          "score": 1.1,
+          "date": "2024-12-17",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #17 (20241217_OpenHands-0.14.2-qwen2-72b)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "OpenHands 0.14.2"
+        }
+      ]
+    },
+    {
+      "track_id": "live-partial-completion-score",
+      "primary": false,
+      "label": {
+        "zh": "官方实时榜单 · 检查点部分完成分 (Score %)",
+        "en": "Official Live Leaderboard · Partial Completion Score (%)"
+      },
+      "task": "Checkpoint-weighted partial credit score combining full completion (50% weight) and fraction of completed intermediate checkpoints (50% weight).",
+      "split": "All 175 tasks (verified leaderboard submissions)",
+      "protocol_version": "TheAgentCompany v1.0.0 · Partial Score Formula",
+      "metric": {
+        "id": "tac-partial-score",
+        "family": "task-success",
+        "label": "Partial Completion Score (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方榜单部分完成分：S = 0.5 × Full + 0.5 × (Completed Checkpoints / Total Checkpoints)。",
+        "en": "Official partial score: S = 0.5 × Full + 0.5 × (Completed Checkpoints / Total Checkpoints)."
+      },
+      "comparability_notes": {
+        "zh": "不可与严格全通过率（Resolved %）混排。",
+        "en": "Must not be pooled with strict Full Resolution Rate (%)."
+      },
+      "entries": [
+        {
+          "id": "tac-sc-matrix-ds32",
+          "method": "TTE-MatrixAgent (env: Qwen_Plus)",
+          "model": "DeepSeek-V3.2",
+          "score": 52.4,
+          "date": "2025-11-10",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #1 (score)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v3-2",
+          "method_name": "TTE-MatrixAgent (env: Qwen_Plus)"
+        },
+        {
+          "id": "tac-sc-muse-gem25f",
+          "method": "MUSE (env: GPT-4o)",
+          "model": "Gemini 2.5 Flash",
+          "score": 51.78,
+          "date": "2025-10-13",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #2 (score)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "MUSE (env: GPT-4o)"
+        },
+        {
+          "id": "tac-sc-ohv-c4s",
+          "method": "OpenHands-Versa",
+          "model": "Claude Sonnet 4",
+          "score": 43.19,
+          "date": "2025-06-14",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #3 (score)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4",
+          "method_name": "OpenHands-Versa"
+        },
+        {
+          "id": "tac-sc-ohv-c37s",
+          "method": "OpenHands-Versa",
+          "model": "Claude 3.7 Sonnet",
+          "score": 40.18,
+          "date": "2025-06-14",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #4 (score)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "OpenHands-Versa"
+        },
+        {
+          "id": "tac-sc-oh-gem25p",
+          "method": "OpenHands 0.28.1",
+          "model": "Gemini 2.5 Pro",
+          "score": 39.28,
+          "date": "2025-05-10",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #5 (score)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "OpenHands 0.28.1"
+        },
+        {
+          "id": "tac-sc-oh-c37s",
+          "method": "OpenHands 0.28.1",
+          "model": "Claude 3.7 Sonnet",
+          "score": 36.41,
+          "date": "2025-05-10",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #6 (score)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "OpenHands 0.28.1"
+        },
+        {
+          "id": "tac-sc-oh-c35s",
+          "method": "OpenHands 0.14.2",
+          "model": "Claude 3.5 Sonnet",
+          "score": 34.4,
+          "date": "2024-12-17",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #7 (score)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "OpenHands 0.14.2"
+        },
+        {
+          "id": "tac-sc-oh-gem20f",
+          "method": "OpenHands 0.14.2",
+          "model": "Gemini 2.0 Flash",
+          "score": 19.0,
+          "date": "2024-12-17",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #8 (score)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-0-flash",
+          "method_name": "OpenHands 0.14.2"
+        },
+        {
+          "id": "tac-sc-oh-gpt4o",
+          "method": "OpenHands 0.14.2",
+          "model": "GPT-4o",
+          "score": 16.7,
+          "date": "2024-12-17",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #9 (score)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "OpenHands 0.14.2"
+        },
+        {
+          "id": "tac-sc-oh-llama31-405b",
+          "method": "OpenHands 0.14.2",
+          "model": "Llama-3.1-405B",
+          "score": 14.1,
+          "date": "2024-12-17",
+          "source": "https://the-agent-company.com/",
+          "source_locator": "Leaderboard #10 (score)",
+          "source_kind": "official-leaderboard",
+          "model_id": "llama-3-1-405b",
+          "method_name": "OpenHands 0.14.2"
+        }
+      ]
+    }
+  ]
+}

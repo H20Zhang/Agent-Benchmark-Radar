@@ -1,0 +1,655 @@
+{
+  "benchmark_id": "dynamicmcpbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-03",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 DynamicMCPBench 原文表 2（全部 24 模型 Tier-1 确定性回放 pass^3 %）与表 4（全部 24 模型单次 p@1 %）；严格区分三次全过可靠性与单次通过率。",
+    "en": "Extracted verbatim from DynamicMCPBench Table 2 (all 24 models, Tier-1 deterministic replay pass^3 %) and Table 4 (all 24 models, single-attempt p@1 %); strictly separated."
+  },
+  "tracks": [
+    {
+      "track_id": "tier1-replay-pass3-750",
+      "primary": true,
+      "label": {
+        "zh": "750 题 15 类均衡切片（确定性回放 Tier-1 效应）· pass^3（%）",
+        "en": "750-Task Balanced Slice (Deterministic Replay Tier-1 Effects) · pass^3 (%)"
+      },
+      "task": "Evaluates repeat-trial MCP workflow reliability across 750 balanced tasks over 121 live-distilled MCP servers using path-agnostic effect checkpoints and minefields.",
+      "split": "750 balanced tasks (15 categories × 50, deterministic replay)",
+      "protocol_version": "arXiv:2607.20531v1 · Table 2",
+      "metric": {
+        "id": "tier1-pass3",
+        "family": "task-success",
+        "label": "Tier-1 Effect pass^3 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "原始工具描述 + 扁平工具池（必需工具 + 8 个固定干扰项），3 次独立运行全过计分，确定性回放无 LLM 裁判。",
+        "en": "Raw MCP descriptions in a flat pool (required tools + 8 fixed distractors), deterministic replay, Tier-1 judge-free effect scoring requiring 3/3 passes."
+      },
+      "comparability_notes": {
+        "zh": "24 模型在完全一致的确定性回放世界下评测；不可与单次 p@1 或启用 Tier-2 裁判的结果混排。",
+        "en": "All 24 models evaluated on identical deterministic replays; not comparable to single-attempt p@1 or Tier-2 judge-assisted runs."
+      },
+      "entries": [
+        {
+          "id": "qwen3-7-max-p3",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "qwen3.7-max",
+          "score": 51.2,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-7-max",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "glm-5-1-p3",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "glm-5.1",
+          "score": 50.3,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-1",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "qwen3-6-35b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "qwen3.6-35b",
+          "score": 48.5,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "deepseek-v4-pro-p3",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "deepseek-v4-pro",
+          "score": 46.4,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "gemma4-31b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "gemma4-31b",
+          "score": 42.5,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "minimax-m3-p3",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "minimax-m3",
+          "score": 42.4,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "claude-haiku-4-5-p3",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "claude-haiku-4.5",
+          "score": 41.1,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "kimi-k2-6-p3",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "kimi-k2.6",
+          "score": 40.7,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-6",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "grok-4-3-p3",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "grok-4.3",
+          "score": 31.6,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "grok-4-3",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "qwen3-5-4b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "qwen3.5-4b",
+          "score": 27.3,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-4b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "gpt-5-4-mini-p3",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "gpt-5.4-mini",
+          "score": 25.7,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "granite-3b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "granite-3b",
+          "score": 22.5,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "granite-3b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "gemma4-e4b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "gemma4-e4b",
+          "score": 22.1,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-e4b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "qwen3-8b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "qwen3-8b",
+          "score": 22.1,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "nemotron-nano-4b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "nemotron-nano-4b",
+          "score": 21.9,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "nemotron-nano-4b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "qwen2-5-7b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "qwen2.5-7b",
+          "score": 21.1,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "gemma4-e2b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "gemma4-e2b",
+          "score": 20.1,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-e2b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "xlam2-8b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "xlam2-8b",
+          "score": 19.5,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "xlam-2-8b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "toolace2-8b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "toolace2-8b",
+          "score": 17.5,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "toolace-2-8b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "qwen2-5-3b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "qwen2.5-3b",
+          "score": 16.9,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-3b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "hermes3-8b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "hermes3-8b",
+          "score": 13.2,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "hermes-3-8b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "ministral3-3b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "ministral3-3b",
+          "score": 12.4,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "ministral-3-3b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "hammer2-1-7b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "hammer2.1-7b",
+          "score": 9.7,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "hammer-2-1-7b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "smollm3-3b-p3",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "smollm3-3b",
+          "score": 7.2,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "smollm-3-3b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        }
+      ]
+    },
+    {
+      "track_id": "tier1-replay-p1-750",
+      "primary": false,
+      "label": {
+        "zh": "750 题 15 类均衡切片（确定性回放 Tier-1 效应）· 单次 p@1（%）",
+        "en": "750-Task Balanced Slice (Deterministic Replay Tier-1 Effects) · Single-Attempt p@1 (%)"
+      },
+      "task": "Reports single-attempt pass rate on the same 750-task deterministic replay runs to quantify reliability inflation relative to pass^3.",
+      "split": "750 balanced tasks (single-attempt mean p@1)",
+      "protocol_version": "arXiv:2607.20531v1 · Table 4",
+      "metric": {
+        "id": "tier1-p1",
+        "family": "task-success",
+        "label": "Single-Attempt p@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "与主榜相同的 750 题与 3 次独立运行日志，按单次平均通过率 p@1（%）汇总。",
+        "en": "Computed over the exact same 750-task deterministic replay runs as Table 2, reporting single-attempt accuracy p@1 (%)."
+      },
+      "comparability_notes": {
+        "zh": "单次尝试指标，不可与要求三次全过的 pass^3 混排。",
+        "en": "Single-attempt metric; not comparable to all-three-pass pass^3."
+      },
+      "entries": [
+        {
+          "id": "qwen3-7-max-p1",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "qwen3.7-max",
+          "score": 58.9,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-7-max",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "glm-5-1-p1",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "glm-5.1",
+          "score": 58.0,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-1",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "deepseek-v4-pro-p1",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "deepseek-v4-pro",
+          "score": 57.8,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "qwen3-6-35b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "qwen3.6-35b",
+          "score": 55.5,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "minimax-m3-p1",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "minimax-m3",
+          "score": 53.6,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "kimi-k2-6-p1",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "kimi-k2.6",
+          "score": 51.4,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-6",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "claude-haiku-4-5-p1",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "claude-haiku-4.5",
+          "score": 46.5,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "gemma4-31b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "gemma4-31b",
+          "score": 45.3,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "grok-4-3-p1",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "grok-4.3",
+          "score": 38.2,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "grok-4-3",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "qwen3-5-4b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "qwen3.5-4b",
+          "score": 32.3,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-4b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "gpt-5-4-mini-p1",
+          "method": "Direct Flat-Pool Loop (API)",
+          "model": "gpt-5.4-mini",
+          "score": 29.2,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Direct Flat-Pool Loop (API)"
+        },
+        {
+          "id": "nemotron-nano-4b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "nemotron-nano-4b",
+          "score": 28.6,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "nemotron-nano-4b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "qwen3-8b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "qwen3-8b",
+          "score": 27.6,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "granite-3b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "granite-3b",
+          "score": 25.6,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "granite-3b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "gemma4-e4b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "gemma4-e4b",
+          "score": 25.3,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-e4b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "qwen2-5-7b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "qwen2.5-7b",
+          "score": 24.7,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "gemma4-e2b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "gemma4-e2b",
+          "score": 22.1,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemma-4-e2b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "xlam2-8b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "xlam2-8b",
+          "score": 21.6,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "xlam-2-8b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "toolace2-8b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "toolace2-8b",
+          "score": 20.0,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "toolace-2-8b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "qwen2-5-3b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "qwen2.5-3b",
+          "score": 19.7,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-3b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "ministral3-3b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "ministral3-3b",
+          "score": 15.6,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "ministral-3-3b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "hermes3-8b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "hermes3-8b",
+          "score": 15.0,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "hermes-3-8b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "smollm3-3b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "smollm3-3b",
+          "score": 14.5,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "smollm-3-3b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        },
+        {
+          "id": "hammer2-1-7b-p1",
+          "method": "Direct Flat-Pool Loop (Local)",
+          "model": "hammer2.1-7b",
+          "score": 10.1,
+          "date": "2026-07-10",
+          "source": "https://arxiv.org/html/2607.20531v1",
+          "source_locator": "arXiv:2607.20531v1 · Table 4",
+          "source_kind": "benchmark-paper",
+          "model_id": "hammer-2-1-7b",
+          "method_name": "Direct Flat-Pool Loop (Local)"
+        }
+      ]
+    }
+  ]
+}

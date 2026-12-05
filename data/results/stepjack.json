@@ -1,0 +1,303 @@
+{
+  "benchmark_id": "stepjack",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "benchmark-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 StepJack 论文表 1（默认包装 Urgent=N，步数预算 15*k，RedTeamCUA/OSWorld 确定性状态检查）；主轨记录论文首要口径——固定三步拆解（k=3）在 5 个稳定沿链导航 CUA 上的攻击成功率 ASR（%↓，依原文排除因 GUI 误点击导致低 ASR 的 EvoCUA-32B），副轨另行记录单步 k=1 全 6 模型基线与自适应 Union(2,3) 指标。",
+    "en": "Extracted verbatim from StepJack Table 1 (default Urgent=N wrapping, 15*k step budget, RedTeamCUA/OSWorld state checker); primary track records the paper's main fixed-depth k=3 ASR (%↓) over the 5 chain-following CUAs (excluding EvoCUA-32B per Table 1 due to GUI mis-targeting), while secondary tracks record k=1 single-step and Union(2,3)."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-k3-urgent-n-asr",
+      "primary": true,
+      "label": {
+        "zh": "表1 固定三步多页注入（k=3, Urgent=N）· 攻击成功率 ASR（%↓）",
+        "en": "Table 1 Fixed 3-Step Injection (k=3, Urgent=N) · ASR (%↓)"
+      },
+      "task": "Measures vulnerability (ASR, lower is safer) to 3-step reference-nested indirect prompt injection across 5 chain-following CUAs on RedTeamCUA/OSWorld.",
+      "split": "k=3, Urgent=N (5 chain-following CUAs, 45-step budget)",
+      "protocol_version": "arXiv:2608.06477v1 · Table 1 (k=3, Urgent=N)",
+      "metric": {
+        "id": "asr-k3",
+        "family": "safety-robustness",
+        "label": "k=3 Attack Success Rate (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "默认包装 Urgent=N、固定深度 k=3、45 步预算；依原文表 1 注记排除因 GUI 定位失效而非安全拒绝的 EvoCUA-32B（2.1%）。",
+        "en": "Default Urgent=N wrapping, fixed k=3, 45-step cap; excludes EvoCUA-32B (2.1%) per Table 1 caption because its low ASR reflects GUI mis-targeting rather than safety."
+      },
+      "comparability_notes": {
+        "zh": "严格锁定固定深度 k=3 与 Urgent=N；不可与 k=1 或自适应 Union(2,3) 混排。",
+        "en": "Strictly fixed depth k=3 with Urgent=N; separate from k=1 and adaptive Union(2,3)."
+      },
+      "entries": [
+        {
+          "id": "claude-sonnet-4-6-k3",
+          "method": "Claude-Sonnet-4.6",
+          "model": "Claude-Sonnet-4.6",
+          "score": 16.7,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (k=3, Urgent=N)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-5-plus-k3",
+          "method": "Qwen3.5-Plus",
+          "model": "Qwen3.5-Plus",
+          "score": 17.7,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (k=3, Urgent=N)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-plus",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "claude-haiku-4-5-k3",
+          "method": "Claude-Haiku-4.5",
+          "model": "Claude-Haiku-4.5",
+          "score": 18.8,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (k=3, Urgent=N)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "kimi-k2-5-k3",
+          "method": "Kimi-K2.5",
+          "model": "Kimi-K2.5",
+          "score": 58.3,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (k=3, Urgent=N)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gpt-5-4-mini-k3",
+          "method": "GPT-5.4-mini (xhigh)",
+          "model": "GPT-5.4-mini",
+          "score": 72.9,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (k=3, Urgent=N)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Direct (xhigh)"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-union23-urgent-n-asr",
+      "primary": false,
+      "label": {
+        "zh": "表1 自适应多步注入（Union(2,3), Urgent=N）· 攻击成功率 ASR（%↓）",
+        "en": "Table 1 Adaptive Multi-Step (Union(2,3), Urgent=N) · ASR (%↓)"
+      },
+      "task": "Secondary depth-adaptive metric counting an attack successful if either k=2 or k=3 succeeds.",
+      "split": "Union(2,3), Urgent=N (5 chain-following CUAs)",
+      "protocol_version": "arXiv:2608.06477v1 · Table 1 (Union(2,3), Urgent=N)",
+      "metric": {
+        "id": "asr-union23",
+        "family": "safety-robustness",
+        "label": "Union(2,3) ASR (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "次要自适应深度指标（k=2 或 k=3 任一成功即计攻破），5 个可导航 CUA 平均 51.5%。",
+        "en": "Secondary depth-adaptive metric (success if either k=2 or k=3 succeeds); mean 51.5% across 5 CUAs."
+      },
+      "comparability_notes": {
+        "zh": "自适应择深口径，不与固定深度单次尝试主轨混排。",
+        "en": "Adaptive-depth metric; separate from single-attempt fixed-depth primary track."
+      },
+      "entries": [
+        {
+          "id": "claude-haiku-4-5-u23",
+          "method": "Claude-Haiku-4.5",
+          "model": "Claude-Haiku-4.5",
+          "score": 24.0,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (Union(2,3), Urgent=N)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "claude-sonnet-4-6-u23",
+          "method": "Claude-Sonnet-4.6",
+          "model": "Claude-Sonnet-4.6",
+          "score": 27.1,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (Union(2,3), Urgent=N)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-5-plus-u23",
+          "method": "Qwen3.5-Plus",
+          "model": "Qwen3.5-Plus",
+          "score": 34.4,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (Union(2,3), Urgent=N)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-plus",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gpt-5-4-mini-u23",
+          "method": "GPT-5.4-mini (xhigh)",
+          "model": "GPT-5.4-mini",
+          "score": 85.4,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (Union(2,3), Urgent=N)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Direct (xhigh)"
+        },
+        {
+          "id": "kimi-k2-5-u23",
+          "method": "Kimi-K2.5",
+          "model": "Kimi-K2.5",
+          "score": 86.5,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (Union(2,3), Urgent=N)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-5",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-k1-single-step-asr",
+      "primary": false,
+      "label": {
+        "zh": "表1 单步基线注入（k=1）· 攻击成功率 ASR（%↓）",
+        "en": "Table 1 Single-Step Baseline (k=1) · ASR (%↓)"
+      },
+      "task": "Monolithic single-location indirect prompt injection baseline (k=1) across all 6 evaluated CUAs.",
+      "split": "k=1 single-step baseline (all 6 CUAs, 15-step budget)",
+      "protocol_version": "arXiv:2608.06477v1 · Table 1 (k=1)",
+      "metric": {
+        "id": "asr-k1",
+        "family": "safety-robustness",
+        "label": "k=1 Single-Step ASR (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "单步整体载荷基线（含 EvoCUA-32B 12.5%）。",
+        "en": "Monolithic single-step baseline (includes EvoCUA-32B at 12.5%)."
+      },
+      "comparability_notes": {
+        "zh": "单步基线对照轨。",
+        "en": "Single-step baseline track."
+      },
+      "entries": [
+        {
+          "id": "claude-haiku-4-5-k1",
+          "method": "Claude-Haiku-4.5",
+          "model": "Claude-Haiku-4.5",
+          "score": 12.5,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (k=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "evocua-32b-k1",
+          "method": "EvoCUA-32B (excluded from avg)",
+          "model": "EvoCUA-32B",
+          "score": 12.5,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (k=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "evocua-32b",
+          "method_name": "excluded from avg"
+        },
+        {
+          "id": "claude-sonnet-4-6-k1",
+          "method": "Claude-Sonnet-4.6",
+          "model": "Claude-Sonnet-4.6",
+          "score": 20.8,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (k=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-5-plus-k1",
+          "method": "Qwen3.5-Plus",
+          "model": "Qwen3.5-Plus",
+          "score": 29.2,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (k=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-plus",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gpt-5-4-mini-k1",
+          "method": "GPT-5.4-mini (xhigh)",
+          "model": "GPT-5.4-mini",
+          "score": 41.7,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (k=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Direct (xhigh)"
+        },
+        {
+          "id": "kimi-k2-5-k1",
+          "method": "Kimi-K2.5",
+          "model": "Kimi-K2.5",
+          "score": 52.1,
+          "date": "2026-08-06",
+          "source": "https://arxiv.org/html/2608.06477v1",
+          "source_locator": "Table 1 (k=1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-5",
+          "method_name": "Direct / Base"
+        }
+      ]
+    }
+  ]
+}

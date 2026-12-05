@@ -1,0 +1,119 @@
+{
+  "benchmark_id": "screenspot",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-24",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "主轨道 verbatim 提取自 SeeClick（ACL 2024）原文表 1 的 ScreenSpot 六子集总均值（%）；ScreenSpot v1 后续已由高分辨率 ScreenSpot-Pro 接棒作为前沿主战场。",
+    "en": "Primary track extracts verbatim 6-split Average accuracy (%) from SeeClick (ACL 2024) Table 1 on original ScreenSpot; high-resolution professional grounding is tracked separately on ScreenSpot-Pro."
+  },
+  "tracks": [
+    {
+      "track_id": "screenspot-v1-paper-table1-avg",
+      "primary": true,
+      "label": {
+        "zh": "ScreenSpot v1（原文表1）· 6 子集平均定位准确率（%）",
+        "en": "ScreenSpot v1 (Paper Table 1) · 6-Split Avg Grounding Accuracy (%)"
+      },
+      "task": "Pure-screenshot cross-platform GUI element localization across Mobile, Desktop, and Web (Text & Icon/Widget).",
+      "split": "Full 1,200+ instructions (6 splits unweighted avg)",
+      "protocol_version": "arXiv:2401.10935v2 · Table 1",
+      "metric": {
+        "id": "grounding-accuracy",
+        "family": "localization-accuracy",
+        "label": "Average Grounding Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "零 HTML 纯截图输入，预测点落入目标边界框判定正确，取 Mobile/Desktop/Web × Text/Icon 六子集均值。",
+        "en": "Zero-HTML raw screenshot input; correct if predicted point lies inside the target bounding box, averaged across all 6 platform x element-type splits."
+      },
+      "comparability_notes": {
+        "zh": "原始 ScreenSpot v1 受控基线；不可与清洗版 ScreenSpot-v2 或多轮裁剪缩放结果直接混排。",
+        "en": "Original ScreenSpot v1 baselines; do not mix directly with cleaned ScreenSpot-v2 or multi-pass zoom-in scores."
+      },
+      "entries": [
+        {
+          "id": "seeclick-9-6b",
+          "method": "SeeClick",
+          "model": "SeeClick (9.6B)",
+          "score": 53.4,
+          "date": "2024-01-17",
+          "source": "https://arxiv.org/html/2401.10935",
+          "source_locator": "Table 1 (Average)",
+          "source_kind": "benchmark-paper",
+          "model_id": "seeclick-9-6b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "cogagent-18b",
+          "method": "CogAgent",
+          "model": "CogAgent (18B)",
+          "score": 47.4,
+          "date": "2024-01-17",
+          "source": "https://arxiv.org/html/2401.10935",
+          "source_locator": "Table 1 (Average)",
+          "source_kind": "benchmark-paper",
+          "model_id": "cogagent-18b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "fuyu-8b",
+          "method": "Direct",
+          "model": "Fuyu (8B)",
+          "score": 19.5,
+          "date": "2024-01-17",
+          "source": "https://arxiv.org/html/2401.10935",
+          "source_locator": "Table 1 (Average)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Direct"
+        },
+        {
+          "id": "gpt-4v-ss",
+          "method": "Direct",
+          "model": "GPT-4V",
+          "score": 16.2,
+          "date": "2024-01-17",
+          "source": "https://arxiv.org/html/2401.10935",
+          "source_locator": "Table 1 (Average)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4v",
+          "method_name": "Direct"
+        },
+        {
+          "id": "minigpt-v2-7b",
+          "method": "Direct",
+          "model": "MiniGPT-v2 (7B)",
+          "score": 5.7,
+          "date": "2024-01-17",
+          "source": "https://arxiv.org/html/2401.10935",
+          "source_locator": "Table 1 (Average)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Direct"
+        },
+        {
+          "id": "qwen-vl-9-6b",
+          "method": "Direct",
+          "model": "Qwen-VL (9.6B)",
+          "score": 5.2,
+          "date": "2024-01-17",
+          "source": "https://arxiv.org/html/2401.10935",
+          "source_locator": "Table 1 (Average)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen-vl",
+          "method_name": "Direct"
+        }
+      ]
+    }
+  ]
+}

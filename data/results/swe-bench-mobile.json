@@ -1,0 +1,599 @@
+{
+  "benchmark_id": "swe-bench-mobile",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-25",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "完整提取自 SWE-Bench Mobile 原文表 5（arXiv:2602.09540v1，50 项工业级 iOS 任务、449 条静态 diff 意图断言测试）。主轨道为 Task Success Rate (%)，次轨道为 Test Pass Rate (%)。评测不执行 Xcode 编译或模拟器运行。",
+    "en": "Extracted verbatim from SWE-Bench Mobile Table 5 (arXiv:2602.09540v1, 50 industrial iOS tasks, 449 static diff-intent assertions). Primary track records Task Success Rate (%); secondary track records Test Pass Rate (%). Grading does not compile or execute the iOS app."
+  },
+  "tracks": [
+    {
+      "track_id": "task-success-50-ios",
+      "primary": true,
+      "label": {
+        "zh": "完整任务成功率（50 题 iOS）· Task Success (%)",
+        "en": "Task Success Rate (50 iOS tasks) · (%)"
+      },
+      "task": "Implement multimodal industrial iOS feature tasks (PRD + Figma/screenshots) in a ~5GB Swift/Obj-C repo; graded via static unified-diff pytest intent assertions.",
+      "split": "Full hosted test set (50 tasks, 449 tests)",
+      "protocol_version": "arXiv:2602.09540v1 · Table 5",
+      "metric": {
+        "id": "task-success-rate",
+        "family": "task-success",
+        "label": "Task Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表5：22 组商业/开源智能体与模型配置在 50 项 iOS 生产任务上的全测试通过率（%）。",
+        "en": "Table 5: all-tests-passed Task Success Rate (%) for all 22 agent-model configurations on 50 production iOS tasks."
+      },
+      "entries": [
+        {
+          "id": "cursor-claude-opus-4-5",
+          "method": "Cursor",
+          "model": "Claude Opus 4.5",
+          "score": 12.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Cursor"
+        },
+        {
+          "id": "cursor-claude-sonnet-4-5",
+          "method": "Cursor",
+          "model": "Claude Sonnet 4.5",
+          "score": 12.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Cursor"
+        },
+        {
+          "id": "codex-glm-4-6",
+          "method": "Codex",
+          "model": "GLM-4.6",
+          "score": 12.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-6",
+          "method_name": "Codex"
+        },
+        {
+          "id": "codex-claude-sonnet-4-5",
+          "method": "Codex",
+          "model": "Claude Sonnet 4.5",
+          "score": 10.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Codex"
+        },
+        {
+          "id": "claude-code-glm-4-6",
+          "method": "Claude Code",
+          "model": "GLM-4.6",
+          "score": 10.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-6",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-claude-sonnet-4-5",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 4.5",
+          "score": 10.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "codex-gpt-5",
+          "method": "Codex",
+          "model": "GPT-5",
+          "score": 10.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "Codex"
+        },
+        {
+          "id": "cursor-gpt-5-2",
+          "method": "Cursor",
+          "model": "GPT-5.2",
+          "score": 8.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Cursor"
+        },
+        {
+          "id": "claude-code-claude-opus-4-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 4.5",
+          "score": 8.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-claude-haiku",
+          "method": "Claude Code",
+          "model": "Claude Haiku",
+          "score": 8.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "opencode-glm-4-6",
+          "method": "OpenCode",
+          "model": "GLM-4.6",
+          "score": 8.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-6",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "cursor-gemini-3-pro",
+          "method": "Cursor",
+          "model": "Gemini 3 Pro",
+          "score": 6.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-pro",
+          "method_name": "Cursor"
+        },
+        {
+          "id": "opencode-gpt-5-1",
+          "method": "OpenCode",
+          "model": "GPT-5.1",
+          "score": 6.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-1",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "codex-claude-opus-4-5",
+          "method": "Codex",
+          "model": "Claude Opus 4.5",
+          "score": 4.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Codex"
+        },
+        {
+          "id": "opencode-claude-sonnet-4-5",
+          "method": "OpenCode",
+          "model": "Claude Sonnet 4.5",
+          "score": 4.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "opencode-glm-4-7",
+          "method": "OpenCode",
+          "model": "GLM-4.7",
+          "score": 4.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-7",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "opencode-gemini-3-pro",
+          "method": "OpenCode",
+          "model": "Gemini 3 Pro",
+          "score": 4.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-pro",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "opencode-gpt-5-2",
+          "method": "OpenCode",
+          "model": "GPT-5.2",
+          "score": 4.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "cursor-gpt-5-1",
+          "method": "Cursor",
+          "model": "GPT-5.1",
+          "score": 2.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-1",
+          "method_name": "Cursor"
+        },
+        {
+          "id": "opencode-claude-opus-4-5",
+          "method": "OpenCode",
+          "model": "Claude Opus 4.5",
+          "score": 2.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-5",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "opencode-gpt-5",
+          "method": "OpenCode",
+          "model": "GPT-5",
+          "score": 2.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "codex-gpt-5-1",
+          "method": "Codex",
+          "model": "GPT-5.1",
+          "score": 0.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Task Success %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-1",
+          "method_name": "Codex"
+        }
+      ]
+    },
+    {
+      "track_id": "test-pass-449-assertions",
+      "primary": false,
+      "label": {
+        "zh": "细粒度测试通过率（449 条断言）· Test Pass (%)",
+        "en": "Test Pass Rate (449 assertions) · (%)"
+      },
+      "task": "Percentage of individual static diff-intent pytest assertions passed across all 50 iOS tasks.",
+      "split": "Full hosted test set (449 assertions)",
+      "protocol_version": "arXiv:2602.09540v1 · Table 5",
+      "metric": {
+        "id": "test-pass-rate",
+        "family": "pass-rate",
+        "label": "Test Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表5：22 组配置在 449 条静态 diff 断言测试上的通过率（%）。",
+        "en": "Table 5: individual test pass rate (%) across 449 static diff assertions for all 22 configurations."
+      },
+      "entries": [
+        {
+          "id": "cursor-claude-opus-4-5",
+          "method": "Cursor",
+          "model": "Claude Opus 4.5",
+          "score": 28.1,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Cursor"
+        },
+        {
+          "id": "codex-claude-sonnet-4-5",
+          "method": "Codex",
+          "model": "Claude Sonnet 4.5",
+          "score": 28.1,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Codex"
+        },
+        {
+          "id": "cursor-gpt-5-2",
+          "method": "Cursor",
+          "model": "GPT-5.2",
+          "score": 27.4,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Cursor"
+        },
+        {
+          "id": "cursor-claude-sonnet-4-5",
+          "method": "Cursor",
+          "model": "Claude Sonnet 4.5",
+          "score": 26.7,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Cursor"
+        },
+        {
+          "id": "claude-code-glm-4-6",
+          "method": "Claude Code",
+          "model": "GLM-4.6",
+          "score": 26.7,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-6",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-claude-sonnet-4-5",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 4.5",
+          "score": 24.7,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "cursor-gemini-3-pro",
+          "method": "Cursor",
+          "model": "Gemini 3 Pro",
+          "score": 23.2,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-pro",
+          "method_name": "Cursor"
+        },
+        {
+          "id": "claude-code-claude-opus-4-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 4.5",
+          "score": 21.8,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "codex-gpt-5",
+          "method": "Codex",
+          "model": "GPT-5",
+          "score": 21.4,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "Codex"
+        },
+        {
+          "id": "codex-claude-opus-4-5",
+          "method": "Codex",
+          "model": "Claude Opus 4.5",
+          "score": 20.7,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Codex"
+        },
+        {
+          "id": "codex-glm-4-6",
+          "method": "Codex",
+          "model": "GLM-4.6",
+          "score": 19.6,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-6",
+          "method_name": "Codex"
+        },
+        {
+          "id": "cursor-gpt-5-1",
+          "method": "Cursor",
+          "model": "GPT-5.1",
+          "score": 19.6,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-1",
+          "method_name": "Cursor"
+        },
+        {
+          "id": "claude-code-claude-haiku",
+          "method": "Claude Code",
+          "model": "Claude Haiku",
+          "score": 18.3,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "opencode-glm-4-6",
+          "method": "OpenCode",
+          "model": "GLM-4.6",
+          "score": 17.8,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-6",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "opencode-claude-sonnet-4-5",
+          "method": "OpenCode",
+          "model": "Claude Sonnet 4.5",
+          "score": 14.7,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "opencode-glm-4-7",
+          "method": "OpenCode",
+          "model": "GLM-4.7",
+          "score": 14.3,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-7",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "opencode-gemini-3-pro",
+          "method": "OpenCode",
+          "model": "Gemini 3 Pro",
+          "score": 13.4,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-pro",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "opencode-gpt-5-2",
+          "method": "OpenCode",
+          "model": "GPT-5.2",
+          "score": 12.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "opencode-claude-opus-4-5",
+          "method": "OpenCode",
+          "model": "Claude Opus 4.5",
+          "score": 12.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-5",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "opencode-gpt-5",
+          "method": "OpenCode",
+          "model": "GPT-5",
+          "score": 12.0,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "opencode-gpt-5-1",
+          "method": "OpenCode",
+          "model": "GPT-5.1",
+          "score": 7.1,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-1",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "codex-gpt-5-1",
+          "method": "Codex",
+          "model": "GPT-5.1",
+          "score": 7.1,
+          "date": "2026-02-10",
+          "source": "https://arxiv.org/html/2602.09540v1",
+          "source_locator": "Table 5 (Test Pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-1",
+          "method_name": "Codex"
+        }
+      ]
+    }
+  ]
+}

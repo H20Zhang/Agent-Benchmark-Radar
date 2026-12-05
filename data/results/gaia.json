@@ -1,0 +1,388 @@
+{
+  "benchmark_id": "gaia",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "quarterly",
+  "next_sota_check_at": "2027-03-10",
+  "sota_check_override": "quarterly",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "主轨道提取自官方 HuggingFace GAIA 排行榜公开结果库（gaia-benchmark/results_public，2023 Test 集 301 道隐藏答案题，截至 2026-12-05 核验）；165 题公开 Validation 集与 2023 原文表 4 首发基线分别保留在独立辅助轨道，严禁混排。",
+    "en": "Primary track extracted verbatim from the official HuggingFace GAIA leaderboard public results dataset (gaia-benchmark/results_public, 2023 Test split, 301 hidden-answer tasks, verified 2026-12-05); the 165-task public Validation split and 2023 paper Table 4 baselines are strictly separated onto secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "hf-leaderboard-test-overall",
+      "primary": true,
+      "label": {
+        "zh": "官方 HF 榜单 · Test 集（301 题）总准确率 (%)",
+        "en": "Official HF Leaderboard · Test Split (301 tasks) Overall Accuracy (%)"
+      },
+      "task": "General multi-tool assistant question answering over live web, multimodal attachments, and code execution on the hidden-answer GAIA 2023 Test split.",
+      "split": "GAIA 2023 Test (301 hidden-answer tasks: L1 93, L2 159, L3 49)",
+      "protocol_version": "HuggingFace gaia-benchmark/results_public (2023 Test, verified 2026-12-05)",
+      "metric": {
+        "id": "gaia-test-accuracy",
+        "family": "task-success",
+        "label": "GAIA Test Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方 HF GAIA 2023 Test 榜单（301 题隐藏标准答案，准精确匹配）。顶级条目多为多模型集成与专有编排框架，与单骨干模型系统在成本与工具访问上不对齐。",
+        "en": "Official HF GAIA 2023 Test leaderboard (301 hidden-answer tasks, quasi-exact match). Top entries are mostly multi-model ensembles with proprietary scaffolds and unmatched tool/cost budgets."
+      },
+      "comparability_notes": {
+        "zh": "多模型系统（model_id=null）与单模型系统属系统级对比；公开 Validation 集成绩单独建轨。",
+        "en": "Multi-model systems (model_id=null) and single-backbone systems represent system-level comparisons; Validation split scores are strictly separated."
+      },
+      "entries": [
+        {
+          "id": "keen-agenticos-v1-1",
+          "method": "Keen AgenticOS V1.1 (DeepSeek/Kimi/Claude)",
+          "model": "Multi-model ensemble",
+          "score": 94.35,
+          "date": "2026-11-03",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test, KeenData)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Keen AgenticOS V1.1 (DeepSeek/Kimi/Claude)"
+        },
+        {
+          "id": "omniseek-preview-v1-2",
+          "method": "OmniSeek_Preview_v1.2 (Qwen4-Max/GPT-5.5/Gemini-3.7-Flash)",
+          "model": "Multi-model ensemble",
+          "score": 94.02,
+          "date": "2026-11-27",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test, Alibaba/HKUST-GZ)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "OmniSeek_Preview_v1.2 (Qwen4-Max/GPT-5.5/Gemini-3.7-Flash)"
+        },
+        {
+          "id": "kun-agent-v1-1",
+          "method": "Kun Agent v1.1 (GPT/Gemini)",
+          "model": "Multi-model ensemble",
+          "score": 94.02,
+          "date": "2026-11-16",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test, DIDI Fintech)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Kun Agent v1.1 (GPT/Gemini)"
+        },
+        {
+          "id": "ops-agentic-search-2-0",
+          "method": "Ops-Agentic-Search-2.0 (Qwen3.8-Max/DeepSeek-V4-Pro/Claude Opus 5)",
+          "model": "Multi-model ensemble",
+          "score": 93.69,
+          "date": "2026-09-22",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Ops-Agentic-Search-2.0 (Qwen3.8-Max/DeepSeek-V4-Pro/Claude Opus 5)"
+        },
+        {
+          "id": "customgpt-research-v44",
+          "method": "CustomGPT.ai Research Lab v44",
+          "model": "Multi-model ensemble",
+          "score": 93.36,
+          "date": "2026-06-03",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test, CustomGPT.ai)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "CustomGPT.ai Research Lab v44"
+        },
+        {
+          "id": "co-sight-pro-v1-0-1",
+          "method": "Co-Sight Pro v1.0.1",
+          "model": "Multi-model ensemble",
+          "score": 93.02,
+          "date": "2026-05-16",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test, ZTE-AICloud)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Co-Sight Pro v1.0.1"
+        },
+        {
+          "id": "h2ogpte-v1-6-44",
+          "method": "h2oGPTe Agent v1.6.44 (Sonnet 4.5 + GPT-5)",
+          "model": "Multi-model ensemble",
+          "score": 83.72,
+          "date": "2025-11-03",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test, h2o.ai)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "h2oGPTe Agent v1.6.44 (Sonnet 4.5 + GPT-5)"
+        },
+        {
+          "id": "skywork-dr-v2",
+          "method": "Skywork Deep Research Agent v2",
+          "model": "Multi-model ensemble",
+          "score": 83.39,
+          "date": "2025-08-13",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test, Skywork AI)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Skywork Deep Research Agent v2"
+        },
+        {
+          "id": "aworld-inclusionai",
+          "method": "AWorld",
+          "model": "Multi-model ensemble",
+          "score": 81.73,
+          "date": "2025-08-06",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test, inclusionAI)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "AWorld"
+        },
+        {
+          "id": "langfun-v4-gemini3-pro",
+          "method": "Langfun Agent v4.0 (single agent)",
+          "model": "Gemini 3 Pro Preview",
+          "score": 78.07,
+          "date": "2025-12-10",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-pro",
+          "method_name": "Langfun Agent v4.0 (single agent)"
+        },
+        {
+          "id": "h2ogpte-v1-6-27-claude37",
+          "method": "h2oGPTe Agent v1.6.27",
+          "model": "Claude 3.7 Sonnet",
+          "score": 74.75,
+          "date": "2025-03-20",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test, h2o.ai)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "h2oGPTe Agent v1.6.27"
+        },
+        {
+          "id": "langfun-v2-3-gemini25-pro",
+          "method": "Langfun Agent v2.3",
+          "model": "Gemini 2.5 Pro",
+          "score": 73.09,
+          "date": "2025-05-20",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Langfun Agent v2.3"
+        },
+        {
+          "id": "h2ogpte-v1-6-8-claude35",
+          "method": "h2oGPTe Agent v1.6.8",
+          "model": "Claude 3.5 Sonnet",
+          "score": 65.12,
+          "date": "2024-12-21",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test, h2o.ai)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "h2oGPTe Agent v1.6.8"
+        },
+        {
+          "id": "open-deep-research-o1",
+          "method": "open Deep Research (smolagents)",
+          "model": "o1",
+          "score": 49.83,
+          "date": "2025-02-10",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test, HuggingFace smolagents)",
+          "source_kind": "official-leaderboard",
+          "model_id": "o1",
+          "method_name": "open Deep Research (smolagents)"
+        },
+        {
+          "id": "hf-agents-gpt4o",
+          "method": "Hugging Face Agents",
+          "model": "GPT-4o",
+          "score": 33.22,
+          "date": "2024-06-27",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test, HuggingFace)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "Hugging Face Agents"
+        }
+      ]
+    },
+    {
+      "track_id": "hf-leaderboard-validation-overall",
+      "primary": false,
+      "label": {
+        "zh": "官方 HF 榜单 · Validation 集（165 题公开答案）总准确率 (%)",
+        "en": "Official HF Leaderboard · Validation Split (165 public tasks) Overall Accuracy (%)"
+      },
+      "task": "GAIA 2023 public Validation split (165 tasks with published answers; strictly separate from hidden Test split).",
+      "split": "GAIA 2023 Validation (165 public tasks)",
+      "protocol_version": "HuggingFace gaia-benchmark/results_public (2023 Validation)",
+      "metric": {
+        "id": "gaia-val-accuracy",
+        "family": "task-success",
+        "label": "GAIA Validation Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "GAIA 2023 Validation 集（165 题标准答案已公开，存在潜在泄漏风险；已过滤无机构与来源说明的匿名条目）。",
+        "en": "GAIA 2023 Validation split (165 tasks with publicly available answers, carrying contamination risk; unattributed anonymous entries excluded)."
+      },
+      "comparability_notes": {
+        "zh": "Validation 集答案公开，不可与 301 题隐藏 Test 集混排。",
+        "en": "Validation answers are public and must never be pooled with the 301-task hidden Test split."
+      },
+      "entries": [
+        {
+          "id": "val-alita-v2-1",
+          "method": "Alita v2.1 (Claude Sonnet 4 + GPT-4o)",
+          "model": "Multi-model ensemble",
+          "score": 87.27,
+          "date": "2025-06-05",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (validation, Princeton AI Lab)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Alita v2.1 (Claude Sonnet 4 + GPT-4o)"
+        },
+        {
+          "id": "val-skywork-v1-1",
+          "method": "Skywork Super Agents v1.1",
+          "model": "Multi-model ensemble",
+          "score": 82.42,
+          "date": "2025-05-20",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (validation, Skywork AI)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Skywork Super Agents v1.1"
+        },
+        {
+          "id": "val-langfun-2-3",
+          "method": "Langfun Agent 2.3",
+          "model": "Gemini 2.5 Pro",
+          "score": 79.39,
+          "date": "2025-05-20",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (validation)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Langfun Agent 2.3"
+        },
+        {
+          "id": "val-aworld",
+          "method": "AWorld",
+          "model": "Multi-model ensemble",
+          "score": 77.58,
+          "date": "2025-05-23",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (validation, Ant Group)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "AWorld"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table4-level1-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "2023 原文表 4 · 首发 Level 1 准确率 (%)",
+        "en": "2023 Paper Table 4 · Initial Level 1 Accuracy (%)"
+      },
+      "task": "Original paper release baselines on Level 1 (146 questions across full 466-task corpus).",
+      "split": "Full 466-task corpus Level 1 (146 tasks)",
+      "protocol_version": "arXiv:2311.12983 · Table 4",
+      "metric": {
+        "id": "gaia-l1-accuracy",
+        "family": "task-success",
+        "label": "GAIA Level 1 Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "2023 原文表 4：首发基线在 146 道 Level 1 题目上的准确率；Level 3 上所有 2023 模型均为 0%。",
+        "en": "2023 paper Table 4: Initial release baselines on 146 Level 1 tasks; all 2023 AI systems scored 0% on Level 3."
+      },
+      "comparability_notes": {
+        "zh": "覆盖全部 466 题中的 146 道 L1 题，不等同于 301 题隐藏 Test 集总分。",
+        "en": "Covers 146 Level 1 tasks across the full 466-question corpus; not directly comparable to the 301-task hidden Test overall score."
+      },
+      "entries": [
+        {
+          "id": "paper-l1-gpt4-plugins",
+          "method": "GPT-4 + plugins*",
+          "model": "GPT-4",
+          "score": 30.3,
+          "date": "2023-11-21",
+          "source": "https://arxiv.org/html/2311.12983",
+          "source_locator": "Table 4 (Level 1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4",
+          "method_name": "plugins*"
+        },
+        {
+          "id": "paper-l1-autogpt",
+          "method": "AutoGPT",
+          "model": "GPT-4",
+          "score": 14.4,
+          "date": "2023-11-21",
+          "source": "https://arxiv.org/html/2311.12983",
+          "source_locator": "Table 4 (Level 1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4",
+          "method_name": "AutoGPT"
+        },
+        {
+          "id": "paper-l1-gpt4-turbo",
+          "method": "Direct / base",
+          "model": "GPT-4 Turbo",
+          "score": 13.0,
+          "date": "2023-11-21",
+          "source": "https://arxiv.org/html/2311.12983",
+          "source_locator": "Table 4 (Level 1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Direct / base"
+        },
+        {
+          "id": "paper-l1-gpt4",
+          "method": "Direct / base",
+          "model": "GPT-4",
+          "score": 9.1,
+          "date": "2023-11-21",
+          "source": "https://arxiv.org/html/2311.12983",
+          "source_locator": "Table 4 (Level 1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4",
+          "method_name": "Direct / base"
+        }
+      ]
+    }
+  ]
+}

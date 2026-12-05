@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · ↗ Transition · `2023-10†` |
 | **Core Focus** | Benchmarks agents that iteratively design, execute, inspect, and improve machine-learning experiments rather than merely generating code once. |
 | **Evaluation Facets** | `ML engineering` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2310.03302) · [💻 Code](https://github.com/snap-stanford/MLAgentBench) · [📊 Results JSON](../data/results/mlagentbench.json) · [📚 Citations: 500](https://www.semanticscholar.org/paper/b8ee0b5322382807e687c95cc87b059d3f348495) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2310.03302) · [💻 Code](https://github.com/snap-stanford/MLAgentBench) · [📊 Results JSON](../data/results/mlagentbench.json) · [📚 Citations: 503](https://www.semanticscholar.org/paper/b8ee0b5322382807e687c95cc87b059d3f348495) |
 | **Related Benchmarks** | [DSGym](dsgym.en.md) · [TML-Bench](tml-bench.en.md) · [DA-Code](da-code.en.md) · [MLE-Dojo](mle-dojo.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

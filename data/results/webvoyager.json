@@ -1,0 +1,163 @@
+{
+  "benchmark_id": "webvoyager",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-26",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "主轨道锁定 ACL 2024 原文表 1 全量 643 题人工专家评测轨道；GPT-4V 完整轨迹自动评测（3 次均值）独立置于次级轨道。因商业自报分数常私自删减 50–90 题且更换裁判，未混入未标准化数字。",
+    "en": "Primary track pins ACL 2024 Table 1 expert human evaluation over all 643 live tasks; GPT-4V full-trajectory auto-evaluation (3-run mean) is kept on a separate secondary track. Unstandardized pruned vendor self-reports are deliberately excluded."
+  },
+  "tracks": [
+    {
+      "track_id": "paper-table1-human-eval-643",
+      "primary": true,
+      "label": {
+        "zh": "原文表 1（人工专家评测 · 643 题）· 成功率（%）",
+        "en": "Paper Table 1 (Human Eval · 643 Tasks) · Success Rate (%)"
+      },
+      "task": "Live-web end-to-end task completion across 15 public websites graded by human experts over full trajectories.",
+      "split": "Full 643 tasks across 15 websites",
+      "protocol_version": "arXiv:2401.13919v4 · Table 1 (Human Eval)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Human-Evaluated SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "全部 15 个实时公网网站共 643 项任务，人工专家审查完整截图与动作轨迹给出二元判定。",
+        "en": "All 643 tasks across 15 live websites with binary success judged by human experts inspecting complete screenshot and action trajectories."
+      },
+      "comparability_notes": {
+        "zh": "同期同分母（643 题）人工评测对照，不可与 GPT-4V 自动评测或后期删题子集混排。",
+        "en": "Matched 643-task human-judged comparison; do not mix with GPT-4V auto-eval or pruned post-2024 subsets."
+      },
+      "entries": [
+        {
+          "id": "webvoyager-gpt-4v-human",
+          "method": "WebVoyager (Multimodal SoM)",
+          "model": "GPT-4V",
+          "score": 59.1,
+          "date": "2024-01-25",
+          "source": "https://arxiv.org/html/2401.13919",
+          "source_locator": "Table 1 (Human Eval, Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4v",
+          "method_name": "WebVoyager (Multimodal SoM)"
+        },
+        {
+          "id": "webvoyager-text-only-human",
+          "method": "WebVoyager (Text-only AXTree)",
+          "model": "GPT-4",
+          "score": 40.1,
+          "date": "2024-01-25",
+          "source": "https://arxiv.org/html/2401.13919",
+          "source_locator": "Table 1 (Human Eval, Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "WebVoyager (Text-only AXTree)"
+        },
+        {
+          "id": "gpt-4-all-tools-human",
+          "method": "GPT-4 (All Tools)",
+          "model": "GPT-4",
+          "score": 30.8,
+          "date": "2024-01-25",
+          "source": "https://arxiv.org/html/2401.13919",
+          "source_locator": "Table 1 (Human Eval, Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "All Tools"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table1-gpt4v-auto-eval-643",
+      "primary": false,
+      "label": {
+        "zh": "原文表 1（GPT-4V 全轨迹自动评测）· 成功率（%）",
+        "en": "Paper Table 1 (GPT-4V Auto-Eval · 643 Tasks) · Success Rate (%)"
+      },
+      "task": "Live-web task completion graded by GPT-4V full-trajectory auto-evaluator (3-run mean).",
+      "split": "Full 643 tasks across 15 websites",
+      "protocol_version": "arXiv:2401.13919v4 · Table 1 (GPT-4V Auto-Eval)",
+      "metric": {
+        "id": "auto-eval-sr",
+        "family": "success-rate",
+        "label": "GPT-4V Auto-Eval SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "统一以 GPT-4V（温度 0、完整轨迹）为自动裁判跑 3 次取均值。",
+        "en": "Unified GPT-4V full-trajectory auto-evaluator (temperature 0), averaged over 3 evaluation runs."
+      },
+      "comparability_notes": {
+        "zh": "固定 GPT-4V 自动裁判，与人工评测轨道严格分离。",
+        "en": "Pinned GPT-4V auto-judge track separated from human evaluation."
+      },
+      "entries": [
+        {
+          "id": "webvoyager-gpt-4v-auto",
+          "method": "WebVoyager",
+          "model": "GPT-4V",
+          "score": 57.1,
+          "date": "2024-01-25",
+          "source": "https://arxiv.org/html/2401.13919",
+          "source_locator": "Table 1 (GPT-4V Auto-Eval, Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4v",
+          "method_name": "WebVoyager"
+        },
+        {
+          "id": "webvoyager-gpt-4o-auto",
+          "method": "WebVoyager",
+          "model": "GPT-4o",
+          "score": 55.5,
+          "date": "2024-06-01",
+          "source": "https://arxiv.org/html/2401.13919",
+          "source_locator": "Table 1 (GPT-4V Auto-Eval, Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "WebVoyager"
+        },
+        {
+          "id": "webvoyager-claude-3-opus-auto",
+          "method": "WebVoyager",
+          "model": "Claude 3 Opus",
+          "score": 52.8,
+          "date": "2024-06-01",
+          "source": "https://arxiv.org/html/2401.13919",
+          "source_locator": "Table 1 (GPT-4V Auto-Eval, Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-opus",
+          "method_name": "WebVoyager"
+        },
+        {
+          "id": "webvoyager-text-only-auto",
+          "method": "WebVoyager (Text-only)",
+          "model": "GPT-4",
+          "score": 44.3,
+          "date": "2024-01-25",
+          "source": "https://arxiv.org/html/2401.13919",
+          "source_locator": "Table 1 (GPT-4V Auto-Eval, Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "WebVoyager (Text-only)"
+        }
+      ]
+    }
+  ]
+}

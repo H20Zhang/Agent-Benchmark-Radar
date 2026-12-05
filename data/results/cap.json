@@ -1,0 +1,263 @@
+{
+  "benchmark_id": "cap",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-14",
+  "extraction_source": "benchmark-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 CAP 论文表 2（198 项评测集，GPT-4o 可验证 Agent-as-a-Judge）；遵循原文 Section 5 Finding 1 将部分完成度（Partial Completion %）设为主轨，并将严格成功率（Success Rate %）与开源同框架 Browser-Use 2 轨道分列保存。",
+    "en": "Extracted verbatim from CAP Table 2 (198-task split, GPT-4o verifiable agent-as-a-judge); follows Section 5 Finding 1 in designating Partial Completion (%) as primary while keeping strict Success Rate (%) and the harness-matched Browser-Use 2 comparison on separate tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-partial-completion",
+      "primary": true,
+      "label": {
+        "zh": "表2 全系统（198项跨站任务）· 部分完成度（%）",
+        "en": "Table 2 All Systems (198 Cross-Site Tasks) · Partial Completion (%)"
+      },
+      "task": "Evaluates fraction of hierarchical execution and perception rubric criteria satisfied across 198 live cross-site browser tasks.",
+      "split": "198-task evaluation set (Table 2)",
+      "protocol_version": "arXiv:2608.08392v1 · Table 2 (GPT-4o Verifiable Judge)",
+      "metric": {
+        "id": "partial-completion",
+        "family": "task-success",
+        "label": "Partial Completion (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "商业浏览器代理（2025年11–12月官方默认接口）与开源 Browser-Use 2（50步上限）在 198 项任务上的部分完成度（GPT-4o 裁判；人类 1h 标定为 35.0%）。",
+        "en": "Partial Completion on 198 live-web tasks across commercial browser agents (Nov–Dec 2025 defaults) and open-source Browser-Use 2 (50-step cap), scored by GPT-4o judge (1-hour Human reference: 35.0%)."
+      },
+      "comparability_notes": {
+        "zh": "商业黑盒产品与 50 步开源 Browser-Use 属系统级对比；纯骨干隔离请参照 browser-use-2 副轨。",
+        "en": "System-level comparison spanning commercial browser products and 50-step Browser-Use 2; consult the Browser-Use 2 track for backbone-isolated comparison."
+      },
+      "entries": [
+        {
+          "id": "comet-gemini-3-1-pro",
+          "method": "Comet (Gemini 3.1 Pro)",
+          "model": "Gemini 3.1 Pro",
+          "score": 48.0,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Comet"
+        },
+        {
+          "id": "browser-use-deepseek-v4-flash",
+          "method": "Browser-Use 2 + DeepSeek-V4-Flash",
+          "model": "DeepSeek-V4-Flash",
+          "score": 25.0,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Browser-Use 2"
+        },
+        {
+          "id": "fellou",
+          "method": "Fellou",
+          "score": 24.0,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Fellou"
+        },
+        {
+          "id": "manus",
+          "method": "Manus",
+          "score": 23.0,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Manus"
+        },
+        {
+          "id": "browser-use-claude-4-5-sonnet",
+          "method": "Browser-Use 2 + Claude-4.5-Sonnet",
+          "model": "Claude-4.5-Sonnet",
+          "score": 21.0,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Browser-Use 2"
+        },
+        {
+          "id": "dia",
+          "method": "Dia",
+          "score": 19.0,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Dia"
+        },
+        {
+          "id": "genspark",
+          "method": "Genspark",
+          "score": 16.0,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Genspark"
+        },
+        {
+          "id": "browser-use-gpt-5",
+          "method": "Browser-Use 2 + GPT-5",
+          "model": "GPT-5",
+          "score": 15.0,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "Browser-Use 2"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-strict-success-rate",
+      "primary": false,
+      "label": {
+        "zh": "表2 严格合取成功率 · Success Rate（%）",
+        "en": "Table 2 Strict Conjunctive Completion · Success Rate (%)"
+      },
+      "task": "Strict binary pass requiring every execution, perception, and formatting rubric leaf to pass (1-hour Human reference: 10.0%).",
+      "split": "198-task evaluation set (Table 2)",
+      "protocol_version": "arXiv:2608.08392v1 · Table 2 (Success Rate)",
+      "metric": {
+        "id": "strict-success-rate",
+        "family": "task-success",
+        "label": "Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同表 2 运行的严格合取通过率（人类 1 小时限时为 10.0%）。",
+        "en": "Strict conjunctive success rate from the same Table 2 runs (1-hour Human reference: 10.0%)."
+      },
+      "comparability_notes": {
+        "zh": "极严合取口径，不与部分完成度主轨混排。",
+        "en": "Strict conjunctive metric; separate from Partial Completion."
+      },
+      "entries": [
+        {
+          "id": "manus-sr",
+          "method": "Manus",
+          "score": 8.0,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2 (Success Rate)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Manus"
+        },
+        {
+          "id": "fellou-sr",
+          "method": "Fellou",
+          "score": 7.0,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2 (Success Rate)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Fellou"
+        },
+        {
+          "id": "comet-sr",
+          "method": "Comet (Gemini 3.1 Pro)",
+          "model": "Gemini 3.1 Pro",
+          "score": 6.0,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2 (Success Rate)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Comet"
+        },
+        {
+          "id": "browser-use-claude-4-5-sr",
+          "method": "Browser-Use 2 + Claude-4.5-Sonnet",
+          "model": "Claude-4.5-Sonnet",
+          "score": 5.0,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2 (Success Rate)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Browser-Use 2"
+        },
+        {
+          "id": "genspark-sr",
+          "method": "Genspark",
+          "score": 5.0,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2 (Success Rate)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Genspark"
+        },
+        {
+          "id": "dia-sr",
+          "method": "Dia",
+          "score": 4.0,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2 (Success Rate)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Dia"
+        },
+        {
+          "id": "browser-use-deepseek-v4-flash-sr",
+          "method": "Browser-Use 2 + DeepSeek-V4-Flash",
+          "model": "DeepSeek-V4-Flash",
+          "score": 2.9,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2 (Success Rate)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Browser-Use 2"
+        },
+        {
+          "id": "browser-use-gpt-5-sr",
+          "method": "Browser-Use 2 + GPT-5",
+          "model": "GPT-5",
+          "score": 2.0,
+          "date": "2026-08-09",
+          "source": "https://arxiv.org/html/2608.08392v1",
+          "source_locator": "Table 2 (Success Rate)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "Browser-Use 2"
+        }
+      ]
+    }
+  ]
+}

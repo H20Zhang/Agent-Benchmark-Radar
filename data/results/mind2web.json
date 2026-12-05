@@ -1,0 +1,303 @@
+{
+  "benchmark_id": "mind2web",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-16",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "主轨道提取自 Mind2Web 论文（NeurIPS 2023）表 2 Cross-Task Step SR（%），Cross-Website 与 Cross-Domain Step SR 及整任务 SR 保留在独立次级轨道；GPT-4* 为 50 题子集评测。",
+    "en": "Primary track extracts Mind2Web (NeurIPS 2023) Table 2 Cross-Task Step SR (%); Cross-Website and Cross-Domain Step SR are kept on separate secondary tracks. GPT-4* was evaluated on 50-task subsets."
+  },
+  "tracks": [
+    {
+      "track_id": "cross-task-step-sr",
+      "primary": true,
+      "label": {
+        "zh": "Cross-Task · 步骤成功率 Step SR（%）",
+        "en": "Cross-Task · Step Success Rate (%)"
+      },
+      "task": "Offline multi-step web action prediction on unseen tasks within seen real-world websites.",
+      "split": "Cross-Task test split (GPT-4* on 50-task subset)",
+      "protocol_version": "arXiv:2306.06070v3 · Table 2",
+      "metric": {
+        "id": "step-success-rate",
+        "family": "success-rate",
+        "label": "Cross-Task Step SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "离线教师强制逐步评测，宏平均 Step SR（%）；MindAct 使用 DeBERTa-v3-base 排序候选。",
+        "en": "Offline teacher-forced step evaluation, macro-averaged Step SR (%); MindAct uses DeBERTa-v3-base candidate ranking."
+      },
+      "comparability_notes": {
+        "zh": "GPT-4* 使用 50 题子集与 top-10 候选，其余模型运行在全量 Cross-Task 测试集。",
+        "en": "GPT-4* ran on a 50-task subset with top-10 candidates; all other rows ran on the full Cross-Task test split."
+      },
+      "entries": [
+        {
+          "id": "mindact-flan-t5-xl-ct",
+          "method": "MindAct",
+          "model": "Flan-T5-XL",
+          "score": 52.0,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Task Step SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "flan-t5-xl",
+          "method_name": "MindAct"
+        },
+        {
+          "id": "mindact-flan-t5-l-ct",
+          "method": "MindAct",
+          "model": "Flan-T5-L",
+          "score": 50.3,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Task Step SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MindAct"
+        },
+        {
+          "id": "mindact-flan-t5-b-ct",
+          "method": "MindAct",
+          "model": "Flan-T5-B",
+          "score": 41.0,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Task Step SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MindAct"
+        },
+        {
+          "id": "mindact-gpt-4-ct",
+          "method": "MindAct (50-task subset)",
+          "model": "GPT-4",
+          "score": 36.2,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Task Step SR, 50-task subset)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "MindAct (50-task subset)"
+        },
+        {
+          "id": "generation-flan-t5-b-ct",
+          "method": "Generation",
+          "model": "Flan-T5-B",
+          "score": 17.5,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Task Step SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Generation"
+        },
+        {
+          "id": "mindact-gpt-3-5-ct",
+          "method": "MindAct",
+          "model": "GPT-3.5",
+          "score": 17.4,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Task Step SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "MindAct"
+        }
+      ]
+    },
+    {
+      "track_id": "cross-website-step-sr",
+      "primary": false,
+      "label": {
+        "zh": "Cross-Website · 步骤成功率 Step SR（%）",
+        "en": "Cross-Website · Step Success Rate (%)"
+      },
+      "task": "Offline multi-step web action prediction on unseen websites within seen domains.",
+      "split": "Cross-Website test split",
+      "protocol_version": "arXiv:2306.06070v3 · Table 2",
+      "metric": {
+        "id": "step-success-rate",
+        "family": "success-rate",
+        "label": "Cross-Website Step SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 Cross-Website 划分。",
+        "en": "Table 2 Cross-Website split."
+      },
+      "comparability_notes": {
+        "zh": "不可与 Cross-Task 划分混排。",
+        "en": "Not comparable to Cross-Task split."
+      },
+      "entries": [
+        {
+          "id": "mindact-flan-t5-xl-cw",
+          "method": "MindAct",
+          "model": "Flan-T5-XL",
+          "score": 38.9,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Website Step SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "flan-t5-xl",
+          "method_name": "MindAct"
+        },
+        {
+          "id": "mindact-flan-t5-l-cw",
+          "method": "MindAct",
+          "model": "Flan-T5-L",
+          "score": 35.3,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Website Step SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MindAct"
+        },
+        {
+          "id": "mindact-gpt-4-cw",
+          "method": "MindAct (50-task subset)",
+          "model": "GPT-4",
+          "score": 30.1,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Website Step SR, 50-task subset)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "MindAct (50-task subset)"
+        },
+        {
+          "id": "mindact-flan-t5-b-cw",
+          "method": "MindAct",
+          "model": "Flan-T5-B",
+          "score": 29.5,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Website Step SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MindAct"
+        },
+        {
+          "id": "mindact-gpt-3-5-cw",
+          "method": "MindAct",
+          "model": "GPT-3.5",
+          "score": 16.2,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Website Step SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "MindAct"
+        }
+      ]
+    },
+    {
+      "track_id": "cross-domain-step-sr",
+      "primary": false,
+      "label": {
+        "zh": "Cross-Domain · 步骤成功率 Step SR（%）",
+        "en": "Cross-Domain · Step Success Rate (%)"
+      },
+      "task": "Offline multi-step web action prediction on entirely unseen domains.",
+      "split": "Cross-Domain test split",
+      "protocol_version": "arXiv:2306.06070v3 · Table 2",
+      "metric": {
+        "id": "step-success-rate",
+        "family": "success-rate",
+        "label": "Cross-Domain Step SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 Cross-Domain 划分。",
+        "en": "Table 2 Cross-Domain split."
+      },
+      "comparability_notes": {
+        "zh": "不可与 Cross-Task 划分混排。",
+        "en": "Not comparable to Cross-Task split."
+      },
+      "entries": [
+        {
+          "id": "mindact-flan-t5-xl-cd",
+          "method": "MindAct",
+          "model": "Flan-T5-XL",
+          "score": 39.6,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Domain Step SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "flan-t5-xl",
+          "method_name": "MindAct"
+        },
+        {
+          "id": "mindact-flan-t5-l-cd",
+          "method": "MindAct",
+          "model": "Flan-T5-L",
+          "score": 37.3,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Domain Step SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MindAct"
+        },
+        {
+          "id": "mindact-flan-t5-b-cd",
+          "method": "MindAct",
+          "model": "Flan-T5-B",
+          "score": 31.6,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Domain Step SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MindAct"
+        },
+        {
+          "id": "mindact-gpt-4-cd",
+          "method": "MindAct (50-task subset)",
+          "model": "GPT-4",
+          "score": 26.4,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Domain Step SR, 50-task subset)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "MindAct (50-task subset)"
+        },
+        {
+          "id": "mindact-gpt-3-5-cd",
+          "method": "MindAct",
+          "model": "GPT-3.5",
+          "score": 18.6,
+          "date": "2023-06-09",
+          "source": "https://arxiv.org/html/2306.06070",
+          "source_locator": "Table 2 (Cross-Domain Step SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "MindAct"
+        }
+      ]
+    }
+  ]
+}

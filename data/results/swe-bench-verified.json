@@ -1,0 +1,379 @@
+{
+  "benchmark_id": "swe-bench-verified",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-19",
+  "extraction_source": "swebench-official-leaderboards-json",
+  "comparability_notes": {
+    "zh": "严格按 swebench.com/verified.html 官方规范拆分轨道：主轨道仅收录统一 mini-SWE-agent v2.0.0（单次尝试、工具调用）的 Bash Only 赛道以保证模型间严格可比；开放定制智能体赛道（Verified Full Systems，最高 79.2%）与 2024-08 OpenAI 首版 GPT-4o 基线分别保留在独立辅助轨道。",
+    "en": "Strictly partitioned per swebench.com/verified.html: the primary track includes only uniform mini-SWE-agent v2.0.0 (single-attempt, tool-calling) Bash Only entries for controlled model comparison; custom Full Systems (up to 79.2%) and the Aug 2024 OpenAI launch baselines are kept on separate secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "verified-bash-only-mini-v2",
+      "primary": true,
+      "label": {
+        "zh": "官方 Bash Only（mini-SWE-agent v2.0.0，500 题）· 解决率（%）",
+        "en": "Official Bash Only (mini-SWE-agent v2.0.0, 500 tasks) · % Resolved"
+      },
+      "task": "Standardized single-attempt bash-only GitHub issue resolution across all 500 human-verified Python tasks using identical mini-SWE-agent v2.0.0 tool calling.",
+      "split": "SWE-bench Verified (500 instances, Bash Only mini-SWE-agent v2.0.0, Attempts=1)",
+      "protocol_version": "swebench.com Bash Only (Mini: 2.0.0)",
+      "metric": {
+        "id": "bash-only-resolved",
+        "family": "task-success",
+        "label": "Bash Only % Resolved",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "swebench.com 官方 Bash Only 赛道（mini-SWE-agent v2.0.0，单次尝试，500 道人工验证实例，所有模型共享完全一致的极简 Bash ReAct 脚手架）。",
+        "en": "Official swebench.com Bash Only track (mini-SWE-agent v2.0.0, single attempt, 500 human-verified tasks; all models share the exact same minimal bash ReAct loop)."
+      },
+      "entries": [
+        {
+          "id": "sbv-b2-claude45-opus-high",
+          "method": "mini-SWE-agent v2.0.0 + Claude 4.5 Opus (high)",
+          "model": "Claude 4.5 Opus",
+          "score": 76.8,
+          "date": "2026-02-17",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified / Bash Only (Mini 2.0.0)",
+          "model_id": "claude-opus-4-5",
+          "method_name": "mini-SWE-agent v2.0.0 + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-b2-gemini3-flash-high",
+          "method": "mini-SWE-agent v2.0.0 + Gemini 3 Flash (high)",
+          "model": "Gemini 3 Flash",
+          "score": 75.8,
+          "date": "2026-02-17",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified / Bash Only (Mini 2.0.0)",
+          "model_id": "gemini-3-flash",
+          "method_name": "mini-SWE-agent v2.0.0 + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-b2-minimax-m25-high",
+          "method": "mini-SWE-agent v2.0.0 + MiniMax M2.5 (high)",
+          "model": "MiniMax M2.5",
+          "score": 75.8,
+          "date": "2026-02-17",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified / Bash Only (Mini 2.0.0)",
+          "model_id": "minimax-m2-5",
+          "method_name": "mini-SWE-agent v2.0.0 + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-b2-claude46-opus",
+          "method": "mini-SWE-agent v2.0.0 + Claude 4.6 Opus",
+          "model": "Claude 4.6 Opus",
+          "score": 75.6,
+          "date": "2026-02-17",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified / Bash Only (Mini 2.0.0)",
+          "model_id": "claude-opus-4-6",
+          "method_name": "mini-SWE-agent v2.0.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-b2-glm5-high",
+          "method": "mini-SWE-agent v2.0.0 + GLM 5 (high)",
+          "model": "GLM 5",
+          "score": 72.8,
+          "date": "2026-02-17",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified / Bash Only (Mini 2.0.0)",
+          "model_id": "glm-5",
+          "method_name": "mini-SWE-agent v2.0.0 + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-b2-gpt52-high",
+          "method": "mini-SWE-agent v2.0.0 + GPT-5.2 (high)",
+          "model": "GPT-5.2",
+          "score": 72.8,
+          "date": "2026-02-17",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified / Bash Only (Mini 2.0.0)",
+          "model_id": "gpt-5-2",
+          "method_name": "mini-SWE-agent v2.0.0 + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-b2-gpt52-codex",
+          "method": "mini-SWE-agent v2.0.0 + GPT-5.2-Codex",
+          "model": "GPT-5.2-Codex",
+          "score": 72.8,
+          "date": "2026-02-19",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified / Bash Only (Mini 2.0.0)",
+          "model_id": "gpt-5-2-codex",
+          "method_name": "mini-SWE-agent v2.0.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-b2-claude45-sonnet-high",
+          "method": "mini-SWE-agent v2.0.0 + Claude 4.5 Sonnet (high)",
+          "model": "Claude 4.5 Sonnet",
+          "score": 71.4,
+          "date": "2026-02-17",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified / Bash Only (Mini 2.0.0)",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "mini-SWE-agent v2.0.0 + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-b2-kimi-k25-high",
+          "method": "mini-SWE-agent v2.0.0 + Kimi K2.5 (high)",
+          "model": "Kimi K2.5",
+          "score": 70.8,
+          "date": "2026-02-17",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified / Bash Only (Mini 2.0.0)",
+          "model_id": "kimi-k2-5",
+          "method_name": "mini-SWE-agent v2.0.0 + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-b2-deepseek-v32-high",
+          "method": "mini-SWE-agent v2.0.0 + DeepSeek-V3.2 (high)",
+          "model": "DeepSeek-V3.2",
+          "score": 70.0,
+          "date": "2026-02-17",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified / Bash Only (Mini 2.0.0)",
+          "model_id": "deepseek-v3-2",
+          "method_name": "mini-SWE-agent v2.0.0 + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-b2-gemini3-pro",
+          "method": "mini-SWE-agent v2.0.0 + Gemini 3 Pro",
+          "model": "Gemini 3 Pro",
+          "score": 69.6,
+          "date": "2026-02-26",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified / Bash Only (Mini 2.0.0)",
+          "model_id": "gemini-3-pro",
+          "method_name": "mini-SWE-agent v2.0.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-b2-claude45-haiku-high",
+          "method": "mini-SWE-agent v2.0.0 + Claude 4.5 Haiku (high)",
+          "model": "Claude 4.5 Haiku",
+          "score": 66.6,
+          "date": "2026-02-17",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified / Bash Only (Mini 2.0.0)",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "mini-SWE-agent v2.0.0 + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-b2-gpt5-mini",
+          "method": "mini-SWE-agent v2.0.0 + GPT-5-mini",
+          "model": "GPT-5-mini",
+          "score": 56.2,
+          "date": "2026-02-17",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified / Bash Only (Mini 2.0.0)",
+          "model_id": "gpt-5-mini",
+          "method_name": "mini-SWE-agent v2.0.0",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "verified-full-systems-live",
+      "primary": false,
+      "label": {
+        "zh": "官方 Verified 开放系统赛道（定制脚手架）· 解决率（%）",
+        "en": "Official Verified Full Systems (Custom Scaffolds) · % Resolved"
+      },
+      "task": "Unrestricted custom coding agent systems evaluated on the 500 SWE-bench Verified instances.",
+      "split": "SWE-bench Verified (500 instances, custom agents / scaffolds)",
+      "protocol_version": "swebench.com Verified Full Leaderboard",
+      "metric": {
+        "id": "full-system-resolved",
+        "family": "task-success",
+        "label": "Full System % Resolved",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "sbv-sys-sonar-opus45",
+          "method": "Sonar Foundation Agent + Claude 4.5 Opus",
+          "model": "Claude 4.5 Opus",
+          "score": 79.2,
+          "date": "2025-12-05",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified Full Systems",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Sonar Foundation Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-sys-liveswe-opus45",
+          "method": "live-SWE-agent + Claude 4.5 Opus (medium)",
+          "model": "Claude 4.5 Opus",
+          "score": 79.2,
+          "date": "2025-12-15",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified Full Systems",
+          "model_id": "claude-opus-4-5",
+          "method_name": "live-SWE-agent + (medium)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-sys-trae-doubao",
+          "method": "TRAE + Doubao-Seed-Code (2+ attempts)",
+          "model": "Doubao-Seed-Code",
+          "score": 78.8,
+          "date": "2025-09-28",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified Full Systems",
+          "model_id": "doubao-seed-code",
+          "method_name": "TRAE + (2+ attempts)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-sys-liveswe-gem3pro",
+          "method": "live-SWE-agent + Gemini 3 Pro Preview",
+          "model": "Gemini 3 Pro",
+          "score": 77.4,
+          "date": "2025-11-20",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified Full Systems",
+          "model_id": "gemini-3-pro",
+          "method_name": "live-SWE-agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-sys-epam-c4sonnet",
+          "method": "EPAM AI/Run + Claude 4 Sonnet (2+ attempts)",
+          "model": "Claude 4 Sonnet",
+          "score": 76.8,
+          "date": "2025-08-04",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified Full Systems",
+          "model_id": "claude-sonnet-4",
+          "method_name": "EPAM AI/Run + (2+ attempts)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-sys-rovo-dev",
+          "method": "Atlassian Rovo Dev (2025-09-02, 2 attempts)",
+          "model": "Claude 4 Sonnet + GPT-5",
+          "score": 76.8,
+          "date": "2025-09-02",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Verified Full Systems",
+          "model_id": null,
+          "method_name": "Atlassian Rovo Dev (2025-09-02, 2 attempts)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "verified-initial-release-2024",
+      "primary": false,
+      "label": {
+        "zh": "首版基线（2024-08，GPT-4o 五套脚手架）· 解决率（%）",
+        "en": "Initial Launch Baselines (Aug 2024, GPT-4o) · % Resolved"
+      },
+      "task": "Initial OpenAI launch baselines measuring GPT-4o across five open-source scaffolds on SWE-bench Verified.",
+      "split": "SWE-bench Verified (500 instances, Aug 2024)",
+      "protocol_version": "OpenAI Introducing SWE-bench Verified (2024-08-13)",
+      "metric": {
+        "id": "launch-resolved",
+        "family": "task-success",
+        "label": "Launch % Resolved",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "sbv-init-agentless",
+          "method": "Agentless + GPT-4o",
+          "model": "GPT-4o",
+          "score": 33.2,
+          "date": "2024-08-13",
+          "source": "https://openai.com/index/introducing-swe-bench-verified/",
+          "source_locator": "Performance on SWE-bench Verified",
+          "model_id": "gpt-4o",
+          "method_name": "Agentless",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-init-moatless",
+          "method": "Moatless Tools + GPT-4o",
+          "model": "GPT-4o",
+          "score": 30.2,
+          "date": "2024-08-13",
+          "source": "https://openai.com/index/introducing-swe-bench-verified/",
+          "source_locator": "Performance on SWE-bench Verified",
+          "model_id": "gpt-4o",
+          "method_name": "Moatless Tools",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-init-acr",
+          "method": "AutoCodeRover + GPT-4o",
+          "model": "GPT-4o",
+          "score": 28.8,
+          "date": "2024-08-13",
+          "source": "https://openai.com/index/introducing-swe-bench-verified/",
+          "source_locator": "Performance on SWE-bench Verified",
+          "model_id": "gpt-4o",
+          "method_name": "AutoCodeRover",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-init-aider",
+          "method": "Aider + GPT-4o",
+          "model": "GPT-4o",
+          "score": 28.4,
+          "date": "2024-08-13",
+          "source": "https://openai.com/index/introducing-swe-bench-verified/",
+          "source_locator": "Performance on SWE-bench Verified",
+          "model_id": "gpt-4o",
+          "method_name": "Aider",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbv-init-sweagent",
+          "method": "SWE-Agent + GPT-4o",
+          "model": "GPT-4o",
+          "score": 23.0,
+          "date": "2024-08-13",
+          "source": "https://openai.com/index/introducing-swe-bench-verified/",
+          "source_locator": "Performance on SWE-bench Verified",
+          "model_id": "gpt-4o",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

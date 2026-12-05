@@ -1,0 +1,684 @@
+{
+  "benchmark_id": "tau2-bench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "quarterly",
+  "next_sota_check_at": "2027-03-10",
+  "sota_check_override": "quarterly",
+  "extraction_source": "leaderboard-api",
+  "comparability_notes": {
+    "zh": "直接抓取自 Sierra 官方 S3 实时榜单（https://taubench.com/，共 46 条提交，截至 2026-12-05）。严格拆分四条互不混排的协议轨道：(1) 主轨道为 2026 Standard v1.0.1 统一 gpt-5.2 用户模拟器三域均值 pass^1；(2) 2026 新增 Banking Knowledge (v1.0.1 AllTools 统一检索轨)；(3) 旧版 v0.1.3 三域历史榜；(4) 原文首发 2025-06-09 Telecom 双控基线。",
+    "en": "Pulled verbatim from Sierra's official live S3 submissions (https://taubench.com/, 46 submissions as of 2026-12-05). Strictly separated into four non-pooled tracks: (1) Primary 2026 Standard v1.0.1 3-domain pass^1 (gpt-5.2 user sim), (2) 2026 Banking Knowledge v1.0.1 AllTools standard retrieval, (3) Legacy v0.1.3 3-domain archive, and (4) Original June 2025 Telecom release baseline."
+  },
+  "tracks": [
+    {
+      "track_id": "live-v101-3domain-standard-pass1",
+      "primary": true,
+      "label": {
+        "zh": "官方实时榜单 · 2026 Standard v1.0.1 三域均值 pass^1 (%)",
+        "en": "Official Live · 2026 Standard v1.0.1 3-Domain Avg pass^1 (%)"
+      },
+      "task": "Standardized dual-control (Telecom) and audited policy-service (Retail, Airline) evaluation averaged unweighted across all 3 domains.",
+      "split": "Retail (115) + Airline (50) + Telecom (114), unweighted 3-domain avg",
+      "protocol_version": "tau2-bench v1.0.1 Standard (gpt-5.2 low-reasoning user sim, 4 trials, Seed 300)",
+      "metric": {
+        "id": "tau2-std-3dom-pass1",
+        "family": "task-success",
+        "label": "3-Domain Avg pass^1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Sierra 2026 标准协议（v1.0.1）：统一 gpt-5.2 low-reasoning 用户模拟器、4 轮独立试验、Seed 300、无提示修改；展示 8 条完整三域标准评估。",
+        "en": "Sierra 2026 Standard protocol (v1.0.1): unified gpt-5.2 low-reasoning user simulator, 4 independent trials, Seed 300, unmodified prompts across all 8 complete 3-domain standard runs."
+      },
+      "comparability_notes": {
+        "zh": "与旧版 v0.1.3（混用 gpt-4.1/自模型模拟器及改提示）及 2026 Banking Knowledge 扩展域严格分轨。",
+        "en": "Strictly isolated from legacy v0.1.3 runs (mixed user simulators/modified prompts) and the 2026 Banking Knowledge expansion."
+      },
+      "entries": [
+        {
+          "id": "tau2-std-qwen35",
+          "method": "Standard (thinking)",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 87.91,
+          "date": "2026-03-02",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 Standard (R 84.43 / A 81.50 / T 97.81)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Standard (thinking)"
+        },
+        {
+          "id": "tau2-std-opus45",
+          "method": "Standard",
+          "model": "Claude Opus 4.5",
+          "score": 85.31,
+          "date": "2026-02-26",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 Standard (R 79.61 / A 84.00 / T 92.32)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Standard"
+        },
+        {
+          "id": "tau2-std-gpt52",
+          "method": "Standard (reasoning)",
+          "model": "GPT-5.2",
+          "score": 84.76,
+          "date": "2026-02-26",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 Standard (R 81.58 / A 83.00 / T 89.69)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-2",
+          "method_name": "Standard (reasoning)"
+        },
+        {
+          "id": "tau2-std-gem3f",
+          "method": "Standard (reasoning: high)",
+          "model": "Gemini 3 Flash",
+          "score": 83.49,
+          "date": "2026-03-02",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 Standard (R 76.75 / A 82.50 / T 91.23)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-flash",
+          "method_name": "Standard (reasoning: high)"
+        },
+        {
+          "id": "tau2-std-gem3p",
+          "method": "Standard (reasoning: high)",
+          "model": "Gemini 3 Pro",
+          "score": 82.46,
+          "date": "2026-03-02",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 Standard (R 75.88 / A 80.50 / T 91.01)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-pro",
+          "method_name": "Standard (reasoning: high)"
+        },
+        {
+          "id": "tau2-std-glm5",
+          "method": "Standard (thinking)",
+          "model": "GLM-5",
+          "score": 81.01,
+          "date": "2026-03-02",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 Standard (R 73.68 / A 82.50 / T 86.84)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5",
+          "method_name": "Standard (thinking)"
+        },
+        {
+          "id": "tau2-std-sonnet45",
+          "method": "Standard (extended thinking)",
+          "model": "Claude Sonnet 4.5",
+          "score": 76.41,
+          "date": "2026-02-26",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 Standard (R 72.37 / A 72.00 / T 84.87)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Standard (extended thinking)"
+        },
+        {
+          "id": "tau2-std-gpt52-noreason",
+          "method": "Standard (reasoning: none)",
+          "model": "GPT-5.2 (no reasoning)",
+          "score": 61.58,
+          "date": "2026-02-26",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 Standard (R 75.00 / A 52.50 / T 57.24)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-2",
+          "method_name": "Standard (reasoning: none)"
+        }
+      ]
+    },
+    {
+      "track_id": "live-v101-banking-knowledge-alltools-pass1",
+      "primary": false,
+      "label": {
+        "zh": "2026 新增扩展轨 · Banking Knowledge (v1.0.1 AllTools) pass^1 (%)",
+        "en": "2026 Expansion · Banking Knowledge (v1.0.1 AllTools) pass^1 (%)"
+      },
+      "task": "Knowledge-grounded enterprise banking policy & tool service under standardized AllTools retrieval (BM25 + dense embedding + sandboxed shell).",
+      "split": "banking_knowledge (v1.0.1 re-graded 2026-07-15, AllTools standard)",
+      "protocol_version": "tau2-bench v1.0.1 Banking Knowledge (AllTools, gpt-5.2 user sim, 4 trials)",
+      "metric": {
+        "id": "tau2-bk-alltools-pass1",
+        "family": "task-success",
+        "label": "Banking Knowledge pass^1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "仅收录官方 Standard + AllTools 检索配置下的 2026 前沿模型（v1.0.1）；自定义检索脚手架（如 PrincipledMachines Cortex 0.1 的 73.20%）单列说明不混排。",
+        "en": "Strictly standard-scaffold AllTools retrieval runs under v1.0.1; custom retrieval scaffolds (e.g., PrincipledMachines Cortex 0.1 at 73.20%) are excluded from this controlled comparison."
+      },
+      "comparability_notes": {
+        "zh": "2026 年新增高难知识检索+工具轨道，前沿模型仍在 40%–55% 区间攀升，与核心 3 域不可混排。",
+        "en": "2026 hard knowledge-retrieval + tool expansion still climbing in the 40%–55% frontier band; never pool with the 3-domain track."
+      },
+      "entries": [
+        {
+          "id": "tau2-bk-qwen38max",
+          "method": "Standard AllTools",
+          "model": "Qwen 3.8 Max",
+          "score": 55.15,
+          "date": "2026-08-04",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 35.05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-max",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-opus5",
+          "method": "Standard AllTools",
+          "model": "Claude Opus 5",
+          "score": 48.71,
+          "date": "2026-08-04",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 31.96)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-grok45",
+          "method": "Standard AllTools",
+          "model": "Grok 4.5",
+          "score": 47.94,
+          "date": "2026-08-04",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 31.96)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-5",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-gpt56sol",
+          "method": "Standard AllTools",
+          "model": "GPT-5.6-sol",
+          "score": 46.91,
+          "date": "2026-08-04",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 27.84)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-gpt55",
+          "method": "Standard AllTools",
+          "model": "GPT-5.5",
+          "score": 44.59,
+          "date": "2026-05-05",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 29.90)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-5",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-musespark11",
+          "method": "Standard AllTools",
+          "model": "Muse Spark 1.1",
+          "score": 40.46,
+          "date": "2026-08-04",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 20.62)",
+          "source_kind": "official-leaderboard",
+          "model_id": "muse-spark-1-1",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-opus47",
+          "method": "Standard AllTools",
+          "model": "Claude Opus 4.7",
+          "score": 40.21,
+          "date": "2026-05-05",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 24.74)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-opus48",
+          "method": "Standard AllTools",
+          "model": "Claude Opus 4.8",
+          "score": 39.69,
+          "date": "2026-08-04",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 22.68)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-fable5",
+          "method": "Standard AllTools",
+          "model": "Claude Fable 5",
+          "score": 39.69,
+          "date": "2026-08-04",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 28.87)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-fable-5",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-gpt54",
+          "method": "Standard AllTools",
+          "model": "GPT-5.4",
+          "score": 39.43,
+          "date": "2026-03-25",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 21.65)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-4",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-kimik3",
+          "method": "Standard AllTools",
+          "model": "Kimi K3",
+          "score": 37.11,
+          "date": "2026-08-04",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 17.53)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-glm52",
+          "method": "Standard AllTools",
+          "model": "GLM-5.2",
+          "score": 37.11,
+          "date": "2026-08-04",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 13.40)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-2",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-gpt52",
+          "method": "Standard AllTools",
+          "model": "GPT-5.2",
+          "score": 32.22,
+          "date": "2026-02-26",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 18.56)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-2",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-opus46",
+          "method": "Standard AllTools",
+          "model": "Claude Opus 4.6",
+          "score": 27.32,
+          "date": "2026-05-05",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 11.34)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-gem31p",
+          "method": "Standard AllTools",
+          "model": "Gemini 3.1 Pro Preview",
+          "score": 26.03,
+          "date": "2026-05-05",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 9.28)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-inkling",
+          "method": "Standard AllTools",
+          "model": "Inkling",
+          "score": 25.0,
+          "date": "2026-08-04",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 11.34)",
+          "source_kind": "official-leaderboard",
+          "model_id": "inkling",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-opus45",
+          "method": "Standard AllTools",
+          "model": "Claude Opus 4.5",
+          "score": 24.74,
+          "date": "2026-02-26",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 11.34)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-grok42",
+          "method": "Standard AllTools",
+          "model": "Grok 4.2",
+          "score": 18.04,
+          "date": "2026-05-05",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 8.25)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-2",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-grok4f",
+          "method": "Standard AllTools",
+          "model": "Grok 4 fast",
+          "score": 15.72,
+          "date": "2026-05-05",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 4.12)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-fast",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-gem25p",
+          "method": "Standard AllTools",
+          "model": "Gemini 2.5 Pro",
+          "score": 13.66,
+          "date": "2026-05-05",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 1.03)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Standard AllTools"
+        },
+        {
+          "id": "tau2-bk-grok41f",
+          "method": "Standard AllTools",
+          "model": "Grok 4.1 fast",
+          "score": 13.14,
+          "date": "2026-05-05",
+          "source": "https://taubench.com/",
+          "source_locator": "v1.0.1 banking_knowledge AllTools (pass^4 5.15)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-1-fast",
+          "method_name": "Standard AllTools"
+        }
+      ]
+    },
+    {
+      "track_id": "live-v013-legacy-3domain-pass1",
+      "primary": false,
+      "label": {
+        "zh": "历史归档 · Legacy v0.1.3 三域均值 pass^1 (%)",
+        "en": "Legacy Archive · v0.1.3 3-Domain Avg pass^1 (%)"
+      },
+      "task": "2025–early 2026 submissions evaluated under tau2-bench v0.1.3 prior to Sierra's unified gpt-5.2 user-simulator protocol.",
+      "split": "Retail + Airline + Telecom (v0.1.3, heterogeneous user sims)",
+      "protocol_version": "tau2-bench v0.1.3 (2025-06 to 2026-01 archive)",
+      "metric": {
+        "id": "tau2-legacy-3dom-pass1",
+        "family": "task-success",
+        "label": "Legacy v0.1.3 Avg pass^1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "历史 v0.1.3 归档（含原文 2025-06-09 首发四模型及早期社区/厂商自报，用户模拟器与提示词存在差异）。",
+        "en": "Legacy v0.1.3 archive (includes June 2025 paper baselines and early vendor submissions with heterogeneous user simulators/prompts)."
+      },
+      "comparability_notes": {
+        "zh": "用户模拟器横跨 gpt-4.1、gpt-5 与自模型，且部分自报含提示修改，不可与 v1.0.1 Standard 混排。",
+        "en": "Mixes gpt-4.1, gpt-5, and self-model user simulators plus prompt addenda; must not be pooled with v1.0.1 Standard."
+      },
+      "entries": [
+        {
+          "id": "tau2-leg-gem30p",
+          "method": "v0.1.3 (modified prompt, self sim)",
+          "model": "Gemini 3.0 Pro",
+          "score": 85.43,
+          "date": "2025-11-18",
+          "source": "https://taubench.com/",
+          "source_locator": "v0.1.3 Legacy (R 85.3 / A 73.0 / T 98.0)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-pro",
+          "method_name": "v0.1.3 (modified prompt, self sim)"
+        },
+        {
+          "id": "tau2-leg-sonnet45",
+          "method": "v0.1.3 (thinking + addendum)",
+          "model": "Claude-Sonnet-4.5",
+          "score": 84.73,
+          "date": "2025-09-29",
+          "source": "https://taubench.com/",
+          "source_locator": "v0.1.3 Legacy (R 86.2 / A 70.0 / T 98.0)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "v0.1.3 (thinking + addendum)"
+        },
+        {
+          "id": "tau2-leg-qwen3maxt",
+          "method": "v0.1.3 Standard (gpt-4.1 sim)",
+          "model": "Qwen3-Max-Thinking",
+          "score": 82.21,
+          "date": "2026-01-26",
+          "source": "https://taubench.com/",
+          "source_locator": "v0.1.3 Legacy (R 79.39 / A 69.00 / T 98.25)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-max",
+          "method_name": "v0.1.3 Standard (gpt-4.1 sim)"
+        },
+        {
+          "id": "tau2-leg-ds32",
+          "method": "v0.1.3 (self sim, unverified)",
+          "model": "DeepSeek-V3.2",
+          "score": 80.37,
+          "date": "2025-12-01",
+          "source": "https://taubench.com/",
+          "source_locator": "v0.1.3 Legacy (R 81.1 / A 63.8 / T 96.2)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v3-2",
+          "method_name": "v0.1.3 (self sim, unverified)"
+        },
+        {
+          "id": "tau2-leg-gpt5",
+          "method": "v0.1.3 (gpt-4.1 sim)",
+          "model": "GPT-5",
+          "score": 79.97,
+          "date": "2025-10-02",
+          "source": "https://taubench.com/",
+          "source_locator": "v0.1.3 Legacy (R 81.58 / A 62.50 / T 95.83)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "v0.1.3 (gpt-4.1 sim)"
+        },
+        {
+          "id": "tau2-leg-nemo8b",
+          "method": "v0.1.3 Custom Orchestrator (gpt-5 sim)",
+          "model": "Nemotron-Orchestrator-8B",
+          "score": 76.27,
+          "date": "2025-12-18",
+          "source": "https://taubench.com/",
+          "source_locator": "v0.1.3 Legacy (R 84.2 / A 56.0 / T 88.6)",
+          "source_kind": "official-leaderboard",
+          "model_id": "nemotron-orchestrator-8b",
+          "method_name": "v0.1.3 Custom Orchestrator (gpt-5 sim)"
+        },
+        {
+          "id": "tau2-leg-qwen3max",
+          "method": "v0.1.3 (unverified blog)",
+          "model": "Qwen3-Max",
+          "score": 71.97,
+          "date": "2025-09-23",
+          "source": "https://taubench.com/",
+          "source_locator": "v0.1.3 Legacy (R 72.2 / A 59.5 / T 84.2)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-max",
+          "method_name": "v0.1.3 (unverified blog)"
+        },
+        {
+          "id": "tau2-leg-kimik2",
+          "method": "v0.1.3 (pass^1 only)",
+          "model": "Kimi-k2",
+          "score": 64.3,
+          "date": "2025-07-28",
+          "source": "https://taubench.com/",
+          "source_locator": "v0.1.3 Legacy (R 70.6 / A 56.5 / T 65.8)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k2",
+          "method_name": "v0.1.3 (pass^1 only)"
+        },
+        {
+          "id": "tau2-leg-c37s",
+          "method": "Paper Release (gpt-4.1 sim)",
+          "model": "Claude-3.7-Sonnet",
+          "score": 61.77,
+          "date": "2025-06-09",
+          "source": "https://taubench.com/",
+          "source_locator": "v0.1.3 Paper Release (R 72.1 / A 64.2 / T 49.0)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "Paper Release (gpt-4.1 sim)"
+        },
+        {
+          "id": "tau2-leg-o4mini",
+          "method": "Paper Release (gpt-4.1 sim)",
+          "model": "o4-mini",
+          "score": 56.87,
+          "date": "2025-06-09",
+          "source": "https://taubench.com/",
+          "source_locator": "v0.1.3 Paper Release (R 68.3 / A 52.1 / T 50.2)",
+          "source_kind": "official-leaderboard",
+          "model_id": "o4-mini",
+          "method_name": "Paper Release (gpt-4.1 sim)"
+        },
+        {
+          "id": "tau2-leg-gpt41",
+          "method": "Paper Release (gpt-4.1 sim)",
+          "model": "GPT-4.1",
+          "score": 54.67,
+          "date": "2025-06-09",
+          "source": "https://taubench.com/",
+          "source_locator": "v0.1.3 Paper Release (R 74.0 / A 56.0 / T 34.0)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-1",
+          "method_name": "Paper Release ( sim)"
+        },
+        {
+          "id": "tau2-leg-gpt41m",
+          "method": "Paper Release (gpt-4.1 sim)",
+          "model": "GPT-4.1-mini",
+          "score": 53.0,
+          "date": "2025-06-09",
+          "source": "https://taubench.com/",
+          "source_locator": "v0.1.3 Paper Release (R 61.4 / A 48.7 / T 48.9)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Paper Release (gpt-4.1 sim)"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-v013-telecom-pass1",
+      "primary": false,
+      "label": {
+        "zh": "原文首发 · 2025-06-09 Telecom 双控域 pass^1 (%)",
+        "en": "Original Paper · 2025-06-09 Telecom Dual-Control pass^1 (%)"
+      },
+      "task": "Original June 2025 paper release baseline on the new dual-control Telecom domain (114 tasks, gpt-4.1-2025-04-14 user simulator).",
+      "split": "Telecom (114 tasks, paper release)",
+      "protocol_version": "arXiv:2506.07982 · Section 4.2 / Figure 3",
+      "metric": {
+        "id": "tau2-telecom-paper-pass1",
+        "family": "task-success",
+        "label": "Telecom pass^1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "原文第 4.2 节 / 图 3：4 款首发模型在 114 道电信双控排障题上的 pass^1（%）。",
+        "en": "Paper Section 4.2 / Figure 3: pass^1 (%) across the 4 initial release models on 114 dual-control Telecom tasks."
+      },
+      "comparability_notes": {
+        "zh": "历史首发基线，用于参照后续一年间电信域从 50.2% 跃升至 97.81% 的演进。",
+        "en": "Release anchor contrasting the 50.2% launch ceiling against 97.81% in 2026."
+      },
+      "entries": [
+        {
+          "id": "tau2-tel-o4mini",
+          "method": "Paper Release (gpt-4.1 sim)",
+          "model": "o4-mini",
+          "score": 50.2,
+          "date": "2025-06-09",
+          "source": "https://arxiv.org/html/2506.07982",
+          "source_locator": "Section 4.2 / Figure 3 (Telecom)",
+          "source_kind": "official-leaderboard",
+          "model_id": "o4-mini",
+          "method_name": "Paper Release (gpt-4.1 sim)"
+        },
+        {
+          "id": "tau2-tel-c37s",
+          "method": "Paper Release (gpt-4.1 sim)",
+          "model": "Claude-3.7-Sonnet",
+          "score": 49.0,
+          "date": "2025-06-09",
+          "source": "https://arxiv.org/html/2506.07982",
+          "source_locator": "Section 4.2 / Figure 3 (Telecom)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "Paper Release (gpt-4.1 sim)"
+        },
+        {
+          "id": "tau2-tel-gpt41m",
+          "method": "Paper Release (gpt-4.1 sim)",
+          "model": "GPT-4.1-mini",
+          "score": 48.9,
+          "date": "2025-06-09",
+          "source": "https://arxiv.org/html/2506.07982",
+          "source_locator": "Section 4.2 / Figure 3 (Telecom)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Paper Release (gpt-4.1 sim)"
+        },
+        {
+          "id": "tau2-tel-gpt41",
+          "method": "Paper Release (gpt-4.1 sim)",
+          "model": "GPT-4.1",
+          "score": 34.0,
+          "date": "2025-06-09",
+          "source": "https://arxiv.org/html/2506.07982",
+          "source_locator": "Section 4.2 / Figure 3 (Telecom)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-1",
+          "method_name": "Paper Release ( sim)"
+        }
+      ]
+    }
+  ]
+}

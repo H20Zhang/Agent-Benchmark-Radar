@@ -1,0 +1,259 @@
+{
+  "benchmark_id": "mbpp",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "evalplus-leaderboard-and-paper",
+  "comparability_notes": {
+    "zh": "主轨道采用 EvalPlus 统一评测框架下的 Sanitized MBPP Base（378 题贪婪解码 Pass@1）；EvalPlus 35 倍增强测试集 MBPP+ 保留在独立辅助轨道；2021 年原论文表 1–2 的 137B 80 样本任意通过率（pass@80）仅保留在发布参考与研究笔记中，避免与贪婪 Pass@1 混排。",
+    "en": "Primary track captures standardized greedy Pass@1 on Sanitized MBPP Base (378 tasks) from EvalPlus; 35x-amplified MBPP+ is kept on a separate secondary track; 2021 original paper Table 1–2 80-sample solve rates (pass@80) are kept in the release reference and prose rather than mixed with Pass@1."
+  },
+  "tracks": [
+    {
+      "track_id": "evalplus-mbpp-base-pass1",
+      "primary": true,
+      "label": {
+        "zh": "EvalPlus 统一评测 · MBPP Base Pass@1（%）",
+        "en": "EvalPlus Standardized · MBPP Base Pass@1 (%)"
+      },
+      "task": "Zero-shot Python function synthesis on the EvalPlus Sanitized MBPP base test suite (378 problems).",
+      "split": "Sanitized MBPP (378 problems, base assertions, greedy Pass@1)",
+      "protocol_version": "EvalPlus standardized harness (evalplus.github.io/results.json)",
+      "metric": {
+        "id": "pass-at-1",
+        "family": "pass@k",
+        "label": "Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "EvalPlus 统一贪婪解码 Pass@1（Sanitized MBPP 378 题原始断言测试），统一代码清洗并在沙箱执行。",
+        "en": "EvalPlus standardized greedy Pass@1 on 378 Sanitized MBPP base test tasks with unified sanitization."
+      },
+      "entries": [
+        {
+          "id": "ep-mbpp-o1-preview",
+          "method": "o1-preview",
+          "model": "o1-preview",
+          "score": 95.5,
+          "date": "2024-09-12",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP Base Pass@1",
+          "model_id": "o1-preview",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ep-mbpp-o1-mini",
+          "method": "o1-mini",
+          "model": "o1-mini",
+          "score": 93.1,
+          "date": "2024-09-12",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP Base Pass@1",
+          "model_id": "o1-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ep-mbpp-qwen2-5-coder-32b",
+          "method": "Qwen2.5-Coder-32B-Instruct",
+          "model": "Qwen2.5-Coder-32B-Instruct",
+          "score": 90.5,
+          "date": "2024-11-12",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP Base Pass@1",
+          "model_id": "qwen2-5-coder-32b",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ep-mbpp-gemini-1-5-pro",
+          "method": "Gemini 1.5 Pro",
+          "model": "Gemini 1.5 Pro",
+          "score": 89.7,
+          "date": "2024-09-24",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP Base Pass@1 (002)",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ep-mbpp-deepseek-coder-v2",
+          "method": "DeepSeek-Coder-V2-Instruct",
+          "model": "DeepSeek-Coder-V2-Instruct",
+          "score": 89.4,
+          "date": "2024-06-17",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP Base Pass@1",
+          "model_id": "deepseek-coder-v2",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ep-mbpp-claude-3-5-sonnet",
+          "method": "Claude 3.5 Sonnet-20240620",
+          "model": "Claude 3.5 Sonnet",
+          "score": 89.4,
+          "date": "2024-06-20",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP Base Pass@1",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ep-mbpp-claude-3-opus",
+          "method": "Claude 3 Opus",
+          "model": "Claude 3 Opus",
+          "score": 89.4,
+          "date": "2024-03-04",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP Base Pass@1",
+          "model_id": "claude-3-opus",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ep-mbpp-deepseek-v2-5",
+          "method": "DeepSeek-V2.5",
+          "model": "DeepSeek-V2.5",
+          "score": 87.6,
+          "date": "2024-11-01",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP Base Pass@1",
+          "model_id": "deepseek-v2-5",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "evalplus-mbpp-plus-pass1",
+      "primary": false,
+      "label": {
+        "zh": "EvalPlus 增强测试 · MBPP+ Pass@1（%）",
+        "en": "EvalPlus Amplified · MBPP+ Pass@1 (%)"
+      },
+      "task": "Functional correctness on Sanitized MBPP under EvalPlus 35x-amplified edge-case tests.",
+      "split": "Sanitized MBPP+ (378 problems, 35x amplified tests, greedy Pass@1)",
+      "protocol_version": "EvalPlus MBPP+ (35x tests)",
+      "metric": {
+        "id": "mbpp-plus-pass1",
+        "family": "pass@k",
+        "label": "MBPP+ Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "epp-mbpp-o1-preview",
+          "method": "o1-preview",
+          "model": "o1-preview",
+          "score": 80.2,
+          "date": "2024-09-12",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP+ Pass@1",
+          "model_id": "o1-preview",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "epp-mbpp-o1-mini",
+          "method": "o1-mini",
+          "model": "o1-mini",
+          "score": 78.8,
+          "date": "2024-09-12",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP+ Pass@1",
+          "model_id": "o1-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "epp-mbpp-qwen2-5-coder-32b",
+          "method": "Qwen2.5-Coder-32B-Instruct",
+          "model": "Qwen2.5-Coder-32B-Instruct",
+          "score": 77.0,
+          "date": "2024-11-12",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP+ Pass@1",
+          "model_id": "qwen2-5-coder-32b",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "epp-mbpp-deepseek-coder-v2",
+          "method": "DeepSeek-Coder-V2-Instruct",
+          "model": "DeepSeek-Coder-V2-Instruct",
+          "score": 75.1,
+          "date": "2024-06-17",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP+ Pass@1",
+          "model_id": "deepseek-coder-v2",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "epp-mbpp-gemini-1-5-pro",
+          "method": "Gemini 1.5 Pro",
+          "model": "Gemini 1.5 Pro",
+          "score": 74.6,
+          "date": "2024-09-24",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP+ Pass@1 (002)",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "epp-mbpp-claude-3-5-sonnet",
+          "method": "Claude 3.5 Sonnet-20240620",
+          "model": "Claude 3.5 Sonnet",
+          "score": 74.3,
+          "date": "2024-06-20",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP+ Pass@1",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "epp-mbpp-deepseek-v2-5",
+          "method": "DeepSeek-V2.5",
+          "model": "DeepSeek-V2.5",
+          "score": 74.1,
+          "date": "2024-11-01",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP+ Pass@1",
+          "model_id": "deepseek-v2-5",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "epp-mbpp-claude-3-opus",
+          "method": "Claude 3 Opus",
+          "model": "Claude 3 Opus",
+          "score": 73.3,
+          "date": "2024-03-04",
+          "source": "https://evalplus.github.io/leaderboard.html",
+          "source_locator": "MBPP+ Pass@1",
+          "model_id": "claude-3-opus",
+          "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

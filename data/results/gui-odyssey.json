@@ -1,0 +1,247 @@
+{
+  "benchmark_id": "gui-odyssey",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-30",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "主轨道提取自 GUIOdyssey（ICCV 2025）表 2 Test-Random 高层指令动作匹配分（HL AMS %）；低层指令（LL AMS）与 OOD 跨任务/跨设备/跨应用结果单独保留在次级轨道。注意闭源零样本运行于 200 轨迹子集。",
+    "en": "Primary track extracts GUIOdyssey (ICCV 2025) Table 2 Test-Random High-Level Action Matching Score (HL AMS %); Low-Level AMS and OOD splits are separated on secondary tracks. Closed-source zero-shot runs used a 200-episode subset."
+  },
+  "tracks": [
+    {
+      "track_id": "test-random-hl-ams",
+      "primary": true,
+      "label": {
+        "zh": "Test-Random · 高层指令动作匹配分 HL AMS（%）",
+        "en": "Test-Random · High-Level Action Matching Score (%)"
+      },
+      "task": "Offline 15.3-step cross-app mobile GUI navigation across 212 apps given high-level user goals.",
+      "split": "Test-Random (High-level; closed zero-shot on 200-episode subset)",
+      "protocol_version": "arXiv:2406.08451v2 · Table 2 (HL)",
+      "metric": {
+        "id": "hl-ams",
+        "family": "accuracy",
+        "label": "High-Level AMS (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2（Test-Random 高层指令 HL AMS）：包含零样本纯视觉、零样本+OmniParser（200 轨迹子集）与全量微调（Qwen-VL / OdysseyAgent）。",
+        "en": "Table 2 (Test-Random HL AMS): spans pure-vision zero-shot, OmniParser zero-shot (200-episode subset), and full fine-tuning (Qwen-VL / OdysseyAgent)."
+      },
+      "comparability_notes": {
+        "zh": "零样本与全量域内微调范式已显式区分，比较时须控制训练监督差异。",
+        "en": "Zero-shot vs. in-domain fine-tuned regimes are explicitly tagged."
+      },
+      "entries": [
+        {
+          "id": "go-odysseyagent-sem-hl",
+          "method": "OdysseyAgent* (Fine-tuned + Semantic)",
+          "model": "Qwen-VL",
+          "score": 78.24,
+          "date": "2024-06-12",
+          "source": "https://arxiv.org/html/2406.08451",
+          "source_locator": "Table 2 (Overall HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen-vl",
+          "method_name": "OdysseyAgent* (Fine-tuned + Semantic)"
+        },
+        {
+          "id": "go-qwen-vl-sem-hl",
+          "method": "Qwen-VL* (Fine-tuned + Semantic)",
+          "model": "Qwen-VL",
+          "score": 77.65,
+          "date": "2024-06-12",
+          "source": "https://arxiv.org/html/2406.08451",
+          "source_locator": "Table 2 (Overall HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen-vl",
+          "method_name": "* (Fine-tuned + Semantic)"
+        },
+        {
+          "id": "go-odysseyagent-hl",
+          "method": "OdysseyAgent (Fine-tuned)",
+          "model": "Qwen-VL",
+          "score": 75.79,
+          "date": "2024-06-12",
+          "source": "https://arxiv.org/html/2406.08451",
+          "source_locator": "Table 2 (Overall HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen-vl",
+          "method_name": "OdysseyAgent (Fine-tuned)"
+        },
+        {
+          "id": "go-qwen-vl-ft-hl",
+          "method": "Fine-tuned",
+          "model": "Qwen-VL",
+          "score": 74.67,
+          "date": "2024-06-12",
+          "source": "https://arxiv.org/html/2406.08451",
+          "source_locator": "Table 2 (Overall HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen-vl",
+          "method_name": "Fine-tuned"
+        },
+        {
+          "id": "go-claude-3-5-omniparser-hl",
+          "method": "Zero-shot + OmniParser",
+          "model": "Claude 3.5 Sonnet",
+          "score": 32.88,
+          "date": "2024-06-12",
+          "source": "https://arxiv.org/html/2406.08451",
+          "source_locator": "Table 2 (Overall HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Zero-shot + OmniParser"
+        },
+        {
+          "id": "go-gpt-4o-omniparser-hl",
+          "method": "Zero-shot + OmniParser",
+          "model": "GPT-4o",
+          "score": 23.67,
+          "date": "2024-06-12",
+          "source": "https://arxiv.org/html/2406.08451",
+          "source_locator": "Table 2 (Overall HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Zero-shot + OmniParser"
+        },
+        {
+          "id": "go-internvl2-pro-zs-hl",
+          "method": "Zero-shot",
+          "model": "InternVL2-Pro",
+          "score": 16.04,
+          "date": "2024-06-12",
+          "source": "https://arxiv.org/html/2406.08451",
+          "source_locator": "Table 2 (Overall HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "internvl2-pro",
+          "method_name": "Zero-shot"
+        },
+        {
+          "id": "go-claude-3-5-zs-hl",
+          "method": "Zero-shot",
+          "model": "Claude 3.5 Sonnet",
+          "score": 15.8,
+          "date": "2024-06-12",
+          "source": "https://arxiv.org/html/2406.08451",
+          "source_locator": "Table 2 (Overall HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Zero-shot"
+        },
+        {
+          "id": "go-cogagent-zs-hl",
+          "method": "Zero-shot",
+          "model": "CogAgent (18B)",
+          "score": 13.95,
+          "date": "2024-06-12",
+          "source": "https://arxiv.org/html/2406.08451",
+          "source_locator": "Table 2 (Overall HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "cogagent-18b",
+          "method_name": "Zero-shot"
+        },
+        {
+          "id": "go-gpt-4o-zs-hl",
+          "method": "Zero-shot",
+          "model": "GPT-4o",
+          "score": 13.19,
+          "date": "2024-06-12",
+          "source": "https://arxiv.org/html/2406.08451",
+          "source_locator": "Table 2 (Overall HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Zero-shot"
+        }
+      ]
+    },
+    {
+      "track_id": "test-random-ll-ams",
+      "primary": false,
+      "label": {
+        "zh": "Test-Random · 低层指令动作匹配分 LL AMS（%）",
+        "en": "Test-Random · Low-Level Action Matching Score (%)"
+      },
+      "task": "Cross-app mobile step grounding under explicit per-step low-level instructions.",
+      "split": "Test-Random (Low-level instructions)",
+      "protocol_version": "arXiv:2406.08451v2 · Table 2 (LL)",
+      "metric": {
+        "id": "ll-ams",
+        "family": "accuracy",
+        "label": "Low-Level AMS (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2（Test-Random 低层指令 LL AMS）。",
+        "en": "Table 2 (Test-Random LL AMS)."
+      },
+      "comparability_notes": {
+        "zh": "低层指令与高层指令不可混排。",
+        "en": "Low-level instructions are not comparable to HL goals."
+      },
+      "entries": [
+        {
+          "id": "go-odysseyagent-sem-ll",
+          "method": "OdysseyAgent* (Fine-tuned + Semantic)",
+          "model": "Qwen-VL",
+          "score": 88.15,
+          "date": "2024-06-12",
+          "source": "https://arxiv.org/html/2406.08451",
+          "source_locator": "Table 2 (Overall LL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen-vl",
+          "method_name": "OdysseyAgent* (Fine-tuned + Semantic)"
+        },
+        {
+          "id": "go-claude-3-5-omniparser-ll",
+          "method": "Zero-shot + OmniParser",
+          "model": "Claude 3.5 Sonnet",
+          "score": 63.91,
+          "date": "2024-06-12",
+          "source": "https://arxiv.org/html/2406.08451",
+          "source_locator": "Table 2 (Overall LL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Zero-shot + OmniParser"
+        },
+        {
+          "id": "go-gpt-4o-omniparser-ll",
+          "method": "Zero-shot + OmniParser",
+          "model": "GPT-4o",
+          "score": 56.18,
+          "date": "2024-06-12",
+          "source": "https://arxiv.org/html/2406.08451",
+          "source_locator": "Table 2 (Overall LL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Zero-shot + OmniParser"
+        },
+        {
+          "id": "go-internvl2-pro-zs-ll",
+          "method": "Zero-shot",
+          "model": "InternVL2-Pro",
+          "score": 43.98,
+          "date": "2024-06-12",
+          "source": "https://arxiv.org/html/2406.08451",
+          "source_locator": "Table 2 (Overall LL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "internvl2-pro",
+          "method_name": "Zero-shot"
+        }
+      ]
+    }
+  ]
+}

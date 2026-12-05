@@ -1,0 +1,199 @@
+{
+  "benchmark_id": "mypcbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-24",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "逐字提取自 MyPCBench 论文表 2（184 项任务，computer+bash 双工具表面，100 轮上限）。主轨道记录严格完全通过率 Perfect（%），表 5 纯 GUI（cua-only）消融单列次轨道。",
+    "en": "Extracted verbatim from MyPCBench Table 2 (184 tasks, computer+bash surface, 100-turn cap). Primary track records strict Perfect rate (%); Table 5 cua-only ablation is kept on a separate secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-computer-plus-bash-perfect",
+      "primary": true,
+      "label": {
+        "zh": "表2（computer+bash，184题）· 完全通过率 Perfect（%）",
+        "en": "Table 2 (computer+bash, 184 tasks) · Perfect Rate (%)"
+      },
+      "task": "Evaluates personally intelligent desktop computer-use completion where every task rubric passes under computer+bash control.",
+      "split": "Full test set (184 tasks, computer+bash, 100 turns)",
+      "protocol_version": "arXiv:2606.16748v1 · Table 2 (computer+bash)",
+      "metric": {
+        "id": "perfect-rate",
+        "family": "task-success",
+        "label": "Perfect Task Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2（computer+bash，100 轮上限，gemini-3.1-flash-lite-preview 量表裁判）。",
+        "en": "Table 2 (computer+bash, 100-turn cap, gemini-3.1-flash-lite-preview rubric judge)."
+      },
+      "comparability_notes": {
+        "zh": "各厂商使用各自原生 CUA 代理与 computer+bash 接口（Claude 含原生编辑工具），属系统级比较。",
+        "en": "Provider-native CUA agents with computer+bash (Claude includes native file-edit tool); system-level comparison."
+      },
+      "entries": [
+        {
+          "id": "claude-opus-4-6-cua-bash",
+          "method": "CUA + Bash",
+          "model": "Claude Opus 4.6",
+          "score": 55.4,
+          "date": "2026-06-15",
+          "source": "https://arxiv.org/html/2606.16748v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-6",
+          "method_name": "CUA + Bash"
+        },
+        {
+          "id": "claude-sonnet-4-6-cua-bash",
+          "method": "CUA + Bash",
+          "model": "Claude Sonnet 4.6",
+          "score": 39.1,
+          "date": "2026-06-15",
+          "source": "https://arxiv.org/html/2606.16748v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "CUA + Bash"
+        },
+        {
+          "id": "gpt-5-5-cua-bash",
+          "method": "CUA + Bash",
+          "model": "GPT-5.5",
+          "score": 29.3,
+          "date": "2026-06-15",
+          "source": "https://arxiv.org/html/2606.16748v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "CUA + Bash"
+        },
+        {
+          "id": "gpt-5-4-mini-cua-bash",
+          "method": "CUA + Bash",
+          "model": "GPT-5.4 mini",
+          "score": 19.0,
+          "date": "2026-06-15",
+          "source": "https://arxiv.org/html/2606.16748v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "CUA + Bash"
+        },
+        {
+          "id": "qwen-3-5-35b-cua-bash",
+          "method": "CUA + Bash",
+          "model": "Qwen 3.5 35B-A3B",
+          "score": 7.6,
+          "date": "2026-06-15",
+          "source": "https://arxiv.org/html/2606.16748v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "CUA + Bash"
+        },
+        {
+          "id": "qwen-3-5-9b-cua-bash",
+          "method": "CUA + Bash",
+          "model": "Qwen 3.5 9B",
+          "score": 2.7,
+          "date": "2026-06-15",
+          "source": "https://arxiv.org/html/2606.16748v1",
+          "source_locator": "Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "CUA + Bash"
+        }
+      ]
+    },
+    {
+      "track_id": "table5-cua-only-perfect",
+      "primary": false,
+      "label": {
+        "zh": "表5（纯 GUI cua-only，184题）· 完全通过率 Perfect（%）",
+        "en": "Table 5 (GUI-only cua-only, 184 tasks) · Perfect Rate (%)"
+      },
+      "task": "Evaluates pure GUI computer-use without bash shell access on the 184 MyPCBench tasks.",
+      "split": "Full test set (184 tasks, cua-only, 100 turns)",
+      "protocol_version": "arXiv:2606.16748v1 · Table 5 (cua-only)",
+      "metric": {
+        "id": "perfect-rate",
+        "family": "task-success",
+        "label": "Perfect Task Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 5（cua-only，无 bash 工具，100 轮上限）。",
+        "en": "Table 5 (cua-only without bash tool, 100-turn cap)."
+      },
+      "comparability_notes": {
+        "zh": "纯 GUI 消融轨道，不包含 Claude 模型。",
+        "en": "GUI-only ablation track for OpenAI and Qwen models."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-5-cua-only",
+          "method": "CUA-only",
+          "model": "GPT-5.5",
+          "score": 23.9,
+          "date": "2026-06-15",
+          "source": "https://arxiv.org/html/2606.16748v1",
+          "source_locator": "Table 5 (cua-only)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "CUA-only"
+        },
+        {
+          "id": "gpt-5-4-mini-cua-only",
+          "method": "CUA-only",
+          "model": "GPT-5.4 mini",
+          "score": 18.5,
+          "date": "2026-06-15",
+          "source": "https://arxiv.org/html/2606.16748v1",
+          "source_locator": "Table 5 (cua-only)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "CUA-only"
+        },
+        {
+          "id": "qwen-3-5-35b-cua-only",
+          "method": "CUA-only",
+          "model": "Qwen 3.5 35B-A3B",
+          "score": 10.3,
+          "date": "2026-06-15",
+          "source": "https://arxiv.org/html/2606.16748v1",
+          "source_locator": "Table 5 (cua-only)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "CUA-only"
+        },
+        {
+          "id": "qwen-3-5-9b-cua-only",
+          "method": "CUA-only",
+          "model": "Qwen 3.5 9B",
+          "score": 4.3,
+          "date": "2026-06-15",
+          "source": "https://arxiv.org/html/2606.16748v1",
+          "source_locator": "Table 5 (cua-only)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "CUA-only"
+        }
+      ]
+    }
+  ]
+}

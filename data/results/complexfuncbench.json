@@ -1,0 +1,367 @@
+{
+  "benchmark_id": "complexfuncbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-23",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 ComplexFuncBench 原文表 2（12 款 128K 模型，1,000 样本，贪心解码）。主轨道为端到端总体任务成功率（Overall Success %），辅助轨道为步级函数调用准确率（Overall Call Acc %）。",
+    "en": "Extracted verbatim from ComplexFuncBench Paper Table 2 (12 128K-context models, 1,000 samples, greedy decoding). Primary track records end-to-end Overall Task Success (%); secondary track records step-level Overall Call Accuracy (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "paper-table2-overall-success",
+      "primary": true,
+      "label": {
+        "zh": "表 2 · 总体任务成功率 (Overall Success %)",
+        "en": "Table 2 · Overall Task Success (%)"
+      },
+      "task": "End-to-end completion of all required multi-step constrained function calls across 1,000 real travel-API tasks under 128K context.",
+      "split": "All 1,000 samples (Hotels 150, Flights 150, Car Rental 150, Attraction 150, Cross 400)",
+      "protocol_version": "arXiv:2501.10132 · ComplexEval Table 2 (greedy, max_tokens=2048)",
+      "metric": {
+        "id": "cfb-overall-success",
+        "family": "task-success",
+        "label": "Overall Success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2：12 款 128K 上下文模型在 1,000 条多步约束样本上的端到端总体成功率（%），贪心采样。",
+        "en": "Table 2: End-to-end Overall Success (%) across 12 128K-context models on 1,000 multi-step constrained samples under greedy decoding."
+      },
+      "comparability_notes": {
+        "zh": "端到端成功率要求完整多步链路通过，显著严于步级 Call Acc。",
+        "en": "End-to-end success requires completing the full multi-step chain and is substantially stricter than step-level Call Acc."
+      },
+      "entries": [
+        {
+          "id": "cfb-suc-claude35-sonnet",
+          "method": "Native FC (greedy)",
+          "model": "Claude-3.5-Sonnet",
+          "score": 61.0,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-suc-gpt4o",
+          "method": "Native FC (greedy)",
+          "model": "GPT-4o",
+          "score": 60.5,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-suc-glm4-long",
+          "method": "Native FC (greedy)",
+          "model": "GLM-4-Long",
+          "score": 57.1,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-long",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-suc-gpt4-turbo",
+          "method": "Native FC (greedy)",
+          "model": "GPT-4-Turbo",
+          "score": 49.5,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-suc-claude35-haiku",
+          "method": "Native FC (greedy)",
+          "model": "Claude-3.5-Haiku",
+          "score": 45.8,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-5-haiku",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-suc-qwen25-72b",
+          "method": "Native FC (greedy)",
+          "model": "Qwen2.5-72B",
+          "score": 40.1,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-72b",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-suc-mistral-l2",
+          "method": "Native FC (greedy)",
+          "model": "Mistral Large 2",
+          "score": 20.1,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mistral-large",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-suc-glm4-9b",
+          "method": "Native FC (greedy)",
+          "model": "GLM-4-9B",
+          "score": 9.4,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-suc-qwen25-7b",
+          "method": "Native FC (greedy)",
+          "model": "Qwen2.5-7B",
+          "score": 5.0,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-suc-llama31-405b",
+          "method": "Native FC (greedy)",
+          "model": "Llama-3.1-405B",
+          "score": 4.0,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-405b",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-suc-llama31-70b",
+          "method": "Native FC (greedy)",
+          "model": "Llama-3.1-70B",
+          "score": 2.7,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-70b",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-suc-llama31-8b",
+          "method": "Native FC (greedy)",
+          "model": "Llama-3.1-8B",
+          "score": 0.1,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-8b",
+          "method_name": "Native FC (greedy)"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table2-call-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "表 2 · 步级函数调用准确率 (Call Acc %)",
+        "en": "Table 2 · Step-Level Call Accuracy (%)"
+      },
+      "task": "Fine-grained step-level function-call matching accuracy averaged across all 1,000 trajectories.",
+      "split": "All 1,000 samples (step-level Call Acc)",
+      "protocol_version": "arXiv:2501.10132 · ComplexEval Table 2 (Call Acc)",
+      "metric": {
+        "id": "cfb-call-acc",
+        "family": "trajectory-accuracy",
+        "label": "Overall Call Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 Overall Call Acc 列。",
+        "en": "Table 2 Overall Call Acc column."
+      },
+      "comparability_notes": {
+        "zh": "步级调用准确率不等于端到端任务通过率。",
+        "en": "Step-level call accuracy is looser than end-to-end task success."
+      },
+      "entries": [
+        {
+          "id": "cfb-ca-gpt4o",
+          "method": "Native FC (greedy)",
+          "model": "GPT-4o",
+          "score": 80.55,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Call Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-ca-claude35-sonnet",
+          "method": "Native FC (greedy)",
+          "model": "Claude-3.5-Sonnet",
+          "score": 79.27,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Call Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-ca-glm4-long",
+          "method": "Native FC (greedy)",
+          "model": "GLM-4-Long",
+          "score": 76.35,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Call Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-long",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-ca-gpt4-turbo",
+          "method": "Native FC (greedy)",
+          "model": "GPT-4-Turbo",
+          "score": 71.38,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Call Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-ca-claude35-haiku",
+          "method": "Native FC (greedy)",
+          "model": "Claude-3.5-Haiku",
+          "score": 69.5,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Call Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-5-haiku",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-ca-qwen25-72b",
+          "method": "Native FC (greedy)",
+          "model": "Qwen2.5-72B",
+          "score": 58.32,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Call Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-72b",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-ca-mistral-l2",
+          "method": "Native FC (greedy)",
+          "model": "Mistral Large 2",
+          "score": 48.78,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Call Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mistral-large",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-ca-glm4-9b",
+          "method": "Native FC (greedy)",
+          "model": "GLM-4-9B",
+          "score": 27.97,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Call Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-ca-qwen25-7b",
+          "method": "Native FC (greedy)",
+          "model": "Qwen2.5-7B",
+          "score": 18.19,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Call Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-ca-llama31-405b",
+          "method": "Native FC (greedy)",
+          "model": "Llama-3.1-405B",
+          "score": 11.87,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Call Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-405b",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-ca-llama31-70b",
+          "method": "Native FC (greedy)",
+          "model": "Llama-3.1-70B",
+          "score": 8.17,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Call Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-70b",
+          "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-ca-llama31-8b",
+          "method": "Native FC (greedy)",
+          "model": "Llama-3.1-8B",
+          "score": 1.34,
+          "date": "2025-01-17",
+          "source": "https://arxiv.org/html/2501.10132",
+          "source_locator": "Table 2 (Overall Call Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-8b",
+          "method_name": "Native FC (greedy)"
+        }
+      ]
+    }
+  ]
+}

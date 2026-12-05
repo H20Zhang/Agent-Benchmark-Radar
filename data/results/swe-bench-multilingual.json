@@ -1,0 +1,235 @@
+{
+  "benchmark_id": "swe-bench-multilingual",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-17",
+  "extraction_source": "swebench-official-leaderboards-json",
+  "comparability_notes": {
+    "zh": "主轨道直接提取自官方 swebench.com Multilingual 实时榜单（13 款模型，全部采用统一 mini-SWE-agent v2.0 单次尝试协议，高度可比）；2025-05 首版 SWE-agent（$2.50 限额）基线单独保留于辅助轨道。",
+    "en": "Primary track extracted verbatim from official swebench.com Multilingual leaderboard (13 models all evaluated under uniform single-attempt mini-SWE-agent v2); May 2025 SWE-agent launch baseline is kept on a secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "swebench-multilingual-mini-v2-live",
+      "primary": true,
+      "label": {
+        "zh": "官方 Multilingual 榜单（300 题，mini-SWE-agent v2）· 解决率（%）",
+        "en": "Official Multilingual Leaderboard (300 tasks, mini-SWE-agent v2) · % Resolved"
+      },
+      "task": "Standardized single-attempt bash-only issue resolution across 300 tasks from 42 repositories in 9 programming languages.",
+      "split": "SWE-bench Multilingual (300 instances, mini-SWE-agent v2, Attempts=1)",
+      "protocol_version": "swebench.com Multilingual Leaderboard (Mini v2.0)",
+      "metric": {
+        "id": "multilingual-resolved",
+        "family": "task-success",
+        "label": "Multilingual % Resolved",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方 swebench.com Multilingual 榜单（300 题 / 42 仓库 / 9 语言），全部模型使用统一 mini-SWE-agent v2.0 单次尝试。",
+        "en": "Official swebench.com Multilingual board (300 tasks / 42 repos / 9 languages), uniform single-attempt mini-SWE-agent v2.0."
+      },
+      "entries": [
+        {
+          "id": "sbml-gemini3-flash",
+          "method": "mini-SWE-agent v2 + Gemini 3 Flash",
+          "model": "Gemini 3 Flash",
+          "score": 72.7,
+          "date": "2026-02-13",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multilingual Leaderboard (Mini 2.0.0a0, checked)",
+          "model_id": "gemini-3-flash",
+          "method_name": "mini-SWE-agent v2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbml-claude46-opus",
+          "method": "mini-SWE-agent v2 + Claude 4.6 Opus",
+          "model": "Claude 4.6 Opus",
+          "score": 72.0,
+          "date": "2026-02-13",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multilingual Leaderboard (Mini 2.0.0a0, checked)",
+          "model_id": "claude-opus-4-6",
+          "method_name": "mini-SWE-agent v2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbml-claude45-opus",
+          "method": "mini-SWE-agent v2 + Claude 4.5 Opus",
+          "model": "Claude 4.5 Opus",
+          "score": 70.7,
+          "date": "2026-02-13",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multilingual Leaderboard (Mini 2.0.0a0, checked)",
+          "model_id": "claude-opus-4-5",
+          "method_name": "mini-SWE-agent v2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbml-glm5",
+          "method": "mini-SWE-agent v2 + GLM 5",
+          "model": "GLM 5",
+          "score": 69.7,
+          "date": "2026-02-13",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multilingual Leaderboard (Mini 2.0.0a0, checked)",
+          "model_id": "glm-5",
+          "method_name": "mini-SWE-agent v2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbml-gemini3-pro",
+          "method": "mini-SWE-agent v2 + Gemini 3 Pro",
+          "model": "Gemini 3 Pro",
+          "score": 68.7,
+          "date": "2026-02-13",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multilingual Leaderboard (Mini 2.0.0a0, checked)",
+          "model_id": "gemini-3-pro",
+          "method_name": "mini-SWE-agent v2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbml-minimax-m25",
+          "method": "mini-SWE-agent v2 + MiniMax M2.5",
+          "model": "MiniMax M2.5",
+          "score": 68.3,
+          "date": "2026-02-16",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multilingual Leaderboard (Mini 2.0.0a0, checked)",
+          "model_id": "minimax-m2-5",
+          "method_name": "mini-SWE-agent v2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbml-kimi-k25",
+          "method": "mini-SWE-agent v2 + Kimi K2.5",
+          "model": "Kimi K2.5",
+          "score": 67.3,
+          "date": "2026-02-13",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multilingual Leaderboard (Mini 2.0.0a0, checked)",
+          "model_id": "kimi-k2-5",
+          "method_name": "mini-SWE-agent v2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbml-claude45-sonnet",
+          "method": "mini-SWE-agent v2 + Claude 4.5 Sonnet",
+          "model": "Claude 4.5 Sonnet",
+          "score": 67.0,
+          "date": "2026-02-13",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multilingual Leaderboard (Mini 2.0.0a0, checked)",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "mini-SWE-agent v2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbml-gpt52-high",
+          "method": "mini-SWE-agent v2 + GPT-5.2 (high)",
+          "model": "GPT-5.2",
+          "score": 66.7,
+          "date": "2026-02-13",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multilingual Leaderboard (Mini 2.0.0a0, checked)",
+          "model_id": "gpt-5-2",
+          "method_name": "mini-SWE-agent v2 + (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbml-gpt52-codex",
+          "method": "mini-SWE-agent v2 + GPT-5.2-Codex",
+          "model": "GPT-5.2-Codex",
+          "score": 66.3,
+          "date": "2026-02-20",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multilingual Leaderboard (Mini 2.0.0)",
+          "model_id": "gpt-5-2-codex",
+          "method_name": "mini-SWE-agent v2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbml-claude45-haiku",
+          "method": "mini-SWE-agent v2 + Claude 4.5 Haiku",
+          "model": "Claude 4.5 Haiku",
+          "score": 64.7,
+          "date": "2026-02-13",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multilingual Leaderboard (Mini 2.0.0a0, checked)",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "mini-SWE-agent v2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbml-deepseek-v32",
+          "method": "mini-SWE-agent v2 + DeepSeek-V3.2",
+          "model": "DeepSeek-V3.2",
+          "score": 59.0,
+          "date": "2026-02-13",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multilingual Leaderboard (Mini 2.0.0a0, checked)",
+          "model_id": "deepseek-v3-2",
+          "method_name": "mini-SWE-agent v2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbml-gpt5-mini",
+          "method": "mini-SWE-agent v2 + GPT-5-mini",
+          "model": "GPT-5-mini",
+          "score": 39.7,
+          "date": "2026-02-13",
+          "source": "https://www.swebench.com/",
+          "source_locator": "Multilingual Leaderboard (Mini 2.0.0a0, checked)",
+          "model_id": "gpt-5-mini",
+          "method_name": "mini-SWE-agent v2",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "swebench-multilingual-launch-2025",
+      "primary": false,
+      "label": {
+        "zh": "首版基线（2025-05，SWE-agent $2.50 限额）· 解决率（%）",
+        "en": "Launch Baseline (May 2025, SWE-agent $2.50 cap) · % Resolved"
+      },
+      "task": "Initial release baseline evaluating SWE-agent + Claude 3.7 Sonnet with a $2.50 per-instance cost cap.",
+      "split": "SWE-bench Multilingual (300 instances, launch baseline)",
+      "protocol_version": "kabirk.com/multilingual (2025-05-06)",
+      "metric": {
+        "id": "launch-multilingual-resolved",
+        "family": "task-success",
+        "label": "Launch % Resolved",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "sbml-init-c37",
+          "method": "SWE-agent + Claude 3.7 Sonnet ($2.50 cap)",
+          "model": "Claude 3.7 Sonnet",
+          "score": 42.67,
+          "date": "2025-05-06",
+          "source": "https://kabirk.com/multilingual",
+          "source_locator": "Appendix B (128/300)",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "SWE-agent + ($2.50 cap)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

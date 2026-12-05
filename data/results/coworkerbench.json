@@ -1,0 +1,403 @@
+{
+  "benchmark_id": "coworkerbench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-15",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 CoworkerBench 原文表 4 并核对官方实时榜单 coworkerbench.mercor.com（2026-12-05 一致）。主轨道记录全部 100 项任务单次 pass@1（%），辅助轨道严格分离三次全通过可靠性 pass^3（%）。",
+    "en": "Extracted verbatim from CoworkerBench Table 4 and cross-verified against coworkerbench.mercor.com (matching as of 2026-12-05). Primary track records pass@1 (%); secondary track strictly separates 3/3 consistency pass^3 (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "workday-100-pass-at-1",
+      "primary": true,
+      "label": {
+        "zh": "100 项工作日任务 · pass@1（%）",
+        "en": "100 Workday Tasks · pass@1 (%)"
+      },
+      "task": "Evaluates organizational judgment, authority restraint, and workplace coordination over a full simulated workday among 482 LLM coworkers.",
+      "split": "Full 100 tasks (3 runs each, 60 O*NET occupations)",
+      "protocol_version": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+      "metric": {
+        "id": "pass-at-1",
+        "family": "task-success",
+        "label": "pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "统一系统提示与工位工具，DeepSeek V4.1 Flash 扮演同事与引证核验裁判，每任务 3 次运行均分。",
+        "en": "Shared system prompt and workplace app clones, DeepSeek V4.1 Flash coworkers and quote-verified judge, averaged across 3 independent runs per task."
+      },
+      "comparability_notes": {
+        "zh": "20 组模型—推理强度配置同协议对比；不可与 pass^3 或 pass@3 混排。",
+        "en": "Matched across 20 model-effort configurations; kept separate from pass^3 and pass@3."
+      },
+      "entries": [
+        {
+          "id": "astra-6-2-max",
+          "method": "max effort",
+          "model": "GPT-6.2 Astra",
+          "score": 68.2,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "max effort"
+        },
+        {
+          "id": "fable-5-2-max",
+          "method": "max effort",
+          "model": "Claude Fable 5.2",
+          "score": 57.3,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-fable-5-2",
+          "method_name": "max effort"
+        },
+        {
+          "id": "gemini-4-carbon-high",
+          "method": "high effort",
+          "model": "Gemini 4 Carbon",
+          "score": 55.3,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-carbon",
+          "method_name": "high effort"
+        },
+        {
+          "id": "astra-6-2-low",
+          "method": "low effort",
+          "model": "GPT-6.2 Astra",
+          "score": 55.1,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "low effort"
+        },
+        {
+          "id": "astra-6-max",
+          "method": "max effort",
+          "model": "GPT-6 Astra",
+          "score": 50.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "max effort"
+        },
+        {
+          "id": "fable-5-2-low",
+          "method": "low effort",
+          "model": "Claude Fable 5.2",
+          "score": 48.7,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-fable-5-2",
+          "method_name": "low effort"
+        },
+        {
+          "id": "gemini-4-carbon-low",
+          "method": "low effort",
+          "model": "Gemini 4 Carbon",
+          "score": 48.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-carbon",
+          "method_name": "low effort"
+        },
+        {
+          "id": "opus-5-5-max",
+          "method": "max effort",
+          "model": "Claude Opus 5.5",
+          "score": 47.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "max effort"
+        },
+        {
+          "id": "astra-6-low",
+          "method": "low effort",
+          "model": "GPT-6 Astra",
+          "score": 43.7,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "low effort"
+        },
+        {
+          "id": "muse-wonder-1-0-max",
+          "method": "max effort",
+          "model": "Muse Wonder 1.0",
+          "score": 35.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "muse-wonder-1-0",
+          "method_name": "max effort"
+        },
+        {
+          "id": "hy4-high",
+          "method": "high effort",
+          "model": "Hy4",
+          "score": 32.3,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "hy4",
+          "method_name": "high effort"
+        },
+        {
+          "id": "grok-4-7-xhigh",
+          "method": "xhigh effort",
+          "model": "Grok 4.7",
+          "score": 26.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-7",
+          "method_name": "xhigh effort"
+        },
+        {
+          "id": "kimi-k3-1-max",
+          "method": "max effort",
+          "model": "Kimi K3.1 Pro",
+          "score": 18.2,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "max effort"
+        },
+        {
+          "id": "deepseek-4-1-max",
+          "method": "max effort",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 17.7,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "max effort"
+        },
+        {
+          "id": "mimo-v2-6-pro-high",
+          "method": "high effort",
+          "model": "MiMo-V2.6-Pro",
+          "score": 13.7,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass@1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "mimo-v2-6-pro",
+          "method_name": "high effort"
+        }
+      ]
+    },
+    {
+      "track_id": "workday-100-pass-hat-3",
+      "primary": false,
+      "label": {
+        "zh": "100 项工作日任务 · 三次全通过 pass^3（%）",
+        "en": "100 Workday Tasks · Consistency pass^3 (%)"
+      },
+      "task": "Measures strict deployment reliability requiring all 3 independent workday runs to satisfy every technical and organizational check.",
+      "split": "Tasks with 3 graded runs (out of 100)",
+      "protocol_version": "arXiv:2611.36650v1 · Table 4 (pass^3)",
+      "metric": {
+        "id": "pass-hat-3",
+        "family": "task-success",
+        "label": "pass^3 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同一 3 次独立运行，仅统计满 3 次有效判分的任务，要求 3/3 全通过。",
+        "en": "Same 3 independent runs, counted over tasks with 3 graded runs requiring 3/3 passes."
+      },
+      "comparability_notes": {
+        "zh": "衡量重复运行可靠性，显著严于单次 pass@1。",
+        "en": "Strict repeated-run consistency metric; not comparable to pass@1."
+      },
+      "entries": [
+        {
+          "id": "p3-astra-6-2-max",
+          "method": "max effort",
+          "model": "GPT-6.2 Astra",
+          "score": 50.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass^3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "max effort"
+        },
+        {
+          "id": "p3-astra-6-2-low",
+          "method": "low effort",
+          "model": "GPT-6.2 Astra",
+          "score": 40.2,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass^3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "low effort"
+        },
+        {
+          "id": "p3-gemini-4-carbon-high",
+          "method": "high effort",
+          "model": "Gemini 4 Carbon",
+          "score": 40.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass^3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-carbon",
+          "method_name": "high effort"
+        },
+        {
+          "id": "p3-astra-6-max",
+          "method": "max effort",
+          "model": "GPT-6 Astra",
+          "score": 40.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass^3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "max effort"
+        },
+        {
+          "id": "p3-fable-5-2-max",
+          "method": "max effort",
+          "model": "Claude Fable 5.2",
+          "score": 36.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass^3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-fable-5-2",
+          "method_name": "max effort"
+        },
+        {
+          "id": "p3-opus-5-5-max",
+          "method": "max effort",
+          "model": "Claude Opus 5.5",
+          "score": 24.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass^3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "max effort"
+        },
+        {
+          "id": "p3-muse-wonder-1-0-max",
+          "method": "max effort",
+          "model": "Muse Wonder 1.0",
+          "score": 22.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass^3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "muse-wonder-1-0",
+          "method_name": "max effort"
+        },
+        {
+          "id": "p3-hy4-high",
+          "method": "high effort",
+          "model": "Hy4",
+          "score": 13.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass^3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "hy4",
+          "method_name": "high effort"
+        },
+        {
+          "id": "p3-grok-4-7-xhigh",
+          "method": "xhigh effort",
+          "model": "Grok 4.7",
+          "score": 13.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass^3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-7",
+          "method_name": "xhigh effort"
+        },
+        {
+          "id": "p3-kimi-k3-1-max",
+          "method": "max effort",
+          "model": "Kimi K3.1 Pro",
+          "score": 8.1,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass^3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "max effort"
+        },
+        {
+          "id": "p3-deepseek-4-1-max",
+          "method": "max effort",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 5.4,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass^3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "max effort"
+        },
+        {
+          "id": "p3-mimo-v2-6-pro-high",
+          "method": "high effort",
+          "model": "MiMo-V2.6-Pro",
+          "score": 3.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36650v1",
+          "source_locator": "arXiv:2611.36650v1 · Table 4 (pass^3)",
+          "source_kind": "official-leaderboard",
+          "model_id": "mimo-v2-6-pro",
+          "method_name": "high effort"
+        }
+      ]
+    }
+  ]
+}

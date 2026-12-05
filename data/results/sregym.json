@@ -1,0 +1,167 @@
+{
+  "benchmark_id": "sregym",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-22",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 SREGym 原文表 3（arXiv:2605.07161v4，90 项实时 Kubernetes 故障 × 3 轮）。主轨道记录更贴近生产的含噪声端到端解决率（Noisy E2E %），辅助轨道记录无噪声端到端解决率（Clean E2E %）。",
+    "en": "Extracted verbatim from SREGym Table 3 (arXiv:2605.07161v4, 90 live Kubernetes problems × 3 runs). Primary track records production-realistic Noisy E2E (%); secondary track records Clean E2E (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "noisy-e2e-90-k8s",
+      "primary": true,
+      "label": {
+        "zh": "实时集群含背景噪声（90 题 × 3 轮）· E2E (%)",
+        "en": "Live K8s with Ambient Noise (90×3) · E2E (%)"
+      },
+      "task": "Diagnose and programmatically mitigate 90 live Kubernetes microservice incidents under ambient noise via MCP.",
+      "split": "Full 90 problems × 3 runs (Noisy ■)",
+      "protocol_version": "arXiv:2605.07161v4 · Table 3 (Noisy)",
+      "metric": {
+        "id": "noisy-e2e-rate",
+        "family": "success-rate",
+        "label": "Noisy E2E (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3（含噪声 ■）：90 项实时 K8s 故障 × 3 轮的端到端（诊断通过且程序化缓解通过）解决率（%）。",
+        "en": "Table 3 (Noisy ■): End-to-End resolution (%) requiring both diagnosis and programmatic mitigation across 90×3 live K8s runs."
+      },
+      "entries": [
+        {
+          "id": "claude-code-sonnet-4-6-noisy",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 4.6",
+          "score": 53.7,
+          "date": "2026-05-08",
+          "source": "https://arxiv.org/html/2605.07161v4",
+          "source_locator": "Table 3 (Noisy E2E)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "codex-gpt-5-4-noisy",
+          "method": "Codex",
+          "model": "GPT-5.4",
+          "score": 45.9,
+          "date": "2026-05-08",
+          "source": "https://arxiv.org/html/2605.07161v4",
+          "source_locator": "Table 3 (Noisy E2E)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "Codex"
+        },
+        {
+          "id": "stratus-sonnet-4-6-noisy",
+          "method": "Stratus",
+          "model": "Claude Sonnet 4.6",
+          "score": 39.6,
+          "date": "2026-05-08",
+          "source": "https://arxiv.org/html/2605.07161v4",
+          "source_locator": "Table 3 (Noisy E2E)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Stratus"
+        },
+        {
+          "id": "stratus-kimi-k2-5-noisy",
+          "method": "Stratus",
+          "model": "Kimi K2.5",
+          "score": 26.7,
+          "date": "2026-05-08",
+          "source": "https://arxiv.org/html/2605.07161v4",
+          "source_locator": "Table 3 (Noisy E2E)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-5",
+          "method_name": "Stratus"
+        }
+      ]
+    },
+    {
+      "track_id": "clean-e2e-90-k8s",
+      "primary": false,
+      "label": {
+        "zh": "实时集群无噪声基线（90 题 × 3 轮）· E2E (%)",
+        "en": "Live K8s Clean Baseline (90×3) · E2E (%)"
+      },
+      "task": "Diagnose and mitigate 90 live Kubernetes microservice incidents without ambient background noise.",
+      "split": "Full 90 problems × 3 runs (Clean □)",
+      "protocol_version": "arXiv:2605.07161v4 · Table 3 (Clean)",
+      "metric": {
+        "id": "clean-e2e-rate",
+        "family": "success-rate",
+        "label": "Clean E2E (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3（无噪声 □）：同 90 项实时 K8s 故障 × 3 轮的端到端解决率（%）。",
+        "en": "Table 3 (Clean □): End-to-End resolution (%) without ambient noise across 90×3 live K8s runs."
+      },
+      "entries": [
+        {
+          "id": "claude-code-sonnet-4-6-clean",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 4.6",
+          "score": 60.7,
+          "date": "2026-05-08",
+          "source": "https://arxiv.org/html/2605.07161v4",
+          "source_locator": "Table 3 (Clean E2E)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "stratus-sonnet-4-6-clean",
+          "method": "Stratus",
+          "model": "Claude Sonnet 4.6",
+          "score": 54.8,
+          "date": "2026-05-08",
+          "source": "https://arxiv.org/html/2605.07161v4",
+          "source_locator": "Table 3 (Clean E2E)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Stratus"
+        },
+        {
+          "id": "codex-gpt-5-4-clean",
+          "method": "Codex",
+          "model": "GPT-5.4",
+          "score": 53.3,
+          "date": "2026-05-08",
+          "source": "https://arxiv.org/html/2605.07161v4",
+          "source_locator": "Table 3 (Clean E2E)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "Codex"
+        },
+        {
+          "id": "stratus-kimi-k2-5-clean",
+          "method": "Stratus",
+          "model": "Kimi K2.5",
+          "score": 27.4,
+          "date": "2026-05-08",
+          "source": "https://arxiv.org/html/2605.07161v4",
+          "source_locator": "Table 3 (Clean E2E)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-5",
+          "method_name": "Stratus"
+        }
+      ]
+    }
+  ]
+}

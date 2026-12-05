@@ -1,0 +1,198 @@
+{
+  "benchmark_id": "commit0",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-22",
+  "extraction_source": "benchmark-paper-tables-1-3-and-sec5",
+  "comparability_notes": {
+    "zh": "主轨道严格收录论文表 1 在 Commit0-Lite（16 个 Python 库）上统一 SDE-I 代理的 Stage 3 最终单元测试通过率；第 5 节深度集成 OpenHands（42.95% Lite / 15.25% All）与表 3 Commit0-All（54 个库）分别保留于独立辅助轨道。",
+    "en": "Primary track records Paper Table 1 controlled SDE-I Stage 3 unit-test pass rates across Commit0-Lite (16 libraries); Section 5 OpenHands deep integration and Table 3 Commit0-All (54 libraries) are kept on separate secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "commit0-lite-sde-i-stage3",
+      "primary": true,
+      "label": {
+        "zh": "Commit0-Lite（16 库）· SDE-I Stage 3 单元测试通过率（%）",
+        "en": "Commit0-Lite (16 libraries) · SDE-I Stage 3 Test Pass Rate (%)"
+      },
+      "task": "From-scratch generation and unit-test-driven refinement of 16 Python libraries using the standardized SDE-I agent.",
+      "split": "Commit0-Lite (16 Python libraries, SDE-I final Stage 3)",
+      "protocol_version": "arXiv:2412.01769v1 · Table 1 (Stage 3)",
+      "metric": {
+        "id": "unit-test-pass-rate",
+        "family": "task-success",
+        "label": "Unit Test Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "论文表 1，Commit0-Lite 16 个 Python 库，SDE-I 三阶段迭代（初稿→静态分析→单元测试反馈，o1-preview 跳过 Stage 2）。",
+        "en": "Paper Table 1 on Commit0-Lite (16 Python libraries) with SDE-I 3-stage refinement (draft -> static analysis -> unit-test feedback; o1-preview skipped Stage 2)."
+      },
+      "entries": [
+        {
+          "id": "c0-sde-claude35",
+          "method": "SDE-I (Stage 3) + Claude 3.5 Sonnet",
+          "model": "Claude 3.5 Sonnet",
+          "score": 29.3,
+          "date": "2024-12-02",
+          "source": "https://arxiv.org/html/2412.01769v1",
+          "source_locator": "Table 1 (Stage 3, $99.39)",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "SDE-I (Stage 3)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "c0-sde-deepseek-v25",
+          "method": "SDE-I (Stage 3) + DeepSeek-V2.5",
+          "model": "DeepSeek-V2.5",
+          "score": 25.43,
+          "date": "2024-12-02",
+          "source": "https://arxiv.org/html/2412.01769v1",
+          "source_locator": "Table 1 (Stage 3, $26.41)",
+          "model_id": "deepseek-v2-5",
+          "method_name": "SDE-I (Stage 3)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "c0-sde-o1-preview",
+          "method": "SDE-I (Stage 1->3) + o1-preview",
+          "model": "o1-preview",
+          "score": 21.46,
+          "date": "2024-12-02",
+          "source": "https://arxiv.org/html/2412.01769v1",
+          "source_locator": "Table 1 (Stage 3, $913.35)",
+          "model_id": "o1-preview",
+          "method_name": "SDE-I (Stage 1->3)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "c0-sde-codestral",
+          "method": "SDE-I (Stage 3) + Codestral",
+          "model": "Codestral",
+          "score": 7.41,
+          "date": "2024-12-02",
+          "source": "https://arxiv.org/html/2412.01769v1",
+          "source_locator": "Table 1 (Stage 3, $1.99)",
+          "model_id": "codestral",
+          "method_name": "SDE-I (Stage 3)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "c0-sde-llama31-405b",
+          "method": "SDE-I (Stage 3) + Llama-3.1-405B-Instruct",
+          "model": "Llama-3.1-405B-Instruct",
+          "score": 4.95,
+          "date": "2024-12-02",
+          "source": "https://arxiv.org/html/2412.01769v1",
+          "source_locator": "Table 1 (Stage 3, $29.10)",
+          "model_id": "llama-3-1-405b",
+          "method_name": "SDE-I (Stage 3)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "c0-sde-llama31-70b",
+          "method": "SDE-I (Stage 3) + Llama-3.1-70B-Instruct",
+          "model": "Llama-3.1-70B-Instruct",
+          "score": 2.49,
+          "date": "2024-12-02",
+          "source": "https://arxiv.org/html/2412.01769v1",
+          "source_locator": "Table 1 (Stage 3, $24.82)",
+          "model_id": "llama-3-1-70b",
+          "method_name": "SDE-I (Stage 3)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "c0-sde-llama31-8b",
+          "method": "SDE-I (Stage 3) + Llama-3.1-8B-Instruct",
+          "model": "Llama-3.1-8B-Instruct",
+          "score": 0.37,
+          "date": "2024-12-02",
+          "source": "https://arxiv.org/html/2412.01769v1",
+          "source_locator": "Table 1 (Stage 3, $2.77)",
+          "model_id": "llama-3-1-8b",
+          "method_name": "SDE-I (Stage 3)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "commit0-all-54-libraries",
+      "primary": false,
+      "label": {
+        "zh": "Commit0-All（全部 54 库）· 单元测试通过率（%）",
+        "en": "Commit0-All (All 54 libraries) · Unit Test Pass Rate (%)"
+      },
+      "task": "Full 54-library from-scratch generation pass rate across SDE-I (Table 3) and deeply integrated OpenHands (Section 5).",
+      "split": "Commit0-All (54 Python libraries)",
+      "protocol_version": "arXiv:2412.01769v1 · Table 3 & Section 5",
+      "metric": {
+        "id": "all-unit-test-pass-rate",
+        "family": "task-success",
+        "label": "Commit0-All Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "c0-all-openhands",
+          "method": "OpenHands (deep Commit0 integration)",
+          "score": 15.25,
+          "date": "2024-12-02",
+          "source": "https://arxiv.org/html/2412.01769v1",
+          "source_locator": "Section 5 (Commit0 all)",
+          "model_id": null,
+          "method_name": "OpenHands (deep Commit0 integration)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "c0-all-sde-c35-s1",
+          "method": "SDE-I (Stage 1) + Claude 3.5 Sonnet",
+          "model": "Claude 3.5 Sonnet",
+          "score": 6.12,
+          "date": "2024-12-02",
+          "source": "https://arxiv.org/html/2412.01769v1",
+          "source_locator": "Table 3 (Stage 1, $20.46)",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "SDE-I (Stage 1)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "c0-all-sde-ds25-s3",
+          "method": "SDE-I (Stage 3) + DeepSeek-V2.5",
+          "model": "DeepSeek-V2.5",
+          "score": 4.93,
+          "date": "2024-12-02",
+          "source": "https://arxiv.org/html/2412.01769v1",
+          "source_locator": "Table 3 (Stage 3, $84.11)",
+          "model_id": "deepseek-v2-5",
+          "method_name": "SDE-I (Stage 3)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "c0-all-sde-gpt4omini-s3",
+          "method": "SDE-I (Stage 3) + GPT-4o-mini",
+          "model": "GPT-4o-mini",
+          "score": 4.24,
+          "date": "2024-12-02",
+          "source": "https://arxiv.org/html/2412.01769v1",
+          "source_locator": "Table 3 (Stage 3, $123.74)",
+          "model_id": "gpt-4o-mini",
+          "method_name": "SDE-I (Stage 3)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

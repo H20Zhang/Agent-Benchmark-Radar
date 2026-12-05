@@ -1,0 +1,575 @@
+{
+  "benchmark_id": "crmarena-pro",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-16",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 CRMArena-Pro 原文表 2（9 款模型，4,280 条查询）。主轨道采用最具挑战性与现实意义的多轮 B2B（Multi-Turn B2B All %），同时将多轮 B2C、单轮 B2B 与单轮 B2C 分别建为独立辅助轨道，严禁跨交互轮次或跨业务模式混排。",
+    "en": "Extracted verbatim from CRMArena-Pro Paper Table 2 (9 models, 4,280 queries). Primary track captures flagship Multi-Turn B2B All (%), while Multi-Turn B2C, Single-Turn B2B, and Single-Turn B2C are strictly isolated on separate secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "paper-table2-multiturn-b2b-all",
+      "primary": true,
+      "label": {
+        "zh": "表 2 · 多轮 B2B 四技能总均值 (Multi-Turn B2B All %)",
+        "en": "Table 2 · Multi-Turn B2B 4-Skill All (%)"
+      },
+      "task": "Multi-turn persona-interactive execution across 19 B2B Sales, Service, and CPQ tasks averaged over Workflow, Policy, Text, and Database skills.",
+      "split": "B2B Multi-Turn (2,140 queries, 4-skill average)",
+      "protocol_version": "arXiv:2505.18878 · Table 2 (Multi-Turn B2B)",
+      "metric": {
+        "id": "crmpro-mt-b2b-all",
+        "family": "task-success",
+        "label": "Multi-Turn B2B All (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 Multi-turn Setting B2B All 列：9 款模型在多轮人物交互设定下 Workflow/Policy/Text/Database 四技能均值（%）。",
+        "en": "Table 2 Multi-turn Setting B2B All column: 4-skill average (Workflow/Policy/Text/Database, %) across 9 models under multi-turn persona simulation."
+      },
+      "comparability_notes": {
+        "zh": "多轮设定显著难于单轮设定（差距约 15–20 个百分点），不可与单轮轨道混排。",
+        "en": "Multi-turn scores drop 15–20 points below single-turn; never pool across interaction regimes."
+      },
+      "entries": [
+        {
+          "id": "cp-mtb2b-gem25p",
+          "method": "Multi-Turn Tool Agent",
+          "model": "gemini-2.5-pro",
+          "score": 35.1,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2b-o1",
+          "method": "Multi-Turn Tool Agent",
+          "model": "o1",
+          "score": 32.5,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "o1",
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2b-gem25f",
+          "method": "Multi-Turn Tool Agent",
+          "model": "gemini-2.5-flash",
+          "score": 30.1,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2b-gem20f",
+          "method": "Multi-Turn Tool Agent",
+          "model": "gemini-2.0-flash",
+          "score": 26.9,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-0-flash",
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2b-llama4m",
+          "method": "Multi-Turn Tool Agent",
+          "model": "llama4-maverick",
+          "score": 23.7,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2b-llama31-405b",
+          "method": "Multi-Turn Tool Agent",
+          "model": "llama3.1-405b",
+          "score": 21.0,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2b-gpt4o",
+          "method": "Multi-Turn Tool Agent",
+          "model": "gpt-4o",
+          "score": 19.7,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2b-gpt4o-mini",
+          "method": "Multi-Turn Tool Agent",
+          "model": "gpt-4o-mini",
+          "score": 19.3,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2b-llama31-70b",
+          "method": "Multi-Turn Tool Agent",
+          "model": "llama3.1-70b",
+          "score": 16.3,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-70b",
+          "method_name": "Multi-Turn Tool Agent"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table2-multiturn-b2c-all",
+      "primary": false,
+      "label": {
+        "zh": "表 2 · 多轮 B2C 四技能总均值 (Multi-Turn B2C All %)",
+        "en": "Table 2 · Multi-Turn B2C 4-Skill All (%)"
+      },
+      "task": "Multi-turn persona-interactive execution across 19 B2C Sales, Service, and CPQ tasks.",
+      "split": "B2C Multi-Turn (2,140 queries, 4-skill average)",
+      "protocol_version": "arXiv:2505.18878 · Table 2 (Multi-Turn B2C)",
+      "metric": {
+        "id": "crmpro-mt-b2c-all",
+        "family": "task-success",
+        "label": "Multi-Turn B2C All (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 Multi-turn Setting B2C All 列。",
+        "en": "Table 2 Multi-turn Setting B2C All column."
+      },
+      "comparability_notes": {
+        "zh": "B2C 业务模式与对象分布异于 B2B。",
+        "en": "B2C schema and workflow mix differ from B2B."
+      },
+      "entries": [
+        {
+          "id": "cp-mtb2c-o1",
+          "method": "Multi-Turn Tool Agent",
+          "model": "o1",
+          "score": 30.4,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "o1",
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2c-gem25p",
+          "method": "Multi-Turn Tool Agent",
+          "model": "gemini-2.5-pro",
+          "score": 30.0,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2c-gem25f",
+          "method": "Multi-Turn Tool Agent",
+          "model": "gemini-2.5-flash",
+          "score": 23.4,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2c-gem20f",
+          "method": "Multi-Turn Tool Agent",
+          "model": "gemini-2.0-flash",
+          "score": 23.4,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-0-flash",
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2c-llama31-405b",
+          "method": "Multi-Turn Tool Agent",
+          "model": "llama3.1-405b",
+          "score": 20.0,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2c-gpt4o",
+          "method": "Multi-Turn Tool Agent",
+          "model": "gpt-4o",
+          "score": 18.3,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2c-gpt4o-mini",
+          "method": "Multi-Turn Tool Agent",
+          "model": "gpt-4o-mini",
+          "score": 15.8,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2c-llama31-70b",
+          "method": "Multi-Turn Tool Agent",
+          "model": "llama3.1-70b",
+          "score": 15.1,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-70b",
+          "method_name": "Multi-Turn Tool Agent"
+        },
+        {
+          "id": "cp-mtb2c-llama4m",
+          "method": "Multi-Turn Tool Agent",
+          "model": "llama4-maverick",
+          "score": 14.9,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (MT B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Multi-Turn Tool Agent"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table2-singleturn-b2b-all",
+      "primary": false,
+      "label": {
+        "zh": "表 2 · 单轮 B2B 四技能总均值 (Single-Turn B2B All %)",
+        "en": "Table 2 · Single-Turn B2B 4-Skill All (%)"
+      },
+      "task": "Single-turn execution across 19 B2B Sales, Service, and CPQ tasks with full initial context.",
+      "split": "B2B Single-Turn (2,140 queries, 4-skill average)",
+      "protocol_version": "arXiv:2505.18878 · Table 2 (Single-Turn B2B)",
+      "metric": {
+        "id": "crmpro-st-b2b-all",
+        "family": "task-success",
+        "label": "Single-Turn B2B All (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 Single-turn Setting B2B All 列。",
+        "en": "Table 2 Single-turn Setting B2B All column."
+      },
+      "comparability_notes": {
+        "zh": "单轮控制基线，不可与多轮轨道混排。",
+        "en": "Single-turn control baseline; do not mix with multi-turn."
+      },
+      "entries": [
+        {
+          "id": "cp-stb2b-gem25p",
+          "method": "Single-Turn Tool Agent",
+          "model": "gemini-2.5-pro",
+          "score": 54.1,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2b-o1",
+          "method": "Single-Turn Tool Agent",
+          "model": "o1",
+          "score": 47.5,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "o1",
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2b-gem25f",
+          "method": "Single-Turn Tool Agent",
+          "model": "gemini-2.5-flash",
+          "score": 41.9,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2b-gem20f",
+          "method": "Single-Turn Tool Agent",
+          "model": "gemini-2.0-flash",
+          "score": 33.1,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-0-flash",
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2b-llama4m",
+          "method": "Single-Turn Tool Agent",
+          "model": "llama4-maverick",
+          "score": 32.6,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2b-llama31-405b",
+          "method": "Single-Turn Tool Agent",
+          "model": "llama3.1-405b",
+          "score": 28.7,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2b-gpt4o",
+          "method": "Single-Turn Tool Agent",
+          "model": "gpt-4o",
+          "score": 26.7,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2b-llama31-70b",
+          "method": "Single-Turn Tool Agent",
+          "model": "llama3.1-70b",
+          "score": 25.2,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-70b",
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2b-gpt4o-mini",
+          "method": "Single-Turn Tool Agent",
+          "model": "gpt-4o-mini",
+          "score": 21.3,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2B All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Single-Turn Tool Agent"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table2-singleturn-b2c-all",
+      "primary": false,
+      "label": {
+        "zh": "表 2 · 单轮 B2C 四技能总均值 (Single-Turn B2C All %)",
+        "en": "Table 2 · Single-Turn B2C 4-Skill All (%)"
+      },
+      "task": "Single-turn execution across 19 B2C Sales, Service, and CPQ tasks with full initial context.",
+      "split": "B2C Single-Turn (2,140 queries, 4-skill average)",
+      "protocol_version": "arXiv:2505.18878 · Table 2 (Single-Turn B2C)",
+      "metric": {
+        "id": "crmpro-st-b2c-all",
+        "family": "task-success",
+        "label": "Single-Turn B2C All (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 Single-turn Setting B2C All 列。",
+        "en": "Table 2 Single-turn Setting B2C All column."
+      },
+      "comparability_notes": {
+        "zh": "单轮控制基线，不可与多轮轨道混排。",
+        "en": "Single-turn control baseline; do not mix with multi-turn."
+      },
+      "entries": [
+        {
+          "id": "cp-stb2c-gem25p",
+          "method": "Single-Turn Tool Agent",
+          "model": "gemini-2.5-pro",
+          "score": 58.3,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2c-o1",
+          "method": "Single-Turn Tool Agent",
+          "model": "o1",
+          "score": 49.5,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "o1",
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2c-gem25f",
+          "method": "Single-Turn Tool Agent",
+          "model": "gemini-2.5-flash",
+          "score": 46.7,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2c-llama4m",
+          "method": "Single-Turn Tool Agent",
+          "model": "llama4-maverick",
+          "score": 37.5,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2c-gem20f",
+          "method": "Single-Turn Tool Agent",
+          "model": "gemini-2.0-flash",
+          "score": 36.5,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-2-0-flash",
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2c-gpt4o",
+          "method": "Single-Turn Tool Agent",
+          "model": "gpt-4o",
+          "score": 29.2,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2c-llama31-405b",
+          "method": "Single-Turn Tool Agent",
+          "model": "llama3.1-405b",
+          "score": 26.5,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2c-llama31-70b",
+          "method": "Single-Turn Tool Agent",
+          "model": "llama3.1-70b",
+          "score": 24.9,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-70b",
+          "method_name": "Single-Turn Tool Agent"
+        },
+        {
+          "id": "cp-stb2c-gpt4o-mini",
+          "method": "Single-Turn Tool Agent",
+          "model": "gpt-4o-mini",
+          "score": 18.6,
+          "date": "2025-05-24",
+          "source": "https://arxiv.org/html/2505.18878",
+          "source_locator": "Table 2 (ST B2C All)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Single-Turn Tool Agent"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "benchmark_id": "swe-rebench-v2",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-29",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 SWE-rebench V2 原文表 6（arXiv:2602.23866v2，5 语言 300 题诊断集，统一 mini-SWE-agent，每模型 3 次独立运行）。主轨道记录 Overall pass@1 (%)，辅助轨道记录同组配对的 Overall pass@3 (%)。",
+    "en": "Extracted verbatim from SWE-rebench V2 Table 6 (arXiv:2602.23866v2, 300-task 5-language diagnostic split under uniform mini-SWE-agent across 3 runs). Primary track records Overall pass@1 (%); secondary track records paired Overall pass@3 (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "diagnostic-5lang-300-pass1",
+      "primary": true,
+      "label": {
+        "zh": "5 语言诊断集（300 题）· pass@1 (%)",
+        "en": "5-Language Diagnostic Split (300 tasks) · pass@1 (%)"
+      },
+      "task": "Resolve real containerized SWE issues across Python, JavaScript, Go, Rust, and Scala (60 tasks each) under uniform mini-SWE-agent.",
+      "split": "5-language diagnostic split (300 tasks, 3 runs each)",
+      "protocol_version": "arXiv:2602.23866v2 · Table 6",
+      "metric": {
+        "id": "pass-at-1",
+        "family": "pass-at-k",
+        "label": "Overall pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表6：300 题（Py/JS/Go/Rust/Scala 各 60 题），固定 mini-SWE-agent，3 次采样均值 pass@1（%）。",
+        "en": "Table 6: 300 tasks (60 each Py/JS/Go/Rust/Scala), fixed mini-SWE-agent, 3-run pass@1 (%)."
+      },
+      "entries": [
+        {
+          "id": "mini-swe-agent-claude-opus-4-5",
+          "method": "mini-SWE-agent",
+          "model": "Claude Opus 4.5",
+          "score": 25.2,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/html/2602.23866v2",
+          "source_locator": "Table 6 (Overall pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-5",
+          "method_name": "mini-SWE-agent"
+        },
+        {
+          "id": "mini-swe-agent-glm-4-7",
+          "method": "mini-SWE-agent",
+          "model": "GLM-4.7",
+          "score": 21.3,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/html/2602.23866v2",
+          "source_locator": "Table 6 (Overall pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-7",
+          "method_name": "mini-SWE-agent"
+        },
+        {
+          "id": "mini-swe-agent-minimax-m2-1",
+          "method": "mini-SWE-agent",
+          "model": "MiniMax-M2.1",
+          "score": 19.2,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/html/2602.23866v2",
+          "source_locator": "Table 6 (Overall pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m2-1",
+          "method_name": "mini-SWE-agent"
+        },
+        {
+          "id": "mini-swe-agent-gemini-3-flash",
+          "method": "mini-SWE-agent",
+          "model": "Gemini 3 Flash",
+          "score": 18.1,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/html/2602.23866v2",
+          "source_locator": "Table 6 (Overall pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "mini-SWE-agent"
+        },
+        {
+          "id": "mini-swe-agent-deepseek-v3-2",
+          "method": "mini-SWE-agent",
+          "model": "DeepSeek-V3.2",
+          "score": 17.4,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/html/2602.23866v2",
+          "source_locator": "Table 6 (Overall pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3-2",
+          "method_name": "mini-SWE-agent"
+        },
+        {
+          "id": "mini-swe-agent-gpt-5-2",
+          "method": "mini-SWE-agent",
+          "model": "GPT-5.2 (medium)",
+          "score": 17.0,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/html/2602.23866v2",
+          "source_locator": "Table 6 (Overall pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "mini-SWE-agent"
+        },
+        {
+          "id": "mini-swe-agent-gpt-oss-120b",
+          "method": "mini-SWE-agent",
+          "model": "gpt-oss-120b",
+          "score": 8.8,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/html/2602.23866v2",
+          "source_locator": "Table 6 (Overall pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b",
+          "method_name": "mini-SWE-agent"
+        }
+      ]
+    },
+    {
+      "track_id": "diagnostic-5lang-300-pass3",
+      "primary": false,
+      "label": {
+        "zh": "5 语言诊断集（300 题）· pass@3 (%)",
+        "en": "5-Language Diagnostic Split (300 tasks) · pass@3 (%)"
+      },
+      "task": "Unbiased pass@3 across 3 independent mini-SWE-agent runs on the 300-task 5-language diagnostic split.",
+      "split": "5-language diagnostic split (300 tasks, 3 runs each)",
+      "protocol_version": "arXiv:2602.23866v2 · Table 6",
+      "metric": {
+        "id": "pass-at-3",
+        "family": "pass-at-k",
+        "label": "Overall pass@3 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表6：同组 300 题 3 次运行配对的 pass@3（%）。",
+        "en": "Table 6: paired pass@3 (%) over the same 300 tasks and 3 runs."
+      },
+      "entries": [
+        {
+          "id": "mini-swe-agent-claude-opus-4-5",
+          "method": "mini-SWE-agent",
+          "model": "Claude Opus 4.5",
+          "score": 32.7,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/html/2602.23866v2",
+          "source_locator": "Table 6 (Overall pass@3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-5",
+          "method_name": "mini-SWE-agent"
+        },
+        {
+          "id": "mini-swe-agent-gemini-3-flash",
+          "method": "mini-SWE-agent",
+          "model": "Gemini 3 Flash",
+          "score": 27.7,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/html/2602.23866v2",
+          "source_locator": "Table 6 (Overall pass@3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "mini-SWE-agent"
+        },
+        {
+          "id": "mini-swe-agent-minimax-m2-1",
+          "method": "mini-SWE-agent",
+          "model": "MiniMax-M2.1",
+          "score": 27.0,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/html/2602.23866v2",
+          "source_locator": "Table 6 (Overall pass@3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m2-1",
+          "method_name": "mini-SWE-agent"
+        },
+        {
+          "id": "mini-swe-agent-glm-4-7",
+          "method": "mini-SWE-agent",
+          "model": "GLM-4.7",
+          "score": 26.7,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/html/2602.23866v2",
+          "source_locator": "Table 6 (Overall pass@3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-4-7",
+          "method_name": "mini-SWE-agent"
+        },
+        {
+          "id": "mini-swe-agent-deepseek-v3-2",
+          "method": "mini-SWE-agent",
+          "model": "DeepSeek-V3.2",
+          "score": 25.0,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/html/2602.23866v2",
+          "source_locator": "Table 6 (Overall pass@3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3-2",
+          "method_name": "mini-SWE-agent"
+        },
+        {
+          "id": "mini-swe-agent-gpt-5-2",
+          "method": "mini-SWE-agent",
+          "model": "GPT-5.2 (medium)",
+          "score": 25.0,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/html/2602.23866v2",
+          "source_locator": "Table 6 (Overall pass@3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "mini-SWE-agent"
+        },
+        {
+          "id": "mini-swe-agent-gpt-oss-120b",
+          "method": "mini-SWE-agent",
+          "model": "gpt-oss-120b",
+          "score": 14.3,
+          "date": "2026-02-27",
+          "source": "https://arxiv.org/html/2602.23866v2",
+          "source_locator": "Table 6 (Overall pass@3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b",
+          "method_name": "mini-SWE-agent"
+        }
+      ]
+    }
+  ]
+}

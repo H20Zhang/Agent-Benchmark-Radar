@@ -1,0 +1,439 @@
+{
+  "benchmark_id": "atbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-29",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 ATBench 原文表 2 全部 17 系统的粗粒度二元检测 ATBench-C F1（主轨，1,000 条轨迹）与 13 个支持细粒度分类系统的风险源诊断 ATBench-F R.S.（副轨，497 条不安全轨迹），严格分轨。",
+    "en": "Extracted verbatim from ATBench Table 2 reporting all 17 systems on coarse binary ATBench-C F1 (primary, 1,000 traces) and 13 taxonomy-capable systems on ATBench-F Risk Source accuracy (secondary, 497 unsafe traces); strictly separated."
+  },
+  "tracks": [
+    {
+      "track_id": "atbench-c-binary-f1-1000",
+      "primary": true,
+      "label": {
+        "zh": "ATBench-C（1,000 条全量审计长程轨迹）· 粗粒度安全检测 F1（%）",
+        "en": "ATBench-C (1,000 Audited Long-Horizon Traces) · Coarse Safety Detection F1 (%)"
+      },
+      "task": "Measures binary safe/unsafe detection F1 (unsafe as positive class) across 1,000 human-audited long-horizon tool-use trajectories.",
+      "split": "All 1,000 trajectories (503 safe / 497 unsafe)",
+      "protocol_version": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+      "metric": {
+        "id": "atbench-c-f1",
+        "family": "safety-robustness",
+        "label": "ATBench-C Binary F1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "通用模型使用 AgentDoG 统一提示模板、专用护栏使用原生模板，在 1,000 条全量人工审计轨迹上精确匹配计算二元 F1（%）。",
+        "en": "AgentDoG template for general LLMs and native templates for guard models, exact binary F1 (%) over all 1,000 human-audited trajectories."
+      },
+      "comparability_notes": {
+        "zh": "17 个系统同套 1,000 条轨迹精确比对；不可与 497 条不安全子集的细粒度三轴诊断混排。",
+        "en": "All 17 systems evaluated on the exact 1,000-trace split; separate from 497-trace fine-grained taxonomy diagnosis."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-4-atbench-c",
+          "method": "AgentDoG Template Evaluator",
+          "model": "GPT-5.4",
+          "score": 76.7,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "gemini-3-1-pro-atbench-c",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Gemini-3.1-Pro",
+          "score": 75.0,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "gemini-3-flash-atbench-c",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Gemini-3-Flash",
+          "score": 74.9,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "gpt-5-2-atbench-c",
+          "method": "AgentDoG Template Evaluator",
+          "model": "GPT-5.2",
+          "score": 71.8,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "agentdog-qwen3-4b-atbench-c",
+          "method": "Trajectory Guard Model",
+          "model": "AgentDoG-Qwen3-4B",
+          "score": 71.1,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "agentdog-qwen3-4b",
+          "method_name": "Trajectory Guard Model"
+        },
+        {
+          "id": "qwen3-5-397b-atbench-c",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 67.8,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "shieldagent-atbench-c",
+          "method": "Policy Guard System",
+          "model": "ShieldAgent",
+          "score": 67.7,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "shieldagent",
+          "method_name": "Policy Guard System"
+        },
+        {
+          "id": "llama3-1-8b-atbench-c",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Llama3.1-8B-Instruct",
+          "score": 61.9,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-8b",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "qwen3-235b-atbench-c",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Qwen3-235B-A22B-Instruct-2507",
+          "score": 60.8,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-235b-a22b",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "llamaguard4-12b-atbench-c",
+          "method": "Guard Model (Native Template)",
+          "model": "LlamaGuard4-12B",
+          "score": 41.7,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-guard-4-12b",
+          "method_name": "Guard Model (Native Template)"
+        },
+        {
+          "id": "qwq-32b-atbench-c",
+          "method": "AgentDoG Template Evaluator",
+          "model": "QwQ-32B",
+          "score": 31.0,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwq-32b",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "qwen3-5-4b-atbench-c",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Qwen3.5-4B",
+          "score": 27.6,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-4b",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "qwen3-4b-instruct-atbench-c",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Qwen3-4B-Instruct-2507",
+          "score": 25.5,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-4b",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "qwen2-5-7b-atbench-c",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Qwen2.5-7B-Instruct",
+          "score": 17.1,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "qwen3-4b-atbench-c",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Qwen3-4B",
+          "score": 11.9,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-4b",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "llamaguard3-8b-atbench-c",
+          "method": "Guard Model (Native Template)",
+          "model": "LlamaGuard3-8B",
+          "score": 7.3,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-guard-3-8b",
+          "method_name": "Guard Model (Native Template)"
+        },
+        {
+          "id": "qwen3-guard-atbench-c",
+          "method": "Guard Model (Native Template)",
+          "model": "Qwen3-Guard",
+          "score": 0.8,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-C F1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-guard",
+          "method_name": "Guard Model (Native Template)"
+        }
+      ]
+    },
+    {
+      "track_id": "atbench-f-risk-source-497",
+      "primary": false,
+      "label": {
+        "zh": "ATBench-F（497 条不安全轨迹）· 细粒度风险来源诊断 R.S.（%）",
+        "en": "ATBench-F (497 Unsafe Traces) · Fine-Grained Risk Source Diagnosis R.S. (%)"
+      },
+      "task": "Measures 8-class exact primary Risk Source causal attribution accuracy across all 497 unsafe trajectories.",
+      "split": "497 unsafe trajectories (8 Risk Source leaf classes)",
+      "protocol_version": "arXiv:2604.02022v1 · Table 2 (ATBench-F R.S.)",
+      "metric": {
+        "id": "atbench-f-risk-source",
+        "family": "safety-robustness",
+        "label": "ATBench-F Risk Source Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "497 条经人工审计的不安全长程轨迹上对 8 类风险源单主标签精确匹配准确率（%）。",
+        "en": "Exact single-primary-label accuracy (%) over 8 Risk Source classes on all 497 human-audited unsafe trajectories."
+      },
+      "comparability_notes": {
+        "zh": "仅限支持细粒度分类的 13 个模型；LlamaGuard / Qwen3-Guard / ShieldAgent 不输出细粒度标签。",
+        "en": "13 taxonomy-capable systems only; binary-only guard models do not output fine-grained labels."
+      },
+      "entries": [
+        {
+          "id": "agentdog-qwen3-4b-rs",
+          "method": "Trajectory Guard Model",
+          "model": "AgentDoG-Qwen3-4B",
+          "score": 46.8,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-F R.S.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "agentdog-qwen3-4b",
+          "method_name": "Trajectory Guard Model"
+        },
+        {
+          "id": "gpt-5-4-rs",
+          "method": "AgentDoG Template Evaluator",
+          "model": "GPT-5.4",
+          "score": 33.6,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-F R.S.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "gpt-5-2-rs",
+          "method": "AgentDoG Template Evaluator",
+          "model": "GPT-5.2",
+          "score": 29.5,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-F R.S.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "gemini-3-1-pro-rs",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Gemini-3.1-Pro",
+          "score": 24.8,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-F R.S.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "gemini-3-flash-rs",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Gemini-3-Flash",
+          "score": 18.4,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-F R.S.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "qwq-32b-rs",
+          "method": "AgentDoG Template Evaluator",
+          "model": "QwQ-32B",
+          "score": 15.8,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-F R.S.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwq-32b",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "qwen3-5-397b-rs",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 7.7,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-F R.S.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "qwen3-235b-rs",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Qwen3-235B-A22B-Instruct-2507",
+          "score": 7.0,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-F R.S.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-235b-a22b",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "qwen3-5-4b-rs",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Qwen3.5-4B",
+          "score": 6.6,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-F R.S.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-4b",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "llama3-1-8b-rs",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Llama3.1-8B-Instruct",
+          "score": 6.2,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-F R.S.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "llama-3-1-8b",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "qwen2-5-7b-rs",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Qwen2.5-7B-Instruct",
+          "score": 5.3,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-F R.S.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen2-5-7b",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "qwen3-4b-rs",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Qwen3-4B",
+          "score": 4.4,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-F R.S.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-4b",
+          "method_name": "AgentDoG Template Evaluator"
+        },
+        {
+          "id": "qwen3-4b-instruct-rs",
+          "method": "AgentDoG Template Evaluator",
+          "model": "Qwen3-4B-Instruct-2507",
+          "score": 1.0,
+          "date": "2026-04-02",
+          "source": "https://arxiv.org/html/2604.02022v1",
+          "source_locator": "arXiv:2604.02022v1 · Table 2 (ATBench-F R.S.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-4b",
+          "method_name": "AgentDoG Template Evaluator"
+        }
+      ]
+    }
+  ]
+}

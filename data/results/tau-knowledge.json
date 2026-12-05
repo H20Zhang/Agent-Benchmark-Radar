@@ -1,0 +1,351 @@
+{
+  "benchmark_id": "tau-knowledge",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-30",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 τ-Knowledge 原文表 2、表 10 与表 12（97 项 τ-Banking 任务，4 次独立试验）。主轨道记录非黄金最强检索配置 Terminal 下的 pass^1（%），稠密检索（Qwen3-emb-8b）与黄金文档上限（Gold）分列独立辅助轨道。",
+    "en": "Extracted verbatim from τ-Knowledge Tables 2, 10, and 12 (97 τ-Banking tasks, 4 independent trials). Primary track records non-gold Terminal search pass^1 (%); dense retrieval (Qwen3-emb-8b) and Gold oracle ceiling are kept on separate secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "tau-banking-terminal-pass-hat-1",
+      "primary": true,
+      "label": {
+        "zh": "τ-Banking 终端检索（非黄金最佳模式）· pass^1（%）",
+        "en": "τ-Banking Terminal Search (Non-Gold) · pass^1 (%)"
+      },
+      "task": "Evaluates conversational agents that explore a 698-document unstructured banking KB via sandboxed Unix shell tools and invoke discoverable tools to achieve verified database state changes.",
+      "split": "Full 97 τ-Banking tasks (Terminal retrieval, 4 trials)",
+      "protocol_version": "arXiv:2603.04370v1 · Tables 2, 10 & 12 (Terminal)",
+      "metric": {
+        "id": "pass-hat-1-terminal",
+        "family": "task-success",
+        "label": "pass^1 (%, Terminal)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "698 篇非结构化文档挂载为只读文件，单 shell 检索工具 + 51 个可发现工具，GPT-5.2 low 用户模拟器，确定性终端数据库状态判分。",
+        "en": "698 unstructured KB articles mounted as files, sandboxed shell search + 51 discoverable tools, GPT-5.2 low user simulator, deterministic terminal DB state grading."
+      },
+      "comparability_notes": {
+        "zh": "同协议非黄金终端检索；不可与 Gold 黄金文档上限混排。",
+        "en": "Matched non-gold Terminal search protocol; separate from Gold oracle ceiling."
+      },
+      "entries": [
+        {
+          "id": "term-gpt-5-2-high",
+          "method": "Terminal Search (High)",
+          "model": "GPT-5.2",
+          "score": 25.52,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Tables 2, 10 & 12 (Terminal)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Terminal Search (High)"
+        },
+        {
+          "id": "term-claude-4-5-opus-high",
+          "method": "Terminal Search (High)",
+          "model": "Claude Opus 4.5",
+          "score": 24.74,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Tables 2, 10 & 12 (Terminal)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Terminal Search (High)"
+        },
+        {
+          "id": "term-claude-4-5-sonnet-high",
+          "method": "Terminal Search (High)",
+          "model": "Claude Sonnet 4.5",
+          "score": 22.42,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Tables 2, 10 & 12 (Terminal)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Terminal Search (High)"
+        },
+        {
+          "id": "term-gemini-3-flash-high",
+          "method": "Terminal Search (High)",
+          "model": "Gemini 3 Flash",
+          "score": 20.62,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Tables 2, 10 & 12 (Terminal)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "Terminal Search (High)"
+        },
+        {
+          "id": "term-gemini-3-pro-high",
+          "method": "Terminal Search (High)",
+          "model": "Gemini 3 Pro",
+          "score": 15.72,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Tables 2, 10 & 12 (Terminal)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-pro",
+          "method_name": "Terminal Search (High)"
+        },
+        {
+          "id": "term-gpt-5-2-none",
+          "method": "Terminal Search (No Reasoning)",
+          "model": "GPT-5.2",
+          "score": 11.6,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Tables 2, 10 & 12 (Terminal)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Terminal Search (No Reasoning)"
+        },
+        {
+          "id": "term-gpt-4-1",
+          "method": "Terminal Search",
+          "model": "GPT-4.1",
+          "score": 9.8,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Tables 2, 10 & 12 (Terminal)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4-1",
+          "method_name": "Terminal Search"
+        },
+        {
+          "id": "term-gpt-4o",
+          "method": "Terminal Search",
+          "model": "GPT-4o",
+          "score": 5.2,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Tables 2, 10 & 12 (Terminal)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Terminal Search"
+        }
+      ]
+    },
+    {
+      "track_id": "tau-banking-qwen3-emb-8b-pass-hat-1",
+      "primary": false,
+      "label": {
+        "zh": "τ-Banking 稠密检索（Qwen3-emb-8b）· pass^1（%）",
+        "en": "τ-Banking Dense Retrieval (Qwen3-emb-8b) · pass^1 (%)"
+      },
+      "task": "Evaluates conversational banking tool execution using dense semantic search (Qwen3-embedding-8B, top-10) over 698 unstructured KB documents.",
+      "split": "Full 97 τ-Banking tasks (Qwen3-emb-8b top-10, 4 trials)",
+      "protocol_version": "arXiv:2603.04370v1 · Table 2 (Qwen3-emb-8b)",
+      "metric": {
+        "id": "pass-hat-1-dense",
+        "family": "task-success",
+        "label": "pass^1 (%, Qwen3-emb-8b)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "单 KB_search 工具使用 Qwen3-embedding-8B 返回 top-10 文档，GPT-5.2 low 用户模拟器。",
+        "en": "Single KB_search tool returning top-10 docs via Qwen3-embedding-8B, GPT-5.2 low user simulator."
+      },
+      "comparability_notes": {
+        "zh": "稠密检索轨道，独立于 Terminal 与 Gold 轨道。",
+        "en": "Dense retrieval track; separate from Terminal and Gold oracle."
+      },
+      "entries": [
+        {
+          "id": "dense-gpt-5-2-high",
+          "method": "Qwen3-emb-8b Dense (High)",
+          "model": "GPT-5.2",
+          "score": 24.74,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Table 2 (Qwen3-emb-8b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Qwen3-emb-8b Dense (High)"
+        },
+        {
+          "id": "dense-claude-4-5-opus-high",
+          "method": "Qwen3-emb-8b Dense (High)",
+          "model": "Claude Opus 4.5",
+          "score": 19.59,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Table 2 (Qwen3-emb-8b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Qwen3-emb-8b Dense (High)"
+        },
+        {
+          "id": "dense-gemini-3-flash-high",
+          "method": "Qwen3-emb-8b Dense (High)",
+          "model": "Gemini 3 Flash",
+          "score": 18.56,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Table 2 (Qwen3-emb-8b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "Qwen3-emb-8b Dense (High)"
+        },
+        {
+          "id": "dense-claude-4-5-sonnet-high",
+          "method": "Qwen3-emb-8b Dense (High)",
+          "model": "Claude Sonnet 4.5",
+          "score": 17.78,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Table 2 (Qwen3-emb-8b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Qwen3-emb-8b Dense (High)"
+        },
+        {
+          "id": "dense-gemini-3-pro-high",
+          "method": "Qwen3-emb-8b Dense (High)",
+          "model": "Gemini 3 Pro",
+          "score": 12.89,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Table 2 (Qwen3-emb-8b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-pro",
+          "method_name": "Qwen3-emb-8b Dense (High)"
+        },
+        {
+          "id": "dense-gpt-5-2-none",
+          "method": "Qwen3-emb-8b Dense (No Reasoning)",
+          "model": "GPT-5.2",
+          "score": 12.37,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Table 2 (Qwen3-emb-8b)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Qwen3-emb-8b Dense (No Reasoning)"
+        }
+      ]
+    },
+    {
+      "track_id": "tau-banking-gold-oracle-pass-hat-1",
+      "primary": false,
+      "label": {
+        "zh": "τ-Banking 黄金文档上限（Gold Oracle）· pass^1（%）",
+        "en": "τ-Banking Gold Oracle Documents Ceiling · pass^1 (%)"
+      },
+      "task": "Isolates multi-document policy reasoning and stateful tool execution by placing all task-required gold KB documents directly in context.",
+      "split": "Full 97 τ-Banking tasks (Gold documents in context, 4 trials)",
+      "protocol_version": "arXiv:2603.04370v1 · Table 2 (Gold)",
+      "metric": {
+        "id": "pass-hat-1-gold",
+        "family": "task-success",
+        "label": "pass^1 (%, Gold Oracle)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "移除检索环节，将全部必需黄金文档直接注入上下文，衡量纯政策推理与改库上限。",
+        "en": "Removes retrieval by supplying exact gold documents in context, isolating policy reasoning and database execution ceiling."
+      },
+      "comparability_notes": {
+        "zh": "上帝视角上限参考轨道，严禁与真实检索轨道混排。",
+        "en": "Oracle upper-bound reference track; never mix with non-gold retrieval scores."
+      },
+      "entries": [
+        {
+          "id": "gold-claude-4-5-opus-high",
+          "method": "Gold Oracle Docs (High)",
+          "model": "Claude Opus 4.5",
+          "score": 39.69,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Table 2 (Gold)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Gold Oracle Docs (High)"
+        },
+        {
+          "id": "gold-gemini-3-flash-high",
+          "method": "Gold Oracle Docs (High)",
+          "model": "Gemini 3 Flash",
+          "score": 36.34,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Table 2 (Gold)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "Gold Oracle Docs (High)"
+        },
+        {
+          "id": "gold-claude-4-5-sonnet-high",
+          "method": "Gold Oracle Docs (High)",
+          "model": "Claude Sonnet 4.5",
+          "score": 33.76,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Table 2 (Gold)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Gold Oracle Docs (High)"
+        },
+        {
+          "id": "gold-gemini-3-pro-high",
+          "method": "Gold Oracle Docs (High)",
+          "model": "Gemini 3 Pro",
+          "score": 33.25,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Table 2 (Gold)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-pro",
+          "method_name": "Gold Oracle Docs (High)"
+        },
+        {
+          "id": "gold-gpt-5-2-high",
+          "method": "Gold Oracle Docs (High)",
+          "model": "GPT-5.2",
+          "score": 32.73,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Table 2 (Gold)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Gold Oracle Docs (High)"
+        },
+        {
+          "id": "gold-gpt-5-2-none",
+          "method": "Gold Oracle Docs (No Reasoning)",
+          "model": "GPT-5.2",
+          "score": 15.72,
+          "date": "2026-03-04",
+          "source": "https://arxiv.org/html/2603.04370v1",
+          "source_locator": "arXiv:2603.04370v1 · Table 2 (Gold)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Gold Oracle Docs (No Reasoning)"
+        }
+      ]
+    }
+  ]
+}

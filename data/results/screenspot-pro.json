@@ -1,0 +1,307 @@
+{
+  "benchmark_id": "screenspot-pro",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-13",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "提取自 ScreenSpot-Pro 官方实时排行榜 `gui-agent.github.io/grounding-leaderboard/`（101 款模型，2026-12-05 核验）。主轨道严格限定单次前向直接定位（Single-pass，最高 73.37%）；多轮缩放/代理搜索/多模型级联（最高 85.71%）严格独立置于次级轨道，避免推理算力预算混排。",
+    "en": "Extracted verbatim from official `gui-agent.github.io/grounding-leaderboard/` (101 models, verified 2026-12-05). Primary track strictly isolates single-pass direct grounding (best 73.37%); multi-pass zoom-in, agentic search, and multi-model cascades (best 85.71%) are separated onto a secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "official-leaderboard-single-pass-direct",
+      "primary": true,
+      "label": {
+        "zh": "官方榜单（单次前向直接定位）· 总体准确率（%）",
+        "en": "Official Leaderboard (Single-Pass Direct) · Overall Accuracy (%)"
+      },
+      "task": "Single-pass pure-screenshot GUI grounding across 23 high-resolution professional desktop apps and 3 OSes.",
+      "split": "Full ScreenSpot-Pro (26 software buckets, Single-pass direct)",
+      "protocol_version": "gui-agent.github.io/grounding-leaderboard (2026-12-05 · single-pass)",
+      "metric": {
+        "id": "grounding-accuracy",
+        "family": "localization-accuracy",
+        "label": "Overall Grounding Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "单次前向推理（无多次裁剪缩放、无多模型级联），点落框总体微平均准确率（%）。",
+        "en": "Single forward pass (no iterative zoom-in or multi-model cascade), overall point-in-bbox grounding accuracy (%)."
+      },
+      "comparability_notes": {
+        "zh": "严格单次前向轨道；多轮缩放与级联系统（最高 85.71%）单独列于次级轨道。",
+        "en": "Strict single-pass track; multi-pass zoom-in and cascade systems (up to 85.71%) are isolated below."
+      },
+      "entries": [
+        {
+          "id": "ssp-indeed-ui-8b",
+          "method": "Direct (Single-pass)",
+          "model": "Indeed-UI-8B",
+          "score": 73.37,
+          "date": "2026-08-01",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (Indeed-UI-8B)",
+          "source_kind": "official-leaderboard",
+          "model_id": "indeed-ui-8b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "ssp-indeed-ui-32b",
+          "method": "Direct (Single-pass)",
+          "model": "Indeed-UI-32B",
+          "score": 73.31,
+          "date": "2026-08-01",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (Indeed-UI-32B)",
+          "source_kind": "official-leaderboard",
+          "model_id": "indeed-ui-32b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "ssp-kv-ground-guiowl1-5-8b",
+          "method": "Direct (Single-pass)",
+          "model": "KV-Ground-GuiOwl1.5-8B",
+          "score": 73.18,
+          "date": "2026-03-15",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (KV-Ground-GuiOwl1.5-0315-8B)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "ssp-duvo-eye-1",
+          "method": "Duvo Eye-1 (LoRA)",
+          "model": "Holo-3.1-35B-A3B",
+          "score": 72.93,
+          "date": "2026-07-01",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (Duvo Eye-1)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Duvo Eye-1 (LoRA)"
+        },
+        {
+          "id": "ssp-holo2-235b-a22b",
+          "method": "Direct (Single-pass)",
+          "model": "Holo2-235B-A22B",
+          "score": 70.59,
+          "date": "2026-02-01",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (Holo2-235B-A22B)",
+          "source_kind": "official-leaderboard",
+          "model_id": "holo2-235b-a22b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "ssp-ui-venus-1-5-30b",
+          "method": "Direct (Single-pass)",
+          "model": "UI-Venus-1.5-30B-A3B",
+          "score": 69.64,
+          "date": "2026-02-01",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (UI-Venus-1-5-30B-A3B)",
+          "source_kind": "official-leaderboard",
+          "model_id": "ui-venus-1-5-30b-a3b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "ssp-mai-ui-32b",
+          "method": "Direct (Single-pass)",
+          "model": "MAI-UI-32B",
+          "score": 67.87,
+          "date": "2026-01-01",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (MAI-UI-32B)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "ssp-os-atlas-7b-paper",
+          "method": "Direct (Single-pass)",
+          "model": "OS-Atlas-7B",
+          "score": 18.9,
+          "date": "2025-04-04",
+          "source": "https://arxiv.org/html/2504.07981",
+          "source_locator": "Table 3 (OSAtlas-7B)",
+          "source_kind": "official-leaderboard",
+          "model_id": "os-atlas-7b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "ssp-uground-7b-paper",
+          "method": "Direct (Single-pass)",
+          "model": "UGround-7B",
+          "score": 16.5,
+          "date": "2025-04-04",
+          "source": "https://arxiv.org/html/2504.07981",
+          "source_locator": "Table 3 (UGround 7B)",
+          "source_kind": "official-leaderboard",
+          "model_id": "uground-7b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "ssp-cogagent-18b-paper",
+          "method": "Direct (Single-pass)",
+          "model": "CogAgent-18B",
+          "score": 7.7,
+          "date": "2025-04-04",
+          "source": "https://arxiv.org/html/2504.07981",
+          "source_locator": "Table 3 (CogAgent 18B)",
+          "source_kind": "official-leaderboard",
+          "model_id": "cogagent-18b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "ssp-qwen2-vl-7b-paper",
+          "method": "Direct (Single-pass)",
+          "model": "Qwen2-VL-7B",
+          "score": 1.6,
+          "date": "2025-04-04",
+          "source": "https://arxiv.org/html/2504.07981",
+          "source_locator": "Table 3 (Qwen2-VL-7B)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen2-vl-7b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "ssp-gpt-4o-paper",
+          "method": "Direct (Single-pass)",
+          "model": "GPT-4o",
+          "score": 0.8,
+          "date": "2025-04-04",
+          "source": "https://arxiv.org/html/2504.07981",
+          "source_locator": "Table 3 (GPT-4o)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "Direct (Single-pass)"
+        }
+      ]
+    },
+    {
+      "track_id": "official-leaderboard-multi-pass-zoom-cascade",
+      "primary": false,
+      "label": {
+        "zh": "官方榜单（多轮缩放 / 代理搜索 / 级联集成）· 总体准确率（%）",
+        "en": "Official Leaderboard (Multi-Pass Zoom-in / Agentic / Cascade) · Overall Accuracy (%)"
+      },
+      "task": "Multi-pass visual search, iterative zoom-in, and multi-model cascade grounding on ScreenSpot-Pro.",
+      "split": "Full ScreenSpot-Pro (Multi-pass test-time search/cascade)",
+      "protocol_version": "gui-agent.github.io/grounding-leaderboard (2026-12-05 · multi-pass)",
+      "metric": {
+        "id": "grounding-accuracy-multipass",
+        "family": "localization-accuracy",
+        "label": "Multi-Pass Grounding Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "允许测试时多轮局部缩放、递归搜索或多模型一致性级联验证。",
+        "en": "Permits multi-round zoom-in cropping, recursive visual search, or multi-model consistency cascades."
+      },
+      "comparability_notes": {
+        "zh": "多轮推理与多模型集成轨道，不可与单次前向直接定位混排。",
+        "en": "Multi-call test-time scaling track; not comparable to single-pass direct grounding."
+      },
+      "entries": [
+        {
+          "id": "ssp-mp-gama-cascade",
+          "method": "GAMA-Cascade",
+          "model": "GAMA-Cascade",
+          "score": 85.71,
+          "date": "2026-10-01",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (GAMA-Cascade)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "GAMA-Cascade"
+        },
+        {
+          "id": "ssp-mp-groundcascade-kv",
+          "method": "GroundCascade",
+          "model": "Indeed-UI-32B + KV-Ground-8B",
+          "score": 85.14,
+          "date": "2026-09-01",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (GroundCascade Indeed-UI-32B + KV-Ground-8B)",
+          "source_kind": "official-leaderboard",
+          "model_id": "indeed-ui-32b",
+          "method_name": "GroundCascade"
+        },
+        {
+          "id": "ssp-mp-indeed-ui-32b-zoomin",
+          "method": "Zoom-in (Multi-pass)",
+          "model": "Indeed-UI-32B",
+          "score": 82.73,
+          "date": "2026-08-01",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (Indeed-UI-32B-zoomin)",
+          "source_kind": "official-leaderboard",
+          "model_id": "indeed-ui-32b",
+          "method_name": "Zoom-in (Multi-pass)"
+        },
+        {
+          "id": "ssp-mp-indeed-ui-8b-zoomin",
+          "method": "Zoom-in (Multi-pass)",
+          "model": "Indeed-UI-8B",
+          "score": 80.96,
+          "date": "2026-08-01",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (Indeed-UI-8B-zoom-in)",
+          "source_kind": "official-leaderboard",
+          "model_id": "indeed-ui-8b",
+          "method_name": "Zoom-in (Multi-pass)"
+        },
+        {
+          "id": "ssp-mp-holo2-235b-agentic",
+          "method": "Agentic Grounding",
+          "model": "Holo2-235B-A22B",
+          "score": 78.49,
+          "date": "2026-02-01",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (Holo2-235B-A22B Agentic)",
+          "source_kind": "official-leaderboard",
+          "model_id": "holo2-235b-a22b",
+          "method_name": "Agentic Grounding"
+        },
+        {
+          "id": "ssp-mp-screenseeker-osatlas",
+          "method": "ScreenSeekeR",
+          "model": "OS-Atlas-7B",
+          "score": 48.1,
+          "date": "2025-04-04",
+          "source": "https://arxiv.org/html/2504.07981",
+          "source_locator": "Table 4 (ScreenSeekeR)",
+          "source_kind": "official-leaderboard",
+          "model_id": "os-atlas-7b",
+          "method_name": "ScreenSeekeR"
+        },
+        {
+          "id": "ssp-mp-reground-osatlas",
+          "method": "ReGround",
+          "model": "OS-Atlas-7B",
+          "score": 40.2,
+          "date": "2025-04-04",
+          "source": "https://arxiv.org/html/2504.07981",
+          "source_locator": "Table 4 (ReGround)",
+          "source_kind": "official-leaderboard",
+          "model_id": "os-atlas-7b",
+          "method_name": "ReGround"
+        }
+      ]
+    }
+  ]
+}

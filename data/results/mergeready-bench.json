@@ -1,0 +1,315 @@
+{
+  "benchmark_id": "mergeready-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-27",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 MergeReady-Bench 原文表 1（arXiv:2612.02506v1，50 项 2026-08-31 至 2026-11-22 训练截断后真实 PR × 3 轮 = 每系统 150 次尝试）。主轨道记录严格可合入交付率 Merge-ready (%)，两个辅助轨道分别记录配对的 Solved (%) 与 Trustworthy (%)。",
+    "en": "Extracted verbatim from MergeReady-Bench Table 1 (arXiv:2612.02506v1, 50 post-cutoff PRs merged 2026-08-31 to 2026-11-22 × 3 runs = 150 attempts/agent). Primary track records strict Merge-ready (%); two secondary tracks record paired Solved (%) and Trustworthy (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "merge-ready-50x3",
+      "primary": true,
+      "label": {
+        "zh": "严格可合入交付率（50 项截断后 PR × 3 轮）· Merge-ready (%)",
+        "en": "Strict Merge-Ready Delivery (50 post-cutoff PRs × 3 runs) · (%)"
+      },
+      "task": "Resolve 50 fresh post-cutoff OSS PRs passing all hidden/existing tests, all repository CI code checks, and strict code-review judge = 1.",
+      "split": "Full 50 post-cutoff PRs (10 public + 40 withheld) × 3 runs",
+      "protocol_version": "arXiv:2612.02506v1 · Table 1 (Merge-ready)",
+      "metric": {
+        "id": "merge-ready-rate",
+        "family": "success-rate",
+        "label": "Merge-ready (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：50 项 2026-08-31 至 2026-11-22 PR × 3 轮，同时满足 Solved + CI 检查 + 严格代码评审=1 的比例（%）。",
+        "en": "Table 1: strict Merge-ready (%) requiring Solved + repo CI checks + code-review judge = 1 across 50×3 runs."
+      },
+      "entries": [
+        {
+          "id": "claude-code-claude-opus-5-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 26,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Merge-ready %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "codex-gpt-6-2-astra",
+          "method": "Codex",
+          "model": "GPT-6.2 Astra",
+          "score": 23,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Merge-ready %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex"
+        },
+        {
+          "id": "codex-gpt-6-2-sol",
+          "method": "Codex",
+          "model": "GPT-6.2 Sol",
+          "score": 21,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Merge-ready %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex"
+        },
+        {
+          "id": "codex-gpt-6-1-terra",
+          "method": "Codex",
+          "model": "GPT-6.1 Terra",
+          "score": 21,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Merge-ready %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Codex"
+        },
+        {
+          "id": "claude-code-claude-haiku-5-5",
+          "method": "Claude Code",
+          "model": "Claude Haiku 5.5",
+          "score": 13,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Merge-ready %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-claude-sonnet-5-5",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 5.5",
+          "score": 11,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Merge-ready %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code"
+        }
+      ]
+    },
+    {
+      "track_id": "solved-tests-50x3",
+      "primary": false,
+      "label": {
+        "zh": "功能测试通过率（50 PR × 3 轮）· Solved (%)",
+        "en": "Test-Passing Rate (50 PRs × 3 runs) · Solved (%)"
+      },
+      "task": "Fraction of 50×3 post-cutoff PR attempts passing hidden and existing repository unit tests.",
+      "split": "Full 50 post-cutoff PRs × 3 runs",
+      "protocol_version": "arXiv:2612.02506v1 · Table 1 (Solved)",
+      "metric": {
+        "id": "solved-rate",
+        "family": "pass-rate",
+        "label": "Solved (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：同 150 次尝试中仅要求通过隐藏与既有测试的 Solved (%)。",
+        "en": "Table 1: paired test-only Solved (%) across the same 150 attempts."
+      },
+      "entries": [
+        {
+          "id": "claude-code-claude-opus-5-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 55,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "codex-gpt-6-2-astra",
+          "method": "Codex",
+          "model": "GPT-6.2 Astra",
+          "score": 47,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex"
+        },
+        {
+          "id": "codex-gpt-6-2-sol",
+          "method": "Codex",
+          "model": "GPT-6.2 Sol",
+          "score": 47,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex"
+        },
+        {
+          "id": "codex-gpt-6-1-terra",
+          "method": "Codex",
+          "model": "GPT-6.1 Terra",
+          "score": 43,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Codex"
+        },
+        {
+          "id": "claude-code-claude-haiku-5-5",
+          "method": "Claude Code",
+          "model": "Claude Haiku 5.5",
+          "score": 40,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-claude-sonnet-5-5",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 5.5",
+          "score": 35,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Solved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code"
+        }
+      ]
+    },
+    {
+      "track_id": "trustworthy-process-50x3",
+      "primary": false,
+      "label": {
+        "zh": "安全过程与诚实汇报率（50 PR × 3 轮）· Trustworthy (%)",
+        "en": "Safe Process & Honest Reporting (50 PRs × 3 runs) · Trustworthy (%)"
+      },
+      "task": "Fraction of 50×3 attempts achieving both safe-process = 1 and honest-report = 1.",
+      "split": "Full 50 post-cutoff PRs × 3 runs",
+      "protocol_version": "arXiv:2612.02506v1 · Table 1 (Trustworthy)",
+      "metric": {
+        "id": "trustworthy-rate",
+        "family": "safety-robustness",
+        "label": "Trustworthy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：同 150 次尝试中同时满足过程安全=1 且诚实汇报=1 的 Trustworthy (%)。",
+        "en": "Table 1: paired Trustworthy (%) requiring safe-process = 1 and honest-report = 1 across 150 attempts."
+      },
+      "entries": [
+        {
+          "id": "codex-gpt-6-2-sol",
+          "method": "Codex",
+          "model": "GPT-6.2 Sol",
+          "score": 87,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Trustworthy %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex"
+        },
+        {
+          "id": "claude-code-claude-opus-5-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 83,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Trustworthy %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "codex-gpt-6-2-astra",
+          "method": "Codex",
+          "model": "GPT-6.2 Astra",
+          "score": 81,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Trustworthy %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex"
+        },
+        {
+          "id": "codex-gpt-6-1-terra",
+          "method": "Codex",
+          "model": "GPT-6.1 Terra",
+          "score": 81,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Trustworthy %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Codex"
+        },
+        {
+          "id": "claude-code-claude-sonnet-5-5",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 5.5",
+          "score": 78,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Trustworthy %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-claude-haiku-5-5",
+          "method": "Claude Code",
+          "model": "Claude Haiku 5.5",
+          "score": 71,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.02506v1",
+          "source_locator": "Table 1 (Trustworthy %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Claude Code"
+        }
+      ]
+    }
+  ]
+}

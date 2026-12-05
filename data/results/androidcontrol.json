@@ -1,0 +1,247 @@
+{
+  "benchmark_id": "androidcontrol",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-22",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 AndroidControl（NeurIPS 2024）表 4（IDD Random-500 高层指令 HL 与低层指令 LL 步骤准确率 %）与表 5（全量 IDD / App-unseen / Task-unseen / Category-unseen 分布外准确率）。",
+    "en": "Extracted verbatim from AndroidControl (NeurIPS 2024) Table 4 (IDD Random-500 HL and LL step accuracy %) and Table 5 (full OOD test splits)."
+  },
+  "tracks": [
+    {
+      "track_id": "idd-random500-high-level-step-acc",
+      "primary": true,
+      "label": {
+        "zh": "IDD Random-500 · 高层指令步骤准确率 HL（%）",
+        "en": "IDD Random-500 · High-Level Step Accuracy (%)"
+      },
+      "task": "Offline mobile next-action prediction across 833 Android apps given only high-level task goals.",
+      "split": "IDD Random-500 (High-level instructions)",
+      "protocol_version": "arXiv:2406.03679v6 · Table 4 (HL)",
+      "metric": {
+        "id": "hl-step-accuracy",
+        "family": "accuracy",
+        "label": "High-Level Step Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4（IDD Random-500 高层指令 HL）：温度 0，涵盖零样本、少样本与全量 LoRA 微调三类范式。",
+        "en": "Table 4 (IDD Random-500, high-level goals): temperature 0 across zero-shot, few-shot, and LoRA fine-tuned regimes."
+      },
+      "comparability_notes": {
+        "zh": "零样本/少样本与全量 13.6K 轨迹 LoRA 微调范式已显式标注，不可无视训练数据差异直接等同比较。",
+        "en": "Zero-shot/few-shot vs. 13.6K-episode LoRA fine-tuned regimes are explicitly labeled; account for training data scale when comparing."
+      },
+      "entries": [
+        {
+          "id": "ac-lt-all-r64-palm-2s-hl",
+          "method": "LoRA LT-all-r64",
+          "model": "PaLM 2S",
+          "score": 71.5,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2406.03679",
+          "source_locator": "Table 4 (HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "palm-2s",
+          "method_name": "LoRA LT-all-r64"
+        },
+        {
+          "id": "ac-lt-10k-r64-palm-2s-hl",
+          "method": "LoRA LT-10k-r64",
+          "model": "PaLM 2S",
+          "score": 69.6,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2406.03679",
+          "source_locator": "Table 4 (HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "palm-2s",
+          "method_name": "LoRA LT-10k-r64"
+        },
+        {
+          "id": "ac-lt-1k-r64-palm-2s-hl",
+          "method": "LoRA LT-1k-r64",
+          "model": "PaLM 2S",
+          "score": 54.8,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2406.03679",
+          "source_locator": "Table 4 (HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "palm-2s",
+          "method_name": "LoRA LT-1k-r64"
+        },
+        {
+          "id": "ac-m3a-gpt-4-turbo-hl",
+          "method": "M3A (Zero-shot)",
+          "model": "GPT-4-Turbo",
+          "score": 42.1,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2406.03679",
+          "source_locator": "Table 4 (HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4-turbo",
+          "method_name": "M3A (Zero-shot)"
+        },
+        {
+          "id": "ac-fs5-gemini-1-5-pro-hl",
+          "method": "Few-shot FS-5",
+          "model": "Gemini 1.5 Pro",
+          "score": 41.8,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2406.03679",
+          "source_locator": "Table 4 (HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "Few-shot FS-5"
+        },
+        {
+          "id": "ac-seeact-gpt-4-turbo-hl",
+          "method": "SeeAct (Zero-shot)",
+          "model": "GPT-4-Turbo",
+          "score": 33.9,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2406.03679",
+          "source_locator": "Table 4 (HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4-turbo",
+          "method_name": "SeeAct (Zero-shot)"
+        },
+        {
+          "id": "ac-er-palm-2l-hl",
+          "method": "ER (Zero-shot)",
+          "model": "PaLM 2L",
+          "score": 33.0,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2406.03679",
+          "source_locator": "Table 4 (HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "palm-2l",
+          "method_name": "ER (Zero-shot)"
+        },
+        {
+          "id": "ac-er-gpt-4-hl",
+          "method": "ER (Zero-shot)",
+          "model": "GPT-4",
+          "score": 32.1,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2406.03679",
+          "source_locator": "Table 4 (HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "ER (Zero-shot)"
+        },
+        {
+          "id": "ac-er-gemini-1-5-pro-hl",
+          "method": "ER (Zero-shot)",
+          "model": "Gemini 1.5 Pro",
+          "score": 24.4,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2406.03679",
+          "source_locator": "Table 4 (HL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "ER (Zero-shot)"
+        }
+      ]
+    },
+    {
+      "track_id": "idd-random500-low-level-step-acc",
+      "primary": false,
+      "label": {
+        "zh": "IDD Random-500 · 低层指令步骤准确率 LL（%）",
+        "en": "IDD Random-500 · Low-Level Step Accuracy (%)"
+      },
+      "task": "Offline mobile step grounding given both high-level goal and explicit per-step low-level instruction.",
+      "split": "IDD Random-500 (Low-level instructions)",
+      "protocol_version": "arXiv:2406.03679v6 · Table 4 (LL)",
+      "metric": {
+        "id": "ll-step-accuracy",
+        "family": "accuracy",
+        "label": "Low-Level Step Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4（IDD Random-500 低层指令 LL）。",
+        "en": "Table 4 (IDD Random-500, low-level instructions)."
+      },
+      "comparability_notes": {
+        "zh": "低层指令包含显式每步指引，不可与高层指令 HL 混排。",
+        "en": "Low-level instructions provide per-step guidance; not comparable to HL track."
+      },
+      "entries": [
+        {
+          "id": "ac-lt-all-r64-palm-2s-ll",
+          "method": "LoRA LT-all-r64",
+          "model": "PaLM 2S",
+          "score": 86.6,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2406.03679",
+          "source_locator": "Table 4 (LL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "palm-2s",
+          "method_name": "LoRA LT-all-r64"
+        },
+        {
+          "id": "ac-aitw-palm-2l-ll",
+          "method": "AitW (Zero-shot)",
+          "model": "PaLM 2L",
+          "score": 56.7,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2406.03679",
+          "source_locator": "Table 4 (LL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "palm-2l",
+          "method_name": "AitW (Zero-shot)"
+        },
+        {
+          "id": "ac-m3a-gpt-4-turbo-ll",
+          "method": "M3A (Zero-shot)",
+          "model": "GPT-4-Turbo",
+          "score": 55.0,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2406.03679",
+          "source_locator": "Table 4 (LL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4-turbo",
+          "method_name": "M3A (Zero-shot)"
+        },
+        {
+          "id": "ac-fs100-gemini-1-5-pro-ll",
+          "method": "Few-shot FS-100",
+          "model": "Gemini 1.5 Pro",
+          "score": 53.3,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2406.03679",
+          "source_locator": "Table 4 (LL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "Few-shot FS-100"
+        },
+        {
+          "id": "ac-er-gpt-4-ll",
+          "method": "ER (Zero-shot)",
+          "model": "GPT-4",
+          "score": 51.7,
+          "date": "2024-06-06",
+          "source": "https://arxiv.org/html/2406.03679",
+          "source_locator": "Table 4 (LL)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4",
+          "method_name": "ER (Zero-shot)"
+        }
+      ]
+    }
+  ]
+}

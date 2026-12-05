@@ -1,0 +1,479 @@
+{
+  "benchmark_id": "swe-refactor-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-02",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 SWE Refactor Bench 原文表 3（arXiv:2608.23564v1，20 项 867K LoC 全仓技术栈迁移任务，三阶段协议综合分 0–100）。主轨道收录 8 款参评模型各自最优档位配置，辅助轨道完整收录全部 26 组模型×推理档位扫频记录。",
+    "en": "Extracted verbatim from SWE Refactor Bench Table 3 (arXiv:2608.23564v1, 20 whole-repo 867K-LoC migrations, 3-stage composite Score out of 100). Primary track records the best effort configuration per model (8 models); secondary track records the complete 26-entry effort sweep."
+  },
+  "tracks": [
+    {
+      "track_id": "best-config-score-100",
+      "primary": true,
+      "label": {
+        "zh": "每模型最优档位（20 项全仓迁移）· 综合分 (0–100)",
+        "en": "Best Config per Model (20 whole-repo migrations) · Score (0–100)"
+      },
+      "task": "Execute whole-repository stack migrations across 20 OSS codebases (867K LoC) verified via Stage I Migration Audit, Stage II 130K Behavioural Tests, and Stage III 6-agent adversarial verification.",
+      "split": "Full 20 whole-repo migrations (best effort per model)",
+      "protocol_version": "arXiv:2608.23564v1 · Table 3 (Eq. 4 Score)",
+      "metric": {
+        "id": "migration-score-100",
+        "family": "composite",
+        "label": "Migration Score (0–100)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：8 款模型在各自原生脚手架与最优推理档位下的三阶段综合分（0–100）。",
+        "en": "Table 3: best reasoning-effort 3-stage composite Score (0–100) per model under native harness."
+      },
+      "entries": [
+        {
+          "id": "claude-code-claude-opus-5-xhigh",
+          "method": "Claude Code (xhigh)",
+          "model": "Claude Opus 5",
+          "score": 47.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (best effort per model)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (xhigh)"
+        },
+        {
+          "id": "codex-gpt-5-6-sol-max",
+          "method": "Codex (max)",
+          "model": "GPT-5.6 Sol",
+          "score": 28.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (best effort per model)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (max)"
+        },
+        {
+          "id": "claude-code-kimi-k3-max",
+          "method": "Claude Code (max)",
+          "model": "Kimi K3",
+          "score": 19.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (best effort per model)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "claude-code-claude-sonnet-5-medium",
+          "method": "Claude Code (medium)",
+          "model": "Claude Sonnet 5",
+          "score": 15.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (best effort per model)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Claude Code (medium)"
+        },
+        {
+          "id": "codex-gpt-5-6-luna-max",
+          "method": "Codex (max)",
+          "model": "GPT-5.6 Luna",
+          "score": 10.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (best effort per model)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Codex (max)"
+        },
+        {
+          "id": "claude-code-qwen-3-8-max-max",
+          "method": "Claude Code (max)",
+          "model": "Qwen 3.8 Max",
+          "score": 10.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (best effort per model)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "claude-code-deepseek-v4-flash-max",
+          "method": "Claude Code (max)",
+          "model": "DeepSeek V4 Flash",
+          "score": 7.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (best effort per model)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "claude-code-glm-5-2-max",
+          "method": "Claude Code (max)",
+          "model": "GLM 5.2",
+          "score": 6.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (best effort per model)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-2",
+          "method_name": "Claude Code (max)"
+        }
+      ]
+    },
+    {
+      "track_id": "all-26-effort-sweep",
+      "primary": false,
+      "label": {
+        "zh": "全量 26 组模型×推理档位扫频 · 综合分 (0–100)",
+        "en": "All 26 Model × Effort Sweep Configs · Score (0–100)"
+      },
+      "task": "Complete Table 3 reasoning-effort sweep across all 26 evaluated model-harness-effort configurations.",
+      "split": "Full 20 whole-repo migrations (all 26 configs)",
+      "protocol_version": "arXiv:2608.23564v1 · Table 3 (Full Sweep)",
+      "metric": {
+        "id": "sweep-migration-score",
+        "family": "composite",
+        "label": "Migration Score (0–100)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：全部 26 组模型×推理强度配置的三阶段综合分（0–100）。",
+        "en": "Table 3: all 26 model × reasoning-effort configurations on the 0–100 composite migration score."
+      },
+      "entries": [
+        {
+          "id": "opus5-xhigh",
+          "method": "Claude Code (xhigh)",
+          "model": "Claude Opus 5",
+          "score": 47.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (xhigh)"
+        },
+        {
+          "id": "opus5-high",
+          "method": "Claude Code (high)",
+          "model": "Claude Opus 5",
+          "score": 34.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (high)"
+        },
+        {
+          "id": "opus5-max",
+          "method": "Claude Code (max)",
+          "model": "Claude Opus 5",
+          "score": 31.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "opus5-medium",
+          "method": "Claude Code (medium)",
+          "model": "Claude Opus 5",
+          "score": 28.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (medium)"
+        },
+        {
+          "id": "gpt56sol-max",
+          "method": "Codex (max)",
+          "model": "GPT-5.6 Sol",
+          "score": 28.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (max)"
+        },
+        {
+          "id": "opus5-low",
+          "method": "Claude Code (low)",
+          "model": "Claude Opus 5",
+          "score": 20.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (low)"
+        },
+        {
+          "id": "kimik3-max",
+          "method": "Claude Code (max)",
+          "model": "Kimi K3",
+          "score": 19.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "gpt56sol-high",
+          "method": "Codex (high)",
+          "model": "GPT-5.6 Sol",
+          "score": 19.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (high)"
+        },
+        {
+          "id": "sonnet5-medium",
+          "method": "Claude Code (medium)",
+          "model": "Claude Sonnet 5",
+          "score": 15.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Claude Code (medium)"
+        },
+        {
+          "id": "gpt56luna-max",
+          "method": "Codex (max)",
+          "model": "GPT-5.6 Luna",
+          "score": 10.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Codex (max)"
+        },
+        {
+          "id": "qwen38max-max",
+          "method": "Claude Code (max)",
+          "model": "Qwen 3.8 Max",
+          "score": 10.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "gpt56sol-xhigh",
+          "method": "Codex (xhigh)",
+          "model": "GPT-5.6 Sol",
+          "score": 9.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (xhigh)"
+        },
+        {
+          "id": "sonnet5-xhigh",
+          "method": "Claude Code (xhigh)",
+          "model": "Claude Sonnet 5",
+          "score": 9.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Claude Code (xhigh)"
+        },
+        {
+          "id": "sonnet5-max",
+          "method": "Claude Code (max)",
+          "model": "Claude Sonnet 5",
+          "score": 8.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "gpt56sol-low",
+          "method": "Codex (low)",
+          "model": "GPT-5.6 Sol",
+          "score": 7.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (low)"
+        },
+        {
+          "id": "dsv4flash-max",
+          "method": "Claude Code (max)",
+          "model": "DeepSeek V4 Flash",
+          "score": 7.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "gpt56sol-medium",
+          "method": "Codex (medium)",
+          "model": "GPT-5.6 Sol",
+          "score": 6.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "glm52-max",
+          "method": "Claude Code (max)",
+          "model": "GLM 5.2",
+          "score": 6.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-2",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "sonnet5-high",
+          "method": "Claude Code (high)",
+          "model": "Claude Sonnet 5",
+          "score": 6.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Claude Code (high)"
+        },
+        {
+          "id": "gpt56luna-xhigh",
+          "method": "Codex (xhigh)",
+          "model": "GPT-5.6 Luna",
+          "score": 5.5,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Codex (xhigh)"
+        },
+        {
+          "id": "gpt56sol-none",
+          "method": "Codex (none)",
+          "model": "GPT-5.6 Sol",
+          "score": 4.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (none)"
+        },
+        {
+          "id": "sonnet5-low",
+          "method": "Claude Code (low)",
+          "model": "Claude Sonnet 5",
+          "score": 4.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Claude Code (low)"
+        },
+        {
+          "id": "gpt56luna-none",
+          "method": "Codex (none)",
+          "model": "GPT-5.6 Luna",
+          "score": 4.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Codex (none)"
+        },
+        {
+          "id": "gpt56luna-low",
+          "method": "Codex (low)",
+          "model": "GPT-5.6 Luna",
+          "score": 4.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Codex (low)"
+        },
+        {
+          "id": "gpt56luna-high",
+          "method": "Codex (high)",
+          "model": "GPT-5.6 Luna",
+          "score": 4.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Codex (high)"
+        },
+        {
+          "id": "gpt56luna-medium",
+          "method": "Codex (medium)",
+          "model": "GPT-5.6 Luna",
+          "score": 0.0,
+          "date": "2026-08-24",
+          "source": "https://arxiv.org/html/2608.23564v1",
+          "source_locator": "Table 3 (all 26 rows)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Codex (medium)"
+        }
+      ]
+    }
+  ]
+}

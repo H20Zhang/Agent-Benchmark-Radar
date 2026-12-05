@@ -1,0 +1,175 @@
+{
+  "benchmark_id": "macarena",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-26",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "逐字提取自 MacArena 论文表 3（421 项人工验证 macOS 任务，纯截图、15 步上限、每模型 2 轮）。主轨道记录全集总体成功率，次轨道单列 49 项原生 MacArena 子集成功率以呈现排名反转。",
+    "en": "Extracted verbatim from MacArena Table 3 (421 verified macOS tasks, raw screenshots, 15-step budget, 2 runs/model). Primary track records Overall SR; secondary track isolates the 49 native MacArena tasks where rankings invert."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-overall-421-sr",
+      "primary": true,
+      "label": {
+        "zh": "表3（全集 421 题，15步）· 总体成功率（%）",
+        "en": "Table 3 (Full 421 tasks, 15 steps) · Overall Success Rate (%)"
+      },
+      "task": "Evaluates screenshot-only computer-use agents across 421 verified macOS tasks spanning 50 apps on Apple Silicon.",
+      "split": "Full MacArena suite (421 tasks, 15 steps, 2 runs)",
+      "protocol_version": "arXiv:2606.06560v1 · Table 3 (Overall)",
+      "metric": {
+        "id": "overall-sr",
+        "family": "task-success",
+        "label": "Overall Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3（全集 421 题）：纯截图输入、15 步上限、每模型 2 轮，Apple Silicon UTM 虚拟机确定性脚本评分。",
+        "en": "Table 3 (Full 421 tasks): raw screenshot input, 15-step budget, 2 runs/model on Apple Silicon UTM VMs with execution-based scripts."
+      },
+      "comparability_notes": {
+        "zh": "四组模型共享同一 15 步纯截图协议与执行环境。",
+        "en": "All four baselines share the identical 15-step screenshot-only macOS VM protocol."
+      },
+      "entries": [
+        {
+          "id": "openai-cua-overall",
+          "method": "Direct / Base",
+          "model": "OpenAI CUA",
+          "score": 31.83,
+          "date": "2026-06-04",
+          "source": "https://arxiv.org/html/2606.06560v1",
+          "source_locator": "Table 3 (Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "openai-cua",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-vl-4b-overall",
+          "method": "Direct / Base",
+          "model": "Qwen3-VL 4B",
+          "score": 24.23,
+          "date": "2026-06-04",
+          "source": "https://arxiv.org/html/2606.06560v1",
+          "source_locator": "Table 3 (Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-vl-4b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "ui-tars-1-5-7b-overall",
+          "method": "Direct / Base",
+          "model": "UI-TARS-1.5 7B",
+          "score": 21.14,
+          "date": "2026-06-04",
+          "source": "https://arxiv.org/html/2606.06560v1",
+          "source_locator": "Table 3 (Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-1-5-7b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-vl-2b-overall",
+          "method": "Direct / Base",
+          "model": "Qwen3-VL 2B",
+          "score": 11.4,
+          "date": "2026-06-04",
+          "source": "https://arxiv.org/html/2606.06560v1",
+          "source_locator": "Table 3 (Overall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-vl-2b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-native-macarena-49-sr",
+      "primary": false,
+      "label": {
+        "zh": "表3（MacArena 原生 49 题，15步）· 成功率（%）",
+        "en": "Table 3 (Native MacArena 49 tasks, 15 steps) · SR (%)"
+      },
+      "task": "Evaluates macOS-native transfer on 49 newly authored tasks across 20 apps without Linux OSWorld overlap.",
+      "split": "MacArena native subset (49 tasks, 15 steps)",
+      "protocol_version": "arXiv:2606.06560v1 · Table 3 (MacArena subset)",
+      "metric": {
+        "id": "native-sr",
+        "family": "task-success",
+        "label": "MacArena Native Subset SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3（49 项原生 macOS 新任务子集）。",
+        "en": "Table 3 (49 novel native macOS tasks)."
+      },
+      "comparability_notes": {
+        "zh": "独立原生子集，直接呈现与 OSWorld 移植集相反的模型排序。",
+        "en": "Native-only subset exposing ranking inversion relative to ported OSWorld tasks."
+      },
+      "entries": [
+        {
+          "id": "openai-cua-native",
+          "method": "Direct / Base",
+          "model": "OpenAI CUA",
+          "score": 36.73,
+          "date": "2026-06-04",
+          "source": "https://arxiv.org/html/2606.06560v1",
+          "source_locator": "Table 3 (MacArena subset)",
+          "source_kind": "benchmark-paper",
+          "model_id": "openai-cua",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-vl-4b-native",
+          "method": "Direct / Base",
+          "model": "Qwen3-VL 4B",
+          "score": 12.24,
+          "date": "2026-06-04",
+          "source": "https://arxiv.org/html/2606.06560v1",
+          "source_locator": "Table 3 (MacArena subset)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-vl-4b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "ui-tars-1-5-7b-native",
+          "method": "Direct / Base",
+          "model": "UI-TARS-1.5 7B",
+          "score": 10.2,
+          "date": "2026-06-04",
+          "source": "https://arxiv.org/html/2606.06560v1",
+          "source_locator": "Table 3 (MacArena subset)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-1-5-7b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-vl-2b-native",
+          "method": "Direct / Base",
+          "model": "Qwen3-VL 2B",
+          "score": 4.08,
+          "date": "2026-06-04",
+          "source": "https://arxiv.org/html/2606.06560v1",
+          "source_locator": "Table 3 (MacArena subset)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-vl-2b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    }
+  ]
+}

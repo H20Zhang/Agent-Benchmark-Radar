@@ -1,0 +1,295 @@
+{
+  "benchmark_id": "swe-bench-live",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-14",
+  "extraction_source": "swebench-live-official-reports-jsonl",
+  "comparability_notes": {
+    "zh": "提取自官方 swe-bench-live.github.io/reports-0605.jsonl（2026-12 实时快照）。主轨道严格筛选完整 300 题分母的 Python Lite 榜单（剔除 267 题不全运行以保持分母一致）；2025-05 论文 Full（1,319 题）与官方 Verified（500 题）保留在独立辅助轨道。",
+    "en": "Extracted verbatim from official swe-bench-live.github.io/reports-0605.jsonl. Primary track strictly keeps complete 300-instance Python Lite entries (excluding partial 267-task runs for denominator parity); May 2025 Full (1,319) and Verified (500) sit on separate secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "swebench-live-lite-300",
+      "primary": true,
+      "label": {
+        "zh": "官方实时 Lite 榜单（Python 300 题）· 解决率（%）",
+        "en": "Official Live Lite Leaderboard (Python 300 tasks) · % Resolved"
+      },
+      "task": "Fresh post-2024 Python GitHub issue resolution across 300 continuously updated SWE-bench-Live Lite tasks.",
+      "split": "SWE-bench-Live Lite (Python, exact 300-task denominator)",
+      "protocol_version": "swe-bench-live.github.io reports-0605.jsonl",
+      "metric": {
+        "id": "live-lite-resolved",
+        "family": "task-success",
+        "label": "Lite % Resolved",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方 swe-bench-live.github.io/reports-0605.jsonl 完整 300 题 Python Lite 榜单（标注 verified 官方复核状态与提交日期）。",
+        "en": "Official swe-bench-live.github.io/reports-0605.jsonl full-300 Python Lite entries (noting official verified flags and submission dates)."
+      },
+      "entries": [
+        {
+          "id": "sbl-lite-tianxi-dsv41f",
+          "method": "TianxiCode + DeepSeek-V4.1-Flash",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 71.0,
+          "date": "2026-10-08",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Lite (213/300)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "TianxiCode",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbl-lite-sling34-gpt56",
+          "method": "Slingshot-v3.4.0 + GPT-5.6-Sol",
+          "model": "GPT-5.6-Sol",
+          "score": 70.33,
+          "date": "2026-09-26",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Lite (211/300)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Slingshot-v3.4.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbl-lite-ami-opus46",
+          "method": "AMI Agent + Claude 4.6 Opus",
+          "model": "Claude 4.6 Opus",
+          "score": 63.0,
+          "date": "2026-06-23",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Lite (189/300)",
+          "model_id": "claude-opus-4-6",
+          "method_name": "AMI Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbl-lite-agav-gpt55",
+          "method": "agav-agent + GPT-5.5 (Medium)",
+          "model": "GPT-5.5",
+          "score": 62.0,
+          "date": "2026-09-03",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Lite (186/300, verified)",
+          "model_id": "gpt-5-5",
+          "method_name": "agav-agent + (Medium)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbl-lite-sling33-gpt56",
+          "method": "Slingshot-v3.3.0 + GPT-5.6-Sol",
+          "model": "GPT-5.6-Sol",
+          "score": 44.67,
+          "date": "2026-08-31",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Lite (134/300, verified)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Slingshot-v3.3.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbl-lite-swe-c45s",
+          "method": "SWE-agent + Claude 4.5 Sonnet",
+          "model": "Claude 4.5 Sonnet",
+          "score": 36.0,
+          "date": "2025-12-01",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Lite (108/300)",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "SWE-agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbl-lite-aiwork-opus48",
+          "method": "AiWork.Code + Claude 4.8 Opus (xhigh)",
+          "model": "Claude 4.8 Opus",
+          "score": 34.0,
+          "date": "2026-09-09",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Lite (102/300, verified)",
+          "model_id": "claude-opus-4-8",
+          "method_name": "AiWork.Code + (xhigh)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbl-lite-oh-qwen3coder",
+          "method": "OpenHands + Qwen3-Coder-480B-A35B",
+          "model": "Qwen3-Coder-480B-A35B",
+          "score": 24.67,
+          "date": "2025-07-25",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Lite (74/300)",
+          "model_id": "qwen3-coder",
+          "method_name": "OpenHands",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbl-lite-swe-gpt5",
+          "method": "SWE-agent + GPT-5 (Medium)",
+          "model": "GPT-5",
+          "score": 24.33,
+          "date": "2025-11-01",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Lite (73/300)",
+          "model_id": "gpt-5",
+          "method_name": "SWE-agent + (Medium)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbl-lite-swe-c37",
+          "method": "SWE-agent + Claude 3.7 Sonnet",
+          "model": "Claude 3.7 Sonnet",
+          "score": 17.67,
+          "date": "2025-05-01",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Lite (53/300)",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "SWE-agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbl-lite-swe-gpt41",
+          "method": "SWE-agent + GPT-4.1",
+          "model": "GPT-4.1",
+          "score": 16.33,
+          "date": "2025-05-01",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Lite (49/300)",
+          "model_id": "gpt-4-1",
+          "method_name": "SWE-agent",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "swebench-live-full-1319-paper",
+      "primary": false,
+      "label": {
+        "zh": "首发 Full 完整集（1,319 题，2025-05）· 解决率（%）",
+        "en": "Launch Full Split (1,319 tasks, May 2025) · % Resolved"
+      },
+      "task": "Initial May 2025 full 1,319-instance Python evaluation across 93 repositories.",
+      "split": "Full (1,319 instances, May 2025)",
+      "protocol_version": "arXiv:2505.23419v2 · Table 4",
+      "metric": {
+        "id": "live-full-resolved",
+        "family": "task-success",
+        "label": "Full % Resolved",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "sbl-full-oh-c37",
+          "method": "OpenHands + Claude 3.7 Sonnet",
+          "model": "Claude 3.7 Sonnet",
+          "score": 19.26,
+          "date": "2025-05-01",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Full (254/1,319)",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "OpenHands",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbl-full-swe-gpt41",
+          "method": "SWE-agent + GPT-4.1",
+          "model": "GPT-4.1",
+          "score": 18.57,
+          "date": "2025-05-01",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Full (245/1,319)",
+          "model_id": "gpt-4-1",
+          "method_name": "SWE-agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbl-full-swe-c37",
+          "method": "SWE-agent + Claude 3.7 Sonnet",
+          "model": "Claude 3.7 Sonnet",
+          "score": 17.13,
+          "date": "2025-05-01",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Full (226/1,319)",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "SWE-agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbl-full-swe-gpt4o",
+          "method": "SWE-agent + GPT-4o",
+          "model": "GPT-4o",
+          "score": 9.1,
+          "date": "2025-05-01",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Full (120/1,319)",
+          "model_id": "gpt-4o",
+          "method_name": "SWE-agent",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "swebench-live-verified-500",
+      "primary": false,
+      "label": {
+        "zh": "官方 Live Verified（500 题）· 解决率（%）",
+        "en": "Official Live Verified (500 tasks) · % Resolved"
+      },
+      "task": "500-instance verified subset of SWE-bench-Live.",
+      "split": "SWE-bench-Live Verified (500 instances)",
+      "protocol_version": "swe-bench-live.github.io reports-0605.jsonl (verified)",
+      "metric": {
+        "id": "live-verified-resolved",
+        "family": "task-success",
+        "label": "Verified % Resolved",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "sbl-ver-swe-c45s",
+          "method": "SWE-agent + Claude 4.5 Sonnet",
+          "model": "Claude 4.5 Sonnet",
+          "score": 40.0,
+          "date": "2025-12-31",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Verified (200/500)",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "SWE-agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbl-ver-swe-gpt5",
+          "method": "SWE-agent + GPT-5 (Medium)",
+          "model": "GPT-5",
+          "score": 30.4,
+          "date": "2025-12-31",
+          "source": "https://swe-bench-live.github.io/",
+          "source_locator": "Verified (152/500)",
+          "model_id": "gpt-5",
+          "method_name": "SWE-agent + (Medium)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

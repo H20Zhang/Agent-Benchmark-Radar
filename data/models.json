@@ -2845,6 +2845,1381 @@
         "Qwen 3.5 4B",
         "qwen3.5-4b"
       ]
+    },
+    "deepseek-v2-5": {
+      "display": "DeepSeek-V2.5",
+      "family": "DeepSeek",
+      "matrix_group": "deepseek",
+      "open_weights": true,
+      "aliases": [
+        "DeepSeek-V2.5",
+        "DeepSeek V2.5",
+        "deepseek-v2.5",
+        "deepseek-v2-5"
+      ]
+    },
+    "codex-12b": {
+      "display": "Codex-12B",
+      "family": "OpenAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Codex-12B",
+        "Codex 12B",
+        "codex-12b"
+      ]
+    },
+    "codex-2-5b": {
+      "display": "Codex-2.5B",
+      "family": "OpenAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Codex-2.5B",
+        "Codex 2.5B",
+        "codex-2.5b"
+      ]
+    },
+    "codex-679m": {
+      "display": "Codex-679M",
+      "family": "OpenAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Codex-679M",
+        "Codex 679M",
+        "codex-679m"
+      ]
+    },
+    "codex-300m": {
+      "display": "Codex-300M",
+      "family": "OpenAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Codex-300M",
+        "Codex 300M",
+        "codex-300m"
+      ]
+    },
+    "gpt-j-6b": {
+      "display": "GPT-J 6B",
+      "family": "EleutherAI",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "GPT-J 6B",
+        "GPT-J-6B",
+        "gpt-j-6b"
+      ]
+    },
+    "gpt-neo-2-7b": {
+      "display": "GPT-Neo 2.7B",
+      "family": "EleutherAI",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "GPT-Neo 2.7B",
+        "GPT-Neo-2.7B",
+        "gpt-neo-2.7b"
+      ]
+    },
+    "claude-2": {
+      "display": "Claude 2",
+      "family": "Anthropic",
+      "matrix_group": "claude",
+      "open_weights": false,
+      "aliases": [
+        "Claude 2",
+        "Claude-2",
+        "claude-2"
+      ]
+    },
+    "swe-llama-13b": {
+      "display": "SWE-Llama 13B",
+      "family": "Princeton",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "SWE-Llama 13B",
+        "SWE-Llama-13B",
+        "swe-llama-13b"
+      ]
+    },
+    "swe-llama-7b": {
+      "display": "SWE-Llama 7B",
+      "family": "Princeton",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "SWE-Llama 7B",
+        "SWE-Llama-7B",
+        "swe-llama-7b"
+      ]
+    },
+    "exaone-4-0-32b": {
+      "display": "EXAONE-4.0-32B",
+      "family": "LG AI Research",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "EXAONE-4.0-32B",
+        "EXAONE 4.0 32B",
+        "exaone-4.0-32b"
+      ]
+    },
+    "openreasoning-nemotron-32b": {
+      "display": "OpenReasoning-Nemotron-32B",
+      "family": "NVIDIA",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "OpenReasoning-Nemotron-32B",
+        "openreasoning-nemotron-32b"
+      ]
+    },
+    "gemini-exp-1206": {
+      "display": "Gemini Exp 1206",
+      "family": "Google",
+      "matrix_group": "gemini-2-5",
+      "open_weights": false,
+      "aliases": [
+        "Gemini Exp 1206",
+        "gemini-exp-1206"
+      ]
+    },
+    "gpt-5-2-codex": {
+      "display": "GPT-5.2-Codex",
+      "family": "OpenAI",
+      "matrix_group": "gpt-5",
+      "open_weights": false,
+      "aliases": [
+        "GPT-5.2-Codex",
+        "GPT 5.2 Codex",
+        "gpt-5.2-codex",
+        "gpt-5-2-codex"
+      ]
+    },
+    "codestral": {
+      "display": "Codestral",
+      "family": "Mistral",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Codestral-22B-v0.1",
+        "Codestral-22B",
+        "Codestral",
+        "codestral"
+      ]
+    },
+    "doubao-1-6-pro": {
+      "display": "Doubao-1.6-Pro",
+      "family": "ByteDance",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Doubao-1.6-Pro",
+        "Doubao 1.6 Pro",
+        "doubao-1.6-pro"
+      ]
+    },
+    "copilot-fusion": {
+      "display": "Copilot Fusion",
+      "family": "GitHub",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Copilot Fusion",
+        "copilot-fusion"
+      ]
+    },
+    "claude-fable-5-2": {
+      "display": "Claude Fable 5.2",
+      "family": "Anthropic",
+      "matrix_group": "claude",
+      "open_weights": false,
+      "aliases": [
+        "Claude Fable 5.2",
+        "Fable 5.2",
+        "claude-fable-5-2",
+        "claude-fable-5.2"
+      ]
+    },
+    "gpt-6-2-astra": {
+      "display": "GPT-6.2 Astra",
+      "family": "OpenAI",
+      "matrix_group": "gpt-5",
+      "open_weights": false,
+      "aliases": [
+        "GPT-6.2-Astra",
+        "GPT-6.2 Astra",
+        "gpt-6.2-astra"
+      ]
+    },
+    "gpt-6-2-sol": {
+      "display": "GPT-6.2 Sol",
+      "family": "OpenAI",
+      "matrix_group": "gpt-5",
+      "open_weights": false,
+      "aliases": [
+        "GPT-6.2-Sol",
+        "GPT-6.2 Sol",
+        "gpt-6.2-sol"
+      ]
+    },
+    "gemini-4-neon": {
+      "display": "Gemini 4 Neon",
+      "family": "Google",
+      "matrix_group": "gemini-3",
+      "open_weights": false,
+      "aliases": [
+        "Gemini-4-Neon",
+        "Gemini 4 Neon",
+        "gemini-4-neon"
+      ]
+    },
+    "minimax-m2": {
+      "display": "MiniMax-M2",
+      "family": "MiniMax",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "MiniMax-M2",
+        "MiniMax M2",
+        "minimax-m2"
+      ]
+    },
+    "muse-spark-1-1": {
+      "display": "Muse Spark 1.1",
+      "family": "Meta",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Muse Spark 1.1",
+        "muse-spark-1.1",
+        "muse-spark-1-1"
+      ]
+    },
+    "muse-spark": {
+      "display": "Muse Spark",
+      "family": "Meta",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Muse Spark",
+        "muse-spark"
+      ]
+    },
+    "qwen3-coder-30b": {
+      "display": "Qwen3-Coder-30B-A3B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen3-Coder-30B-A3B",
+        "Qwen3-Coder-30B-A3B-Instruct",
+        "Qwen3-Coder-30B",
+        "qwen3-coder-30b"
+      ]
+    },
+    "glm-4-6": {
+      "display": "GLM-4.6",
+      "family": "Zhipu",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "GLM-4.6",
+        "GLM 4.6",
+        "glm-4.6",
+        "glm-4-6"
+      ]
+    },
+    "glm-4-7": {
+      "display": "GLM-4.7",
+      "family": "Zhipu",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "GLM-4.7",
+        "GLM 4.7",
+        "glm-4.7"
+      ]
+    },
+    "gpt-5-1-codex": {
+      "display": "GPT-5.1-Codex",
+      "family": "OpenAI",
+      "matrix_group": "gpt-5",
+      "open_weights": false,
+      "aliases": [
+        "GPT-5.1-Codex",
+        "gpt-5.1-codex",
+        "GPT-5.1-Codex (medium)"
+      ]
+    },
+    "kimi-k2-7-code": {
+      "display": "Kimi K2.7 Code",
+      "family": "Moonshot",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Kimi K2.7 Code",
+        "Kimi-K2.7-Code",
+        "kimi-k2.7-code"
+      ]
+    },
+    "grok-4-20": {
+      "display": "Grok 4.20",
+      "family": "xAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Grok 4.20",
+        "Grok-4.20",
+        "grok-4.20"
+      ]
+    },
+    "inkling": {
+      "display": "Inkling",
+      "family": "Reflection AI",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Inkling",
+        "inkling"
+      ]
+    },
+    "gemini-3-6-flash": {
+      "display": "Gemini 3.6 Flash",
+      "family": "Google",
+      "matrix_group": "gemini-3",
+      "open_weights": false,
+      "aliases": [
+        "Gemini 3.6 Flash",
+        "Gemini-3.6-Flash",
+        "gemini-3.6-flash"
+      ]
+    },
+    "grok-4-6": {
+      "display": "Grok 4.6",
+      "family": "xAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Grok 4.6",
+        "Grok-4.6",
+        "grok-4.6"
+      ]
+    },
+    "flan-t5-xl": {
+      "display": "Flan-T5-XL",
+      "family": "Google",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Flan-T5-XL",
+        "Flan-T5 XL",
+        "flan-t5-xl"
+      ]
+    },
+    "openai-cua": {
+      "display": "OpenAI CUA",
+      "family": "OpenAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "OpenAI Computer-Using Agent",
+        "OpenAI CUA",
+        "computer-use-preview"
+      ]
+    },
+    "seeclick-9-6b": {
+      "display": "SeeClick-9.6B",
+      "family": "SeeClick",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "SeeClick",
+        "SeeClick (9.6B)",
+        "SeeClick (7B)",
+        "seeclick"
+      ]
+    },
+    "cogagent-18b": {
+      "display": "CogAgent-18B",
+      "family": "Zhipu",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "CogAgent",
+        "CogAgent (18B)",
+        "CogAgent-18B",
+        "cogagent"
+      ]
+    },
+    "gpt-4v": {
+      "display": "GPT-4V",
+      "family": "OpenAI",
+      "matrix_group": "gpt-4",
+      "open_weights": false,
+      "aliases": [
+        "GPT-4V",
+        "GPT-4 Vision",
+        "GPT-4V-1106",
+        "gpt-4v"
+      ]
+    },
+    "qwen-vl": {
+      "display": "Qwen-VL",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen-VL",
+        "Qwen-VL (9.6B)",
+        "QwenVL-7B",
+        "qwen-vl"
+      ]
+    },
+    "qwen-max": {
+      "display": "Qwen-Max",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "aliases": [
+        "Qwen-Max",
+        "qwen-max"
+      ]
+    },
+    "seed1-8-gui": {
+      "display": "Seed1.8-GUI",
+      "family": "ByteDance",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Seed1.8-GUI",
+        "seed1.8-gui"
+      ]
+    },
+    "palm-2s": {
+      "display": "PaLM 2S",
+      "family": "Google",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "PaLM 2S",
+        "PaLM-2S",
+        "palm-2s"
+      ]
+    },
+    "palm-2l": {
+      "display": "PaLM 2L",
+      "family": "Google",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "PaLM 2L",
+        "PaLM-2L",
+        "palm-2l"
+      ]
+    },
+    "internvl2-pro": {
+      "display": "InternVL2-Pro",
+      "family": "OpenGVLab",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "InternVL2-Pro",
+        "internvl2-pro"
+      ]
+    },
+    "molmoweb2-27b": {
+      "display": "MolmoWeb2-27B",
+      "family": "AI2",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "MolmoWeb2-27B",
+        "molmoweb2-27b"
+      ]
+    },
+    "gemini-2-5-computer-use": {
+      "display": "Gemini 2.5 Computer Use",
+      "family": "Google",
+      "matrix_group": "gemini-2-5",
+      "open_weights": false,
+      "aliases": [
+        "Gemini 2.5 Computer Use",
+        "gemini-2.5-computer-use"
+      ]
+    },
+    "indeed-ui-8b": {
+      "display": "Indeed-UI-8B",
+      "family": "Intelligence Indeed",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Indeed-UI-8B",
+        "indeed-ui-8b"
+      ]
+    },
+    "indeed-ui-32b": {
+      "display": "Indeed-UI-32B",
+      "family": "Intelligence Indeed",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Indeed-UI-32B",
+        "indeed-ui-32b"
+      ]
+    },
+    "holo2-235b-a22b": {
+      "display": "Holo2-235B-A22B",
+      "family": "H Company",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Holo2-235B-A22B",
+        "holo2-235b-a22b"
+      ]
+    },
+    "os-atlas-7b": {
+      "display": "OS-Atlas-7B",
+      "family": "OS-Atlas",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "OS-Atlas-7B",
+        "OSAtlas-7B",
+        "os-atlas-7b"
+      ]
+    },
+    "uground-7b": {
+      "display": "UGround-7B",
+      "family": "OSU",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "UGround-7B",
+        "UGround (7B)",
+        "uground-7b"
+      ]
+    },
+    "claude-fable-5": {
+      "display": "Claude Fable 5",
+      "family": "Anthropic",
+      "matrix_group": "claude",
+      "open_weights": false,
+      "aliases": [
+        "Claude Fable 5",
+        "claude-fable-5",
+        "claude-fable-5[1m]"
+      ]
+    },
+    "holo3-35b-a3b": {
+      "display": "Holo3-35B-A3B",
+      "family": "H Company",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Holo3-35B-A3B",
+        "holo3-35b-a3b"
+      ]
+    },
+    "doubao-1-5-thinking-vision-pro": {
+      "display": "Doubao-1.5-Thinking-Vision-Pro",
+      "family": "ByteDance",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Doubao-1.5-Thinking-Vision-Pro",
+        "doubao-1-5-thinking-vision-pro-250717"
+      ]
+    },
+    "opencua-32b": {
+      "display": "OpenCUA-32B",
+      "family": "XLANG",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "OpenCUA-32B",
+        "opencua-32b"
+      ]
+    },
+    "ui-tars-1-5-7b": {
+      "display": "UI-TARS-1.5-7B",
+      "family": "ByteDance",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "UI-TARS-1.5-7B",
+        "uitars-1.5-7b",
+        "UI-TARS-1.5 7B"
+      ]
+    },
+    "muse-spark-1-2": {
+      "display": "MuseSpark 1.2",
+      "family": "MuseSpark",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "MuseSpark 1.2",
+        "MuseSpark-1.2",
+        "muse-spark-1-2"
+      ]
+    },
+    "qwen3-8-9b": {
+      "display": "Qwen3.8-9B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen 3.8 9B",
+        "Qwen3.8-9B",
+        "qwen3.8-9b"
+      ]
+    },
+    "qwen3-vl-plus": {
+      "display": "Qwen3-VL-Plus",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "aliases": [
+        "Qwen3-VL-Plus",
+        "Qwen3-vl-plus",
+        "qwen3-vl-plus"
+      ]
+    },
+    "opencua-7b": {
+      "display": "OpenCUA-7B",
+      "family": "OpenCUA",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "OpenCUA-7B",
+        "Opencua-7B",
+        "opencua-7b"
+      ]
+    },
+    "openai-cua-preview": {
+      "display": "OpenAI CUA Preview",
+      "family": "OpenAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "OpenAI Computer Use Preview",
+        "openai-cua-preview"
+      ]
+    },
+    "qwen3-vl-4b": {
+      "display": "Qwen3-VL-4B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen3-VL 4B",
+        "Qwen3-VL-4B",
+        "Qwen3-vl-4B",
+        "qwen3-vl-4b"
+      ]
+    },
+    "qwen3-vl-2b": {
+      "display": "Qwen3-VL-2B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen3-VL 2B",
+        "Qwen3-VL-2B",
+        "qwen3-vl-2b"
+      ]
+    },
+    "qwen3-vl-32b": {
+      "display": "Qwen3-VL-32B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen3VL-32B",
+        "Qwen3-VL-32B",
+        "qwen3-vl-32b"
+      ]
+    },
+    "gui-owl-1-5-32b": {
+      "display": "GUI-Owl-1.5-32B",
+      "family": "GUI-Owl",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "GUI-Owl-1.5-32B",
+        "GUI-Owl-1.5-32B-Instruct",
+        "GUI-Owl-1.5-32B-Think",
+        "gui-owl-1-5-32b"
+      ]
+    },
+    "ui-tars-72b-dpo": {
+      "display": "UI-TARS-72B-DPO",
+      "family": "UI-TARS",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "UI-TARS-72B-DPO",
+        "UITARS-72b-dpo",
+        "ui-tars-72b-dpo"
+      ]
+    },
+    "qwen-cua": {
+      "display": "Qwen-CUA",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "aliases": [
+        "Qwen-CUA",
+        "qwen-cua"
+      ]
+    },
+    "seed-1-8": {
+      "display": "Seed1.8",
+      "family": "Seed",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Seed1.8",
+        "Seed 1.8",
+        "Seed-1.8",
+        "seed-1-8"
+      ]
+    },
+    "ui-tars-1-5": {
+      "display": "UI-TARS-1.5",
+      "family": "UI-TARS",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "UI-TARS-1.5",
+        "UI-TARS 1.5",
+        "ui-tars-1.5"
+      ]
+    },
+    "step-gui-30a3": {
+      "display": "Step-GUI-30A3",
+      "family": "Step-GUI",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Step-GUI-30A3",
+        "Step-GUI 30A3",
+        "step-gui-30a3"
+      ]
+    },
+    "step-gui-8b": {
+      "display": "Step-GUI-8B",
+      "family": "Step-GUI",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Step-GUI-8B",
+        "Step-GUI 8B",
+        "step-gui-8b"
+      ]
+    },
+    "ui-venus-1-5-8b": {
+      "display": "UI-Venus-1.5-8B",
+      "family": "UI-Venus",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "UI-Venus-1.5-8B",
+        "UI-Venus-1.5 8B",
+        "ui-venus-1.5-8b"
+      ]
+    },
+    "gui-owl-1-5-8b": {
+      "display": "GUI-Owl-1.5-8B",
+      "family": "GUI-Owl",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "GUI-Owl-1.5-8B",
+        "GUI-Owl-1.5-8B-Think",
+        "GUI-Owl-1.5 8B",
+        "gui-owl-1.5-8b"
+      ]
+    },
+    "mai-ui-8b": {
+      "display": "MAI-UI-8B",
+      "family": "MAI-UI",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "MAI-UI-8B",
+        "MAI-UI 8B",
+        "mai-ui-8b"
+      ]
+    },
+    "ui-venus-1-5-30b-a3b": {
+      "display": "UI-Venus-1.5-30B-A3B",
+      "family": "UI-Venus",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "UI-Venus-1.5-30B-A3B",
+        "UI-Venus-1.5 30B-A3B",
+        "ui-venus-1.5-30b-a3b"
+      ]
+    },
+    "holo2-8b": {
+      "display": "Holo2-8B",
+      "family": "Holo2",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Holo2-8B",
+        "Holo2 8B",
+        "holo2-8b"
+      ]
+    },
+    "vista-9b": {
+      "display": "VISTA-9B",
+      "family": "VISTA",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "VISTA-9B",
+        "VISTA 9B",
+        "vista-9b"
+      ]
+    },
+    "gui-owl-1-5-4b": {
+      "display": "GUI-Owl-1.5-4B",
+      "family": "GUI-Owl",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "GUI-Owl-1.5-4B",
+        "GUI-Owl-1.5 4B",
+        "gui-owl-1.5-4b"
+      ]
+    },
+    "points-gui-8b": {
+      "display": "POINTS-GUI-8B",
+      "family": "POINTS-GUI",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "POINTS-GUI-8B",
+        "POINTS-GUI 8B",
+        "points-gui-8b"
+      ]
+    },
+    "scalecua-7b": {
+      "display": "ScaleCUA-7B",
+      "family": "ScaleCUA",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "ScaleCUA-7B",
+        "ScaleCUA 7B",
+        "scalecua-7b"
+      ]
+    },
+    "qwen3-5-plus": {
+      "display": "Qwen3.5-Plus",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "aliases": [
+        "Qwen3.5-Plus",
+        "Qwen 3.5 Plus",
+        "qwen3.5-plus"
+      ]
+    },
+    "evocua-32b": {
+      "display": "EvoCUA-32B",
+      "family": "EvoCUA",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "EvoCUA-32B",
+        "EvoCUA 32B",
+        "evocua-32b"
+      ]
+    },
+    "toolllama-2-7b": {
+      "display": "ToolLLaMA-2-7B",
+      "family": "LLaMA",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "ToolLLaMA",
+        "ToolLLaMA-2-7B",
+        "toolllama-2-7b"
+      ]
+    },
+    "text-davinci-003": {
+      "display": "Text-Davinci-003",
+      "family": "OpenAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Text-Davinci-003",
+        "text-davinci-003"
+      ]
+    },
+    "grok-4-1-fast": {
+      "display": "Grok-4.1-Fast",
+      "family": "xAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Grok-4-1-fast-reasoning",
+        "Grok-4-1-fast-non-reasoning",
+        "Grok-4.1-Fast",
+        "grok-4.1-fast",
+        "Grok 4.1 Fast",
+        "grok-4-1-fast"
+      ]
+    },
+    "xlam-2-32b-fc-r": {
+      "display": "xLAM-2-32B-FC-R",
+      "family": "Salesforce",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "xLAM-2-32b-fc-r",
+        "xLAM-2-32B-FC-R"
+      ]
+    },
+    "xlam-2-70b-fc-r": {
+      "display": "xLAM-2-70B-FC-R",
+      "family": "Salesforce",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "xLAM-2-70b-fc-r",
+        "xLAM-2-70B-FC-R"
+      ]
+    },
+    "command-r": {
+      "display": "Command R",
+      "family": "Cohere",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "command-r",
+        "Command-R",
+        "C4AI-Command-R-v01",
+        "Command R"
+      ]
+    },
+    "gemini-1-0-pro": {
+      "display": "Gemini 1.0 Pro",
+      "family": "Google",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Gemini 1.0 Pro",
+        "Gemini-1.0-Pro",
+        "gemini-1.0-pro"
+      ]
+    },
+    "hermes-2-pro-mistral-7b": {
+      "display": "Hermes 2 Pro Mistral 7B",
+      "family": "NousResearch",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Hermes-2-Pro-Mistral-7B",
+        "Hermes 2 Pro Mistral 7B"
+      ]
+    },
+    "gorilla-openfunctions-v2": {
+      "display": "Gorilla OpenFunctions v2",
+      "family": "UC Berkeley",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Gorilla-Openfunctions-v2",
+        "Gorilla OpenFunctions v2"
+      ]
+    },
+    "glm-4-long": {
+      "display": "GLM-4-Long",
+      "family": "Zhipu AI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "GLM-4-Long",
+        "glm-4-long"
+      ]
+    },
+    "nemotron-orchestrator-8b": {
+      "display": "Nemotron-Orchestrator-8B",
+      "family": "NVIDIA",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Nemotron-Orchestrator-8B",
+        "nemotron-orchestrator-8b"
+      ]
+    },
+    "grok-4-2": {
+      "display": "Grok 4.2",
+      "family": "xAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Grok 4.2",
+        "grok-4-2"
+      ]
+    },
+    "grok-4-fast": {
+      "display": "Grok 4 Fast",
+      "family": "xAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Grok 4 Fast",
+        "Grok-4-Fast",
+        "Grok 4 fast",
+        "grok-4-fast"
+      ]
+    },
+    "kimi-k2-thinking": {
+      "display": "Kimi K2 Thinking",
+      "family": "Moonshot AI",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Kimi K2 Thinking"
+      ]
+    },
+    "grok-code-fast-1": {
+      "display": "Grok Code Fast 1",
+      "family": "xAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Grok-Code-Fast-1",
+        "Grok Code Fast 1",
+        "grok-code-fast-1"
+      ]
+    },
+    "nova-micro": {
+      "display": "Amazon Nova Micro",
+      "family": "Amazon",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Amazon Nova Micro",
+        "nova-micro-v1",
+        "nova-micro"
+      ]
+    },
+    "mistral-small-2503": {
+      "display": "Mistral Small 3.1 (2503)",
+      "family": "Mistral",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "mistral-small-2503",
+        "Mistral Small 3.1",
+        "Mistral Small 2503"
+      ]
+    },
+    "llama-3-2-90b-vision": {
+      "display": "Llama 3.2 90B Vision",
+      "family": "Meta",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "llama-3-2-90b-vision-instruct",
+        "Llama 3.2 90B Vision",
+        "llama-3-2-90b-vision"
+      ]
+    },
+    "agentdog-qwen3-4b": {
+      "display": "AgentDoG-Qwen3-4B",
+      "family": "Shanghai AI Lab",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "AgentDoG-Qwen3-4B",
+        "agentdog-qwen3-4b"
+      ]
+    },
+    "doubao-seed-2-0-lite": {
+      "display": "Doubao-Seed-2.0-Lite",
+      "family": "ByteDance",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Doubao-Seed-2.0-Lite",
+        "Doubao Seed 2.0 Lite",
+        "doubao-seed-2.0-lite"
+      ]
+    },
+    "doubao-seed-evolving": {
+      "display": "Doubao Seed Evolving",
+      "family": "ByteDance",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Doubao Seed Evolving",
+        "Doubao-Seed-Evolving",
+        "doubao-seed-evolving"
+      ]
+    },
+    "gemma-4-e2b": {
+      "display": "Gemma 4 E2B",
+      "family": "Google",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "gemma4-e2b",
+        "Gemma 4 E2B",
+        "Gemma-4-E2B",
+        "gemma-4-e2b"
+      ]
+    },
+    "gemma-4-e4b": {
+      "display": "Gemma 4 E4B",
+      "family": "Google",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "gemma4-e4b",
+        "Gemma 4 E4B",
+        "Gemma-4-E4B",
+        "gemma-4-e4b"
+      ]
+    },
+    "glm-4-5-air": {
+      "display": "GLM-4.5-Air",
+      "family": "Zhipu",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "GLM-4.5 Air",
+        "GLM-4.5-Air",
+        "glm-4.5-air"
+      ]
+    },
+    "granite-3b": {
+      "display": "Granite 3B",
+      "family": "IBM",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "granite-3b",
+        "Granite 3B",
+        "Granite-3B"
+      ]
+    },
+    "hammer-2-1-7b": {
+      "display": "Hammer 2.1 7B",
+      "family": "MadeAgents",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "hammer2.1-7b",
+        "Hammer 2.1 7B",
+        "Hammer2.1-7B"
+      ]
+    },
+    "hermes-3-8b": {
+      "display": "Hermes 3 8B",
+      "family": "Nous Research",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "hermes3-8b",
+        "Hermes 3 8B",
+        "Hermes-3-8B"
+      ]
+    },
+    "inkling-2-small": {
+      "display": "Inkling 2 Small",
+      "family": "Inkling",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Inkling 2 Small",
+        "Inkling-2-Small",
+        "inkling-2-small"
+      ]
+    },
+    "inkling-small-nvfp4": {
+      "display": "Inkling Small NVFP4",
+      "family": "Inkling",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Inkling Small NVFP4",
+        "Inkling-Small-NVFP4",
+        "inkling-small-nvfp4"
+      ]
+    },
+    "llama-guard-3-8b": {
+      "display": "Llama Guard 3 8B",
+      "family": "Meta",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "LlamaGuard3-8B",
+        "Llama-Guard-3-8B",
+        "Llama Guard 3 8B"
+      ]
+    },
+    "llama-guard-4-12b": {
+      "display": "Llama Guard 4 12B",
+      "family": "Meta",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "LlamaGuard4-12B",
+        "Llama-Guard-4-12B",
+        "Llama Guard 4 12B"
+      ]
+    },
+    "ministral-3-3b": {
+      "display": "Ministral 3 3B",
+      "family": "Mistral",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "ministral3-3b",
+        "Ministral 3 3B",
+        "Ministral-3-3B"
+      ]
+    },
+    "mistral-large-3": {
+      "display": "Mistral Large 3",
+      "family": "Mistral",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Mistral-Large-3",
+        "Mistral Large 3",
+        "mistral-large-3"
+      ]
+    },
+    "muse-glimmer-30b": {
+      "display": "Muse Glimmer 30B",
+      "family": "Muse",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Muse Glimmer 30B",
+        "Muse-Glimmer-30B",
+        "muse-glimmer-30b"
+      ]
+    },
+    "muse-wonder-1-0": {
+      "display": "Muse Wonder 1.0",
+      "family": "Muse",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Muse Wonder 1.0",
+        "Muse-Wonder-1.0",
+        "muse-wonder-1.0"
+      ]
+    },
+    "nemotron-3-5-lightning-30b": {
+      "display": "Nemotron 3.5 Lightning 30B",
+      "family": "NVIDIA",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Nemotron 3.5 Lightning 30B",
+        "Nemotron-3.5-Lightning-30B"
+      ]
+    },
+    "nemotron-nano-4b": {
+      "display": "Nemotron Nano 4B",
+      "family": "NVIDIA",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "nemotron-nano-4b",
+        "Nemotron Nano 4B",
+        "Nemotron-Nano-4B"
+      ]
+    },
+    "nemotron-super-3-120b": {
+      "display": "Nemotron Super 3 120B",
+      "family": "NVIDIA",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Nemotron Super 3 120B",
+        "Nemotron-Super-3-120B"
+      ]
+    },
+    "qwen3-7-flash": {
+      "display": "Qwen3.7-Flash",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "aliases": [
+        "Qwen3.7-Flash",
+        "Qwen3.7 Flash",
+        "qwen3.7-flash"
+      ]
+    },
+    "qwen3-guard": {
+      "display": "Qwen3-Guard",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen3-Guard",
+        "Qwen3Guard",
+        "qwen3-guard"
+      ]
+    },
+    "shieldagent": {
+      "display": "ShieldAgent",
+      "family": "UIUC",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "ShieldAgent",
+        "shieldagent"
+      ]
+    },
+    "smollm-3-3b": {
+      "display": "SmolLM3 3B",
+      "family": "Hugging Face",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "smollm3-3b",
+        "SmolLM3 3B",
+        "SmolLM3-3B"
+      ]
+    },
+    "toolace-2-8b": {
+      "display": "ToolACE 2 8B",
+      "family": "Huawei",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "toolace2-8b",
+        "ToolACE 2 8B",
+        "ToolACE-2-8B"
+      ]
+    },
+    "xlam-2-8b": {
+      "display": "xLAM-2-8B",
+      "family": "Salesforce",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "xlam2-8b",
+        "xLAM-2-8B",
+        "xLAM 2 8B"
+      ]
     }
   }
 }

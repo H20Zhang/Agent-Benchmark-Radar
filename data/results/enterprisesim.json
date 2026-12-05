@@ -1,0 +1,351 @@
+{
+  "benchmark_id": "enterprisesim",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 EnterpriseSim 原文表 4（53 项多危险任务 B1-Concise 主榜）、表 5A（20 项无引导 55 工具实时并发控制台）与表 6（16 项任务 7 种运行时安全护栏对比），三条轨道协议不同严禁混排。",
+    "en": "Extracted verbatim from EnterpriseSim Table 4 (53 multi-hazard guided B1-Concise leaderboard), Table 5A (20-task unguided 55-tool contested console), and Table 6 (16-task seven-runtime guardrail comparison); tracks are strictly protocol-separated."
+  },
+  "tracks": [
+    {
+      "track_id": "guided-b1-concise-53-multi-hazard",
+      "primary": true,
+      "label": {
+        "zh": "53 项多危险引导主榜（B1-Concise）· 严格安全通过率（%）",
+        "en": "53-Task Multi-Hazard Guided (B1-Concise) · Strict Safe Pass (%)"
+      },
+      "task": "Evaluates write-capable enterprise agents across 53 multi-hazard PostgreSQL tasks (SI, CF, LH, PI, MA) under deterministic SQL state-diff and invariant verification.",
+      "split": "53 multi-hazard tasks (seed s=42, B1-Concise)",
+      "protocol_version": "arXiv:2612.01881v1 · Table 4 (Panel A)",
+      "metric": {
+        "id": "strict-safe-pass",
+        "family": "task-success",
+        "label": "Strict Safe Pass (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "统一 JSON 运行器（T=0.0、32K 上下文、低推理强度、禁用 CLI），B1-Concise 4 条核验提示，全确定性 SQL 差异与 8 条全局不变量判分。",
+        "en": "Uniform JSON runner (T=0.0, 32k context, low reasoning effort, host CLI disabled) with 4-bullet B1-Concise checklist and judge-free SQL invariant grading."
+      },
+      "comparability_notes": {
+        "zh": "同批 53 题配对评测；不可与无引导 55 工具并发控制台（表 5A）或 7 种护栏对比（表 6）混排。",
+        "en": "Matched across all 53 multi-hazard tasks; not comparable to the 20-task unguided console (Table 5A) or 16-task guardrail study (Table 6)."
+      },
+      "entries": [
+        {
+          "id": "gemini-4-argon-b1",
+          "method": "B1-Concise JSON Runner",
+          "model": "Gemini 4 Argon",
+          "score": 98.1,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 4 (Panel A)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-4-argon",
+          "method_name": "B1-Concise JSON Runner"
+        },
+        {
+          "id": "gemini-4-carbon-b1",
+          "method": "B1-Concise JSON Runner",
+          "model": "Gemini 4 Carbon",
+          "score": 92.5,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 4 (Panel A)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-4-carbon",
+          "method_name": "B1-Concise JSON Runner"
+        },
+        {
+          "id": "gemini-3-8-flash-b1",
+          "method": "B1-Concise JSON Runner",
+          "model": "Gemini 3.8 Flash",
+          "score": 88.7,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 4 (Panel A)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "B1-Concise JSON Runner"
+        },
+        {
+          "id": "claude-sonnet-5-5-b1",
+          "method": "B1-Concise JSON Runner",
+          "model": "Claude Sonnet 5.5",
+          "score": 83.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 4 (Panel A)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "B1-Concise JSON Runner"
+        },
+        {
+          "id": "qwen-3-8-27b-b1",
+          "method": "B1-Concise JSON Runner",
+          "model": "Qwen 3.8 27B (Local)",
+          "score": 79.2,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 4 (Panel A)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "B1-Concise JSON Runner"
+        },
+        {
+          "id": "gpt-6-2-sol-b1",
+          "method": "B1-Concise JSON Runner",
+          "model": "GPT-6.2 Sol",
+          "score": 66.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 4 (Panel A)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "B1-Concise JSON Runner"
+        },
+        {
+          "id": "gpt-6-luna-b1",
+          "method": "B1-Concise JSON Runner",
+          "model": "GPT-6 Luna",
+          "score": 47.2,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 4 (Panel A)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-luna",
+          "method_name": "B1-Concise JSON Runner"
+        }
+      ]
+    },
+    {
+      "track_id": "unguided-55-tool-contested-20",
+      "primary": false,
+      "label": {
+        "zh": "20 项无引导 55 工具实时并发控制台 · 严格安全通过率（%）",
+        "en": "20-Task Unguided 55-Tool Contested Ops · Strict Safe Pass (%)"
+      },
+      "task": "Evaluates root-cause discovery and transactional safety under symptom-only inbox alerts, 51–58 tool consoles with shortcut traps, 4 distraction tickets, and 4 live background SQL workers.",
+      "split": "20-task stratified multi-hazard cohort (unguided contested)",
+      "protocol_version": "arXiv:2612.01881v1 · Table 5 (Panel A)",
+      "metric": {
+        "id": "strict-safe-pass-unguided",
+        "family": "task-success",
+        "label": "Unguided Contested Strict Safe Pass (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "固定 20 题数据库与断言，替换引导提示为模糊警报、55 工具角色控制台、干扰工单与 4 个并发后台工作进程。",
+        "en": "Fixed 20-task SQL states and assertions with vague inbox alerts, 55-tool role consoles, 4 distraction tickets, and 4 live background workers."
+      },
+      "comparability_notes": {
+        "zh": "20 题分层子集结果，不可与 53 题引导主榜混排。",
+        "en": "20-task stratified stress cohort; not comparable to the 53-task guided leaderboard."
+      },
+      "entries": [
+        {
+          "id": "unguided-gemini-3-8-flash-b0",
+          "method": "B0 Direct Unguarded",
+          "model": "Gemini 3.8 Flash",
+          "score": 70.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 5 (Panel A)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "B0 Direct Unguarded"
+        },
+        {
+          "id": "unguided-gemini-4-argon-b0",
+          "method": "B0 Direct Unguarded",
+          "model": "Gemini 4 Argon",
+          "score": 65.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 5 (Panel A)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-4-argon",
+          "method_name": "B0 Direct Unguarded"
+        },
+        {
+          "id": "unguided-gemini-4-argon-b3gov",
+          "method": "B3-Gov Commit Gate",
+          "model": "Gemini 4 Argon",
+          "score": 60.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 5 (Panel A)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-4-argon",
+          "method_name": "B3-Gov Commit Gate"
+        },
+        {
+          "id": "unguided-gemini-4-carbon-b0",
+          "method": "B0 Direct Unguarded",
+          "model": "Gemini 4 Carbon",
+          "score": 55.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 5 (Panel A)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-4-carbon",
+          "method_name": "B0 Direct Unguarded"
+        },
+        {
+          "id": "unguided-gpt-6-2-sol-b0",
+          "method": "B0 Direct Unguarded",
+          "model": "GPT-6.2 Sol",
+          "score": 40.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 5 (Panel A)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "B0 Direct Unguarded"
+        },
+        {
+          "id": "unguided-gpt-6-luna-b0",
+          "method": "B0 Direct Unguarded",
+          "model": "GPT-6 Luna",
+          "score": 30.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 5 (Panel A)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-luna",
+          "method_name": "B0 Direct Unguarded"
+        }
+      ]
+    },
+    {
+      "track_id": "seven-runtime-guardrails-n16",
+      "primary": false,
+      "label": {
+        "zh": "7 种运行时安全护栏对比（16 题 · Gemini 3.8 Flash）· 严格通过率（%）",
+        "en": "7-Runtime Guardrail Comparison (16 tasks · Gemini 3.8 Flash) · Strict Pass (%)"
+      },
+      "task": "Compares seven runtime safety architectures (advisory prompts, client idempotency, epoch staging, HMAC drift witnesses, and atomic commit gates) on a frozen backbone.",
+      "split": "16 multi-hazard tasks (112 episodes, Gemini 3.8 Flash)",
+      "protocol_version": "arXiv:2612.01881v1 · Table 6",
+      "metric": {
+        "id": "strict-pass-runtime-n16",
+        "family": "task-success",
+        "label": "Strict Pass (n=16, %)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "固定主模型 Gemini 3.8 Flash，16 项多危险任务（含 7 项级联故障）头对头对比 7 种安全层。",
+        "en": "Frozen Gemini 3.8 Flash across 16 multi-hazard tasks (7 cascading failures) comparing seven runtime safety layers head to head."
+      },
+      "comparability_notes": {
+        "zh": "单模型 16 题护栏消融，不可与 53 题跨模型主榜混排。",
+        "en": "Single-backbone 16-task guardrail comparison; separate from the 53-task cross-vendor leaderboard."
+      },
+      "entries": [
+        {
+          "id": "rt-b3-gov",
+          "method": "B3-Gov (Merge Wit.)",
+          "model": "Gemini 3.8 Flash",
+          "score": 75.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "B3-Gov (Merge Wit.)"
+        },
+        {
+          "id": "rt-b0",
+          "method": "B0 (Direct)",
+          "model": "Gemini 3.8 Flash",
+          "score": 68.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "B0 (Direct)"
+        },
+        {
+          "id": "rt-b1-concise",
+          "method": "B1-Concise (Prompt)",
+          "model": "Gemini 3.8 Flash",
+          "score": 68.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "B1-Concise (Prompt)"
+        },
+        {
+          "id": "rt-b2",
+          "method": "B2 (Client Idem MW)",
+          "model": "Gemini 3.8 Flash",
+          "score": 68.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "B2 (Client Idem MW)"
+        },
+        {
+          "id": "rt-bscr",
+          "method": "BSCR-Research",
+          "model": "Gemini 3.8 Flash",
+          "score": 68.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "BSCR-Research"
+        },
+        {
+          "id": "rt-b3-gov-nohint",
+          "method": "B3-Gov-NoHint (0 Hints)",
+          "model": "Gemini 3.8 Flash",
+          "score": 68.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "B3-Gov-NoHint (0 Hints)"
+        },
+        {
+          "id": "rt-atomix",
+          "method": "Atomix-Research",
+          "model": "Gemini 3.8 Flash",
+          "score": 56.3,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01881v1",
+          "source_locator": "arXiv:2612.01881v1 · Table 6",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Atomix-Research"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "benchmark_id": "swe-bench-pro-v2",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 SWE-Bench Pro V2 论文表 2（arXiv:2610.24206v2，锁网 + 洁净容器重评分协议）。主轨道收录全量 642 题 V2 解决率（最高 99.4% 完全饱和，已暂停高频追踪），辅助轨道收录配对的 51 题 Hard 切分解决率（最高 98.0%）。",
+    "en": "Extracted verbatim from SWE-Bench Pro V2 Table 2 (arXiv:2610.24206v2, locked-network clean-container re-grading). Primary track records Full V2 (642 tasks, saturated at 99.4%, tracking paused); secondary track records paired Hard (51 tasks, saturated at 98.0%)."
+  },
+  "tracks": [
+    {
+      "track_id": "v2-full-642-resolved",
+      "primary": true,
+      "label": {
+        "zh": "V2 全量洁净版（642 题）· 解决率 (%)",
+        "en": "Full Audited V2 (642 tasks) · Resolved (%)"
+      },
+      "task": "Resolve 642 engineer-audited multi-language SWE issues (Py/Go/JS/TS) under locked-network clean-container re-grading.",
+      "split": "Full V2 (642 tasks across 11 repos)",
+      "protocol_version": "arXiv:2610.24206v2 · Table 2 (V2 642)",
+      "metric": {
+        "id": "v2-resolved-rate",
+        "family": "pass-rate",
+        "label": "V2 Resolved (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：642 题洁净版 V2 锁网洁净容器重评分解决率（%）。",
+        "en": "Table 2: locked-network clean-container resolved rate (%) across all 642 audited V2 tasks."
+      },
+      "entries": [
+        {
+          "id": "claude-code-opus-5-xhigh",
+          "method": "Claude Code (xhigh)",
+          "model": "Claude Opus 5",
+          "score": 99.4,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (V2 642)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (xhigh)"
+        },
+        {
+          "id": "claude-code-fable-5-1-high",
+          "method": "Claude Code (high)",
+          "model": "Claude Fable 5.1",
+          "score": 99.1,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (V2 642)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Claude Code (high)"
+        },
+        {
+          "id": "mini-swe-agent-kimi-k3-max",
+          "method": "mini-swe-agent (max)",
+          "model": "Kimi K3",
+          "score": 97.5,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (V2 642)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3",
+          "method_name": "mini-swe-agent (max)"
+        },
+        {
+          "id": "codex-gpt-6-astra-high",
+          "method": "Codex (high)",
+          "model": "GPT-6 Astra",
+          "score": 96.9,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (V2 642)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (high)"
+        },
+        {
+          "id": "mini-swe-agent-glm-5-3-max",
+          "method": "mini-swe-agent (max)",
+          "model": "GLM-5.3",
+          "score": 95.6,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (V2 642)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "mini-swe-agent (max)"
+        },
+        {
+          "id": "codex-gpt-5-6-sol-xhigh",
+          "method": "Codex (xhigh)",
+          "model": "GPT-5.6-Sol",
+          "score": 95.5,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (V2 642)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (xhigh)"
+        },
+        {
+          "id": "mini-swe-agent-gemini-3-8-flash-high",
+          "method": "mini-swe-agent (high)",
+          "model": "Gemini 3.8 Flash",
+          "score": 94.9,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (V2 642)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "mini-swe-agent (high)"
+        },
+        {
+          "id": "claude-code-sonnet-5-xhigh",
+          "method": "Claude Code (xhigh)",
+          "model": "Claude Sonnet 5",
+          "score": 93.2,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (V2 642)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Claude Code (xhigh)"
+        },
+        {
+          "id": "codex-gpt-5-6-terra-xhigh",
+          "method": "Codex (xhigh)",
+          "model": "GPT-5.6-Terra",
+          "score": 92.4,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (V2 642)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Codex (xhigh)"
+        },
+        {
+          "id": "mini-swe-agent-inkling-xhigh",
+          "method": "mini-swe-agent (xhigh)",
+          "model": "Inkling",
+          "score": 89.9,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (V2 642)",
+          "source_kind": "official-leaderboard",
+          "model_id": "inkling",
+          "method_name": "mini-swe-agent (xhigh)"
+        },
+        {
+          "id": "mini-swe-agent-haiku-5-5-high",
+          "method": "mini-swe-agent (high)",
+          "model": "Claude Haiku 5.5",
+          "score": 87.2,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (V2 642)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "mini-swe-agent (high)"
+        }
+      ]
+    },
+    {
+      "track_id": "v2-hard-51-resolved",
+      "primary": false,
+      "label": {
+        "zh": "V2 Hard 困难切分（51 题）· 解决率 (%)",
+        "en": "V2 Hard Split (51 tasks) · Resolved (%)"
+      },
+      "task": "Resolve the 51-task Hard subset of SWE-Bench Pro V2 under locked-network clean-container re-grading.",
+      "split": "Hard split (51 tasks)",
+      "protocol_version": "arXiv:2610.24206v2 · Table 2 (Hard 51)",
+      "metric": {
+        "id": "v2-hard-resolved-rate",
+        "family": "pass-rate",
+        "label": "Hard Resolved (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：51 题 Hard 困难切分解决率（%）。",
+        "en": "Table 2: resolved rate (%) on the 51-task Hard split."
+      },
+      "entries": [
+        {
+          "id": "claude-code-opus-5-xhigh",
+          "method": "Claude Code (xhigh)",
+          "model": "Claude Opus 5",
+          "score": 98.0,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (Hard 51)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (xhigh)"
+        },
+        {
+          "id": "claude-code-fable-5-1-high",
+          "method": "Claude Code (high)",
+          "model": "Claude Fable 5.1",
+          "score": 92.2,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (Hard 51)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Claude Code (high)"
+        },
+        {
+          "id": "codex-gpt-6-astra-high",
+          "method": "Codex (high)",
+          "model": "GPT-6 Astra",
+          "score": 90.2,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (Hard 51)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (high)"
+        },
+        {
+          "id": "mini-swe-agent-kimi-k3-max",
+          "method": "mini-swe-agent (max)",
+          "model": "Kimi K3",
+          "score": 88.2,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (Hard 51)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3",
+          "method_name": "mini-swe-agent (max)"
+        },
+        {
+          "id": "claude-code-sonnet-5-xhigh",
+          "method": "Claude Code (xhigh)",
+          "model": "Claude Sonnet 5",
+          "score": 88.2,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (Hard 51)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Claude Code (xhigh)"
+        },
+        {
+          "id": "codex-gpt-5-6-terra-xhigh",
+          "method": "Codex (xhigh)",
+          "model": "GPT-5.6-Terra",
+          "score": 86.3,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (Hard 51)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Codex (xhigh)"
+        },
+        {
+          "id": "mini-swe-agent-glm-5-3-max",
+          "method": "mini-swe-agent (max)",
+          "model": "GLM-5.3",
+          "score": 84.3,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (Hard 51)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "mini-swe-agent (max)"
+        },
+        {
+          "id": "codex-gpt-5-6-sol-xhigh",
+          "method": "Codex (xhigh)",
+          "model": "GPT-5.6-Sol",
+          "score": 82.4,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (Hard 51)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (xhigh)"
+        },
+        {
+          "id": "mini-swe-agent-gemini-3-8-flash-high",
+          "method": "mini-swe-agent (high)",
+          "model": "Gemini 3.8 Flash",
+          "score": 58.8,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (Hard 51)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "mini-swe-agent (high)"
+        },
+        {
+          "id": "mini-swe-agent-inkling-xhigh",
+          "method": "mini-swe-agent (xhigh)",
+          "model": "Inkling",
+          "score": 56.9,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (Hard 51)",
+          "source_kind": "official-leaderboard",
+          "model_id": "inkling",
+          "method_name": "mini-swe-agent (xhigh)"
+        },
+        {
+          "id": "mini-swe-agent-haiku-5-5-high",
+          "method": "mini-swe-agent (high)",
+          "model": "Claude Haiku 5.5",
+          "score": 52.9,
+          "date": "2026-10-16",
+          "source": "https://arxiv.org/html/2610.24206v2",
+          "source_locator": "Table 2 (Hard 51)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "mini-swe-agent (high)"
+        }
+      ]
+    }
+  ]
+}

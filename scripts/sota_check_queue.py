@@ -51,8 +51,15 @@ ICONIC_SATURATED_LIVE_BOARDS: frozenset[str] = frozenset(
         "dabstep",
         "data-agent-benchmark",
         "swe-bench-verified",
-        "bfcl",
+        "livecodebench",
+        "terminal-bench-2-1",
+        "osworld-verified",
         "webarena",
+        "online-mind2web",
+        "bfcl",
+        "gaia",
+        "appworld",
+        "tau2-bench",
     }
 )
 

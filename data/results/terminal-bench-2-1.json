@@ -1,0 +1,504 @@
+{
+  "benchmark_id": "terminal-bench-2-1",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "quarterly",
+  "next_sota_check_at": "2027-03-05",
+  "sota_check_override": "quarterly",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "主轨道收录 Harbor Hub Terminal-Bench 2.1 官方实时榜全部 22 条 445-trial（89×5）记录（含 GPT-6 Astra 87.4%，已跨过 ≥80% 饱和线故暂停高频追踪）；辅助轨道保留 2026-05-06 首发公告的 14 组 TB 2.0→2.1 配对审计基线。注意 Cursor CLI + Grok 4.5 在主榜存在 -9.0% Hacks 标记。",
+    "en": "Primary track captures all 22 live 445-trial (89×5) Harbor Hub Terminal-Bench 2.1 entries (peaking at GPT-6 Astra 87.4%, saturated ≥80% so high-frequency cadence is paused); secondary track preserves the 14 paired May 6, 2026 release-audit entries. Note Cursor CLI + Grok 4.5 carries a -9.0% Hacks flag on Harbor Hub."
+  },
+  "tracks": [
+    {
+      "track_id": "harbor-hub-live-89x5",
+      "primary": true,
+      "label": {
+        "zh": "Harbor Hub 官方实时榜（89 题 × 5 轮）· 准确率 (%)",
+        "en": "Harbor Hub Official Live Board (89×5 trials) · Accuracy (%)"
+      },
+      "task": "Execute 89 audited containerized terminal engineering tasks across 5 independent trials (445 trials total) on Harbor Hub.",
+      "split": "Full audited TB 2.1 (89 tasks × 5 trials)",
+      "protocol_version": "Harbor Hub TB 2.1 live leaderboard (verified 2026-12-05)",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Harbor Hub 官方实时榜，89 题 × 5 轮 = 445 trials，报告均值准确率（%）。",
+        "en": "Harbor Hub official live leaderboard, 89 tasks × 5 trials = 445 trials, mean Accuracy (%)."
+      },
+      "entries": [
+        {
+          "id": "codex-gpt-6-astra-high",
+          "method": "Codex (high)",
+          "model": "GPT-6 Astra",
+          "score": 87.4,
+          "date": "2026-09-03",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (high)"
+        },
+        {
+          "id": "codex-gpt-6-astra-medium",
+          "method": "Codex (medium)",
+          "model": "GPT-6 Astra",
+          "score": 87.0,
+          "date": "2026-09-03",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (medium)"
+        },
+        {
+          "id": "codex-gpt-6-astra-low",
+          "method": "Codex (low)",
+          "model": "GPT-6 Astra",
+          "score": 86.7,
+          "date": "2026-09-03",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (low)"
+        },
+        {
+          "id": "codex-gpt-6-astra-max",
+          "method": "Codex (max)",
+          "model": "GPT-6 Astra",
+          "score": 86.7,
+          "date": "2026-09-03",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (max)"
+        },
+        {
+          "id": "codex-gpt-6-astra-xhigh",
+          "method": "Codex (xhigh)",
+          "model": "GPT-6 Astra",
+          "score": 85.8,
+          "date": "2026-09-03",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (xhigh)"
+        },
+        {
+          "id": "claude-code-fable-5-xhigh",
+          "method": "Claude Code (xhigh)",
+          "model": "Claude Fable 5",
+          "score": 83.8,
+          "date": "2026-07-09",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-fable-5",
+          "method_name": "Claude Code (xhigh)"
+        },
+        {
+          "id": "codex-gpt-5-5-xhigh",
+          "method": "Codex (xhigh)",
+          "model": "GPT-5.5",
+          "score": 83.2,
+          "date": "2026-07-08",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-5",
+          "method_name": "Codex (xhigh)"
+        },
+        {
+          "id": "terminus-2-fable-5-high",
+          "method": "Terminus 2 (high)",
+          "model": "Claude Fable 5",
+          "score": 80.5,
+          "date": "2026-07-09",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-fable-5",
+          "method_name": "Terminus 2 (high)"
+        },
+        {
+          "id": "cursor-cli-grok-4-5-high",
+          "method": "Cursor CLI (high)",
+          "model": "Grok 4.5",
+          "score": 79.3,
+          "date": "2026-07-09",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-5",
+          "method_name": "Cursor CLI (high)"
+        },
+        {
+          "id": "claude-code-opus-4-8-high",
+          "method": "Claude Code (high)",
+          "model": "Claude Opus 4.8",
+          "score": 78.9,
+          "date": "2026-07-09",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Claude Code (high)"
+        },
+        {
+          "id": "codex-gpt-5-6-terra-max",
+          "method": "Codex (max)",
+          "model": "GPT-5.6 Terra",
+          "score": 78.4,
+          "date": "2026-07-12",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Codex (max)"
+        },
+        {
+          "id": "terminus-2-gpt-5-5-xhigh",
+          "method": "Terminus 2 (xhigh)",
+          "model": "GPT-5.5",
+          "score": 78.0,
+          "date": "2026-07-08",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-5",
+          "method_name": "Terminus 2 (xhigh)"
+        },
+        {
+          "id": "mini-swe-agent-muse-spark-1-1-xhigh",
+          "method": "mini-SWE-agent (xhigh)",
+          "model": "Muse Spark 1.1",
+          "score": 76.2,
+          "date": "2026-07-09",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "muse-spark-1-1",
+          "method_name": "mini-SWE-agent (xhigh)"
+        },
+        {
+          "id": "codex-gpt-5-6-luna-max",
+          "method": "Codex (max)",
+          "model": "GPT-5.6 Luna",
+          "score": 75.7,
+          "date": "2026-07-11",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Codex (max)"
+        },
+        {
+          "id": "claude-code-sonnet-5-high",
+          "method": "Claude Code (high)",
+          "model": "Claude Sonnet 5",
+          "score": 74.6,
+          "date": "2026-07-09",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Claude Code (high)"
+        },
+        {
+          "id": "terminus-2-gemini-3-pro-high",
+          "method": "Terminus 2 (high)",
+          "model": "Gemini 3 Pro",
+          "score": 73.9,
+          "date": "2026-07-08",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-pro",
+          "method_name": "Terminus 2 (high)"
+        },
+        {
+          "id": "claude-code-opus-4-7-max",
+          "method": "Claude Code (max)",
+          "model": "Claude Opus 4.7",
+          "score": 68.9,
+          "date": "2026-07-08",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "terminus-2-opus-4-7-max",
+          "method": "Terminus 2 (max)",
+          "model": "Claude Opus 4.7",
+          "score": 66.1,
+          "date": "2026-07-08",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Terminus 2 (max)"
+        },
+        {
+          "id": "gemini-cli-gemini-3-pro-high",
+          "method": "Gemini CLI (high)",
+          "model": "Gemini 3 Pro",
+          "score": 65.8,
+          "date": "2026-07-08",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-pro",
+          "method_name": "Gemini CLI (high)"
+        },
+        {
+          "id": "gemini-cli-gemini-3-1-pro-high",
+          "method": "Gemini CLI (high)",
+          "model": "Gemini 3.1 Pro",
+          "score": 65.8,
+          "date": "2026-07-08",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Gemini CLI (high)"
+        },
+        {
+          "id": "terminus-2-gemini-3-1-pro-high",
+          "method": "Terminus 2 (high)",
+          "model": "Gemini 3.1 Pro",
+          "score": 65.6,
+          "date": "2026-07-08",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Terminus 2 (high)"
+        },
+        {
+          "id": "claude-code-glm-5-1-max",
+          "method": "Claude Code (max)",
+          "model": "GLM-5.1",
+          "score": 58.6,
+          "date": "2026-07-08",
+          "source": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard",
+          "source_locator": "Harbor Hub TB 2.1 Leaderboard",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-1",
+          "method_name": "Claude Code (max)"
+        }
+      ]
+    },
+    {
+      "track_id": "may-2026-release-audit-14",
+      "primary": false,
+      "label": {
+        "zh": "2026-05-06 首发配对审计（14 组 TB 2.0→2.1）· 准确率 (%)",
+        "en": "May 6, 2026 Release Audit (14 paired agents) · Accuracy (%)"
+      },
+      "task": "Paired TB 2.0 vs. TB 2.1 release audit across 14 agent-model configurations published in the May 6, 2026 official announcement.",
+      "split": "TB 2.1 release audit (89 tasks)",
+      "protocol_version": "tbench.ai release announcement (2026-05-06)",
+      "metric": {
+        "id": "tb21-release-accuracy",
+        "family": "accuracy",
+        "label": "TB 2.1 Release Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "tbench.ai 2026-05-06 发布公告中 14 组 TB 2.0→2.1 配对评测在 TB 2.1 上的准确率（%）。",
+        "en": "TB 2.1 Accuracy (%) for the 14 paired configurations in the May 6, 2026 official release post."
+      },
+      "entries": [
+        {
+          "id": "release-codex-gpt-5-3-codex",
+          "method": "Codex CLI",
+          "model": "GPT-5.3-Codex",
+          "score": 79.1,
+          "date": "2026-05-06",
+          "source": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "source_locator": "TB 2.0 vs TB 2.1 paired chart",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-3-codex",
+          "method_name": "Codex CLI"
+        },
+        {
+          "id": "release-codex-gpt-5-4",
+          "method": "Codex CLI",
+          "model": "GPT-5.4",
+          "score": 77.3,
+          "date": "2026-05-06",
+          "source": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "source_locator": "TB 2.0 vs TB 2.1 paired chart",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-4",
+          "method_name": "Codex CLI"
+        },
+        {
+          "id": "release-terminus-2-gemini-3-1-pro",
+          "method": "Terminus 2",
+          "model": "Gemini 3.1 Pro",
+          "score": 70.7,
+          "date": "2026-05-06",
+          "source": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "source_locator": "TB 2.0 vs TB 2.1 paired chart",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Terminus 2"
+        },
+        {
+          "id": "release-claude-code-opus-4-6",
+          "method": "Claude Code",
+          "model": "Claude Opus 4.6",
+          "score": 70.1,
+          "date": "2026-05-06",
+          "source": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "source_locator": "TB 2.0 vs TB 2.1 paired chart",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "release-terminus-2-gpt-5-3-codex",
+          "method": "Terminus 2",
+          "model": "GPT-5.3-Codex",
+          "score": 68.5,
+          "date": "2026-05-06",
+          "source": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "source_locator": "TB 2.0 vs TB 2.1 paired chart",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-3-codex",
+          "method_name": "Terminus 2"
+        },
+        {
+          "id": "release-gemini-cli-gemini-3-1-pro",
+          "method": "Gemini CLI",
+          "model": "Gemini 3.1 Pro",
+          "score": 67.1,
+          "date": "2026-05-06",
+          "source": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "source_locator": "TB 2.0 vs TB 2.1 paired chart",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Gemini CLI"
+        },
+        {
+          "id": "release-codex-gpt-5-4-mini",
+          "method": "Codex CLI",
+          "model": "GPT-5.4 mini",
+          "score": 66.1,
+          "date": "2026-05-06",
+          "source": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "source_locator": "TB 2.0 vs TB 2.1 paired chart",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Codex CLI"
+        },
+        {
+          "id": "release-terminus-2-opus-4-6",
+          "method": "Terminus 2",
+          "model": "Claude Opus 4.6",
+          "score": 63.8,
+          "date": "2026-05-06",
+          "source": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "source_locator": "TB 2.0 vs TB 2.1 paired chart",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-6",
+          "method_name": "Terminus 2"
+        },
+        {
+          "id": "release-claude-code-sonnet-4-6",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 4.6",
+          "score": 58.5,
+          "date": "2026-05-06",
+          "source": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "source_locator": "TB 2.0 vs TB 2.1 paired chart",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "release-gemini-cli-gemini-3-flash",
+          "method": "Gemini CLI",
+          "model": "Gemini 3 Flash",
+          "score": 56.9,
+          "date": "2026-05-06",
+          "source": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "source_locator": "TB 2.0 vs TB 2.1 paired chart",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-flash",
+          "method_name": "Gemini CLI"
+        },
+        {
+          "id": "release-terminus-2-gpt-5-4",
+          "method": "Terminus 2",
+          "model": "GPT-5.4",
+          "score": 54.8,
+          "date": "2026-05-06",
+          "source": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "source_locator": "TB 2.0 vs TB 2.1 paired chart",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-4",
+          "method_name": "Terminus 2"
+        },
+        {
+          "id": "release-terminus-2-gemini-3-flash",
+          "method": "Terminus 2",
+          "model": "Gemini 3 Flash",
+          "score": 54.2,
+          "date": "2026-05-06",
+          "source": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "source_locator": "TB 2.0 vs TB 2.1 paired chart",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-flash",
+          "method_name": "Terminus 2"
+        },
+        {
+          "id": "release-terminus-2-sonnet-4-6",
+          "method": "Terminus 2",
+          "model": "Claude Sonnet 4.6",
+          "score": 51.5,
+          "date": "2026-05-06",
+          "source": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "source_locator": "TB 2.0 vs TB 2.1 paired chart",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Terminus 2"
+        },
+        {
+          "id": "release-terminus-2-gpt-5-4-mini",
+          "method": "Terminus 2",
+          "model": "GPT-5.4 mini",
+          "score": 36.9,
+          "date": "2026-05-06",
+          "source": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "source_locator": "TB 2.0 vs TB 2.1 paired chart",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Terminus 2"
+        }
+      ]
+    }
+  ]
+}

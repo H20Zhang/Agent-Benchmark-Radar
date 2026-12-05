@@ -1,0 +1,415 @@
+{
+  "benchmark_id": "mcp-atlas",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "主轨道记录 Scale 官方实时榜单（2026-04 升级协议 v2，截至 2026-12-05，Gemini 4 Argon 90.7%，已进入 >=80% 饱和区间）；辅助轨道完整保留 2026-01 首版论文表 3 原版协议（v1，Claude Opus 4.5 62.3%），两轨道严禁混排。",
+    "en": "Primary track records Scale's official live leaderboard (post-April 2026 v2 protocol, snapshot 2026-12-05, Gemini 4 Argon 90.7% — saturated >=80%); secondary track preserves the original Jan 2026 paper Table 3 (v1 protocol, Claude Opus 4.5 62.3%). Strictly protocol-separated."
+  },
+  "tracks": [
+    {
+      "track_id": "scale-live-v2-2026-04-pass-rate",
+      "primary": true,
+      "label": {
+        "zh": "Scale 官方实时榜（2026-04 升级协议 v2）· Pass Rate（%）",
+        "en": "Scale Official Live Leaderboard (Apr-2026 v2 Protocol) · Pass Rate (%)"
+      },
+      "task": "Evaluates real-server cross-MCP tool discovery and multi-step orchestration across 1,000 tasks (500 public + 500 private) on Scale's updated live evaluation protocol.",
+      "split": "1,000 tasks (500 public + 500 private, live v2)",
+      "protocol_version": "Scale MCP-Atlas Live v2 (post-2026-04: upgraded judge, transient retry, 100-call cap)",
+      "metric": {
+        "id": "pass-rate-v2",
+        "family": "task-success",
+        "label": "Pass Rate (%, v2 live)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Scale 官方 2026 年 4 月升级协议：升级评分裁判、开启瞬时工具故障重试、100 次最大工具调用预算；快照日期 2026-12-05。",
+        "en": "Scale April 2026 updated protocol: upgraded scoring judge, transient tool-error retry handling, and 100 max tool-call budget per task; snapshot verified 2026-12-05."
+      },
+      "comparability_notes": {
+        "zh": "不可与 2026-01 首版论文表 3（v1，20 轮无重试）直接混排。",
+        "en": "Not directly comparable to the Jan 2026 v1 paper protocol (20-turn cap, no retry)."
+      },
+      "entries": [
+        {
+          "id": "live-gemini-4-argon",
+          "method": "MCP-Atlas v2 Harness",
+          "model": "Gemini 4 Argon",
+          "score": 90.7,
+          "date": "2026-12-05",
+          "source": "https://scale.com/leaderboard/mcp_atlas",
+          "source_locator": "Official live leaderboard snapshot (2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-argon",
+          "method_name": "MCP-Atlas v2 Harness"
+        },
+        {
+          "id": "live-muse-spark-1-1",
+          "method": "MCP-Atlas v2 Harness",
+          "model": "Muse Spark 1.1",
+          "score": 88.1,
+          "date": "2026-12-05",
+          "source": "https://scale.com/leaderboard/mcp_atlas",
+          "source_locator": "Official live leaderboard snapshot (2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "muse-spark-1-1",
+          "method_name": "MCP-Atlas v2 Harness"
+        },
+        {
+          "id": "live-claude-fable-5-1",
+          "method": "MCP-Atlas v2 Harness",
+          "model": "Claude Fable 5.1",
+          "score": 87.2,
+          "date": "2026-12-05",
+          "source": "https://scale.com/leaderboard/mcp_atlas",
+          "source_locator": "Official live leaderboard snapshot (2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-fable-5-1",
+          "method_name": "MCP-Atlas v2 Harness"
+        },
+        {
+          "id": "live-claude-opus-5-xhigh",
+          "method": "MCP-Atlas v2 Harness (xhigh)",
+          "model": "Claude Opus 5",
+          "score": 85.8,
+          "date": "2026-12-05",
+          "source": "https://scale.com/leaderboard/mcp_atlas",
+          "source_locator": "Official live leaderboard snapshot (2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5",
+          "method_name": "MCP-Atlas v2 Harness (xhigh)"
+        },
+        {
+          "id": "live-claude-opus-5-5",
+          "method": "MCP-Atlas v2 Harness",
+          "model": "Claude Opus 5.5",
+          "score": 85.4,
+          "date": "2026-12-05",
+          "source": "https://scale.com/leaderboard/mcp_atlas",
+          "source_locator": "Official live leaderboard snapshot (2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "MCP-Atlas v2 Harness"
+        },
+        {
+          "id": "live-inkling-2-small-xhigh",
+          "method": "MCP-Atlas v2 Harness (xhigh)",
+          "model": "Inkling 2 Small",
+          "score": 85.4,
+          "date": "2026-12-05",
+          "source": "https://scale.com/leaderboard/mcp_atlas",
+          "source_locator": "Official live leaderboard snapshot (2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "inkling-2-small",
+          "method_name": "MCP-Atlas v2 Harness (xhigh)"
+        },
+        {
+          "id": "live-qwen3-8-max-xhigh",
+          "method": "MCP-Atlas v2 Harness (xhigh)",
+          "model": "Qwen3.8-Max (2.4T-A95B)",
+          "score": 84.5,
+          "date": "2026-12-05",
+          "source": "https://scale.com/leaderboard/mcp_atlas",
+          "source_locator": "Official live leaderboard snapshot (2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-max",
+          "method_name": "MCP-Atlas v2 Harness (xhigh)"
+        },
+        {
+          "id": "live-glm-5-3",
+          "method": "MCP-Atlas v2 Harness",
+          "model": "GLM-5.3",
+          "score": 84.2,
+          "date": "2026-12-05",
+          "source": "https://scale.com/leaderboard/mcp_atlas",
+          "source_locator": "Official live leaderboard snapshot (2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "MCP-Atlas v2 Harness"
+        },
+        {
+          "id": "live-gemini-3-5-flash-high",
+          "method": "MCP-Atlas v2 Harness (high)",
+          "model": "Gemini 3.5 Flash",
+          "score": 83.6,
+          "date": "2026-12-05",
+          "source": "https://scale.com/leaderboard/mcp_atlas",
+          "source_locator": "Official live leaderboard snapshot (2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "MCP-Atlas v2 Harness (high)"
+        },
+        {
+          "id": "live-claude-fable-5",
+          "method": "MCP-Atlas v2 Harness",
+          "model": "Claude Fable 5",
+          "score": 83.3,
+          "date": "2026-12-05",
+          "source": "https://scale.com/leaderboard/mcp_atlas",
+          "source_locator": "Official live leaderboard snapshot (2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-fable-5",
+          "method_name": "MCP-Atlas v2 Harness"
+        },
+        {
+          "id": "live-kimi-k3-max",
+          "method": "MCP-Atlas v2 Harness (max)",
+          "model": "Kimi-K3",
+          "score": 82.3,
+          "date": "2026-12-05",
+          "source": "https://scale.com/leaderboard/mcp_atlas",
+          "source_locator": "Official live leaderboard snapshot (2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3",
+          "method_name": "MCP-Atlas v2 Harness (max)"
+        },
+        {
+          "id": "live-gpt-5-6-sol",
+          "method": "MCP-Atlas v2 Harness",
+          "model": "GPT-5.6 Sol",
+          "score": 81.8,
+          "date": "2026-12-05",
+          "source": "https://scale.com/leaderboard/mcp_atlas",
+          "source_locator": "Official live leaderboard snapshot (2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "MCP-Atlas v2 Harness"
+        },
+        {
+          "id": "live-gemini-3-1-pro-high",
+          "method": "MCP-Atlas v2 Harness (high)",
+          "model": "Gemini 3.1 Pro",
+          "score": 78.2,
+          "date": "2026-12-05",
+          "source": "https://scale.com/leaderboard/mcp_atlas",
+          "source_locator": "Official live leaderboard snapshot (2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "MCP-Atlas v2 Harness (high)"
+        },
+        {
+          "id": "live-claude-opus-4-6-max",
+          "method": "MCP-Atlas v2 Harness (max)",
+          "model": "Claude Opus 4.6",
+          "score": 76.8,
+          "date": "2026-12-05",
+          "source": "https://scale.com/leaderboard/mcp_atlas",
+          "source_locator": "Official live leaderboard snapshot (2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-6",
+          "method_name": "MCP-Atlas v2 Harness (max)"
+        },
+        {
+          "id": "live-claude-opus-4-5-high",
+          "method": "MCP-Atlas v2 Harness (high)",
+          "model": "Claude Opus 4.5",
+          "score": 69.8,
+          "date": "2026-12-05",
+          "source": "https://scale.com/leaderboard/mcp_atlas",
+          "source_locator": "Official live leaderboard snapshot (2026-12-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-5",
+          "method_name": "MCP-Atlas v2 Harness (high)"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-v1-table3-pass-rate",
+      "primary": false,
+      "label": {
+        "zh": "首版论文协议（2026-01 v1 · 表 3）· Pass Rate（%）",
+        "en": "Launch Paper Protocol (Jan-2026 v1 · Table 3) · Pass Rate (%)"
+      },
+      "task": "Original January 2026 release benchmark over 1,000 MCP-Atlas tasks with Gemini 2.5 Pro claims judge and 20-turn cap.",
+      "split": "1,000 tasks (Jan 2026 v1 protocol)",
+      "protocol_version": "arXiv:2602.00933v1 · Table 3 (v1)",
+      "metric": {
+        "id": "pass-rate-v1",
+        "family": "task-success",
+        "label": "Pass Rate (%, v1 paper)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "2026-01 论文原版协议：Gemini 2.5 Pro 原子声明裁判、20 轮上限、覆盖率 >=75% 判通过。",
+        "en": "Jan 2026 v1 paper protocol: Gemini 2.5 Pro claims judge, 20-turn cap, pass at coverage >= 75%."
+      },
+      "comparability_notes": {
+        "zh": "冻结的历史首版协议，不可与 2026-04 后实时榜 v2 混排。",
+        "en": "Frozen initial-release protocol; separate from post-April 2026 live v2 standings."
+      },
+      "entries": [
+        {
+          "id": "v1-claude-opus-4-5",
+          "method": "MCP-Atlas v1 Client",
+          "model": "Claude Opus 4.5",
+          "score": 62.3,
+          "date": "2026-01-31",
+          "source": "https://arxiv.org/html/2602.00933v1",
+          "source_locator": "arXiv:2602.00933v1 · Table 3 (v1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-5",
+          "method_name": "MCP-Atlas v1 Client"
+        },
+        {
+          "id": "v1-gemini-3-pro",
+          "method": "MCP-Atlas v1 Client",
+          "model": "Gemini 3 Pro",
+          "score": 54.1,
+          "date": "2026-01-31",
+          "source": "https://arxiv.org/html/2602.00933v1",
+          "source_locator": "arXiv:2602.00933v1 · Table 3 (v1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-pro",
+          "method_name": "MCP-Atlas v1 Client"
+        },
+        {
+          "id": "v1-gpt-5",
+          "method": "MCP-Atlas v1 Client",
+          "model": "GPT-5",
+          "score": 44.5,
+          "date": "2026-01-31",
+          "source": "https://arxiv.org/html/2602.00933v1",
+          "source_locator": "arXiv:2602.00933v1 · Table 3 (v1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "MCP-Atlas v1 Client"
+        },
+        {
+          "id": "v1-claude-sonnet-4-5",
+          "method": "MCP-Atlas v1 Client",
+          "model": "Claude Sonnet 4.5",
+          "score": 43.8,
+          "date": "2026-01-31",
+          "source": "https://arxiv.org/html/2602.00933v1",
+          "source_locator": "arXiv:2602.00933v1 · Table 3 (v1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "MCP-Atlas v1 Client"
+        },
+        {
+          "id": "v1-o3-pro-high",
+          "method": "MCP-Atlas v1 Client (high)",
+          "model": "o3-pro",
+          "score": 43.6,
+          "date": "2026-01-31",
+          "source": "https://arxiv.org/html/2602.00933v1",
+          "source_locator": "arXiv:2602.00933v1 · Table 3 (v1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "o3-pro",
+          "method_name": "MCP-Atlas v1 Client (high)"
+        },
+        {
+          "id": "v1-claude-opus-4-1",
+          "method": "MCP-Atlas v1 Client",
+          "model": "Claude Opus 4.1",
+          "score": 40.9,
+          "date": "2026-01-31",
+          "source": "https://arxiv.org/html/2602.00933v1",
+          "source_locator": "arXiv:2602.00933v1 · Table 3 (v1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-1",
+          "method_name": "MCP-Atlas v1 Client"
+        },
+        {
+          "id": "v1-claude-sonnet-4",
+          "method": "MCP-Atlas v1 Client",
+          "model": "Claude Sonnet 4",
+          "score": 35.6,
+          "date": "2026-01-31",
+          "source": "https://arxiv.org/html/2602.00933v1",
+          "source_locator": "arXiv:2602.00933v1 · Table 3 (v1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4",
+          "method_name": "MCP-Atlas v1 Client"
+        },
+        {
+          "id": "v1-glm-4-5-air",
+          "method": "MCP-Atlas v1 Client",
+          "model": "GLM-4.5 Air",
+          "score": 34.0,
+          "date": "2026-01-31",
+          "source": "https://arxiv.org/html/2602.00933v1",
+          "source_locator": "arXiv:2602.00933v1 · Table 3 (v1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-4-5-air",
+          "method_name": "MCP-Atlas v1 Client"
+        },
+        {
+          "id": "v1-kimi-k2",
+          "method": "MCP-Atlas v1 Client",
+          "model": "Kimi K2 Instruct",
+          "score": 23.9,
+          "date": "2026-01-31",
+          "source": "https://arxiv.org/html/2602.00933v1",
+          "source_locator": "arXiv:2602.00933v1 · Table 3 (v1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k2",
+          "method_name": "MCP-Atlas v1 Client"
+        },
+        {
+          "id": "v1-qwen3-235b",
+          "method": "MCP-Atlas v1 Client",
+          "model": "Qwen3-235B-A22B",
+          "score": 12.0,
+          "date": "2026-01-31",
+          "source": "https://arxiv.org/html/2602.00933v1",
+          "source_locator": "arXiv:2602.00933v1 · Table 3 (v1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-235b-a22b",
+          "method_name": "MCP-Atlas v1 Client"
+        },
+        {
+          "id": "v1-gemini-2-5-pro",
+          "method": "MCP-Atlas v1 Client",
+          "model": "Gemini 2.5 Pro",
+          "score": 8.8,
+          "date": "2026-01-31",
+          "source": "https://arxiv.org/html/2602.00933v1",
+          "source_locator": "arXiv:2602.00933v1 · Table 3 (v1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "MCP-Atlas v1 Client"
+        },
+        {
+          "id": "v1-gpt-4o",
+          "method": "MCP-Atlas v1 Client",
+          "model": "GPT-4o",
+          "score": 7.2,
+          "date": "2026-01-31",
+          "source": "https://arxiv.org/html/2602.00933v1",
+          "source_locator": "arXiv:2602.00933v1 · Table 3 (v1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "MCP-Atlas v1 Client"
+        },
+        {
+          "id": "v1-gemini-2-5-flash",
+          "method": "MCP-Atlas v1 Client",
+          "model": "Gemini 2.5 Flash",
+          "score": 3.4,
+          "date": "2026-01-31",
+          "source": "https://arxiv.org/html/2602.00933v1",
+          "source_locator": "arXiv:2602.00933v1 · Table 3 (v1)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "MCP-Atlas v1 Client"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "benchmark_id": "online-mind2web",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "quarterly",
+  "next_sota_check_at": "2027-03-07",
+  "sota_check_override": "quarterly",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "提取自官方 HuggingFace Space `osunlp/Online_Mind2Web_Leaderboard`（2026-12-05 核验）。主轨道锁定第三方人工核验榜（human_Mind2Web-Online，300 题，最高 97.7%）；WebJudge (o4-mini) Verified=True 自动榜独立置于次级轨道，严格排除 Verified=False 厂商自报条目。",
+    "en": "Extracted verbatim from official HF Space `osunlp/Online_Mind2Web_Leaderboard` (verified 2026-12-05). Primary track uses the independent Human-Verified leaderboard (300 tasks, best 97.7%); verified WebJudge (o4-mini) entries (`Verified=True`) are separated onto a secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "official-human-verified-300-sr",
+      "primary": true,
+      "label": {
+        "zh": "官方人工核验榜（300 题 · 136 网站）· 成功率（%）",
+        "en": "Official Human-Verified Leaderboard (300 Tasks · 136 Sites) · Success Rate (%)"
+      },
+      "task": "Live real-world web task completion across 300 tasks on 136 websites graded by independent human evaluators.",
+      "split": "Full 300 live tasks (Easy/Medium/Hard, Human-verified)",
+      "protocol_version": "osunlp/Online_Mind2Web_Leaderboard human CSV (2026-12-05)",
+      "metric": {
+        "id": "human-sr",
+        "family": "success-rate",
+        "label": "Human-Verified SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "136 个实时公网网站 300 项任务，由 OSU NLP / Halluminate / Careerflow.ai 独立人工核验轨迹成功率（%）。",
+        "en": "300 live tasks across 136 websites verified by independent human annotators (OSU NLP, Halluminate, Careerflow.ai)."
+      },
+      "comparability_notes": {
+        "zh": "仅收录官方人工核验榜；不同提交跨越 2025-03 至 2026-12 存在自然网页演进。WebJudge 自动评测单独列于次级轨道。",
+        "en": "Official human-verified track only (submissions span Mar 2025–Dec 2026 on live websites); WebJudge auto-eval is isolated below."
+      },
+      "entries": [
+        {
+          "id": "om2w-hark-handoff",
+          "method": "Hark",
+          "model": "Hark Handoff",
+          "score": 97.7,
+          "date": "2026-08-04",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "human_Mind2Web-Online (Hark)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Hark"
+        },
+        {
+          "id": "om2w-navigator-n1-5",
+          "method": "Navigator",
+          "model": "n1.5-latest",
+          "score": 97.3,
+          "date": "2026-06-28",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "human_Mind2Web-Online (Navigator n1.5)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Navigator"
+        },
+        {
+          "id": "om2w-act-2-gpt-5-4",
+          "method": "ACT-2",
+          "model": "GPT-5.4",
+          "score": 92.7,
+          "date": "2026-08-04",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "human_Mind2Web-Online (ACT-2)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-4",
+          "method_name": "ACT-2"
+        },
+        {
+          "id": "om2w-navigator-n1-preview",
+          "method": "Navigator",
+          "model": "n1-preview-11-2025",
+          "score": 78.7,
+          "date": "2025-11-18",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "human_Mind2Web-Online (Navigator n1-preview)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Navigator"
+        },
+        {
+          "id": "om2w-molmoweb2-27b",
+          "method": "MolmoWeb2",
+          "model": "MolmoWeb2-27B",
+          "score": 72.7,
+          "date": "2026-12-02",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "human_Mind2Web-Online (MolmoWeb2)",
+          "source_kind": "official-leaderboard",
+          "model_id": "molmoweb2-27b",
+          "method_name": "MolmoWeb2"
+        },
+        {
+          "id": "om2w-google-cua-gemini-2-5",
+          "method": "Google Computer Use",
+          "model": "Gemini 2.5 Computer Use",
+          "score": 69.0,
+          "date": "2025-09-29",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "human_Mind2Web-Online (Google Computer Use)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-computer-use",
+          "method_name": "Google Computer Use"
+        },
+        {
+          "id": "om2w-operator-cua",
+          "method": "Operator",
+          "model": "OpenAI CUA",
+          "score": 61.3,
+          "date": "2025-03-22",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "human_Mind2Web-Online (Operator)",
+          "source_kind": "official-leaderboard",
+          "model_id": "openai-cua",
+          "method_name": "Operator"
+        },
+        {
+          "id": "om2w-act-1-20250814",
+          "method": "ACT-1",
+          "model": "o3 + Claude Sonnet 4",
+          "score": 57.3,
+          "date": "2025-08-23",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "human_Mind2Web-Online (ACT-1-20250814)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "ACT-1"
+        },
+        {
+          "id": "om2w-claude-3-7-cua",
+          "method": "Claude Computer Use 3.7",
+          "model": "Claude 3.7 Sonnet",
+          "score": 56.3,
+          "date": "2025-04-20",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "human_Mind2Web-Online (Claude Computer Use 3.7)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "Claude Computer Use 3.7"
+        },
+        {
+          "id": "om2w-seeact-gpt-4o",
+          "method": "SeeAct",
+          "model": "GPT-4o",
+          "score": 30.7,
+          "date": "2025-03-22",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "human_Mind2Web-Online (SeeAct)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "SeeAct"
+        },
+        {
+          "id": "om2w-browser-use-gpt-4o",
+          "method": "Browser Use",
+          "model": "GPT-4o",
+          "score": 30.0,
+          "date": "2025-03-22",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "human_Mind2Web-Online (Browser Use)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "Browser Use"
+        },
+        {
+          "id": "om2w-claude-3-5-cua",
+          "method": "Claude Computer Use 3.5",
+          "model": "Claude 3.5 Sonnet",
+          "score": 29.0,
+          "date": "2025-03-22",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "human_Mind2Web-Online (Claude Computer Use 3.5)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "Claude Computer Use 3.5"
+        },
+        {
+          "id": "om2w-agent-e-gpt-4o",
+          "method": "Agent-E",
+          "model": "GPT-4o",
+          "score": 28.0,
+          "date": "2025-03-22",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "human_Mind2Web-Online (Agent-E)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "Agent-E"
+        }
+      ]
+    },
+    {
+      "track_id": "official-webjudge-o4-mini-verified",
+      "primary": false,
+      "label": {
+        "zh": "官方 WebJudge (o4-mini · Verified=True) · 成功率（%）",
+        "en": "Official WebJudge (o4-mini · Verified=True) · Success Rate (%)"
+      },
+      "task": "Automated trajectory grading of Online-Mind2Web via WebJudge (o4-mini) over verified submissions.",
+      "split": "Full 300 live tasks (WebJudge o4-mini, Verified=True)",
+      "protocol_version": "osunlp/Online_Mind2Web_Leaderboard auto_o4-mini CSV (2026-12-05)",
+      "metric": {
+        "id": "webjudge-o4mini-sr",
+        "family": "success-rate",
+        "label": "WebJudge (o4-mini) SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "仅收录 Verified=True 的 WebJudge (o4-mini) 自动评测条目。",
+        "en": "Includes only Verified=True entries graded by WebJudge (o4-mini)."
+      },
+      "comparability_notes": {
+        "zh": "自动裁判轨道，不可与人工核验榜或 GPT-6-Luna 裁判混排。",
+        "en": "Automated judge track; do not mix with Human-Verified or GPT-6-Luna tracks."
+      },
+      "entries": [
+        {
+          "id": "om2w-wj-hark",
+          "method": "Hark",
+          "model": "Hark Handoff",
+          "score": 95.3,
+          "date": "2026-08-04",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "auto_o4-mini (Hark, Verified=True)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Hark"
+        },
+        {
+          "id": "om2w-wj-act2-gpt-5-4",
+          "method": "ACT-2",
+          "model": "GPT-5.4",
+          "score": 92.3,
+          "date": "2026-08-04",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "auto_o4-mini (ACT-2, Verified=True)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-4",
+          "method_name": "ACT-2"
+        },
+        {
+          "id": "om2w-wj-navigator-n1-5",
+          "method": "Navigator",
+          "model": "n1.5-latest",
+          "score": 87.9,
+          "date": "2026-06-28",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "auto_o4-mini (Navigator n1.5, Verified=True)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Navigator"
+        },
+        {
+          "id": "om2w-wj-webwright-gpt-5-4",
+          "method": "Webwright",
+          "model": "GPT-5.4",
+          "score": 86.7,
+          "date": "2026-05-04",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "auto_o4-mini (Webwright, Verified=True)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-4",
+          "method_name": "Webwright"
+        },
+        {
+          "id": "om2w-wj-operator",
+          "method": "Operator",
+          "model": "OpenAI CUA",
+          "score": 58.3,
+          "date": "2025-05-11",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "auto_o4-mini (Operator, Verified=True)",
+          "source_kind": "official-leaderboard",
+          "model_id": "openai-cua",
+          "method_name": "Operator"
+        },
+        {
+          "id": "om2w-wj-google-cua",
+          "method": "Google Computer Use",
+          "model": "Gemini 2.5 Computer Use",
+          "score": 57.3,
+          "date": "2025-09-29",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "auto_o4-mini (Google Computer Use, Verified=True)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-computer-use",
+          "method_name": "Google Computer Use"
+        },
+        {
+          "id": "om2w-wj-claude-3-7",
+          "method": "Claude Computer Use 3.7",
+          "model": "Claude 3.7 Sonnet",
+          "score": 47.3,
+          "date": "2025-05-11",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "auto_o4-mini (Claude 3.7, Verified=True)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "Claude Computer Use 3.7"
+        },
+        {
+          "id": "om2w-wj-molmoweb-8b",
+          "method": "MolmoWeb",
+          "model": "MolmoWeb-8B",
+          "score": 36.3,
+          "date": "2026-03-24",
+          "source": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+          "source_locator": "auto_o4-mini (MolmoWeb-8B, Verified=True)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "MolmoWeb"
+        }
+      ]
+    }
+  ]
+}

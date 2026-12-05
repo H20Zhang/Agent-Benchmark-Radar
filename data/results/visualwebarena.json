@@ -1,0 +1,179 @@
+{
+  "benchmark_id": "visualwebarena",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-14",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "主轨道提取自 VisualWebArena 官方 Google Sheet 排行榜（全部 910 题，2026-12-05 核验）；纯像素无 DOM/SoM 轨道与原论文基线对照均清晰标注输入模态。",
+    "en": "Primary track extracts the official VisualWebArena Google Sheet leaderboard across all 910 tasks (verified 2026-12-05); observation modalities (SoM, Caption+DOM, AXTree+Image, Image-only) are transparently labeled."
+  },
+  "tracks": [
+    {
+      "track_id": "official-leaderboard-910-sr",
+      "primary": true,
+      "label": {
+        "zh": "官方排行榜（910 题）· 任务成功率（%）",
+        "en": "Official Leaderboard (910 Tasks) · Success Rate (%)"
+      },
+      "task": "End-to-end visually grounded web task execution across 910 Classifieds, Shopping, and Reddit tasks.",
+      "split": "Full 910 tasks",
+      "protocol_version": "Official VisualWebArena Google Sheet (2026-12-05)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "VisualWebArena 官方排行榜全量 910 题（人类基线 88.7%），系统级对比涵盖 SoM、Caption-DOM 与 AXTree+Image 观测。",
+        "en": "Official VisualWebArena leaderboard over all 910 tasks (human baseline 88.7%); system-level comparison spanning SoM, Caption-DOM, and AXTree+Image inputs."
+      },
+      "comparability_notes": {
+        "zh": "系统级榜单：SGV、WALT、ExACT 等包含推理搜索或验证模块，与单步直接提示基线协议不同。",
+        "en": "System-level board: SGV, WALT, and ExACT incorporate search or verification scaffolds beyond vanilla single-pass prompting."
+      },
+      "entries": [
+        {
+          "id": "sgv-gemini-2-5-flash",
+          "method": "SGV (SoM)",
+          "model": "Gemini 2.5 Flash",
+          "score": 54.0,
+          "date": "2025-07-01",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?gid=2044883967#gid=2044883967",
+          "source_locator": "VisualWebArena sheet (Row 5)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "SGV (SoM)"
+        },
+        {
+          "id": "walt-gpt-5",
+          "method": "WALT (SoM)",
+          "model": "GPT-5",
+          "score": 52.9,
+          "date": "2025-10-01",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?gid=2044883967#gid=2044883967",
+          "source_locator": "VisualWebArena sheet (Row 6)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "WALT (SoM)"
+        },
+        {
+          "id": "webchallenger-glm-4-32b",
+          "method": "WebChallenger (Structured DOM)",
+          "model": "GLM-4-32B",
+          "score": 48.7,
+          "date": "2026-06-01",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?gid=2044883967#gid=2044883967",
+          "source_locator": "VisualWebArena sheet (Row 7)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-4",
+          "method_name": "WebChallenger (Structured DOM)"
+        },
+        {
+          "id": "aworld-gpt-5",
+          "method": "AWorld (SoM+Cap+Img)",
+          "model": "GPT-5",
+          "score": 36.48,
+          "date": "2025-09-01",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?gid=2044883967#gid=2044883967",
+          "source_locator": "VisualWebArena sheet (Row 8)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "AWorld (SoM+Cap+Img)"
+        },
+        {
+          "id": "a3-qwen3-5-9b-vwa",
+          "method": "A3 (AXTree+Img)",
+          "model": "Qwen3.5-9B",
+          "score": 33.7,
+          "date": "2026-04-01",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?gid=2044883967#gid=2044883967",
+          "source_locator": "VisualWebArena sheet (Row 9)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-5-9b",
+          "method_name": "A3 (AXTree+Img)"
+        },
+        {
+          "id": "exact-gpt-4o-rmcts",
+          "method": "ExACT (R-MCTS, SoM)",
+          "model": "GPT-4o",
+          "score": 33.7,
+          "date": "2024-10-01",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?gid=2044883967#gid=2044883967",
+          "source_locator": "VisualWebArena sheet (Row 10)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "ExACT (R-MCTS, SoM)"
+        },
+        {
+          "id": "treesearch-gpt-4o",
+          "method": "Tree Search (SoM)",
+          "model": "GPT-4o",
+          "score": 26.4,
+          "date": "2024-06-20",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?gid=2044883967#gid=2044883967",
+          "source_locator": "VisualWebArena sheet (Row 11)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "Tree Search (SoM)"
+        },
+        {
+          "id": "webdreamer-gpt-4o",
+          "method": "WebDreamer (SoM)",
+          "model": "GPT-4o",
+          "score": 23.6,
+          "date": "2024-11-01",
+          "source": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?gid=2044883967#gid=2044883967",
+          "source_locator": "VisualWebArena sheet (Row 12)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "WebDreamer (SoM)"
+        },
+        {
+          "id": "vwa-gpt-4o-som",
+          "method": "VisualWebArena SoM",
+          "model": "GPT-4o",
+          "score": 19.78,
+          "date": "2024-06-01",
+          "source": "https://arxiv.org/html/2401.13649",
+          "source_locator": "Table 5",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "VisualWebArena SoM"
+        },
+        {
+          "id": "vwa-gpt-4v-som",
+          "method": "VisualWebArena SoM",
+          "model": "GPT-4V",
+          "score": 16.37,
+          "date": "2024-01-24",
+          "source": "https://arxiv.org/html/2401.13649",
+          "source_locator": "Table 3",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4v",
+          "method_name": "VisualWebArena SoM"
+        },
+        {
+          "id": "vwa-gpt-4-text",
+          "method": "Text-only AXTree",
+          "model": "GPT-4",
+          "score": 7.25,
+          "date": "2024-01-24",
+          "source": "https://arxiv.org/html/2401.13649",
+          "source_locator": "Table 3",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4",
+          "method_name": "Text-only AXTree"
+        }
+      ]
+    }
+  ]
+}

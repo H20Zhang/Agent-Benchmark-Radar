@@ -1,0 +1,295 @@
+{
+  "benchmark_id": "os-omni",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-13",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "逐字提取自 OS-Omni v1 论文表 1（300 项任务、纯截图 + 3 步历史窗口、确定性终态评分）。主轨道记录 7 轨道等权 Macro-Avg，次轨道记录 300 题等权 Micro-Avg。",
+    "en": "Extracted verbatim from OS-Omni v1 Table 1 (300 tasks, screenshot-only with 3-step history, deterministic final-state scoring). Primary track records 7-track Macro-Avg; secondary track records 300-task Micro-Avg."
+  },
+  "tracks": [
+    {
+      "track_id": "v1-table1-macro-avg-sr",
+      "primary": true,
+      "label": {
+        "zh": "OS-Omni v1（7 轨道）· Macro-Avg 成功率（%）",
+        "en": "OS-Omni v1 (7 tracks) · Macro-Avg Success Rate (%)"
+      },
+      "task": "Evaluates generalist cross-platform computer-use success averaged equally across Windows, Linux, macOS, iOS, Android, Web, and Cross-Platform workflows.",
+      "split": "OS-Omni v1 (300 tasks: 6×48 single-platform + 12 cross-platform)",
+      "protocol_version": "arXiv:2611.34232v1 · Table 1 (Macro-Avg)",
+      "metric": {
+        "id": "macro-avg-sr",
+        "family": "task-success",
+        "label": "Macro-Avg Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 1（OS-Omni v1）：纯截图观测、3 步历史窗口、单平台 300 步 / 跨设备 300–650 步上限，人类参考 77.3%。",
+        "en": "Table 1 (OS-Omni v1): screenshot-only, 3-step history, 300-step single-platform / 300–650 cross-platform cap; human reference 77.3%."
+      },
+      "comparability_notes": {
+        "zh": "所有模型共享统一截屏协议与终态校验器；人类参考基线（77.3%）不计入模型榜单排序。",
+        "en": "All models share the unified screenshot-only loop and final-state evaluators; human reference (77.3%) is reported separately in the note."
+      },
+      "entries": [
+        {
+          "id": "claude-opus-5-5-macro",
+          "method": "Direct / Base",
+          "model": "Claude Opus 5.5",
+          "score": 68.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Macro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gpt-6-astra-macro",
+          "method": "Direct / Base",
+          "model": "GPT-6-Astra",
+          "score": 66.1,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Macro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gemini-4-argon-macro",
+          "method": "Direct / Base",
+          "model": "Gemini 4 Argon",
+          "score": 58.6,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Macro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-argon",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "deepseek-v4-1-flash-macro",
+          "method": "Direct / Base",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 30.4,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Macro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "glm-5-3-753b-macro",
+          "method": "Direct / Base",
+          "model": "GLM-5.3-753B",
+          "score": 23.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Macro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "kimi-k3-2-8t-macro",
+          "method": "Direct / Base",
+          "model": "Kimi K3 2.8T",
+          "score": 22.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Macro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen-3-8-max-macro",
+          "method": "Direct / Base",
+          "model": "Qwen 3.8 Max",
+          "score": 13.1,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Macro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-max",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen-3-8-27b-macro",
+          "method": "Direct / Base",
+          "model": "Qwen 3.8 27B",
+          "score": 1.2,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Macro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen-3-8-9b-macro",
+          "method": "Direct / Base",
+          "model": "Qwen 3.8 9B",
+          "score": 0.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Macro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-9b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "v1-table1-micro-avg-sr",
+      "primary": false,
+      "label": {
+        "zh": "OS-Omni v1（300 题）· Micro-Avg 成功率（%）",
+        "en": "OS-Omni v1 (300 tasks) · Micro-Avg Success Rate (%)"
+      },
+      "task": "Task-weighted overall success rate across all 300 OS-Omni v1 instances.",
+      "split": "OS-Omni v1 (300 tasks, task-weighted)",
+      "protocol_version": "arXiv:2611.34232v1 · Table 1 (Micro-Avg)",
+      "metric": {
+        "id": "micro-avg-sr",
+        "family": "task-success",
+        "label": "Micro-Avg Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 1（OS-Omni v1 Micro-Avg，人类参考 76.5%）。",
+        "en": "Table 1 (OS-Omni v1 Micro-Avg; human reference 76.5%)."
+      },
+      "comparability_notes": {
+        "zh": "按 300 题等权计算，跨平台 12 题权重显著低于 Macro-Avg。",
+        "en": "Equal-task weighting across 300 instances; down-weights the 12 cross-platform tasks relative to Macro-Avg."
+      },
+      "entries": [
+        {
+          "id": "gpt-6-astra-micro",
+          "method": "Direct / Base",
+          "model": "GPT-6-Astra",
+          "score": 67.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Micro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "claude-opus-5-5-micro",
+          "method": "Direct / Base",
+          "model": "Claude Opus 5.5",
+          "score": 66.7,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Micro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gemini-4-argon-micro",
+          "method": "Direct / Base",
+          "model": "Gemini 4 Argon",
+          "score": 59.7,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Micro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-argon",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "deepseek-v4-1-flash-micro",
+          "method": "Direct / Base",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 30.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Micro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "glm-5-3-753b-micro",
+          "method": "Direct / Base",
+          "model": "GLM-5.3-753B",
+          "score": 24.3,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Micro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "kimi-k3-2-8t-micro",
+          "method": "Direct / Base",
+          "model": "Kimi K3 2.8T",
+          "score": 21.7,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Micro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen-3-8-max-micro",
+          "method": "Direct / Base",
+          "model": "Qwen 3.8 Max",
+          "score": 11.7,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Micro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-max",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen-3-8-27b-micro",
+          "method": "Direct / Base",
+          "model": "Qwen 3.8 27B",
+          "score": 1.3,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Micro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen-3-8-9b-micro",
+          "method": "Direct / Base",
+          "model": "Qwen 3.8 9B",
+          "score": 0.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34232v1",
+          "source_locator": "Table 1 (Micro-Avg)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-9b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    }
+  ]
+}

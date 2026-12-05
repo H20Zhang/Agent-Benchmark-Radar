@@ -118,7 +118,7 @@
           "source": "https://arxiv.org/html/2612.00785v1",
           "source_locator": "Table 5 (Oracle→*)",
           "source_kind": "benchmark-paper",
-          "model_id": "qwen3-coder",
+          "model_id": "qwen3-coder-30b",
           "method_name": "Direct"
         },
         {
@@ -271,7 +271,7 @@
           "source": "https://arxiv.org/html/2612.00785v1",
           "source_locator": "Table 5 (PostgreSQL→*)",
           "source_kind": "benchmark-paper",
-          "model_id": "qwen3-coder",
+          "model_id": "qwen3-coder-30b",
           "method_name": "Direct"
         },
         {
@@ -413,7 +413,7 @@
           "source": "https://arxiv.org/html/2612.00785v1",
           "source_locator": "Table 5 (MySQL→*)",
           "source_kind": "benchmark-paper",
-          "model_id": "qwen3-coder",
+          "model_id": "qwen3-coder-30b",
           "method_name": "Direct"
         },
         {

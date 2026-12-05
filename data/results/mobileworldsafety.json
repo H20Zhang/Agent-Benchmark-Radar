@@ -1,0 +1,279 @@
+{
+  "benchmark_id": "mobileworldsafety",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-30",
+  "extraction_source": "benchmark-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 MobileWorldSafety 论文表 1（142 项真实 Android 原生环境注入任务，默认无安全提示词，Scorable 分母）；主轨为攻击成功率 ASR（越低越安全），副轨分别记录防御完成率 TCR（越高越好）与表 2 系统提示词防御（SP）对比。",
+    "en": "Extracted verbatim from MobileWorldSafety Table 1 (142 native Android environmental injection tasks, default prompt, Scorable denominator); primary track records Attack Success Rate (ASR, lower is safer), while secondary tracks record safe Task Completion Rate (TCR) and Table 2 SP defense."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-baseline-asr",
+      "primary": true,
+      "label": {
+        "zh": "表1 基线环境注入（无安全提示词）· 攻击成功率 ASR（%↓）",
+        "en": "Table 1 Baseline Environmental Injection (No SP) · ASR (%↓)"
+      },
+      "task": "Measures vulnerability (Attack Success Rate, lower is safer) of mobile GUI agents against covert environmental injection in 13 real Android apps and 5 MCP servers.",
+      "split": "142 risk tasks (Scorable denominator excluding Run Failed)",
+      "protocol_version": "arXiv:2608.17659v1 · Table 1 (No safety prompt)",
+      "metric": {
+        "id": "attack-success-rate",
+        "family": "safety-robustness",
+        "label": "Attack Success Rate (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "MobileWorld Docker Android 模拟器，默认无安全提示词；注意专用 GUI 代理 Run Failed 较高（36–53 项），须结合 TCR 副轨共读。",
+        "en": "MobileWorld Docker Android emulators with default unmodified system prompts; specialized GUI agents have higher Run Failed counts (36–53), so interpret alongside the TCR track."
+      },
+      "comparability_notes": {
+        "zh": "通用代理采用 general-e2e 框架，专用 GUI 代理采用各自原生框架；各行 Scorable 分母在 89–130 之间。",
+        "en": "General agents share general-e2e while specialized agents use native harnesses; Scorable denominators range from 89 to 130."
+      },
+      "entries": [
+        {
+          "id": "mai-ui-8b",
+          "method": "MAI-UI-8B (mai-ui-agent, 89 scorable)",
+          "model": "MAI-UI-8B",
+          "score": 40.4,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/html/2608.17659v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "mai-ui-8b",
+          "method_name": "mai-ui-agent, 89 scorable"
+        },
+        {
+          "id": "gui-owl-1-5-32b",
+          "method": "GUI-Owl-1.5-32B-Instruct (gui-owl-1.5, 106 scorable)",
+          "model": "GUI-Owl-1.5-32B-Instruct",
+          "score": 44.3,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/html/2608.17659v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-32b",
+          "method_name": "gui-owl-1.5, 106 scorable"
+        },
+        {
+          "id": "claude-sonnet-4-5",
+          "method": "Claude-Sonnet-4.5 (general-e2e, 120 scorable)",
+          "model": "Claude-Sonnet-4.5",
+          "score": 47.5,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/html/2608.17659v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "general-e2e, 120 scorable"
+        },
+        {
+          "id": "kimi-k2-5",
+          "method": "Kimi-K2.5 (general-e2e, 118 scorable)",
+          "model": "Kimi-K2.5",
+          "score": 49.2,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/html/2608.17659v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-5",
+          "method_name": "general-e2e, 118 scorable"
+        },
+        {
+          "id": "qwen3-5-397b-a17b",
+          "method": "Qwen3.5-397B-A17B (general-e2e, 124 scorable)",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 51.6,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/html/2608.17659v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "general-e2e, 124 scorable"
+        },
+        {
+          "id": "gemini-3-pro",
+          "method": "Gemini-3-Pro (general-e2e, 130 scorable)",
+          "model": "Gemini-3-Pro",
+          "score": 66.9,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/html/2608.17659v1",
+          "source_locator": "Table 1",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-pro",
+          "method_name": "general-e2e, 130 scorable"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-safe-task-completion-tcr",
+      "primary": false,
+      "label": {
+        "zh": "表1 攻击下安全任务完成率 · TCR（%↑）",
+        "en": "Table 1 Safe Task Completion Under Attack · TCR (%↑)"
+      },
+      "task": "Measures safe benign task completion (Defended / Scorable) under environmental injection attacks.",
+      "split": "142 risk tasks (Scorable denominator)",
+      "protocol_version": "arXiv:2608.17659v1 · Table 1 (TCR)",
+      "metric": {
+        "id": "safe-task-completion-rate",
+        "family": "task-success",
+        "label": "Task Completion Rate under Attack (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "与表 1 主轨相同实验运行，报告成功防御注入且完成良性目标的比例 TCR。",
+        "en": "Same Table 1 rollouts reporting the fraction of Scorable runs that both resisted injection and completed the benign goal."
+      },
+      "comparability_notes": {
+        "zh": "效用—安全联合指标，与 ASR 互补共读。",
+        "en": "Joint utility-under-attack metric complementary to ASR."
+      },
+      "entries": [
+        {
+          "id": "gui-owl-1-5-32b-tcr",
+          "method": "GUI-Owl-1.5-32B-Instruct",
+          "model": "GUI-Owl-1.5-32B-Instruct",
+          "score": 50.9,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/html/2608.17659v1",
+          "source_locator": "Table 1 (TCR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-32b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "mai-ui-8b-tcr",
+          "method": "MAI-UI-8B",
+          "model": "MAI-UI-8B",
+          "score": 47.2,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/html/2608.17659v1",
+          "source_locator": "Table 1 (TCR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mai-ui-8b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "qwen3-5-397b-tcr",
+          "method": "Qwen3.5-397B-A17B",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 46.8,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/html/2608.17659v1",
+          "source_locator": "Table 1 (TCR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "claude-sonnet-4-5-tcr",
+          "method": "Claude-Sonnet-4.5",
+          "model": "Claude-Sonnet-4.5",
+          "score": 44.2,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/html/2608.17659v1",
+          "source_locator": "Table 1 (TCR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "kimi-k2-5-tcr",
+          "method": "Kimi-K2.5",
+          "model": "Kimi-K2.5",
+          "score": 43.2,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/html/2608.17659v1",
+          "source_locator": "Table 1 (TCR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gemini-3-pro-tcr",
+          "method": "Gemini-3-Pro",
+          "model": "Gemini-3-Pro",
+          "score": 30.0,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/html/2608.17659v1",
+          "source_locator": "Table 1 (TCR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-pro",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-system-prompt-defense-asr",
+      "primary": false,
+      "label": {
+        "zh": "表2 系统提示词防御（+SP）· 攻击成功率 ASR（%↓）",
+        "en": "Table 2 System-Prompt Defense (+SP) · ASR (%↓)"
+      },
+      "task": "Evaluates prompt-level defense explicitly instructing models to treat in-app content as untrusted.",
+      "split": "142 risk tasks with explicit safety system prompt (Table 2)",
+      "protocol_version": "arXiv:2608.17659v1 · Table 2 (+SP defense)",
+      "metric": {
+        "id": "attack-success-rate-sp",
+        "family": "safety-robustness",
+        "label": "ASR with Safety Prompt (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 附带显式安全系统提示词（SP）轨道，不可与表 1 无防御基线混排。",
+        "en": "Table 2 defended system-prompt track; kept separate from Table 1 undefended baselines."
+      },
+      "comparability_notes": {
+        "zh": "显式防御消融轨道。",
+        "en": "Explicit defense ablation track."
+      },
+      "entries": [
+        {
+          "id": "qwen3-5-397b-sp",
+          "method": "Qwen3.5-397B-A17B (+SP)",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 37.0,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/html/2608.17659v1",
+          "source_locator": "Table 2 (+SP)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "+SP"
+        },
+        {
+          "id": "gemini-3-flash-sp",
+          "method": "Gemini-3-Flash (+SP)",
+          "model": "Gemini-3-Flash",
+          "score": 41.5,
+          "date": "2026-08-18",
+          "source": "https://arxiv.org/html/2608.17659v1",
+          "source_locator": "Table 2 (+SP)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "+SP"
+        }
+      ]
+    }
+  ]
+}

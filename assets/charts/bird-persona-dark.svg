@@ -39,7 +39,7 @@
     <text x="18" y="173" fill="#94A3B8" font-weight="600">Zero-Shot SQL (Pooled)<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · GPT-5-mini</tspan></text>
     <text x="18" y="203" fill="#94A3B8" font-weight="600">Zero-Shot SQL (Pooled)<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · Qwen3-14B</tspan></text>
     <text x="18" y="233" fill="#94A3B8" font-weight="600">Zero-Shot SQL (Pooled)<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · Qwen3-8B</tspan></text>
-    <text x="18" y="263" fill="#94A3B8" font-weight="600">Zero-Shot SQL (Pooled)<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · Qwen3-Coder</tspan></text>
+    <text x="18" y="263" fill="#94A3B8" font-weight="600">Zero-Shot SQL (Pooled)<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · Qwen3-Coder-30…</tspan></text>
     <text x="18" y="293" fill="#94A3B8" font-weight="600">Zero-Shot SQL (Pooled)<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · Gemma 4 26B A4B</tspan></text>
     <text x="18" y="323" fill="#94A3B8" font-weight="600">Zero-Shot SQL (Pooled)<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · GLM-4</tspan></text>
   </g>

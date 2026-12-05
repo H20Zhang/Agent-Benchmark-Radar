@@ -1,0 +1,167 @@
+{
+  "benchmark_id": "frontiercowork",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-02",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 FrontierCowork 原文表 2（全部 120 项任务六大领域等权均分，0–100，最高推理强度单次运行）；注意 GPT-6.2 Astra 使用 Codex 框架而其余九模型使用 Claude Code，属系统级对比。",
+    "en": "Extracted verbatim from FrontierCowork Table 2 (120 tasks, equal-weight six-domain mean 0–100, maximum reasoning effort, single run); system-level comparison because GPT-6.2 Astra uses Codex while the other nine models use Claude Code."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-6-domain-mean",
+      "primary": true,
+      "label": {
+        "zh": "全集六大领域等权均分 · Overall（0–100）",
+        "en": "Full 120-Task Equal-Weight Mean · Overall (0–100)"
+      },
+      "task": "Evaluates real-world professional coworking across 120 tasks spanning Office, Communication, Research, Engineering, Business operations, and Media design.",
+      "split": "Full test set (120 tasks, 6 domains equal-weight)",
+      "protocol_version": "arXiv:2611.41685v1 · Table 2",
+      "metric": {
+        "id": "overall-score-100",
+        "family": "task-success",
+        "label": "Overall Score (0–100)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：Harbor 隔离容器、各系统最高推理强度、单次运行；GPT-6.2 Astra 运行于 Codex，其余 9 模型运行于 Claude Code。",
+        "en": "Table 2: Harbor containers, highest reasoning effort per model, 1 run per task; GPT-6.2 Astra runs in Codex while the other 9 run in Claude Code."
+      },
+      "comparability_notes": {
+        "zh": "系统级评测（模型与框架耦合）；按相同 120 题与验证器对比。",
+        "en": "System-level evaluation coupling model and harness on identical 120 tasks and verifiers."
+      },
+      "entries": [
+        {
+          "id": "codex-gpt-6-2-astra",
+          "method": "Codex",
+          "model": "GPT-6.2 Astra",
+          "score": 58.2,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41685v1",
+          "source_locator": "arXiv:2611.41685v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex"
+        },
+        {
+          "id": "claude-code-opus-5-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 49.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41685v1",
+          "source_locator": "arXiv:2611.41685v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-fable-5-1",
+          "method": "Claude Code",
+          "model": "Claude Fable 5.1",
+          "score": 44.9,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41685v1",
+          "source_locator": "arXiv:2611.41685v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-sonnet-5-5",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 5.5",
+          "score": 41.8,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41685v1",
+          "source_locator": "arXiv:2611.41685v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-deepseek-v4-1-flash",
+          "method": "Claude Code",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 39.7,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41685v1",
+          "source_locator": "arXiv:2611.41685v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-tencent-hy4",
+          "method": "Claude Code",
+          "model": "Tencent Hy4",
+          "score": 30.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41685v1",
+          "source_locator": "arXiv:2611.41685v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "hy4",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-kimi-k3-1-pro",
+          "method": "Claude Code",
+          "model": "Kimi K3.1 Pro",
+          "score": 30.2,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41685v1",
+          "source_locator": "arXiv:2611.41685v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-glm-5-3-flash",
+          "method": "Claude Code",
+          "model": "GLM-5.3 Flash",
+          "score": 27.6,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41685v1",
+          "source_locator": "arXiv:2611.41685v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-doubao-seed-evolving",
+          "method": "Claude Code",
+          "model": "Doubao Seed Evolving",
+          "score": 25.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41685v1",
+          "source_locator": "arXiv:2611.41685v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": "doubao-seed-evolving",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-qwen3-8-max",
+          "method": "Claude Code",
+          "model": "Qwen3.8 Max",
+          "score": 18.1,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41685v1",
+          "source_locator": "arXiv:2611.41685v1 · Table 2",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Claude Code"
+        }
+      ]
+    }
+  ]
+}

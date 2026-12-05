@@ -1,0 +1,523 @@
+{
+  "benchmark_id": "swe-bench-pro",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-15",
+  "extraction_source": "scale-official-leaderboard-json",
+  "comparability_notes": {
+    "zh": "严格按 Scale 官网 scale.com/leaderboard/swe_bench_pro_public 脚注（*Run with mini-swe-agent harness）与公开/商业分集拆为四条纯净轨道：主轨道为与论文表 1 完全同协议的 Public (N=731, SWE-Agent)（15 款模型，最高 45.89%）；2026 年新增的 Public mini-swe-agent (*，最高 61.5%)、Commercial SWE-Agent（最高 27.74%）与 Commercial mini-swe-agent (*，最高 51.5%) 分别独立建轨，杜绝跨脚手架混排。",
+    "en": "Strictly partitioned per Scale's official footnote (*Run with mini-swe-agent harness) and dataset split into four clean tracks: primary track captures Public (N=731, unified SWE-Agent, 15 models, SOTA 45.89%); 2026 Public mini-swe-agent (*, up to 61.5%), Commercial SWE-Agent (up to 27.74%), and Commercial mini-swe-agent (*, up to 51.5%) sit on separate secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "swebench-pro-public-swe-agent",
+      "primary": true,
+      "label": {
+        "zh": "Public 公开集（731 题，统一 SWE-Agent 脚手架）· 解决率（%）",
+        "en": "Public Set (731 tasks, Unified SWE-Agent Harness) · % Resolved"
+      },
+      "task": "Long-horizon multi-file enterprise issue resolution on 731 public GPL-repo tasks under Scale's unified SWE-Agent harness.",
+      "split": "Public Set (731 tasks across 11 GPL repos, SWE-Agent harness)",
+      "protocol_version": "scale.com/leaderboard/swe_bench_pro_public (SWE-Agent)",
+      "metric": {
+        "id": "pro-public-swe-agent-resolved",
+        "family": "task-success",
+        "label": "Public % Resolved (SWE-Agent)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Scale 官方 Public 榜单（731 题，非星号条目，统一 SWE-Agent 脚手架，提供人工补全 Problem Statement + Requirements + Interface）。",
+        "en": "Official Scale Public leaderboard (731 tasks, unstarred entries evaluated under the unified SWE-Agent harness with augmented Problem Statement, Requirements, and Interface)."
+      },
+      "entries": [
+        {
+          "id": "sbp-pub-opus45",
+          "method": "SWE-Agent + Claude Opus 4.5",
+          "model": "Claude Opus 4.5",
+          "score": 45.89,
+          "date": "2025-12-11",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (SWE-Agent, ±3.6%)",
+          "model_id": "claude-opus-4-5",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pub-sonnet45",
+          "method": "SWE-Agent + Claude 4.5 Sonnet",
+          "model": "Claude 4.5 Sonnet",
+          "score": 43.6,
+          "date": "2025-09-19",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (SWE-Agent, ±3.6%)",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pub-gem3pro",
+          "method": "SWE-Agent + Gemini 3 Pro Preview",
+          "model": "Gemini 3 Pro",
+          "score": 43.3,
+          "date": "2025-11-26",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (SWE-Agent, ±3.6%)",
+          "model_id": "gemini-3-pro",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pub-sonnet4",
+          "method": "SWE-Agent + Claude 4 Sonnet",
+          "model": "Claude 4 Sonnet",
+          "score": 42.7,
+          "date": "2025-09-19",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (SWE-Agent, ±3.59%)",
+          "model_id": "claude-sonnet-4",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pub-gpt5-high",
+          "method": "SWE-Agent + GPT-5 (High)",
+          "model": "GPT-5",
+          "score": 41.78,
+          "date": "2025-11-26",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (SWE-Agent, ±3.49%)",
+          "model_id": "gpt-5",
+          "method_name": "SWE-Agent + (High)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pub-gpt52-codex",
+          "method": "SWE-Agent + GPT-5.2-Codex",
+          "model": "GPT-5.2-Codex",
+          "score": 41.04,
+          "date": "2026-01-27",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (SWE-Agent, ±3.57%)",
+          "model_id": "gpt-5-2-codex",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pub-haiku45",
+          "method": "SWE-Agent + Claude 4.5 Haiku",
+          "model": "Claude 4.5 Haiku",
+          "score": 39.45,
+          "date": "2025-09-19",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (SWE-Agent, ±3.55%)",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pub-qwen3coder",
+          "method": "SWE-Agent + Qwen3-Coder-480B-A35B",
+          "model": "Qwen3-Coder-480B-A35B",
+          "score": 38.7,
+          "date": "2026-01-27",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (SWE-Agent, ±3.55%)",
+          "model_id": "qwen3-coder",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pub-minimax21",
+          "method": "SWE-Agent + MiniMax M2.1",
+          "model": "MiniMax M2.1",
+          "score": 36.81,
+          "date": "2026-01-12",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (SWE-Agent, ±3.55%)",
+          "model_id": "minimax-m2-1",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pub-gem3flash",
+          "method": "SWE-Agent + Gemini 3 Flash",
+          "model": "Gemini 3 Flash",
+          "score": 34.63,
+          "date": "2026-01-12",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (SWE-Agent, ±3.55%)",
+          "model_id": "gemini-3-flash",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pub-gpt52",
+          "method": "SWE-Agent + GPT-5.2",
+          "model": "GPT-5.2",
+          "score": 29.94,
+          "date": "2026-01-27",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (SWE-Agent, ±2.15%)",
+          "model_id": "gpt-5-2",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pub-kimi-k2",
+          "method": "SWE-Agent + Kimi-K2",
+          "model": "Kimi-K2",
+          "score": 27.67,
+          "date": "2025-09-19",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (SWE-Agent, ±3.25%)",
+          "model_id": "kimi-k2",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pub-qwen3-235b",
+          "method": "SWE-Agent + Qwen3-235B-A22B",
+          "model": "Qwen3-235B-A22B",
+          "score": 21.41,
+          "date": "2026-01-27",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (SWE-Agent, ±2.25%)",
+          "model_id": "qwen3-235b-a22b",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pub-gptoss120b",
+          "method": "SWE-Agent + GPT-OSS-120B",
+          "model": "GPT-OSS-120B",
+          "score": 16.2,
+          "date": "2026-01-27",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (SWE-Agent, ±2.67%)",
+          "model_id": "gpt-oss-120b",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pub-dsv32",
+          "method": "SWE-Agent + DeepSeek-V3.2",
+          "model": "DeepSeek-V3.2",
+          "score": 15.56,
+          "date": "2026-01-27",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (SWE-Agent, ±2.63%)",
+          "model_id": "deepseek-v3-2",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "swebench-pro-public-mini-swe-agent",
+      "primary": false,
+      "label": {
+        "zh": "Public 公开集（731 题，mini-swe-agent* 新脚手架）· 解决率（%）",
+        "en": "Public Set (731 tasks, mini-swe-agent* Harness) · % Resolved"
+      },
+      "task": "2026 Scale leaderboard Public Set (N=731) submissions run with the mini-swe-agent harness (*).",
+      "split": "Public Set (731 tasks, mini-swe-agent* harness)",
+      "protocol_version": "scale.com/leaderboard/swe_bench_pro_public (mini-swe-agent*)",
+      "metric": {
+        "id": "pro-public-mini-resolved",
+        "family": "task-success",
+        "label": "Public % Resolved (mini-swe-agent*)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "sbp-pubm-musespark11",
+          "method": "mini-swe-agent + Muse Spark 1.1",
+          "model": "Muse Spark 1.1",
+          "score": 61.5,
+          "date": "2026-07-09",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (*mini-swe-agent, ±3.1%)",
+          "model_id": "muse-spark-1-1",
+          "method_name": "mini-swe-agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pubm-gpt54",
+          "method": "mini-swe-agent + GPT-5.4 (xHigh)",
+          "model": "GPT-5.4",
+          "score": 59.1,
+          "date": "2026-04-08",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (*mini-swe-agent, ±3.56%)",
+          "model_id": "gpt-5-4",
+          "method_name": "mini-swe-agent + (xHigh)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pubm-musespark",
+          "method": "mini-swe-agent + Muse Spark",
+          "model": "Muse Spark",
+          "score": 55.0,
+          "date": "2026-04-08",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (*mini-swe-agent, ±3.6%)",
+          "model_id": "muse-spark",
+          "method_name": "mini-swe-agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pubm-opus46",
+          "method": "mini-swe-agent + Claude Opus 4.6 (thinking)",
+          "model": "Claude Opus 4.6",
+          "score": 51.9,
+          "date": "2026-04-08",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (*mini-swe-agent, ±3.61%)",
+          "model_id": "claude-opus-4-6",
+          "method_name": "mini-swe-agent + (thinking)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-pubm-gem31pro",
+          "method": "mini-swe-agent + Gemini 3.1 Pro (thinking)",
+          "model": "Gemini 3.1 Pro",
+          "score": 46.1,
+          "date": "2026-04-08",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Public Set (*mini-swe-agent, ±3.6%)",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "mini-swe-agent + (thinking)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "swebench-pro-commercial-swe-agent",
+      "primary": false,
+      "label": {
+        "zh": "Commercial 商业私有集（276 题，SWE-Agent）· 解决率（%）",
+        "en": "Commercial Private Set (276 tasks, SWE-Agent) · % Resolved"
+      },
+      "task": "Closed proprietary startup codebase evaluation (276 tasks across 18 startup repos, SWE-Agent harness).",
+      "split": "Commercial Private Set (276 tasks, SWE-Agent harness)",
+      "protocol_version": "scale.com/leaderboard/swe_bench_pro_public (Private / SWE-Agent)",
+      "metric": {
+        "id": "pro-commercial-swe-agent-resolved",
+        "family": "task-success",
+        "label": "Commercial % Resolved (SWE-Agent)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "sbp-com-gpt52-codex",
+          "method": "SWE-Agent + GPT-5.2-Codex",
+          "model": "GPT-5.2-Codex",
+          "score": 27.74,
+          "date": "2026-01-12",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Private Set (SWE-Agent, ±5.09%)",
+          "model_id": "gpt-5-2-codex",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-com-gpt52",
+          "method": "SWE-Agent + GPT-5.2",
+          "model": "GPT-5.2",
+          "score": 23.81,
+          "date": "2026-01-12",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Private Set (SWE-Agent, ±5.09%)",
+          "model_id": "gpt-5-2",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-com-opus45",
+          "method": "SWE-Agent + Claude Opus 4.5",
+          "model": "Claude Opus 4.5",
+          "score": 23.44,
+          "date": "2026-01-12",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Private Set (SWE-Agent, ±5.07%)",
+          "model_id": "claude-opus-4-5",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-com-gem3pro",
+          "method": "SWE-Agent + Gemini 3 Pro",
+          "model": "Gemini 3 Pro",
+          "score": 17.95,
+          "date": "2025-09-19",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Private Set (SWE-Agent, ±4.78%)",
+          "model_id": "gemini-3-pro",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-com-opus41",
+          "method": "SWE-Agent + Claude Opus 4.1",
+          "model": "Claude Opus 4.1",
+          "score": 17.75,
+          "date": "2025-09-19",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Private Set (SWE-Agent, ±4.51%)",
+          "model_id": "claude-opus-4-1",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-com-gpt5",
+          "method": "SWE-Agent + GPT-5",
+          "model": "GPT-5",
+          "score": 14.86,
+          "date": "2025-09-19",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Private Set (SWE-Agent, ±4.2%)",
+          "model_id": "gpt-5",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-com-gem25pro",
+          "method": "SWE-Agent + Gemini 2.5 Pro",
+          "model": "Gemini 2.5 Pro",
+          "score": 10.14,
+          "date": "2025-09-19",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Private Set (SWE-Agent, ±3.56%)",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-com-sonnet4",
+          "method": "SWE-Agent + Claude 4 Sonnet",
+          "model": "Claude 4 Sonnet",
+          "score": 9.06,
+          "date": "2025-09-19",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Private Set (SWE-Agent, ±3.39%)",
+          "model_id": "claude-sonnet-4",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-com-gpt4o",
+          "method": "SWE-Agent + GPT-4o",
+          "model": "GPT-4o",
+          "score": 3.62,
+          "date": "2025-09-19",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Private Set (SWE-Agent, ±2.2%)",
+          "model_id": "gpt-4o",
+          "method_name": "SWE-Agent",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "swebench-pro-commercial-mini-swe-agent",
+      "primary": false,
+      "label": {
+        "zh": "Commercial 商业私有集（276 题，mini-swe-agent*）· 解决率（%）",
+        "en": "Commercial Private Set (276 tasks, mini-swe-agent*) · % Resolved"
+      },
+      "task": "Closed proprietary startup codebase evaluation (276 tasks) under Scale's 2026 mini-swe-agent* harness.",
+      "split": "Commercial Private Set (276 tasks, mini-swe-agent* harness)",
+      "protocol_version": "scale.com/leaderboard/swe_bench_pro_public (Private / mini-swe-agent*)",
+      "metric": {
+        "id": "pro-commercial-mini-resolved",
+        "family": "task-success",
+        "label": "Commercial % Resolved (mini-swe-agent*)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "sbp-comm-musespark11",
+          "method": "mini-swe-agent + Muse Spark 1.1",
+          "model": "Muse Spark 1.1",
+          "score": 51.5,
+          "date": "2026-07-09",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Private Set (*mini-swe-agent, ±5.5%)",
+          "model_id": "muse-spark-1-1",
+          "method_name": "mini-swe-agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-comm-opus46",
+          "method": "mini-swe-agent + Claude Opus 4.6 (thinking)",
+          "model": "Claude Opus 4.6",
+          "score": 47.1,
+          "date": "2026-04-08",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Private Set (*mini-swe-agent, ±6.07%)",
+          "model_id": "claude-opus-4-6",
+          "method_name": "mini-swe-agent + (thinking)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-comm-musespark",
+          "method": "mini-swe-agent + Muse Spark",
+          "model": "Muse Spark",
+          "score": 44.7,
+          "date": "2026-04-08",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Private Set (*mini-swe-agent, ±6.05%)",
+          "model_id": "muse-spark",
+          "method_name": "mini-swe-agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-comm-gpt54",
+          "method": "mini-swe-agent + GPT-5.4 (xHigh)",
+          "model": "GPT-5.4",
+          "score": 43.4,
+          "date": "2026-04-08",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Private Set (*mini-swe-agent, ±6.03%)",
+          "model_id": "gpt-5-4",
+          "method_name": "mini-swe-agent + (xHigh)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "sbp-comm-gem31pro",
+          "method": "mini-swe-agent + Gemini 3.1 Pro (thinking)",
+          "model": "Gemini 3.1 Pro",
+          "score": 32.2,
+          "date": "2026-04-08",
+          "source": "https://scale.com/leaderboard/swe_bench_pro_public",
+          "source_locator": "Private Set (*mini-swe-agent, ±5.69%)",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "mini-swe-agent + (thinking)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

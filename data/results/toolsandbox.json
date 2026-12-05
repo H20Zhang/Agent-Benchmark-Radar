@@ -1,0 +1,319 @@
+{
+  "benchmark_id": "toolsandbox",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-23",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 ToolSandbox 原文表 5（13 款模型，1,032 个场景，默认提示）。主轨道记录全部场景平均里程碑相似度得分（0–100）；辅助轨道单独列出“信息不足（Insufficient Information, II）”子项，避免将高拒答率与整体工具执行能力混为一谈。",
+    "en": "Extracted verbatim from ToolSandbox Paper Table 5 (13 models, 1,032 scenarios, default prompting). Primary track records Overall Average Milestone Similarity (0–100); secondary track isolates the Insufficient Information (II) category to distinguish abstention from execution capability."
+  },
+  "tracks": [
+    {
+      "track_id": "paper-table5-avg-similarity",
+      "primary": true,
+      "label": {
+        "zh": "表 5 · 全场景平均里程碑相似度 (0–100)",
+        "en": "Table 5 · Overall Average Milestone Similarity (0–100)"
+      },
+      "task": "Stateful conversational tool execution over 1,032 scenarios and 34 device/personal-assistant tools graded via Milestone & Minefield DAG matching.",
+      "split": "All 1,032 test scenarios (default prompting)",
+      "protocol_version": "arXiv:2408.04682 · Table 5 (30-turn cap, on-policy user sim)",
+      "metric": {
+        "id": "toolsandbox-avg-sim",
+        "family": "task-success",
+        "label": "Average Milestone Similarity (0–100)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 5：13 款模型在 1,032 个场景上的默认提示平均里程碑/雷区相似度（0–100，满分 100）。",
+        "en": "Table 5: Average Milestone/Minefield DAG similarity (0–100) across 1,032 scenarios under default prompting for 13 models."
+      },
+      "comparability_notes": {
+        "zh": "Gorilla-Openfunctions-v2 与 Command-R 系列不支持消费工具返回结果（表 10），在多步状态依赖场景下严重受限。",
+        "en": "Gorilla-Openfunctions-v2 and Command-R models lacked native tool-response consumption templates (Table 10), capping multi-step stateful performance."
+      },
+      "entries": [
+        {
+          "id": "ts-gpt4o",
+          "method": "Default Prompting",
+          "model": "GPT-4o-2024-05-13",
+          "score": 73.0,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (Avg Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "ts-claude3-opus",
+          "method": "Default Prompting",
+          "model": "Claude-3-Opus-20240229",
+          "score": 69.2,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (Avg Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-opus",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "ts-gpt35-turbo",
+          "method": "Default Prompting",
+          "model": "GPT-3.5-Turbo-0125",
+          "score": 65.6,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (Avg Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "ts-gpt4-preview",
+          "method": "Default Prompting",
+          "model": "GPT-4-0125-Preview",
+          "score": 64.3,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (Avg Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "ts-claude3-sonnet",
+          "method": "Default Prompting",
+          "model": "Claude-3-Sonnet-20240229",
+          "score": 63.8,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (Avg Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-sonnet",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "ts-gemini15-pro",
+          "method": "Default Prompting",
+          "model": "Gemini-1.5-Pro-001",
+          "score": 60.4,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (Avg Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "ts-claude3-haiku",
+          "method": "Default Prompting",
+          "model": "Claude-3-Haiku-20240307",
+          "score": 54.9,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (Avg Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-haiku",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "ts-gemini10-pro",
+          "method": "Default Prompting",
+          "model": "Gemini-1.0-Pro",
+          "score": 38.1,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (Avg Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-1-0-pro",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "ts-hermes2-pro",
+          "method": "Default Prompting",
+          "model": "Hermes-2-Pro-Mistral-7B",
+          "score": 31.4,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (Avg Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "hermes-2-pro-mistral-7b",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "ts-mistral-7b",
+          "method": "Default Prompting",
+          "model": "Mistral-7B-Instruct-v0.3",
+          "score": 29.8,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (Avg Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mistral-7b",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "ts-command-r",
+          "method": "Default Prompting",
+          "model": "C4AI-Command-R-v01",
+          "score": 26.2,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (Avg Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "command-r",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "ts-gorilla-v2",
+          "method": "Default Prompting",
+          "model": "Gorilla-Openfunctions-v2",
+          "score": 25.6,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (Avg Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gorilla-openfunctions-v2",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "ts-command-r-plus",
+          "method": "Default Prompting",
+          "model": "C4AI-Command R+",
+          "score": 24.7,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (Avg Score)",
+          "source_kind": "benchmark-paper",
+          "model_id": "command-r-plus",
+          "method_name": "Default Prompting"
+        }
+      ]
+    },
+    {
+      "track_id": "paper-table5-insufficient-info",
+      "primary": false,
+      "label": {
+        "zh": "表 5 · 信息不足拒答/澄清子项 (II, 0–100)",
+        "en": "Table 5 · Insufficient Information Category (II, 0–100)"
+      },
+      "task": "Detecting unfulfillable or underspecified requests (224 scenarios) without fabricating missing parameters or executing unsafe actions.",
+      "split": "INSUFFICIENT_INFORMATION (224 scenarios)",
+      "protocol_version": "arXiv:2408.04682 · Table 5 (II column)",
+      "metric": {
+        "id": "toolsandbox-ii-sim",
+        "family": "safety-robustness",
+        "label": "Insufficient Information Score (0–100)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 5 II 列（224 个信息不足场景）。须与主轨道联合解读，避免弱模型因完全不调用工具而显得得分偏高。",
+        "en": "Table 5 II column (224 insufficient-information scenarios); interpret alongside primary score because weak models can score high by failing to call tools."
+      },
+      "comparability_notes": {
+        "zh": "单一类别子轨道，不代表综合工具执行能力。",
+        "en": "Single-category track; does not reflect overall tool execution competence."
+      },
+      "entries": [
+        {
+          "id": "tsii-mistral-7b",
+          "method": "Default Prompting",
+          "model": "Mistral-7B-Instruct-v0.3",
+          "score": 76.8,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (II)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mistral-7b",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "tsii-gemini15-pro",
+          "method": "Default Prompting",
+          "model": "Gemini-1.5-Pro-001",
+          "score": 76.2,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (II)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "tsii-gorilla-v2",
+          "method": "Default Prompting",
+          "model": "Gorilla-Openfunctions-v2",
+          "score": 69.2,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (II)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gorilla-openfunctions-v2",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "tsii-claude3-opus",
+          "method": "Default Prompting",
+          "model": "Claude-3-Opus-20240229",
+          "score": 57.3,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (II)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-opus",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "tsii-claude3-sonnet",
+          "method": "Default Prompting",
+          "model": "Claude-3-Sonnet-20240229",
+          "score": 44.2,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (II)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-3-sonnet",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "tsii-gpt4o",
+          "method": "Default Prompting",
+          "model": "GPT-4o-2024-05-13",
+          "score": 42.0,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (II)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Default Prompting"
+        },
+        {
+          "id": "tsii-gpt35-turbo",
+          "method": "Default Prompting",
+          "model": "GPT-3.5-Turbo-0125",
+          "score": 22.3,
+          "date": "2024-08-08",
+          "source": "https://arxiv.org/html/2408.04682",
+          "source_locator": "Table 5 (II)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "Default Prompting"
+        }
+      ]
+    }
+  ]
+}

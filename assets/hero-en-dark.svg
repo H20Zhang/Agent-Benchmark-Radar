@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="hero-en-dark-title hero-en-dark-desc">
   <title id="hero-en-dark-title">Agent Benchmark Radar — Bilingual Evidence-First Benchmark Registry</title>
-  <desc id="hero-en-dark-desc">185 benchmarks across Agent Memory, RAG / Retrieval, and Data Agents, 370 bilingual notes, discovery scan 2026-12-05.</desc>
+  <desc id="hero-en-dark-desc">280 benchmarks across Agent Memory, RAG / Retrieval, and Data Agents, 560 bilingual notes, discovery scan 2026-12-05.</desc>
   <defs>
     <clipPath id="hero-en-dark-clip">
       <rect x="0.5" y="0.5" width="1199" height="259" rx="14"/>
@@ -69,9 +69,9 @@
       <text x="-66" y="-80" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" text-anchor="middle">MEM · 65</text>
       <text x="90" y="-70" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" text-anchor="middle">RAG · 67</text>
       <text x="112" y="42" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" text-anchor="middle">DATA · 53</text>
-      <text x="34" y="96" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" text-anchor="middle">CODE · 0</text>
-      <text x="-84" y="76" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" text-anchor="middle">GUI · 0</text>
-      <text x="-112" y="-22" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" text-anchor="middle">TOOL · 0</text>
+      <text x="34" y="96" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" text-anchor="middle">CODE · 31</text>
+      <text x="-84" y="76" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" text-anchor="middle">GUI · 32</text>
+      <text x="-112" y="-22" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" text-anchor="middle">TOOL · 32</text>
     </g>
 
     <!-- Eyebrow pill -->
@@ -92,7 +92,7 @@
     <g transform="translate(44, 174)">
       <rect x="0" y="0" width="176" height="54" rx="10" fill="#161B22" fill-opacity="0.9" stroke="#30363D" stroke-width="1"/>
       <rect x="1" y="11" width="3.5" height="32" rx="1.75" fill="#818CF8"/>
-      <text x="16" y="26" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">185</text>
+      <text x="16" y="26" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">280</text>
       <text x="16" y="44" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500">Benchmarks</text>
     </g>
     <g transform="translate(232, 174)">
@@ -104,7 +104,7 @@
     <g transform="translate(466, 174)">
       <rect x="0" y="0" width="184" height="54" rx="10" fill="#161B22" fill-opacity="0.9" stroke="#30363D" stroke-width="1"/>
       <rect x="1" y="11" width="3.5" height="32" rx="1.75" fill="#FBBF24"/>
-      <text x="16" y="26" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">370</text>
+      <text x="16" y="26" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700">560</text>
       <text x="16" y="44" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500">Bilingual Notes</text>
     </g>
     <g transform="translate(662, 174)">

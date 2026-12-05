@@ -1,0 +1,416 @@
+{
+  "benchmark_id": "osworld-verified",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "quarterly",
+  "next_sota_check_at": "2027-03-15",
+  "sota_check_override": "quarterly",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "提取自官方 osworld_verified_results.xlsx（361 题 AWS 核验榜，2026-12-05 核验）。主轨道严格限定纯截图 GUI-only（code=No, a11y=No, multi=No, <=100 steps，最高 85.96%）；附加代码/终端动作（code=Yes，最高 90.19%）与多次采样 bBoN（multi=Yes）严格独立置于次级轨道。",
+    "en": "Extracted verbatim from official `osworld_verified_results.xlsx` (361 verified Ubuntu tasks, checked 2026-12-05). Primary track strictly isolates pure-GUI screenshot-only runs (`code=No, a11y=No, multi=No, <=100 steps`, best 85.96%); coding-action (`code=Yes`, best 90.19%) and multi-rollout (`bBoN`) tracks are strictly separated."
+  },
+  "tracks": [
+    {
+      "track_id": "verified-361-pure-gui-screenshot-100s",
+      "primary": true,
+      "label": {
+        "zh": "官方核验榜（纯截图 GUI-only · <=100 步）· 成功率（%）",
+        "en": "Official Verified (Pure GUI Screenshot-only · <=100 Steps) · Success Rate (%)"
+      },
+      "task": "Pure visual desktop computer-use control over 361 audited Ubuntu tasks without accessibility tree, coding actions, or multi-rollout.",
+      "split": "361 verified Ubuntu tasks (code=No, a11y=No, multi=No, <=100 steps)",
+      "protocol_version": "os-world.github.io osworld_verified_results.xlsx (2026-12-05 · pure GUI)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Verified SR (Pure GUI, %)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "OSWorld-Verified 361 题官方核验，纯截图观测（a11y=No）、禁用代码/Bash 外挂（code=No）、单次采样（multi=No）、最大步数 <=100。",
+        "en": "Official OSWorld-Verified 361 tasks: screenshot-only (a11y=No), no coding/bash actions (code=No), single rollout (multi=No), max_steps <= 100."
+      },
+      "comparability_notes": {
+        "zh": "严格纯 GUI 视觉操控可比轨道；含代码动作（最高 90.19%）单独列于次级轨道。",
+        "en": "Strictly pure-GUI visual control track; coding-augmented agents (up to 90.19%) are isolated on the secondary track."
+      },
+      "entries": [
+        {
+          "id": "oswv-claude-fable-5-1m",
+          "method": "Direct (100 steps)",
+          "model": "Claude Fable 5",
+          "score": 85.96,
+          "date": "2026-08-01",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (claude-fable-5[1m], 100s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-fable-5",
+          "method_name": "Direct (100 steps)"
+        },
+        {
+          "id": "oswv-claude-opus-5-1m",
+          "method": "Direct (100 steps)",
+          "model": "Claude Opus 5",
+          "score": 83.39,
+          "date": "2026-08-01",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (claude-opus-5[1m], 100s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5",
+          "method_name": "Direct (100 steps)"
+        },
+        {
+          "id": "oswv-holo3-35b-a3b",
+          "method": "Direct (100 steps)",
+          "model": "Holo3-35B-A3B",
+          "score": 82.56,
+          "date": "2026-04-20",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (Holo3-35B-A3B, 100s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "holo3-35b-a3b",
+          "method_name": "Direct (100 steps)"
+        },
+        {
+          "id": "oswv-muse-spark-1-1",
+          "method": "Direct (100 steps)",
+          "model": "Muse Spark 1.1",
+          "score": 80.67,
+          "date": "2026-07-09",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (Muse Spark 1.1, 100s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "muse-spark-1-1",
+          "method_name": "Direct (100 steps)"
+        },
+        {
+          "id": "oswv-minimax-m3",
+          "method": "Direct (100 steps)",
+          "model": "MiniMax M3",
+          "score": 75.19,
+          "date": "2026-06-08",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (MiniMax M3, 100s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "minimax-m3",
+          "method_name": "Direct (100 steps)"
+        },
+        {
+          "id": "oswv-qwen-3-7-plus",
+          "method": "Direct (100 steps)",
+          "model": "Qwen 3.7 Plus",
+          "score": 73.3,
+          "date": "2026-05-25",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (Qwen 3.7 Plus, 100s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Direct (100 steps)"
+        },
+        {
+          "id": "oswv-kimi-k2-6",
+          "method": "Direct (100 steps)",
+          "model": "Kimi K2.6",
+          "score": 73.06,
+          "date": "2026-04-20",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (Kimi K2.6, 100s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k2-6",
+          "method_name": "Direct (100 steps)"
+        },
+        {
+          "id": "oswv-claude-sonnet-4-6",
+          "method": "Direct (100 steps)",
+          "model": "Claude Sonnet 4.6",
+          "score": 72.11,
+          "date": "2026-03-08",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (claude-sonnet-4-6, 100s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct (100 steps)"
+        },
+        {
+          "id": "oswv-uipath-opus-4-5",
+          "method": "UiPath Screen Agent (100 steps)",
+          "model": "Claude Opus 4.5",
+          "score": 67.14,
+          "date": "2025-12-24",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (UiPath Screen Agent w/ Opus 4.5, 100s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-5",
+          "method_name": "UiPath Screen Agent (100 steps)"
+        },
+        {
+          "id": "oswv-jedi-7b-o3",
+          "method": "Jedi-7B (100 steps)",
+          "model": "o3",
+          "score": 51.0,
+          "date": "2025-07-28",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (Jedi-7B w/ o3, 100s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "o3",
+          "method_name": "Jedi-7B (100 steps)"
+        },
+        {
+          "id": "oswv-agent-s2-gemini-2-5-pro",
+          "method": "Agent S2 (50 steps)",
+          "model": "Gemini 2.5 Pro",
+          "score": 45.76,
+          "date": "2025-07-28",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (agent s2 w/ gemini-2.5-pro, 50s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Agent S2 (50 steps)"
+        },
+        {
+          "id": "oswv-claude-4-sonnet",
+          "method": "Direct (50 steps)",
+          "model": "Claude Sonnet 4",
+          "score": 43.9,
+          "date": "2025-07-28",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (claude-4-sonnet-20250514, 50s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4",
+          "method_name": "Direct (50 steps)"
+        },
+        {
+          "id": "oswv-doubao-1-5-tvp",
+          "method": "Direct (100 steps)",
+          "model": "Doubao-1.5-Thinking-Vision-Pro",
+          "score": 40.0,
+          "date": "2025-07-28",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (doubao-1-5-thinking-vision-pro-250717, 100s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "doubao-1-5-thinking-vision-pro",
+          "method_name": "Direct (100 steps)"
+        },
+        {
+          "id": "oswv-claude-3-7-sonnet",
+          "method": "Direct (50 steps)",
+          "model": "Claude 3.7 Sonnet",
+          "score": 35.8,
+          "date": "2025-07-28",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (claude-3-7-sonnet-20250219, 50s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "Direct (50 steps)"
+        },
+        {
+          "id": "oswv-opencua-32b",
+          "method": "Direct (100 steps)",
+          "model": "OpenCUA-32B",
+          "score": 35.7,
+          "date": "2025-07-28",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (opencua-32b, 100s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "opencua-32b",
+          "method_name": "Direct (100 steps)"
+        },
+        {
+          "id": "oswv-openai-cua",
+          "method": "Direct (100 steps)",
+          "model": "OpenAI CUA",
+          "score": 31.4,
+          "date": "2025-07-28",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (computer-use-preview, 100s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "openai-cua",
+          "method_name": "Direct (100 steps)"
+        },
+        {
+          "id": "oswv-uitars-1-5-7b",
+          "method": "Direct (50 steps)",
+          "model": "UI-TARS-1.5-7B",
+          "score": 29.4,
+          "date": "2025-07-28",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (uitars-1.5-7b, 50s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "ui-tars-1-5-7b",
+          "method_name": "Direct (50 steps)"
+        },
+        {
+          "id": "oswv-o3-direct",
+          "method": "Direct (100 steps)",
+          "model": "o3",
+          "score": 23.0,
+          "date": "2025-07-28",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (o3, 100s, code=No)",
+          "source_kind": "official-leaderboard",
+          "model_id": "o3",
+          "method_name": "Direct (100 steps)"
+        }
+      ]
+    },
+    {
+      "track_id": "verified-361-gui-plus-coding-100s",
+      "primary": false,
+      "label": {
+        "zh": "官方核验榜（截图 + 代码/Bash 动作 · <=100 步）· 成功率（%）",
+        "en": "Official Verified (Screenshot + Coding Action · <=100 Steps) · Success Rate (%)"
+      },
+      "task": "Hybrid GUI screenshot + coding/bash execution agents on 361 verified OSWorld tasks (single rollout).",
+      "split": "361 verified Ubuntu tasks (code=Yes, a11y=No, multi=No, <=100 steps)",
+      "protocol_version": "os-world.github.io osworld_verified_results.xlsx (2026-12-05 · code=Yes)",
+      "metric": {
+        "id": "success-rate",
+        "family": "success-rate",
+        "label": "Verified SR (GUI+Code, %)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "允许附加代码/终端工具执行（code=Yes），单次采样（multi=No），最大步数 <=100。",
+        "en": "Additional coding/bash actions enabled (code=Yes), single rollout (multi=No), max_steps <= 100."
+      },
+      "comparability_notes": {
+        "zh": "混合 GUI+代码动作轨道，不可与纯截图 GUI-only 轨道混排。",
+        "en": "Hybrid GUI+coding track; not directly comparable to pure screenshot GUI-only runs."
+      },
+      "entries": [
+        {
+          "id": "oswv-code-intelligence-indeed",
+          "method": "Intelligence-Indeed Agent (100s)",
+          "model": "Intelligence-Indeed Agent",
+          "score": 90.19,
+          "date": "2026-07-25",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (Intelligence-Indeed Agent, 100s, code=Yes)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Intelligence-Indeed Agent (100s)"
+        },
+        {
+          "id": "oswv-code-pointer-opus-4-7",
+          "method": "Pointer Agent (100s)",
+          "model": "Claude Opus 4.7",
+          "score": 83.64,
+          "date": "2026-05-21",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (Pointer Agent w/ Opus 4.7, 100s, code=Yes)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Pointer Agent (100s)"
+        },
+        {
+          "id": "oswv-code-coasty-cua-v1",
+          "method": "Coasty CUA v1 (100s)",
+          "model": "Coasty CUA v1",
+          "score": 82.81,
+          "date": "2026-07-01",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (Coasty CUA v1, 100s, code=Yes)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Coasty CUA v1 (100s)"
+        },
+        {
+          "id": "oswv-code-pointer-sonnet-4-6",
+          "method": "Pointer Agent (100s)",
+          "model": "Claude Sonnet 4.6",
+          "score": 81.45,
+          "date": "2026-05-21",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (Pointer Agent w/ Sonnet 4.6, 100s, code=Yes)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Pointer Agent (100s)"
+        },
+        {
+          "id": "oswv-code-openapa-gemini-3-1-pro",
+          "method": "OpenAPA (100s)",
+          "model": "Gemini 3.1 Pro",
+          "score": 78.34,
+          "date": "2026-04-17",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (OpenAPA w/ gemini-3.1-pro, 100s, code=Yes)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "OpenAPA (100s)"
+        },
+        {
+          "id": "oswv-code-vlaa-gui-opus-4-5",
+          "method": "VLAA-GUI (100s)",
+          "model": "Claude Opus 4.5",
+          "score": 76.26,
+          "date": "2026-04-20",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (VLAA-GUI w/ Opus 4.5, 100s, code=Yes)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-5",
+          "method_name": "VLAA-GUI (100s)"
+        },
+        {
+          "id": "oswv-code-hippo-opus-4-5",
+          "method": "HIPPO Agent (100s)",
+          "model": "Claude Opus 4.5",
+          "score": 74.48,
+          "date": "2026-02-25",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (HIPPO Agent w/ Opus 4.5, 100s, code=Yes)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-5",
+          "method_name": "HIPPO Agent (100s)"
+        },
+        {
+          "id": "oswv-code-agent-s3-opus-4-5",
+          "method": "Agent S3 bBoN N=1 (100s)",
+          "model": "Claude Opus 4.5",
+          "score": 67.46,
+          "date": "2025-12-11",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (agent s3 w/ Opus 4.5 bBoN N=1, 100s, code=Yes)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Agent S3 bBoN N=1 (100s)"
+        },
+        {
+          "id": "oswv-code-os-symphony-gpt-5",
+          "method": "OS-Symphony (50s)",
+          "model": "GPT-5",
+          "score": 65.77,
+          "date": "2026-01-04",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (OS-Symphony w/ GPT-5, 50s, code=Yes)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "OS-Symphony (50s)"
+        },
+        {
+          "id": "oswv-code-gta1-o3",
+          "method": "GTA1 (100s)",
+          "model": "o3",
+          "score": 53.1,
+          "date": "2025-07-28",
+          "source": "https://os-world.github.io/",
+          "source_locator": "osworld_verified_results.xlsx (GTA1 w/ o3, 100s, code=Yes)",
+          "source_kind": "official-leaderboard",
+          "model_id": "o3",
+          "method_name": "GTA1 (100s)"
+        }
+      ]
+    }
+  ]
+}

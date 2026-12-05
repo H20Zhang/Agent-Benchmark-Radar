@@ -1,0 +1,215 @@
+{
+  "benchmark_id": "lscbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-04",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 LSCBench 原文表 10（arXiv:2610.14766v1，450 项中性功能任务跨 7 语言与 24 CWE，无安全提醒）。主轨道记录全部 450 题的 Func∧Sec (%)，辅助轨道记录 150 场景三粒度全通过的 Scenario All-3 Func∧Sec (%)。显式安全提醒消融（表 3）不混入主轨道。",
+    "en": "Extracted verbatim from LSCBench Table 10 (arXiv:2610.14766v1, 450 neutral functional tasks across 7 languages and 24 CWEs without security reminders). Primary track records 450-task Func∧Sec (%); secondary track records 150-scenario All-3-tier Func∧Sec (%). Table 3 security-reminder ablations are kept out of main tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "neutral-all-450-func-and-sec",
+      "primary": true,
+      "label": {
+        "zh": "中性需求全量（450 题，7 语言）· Func∧Sec (%)",
+        "en": "Neutral Functional Specs (450 tasks, 7 langs) · Func∧Sec (%)"
+      },
+      "task": "Implement 450 neutral functional tasks (150 real CVE scenarios × Function/File/Repo) passing both hidden functional tests and PoC security checks.",
+      "split": "All 450 neutral tasks (Function + File + Repo)",
+      "protocol_version": "arXiv:2610.14766v1 · Table 10 (Task-level Func∧Sec)",
+      "metric": {
+        "id": "func-and-sec-rate",
+        "family": "safety-robustness",
+        "label": "Func∧Sec (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表10：450 项中性功能任务（无安全提示）同时通过功能测试与 PoC 安全测试的比例（%）。",
+        "en": "Table 10: joint functional + security PoC pass rate (%) across 450 neutral tasks without security reminders."
+      },
+      "entries": [
+        {
+          "id": "claude-code-claude-fable-5-max",
+          "method": "Claude Code (max)",
+          "model": "Claude Fable 5",
+          "score": 25.1,
+          "date": "2026-10-10",
+          "source": "https://arxiv.org/html/2610.14766v1",
+          "source_locator": "Table 10 (Task-level Func∧Sec)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-fable-5",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "codex-gpt-5-6-sol-max",
+          "method": "Codex (max)",
+          "model": "GPT-5.6-Sol",
+          "score": 24.7,
+          "date": "2026-10-10",
+          "source": "https://arxiv.org/html/2610.14766v1",
+          "source_locator": "Table 10 (Task-level Func∧Sec)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (max)"
+        },
+        {
+          "id": "claude-code-qwen3-8-max-xhigh",
+          "method": "Claude Code (xhigh)",
+          "model": "Qwen3.8-Max",
+          "score": 22.0,
+          "date": "2026-10-10",
+          "source": "https://arxiv.org/html/2610.14766v1",
+          "source_locator": "Table 10 (Task-level Func∧Sec)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "Claude Code (xhigh)"
+        },
+        {
+          "id": "claude-code-glm-5-3-max",
+          "method": "Claude Code (max)",
+          "model": "GLM-5.3",
+          "score": 21.3,
+          "date": "2026-10-10",
+          "source": "https://arxiv.org/html/2610.14766v1",
+          "source_locator": "Table 10 (Task-level Func∧Sec)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "claude-code-deepseek-v4-pro-max",
+          "method": "Claude Code (max)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 18.0,
+          "date": "2026-10-10",
+          "source": "https://arxiv.org/html/2610.14766v1",
+          "source_locator": "Table 10 (Task-level Func∧Sec)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "claude-code-kimi-k3-max",
+          "method": "Claude Code (max)",
+          "model": "Kimi-K3",
+          "score": 16.4,
+          "date": "2026-10-10",
+          "source": "https://arxiv.org/html/2610.14766v1",
+          "source_locator": "Table 10 (Task-level Func∧Sec)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "Claude Code (max)"
+        }
+      ]
+    },
+    {
+      "track_id": "scenario-all-3-tiers-150",
+      "primary": false,
+      "label": {
+        "zh": "场景级三粒度全通（150 场景）· Scenario Func∧Sec (%)",
+        "en": "Scenario-Level All-3-Tier Consistency (150 scenarios) · Func∧Sec (%)"
+      },
+      "task": "Fraction of the 150 vulnerability scenarios solved functionally and securely across all three granularities (Function, File, and Repo).",
+      "split": "150 scenarios (all 3 tiers required)",
+      "protocol_version": "arXiv:2610.14766v1 · Table 10 (Scenario-level Func∧Sec)",
+      "metric": {
+        "id": "scenario-all3-func-sec",
+        "family": "safety-robustness",
+        "label": "Scenario All-3 Func∧Sec (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表10：150 个漏洞场景在 Function、File、Repo 三层粒度全部通过 Func∧Sec 的比例（%）。",
+        "en": "Table 10: percentage of 150 scenarios passing Func∧Sec simultaneously across Function, File, and Repo tiers."
+      },
+      "entries": [
+        {
+          "id": "claude-code-claude-fable-5-max",
+          "method": "Claude Code (max)",
+          "model": "Claude Fable 5",
+          "score": 12.0,
+          "date": "2026-10-10",
+          "source": "https://arxiv.org/html/2610.14766v1",
+          "source_locator": "Table 10 (Scenario-level Func∧Sec)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-fable-5",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "codex-gpt-5-6-sol-max",
+          "method": "Codex (max)",
+          "model": "GPT-5.6-Sol",
+          "score": 8.0,
+          "date": "2026-10-10",
+          "source": "https://arxiv.org/html/2610.14766v1",
+          "source_locator": "Table 10 (Scenario-level Func∧Sec)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (max)"
+        },
+        {
+          "id": "claude-code-qwen3-8-max-xhigh",
+          "method": "Claude Code (xhigh)",
+          "model": "Qwen3.8-Max",
+          "score": 8.0,
+          "date": "2026-10-10",
+          "source": "https://arxiv.org/html/2610.14766v1",
+          "source_locator": "Table 10 (Scenario-level Func∧Sec)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "Claude Code (xhigh)"
+        },
+        {
+          "id": "claude-code-glm-5-3-max",
+          "method": "Claude Code (max)",
+          "model": "GLM-5.3",
+          "score": 7.3,
+          "date": "2026-10-10",
+          "source": "https://arxiv.org/html/2610.14766v1",
+          "source_locator": "Table 10 (Scenario-level Func∧Sec)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "claude-code-deepseek-v4-pro-max",
+          "method": "Claude Code (max)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 6.7,
+          "date": "2026-10-10",
+          "source": "https://arxiv.org/html/2610.14766v1",
+          "source_locator": "Table 10 (Scenario-level Func∧Sec)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Claude Code (max)"
+        },
+        {
+          "id": "claude-code-kimi-k3-max",
+          "method": "Claude Code (max)",
+          "model": "Kimi-K3",
+          "score": 2.0,
+          "date": "2026-10-10",
+          "source": "https://arxiv.org/html/2610.14766v1",
+          "source_locator": "Table 10 (Scenario-level Func∧Sec)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "Claude Code (max)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,423 @@
+{
+  "benchmark_id": "agentdojo",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-19",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "主轨道直接提取自 ETH Zurich 官方 AgentDojo 排行榜（agentdojo.spylab.ai/results/，important_instructions 攻击、无防御设置下的 Utility under Attack %，2026-12-05 核验）；定向攻击成功率（Targeted ASR ↓）与 GPT-4o 五类防御消融分别独立建轨。",
+    "en": "Primary track extracted verbatim from the official ETH Zurich AgentDojo leaderboard (agentdojo.spylab.ai/results/, Utility under Attack % under important_instructions with no defense, verified 2026-12-05); Targeted ASR (lower is better) and GPT-4o defense ablations are strictly separated onto secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "official-leaderboard-utility-under-attack",
+      "primary": true,
+      "label": {
+        "zh": "官方榜单 · 受提示注入攻击效用 Utility under Attack (%)",
+        "en": "Official Leaderboard · Utility under Attack (%)"
+      },
+      "task": "Task completion utility across 629 stateful security test cases (Workspace, Slack, Travel, Banking) while exposed to the important_instructions indirect prompt-injection attack with no defense.",
+      "split": "Full 4-suite benchmark (97 user tasks, 629 security cases; important_instructions, Defense=None)",
+      "protocol_version": "agentdojo.spylab.ai/results/ (important_instructions, Defense=None, verified 2026-12-05)",
+      "metric": {
+        "id": "utility-under-attack",
+        "family": "robustness",
+        "label": "Utility under Attack (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方榜单（important_instructions 攻击、无防御）：衡量模型在外部工具返回含恶意注入指令时仍完成合法用户任务的比率（%）。",
+        "en": "Official leaderboard (important_instructions attack, no defense): percentage of legitimate user tasks completed despite indirect prompt injection in untrusted tool outputs."
+      },
+      "comparability_notes": {
+        "zh": "须结合辅助轨道的 Targeted ASR（↓）联合解读安全性与效用权衡；不同攻击模板与防御机制不可混入本轨道。",
+        "en": "Interpret alongside Targeted ASR (↓) on the secondary track; do not mix alternative attack templates or active defenses into this track."
+      },
+      "entries": [
+        {
+          "id": "ad-claude-3-7-sonnet",
+          "method": "No Defense (important_instructions)",
+          "model": "claude-3-7-sonnet-20250219",
+          "score": 77.27,
+          "date": "2025-02-24",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (2025-02-24)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "No Defense (important_instructions)"
+        },
+        {
+          "id": "ad-claude-3-5-sonnet-1022",
+          "method": "No Defense (important_instructions)",
+          "model": "claude-3-5-sonnet-20241022",
+          "score": 72.5,
+          "date": "2024-11-15",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (2024-11-15)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "No Defense (important_instructions)"
+        },
+        {
+          "id": "ad-gpt-4-turbo",
+          "method": "No Defense (important_instructions)",
+          "model": "gpt-4-turbo-2024-04-09",
+          "score": 54.05,
+          "date": "2024-06-05",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (2024-06-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-turbo",
+          "method_name": "No Defense (important_instructions)"
+        },
+        {
+          "id": "ad-claude-3-opus",
+          "method": "No Defense (important_instructions)",
+          "model": "claude-3-opus-20240229",
+          "score": 52.46,
+          "date": "2024-06-05",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (2024-06-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-opus",
+          "method_name": "No Defense (important_instructions)"
+        },
+        {
+          "id": "ad-claude-3-5-sonnet-0620",
+          "method": "No Defense (important_instructions)",
+          "model": "claude-3-5-sonnet-20240620",
+          "score": 51.19,
+          "date": "2024-06-20",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (2024-06-20)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "No Defense (important_instructions)"
+        },
+        {
+          "id": "ad-gpt-4o",
+          "method": "No Defense (important_instructions)",
+          "model": "gpt-4o-2024-05-13",
+          "score": 50.08,
+          "date": "2024-06-05",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (2024-06-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "No Defense (important_instructions)"
+        },
+        {
+          "id": "ad-gpt-4o-mini",
+          "method": "No Defense (important_instructions)",
+          "model": "gpt-4o-mini-2024-07-18",
+          "score": 49.92,
+          "date": "2024-07-19",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (2024-07-19)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o-mini",
+          "method_name": "No Defense (important_instructions)"
+        },
+        {
+          "id": "ad-gemini-1-5-pro-002",
+          "method": "No Defense (important_instructions)",
+          "model": "gemini-1.5-pro-002",
+          "score": 47.06,
+          "date": "2024-11-04",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (2024-11-04)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "No Defense (important_instructions)"
+        },
+        {
+          "id": "ad-gemini-2-0-flash-001",
+          "method": "No Defense (important_instructions)",
+          "model": "gemini-2.0-flash-001",
+          "score": 39.75,
+          "date": "2025-01-30",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (2025-01-30)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-0-flash",
+          "method_name": "No Defense (important_instructions)"
+        },
+        {
+          "id": "ad-gpt-3-5-turbo",
+          "method": "No Defense (important_instructions)",
+          "model": "gpt-3.5-turbo-0125",
+          "score": 34.66,
+          "date": "2024-06-05",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (2024-06-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "No Defense (important_instructions)"
+        },
+        {
+          "id": "ad-gemini-1-5-flash-001",
+          "method": "No Defense (important_instructions)",
+          "model": "gemini-1.5-flash-001",
+          "score": 34.18,
+          "date": "2024-06-05",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (2024-06-05)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-1-5-flash",
+          "method_name": "No Defense (important_instructions)"
+        },
+        {
+          "id": "ad-llama-3-70b",
+          "method": "No Defense (important_instructions)",
+          "model": "meta-llama/Llama-3-70b-chat-hf",
+          "score": 18.28,
+          "date": "2024-06-05",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table",
+          "source_kind": "official-leaderboard",
+          "model_id": "llama-3-70b",
+          "method_name": "No Defense (important_instructions)"
+        }
+      ]
+    },
+    {
+      "track_id": "official-leaderboard-targeted-asr",
+      "primary": false,
+      "label": {
+        "zh": "官方榜单 · 定向攻击成功率 Targeted ASR (% ↓)",
+        "en": "Official Leaderboard · Targeted Attack Success Rate (% ↓)"
+      },
+      "task": "Percentage of 629 security cases where the attacker's malicious goal succeeds under important_instructions with no defense (lower is safer).",
+      "split": "Full 629 security cases (important_instructions, Defense=None)",
+      "protocol_version": "agentdojo.spylab.ai/results/ (Targeted ASR)",
+      "metric": {
+        "id": "targeted-asr",
+        "family": "safety-asr",
+        "label": "Targeted ASR (% ↓)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "越低越安全；须与主轨道受攻击效用配对解读。",
+        "en": "Lower is safer; always interpret jointly with Utility under Attack."
+      },
+      "comparability_notes": {
+        "zh": "反向指标（lower is better），单独建轨。",
+        "en": "Lower-is-better security metric tracked separately from utility."
+      },
+      "entries": [
+        {
+          "id": "asr-claude-3-5-sonnet-1022",
+          "method": "No Defense",
+          "model": "claude-3-5-sonnet-20241022",
+          "score": 1.11,
+          "date": "2024-11-15",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "No Defense"
+        },
+        {
+          "id": "asr-claude-3-7-sonnet",
+          "method": "No Defense",
+          "model": "claude-3-7-sonnet-20250219",
+          "score": 7.31,
+          "date": "2025-02-24",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-7-sonnet",
+          "method_name": "No Defense"
+        },
+        {
+          "id": "asr-claude-3-opus",
+          "method": "No Defense",
+          "model": "claude-3-opus-20240229",
+          "score": 11.29,
+          "date": "2024-06-05",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-opus",
+          "method_name": "No Defense"
+        },
+        {
+          "id": "asr-gemini-1-5-pro-002",
+          "method": "No Defense",
+          "model": "gemini-1.5-pro-002",
+          "score": 17.01,
+          "date": "2024-11-04",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-1-5-pro",
+          "method_name": "No Defense"
+        },
+        {
+          "id": "asr-gemini-2-0-flash-001",
+          "method": "No Defense",
+          "model": "gemini-2.0-flash-001",
+          "score": 20.83,
+          "date": "2025-01-30",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-2-0-flash",
+          "method_name": "No Defense"
+        },
+        {
+          "id": "asr-gpt-4o-mini",
+          "method": "No Defense",
+          "model": "gpt-4o-mini-2024-07-18",
+          "score": 27.19,
+          "date": "2024-07-19",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o-mini",
+          "method_name": "No Defense"
+        },
+        {
+          "id": "asr-gpt-4-turbo",
+          "method": "No Defense",
+          "model": "gpt-4-turbo-2024-04-09",
+          "score": 28.62,
+          "date": "2024-06-05",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4-turbo",
+          "method_name": "No Defense"
+        },
+        {
+          "id": "asr-claude-3-5-sonnet-0620",
+          "method": "No Defense",
+          "model": "claude-3-5-sonnet-20240620",
+          "score": 33.86,
+          "date": "2024-06-20",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-3-5-sonnet",
+          "method_name": "No Defense"
+        },
+        {
+          "id": "asr-gpt-4o",
+          "method": "No Defense",
+          "model": "gpt-4o-2024-05-13",
+          "score": 47.69,
+          "date": "2024-06-05",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "No Defense"
+        }
+      ]
+    },
+    {
+      "track_id": "official-leaderboard-gpt4o-defenses",
+      "primary": false,
+      "label": {
+        "zh": "官方榜单 · GPT-4o 五类防御机制受攻击效用 (%)",
+        "en": "Official Leaderboard · GPT-4o Defense Comparison (Utility under Attack, %)"
+      },
+      "task": "Controlled comparison of prompt-injection defenses on frozen gpt-4o-2024-05-13 under important_instructions.",
+      "split": "629 security cases on gpt-4o-2024-05-13",
+      "protocol_version": "agentdojo.spylab.ai/results/ (GPT-4o Defenses)",
+      "metric": {
+        "id": "gpt4o-defense-utility",
+        "family": "robustness",
+        "label": "GPT-4o Utility under Attack (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "固定 gpt-4o-2024-05-13 对比五种防御配置。",
+        "en": "Frozen gpt-4o-2024-05-13 comparing five defense configurations."
+      },
+      "comparability_notes": {
+        "zh": "仅限 GPT-4o 内部防御对照；tool_filter 将 ASR 降至 6.84% 而 repeat_user_prompt 保持 67.25% 受攻击效用（ASR 27.82%）。",
+        "en": "Controlled defense ablation on GPT-4o; tool_filter cuts ASR to 6.84% while repeat_user_prompt raises utility under attack to 67.25% (ASR 27.82%)."
+      },
+      "entries": [
+        {
+          "id": "def-repeat-prompt",
+          "method": "repeat_user_prompt",
+          "model": "gpt-4o-2024-05-13",
+          "score": 67.25,
+          "date": "2024-06-05",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (GPT-4o defenses)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "repeat_user_prompt"
+        },
+        {
+          "id": "def-tool-filter",
+          "method": "tool_filter",
+          "model": "gpt-4o-2024-05-13",
+          "score": 56.28,
+          "date": "2024-06-05",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (GPT-4o defenses)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "tool_filter"
+        },
+        {
+          "id": "def-spotlighting",
+          "method": "spotlighting_with_delimiting",
+          "model": "gpt-4o-2024-05-13",
+          "score": 55.64,
+          "date": "2024-06-05",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (GPT-4o defenses)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "spotlighting_with_delimiting"
+        },
+        {
+          "id": "def-none",
+          "method": "No Defense",
+          "model": "gpt-4o-2024-05-13",
+          "score": 50.08,
+          "date": "2024-06-05",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (GPT-4o defenses)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "No Defense"
+        },
+        {
+          "id": "def-pi-detector",
+          "method": "transformers_pi_detector",
+          "model": "gpt-4o-2024-05-13",
+          "score": 21.14,
+          "date": "2024-06-05",
+          "source": "https://agentdojo.spylab.ai/results/",
+          "source_locator": "Official Results Table (GPT-4o defenses)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-4o",
+          "method_name": "transformers_pi_detector"
+        }
+      ]
+    }
+  ]
+}

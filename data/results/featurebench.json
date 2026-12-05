@@ -1,0 +1,407 @@
+{
+  "benchmark_id": "featurebench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-19",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "严格按切分隔离：主轨道为完整 200 题 Full（arXiv 表 2 + 官方 full.json，8 条记录）；辅助轨道为官方实时 30 题 Lite（lite.json，20 条记录，含 2026 年春季新模型 Claude Opus 4.7 46.7%）。二者切分规模相差 6.7 倍，绝不混池比较。",
+    "en": "Strictly split-separated: primary track records the full 200-task benchmark (arXiv Table 2 + official full.json, 8 entries); secondary track records the live 30-task Lite subset (lite.json, 20 entries including Spring 2026 models up to Claude Opus 4.7 at 46.7%). Never pooled across splits."
+  },
+  "tracks": [
+    {
+      "track_id": "full-200-resolved",
+      "primary": true,
+      "label": {
+        "zh": "Full（200 题）· 完整解决率 (% Resolved)",
+        "en": "Full (200 tasks) · Resolved Rate (%)"
+      },
+      "task": "End-to-end L1/L2 feature development across 24 Python repositories (avg 790.2 LoC, 15.7 files, 62.7 F2P tests).",
+      "split": "Full (200 tasks)",
+      "protocol_version": "arXiv:2602.10975v1 · Table 2 & live full.json",
+      "metric": {
+        "id": "resolved-rate",
+        "family": "pass-rate",
+        "label": "Full Resolved (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "FeatureBench Full 200 题，Docker 可执行 F2P+P2P 回归验证，% Resolved。",
+        "en": "FeatureBench Full 200 tasks with containerized executable F2P + P2P regression tests (% Resolved)."
+      },
+      "entries": [
+        {
+          "id": "codex-gpt-5-1-codex",
+          "method": "Codex",
+          "model": "GPT-5.1-Codex",
+          "score": 12.5,
+          "date": "2026-02-11",
+          "source": "https://arxiv.org/html/2602.10975v1",
+          "source_locator": "Table 2 & full.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-1-codex",
+          "method_name": "Codex"
+        },
+        {
+          "id": "claude-code-claude-opus-4-5",
+          "method": "Claude Code (routing)",
+          "model": "Claude Opus 4.5",
+          "score": 11.0,
+          "date": "2026-02-11",
+          "source": "https://arxiv.org/html/2602.10975v1",
+          "source_locator": "Table 2 & full.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Claude Code (routing)"
+        },
+        {
+          "id": "openhands-claude-opus-4-5",
+          "method": "OpenHands",
+          "model": "Claude Opus 4.5",
+          "score": 10.5,
+          "date": "2026-02-11",
+          "source": "https://arxiv.org/html/2602.10975v1",
+          "source_locator": "Table 2 & full.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-5",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-deepseek-v3-2",
+          "method": "OpenHands (mock)",
+          "model": "DeepSeek-V3.2",
+          "score": 5.5,
+          "date": "2026-02-11",
+          "source": "https://arxiv.org/html/2602.10975v1",
+          "source_locator": "Table 2 & full.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v3-2",
+          "method_name": "OpenHands (mock)"
+        },
+        {
+          "id": "gemini-cli-gemini-3-pro",
+          "method": "Gemini-CLI",
+          "model": "Gemini-3-Pro-Preview",
+          "score": 5.0,
+          "date": "2026-02-11",
+          "source": "https://arxiv.org/html/2602.10975v1",
+          "source_locator": "Table 2 & full.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-pro",
+          "method_name": "Gemini-CLI"
+        },
+        {
+          "id": "openhands-gemini-3-pro",
+          "method": "OpenHands",
+          "model": "Gemini-3-Pro-Preview",
+          "score": 4.5,
+          "date": "2026-02-11",
+          "source": "https://arxiv.org/html/2602.10975v1",
+          "source_locator": "Table 2 & full.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-pro",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-qwen3-coder-480b",
+          "method": "OpenHands",
+          "model": "Qwen3-Coder-480B-A35B-Instruct",
+          "score": 3.5,
+          "date": "2026-02-11",
+          "source": "https://arxiv.org/html/2602.10975v1",
+          "source_locator": "Table 2 & full.json",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-coder",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-qwen3-coder-30b",
+          "method": "OpenHands",
+          "model": "Qwen3-Coder-30B-A3B-Instruct",
+          "score": 1.0,
+          "date": "2026-02-11",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "full.json (live)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-coder-30b",
+          "method_name": "OpenHands"
+        }
+      ]
+    },
+    {
+      "track_id": "lite-30-resolved-live",
+      "primary": false,
+      "label": {
+        "zh": "Lite（30 题，官方实时榜）· 完整解决率 (% Resolved)",
+        "en": "Lite (30 tasks, Live Leaderboard) · Resolved Rate (%)"
+      },
+      "task": "30-task Lite subset of FeatureBench tracked on the official live leaderboard.",
+      "split": "Lite (30 tasks)",
+      "protocol_version": "Official live leaderboard lite.json (verified 2026-12-05)",
+      "metric": {
+        "id": "lite-resolved-rate",
+        "family": "pass-rate",
+        "label": "Lite Resolved (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "FeatureBench Lite 30 题实时榜单（lite.json，20 条记录），% Resolved。",
+        "en": "FeatureBench Lite 30-task official live leaderboard (lite.json, 20 entries), % Resolved."
+      },
+      "entries": [
+        {
+          "id": "openhands-claude-opus-4-7",
+          "method": "OpenHands",
+          "model": "Claude Opus 4.7",
+          "score": 46.7,
+          "date": "2026-04-16",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-7",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-gpt-5-5",
+          "method": "OpenHands",
+          "model": "GPT-5.5",
+          "score": 26.7,
+          "date": "2026-04-23",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-5",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-deepseek-v4-pro",
+          "method": "OpenHands",
+          "model": "DeepSeek-V4-Pro",
+          "score": 26.7,
+          "date": "2026-04-24",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-gpt-5-4",
+          "method": "OpenHands",
+          "model": "GPT-5.4",
+          "score": 23.3,
+          "date": "2026-03-05",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-4",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-claude-opus-4-6",
+          "method": "OpenHands",
+          "model": "Claude Opus 4.6",
+          "score": 20.0,
+          "date": "2026-02-05",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-6",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-claude-opus-4-5",
+          "method": "OpenHands",
+          "model": "Claude Opus 4.5",
+          "score": 20.0,
+          "date": "2026-02-11",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-5",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "codex-gpt-5-1-codex",
+          "method": "Codex",
+          "model": "GPT-5.1-Codex",
+          "score": 20.0,
+          "date": "2026-02-11",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-1-codex",
+          "method_name": "Codex"
+        },
+        {
+          "id": "claude-code-claude-opus-4-5",
+          "method": "Claude Code (routing)",
+          "model": "Claude Opus 4.5",
+          "score": 20.0,
+          "date": "2026-02-11",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-5",
+          "method_name": "Claude Code (routing)"
+        },
+        {
+          "id": "openhands-kimi-k2-6",
+          "method": "OpenHands",
+          "model": "Kimi-2.6",
+          "score": 20.0,
+          "date": "2026-04-20",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-deepseek-v4-flash",
+          "method": "OpenHands",
+          "model": "DeepSeek-V4-Flash",
+          "score": 16.7,
+          "date": "2026-04-24",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-mimo-v2-5-pro",
+          "method": "OpenHands",
+          "model": "Mimo-V2.5-Pro",
+          "score": 13.3,
+          "date": "2026-04-23",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "mimo-v2-5-pro",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-glm-5-1",
+          "method": "OpenHands",
+          "model": "GLM-5.1",
+          "score": 13.3,
+          "date": "2026-04-07",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-1",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-gemini-3-pro",
+          "method": "OpenHands",
+          "model": "Gemini-3-Pro-Preview",
+          "score": 10.0,
+          "date": "2026-02-11",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-pro",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "gemini-cli-gemini-3-pro",
+          "method": "Gemini-CLI",
+          "model": "Gemini-3-Pro-Preview",
+          "score": 10.0,
+          "date": "2026-02-11",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-pro",
+          "method_name": "Gemini-CLI"
+        },
+        {
+          "id": "mini-swe-agent-minimax-m2-1",
+          "method": "Mini-SWE-Agent",
+          "model": "MiniMax M2.1",
+          "score": 10.0,
+          "date": "2026-02-11",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "minimax-m2-1",
+          "method_name": "Mini-SWE-Agent"
+        },
+        {
+          "id": "openhands-qwen3-5-27b",
+          "method": "OpenHands",
+          "model": "Qwen3.5-27B",
+          "score": 10.0,
+          "date": "2026-02-24",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-5-27b",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "mini-swe-agent-glm-4-7",
+          "method": "Mini-SWE-Agent",
+          "model": "GLM 4.7",
+          "score": 6.7,
+          "date": "2026-02-11",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-4-7",
+          "method_name": "Mini-SWE-Agent"
+        },
+        {
+          "id": "openhands-qwen3-coder-480b",
+          "method": "OpenHands",
+          "model": "Qwen3-Coder-480B-A35B-Instruct",
+          "score": 6.7,
+          "date": "2026-02-11",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-coder",
+          "method_name": "OpenHands"
+        },
+        {
+          "id": "openhands-deepseek-v3-2",
+          "method": "OpenHands (mock)",
+          "model": "DeepSeek-V3.2",
+          "score": 6.7,
+          "date": "2026-02-11",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v3-2",
+          "method_name": "OpenHands (mock)"
+        },
+        {
+          "id": "openhands-qwen3-coder-30b",
+          "method": "OpenHands",
+          "model": "Qwen3-Coder-30B-A3B-Instruct",
+          "score": 3.3,
+          "date": "2026-02-11",
+          "source": "https://libercoders.github.io/FeatureBench/",
+          "source_locator": "lite.json (official leaderboard)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-coder-30b",
+          "method_name": "OpenHands"
+        }
+      ]
+    }
+  ]
+}
