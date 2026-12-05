@@ -23,7 +23,9 @@ jobs:
         run: node scripts/render-readme.mjs --check
       - name: Check normalized result schemas
         run: python scripts/normalize_results.py --all --check
-      - name: Check deterministic v4 evaluation analytics index
+      - name: Check SOTA inspection schedule metadata
+        run: python scripts/sota_check_queue.py --check
+      - name: Check deterministic v6 evaluation analytics index
         run: python scripts/build_eval_index.py --check
       - name: Check deterministic per-benchmark score charts
         run: node scripts/render-benchmark-charts.mjs --check

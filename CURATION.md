@@ -9,13 +9,13 @@ This repository has two jobs at once:
 1. **Frontier radar** — surface new benchmarks and material protocol changes quickly enough that a researcher can see what the field is starting to care about.
 2. **Benchmark genealogy** — preserve the precursor, foundation, and transition benchmarks needed to understand *why* the frontier now measures those things.
 
-The public registry is comprehensive within these three areas. Once a work defines a verifiable, reusable benchmark, it remains reachable even when its contribution is incremental or overlaps an existing coordinate. Importance and evolution role express how much it changed the field; they do not decide whether an accepted benchmark disappears. Papers that merely run experiments on existing benchmarks remain out of scope.
+The public registry is comprehensive across six digital-world LLM Agent areas (`agent-memory`, `rag`, `data-agent`, `coding-swe`, `computer-use`, and `tool-workflow`). Once a work defines a verifiable, reusable benchmark, it remains reachable even when its contribution is incremental or overlaps an existing coordinate. Importance and evolution role express how much it changed the field; they do not decide whether an accepted benchmark disappears. Papers that merely run experiments on existing benchmarks remain out of scope.
 
 ## Inclusion test
 
 Include a work when the benchmark/evaluation suite is itself a reusable research contribution. It should define a task, environment, dataset, protocol, diagnostic, challenge, or evaluator target that other systems can meaningfully run against.
 
-A paper is **not** included merely because it reports experiments on Agent Memory, RAG, or Data Agents.
+A paper is **not** included merely because it reports experiments on Agent Memory, RAG, Data Agents, Coding/SWE, Computer-Use/GUI, or Tool/Workflow benchmarks.
 
 For recent releases, reusability and scope are the inclusion gate. Novelty controls importance, genealogy, and depth of explanation, not acceptance. Historical backfill prioritizes landmarks and missing links while retaining every verified benchmark already accepted into the canonical registry.
 
@@ -34,7 +34,9 @@ Roles are not prestige labels. `frontier` is time-relative: as an idea becomes d
 
 ## Daily discovery
 
-Search broadly enough to catch naming drift: `agent memory`, `long-term memory`, `experience memory`, `multimodal memory`, `RAG benchmark`, `agentic retrieval`, `search agent`, `deep research`, `data agent`, `analytics agent`, `data science agent`, `database agent`, `semantic data analysis`, plus benchmark/evaluation/dataset/challenge/leaderboard terms.
+Search broadly enough to catch naming drift: `agent memory`, `long-term memory`, `experience memory`, `multimodal memory`, `RAG benchmark`, `agentic retrieval`, `search agent`, `deep research`, `data agent`, `analytics agent`, `data science agent`, `database agent`, `coding agent`, `software engineering agent`, `terminal agent`, `computer-use agent`, `GUI agent`, `OS agent`, `web agent`, `mobile agent`, `tool-use agent`, `function calling`, `MCP benchmark`, `enterprise workflow agent`, plus benchmark/evaluation/dataset/challenge/leaderboard terms.
+
+For recurring SOTA refreshes on existing benchmarks, drive inspection from `scripts/sota_check_queue.py --due-on <YYYY-MM-DD>` rather than re-checking every benchmark on every weekly cycle: `biweekly` (14d) for Frontier/live cores, `monthly` (30d) for Climbing/recent releases, `quarterly` (90d) for older/slow-moving or curated iconic saturated live boards (`sota_check_override: "quarterly"`), and `paused` for saturated (`>=80%`) benchmarks that are no longer moving.
 
 Use two discovery windows:
 

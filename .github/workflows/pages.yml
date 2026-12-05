@@ -49,7 +49,7 @@ jobs:
             <meta charset="UTF-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
             <title>Agent Benchmark Radar — Interactive Explorer</title>
-            <meta name="description" content="Which LLM Agent benchmarks are saturated — and which are still unsolved? Track 153+ Memory, RAG & Data Agent benchmarks with live saturation bars, Model x Benchmark SOTA & method adoption." />
+            <meta name="description" content="Which LLM Agent benchmarks are saturated — and which are still unsolved? Track 280+ Memory, RAG, Data, Coding/SWE, Computer-Use/GUI & Tool/Workflow benchmarks with live saturation bars, Model x Benchmark SOTA & method adoption." />
             <script>
               (function () {
                 var target = './explorer/' + (window.location.search || '') + (window.location.hash || '');

@@ -78,7 +78,7 @@ jobs:
                   if aid:
                       known_arxiv.add(aid)
 
-          cat_filter = "(cat:cs.CL OR cat:cs.AI OR cat:cs.IR OR cat:cs.DB)"
+          cat_filter = "(cat:cs.CL OR cat:cs.AI OR cat:cs.IR OR cat:cs.DB OR cat:cs.SE OR cat:cs.CV OR cat:cs.HC)"
           queries = [
               (
                   "agent-memory",
@@ -91,6 +91,18 @@ jobs:
               (
                   "data-agent",
                   f'{cat_filter} AND (ti:benchmark OR ti:bench OR ti:eval OR ti:evaluation) AND (abs:"data agent" OR abs:"data science agent" OR abs:"text-to-sql" OR abs:"analytics agent" OR abs:"database agent")',
+              ),
+              (
+                  "coding-swe",
+                  f'{cat_filter} AND (ti:benchmark OR ti:bench OR ti:eval OR ti:evaluation) AND (abs:"software engineering agent" OR abs:"coding agent" OR abs:"code agent" OR abs:"repository-level" OR abs:"swe-bench" OR abs:"terminal agent")',
+              ),
+              (
+                  "computer-use",
+                  f'{cat_filter} AND (ti:benchmark OR ti:bench OR ti:eval OR ti:evaluation) AND (abs:"computer use" OR abs:"gui agent" OR abs:"os agent" OR abs:"web agent" OR abs:"mobile agent" OR abs:"desktop agent")',
+              ),
+              (
+                  "tool-workflow",
+                  f'{cat_filter} AND (ti:benchmark OR ti:bench OR ti:eval OR ti:evaluation) AND (abs:"tool use" OR abs:"function calling" OR abs:"mcp" OR abs:"enterprise agent" OR abs:"workflow agent")',
               ),
           ]
 
