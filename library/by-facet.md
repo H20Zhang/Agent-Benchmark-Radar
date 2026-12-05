@@ -14,7 +14,7 @@
   <img alt="Agent Benchmark Radar 评测验证方式与评测环境多维覆盖矩阵" src="../assets/taxonomy-matrix-zh-light.svg" width="100%" />
 </picture>
 
-[开源且可执行就绪 (29)](#open-executable-ready) · [验证方式](#facet-evaluator) · [评测环境](#facet-environment) · [评测目标](#facet-objective) · [Memory 能力](#facet-memory-capability) · [Retrieval 能力](#facet-rag-capability) · [Data Agent 能力](#facet-data-capability)
+[开源且可执行就绪 (29)](#open-executable-ready) · [验证方式](#facet-evaluator) · [评测环境](#facet-environment) · [评测目标](#facet-objective) · [Memory 能力](#facet-memory-capability) · [Retrieval 能力](#facet-rag-capability) · [Data Agent 能力](#facet-data-capability) · [Coding / SWE 能力](#facet-coding-capability) · [Computer-Use / GUI 能力](#facet-gui-capability) · [Tool-Use / Workflow 能力](#facet-tool-capability)
 
 <a id="open-executable-ready"></a>
 ## 开源且可执行就绪（按低饱和优先排序）· 29
@@ -154,5 +154,59 @@ _适用领域：Data Agents_
 | **统计与因果** | 3 | [HEP-Ex-Bench](../benchmarks/hep-ex-bench.md) · [CausalDS](../benchmarks/causalds.md) · [StatABench](../benchmarks/statabench.md) |
 | **数据工程与 Warehouse** | 8 | [dfArena](../benchmarks/dfarena.md) · [SQL2SQLBench](../benchmarks/sql2sqlbench.md) · [Agent Blast Radius](../benchmarks/agent-blast-radius.md) · [DataTrace](../benchmarks/datatrace.md) · [WarehouseReliabilityBench](../benchmarks/warehouse-reliability-bench.md) · [data-eng-bench](../benchmarks/data-eng-bench.md) · [Data Agent Benchmark (DAB)](../benchmarks/data-agent-benchmark.md) · [DAComp](../benchmarks/dacomp.md) |
 | **业务语义与交付** | 17 | [DSArena](../benchmarks/dsarena.md) · [LOCuST](../benchmarks/locust.md) · [BIRD-FanOut & GrainTraps](../benchmarks/bird-fanout-graintraps.md) · [BIRD-Persona](../benchmarks/bird-persona.md) · [CAT-BIRD & CAT-Spider](../benchmarks/cat-bird-spider.md) · [Data Exploration Benchmark](../benchmarks/data-exploration-benchmark.md) · [WarehouseReliabilityBench](../benchmarks/warehouse-reliability-bench.md) · [CausalDS](../benchmarks/causalds.md) · [AgenticDataBench](../benchmarks/agenticdatabench.md) · [StatABench](../benchmarks/statabench.md) · [TML-Bench](../benchmarks/tml-bench.md) · [DSGym](../benchmarks/dsgym.md) · [DAComp](../benchmarks/dacomp.md) · [DDR-Bench](../benchmarks/ddr-bench.md) · [LiveSQLBench](../benchmarks/livesqlbench.md) · [Spider 2.0](../benchmarks/spider-2.md) · [InsightBench](../benchmarks/insightbench.md) |
+
+[回到顶部](#top)
+
+<a id="facet-coding-capability"></a>
+## Coding / SWE 能力
+
+_适用领域：Coding & SWE Agents_
+
+| 标签 | 数量 | 基准列表（按发布时间倒序） |
+|---|---:|---|
+| **Issue 修复与补丁** | 0 | — |
+| **代码生成与算法** | 0 | — |
+| **仓库级工程与特性** | 0 | — |
+| **终端与系统运维** | 0 | — |
+| **调试与缺陷修复** | 0 | — |
+| **多语言代码工程** | 0 | — |
+| **测试生成与验证** | 0 | — |
+| **架构重构与审查** | 0 | — |
+
+[回到顶部](#top)
+
+<a id="facet-gui-capability"></a>
+## Computer-Use / GUI 能力
+
+_适用领域：Computer-Use & GUI Agents_
+
+| 标签 | 数量 | 基准列表（按发布时间倒序） |
+|---|---:|---|
+| **桌面操作系统操控** | 0 | — |
+| **网页交互执行** | 0 | — |
+| **移动端 GUI 操控** | 0 | — |
+| **视觉定位与元素识别** | 0 | — |
+| **跨应用工作流** | 0 | — |
+| **环境状态核验** | 0 | — |
+| **动态界面与安全鲁棒** | 0 | — |
+| **长程多步界面规划** | 0 | — |
+
+[回到顶部](#top)
+
+<a id="facet-tool-capability"></a>
+## Tool-Use / Workflow 能力
+
+_适用领域：Tool-Use & Enterprise Workflows_
+
+| 标签 | 数量 | 基准列表（按发布时间倒序） |
+|---|---:|---|
+| **函数与 API 调用** | 0 | — |
+| **MCP 与多工具编排** | 0 | — |
+| **业务规则与合规执行** | 0 | — |
+| **多轮用户协同交互** | 0 | — |
+| **企业业务流与 CRM** | 0 | — |
+| **职场办公自动化** | 0 | — |
+| **多步 API 组合编程** | 0 | — |
+| **工具安全与越权防护** | 0 | — |
 
 [回到顶部](#top)

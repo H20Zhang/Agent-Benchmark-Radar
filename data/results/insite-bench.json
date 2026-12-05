@@ -2,6 +2,9 @@
   "benchmark_id": "insite-bench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-04",
+  "sota_checked_at": "2026-12-04",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "提取自 InSite-Bench 原文表 1（全部 802 题、145 个真实网站）；主轨道记录 LLM Judge 准确率（%），辅助轨道记录严格精确匹配 EM（%），两项均在正文证据表中完整保留。",

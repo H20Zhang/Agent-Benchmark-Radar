@@ -2,6 +2,9 @@
   "benchmark_id": "bird-persona",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-04",
+  "sota_checked_at": "2026-12-04",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-27",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 BIRD-Persona（arXiv:2611.28542v1）表 5，在 1,517 项有效 BIRD-Python 任务 × 3 种用户画像（Original/Novice/Expert）× 3 种 Schema 表示（Original DDL/Schema/SchemaLLM）= 13,644 次运行/模型-范式上统计二元语义等价执行准确率（SE 均为 0.004）。主轨道记录汇总 SQL 执行准确率，次轨道记录匹配任务的汇总 pandas 执行准确率。",

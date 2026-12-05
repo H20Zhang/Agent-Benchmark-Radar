@@ -2,6 +2,9 @@
   "benchmark_id": "sage",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全所有轨道共享的 DR Tulu 代理模型与检索器组合名称，并增补开放式加权召回（Open weighted recall）轨道以呈现题型反转；不构成跨协议排行榜或当前 SOTA 声明。",

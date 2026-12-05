@@ -2,6 +2,9 @@
   "benchmark_id": "robolivemem",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-04",
+  "sota_checked_at": "2026-12-04",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-28",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "逐字提取自 RoboLiveMem 论文表 3。主轨道采用全部 16 个模型共享单一一致底座的受控层（ManiSkill）实时状态变化成功率（%），避免写实层跨底座（Claude Code/Codex vs 自定义 API 智能体）混排；写实层（BEHAVIOR-1K）与半写实层（MuJoCo）保留于独立辅助轨道。",

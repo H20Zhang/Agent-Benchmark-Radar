@@ -2,6 +2,10 @@
   "benchmark_id": "bird",
   "tracking_status": "live",
   "verified_at": "2026-12-04",
+  "sota_checked_at": "2026-12-04",
+  "sota_check_cadence": "quarterly",
+  "next_sota_check_at": "2027-03-16",
+  "sota_check_override": "quarterly",
   "tracks": [
     {
       "track_id": "official-overall-ex-test-oracle-knowledge",

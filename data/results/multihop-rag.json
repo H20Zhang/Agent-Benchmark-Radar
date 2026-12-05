@@ -1,8 +1,10 @@
 {
+  "benchmark_id": "multihop-rag",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
-  "verification_timezone": "Asia/Shanghai",
-  "benchmark_id": "multihop-rag",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-21",
   "comparability_notes": {
     "zh": "保留表5检索结果主轨道，并补录表6端到端生成准确率（2,556全题检索证据）与标准证据 oracle（2,255非空题，分母不等故单列轨道）；表5论文定义与官方代码口径差异尚未确认。",
     "en": "Preserves Table 5 retrieval tracks as primary and adds Table 6 generation accuracy tracks for retrieved evidence (all 2,556 queries) and gold oracle evidence (2,255 non-null queries, separated due to unequal denominators and oracle status)."
@@ -199,5 +201,6 @@
       ]
     }
   ],
+  "verification_timezone": "Asia/Shanghai",
   "implementation_evidence": "https://github.com/yixuantt/MultiHop-RAG/blob/2d0ecc32da99dc32bc60d76ba991a72af5a09d4b/evaluate.py#L7-L56"
 }

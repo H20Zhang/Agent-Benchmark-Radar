@@ -2,6 +2,9 @@
   "benchmark_id": "deepresearch-bench-ii",
   "tracking_status": "live",
   "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-19",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {
     "zh": "官方排行榜已于 2026 年 8–10 月将 DeepResearch Bench II 默认裁判从原论文的 Gemini 2.5 Pro 迁移至 GPT-5.5 文本裁判（并暂时剔除存在问题的第 112、114 题，仅在剩余 130 题上评测）。主轨道记录现行官方 GPT-5.5 文本裁判排行榜（14 个系统），历史 Gemini 2.5 Pro 裁判排行榜（19 个系统，含原论文 v1/v3 表 3 全部 8 个系统）完整保留在独立非主轨道中，严禁跨裁判混排。",

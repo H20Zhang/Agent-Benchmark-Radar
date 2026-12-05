@@ -2,7 +2,9 @@
   "benchmark_id": "beir",
   "tracking_status": "verified-snapshot",
   "verified_at": "2026-12-03",
-  "verification_timezone": "Asia/Shanghai",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-17",
   "comparability_notes": {
     "zh": "主轨道记录 BEIR 15 个公开英文数据集（与 MTEB English v1 Retrieval 15 项一致）的平均 nDCG@10（0–1），以客观反映从 BM25 基线（0.417）到现代指令微调稠密检索器的真实进展。MTEB (eng, v2) 检索子集与原论文 v4 表 4 的 TREC-COVID 标注敏感性诊断保留在独立非主轨道中，不跨子集混排。",
     "en": "The primary track records mean nDCG@10 (0–1) across the 15 public English BEIR datasets (identical to the MTEB English v1 Retrieval 15-dataset suite), capturing true progress from the BM25 baseline (0.417) to modern instruction-tuned dense retrievers. The MTEB (eng, v2) Retrieval subset and paper v4 Table 4 TREC-COVID judgment-sensitivity diagnostics are preserved on separate non-primary tracks without cross-subset pooling."
@@ -360,5 +362,6 @@
         }
       ]
     }
-  ]
+  ],
+  "verification_timezone": "Asia/Shanghai"
 }

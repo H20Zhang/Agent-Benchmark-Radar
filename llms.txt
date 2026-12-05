@@ -1,13 +1,14 @@
 # Agent Benchmark Radar
 
-> Evidence-first, bilingual (EN/ZH) registry of **185** reusable AI agent benchmarks across Agent Memory (65), RAG / Agentic Retrieval (67), and Data Agents (53). Discovery scan: **2026-12-05**. Each record documents the evaluated object, protocol, confounders, and coverage gaps without fabricating dates or scores.
+> Evidence-first, bilingual (EN/ZH) registry of **185** reusable AI agent benchmarks across Agent Memory (65), RAG / Agentic Retrieval (67), Data Agents (53). Discovery scan: **2026-12-05**. Each record documents the evaluated object, protocol, confounders, and coverage gaps without fabricating dates or scores.
 
 ## Core Files & Guides
 
-- [README.md](README.md): Primary English reading surface (zero-clutter By-Saturation 6-column scorecard across all 153 benchmarks)
-- [README.zh-CN.md](README.zh-CN.md): Primary Chinese reading surface (零阻力「按饱和度」6 列全量总表)
-- [library/timeline.en.md](library/timeline.en.md): Full By-Time chronological 6-column saturation scorecard across all 153 benchmarks (EN)
-- [library/timeline.md](library/timeline.md): Full By-Time chronological 6-column saturation scorecard across all 153 benchmarks (ZH)
+- [README.md](README.md): Primary English reading surface (Latest releases + 6-domain Flagship & Frontier <50% spotlight across 185 benchmarks)
+- [README.zh-CN.md](README.zh-CN.md): Primary Chinese reading surface（最新动态 + 六大领域核心与前沿未解速览，共 185 项基准）
+- [domains/memory.md](domains/memory.md) / [domains/rag.md](domains/rag.md) / [domains/data.md](domains/data.md) / [domains/coding.md](domains/coding.md) / [domains/gui.md](domains/gui.md) / [domains/tool.md](domains/tool.md): Complete saturation-tiered 6-column scorecards by domain (EN; `.zh-CN.md` for ZH)
+- [library/timeline.en.md](library/timeline.en.md): Full By-Time chronological 6-column saturation scorecard across all 185 benchmarks (EN)
+- [library/timeline.md](library/timeline.md): Full By-Time chronological 6-column saturation scorecard across all 185 benchmarks (ZH)
 - [views/frontier.md](views/frontier.md): Pre-filtered Frontier Unsolved (<50% saturation) benchmarks sorted hardest-first (EN)
 - [views/frontier.zh-CN.md](views/frontier.zh-CN.md): 预过滤前沿未解（<50% 饱和度）基准按最难优先排序 (ZH)
 - [views/most-tested.md](views/most-tested.md): Pre-sorted Most Evaluated & Most Cited benchmarks (EN)

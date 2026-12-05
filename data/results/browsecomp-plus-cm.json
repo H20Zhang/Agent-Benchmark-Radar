@@ -2,6 +2,9 @@
   "benchmark_id": "browsecomp-plus-cm",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-26",
   "comparability_notes": {
     "zh": "主轨道仅保留在独立的 553M 文档 ClimbMix 语料上的 Evidence Recall（反映 BrowseComp-Plus_CM 的真实检索难度，GPT-5.6 Sol 为 21.4%）。原 100K 查询构建语料（Query-built BrowseComp-Plus，84.3%）对照、回答准确率轨道及无工具闭卷对照分别记录在独立非主轨道中，避免旧语料分数虚高饱和度。",
     "en": "The primary track isolates Evidence Recall on the independent 553M-document ClimbMix corpus (21.4% for GPT-5.6 Sol), reflecting the true retrieval difficulty of BrowseComp-Plus_CM. The paired query-built BrowseComp-Plus control (84.3%), answer-accuracy tracks, and closed-book controls are separated into non-primary tracks so the smaller query-built corpus does not inflate saturation."

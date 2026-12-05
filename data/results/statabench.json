@@ -2,6 +2,9 @@
   "benchmark_id": "statabench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-01",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录提取自原论文表 3–5（arXiv 2606.22977v1），以全量 404 题 Stat-Closed 为主轨道，将 198 题实践子集（Practical subset）与 30 题开放建模（Stat-Open）分别置于次轨道，避免以子集高分高估全套评测饱和度。",

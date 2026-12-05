@@ -4,7 +4,22 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-AREAS = ("agent-memory", "rag", "data-agent")
+AREAS = (
+    "agent-memory",
+    "rag",
+    "data-agent",
+    "coding-swe",
+    "computer-use",
+    "tool-workflow",
+)
+AREA_SUFFIX = {
+    "agent-memory": "memory",
+    "rag": "rag",
+    "data-agent": "data",
+    "coding-swe": "coding",
+    "computer-use": "gui",
+    "tool-workflow": "tool",
+}
 ID_RE = re.compile(r"<!--\s*benchmark-id:([a-z0-9-]+)\s*-->")
 HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 
@@ -41,12 +56,18 @@ class CitationProjectionTest(unittest.TestCase):
                 first_registry = text.index('<a id="registry-memory"></a>')
                 self.assertLess(registry_heading, citation_context)
                 self.assertLess(citation_context, first_registry)
-                for area in AREAS:
-                    block = text.split(f"<!-- TABLE-FIRST:AREA:{area}:START -->", 1)[1].split(
-                        f"<!-- TABLE-FIRST:AREA:{area}:END -->", 1
+
+        for area in AREAS:
+            sfx = AREA_SUFFIX[area]
+            expected_ids = [record["id"] for record in self.records if record["area"] == area]
+            for ext in (".md", ".zh-CN.md"):
+                rel = f"domains/{sfx}{ext}"
+                text = (ROOT / rel).read_text(encoding="utf-8")
+                with self.subTest(page=rel):
+                    block = text.split(f"<!-- DOMAIN-FULL:AREA:{area}:START -->", 1)[1].split(
+                        f"<!-- DOMAIN-FULL:AREA:{area}:END -->", 1
                     )[0]
                     rows = [line for line in block.splitlines() if ID_RE.search(line)]
-                    expected_ids = [record["id"] for record in self.records if record["area"] == area]
                     self.assertEqual(len(expected_ids), len(rows))
                     for line in rows:
                         identity = ID_RE.search(line).group(1)

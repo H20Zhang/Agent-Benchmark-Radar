@@ -16,7 +16,7 @@
   <img alt="Agent Benchmark Radar model family by flagship benchmark SOTA heatmap" src="../assets/model-matrix-en-light.svg" width="100%" />
 </picture>
 
-[🟣 Agent Memory (53)](#matrix-memory) · [🟢 RAG / Agentic Retrieval (48)](#matrix-rag) · [🟠 Data Agents (46)](#matrix-data) · [Individual Model Coverage (Top 35)](#model-leaderboard)
+[🟣 Agent Memory (53)](#matrix-memory) · [🟢 RAG / Agentic Retrieval (48)](#matrix-rag) · [🟠 Data Agents (46)](#matrix-data) · [🔵 Coding & SWE Agents (0)](#matrix-coding) · [🩷 Computer-Use & GUI Agents (0)](#matrix-gui) · [🟡 Tool-Use & Enterprise Workflows (0)](#matrix-tool) · [Individual Model Coverage (Top 35)](#model-leaderboard)
 
 <a id="matrix-memory"></a>
 ## 🟣 Agent Memory · 53
@@ -186,6 +186,33 @@
 | [**FDABench**](../benchmarks/fdabench.en.md)<br><sub>RS (0–1)</sub> | **0.45**<br><sub>[Tool-use](https://arxiv.org/pdf/2509.02473v3)</sub> | — | — | — | — | — | — | — | **0.45**<br><sub>[Tool-use · GPT-5](https://arxiv.org/pdf/2509.02473v3)</sub> |
 | [**InsightBench**](../benchmarks/insightbench.en.md)<br><sub>insight LLaMA-3-Eval</sub> | — | — | — | — | — | — | **0.6**<br><sub>[AgentPoirot](https://arxiv.org/pdf/2407.06423v4)</sub> | — | **0.6**<br><sub>[AgentPoirot · GPT…](https://arxiv.org/pdf/2407.06423v4)</sub> |
 | [**Spider**](../benchmarks/spider.en.md)<br><sub>Execution accuracy</sub> | — | — | — | — | — | — | **86.6%**<br><sub>[DAIL-SQL + Self-C…](https://yale-lily.github.io/spider)</sub> | — | **91.2%**<br><sub>[MiniSeek](https://yale-lily.github.io/spider)</sub> |
+
+[Back to top](#top)
+
+<a id="matrix-coding"></a>
+## 🔵 Coding & SWE Agents · 0
+
+| Benchmark (Metric) | GPT-5/5.5 | Claude 4/5 | Gemini 3 | o3/o4-mini | DeepSeek | Qwen | GPT-4o/4.1 | Gemini 2.5 | Best Recorded |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+
+
+[Back to top](#top)
+
+<a id="matrix-gui"></a>
+## 🩷 Computer-Use & GUI Agents · 0
+
+| Benchmark (Metric) | GPT-5/5.5 | Claude 4/5 | Gemini 3 | o3/o4-mini | DeepSeek | Qwen | GPT-4o/4.1 | Gemini 2.5 | Best Recorded |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+
+
+[Back to top](#top)
+
+<a id="matrix-tool"></a>
+## 🟡 Tool-Use & Enterprise Workflows · 0
+
+| Benchmark (Metric) | GPT-5/5.5 | Claude 4/5 | Gemini 3 | o3/o4-mini | DeepSeek | Qwen | GPT-4o/4.1 | Gemini 2.5 | Best Recorded |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+
 
 [Back to top](#top)
 

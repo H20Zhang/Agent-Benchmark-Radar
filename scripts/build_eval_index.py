@@ -100,6 +100,48 @@ CURATED_FLAGSHIP_SEEDS: dict[str, list[str]] = {
         "deltaml-bench",
         "synthcorp",
     ],
+    "coding-swe": [
+        "humaneval",
+        "mbpp",
+        "swe-bench",
+        "swe-bench-verified",
+        "swe-bench-multilingual",
+        "swe-bench-multimodal",
+        "swe-bench-pro",
+        "swe-bench-live",
+        "terminal-bench",
+        "livecodebench",
+        "bigcodebench",
+        "swe-lancer",
+    ],
+    "computer-use": [
+        "miniwob-plus-plus",
+        "mind2web",
+        "webarena",
+        "visualwebarena",
+        "workarena",
+        "workarena-plus-plus",
+        "osworld",
+        "osworld-verified",
+        "androidworld",
+        "windowsagentarena",
+        "screenspot-pro",
+        "online-mind2web",
+    ],
+    "tool-workflow": [
+        "toolbench",
+        "bfcl",
+        "gaia",
+        "tau-bench",
+        "tau2-bench",
+        "appworld",
+        "workbench",
+        "theagentcompany",
+        "crmarena",
+        "crmarena-pro",
+        "mcp-bench",
+        "mcp-universe",
+    ],
 }
 
 NUM_RE = re.compile(r"[-+]?\d+(?:\.\d+)?")
@@ -344,6 +386,10 @@ def build_eval_summary(root: Path) -> dict:
                 "has_chart": False,
                 "tracking_status": None,
                 "verified_at": None,
+                "sota_checked_at": None,
+                "sota_check_cadence": "unscheduled",
+                "next_sota_check_at": None,
+                "sota_check_override": None,
                 "primary_track": None,
                 "entry_count": 0,
                 "unique_methods": 0,
@@ -541,6 +587,10 @@ def build_eval_summary(root: Path) -> dict:
             "has_chart": len(sorted_entries) >= 2,
             "tracking_status": rset.get("tracking_status"),
             "verified_at": rset.get("verified_at"),
+            "sota_checked_at": rset.get("sota_checked_at") or rset.get("verified_at"),
+            "sota_check_cadence": rset.get("sota_check_cadence") or "unscheduled",
+            "next_sota_check_at": rset.get("next_sota_check_at"),
+            "sota_check_override": rset.get("sota_check_override"),
             "primary_track": {
                 "track_id": primary_track["track_id"],
                 "label": p_label,
@@ -605,6 +655,14 @@ def build_eval_summary(root: Path) -> dict:
         area: {tier: 0 for tier in SATURATION_TIERS}
         for area in CURATED_FLAGSHIP_SEEDS
     }
+    sota_schedule_counts: dict[str, int] = {
+        "weekly": 0,
+        "biweekly": 0,
+        "monthly": 0,
+        "quarterly": 0,
+        "paused": 0,
+        "unscheduled": 0,
+    }
     for b in bm_summaries.values():
         tier = b["saturation_tier"]
         saturation_tiers[tier] += 1
@@ -612,6 +670,8 @@ def build_eval_summary(root: Path) -> dict:
             b["area"], {t: 0 for t in SATURATION_TIERS}
         )
         area_buckets[tier] += 1
+        cad = b.get("sota_check_cadence") or "unscheduled"
+        sota_schedule_counts[cad] = sota_schedule_counts.get(cad, 0) + 1
 
     return {
         "schema_version": 4,
@@ -626,6 +686,7 @@ def build_eval_summary(root: Path) -> dict:
             "unique_methods": len(methods_out),
             "saturation_tiers": saturation_tiers,
             "saturation_by_area": saturation_by_area,
+            "sota_schedule": sota_schedule_counts,
         },
         "matrix_groups": matrix_groups,
         "flagship_ids": flagship_ids,

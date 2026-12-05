@@ -13,25 +13,25 @@
       <rect x="264" y="54" width="98" height="12" rx="3" fill="#D97706"/>
 
       <g transform="translate(22, 92)">
-        <rect x="0" y="3" width="10" height="10" rx="2.5" fill="#4F46E5"/>
-        <text x="18" y="12" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600">Agent Memory</text>
-        <rect x="166" y="4" width="108" height="8" rx="4" fill="#F1F5F9"/>
-        <rect x="166" y="4" width="38" height="8" rx="4" fill="#4F46E5"/>
-        <text x="340" y="12" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" text-anchor="end">65 <tspan fill="#64748B" font-weight="400">(35%)</tspan></text>
+        <rect x="0" y="3" width="9" height="9" rx="2.5" fill="#4F46E5"/>
+        <text x="16" y="11" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600">Agent Memory</text>
+        <rect x="166" y="4" width="108" height="7" rx="3.5" fill="#F1F5F9"/>
+        <rect x="166" y="4" width="38" height="7" rx="3.5" fill="#4F46E5"/>
+        <text x="340" y="11" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" text-anchor="end">65 <tspan fill="#64748B" font-weight="400">(35%)</tspan></text>
       </g>
       <g transform="translate(22, 126)">
-        <rect x="0" y="3" width="10" height="10" rx="2.5" fill="#0D9488"/>
-        <text x="18" y="12" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600">RAG / Retrieval</text>
-        <rect x="166" y="4" width="108" height="8" rx="4" fill="#F1F5F9"/>
-        <rect x="166" y="4" width="39" height="8" rx="4" fill="#0D9488"/>
-        <text x="340" y="12" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" text-anchor="end">67 <tspan fill="#64748B" font-weight="400">(36%)</tspan></text>
+        <rect x="0" y="3" width="9" height="9" rx="2.5" fill="#0D9488"/>
+        <text x="16" y="11" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600">RAG / Retrieval</text>
+        <rect x="166" y="4" width="108" height="7" rx="3.5" fill="#F1F5F9"/>
+        <rect x="166" y="4" width="39" height="7" rx="3.5" fill="#0D9488"/>
+        <text x="340" y="11" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" text-anchor="end">67 <tspan fill="#64748B" font-weight="400">(36%)</tspan></text>
       </g>
       <g transform="translate(22, 160)">
-        <rect x="0" y="3" width="10" height="10" rx="2.5" fill="#D97706"/>
-        <text x="18" y="12" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600">Data Agents</text>
-        <rect x="166" y="4" width="108" height="8" rx="4" fill="#F1F5F9"/>
-        <rect x="166" y="4" width="31" height="8" rx="4" fill="#D97706"/>
-        <text x="340" y="12" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" text-anchor="end">53 <tspan fill="#64748B" font-weight="400">(29%)</tspan></text>
+        <rect x="0" y="3" width="9" height="9" rx="2.5" fill="#D97706"/>
+        <text x="16" y="11" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600">Data Agents</text>
+        <rect x="166" y="4" width="108" height="7" rx="3.5" fill="#F1F5F9"/>
+        <rect x="166" y="4" width="31" height="7" rx="3.5" fill="#D97706"/>
+        <text x="340" y="11" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" text-anchor="end">53 <tspan fill="#64748B" font-weight="400">(29%)</tspan></text>
       </g>
   </g>
 

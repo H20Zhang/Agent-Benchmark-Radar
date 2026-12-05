@@ -76,7 +76,7 @@ Do not drop a benchmark merely because it is old. A foundation should remain vis
 
 ## Area vocabulary
 
-Use one primary area: `agent-memory`, `rag`, or `data-agent`. Cross-cutting tags belong in `capabilities` and `environment`; do not duplicate a benchmark merely because it spans areas.
+Use one primary area across the six digital-world LLM agent domains: `agent-memory`, `rag`, `data-agent`, `coding-swe`, `computer-use`, or `tool-workflow`. Cross-cutting tags belong in `capabilities`, `environment`, and `facet_assignments`; do not duplicate a benchmark merely because it spans areas.
 
 ## Importance
 
@@ -139,3 +139,14 @@ date. `live` means a periodically curated tracking snapshot, not a real-time fee
 The benchmark comparison tool compares designs and does not rank systems using
 scores from different datasets. Reference targets do not drive research-opportunity
 filters or implied attainable headroom.
+
+## Saturation-aware SOTA check schedule (2026-12)
+
+Each `data/results/<id>.json` carries deterministic inspection-cadence metadata maintained by `scripts/sota_check_queue.py`:
+
+- `sota_checked_at`: ISO date (`YYYY-MM-DD`) of the most recent primary-source SOTA check.
+- `sota_check_cadence`: `weekly`, `biweekly` (14d), `monthly` (30d), `quarterly` (90d), or `paused`.
+- `next_sota_check_at`: next scheduled check date (`YYYY-MM-DD`), or `null` when `paused`.
+- `sota_check_override` (optional): explicit override when a benchmark departs from the default tier policy (for example, `quarterly` for a small set of iconic saturated live leaderboards).
+
+Default policy: `saturated` (≥80%) benchmarks automatically switch to `paused` (`next_sota_check_at: null`) except iconic live leaderboards configured on a `quarterly` override; `frontier` (<50%) and `climbing` (50–80%) live/flagship benchmarks check `biweekly` while static paper snapshots check `monthly`.

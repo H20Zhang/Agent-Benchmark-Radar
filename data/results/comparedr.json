@@ -2,6 +2,9 @@
   "benchmark_id": "comparedr",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "主轨道提取自 CompareDR 表 3（40 道中英任务、9 个深度研究系统、1,099 条冻结人工复核标准，使用全部题内报告对与 GPT-5.5 medium 混合裁判）；表 4 的 80 对人工盲评偏好一致率按裁判一致性严格分轨：同用 GPT-5.5 medium 的 3 种评测器列于表 4 主元评估辅轨，沿用异构源基准原生裁判（DRB-I 用 GPT-5.5、DRB-II/ResearchRubrics 用 Gemini 2.5 Pro）的 Source protocols 独立分轨。",

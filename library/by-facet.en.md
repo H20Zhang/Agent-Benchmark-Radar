@@ -14,7 +14,7 @@
   <img alt="Agent Benchmark Radar evaluator and environment taxonomy coverage matrix" src="../assets/taxonomy-matrix-en-light.svg" width="100%" />
 </picture>
 
-[Open & Executable Ready (29)](#open-executable-ready) · [Evaluator](#facet-evaluator) · [Evaluation environment](#facet-environment) · [Evaluation objective](#facet-objective) · [Memory capability](#facet-memory-capability) · [Retrieval capability](#facet-rag-capability) · [Data Agent capability](#facet-data-capability)
+[Open & Executable Ready (29)](#open-executable-ready) · [Evaluator](#facet-evaluator) · [Evaluation environment](#facet-environment) · [Evaluation objective](#facet-objective) · [Memory capability](#facet-memory-capability) · [Retrieval capability](#facet-rag-capability) · [Data Agent capability](#facet-data-capability) · [Coding & SWE capability](#facet-coding-capability) · [Computer-Use & GUI capability](#facet-gui-capability) · [Tool-Use & Workflow capability](#facet-tool-capability)
 
 <a id="open-executable-ready"></a>
 ## Open & Executable Ready (Hardest First) · 29
@@ -154,5 +154,59 @@ _Area scope: Data Agents_
 | **Statistics and causality** | 3 | [HEP-Ex-Bench](../benchmarks/hep-ex-bench.en.md) · [CausalDS](../benchmarks/causalds.en.md) · [StatABench](../benchmarks/statabench.en.md) |
 | **Data engineering and warehouses** | 8 | [dfArena](../benchmarks/dfarena.en.md) · [SQL2SQLBench](../benchmarks/sql2sqlbench.en.md) · [Agent Blast Radius](../benchmarks/agent-blast-radius.en.md) · [DataTrace](../benchmarks/datatrace.en.md) · [WarehouseReliabilityBench](../benchmarks/warehouse-reliability-bench.en.md) · [data-eng-bench](../benchmarks/data-eng-bench.en.md) · [Data Agent Benchmark (DAB)](../benchmarks/data-agent-benchmark.en.md) · [DAComp](../benchmarks/dacomp.en.md) |
 | **Business semantics and delivery** | 17 | [DSArena](../benchmarks/dsarena.en.md) · [LOCuST](../benchmarks/locust.en.md) · [BIRD-FanOut & GrainTraps](../benchmarks/bird-fanout-graintraps.en.md) · [BIRD-Persona](../benchmarks/bird-persona.en.md) · [CAT-BIRD & CAT-Spider](../benchmarks/cat-bird-spider.en.md) · [Data Exploration Benchmark](../benchmarks/data-exploration-benchmark.en.md) · [WarehouseReliabilityBench](../benchmarks/warehouse-reliability-bench.en.md) · [CausalDS](../benchmarks/causalds.en.md) · [AgenticDataBench](../benchmarks/agenticdatabench.en.md) · [StatABench](../benchmarks/statabench.en.md) · [TML-Bench](../benchmarks/tml-bench.en.md) · [DSGym](../benchmarks/dsgym.en.md) · [DAComp](../benchmarks/dacomp.en.md) · [DDR-Bench](../benchmarks/ddr-bench.en.md) · [LiveSQLBench](../benchmarks/livesqlbench.en.md) · [Spider 2.0](../benchmarks/spider-2.en.md) · [InsightBench](../benchmarks/insightbench.en.md) |
+
+[Back to top](#top)
+
+<a id="facet-coding-capability"></a>
+## Coding & SWE capability
+
+_Area scope: Coding & SWE Agents_
+
+| Facet | Count | Benchmarks (newest first) |
+|---|---:|---|
+| **Issue resolution and patching** | 0 | — |
+| **Code generation and algorithms** | 0 | — |
+| **Repo-scale engineering and features** | 0 | — |
+| **Terminal and DevOps** | 0 | — |
+| **Debugging and defect repair** | 0 | — |
+| **Multi-language engineering** | 0 | — |
+| **Test generation and verification** | 0 | — |
+| **Architecture refactoring and review** | 0 | — |
+
+[Back to top](#top)
+
+<a id="facet-gui-capability"></a>
+## Computer-Use & GUI capability
+
+_Area scope: Computer-Use & GUI Agents_
+
+| Facet | Count | Benchmarks (newest first) |
+|---|---:|---|
+| **Desktop OS control** | 0 | — |
+| **Web action execution** | 0 | — |
+| **Mobile GUI control** | 0 | — |
+| **Visual grounding and element localization** | 0 | — |
+| **Cross-app workflow** | 0 | — |
+| **Environment state verification** | 0 | — |
+| **Dynamic UI and safety robustness** | 0 | — |
+| **Long-horizon UI planning** | 0 | — |
+
+[Back to top](#top)
+
+<a id="facet-tool-capability"></a>
+## Tool-Use & Workflow capability
+
+_Area scope: Tool-Use & Enterprise Workflows_
+
+| Facet | Count | Benchmarks (newest first) |
+|---|---:|---|
+| **Function and API calling** | 0 | — |
+| **MCP and multi-tool orchestration** | 0 | — |
+| **Policy and rule compliance** | 0 | — |
+| **Multi-turn user collaboration** | 0 | — |
+| **Enterprise workflows and CRM** | 0 | — |
+| **Workplace automation** | 0 | — |
+| **Multi-step API composition** | 0 | — |
+| **Tool safety and injection defense** | 0 | — |
 
 [Back to top](#top)

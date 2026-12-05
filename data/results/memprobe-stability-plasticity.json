@@ -2,10 +2,9 @@
   "benchmark_id": "memprobe-stability-plasticity",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
-  "scope_note": {
-    "zh": "逐个配置记录主套件论文首版结果；每轨道只有一项，不构成跨适配器排名。日期是报告日期，实验执行日期未知。",
-    "en": "Per-configuration records of the main-suite paper-v1 results; one entry per track, with no cross-adapter ranking. Dates identify the report, not an established experiment execution date."
-  },
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "tracks": [
     {
       "track_id": "suite56-amem-gemini3flash",
@@ -367,5 +366,9 @@
         }
       ]
     }
-  ]
+  ],
+  "scope_note": {
+    "zh": "逐个配置记录主套件论文首版结果；每轨道只有一项，不构成跨适配器排名。日期是报告日期，实验执行日期未知。",
+    "en": "Per-configuration records of the main-suite paper-v1 results; one entry per track, with no cross-adapter ranking. Dates identify the report, not an established experiment execution date."
+  }
 }

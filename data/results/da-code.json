@@ -2,7 +2,9 @@
   "benchmark_id": "da-code",
   "tracking_status": "verified-snapshot",
   "verified_at": "2026-12-03",
-  "verification_timezone": "Asia/Shanghai",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-17",
   "comparability_notes": {
     "zh": "主轨收录在 DA-Code 完整 500 题上公开报告混合总分的 2024–2026 年代表性多智能体/数据科学框架论文结果（包括 RADAR arXiv:2609.32528 表 3 与 DS-STAR arXiv:2509.21825 表 16）；次轨逐字保留首版 DA-Code 论文表 3 的 DA-Agent 统一基线对照，不混入 100 题子集。",
     "en": "Primary track aggregates verified 2024–2026 published evaluations on the full 500-task DA-Code suite (including RADAR arXiv:2609.32528 Table 3 and DS-STAR arXiv:2509.21825 Table 16); the original DA-Code v1 paper Table 3 DA-Agent baseline track is preserved verbatim as a separate non-primary track."
@@ -300,5 +302,6 @@
         }
       ]
     }
-  ]
+  ],
+  "verification_timezone": "Asia/Shanghai"
 }

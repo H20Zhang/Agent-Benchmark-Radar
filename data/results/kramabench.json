@@ -2,6 +2,9 @@
   "benchmark_id": "kramabench",
   "tracking_status": "live",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-12",
   "comparability_notes": {
     "zh": "主轨收录 kramabench.org 官方实时公开榜（data/benchmark_results.csv，104 题完整数据湖检索）；次轨分别收录公开方法论文 Full Input 评测（RADAR、DS-STAR）及原论文 v3 表 5 逐字快照，不跨协议混排。",
     "en": "Primary track captures the official live leaderboard from kramabench.org (data/benchmark_results.csv, 104 tasks over the full data lake); secondary tracks preserve published method-paper Full Input evaluations (RADAR, DS-STAR) and the verbatim v3 Table 5 snapshot."

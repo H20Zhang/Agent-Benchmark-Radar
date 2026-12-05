@@ -5,7 +5,7 @@
 |---|---|
 | [🎯 By Saturation](../README.md) · **🔥 Frontier <50% (51)** · [📅 By Time (185)](../library/timeline.en.md) · [📈 Most Tested](../views/most-tested.md) · [⚙️ Executable (29)](../library/by-facet.en.md) | [🧩 Model × Benchmark](../matrix/model-x-benchmark.md) · [🔬 Method Adoption](../matrix/method-adoption.md) · [🔭 Opportunities](../docs/opportunities.en.md) · [🌐 Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](frontier.zh-CN.md) |
 
-🟣 15 Agent Memory · 🟢 24 RAG / Agentic Retrieval · 🟠 12 Data Agents · **27** 🆕 last 6m · **37** 💻 with code
+🟣 15 Agent Memory · 🟢 24 RAG / Agentic Retrieval · 🟠 12 Data Agents · 🔵 0 Coding & SWE Agents · 🩷 0 Computer-Use & GUI Agents · 🟡 0 Tool-Use & Enterprise Workflows · **27** 🆕 last 6m · **37** 💻 with code
 
 > [!NOTE]
 > **Pre-filtered view (`<50%` saturation only):** Cross-domain open-headroom benchmarks sorted **lowest saturation first (hardest first)**. Every bar tracks the benchmark's primary comparable native metric; click any method or model to inspect its primary source.

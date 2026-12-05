@@ -2,6 +2,9 @@
   "benchmark_id": "recurscibench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-26",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 RecurSciBench（arXiv:2611.32508v1）表 2、表 3 与附录表 S1（20 项独立 G-test 科学建模任务，每域 5 题，最多 3 次有效运行均值，固定骨干模型 GLM-5.3-Flash）。主轨道记录同类型迁移（F-evolved 对比 Initial）的归一化平均任务得分 S*（0–1，参考解=0.5，理论最优=1.0）；演化增益 Δ*（%）、跨类型迁移（A-evolved）与单域化学迁移（Chem.-F）分轨保存。注意仅测试单一骨干模型且四套系统的 G-evolve 反馈通道不对称。",

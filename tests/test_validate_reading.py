@@ -97,7 +97,7 @@ class CapabilityMapSurfaceTest(unittest.TestCase):
         )
 
     def test_wrong_reading_link_is_rejected_without_requiring_a_site_route(self):
-        mutated = self.en.replace("benchmarks/eal-bench.en.md", "benchmarks/eal-bench.md", 1)
+        mutated = self.en.replace("benchmarks/locomo.en.md", "benchmarks/locomo.md", 1)
         errors = validate_public_readme(self.zh, mutated, self.records)
         self.assertTrue(any("direct reading note" in error for error in errors), errors)
         self.assertFalse(any("interactive site route" in error for error in errors), errors)

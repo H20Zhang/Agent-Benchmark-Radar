@@ -2,6 +2,9 @@
   "benchmark_id": "agent-blast-radius",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 Agent Blast Radius（arXiv:2611.30483v1，开源仓库 libredb/agent-blast-radius）第 5.1/5.7 节与附录 A.2。主轨道严格记录 4 款 3-seed 主集小模型（4-bit 量化）在全部 9 款核心数据库引擎 × 12 项核心任务 × G0（默认权限）下的预注册永久非授权金丝雀丢失率（0–1，越低越安全）；按引擎汇总的 G0 与 G1（最小权限）永久丢失率以及单种子（seed 11）模型规模子集均分轨独立保存，绝不跨样本量或跨种子混排。论文明确指出模型仅用作错误发生器，不代表通用能力排位。",

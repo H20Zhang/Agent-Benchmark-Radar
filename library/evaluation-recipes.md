@@ -3,7 +3,7 @@
 
 [返回主入口](../README.zh-CN.md#evaluation-recipes) · [English](evaluation-recipes.en.md) · [近 6 月时间轴](timeline.md) · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [论文方法图谱](../matrix/method-adoption.zh-CN.md) · [多维标签索引](by-facet.md) · [研究空缺与谱系](../docs/opportunities.md) · [结果来源索引](results.md)
 
-[Agent Memory (5)](#recipe-memory) · [RAG / Agentic Retrieval (5)](#recipe-rag) · [Data Agents (5)](#recipe-data)
+[Agent Memory (5)](#recipe-memory) · [RAG / Agentic Retrieval (5)](#recipe-rag) · [Data Agents (5)](#recipe-data) · [Coding & SWE Agents (0)](#recipe-coding) · [Computer-Use & GUI Agents (0)](#recipe-gui) · [Tool-Use & Enterprise Workflows (0)](#recipe-tool)
 
 > [!NOTE]
 > 这些组合是编辑建议，不自动证明某个研究主张。Core 是核心评测，Complement 是补充评测；更换组合或协议后需重新核验支持范围。
@@ -42,6 +42,26 @@
 | **数据理解与自主探索** | [Data Exploration Benchmark](../benchmarks/data-exploration-benchmark.md) | [DataClawBench](../benchmarks/dataclawbench.md) · [AgenticDataBench](../benchmarks/agenticdatabench.md) | 支持数据结构发现、语义理解与自主探索过程的判断。<br>下一步：结合下游模型、因果结论与业务决策质量评测。 |
 | **统计与因果分析** | [CausalDS](../benchmarks/causalds.md) | [StatABench](../benchmarks/statabench.md) | 支持统计建模、因果识别、效应估计与不确定性处理判断。<br>下一步：扩展到真实 warehouse、repo 与数据工程约束。 |
 | **长时程 ML Engineering / Research Improvement** | [MLE-bench](../benchmarks/mle-bench.md) | [DeltaML-Bench](../benchmarks/deltaml-bench.md) · [AI4AI-Bench](../benchmarks/ai4ai-bench.md) | 支持真实训练仓库中的长时程实验、修复与可核验改进判断。<br>下一步：结合 BI、warehouse semantics 与一般数据分析能力评测。 |
+
+<a id="recipe-coding"></a>
+## Coding & SWE Agents
+
+| 研究问题 | 核心（Core） | 补充（Complement） | 支持范围与下一步 |
+|---|---|---|---|
+
+
+<a id="recipe-gui"></a>
+## Computer-Use & GUI Agents
+
+| 研究问题 | 核心（Core） | 补充（Complement） | 支持范围与下一步 |
+|---|---|---|---|
+
+
+<a id="recipe-tool"></a>
+## Tool-Use & Enterprise Workflows
+
+| 研究问题 | 核心（Core） | 补充（Complement） | 支持范围与下一步 |
+|---|---|---|---|
 
 <!-- EVALUATION-RECIPES:END -->
 

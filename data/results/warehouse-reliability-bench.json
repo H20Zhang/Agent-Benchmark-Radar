@@ -2,6 +2,9 @@
   "benchmark_id": "warehouse-reliability-bench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表（Table 2 与 Table 8），补全本地量化 Qwen2.5-Coder-7B 与 Qwen2.5-Coder-32B 主干模型，保留各轨道的原始口径、分母与测试暴露说明。",

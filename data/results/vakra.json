@@ -2,6 +2,9 @@
   "benchmark_id": "vakra",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-20",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全统一的 LangGraph ReAct (MCP) 代理框架与规范骨干模型名，并增补多来源政策约束（Multi-source/policy）轨道；不构成跨协议排行榜或当前 SOTA 声明。",

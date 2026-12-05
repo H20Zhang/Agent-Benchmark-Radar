@@ -2,6 +2,9 @@
   "benchmark_id": "tml-bench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "quarterly",
+  "next_sota_check_at": "2027-03-09",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全 Kilo Code 代理框架并明确主干模型，保留各轨道的原始口径、分母与 1,200 秒提示词混淆条件；不构成跨协议排行榜或当前 SOTA 声明。",

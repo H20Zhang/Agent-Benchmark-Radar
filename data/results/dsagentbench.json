@@ -2,6 +2,9 @@
   "benchmark_id": "dsagentbench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自论文 Table 3 与 Table 11（arXiv 2608.10366v1），按观察接口（Screenshot + A11y 为主轨道，Screenshot 单独为次轨道）及 GPT-4o 步数预算消融分开记录，保留原始条件与分母。",

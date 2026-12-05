@@ -2,6 +2,9 @@
   "benchmark_id": "cess-evidence-selection",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "quarterly",
+  "next_sota_check_at": "2027-03-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全轨道一 Open Deep Research + Qwen2.5-32B-Instruct 轨迹模型归因（轨道二为多模型/多控制器聚合，保留未归属）；不构成跨协议排行榜或当前 SOTA 声明。",

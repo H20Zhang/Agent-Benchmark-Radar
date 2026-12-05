@@ -418,6 +418,33 @@
 
 [进入 Data Agent Radar](https://github.com/H20Zhang/Data-Agent-Radar)
 
+### Coding & SWE Agents
+
+<!-- COMPLETE-MAP:coding-swe:START -->
+
+| 角色 | Benchmark | 时间 | 考察内容 | 这次改变了什么 |
+|---|---|---:|---|---|
+
+<!-- COMPLETE-MAP:coding-swe:END -->
+
+### Computer-Use & GUI Agents
+
+<!-- COMPLETE-MAP:computer-use:START -->
+
+| 角色 | Benchmark | 时间 | 考察内容 | 这次改变了什么 |
+|---|---|---:|---|---|
+
+<!-- COMPLETE-MAP:computer-use:END -->
+
+### Tool-Use & Enterprise Workflows
+
+<!-- COMPLETE-MAP:tool-workflow:START -->
+
+| 角色 | Benchmark | 时间 | 考察内容 | 这次改变了什么 |
+|---|---|---:|---|---|
+
+<!-- COMPLETE-MAP:tool-workflow:END -->
+
 ## Protocol Audits
 
 - [DSAgentBench](https://arxiv.org/abs/2608.10366)

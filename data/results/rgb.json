@@ -1,8 +1,10 @@
 {
+  "benchmark_id": "rgb",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
-  "verification_timezone": "Asia/Shanghai",
-  "benchmark_id": "rgb",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-22",
   "comparability_notes": {
     "zh": "表1/3/5/7英文评测记录。将名义噪声比例 0（无噪声干净对照）移至非主参考轨道，主轨道记录高噪声压力测试（名义噪声比例 0.8，全部 6 个原论文模型），并补充负样本拒答（表3）、信息整合（表5）与反事实鲁棒性（表7）轨道；API具体日期版本、解码设置和异常跳过日志未公开，不作为当前模型排名。",
     "en": "Tables 1, 3, 5, and 7 English diagnostics from arXiv:2309.01431v1 (AAAI 2024). Moves noise-0 clean-context control to a non-primary baseline track and promotes high-noise robustness (nominal noise ratio 0.8 across all 6 paper models) as primary, alongside negative rejection, information integration, and counterfactual robustness tracks. Dated snapshots, decoding settings, and skipped-exception logs are unspecified."
@@ -389,5 +391,6 @@
       ]
     }
   ],
+  "verification_timezone": "Asia/Shanghai",
   "implementation_evidence": "https://github.com/chen700564/RGB/blob/d2293eec8c76467c1572b3ebedcaca4e9b4e82f4/evalue.py"
 }

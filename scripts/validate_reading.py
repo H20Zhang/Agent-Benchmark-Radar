@@ -152,7 +152,14 @@ LEGACY_TIMELINE_COMPATIBILITY_IDS = (
     "sgr-bench",
     "realmem",
 )
-BENCHMARK_AREAS = ("agent-memory", "rag", "data-agent")
+BENCHMARK_AREAS = (
+    "agent-memory",
+    "rag",
+    "data-agent",
+    "coding-swe",
+    "computer-use",
+    "tool-workflow",
+)
 DIRECTION_ATTRIBUTES = (
     "key",
     "state",

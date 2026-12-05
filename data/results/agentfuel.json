@@ -2,6 +2,9 @@
   "benchmark_id": "agentfuel",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-22",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "原论文正文的 73%／34%／10% 为三领域、六种配置汇总后的查询类别均值（各配置无数值明细表），且三类查询分母不同，故按查询类别拆分为独立轨道，避免将查询类别误作方法名或混排。",

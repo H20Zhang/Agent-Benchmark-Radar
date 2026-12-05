@@ -3,7 +3,7 @@
 
 [Back to main README](../README.md#evaluation-recipes) · [中文](evaluation-recipes.md) · [Last 6m Timeline](timeline.en.md) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Facet index](by-facet.en.md) · [Opportunities & genealogy](../docs/opportunities.en.md) · [Result sources](results.en.md)
 
-[Agent Memory (5)](#recipe-memory) · [RAG / Agentic Retrieval (5)](#recipe-rag) · [Data Agents (5)](#recipe-data)
+[Agent Memory (5)](#recipe-memory) · [RAG / Agentic Retrieval (5)](#recipe-rag) · [Data Agents (5)](#recipe-data) · [Coding & SWE Agents (0)](#recipe-coding) · [Computer-Use & GUI Agents (0)](#recipe-gui) · [Tool-Use & Enterprise Workflows (0)](#recipe-tool)
 
 > [!NOTE]
 > These suites are editorial suggestions, not automatic evidence for a claim. Core and Complement have different roles. Changing the selection or protocol requires revalidating the supported claim.
@@ -42,6 +42,26 @@
 | **Data understanding and autonomous exploration** | [Data Exploration Benchmark](../benchmarks/data-exploration-benchmark.en.md) | [DataClawBench](../benchmarks/dataclawbench.en.md) · [AgenticDataBench](../benchmarks/agenticdatabench.en.md) | Supports claims about structural discovery, semantic understanding, and autonomous exploration.<br>Next: Pair with downstream model, causal, and business-decision quality evaluation. |
 | **Statistical and causal analysis** | [CausalDS](../benchmarks/causalds.en.md) | [StatABench](../benchmarks/statabench.en.md) | Supports claims about statistical modeling, causal identification, effect estimation, and uncertainty handling.<br>Next: Extend evaluation to real warehouse, repository, and data-engineering constraints. |
 | **Long-horizon ML engineering / research improvement** | [MLE-bench](../benchmarks/mle-bench.en.md) | [DeltaML-Bench](../benchmarks/deltaml-bench.en.md) · [AI4AI-Bench](../benchmarks/ai4ai-bench.en.md) | Supports claims about long-horizon experimentation, repair, and verifiable improvement in real training repositories.<br>Next: Pair with BI, warehouse-semantics, and general analytics evaluation. |
+
+<a id="recipe-coding"></a>
+## Coding & SWE Agents
+
+| Research question | Core | Complement | Claim boundary and next validation |
+|---|---|---|---|
+
+
+<a id="recipe-gui"></a>
+## Computer-Use & GUI Agents
+
+| Research question | Core | Complement | Claim boundary and next validation |
+|---|---|---|---|
+
+
+<a id="recipe-tool"></a>
+## Tool-Use & Enterprise Workflows
+
+| Research question | Core | Complement | Claim boundary and next validation |
+|---|---|---|---|
 
 <!-- EVALUATION-RECIPES:END -->
 

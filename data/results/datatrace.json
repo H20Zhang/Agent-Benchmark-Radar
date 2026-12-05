@@ -2,6 +2,9 @@
   "benchmark_id": "datatrace",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-25",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 DataTrace 论文表 6 冻结榜单（DataTrace-Eval-v1，64 任务×2 次重复=128 回合，统一 ReAct-DS 框架）。主轨道记录证据门控准确率 RC@1^g，辅助轨道保留结果准确率 RC@1；表 6 底部独立留出批 RL 行与 127 回合协同演化行未混入冻结主榜。",

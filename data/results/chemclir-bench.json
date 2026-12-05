@@ -2,6 +2,9 @@
   "benchmark_id": "chemclir-bench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表。将原先同语言召回（0.74）移至非主对照轨道，主轨道改为 ChemCLIR-Bench 核心跨语言化学专利检索指标（Google cross-language R@10，524 查询），并补齐 EPO cross-language R@10 轨道。",

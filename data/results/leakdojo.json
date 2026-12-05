@@ -2,6 +2,9 @@
   "benchmark_id": "leakdojo",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表。修正原 CCL 泄漏率方向为越低越安全（与安全评测规范一致），主轨道报告 Enron 语料上各模型遭遇最强已测攻击的泄漏率（避免把弱攻击下的 6.8% 或 88.3% 严重泄漏误作最优），完整策略反转表与 FiQA 防御表（补全 DeepSeek-V3 归因）保留为非主轨道。",

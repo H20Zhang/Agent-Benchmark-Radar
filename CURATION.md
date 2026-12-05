@@ -65,17 +65,12 @@ Treat these as first-class updates, not only brand-new benchmark papers:
 - independent evidence that a benchmark is saturated, brittle, or harness-sensitive;
 - a newly identified historical anchor that changes how the current frontier should be interpreted.
 
-## README contract
+## README contract (v6)
 
-The README is the primary reading surface; the website is retired. See
+The README and dedicated per-domain tables (`domains/*.md`) are the primary GitHub reading surfaces, paired with the zero-build Live Web Explorer (`explorer/`) for full-registry search and filtering. See
 [README-first publication](docs/README_PUBLICATION.md) for generation and validation.
 
-Lead with compact month/area navigation and the complete six-calendar-month date
-window. Follow it immediately with all accepted benchmarks in three complete area
-tables. Every row has a concise measurement description, language-matched reading
-note, direct primary resources, and an honest date. Citations belong in the area
-tables as context only. Keep older benchmarks; do not sample the registry or impose
-a fixed item cap. Do not hide the main tables in collapsible cards.
+Lead the root README with unified six-domain navigation, the latest cross-domain releases (`TABLE-FIRST:LATEST`), and focused per-domain spotlights showing **Flagship coordinates + Frontier (<50%) unsolved benchmarks** for each of the six domains (`agent-memory`, `rag`, `data-agent`, `coding-swe`, `computer-use`, `tool-workflow`). Every domain links directly to its dedicated 100% complete four-tier scorecard page (`domains/<domain>.md` & `.zh-CN.md`), where every accepted benchmark remains reachable with a concise measurement description, language-matched reading note, direct primary resources, and an honest date. Citations belong in the tables as context only. Keep older benchmarks; do not sample the canonical registry or hide rows in collapsible cards.
 
 Recipes, source snapshots, capability maps and research observations are linked
 secondary Markdown documents. They do not interrupt chronology or imply a quality

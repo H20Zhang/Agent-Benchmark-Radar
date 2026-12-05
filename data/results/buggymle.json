@@ -2,6 +2,9 @@
   "benchmark_id": "buggymle",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-25",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 BuggyMLE（arXiv:2611.25088v1）表 2 与附录表 22（BuggyMLEBench-Lite 四个难度层级：1/5/10/50 Bugs，每层 22 项多文件 ML 仓库任务，单次 rollout）。主轨道记录全部 14 款模型统一使用 80 轮预算且区分度最高的 10 Bugs 全修复率（Full Repair %：需同时满足指标恢复≥0.99、路由完整性及 Claude Haiku 5.5 逐 bug 核验）；1/5/50 Bugs 全修复率及 10 Bugs 指标恢复率分轨保留。注意 4 款商用基线使用了更宽上下文窗口（150k/262k vs 98k），且 Anthropic 与 Gemini 分别经由 Claude Code CLI 与 Vertex AI 接口调用。",

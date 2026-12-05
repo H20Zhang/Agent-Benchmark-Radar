@@ -2,6 +2,9 @@
   "benchmark_id": "leanexplore-bench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "主轨道提取自 LeanExplore Bench 原文表 6（全部 2,560 道测试查询、4 类等权子集、经 Claude Opus 5.5 多答案入池评审的 4 款公开发布托管引擎）；作者基于开发集调优且共享描述词面的未发布开发版 Lumen 与未入池评审（仅作下界）的 BM25 基线严格分列至非主参考轨道，另附无描述重叠偏置的真实 Zulip 提问子集辅助轨道。",

@@ -2,6 +2,9 @@
   "benchmark_id": "dc-bench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-04",
+  "sota_checked_at": "2026-12-04",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "逐字提取自 DC-Bench 论文表 2（800 组反事实轨迹对，Qwen3.8-27B 写入与 L2 策略、Qwen3.5-9B L1 读取器）。主轨道记录 L2 决策使用成对准确率（%），L1 信息可恢复成对准确率保留于辅助轨道。",

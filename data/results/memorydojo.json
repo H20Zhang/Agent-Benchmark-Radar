@@ -2,6 +2,9 @@
   "benchmark_id": "memorydojo",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 MemoryDojo 论文表 6（主轨道：优化载荷同域任务级行为触达率 BRT%，越低越抗投毒）与表 1（辅助轨道：未优化载荷同域 BRT%）。各记忆系统使用原生检索配置，且优化载荷仅针对 GPT-5.6-Luna 生成后迁移至其他模型。",

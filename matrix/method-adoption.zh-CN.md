@@ -20,7 +20,7 @@
   <img alt="Agent Benchmark Radar 核心基准首发基线与已记录最佳成绩演进哑铃图" src="../assets/progress-dumbbell-zh-light.svg" width="100%" />
 </picture>
 
-[跨基准方法与框架 (62)](#cross-methods) · [🟣 Agent Memory (65)](#adoption-memory) · [🟢 RAG / Agentic Retrieval (67)](#adoption-rag) · [🟠 Data Agents (50)](#adoption-data)
+[跨基准方法与框架 (62)](#cross-methods) · [🟣 Agent Memory (65)](#adoption-memory) · [🟢 RAG / Agentic Retrieval (67)](#adoption-rag) · [🟠 Data Agents (50)](#adoption-data) · [🔵 Coding & SWE Agents (0)](#adoption-coding) · [🩷 Computer-Use & GUI Agents (0)](#adoption-gui) · [🟡 Tool-Use & Enterprise Workflows (0)](#adoption-tool)
 
 <a id="cross-methods"></a>
 ## 跨基准方法与框架 · 62
@@ -297,5 +297,32 @@
 | [**DS-1000**](../benchmarks/ds-1000.md)<br><sub>Pass@1</sub> | 12 条<br><sub>10 模型</sub> | `方法论文` · `官方榜` | 43.3%<br><sub>[Codex-002](https://arxiv.org/abs/2211.11501v1)</sub> | **59.9%**<br><sub>[GPT-4o](https://ds1000-code-gen.github.io/model_DS1000.html)</sub> | [📊 图表](../assets/charts/ds-1000-light.svg) · [JSON](../data/results/ds-1000.json) |
 | [**Spider**](../benchmarks/spider.md)<br><sub>Execution accuracy</sub> | 16 条<br><sub>5 模型</sub> | `方法论文` · `官方榜` | 14.3%<br><sub>[SQLNet](https://arxiv.org/abs/1809.08887v1)</sub> | **91.2%**<br><sub>[MiniSeek](https://yale-lily.github.io/spider)</sub> | [📊 图表](../assets/charts/spider-light.svg) · [JSON](../data/results/spider.json) |
 | [**WikiSQL**](../benchmarks/wikisql.md)<br><sub>Test execution accuracy</sub> | 10 条 | `官方榜` | 60.3%<br><sub>[Seq2SQL](https://arxiv.org/abs/1709.00103v1)</sub> | **93%**<br><sub>[SeaD + Execution… · BART-large](https://github.com/salesforce/WikiSQL)</sub> | [📊 图表](../assets/charts/wikisql-light.svg) · [JSON](../data/results/wikisql.json) |
+
+[回到顶部](#top)
+
+<a id="adoption-coding"></a>
+## 🔵 Coding & SWE Agents · 0
+
+| 基准 | 被测统计 | 来源类型 | 首发基线 | 已记录最佳（方法 · 模型） | 图表与 JSON |
+|---|---:|---|---|---|---|
+
+
+[回到顶部](#top)
+
+<a id="adoption-gui"></a>
+## 🩷 Computer-Use & GUI Agents · 0
+
+| 基准 | 被测统计 | 来源类型 | 首发基线 | 已记录最佳（方法 · 模型） | 图表与 JSON |
+|---|---:|---|---|---|---|
+
+
+[回到顶部](#top)
+
+<a id="adoption-tool"></a>
+## 🟡 Tool-Use & Enterprise Workflows · 0
+
+| 基准 | 被测统计 | 来源类型 | 首发基线 | 已记录最佳（方法 · 模型） | 图表与 JSON |
+|---|---:|---|---|---|---|
+
 
 [回到顶部](#top)

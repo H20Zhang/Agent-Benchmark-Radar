@@ -2,6 +2,9 @@
   "benchmark_id": "streamdr",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-26",
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "提取自 StreamDR 原文表 3（522 段视频、1,029 触发点 Overall Accuracy %）；标注 † 的闭源模型未计入推理延迟，开源模型按实时流运行。",

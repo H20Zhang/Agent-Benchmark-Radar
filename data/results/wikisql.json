@@ -2,6 +2,9 @@
   "benchmark_id": "wikisql",
   "tracking_status": "verified-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "tracks": [
     {
       "track_id": "official-supervised-test-execution",

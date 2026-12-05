@@ -50,21 +50,28 @@
       <line x1="164" y1="0" x2="172" y2="0" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
       <line x1="-172" y1="0" x2="-164" y2="0" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
 
-      <!-- Domain signal blips -->
+      <!-- Domain signal blips (6 digital-world agent domains) -->
       <circle cx="-54" cy="-64" r="10" fill="#818CF8" fill-opacity="0.16"/>
       <circle cx="-54" cy="-64" r="4.5" fill="#818CF8"/>
-      <circle cx="72" cy="-38" r="10" fill="#2DD4BF" fill-opacity="0.16"/>
-      <circle cx="72" cy="-38" r="4.5" fill="#2DD4BF"/>
-      <circle cx="28" cy="68" r="10" fill="#FBBF24" fill-opacity="0.16"/>
-      <circle cx="28" cy="68" r="4.5" fill="#FBBF24"/>
-      <circle cx="-88" cy="36" r="3" fill="#38BDF8" fill-opacity="0.75"/>
-      <circle cx="104" cy="42" r="2.5" fill="#2DD4BF" fill-opacity="0.65"/>
+      <circle cx="72" cy="-54" r="10" fill="#2DD4BF" fill-opacity="0.16"/>
+      <circle cx="72" cy="-54" r="4.5" fill="#2DD4BF"/>
+      <circle cx="88" cy="24" r="9" fill="#FBBF24" fill-opacity="0.16"/>
+      <circle cx="88" cy="24" r="4" fill="#FBBF24"/>
+      <circle cx="22" cy="76" r="9" fill="#60A5FA" fill-opacity="0.16"/>
+      <circle cx="22" cy="76" r="4" fill="#60A5FA"/>
+      <circle cx="-68" cy="56" r="9" fill="#F472B6" fill-opacity="0.16"/>
+      <circle cx="-68" cy="56" r="4" fill="#F472B6"/>
+      <circle cx="-94" cy="-8" r="9" fill="#A3E635" fill-opacity="0.16"/>
+      <circle cx="-94" cy="-8" r="4" fill="#A3E635"/>
       <circle cx="0" cy="0" r="4" fill="#38BDF8"/>
 
       <!-- Subtle axis labels -->
-      <text x="-76" y="-82" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" text-anchor="middle">MEM · 65</text>
-      <text x="94" y="-56" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" text-anchor="middle">RAG · 67</text>
-      <text x="58" y="88" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" text-anchor="middle">DATA · 53</text>
+      <text x="-66" y="-80" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" text-anchor="middle">MEM · 65</text>
+      <text x="90" y="-70" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" text-anchor="middle">RAG · 67</text>
+      <text x="112" y="42" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" text-anchor="middle">DATA · 53</text>
+      <text x="34" y="96" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" text-anchor="middle">CODE · 0</text>
+      <text x="-84" y="76" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" text-anchor="middle">GUI · 0</text>
+      <text x="-112" y="-22" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" text-anchor="middle">TOOL · 0</text>
     </g>
 
     <!-- Eyebrow pill -->

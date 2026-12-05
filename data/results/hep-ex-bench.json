@@ -2,6 +2,9 @@
   "benchmark_id": "hep-ex-bench",
   "tracking_status": "verified-snapshot",
   "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 HEP-Ex-Bench 官方榜单（hep-ex-bench.github.io v0.1 嵌入 DATA v2，396 次标准评测会话 = 11 模型 × 4 项 CMS 任务 × 3 提示层级 P0/P1/P2 × 3 次重复；不含 HiggsLepMass 上 9 次额外的 Claude Opus 5.5 推理强度消融），与论文 arXiv:2611.28194v1 图 5 及正文数值（Gemini 4 Argon 60±8%、GPT 6 Astra 38%、Claude Opus 5.5 31%）完全一致。评分为相对专家参考分析的严格真值对数评分比 R = S/S_ref（%），可超过 100%（无上界，如 JetCalib 达 131.6%）。注意各模型族使用各自默认框架与推理强度（Antigravity/Codex/Claude Code 为 medium，OpenCode 为 max/xhigh），结果属系统级对照。",

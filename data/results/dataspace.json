@@ -2,6 +2,9 @@
   "benchmark_id": "dataspace",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-26",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "主轨道固定 DataSpace-Agent 框架在全部 410 道任务上比较不同主干模型（论文 Table 3）；次轨道保留固定 MiMo-V2.5 下的跨框架对比（仅共享 1,800 秒时限，原生动作与上下文策略不同，不可与主轨道混排）。",

@@ -7,7 +7,7 @@ class LibraryTableShapeTest(unittest.TestCase):
         for filename in ('README.md','README.en.md'):
             text=(ROOT/'library'/filename).read_text()
             blocks=re.findall(r'<!-- COMPLETE-(?:TIMELINE|MAP:[a-z-]+):START -->(.*?)<!-- COMPLETE-(?:TIMELINE|MAP:[a-z-]+):END -->',text,re.S)
-            self.assertEqual(4,len(blocks))
+            self.assertEqual(7,len(blocks))
             for block in blocks:
                 for row in block.splitlines():
                     if row.startswith('|'):

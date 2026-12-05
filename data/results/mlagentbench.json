@@ -2,6 +2,9 @@
   "benchmark_id": "mlagentbench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-22",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表（v2 2024-04-14），补全 ResearchAgent 与 LangChain ReAct 框架名称及明确主干模型，保留原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",

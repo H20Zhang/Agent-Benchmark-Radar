@@ -2,6 +2,9 @@
   "benchmark_id": "litreview-arena",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "comparability_notes": {
     "zh": "主轨道保留历史参考记录的 LitJudge 裁判与专家效用判断相关性（Spearman ρ，均基于 Qwen3-235B 骨干，含 Random few-shot ICL 基线），并增补 Table 1 专家成对评测 BT/Elo 总体评分（D5）非主轨道。",
     "en": "Primary track preserves the release-reference evaluator correlation with expert utility judgments (Spearman ρ, all using Qwen3-235B backbone, adding Random few-shot ICL from Appendix Table 5), alongside a non-primary track for Table 1 expert BT/Elo overall ratings (D5)."

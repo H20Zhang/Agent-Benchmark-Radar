@@ -2,6 +2,9 @@
   "benchmark_id": "drbench-pro",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-27",
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "提取自 DRBench Pro 原文表 2（144 案例、44,102 条评分标准，Gemini 2.5 Pro 评审）；包含商业 Deep Research 系统、原生联网搜索 LLM 与共享本地研究框架三组。",

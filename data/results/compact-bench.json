@@ -2,6 +2,9 @@
   "benchmark_id": "compact-bench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-27",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "逐字提取自 CompAct-Bench 论文表 2 与表 12（200 个 pass^3 筛选的长程轨迹实例：79 BrowseComp、96 SWE-bench Verified、25 内部 CompanyBench；统一 10% IRC 字符保留目标与匹配剩余步数预算 T-b，单次压缩 × 3 次续跑 Avg@3）。主轨道记录全部 200 实例微平均准确率（%），三领域拆分别置于独立辅助轨道以便区分公开源任务与内部 CompanyBench 子集。",

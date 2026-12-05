@@ -2,6 +2,9 @@
   "benchmark_id": "unicorn",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-28",
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "主轨道提取自 UniCoRn 表 18（17 数据集、12,775 查询集成测试，仅保留约 75% 目标压缩率的 11 种硬压缩/词元/规则方法，固定 Qwen3.5-9B 读者与 Qwen3.5-35B-A3B 裁判，不再将 11 个不同压缩器错误归因至固定读者 model_id）；固定 93.6% 压缩率的软压缩器（Comp-S、OSCAR）及匹配 ~93.6% 压缩率的硬压缩器严格分轨至表 19 辅轨，动态 BrowseComp-Plus 系统测试保留在表 6 辅轨。",

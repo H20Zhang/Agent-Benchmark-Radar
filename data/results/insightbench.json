@@ -2,7 +2,13 @@
   "benchmark_id": "insightbench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-10-04",
-  "verification_timezone": "Asia/Shanghai",
+  "sota_checked_at": "2026-10-04",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-10-18",
+  "comparability_notes": {
+    "zh": "仅采用v4的100组数据与475项参考洞察；洞察指标先对每组数据中的参考洞察评分求均值，再对数据组取均值。475不是微平均分母。不同目标、框架、提问模板与初版31组数据分别处理。标准差来自五个种子，不是置信区间；没有来源支持的共同上限。",
+    "en": "v4: 100 datasets, 475 reference insights. For the insight metric, average reference-insight matches within a dataset, then datasets; 475 is not a micro-average denominator. Goal/framework/template variants and the initial 31-dataset version are separate. Five-seed SD is not a confidence interval; no sourced shared ceiling."
+  },
   "tracks": [
     {
       "track_id": "v4-smart-diverse-insight-llama3eval",
@@ -183,8 +189,5 @@
       ]
     }
   ],
-  "comparability_notes": {
-    "zh": "仅采用v4的100组数据与475项参考洞察；洞察指标先对每组数据中的参考洞察评分求均值，再对数据组取均值。475不是微平均分母。不同目标、框架、提问模板与初版31组数据分别处理。标准差来自五个种子，不是置信区间；没有来源支持的共同上限。",
-    "en": "v4: 100 datasets, 475 reference insights. For the insight metric, average reference-insight matches within a dataset, then datasets; 475 is not a micro-average denominator. Goal/framework/template variants and the initial 31-dataset version are separate. Five-seed SD is not a confidence interval; no sourced shared ceiling."
-  }
+  "verification_timezone": "Asia/Shanghai"
 }

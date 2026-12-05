@@ -2,6 +2,9 @@
   "benchmark_id": "sql2sqlbench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-04",
+  "sota_checked_at": "2026-12-04",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-02",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 SQL2SQLBench（arXiv:2612.00785v1）表 5（1,820 对跨方言查询的语义等价翻译准确率 %）。原文按源方言分 6 列报告而未给合并均值；主轨道选取翻译点数最多（218/920 点）的 Oracle→* 源方言轨道，次轨道保留 PostgreSQL→*、MySQL→* 与 SQLite→* 以便完整对照。",

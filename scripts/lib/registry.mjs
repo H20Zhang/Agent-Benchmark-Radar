@@ -10,7 +10,7 @@ const REGISTRY_PATH = fromRepositoryRoot("data", "benchmarks.json");
  * @typedef {object} Benchmark
  * @property {string} id
  * @property {string} name
- * @property {"agent-memory" | "rag" | "data-agent"} area
+ * @property {"agent-memory" | "rag" | "data-agent" | "coding-swe" | "computer-use" | "tool-workflow"} area
  * @property {"precursor" | "foundation" | "transition" | "frontier"} evolution_role
  * @property {string} released
  * @property {number} importance

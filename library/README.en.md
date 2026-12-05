@@ -418,6 +418,33 @@ Start with time to see what recently became measurable, then use area timelines 
 
 [Continue to Data Agent Radar](https://github.com/H20Zhang/Data-Agent-Radar)
 
+### Coding & SWE Agents
+
+<!-- COMPLETE-MAP:coding-swe:START -->
+
+| Role | Benchmark | Time | What it measures | What changed |
+|---|---|---:|---|---|
+
+<!-- COMPLETE-MAP:coding-swe:END -->
+
+### Computer-Use & GUI Agents
+
+<!-- COMPLETE-MAP:computer-use:START -->
+
+| Role | Benchmark | Time | What it measures | What changed |
+|---|---|---:|---|---|
+
+<!-- COMPLETE-MAP:computer-use:END -->
+
+### Tool-Use & Enterprise Workflows
+
+<!-- COMPLETE-MAP:tool-workflow:START -->
+
+| Role | Benchmark | Time | What it measures | What changed |
+|---|---|---:|---|---|
+
+<!-- COMPLETE-MAP:tool-workflow:END -->
+
 ## Protocol Audits
 
 - [DSAgentBench](https://arxiv.org/abs/2608.10366)

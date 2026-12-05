@@ -2,6 +2,10 @@
   "benchmark_id": "locomo",
   "tracking_status": "verified-snapshot",
   "verified_at": "2026-12-04",
+  "sota_checked_at": "2026-12-04",
+  "sota_check_cadence": "quarterly",
+  "next_sota_check_at": "2027-03-08",
+  "sota_check_override": "quarterly",
   "tracks": [
     {
       "track_id": "hindsight-author-snapshot-overall-no-adversarial",

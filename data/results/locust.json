@@ -2,6 +2,9 @@
   "benchmark_id": "locust",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-04",
+  "sota_checked_at": "2026-12-04",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-02",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 LOCuST（arXiv:2611.32646v1）表 V(a)–(b)，覆盖荷兰统计局 6 个保留测试域（英文 n=308、荷兰语 n=299）。主轨道记录英文端到端 QA（ColBERTv2 top-5 检索 + 2-shot 提示）的 Observation F1（obs F1）；次轨道记录荷兰语端到端 QA 及给定真实表的英/荷查询生成 obs F1。所有模型采用统一单轮 2-shot 提示并在 DuckDB 上执行。",

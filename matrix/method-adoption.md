@@ -20,7 +20,7 @@
   <img alt="Agent Benchmark Radar flagship benchmark launch baseline to recorded best progress dumbbell chart" src="../assets/progress-dumbbell-en-light.svg" width="100%" />
 </picture>
 
-[Cross-Benchmark Methods (62)](#cross-methods) · [🟣 Agent Memory (65)](#adoption-memory) · [🟢 RAG / Agentic Retrieval (67)](#adoption-rag) · [🟠 Data Agents (50)](#adoption-data)
+[Cross-Benchmark Methods (62)](#cross-methods) · [🟣 Agent Memory (65)](#adoption-memory) · [🟢 RAG / Agentic Retrieval (67)](#adoption-rag) · [🟠 Data Agents (50)](#adoption-data) · [🔵 Coding & SWE Agents (0)](#adoption-coding) · [🩷 Computer-Use & GUI Agents (0)](#adoption-gui) · [🟡 Tool-Use & Enterprise Workflows (0)](#adoption-tool)
 
 <a id="cross-methods"></a>
 ## Cross-Benchmark Methods & Frameworks · 62
@@ -297,5 +297,32 @@ Methods, systems, and baselines evaluated across 2 or more benchmarks (click any
 | [**DS-1000**](../benchmarks/ds-1000.en.md)<br><sub>Pass@1</sub> | 12 entries<br><sub>10 models</sub> | `Method` · `Board` | 43.3%<br><sub>[Codex-002](https://arxiv.org/abs/2211.11501v1)</sub> | **59.9%**<br><sub>[GPT-4o](https://ds1000-code-gen.github.io/model_DS1000.html)</sub> | [📊 Chart](../assets/charts/ds-1000-light.svg) · [JSON](../data/results/ds-1000.json) |
 | [**Spider**](../benchmarks/spider.en.md)<br><sub>Execution accuracy</sub> | 16 entries<br><sub>5 models</sub> | `Method` · `Board` | 14.3%<br><sub>[SQLNet](https://arxiv.org/abs/1809.08887v1)</sub> | **91.2%**<br><sub>[MiniSeek](https://yale-lily.github.io/spider)</sub> | [📊 Chart](../assets/charts/spider-light.svg) · [JSON](../data/results/spider.json) |
 | [**WikiSQL**](../benchmarks/wikisql.en.md)<br><sub>Test execution accuracy</sub> | 10 entries | `Board` | 60.3%<br><sub>[Seq2SQL](https://arxiv.org/abs/1709.00103v1)</sub> | **93%**<br><sub>[SeaD + Execution… · BART-large](https://github.com/salesforce/WikiSQL)</sub> | [📊 Chart](../assets/charts/wikisql-light.svg) · [JSON](../data/results/wikisql.json) |
+
+[Back to top](#top)
+
+<a id="adoption-coding"></a>
+## 🔵 Coding & SWE Agents · 0
+
+| Benchmark | Tested | Sources | Launch Baseline | Best Recorded (Method · Model) | Chart & JSON |
+|---|---:|---|---|---|---|
+
+
+[Back to top](#top)
+
+<a id="adoption-gui"></a>
+## 🩷 Computer-Use & GUI Agents · 0
+
+| Benchmark | Tested | Sources | Launch Baseline | Best Recorded (Method · Model) | Chart & JSON |
+|---|---:|---|---|---|---|
+
+
+[Back to top](#top)
+
+<a id="adoption-tool"></a>
+## 🟡 Tool-Use & Enterprise Workflows · 0
+
+| Benchmark | Tested | Sources | Launch Baseline | Best Recorded (Method · Model) | Chart & JSON |
+|---|---:|---|---|---|---|
+
 
 [Back to top](#top)

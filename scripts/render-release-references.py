@@ -28,11 +28,17 @@ AREA_ANCHOR_SUFFIX = {
     'agent-memory': 'memory',
     'rag': 'rag',
     'data-agent': 'data',
+    'coding-swe': 'coding',
+    'computer-use': 'gui',
+    'tool-workflow': 'tool',
 }
 AREA_NAMES = {
     'agent-memory': 'Agent Memory',
     'rag': 'RAG / Agentic Retrieval',
     'data-agent': 'Data Agents',
+    'coding-swe': 'Coding & SWE Agents',
+    'computer-use': 'Computer-Use & GUI Agents',
+    'tool-workflow': 'Tool-Use & Enterprise Workflows',
 }
 ROLE_BADGES = {
     'zh': {
@@ -48,7 +54,14 @@ ROLE_BADGES = {
         'precursor': '🧩 Precursor',
     },
 }
-CAPABILITY_FACETS = {'memory-capability', 'rag-capability', 'data-capability'}
+CAPABILITY_FACETS = {
+    'memory-capability',
+    'rag-capability',
+    'data-capability',
+    'coding-capability',
+    'gui-capability',
+    'tool-capability',
+}
 ROLE_PRIORITY = {'foundation': 3, 'transition': 2, 'frontier': 1, 'precursor': 0}
 TYPED_DATE_FIELDS = ('first_public_at', 'publication_at', 'data_release_at')
 ARTIFACT_LABELS = {

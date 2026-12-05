@@ -8,7 +8,22 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-AREAS = ('agent-memory', 'rag', 'data-agent')
+AREAS = (
+    'agent-memory',
+    'rag',
+    'data-agent',
+    'coding-swe',
+    'computer-use',
+    'tool-workflow',
+)
+AREA_SUFFIX = {
+    'agent-memory': 'memory',
+    'rag': 'rag',
+    'data-agent': 'data',
+    'coding-swe': 'coding',
+    'computer-use': 'gui',
+    'tool-workflow': 'tool',
+}
 ID = re.compile(r'<!--\s*benchmark-id:([a-z0-9-]+)\s*-->')
 LINK = re.compile(r'\[[^\]]*\]\(([^)]+)\)')
 ANCHOR = re.compile(r'<a\s+id="([^"]+)"></a>')
@@ -177,6 +192,82 @@ def validate_timeline(tl_zh, tl_en, records):
     return errors
 
 
+def _validate_subtable_chronology(body, label, by_id, fail):
+    groups = []
+    current_group = []
+    for line in body.splitlines():
+        if SUBTABLE_HEADING.match(line.lstrip()):
+            if current_group:
+                groups.append(current_group)
+                current_group = []
+            continue
+        match = ID.search(line)
+        if match:
+            current_group.append(match.group(1))
+    if current_group:
+        groups.append(current_group)
+    for group in groups:
+        recorded_dates = [release(by_id[i])[0] for i in group if i in by_id]
+        if recorded_dates != sorted(recorded_dates, reverse=True):
+            fail(label + ' not chronological')
+
+
+def validate_domain_pages(records):
+    """Validate 100% canonical completeness and parity across all 12 domains/*.md pages."""
+    errors = []
+    locales, _, _ = _window_and_locales()
+    by_id = {x['id']: x for x in records}
+    observations = {}
+
+    for area in AREAS:
+        sfx = AREA_SUFFIX[area]
+        expected = [x['id'] for x in records if x['area'] == area]
+        label = f'DOMAIN-FULL:AREA:{area}'
+        for lang, ext in (('zh', '.zh-CN.md'), ('en', '.md')):
+            rel = f'domains/{sfx}{ext}'
+            path = ROOT / rel
+            def fail(message, _rel=rel):
+                errors.append(f'{_rel}: {message}')
+
+            if not path.is_file():
+                fail('missing dedicated domain page')
+                continue
+            text = path.read_text(encoding='utf-8')
+            ids = ANCHOR.findall(text)
+            if len(ids) != len(set(ids)):
+                fail('duplicate local anchors')
+            for target in LINK.findall(HTML_COMMENT.sub('', text)):
+                if target.startswith('#') and target[1:] not in ids:
+                    fail('missing anchor ' + target)
+
+            try:
+                body = table_block(text, label)
+            except ValueError as ex:
+                fail(str(ex))
+                continue
+            if 'What changed' in body or '带来的变化' in body:
+                fail('parallel change column returned')
+            for line in body.splitlines():
+                cleaned_line = HTML_COMMENT.sub('', line).strip()
+                if cleaned_line.startswith('|'):
+                    if not cleaned_line.endswith('|') or len(cleaned_line.split('|')[1:-1]) != 6:
+                        fail(label + ' must have exactly 6 visible columns')
+
+            rows = [line for line in body.splitlines() if ID.search(line)]
+            found = [ID.search(line)[1] for line in rows]
+            if set(found) != set(expected) or len(found) != len(expected):
+                fail(label + ' missing, duplicate or unexpected canonical ids')
+            observations[(lang, area)] = found
+            _validate_subtable_chronology(body, label, by_id, fail)
+            for line in rows:
+                _validate_scorecard_row(line, lang, by_id, locales, '../', fail)
+
+        if observations.get(('zh', area)) != observations.get(('en', area)):
+            errors.append('Chinese/English identity or order drift: ' + label)
+
+    return errors
+
+
 def validate(zh, en, records):
     errors = []
     locales, start, end = _window_and_locales()
@@ -203,6 +294,9 @@ def validate(zh, en, records):
             'registry-memory',
             'registry-rag',
             'registry-data',
+            'registry-coding',
+            'registry-gui',
+            'registry-tool',
             'reading-paths',
             'evaluation-frontiers',
             'library',
@@ -222,7 +316,35 @@ def validate(zh, en, records):
             if target.startswith('#') and target[1:] not in ids:
                 fail('missing anchor ' + target)
 
+        # Validate root Latest spotlight block
+        latest_label = 'TABLE-FIRST:LATEST'
+        try:
+            latest_body = table_block(text, latest_label)
+        except ValueError as ex:
+            fail(str(ex))
+        else:
+            if 'What changed' in latest_body or '带来的变化' in latest_body:
+                fail('parallel change column returned')
+            for line in latest_body.splitlines():
+                cleaned_line = HTML_COMMENT.sub('', line).strip()
+                if cleaned_line.startswith('|'):
+                    if not cleaned_line.endswith('|') or len(cleaned_line.split('|')[1:-1]) != 6:
+                        fail(latest_label + ' must have exactly 6 visible columns')
+            latest_rows = [line for line in latest_body.splitlines() if ID.search(line)]
+            latest_found = [ID.search(line)[1] for line in latest_rows]
+            if len(latest_found) != len(set(latest_found)) or not latest_found:
+                fail(latest_label + ' missing or duplicate ids')
+            observations[(lang, latest_label)] = latest_found
+            _validate_subtable_chronology(latest_body, latest_label, by_id, fail)
+            for line in latest_rows:
+                _validate_scorecard_row(line, lang, by_id, locales, '', fail)
+
         for area in AREAS:
+            sfx = AREA_SUFFIX[area]
+            expected_domain_link = f'domains/{sfx}{".zh-CN" if lang == "zh" else ""}.md'
+            if expected_domain_link not in text:
+                fail(f'missing link to dedicated domain page {expected_domain_link}')
+
             label = f'TABLE-FIRST:AREA:{area}'
             try:
                 body = table_block(text, label)
@@ -240,36 +362,28 @@ def validate(zh, en, records):
 
             rows = [line for line in body.splitlines() if ID.search(line)]
             found = [ID.search(line)[1] for line in rows]
-            expected = [x['id'] for x in records if x['area'] == area]
-            if set(found) != set(expected) or len(found) != len(expected):
-                fail(label + ' missing, duplicate or unexpected canonical ids')
+            area_ids = {x['id'] for x in records if x['area'] == area}
+            if len(found) != len(set(found)):
+                fail(label + ' duplicate canonical ids')
+            if not set(found).issubset(area_ids):
+                fail(label + ' unexpected cross-area or unknown canonical ids')
+            if area_ids and not found:
+                fail(label + ' populated domain must render spotlight rows')
             observations[(lang, label)] = found
-
-            groups = []
-            current_group = []
-            for line in body.splitlines():
-                if SUBTABLE_HEADING.match(line.lstrip()):
-                    if current_group:
-                        groups.append(current_group)
-                        current_group = []
-                    continue
-                match = ID.search(line)
-                if match:
-                    current_group.append(match.group(1))
-            if current_group:
-                groups.append(current_group)
-            for group in groups:
-                recorded_dates = [release(by_id[i])[0] for i in group if i in by_id]
-                if recorded_dates != sorted(recorded_dates, reverse=True):
-                    fail(label + ' not chronological')
+            _validate_subtable_chronology(body, label, by_id, fail)
 
             for line in rows:
                 _validate_scorecard_row(line, lang, by_id, locales, '', fail)
+
+    if observations.get(('zh', 'TABLE-FIRST:LATEST')) != observations.get(('en', 'TABLE-FIRST:LATEST')):
+        errors.append('Chinese/English identity or order drift: TABLE-FIRST:LATEST')
 
     for area in AREAS:
         label = f'TABLE-FIRST:AREA:{area}'
         if observations.get(('zh', label)) != observations.get(('en', label)):
             errors.append('Chinese/English identity or order drift: ' + label)
+
+    errors.extend(validate_domain_pages(records))
 
     tl_zh_path = ROOT / 'library/timeline.md'
     tl_en_path = ROOT / 'library/timeline.en.md'

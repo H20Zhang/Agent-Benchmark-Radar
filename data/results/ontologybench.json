@@ -2,6 +2,9 @@
   "benchmark_id": "ontologybench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-23",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表。将原先虚高饱和度的 Tier 1 概念定义检索（0.864）移至非主轨道，主轨道改为 OntologyBench 核心组合任务 Tier 3 三表型-疾病检索（Triplet-disease nDCG@10，全部 2,537 题），同时修正将嵌入器 Qwen3-Embed-0.6B 误归为生成大模型 qwen3-0-6b 的错误。",

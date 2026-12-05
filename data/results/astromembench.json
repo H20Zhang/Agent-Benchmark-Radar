@@ -2,6 +2,9 @@
   "benchmark_id": "astromembench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-23",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 AstroMemBench 论文表 9（2,240 个含约 70K 背景历史实例，固定主推理模型 GLM-5.3-Flash）。主轨道记录重启新会话（262K）平均分以聚焦跨会话持久化记忆，同会话（128K）结果单独保留于辅助轨道。",

@@ -10,7 +10,15 @@ const DATA_PATHS = {
   taxonomy: '../data/taxonomy.json',
 };
 
-const AREAS = ['agent-memory', 'rag', 'data-agent'];
+const AREAS = ['agent-memory', 'rag', 'data-agent', 'coding-swe', 'computer-use', 'tool-workflow'];
+const AREA_COLOR_VAR = {
+  'agent-memory': 'var(--memory)',
+  rag: 'var(--rag)',
+  'data-agent': 'var(--data)',
+  'coding-swe': 'var(--coding)',
+  'computer-use': 'var(--gui)',
+  'tool-workflow': 'var(--tool)',
+};
 const STAGES = ['foundation', 'transition', 'frontier', 'precursor'];
 const EVALUATORS = ['executable', 'deterministic', 'llm-judge', 'human'];
 const SATURATION_TIERS = ['frontier', 'climbing', 'saturated', 'unbounded'];
@@ -40,7 +48,7 @@ const I18N = {
     topbar: { readme: 'Registry README', themeToggle: 'Toggle light / dark theme' },
     hero: {
       eyebrow: 'EVIDENCE-FIRST BENCHMARK TELEMETRY · ZERO-BUILD',
-      title: 'Explore Agent Memory, RAG & Data Agent Evaluations',
+      title: 'Explore Full-Stack LLM Agent Evaluations Across 6 Domains',
       subtitle: 'Filter benchmarks by domain, saturation tier, stage, evaluator, and open artifacts; inspect model-by-benchmark SOTA matrices and track method adoption with direct primary sources.',
     },
     kpi: {
@@ -67,10 +75,16 @@ const I18N = {
       'agent-memory': 'Agent Memory',
       rag: 'RAG / Retrieval',
       'data-agent': 'Data Agents',
+      'coding-swe': 'Coding & SWE',
+      'computer-use': 'Computer-Use / GUI',
+      'tool-workflow': 'Tool & Workflows',
       short: {
         'agent-memory': 'Memory',
         rag: 'Retrieval',
         'data-agent': 'Data',
+        'coding-swe': 'Coding',
+        'computer-use': 'GUI',
+        'tool-workflow': 'Tool',
       },
     },
     stages: {
@@ -320,7 +334,7 @@ const I18N = {
     topbar: { readme: '主注册表 README', themeToggle: '切换浅色 / 深色主题' },
     hero: {
       eyebrow: '实证优先 · 零构建评测遥测面板',
-      title: '探索 Agent Memory、RAG 与 Data Agent 评测基准',
+      title: '探索六大数字世界 LLM Agent 评测基准',
       subtitle: '按领域、饱和度分层、演进阶段、验证方式与开源资产即时筛选基准；透视「模型 × 基准」SOTA 热力矩阵，并直达原始论文与结果快照。',
     },
     kpi: {
@@ -347,10 +361,16 @@ const I18N = {
       'agent-memory': 'Agent Memory',
       rag: 'RAG / 检索',
       'data-agent': 'Data Agents',
+      'coding-swe': 'Coding / SWE',
+      'computer-use': 'Computer-Use / GUI',
+      'tool-workflow': 'Tool & 工作流',
       short: {
         'agent-memory': '记忆',
         rag: '检索',
         'data-agent': '数据',
+        'coding-swe': '编程',
+        'computer-use': '界面',
+        'tool-workflow': '工具',
       },
     },
     stages: {
@@ -1244,10 +1264,10 @@ function renderTelemetry() {
   const uniqueModels = totals.unique_models ?? (state.evalSummary?.models?.length || 0);
   const uniqueMethods = totals.unique_methods ?? (state.evalSummary?.methods?.length || 0);
 
-  const memCount = state.benchmarks.filter((b) => b.area === 'agent-memory').length;
-  const ragCount = state.benchmarks.filter((b) => b.area === 'rag').length;
-  const dataCount = state.benchmarks.filter((b) => b.area === 'data-agent').length;
-  const totalCountSafe = Math.max(1, memCount + ragCount + dataCount);
+  const areaCountsAll = Object.fromEntries(
+    AREAS.map((a) => [a, state.benchmarks.filter((b) => b.area === a).length])
+  );
+  const totalCountSafe = Math.max(1, Object.values(areaCountsAll).reduce((acc, n) => acc + n, 0));
   const pctScored = totalBms > 0 ? Math.round((withResults / totalBms) * 100) : 0;
 
   const rawSatTiers = totals.saturation_tiers;
@@ -1281,7 +1301,7 @@ function renderTelemetry() {
   const legendEl = document.getElementById('hero-domain-legend');
   if (legendEl) {
     legendEl.innerHTML = AREAS.map((area) => {
-      const cnt = area === 'agent-memory' ? memCount : area === 'rag' ? ragCount : dataCount;
+      const cnt = areaCountsAll[area] || 0;
       return `
         <span class="domain-chip-stat">
           <span class="domain-dot ${area}"></span>
@@ -1295,14 +1315,15 @@ function renderTelemetry() {
   // 6 KPI cards
   const kpiEl = document.getElementById('kpi-strip');
   if (kpiEl) {
+    const domainSegsHtml = AREAS.filter((a) => (areaCountsAll[a] || 0) > 0)
+      .map((a) => `<span style="width:${((areaCountsAll[a] || 0) / totalCountSafe) * 100}%;background:${AREA_COLOR_VAR[a]}"></span>`)
+      .join('');
     kpiEl.innerHTML = `
       <div class="kpi-card">
         <span class="kpi-label">${escHtml(t('kpi.benchmarks'))}</span>
         <span class="kpi-value">${escHtml(formatNum(totalBms))}</span>
         <div class="kpi-domain-bar" aria-hidden="true">
-          <span style="width:${(memCount / totalCountSafe) * 100}%;background:var(--memory)"></span>
-          <span style="width:${(ragCount / totalCountSafe) * 100}%;background:var(--rag)"></span>
-          <span style="width:${(dataCount / totalCountSafe) * 100}%;background:var(--data)"></span>
+          ${domainSegsHtml}
         </div>
       </div>
       <div class="kpi-card">
@@ -1378,9 +1399,7 @@ function renderOverviewFilters() {
     const domainPool = state.benchmarks.filter((bm) => matchesOverviewFilters(bm, { ignoreDomain: true }));
     const counts = {
       all: domainPool.length,
-      'agent-memory': domainPool.filter((b) => b.area === 'agent-memory').length,
-      rag: domainPool.filter((b) => b.area === 'rag').length,
-      'data-agent': domainPool.filter((b) => b.area === 'data-agent').length,
+      ...Object.fromEntries(AREAS.map((a) => [a, domainPool.filter((b) => b.area === a).length])),
     };
     domainEl.innerHTML = ['all', ...AREAS]
       .map((d) => {
@@ -1734,7 +1753,7 @@ function renderMatrixView() {
   });
 
   // Sort matrix rows by domain then number of populated columns desc then importance desc
-  const areaOrder = { 'agent-memory': 0, rag: 1, 'data-agent': 2 };
+  const areaOrder = Object.fromEntries(AREAS.map((a, idx) => [a, idx]));
   rows.sort((a, b) => {
     const ao = areaOrder[a.area] ?? 9;
     const bo = areaOrder[b.area] ?? 9;
@@ -2360,7 +2379,7 @@ function renderMethodChartSvg(method) {
   const rowH = 34;
   const height = topPad + rows.length * rowH + 16;
 
-  const domainFill = (area) => (area === 'agent-memory' ? 'var(--memory)' : area === 'rag' ? 'var(--rag)' : 'var(--data)');
+  const domainFill = (area) => AREA_COLOR_VAR[area] || 'var(--memory)';
 
   const bars = rows
     .map((item, idx) => {
@@ -2408,7 +2427,7 @@ function renderMethodChartSvg(method) {
 
 function renderMethodCanvas(container, method) {
   const evals = Array.isArray(method.benchmarks) ? method.benchmarks : [];
-  const areaCounts = { 'agent-memory': 0, rag: 0, 'data-agent': 0 };
+  const areaCounts = Object.fromEntries(AREAS.map((a) => [a, 0]));
   for (const item of evals) {
     const area = state.byId.get(item.benchmark_id)?.area;
     if (area && areaCounts[area] !== undefined) areaCounts[area] += 1;
@@ -2538,7 +2557,7 @@ function renderLatestView() {
     const endMo = endD.getUTCMonth();
     while (y < endY || (y === endY && mo <= endMo)) {
       const mk = `${y}-${String(mo + 1).padStart(2, '0')}`;
-      buckets.set(mk, { month: mk, 'agent-memory': 0, rag: 0, 'data-agent': 0, total: 0 });
+      buckets.set(mk, { month: mk, ...Object.fromEntries(AREAS.map((a) => [a, 0])), total: 0 });
       mo += 1;
       if (mo > 11) {
         mo = 0;
@@ -2550,7 +2569,7 @@ function renderLatestView() {
     const mk = monthKeyFromDate(bm.release.date);
     if (!mk) continue;
     if (!buckets.has(mk)) {
-      buckets.set(mk, { month: mk, 'agent-memory': 0, rag: 0, 'data-agent': 0, total: 0 });
+      buckets.set(mk, { month: mk, ...Object.fromEntries(AREAS.map((a) => [a, 0])), total: 0 });
     }
     const b = buckets.get(mk);
     if (b[bm.area] !== undefined) b[bm.area] += 1;
@@ -2582,7 +2601,7 @@ function renderLatestView() {
   // Legend counts
   const legEl = document.getElementById('latest-chart-legend');
   if (legEl) {
-    const totalsByArea = { 'agent-memory': 0, rag: 0, 'data-agent': 0 };
+    const totalsByArea = Object.fromEntries(AREAS.map((a) => [a, 0]));
     for (const bm of inWindow) {
       if (totalsByArea[bm.area] !== undefined) totalsByArea[bm.area] += 1;
     }
@@ -2742,20 +2761,19 @@ function renderMomentumChart(monthsArr, peakMonth) {
         );
       }
 
-      const hMem = (m['agent-memory'] / yMax) * plotH;
-      const hRag = (m.rag / yMax) * plotH;
-      const hData = (m['data-agent'] / yMax) * plotH;
-
-      const yMem = padTop + plotH - hMem;
-      const yRag = yMem - hRag;
-      const yData = yRag - hData;
+      let cursorY = padTop + plotH;
+      const segRects = AREAS.map((area) => {
+        const cnt = m[area] || 0;
+        if (cnt <= 0) return '';
+        const h = (cnt / yMax) * plotH;
+        cursorY -= h;
+        return `<rect x="${bx.toFixed(1)}" y="${cursorY.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" fill="${AREA_COLOR_VAR[area]}" fill-opacity="0.92" />`;
+      }).join('');
 
       const tipPayload = JSON.stringify({
         title: m.month,
         total: m.total,
-        memory: m['agent-memory'],
-        rag: m.rag,
-        data: m['data-agent'],
+        counts: Object.fromEntries(AREAS.map((a) => [a, m[a] || 0])),
         isMonth: true,
       });
 
@@ -2766,11 +2784,7 @@ function renderMomentumChart(monthsArr, peakMonth) {
           <rect class="month-hover-bg" x="${(cx - slotW * 0.44).toFixed(1)}" y="${padTop - 8}" width="${(slotW * 0.88).toFixed(1)}" height="${plotH + 34}" rx="6" fill="transparent" />
           ${
             m.total > 0
-              ? `<g clip-path="url(#${clipId})">
-                   ${hMem > 0 ? `<rect x="${bx.toFixed(1)}" y="${yMem.toFixed(1)}" width="${barW.toFixed(1)}" height="${hMem.toFixed(1)}" fill="var(--memory)" fill-opacity="0.92" />` : ''}
-                   ${hRag > 0 ? `<rect x="${bx.toFixed(1)}" y="${yRag.toFixed(1)}" width="${barW.toFixed(1)}" height="${hRag.toFixed(1)}" fill="var(--rag)" fill-opacity="0.92" />` : ''}
-                   ${hData > 0 ? `<rect x="${bx.toFixed(1)}" y="${yData.toFixed(1)}" width="${barW.toFixed(1)}" height="${hData.toFixed(1)}" fill="var(--data)" fill-opacity="0.92" />` : ''}
-                 </g>`
+              ? `<g clip-path="url(#${clipId})">${segRects}</g>`
               : ''
           }
           <text x="${cx.toFixed(1)}" y="${(topY - 6).toFixed(1)}" fill="${isPeak || isSelected ? 'var(--text)' : 'var(--text-secondary)'}" font-family="var(--font-mono)" font-size="10.5" font-weight="${isPeak || isSelected ? '800' : '600'}" text-anchor="middle">${m.total}</text>
@@ -2885,6 +2899,13 @@ function renderInspector(id) {
       </div>
     `;
 
+  const sotaCadence = bm.eval?.sota_check_cadence;
+  const sotaCheckedAt = bm.eval?.sota_checked_at;
+  const sotaNextAt = bm.eval?.next_sota_check_at;
+  const sotaScheduleLine = sotaCadence && sotaCadence !== 'unscheduled'
+    ? `<span class="mono">${escHtml(state.lang === 'zh' ? 'SOTA巡检' : 'SOTA check')}: <strong>${escHtml(sotaCadence)}</strong>${sotaCheckedAt ? ` (${escHtml(sotaCheckedAt)}${sotaNextAt ? ` → ${escHtml(sotaNextAt)}` : ''})` : ''}</span>`
+    : '';
+
   body.innerHTML = `
     <div>
       <h2 class="inspector-title" id="inspector-title">${escHtml(bm.name)}</h2>
@@ -2893,6 +2914,7 @@ function renderInspector(id) {
         <span>·</span>
         <span>${escHtml(provText)}</span>
         ${citePart ? `<span>·</span>${citePart}` : ''}
+        ${sotaScheduleLine ? `<span>·</span>${sotaScheduleLine}` : ''}
       </div>
     </div>
 
@@ -3121,11 +3143,17 @@ function showTooltip(rawJson, clientX, clientY) {
   }
 
   if (info.isMonth) {
+    const countsObj = info.counts || {
+      'agent-memory': info.memory || 0,
+      rag: info.rag || 0,
+      'data-agent': info.data || 0,
+    };
+    const rowsHtml = AREAS.filter((a) => (countsObj[a] || 0) > 0)
+      .map((a) => `<div class="chart-tooltip-row"><span>${escHtml(domainLabel(a, true))}</span><strong class="mono">${escHtml(countsObj[a])}</strong></div>`)
+      .join('');
     tooltipEl.innerHTML = `
       <div class="chart-tooltip-title mono">${escHtml(info.title)} · ${escHtml(info.total)}</div>
-      <div class="chart-tooltip-row"><span>${escHtml(domainLabel('agent-memory', true))}</span><strong class="mono">${escHtml(info.memory)}</strong></div>
-      <div class="chart-tooltip-row"><span>${escHtml(domainLabel('rag', true))}</span><strong class="mono">${escHtml(info.rag)}</strong></div>
-      <div class="chart-tooltip-row"><span>${escHtml(domainLabel('data-agent', true))}</span><strong class="mono">${escHtml(info.data)}</strong></div>
+      ${rowsHtml}
     `;
   } else {
     tooltipEl.innerHTML = `

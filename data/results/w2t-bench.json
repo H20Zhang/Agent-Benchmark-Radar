@@ -2,6 +2,9 @@
   "benchmark_id": "w2t-bench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "提取自 W2T-Bench 原文表 4（第 1 轮评测，3 个领域共 1,200 单元格，空表补全为主轨道，50% 半填充补全与空表整行完全正确率分列于独立非主轨道）；所有管线共享 GPT-6.1-Sol、Exa 检索 API（排除参考来源域名）、实体匹配、纯证据抽取与 PyDI 确定性融合，无 LLM 裁判参与评分。",

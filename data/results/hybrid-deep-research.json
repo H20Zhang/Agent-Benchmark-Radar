@@ -2,6 +2,9 @@
   "benchmark_id": "hybrid-deep-research",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-25",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全主轨道与超时轨道固定的 Qwen3.5-397B-A17B(-FP8) 主干模型及困难子集的 smolagents + Corpus Search 框架，保留各轨道的原始口径、分母与实验条件。",

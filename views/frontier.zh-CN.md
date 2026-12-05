@@ -5,7 +5,7 @@
 |---|---|
 | [🎯 按饱和度](../README.zh-CN.md) · **🔥 前沿 <50% (51)** · [📅 按时间 (185)](../library/timeline.md) · [📈 热度/引用](../views/most-tested.zh-CN.md) · [⚙️ 可执行 (29)](../library/by-facet.md) | [🧩 模型 × 基准](../matrix/model-x-benchmark.zh-CN.md) · [🔬 方法图谱](../matrix/method-adoption.zh-CN.md) · [🔭 研究空缺](../docs/opportunities.md) · [🌐 在线网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](frontier.md) |
 
-🟣 15 Agent Memory · 🟢 24 RAG / Agentic Retrieval · 🟠 12 Data Agents · **27** 🆕 近 6 月新发 · **37** 💻 开源代码
+🟣 15 Agent Memory · 🟢 24 RAG / Agentic Retrieval · 🟠 12 Data Agents · 🔵 0 Coding & SWE Agents · 🩷 0 Computer-Use & GUI Agents · 🟡 0 Tool-Use & Enterprise Workflows · **27** 🆕 近 6 月新发 · **37** 💻 开源代码
 
 > [!NOTE]
 > **预过滤视图（仅保留 `<50%` 前沿未解基准）：** 跨三领域按**饱和度从低到高（最难优先）**连续排序。所有进度条严格基于各基准主可比轨道的原生指标计算，点模型/方法名直达原始论文或榜单出处。

@@ -2,6 +2,9 @@
   "benchmark_id": "compaction-cliff",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-09-30",
+  "sota_checked_at": "2026-09-30",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "tracks": [
     {
       "track_id": "five-round-constraint-recall",

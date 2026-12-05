@@ -2,6 +2,10 @@
   "benchmark_id": "browsecomp",
   "tracking_status": "verified-snapshot",
   "verified_at": "2026-12-04",
+  "sota_checked_at": "2026-12-04",
+  "sota_check_cadence": "quarterly",
+  "next_sota_check_at": "2027-03-06",
+  "sota_check_override": "quarterly",
   "comparability_notes": {
     "zh": "全部记录均针对 BrowseComp 原始 1,266 题英文发布集。不同厂商系统卡与论文的网页搜索工具、最大轮次、并行验证与推理计算预算未完全对齐，跨机构排名应结合检索预算与单/多智能体配置解读。",
     "en": "All entries evaluate on the original 1,266-question English BrowseComp release. Web search harnesses, turn/token caps, verification layers, and single- vs. multi-agent budgets differ across vendor system cards and method papers; interpret cross-provider rankings alongside those tool and compute budgets."

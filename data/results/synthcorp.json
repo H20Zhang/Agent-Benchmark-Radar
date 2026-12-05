@@ -2,6 +2,9 @@
   "benchmark_id": "synthcorp",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表（Table 7），补全 Claude Opus 5.5 主干模型与 S1／S3／S4 上下文与工具接口定义，保留原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",

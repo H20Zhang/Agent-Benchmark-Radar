@@ -50,19 +50,23 @@ class ReadmePrimary(unittest.TestCase):
         )
 
     def test_wrong_summary_is_rejected(self):
+        locales = json.loads((ROOT / "data/locales/zh/benchmarks.json").read_text(encoding="utf-8"))
+        target_summary = locales["locomo"]["summary"]
+        self.assertIn(target_summary, self.zh)
         self.assertTrue(
             validate(
-                self.zh.replace("测持久记忆中的虚假权限形成", "这是错误描述", 1),
+                self.zh.replace(target_summary, "这是错误描述", 1),
                 self.en,
                 self.records,
             )
         )
 
     def test_wrong_language_note_is_rejected(self):
+        self.assertIn("benchmarks/locomo.en.md", self.en)
         self.assertTrue(
             validate(
                 self.zh,
-                self.en.replace("benchmarks/eal-bench.en.md", "benchmarks/eal-bench.md", 1),
+                self.en.replace("benchmarks/locomo.en.md", "benchmarks/locomo.md", 1),
                 self.records,
             )
         )
@@ -103,10 +107,20 @@ class ReadmePrimary(unittest.TestCase):
             None,
         )
         if unknown_sample is not None:
-            self.assertIn("📚 —", self.zh)
-            self.assertTrue(
-                validate(self.zh.replace("📚 —", "📚 0", 1), self.en, self.records)
-            )
+            area_sfx = {
+                "agent-memory": "memory",
+                "rag": "rag",
+                "data-agent": "data",
+                "coding-swe": "coding",
+                "computer-use": "gui",
+                "tool-workflow": "tool",
+            }[unknown_sample["area"]]
+            domain_zh = (ROOT / f"domains/{area_sfx}.zh-CN.md").read_text(encoding="utf-8")
+            self.assertIn("📚 —", domain_zh)
+            if "📚 —" in self.zh:
+                self.assertTrue(
+                    validate(self.zh.replace("📚 —", "📚 0", 1), self.en, self.records)
+                )
 
     def test_root_has_no_score_ranking_or_hidden_rows(self):
         for text in (self.zh, self.en):

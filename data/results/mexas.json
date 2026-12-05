@@ -2,6 +2,9 @@
   "benchmark_id": "mexas",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-29",
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "提取自 MExAS 原文表 12（全部 10 个语料任务 × 各 10 份随机 50% 子语料 = 100 次离线沙箱运行的宏平均 F1）；表 2 的穷尽代理成本–召回对照（50% 抽样）因缺少 F1 列且含脚手架与成本差异，仅在评测笔记中文字说明而不混入主轨道。",

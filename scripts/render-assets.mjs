@@ -21,7 +21,14 @@ const SANS =
 const MONO =
   "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace";
 
-const AREAS = ["agent-memory", "rag", "data-agent"];
+const AREAS = [
+  "agent-memory",
+  "rag",
+  "data-agent",
+  "coding-swe",
+  "computer-use",
+  "tool-workflow",
+];
 
 const THEMES = {
   light: {
@@ -51,6 +58,9 @@ const THEMES = {
     memory: "#4F46E5",
     rag: "#0D9488",
     data: "#D97706",
+    coding: "#2563EB",
+    gui: "#DB2777",
+    tool: "#65A30D",
     slateAccent: "#0284C7",
     barBase: "#93C5FD",
     barFill: "#4F46E5",
@@ -65,6 +75,15 @@ const THEMES = {
     dataTint: "#FFFBEB",
     dataBorder: "#FDE68A",
     dataText: "#92400E",
+    codingTint: "#EFF6FF",
+    codingBorder: "#BFDBFE",
+    codingText: "#1D4ED8",
+    guiTint: "#FDF2F8",
+    guiBorder: "#FBCFE8",
+    guiText: "#9D174D",
+    toolTint: "#F7FEE7",
+    toolBorder: "#D9F99D",
+    toolText: "#3F6212",
     badgeBg: "#F1F5F9",
     badgeBorder: "#CBD5E1",
     badgeInk: "#334155",
@@ -101,6 +120,9 @@ const THEMES = {
     memory: "#818CF8",
     rag: "#2DD4BF",
     data: "#FBBF24",
+    coding: "#60A5FA",
+    gui: "#F472B6",
+    tool: "#A3E635",
     slateAccent: "#38BDF8",
     barBase: "#334155",
     barFill: "#6366F1",
@@ -115,6 +137,15 @@ const THEMES = {
     dataTint: "#451A03",
     dataBorder: "#92400E",
     dataText: "#FDE68A",
+    codingTint: "#172554",
+    codingBorder: "#1E40AF",
+    codingText: "#BFDBFE",
+    guiTint: "#500724",
+    guiBorder: "#9D174D",
+    guiText: "#FBCFE8",
+    toolTint: "#1A2E05",
+    toolBorder: "#3F6212",
+    toolText: "#D9F99D",
     badgeBg: "#21262D",
     badgeBorder: "#30363D",
     badgeInk: "#C9D1D9",
@@ -349,27 +380,21 @@ function cellTextColors(domainHex, baseHex, alpha) {
 
 function domainPalette(t, area) {
   if (area === "agent-memory") {
-    return {
-      color: t.memory,
-      tint: t.memoryTint,
-      border: t.memoryBorder,
-      text: t.memoryText,
-    };
+    return { color: t.memory, tint: t.memoryTint, border: t.memoryBorder, text: t.memoryText };
   }
   if (area === "rag") {
-    return {
-      color: t.rag,
-      tint: t.ragTint,
-      border: t.ragBorder,
-      text: t.ragText,
-    };
+    return { color: t.rag, tint: t.ragTint, border: t.ragBorder, text: t.ragText };
   }
-  return {
-    color: t.data,
-    tint: t.dataTint,
-    border: t.dataBorder,
-    text: t.dataText,
-  };
+  if (area === "data-agent") {
+    return { color: t.data, tint: t.dataTint, border: t.dataBorder, text: t.dataText };
+  }
+  if (area === "coding-swe") {
+    return { color: t.coding, tint: t.codingTint, border: t.codingBorder, text: t.codingText };
+  }
+  if (area === "computer-use") {
+    return { color: t.gui, tint: t.guiTint, border: t.guiBorder, text: t.guiText };
+  }
+  return { color: t.tool, tint: t.toolTint, border: t.toolBorder, text: t.toolText };
 }
 
 function domainLabel(area, lang, compact = false) {
@@ -377,18 +402,27 @@ function domainLabel(area, lang, compact = false) {
   if (compact) {
     if (area === "agent-memory") return zh ? "记忆" : "MEM";
     if (area === "rag") return zh ? "检索" : "RAG";
-    return zh ? "数据" : "DATA";
+    if (area === "data-agent") return zh ? "数据" : "DATA";
+    if (area === "coding-swe") return zh ? "编程" : "CODE";
+    if (area === "computer-use") return zh ? "界面" : "GUI";
+    return zh ? "工具" : "TOOL";
   }
   if (area === "agent-memory") return "Agent Memory";
   if (area === "rag") return zh ? "RAG / Agentic 检索" : "RAG / Agentic Retrieval";
-  return "Data Agents";
+  if (area === "data-agent") return "Data Agents";
+  if (area === "coding-swe") return zh ? "Coding / SWE 代理" : "Coding & SWE Agents";
+  if (area === "computer-use") return zh ? "Computer-Use / GUI 代理" : "Computer-Use & GUI Agents";
+  return zh ? "Tool-Use 与企业工作流" : "Tool-Use & Enterprise Workflows";
 }
 
 function domainShortName(area, lang) {
   const zh = lang === "zh";
   if (area === "agent-memory") return "Agent Memory";
   if (area === "rag") return zh ? "RAG / 检索" : "RAG / Retrieval";
-  return "Data Agents";
+  if (area === "data-agent") return "Data Agents";
+  if (area === "coding-swe") return "Coding & SWE";
+  if (area === "computer-use") return "Computer-Use";
+  return "Tool & Workflow";
 }
 
 function loadJsonFallback(root, relPath) {
@@ -532,21 +566,28 @@ function renderHeroSvg(lang, themeName, stats) {
       <line x1="164" y1="0" x2="172" y2="0" stroke="${t.radarRing}" stroke-opacity="0.55" stroke-width="1.5"/>
       <line x1="-172" y1="0" x2="-164" y2="0" stroke="${t.radarRing}" stroke-opacity="0.55" stroke-width="1.5"/>
 
-      <!-- Domain signal blips -->
+      <!-- Domain signal blips (6 digital-world agent domains) -->
       <circle cx="-54" cy="-64" r="10" fill="${t.memory}" fill-opacity="0.16"/>
       <circle cx="-54" cy="-64" r="4.5" fill="${t.memory}"/>
-      <circle cx="72" cy="-38" r="10" fill="${t.rag}" fill-opacity="0.16"/>
-      <circle cx="72" cy="-38" r="4.5" fill="${t.rag}"/>
-      <circle cx="28" cy="68" r="10" fill="${t.data}" fill-opacity="0.16"/>
-      <circle cx="28" cy="68" r="4.5" fill="${t.data}"/>
-      <circle cx="-88" cy="36" r="3" fill="${t.slateAccent}" fill-opacity="0.75"/>
-      <circle cx="104" cy="42" r="2.5" fill="${t.rag}" fill-opacity="0.65"/>
+      <circle cx="72" cy="-54" r="10" fill="${t.rag}" fill-opacity="0.16"/>
+      <circle cx="72" cy="-54" r="4.5" fill="${t.rag}"/>
+      <circle cx="88" cy="24" r="9" fill="${t.data}" fill-opacity="0.16"/>
+      <circle cx="88" cy="24" r="4" fill="${t.data}"/>
+      <circle cx="22" cy="76" r="9" fill="${t.coding}" fill-opacity="0.16"/>
+      <circle cx="22" cy="76" r="4" fill="${t.coding}"/>
+      <circle cx="-68" cy="56" r="9" fill="${t.gui}" fill-opacity="0.16"/>
+      <circle cx="-68" cy="56" r="4" fill="${t.gui}"/>
+      <circle cx="-94" cy="-8" r="9" fill="${t.tool}" fill-opacity="0.16"/>
+      <circle cx="-94" cy="-8" r="4" fill="${t.tool}"/>
       <circle cx="0" cy="0" r="4" fill="${t.radarRing}"/>
 
       <!-- Subtle axis labels -->
-      <text x="-76" y="-82" fill="${t.inkMuted}" font-family="${MONO}" font-size="10" font-weight="600" text-anchor="middle">MEM · ${stats.areas["agent-memory"]}</text>
-      <text x="94" y="-56" fill="${t.inkMuted}" font-family="${MONO}" font-size="10" font-weight="600" text-anchor="middle">RAG · ${stats.areas.rag}</text>
-      <text x="58" y="88" fill="${t.inkMuted}" font-family="${MONO}" font-size="10" font-weight="600" text-anchor="middle">DATA · ${stats.areas["data-agent"]}</text>
+      <text x="-66" y="-80" fill="${t.inkMuted}" font-family="${MONO}" font-size="9.5" font-weight="600" text-anchor="middle">MEM · ${stats.areas["agent-memory"]}</text>
+      <text x="90" y="-70" fill="${t.inkMuted}" font-family="${MONO}" font-size="9.5" font-weight="600" text-anchor="middle">RAG · ${stats.areas.rag}</text>
+      <text x="112" y="42" fill="${t.inkMuted}" font-family="${MONO}" font-size="9.5" font-weight="600" text-anchor="middle">DATA · ${stats.areas["data-agent"]}</text>
+      <text x="34" y="96" fill="${t.inkMuted}" font-family="${MONO}" font-size="9.5" font-weight="600" text-anchor="middle">CODE · ${stats.areas["coding-swe"]}</text>
+      <text x="-84" y="76" fill="${t.inkMuted}" font-family="${MONO}" font-size="9.5" font-weight="600" text-anchor="middle">GUI · ${stats.areas["computer-use"]}</text>
+      <text x="-112" y="-22" fill="${t.inkMuted}" font-family="${MONO}" font-size="9.5" font-weight="600" text-anchor="middle">TOOL · ${stats.areas["tool-workflow"]}</text>
     </g>
 
     <!-- Eyebrow pill -->
@@ -583,26 +624,14 @@ function renderOverviewSvg(lang, themeName, stats) {
     ? `Agent Memory ${stats.areas["agent-memory"]}、RAG ${stats.areas.rag}、Data Agents ${stats.areas["data-agent"]}；开源代码 ${stats.codeCount}、公开数据 ${stats.dataCount}、结构化结果 ${stats.resultCount}、双语解读 ${stats.total}。`
     : `Agent Memory ${stats.areas["agent-memory"]}, RAG ${stats.areas.rag}, Data Agents ${stats.areas["data-agent"]}; ${stats.codeCount} open code, ${stats.dataCount} public datasets, ${stats.resultCount} structured results, ${stats.total} bilingual notes.`;
 
-  // Card 1: Domain Balance (x=0, w=384)
-  const domains = [
-    {
-      key: "agent-memory",
-      label: "Agent Memory",
-      count: stats.areas["agent-memory"],
-      color: t.memory,
-    },
-    {
-      key: "rag",
-      label: zh ? "RAG / Agentic 检索" : "RAG / Retrieval",
-      count: stats.areas.rag,
-      color: t.rag,
-    },
-    {
-      key: "data-agent",
-      label: "Data Agents",
-      count: stats.areas["data-agent"],
-      color: t.data,
-    },
+  const activeDomains = AREAS.map((key) => ({
+    key,
+    label: domainShortName(key, lang),
+    count: stats.areas[key] || 0,
+    color: domainPalette(t, key).color,
+  })).filter((d) => d.count > 0);
+  const domains = activeDomains.length > 0 ? activeDomains : [
+    { key: "agent-memory", label: "Agent Memory", count: 0, color: t.memory },
   ];
   const barTotalW = 340;
   let segX = 22;
@@ -610,27 +639,30 @@ function renderOverviewSvg(lang, themeName, stats) {
     .map((d, idx) => {
       const w =
         idx === domains.length - 1
-          ? 22 + barTotalW - segX
-          : Math.round((d.count / safeTotal) * barTotalW);
+          ? Math.max(4, 22 + barTotalW - segX)
+          : Math.max(4, Math.round((d.count / safeTotal) * barTotalW));
       const gap = idx < domains.length - 1 ? 2 : 0;
-      const rect = `<rect x="${segX}" y="54" width="${Math.max(4, w - gap)}" height="12" rx="3" fill="${d.color}"/>`;
+      const rect = `<rect x="${segX}" y="54" width="${Math.max(2, w - gap)}" height="12" rx="3" fill="${d.color}"/>`;
       segX += w;
       return rect;
     })
     .join("\n      ");
 
+  const compactRows = domains.length > 3;
   const domainRows = domains
     .map((d, idx) => {
-      const y = 92 + idx * 34;
+      const y = compactRows ? 76 + idx * 19 : 92 + idx * 34;
       const pct = Math.round((d.count / safeTotal) * 100);
       const miniW = Math.round((d.count / safeTotal) * 108);
+      const fs = compactRows ? "11" : "12.5";
+      const mfs = compactRows ? "10.5" : "12";
       return `
       <g transform="translate(22, ${y})">
-        <rect x="0" y="3" width="10" height="10" rx="2.5" fill="${d.color}"/>
-        <text x="18" y="12" fill="${t.ink}" font-family="${SANS}" font-size="12.5" font-weight="600">${esc(d.label)}</text>
-        <rect x="166" y="4" width="108" height="8" rx="4" fill="${t.trackBg}"/>
-        <rect x="166" y="4" width="${miniW}" height="8" rx="4" fill="${d.color}"/>
-        <text x="340" y="12" fill="${t.inkSub}" font-family="${MONO}" font-size="12" font-weight="600" text-anchor="end">${d.count} <tspan fill="${t.inkMuted}" font-weight="400">(${pct}%)</tspan></text>
+        <rect x="0" y="3" width="9" height="9" rx="2.5" fill="${d.color}"/>
+        <text x="16" y="11" fill="${t.ink}" font-family="${SANS}" font-size="${fs}" font-weight="600">${esc(d.label)}</text>
+        <rect x="166" y="4" width="108" height="7" rx="3.5" fill="${t.trackBg}"/>
+        <rect x="166" y="4" width="${miniW}" height="7" rx="3.5" fill="${d.color}"/>
+        <text x="340" y="11" fill="${t.inkSub}" font-family="${MONO}" font-size="${mfs}" font-weight="600" text-anchor="end">${d.count} <tspan fill="${t.inkMuted}" font-weight="400">(${pct}%)</tspan></text>
       </g>`;
     })
     .join("");
@@ -808,12 +840,12 @@ function renderLatestRadarSvg(lang, themeName, stats) {
         `<clipPath id="${clipId}"><path d="M ${bx} ${chartBottom} L ${bx} ${(topY + r).toFixed(1)} Q ${bx} ${topY} ${(bx + r).toFixed(1)} ${topY} L ${(rightX - r).toFixed(1)} ${topY} Q ${rightX} ${topY} ${rightX} ${(topY + r).toFixed(1)} L ${rightX} ${chartBottom} Z"/></clipPath>`,
       );
 
-      // Stack order bottom -> top: agent-memory, rag, data-agent
-      const stackOrder = [
-        { key: "agent-memory", color: t.memory, count: m["agent-memory"] },
-        { key: "rag", color: t.rag, count: m.rag },
-        { key: "data-agent", color: t.data, count: m["data-agent"] },
-      ].filter((s) => s.count > 0);
+      // Stack order bottom -> top across all active domains
+      const stackOrder = AREAS.map((key) => ({
+        key,
+        color: domainPalette(t, key).color,
+        count: m[key] || 0,
+      })).filter((s) => s.count > 0);
 
       let cursorY = chartBottom;
       const segRects = stackOrder
@@ -849,31 +881,22 @@ function renderLatestRadarSvg(lang, themeName, stats) {
       months[0] || { month: stats.asOf.slice(0, 7), total: 0 },
     );
 
-  const legendItems = [
-    {
-      x: 22,
-      color: t.memory,
-      label: `Agent Memory (${stats.recentAreas["agent-memory"]})`,
-    },
-    {
-      x: 184,
-      color: t.rag,
-      label: `${zh ? "RAG / 检索" : "RAG / Retrieval"} (${stats.recentAreas.rag})`,
-    },
-    {
-      x: 364,
-      color: t.data,
-      label: `Data Agents (${stats.recentAreas["data-agent"]})`,
-    },
-  ];
-  const legendMarkup = legendItems
-    .map(
-      (item) => `
-      <g transform="translate(${item.x}, 54)">
-        <rect x="0" y="1" width="9" height="9" rx="2.5" fill="${item.color}"/>
-        <text x="14" y="9.5" fill="${t.inkSub}" font-family="${SANS}" font-size="10.5" font-weight="600">${esc(item.label)}</text>
-      </g>`,
-    )
+  const activeRecentLegend = AREAS.filter((k) => (stats.recentAreas[k] || 0) > 0);
+  const legendCols = activeRecentLegend.length > 3 ? 3 : Math.max(1, activeRecentLegend.length);
+  const legendMarkup = activeRecentLegend
+    .map((key, idx) => {
+      const col = idx % legendCols;
+      const row = Math.floor(idx / legendCols);
+      const x = 22 + col * 170;
+      const y = activeRecentLegend.length > 3 ? 48 + row * 15 : 54;
+      const color = domainPalette(t, key).color;
+      const label = `${domainShortName(key, lang)} (${stats.recentAreas[key]})`;
+      return `
+      <g transform="translate(${x}, ${y})">
+        <rect x="0" y="1" width="8.5" height="8.5" rx="2.5" fill="${color}"/>
+        <text x="13" y="9" fill="${t.inkSub}" font-family="${SANS}" font-size="10" font-weight="600">${esc(label)}</text>
+      </g>`;
+    })
     .join("");
 
   const footerLeft = zh
@@ -1150,9 +1173,14 @@ function renderTaxonomyMatrixSvg(lang, themeName, stats) {
     })
     .join("");
 
-  const heatRowsMarkup = heatmapRows
+  const activeHeatmapRows = heatmapRows.filter((r) => r.total > 0);
+  const displayHeatRows = activeHeatmapRows.length > 0 ? activeHeatmapRows : heatmapRows.slice(0, 3);
+  const heatRowStep = displayHeatRows.length > 3 ? 30 : 59;
+  const heatCellH = displayHeatRows.length > 3 ? 25 : 49;
+
+  const heatRowsMarkup = displayHeatRows
     .map((row, rIdx) => {
-      const ry = 86 + rIdx * 59;
+      const ry = 82 + rIdx * heatRowStep;
       const pal = domainPalette(t, row.area);
       const cells = evaluatorOptions
         .map((opt, cIdx) => {
@@ -1170,6 +1198,14 @@ function renderTaxonomyMatrixSvg(lang, themeName, stats) {
               ? { primary: t.inkMuted, secondary: t.inkMuted }
               : cellTextColors(pal.color, t.insetBg, alpha);
           const borderOpacity = count > 0 ? 0.35 : 0.14;
+          if (displayHeatRows.length > 3) {
+            return `
+        <g transform="translate(${cx}, ${ry})">
+          <rect x="0" y="0" width="${colW}" height="${heatCellH}" rx="6" fill="${t.insetBg}"/>
+          <rect x="0" y="0" width="${colW}" height="${heatCellH}" rx="6" fill="${pal.color}" fill-opacity="${alpha}" stroke="${pal.color}" stroke-opacity="${borderOpacity}" stroke-width="1"/>
+          <text x="${colW / 2}" y="16.5" fill="${textColors.primary}" font-family="${MONO}" font-size="11.5" font-weight="700" text-anchor="middle">${count} <tspan fill="${textColors.secondary}" font-size="9.5" font-weight="500">(${pct}%)</tspan></text>
+        </g>`;
+          }
           return `
         <g transform="translate(${cx}, ${ry})">
           <rect x="0" y="0" width="${colW}" height="49" rx="8" fill="${t.insetBg}"/>
@@ -1180,6 +1216,14 @@ function renderTaxonomyMatrixSvg(lang, themeName, stats) {
         })
         .join("");
 
+      if (displayHeatRows.length > 3) {
+        return `
+      <g>
+        <rect x="22" y="${ry + 3}" width="3.5" height="19" rx="1.75" fill="${pal.color}"/>
+        <text x="33" y="${ry + 16}" fill="${t.ink}" font-family="${SANS}" font-size="11" font-weight="700">${esc(domainShortName(row.area, lang))}</text>
+        ${cells}
+      </g>`;
+      }
       return `
       <g>
         <rect x="22" y="${ry + 9}" width="3.5" height="31" rx="1.75" fill="${pal.color}"/>
@@ -1221,11 +1265,11 @@ function renderTaxonomyMatrixSvg(lang, themeName, stats) {
         envClipDefs.push(
           `<clipPath id="${clipId}"><rect x="${barX}" y="${y + 4}" width="${totalW}" height="12" rx="4"/></clipPath>`,
         );
-        const segs = [
-          { key: "agent-memory", color: t.memory, n: env.byArea["agent-memory"] },
-          { key: "rag", color: t.rag, n: env.byArea.rag },
-          { key: "data-agent", color: t.data, n: env.byArea["data-agent"] },
-        ].filter((s) => s.n > 0);
+        const segs = AREAS.map((key) => ({
+          key,
+          color: domainPalette(t, key).color,
+          n: env.byArea[key] || 0,
+        })).filter((s) => s.n > 0);
         let curX = barX;
         const rects = segs
           .map((seg, sIdx) => {
@@ -1251,16 +1295,15 @@ function renderTaxonomyMatrixSvg(lang, themeName, stats) {
     })
     .join("");
 
-  const rightLegend = [
-    { x: 372, color: t.memory, text: domainLabel("agent-memory", lang, true) },
-    { x: 426, color: t.rag, text: domainLabel("rag", lang, true) },
-    { x: 480, color: t.data, text: domainLabel("data-agent", lang, true) },
-  ]
+  const activeEnvAreas = AREAS.filter((k) => (stats.areas[k] || 0) > 0);
+  const envLegendStep = activeEnvAreas.length > 3 ? 44 : 54;
+  const envLegendStart = 536 - activeEnvAreas.length * envLegendStep;
+  const rightLegend = activeEnvAreas
     .map(
-      (item) => `
-      <g transform="translate(${item.x}, 18)">
-        <rect x="0" y="1" width="8" height="8" rx="2" fill="${item.color}"/>
-        <text x="12" y="8.5" fill="${t.inkMuted}" font-family="${SANS}" font-size="9.8" font-weight="600">${esc(item.text)}</text>
+      (key, idx) => `
+      <g transform="translate(${envLegendStart + idx * envLegendStep}, 18)">
+        <rect x="0" y="1" width="7.5" height="7.5" rx="2" fill="${domainPalette(t, key).color}"/>
+        <text x="10.5" y="8.5" fill="${t.inkMuted}" font-family="${SANS}" font-size="9.2" font-weight="600">${esc(domainLabel(key, lang, true))}</text>
       </g>`,
     )
     .join("");
@@ -1850,14 +1893,16 @@ function computeEvalAnalytics(evalSummary) {
 
   const chosenMatrix = [];
   const chosenMatrixIds = new Set();
-  const areaMatrixCount = { "agent-memory": 0, rag: 0, "data-agent": 0 };
+  const areaMatrixCount = Object.fromEntries(AREAS.map((a) => [a, 0]));
+  const activeMatrixAreas = AREAS.filter((a) => matrixCandidates.some((item) => item.b.area === a));
+  const perAreaFirstPass = Math.max(2, Math.floor(14 / Math.max(1, activeMatrixAreas.length)));
 
-  // First pass: up to 4 strongest per domain
-  for (const area of AREAS) {
+  // First pass: balanced coverage per active domain
+  for (const area of activeMatrixAreas) {
     const pool = matrixCandidates
       .filter((item) => item.b.area === area)
       .sort(cmpMatrix);
-    for (const item of pool.slice(0, 4)) {
+    for (const item of pool.slice(0, perAreaFirstPass)) {
       chosenMatrix.push(item);
       chosenMatrixIds.add(item.b.id);
       areaMatrixCount[area] += 1;
@@ -2002,11 +2047,13 @@ function computeEvalAnalytics(evalSummary) {
 
   const chosenProgress = [];
   const chosenProgressIds = new Set();
-  for (const area of AREAS) {
+  const activeProgressAreas = AREAS.filter((a) => progressCandidates.some((item) => item.area === a));
+  const perAreaProgress = Math.max(2, Math.floor(12 / Math.max(1, activeProgressAreas.length)));
+  for (const area of activeProgressAreas) {
     const pool = progressCandidates
       .filter((item) => item.area === area)
       .sort(cmpProgress);
-    for (const item of pool.slice(0, 4)) {
+    for (const item of pool.slice(0, perAreaProgress)) {
       chosenProgress.push(item);
       chosenProgressIds.add(item.id);
     }
@@ -2095,7 +2142,7 @@ function computeEvalAnalytics(evalSummary) {
 }
 
 function computeStats(root, records, period, results) {
-  const areas = { "agent-memory": 0, rag: 0, "data-agent": 0 };
+  const areas = Object.fromEntries(AREAS.map((a) => [a, 0]));
   let codeCount = 0;
   let dataCount = 0;
   const cadenceYear = String(period.asOf).slice(0, 4);
@@ -2132,7 +2179,7 @@ function computeStats(root, records, period, results) {
     inReleaseWindow(x, period.recent),
   );
   const recentStart = isoDay(period.recent.start);
-  const recentAreas = { "agent-memory": 0, rag: 0, "data-agent": 0 };
+  const recentAreas = Object.fromEntries(AREAS.map((a) => [a, 0]));
   const recentByMonth = new Map();
   for (const r of recentRecords) {
     if (recentAreas[r.area] !== undefined) recentAreas[r.area] += 1;
@@ -2140,9 +2187,7 @@ function computeStats(root, records, period, results) {
     if (!recentByMonth.has(ym)) {
       recentByMonth.set(ym, {
         month: ym,
-        "agent-memory": 0,
-        rag: 0,
-        "data-agent": 0,
+        ...Object.fromEntries(AREAS.map((a) => [a, 0])),
         total: 0,
       });
     }
@@ -2159,9 +2204,7 @@ function computeStats(root, records, period, results) {
     (ym) =>
       recentByMonth.get(ym) || {
         month: ym,
-        "agent-memory": 0,
-        rag: 0,
-        "data-agent": 0,
+        ...Object.fromEntries(AREAS.map((a) => [a, 0])),
         total: 0,
       },
   );
@@ -2226,11 +2269,9 @@ function computeStats(root, records, period, results) {
         label: opt.label,
         order: idx,
         count: matched.length,
-        byArea: {
-          "agent-memory": matched.filter((r) => r.area === "agent-memory").length,
-          rag: matched.filter((r) => r.area === "rag").length,
-          "data-agent": matched.filter((r) => r.area === "data-agent").length,
-        },
+        byArea: Object.fromEntries(
+          AREAS.map((a) => [a, matched.filter((r) => r.area === a).length]),
+        ),
       };
     })
     .sort((a, b) => b.count - a.count || a.order - b.order);

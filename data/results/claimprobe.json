@@ -2,6 +2,9 @@
   "benchmark_id": "claimprobe",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全 GPT-5.5 写作骨干模型与 EDR/AI-Q/ODR 宿主写作方法名，修正写作 token 成本方向为越低越好，并补充严格幻觉率与事实召回率轨道；不构成跨协议排行榜或当前 SOTA 声明。",

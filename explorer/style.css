@@ -43,6 +43,21 @@
   --data-border: #FDE68A;
   --data-text: #92400E;
 
+  --coding: #2563EB;
+  --coding-soft: #EFF6FF;
+  --coding-border: #BFDBFE;
+  --coding-text: #1D4ED8;
+
+  --gui: #DB2777;
+  --gui-soft: #FDF2F8;
+  --gui-border: #FBCFE8;
+  --gui-text: #9D174D;
+
+  --tool: #65A30D;
+  --tool-soft: #F7FEE7;
+  --tool-border: #D9F99D;
+  --tool-text: #3F6212;
+
   /* Semantic / Stage / Accent */
   --accent: #4F46E5;
   --accent-soft: #EEF2FF;
@@ -150,6 +165,21 @@
   --data-soft: rgba(251, 191, 36, 0.14);
   --data-border: rgba(251, 191, 36, 0.34);
   --data-text: #FCD34D;
+
+  --coding: #60A5FA;
+  --coding-soft: rgba(96, 165, 250, 0.14);
+  --coding-border: rgba(96, 165, 250, 0.34);
+  --coding-text: #93C5FD;
+
+  --gui: #F472B6;
+  --gui-soft: rgba(244, 114, 182, 0.14);
+  --gui-border: rgba(244, 114, 182, 0.34);
+  --gui-text: #F9A8D4;
+
+  --tool: #A3E635;
+  --tool-soft: rgba(163, 230, 53, 0.14);
+  --tool-border: rgba(163, 230, 53, 0.34);
+  --tool-text: #BEF264;
 
   --accent: #818CF8;
   --accent-soft: rgba(129, 140, 248, 0.16);
@@ -992,6 +1022,24 @@ button {
   color: var(--data-text);
 }
 
+.pill-btn.domain-coding-swe.is-active {
+  background: var(--coding-soft);
+  border-color: var(--coding-border);
+  color: var(--coding-text);
+}
+
+.pill-btn.domain-computer-use.is-active {
+  background: var(--gui-soft);
+  border-color: var(--gui-border);
+  color: var(--gui-text);
+}
+
+.pill-btn.domain-tool-workflow.is-active {
+  background: var(--tool-soft);
+  border-color: var(--tool-border);
+  color: var(--tool-text);
+}
+
 .pill-btn.sat-frontier.is-active {
   background: var(--sat-frontier-soft);
   border-color: var(--sat-frontier-border);
@@ -1071,6 +1119,9 @@ button {
 .domain-dot.agent-memory { background: var(--memory); }
 .domain-dot.rag { background: var(--rag); }
 .domain-dot.data-agent { background: var(--data); }
+.domain-dot.coding-swe { background: var(--coding); }
+.domain-dot.computer-use { background: var(--gui); }
+.domain-dot.tool-workflow { background: var(--tool); }
 
 .domain-badge {
   display: inline-flex;
@@ -1099,6 +1150,24 @@ button {
   background: var(--data-soft);
   color: var(--data-text);
   border: 1px solid var(--data-border);
+}
+
+.domain-badge.coding-swe {
+  background: var(--coding-soft);
+  color: var(--coding-text);
+  border: 1px solid var(--coding-border);
+}
+
+.domain-badge.computer-use {
+  background: var(--gui-soft);
+  color: var(--gui-text);
+  border: 1px solid var(--gui-border);
+}
+
+.domain-badge.tool-workflow {
+  background: var(--tool-soft);
+  color: var(--tool-text);
+  border: 1px solid var(--tool-border);
 }
 
 .stage-badge {
@@ -1515,6 +1584,9 @@ button {
 .score-bar-fill.agent-memory { background: var(--memory); }
 .score-bar-fill.rag { background: var(--rag); }
 .score-bar-fill.data-agent { background: var(--data); }
+.score-bar-fill.coding-swe { background: var(--coding); }
+.score-bar-fill.computer-use { background: var(--gui); }
+.score-bar-fill.tool-workflow { background: var(--tool); }
 
 .score-bar-launch-tick {
   position: absolute;
@@ -2325,6 +2397,9 @@ button {
 .bm-card.agent-memory::before { background: var(--memory); }
 .bm-card.rag::before { background: var(--rag); }
 .bm-card.data-agent::before { background: var(--data); }
+.bm-card.coding-swe::before { background: var(--coding); }
+.bm-card.computer-use::before { background: var(--gui); }
+.bm-card.tool-workflow::before { background: var(--tool); }
 
 .bm-card:hover {
   border-color: var(--border-strong);

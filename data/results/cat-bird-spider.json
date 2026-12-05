@@ -2,6 +2,9 @@
   "benchmark_id": "cat-bird-spider",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 CAT-BIRD & CAT-Spider（arXiv:2611.26775v1）表 4（CAT-BIRD 1,097 题，1,501 条清洗后上下文库）与附录表 14（CAT-Spider 953 题，1,833 条上下文库）。各距离梯级（d0/d1/d2/d3/dmax）为独立题集，严禁跨梯级混并；主轨道选取检验中程逻辑泛化（约半数新逻辑、n=200、无上下文难度与 d0 匹配）的 CAT-BIRD d2 轨道，其余梯级与 CAT-Spider d2 分轨保留。注意探针由 Gemini-3.8-Flash 与 Claude-Sonnet-5 联合生成并经双 LLM 验收，检索采用词重叠 top-3。",

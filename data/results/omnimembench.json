@@ -2,6 +2,9 @@
   "benchmark_id": "omnimembench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-04",
+  "sota_checked_at": "2026-12-04",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-03",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "逐字提取自 OmniMemBench 论文表 2（103 角色、2,719 题 128K 全集流水线评测）与表 4（57 角色、1,453 题全模态全上下文轨道）；两轨道分母与输入形态不同，严格分轨记录。",

@@ -2,6 +2,9 @@
   "benchmark_id": "dsaeval",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，补全持久化多轮 Notebook 代理框架并保留各轨道的原始口径、分母与实验条件；0–10 双评审量表分不可直接等同于二元执行成功率。",

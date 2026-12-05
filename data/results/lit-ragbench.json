@@ -2,6 +2,9 @@
   "benchmark_id": "lit-ragbench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表。将受过度弃答虚高的弃答子探针（Claude Sonnet 4 弃答 0.967 但过度弃答 0.370、主均值仅 0.650）移至非主轨道，主轨道改为英文四类主任务均值（Main mean），并补全轨道二 Claude Sonnet 4 归因。",

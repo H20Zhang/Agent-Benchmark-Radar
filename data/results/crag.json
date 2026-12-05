@@ -2,6 +2,9 @@
   "benchmark_id": "crag",
   "tracking_status": "verified-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-30",
   "comparability_notes": {
     "zh": "KDD Cup 2024 CRAG Score = 准确率 − 幻觉率，理论值域为 [-1, 1]，其中 0.0 代表全部拒答（\"I don't know\"）的零净效用基线，1.0 代表 100% 正确。为避免按 [-1, 1] 线性映射把 0.0 拒答基线虚算成 50% 饱和度（从而把 0.309 虚高为 65.45%），此处省略对称负区间 range，使净进展诚实反映为 30.9%（frontier）。原论文 Table 5 的公开测试集准确率保留在独立非主轨道中。",
     "en": "The KDD Cup 2024 CRAG Score (= accuracy − hallucination) theoretically spans [-1, 1], where 0.0 is the trivial abstention floor ('I don't know') and 1.0 is perfection. Range is omitted on the signed CRAG Score tracks so [-1, 1] normalization does not map trivial 0.0 abstention to 50% saturation (which previously inflated 0.309 to 65.45%), letting net utility above abstention register honestly at 30.9% (frontier). Paper Table 5 public-test accuracy is kept on a separate non-primary track."

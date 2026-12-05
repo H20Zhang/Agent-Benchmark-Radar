@@ -2,6 +2,9 @@
   "benchmark_id": "snapshot-compatibility-audit",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "quarterly",
+  "next_sota_check_at": "2027-03-07",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "预注册 NQ-400 主研究与事后 NQ-100 复核分轨记录。样本、模型服务配置和语义评判材料不同，不能用两轨分数给模型排位。",

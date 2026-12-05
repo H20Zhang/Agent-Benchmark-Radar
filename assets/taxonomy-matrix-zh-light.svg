@@ -29,29 +29,29 @@
       <text x="556.5" y="75" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="500" text-anchor="middle">n=28</text>
 
       <g>
-        <rect x="22" y="95" width="3.5" height="31" rx="1.75" fill="#4F46E5"/>
-        <text x="33" y="108" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">Agent Memory</text>
-        <text x="33" y="124" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">已标注 41 项</text>
+        <rect x="22" y="91" width="3.5" height="31" rx="1.75" fill="#4F46E5"/>
+        <text x="33" y="104" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">Agent Memory</text>
+        <text x="33" y="120" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">已标注 41 项</text>
 
-        <g transform="translate(172, 86)">
+        <g transform="translate(172, 82)">
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#F8FAFC"/>
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#4F46E5" fill-opacity="0.65" stroke="#4F46E5" stroke-opacity="0.35" stroke-width="1"/>
           <text x="51.5" y="23" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" text-anchor="middle">25</text>
           <text x="51.5" y="39" fill="#334155" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600" text-anchor="middle">61%</text>
         </g>
-        <g transform="translate(283, 86)">
+        <g transform="translate(283, 82)">
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#F8FAFC"/>
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#4F46E5" fill-opacity="0.35" stroke="#4F46E5" stroke-opacity="0.35" stroke-width="1"/>
           <text x="51.5" y="23" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" text-anchor="middle">12</text>
           <text x="51.5" y="39" fill="#334155" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600" text-anchor="middle">29%</text>
         </g>
-        <g transform="translate(394, 86)">
+        <g transform="translate(394, 82)">
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#F8FAFC"/>
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#4F46E5" fill-opacity="0.37" stroke="#4F46E5" stroke-opacity="0.35" stroke-width="1"/>
           <text x="51.5" y="23" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" text-anchor="middle">13</text>
           <text x="51.5" y="39" fill="#334155" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600" text-anchor="middle">32%</text>
         </g>
-        <g transform="translate(505, 86)">
+        <g transform="translate(505, 82)">
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#F8FAFC"/>
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#4F46E5" fill-opacity="0.17" stroke="#4F46E5" stroke-opacity="0.35" stroke-width="1"/>
           <text x="51.5" y="23" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" text-anchor="middle">4</text>
@@ -59,29 +59,29 @@
         </g>
       </g>
       <g>
-        <rect x="22" y="154" width="3.5" height="31" rx="1.75" fill="#0D9488"/>
-        <text x="33" y="167" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">RAG / 检索</text>
-        <text x="33" y="183" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">已标注 43 项</text>
+        <rect x="22" y="150" width="3.5" height="31" rx="1.75" fill="#0D9488"/>
+        <text x="33" y="163" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">RAG / 检索</text>
+        <text x="33" y="179" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">已标注 43 项</text>
 
-        <g transform="translate(172, 145)">
+        <g transform="translate(172, 141)">
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#F8FAFC"/>
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#0D9488" fill-opacity="0.74" stroke="#0D9488" stroke-opacity="0.35" stroke-width="1"/>
           <text x="51.5" y="23" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" text-anchor="middle">29</text>
           <text x="51.5" y="39" fill="#334155" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600" text-anchor="middle">67%</text>
         </g>
-        <g transform="translate(283, 145)">
+        <g transform="translate(283, 141)">
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#F8FAFC"/>
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#0D9488" fill-opacity="0.17" stroke="#0D9488" stroke-opacity="0.35" stroke-width="1"/>
           <text x="51.5" y="23" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" text-anchor="middle">4</text>
           <text x="51.5" y="39" fill="#334155" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600" text-anchor="middle">9%</text>
         </g>
-        <g transform="translate(394, 145)">
+        <g transform="translate(394, 141)">
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#F8FAFC"/>
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#0D9488" fill-opacity="0.56" stroke="#0D9488" stroke-opacity="0.35" stroke-width="1"/>
           <text x="51.5" y="23" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" text-anchor="middle">21</text>
           <text x="51.5" y="39" fill="#334155" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600" text-anchor="middle">49%</text>
         </g>
-        <g transform="translate(505, 145)">
+        <g transform="translate(505, 141)">
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#F8FAFC"/>
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#0D9488" fill-opacity="0.47" stroke="#0D9488" stroke-opacity="0.35" stroke-width="1"/>
           <text x="51.5" y="23" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" text-anchor="middle">17</text>
@@ -89,29 +89,29 @@
         </g>
       </g>
       <g>
-        <rect x="22" y="213" width="3.5" height="31" rx="1.75" fill="#D97706"/>
-        <text x="33" y="226" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">Data Agents</text>
-        <text x="33" y="242" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">已标注 42 项</text>
+        <rect x="22" y="209" width="3.5" height="31" rx="1.75" fill="#D97706"/>
+        <text x="33" y="222" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">Data Agents</text>
+        <text x="33" y="238" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">已标注 42 项</text>
 
-        <g transform="translate(172, 204)">
+        <g transform="translate(172, 200)">
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#F8FAFC"/>
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#D97706" fill-opacity="0.44" stroke="#D97706" stroke-opacity="0.35" stroke-width="1"/>
           <text x="51.5" y="23" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" text-anchor="middle">16</text>
           <text x="51.5" y="39" fill="#334155" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600" text-anchor="middle">38%</text>
         </g>
-        <g transform="translate(283, 204)">
+        <g transform="translate(283, 200)">
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#F8FAFC"/>
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#D97706" fill-opacity="0.85" stroke="#D97706" stroke-opacity="0.35" stroke-width="1"/>
           <text x="51.5" y="23" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" text-anchor="middle">34</text>
           <text x="51.5" y="39" fill="#334155" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600" text-anchor="middle">81%</text>
         </g>
-        <g transform="translate(394, 204)">
+        <g transform="translate(394, 200)">
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#F8FAFC"/>
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#D97706" fill-opacity="0.28" stroke="#D97706" stroke-opacity="0.35" stroke-width="1"/>
           <text x="51.5" y="23" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" text-anchor="middle">9</text>
           <text x="51.5" y="39" fill="#334155" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600" text-anchor="middle">21%</text>
         </g>
-        <g transform="translate(505, 204)">
+        <g transform="translate(505, 200)">
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#F8FAFC"/>
           <rect x="0" y="0" width="103" height="49" rx="8" fill="#D97706" fill-opacity="0.24" stroke="#D97706" stroke-opacity="0.35" stroke-width="1"/>
           <text x="51.5" y="23" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" text-anchor="middle">7</text>
@@ -127,17 +127,17 @@
     <rect x="0.5" y="0.5" width="551" height="286" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
     <text x="20" y="28" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" letter-spacing="0.3">评测环境分布</text>
 
-      <g transform="translate(372, 18)">
-        <rect x="0" y="1" width="8" height="8" rx="2" fill="#4F46E5"/>
-        <text x="12" y="8.5" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.8" font-weight="600">记忆</text>
+      <g transform="translate(374, 18)">
+        <rect x="0" y="1" width="7.5" height="7.5" rx="2" fill="#4F46E5"/>
+        <text x="10.5" y="8.5" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600">记忆</text>
       </g>
-      <g transform="translate(426, 18)">
-        <rect x="0" y="1" width="8" height="8" rx="2" fill="#0D9488"/>
-        <text x="12" y="8.5" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.8" font-weight="600">检索</text>
+      <g transform="translate(428, 18)">
+        <rect x="0" y="1" width="7.5" height="7.5" rx="2" fill="#0D9488"/>
+        <text x="10.5" y="8.5" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600">检索</text>
       </g>
-      <g transform="translate(480, 18)">
-        <rect x="0" y="1" width="8" height="8" rx="2" fill="#D97706"/>
-        <text x="12" y="8.5" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.8" font-weight="600">数据</text>
+      <g transform="translate(482, 18)">
+        <rect x="0" y="1" width="7.5" height="7.5" rx="2" fill="#D97706"/>
+        <text x="10.5" y="8.5" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600">数据</text>
       </g>
     <line x1="20" y1="40" x2="532" y2="40" stroke="#E2E8F0" stroke-width="1"/>
 

@@ -2,6 +2,9 @@
   "benchmark_id": "memoryagentbench",
   "tracking_status": "verified-snapshot",
   "verified_at": "2026-12-04",
+  "sota_checked_at": "2026-12-04",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-15",
   "comparability_notes": {
     "zh": "主轨道记录论文 v4 表 3 的四项核心能力（AR、TTL、LRU、SF）综合总分；FactConsolidation 仅为冲突消解（SF）子集，单跳高分（0.92）不代表全套件饱和。",
     "en": "The primary track reports the 4-competency overall score (AR, TTL, LRU, SF) from v4 Table 3; FactConsolidation tracks measure only the Selective Forgetting sub-split and do not indicate full-suite saturation."

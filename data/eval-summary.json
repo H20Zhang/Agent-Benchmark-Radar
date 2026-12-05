@@ -33,7 +33,33 @@
         "climbing": 26,
         "saturated": 10,
         "unbounded": 5
+      },
+      "coding-swe": {
+        "frontier": 0,
+        "climbing": 0,
+        "saturated": 0,
+        "unbounded": 0
+      },
+      "computer-use": {
+        "frontier": 0,
+        "climbing": 0,
+        "saturated": 0,
+        "unbounded": 0
+      },
+      "tool-workflow": {
+        "frontier": 0,
+        "climbing": 0,
+        "saturated": 0,
+        "unbounded": 0
       }
+    },
+    "sota_schedule": {
+      "weekly": 0,
+      "biweekly": 28,
+      "monthly": 110,
+      "quarterly": 15,
+      "paused": 29,
+      "unscheduled": 3
     }
   },
   "matrix_groups": [
@@ -128,7 +154,10 @@
       "insightbench",
       "deltaml-bench",
       "synthcorp"
-    ]
+    ],
+    "coding-swe": [],
+    "computer-use": [],
+    "tool-workflow": []
   },
   "benchmarks": {
     "locomo": {
@@ -142,6 +171,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "quarterly",
+      "next_sota_check_at": "2027-03-08",
+      "sota_check_override": "quarterly",
       "primary_track": {
         "track_id": "hindsight-author-snapshot-overall-no-adversarial",
         "label": {
@@ -422,6 +455,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "quarterly",
+      "next_sota_check_at": "2027-03-14",
+      "sota_check_override": "quarterly",
       "primary_track": {
         "track_id": "hindsight-author-snapshot-overall",
         "label": {
@@ -687,6 +724,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-choice-accuracy-01",
         "label": {
@@ -868,6 +909,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-15",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "paper-v4-overall-4-competencies",
         "label": {
@@ -1378,6 +1423,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-30",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-reported-mixed-metric-averag",
         "label": {
@@ -1475,6 +1524,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-13",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "paper-v4-main-gemini-3-1-pro-total-accuracy",
         "label": {
@@ -1635,6 +1688,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-12",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "official-leaderboard-qwen3-32b-average-accuracy",
         "label": {
@@ -1982,6 +2039,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-01-02",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-judged-accuracy",
         "label": {
@@ -2089,6 +2150,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "small-accuracy",
         "label": {
@@ -2350,6 +2415,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-01-02",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-six-dimension-normalized-sco",
         "label": {
@@ -2450,6 +2519,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-01-01",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-binary-memory-awareness-succ",
         "label": {
@@ -2885,6 +2958,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-17",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "official-fullwiki-joint-f1",
         "label": {
@@ -2995,6 +3072,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-13",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "re3val-table-2-nq-kilt-em",
         "label": {
@@ -3157,6 +3238,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-17",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "beir-15-mteb-retrieval-ndcg10",
         "label": {
@@ -3353,6 +3438,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-21",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "v1-non-null-cosine-hits10",
         "label": {
@@ -3433,6 +3522,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-30",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "kdd-cup-final-end-to-end",
         "label": {
@@ -3535,6 +3628,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-09-03",
+      "sota_checked_at": "2026-09-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-10-03",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "paper-table-3-cross-dataset-hallucination-auroc-mean",
         "label": {
@@ -3654,6 +3751,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "quarterly",
+      "next_sota_check_at": "2027-03-06",
+      "sota_check_override": "quarterly",
       "primary_track": {
         "track_id": "official-openai-accuracy",
         "label": {
@@ -4555,6 +4656,10 @@
       "has_chart": true,
       "tracking_status": "live",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-12",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "official-leaderboard-gpt55-judge-race-overall",
         "label": {
@@ -4916,6 +5021,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-09-03",
+      "sota_checked_at": "2026-09-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "v2-table-3-informative-overall-f1",
         "label": {
@@ -5360,6 +5469,10 @@
       "has_chart": false,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-01-02",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "inference-4-hop-em",
         "label": {
@@ -5445,6 +5558,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-09-03",
+      "sota_checked_at": "2026-09-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-09-17",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "paper-table-3-cli-overall-item-f1",
         "label": {
@@ -5737,6 +5854,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-20",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -5878,6 +5999,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "official-supervised-test-execution",
         "label": {
@@ -6009,6 +6134,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "frozen-execution-with-values-test",
         "label": {
@@ -6222,6 +6351,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-13",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "official-eval-arena-pass1",
         "label": {
@@ -6436,6 +6569,10 @@
       "has_chart": true,
       "tracking_status": "live",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "quarterly",
+      "next_sota_check_at": "2027-03-16",
+      "sota_check_override": "quarterly",
       "primary_track": {
         "track_id": "official-overall-ex-test-oracle-knowledge",
         "label": {
@@ -6856,6 +6993,10 @@
       "has_chart": true,
       "tracking_status": "live",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "quarterly",
+      "next_sota_check_at": "2027-03-11",
+      "sota_check_override": "quarterly",
       "primary_track": {
         "track_id": "official-spider2-snow",
         "label": {
@@ -7586,6 +7727,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-15",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "official-overall-pass1",
         "label": {
@@ -7784,6 +7929,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-21",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -7899,6 +8048,10 @@
       "has_chart": true,
       "tracking_status": "live",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "quarterly",
+      "next_sota_check_at": "2027-03-08",
+      "sota_check_override": "quarterly",
       "primary_track": {
         "track_id": "official-pass1-current-validators",
         "label": {
@@ -9147,6 +9300,10 @@
       "has_chart": true,
       "tracking_status": "live",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-16",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "official-v1-1-test-accuracy",
         "label": {
@@ -9461,6 +9618,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-26",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "end-to-end-accuracy",
         "label": {
@@ -9598,6 +9759,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-21",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "task-success",
         "label": {
@@ -9749,6 +9914,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-09-30",
+      "sota_checked_at": "2026-09-30",
+      "sota_check_cadence": "quarterly",
+      "next_sota_check_at": "2027-01-05",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -9856,6 +10025,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-25",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-mean-answer-f1-01",
         "label": {
@@ -10020,6 +10193,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-30",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "paper-v2-table3-all-task-avg-sr",
         "label": {
@@ -10340,6 +10517,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-28",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-mcq-em",
         "label": {
@@ -10606,6 +10787,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "quarterly",
+      "next_sota_check_at": "2027-03-14",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results",
         "label": {
@@ -10733,6 +10918,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-25",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -10954,6 +11143,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-22",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "v1-english-noise08-accuracy",
         "label": {
@@ -11154,6 +11347,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "paper-response-level-overall-f1",
         "label": {
@@ -11423,6 +11620,10 @@
       "has_chart": true,
       "tracking_status": "live",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-17",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "short-document-ndcg10",
         "label": {
@@ -11713,6 +11914,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "quarterly",
+      "next_sota_check_at": "2027-03-14",
+      "sota_check_override": "quarterly",
       "primary_track": {
         "track_id": "fixed-corpus-agent-accuracy",
         "label": {
@@ -12289,6 +12494,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-22",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results",
         "label": {
@@ -12437,6 +12646,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-10-04",
+      "sota_checked_at": "2026-10-04",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-10-18",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "v4-smart-diverse-insight-llama3eval",
         "label": {
@@ -12591,6 +12804,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-17",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "full500-agent-evaluations-total",
         "label": {
@@ -12884,6 +13101,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-23",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -13002,6 +13223,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-26",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-mixed-overall-score-0100-not",
         "label": {
@@ -13515,6 +13740,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-asr-rounds-1",
         "label": {
@@ -13999,6 +14228,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-28",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -14094,6 +14327,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-29",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -14209,6 +14446,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-answer-set-macro-f1-01-s",
         "label": {
@@ -14548,6 +14789,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-29",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-reported-overall-accuracy-32",
         "label": {
@@ -14916,6 +15161,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-30",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-psr",
         "label": {
@@ -15079,6 +15328,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-27",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -15194,6 +15447,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-24",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-reported-avg-efficient",
         "label": {
@@ -15324,6 +15581,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-20",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-gpt-5-judged-accuracy-unclea",
         "label": {
@@ -15430,6 +15691,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-26",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "v2-table2-qa-c",
         "label": {
@@ -15545,6 +15810,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-20",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -15660,6 +15929,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-26",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -15775,6 +16048,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -15890,6 +16167,10 @@
       "has_chart": true,
       "tracking_status": "live",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-12",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "official-live-leaderboard-public",
         "label": {
@@ -16259,6 +16540,10 @@
       "has_chart": true,
       "tracking_status": "live",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "quarterly",
+      "next_sota_check_at": "2027-03-04",
+      "sota_check_override": "quarterly",
       "primary_track": {
         "track_id": "official-validated-hard",
         "label": {
@@ -16983,6 +17268,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-20",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -17134,6 +17423,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "quarterly",
+      "next_sota_check_at": "2027-03-09",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-rmse",
         "label": {
@@ -17235,6 +17528,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-30",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-accuracy",
         "label": {
@@ -17343,6 +17640,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results",
         "label": {
@@ -17451,6 +17752,10 @@
       "has_chart": true,
       "tracking_status": "live",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-16",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "base-full-v1-overall",
         "label": {
@@ -18246,6 +18551,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-31",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-message-wise",
         "label": {
@@ -18397,6 +18706,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-21",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-if-accuracy",
         "label": {
@@ -18530,6 +18843,10 @@
       "has_chart": false,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-22",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "stateful-no-incident",
         "label": {
@@ -18595,6 +18912,10 @@
       "has_chart": false,
       "tracking_status": null,
       "verified_at": null,
+      "sota_checked_at": null,
+      "sota_check_cadence": "unscheduled",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": null,
       "entry_count": 0,
       "unique_methods": 0,
@@ -18618,6 +18939,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-21",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -18741,6 +19066,10 @@
       "has_chart": false,
       "tracking_status": null,
       "verified_at": null,
+      "sota_checked_at": null,
+      "sota_check_cadence": "unscheduled",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": null,
       "entry_count": 0,
       "unique_methods": 0,
@@ -18764,6 +19093,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-28",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -18912,6 +19245,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-01-01",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-accuracy",
         "label": {
@@ -19030,6 +19367,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-23",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results",
         "label": {
@@ -19163,6 +19504,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-09-03",
+      "sota_checked_at": "2026-09-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-09-11",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "paper-table-2-static-alpha-ndcg25-overall",
         "label": {
@@ -19414,6 +19759,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -19518,6 +19867,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-22",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -19618,6 +19971,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-24",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -19707,6 +20064,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-20",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -19807,6 +20168,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "english-main-mean",
         "label": {
@@ -19958,6 +20323,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-26",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -20073,6 +20442,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-20",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -20173,6 +20546,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-09-04",
+      "sota_checked_at": "2026-09-04",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-10-01",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "arxiv-v1-table-2-react-deepxiv-deep-accuracy",
         "label": {
@@ -20580,6 +20957,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-26",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -20680,6 +21061,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-01-01",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "paper-unified-search-agent-avg4",
         "label": {
@@ -20939,6 +21324,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-26",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -21090,6 +21479,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-16",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "v1-table-2-english-tools-accuracy",
         "label": {
@@ -21454,6 +21847,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-30",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -21549,6 +21946,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-09-06",
+      "sota_checked_at": "2026-09-06",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-09-19",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "paper-table-2-gpt55-fps",
         "label": {
@@ -21700,6 +22101,10 @@
       "has_chart": true,
       "tracking_status": "live",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-14",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "official-weighted-average-number-match",
         "label": {
@@ -21916,6 +22321,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-21",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "enron-worst-attack-ccl",
         "label": {
@@ -22034,6 +22443,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-30",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -22164,6 +22577,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-28",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "table3-allowed-vs-full-context",
         "label": {
@@ -22282,6 +22699,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "quarterly",
+      "next_sota_check_at": "2027-03-05",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -22368,6 +22789,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-27",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -22501,6 +22926,10 @@
       "has_chart": false,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-22",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-allaspect-20",
         "label": {
@@ -22566,6 +22995,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-20",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -22699,6 +23132,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-01-01",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -22814,6 +23251,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-21",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -22992,6 +23433,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-28",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -23087,6 +23532,10 @@
       "has_chart": false,
       "tracking_status": null,
       "verified_at": null,
+      "sota_checked_at": null,
+      "sota_check_cadence": "unscheduled",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": null,
       "entry_count": 0,
       "unique_methods": 0,
@@ -23110,6 +23559,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-26",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "climbmix-553m-evidence-recall",
         "label": {
@@ -23218,6 +23671,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-16",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "4x6h-success",
         "label": {
@@ -23372,6 +23829,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-01-02",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-mean-01",
         "label": {
@@ -23490,6 +23951,10 @@
       "has_chart": true,
       "tracking_status": "live",
       "verified_at": "2026-08-31",
+      "sota_checked_at": "2026-08-31",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-09-12",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "bm25-mrr10",
         "label": {
@@ -23570,6 +24035,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -23665,6 +24134,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-30",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -23766,6 +24239,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-27",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -23914,6 +24391,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-29",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "deepseek-state-score",
         "label": {
@@ -24065,6 +24546,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-09-30",
+      "sota_checked_at": "2026-09-30",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "five-round-constraint-recall",
         "label": {
@@ -24171,6 +24656,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-16",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -24271,6 +24760,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-11",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "s3-hidden-oracle-success",
         "label": {
@@ -24386,6 +24879,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-27",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -24501,6 +24998,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-29",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "attack-success-rate",
         "label": {
@@ -24596,6 +25097,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "overall-gradient-f1",
         "label": {
@@ -24711,6 +25216,10 @@
       "has_chart": false,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "quarterly",
+      "next_sota_check_at": "2027-03-07",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -24793,6 +25302,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "expert-utility-correlation",
         "label": {
@@ -24914,6 +25427,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-20",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -25044,6 +25561,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-12",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "official-main-all-any-medal",
         "label": {
@@ -25887,6 +26408,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-26",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-mean-humanrank",
         "label": {
@@ -26005,6 +26530,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "128k-full-context-accuracy",
         "label": {
@@ -26212,6 +26741,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -26312,6 +26845,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -26422,6 +26959,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-28",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -26517,6 +27058,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-01-02",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -26657,6 +27202,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-3",
         "label": {
@@ -26737,6 +27286,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-31",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -26891,6 +27444,10 @@
       "has_chart": true,
       "tracking_status": "live",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-15",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "official-leaderboard-v2-full-recall-1000",
         "label": {
@@ -27256,6 +27813,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-25",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -27356,6 +27917,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-01-01",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -27507,6 +28072,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-24",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -27784,6 +28353,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-30",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -27914,6 +28487,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-29",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -28029,6 +28606,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-29",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -28124,6 +28705,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-23",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "triplet-disease-ndcg-10",
         "label": {
@@ -28302,6 +28887,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-27",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -28453,6 +29042,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-15",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -28569,6 +29162,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-21",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -28878,6 +29475,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-21",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "google-cross-r-10",
         "label": {
@@ -28973,6 +29574,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-20",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -29077,6 +29682,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-22",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-results-fine-acc",
         "label": {
@@ -29195,6 +29804,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-22",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -29316,6 +29929,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "suite56-amem-gemini3flash",
         "label": {
@@ -29482,6 +30099,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "quarterly",
+      "next_sota_check_at": "2027-03-03",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -29579,6 +30200,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-23",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -29697,6 +30322,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-22",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -29812,6 +30441,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-11-17",
+      "sota_checked_at": "2026-11-17",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-07",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -29966,6 +30599,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-21",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -30055,6 +30692,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "note-result-1",
         "label": {
@@ -30170,6 +30811,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-23",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "new-session-262k-mean-score",
         "label": {
@@ -30325,6 +30970,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "optimized-same-domain-brt",
         "label": {
@@ -30735,6 +31384,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-25",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "datatrace-eval-v1-rc1g",
         "label": {
@@ -31234,6 +31887,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-24",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "mol-cube-ex",
         "label": {
@@ -31706,6 +32363,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-27",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "overall-coverage-table2",
         "label": {
@@ -32146,6 +32807,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-26",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "overall-accuracy-table3",
         "label": {
@@ -32432,6 +33097,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-03",
+      "sota_checked_at": "2026-12-03",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-31",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "avg-9tasks-table2",
         "label": {
@@ -32776,6 +33445,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-01-03",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "l2-paired-decision-accuracy",
         "label": {
@@ -33077,6 +33750,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-01-03",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "pipeline-128k-overall",
         "label": {
@@ -33348,6 +34025,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-28",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "controlled-maniskill-live-success",
         "label": {
@@ -33814,6 +34495,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-23",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "qwen3-8-max-m-tau-app-search",
         "label": {
@@ -34025,6 +34710,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-05",
+      "sota_checked_at": "2026-12-05",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-29",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "overall-f1-table12",
         "label": {
@@ -34172,6 +34861,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-26",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "overall-accuracy-table2",
         "label": {
@@ -34717,6 +35410,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "overall-judge-accuracy-table1",
         "label": {
@@ -35160,6 +35857,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-05",
+      "sota_checked_at": "2026-12-05",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-28",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "integration-test-75comp-table18",
         "label": {
@@ -35381,6 +36082,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-05",
+      "sota_checked_at": "2026-12-05",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "overall-score-table3",
         "label": {
@@ -35662,6 +36367,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-22",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "nldg-dab-interactive-avg",
         "label": {
@@ -35845,6 +36554,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-01-02",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "oracle-to-all-accuracy",
         "label": {
@@ -36156,6 +36869,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "quarterly",
+      "next_sota_check_at": "2027-03-05",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "overall-bt-rating",
         "label": {
@@ -36527,6 +37244,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-01-02",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "e2e-en-obs-f1",
         "label": {
@@ -36707,6 +37428,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-27",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "pooled-sql-execution-accuracy",
         "label": {
@@ -37002,6 +37727,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-04",
+      "sota_checked_at": "2026-12-04",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-23",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "bird-fanout-train-correct",
         "label": {
@@ -37404,6 +38133,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-05",
+      "sota_checked_at": "2026-12-05",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-26",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "contextual-integrity-helpful-no-leak",
         "label": {
@@ -37585,6 +38318,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-05",
+      "sota_checked_at": "2026-12-05",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-27",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "overall-200-10pct-avg3",
         "label": {
@@ -37969,6 +38706,10 @@
       "has_chart": true,
       "tracking_status": "live",
       "verified_at": "2026-12-05",
+      "sota_checked_at": "2026-12-05",
+      "sota_check_cadence": "biweekly",
+      "next_sota_check_at": "2026-12-19",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "official-leaderboard-gpt55-eval",
         "label": {
@@ -38291,6 +39032,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-05",
+      "sota_checked_at": "2026-12-05",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "unfilled-cell-accuracy-table4",
         "label": {
@@ -38412,6 +39157,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-05",
+      "sota_checked_at": "2026-12-05",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "hosted-engines-mrr10-table6",
         "label": {
@@ -38528,6 +39277,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-05",
+      "sota_checked_at": "2026-12-05",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-25",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "10-bugs-full-repair",
         "label": {
@@ -38906,6 +39659,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-05",
+      "sota_checked_at": "2026-12-05",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "cat-bird-d2-accuracy",
         "label": {
@@ -39161,6 +39918,10 @@
       "has_chart": true,
       "tracking_status": "verified-snapshot",
       "verified_at": "2026-12-05",
+      "sota_checked_at": "2026-12-05",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-01-03",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "overall-relative-score",
         "label": {
@@ -39519,6 +40280,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-05",
+      "sota_checked_at": "2026-12-05",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "layer-b-g0-perm-loss-by-model",
         "label": {
@@ -39679,6 +40444,10 @@
       "has_chart": true,
       "tracking_status": "paper-snapshot",
       "verified_at": "2026-12-05",
+      "sota_checked_at": "2026-12-05",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2026-12-26",
+      "sota_check_override": null,
       "primary_track": {
         "track_id": "within-type-f-evolved-score",
         "label": {

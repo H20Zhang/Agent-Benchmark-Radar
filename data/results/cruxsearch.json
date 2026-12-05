@@ -2,6 +2,9 @@
   "benchmark_id": "cruxsearch",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-04",
+  "sota_checked_at": "2026-12-04",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-26",
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "提取自 CruxSearch 原文表 2（全部 223 道专家核验多模态任务，共享 50 轮 5 工具 ReAct 接口与 DeepSeek-v4.1-Flash 温度 0 裁判）；包含 12 个闭源模型与 7 个开源模型。",

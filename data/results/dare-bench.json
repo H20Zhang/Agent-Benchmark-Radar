@@ -2,6 +2,9 @@
   "benchmark_id": "dare-bench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录整合自原论文表 5 与表 6（arXiv 2602.24288v1），将同口径的完整分类指令遵循（Classification-IF，74 题 × 3 次）合并于主轨道，同口径的分类建模质量（Classification-MM，74 题 × 3 次）合并于次轨道，保留原始分母与条件。",

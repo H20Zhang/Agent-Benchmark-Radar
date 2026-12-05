@@ -22,11 +22,21 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 
-AREA_ORDER = ("agent-memory", "rag", "data-agent")
+AREA_ORDER = (
+    "agent-memory",
+    "rag",
+    "data-agent",
+    "coding-swe",
+    "computer-use",
+    "tool-workflow",
+)
 AREA_LABELS_EN = {
     "agent-memory": "Agent Memory",
     "rag": "RAG / Agentic Retrieval",
     "data-agent": "Data Agents",
+    "coding-swe": "Coding & SWE Agents",
+    "computer-use": "Computer-Use & GUI Agents",
+    "tool-workflow": "Tool-Use & Enterprise Workflows",
 }
 CSV_COLUMNS = (
     "id",
@@ -303,23 +313,27 @@ def render_llms_txt(
         area: sum(1 for r in records if r.get("area") == area) for area in AREA_ORDER
     }
 
+    area_summary = ", ".join(
+        f"{AREA_LABELS_EN[a]} ({area_counts[a]})" for a in AREA_ORDER if area_counts[a] > 0
+    )
+
     lines = [
         "# Agent Benchmark Radar",
         "",
         (
             f"> Evidence-first, bilingual (EN/ZH) registry of **{len(records)}** reusable AI agent benchmarks "
-            f"across Agent Memory ({area_counts['agent-memory']}), RAG / Agentic Retrieval ({area_counts['rag']}), "
-            f"and Data Agents ({area_counts['data-agent']}). "
+            f"across {area_summary}. "
             f"Discovery scan: **{scan_date}**. "
             "Each record documents the evaluated object, protocol, confounders, and coverage gaps without fabricating dates or scores."
         ),
         "",
         "## Core Files & Guides",
         "",
-        "- [README.md](README.md): Primary English reading surface (zero-clutter By-Saturation 6-column scorecard across all 153 benchmarks)",
-        "- [README.zh-CN.md](README.zh-CN.md): Primary Chinese reading surface (零阻力「按饱和度」6 列全量总表)",
-        "- [library/timeline.en.md](library/timeline.en.md): Full By-Time chronological 6-column saturation scorecard across all 153 benchmarks (EN)",
-        "- [library/timeline.md](library/timeline.md): Full By-Time chronological 6-column saturation scorecard across all 153 benchmarks (ZH)",
+        f"- [README.md](README.md): Primary English reading surface (Latest releases + 6-domain Flagship & Frontier <50% spotlight across {len(records)} benchmarks)",
+        f"- [README.zh-CN.md](README.zh-CN.md): Primary Chinese reading surface（最新动态 + 六大领域核心与前沿未解速览，共 {len(records)} 项基准）",
+        "- [domains/memory.md](domains/memory.md) / [domains/rag.md](domains/rag.md) / [domains/data.md](domains/data.md) / [domains/coding.md](domains/coding.md) / [domains/gui.md](domains/gui.md) / [domains/tool.md](domains/tool.md): Complete saturation-tiered 6-column scorecards by domain (EN; `.zh-CN.md` for ZH)",
+        f"- [library/timeline.en.md](library/timeline.en.md): Full By-Time chronological 6-column saturation scorecard across all {len(records)} benchmarks (EN)",
+        f"- [library/timeline.md](library/timeline.md): Full By-Time chronological 6-column saturation scorecard across all {len(records)} benchmarks (ZH)",
         "- [views/frontier.md](views/frontier.md): Pre-filtered Frontier Unsolved (<50% saturation) benchmarks sorted hardest-first (EN)",
         "- [views/frontier.zh-CN.md](views/frontier.zh-CN.md): 预过滤前沿未解（<50% 饱和度）基准按最难优先排序 (ZH)",
         "- [views/most-tested.md](views/most-tested.md): Pre-sorted Most Evaluated & Most Cited benchmarks (EN)",
@@ -389,6 +403,8 @@ def render_llms_txt(
 
     for area in AREA_ORDER:
         area_records = sort_records([r for r in records if r.get("area") == area])
+        if not area_records:
+            continue
         area_title = AREA_LABELS_EN[area]
         lines.extend(["", f"### {area_title} ({len(area_records)})", ""])
         for record in area_records:

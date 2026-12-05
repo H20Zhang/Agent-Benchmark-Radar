@@ -17,6 +17,9 @@ BLOCK_LABELS = (
     'COMPLETE-MAP:agent-memory',
     'COMPLETE-MAP:rag',
     'COMPLETE-MAP:data-agent',
+    'COMPLETE-MAP:coding-swe',
+    'COMPLETE-MAP:computer-use',
+    'COMPLETE-MAP:tool-workflow',
 )
 BENCHMARK_ID_RE = re.compile(r'<!--\s*benchmark-id:([a-z0-9-]+)\s*-->')
 NAV_BAR = {

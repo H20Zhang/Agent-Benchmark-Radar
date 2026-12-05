@@ -2,6 +2,9 @@
   "benchmark_id": "autoragbench",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-31",
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "提取自 AutoRAGBench 原文表 II（9 项 RAG 系统自主开发任务 × 5 个留出回答模型均值，×100）；Human-SOTA (composite) 归入非主轨道参考基线。",

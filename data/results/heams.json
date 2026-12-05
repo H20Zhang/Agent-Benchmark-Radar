@@ -2,6 +2,9 @@
   "benchmark_id": "heams",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-05",
+  "sota_checked_at": "2026-12-05",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-26",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "逐字提取自 HEAMS 论文表 4–6 与表 8（固定回答模型 GPT-5.6-Luna、统一 4 操作接口与 top_k=10、LLM 裁判 GPT-4o-mini）。遵循 HEAMS 非聚合多维评测原则，各维度严格分轨记录：主轨道记录新增 Contextual Integrity 基准（729 任务）的“有用且无泄漏”率（%），完整覆盖全部 7 组配置（含治理层）；透明度、真实删除率、LongMemEval、BEAM 1M 与 MPBench 抗投毒分别保留于独立辅助轨道。",

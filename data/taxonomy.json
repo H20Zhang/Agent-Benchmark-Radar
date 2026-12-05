@@ -200,6 +200,204 @@
       ]
     },
     {
+      "id": "coding-capability",
+      "area": "coding-swe",
+      "label": {
+        "zh": "Coding / SWE 能力",
+        "en": "Coding & SWE capability"
+      },
+      "options": [
+        {
+          "id": "issue-resolution",
+          "label": {
+            "zh": "Issue 修复与补丁",
+            "en": "Issue resolution and patching"
+          }
+        },
+        {
+          "id": "code-generation",
+          "label": {
+            "zh": "代码生成与算法",
+            "en": "Code generation and algorithms"
+          }
+        },
+        {
+          "id": "repo-engineering",
+          "label": {
+            "zh": "仓库级工程与特性",
+            "en": "Repo-scale engineering and features"
+          }
+        },
+        {
+          "id": "terminal-devops",
+          "label": {
+            "zh": "终端与系统运维",
+            "en": "Terminal and DevOps"
+          }
+        },
+        {
+          "id": "debugging-repair",
+          "label": {
+            "zh": "调试与缺陷修复",
+            "en": "Debugging and defect repair"
+          }
+        },
+        {
+          "id": "multi-language",
+          "label": {
+            "zh": "多语言代码工程",
+            "en": "Multi-language engineering"
+          }
+        },
+        {
+          "id": "test-verification",
+          "label": {
+            "zh": "测试生成与验证",
+            "en": "Test generation and verification"
+          }
+        },
+        {
+          "id": "software-architecture",
+          "label": {
+            "zh": "架构重构与审查",
+            "en": "Architecture refactoring and review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gui-capability",
+      "area": "computer-use",
+      "label": {
+        "zh": "Computer-Use / GUI 能力",
+        "en": "Computer-Use & GUI capability"
+      },
+      "options": [
+        {
+          "id": "desktop-os",
+          "label": {
+            "zh": "桌面操作系统操控",
+            "en": "Desktop OS control"
+          }
+        },
+        {
+          "id": "web-action",
+          "label": {
+            "zh": "网页交互执行",
+            "en": "Web action execution"
+          }
+        },
+        {
+          "id": "mobile-gui",
+          "label": {
+            "zh": "移动端 GUI 操控",
+            "en": "Mobile GUI control"
+          }
+        },
+        {
+          "id": "visual-grounding",
+          "label": {
+            "zh": "视觉定位与元素识别",
+            "en": "Visual grounding and element localization"
+          }
+        },
+        {
+          "id": "cross-app-workflow",
+          "label": {
+            "zh": "跨应用工作流",
+            "en": "Cross-app workflow"
+          }
+        },
+        {
+          "id": "state-verification",
+          "label": {
+            "zh": "环境状态核验",
+            "en": "Environment state verification"
+          }
+        },
+        {
+          "id": "gui-robustness",
+          "label": {
+            "zh": "动态界面与安全鲁棒",
+            "en": "Dynamic UI and safety robustness"
+          }
+        },
+        {
+          "id": "long-horizon-ui",
+          "label": {
+            "zh": "长程多步界面规划",
+            "en": "Long-horizon UI planning"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tool-capability",
+      "area": "tool-workflow",
+      "label": {
+        "zh": "Tool-Use / Workflow 能力",
+        "en": "Tool-Use & Workflow capability"
+      },
+      "options": [
+        {
+          "id": "function-calling",
+          "label": {
+            "zh": "函数与 API 调用",
+            "en": "Function and API calling"
+          }
+        },
+        {
+          "id": "mcp-orchestration",
+          "label": {
+            "zh": "MCP 与多工具编排",
+            "en": "MCP and multi-tool orchestration"
+          }
+        },
+        {
+          "id": "policy-compliance",
+          "label": {
+            "zh": "业务规则与合规执行",
+            "en": "Policy and rule compliance"
+          }
+        },
+        {
+          "id": "multi-turn-user",
+          "label": {
+            "zh": "多轮用户协同交互",
+            "en": "Multi-turn user collaboration"
+          }
+        },
+        {
+          "id": "enterprise-ops",
+          "label": {
+            "zh": "企业业务流与 CRM",
+            "en": "Enterprise workflows and CRM"
+          }
+        },
+        {
+          "id": "workflow-automation",
+          "label": {
+            "zh": "职场办公自动化",
+            "en": "Workplace automation"
+          }
+        },
+        {
+          "id": "api-composition",
+          "label": {
+            "zh": "多步 API 组合编程",
+            "en": "Multi-step API composition"
+          }
+        },
+        {
+          "id": "tool-safety",
+          "label": {
+            "zh": "工具安全与越权防护",
+            "en": "Tool safety and injection defense"
+          }
+        }
+      ]
+    },
+    {
       "id": "environment",
       "label": {
         "zh": "评测环境",

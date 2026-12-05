@@ -113,8 +113,10 @@ def main() -> int:
 
     print(f"detail-depth audit: {len(records)} canonical benchmark(s)")
     print("grades: " + ", ".join(f"{key}={counts[key]}" for key in "ABCD"))
-    for area in ("agent-memory", "rag", "data-agent"):
+    for area in ("agent-memory", "rag", "data-agent", "coding-swe", "computer-use", "tool-workflow"):
         stats = area_grades[area]
+        if sum(stats.values()) == 0:
+            continue
         print(f"  {area}: " + ", ".join(f"{key}={stats[key]}" for key in "ABCD"))
 
     print("highest-priority content debt:")

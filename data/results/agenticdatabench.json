@@ -2,6 +2,9 @@
   "benchmark_id": "agenticdatabench",
   "tracking_status": "live",
   "verified_at": "2026-12-03",
+  "sota_checked_at": "2026-12-03",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-16",
   "comparability_notes": {
     "zh": "官方排行榜于 2026-10-12 升级至 v1.1 评测器（改进数值容差与 NaN 表格比对）；官方声明 v1.1 与 v1.0 分数不可直接混排，故按 Private TestSet（98 题，主轨）、DevSet（246 题）与历史 v1.0 分轨保存。",
     "en": "Official leaderboard upgraded to evaluator v1.1 on 2026-10-12 (improved numeric tolerance and NaN handling). Per official notice, v1.1 and v1.0 scores are not directly interchangeable and are kept in separate tracks (v1.1 Private TestSet primary, v1.1 DevSet, and historical v1.0)."

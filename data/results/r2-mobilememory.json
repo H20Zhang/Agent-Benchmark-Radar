@@ -2,6 +2,9 @@
   "benchmark_id": "r2-mobilememory",
   "tracking_status": "paper-snapshot",
   "verified_at": "2026-12-04",
+  "sota_checked_at": "2026-12-04",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2026-12-23",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "逐字提取自 R²-MobileMemory 论文表 2（513 项可执行移动 GUI 任务，M_tau + App Search 设置，统一 Qwen3.6-27B + Qwen3-Embedding-8B 建库）。主轨道记录最强骨干 Qwen3.8-Max，Gemini-3.7-Flash 与 UI-Venus-2-9B 分别保留于独立辅助轨道。",
