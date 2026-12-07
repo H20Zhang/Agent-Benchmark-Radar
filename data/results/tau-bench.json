@@ -1,10 +1,10 @@
 {
   "benchmark_id": "tau-bench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-18",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 τ-bench 原文表 2（12 款模型，GPT-4 用户模拟器）。主轨道为按领域等权平均 pass^1，τ-retail（115 题）与 τ-airline（50 题）严格拆分于独立辅助轨道；τ²-Bench 修复后任务集的后续榜单成绩另建于 tau2-bench.json。",

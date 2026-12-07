@@ -1,10 +1,10 @@
 {
   "benchmark_id": "dabstep",
   "tracking_status": "live",
-  "verified_at": "2026-12-03",
-  "sota_checked_at": "2026-12-03",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "quarterly",
-  "next_sota_check_at": "2027-03-04",
+  "next_sota_check_at": "2027-03-07",
   "sota_check_override": "quarterly",
   "comparability_notes": {
     "zh": "主轨与次轨收录 Hugging Face 官方 DABstep 榜的已核验（Validated）提交（排除未核验榜），分别对应 378 道 Hard 任务与 72 道 Easy 任务；保留 2025 年 6 月论文表 1 的原始基线轨道及外部方法论文轨道供溯源，不跨轨道混排。",

@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · ↗ Transition · `2024-01-25` |
 | **Core Focus** | Live-web multimodal browser agent benchmark of 643 real-world non-login tasks across 15 popular websites (Amazon, Booking, GitHub, Google Flights/Maps, ArXiv, etc.), introducing Set-of-Marks live browsing and GPT-4V trajectory auto-evaluation. |
 | **Evaluation Facets** | `Web action execution` · `Visual grounding and element localization` · `Dynamic UI and safety robustness` · `Web and live search` · `Multimodal and GUI` · `Answer quality` · `Execution success` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2401.13919) · [💻 Code](https://github.com/MinorJerry/WebVoyager) · [📊 Results JSON](../data/results/webvoyager.json) · [📚 Citations: 572](https://www.semanticscholar.org/paper/19261c6ad20c6c1e5585a8afcb88196173cbc8a6) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2401.13919) · [💻 Code](https://github.com/MinorJerry/WebVoyager) · [📊 Results JSON](../data/results/webvoyager.json) · [📚 Citations: 573](https://www.semanticscholar.org/paper/19261c6ad20c6c1e5585a8afcb88196173cbc8a6) |
 | **Related Benchmarks** | [Online-Mind2Web](online-mind2web.en.md) · [ScreenSpot-Efficiency](screenspot-efficiency.en.md) · [IGG](igg.en.md) · [VisualWebArena](visualwebarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

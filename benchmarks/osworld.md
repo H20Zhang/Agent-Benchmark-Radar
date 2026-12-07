@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🏛️ 基石 (Foundation) · `2024-04-11` |
 | **核心考察** | 首个真实操作系统级开放任务计算机操控基石基准，在可控 Ubuntu（369 题）与 Windows（43 题）虚拟机上覆盖 9 类主流桌面软件与跨应用工作流，并配套 134 项可执行状态验证脚本。 |
 | **评测维度** | `桌面操作系统操控` · `视觉定位与元素识别` · `跨应用工作流` · `环境状态核验` · `长程多步界面规划` · `文档与语料库` · `网页与实时搜索` · `代码与研究仓库` · `多模态与 GUI` · `执行成功` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2404.07972) · [💻 代码](https://github.com/xlang-ai/OSWorld) · [🌐 项目](https://os-world.github.io/) · [📊 结构化结果 JSON](../data/results/osworld.json) · [📚 引用 1,654](https://www.semanticscholar.org/paper/ff3e4f7c2481fb6df539f02be5945235101cbc19) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2404.07972) · [💻 代码](https://github.com/xlang-ai/OSWorld) · [🌐 项目](https://os-world.github.io/) · [📊 结构化结果 JSON](../data/results/osworld.json) · [📚 引用 1,657](https://www.semanticscholar.org/paper/ff3e4f7c2481fb6df539f02be5945235101cbc19) |
 | **相关评测** | [OSWorld-Verified](osworld-verified.md) · [WindowsAgentArena](windowsagentarena.md) · [OSWorld 2.0](osworld-2.md) · [OS-Marathon](os-marathon.md) |
 <!-- BENCHMARK-CARD:END -->
 

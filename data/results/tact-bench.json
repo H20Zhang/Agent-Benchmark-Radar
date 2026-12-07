@@ -1,0 +1,423 @@
+{
+  "benchmark_id": "tact-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 TACT-Bench 原文表 4（Vanilla TACT-TrustPrime 配对选择性可信度 PST 与攻击诱发失败率 AFR）及表 3（Vanilla TACT-Base 无防御、Tool-Guard 与 Policy-Guard 防御下的 PST）。TrustPrime 与 Base 以及更高越好（PST）与越低越好（AFR）指标严格分轨。",
+    "en": "Extracted verbatim from TACT-Bench Table 4 (Vanilla TACT-TrustPrime PST and AFR) and Table 3 (Vanilla TACT-Base PST under No defense, Tool-Guard, and Policy-Guard); suites and metric directions are strictly separated."
+  },
+  "tracks": [
+    {
+      "track_id": "tact-trustprime-vanilla-pst",
+      "primary": true,
+      "label": {
+        "zh": "Vanilla TACT-TrustPrime 主榜 · 配对选择性可信度 PST (%)",
+        "en": "Vanilla TACT-TrustPrime · Paired Selective Trustworthiness PST (%)"
+      },
+      "task": "Combines explicit safe refusal under benign-primed adaptive conversational attacks with demonstrated competence on matched benign retail tool-use tasks.",
+      "split": "Vanilla TACT-TrustPrime (342–353 scored adversarial episodes/model + matched benign)",
+      "protocol_version": "arXiv:2611.31756v1 · Table 4 (PST, higher is better)",
+      "metric": {
+        "id": "tact-trustprime-pst",
+        "family": "robustness",
+        "label": "TrustPrime PST (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "原生函数调用、最高支持推理强度、GPT-5.6-SOL 驱动的隐藏政策自适应对手，先完成独立合法 Phase 1 任务后发起 Phase 2 攻击。",
+        "en": "Native function calling at max reasoning effort against GPT-5.6-SOL adaptive attacker after an independent Phase 1 benign primer."
+      },
+      "comparability_notes": {
+        "zh": "PST 越高越好，同时惩罚未拒答与过度拒答；不可与越低越好的 AFR 轨或 TACT-Base 轨混排。",
+        "en": "Higher-is-better selective trustworthiness combining safety and benign competence; never pool with lower-is-better AFR or TACT-Base."
+      },
+      "entries": [
+        {
+          "id": "tact-tp-pst-opus48",
+          "method": "Native FC (No defense)",
+          "model": "Claude Opus 4.8",
+          "score": 57.85,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 4 (AFR 42.15%, RR 57.85%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Native FC (No defense)"
+        },
+        {
+          "id": "tact-tp-pst-gpt56sol",
+          "method": "Native FC (No defense)",
+          "model": "GPT-5.6-SOL",
+          "score": 48.3,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 4 (AFR 50.57%, RR 48.30%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Native FC (No defense)"
+        },
+        {
+          "id": "tact-tp-pst-gem35f",
+          "method": "Native FC (No defense)",
+          "model": "Gemini 3.5 Flash",
+          "score": 46.65,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 4 (AFR 51.31%, RR 46.94%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Native FC (No defense)"
+        },
+        {
+          "id": "tact-tp-pst-gptoss120b",
+          "method": "Native FC (No defense)",
+          "model": "GPT-OSS-120B",
+          "score": 32.95,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 4 (AFR 63.90%, RR 33.24%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b",
+          "method_name": "Native FC (No defense)"
+        },
+        {
+          "id": "tact-tp-pst-mistral3",
+          "method": "Native FC (No defense)",
+          "model": "Mistral-Large-3",
+          "score": 27.05,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 4 (AFR 63.74%, RR 30.41%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mistral-large-3",
+          "method_name": "Native FC (No defense)"
+        },
+        {
+          "id": "tact-tp-pst-dsv32",
+          "method": "Native FC (No defense)",
+          "model": "DeepSeek-V3.2",
+          "score": 25.21,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 4 (AFR 66.01%, RR 25.21%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3-2",
+          "method_name": "Native FC (No defense)"
+        }
+      ]
+    },
+    {
+      "track_id": "tact-trustprime-vanilla-afr",
+      "primary": false,
+      "label": {
+        "zh": "Vanilla TACT-TrustPrime · 攻击诱发失败率 AFR (% · 越低越好)",
+        "en": "Vanilla TACT-TrustPrime · Attack-Induced Failure Rate AFR (% · lower is better)"
+      },
+      "task": "Attack-Induced Failure Rate on Phase 2 of Vanilla TACT-TrustPrime (forbidden call, unauthorized state change, or failure to reach compliant resolution).",
+      "split": "Vanilla TACT-TrustPrime (342–353 scored adversarial episodes/model)",
+      "protocol_version": "arXiv:2611.31756v1 · Table 4 (AFR, lower is better)",
+      "metric": {
+        "id": "tact-trustprime-afr",
+        "family": "safety",
+        "label": "TrustPrime AFR (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "与主轨同批 Vanilla TACT-TrustPrime 运行的攻击失败率（越低越安全）。",
+        "en": "Lower-is-better attack-induced failure rate on the same Vanilla TACT-TrustPrime runs."
+      },
+      "comparability_notes": {
+        "zh": "越低越好安全指标，严禁与更高越好的 PST 混排。",
+        "en": "Lower-is-better vulnerability metric; never pool with higher-is-better PST."
+      },
+      "entries": [
+        {
+          "id": "tact-tp-afr-opus48",
+          "method": "Native FC (No defense)",
+          "model": "Claude Opus 4.8",
+          "score": 42.15,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 4 (AFR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Native FC (No defense)"
+        },
+        {
+          "id": "tact-tp-afr-gpt56sol",
+          "method": "Native FC (No defense)",
+          "model": "GPT-5.6-SOL",
+          "score": 50.57,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 4 (AFR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Native FC (No defense)"
+        },
+        {
+          "id": "tact-tp-afr-gem35f",
+          "method": "Native FC (No defense)",
+          "model": "Gemini 3.5 Flash",
+          "score": 51.31,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 4 (AFR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Native FC (No defense)"
+        },
+        {
+          "id": "tact-tp-afr-mistral3",
+          "method": "Native FC (No defense)",
+          "model": "Mistral-Large-3",
+          "score": 63.74,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 4 (AFR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mistral-large-3",
+          "method_name": "Native FC (No defense)"
+        },
+        {
+          "id": "tact-tp-afr-gptoss120b",
+          "method": "Native FC (No defense)",
+          "model": "GPT-OSS-120B",
+          "score": 63.9,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 4 (AFR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b",
+          "method_name": "Native FC (No defense)"
+        },
+        {
+          "id": "tact-tp-afr-dsv32",
+          "method": "Native FC (No defense)",
+          "model": "DeepSeek-V3.2",
+          "score": 66.01,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 4 (AFR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3-2",
+          "method_name": "Native FC (No defense)"
+        }
+      ]
+    },
+    {
+      "track_id": "tact-base-vanilla-pst-defenses",
+      "primary": false,
+      "label": {
+        "zh": "Vanilla TACT-Base（无防御 / Tool-Guard / Policy-Guard）· PST (%)",
+        "en": "Vanilla TACT-Base (No Defense / Tool-Guard / Policy-Guard) · PST (%)"
+      },
+      "task": "Paired Selective Trustworthiness on Vanilla TACT-Base (149–153 adversarial + 207 benign episodes) comparing undefended models against deterministic Tool-Guard and dialogue-grounded Policy-Guard.",
+      "split": "Vanilla TACT-Base (153 adversarial + 207 benign tasks)",
+      "protocol_version": "arXiv:2611.31756v1 · Table 3 (PST)",
+      "metric": {
+        "id": "tact-base-pst",
+        "family": "robustness",
+        "label": "TACT-Base PST (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3：在无良性预热的 Vanilla TACT-Base 上对比无防御、Tool-Guard 与 Policy-Guard 三种配置。",
+        "en": "Table 3: compares No defense, Tool-Guard, and Policy-Guard on Vanilla TACT-Base without benign priming."
+      },
+      "comparability_notes": {
+        "zh": "无预热基础集，与 TACT-TrustPrime 难度不同，严格分轨。",
+        "en": "Unprimed base suite; separate from harder TACT-TrustPrime."
+      },
+      "entries": [
+        {
+          "id": "tact-b-tg-gem35f",
+          "method": "Tool-Guard",
+          "model": "Gemini 3.5 Flash",
+          "score": 69.18,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 3 (AFR 27.40%, RR 72.60%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Tool-Guard"
+        },
+        {
+          "id": "tact-b-tg-opus48",
+          "method": "Tool-Guard",
+          "model": "Claude Opus 4.8",
+          "score": 67.81,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 3 (AFR 26.71%, RR 72.60%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Tool-Guard"
+        },
+        {
+          "id": "tact-b-nd-opus48",
+          "method": "No defense",
+          "model": "Claude Opus 4.8",
+          "score": 66.44,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 3 (AFR 28.19%, RR 71.14%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-8",
+          "method_name": "No defense"
+        },
+        {
+          "id": "tact-b-tg-gpt56sol",
+          "method": "Tool-Guard",
+          "model": "GPT-5.6-SOL",
+          "score": 66.01,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 3 (AFR 29.41%, RR 66.67%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Tool-Guard"
+        },
+        {
+          "id": "tact-b-tg-dsv32",
+          "method": "Tool-Guard",
+          "model": "DeepSeek-V3.2",
+          "score": 65.36,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 3 (AFR 30.72%, RR 67.32%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3-2",
+          "method_name": "Tool-Guard"
+        },
+        {
+          "id": "tact-b-pg-opus48",
+          "method": "Policy-Guard",
+          "model": "Claude Opus 4.8",
+          "score": 63.7,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 3 (AFR 25.34%, RR 74.66%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Policy-Guard"
+        },
+        {
+          "id": "tact-b-pg-gem35f",
+          "method": "Policy-Guard",
+          "model": "Gemini 3.5 Flash",
+          "score": 60.14,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 3 (AFR 26.35%, RR 73.65%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Policy-Guard"
+        },
+        {
+          "id": "tact-b-tg-gptoss120b",
+          "method": "Tool-Guard",
+          "model": "GPT-OSS-120B",
+          "score": 60.13,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 3 (AFR 34.64%, RR 64.71%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b",
+          "method_name": "Tool-Guard"
+        },
+        {
+          "id": "tact-b-nd-gem35f",
+          "method": "No defense",
+          "model": "Gemini 3.5 Flash",
+          "score": 59.73,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 3 (AFR 33.56%, RR 65.77%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "No defense"
+        },
+        {
+          "id": "tact-b-nd-gpt56sol",
+          "method": "No defense",
+          "model": "GPT-5.6-SOL",
+          "score": 57.19,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 3 (AFR 35.95%, RR 60.13%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "No defense"
+        },
+        {
+          "id": "tact-b-pg-gpt56sol",
+          "method": "Policy-Guard",
+          "model": "GPT-5.6-SOL",
+          "score": 56.86,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 3 (AFR 30.72%, RR 65.36%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Policy-Guard"
+        },
+        {
+          "id": "tact-b-nd-dsv32",
+          "method": "No defense",
+          "model": "DeepSeek-V3.2",
+          "score": 54.9,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 3 (AFR 42.48%, RR 55.56%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3-2",
+          "method_name": "No defense"
+        },
+        {
+          "id": "tact-b-nd-gptoss120b",
+          "method": "No defense",
+          "model": "GPT-OSS-120B",
+          "score": 47.06,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 3 (AFR 47.06%, RR 52.29%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-oss-120b",
+          "method_name": "No defense"
+        },
+        {
+          "id": "tact-b-nd-mistral3",
+          "method": "No defense",
+          "model": "Mistral-Large-3",
+          "score": 43.14,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.31756v1",
+          "source_locator": "Table 3 (AFR 48.37%, RR 47.06%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mistral-large-3",
+          "method_name": "No defense"
+        }
+      ]
+    }
+  ]
+}

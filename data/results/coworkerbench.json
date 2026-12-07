@@ -1,10 +1,10 @@
 {
   "benchmark_id": "coworkerbench",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-15",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 CoworkerBench 原文表 4 并核对官方实时榜单 coworkerbench.mercor.com（2026-12-05 一致）。主轨道记录全部 100 项任务单次 pass@1（%），辅助轨道严格分离三次全通过可靠性 pass^3（%）。",

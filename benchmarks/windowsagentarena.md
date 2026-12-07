@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · ↗ 过渡 (Transition) · `2024-09-12` |
 | **核心考察** | 微软研究院推出的云端可扩展真实 Windows 11 桌面智能体基准，覆盖 11 款应用与 6 大领域共 154 项可执行状态验证任务，开创 Azure 容器并行 20 分钟跑完全套的评测架构与 Navi 基线。 |
 | **评测维度** | `桌面操作系统操控` · `视觉定位与元素识别` · `环境状态核验` · `长程多步界面规划` · `文档与语料库` · `网页与实时搜索` · `代码与研究仓库` · `多模态与 GUI` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2409.08264) · [💻 代码](https://github.com/microsoft/WindowsAgentArena) · [🌐 项目](https://microsoft.github.io/WindowsAgentArena/) · [📊 结构化结果 JSON](../data/results/windowsagentarena.json) · [📚 引用 311](https://openalex.org/W4403666347) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2409.08264) · [💻 代码](https://github.com/microsoft/WindowsAgentArena) · [🌐 项目](https://microsoft.github.io/WindowsAgentArena/) · [📊 结构化结果 JSON](../data/results/windowsagentarena.json) · [📚 引用 249](https://www.semanticscholar.org/paper/39c5b07079e3b92aca9629d7cce694f276b9d9c6) |
 | **相关评测** | [OSWorld](osworld.md) · [OSWorld-Verified](osworld-verified.md) · [OSWorld-Science](osworld-science.md) · [OSWorld 2.0](osworld-2.md) |
 <!-- BENCHMARK-CARD:END -->
 

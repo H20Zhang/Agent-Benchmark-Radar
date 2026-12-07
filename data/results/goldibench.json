@@ -1,0 +1,699 @@
+{
+  "benchmark_id": "goldibench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "benchmark-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 GoldiBench 论文表 2（5 款专业编辑软件等权均值，CIEDE2000 ΔE<=4 且 closeness>=0.75）；主轨记录 GUI 通道 L2 效果幅度判断通过率（25 款模型，100 步），副轨分别记录 GUI L3（仅目标图）与程序通道 L2（14 款模型，全 500 题）。",
+    "en": "Extracted verbatim from GoldiBench Table 2 (equal-weighted mean across 5 editing apps, pass iff CIEDE2000 ΔE<=4 and closeness>=0.75); primary track records GUI-channel L2 effect-judgement pass rate (25 models, 100 steps), with secondary tracks for GUI L3 and Program-channel L2 (14 models, 500 tasks)."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-gui-l2-pass-rate",
+      "primary": true,
+      "label": {
+        "zh": "表 2 GUI 通道 L2（给工具、判幅度 · 100 步）· 通过率（%）",
+        "en": "Table 2 GUI Channel L2 (Tools Given, Judge Amount · 100 Steps) · Pass Rate (%)"
+      },
+      "task": "Evaluates quantitative visual effect judgement when operating five professional desktop editing applications through their GUIs.",
+      "split": "GUI-replayable 5-app equal-weighted mean (53–100 tasks/app, L2, 100 steps)",
+      "protocol_version": "arXiv:2611.31590v1 · Table 2 (GUI L2)",
+      "metric": {
+        "id": "gui-l2-pass-rate",
+        "family": "task-success",
+        "label": "GUI L2 Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "OSWorld 100 步 GUI 通道，给定 START/TARGET 与工具列表但隐藏参数值；重渲染后 closeness>=0.75 且 ΔE<=4 通过。",
+        "en": "OSWorld 100-step GUI channel given START/TARGET and tool names without values; passes re-rendered closeness>=0.75 and ΔE<=4."
+      },
+      "comparability_notes": {
+        "zh": "Opus 5.5 使用 OSWorld computer-use 工具，GPT-6.1 与部分开源模型使用通用 screenshot-to-pyautogui；不可与 Program 通道混排。",
+        "en": "Opus 5.5 uses OSWorld computer-use while GPT-6.1 and non-GUI open models use screenshot-to-pyautogui; kept separate from Program channel."
+      },
+      "entries": [
+        {
+          "id": "gb-gui-l2-gpt-6-1-sol",
+          "method": "Screenshot-to-PyAutoGUI (100s)",
+          "model": "GPT-6.1 Sol",
+          "score": 32.7,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Screenshot-to-PyAutoGUI (100s)"
+        },
+        {
+          "id": "gb-gui-l2-claude-opus-5-5",
+          "method": "OSWorld Computer-Use (100s)",
+          "model": "Claude Opus 5.5",
+          "score": 13.7,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "OSWorld Computer-Use (100s)"
+        },
+        {
+          "id": "gb-gui-l2-glm-5-3-flash",
+          "method": "Screenshot-to-PyAutoGUI (100s)",
+          "model": "GLM-5.3-Flash",
+          "score": 4.7,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Screenshot-to-PyAutoGUI (100s)"
+        },
+        {
+          "id": "gb-gui-l2-holo4-27b",
+          "method": "GUI Agent (100s)",
+          "model": "Holo4-27B",
+          "score": 2.3,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "holo4-27b",
+          "method_name": "GUI Agent (100s)"
+        },
+        {
+          "id": "gb-gui-l2-holo4-35b",
+          "method": "GUI Agent (100s)",
+          "model": "Holo4-35B",
+          "score": 1.8,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "holo4-35b",
+          "method_name": "GUI Agent (100s)"
+        },
+        {
+          "id": "gb-gui-l2-deepseek-v4-1-flash",
+          "method": "Screenshot-to-PyAutoGUI (100s)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 1.2,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Screenshot-to-PyAutoGUI (100s)"
+        },
+        {
+          "id": "gb-gui-l2-qwen3-5-397b-a17b",
+          "method": "OSWorld GUI (100s)",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 1.0,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "OSWorld GUI (100s)"
+        },
+        {
+          "id": "gb-gui-l2-ui-tars-1-5-7b",
+          "method": "GUI Agent (100s)",
+          "model": "UI-TARS-1.5-7B",
+          "score": 1.0,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-1-5-7b",
+          "method_name": "GUI Agent (100s)"
+        },
+        {
+          "id": "gb-gui-l2-qwen3-5-122b-a10b",
+          "method": "OSWorld GUI (100s)",
+          "model": "Qwen3.5-122B-A10B",
+          "score": 0.9,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-122b-a10b",
+          "method_name": "OSWorld GUI (100s)"
+        },
+        {
+          "id": "gb-gui-l2-opencua-72b",
+          "method": "GUI Agent (100s)",
+          "model": "OpenCUA-72B",
+          "score": 0.9,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "opencua-72b",
+          "method_name": "GUI Agent (100s)"
+        },
+        {
+          "id": "gb-gui-l2-ui-tars-72b",
+          "method": "GUI Agent (100s)",
+          "model": "UI-TARS-72B",
+          "score": 0.9,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-72b",
+          "method_name": "GUI Agent (100s)"
+        },
+        {
+          "id": "gb-gui-l2-evocua-32b",
+          "method": "GUI Agent (100s)",
+          "model": "EvoCUA-32B",
+          "score": 0.8,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "evocua-32b",
+          "method_name": "GUI Agent (100s)"
+        },
+        {
+          "id": "gb-gui-l2-ui-tars-7b",
+          "method": "GUI Agent (100s)",
+          "model": "UI-TARS-7B",
+          "score": 0.8,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-7b",
+          "method_name": "GUI Agent (100s)"
+        },
+        {
+          "id": "gb-gui-l2-qwen3-5-27b",
+          "method": "OSWorld GUI (100s)",
+          "model": "Qwen3.5-27B",
+          "score": 0.7,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-27b",
+          "method_name": "OSWorld GUI (100s)"
+        },
+        {
+          "id": "gb-gui-l2-qwen3-5-4b",
+          "method": "OSWorld GUI (100s)",
+          "model": "Qwen3.5-4B",
+          "score": 0.7,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-4b",
+          "method_name": "OSWorld GUI (100s)"
+        },
+        {
+          "id": "gb-gui-l2-gui-owl-1-5-32b",
+          "method": "GUI Agent (100s)",
+          "model": "GUI-Owl-1.5-32B",
+          "score": 0.7,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-32b",
+          "method_name": "GUI Agent (100s)"
+        },
+        {
+          "id": "gb-gui-l2-ui-tars-2b",
+          "method": "GUI Agent (100s)",
+          "model": "UI-TARS-2B",
+          "score": 0.6,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-2b",
+          "method_name": "GUI Agent (100s)"
+        },
+        {
+          "id": "gb-gui-l2-qwen3-5-9b",
+          "method": "OSWorld GUI (100s)",
+          "model": "Qwen3.5-9B",
+          "score": 0.5,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "OSWorld GUI (100s)"
+        },
+        {
+          "id": "gb-gui-l2-qwen3-5-35b-a3b",
+          "method": "OSWorld GUI (100s)",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 0.4,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "OSWorld GUI (100s)"
+        },
+        {
+          "id": "gb-gui-l2-opencua-7b",
+          "method": "GUI Agent (100s)",
+          "model": "OpenCUA-7B",
+          "score": 0.4,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "opencua-7b",
+          "method_name": "GUI Agent (100s)"
+        },
+        {
+          "id": "gb-gui-l2-opencua-32b",
+          "method": "GUI Agent (100s)",
+          "model": "OpenCUA-32B",
+          "score": 0.3,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "opencua-32b",
+          "method_name": "GUI Agent (100s)"
+        },
+        {
+          "id": "gb-gui-l2-qwen3-5-2b",
+          "method": "OSWorld GUI (100s)",
+          "model": "Qwen3.5-2B",
+          "score": 0.0,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-2b",
+          "method_name": "OSWorld GUI (100s)"
+        },
+        {
+          "id": "gb-gui-l2-qwen3-5-0-8b",
+          "method": "OSWorld GUI (100s)",
+          "model": "Qwen3.5-0.8B",
+          "score": 0.0,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-0-8b",
+          "method_name": "OSWorld GUI (100s)"
+        },
+        {
+          "id": "gb-gui-l2-step-3-7-flash",
+          "method": "Screenshot-to-PyAutoGUI (100s)",
+          "model": "Step-3.7-Flash",
+          "score": 0.0,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "step-3-7-flash",
+          "method_name": "Screenshot-to-PyAutoGUI (100s)"
+        },
+        {
+          "id": "gb-gui-l2-nemotron-3-5-super-vl",
+          "method": "Screenshot-to-PyAutoGUI (100s)",
+          "model": "Nemotron-3.5-Super-VL",
+          "score": 0.0,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "nemotron-3-5-super-120b",
+          "method_name": "Screenshot-to-PyAutoGUI (100s)"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-gui-l3-pass-rate",
+      "primary": false,
+      "label": {
+        "zh": "表 2 GUI 通道 L3（仅目标图 · 100 步）· 通过率（%）",
+        "en": "Table 2 GUI Channel L3 (Goal Only · 100 Steps) · Pass Rate (%)"
+      },
+      "task": "Evaluates joint tool selection and quantitative effect judgement from TARGET image alone via real GUIs.",
+      "split": "GUI-replayable 5-app equal-weighted mean (L3, 100 steps)",
+      "protocol_version": "arXiv:2611.31590v1 · Table 2 (GUI L3)",
+      "metric": {
+        "id": "gui-l3-pass-rate",
+        "family": "task-success",
+        "label": "GUI L3 Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同表 2 GUI 通道，仅提供 START 与 TARGET 目标图（不给工具与数值）。",
+        "en": "Same Table 2 GUI channel given only START and TARGET images (no tools or values)."
+      },
+      "comparability_notes": {
+        "zh": "端到端盲选工具与幅度轨道。",
+        "en": "End-to-end tool selection + magnitude track."
+      },
+      "entries": [
+        {
+          "id": "gb-gui-l3-gpt-6-1-sol",
+          "method": "Screenshot-to-PyAutoGUI (100s)",
+          "model": "GPT-6.1 Sol",
+          "score": 17.8,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L3 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Screenshot-to-PyAutoGUI (100s)"
+        },
+        {
+          "id": "gb-gui-l3-claude-opus-5-5",
+          "method": "OSWorld Computer-Use (100s)",
+          "model": "Claude Opus 5.5",
+          "score": 8.6,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L3 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "OSWorld Computer-Use (100s)"
+        },
+        {
+          "id": "gb-gui-l3-glm-5-3-flash",
+          "method": "Screenshot-to-PyAutoGUI (100s)",
+          "model": "GLM-5.3-Flash",
+          "score": 1.6,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L3 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Screenshot-to-PyAutoGUI (100s)"
+        },
+        {
+          "id": "gb-gui-l3-holo4-27b",
+          "method": "GUI Agent (100s)",
+          "model": "Holo4-27B",
+          "score": 2.0,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L3 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "holo4-27b",
+          "method_name": "GUI Agent (100s)"
+        },
+        {
+          "id": "gb-gui-l3-holo4-35b",
+          "method": "GUI Agent (100s)",
+          "model": "Holo4-35B",
+          "score": 0.2,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L3 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "holo4-35b",
+          "method_name": "GUI Agent (100s)"
+        },
+        {
+          "id": "gb-gui-l3-deepseek-v4-1-flash",
+          "method": "Screenshot-to-PyAutoGUI (100s)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 0.4,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L3 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Screenshot-to-PyAutoGUI (100s)"
+        },
+        {
+          "id": "gb-gui-l3-qwen3-5-397b-a17b",
+          "method": "OSWorld GUI (100s)",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 0.1,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L3 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "OSWorld GUI (100s)"
+        },
+        {
+          "id": "gb-gui-l3-ui-tars-1-5-7b",
+          "method": "GUI Agent (100s)",
+          "model": "UI-TARS-1.5-7B",
+          "score": 0.0,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L3 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-1-5-7b",
+          "method_name": "GUI Agent (100s)"
+        },
+        {
+          "id": "gb-gui-l3-qwen3-5-122b-a10b",
+          "method": "OSWorld GUI (100s)",
+          "model": "Qwen3.5-122B-A10B",
+          "score": 0.0,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L3 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-122b-a10b",
+          "method_name": "OSWorld GUI (100s)"
+        },
+        {
+          "id": "gb-gui-l3-opencua-72b",
+          "method": "GUI Agent (100s)",
+          "model": "OpenCUA-72B",
+          "score": 0.2,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (GUI L3 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "opencua-72b",
+          "method_name": "GUI Agent (100s)"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-program-l2-pass-rate",
+      "primary": false,
+      "label": {
+        "zh": "表 2 Program 通道 L2（全 500 题 · 4 轮渲染）· 通过率（%）",
+        "en": "Table 2 Program Channel L2 (500 Tasks · 4 Renders) · Pass Rate (%)"
+      },
+      "task": "Isolates pure quantitative effect judgement via structured tool programs without GUI manipulation friction.",
+      "split": "Full 500 tasks (100/app, Program channel, L2, up to 4 renders)",
+      "protocol_version": "arXiv:2611.31590v1 · Table 2 (Program L2)",
+      "metric": {
+        "id": "program-l2-pass-rate",
+        "family": "task-success",
+        "label": "Program L2 Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "500 题全集程序通道（开源 5 种子、闭源 1 次），最多 4 轮渲染。",
+        "en": "Full 500-task Program channel (5 seeds open, 1 run closed), up to 4 renders."
+      },
+      "comparability_notes": {
+        "zh": "排除 GUI 操作摩擦后的纯效果判断轨道（同批模型 L1 全员 99.1%–100%）。",
+        "en": "Pure effect-judgement track removing GUI friction (same models score 99.1%–100% on Program L1)."
+      },
+      "entries": [
+        {
+          "id": "gb-prog-l2-gpt-6-1-sol",
+          "method": "Program Channel (4 renders)",
+          "model": "GPT-6.1 Sol",
+          "score": 19.0,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (Program L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Program Channel (4 renders)"
+        },
+        {
+          "id": "gb-prog-l2-claude-opus-5-5",
+          "method": "Program Channel (4 renders)",
+          "model": "Claude Opus 5.5",
+          "score": 13.4,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (Program L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Program Channel (4 renders)"
+        },
+        {
+          "id": "gb-prog-l2-qwen3-5-397b-a17b",
+          "method": "Program Channel (4 renders)",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 10.5,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (Program L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Program Channel (4 renders)"
+        },
+        {
+          "id": "gb-prog-l2-qwen3-5-27b",
+          "method": "Program Channel (4 renders)",
+          "model": "Qwen3.5-27B",
+          "score": 7.7,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (Program L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-27b",
+          "method_name": "Program Channel (4 renders)"
+        },
+        {
+          "id": "gb-prog-l2-step-3-7-flash",
+          "method": "Program Channel (4 renders)",
+          "model": "Step-3.7-Flash",
+          "score": 7.4,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (Program L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "step-3-7-flash",
+          "method_name": "Program Channel (4 renders)"
+        },
+        {
+          "id": "gb-prog-l2-nemotron-3-5-super-vl",
+          "method": "Program Channel (4 renders)",
+          "model": "Nemotron-3.5-Super-VL",
+          "score": 6.8,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (Program L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "nemotron-3-5-super-120b",
+          "method_name": "Program Channel (4 renders)"
+        },
+        {
+          "id": "gb-prog-l2-qwen3-5-35b-a3b",
+          "method": "Program Channel (4 renders)",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 6.3,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (Program L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "Program Channel (4 renders)"
+        },
+        {
+          "id": "gb-prog-l2-qwen3-5-122b-a10b",
+          "method": "Program Channel (4 renders)",
+          "model": "Qwen3.5-122B-A10B",
+          "score": 6.2,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (Program L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-122b-a10b",
+          "method_name": "Program Channel (4 renders)"
+        },
+        {
+          "id": "gb-prog-l2-deepseek-v4-1-flash",
+          "method": "Program Channel (4 renders)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 5.4,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (Program L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Program Channel (4 renders)"
+        },
+        {
+          "id": "gb-prog-l2-qwen3-5-9b",
+          "method": "Program Channel (4 renders)",
+          "model": "Qwen3.5-9B",
+          "score": 5.3,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (Program L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Program Channel (4 renders)"
+        },
+        {
+          "id": "gb-prog-l2-qwen3-5-4b",
+          "method": "Program Channel (4 renders)",
+          "model": "Qwen3.5-4B",
+          "score": 4.6,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (Program L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-4b",
+          "method_name": "Program Channel (4 renders)"
+        },
+        {
+          "id": "gb-prog-l2-glm-5-3-flash",
+          "method": "Program Channel (4 renders)",
+          "model": "GLM-5.3-Flash",
+          "score": 4.2,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (Program L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Program Channel (4 renders)"
+        },
+        {
+          "id": "gb-prog-l2-qwen3-5-0-8b",
+          "method": "Program Channel (4 renders)",
+          "model": "Qwen3.5-0.8B",
+          "score": 1.4,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (Program L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-0-8b",
+          "method_name": "Program Channel (4 renders)"
+        },
+        {
+          "id": "gb-prog-l2-qwen3-5-2b",
+          "method": "Program Channel (4 renders)",
+          "model": "Qwen3.5-2B",
+          "score": 1.2,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.31590v1",
+          "source_locator": "Table 2 (Program L2 pass %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-2b",
+          "method_name": "Program Channel (4 renders)"
+        }
+      ]
+    }
+  ]
+}

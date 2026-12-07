@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · ↗ 过渡 (Transition) · `2024-06-12` |
 | **核心考察** | 覆盖 212 款 Android 应用、1,357 种应用组合与 6 类形态设备（含折叠屏与平板）的 8,334 条跨应用移动端导航基准，均值 15.3 步，系统评测长程历史利用与跨任务/跨设备/跨应用泛化。 |
 | **评测维度** | `移动端 GUI 操控` · `视觉定位与元素识别` · `跨应用工作流` · `长程多步界面规划` · `多模态与 GUI` · `离线执行轨迹` · `执行成功` · `轨迹质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2406.08451) · [💻 代码](https://github.com/OpenGVLab/GUI-Odyssey) · [📦 数据](https://huggingface.co/datasets/hflqf88888/GUIOdyssey) · [📊 结构化结果 JSON](../data/results/gui-odyssey.json) · [📚 引用 225](https://www.semanticscholar.org/paper/c443fddfce5b587a11e8074f548633304b4cd9a5) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2406.08451) · [💻 代码](https://github.com/OpenGVLab/GUI-Odyssey) · [📦 数据](https://huggingface.co/datasets/hflqf88888/GUIOdyssey) · [📊 结构化结果 JSON](../data/results/gui-odyssey.json) · [📚 引用 226](https://www.semanticscholar.org/paper/c443fddfce5b587a11e8074f548633304b4cd9a5) |
 | **相关评测** | [OS-Omni](os-omni.md) · [AndroidWorld](androidworld.md) · [OSWorld](osworld.md) · [OSWorld-Verified](osworld-verified.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -1,10 +1,10 @@
 {
   "benchmark_id": "swe-bench-multilingual",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-17",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "swebench-official-leaderboards-json",
   "comparability_notes": {
     "zh": "主轨道直接提取自官方 swebench.com Multilingual 实时榜单（13 款模型，全部采用统一 mini-SWE-agent v2.0 单次尝试协议，高度可比）；2025-05 首版 SWE-agent（$2.50 限额）基线单独保留于辅助轨道。",

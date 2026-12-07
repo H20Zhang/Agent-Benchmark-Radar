@@ -1,0 +1,339 @@
+{
+  "benchmark_id": "egousebench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "benchmark-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 EgoUseBench 论文表 1–2 与附表 S4（200 项匹配任务三元组、BrowserGym 统一接口、20 步上限）；主轨记录 Online Ego Use 成功率（%），Offline Ego Use 与显式 Computer-Use 对照分别置于独立副轨。",
+    "en": "Extracted verbatim from EgoUseBench Tables 1–2 and Table S4 (200 matched task triplets, shared BrowserGym interface, 20-step cap); primary track records Online Ego Use SR (%), with Offline Ego Use and explicit Computer-Use controls on separate secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-online-ego-use-200-sr",
+      "primary": true,
+      "label": {
+        "zh": "表 1（200 题核心集 · Online Ego Use）· 终态成功率（%）",
+        "en": "Table 1 (200 Core Tasks · Online Ego Use) · Success Rate (%)"
+      },
+      "task": "Evaluates browser task completion under continuously arriving first-person wearable observations and mid-run requirement revisions.",
+      "split": "Main Online Ego Use (200 tasks: 142 Graft, 30 Refresh, 28 Clarify; 20 steps)",
+      "protocol_version": "arXiv:2611.34466v2 · Table 1 & Table S4 (Online Ego Use)",
+      "metric": {
+        "id": "online-ego-use-sr",
+        "family": "task-success",
+        "label": "Online Ego Use SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "BrowserGym 统一动作接口、20 步上限、本地持久化 Amazon/YouTube/Google Maps 确定性终态评分。",
+        "en": "Shared BrowserGym interface, 20-step cap, deterministic normalized final-state grading on local Amazon/YouTube/Google Maps."
+      },
+      "comparability_notes": {
+        "zh": "附表 S4 另记 UI-TARS-1.5-7B 在统一 JSON 接口下得 0.0%（系接口格式不兼容而非原生像素适配器）。",
+        "en": "Table S4 also records UI-TARS-1.5-7B at 0.0% under the shared JSON schema (interface mismatch rather than native pixel adapter)."
+      },
+      "entries": [
+        {
+          "id": "eg-on-gpt-6-1-terra",
+          "method": "BrowserGym (20 steps)",
+          "model": "GPT-6.1 Terra",
+          "score": 87.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 1 (Online Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "BrowserGym (20 steps)"
+        },
+        {
+          "id": "eg-on-gemini-3-8-flash",
+          "method": "BrowserGym (20 steps)",
+          "model": "Gemini 3.8 Flash",
+          "score": 76.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 1 (Online Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "BrowserGym (20 steps)"
+        },
+        {
+          "id": "eg-on-doubao-seed-2-1-pro",
+          "method": "BrowserGym (20 steps)",
+          "model": "Doubao Seed 2.1 Pro",
+          "score": 75.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 1 (Online Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "BrowserGym (20 steps)"
+        },
+        {
+          "id": "eg-on-deepseek-v4-1-flash",
+          "method": "BrowserGym (20 steps)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 62.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 1 (Online Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "BrowserGym (20 steps)"
+        },
+        {
+          "id": "eg-on-qwen3-5-27b",
+          "method": "BrowserGym (20 steps)",
+          "model": "Qwen3.5-27B",
+          "score": 41.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 1 (Online Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-27b",
+          "method_name": "BrowserGym (20 steps)"
+        },
+        {
+          "id": "eg-on-kimi-k2-6",
+          "method": "BrowserGym (20 steps)",
+          "model": "Kimi K2.6",
+          "score": 39.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 1 (Online Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-6",
+          "method_name": "BrowserGym (20 steps)"
+        },
+        {
+          "id": "eg-on-ui-tars-1-5-7b",
+          "method": "BrowserGym JSON (20 steps)",
+          "model": "UI-TARS-1.5-7B",
+          "score": 0.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table S4 (Online Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-tars-1-5-7b",
+          "method_name": "BrowserGym JSON (20 steps)"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-offline-ego-use-200-sr",
+      "primary": false,
+      "label": {
+        "zh": "表 2（同源 200 题 · Offline Ego Use）· 终态成功率（%）",
+        "en": "Table 2 (Matched 200 Tasks · Offline Ego Use) · Success Rate (%)"
+      },
+      "task": "Matched 200-task browser execution given prerecorded first-person video context before execution.",
+      "split": "Matched Offline Ego Use (200 tasks, 20 steps)",
+      "protocol_version": "arXiv:2611.34466v2 · Table 2 (Offline Ego Use)",
+      "metric": {
+        "id": "offline-ego-use-sr",
+        "family": "task-success",
+        "label": "Offline Ego Use SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "执行前提供完整预录第一视角上下文（无中途变化）。",
+        "en": "Prerecorded first-person video context supplied upfront before browser execution."
+      },
+      "comparability_notes": {
+        "zh": "离线对照轨，6 模型均值 64.2%。",
+        "en": "Offline control track (6-model mean 64.2%)."
+      },
+      "entries": [
+        {
+          "id": "eg-off-gpt-6-1-terra",
+          "method": "BrowserGym (Offline, 20 steps)",
+          "model": "GPT-6.1 Terra",
+          "score": 84.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 2 (Offline Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "BrowserGym (Offline, 20 steps)"
+        },
+        {
+          "id": "eg-off-gemini-3-8-flash",
+          "method": "BrowserGym (Offline, 20 steps)",
+          "model": "Gemini 3.8 Flash",
+          "score": 76.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 2 (Offline Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "BrowserGym (Offline, 20 steps)"
+        },
+        {
+          "id": "eg-off-doubao-seed-2-1-pro",
+          "method": "BrowserGym (Offline, 20 steps)",
+          "model": "Doubao Seed 2.1 Pro",
+          "score": 76.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 2 (Offline Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "BrowserGym (Offline, 20 steps)"
+        },
+        {
+          "id": "eg-off-deepseek-v4-1-flash",
+          "method": "BrowserGym (Offline, 20 steps)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 66.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 2 (Offline Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "BrowserGym (Offline, 20 steps)"
+        },
+        {
+          "id": "eg-off-qwen3-5-27b",
+          "method": "BrowserGym (Offline, 20 steps)",
+          "model": "Qwen3.5-27B",
+          "score": 41.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 2 (Offline Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-27b",
+          "method_name": "BrowserGym (Offline, 20 steps)"
+        },
+        {
+          "id": "eg-off-kimi-k2-6",
+          "method": "BrowserGym (Offline, 20 steps)",
+          "model": "Kimi K2.6",
+          "score": 40.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 2 (Offline Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-6",
+          "method_name": "BrowserGym (Offline, 20 steps)"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-computer-use-200-sr",
+      "primary": false,
+      "label": {
+        "zh": "表 2（同源 200 题 · 显式 Computer-Use 对照）· 终态成功率（%）",
+        "en": "Table 2 (Matched 200 Tasks · Explicit Computer-Use Control) · Success Rate (%)"
+      },
+      "task": "Explicit text-instruction browser baseline on the identical 200 target goals without first-person video grounding.",
+      "split": "Matched Computer-Use control (200 tasks, 20 steps)",
+      "protocol_version": "arXiv:2611.34466v2 · Table 2 (Computer-Use)",
+      "metric": {
+        "id": "computer-use-control-sr",
+        "family": "task-success",
+        "label": "Computer-Use Control SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "相同最终目标与网站，改用显式文字指令（6 模型均值 86.1%）。",
+        "en": "Identical websites and final goals with explicit text instructions (6-model mean 86.1%)."
+      },
+      "comparability_notes": {
+        "zh": "显式基线对照轨，用于量化 Online Ego Use 的 26.3% 相对降幅。",
+        "en": "Explicit control track quantifying the 26.3% relative drop under Online Ego Use."
+      },
+      "entries": [
+        {
+          "id": "eg-cu-gpt-6-1-terra",
+          "method": "BrowserGym (Explicit, 20 steps)",
+          "model": "GPT-6.1 Terra",
+          "score": 94.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 2 (Computer-Use Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "BrowserGym (Explicit, 20 steps)"
+        },
+        {
+          "id": "eg-cu-gemini-3-8-flash",
+          "method": "BrowserGym (Explicit, 20 steps)",
+          "model": "Gemini 3.8 Flash",
+          "score": 89.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 2 (Computer-Use Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "BrowserGym (Explicit, 20 steps)"
+        },
+        {
+          "id": "eg-cu-doubao-seed-2-1-pro",
+          "method": "BrowserGym (Explicit, 20 steps)",
+          "model": "Doubao Seed 2.1 Pro",
+          "score": 92.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 2 (Computer-Use Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "BrowserGym (Explicit, 20 steps)"
+        },
+        {
+          "id": "eg-cu-deepseek-v4-1-flash",
+          "method": "BrowserGym (Explicit, 20 steps)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 89.0,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 2 (Computer-Use Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "BrowserGym (Explicit, 20 steps)"
+        },
+        {
+          "id": "eg-cu-qwen3-5-27b",
+          "method": "BrowserGym (Explicit, 20 steps)",
+          "model": "Qwen3.5-27B",
+          "score": 74.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 2 (Computer-Use Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-27b",
+          "method_name": "BrowserGym (Explicit, 20 steps)"
+        },
+        {
+          "id": "eg-cu-kimi-k2-6",
+          "method": "BrowserGym (Explicit, 20 steps)",
+          "model": "Kimi K2.6",
+          "score": 77.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.34466v2",
+          "source_locator": "Table 2 (Computer-Use Overall SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-6",
+          "method_name": "BrowserGym (Explicit, 20 steps)"
+        }
+      ]
+    }
+  ]
+}

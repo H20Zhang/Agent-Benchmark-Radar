@@ -1,10 +1,10 @@
 {
   "benchmark_id": "mle-bench",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-12-04",
-  "sota_checked_at": "2026-12-04",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-12",
+  "next_sota_check_at": "2026-12-21",
   "comparability_notes": {
     "zh": "官方 OpenAI 排行榜于 2026-04-24 暂停提交；主轨保留暂停前的全部官方主榜记录（source_kind=official-leaderboard），并追加暂停后遵循同一 75 题离线无测试集反馈（Any Medal %，3 次独立运行均值）协议的公开论文记录（Humanize MLE Agents arXiv:2610.13494v2 表 2、ScienceFlow arXiv:2608.14354v2 表 1、MLEvolve arXiv:2606.06473v2 表 1），排除含测试集反馈的 Additional Leaderboard Submissions 与 22 题 Lite 子集；各系统时间预算（6h/12h/24h）与硬件配置存在差异。",
     "en": "Official OpenAI MLE-bench leaderboard submissions paused on 2026-04-24. The primary track retains all pre-pause official leaderboard entries (source_kind=official-leaderboard) and appends post-pause published method-paper evaluations strictly matching the 75-competition offline Any Medal (%) protocol without test-set feedback (Humanize MLE Agents arXiv:2610.13494v2 Table 2, ScienceFlow arXiv:2608.14354v2 Table 1, MLEvolve arXiv:2606.06473v2 Table 1), excluding test-feedback Additional Submissions and 22-task Lite subsets. Time budgets (6h/12h/24h) and hardware vary across systems."
@@ -121,6 +121,19 @@
           "note": "Single-agent native Codex harness baseline evaluated across all 75 competitions in 6h.",
           "model_id": "gpt-5-6-sol",
           "method_name": "Codex (/goal)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "copanion-gpt54",
+          "method": "Copanion",
+          "model": "GPT-5.4",
+          "score": 65.78,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04936v1",
+          "source_locator": "Section 4.2.2 & Table 3 (75 tasks, 24h budget, 3 runs, SEM 2.47%)",
+          "note": "Autonomous research agent evaluated on all 75 MLE-bench competitions following official instructions and offline scoring without test-set feedback (24h budget, GPT-5.4, 3 runs; Medium 64.91%, High 48.89%).",
+          "model_id": "gpt-5-4",
+          "method_name": "Copanion",
           "source_kind": "method-paper"
         },
         {

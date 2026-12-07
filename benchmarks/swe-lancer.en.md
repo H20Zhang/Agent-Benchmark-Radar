@@ -17,8 +17,8 @@
 | **Area & Stage** | Coding & SWE Agents · ↗ Transition · `2025-02-17` |
 | **Core Focus** | Evaluates frontier LLMs on 1,488 real-world Upwork freelance software engineering jobs from the Expensify full-stack codebase totaling $1,000,000 in actual payouts, spanning Individual Contributor (IC SWE) tasks graded by triple-verified Playwright E2E tests and SWE Manager proposal-selection tasks. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Repo-scale engineering and features` · `Debugging and defect repair` · `Architecture refactoring and review` · `Web and live search` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2502.12115) · [💻 Code](https://github.com/openai/preparedness/tree/main/project/swelancer) · [📊 Results JSON](../data/results/swe-lancer.json) · [📚 Citations: 189](https://openalex.org/W4407759089) |
-| **Related Benchmarks** | [MergeReady-Bench](mergeready-bench.en.md) · [WideSWE](wideswe.en.md) · [Multi-SWE-bench](multi-swe-bench.en.md) · [SWE-bench](swe-bench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2502.12115) · [💻 Code](https://github.com/openai/preparedness/tree/main/project/swelancer) · [📊 Results JSON](../data/results/swe-lancer.json) · [📚 Citations: 154](https://www.semanticscholar.org/paper/431b9e03d31a98ed424c5e4b2e3a5e5d570be96b) |
+| **Related Benchmarks** | [MergeReady-Bench](mergeready-bench.en.md) · [SWE-GPU-Bench](swe-gpu-bench.en.md) · [WideSWE](wideswe.en.md) · [Multi-SWE-bench](multi-swe-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

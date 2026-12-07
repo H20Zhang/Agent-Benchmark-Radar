@@ -18,7 +18,7 @@
 | **核心考察** | XLANG Lab 针对原始 OSWorld 系统修复 300+ 项任务、评测脚本、字体与时序缺陷并迁移至 AWS 50× 并行云平台的 361 题验证版桌面基准，确立纯截图与代码增强分轨核验榜单。 |
 | **评测维度** | `桌面操作系统操控` · `视觉定位与元素识别` · `跨应用工作流` · `环境状态核验` · `长程多步界面规划` · `文档与语料库` · `网页与实时搜索` · `代码与研究仓库` · `多模态与 GUI` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
 | **原始资源** | [📄 论文](https://xlang.ai/blog/osworld-verified) · [💻 代码](https://github.com/xlang-ai/OSWorld) · [🌐 项目](https://os-world.github.io/) · [📊 结构化结果 JSON](../data/results/osworld-verified.json) |
-| **相关评测** | [OSWorld](osworld.md) · [OSWorld 2.0](osworld-2.md) · [WindowsAgentArena](windowsagentarena.md) · [OS-Marathon](os-marathon.md) |
+| **相关评测** | [OSWorld](osworld.md) · [OSWorld 2.0](osworld-2.md) · [WindowsAgentArena](windowsagentarena.md) · [ShellOrScreen](shellorscreen.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

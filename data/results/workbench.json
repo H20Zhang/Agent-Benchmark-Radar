@@ -1,10 +1,10 @@
 {
   "benchmark_id": "workbench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-14",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 WorkBench 原文表 5（690 项职场任务，ReAct 架构）。全量 26 工具设定为主轨道，仅提供任务必需工具的 Oracle 工具子集设定保留于独立辅助轨道。",

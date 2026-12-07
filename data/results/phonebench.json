@@ -1,0 +1,247 @@
+{
+  "benchmark_id": "phonebench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "benchmark-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 PhoneBench 论文表 5（PhoneBench-Hard 178 题、7 款开源模型、vLLM 统一截图代理、每题 3 次尝试）；主轨记录 pass@1（3 次均值），副轨记录 pass^3（3 次全通过可靠性）。",
+    "en": "Extracted verbatim from PhoneBench Table 5 (PhoneBench-Hard 178 tasks, 7 open models, unified vLLM screenshot harness, 3 tries/task); primary track records pass@1 (3-try mean) and secondary track records pass^3 (3-for-3 consistency)."
+  },
+  "tracks": [
+    {
+      "track_id": "table5-phonebench-hard-pass1",
+      "primary": true,
+      "label": {
+        "zh": "表 5（PhoneBench-Hard 178 题）· pass@1 成功率（%）",
+        "en": "Table 5 (PhoneBench-Hard 178 Tasks) · pass@1 Success Rate (%)"
+      },
+      "task": "Evaluates indirect multi-app everyday phone tasks requiring value verification across distractors and selective user clarification under strict whole-device state diffs.",
+      "split": "PhoneBench-Hard (178 tasks: 66 Composed-Hard + 112 Cross-App, 3 tries)",
+      "protocol_version": "arXiv:2611.41383v1 · Table 5 (pass@1, 3 tries)",
+      "metric": {
+        "id": "pass-at-1",
+        "family": "task-success",
+        "label": "PhoneBench-Hard pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "vLLM 统一截图+19帧历史代理、思考模式、temperature=1.0、每题 3 次尝试均分；严格整机差分判分。",
+        "en": "Unified vLLM screenshot+19-frame agent, thinking enabled, temp=1.0, mean over 3 tries; strict whole-device state-diff grading."
+      },
+      "comparability_notes": {
+        "zh": "表 5 仅覆盖开源权重模型（不含闭源旗舰 API）；切勿与第 5 节单次温度 0 微调评测混排。",
+        "en": "Table 5 covers open-weight models only (no closed APIs); do not mix with Section 5 single-try temp=0 fine-tuning runs."
+      },
+      "entries": [
+        {
+          "id": "pb-p1-glm-5-3-flash",
+          "method": "Direct (3-try mean)",
+          "model": "GLM-5.3-Flash",
+          "score": 10.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41383v1",
+          "source_locator": "Table 5 (Total pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Direct (3-try mean)"
+        },
+        {
+          "id": "pb-p1-inkling-2-small",
+          "method": "Direct (3-try mean)",
+          "model": "Inkling-2-Small",
+          "score": 10.3,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41383v1",
+          "source_locator": "Table 5 (Total pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "inkling-2-small",
+          "method_name": "Direct (3-try mean)"
+        },
+        {
+          "id": "pb-p1-ui-venus-2-9b",
+          "method": "Direct (3-try mean)",
+          "model": "UI-Venus-2-9B",
+          "score": 8.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41383v1",
+          "source_locator": "Table 5 (Total pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "Direct (3-try mean)"
+        },
+        {
+          "id": "pb-p1-qwen3-8-27b",
+          "method": "Direct (3-try mean)",
+          "model": "Qwen3.8-27B",
+          "score": 8.1,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41383v1",
+          "source_locator": "Table 5 (Total pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Direct (3-try mean)"
+        },
+        {
+          "id": "pb-p1-qwen3-8-flash-next",
+          "method": "Direct (3-try mean)",
+          "model": "Qwen3.8-Flash-Next",
+          "score": 7.1,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41383v1",
+          "source_locator": "Table 5 (Total pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-flash-next",
+          "method_name": "Direct (3-try mean)"
+        },
+        {
+          "id": "pb-p1-deepseek-v4-1-flash",
+          "method": "Direct (3-try mean)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 6.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41383v1",
+          "source_locator": "Table 5 (Total pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct (3-try mean)"
+        },
+        {
+          "id": "pb-p1-gui-owl-1-5-32b",
+          "method": "Direct (3-try mean)",
+          "model": "GUI-Owl-1.5-32B",
+          "score": 0.2,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41383v1",
+          "source_locator": "Table 5 (Total pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-32b",
+          "method_name": "Direct (3-try mean)"
+        }
+      ]
+    },
+    {
+      "track_id": "table5-phonebench-hard-pass-pow-3",
+      "primary": false,
+      "label": {
+        "zh": "表 5（PhoneBench-Hard 178 题）· pass^3 三次全通率（%）",
+        "en": "Table 5 (PhoneBench-Hard 178 Tasks) · pass^3 Reliability (%)"
+      },
+      "task": "Measures strict 3-for-3 repeatability across all three tries on PhoneBench-Hard.",
+      "split": "PhoneBench-Hard (178 tasks, pass^3)",
+      "protocol_version": "arXiv:2611.41383v1 · Table 5 (pass^3)",
+      "metric": {
+        "id": "pass-pow-3",
+        "family": "reliability",
+        "label": "PhoneBench-Hard pass^3 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同表 5 运行的三次全部通过率（pass^3）。",
+        "en": "Strict all-3-tries consistency (pass^3) from the same Table 5 runs."
+      },
+      "comparability_notes": {
+        "zh": "高可靠性指标，揭示即便最高分模型在三次重复中也极难稳定复现。",
+        "en": "Strict repeatability metric showing even top pass@1 models rarely succeed consistently across all 3 tries."
+      },
+      "entries": [
+        {
+          "id": "pb-p3-glm-5-3-flash",
+          "method": "Direct (pass^3)",
+          "model": "GLM-5.3-Flash",
+          "score": 1.1,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41383v1",
+          "source_locator": "Table 5 (pass^3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Direct (pass^3)"
+        },
+        {
+          "id": "pb-p3-inkling-2-small",
+          "method": "Direct (pass^3)",
+          "model": "Inkling-2-Small",
+          "score": 1.7,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41383v1",
+          "source_locator": "Table 5 (pass^3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "inkling-2-small",
+          "method_name": "Direct (pass^3)"
+        },
+        {
+          "id": "pb-p3-ui-venus-2-9b",
+          "method": "Direct (pass^3)",
+          "model": "UI-Venus-2-9B",
+          "score": 0.6,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41383v1",
+          "source_locator": "Table 5 (pass^3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "Direct (pass^3)"
+        },
+        {
+          "id": "pb-p3-qwen3-8-27b",
+          "method": "Direct (pass^3)",
+          "model": "Qwen3.8-27B",
+          "score": 1.1,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41383v1",
+          "source_locator": "Table 5 (pass^3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Direct (pass^3)"
+        },
+        {
+          "id": "pb-p3-qwen3-8-flash-next",
+          "method": "Direct (pass^3)",
+          "model": "Qwen3.8-Flash-Next",
+          "score": 1.1,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41383v1",
+          "source_locator": "Table 5 (pass^3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-flash-next",
+          "method_name": "Direct (pass^3)"
+        },
+        {
+          "id": "pb-p3-deepseek-v4-1-flash",
+          "method": "Direct (pass^3)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 2.8,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41383v1",
+          "source_locator": "Table 5 (pass^3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct (pass^3)"
+        },
+        {
+          "id": "pb-p3-gui-owl-1-5-32b",
+          "method": "Direct (pass^3)",
+          "model": "GUI-Owl-1.5-32B",
+          "score": 0.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41383v1",
+          "source_locator": "Table 5 (pass^3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-32b",
+          "method_name": "Direct (pass^3)"
+        }
+      ]
+    }
+  ]
+}

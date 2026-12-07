@@ -1,0 +1,463 @@
+{
+  "benchmark_id": "geoseek",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 GeoSeek 原文表 4（全部 1,019 道双专家复核测试题，覆盖 8 类结果与 17 类成因、5 颗卫星传感器实时影像检索后端；主轨道记录全测集分层宏平均 vIoP (×100)，Goal Progress 与 Cause Score 分列于独立非主轨道）。5 名非专业本科生在同一后端与工具下的配对参考基线为 vIoP 50.2、Progress 66.7、Cause 87.3（未纳入 AI 模型排名轨道）；开源与闭源模型均使用统一提示与三工具接口，但闭源模型按厂商默认思考预算运行且单轮测试成本差异显著（$33–$1,167）。",
+    "en": "Extracted from GeoSeek Table 4 (all 1,019 dual-reviewed test cases across 8 effect classes, 17 cause types, and 5 live satellite sensor archives; hierarchical macro-averaged vIoP ×100 on the primary track, with Goal Progress and Cause Score on separate secondary tracks). Five non-expert undergraduates on the identical backend provide a reference baseline of 50.2 vIoP, 66.7 Progress, and 87.3 Cause (excluded from AI-solver tracks). All solvers share the same prompt and 3-tool interface, though frontier APIs run at provider-default reasoning effort and full-test costs vary widely ($33–$1,167)."
+  },
+  "tracks": [
+    {
+      "track_id": "table4-all1019-viop",
+      "primary": true,
+      "label": {
+        "zh": "主表 4 · 全集 1,019 题时空因果定位 vIoP (×100)",
+        "en": "Main Table 4 · All 1,019 Cases Spatiotemporal Localization vIoP (×100)"
+      },
+      "task": "Planetary-scale multimodal causal search: given an observed Earth effect, search 5 live satellite sensor archives across space, time, and modality to identify and localize its physical cause.",
+      "split": "All 1,019 dual-reviewed test cases (hierarchical mean over cases -> cause types -> 8 effects; Table 4)",
+      "protocol_version": "arXiv:2612.03873v1 · Table 4 (vIoP ×100)",
+      "metric": {
+        "id": "viop",
+        "family": "accuracy",
+        "label": "vIoP (×100)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 4（1,019 道测试题，5 传感器档案：MODIS/VIIRS/Landsat 8–9/Sentinel-2/Sentinel-1 SAR）：统一隐藏经纬度坐标、公历日期、地名、底图与传感器名称，仅提供相对公里位移、相对天数及三类工具（catalogue、fetch、map）；按因果类型及 8 类结果逐层等权平均 vIoP（×100），非专业人类基线为 50.2。",
+        "en": "Table 4 (1,019 dual-reviewed test cases across 5 sensor archives: MODIS, VIIRS, Landsat 8/9, Sentinel-2, Sentinel-1 SAR): coordinates, calendar dates, place names, basemaps, and sensor names are masked; solvers use relative km/day offsets and 3 tools (catalogue, fetch, map); hierarchical macro-average vIoP (×100) over cases, cause types, and 8 effects (non-expert human reference: 50.2)."
+      },
+      "comparability_notes": {
+        "zh": "涵盖论文表 4 的全部 5 个前沿闭源模型与前 5 个最强开源视觉语言模型（其余 38 个开源模型中位数 vIoP 仅 3.0，低于不检索盲猜基线 4.7）；各模型图像调用量（11.4–65.3 张/题）与测试成本差异明显。",
+        "en": "Covers all 5 frontier proprietary models and the top 5 open-weight VLMs from Table 4 (the remaining 38 open models have median vIoP 3.0, below the 4.7 blind-prior baseline); image fetch volume (11.4–65.3 images/case) and dollar cost vary substantially."
+      },
+      "entries": [
+        {
+          "id": "geoseek-viop-claude-fable-5-2",
+          "method": "GeoSeek Agent · Claude Fable 5.2",
+          "model": "Claude Fable 5.2",
+          "score": 43.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-fable-5-2",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-viop-gpt-6-astra",
+          "method": "GeoSeek Agent · GPT-6 Astra",
+          "model": "GPT-6 Astra",
+          "score": 42.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-astra",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-viop-gpt-6-1-sol",
+          "method": "GeoSeek Agent · GPT-6.1 Sol",
+          "model": "GPT-6.1 Sol",
+          "score": 42.5,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-viop-claude-opus-5-5",
+          "method": "GeoSeek Agent · Claude Opus 5.5",
+          "model": "Claude Opus 5.5",
+          "score": 36.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-opus-5-5",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-viop-deepseek-v4-1-flash",
+          "method": "GeoSeek Agent · DeepSeek-V4.1-Flash",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 24.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-viop-gemini-3-1-pro",
+          "method": "GeoSeek Agent · Gemini 3.1 Pro",
+          "model": "Gemini 3.1 Pro",
+          "score": 23.1,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-viop-qwen3-8-27b",
+          "method": "GeoSeek Agent · Qwen3.8-27B",
+          "model": "Qwen3.8-27B",
+          "score": 15.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-8-27b",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-viop-kimi-k2-6",
+          "method": "GeoSeek Agent · Kimi-K2.6",
+          "model": "Kimi-K2.6",
+          "score": 11.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "kimi-k2-6",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-viop-gemma-4-31b",
+          "method": "GeoSeek Agent · Gemma-4-31B",
+          "model": "Gemma-4-31B",
+          "score": 10.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "gemma-4-31b",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-viop-muse-glimmer-30b",
+          "method": "GeoSeek Agent · Muse-Glimmer-30B",
+          "model": "Muse-Glimmer-30B",
+          "score": 9.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "muse-glimmer-30b",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-all1019-progress",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · 时空目标推进度 Goal Progress (×100)",
+        "en": "Table 4 Secondary · Spatiotemporal Goal Progress (×100)"
+      },
+      "task": "Distance-sensitive spatiotemporal progress toward the true causal event footprint and time window (100 on cause, 0 at start or wrong cause type).",
+      "split": "All 1,019 dual-reviewed test cases (Table 4)",
+      "protocol_version": "arXiv:2612.03873v1 · Table 4 (Progress ×100)",
+      "metric": {
+        "id": "goal-progress",
+        "family": "score",
+        "label": "Goal Progress (×100)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 4（全部 1,019 题）：按回答日期均值计算空间与时间相对起点距离的最小推进比例（选错成因计 0），非专业人类参考基线为 66.7。",
+        "en": "Table 4 (all 1,019 cases): mean over answered days of min spatial/temporal distance closure from start to cause (0 for wrong cause type); non-expert human reference is 66.7."
+      },
+      "entries": [
+        {
+          "id": "geoseek-progress-claude-fable-5-2",
+          "method": "GeoSeek Agent · Claude Fable 5.2",
+          "model": "Claude Fable 5.2",
+          "score": 60.1,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-fable-5-2",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-progress-gpt-6-astra",
+          "method": "GeoSeek Agent · GPT-6 Astra",
+          "model": "GPT-6 Astra",
+          "score": 56.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-astra",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-progress-gpt-6-1-sol",
+          "method": "GeoSeek Agent · GPT-6.1 Sol",
+          "model": "GPT-6.1 Sol",
+          "score": 54.4,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-progress-claude-opus-5-5",
+          "method": "GeoSeek Agent · Claude Opus 5.5",
+          "model": "Claude Opus 5.5",
+          "score": 53.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-opus-5-5",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-progress-deepseek-v4-1-flash",
+          "method": "GeoSeek Agent · DeepSeek-V4.1-Flash",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 35.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-progress-gemini-3-1-pro",
+          "method": "GeoSeek Agent · Gemini 3.1 Pro",
+          "model": "Gemini 3.1 Pro",
+          "score": 34.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-progress-qwen3-8-27b",
+          "method": "GeoSeek Agent · Qwen3.8-27B",
+          "model": "Qwen3.8-27B",
+          "score": 24.5,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-8-27b",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-progress-kimi-k2-6",
+          "method": "GeoSeek Agent · Kimi-K2.6",
+          "model": "Kimi-K2.6",
+          "score": 23.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "kimi-k2-6",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-progress-gemma-4-31b",
+          "method": "GeoSeek Agent · Gemma-4-31B",
+          "model": "Gemma-4-31B",
+          "score": 20.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "gemma-4-31b",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-progress-muse-glimmer-30b",
+          "method": "GeoSeek Agent · Muse-Glimmer-30B",
+          "model": "Muse-Glimmer-30B",
+          "score": 20.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "muse-glimmer-30b",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-all1019-cause",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · 成因判别得分 Cause Score (×100)",
+        "en": "Table 4 Secondary · Cause Identification Score (×100)"
+      },
+      "task": "Proper-scoring cause-type classification (+1 right, 0 cannot tell, -1 wrong) over multi-cause effects.",
+      "split": "All 1,019 dual-reviewed test cases (single-cause effects excluded from Cause score; Table 4)",
+      "protocol_version": "arXiv:2612.03873v1 · Table 4 (Cause ×100)",
+      "metric": {
+        "id": "cause-score",
+        "family": "score",
+        "label": "Cause Score (×100)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          -100,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 4（剔除单一成因结果类别）：正确成因 +1、弃权 cannot tell 计 0、错误成因 −1（乘以 100），非专业人类参考基线为 87.3。",
+        "en": "Table 4 (excluding single-cause effects): +1 correct cause type, 0 cannot tell, -1 wrong cause type (scaled ×100); non-expert human reference is 87.3."
+      },
+      "entries": [
+        {
+          "id": "geoseek-cause-claude-fable-5-2",
+          "method": "GeoSeek Agent · Claude Fable 5.2",
+          "model": "Claude Fable 5.2",
+          "score": 82.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-fable-5-2",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-cause-gpt-6-astra",
+          "method": "GeoSeek Agent · GPT-6 Astra",
+          "model": "GPT-6 Astra",
+          "score": 75.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-astra",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-cause-gpt-6-1-sol",
+          "method": "GeoSeek Agent · GPT-6.1 Sol",
+          "model": "GPT-6.1 Sol",
+          "score": 71.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-cause-claude-opus-5-5",
+          "method": "GeoSeek Agent · Claude Opus 5.5",
+          "model": "Claude Opus 5.5",
+          "score": 78.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-opus-5-5",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-cause-deepseek-v4-1-flash",
+          "method": "GeoSeek Agent · DeepSeek-V4.1-Flash",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 50.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-cause-gemini-3-1-pro",
+          "method": "GeoSeek Agent · Gemini 3.1 Pro",
+          "model": "Gemini 3.1 Pro",
+          "score": 63.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-cause-qwen3-8-27b",
+          "method": "GeoSeek Agent · Qwen3.8-27B",
+          "model": "Qwen3.8-27B",
+          "score": 30.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-8-27b",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-cause-kimi-k2-6",
+          "method": "GeoSeek Agent · Kimi-K2.6",
+          "model": "Kimi-K2.6",
+          "score": 42.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "kimi-k2-6",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-cause-gemma-4-31b",
+          "method": "GeoSeek Agent · Gemma-4-31B",
+          "model": "Gemma-4-31B",
+          "score": 27.4,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "gemma-4-31b",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "geoseek-cause-muse-glimmer-30b",
+          "method": "GeoSeek Agent · Muse-Glimmer-30B",
+          "model": "Muse-Glimmer-30B",
+          "score": 29.5,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03873v1",
+          "source_locator": "Table 4",
+          "model_id": "muse-glimmer-30b",
+          "method_name": "GeoSeek Agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

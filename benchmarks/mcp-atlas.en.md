@@ -17,8 +17,8 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-01-31` |
 | **Core Focus** | Scale AI's 1,000-task real-server MCP benchmark (36 production MCP servers, 220 tools; 500 public + 500 private held-out) evaluating tool discovery and 3–6 step cross-server orchestration under distractor tools using an atomic claims-coverage rubric. |
 | **Evaluation Facets** | `Function and API calling` · `MCP and multi-tool orchestration` · `Multi-step API composition` · `Web and live search` · `Databases and tables` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.00933v1) · [💻 Code](https://github.com/scaleapi/mcp-atlas) · [📦 Data](https://huggingface.co/datasets/ScaleAI/MCP-Atlas) · [🏆 Leaderboard](https://scale.com/leaderboard/mcp_atlas) · [📊 Results JSON](../data/results/mcp-atlas.json) · [📚 Citations: 95](https://openalex.org/W7127367462) |
-| **Related Benchmarks** | [DynamicMCPBench](dynamicmcpbench.en.md) · [MCP-Bench](mcp-bench.en.md) · [MCP-Universe](mcp-universe.en.md) · [MCPEvol-Bench](mcpevol-bench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.00933v1) · [💻 Code](https://github.com/scaleapi/mcp-atlas) · [📦 Data](https://huggingface.co/datasets/ScaleAI/MCP-Atlas) · [🏆 Leaderboard](https://scale.com/leaderboard/mcp_atlas) · [📊 Results JSON](../data/results/mcp-atlas.json) · [📚 Citations: 69](https://www.semanticscholar.org/paper/ca23c337b804f33f8a11f50edda785b8d6b860fa) |
+| **Related Benchmarks** | [DynamicMCPBench](dynamicmcpbench.en.md) · [MCP-Bench](mcp-bench.en.md) · [MCP-Universe](mcp-universe.en.md) · [MultiVerse](multiverse.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

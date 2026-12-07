@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2025-06-09` |
 | **核心考察** | Sierra 发布的双控 Dec-POMDP 对话工具前沿基准：新增由用户与智能体共同持工具协同排障的电信域，审计修复零售/航空域，并在 2026 年官榜持续追踪 3 域标准轨与高难 Banking Knowledge 扩展轨。 |
 | **评测维度** | `函数与 API 调用` · `业务规则与合规执行` · `多轮用户协同交互` · `企业业务流与 CRM` · `多步 API 组合编程` · `对话与长期历史` · `文档与语料库` · `数据库与表格` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.07982) · [💻 代码](https://github.com/sierra-research/tau2-bench) · [🏆 榜单](https://taubench.com/) · [📊 结构化结果 JSON](../data/results/tau2-bench.json) · [📚 引用 989](https://openalex.org/W4417136556) |
-| **相关评测** | [τ-Knowledge](tau-knowledge.md) · [τ-bench](tau-bench.md) · [CRM-Agent-Bench](crm-agent-bench.md) · [Thinkingbox](thinkingbox.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.07982) · [💻 代码](https://github.com/sierra-research/tau2-bench) · [🏆 榜单](https://taubench.com/) · [📊 结构化结果 JSON](../data/results/tau2-bench.json) · [📚 引用 849](https://www.semanticscholar.org/paper/91c12fc38719eae97e812c6d59a37de5de288c75) |
+| **相关评测** | [τ-Knowledge](tau-knowledge.md) · [τ-bench](tau-bench.md) · [CRM-Agent-Bench](crm-agent-bench.md) · [MultiVerse](multiverse.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

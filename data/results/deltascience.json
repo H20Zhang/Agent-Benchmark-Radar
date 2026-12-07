@@ -1,0 +1,488 @@
+{
+  "benchmark_id": "deltascience",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 DeltaScience（arXiv:2611.35868v2，首版 2026-11-26）表 5（v1.0 全量 65 项私密科研任务 × 5 次独立运行 = 3,575 次运行）。主轨道记录全部 11 组版本化 Model + Harness 配置的 0–100 五次等权均分；次轨道保留单次科学验收通过率 pass@1（%）与严格五次全通率 pass^5（%）。超时/拒答/报错按 0 分计入主均值；首版尚未纳入 Anthropic Claude 与 Google Gemini 家族模型。",
+    "en": "Extracted verbatim from DeltaScience (arXiv:2611.35868v2; initial release 2026-11-26) Table 5 (v1.0 full 65 private scientific tasks × 5 independent runs = 3,575 runs). Primary track records the 0–100 five-run equal-weight mean score across all 11 versioned Model + Harness configurations; secondary tracks preserve single-trial acceptance rate pass@1 (%) and strict 5-of-5 reliability pass^5 (%). Timeouts, refusals, and errors score 0 in the primary mean; v1.0 omits Anthropic Claude and Google Gemini families."
+  },
+  "tracks": [
+    {
+      "track_id": "v1-65-tasks-5run-mean",
+      "primary": true,
+      "label": {
+        "zh": "v1.0 全量 65 项私密科研任务 · 五次均分（0–100）",
+        "en": "v1.0 All 65 Private Scientific Tasks · 5-Run Mean Score (0–100)"
+      },
+      "task": "End-to-end scientific deliverables across 65 private tasks spanning Open Design & Search (23), Multi-Stage Analysis (16), Simulation & Computation (15), and Tool-Use & Planning (11).",
+      "split": "DeltaScience v1.0 full 65 private tasks × 5 independent trials (325 trials/config)",
+      "protocol_version": "arXiv:2611.35868v2 · Table 5 (Bohrium isolated sandbox, 8h median budget, continuous [0,1] acceptance verifier scaled 0–100)",
+      "metric": {
+        "id": "five-run-mean-score",
+        "family": "normalized-score",
+        "label": "5-Run Mean (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 5：DeltaScience v1.0 65 项私密任务 × 5 次独立运行，连续科学验收分等权均值（0–100，含超时/报错 0 分）；首版 11 组版本化 Model + Harness 配置（未含 Claude/Gemini 家族）。",
+        "en": "Table 5: DeltaScience v1.0 65 private tasks × 5 independent runs, unweighted continuous scientific acceptance mean (0–100, timeouts/errors scored 0) across 11 versioned Model + Harness configurations (excludes Claude/Gemini families)."
+      },
+      "entries": [
+        {
+          "id": "codex-gpt-6-2-astra",
+          "method": "Codex",
+          "model": "GPT-6.2 Astra",
+          "score": 61.3,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (5-run mean 61.3, 95% CI [51.3, 70.6], 65 tasks × 5 trials)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex"
+        },
+        {
+          "id": "codex-gpt-6-2-sol",
+          "method": "Codex",
+          "model": "GPT-6.2 Sol",
+          "score": 56.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (5-run mean 56.0, 95% CI [46.8, 65.1], 65 tasks × 5 trials)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex"
+        },
+        {
+          "id": "qoder-qwen4-max",
+          "method": "Qoder",
+          "model": "Qwen4-Max",
+          "score": 44.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (5-run mean 44.0, 95% CI [35.1, 52.8], 65 tasks × 5 trials)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen4-max",
+          "method_name": "Qoder"
+        },
+        {
+          "id": "kimi-code-kimi-k3-1-pro",
+          "method": "Kimi Code",
+          "model": "Kimi K3.1 Pro",
+          "score": 40.5,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (5-run mean 40.5, 95% CI [32.1, 48.8], 65 tasks × 5 trials)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Kimi Code"
+        },
+        {
+          "id": "dsh-hy4",
+          "method": "DSH",
+          "model": "HY4",
+          "score": 38.3,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (5-run mean 38.3, 95% CI [30.0, 46.9], 65 tasks × 5 trials)",
+          "source_kind": "benchmark-paper",
+          "model_id": "hy4",
+          "method_name": "DSH"
+        },
+        {
+          "id": "dsh-deepseek-v4-1-flash-1017",
+          "method": "DSH",
+          "model": "DeepSeek V4.1 Flash 1017",
+          "score": 32.3,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (5-run mean 32.3, 95% CI [25.1, 39.9], 65 tasks × 5 trials)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DSH"
+        },
+        {
+          "id": "codebuddy-hy4",
+          "method": "CodeBuddy",
+          "model": "HY4",
+          "score": 27.3,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (5-run mean 27.3, 95% CI [20.5, 34.8], 65 tasks × 5 trials)",
+          "source_kind": "benchmark-paper",
+          "model_id": "hy4",
+          "method_name": "CodeBuddy"
+        },
+        {
+          "id": "zcode-glm-5-3",
+          "method": "ZCode",
+          "model": "GLM 5.3",
+          "score": 23.9,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (5-run mean 23.9, 95% CI [17.5, 30.5], 65 tasks × 5 trials)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "ZCode"
+        },
+        {
+          "id": "codebuddy-hy4-flash",
+          "method": "CodeBuddy",
+          "model": "HY4 Flash",
+          "score": 22.2,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (5-run mean 22.2, 95% CI [16.5, 28.4], 65 tasks × 5 trials)",
+          "source_kind": "benchmark-paper",
+          "model_id": "hy4-flash",
+          "method_name": "CodeBuddy"
+        },
+        {
+          "id": "mimo-code-mimo-v2-6-pro",
+          "method": "MiMo Code",
+          "model": "MiMo V2.6 Pro",
+          "score": 20.5,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (5-run mean 20.5, 95% CI [14.2, 27.1], 65 tasks × 5 trials)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mimo-v2-6-pro",
+          "method_name": "MiMo Code"
+        },
+        {
+          "id": "trae-doubao-seed-2-1-pro",
+          "method": "TRAE",
+          "model": "Doubao Seed 2.1 Pro",
+          "score": 19.8,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (5-run mean 19.8, 95% CI [14.1, 26.1], 65 tasks × 5 trials)",
+          "source_kind": "benchmark-paper",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "TRAE"
+        }
+      ]
+    },
+    {
+      "track_id": "v1-65-tasks-pass-at-1",
+      "primary": false,
+      "label": {
+        "zh": "v1.0 全量 65 题 · 单次科学验收通过率 pass@1（%）",
+        "en": "v1.0 All 65 Tasks · Single-Trial Acceptance pass@1 (%)"
+      },
+      "task": "Fraction of individual trials passing each task's binary scientific acceptance threshold across 65 tasks × 5 runs.",
+      "split": "DeltaScience v1.0 full 65 private tasks × 5 trials",
+      "protocol_version": "arXiv:2611.35868v2 · Table 5 (pass@1)",
+      "metric": {
+        "id": "pass-at-1",
+        "family": "task-success",
+        "label": "pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "pass1-codex-gpt-6-2-astra",
+          "method": "Codex",
+          "model": "GPT-6.2 Astra",
+          "score": 55.7,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex"
+        },
+        {
+          "id": "pass1-codex-gpt-6-2-sol",
+          "method": "Codex",
+          "model": "GPT-6.2 Sol",
+          "score": 46.2,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex"
+        },
+        {
+          "id": "pass1-qoder-qwen4-max",
+          "method": "Qoder",
+          "model": "Qwen4-Max",
+          "score": 33.2,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen4-max",
+          "method_name": "Qoder"
+        },
+        {
+          "id": "pass1-kimi-code-kimi-k3-1-pro",
+          "method": "Kimi Code",
+          "model": "Kimi K3.1 Pro",
+          "score": 29.5,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Kimi Code"
+        },
+        {
+          "id": "pass1-dsh-hy4",
+          "method": "DSH",
+          "model": "HY4",
+          "score": 24.3,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "hy4",
+          "method_name": "DSH"
+        },
+        {
+          "id": "pass1-dsh-deepseek-v4-1-flash-1017",
+          "method": "DSH",
+          "model": "DeepSeek V4.1 Flash 1017",
+          "score": 17.8,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DSH"
+        },
+        {
+          "id": "pass1-zcode-glm-5-3",
+          "method": "ZCode",
+          "model": "GLM 5.3",
+          "score": 15.4,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "ZCode"
+        },
+        {
+          "id": "pass1-codebuddy-hy4",
+          "method": "CodeBuddy",
+          "model": "HY4",
+          "score": 15.1,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "hy4",
+          "method_name": "CodeBuddy"
+        },
+        {
+          "id": "pass1-trae-doubao-seed-2-1-pro",
+          "method": "TRAE",
+          "model": "Doubao Seed 2.1 Pro",
+          "score": 10.8,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "TRAE"
+        },
+        {
+          "id": "pass1-codebuddy-hy4-flash",
+          "method": "CodeBuddy",
+          "model": "HY4 Flash",
+          "score": 9.8,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "hy4-flash",
+          "method_name": "CodeBuddy"
+        },
+        {
+          "id": "pass1-mimo-code-mimo-v2-6-pro",
+          "method": "MiMo Code",
+          "model": "MiMo V2.6 Pro",
+          "score": 9.2,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mimo-v2-6-pro",
+          "method_name": "MiMo Code"
+        }
+      ]
+    },
+    {
+      "track_id": "v1-65-tasks-pass-pow-5",
+      "primary": false,
+      "label": {
+        "zh": "v1.0 全量 65 题 · 严格五次全通可靠性 pass^5（%）",
+        "en": "v1.0 All 65 Tasks · Strict 5-of-5 Reliability pass^5 (%)"
+      },
+      "task": "Fraction of the 65 tasks on which all 5 independent trials clear scientific acceptance.",
+      "split": "DeltaScience v1.0 full 65 private tasks × 5 trials",
+      "protocol_version": "arXiv:2611.35868v2 · Table 5 (pass^5)",
+      "metric": {
+        "id": "pass-pow-5",
+        "family": "reliability",
+        "label": "pass^5 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "passpow5-codex-gpt-6-2-astra",
+          "method": "Codex",
+          "model": "GPT-6.2 Astra",
+          "score": 49.2,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass^5)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex"
+        },
+        {
+          "id": "passpow5-codex-gpt-6-2-sol",
+          "method": "Codex",
+          "model": "GPT-6.2 Sol",
+          "score": 36.9,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass^5)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex"
+        },
+        {
+          "id": "passpow5-qoder-qwen4-max",
+          "method": "Qoder",
+          "model": "Qwen4-Max",
+          "score": 20.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass^5)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen4-max",
+          "method_name": "Qoder"
+        },
+        {
+          "id": "passpow5-kimi-code-kimi-k3-1-pro",
+          "method": "Kimi Code",
+          "model": "Kimi K3.1 Pro",
+          "score": 15.4,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass^5)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Kimi Code"
+        },
+        {
+          "id": "passpow5-dsh-hy4",
+          "method": "DSH",
+          "model": "HY4",
+          "score": 10.8,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass^5)",
+          "source_kind": "benchmark-paper",
+          "model_id": "hy4",
+          "method_name": "DSH"
+        },
+        {
+          "id": "passpow5-dsh-deepseek-v4-1-flash-1017",
+          "method": "DSH",
+          "model": "DeepSeek V4.1 Flash 1017",
+          "score": 4.6,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass^5)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DSH"
+        },
+        {
+          "id": "passpow5-codebuddy-hy4",
+          "method": "CodeBuddy",
+          "model": "HY4",
+          "score": 4.6,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass^5)",
+          "source_kind": "benchmark-paper",
+          "model_id": "hy4",
+          "method_name": "CodeBuddy"
+        },
+        {
+          "id": "passpow5-mimo-code-mimo-v2-6-pro",
+          "method": "MiMo Code",
+          "model": "MiMo V2.6 Pro",
+          "score": 4.6,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass^5)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mimo-v2-6-pro",
+          "method_name": "MiMo Code"
+        },
+        {
+          "id": "passpow5-zcode-glm-5-3",
+          "method": "ZCode",
+          "model": "GLM 5.3",
+          "score": 3.1,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass^5)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "ZCode"
+        },
+        {
+          "id": "passpow5-codebuddy-hy4-flash",
+          "method": "CodeBuddy",
+          "model": "HY4 Flash",
+          "score": 1.5,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass^5)",
+          "source_kind": "benchmark-paper",
+          "model_id": "hy4-flash",
+          "method_name": "CodeBuddy"
+        },
+        {
+          "id": "passpow5-trae-doubao-seed-2-1-pro",
+          "method": "TRAE",
+          "model": "Doubao Seed 2.1 Pro",
+          "score": 1.5,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35868v2",
+          "source_locator": "Table 5 (pass^5)",
+          "source_kind": "benchmark-paper",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "TRAE"
+        }
+      ]
+    }
+  ],
+  "verification_timezone": "Asia/Shanghai"
+}

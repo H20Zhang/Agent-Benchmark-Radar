@@ -1,0 +1,239 @@
+{
+  "benchmark_id": "repoclean",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 RepoClean 原文表 3（arXiv:2611.30350v1，34 个高星 Python 仓库 200 项 Full 废弃代码清理任务，统一 mini-swe-agent 2.4.6 + Harbor 离线容器，60 分钟限时、隐藏测试与单提交时间戳归零）。主轨道记录 Full 200 题完全解决率 Resolved (%)；辅助轨道记录配对源码删除覆盖率 Coverage (%)。",
+    "en": "Extracted verbatim from RepoClean Table 3 (arXiv:2611.30350v1, 200 Full obsolete-code cleanup tasks across 34 popular Python repos under uniform mini-swe-agent 2.4.6 + Harbor offline containers, 60-min timeout, hidden tests and sanitized single-commit workspaces). Primary track records Full Resolved (%); secondary track records paired Deletion Coverage (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "repoclean-full-200-resolved",
+      "primary": true,
+      "label": {
+        "zh": "仓库级废弃代码清理解决率（Full 200 题）· Resolved (%)",
+        "en": "Repo-Level Obsolete Code Cleanup (Full 200 Tasks) · Resolved (%)"
+      },
+      "task": "Identify and safely delete reinserted historical obsolete code across multi-file Python repositories to restore 100% of hidden validation tests with zero regressions.",
+      "split": "RepoClean Full (200 tasks across 34 Python repositories)",
+      "protocol_version": "arXiv:2611.30350v1 · Table 3 (Full Resolved)",
+      "metric": {
+        "id": "resolved-rate",
+        "family": "pass-rate",
+        "label": "Resolved (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：统一 mini-swe-agent 2.4.6 + Harbor（60 分钟限时、隐藏测试）在 200 题 Full 上的完全解决率 (%)。",
+        "en": "Table 3: Full 200-task Resolved (%) under uniform mini-swe-agent 2.4.6 + Harbor (60-min timeout, hidden validation tests)."
+      },
+      "entries": [
+        {
+          "id": "gpt-6-astra",
+          "method": "mini-swe-agent 2.4.6",
+          "model": "GPT-6 Astra",
+          "score": 23.0,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30350v1",
+          "source_locator": "Table 3 (Full Resolved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "mini-swe-agent 2.4.6"
+        },
+        {
+          "id": "deepseek-v4-1-flash",
+          "method": "mini-swe-agent 2.4.6",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 21.5,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30350v1",
+          "source_locator": "Table 3 (Full Resolved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "mini-swe-agent 2.4.6"
+        },
+        {
+          "id": "glm-5-3",
+          "method": "mini-swe-agent 2.4.6",
+          "model": "GLM-5.3",
+          "score": 17.5,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30350v1",
+          "source_locator": "Table 3 (Full Resolved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "mini-swe-agent 2.4.6"
+        },
+        {
+          "id": "gpt-6-1-sol",
+          "method": "mini-swe-agent 2.4.6",
+          "model": "GPT-6.1 Sol",
+          "score": 13.5,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30350v1",
+          "source_locator": "Table 3 (Full Resolved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "mini-swe-agent 2.4.6"
+        },
+        {
+          "id": "kimi-k3",
+          "method": "mini-swe-agent 2.4.6",
+          "model": "Kimi K3",
+          "score": 13.5,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30350v1",
+          "source_locator": "Table 3 (Full Resolved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "mini-swe-agent 2.4.6"
+        },
+        {
+          "id": "qwen3-8-27b",
+          "method": "mini-swe-agent 2.4.6",
+          "model": "Qwen3.8-27B",
+          "score": 9.5,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30350v1",
+          "source_locator": "Table 3 (Full Resolved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "mini-swe-agent 2.4.6"
+        },
+        {
+          "id": "qwen3-6-35b-a3b",
+          "method": "mini-swe-agent 2.4.6",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 1.0,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30350v1",
+          "source_locator": "Table 3 (Full Resolved %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "mini-swe-agent 2.4.6"
+        }
+      ]
+    },
+    {
+      "track_id": "repoclean-full-200-coverage",
+      "primary": false,
+      "label": {
+        "zh": "废弃代码删除覆盖率（Full 200 题）· Coverage (%)",
+        "en": "Obsolete-Code Deletion Coverage (Full 200 Tasks) · Coverage (%)"
+      },
+      "task": "Proportion of non-blank gold-deleted obsolete lines removed by the agent across all 200 RepoClean Full tasks.",
+      "split": "RepoClean Full (200 tasks)",
+      "protocol_version": "arXiv:2611.30350v1 · Table 3 (Full Coverage)",
+      "metric": {
+        "id": "deletion-coverage",
+        "family": "recall",
+        "label": "Coverage (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：同 200 题 Full 上的平均源码删除覆盖率 Coverage (%)。",
+        "en": "Table 3: Paired mean gold-patch deletion coverage (%) across the same 200 Full tasks."
+      },
+      "entries": [
+        {
+          "id": "gpt-6-astra",
+          "method": "mini-swe-agent 2.4.6",
+          "model": "GPT-6 Astra",
+          "score": 76.2,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30350v1",
+          "source_locator": "Table 3 (Full Coverage %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "mini-swe-agent 2.4.6"
+        },
+        {
+          "id": "deepseek-v4-1-flash",
+          "method": "mini-swe-agent 2.4.6",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 71.0,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30350v1",
+          "source_locator": "Table 3 (Full Coverage %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "mini-swe-agent 2.4.6"
+        },
+        {
+          "id": "glm-5-3",
+          "method": "mini-swe-agent 2.4.6",
+          "model": "GLM-5.3",
+          "score": 70.7,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30350v1",
+          "source_locator": "Table 3 (Full Coverage %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "mini-swe-agent 2.4.6"
+        },
+        {
+          "id": "gpt-6-1-sol",
+          "method": "mini-swe-agent 2.4.6",
+          "model": "GPT-6.1 Sol",
+          "score": 70.2,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30350v1",
+          "source_locator": "Table 3 (Full Coverage %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "mini-swe-agent 2.4.6"
+        },
+        {
+          "id": "kimi-k3",
+          "method": "mini-swe-agent 2.4.6",
+          "model": "Kimi K3",
+          "score": 65.5,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30350v1",
+          "source_locator": "Table 3 (Full Coverage %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "mini-swe-agent 2.4.6"
+        },
+        {
+          "id": "qwen3-8-27b",
+          "method": "mini-swe-agent 2.4.6",
+          "model": "Qwen3.8-27B",
+          "score": 52.2,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30350v1",
+          "source_locator": "Table 3 (Full Coverage %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "mini-swe-agent 2.4.6"
+        },
+        {
+          "id": "qwen3-6-35b-a3b",
+          "method": "mini-swe-agent 2.4.6",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 14.3,
+          "date": "2026-11-23",
+          "source": "https://arxiv.org/html/2611.30350v1",
+          "source_locator": "Table 3 (Full Coverage %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "mini-swe-agent 2.4.6"
+        }
+      ]
+    }
+  ]
+}

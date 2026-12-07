@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🧩 先驱 (Precursor) · `2018-02-24` |
 | **核心考察** | 涵盖 100+ 合成 HTML/JS 微型网页任务与稀疏二元奖励的交互式浏览器基准，通过随机布局、同义词指令与多目标控件评测开创了程序化网页智能体评估范式。 |
 | **评测维度** | `网页交互执行` · `环境状态核验` · `动态界面与安全鲁棒` · `网页与实时搜索` · `多模态与 GUI` · `执行成功` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/1802.08802) · [💻 代码](https://github.com/Farama-Foundation/miniwob-plusplus) · [🌐 项目](https://miniwob.farama.org/) · [🏆 榜单](https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard) · [📊 结构化结果 JSON](../data/results/miniwob-plus-plus.json) · [📚 引用 414](https://openalex.org/W2786616516) |
-| **相关评测** | [OSWorld 2.0](osworld-2.md) · [Seam](seam.md) · [IGG](igg.md) · [StepJack](stepjack.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/1802.08802) · [💻 代码](https://github.com/Farama-Foundation/miniwob-plusplus) · [🌐 项目](https://miniwob.farama.org/) · [🏆 榜单](https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard) · [📊 结构化结果 JSON](../data/results/miniwob-plus-plus.json) · [📚 引用 400](https://www.semanticscholar.org/paper/bde33decb6279e3bd9ffa37928b2eb89418cc614) |
+| **相关评测** | [OSWorld 2.0](osworld-2.md) · [Seam](seam.md) · [A11yDetectBench](a11ydetectbench.md) · [EgoUseBench](egousebench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

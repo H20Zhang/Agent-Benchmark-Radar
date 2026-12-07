@@ -18,7 +18,7 @@
 | **核心考察** | 将实时 MCP 服务器上的成功探索轨迹正向蒸馏为路径无关的效应检查点、禁区地雷与偏序约束（121 台服务器、1,845 项语料与 15 类 750 题均衡切片），在确定性世界回放下以 pass^3 评测 24 个 API 与本地模型。 |
 | **评测维度** | `函数与 API 调用` · `MCP 与多工具编排` · `多步 API 组合编程` · `工具安全与越权防护` · `网页与实时搜索` · `数据库与表格` · `多源与异构数据` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` · `人工评估` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2607.20531v1) · [📦 数据](https://huggingface.co/datasets/TokenWasteGroup/DynamicMCPBench) · [📊 结构化结果 JSON](../data/results/dynamicmcpbench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/7416308123460043a107d884e89964b9211b2d31) |
-| **相关评测** | [EnterpriseSim](enterprisesim.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) · [MCP-Atlas](mcp-atlas.md) · [MCP-Bench](mcp-bench.md) |
+| **相关评测** | [EnterpriseSim](enterprisesim.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) · [MCP-Atlas](mcp-atlas.md) · [MultiVerse](multiverse.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

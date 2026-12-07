@@ -1,5 +1,5 @@
 {
-  "discovery_scan_at": "2026-12-05",
+  "discovery_scan_at": "2026-12-07",
   "window_days": 30,
   "scope": [
     "agent-memory",
@@ -16,5 +16,5 @@
     "official leaderboard methodology and validator corrections"
   ],
   "inclusion_rule": "Reusable benchmark or evaluation contribution with a public primary source and a measurement object inside the Radar scope. Methods without a distinct evaluation contribution are excluded.",
-  "note": "Bounded primary-source discovery, classic-landmark backfill, and multi-agent saturation/SOTA verification expanded Agent-Benchmark-Radar v6 to six full-stack digital-world LLM agent domains (Agent Memory, RAG / Agentic Retrieval, Data Agents, Coding & SWE, Computer-Use & GUI, and Tool-Use & Enterprise Workflows) through 2026-12-05 (UTC+8). Ninety-five newly verified benchmarks completed full-text or primary-protocol review across the three new domains (31 Coding & SWE, 32 Computer-Use & GUI, 32 Tool-Use & Enterprise Workflows) alongside saturation-aware SOTA check scheduling. Citation refresh, source-result verification and discovery dates remain separate. No benchmark experiments were reproduced."
+  "note": "Weekly Saturation-First v6 refresh through 2026-12-07 (UTC+8): inspected all 8 scheduled due benchmarks plus 75 active flagship/live tracks (83 total) across all 6 digital-world LLM agent domains, appended verified primary-source result updates on 5 existing benchmarks (memoryagentbench, locomo, mle-bench, data-agent-benchmark, screenspot-pro), and admitted 36 primary-text-verified Grade-A benchmarks (7 Agent Memory, 3 RAG, 2 Data Agents, 9 Coding & SWE, 8 Computer-Use & GUI, 7 Tool-Use & Workflows; 316 canonical benchmarks total). Citation refresh, source-result verification and discovery dates remain separate. No benchmark experiments were reproduced."
 }

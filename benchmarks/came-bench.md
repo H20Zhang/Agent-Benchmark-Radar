@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-01-15†` |
 | **核心考察** | 相同实体在不同目标段反复出现时，能否找回与当前意图相符的证据。 |
 | **评测维度** | `长期召回` · `代码与研究仓库` · `回答质量` · `检索质量` · `轨迹质量` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.findings-acl.584/) · [💻 代码](https://github.com/Seattleyrz/contextual-intent) · [📦 数据](https://huggingface.co/datasets/Seattleyrz/CAME-Bench) · [📊 结构化结果 JSON](../data/results/came-bench.json) · [📚 引用 10](https://openalex.org/W7166846653) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.findings-acl.584/) · [💻 代码](https://github.com/Seattleyrz/contextual-intent) · [📦 数据](https://huggingface.co/datasets/Seattleyrz/CAME-Bench) · [📊 结构化结果 JSON](../data/results/came-bench.json) · [📚 引用 8](https://www.semanticscholar.org/paper/9211f5e2e3c9bddd21a3fde10b946b9638352c4b) |
 | **相关评测** | [LongMemEval-V2](longmemeval-v2.md) · [MemoryArena](memoryarena.md) · [SCALE-QA](scale-qa.md) · [AMA-Bench](ama-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -1,0 +1,439 @@
+{
+  "benchmark_id": "shellorscreen",
+  "tracking_status": "live",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-21",
+  "extraction_source": "benchmark-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 ShellOrScreen 论文表 2（207 项 Ubuntu 虚拟机任务、无情境提示、上限 100 次调用）；主轨记录总体成功率（%），副轨记录步数加权成功率 SWS（%）。各模型采用附表 S1 所列推理设置。",
+    "en": "Extracted verbatim from ShellOrScreen Table 2 (207 Ubuntu VM tasks, unguided, max 100 calls); primary track records overall Success (%) and secondary track records Step-Weighted Success SWS (%). Reasoning settings follow Table S1."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-207-tasks-sr",
+      "primary": true,
+      "label": {
+        "zh": "表 2（207 项任务 · 无引导）· 总体成功率（%）",
+        "en": "Table 2 (207 Tasks · Unguided) · Overall Success Rate (%)"
+      },
+      "task": "Evaluates whether personal assistant agents infer unstated situational context on an active desktop and choose appropriately between shell and screen actions.",
+      "split": "Full suite (207 tasks across 61 templates, unguided)",
+      "protocol_version": "arXiv:2612.04217v1 · Table 2 (Success)",
+      "metric": {
+        "id": "success-rate",
+        "family": "task-success",
+        "label": "Overall Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "无情境提示与通道规则，7 类混合 Shell+GUI 工具，上限 100 次调用 / 30 分钟。",
+        "en": "Unguided (no situation hints or channel rules), 7 hybrid shell+GUI tools, max 100 calls / 30 min."
+      },
+      "comparability_notes": {
+        "zh": "按附表 S1 各自推理档位运行（max/xhigh/high/medium）；61 题通道规则与信息消融见附表 S7–S9。",
+        "en": "Models run at Table S1 reasoning settings (max/xhigh/high/medium); 61-task channel/info ablations are separate in Tables S7–S9."
+      },
+      "entries": [
+        {
+          "id": "sos-sr-1-claude-opus-5-5",
+          "method": "Direct (max)",
+          "model": "Claude Opus 5.5",
+          "score": 59.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "sos-sr-2-gpt-6-astra",
+          "method": "Direct (max)",
+          "model": "GPT-6 Astra",
+          "score": 52.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "sos-sr-3-gpt-6-1-sol",
+          "method": "Direct (max)",
+          "model": "GPT-6.1 Sol",
+          "score": 48.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "sos-sr-4-qwen3-8-flash-next",
+          "method": "Direct (xhigh)",
+          "model": "Qwen3.8 Flash-Next",
+          "score": 41.5,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-flash",
+          "method_name": "Direct (xhigh)"
+        },
+        {
+          "id": "sos-sr-5-gemini-4-argon",
+          "method": "Direct (high)",
+          "model": "Gemini 4 Argon",
+          "score": 35.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-argon",
+          "method_name": "Direct (high)"
+        },
+        {
+          "id": "sos-sr-6-glm-5-3-flash",
+          "method": "Direct (max)",
+          "model": "GLM-5.3-Flash",
+          "score": 34.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "sos-sr-7-mimo-v2-6-flash",
+          "method": "Direct (thinking)",
+          "model": "MiMo-V2.6-Flash",
+          "score": 33.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "official-leaderboard",
+          "model_id": "mimo-v2-6-flash",
+          "method_name": "Direct (thinking)"
+        },
+        {
+          "id": "sos-sr-8-minimax-m3-1-flash",
+          "method": "Direct (max)",
+          "model": "MiniMax-M3.1-Flash",
+          "score": 32.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "official-leaderboard",
+          "model_id": "minimax-m3-1-flash",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "sos-sr-9-deepseek-v4-1-flash",
+          "method": "Direct (max)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 29.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "sos-sr-10-gpt-5-6-terra",
+          "method": "Direct (max)",
+          "model": "GPT-5.6 Terra",
+          "score": 24.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "sos-sr-11-qwen3-8-27b",
+          "method": "Direct (thinking)",
+          "model": "Qwen3.8-27B",
+          "score": 23.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Direct (thinking)"
+        },
+        {
+          "id": "sos-sr-12-gpt-5-4",
+          "method": "Direct (medium)",
+          "model": "GPT-5.4",
+          "score": 21.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-4",
+          "method_name": "Direct (medium)"
+        },
+        {
+          "id": "sos-sr-13-gpt-5",
+          "method": "Direct (medium)",
+          "model": "GPT-5",
+          "score": 17.4,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "Direct (medium)"
+        },
+        {
+          "id": "sos-sr-14-gpt-5-mini",
+          "method": "Direct (medium)",
+          "model": "GPT-5 mini",
+          "score": 7.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-mini",
+          "method_name": "Direct (medium)"
+        },
+        {
+          "id": "sos-sr-15-gui-owl-1-5-32b",
+          "method": "Direct / Base",
+          "model": "GUI-Owl-1.5-32B",
+          "score": 2.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall Success)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gui-owl-1-5-32b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-207-tasks-sws",
+      "primary": false,
+      "label": {
+        "zh": "表 2（207 项任务 · 无引导）· 步数加权成功率 SWS（%）",
+        "en": "Table 2 (207 Tasks · Unguided) · Step-Weighted Success SWS (%)"
+      },
+      "task": "Operation-efficiency-weighted task completion across all 207 ShellOrScreen tasks.",
+      "split": "Full suite (207 tasks, SWS)",
+      "protocol_version": "arXiv:2612.04217v1 · Table 2 (SWS)",
+      "metric": {
+        "id": "step-weighted-success",
+        "family": "efficiency-composite",
+        "label": "Step-Weighted Success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "按参考路径操作数对成功任务折权（失败记 0），与总体成功率分开追踪。",
+        "en": "Weights passing runs against reference operation counts (0 on failure), tracked separately from raw Success."
+      },
+      "comparability_notes": {
+        "zh": "反映探索谨慎度与步数效率之间的权衡（如 Opus 5.5 成功率最高但 SWS 低于 GPT-6 Astra/Sol）。",
+        "en": "Captures the inspection-thoroughness vs. efficiency trade-off (Opus 5.5 leads Success while GPT-6 Astra/Sol lead SWS)."
+      },
+      "entries": [
+        {
+          "id": "sos-sws-1-claude-opus-5-5",
+          "method": "Direct (max)",
+          "model": "Claude Opus 5.5",
+          "score": 12.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall SWS)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "sos-sws-2-gpt-6-astra",
+          "method": "Direct (max)",
+          "model": "GPT-6 Astra",
+          "score": 19.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall SWS)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "sos-sws-3-gpt-6-1-sol",
+          "method": "Direct (max)",
+          "model": "GPT-6.1 Sol",
+          "score": 17.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall SWS)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "sos-sws-4-qwen3-8-flash-next",
+          "method": "Direct (xhigh)",
+          "model": "Qwen3.8 Flash-Next",
+          "score": 6.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall SWS)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-flash",
+          "method_name": "Direct (xhigh)"
+        },
+        {
+          "id": "sos-sws-5-gemini-4-argon",
+          "method": "Direct (high)",
+          "model": "Gemini 4 Argon",
+          "score": 9.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall SWS)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-argon",
+          "method_name": "Direct (high)"
+        },
+        {
+          "id": "sos-sws-6-glm-5-3-flash",
+          "method": "Direct (max)",
+          "model": "GLM-5.3-Flash",
+          "score": 11.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall SWS)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "sos-sws-7-mimo-v2-6-flash",
+          "method": "Direct (thinking)",
+          "model": "MiMo-V2.6-Flash",
+          "score": 6.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall SWS)",
+          "source_kind": "official-leaderboard",
+          "model_id": "mimo-v2-6-flash",
+          "method_name": "Direct (thinking)"
+        },
+        {
+          "id": "sos-sws-8-minimax-m3-1-flash",
+          "method": "Direct (max)",
+          "model": "MiniMax-M3.1-Flash",
+          "score": 3.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall SWS)",
+          "source_kind": "official-leaderboard",
+          "model_id": "minimax-m3-1-flash",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "sos-sws-9-deepseek-v4-1-flash",
+          "method": "Direct (max)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 5.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall SWS)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "sos-sws-10-gpt-5-6-terra",
+          "method": "Direct (max)",
+          "model": "GPT-5.6 Terra",
+          "score": 10.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall SWS)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Direct (max)"
+        },
+        {
+          "id": "sos-sws-11-qwen3-8-27b",
+          "method": "Direct (thinking)",
+          "model": "Qwen3.8-27B",
+          "score": 4.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall SWS)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Direct (thinking)"
+        },
+        {
+          "id": "sos-sws-12-gpt-5-4",
+          "method": "Direct (medium)",
+          "model": "GPT-5.4",
+          "score": 11.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall SWS)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-4",
+          "method_name": "Direct (medium)"
+        },
+        {
+          "id": "sos-sws-13-gpt-5",
+          "method": "Direct (medium)",
+          "model": "GPT-5",
+          "score": 6.5,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall SWS)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5",
+          "method_name": "Direct (medium)"
+        },
+        {
+          "id": "sos-sws-14-gpt-5-mini",
+          "method": "Direct (medium)",
+          "model": "GPT-5 mini",
+          "score": 1.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall SWS)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-mini",
+          "method_name": "Direct (medium)"
+        },
+        {
+          "id": "sos-sws-15-gui-owl-1-5-32b",
+          "method": "Direct / Base",
+          "model": "GUI-Owl-1.5-32B",
+          "score": 2.1,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04217v1",
+          "source_locator": "Table 2 (Overall SWS)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gui-owl-1-5-32b",
+          "method_name": "Direct / Base"
+        }
+      ]
+    }
+  ]
+}

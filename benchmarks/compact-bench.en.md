@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-11-19` |
 | **Core Focus** | Evaluates LLM working-context compaction through downstream executable task survival across 200 pass^3-screened BrowseComp, SWE-bench Verified, and CompanyBench trajectories using Iterative Ratio Calibration (10% retention) and matched remaining action budgets. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Memory-driven action` · `Lifecycle integrity` · `Web and live search` · `Code and research workspaces` · `Offline execution traces` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.25673v1) · [🌐 Project](https://compaction-eval.github.io/CompAct-Bench/) · [📊 Results JSON](../data/results/compact-bench.json) · [📚 Citations: 0](https://openalex.org/W7237161028) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.25673v1) · [🌐 Project](https://compaction-eval.github.io/CompAct-Bench/) · [📊 Results JSON](../data/results/compact-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/31e041c39b32f5ef9b412b3739a14d7e182687e2) |
 | **Related Benchmarks** | [DC-Bench](dc-bench.en.md) · [MemoryDojo](memorydojo.en.md) · [AstroMemBench](astromembench.en.md) · [R²-MobileMemory](r2-mobilememory.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

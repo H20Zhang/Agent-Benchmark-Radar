@@ -28,7 +28,7 @@
   <img alt="ScreenSpot-Pro 主轨道成绩对比图（Overall Grounding Accuracy (%)）" src="../assets/charts/screenspot-pro-light.svg" width="100%" />
 </picture>
 
-<sub>Overall Grounding Accuracy (%) · 19 条已记录结果 · 9 个骨干模型 · 已记录最佳：73.37%（Direct (Single-pass) / Indeed-UI-8B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/screenspot-pro.json)</sub>
+<sub>Overall Grounding Accuracy (%) · 20 条已记录结果 · 11 个骨干模型 · 已记录最佳：73.37%（Direct (Single-pass) / Indeed-UI-8B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/screenspot-pro.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

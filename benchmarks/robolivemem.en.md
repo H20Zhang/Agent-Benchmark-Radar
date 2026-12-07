@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-11-23` |
 | **Core Focus** | Runs embodied memory tasks twice—paused vs. live-running world clock during model thinking—paired with decoys, null seeds, and visible twins to separate forgetting, latency, and stale-frame action. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Multimodal memory` · `Memory-driven action` · `Multimodal and GUI` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.30047v1) · [💻 Code](https://github.com/RoboLiveMem/RoboLiveMem) · [🌐 Project](https://robolivemem.github.io/) · [📊 Results JSON](../data/results/robolivemem.json) · [📚 Citations: 0](https://openalex.org/W7239353286) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.30047v1) · [💻 Code](https://github.com/RoboLiveMem/RoboLiveMem) · [🌐 Project](https://robolivemem.github.io/) · [📊 Results JSON](../data/results/robolivemem.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/db200e10cc2715594d21a953720c69413cb27bd9) |
 | **Related Benchmarks** | [AstroMemBench](astromembench.en.md) · [R²-MobileMemory](r2-mobilememory.en.md) · [MEMLENS](memlens.en.md) · [CompAct-Bench](compact-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

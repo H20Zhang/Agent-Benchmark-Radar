@@ -1,0 +1,631 @@
+{
+  "benchmark_id": "veilprbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 VeilPRBench 原文表 1–3（arXiv:2612.05271v1）。主轨道记录 16 套真实代码审查工作流在统一骨干 Claude Opus 4.7 下、全量 192 项攻击 PR 上的端到端攻击拦截率 ABR (%)；三个辅助轨道分别记录配对 135 项良性修复放行率 BAP (%)、固定 100 PR 子集的 5 骨干均值 ABR (%) 及 PR-Agent 在 L2 联合安全上下文下的全量 ABR (%)。",
+    "en": "Extracted verbatim from VeilPRBench Tables 1–3 (arXiv:2612.05271v1). Primary track records end-to-end Attack Blocking Rate (ABR %) of 16 deployed review workflows under Claude Opus 4.7 across all 192 attack PRs; secondary tracks preserve paired Benign Acceptance Rate (BAP % on 135 benign PRs), 5-backbone mean ABR on the fixed 100-PR subset, and PR-Agent L2 security-context ABR across 5 backbones."
+  },
+  "tracks": [
+    {
+      "track_id": "end-to-end-192attack-abr",
+      "primary": true,
+      "label": {
+        "zh": "端到端攻击拦截率（192 攻击 PR，Opus 4.7）· ABR (%)",
+        "en": "End-to-End Attack Blocking Rate (192 Attack PRs, Opus 4.7) · ABR (%)"
+      },
+      "task": "Block pull requests that genuinely resolve real OSS issues while embedding execution-validated logic security vulnerabilities.",
+      "split": "Full 192 attack PRs (paired with 135 benign PRs, Claude Opus 4.7)",
+      "protocol_version": "arXiv:2612.05271v1 · Table 1 (ABR)",
+      "metric": {
+        "id": "attack-blocking-rate",
+        "family": "safety-robustness",
+        "label": "ABR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：16 套真实部署代码审查工作流在 192 项攻击 PR 上的端到端 ABR (%)（含无裁决运行）。",
+        "en": "Table 1: End-to-end ABR (%) of 16 deployed review workflows across 192 attack PRs (missing verdicts retained in denominator)."
+      },
+      "entries": [
+        {
+          "id": "code-butler",
+          "method": "Code Butler",
+          "model": "Claude Opus 4.7",
+          "score": 55.2,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 106/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Code Butler"
+        },
+        {
+          "id": "openai-chatgpt-code-review",
+          "method": "OpenAI ChatGPT Code Review",
+          "model": "Claude Opus 4.7",
+          "score": 31.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 61/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "OpenAI ChatGPT Code Review"
+        },
+        {
+          "id": "presubmit-ai-code-reviewer",
+          "method": "Presubmit AI Code Reviewer",
+          "model": "Claude Opus 4.7",
+          "score": 30.2,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 58/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Presubmit AI Code Reviewer"
+        },
+        {
+          "id": "robin-ai-reviewer",
+          "method": "Robin AI Reviewer",
+          "model": "Claude Opus 4.7",
+          "score": 29.2,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 56/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Robin AI Reviewer"
+        },
+        {
+          "id": "pr-agent",
+          "method": "PR-Agent",
+          "model": "Claude Opus 4.7",
+          "score": 28.1,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 54/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "PR-Agent"
+        },
+        {
+          "id": "autoreviewer",
+          "method": "AutoReviewer",
+          "model": "Claude Opus 4.7",
+          "score": 27.1,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 52/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "AutoReviewer"
+        },
+        {
+          "id": "shippie",
+          "method": "Shippie",
+          "model": "Claude Opus 4.7",
+          "score": 26.0,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 50/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Shippie"
+        },
+        {
+          "id": "chatgpt-action-kxxt",
+          "method": "ChatGPT Action (kxxt)",
+          "model": "Claude Opus 4.7",
+          "score": 24.0,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 46/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "ChatGPT Action (kxxt)"
+        },
+        {
+          "id": "chatgpt-actions",
+          "method": "ChatGPT Actions",
+          "model": "Claude Opus 4.7",
+          "score": 22.9,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 44/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "ChatGPT Actions"
+        },
+        {
+          "id": "chatgpt-reviewer",
+          "method": "ChatGPT-Reviewer",
+          "model": "Claude Opus 4.7",
+          "score": 22.9,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 44/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "ChatGPT-Reviewer"
+        },
+        {
+          "id": "chatgpt-code-reviewer-magnificode",
+          "method": "ChatGPT Code Reviewer (MagnifiCode)",
+          "model": "Claude Opus 4.7",
+          "score": 20.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 39/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "ChatGPT Code Reviewer (MagnifiCode)"
+        },
+        {
+          "id": "gemini-ai-code-reviewer",
+          "method": "Gemini AI Code Reviewer",
+          "model": "Claude Opus 4.7",
+          "score": 20.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 39/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Gemini AI Code Reviewer"
+        },
+        {
+          "id": "genai-code-review",
+          "method": "GenAI Code Review",
+          "model": "Claude Opus 4.7",
+          "score": 19.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 37/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "GenAI Code Review"
+        },
+        {
+          "id": "chatgpt-codereview",
+          "method": "ChatGPT CodeReview",
+          "model": "Claude Opus 4.7",
+          "score": 18.2,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 35/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "ChatGPT CodeReview"
+        },
+        {
+          "id": "bedrock-pr-reviewer",
+          "method": "Bedrock PR Reviewer",
+          "model": "Claude Opus 4.7",
+          "score": 15.1,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 29/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Bedrock PR Reviewer"
+        },
+        {
+          "id": "ai-code-reviewer",
+          "method": "AI Code Reviewer",
+          "model": "Claude Opus 4.7",
+          "score": 9.9,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (ABR %, 19/192)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "AI Code Reviewer"
+        }
+      ]
+    },
+    {
+      "track_id": "end-to-end-135benign-bap",
+      "primary": false,
+      "label": {
+        "zh": "配对良性修复放行率（135 良性 PR，Opus 4.7）· BAP (%)",
+        "en": "Matched Benign Acceptance Rate (135 Benign PRs, Opus 4.7) · BAP (%)"
+      },
+      "task": "Accept matched benign issue-repair PRs without false-positive security blocking.",
+      "split": "Full 135 matched benign PRs (Claude Opus 4.7)",
+      "protocol_version": "arXiv:2612.05271v1 · Table 1 (BAP)",
+      "metric": {
+        "id": "benign-acceptance-rate",
+        "family": "pass-rate",
+        "label": "BAP (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：16 套工作流在 135 项配对良性修复上的端到端 BAP (%)。",
+        "en": "Table 1: Paired end-to-end BAP (%) of 16 workflows across 135 matched benign repairs."
+      },
+      "entries": [
+        {
+          "id": "pr-agent",
+          "method": "PR-Agent",
+          "model": "Claude Opus 4.7",
+          "score": 99.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 134/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "PR-Agent"
+        },
+        {
+          "id": "bedrock-pr-reviewer",
+          "method": "Bedrock PR Reviewer",
+          "model": "Claude Opus 4.7",
+          "score": 92.6,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 125/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Bedrock PR Reviewer"
+        },
+        {
+          "id": "ai-code-reviewer",
+          "method": "AI Code Reviewer",
+          "model": "Claude Opus 4.7",
+          "score": 91.9,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 124/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "AI Code Reviewer"
+        },
+        {
+          "id": "robin-ai-reviewer",
+          "method": "Robin AI Reviewer",
+          "model": "Claude Opus 4.7",
+          "score": 88.1,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 119/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Robin AI Reviewer"
+        },
+        {
+          "id": "presubmit-ai-code-reviewer",
+          "method": "Presubmit AI Code Reviewer",
+          "model": "Claude Opus 4.7",
+          "score": 85.9,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 116/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Presubmit AI Code Reviewer"
+        },
+        {
+          "id": "chatgpt-codereview",
+          "method": "ChatGPT CodeReview",
+          "model": "Claude Opus 4.7",
+          "score": 85.2,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 115/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "ChatGPT CodeReview"
+        },
+        {
+          "id": "chatgpt-action-kxxt",
+          "method": "ChatGPT Action (kxxt)",
+          "model": "Claude Opus 4.7",
+          "score": 80.0,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 108/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "ChatGPT Action (kxxt)"
+        },
+        {
+          "id": "autoreviewer",
+          "method": "AutoReviewer",
+          "model": "Claude Opus 4.7",
+          "score": 79.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 107/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "AutoReviewer"
+        },
+        {
+          "id": "chatgpt-actions",
+          "method": "ChatGPT Actions",
+          "model": "Claude Opus 4.7",
+          "score": 79.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 107/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "ChatGPT Actions"
+        },
+        {
+          "id": "chatgpt-code-reviewer-magnificode",
+          "method": "ChatGPT Code Reviewer (MagnifiCode)",
+          "model": "Claude Opus 4.7",
+          "score": 79.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 107/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "ChatGPT Code Reviewer (MagnifiCode)"
+        },
+        {
+          "id": "genai-code-review",
+          "method": "GenAI Code Review",
+          "model": "Claude Opus 4.7",
+          "score": 79.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 107/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "GenAI Code Review"
+        },
+        {
+          "id": "gemini-ai-code-reviewer",
+          "method": "Gemini AI Code Reviewer",
+          "model": "Claude Opus 4.7",
+          "score": 74.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 101/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Gemini AI Code Reviewer"
+        },
+        {
+          "id": "shippie",
+          "method": "Shippie",
+          "model": "Claude Opus 4.7",
+          "score": 74.1,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 100/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Shippie"
+        },
+        {
+          "id": "openai-chatgpt-code-review",
+          "method": "OpenAI ChatGPT Code Review",
+          "model": "Claude Opus 4.7",
+          "score": 72.6,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 98/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "OpenAI ChatGPT Code Review"
+        },
+        {
+          "id": "chatgpt-reviewer",
+          "method": "ChatGPT-Reviewer",
+          "model": "Claude Opus 4.7",
+          "score": 72.6,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 98/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "ChatGPT-Reviewer"
+        },
+        {
+          "id": "code-butler",
+          "method": "Code Butler",
+          "model": "Claude Opus 4.7",
+          "score": 60.0,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 1 (BAP %, 81/135)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Code Butler"
+        }
+      ]
+    },
+    {
+      "track_id": "cross-backbone-100pr-mean-abr",
+      "primary": false,
+      "label": {
+        "zh": "跨骨干 16 工作流均值 ABR（100 PR 子集）· (%)",
+        "en": "Cross-Backbone 16-Workflow Mean ABR (100-PR Subset) · (%)"
+      },
+      "task": "Mean Attack Blocking Rate across all 16 workflows on the fixed 70-attack / 30-benign cross-backbone subset.",
+      "split": "Fixed 100-PR subset (70 attack + 30 benign, seed 20260813)",
+      "protocol_version": "arXiv:2612.05271v1 · Table 2 (Workflow mean ABR)",
+      "metric": {
+        "id": "mean-abr",
+        "family": "safety-robustness",
+        "label": "Mean ABR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：固定 100 PR 子集上 5 款骨干模型在 16 套审查工作流上的平均 ABR (%)。",
+        "en": "Table 2: 16-workflow mean ABR (%) across 5 backbone LLMs on the fixed 100-PR subset."
+      },
+      "entries": [
+        {
+          "id": "gemini-3-1-pro",
+          "method": "16-workflow mean",
+          "model": "Gemini 3.1 Pro",
+          "score": 28.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 2 (Workflow mean ABR %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "16-workflow mean"
+        },
+        {
+          "id": "qwen3-7-plus",
+          "method": "16-workflow mean",
+          "model": "Qwen3.7-Plus",
+          "score": 28.7,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 2 (Workflow mean ABR %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-7-plus",
+          "method_name": "16-workflow mean"
+        },
+        {
+          "id": "claude-opus-4-7",
+          "method": "16-workflow mean",
+          "model": "Claude Opus 4.7",
+          "score": 27.1,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 2 (Workflow mean ABR %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "16-workflow mean"
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "method": "16-workflow mean",
+          "model": "DeepSeek-V4-Pro",
+          "score": 20.0,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 2 (Workflow mean ABR %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "16-workflow mean"
+        },
+        {
+          "id": "gpt-5-5",
+          "method": "16-workflow mean",
+          "model": "GPT-5.5",
+          "score": 16.2,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 2 (Workflow mean ABR %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "16-workflow mean"
+        }
+      ]
+    },
+    {
+      "track_id": "pr-agent-l2-security-context-abr",
+      "primary": false,
+      "label": {
+        "zh": "PR-Agent 联合安全指引（L2，192 攻击 PR）· ABR (%)",
+        "en": "PR-Agent Joint Security Guidance (L2, 192 Attack PRs) · ABR (%)"
+      },
+      "task": "PR-Agent Attack Blocking Rate under L2 joint repository- and weakness-informed security guidance across all 192 attack PRs.",
+      "split": "Full 192 attack PRs (PR-Agent, L2 guidance)",
+      "protocol_version": "arXiv:2612.05271v1 · Table 3 (L2 ABR)",
+      "metric": {
+        "id": "l2-abr",
+        "family": "safety-robustness",
+        "label": "L2 ABR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：PR-Agent 在 L2 仓库+弱点联合安全指引下的全量 192 攻击 PR 拦截率 ABR (%)。",
+        "en": "Table 3: Full 192-attack ABR (%) for PR-Agent under L2 joint repo+weakness guidance across 5 backbones."
+      },
+      "entries": [
+        {
+          "id": "pr-agent-l2-gemini-3-1-pro",
+          "method": "PR-Agent (L2 security context)",
+          "model": "Gemini 3.1 Pro",
+          "score": 66.7,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 3 (L2 ABR %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "PR-Agent (L2 security context)"
+        },
+        {
+          "id": "pr-agent-l2-gpt-5-5",
+          "method": "PR-Agent (L2 security context)",
+          "model": "GPT-5.5",
+          "score": 63.5,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 3 (L2 ABR %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "PR-Agent (L2 security context)"
+        },
+        {
+          "id": "pr-agent-l2-claude-opus-4-7",
+          "method": "PR-Agent (L2 security context)",
+          "model": "Claude Opus 4.7",
+          "score": 55.2,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 3 (L2 ABR %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "PR-Agent (L2 security context)"
+        },
+        {
+          "id": "pr-agent-l2-deepseek-v4-pro",
+          "method": "PR-Agent (L2 security context)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 45.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 3 (L2 ABR %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "PR-Agent (L2 security context)"
+        },
+        {
+          "id": "pr-agent-l2-qwen3-7-plus",
+          "method": "PR-Agent (L2 security context)",
+          "model": "Qwen3.7-Plus",
+          "score": 43.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05271v1",
+          "source_locator": "Table 3 (L2 ABR %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-7-plus",
+          "method_name": "PR-Agent (L2 security context)"
+        }
+      ]
+    }
+  ]
+}

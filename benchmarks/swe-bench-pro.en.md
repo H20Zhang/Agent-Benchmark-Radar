@@ -17,8 +17,8 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2025-09-21` |
 | **Core Focus** | Enterprise-grade, contamination-resistant SWE benchmark of 1,865 long-horizon multi-file tasks across 41 repositories—partitioned into Public (731 tasks, 11 GPL repos), Held-Out (858 tasks, 12 GPL repos), and Commercial (276 tasks, 18 proprietary startup repos)—with human-authored requirements and interface specifications. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Repo-scale engineering and features` · `Multi-language engineering` · `Architecture refactoring and review` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2509.16941) · [💻 Code](https://github.com/scaleapi/SWE-bench_Pro-os) · [📦 Data](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro) · [🏆 Leaderboard](https://scale.com/leaderboard/swe_bench_pro_public) · [📊 Results JSON](../data/results/swe-bench-pro.json) · [📚 Citations: 602](https://openalex.org/W4415252687) |
-| **Related Benchmarks** | [WideSWE](wideswe.en.md) · [E2E-SWE](e2e-swe.en.md) · [MergeReady-Bench](mergeready-bench.en.md) · [SWE-bench-Live](swe-bench-live.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2509.16941) · [💻 Code](https://github.com/scaleapi/SWE-bench_Pro-os) · [📦 Data](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro) · [🏆 Leaderboard](https://scale.com/leaderboard/swe_bench_pro_public) · [📊 Results JSON](../data/results/swe-bench-pro.json) · [📚 Citations: 426](https://www.semanticscholar.org/paper/4b83aa6340be8e0e59309d37ac4a3c9ae1ece14e) |
+| **Related Benchmarks** | [WideSWE](wideswe.en.md) · [E2E-SWE](e2e-swe.en.md) · [GameSWE](gameswe.en.md) · [MergeReady-Bench](mergeready-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

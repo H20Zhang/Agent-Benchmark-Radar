@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · ↗ Transition · `2024-05-01` |
 | **Core Focus** | Evaluates workplace tool-using agents across 690 tasks spanning 5 sandbox databases (Email, Calendar, Analytics, CRM, Project Management) and 26 tools using deterministic outcome-centric database state matching and side-effect auditing. |
 | **Evaluation Facets** | `Function and API calling` · `Enterprise workflows and CRM` · `Workplace automation` · `Databases and tables` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2405.00823) · [💻 Code](https://github.com/olly-styles/WorkBench) · [📊 Results JSON](../data/results/workbench.json) · [📚 Citations: 86](https://openalex.org/W4396653533) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2405.00823) · [💻 Code](https://github.com/olly-styles/WorkBench) · [📊 Results JSON](../data/results/workbench.json) · [📚 Citations: 75](https://www.semanticscholar.org/paper/4c6fd0ef6ff1acb313f208a98d80f454a8317234) |
 | **Related Benchmarks** | [CRMArena](crmarena.en.md) · [AgentDojo](agentdojo.en.md) · [AppWorld](appworld.en.md) · [EnterpriseOps-Gym](enterpriseops-gym.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

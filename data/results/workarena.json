@@ -1,10 +1,10 @@
 {
   "benchmark_id": "workarena",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-16",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {
     "zh": "主轨道严格收录 BrowserGym 官方排行榜上遵循 15 步标准协议（followed_evaluation_protocol=Yes）的 WorkArena-L1 成绩；将 max_steps 放宽至 30 的提交（followed_evaluation_protocol=No）单独置于次级轨道，杜绝步数预算混排。",

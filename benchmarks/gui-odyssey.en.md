@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · ↗ Transition · `2024-06-12` |
 | **Core Focus** | Cross-app mobile GUI navigation benchmark of 8,334 long-horizon episodes (avg 15.3 steps) spanning 212 Android apps, 1,357 app combinations, and 6 device form factors including foldables and tablets, with Test-Random/Task/Device/App splits. |
 | **Evaluation Facets** | `Mobile GUI control` · `Visual grounding and element localization` · `Cross-app workflow` · `Long-horizon UI planning` · `Multimodal and GUI` · `Offline execution traces` · `Execution success` · `Trajectory quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2406.08451) · [💻 Code](https://github.com/OpenGVLab/GUI-Odyssey) · [📦 Data](https://huggingface.co/datasets/hflqf88888/GUIOdyssey) · [📊 Results JSON](../data/results/gui-odyssey.json) · [📚 Citations: 225](https://www.semanticscholar.org/paper/c443fddfce5b587a11e8074f548633304b4cd9a5) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2406.08451) · [💻 Code](https://github.com/OpenGVLab/GUI-Odyssey) · [📦 Data](https://huggingface.co/datasets/hflqf88888/GUIOdyssey) · [📊 Results JSON](../data/results/gui-odyssey.json) · [📚 Citations: 226](https://www.semanticscholar.org/paper/c443fddfce5b587a11e8074f548633304b4cd9a5) |
 | **Related Benchmarks** | [OS-Omni](os-omni.en.md) · [AndroidWorld](androidworld.en.md) · [OSWorld](osworld.en.md) · [OSWorld-Verified](osworld-verified.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🏛️ Foundation · `2024-04-11` |
 | **Core Focus** | Foundational real-OS computer-use benchmark providing controllable Ubuntu (369 tasks) and Windows (43 analytic tasks) virtual machines across 9 real desktop applications and multi-app workflows with 134 execution-based evaluators. |
 | **Evaluation Facets** | `Desktop OS control` · `Visual grounding and element localization` · `Cross-app workflow` · `Environment state verification` · `Long-horizon UI planning` · `Documents and corpora` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Execution success` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2404.07972) · [💻 Code](https://github.com/xlang-ai/OSWorld) · [🌐 Project](https://os-world.github.io/) · [📊 Results JSON](../data/results/osworld.json) · [📚 Citations: 1,654](https://www.semanticscholar.org/paper/ff3e4f7c2481fb6df539f02be5945235101cbc19) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2404.07972) · [💻 Code](https://github.com/xlang-ai/OSWorld) · [🌐 Project](https://os-world.github.io/) · [📊 Results JSON](../data/results/osworld.json) · [📚 Citations: 1,657](https://www.semanticscholar.org/paper/ff3e4f7c2481fb6df539f02be5945235101cbc19) |
 | **Related Benchmarks** | [OSWorld-Verified](osworld-verified.en.md) · [WindowsAgentArena](windowsagentarena.en.md) · [OSWorld 2.0](osworld-2.en.md) · [OS-Marathon](os-marathon.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

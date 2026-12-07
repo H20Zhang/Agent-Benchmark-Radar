@@ -1,0 +1,267 @@
+{
+  "benchmark_id": "continual-orchestration-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 Continual Orchestration Bench 原文表 3（Claude Sonnet 5 在 Stream 1 与 Stream 2 的平均效率奖励）及表 9（GPT-5.6 Terra Stream 1 消融）。各流与模型严格分轨，Privileged Retrieval 为使用特权标签的正对照，不可与可部署记忆方法混淆。",
+    "en": "Extracted verbatim from Continual Orchestration Bench Table 3 (Claude Sonnet 5 Streams 1 & 2) and Table 9 (GPT-5.6 Terra Stream 1). Streams and models are separated; Privileged Retrieval is a label-privileged positive control."
+  },
+  "tracks": [
+    {
+      "track_id": "stream1-sonnet5-mean-reward",
+      "primary": true,
+      "label": {
+        "zh": "Stream 1（64 回合 · 171 工具 · Claude Sonnet 5）· 平均奖励 (0–1)",
+        "en": "Stream 1 (64 Episodes · 171 Tools · Claude Sonnet 5) · Mean Reward (0–1)"
+      },
+      "task": "Efficiency-weighted composite reward r_t = y_t * min(1, c_ref / c_t) across 64 interleaved episodes (32 Policy A + 32 Policy B) over 4 workflow families.",
+      "split": "Stream 1 (64 episodes: Stale invoice, Refund, Calendar, Annual review)",
+      "protocol_version": "arXiv:2612.00604v1 · Table 3 (Stream 1, Claude Sonnet 5)",
+      "metric": {
+        "id": "cob-stream1-mean-reward",
+        "family": "task-success",
+        "label": "Stream 1 Mean Reward (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "固定 Claude Sonnet 5、14 服务 171 工具、每回合重置世界并仅给稀疏成败与粗类别反馈（单次运行）。",
+        "en": "Frozen Claude Sonnet 5 over 14 services / 171 tools with per-episode world resets and sparse post-episode feedback (single run)."
+      },
+      "comparability_notes": {
+        "zh": "Privileged Retrieval 使用隐藏任务家族与政策版本标签作为正对照，非可部署记忆方法。",
+        "en": "Privileged Retrieval uses privileged family/policy labels as a positive control, not a deployable method."
+      },
+      "entries": [
+        {
+          "id": "cob-s1-priv",
+          "method": "Privileged Retrieval (Positive Control)",
+          "model": "Claude Sonnet 5",
+          "score": 0.71,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00604v1",
+          "source_locator": "Table 3 Stream 1 (52/64 strict, 1.16x calls, +53% gain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Privileged Retrieval (Positive Control)"
+        },
+        {
+          "id": "cob-s1-cicl",
+          "method": "Compact-ICL",
+          "model": "Claude Sonnet 5",
+          "score": 0.54,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00604v1",
+          "source_locator": "Table 3 Stream 1 (54/64 strict, 1.68x calls, +26% gain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Compact-ICL"
+        },
+        {
+          "id": "cob-s1-mem0",
+          "method": "Mem0",
+          "model": "Claude Sonnet 5",
+          "score": 0.49,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00604v1",
+          "source_locator": "Table 3 Stream 1 (46/64 strict, 1.51x calls, +18% gain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Mem0"
+        },
+        {
+          "id": "cob-s1-stateless",
+          "method": "Stateless",
+          "model": "Claude Sonnet 5",
+          "score": 0.38,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00604v1",
+          "source_locator": "Table 3 Stream 1 (43/64 strict, 2.04x calls)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Stateless"
+        }
+      ]
+    },
+    {
+      "track_id": "stream2-sonnet5-mean-reward",
+      "primary": false,
+      "label": {
+        "zh": "Stream 2（64 回合 · 226 工具 · Claude Sonnet 5）· 平均奖励 (0–1)",
+        "en": "Stream 2 (64 Episodes · 226 Tools · Claude Sonnet 5) · Mean Reward (0–1)"
+      },
+      "task": "Efficiency-weighted composite reward across 64 interleaved episodes over the 4 Stream 2 workflow families with the full 18-service / 226-tool catalog.",
+      "split": "Stream 2 (64 episodes: CSAT, Churn-risk, Event consent, GDPR hold)",
+      "protocol_version": "arXiv:2612.00604v1 · Table 3 (Stream 2, Claude Sonnet 5)",
+      "metric": {
+        "id": "cob-stream2-mean-reward",
+        "family": "task-success",
+        "label": "Stream 2 Mean Reward (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "固定 Claude Sonnet 5、18 服务 226 工具（完整目录）、单次运行。",
+        "en": "Frozen Claude Sonnet 5 over the full 18-service / 226-tool catalog (single run)."
+      },
+      "comparability_notes": {
+        "zh": "Stream 2 家族与工具规模不同于 Stream 1，严格分轨。",
+        "en": "Distinct workflow families and larger 226-tool catalog; separate from Stream 1."
+      },
+      "entries": [
+        {
+          "id": "cob-s2-priv",
+          "method": "Privileged Retrieval (Positive Control)",
+          "model": "Claude Sonnet 5",
+          "score": 0.76,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00604v1",
+          "source_locator": "Table 3 Stream 2 (57/64 strict, 1.15x calls, +51% gain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Privileged Retrieval (Positive Control)"
+        },
+        {
+          "id": "cob-s2-cicl",
+          "method": "Compact-ICL",
+          "model": "Claude Sonnet 5",
+          "score": 0.66,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00604v1",
+          "source_locator": "Table 3 Stream 2 (54/64 strict, 1.31x calls, +30% gain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Compact-ICL"
+        },
+        {
+          "id": "cob-s2-mem0",
+          "method": "Mem0",
+          "model": "Claude Sonnet 5",
+          "score": 0.58,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00604v1",
+          "source_locator": "Table 3 Stream 2 (51/64 strict, 1.38x calls, +14% gain)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Mem0"
+        },
+        {
+          "id": "cob-s2-stateless",
+          "method": "Stateless",
+          "model": "Claude Sonnet 5",
+          "score": 0.52,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00604v1",
+          "source_locator": "Table 3 Stream 2 (48/64 strict, 1.43x calls)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Stateless"
+        }
+      ]
+    },
+    {
+      "track_id": "stream1-gpt56-terra-mean-reward",
+      "primary": false,
+      "label": {
+        "zh": "Stream 1 跨模型消融（GPT-5.6 Terra）· 平均奖励 (0–1)",
+        "en": "Stream 1 Backbone Ablation (GPT-5.6 Terra) · Mean Reward (0–1)"
+      },
+      "task": "Cross-backbone replication of Stream 1 on GPT-5.6 Terra adding full-transcript Full-ICL.",
+      "split": "Stream 1 (64 episodes, GPT-5.6 Terra)",
+      "protocol_version": "arXiv:2612.00604v1 · Table 9",
+      "metric": {
+        "id": "cob-stream1-terra-reward",
+        "family": "task-success",
+        "label": "Stream 1 Mean Reward (GPT-5.6 Terra, 0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "固定 GPT-5.6 Terra 在 Stream 1（171 工具）上对比五种记忆策略。",
+        "en": "Frozen GPT-5.6 Terra comparing five memory regimes on Stream 1 (171 tools)."
+      },
+      "comparability_notes": {
+        "zh": "独立基座消融轨道，展示紧凑摘要与 Mem0 在 Terra 上无正增益。",
+        "en": "Separate backbone ablation showing Compact-ICL and Mem0 yield negative gain on Terra."
+      },
+      "entries": [
+        {
+          "id": "cob-t-priv",
+          "method": "Privileged Retrieval (Positive Control)",
+          "model": "GPT-5.6 Terra",
+          "score": 0.77,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00604v1",
+          "source_locator": "Table 9 (61/64 strict, 1.41x calls)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Privileged Retrieval (Positive Control)"
+        },
+        {
+          "id": "cob-t-ficl",
+          "method": "Full-ICL",
+          "model": "GPT-5.6 Terra",
+          "score": 0.613,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00604v1",
+          "source_locator": "Table 9 (55/64 strict, 1.50x calls)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Full-ICL"
+        },
+        {
+          "id": "cob-t-stateless",
+          "method": "Stateless",
+          "model": "GPT-5.6 Terra",
+          "score": 0.452,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00604v1",
+          "source_locator": "Table 9 (55/64 strict, 2.20x calls)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Stateless"
+        },
+        {
+          "id": "cob-t-cicl",
+          "method": "Compact-ICL",
+          "model": "GPT-5.6 Terra",
+          "score": 0.443,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00604v1",
+          "source_locator": "Table 9 (57/64 strict, 2.32x calls)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Compact-ICL"
+        },
+        {
+          "id": "cob-t-mem0",
+          "method": "Mem0",
+          "model": "GPT-5.6 Terra",
+          "score": 0.443,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00604v1",
+          "source_locator": "Table 9 (56/64 strict, 2.20x calls)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Mem0"
+        }
+      ]
+    }
+  ]
+}

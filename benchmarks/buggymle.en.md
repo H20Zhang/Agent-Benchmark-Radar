@@ -17,8 +17,8 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-11-18` |
 | **Core Focus** | A difficulty-graded, repository-level ML engineering debugging benchmark (BuggyMLEBench-Lite) spanning 88 oracle-verified tasks across 22 MLE-Bench Lite repositories and four controlled bug-injection tiers (1, 5, 10, and 50 bugs), paired with the Code Complexity Index (CCI) and a 6,674-variant bug-injection pipeline. |
 | **Evaluation Facets** | `Data code generation` · `ML engineering` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.25088v1) · [📊 Results JSON](../data/results/buggymle.json) · [📚 Citations: 0](https://openalex.org/W7237081272) |
-| **Related Benchmarks** | [DA-Code](da-code.en.md) · [RecurSciBench](recurscibench.en.md) · [DARE-bench](dare-bench.en.md) · [TML-Bench](tml-bench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.25088v1) · [📊 Results JSON](../data/results/buggymle.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/670553a0a7bb1a0aa84a39a9b37599a290ba4703) |
+| **Related Benchmarks** | [FantasticML](fantasticml.en.md) · [DeltaScience](deltascience.en.md) · [DA-Code](da-code.en.md) · [RecurSciBench](recurscibench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

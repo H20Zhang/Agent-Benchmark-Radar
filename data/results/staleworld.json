@@ -1,0 +1,303 @@
+{
+  "benchmark_id": "staleworld",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 StaleWorld 论文表 3（主轨道：Covered-700 静默漂移臂 ep4–6 准确率，不含 oracle_certificate 参考上限）、表 11（辅轨：P0-100 11 策略对决）与表 12（辅轨：Heldout-87 零先验泛化）；均采用 Qwen3.8-27B-FP8 与确定性现行世界评估器。",
+    "en": "Extracted from StaleWorld Table 3 (primary track: Covered-700 silent-drift post-drift accuracy ep4–6, excluding oracle_certificate reference ceiling), Table 11 (secondary: P0-100 11-policy comparison), and Table 12 (secondary: Heldout-87 zero-prior transfer); all run on Qwen3.8-27B-FP8 with deterministic current-world evaluators."
+  },
+  "tracks": [
+    {
+      "track_id": "covered-700-post-drift-accuracy-table3",
+      "primary": true,
+      "label": {
+        "zh": "主表 3 · Covered-700 静默漂移后准确率 (ep4–6)",
+        "en": "Main Table 3 · Covered-700 Post-Drift Accuracy (ep4–6)"
+      },
+      "task": "Executable AppWorld multi-app tool use under silent database/API drift without explicit change signals.",
+      "split": "Covered Suite (700 tasks: Main 500 + Transfer 200; Seed 0; ep4–6 drift arm; Table 3)",
+      "protocol_version": "arXiv:2611.40585v1 · Table 3 (Qwen3.8-27B-FP8, 15 LLM calls / 20 interactions cap)",
+      "metric": {
+        "id": "post-drift-accuracy",
+        "family": "task-success",
+        "label": "Post-Drift Accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表3（Covered Suite 700 任务 = Main 500 + Transfer 200，Seed 0，共 37,776 幕含 Heldout-87）：Qwen3.8-27B-FP8（温度 0），每幕上限 15 次模型调用与 20 次环境交互，6 幕生命周期（ep1–3 为漂移前、ep4–6 为稳定臂或静默漂移臂），确定性现行世界程序评估。",
+        "en": "Table 3 (Covered Suite 700 tasks = Main 500 + Transfer 200, Seed 0; 37,776 episodes across 787 tasks): Qwen3.8-27B-FP8 (temperature 0), 15 model calls and 20 environment interactions per episode, 6-episode lifecycle (ep1–3 pre-drift, ep4–6 stable or silent-drift arm), deterministic current-world programmatic evaluators."
+      },
+      "entries": [
+        {
+          "id": "sw-c700-dcm-core",
+          "method": "DCM-Core",
+          "model": "Qwen3.8-27B",
+          "score": 0.706,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen3-8-27b",
+          "method_name": "DCM-Core",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sw-c700-no-memory",
+          "method": "no_memory",
+          "model": "Qwen3.8-27B",
+          "score": 0.689,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen3-8-27b",
+          "method_name": "no_memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sw-c700-retrieval",
+          "method": "retrieval",
+          "model": "Qwen3.8-27B",
+          "score": 0.184,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen3-8-27b",
+          "method_name": "retrieval",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "p0-100-11-policy-post-drift-table11",
+      "primary": false,
+      "label": {
+        "zh": "表 11 辅轨 · P0-100 分层 11 策略漂移后准确率 (ep4–6)",
+        "en": "Table 11 Secondary · P0-100 11-Policy Post-Drift Accuracy (ep4–6)"
+      },
+      "task": "Stratified 50-answer + 50-action head-to-head comparison of memory maintenance policies under silent drift.",
+      "split": "P0-100 (100 stratified tasks, 13,200 episodes; Table 11)",
+      "protocol_version": "arXiv:2611.40585v1 · Table 11 (P0-100, non-oracle policies)",
+      "metric": {
+        "id": "post-drift-accuracy",
+        "family": "task-success",
+        "label": "Post-Drift Accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表11：分层 P0-100（50 问答 + 50 动作，13,200 幕）上 10 套非先知策略（另含 oracle_certificate 参考 0.707）在静默漂移臂 ep4–6 的准确率。",
+        "en": "Table 11: Post-drift (ep4–6) accuracy across 10 non-oracle policies on stratified P0-100 (50 answer + 50 action, 13,200 episodes; oracle_certificate reference = 0.707)."
+      },
+      "entries": [
+        {
+          "id": "sw-p0-dcm-repair",
+          "method": "DCM-Repair",
+          "model": "Qwen3.8-27B",
+          "score": 0.723,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 11",
+          "model_id": "qwen3-8-27b",
+          "method_name": "DCM-Repair",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sw-p0-dcm-core",
+          "method": "DCM-Core",
+          "model": "Qwen3.8-27B",
+          "score": 0.717,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 11",
+          "model_id": "qwen3-8-27b",
+          "method_name": "DCM-Core",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sw-p0-dcm-nogate",
+          "method": "DCM-NoGate",
+          "model": "Qwen3.8-27B",
+          "score": 0.71,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 11",
+          "model_id": "qwen3-8-27b",
+          "method_name": "DCM-NoGate",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sw-p0-dcm-priced",
+          "method": "DCM-Priced",
+          "model": "Qwen3.8-27B",
+          "score": 0.707,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 11",
+          "model_id": "qwen3-8-27b",
+          "method_name": "DCM-Priced",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sw-p0-dcm-auto",
+          "method": "DCM-Auto",
+          "model": "Qwen3.8-27B",
+          "score": 0.693,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 11",
+          "model_id": "qwen3-8-27b",
+          "method_name": "DCM-Auto",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sw-p0-no-memory",
+          "method": "no_memory",
+          "model": "Qwen3.8-27B",
+          "score": 0.663,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 11",
+          "model_id": "qwen3-8-27b",
+          "method_name": "no_memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sw-p0-reset",
+          "method": "reset (TRACE proxy)",
+          "model": "Qwen3.8-27B",
+          "score": 0.593,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 11",
+          "model_id": "qwen3-8-27b",
+          "method_name": "reset (TRACE proxy)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sw-p0-dcm-nocert",
+          "method": "DCM-NoCert",
+          "model": "Qwen3.8-27B",
+          "score": 0.483,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 11",
+          "model_id": "qwen3-8-27b",
+          "method_name": "DCM-NoCert",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sw-p0-retrieval",
+          "method": "retrieval",
+          "model": "Qwen3.8-27B",
+          "score": 0.283,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 11",
+          "model_id": "qwen3-8-27b",
+          "method_name": "retrieval",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sw-p0-retrieval-frozen",
+          "method": "retrieval_frozen (PACMI proxy)",
+          "model": "Qwen3.8-27B",
+          "score": 0.213,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 11",
+          "model_id": "qwen3-8-27b",
+          "method_name": "retrieval_frozen (PACMI proxy)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "heldout-87-zero-prior-table12",
+      "primary": false,
+      "label": {
+        "zh": "表 12 辅轨 · Heldout-87 零先验漂移后准确率 (ep4–6)",
+        "en": "Table 12 Secondary · Heldout-87 Zero-Prior Post-Drift Accuracy (ep4–6)"
+      },
+      "task": "Zero-prior generalization to 29 unseen official AppWorld multi-hop templates with zero manual certificate builders.",
+      "split": "Heldout-87 (87 tasks across 29 unseen templates; Table 12)",
+      "protocol_version": "arXiv:2611.40585v1 · Table 12 (Heldout-87)",
+      "metric": {
+        "id": "post-drift-accuracy",
+        "family": "task-success",
+        "label": "Post-Drift Accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表12：Heldout-87（29 个未见模板 × 3，0 手工构造器）静默漂移臂 ep4–6 准确率（oracle_certificate 参考 0.590）。",
+        "en": "Table 12: Heldout-87 (29 unseen templates × 3, 0 manual builders) silent-drift post-drift accuracy ep4–6 (oracle_certificate reference = 0.590)."
+      },
+      "entries": [
+        {
+          "id": "sw-h87-dcm-auto",
+          "method": "DCM-Auto",
+          "model": "Qwen3.8-27B",
+          "score": 0.559,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 12",
+          "model_id": "qwen3-8-27b",
+          "method_name": "DCM-Auto",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sw-h87-no-memory",
+          "method": "no_memory",
+          "model": "Qwen3.8-27B",
+          "score": 0.552,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 12",
+          "model_id": "qwen3-8-27b",
+          "method_name": "no_memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sw-h87-dcm-core-abstain",
+          "method": "DCM-Core (abstain)",
+          "model": "Qwen3.8-27B",
+          "score": 0.552,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 12",
+          "model_id": "qwen3-8-27b",
+          "method_name": "DCM-Core (abstain)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sw-h87-retrieval",
+          "method": "retrieval",
+          "model": "Qwen3.8-27B",
+          "score": 0.368,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40585v1",
+          "source_locator": "Table 12",
+          "model_id": "qwen3-8-27b",
+          "method_name": "retrieval",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

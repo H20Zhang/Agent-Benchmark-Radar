@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🏛️ 基石 (Foundation) · `2024-07-26` |
 | **核心考察** | 在含 9 款日常应用、457 个 API 与百名虚拟用户的自包含可执行引擎上评测 750 项跨应用交互编程任务，以数据库差分单元测试（TGC/SGC）判分。 |
 | **评测维度** | `函数与 API 调用` · `职场办公自动化` · `多步 API 组合编程` · `数据库与表格` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2407.18901) · [💻 代码](https://github.com/stonybrooknlp/appworld) · [🌐 项目](https://appworld.dev/appworld) · [🏆 榜单](https://appworld.dev/appworld/leaderboard) · [📊 结构化结果 JSON](../data/results/appworld.json) · [📚 引用 599](https://www.semanticscholar.org/paper/19430ba54cc873dc5061bb53601fc576486d5a3c) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2407.18901) · [💻 代码](https://github.com/stonybrooknlp/appworld) · [🌐 项目](https://appworld.dev/appworld) · [🏆 榜单](https://appworld.dev/appworld/leaderboard) · [📊 结构化结果 JSON](../data/results/appworld.json) · [📚 引用 601](https://www.semanticscholar.org/paper/19430ba54cc873dc5061bb53601fc576486d5a3c) |
 | **相关评测** | [MCP-Universe](mcp-universe.md) · [MCP-Bench](mcp-bench.md) · [BFCL (Berkeley Function Calling Leaderboard)](bfcl.md) · [DynamicMCPBench](dynamicmcpbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

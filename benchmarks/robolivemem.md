@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-11-23` |
 | **核心考察** | 将同一具身记忆任务在“思考时世界暂停”与“思考时世界持续运行”两种时钟下成对评测，配合无害诱饵、无变化种子与可见孪生对照，分离遗忘、延迟与陈旧帧决策。 |
 | **评测维度** | `长期召回` · `状态更新` · `多模态记忆` · `记忆驱动行动` · `多模态与 GUI` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.30047v1) · [💻 代码](https://github.com/RoboLiveMem/RoboLiveMem) · [🌐 项目](https://robolivemem.github.io/) · [📊 结构化结果 JSON](../data/results/robolivemem.json) · [📚 引用 0](https://openalex.org/W7239353286) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.30047v1) · [💻 代码](https://github.com/RoboLiveMem/RoboLiveMem) · [🌐 项目](https://robolivemem.github.io/) · [📊 结构化结果 JSON](../data/results/robolivemem.json) · [📚 引用 0](https://www.semanticscholar.org/paper/db200e10cc2715594d21a953720c69413cb27bd9) |
 | **相关评测** | [AstroMemBench](astromembench.md) · [R²-MobileMemory](r2-mobilememory.md) · [MEMLENS](memlens.md) · [CompAct-Bench](compact-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

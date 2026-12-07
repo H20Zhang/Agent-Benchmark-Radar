@@ -1,0 +1,243 @@
+{
+  "benchmark_id": "nl2repo-pro",
+  "tracking_status": "live",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-21",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 NL2Repo-Pro 原文表 3 与表 5（arXiv:2611.38050v2，150 项跨 5 语言、中位 74K 行源码的生产级库从零构建任务，10 小时无网预算、xhigh 推理努力）。主轨道记录全量 150 题特性验收率 FAR (%)；两个辅助轨道分别记录配对测试通过率 (%) 与 44 个 2026 新仓防污染切分 FAR (%)。",
+    "en": "Extracted verbatim from NL2Repo-Pro Tables 3 & 5 (arXiv:2611.38050v2, 150 production-scale library-from-scratch tasks median 74K LoC across 5 languages under a 10-hour offline xhigh budget). Primary track records full 150-task Feature Acceptance Rate FAR (%); secondary tracks record paired Test pass rate (%) and the 44-repo post-cutoff 2026 split FAR (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "nl2repo-pro-150-far",
+      "primary": true,
+      "label": {
+        "zh": "生产级库特性验收率（150 题，5 语言）· FAR (%)",
+        "en": "Production Library Feature Acceptance Rate (150 Tasks, 5 Langs) · FAR (%)"
+      },
+      "task": "Build 150 production-scale libraries (median 74K LoC) from scratch using dependency-layered feature specs under a 10-hour offline budget, graded feature by feature via hidden original tests.",
+      "split": "Full 150 libraries (70 Python, 20 Go, 20 Rust, 20 Java, 20 JS)",
+      "protocol_version": "arXiv:2611.38050v2 · Table 3 (FAR)",
+      "metric": {
+        "id": "feature-acceptance-rate",
+        "family": "pass-rate",
+        "label": "FAR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：150 项生产级库从零构建任务、10 小时无网预算、xhigh 推理努力下的主指标 FAR (%)。",
+        "en": "Table 3: Full 150-library Feature Acceptance Rate (%) under 10-hour offline xhigh budget."
+      },
+      "entries": [
+        {
+          "id": "claude-code-claude-opus-5-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 61.7,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.38050v2",
+          "source_locator": "Table 3 (FAR %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "codex-cli-gpt-6-1-sol",
+          "method": "Codex CLI",
+          "model": "GPT-6.1 Sol",
+          "score": 47.1,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.38050v2",
+          "source_locator": "Table 3 (FAR %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex CLI"
+        },
+        {
+          "id": "claude-code-deepseek-v4-1-flash",
+          "method": "Claude Code",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 37.7,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.38050v2",
+          "source_locator": "Table 3 (FAR %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-grok-4-7",
+          "method": "Claude Code",
+          "model": "Grok 4.7",
+          "score": 22.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.38050v2",
+          "source_locator": "Table 3 (FAR %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-7",
+          "method_name": "Claude Code"
+        }
+      ]
+    },
+    {
+      "track_id": "nl2repo-pro-150-test-pass-rate",
+      "primary": false,
+      "label": {
+        "zh": "隐藏原生测试通过率（150 题）· Test pass (%)",
+        "en": "Hidden Original Test Pass Rate (150 Tasks) · Test pass (%)"
+      },
+      "task": "Paired raw test pass rate across all graded original tests of the 150 libraries.",
+      "split": "Full 150 libraries",
+      "protocol_version": "arXiv:2611.38050v2 · Table 3 (Test pass rate)",
+      "metric": {
+        "id": "test-pass-rate",
+        "family": "pass-rate",
+        "label": "Test pass (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：同 600 次运行的隐藏原生测试通过率 (%)（系统性高于 FAR 25.5–35.8 pp）。",
+        "en": "Table 3: Paired hidden original test pass rate (%) across the same 600 runs (exceeds FAR by 25.5–35.8 pp)."
+      },
+      "entries": [
+        {
+          "id": "claude-code-claude-opus-5-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 87.2,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.38050v2",
+          "source_locator": "Table 3 (Test pass rate %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "codex-cli-gpt-6-1-sol",
+          "method": "Codex CLI",
+          "model": "GPT-6.1 Sol",
+          "score": 81.8,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.38050v2",
+          "source_locator": "Table 3 (Test pass rate %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex CLI"
+        },
+        {
+          "id": "claude-code-deepseek-v4-1-flash",
+          "method": "Claude Code",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 73.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.38050v2",
+          "source_locator": "Table 3 (Test pass rate %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-grok-4-7",
+          "method": "Claude Code",
+          "model": "Grok 4.7",
+          "score": 51.4,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.38050v2",
+          "source_locator": "Table 3 (Test pass rate %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-7",
+          "method_name": "Claude Code"
+        }
+      ]
+    },
+    {
+      "track_id": "nl2repo-pro-2026-44repos-far",
+      "primary": false,
+      "label": {
+        "zh": "2026 新建仓库防污染切分（44 题）· 2026 FAR (%)",
+        "en": "Post-Cutoff 2026 Repositories Split (44 Tasks) · 2026 FAR (%)"
+      },
+      "task": "Feature Acceptance Rate restricted to the 44 libraries created in 2026 to control for pretraining recall.",
+      "split": "2026-created repositories (44 tasks)",
+      "protocol_version": "arXiv:2611.38050v2 · Table 5 (2026 FAR)",
+      "metric": {
+        "id": "far-2026-split",
+        "family": "pass-rate",
+        "label": "2026 FAR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表5：仅计 44 个 2026 年新建仓库的防污染特性验收率 FAR (%)。",
+        "en": "Table 5: Contamination-resistant FAR (%) over the 44 repositories created in 2026."
+      },
+      "entries": [
+        {
+          "id": "claude-code-claude-opus-5-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 56.8,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.38050v2",
+          "source_locator": "Table 5 (2026 FAR %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "codex-cli-gpt-6-1-sol",
+          "method": "Codex CLI",
+          "model": "GPT-6.1 Sol",
+          "score": 49.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.38050v2",
+          "source_locator": "Table 5 (2026 FAR %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex CLI"
+        },
+        {
+          "id": "claude-code-deepseek-v4-1-flash",
+          "method": "Claude Code",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 43.6,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.38050v2",
+          "source_locator": "Table 5 (2026 FAR %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-grok-4-7",
+          "method": "Claude Code",
+          "model": "Grok 4.7",
+          "score": 28.5,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.38050v2",
+          "source_locator": "Table 5 (2026 FAR %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-7",
+          "method_name": "Claude Code"
+        }
+      ]
+    }
+  ]
+}

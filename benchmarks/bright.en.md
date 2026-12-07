@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2024-07†` |
 | **Core Focus** | Benchmarks retrieval on real-world queries where identifying relevant documents itself requires substantial reasoning. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Documents and corpora` · `Multi-source and heterogeneous data` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2407.12883) · [📊 Results JSON](../data/results/bright.json) · [📚 Citations: 312](https://openalex.org/W4406058578) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2407.12883) · [📊 Results JSON](../data/results/bright.json) · [📚 Citations: 256](https://www.semanticscholar.org/paper/d79927715a88825737d2ff44f70b1d6698e0bae9) |
 | **Related Benchmarks** | [Bright-Pro](bright-pro.en.md) · [BEIR](beir.en.md) · [BrowseComp-Plus](browsecomp-plus.en.md) · [EnterpriseRAG-Bench](enterpriserag-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

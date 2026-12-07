@@ -18,7 +18,7 @@
 | **核心考察** | 跨 42 个开源仓库与 9 门非 Python 语言的 300 道 SWE-bench 兼容高质量任务，依托统一 mini-SWE-agent v2 榜单衡量前沿模型多语言软件工程泛化能力。 |
 | **评测维度** | `Issue 修复与补丁` · `仓库级工程与特性` · `调试与缺陷修复` · `多语言代码工程` · `代码与研究仓库` · `执行成功` · `可执行验证` |
 | **原始资源** | [📄 论文](https://www.swebench.com/multilingual.html) · [💻 代码](https://github.com/SWE-bench/SWE-bench) · [📦 数据](https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual) · [🌐 项目](https://kabirk.com/multilingual) · [🏆 榜单](https://www.swebench.com/) · [📊 结构化结果 JSON](../data/results/swe-bench-multilingual.json) |
-| **相关评测** | [SWE-bench-Live](swe-bench-live.md) · [Multi-SWE-bench](multi-swe-bench.md) · [SWE-bench](swe-bench.md) · [SWE-bench Verified](swe-bench-verified.md) |
+| **相关评测** | [GameSWE](gameswe.md) · [SWE-bench-Live](swe-bench-live.md) · [SWE-GPU-Bench](swe-gpu-bench.md) · [Multi-SWE-bench](multi-swe-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

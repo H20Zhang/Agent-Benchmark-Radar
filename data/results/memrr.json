@@ -1,0 +1,287 @@
+{
+  "benchmark_id": "memrr",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 MemRR 论文表 3（10 场景、2,271 问答对，GPT-5.2 + Qwen3.5-122B-A10B 双裁判均值 0–1）：主轨道记录 1M 全上下文前沿 MLLM，辅轨单独记录统一 Gemini-2.5-Flash 骨干下的 10 套外挂记忆智能体，不跨上下文预算混排。",
+    "en": "Extracted from MemRR Table 3 (10 scenarios, 2,271 QAs; dual-judge mean of GPT-5.2 and Qwen3.5-122B-A10B on 0–1): primary track covers full-context 1M frontier MLLMs and secondary track separately records 10 external memory agents sharing Gemini-2.5-Flash."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-llm-judge-mllm-table3",
+      "primary": true,
+      "label": {
+        "zh": "主表 3 · 前沿 MLLM 全上下文综合裁判分 (0–1)",
+        "en": "Main Table 3 · Frontier MLLM Full-Context Overall LLM-Judge (0–1)"
+      },
+      "task": "Cross-modal referential resolution, referential understanding, and semantic inference over 10 multi-session multimodal scenarios.",
+      "split": "Full MemRR (10 scenarios, 2,271 QA pairs; Table 3 Frontier MLLMs)",
+      "protocol_version": "arXiv:2611.40794v1 · Table 3 (Full Context <=1M tokens; dual judge GPT-5.2 + Qwen3.5-122B-A10B)",
+      "metric": {
+        "id": "llm-judge-score",
+        "family": "accuracy",
+        "label": "Overall LLM-Judge Score",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表3：MemRR 全集 10 个长程多模态场景（共 2,271 问答对），报告词元 F1 与双裁判均值（GPT-5.2 与 Qwen3.5-122B-A10B，0–1）；前沿 MLLM 为 1M 全上下文评测（DeepSeek-V4-Pro 与 GLM-5.2 仅用图像字幕），10 套记忆智能体统一采用 Gemini-2.5-Flash 骨干。",
+        "en": "Table 3: Full MemRR 10 long-horizon multimodal scenarios (2,271 QA pairs) reporting token F1 and dual-judge average (GPT-5.2 and Qwen3.5-122B-A10B, 0–1); frontier MLLMs run full-context up to 1M tokens (DeepSeek-V4-Pro and GLM-5.2 caption-only), while all 10 memory agents share Gemini-2.5-Flash."
+      },
+      "entries": [
+        {
+          "id": "memrr-mllm-kimi-k3",
+          "method": "Kimi-K3 (Full Context (1M))",
+          "model": "Kimi-K3",
+          "score": 0.5891,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "kimi-k3",
+          "method_name": "(Full Context (1M))",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-mllm-gemini-3-1-pro",
+          "method": "Gemini-3.1-Pro-Preview (Full Context (1M))",
+          "model": "Gemini-3.1-Pro-Preview",
+          "score": 0.5814,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "(Full Context (1M))",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-mllm-gpt-5-5",
+          "method": "GPT-5.5 (Full Context (1M))",
+          "model": "GPT-5.5",
+          "score": 0.4679,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-5-5",
+          "method_name": "(Full Context (1M))",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-mllm-qwen3-7-plus",
+          "method": "Qwen3.7-Plus (Full Context (1M))",
+          "model": "Qwen3.7-Plus",
+          "score": 0.3922,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen3-7-plus",
+          "method_name": "(Full Context (1M))",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-mllm-gemini-2-5-flash",
+          "method": "Gemini-2.5-Flash (Full Context (1M))",
+          "model": "Gemini-2.5-Flash",
+          "score": 0.3868,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "(Full Context (1M))",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-mllm-deepseek-v4-pro",
+          "method": "DeepSeek-V4-Pro (Full Context (Caption-Only))",
+          "model": "DeepSeek-V4-Pro",
+          "score": 0.316,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "(Full Context (Caption-Only))",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-mllm-glm-5-2",
+          "method": "GLM-5.2 (Full Context (Caption-Only))",
+          "model": "GLM-5.2",
+          "score": 0.314,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "glm-5-2",
+          "method_name": "(Full Context (Caption-Only))",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-mllm-claude-sonnet-4-6",
+          "method": "Claude-Sonnet-4.6 (Full Context (1M))",
+          "model": "Claude-Sonnet-4.6",
+          "score": 0.2318,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "(Full Context (1M))",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "overall-llm-judge-memory-agents-table3",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 记忆智能体综合裁判分（Gemini-2.5-Flash，0–1）",
+        "en": "Table 3 Secondary · Memory Agents Overall LLM-Judge (Gemini-2.5-Flash, 0–1)"
+      },
+      "task": "External text and multimodal memory agents evaluated on 2,271 cross-modal referential QA pairs.",
+      "split": "Full MemRR (10 scenarios, 2,271 QA pairs; Table 3 Memory Agents)",
+      "protocol_version": "arXiv:2611.40794v1 · Table 3 (Gemini-2.5-Flash backbone; dual judge)",
+      "metric": {
+        "id": "llm-judge-score",
+        "family": "accuracy",
+        "label": "Overall LLM-Judge Score",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表3：MemRR 全集 10 个长程多模态场景（共 2,271 问答对），报告词元 F1 与双裁判均值（GPT-5.2 与 Qwen3.5-122B-A10B，0–1）；前沿 MLLM 为 1M 全上下文评测（DeepSeek-V4-Pro 与 GLM-5.2 仅用图像字幕），10 套记忆智能体统一采用 Gemini-2.5-Flash 骨干。",
+        "en": "Table 3: Full MemRR 10 long-horizon multimodal scenarios (2,271 QA pairs) reporting token F1 and dual-judge average (GPT-5.2 and Qwen3.5-122B-A10B, 0–1); frontier MLLMs run full-context up to 1M tokens (DeepSeek-V4-Pro and GLM-5.2 caption-only), while all 10 memory agents share Gemini-2.5-Flash."
+      },
+      "entries": [
+        {
+          "id": "memrr-agent-rag-anything",
+          "method": "RAG-Anything",
+          "model": "Gemini-2.5-Flash",
+          "score": 0.2687,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "RAG-Anything",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-agent-universalrag",
+          "method": "UniversalRAG",
+          "model": "Gemini-2.5-Flash",
+          "score": 0.2272,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "UniversalRAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-agent-simplemem",
+          "method": "SimpleMem",
+          "model": "Gemini-2.5-Flash",
+          "score": 0.2116,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "SimpleMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-agent-naiverag",
+          "method": "NaiveRAG",
+          "model": "Gemini-2.5-Flash",
+          "score": 0.2094,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "NaiveRAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-agent-mragent",
+          "method": "MRAgent",
+          "model": "Gemini-2.5-Flash",
+          "score": 0.2072,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "MRAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-agent-murag",
+          "method": "MuRAG",
+          "model": "Gemini-2.5-Flash",
+          "score": 0.2063,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "MuRAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-agent-a-mem",
+          "method": "A-Mem",
+          "model": "Gemini-2.5-Flash",
+          "score": 0.2019,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "A-Mem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-agent-v-mem",
+          "method": "V-Mem",
+          "model": "Gemini-2.5-Flash",
+          "score": 0.1938,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "V-Mem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-agent-omni-simplemem",
+          "method": "Omni-SimpleMem",
+          "model": "Gemini-2.5-Flash",
+          "score": 0.1671,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Omni-SimpleMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memrr-agent-ngm",
+          "method": "NGM",
+          "model": "Gemini-2.5-Flash",
+          "score": 0.1053,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.40794v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "NGM",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

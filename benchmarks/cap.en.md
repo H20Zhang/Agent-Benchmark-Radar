@@ -17,8 +17,8 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-08-09` |
 | **Core Focus** | Scalable cross-site browser agent benchmark of 420 tasks (192 public, 228 private) across 108 real websites and 24 domains grounded in 58 complex UI action types and 50 visual perception types, scored via a verifiable agent-as-a-judge rubric tree (96% human agreement). |
 | **Evaluation Facets** | `Web action execution` · `Visual grounding and element localization` · `Cross-app workflow` · `Long-horizon UI planning` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Executable verification` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.08392v1) · [💻 Code](https://github.com/WarriorXu0302/CAP-Bench) · [📦 Data](https://huggingface.co/datasets/Warrior0302/CAP-Bench) · [🌐 Project](https://warriorxu0302.github.io/CAP-Bench/) · [🏆 Leaderboard](https://warriorxu0302.github.io/CAP-Bench/leaderboard.html) · [📊 Results JSON](../data/results/cap.json) · [📚 Citations: 3](https://openalex.org/W7202205692) |
-| **Related Benchmarks** | [Odysseys](odysseys.en.md) · [OSWorld 2.0](osworld-2.en.md) · [MyPCBench](mypcbench.en.md) · [Online-Mind2Web](online-mind2web.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.08392v1) · [💻 Code](https://github.com/WarriorXu0302/CAP-Bench) · [📦 Data](https://huggingface.co/datasets/Warrior0302/CAP-Bench) · [🌐 Project](https://warriorxu0302.github.io/CAP-Bench/) · [🏆 Leaderboard](https://warriorxu0302.github.io/CAP-Bench/leaderboard.html) · [📊 Results JSON](../data/results/cap.json) · [📚 Citations: 3](https://www.semanticscholar.org/paper/b125c45a36afd7126f279ecdc2ff08fb9cec8de2) |
+| **Related Benchmarks** | [Odysseys](odysseys.en.md) · [OSWorld 2.0](osworld-2.en.md) · [MyPCBench](mypcbench.en.md) · [GUIOpsBench](guiopsbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

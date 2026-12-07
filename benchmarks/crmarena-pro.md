@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2025-05-24` |
 | **核心考察** | Salesforce 升级版企业 CRM 前沿基准，涵盖 B2B/B2C 双组织 25 类对象、19 项销售/客服/CPQ 任务与 4,280 条查询，突出多轮人物交互塌缩与默认近零的机密数据拒答率。 |
 | **评测维度** | `业务规则与合规执行` · `多轮用户协同交互` · `企业业务流与 CRM` · `职场办公自动化` · `工具安全与越权防护` · `对话与长期历史` · `文档与语料库` · `数据库与表格` · `回答质量` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2505.18878) · [💻 代码](https://github.com/SalesforceAIResearch/CRMArena) · [📦 数据](https://huggingface.co/datasets/Salesforce/CRMArenaPro) · [📊 结构化结果 JSON](../data/results/crmarena-pro.json) · [📚 引用 100](https://openalex.org/W4414581779) |
-| **相关评测** | [CoworkerBench](coworkerbench.md) · [CRM-Agent-Bench](crm-agent-bench.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) · [τ²-Bench](tau2-bench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2505.18878) · [💻 代码](https://github.com/SalesforceAIResearch/CRMArena) · [📦 数据](https://huggingface.co/datasets/Salesforce/CRMArenaPro) · [📊 结构化结果 JSON](../data/results/crmarena-pro.json) · [📚 引用 79](https://www.semanticscholar.org/paper/994dbc15a4b2e92d0cea50a063813038b9b94ffe) |
+| **相关评测** | [CoworkerBench](coworkerbench.md) · [CRM-Agent-Bench](crm-agent-bench.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) · [ORGWorld](orgworld.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

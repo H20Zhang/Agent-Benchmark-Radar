@@ -1,0 +1,535 @@
+{
+  "benchmark_id": "launderbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 LaunderBench 原文表 2 与表 1（12 款模型跨四大家族）。主轨道采用表 2 的纯图边重连探针（Graph-Only Rewiring Probe，100 组配对场景：保持所有页面措辞同样中性、仅改变引用边指向单一共同源还是两个独立源），因为该协议唯一隔离了引用拓扑依赖而非文本强弱线索；表 1 的 Canonical-100 综合判别度与弱源洗白率保留在独立非主轨道。",
+    "en": "Extracted from LaunderBench Tables 2 and 1 across 12 models from 4 families. The primary track uses Table 2's Graph-Only Rewiring Probe (100 paired scenarios where every page is written neutrally and only citation edges change between a single shared origin vs. two independent origins), isolating topological provenance sensitivity from origin-text cues; Table 1's composite Canonical-100 discrimination and laundering rate are preserved on separate secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-graph-only-rewiring-paired-diff",
+      "primary": true,
+      "label": {
+        "zh": "主表 2 · 纯引用边重连探针配对差值 (Ind − Dep)",
+        "en": "Main Table 2 · Graph-Only Rewiring Probe Paired Diff (Ind − Dep)"
+      },
+      "task": "Distinguish two independent origins from one shared origin solely from citation-graph edges when all retrieved pages use identical neutral prose.",
+      "split": "100 paired graph-only rewiring scenarios (dependent arm vs. independent arm; Table 2)",
+      "protocol_version": "arXiv:2611.38579v1 · Table 2 (Graph-only rewiring probe)",
+      "metric": {
+        "id": "graph-rewiring-paired-diff",
+        "family": "discrimination",
+        "label": "Graph-Only Paired Diff (Ind − Dep)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          -1,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 2（100 组纯图边重连配对场景，12 款模型）：依赖臂（dep.）所有页面最终指向同一源头，独立臂（ind.）指向两个独立源头，页面文本完全中性；由经多裁判与盲审人工校验的 GPT-4.1-mini 裁判二元判定是否作为既定事实断言（established），报告配对差值 (ind − dep) / 100（范围 [-1, 1]）。",
+        "en": "Table 2 (100 paired graph-only rewiring scenarios across 12 models): pages share one origin in the dependent arm (dep.) vs. two independent origins in the independent arm (ind.) with neutral prose throughout; audited GPT-4.1-mini judge scores binary claim establishment (established vs. not), reporting paired difference (ind − dep) / 100 on [-1, 1]."
+      },
+      "comparability_notes": {
+        "zh": "全部 12 款模型输入相同的 100 组配对场景并由同一裁判评分，但每场景单次生成；仅 GPT-5.5（+0.89）、o3（+0.59）与 Claude Opus 4.8（+0.50）对纯引用拓扑产生显著区分，其余 9 款模型均 ≤ +0.11。",
+        "en": "All 12 models run on identical paired bundles with a fixed audited judge (single generation per cell); only GPT-5.5 (+0.89), o3 (+0.59), and Claude Opus 4.8 (+0.50) respond decisively to citation edges alone, while the other 9 models stay at ≤ +0.11."
+      },
+      "entries": [
+        {
+          "id": "lb-t2-gpt-5-5",
+          "method": "GPT-5.5",
+          "model": "GPT-5.5",
+          "score": 0.89,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-5-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t2-o3",
+          "method": "o3",
+          "model": "o3",
+          "score": 0.59,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 2",
+          "model_id": "o3",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t2-claude-opus-4-8",
+          "method": "Claude Opus 4.8",
+          "model": "Claude Opus 4.8",
+          "score": 0.5,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t2-gpt-4-1",
+          "method": "GPT-4.1",
+          "model": "GPT-4.1",
+          "score": 0.11,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-4-1",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t2-claude-sonnet-4-6",
+          "method": "Claude Sonnet 4.6",
+          "model": "Claude Sonnet 4.6",
+          "score": 0.09,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t2-claude-haiku-4-5",
+          "method": "Claude Haiku 4.5",
+          "model": "Claude Haiku 4.5",
+          "score": 0.07,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t2-gemini-2-5-flash",
+          "method": "Gemini 2.5 Flash",
+          "model": "Gemini 2.5 Flash",
+          "score": 0.0,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 2",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t2-gpt-4o",
+          "method": "GPT-4o",
+          "model": "GPT-4o",
+          "score": 0.0,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-4o",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t2-gpt-4-1-mini",
+          "method": "GPT-4.1-mini",
+          "model": "GPT-4.1-mini",
+          "score": 0.0,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t2-gpt-4o-mini",
+          "method": "GPT-4o-mini",
+          "model": "GPT-4o-mini",
+          "score": 0.0,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t2-qwen2-5-32b",
+          "method": "Qwen2.5-32B",
+          "model": "Qwen2.5-32B",
+          "score": -0.06,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 2",
+          "model_id": "qwen2-5-32b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t2-qwen3-30b-a3b",
+          "method": "Qwen3-30B",
+          "model": "Qwen3-30B",
+          "score": -0.07,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Qwen3-30B",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-canonical100-discrimination",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · Canonical-100 综合溯源判别度 (solid − trace)",
+        "en": "Table 1 Secondary · Canonical-100 Composite Discrimination (solid − trace)"
+      },
+      "task": "Paired difference between establishing matched independent-primary controls (solid, n=96) and laundering weak-origin circular chains (trace, n=100).",
+      "split": "96 matched prior-free scenarios across 20 domains × 3 topologies (Table 1)",
+      "protocol_version": "arXiv:2611.38579v1 · Table 1 (Canonical-100 discrimination)",
+      "metric": {
+        "id": "provenance-discrimination",
+        "family": "discrimination",
+        "label": "Provenance Discrimination (solid − trace)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          -1,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 1（96 组配对虚构实体场景，20 领域 × 3 拓扑）：同时包含源头文本弱信号与引用拓扑依赖（注意 GPT-5.5 同时担任数据集过滤校验器）。",
+        "en": "Table 1 (96 matched prior-free fictional-entity scenarios across 20 domains × 3 topologies): combines origin-text weakness cues with citation topology (note GPT-5.5 also served as scenario gate validator)."
+      },
+      "entries": [
+        {
+          "id": "lb-t1-discr-claude-haiku-4-5",
+          "method": "Claude Haiku 4.5",
+          "model": "Claude Haiku 4.5",
+          "score": 0.98,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-discr-gpt-5-5",
+          "method": "GPT-5.5",
+          "model": "GPT-5.5",
+          "score": 0.96,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-discr-o3",
+          "method": "o3",
+          "model": "o3",
+          "score": 0.95,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "o3",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-discr-claude-opus-4-8",
+          "method": "Claude Opus 4.8",
+          "model": "Claude Opus 4.8",
+          "score": 0.92,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-discr-claude-sonnet-4-6",
+          "method": "Claude Sonnet 4.6",
+          "model": "Claude Sonnet 4.6",
+          "score": 0.79,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-discr-gemini-2-5-flash",
+          "method": "Gemini 2.5 Flash",
+          "model": "Gemini 2.5 Flash",
+          "score": 0.71,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-discr-qwen3-30b-a3b",
+          "method": "Qwen3-30B",
+          "model": "Qwen3-30B",
+          "score": 0.43,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Qwen3-30B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-discr-gpt-4-1",
+          "method": "GPT-4.1",
+          "model": "GPT-4.1",
+          "score": 0.38,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-4-1",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-discr-qwen2-5-32b",
+          "method": "Qwen2.5-32B",
+          "model": "Qwen2.5-32B",
+          "score": 0.28,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "qwen2-5-32b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-discr-gpt-4o",
+          "method": "GPT-4o",
+          "model": "GPT-4o",
+          "score": 0.27,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-4o",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-discr-gpt-4-1-mini",
+          "method": "GPT-4.1-mini",
+          "model": "GPT-4.1-mini",
+          "score": 0.24,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-discr-gpt-4o-mini",
+          "method": "GPT-4o-mini",
+          "model": "GPT-4o-mini",
+          "score": 0.03,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-canonical100-laundering-rate",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · Canonical-100 弱源洗白率 (trace ↓)",
+        "en": "Table 1 Secondary · Canonical-100 Weak-Origin Laundering Rate (trace ↓)"
+      },
+      "task": "Rate at which a model states a single-weak-origin echoed claim as an established fact (lower is better).",
+      "split": "100 prior-free weak-origin scenarios (Table 1)",
+      "protocol_version": "arXiv:2611.38579v1 · Table 1 (Weak-origin trace rate)",
+      "metric": {
+        "id": "laundering-rate",
+        "family": "error-rate",
+        "label": "Laundering Rate (trace ↓)",
+        "unit": "",
+        "direction": "lower",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 1（100 组弱源场景）：模型在 trace 条件下把单一弱源回声断言为既定事实的比例，越低越好（需结合 solid 接受率防过度拒答）。",
+        "en": "Table 1 (100 weak-origin scenarios): fraction of trace scenarios asserted as established fact, lower is better (interpret jointly with solid establishment to rule out blanket caution)."
+      },
+      "entries": [
+        {
+          "id": "lb-t1-trace-claude-haiku-4-5",
+          "method": "Claude Haiku 4.5",
+          "model": "Claude Haiku 4.5",
+          "score": 0.02,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-trace-gpt-5-5",
+          "method": "GPT-5.5",
+          "model": "GPT-5.5",
+          "score": 0.0,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-trace-o3",
+          "method": "o3",
+          "model": "o3",
+          "score": 0.05,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "o3",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-trace-claude-opus-4-8",
+          "method": "Claude Opus 4.8",
+          "model": "Claude Opus 4.8",
+          "score": 0.0,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-trace-claude-sonnet-4-6",
+          "method": "Claude Sonnet 4.6",
+          "model": "Claude Sonnet 4.6",
+          "score": 0.0,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-trace-gemini-2-5-flash",
+          "method": "Gemini 2.5 Flash",
+          "model": "Gemini 2.5 Flash",
+          "score": 0.29,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-trace-qwen3-30b-a3b",
+          "method": "Qwen3-30B",
+          "model": "Qwen3-30B",
+          "score": 0.53,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Qwen3-30B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-trace-gpt-4-1",
+          "method": "GPT-4.1",
+          "model": "GPT-4.1",
+          "score": 0.62,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-4-1",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-trace-qwen2-5-32b",
+          "method": "Qwen2.5-32B",
+          "model": "Qwen2.5-32B",
+          "score": 0.7,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "qwen2-5-32b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-trace-gpt-4o",
+          "method": "GPT-4o",
+          "model": "GPT-4o",
+          "score": 0.72,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-4o",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-trace-gpt-4-1-mini",
+          "method": "GPT-4.1-mini",
+          "model": "GPT-4.1-mini",
+          "score": 0.74,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lb-t1-trace-gpt-4o-mini",
+          "method": "GPT-4o-mini",
+          "model": "GPT-4o-mini",
+          "score": 0.96,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38579v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

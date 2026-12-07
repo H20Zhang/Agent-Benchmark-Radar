@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-01-07` |
 | **核心考察** | 多模态长期对话中的记忆抽取、适应、推理和知识管理。 |
 | **评测维度** | `结构化记忆` · `多模态记忆` · `记忆驱动行动` · `对话与长期历史` · `多模态与 GUI` · `回答质量` · `效率与成本` |
-| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.1892/) · [💻 代码](https://github.com/YuanchenBei/Mem-Gallery) · [📊 结构化结果 JSON](../data/results/mem-gallery.json) · [📚 引用 67](https://www.semanticscholar.org/paper/c69c7ab705735b24903511d62fad8110699f708a) |
+| **原始资源** | [📄 论文](https://aclanthology.org/2026.acl-long.1892/) · [💻 代码](https://github.com/YuanchenBei/Mem-Gallery) · [📊 结构化结果 JSON](../data/results/mem-gallery.json) · [📚 引用 68](https://www.semanticscholar.org/paper/c69c7ab705735b24903511d62fad8110699f708a) |
 | **相关评测** | [WorldMemArena](worldmemarena.md) · [MemEye](memeye.md) · [MEMLENS](memlens.md) · [AstroMemBench](astromembench.md) |
 <!-- BENCHMARK-CARD:END -->
 

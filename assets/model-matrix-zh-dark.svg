@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="model-matrix-zh-dark-title model-matrix-zh-dark-desc">
   <title id="model-matrix-zh-dark-title">模型家族 × 基准最佳成绩热力矩阵</title>
-  <desc id="model-matrix-zh-dark-desc">覆盖 14 项多模型基准与 8 大主流模型家族的主轨道最佳成绩热力矩阵，发现扫描 2026-12-05。</desc>
+  <desc id="model-matrix-zh-dark-desc">覆盖 14 项多模型基准与 8 大主流模型家族的主轨道最佳成绩热力矩阵，发现扫描 2026-12-07。</desc>
 
   <g transform="translate(0, 4)">
     <rect x="0.5" y="0.5" width="1199" height="531" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
     <text x="22" y="26" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.3">模型家族 × 基准最佳成绩热力矩阵</text>
-    <text x="1178" y="26" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="end">14 项多模型基准 · 8 大模型家族 · 扫描 2026-12-05</text>
+    <text x="1178" y="26" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="end">14 项多模型基准 · 8 大模型家族 · 扫描 2026-12-07</text>
     <line x1="20" y1="36" x2="1180" y2="36" stroke="#21262D" stroke-width="1"/>
 
     <!-- Header Legend Bar -->

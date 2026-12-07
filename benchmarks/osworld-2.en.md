@@ -17,8 +17,8 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-06-28` |
 | **Core Focus** | Evaluates computer-use agents on 108 long-horizon, multi-hour real-world desktop workflows spanning 31 self-hosted websites and 25 desktop applications with 10 challenge phenomena, fine-grained partial checkpoints, and safety side-effect audits. |
 | **Evaluation Facets** | `Desktop OS control` · `Web action execution` · `Cross-app workflow` · `Environment state verification` · `Dynamic UI and safety robustness` · `Long-horizon UI planning` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.29537v1) · [💻 Code](https://github.com/xlang-ai/OSWorld-V2) · [📦 Data](https://huggingface.co/datasets/xlangai/osworld_v2_tasks) · [🌐 Project](https://osworld-v2.xlang.ai) · [📊 Results JSON](../data/results/osworld-2.json) · [📚 Citations: 116](https://openalex.org/W7166727921) |
-| **Related Benchmarks** | [MyPCBench](mypcbench.en.md) · [OS-Omni](os-omni.en.md) · [OS-Marathon](os-marathon.en.md) · [Seam](seam.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.29537v1) · [💻 Code](https://github.com/xlang-ai/OSWorld-V2) · [📦 Data](https://huggingface.co/datasets/xlangai/osworld_v2_tasks) · [🌐 Project](https://osworld-v2.xlang.ai) · [📊 Results JSON](../data/results/osworld-2.json) · [📚 Citations: 78](https://www.semanticscholar.org/paper/91522113ac6b81e4b6acdab8a8e612557d53449c) |
+| **Related Benchmarks** | [ShellOrScreen](shellorscreen.en.md) · [MyPCBench](mypcbench.en.md) · [OS-Omni](os-omni.en.md) · [OS-Marathon](os-marathon.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

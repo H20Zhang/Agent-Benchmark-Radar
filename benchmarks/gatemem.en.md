@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-06-17†` |
 | **Core Focus** | Evaluates whether a shared-memory agent remains useful while enforcing contextual access boundaries and honoring deletion requests across multiple principals. |
 | **Evaluation Facets** | `Long-term recall` · `Structured memory` · `Authority and governance` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.18829) · [💻 Code](https://github.com/rzhub/GateMem) · [📦 Data](https://huggingface.co/datasets/Ray368/GateMem) · [📊 Results JSON](../data/results/gatemem.json) · [📚 Citations: 23](https://openalex.org/W7165126558) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.18829) · [💻 Code](https://github.com/rzhub/GateMem) · [📦 Data](https://huggingface.co/datasets/Ray368/GateMem) · [📊 Results JSON](../data/results/gatemem.json) · [📚 Citations: 15](https://www.semanticscholar.org/paper/a524f9cbffc89db36eb8afae61b3d4e3d33b0ccb) |
 | **Related Benchmarks** | [The Compaction Cliff](compaction-cliff.en.md) · [InjecMEM](injecmem.en.md) · [Utility Under Attack](utility-under-attack.en.md) · [MemoryAgentBench](memoryagentbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

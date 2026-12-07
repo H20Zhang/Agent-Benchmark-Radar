@@ -1,0 +1,227 @@
+{
+  "benchmark_id": "medswe-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 MedSWE-Bench 原文表 3（arXiv:2612.01540v1，81 项跨 33 仓库 / 8 语言生物医学功能任务，统一 mini-swe-agent v2.4.6 与离线去历史容器）。主轨道记录严格 Pass@1 (%)（全通 669 项科学断言 + 零原生 P2P 回归）；辅助轨道记录连续部分科学得分 MeanQ (%)。",
+    "en": "Extracted verbatim from MedSWE-Bench Table 3 (arXiv:2612.01540v1, 81 biomedical feature tasks across 33 repos and 8 languages under uniform mini-swe-agent v2.4.6 and history-stripped offline containers). Primary track records strict Pass@1 (%); secondary track records continuous partial scientific credit MeanQ (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "medswe-81-pass1",
+      "primary": true,
+      "label": {
+        "zh": "严格生物医学工程解决率（81 题）· Pass@1 (%)",
+        "en": "Strict Biomedical SWE Resolution (81 Tasks) · Pass@1 (%)"
+      },
+      "task": "Implement formula-free feature-level biomedical software engineering tasks passing all hidden scientific-invariant assertions and native P2P regression tests.",
+      "split": "Full 81 audited tasks across 33 biomedical repos & 8 languages",
+      "protocol_version": "arXiv:2612.01540v1 · Table 3 (Pass@1)",
+      "metric": {
+        "id": "pass-at-1",
+        "family": "pass-rate",
+        "label": "Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：统一 mini-swe-agent v2.4.6、离线去历史容器、500 轮 / 18,000 秒预算下的严格 Pass@1 (%)。",
+        "en": "Table 3: Strict Pass@1 (%) under uniform mini-swe-agent v2.4.6 in history-stripped offline containers (500 turns / 18,000s)."
+      },
+      "entries": [
+        {
+          "id": "gpt-6-2-sol-high",
+          "method": "mini-swe-agent v2.4.6 (high)",
+          "model": "GPT-6.2 Sol",
+          "score": 49.4,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01540v1",
+          "source_locator": "Table 3 (Pass@1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "mini-swe-agent v2.4.6 (high)"
+        },
+        {
+          "id": "claude-fable-5-high",
+          "method": "mini-swe-agent v2.4.6 (high)",
+          "model": "Claude Fable 5",
+          "score": 45.7,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01540v1",
+          "source_locator": "Table 3 (Pass@1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-fable-5",
+          "method_name": "mini-swe-agent v2.4.6 (high)"
+        },
+        {
+          "id": "gpt-6-2-sol-default",
+          "method": "mini-swe-agent v2.4.6 (default)",
+          "model": "GPT-6.2 Sol",
+          "score": 43.2,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01540v1",
+          "source_locator": "Table 3 (Pass@1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "mini-swe-agent v2.4.6 (default)"
+        },
+        {
+          "id": "deepseek-v4-1-flash-high",
+          "method": "mini-swe-agent v2.4.6 (high)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 19.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01540v1",
+          "source_locator": "Table 3 (Pass@1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "mini-swe-agent v2.4.6 (high)"
+        },
+        {
+          "id": "kimi-k3-high",
+          "method": "mini-swe-agent v2.4.6 (high)",
+          "model": "Kimi K3",
+          "score": 16.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01540v1",
+          "source_locator": "Table 3 (Pass@1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "mini-swe-agent v2.4.6 (high)"
+        },
+        {
+          "id": "qwen4-max-high",
+          "method": "mini-swe-agent v2.4.6 (high)",
+          "model": "Qwen4-Max",
+          "score": 14.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01540v1",
+          "source_locator": "Table 3 (Pass@1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen4-max",
+          "method_name": "mini-swe-agent v2.4.6 (high)"
+        },
+        {
+          "id": "glm-5-3-flash-high",
+          "method": "mini-swe-agent v2.4.6 (high)",
+          "model": "GLM-5.3-Flash",
+          "score": 9.9,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01540v1",
+          "source_locator": "Table 3 (Pass@1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "mini-swe-agent v2.4.6 (high)"
+        }
+      ]
+    },
+    {
+      "track_id": "medswe-81-meanq",
+      "primary": false,
+      "label": {
+        "zh": "隐藏科学断言部分得分（81 题）· MeanQ (%)",
+        "en": "Hidden Scientific Check Credit (81 Tasks) · MeanQ (%)"
+      },
+      "task": "Task-averaged fraction of 669 hidden scientific-invariant assertions passed across all 81 tasks.",
+      "split": "Full 81 audited tasks (effort=high)",
+      "protocol_version": "arXiv:2612.01540v1 · Table 3 (MeanQ)",
+      "metric": {
+        "id": "mean-q",
+        "family": "accuracy",
+        "label": "MeanQ (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：6 款高努力模型在 669 项隐藏科学断言上的平均通过比例 MeanQ (%)。",
+        "en": "Table 3: Paired MeanQ (%) fraction of hidden scientific checks passed across the 6 high-effort models."
+      },
+      "entries": [
+        {
+          "id": "gpt-6-2-sol-high",
+          "method": "mini-swe-agent v2.4.6 (high)",
+          "model": "GPT-6.2 Sol",
+          "score": 88.4,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01540v1",
+          "source_locator": "Table 3 (MeanQ %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "mini-swe-agent v2.4.6 (high)"
+        },
+        {
+          "id": "claude-fable-5-high",
+          "method": "mini-swe-agent v2.4.6 (high)",
+          "model": "Claude Fable 5",
+          "score": 85.1,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01540v1",
+          "source_locator": "Table 3 (MeanQ %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-fable-5",
+          "method_name": "mini-swe-agent v2.4.6 (high)"
+        },
+        {
+          "id": "deepseek-v4-1-flash-high",
+          "method": "mini-swe-agent v2.4.6 (high)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 74.5,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01540v1",
+          "source_locator": "Table 3 (MeanQ %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "mini-swe-agent v2.4.6 (high)"
+        },
+        {
+          "id": "kimi-k3-high",
+          "method": "mini-swe-agent v2.4.6 (high)",
+          "model": "Kimi K3",
+          "score": 70.4,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01540v1",
+          "source_locator": "Table 3 (MeanQ %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "mini-swe-agent v2.4.6 (high)"
+        },
+        {
+          "id": "glm-5-3-flash-high",
+          "method": "mini-swe-agent v2.4.6 (high)",
+          "model": "GLM-5.3-Flash",
+          "score": 63.6,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01540v1",
+          "source_locator": "Table 3 (MeanQ %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "mini-swe-agent v2.4.6 (high)"
+        },
+        {
+          "id": "qwen4-max-high",
+          "method": "mini-swe-agent v2.4.6 (high)",
+          "model": "Qwen4-Max",
+          "score": 63.3,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01540v1",
+          "source_locator": "Table 3 (MeanQ %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen4-max",
+          "method_name": "mini-swe-agent v2.4.6 (high)"
+        }
+      ]
+    }
+  ]
+}

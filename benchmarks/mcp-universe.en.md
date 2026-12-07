@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2025-08-20` |
 | **Core Focus** | Benchmarks LLM agents across 231 hard, execution-verified tasks spanning 6 domains (Location Navigation, Repository Management, Financial Analysis, 3D Designing, Browser Automation, Web Searching) connected to 11 real-world MCP servers, with live leaderboards separated into Function Calls, ReAct, and Agent Framework tracks. |
 | **Evaluation Facets** | `Function and API calling` · `MCP and multi-tool orchestration` · `Workplace automation` · `Multi-step API composition` · `Web and live search` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2508.14704) · [💻 Code](https://github.com/SalesforceAIResearch/MCP-Universe) · [🏆 Leaderboard](https://mcp-universe.github.io/) · [📊 Results JSON](../data/results/mcp-universe.json) · [📚 Citations: 153](https://openalex.org/W4415240829) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2508.14704) · [💻 Code](https://github.com/SalesforceAIResearch/MCP-Universe) · [🏆 Leaderboard](https://mcp-universe.github.io/) · [📊 Results JSON](../data/results/mcp-universe.json) · [📚 Citations: 133](https://www.semanticscholar.org/paper/6935b713ca7e42dfa2ec93b0adacc16b291edc1d) |
 | **Related Benchmarks** | [MCP-Bench](mcp-bench.en.md) · [MCP-Atlas](mcp-atlas.en.md) · [AppWorld](appworld.en.md) · [DynamicMCPBench](dynamicmcpbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,8 +17,8 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-07-16` |
 | **Core Focus** | Grounded in a longitudinal study of 1,869 remote MCP endpoints and 515 NPM repositories (9,273 versions), MCPEvol-Bench applies 11 AST-anchored source-code mutation operators across 123 MCP servers (1,272 tools, 201 cross-server tasks) over Early, Middle, and Late evolution stages and scores 12 models via Evolutionary Competency Score (ECS). |
 | **Evaluation Facets** | `Function and API calling` · `MCP and multi-tool orchestration` · `Multi-step API composition` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Executable verification` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.14642v1) · [💻 Code](https://github.com/Octobrist/MCPEvol-Bench) · [📊 Results JSON](../data/results/mcpevol-bench.json) · [📚 Citations: 5](https://openalex.org/W7169622190) |
-| **Related Benchmarks** | [DynamicMCPBench](dynamicmcpbench.en.md) · [MCP-Atlas](mcp-atlas.en.md) · [MCP-Bench](mcp-bench.en.md) · [MCP-Universe](mcp-universe.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.14642v1) · [💻 Code](https://github.com/Octobrist/MCPEvol-Bench) · [📊 Results JSON](../data/results/mcpevol-bench.json) · [📚 Citations: 3](https://www.semanticscholar.org/paper/c137925d1721ea02176f9de716fe67e16d239d78) |
+| **Related Benchmarks** | [DynamicMCPBench](dynamicmcpbench.en.md) · [MCP-Atlas](mcp-atlas.en.md) · [MultiVerse](multiverse.en.md) · [MCP-Bench](mcp-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-12-02` |
 | **Core Focus** | Evaluates web-based RAG pipelines on schema-constrained table completion across 3 domains (150 entities × 8 attributes = 1,200 cells) with reference-domain exclusion, post-cutoff 2026 Winter Olympics facts, and judge-free deterministic stage diagnostics. |
 | **Evaluation Facets** | `Reasoning-intensive retrieval` · `Iterative agentic search` · `Live and evolving corpora` · `Web and live search` · `Databases and tables` · `Answer quality` · `Retrieval quality` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.03623v1) · [💻 Code](https://github.com/wbsg-uni-mannheim/web-to-table) · [📦 Data](https://github.com/wbsg-uni-mannheim/web-to-table/tree/main/data) · [📊 Results JSON](../data/results/w2t-bench.json) · [📚 Citations: 0](https://openalex.org/W7242373975) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.03623v1) · [💻 Code](https://github.com/wbsg-uni-mannheim/web-to-table) · [📦 Data](https://github.com/wbsg-uni-mannheim/web-to-table/tree/main/data) · [📊 Results JSON](../data/results/w2t-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/57d83f569d47b56805769c0ed22cc1e24da1e0b7) |
 | **Related Benchmarks** | [GISA](gisa.en.md) · [MERRIN](merrin.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

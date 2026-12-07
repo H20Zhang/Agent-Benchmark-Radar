@@ -18,7 +18,7 @@
 | **核心考察** | 基于轻量级 Docker-QEMU 容器构建的 676 项真实 macOS 桌面代理基准（25 款应用、近 60% 混合 GUI+CLI），以确定性规则与 5 维检查点横向解耦骨干模型、代理框架（纯 GUI / AgentS3 / OpenClaw）与预置技能库效应。 |
 | **评测维度** | `桌面操作系统操控` · `跨应用工作流` · `环境状态核验` · `长程多步界面规划` · `代码与研究仓库` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `轨迹质量` · `效率与成本` · `确定性指标` · `可执行验证` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2606.22557v1) · [💻 代码](https://github.com/JetAstra/MacAgentBench) · [📊 结构化结果 JSON](../data/results/macagentbench.json) · [📚 引用 6](https://www.semanticscholar.org/paper/48120160e07740d1d200fd5d568ad8088a3b9f3a) |
-| **相关评测** | [OSWorld 2.0](osworld-2.md) · [WindowsWorld](windowsworld.md) · [OS-Omni](os-omni.md) · [MyPCBench](mypcbench.md) |
+| **相关评测** | [OSWorld 2.0](osworld-2.md) · [ShellOrScreen](shellorscreen.md) · [WindowsWorld](windowsworld.md) · [OS-Omni](os-omni.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -18,7 +18,7 @@
 | **核心考察** | 覆盖 V1 单轮多语言 AST、V2 真实众包多语种查询、V3 有状态多轮执行与 V4 联网搜索/记忆/格式敏感度的行业标准函数调用榜单。 |
 | **评测维度** | `函数与 API 调用` · `多轮用户协同交互` · `多步 API 组合编程` · `对话与长期历史` · `网页与实时搜索` · `数据库与表格` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
 | **原始资源** | [📄 论文](https://proceedings.mlr.press/v267/patil25a.html) · [💻 代码](https://github.com/ShishirPatil/gorilla) · [📦 数据](https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard) · [🌐 项目](https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html) · [🏆 榜单](https://gorilla.cs.berkeley.edu/leaderboard.html) · [📊 结构化结果 JSON](../data/results/bfcl.json) · [📚 引用 935](https://openalex.org/W7238670041) |
-| **相关评测** | [τ-Knowledge](tau-knowledge.md) · [τ²-Bench](tau2-bench.md) · [ToolSandbox](toolsandbox.md) · [AppWorld](appworld.md) |
+| **相关评测** | [MultiVerse](multiverse.md) · [τ-Knowledge](tau-knowledge.md) · [τ²-Bench](tau2-bench.md) · [ToolSandbox](toolsandbox.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

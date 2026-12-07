@@ -1,10 +1,10 @@
 {
   "benchmark_id": "workarena-plus-plus",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-13",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {
     "zh": "主轨道采用 BrowserGym 官方 WorkArena-L2 排行榜（严格协议 followed_evaluation_protocol=Yes，2026-12-05 核验）；更困难的隐式规程 WorkArena-L3 单独置于次级轨道并明确区分 50 步与 100 步预算。",

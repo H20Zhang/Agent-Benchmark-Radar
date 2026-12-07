@@ -1,10 +1,10 @@
 {
   "benchmark_id": "swe-rebench-v2",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-29",
+  "next_sota_check_at": "2027-01-06",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 SWE-rebench V2 原文表 6（arXiv:2602.23866v2，5 语言 300 题诊断集，统一 mini-SWE-agent，每模型 3 次独立运行）。主轨道记录 Overall pass@1 (%)，辅助轨道记录同组配对的 Overall pass@3 (%)。",

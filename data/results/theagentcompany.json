@@ -1,10 +1,10 @@
 {
   "benchmark_id": "theagentcompany",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-13",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "leaderboard-api",
   "comparability_notes": {
     "zh": "直接抓取自官方榜单前端数据（https://the-agent-company.com/，共 17 条 verified 记录，截至 2026-12-05）。主轨道为 175 题完全解决率（Resolved %），辅助轨道为检查点加权部分完成分（Partial Score %）。注意前两名（TTE-MatrixAgent 与 MUSE）更换了默认 Claude 3.5 Sonnet 环境模型。",

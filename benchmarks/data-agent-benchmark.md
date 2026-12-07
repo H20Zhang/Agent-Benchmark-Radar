@@ -28,7 +28,7 @@
   <img alt="Data Agent Benchmark (DAB) 主轨道成绩对比图（Pass@1）" src="../assets/charts/data-agent-benchmark-light.svg" width="100%" />
 </picture>
 
-<sub>Pass@1 (%) · 62 条已记录结果 · 25 个骨干模型 · 已记录最佳：99.17%（DataGallery + semantic layer · tuned · hints · n=5 / Qwen3.8-Max） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/data-agent-benchmark.json)</sub>
+<sub>Pass@1 (%) · 64 条已记录结果 · 27 个骨干模型 · 已记录最佳：99.17%（DataGallery + semantic layer · tuned · hints · n=5 / Qwen3.8-Max） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/data-agent-benchmark.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -1,10 +1,10 @@
 {
   "benchmark_id": "visualwebarena",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-14",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {
     "zh": "主轨道提取自 VisualWebArena 官方 Google Sheet 排行榜（全部 910 题，2026-12-05 核验）；纯像素无 DOM/SoM 轨道与原论文基线对照均清晰标注输入模态。",

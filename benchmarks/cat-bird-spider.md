@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-11-19` |
 | **核心考察** | 面向上下文感知 Text-to-SQL 的上下文库一致性审计框架（BHI 与语义单元 ACN 评分器）及距离受控泛化阶梯基准（CAT-BIRD 1,097 题、CAT-Spider 953 题，d0 至 dmax），用于解耦表层记忆复述与跨逻辑组合泛化。 |
 | **评测维度** | `Text-to-SQL` · `业务语义与交付` · `数据库与表格` · `检索质量` · `执行成功` · `鲁棒性与安全` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.26775v1) · [📊 结构化结果 JSON](../data/results/cat-bird-spider.json) · [📚 引用 0](https://openalex.org/W7238789504) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.26775v1) · [📊 结构化结果 JSON](../data/results/cat-bird-spider.json) · [📚 引用 0](https://www.semanticscholar.org/paper/92a551022d0dfe3fb174420cf525ca7b4d8957ac) |
 | **相关评测** | [BIRD-FanOut & GrainTraps](bird-fanout-graintraps.md) · [BIRD-Persona](bird-persona.md) · [LOCuST](locust.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

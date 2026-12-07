@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-08-18` |
 | **核心考察** | 基于 Docker 化 MobileWorld 真机模拟器的移动端环境注入安全基准，在 13 款真实 Android 应用与 5 个 MCP 服务中构造 142 项原生内容注入任务（5 载体 × 7 危害），以规则加 LLM 两阶段终态核验分离能力失效与安全沦陷。 |
 | **评测维度** | `移动端 GUI 操控` · `跨应用工作流` · `环境状态核验` · `动态界面与安全鲁棒` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.17659v1) · [📊 结构化结果 JSON](../data/results/mobileworldsafety.json) · [📚 引用 4](https://openalex.org/W7203743154) |
-| **相关评测** | [OSWorld 2.0](osworld-2.md) · [OS-Omni](os-omni.md) · [Seam](seam.md) · [AndroidWorld](androidworld.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.17659v1) · [📊 结构化结果 JSON](../data/results/mobileworldsafety.json) · [📚 引用 4](https://www.semanticscholar.org/paper/179603817e8364b24c033ed23895c6b0bb8e8856) |
+| **相关评测** | [PhoneBench](phonebench.md) · [OSWorld 2.0](osworld-2.md) · [ShellOrScreen](shellorscreen.md) · [OS-Omni](os-omni.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

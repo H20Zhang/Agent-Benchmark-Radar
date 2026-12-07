@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-05-26` |
 | **核心考察** | 面向 94 款高频真实闭源商业 Android 应用的 350 项日常移动代理基准，提出不依赖内部状态探针的 GRADE 三层准则过程裁判（人工一致率 87.37%），量化真机多约束与跨应用执行瓶颈。 |
 | **评测维度** | `移动端 GUI 操控` · `跨应用工作流` · `环境状态核验` · `长程多步界面规划` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `轨迹质量` · `效率与成本` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.27761v1) · [📊 结构化结果 JSON](../data/results/androiddaily.json) · [📚 引用 11](https://openalex.org/W7162661743) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.27761v1) · [📊 结构化结果 JSON](../data/results/androiddaily.json) · [📚 引用 13](https://www.semanticscholar.org/paper/b9a7ad7589f19f0400ccff85dcecccd0e3c85eb7) |
 | **相关评测** | [OS-Omni](os-omni.md) · [OSWorld 2.0](osworld-2.md) · [MyPCBench](mypcbench.md) · [WindowsWorld](windowsworld.md) |
 <!-- BENCHMARK-CARD:END -->
 

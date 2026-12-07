@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-03-04` |
 | **核心考察** | Sierra 与普林斯顿提出的 τ-bench 2026 演进版（τ-Banking 金融客服域，97 项任务、698 篇非结构化知识文档与 51 个仅藏于文档中的可发现工具），联合评测检索、文档推理与多轮数据库状态更新。 |
 | **评测维度** | `函数与 API 调用` · `业务规则与合规执行` · `多轮用户协同交互` · `企业业务流与 CRM` · `多步 API 组合编程` · `对话与长期历史` · `文档与语料库` · `数据库与表格` · `检索质量` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.04370v1) · [💻 代码](https://github.com/sierra-research/tau2-bench/tree/dev/tau3) · [📊 结构化结果 JSON](../data/results/tau-knowledge.json) · [📚 引用 74](https://openalex.org/W7133596291) |
-| **相关评测** | [τ²-Bench](tau2-bench.md) · [CRM-Agent-Bench](crm-agent-bench.md) · [τ-bench](tau-bench.md) · [Thinkingbox](thinkingbox.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2603.04370v1) · [💻 代码](https://github.com/sierra-research/tau2-bench/tree/dev/tau3) · [📊 结构化结果 JSON](../data/results/tau-knowledge.json) · [📚 引用 78](https://www.semanticscholar.org/paper/be2f934cc7e60b4a5a4695fc338ddafe428d56a7) |
+| **相关评测** | [τ²-Bench](tau2-bench.md) · [CRM-Agent-Bench](crm-agent-bench.md) · [τ-bench](tau-bench.md) · [MultiVerse](multiverse.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

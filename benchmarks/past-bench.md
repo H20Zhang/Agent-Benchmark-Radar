@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-04` |
 | **核心考察** | 通过配对的持久状态控制，检验跨任务经验是否因果改善后续可执行工作。 |
 | **评测维度** | `长期召回` · `对话与长期历史` · `数据库与表格` · `代码与研究仓库` · `检索质量` · `执行成功` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.04003) · [💻 代码](https://github.com/Gen-Verse/PAST-Bench) · [📊 结构化结果 JSON](../data/results/past-bench.json) · [📚 引用 25](https://openalex.org/W7172532696) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.04003) · [💻 代码](https://github.com/Gen-Verse/PAST-Bench) · [📊 结构化结果 JSON](../data/results/past-bench.json) · [📚 引用 18](https://www.semanticscholar.org/paper/86174fa6cbc829c87d1dae781e1282a751e9f6b5) |
 | **相关评测** | [MemoryArena](memoryarena.md) · [Mem2ActBench](mem2actbench.md) · [WorldMemArena](worldmemarena.md) · [AstroMemBench](astromembench.md) |
 <!-- BENCHMARK-CARD:END -->
 

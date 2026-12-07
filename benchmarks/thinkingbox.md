@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-08-20` |
 | **核心考察** | 微软等推出的 MCP 兼容工具—代理—用户交互沙箱与 507 项有状态业务工作流基准（零售、差旅、车险、数字银行 IT、咨询 IT/HR 五大域），通过每题 N=20 次重复试验与终端副作用核验揭示“偶然成功与稳定可靠”的巨大鸿沟。 |
 | **评测维度** | `MCP 与多工具编排` · `业务规则与合规执行` · `多轮用户协同交互` · `企业业务流与 CRM` · `多步 API 组合编程` · `对话与长期历史` · `数据库与表格` · `多源与异构数据` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.19741v1) · [💻 代码](https://github.com/microsoft/thinkingbox) · [📊 结构化结果 JSON](../data/results/thinkingbox.json) · [📚 引用 7](https://openalex.org/W7203928100) |
-| **相关评测** | [EnterpriseSim](enterprisesim.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) · [τ²-Bench](tau2-bench.md) · [CRM-Agent-Bench](crm-agent-bench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.19741v1) · [💻 代码](https://github.com/microsoft/thinkingbox) · [📊 结构化结果 JSON](../data/results/thinkingbox.json) · [📚 引用 7](https://www.semanticscholar.org/paper/80fe8a01cb89f44051c54f0097cbe0ad979ef82b) |
+| **相关评测** | [MultiVerse](multiverse.md) · [EnterpriseSim](enterprisesim.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) · [ORGWorld](orgworld.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

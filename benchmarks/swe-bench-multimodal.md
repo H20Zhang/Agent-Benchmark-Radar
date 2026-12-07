@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · ↗ 过渡 (Transition) · `2024-10-04` |
 | **核心考察** | 面向 17 个前端 JavaScript/TypeScript 视觉软件仓库的 619 个含图 GitHub Issue（测试集 517 题），检验多模态代码智能体跨语言与视觉缺陷定位修复能力。 |
 | **评测维度** | `Issue 修复与补丁` · `调试与缺陷修复` · `多语言代码工程` · `代码与研究仓库` · `多模态与 GUI` · `执行成功` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2410.03859) · [💻 代码](https://github.com/SWE-bench/SWE-bench) · [📦 数据](https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal) · [🏆 榜单](https://www.swebench.com/) · [📊 结构化结果 JSON](../data/results/swe-bench-multimodal.json) · [📚 引用 329](https://openalex.org/W4403322180) |
-| **相关评测** | [SWE-bench Multilingual](swe-bench-multilingual.md) · [PatchBench](patchbench.md) · [SWE-bench-Live](swe-bench-live.md) · [SWE-Bench Pro V2](swe-bench-pro-v2.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2410.03859) · [💻 代码](https://github.com/SWE-bench/SWE-bench) · [📦 数据](https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal) · [🏆 榜单](https://www.swebench.com/) · [📊 结构化结果 JSON](../data/results/swe-bench-multimodal.json) · [📚 引用 283](https://www.semanticscholar.org/paper/1d59c7a29723aa56271ff0252b79fb378655cf21) |
+| **相关评测** | [SWE-bench Multilingual](swe-bench-multilingual.md) · [GameSWE](gameswe.md) · [PatchBench](patchbench.md) · [SWE-bench-Live](swe-bench-live.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

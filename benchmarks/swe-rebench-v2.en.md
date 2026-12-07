@@ -17,8 +17,8 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-02-27` |
 | **Core Focus** | A language-agnostic automated pipeline and 32,079-task containerized SWE dataset (plus 120,000+ PR tasks) spanning 20 programming languages and 3,617 repositories with 3x stability checks and instance-level confounder metadata. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Repo-scale engineering and features` · `Multi-language engineering` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.23866v2) · [📊 Results JSON](../data/results/swe-rebench-v2.json) · [📚 Citations: 58](https://openalex.org/W7133192316) |
-| **Related Benchmarks** | [SWE-bench-Live](swe-bench-live.en.md) · [SWE-bench Pro](swe-bench-pro.en.md) · [Multi-SWE-bench](multi-swe-bench.en.md) · [SWE-bench Multilingual](swe-bench-multilingual.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.23866v2) · [📊 Results JSON](../data/results/swe-rebench-v2.json) · [📚 Citations: 48](https://www.semanticscholar.org/paper/8bff3fa8e598b9d0d48aec015965a0c752327792) |
+| **Related Benchmarks** | [GameSWE](gameswe.en.md) · [SWE-bench-Live](swe-bench-live.en.md) · [SWE-bench Pro](swe-bench-pro.en.md) · [Multi-SWE-bench](multi-swe-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

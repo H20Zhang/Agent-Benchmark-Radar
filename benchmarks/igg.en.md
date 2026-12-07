@@ -18,7 +18,7 @@
 | **Core Focus** | Interactive GUI grounding benchmark of 601 tasks across 16 controllable Playwright environments and 7 visibility-constraint subtypes, isolating target visibility recovery (Scroll, Move, Drag, Wait) prior to final Click grounding. |
 | **Evaluation Facets** | `Web action execution` · `Visual grounding and element localization` · `Environment state verification` · `Dynamic UI and safety robustness` · `Web and live search` · `Multimodal and GUI` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.32536v1) · [💻 Code](https://github.com/kaist-ami/IGG) · [🌐 Project](https://igg-bench.github.io/) · [📊 Results JSON](../data/results/igg.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/ba79050dfc306e7da617b584c83175b798536ed8) |
-| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [VisualWebArena](visualwebarena.en.md) · [Seam](seam.en.md) · [MiniWoB++](miniwob-plus-plus.en.md) |
+| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [GUIOpsBench](guiopsbench.en.md) · [VisualWebArena](visualwebarena.en.md) · [Seam](seam.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

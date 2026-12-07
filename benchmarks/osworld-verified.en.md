@@ -18,7 +18,7 @@
 | **Core Focus** | Audited, AWS-parallelized (50x) upgrade of OSWorld resolving 300+ community-reported task, evaluator, font, timing, and anti-bot defects across 361 verified Ubuntu desktop tasks with an official apples-to-apples public leaderboard. |
 | **Evaluation Facets** | `Desktop OS control` · `Visual grounding and element localization` · `Cross-app workflow` · `Environment state verification` · `Long-horizon UI planning` · `Documents and corpora` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://xlang.ai/blog/osworld-verified) · [💻 Code](https://github.com/xlang-ai/OSWorld) · [🌐 Project](https://os-world.github.io/) · [📊 Results JSON](../data/results/osworld-verified.json) |
-| **Related Benchmarks** | [OSWorld](osworld.en.md) · [OSWorld 2.0](osworld-2.en.md) · [WindowsAgentArena](windowsagentarena.en.md) · [OS-Marathon](os-marathon.en.md) |
+| **Related Benchmarks** | [OSWorld](osworld.en.md) · [OSWorld 2.0](osworld-2.en.md) · [WindowsAgentArena](windowsagentarena.en.md) · [ShellOrScreen](shellorscreen.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

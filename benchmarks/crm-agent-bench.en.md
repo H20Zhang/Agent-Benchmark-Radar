@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-10-23` |
 | **Core Focus** | Salesforce's self-contained benchmark of 555 stateful multi-turn CRM tasks across 9 business domains and 36 capability tags, grading agents via per-task conjunctive executable contracts over actions, arguments, ordering, responses, target states, and negative policy assertions. |
 | **Evaluation Facets** | `Function and API calling` · `Policy and rule compliance` · `Multi-turn user collaboration` · `Enterprise workflows and CRM` · `Tool safety and injection defense` · `Conversation and long histories` · `Databases and tables` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.32004v1) · [💻 Code](https://github.com/salesforce-misc/crm-agent-bench) · [📊 Results JSON](../data/results/crm-agent-bench.json) · [📚 Citations: 3](https://openalex.org/W7223700031) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.32004v1) · [💻 Code](https://github.com/salesforce-misc/crm-agent-bench) · [📊 Results JSON](../data/results/crm-agent-bench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/f56c3a3ddf04fa95d3255b1492d84279f2b2b7e9) |
 | **Related Benchmarks** | [CoworkerBench](coworkerbench.en.md) · [τ-bench](tau-bench.en.md) · [τ-Knowledge](tau-knowledge.en.md) · [τ²-Bench](tau2-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -18,7 +18,7 @@
 | **Core Focus** | Process-centric Windows desktop benchmark of 181 occupation-grounded tasks across 17 productivity apps (77.9% multi-application, L1–L4 including infeasible tasks) using intermediate checkpoint scoring (4.97/task) to expose cross-app failure cascades. |
 | **Evaluation Facets** | `Desktop OS control` · `Cross-app workflow` · `Environment state verification` · `Long-horizon UI planning` · `Documents and corpora` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Executable verification` · `LLM judge` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2604.27776v1) · [💻 Code](https://github.com/HITsz-TMG/WindowsWorld) · [📊 Results JSON](../data/results/windowsworld.json) · [📚 Citations: 9](https://www.semanticscholar.org/paper/1b4ceeae1abfbb14c2f68321389980fca7667e91) |
-| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [MacAgentBench](macagentbench.en.md) · [MyPCBench](mypcbench.en.md) · [OS-Marathon](os-marathon.en.md) |
+| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [MacAgentBench](macagentbench.en.md) · [MyPCBench](mypcbench.en.md) · [ShellOrScreen](shellorscreen.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

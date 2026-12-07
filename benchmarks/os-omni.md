@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-11-25` |
 | **核心考察** | 在统一终态可验证执行框架下横跨 Windows、Linux、macOS、iOS、Android、Web 及跨设备桌面—手机工作流评测通用计算机操控代理，首版涵盖 300 项长程任务与 18 款可控自研 Open 系列应用。 |
 | **评测维度** | `桌面操作系统操控` · `网页交互执行` · `移动端 GUI 操控` · `跨应用工作流` · `环境状态核验` · `长程多步界面规划` · `网页与实时搜索` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `轨迹质量` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.34232v1) · [💻 代码](https://github.com/OS-Copilot/OS-Omni) · [🌐 项目](https://os-copilot.github.io/OS-Omni-Home/) · [📊 结构化结果 JSON](../data/results/os-omni.json) · [📚 引用 0](https://openalex.org/W7240047157) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.34232v1) · [💻 代码](https://github.com/OS-Copilot/OS-Omni) · [🌐 项目](https://os-copilot.github.io/OS-Omni-Home/) · [📊 结构化结果 JSON](../data/results/os-omni.json) · [📚 引用 0](https://www.semanticscholar.org/paper/4812759c622f13d5e16e64ea9a2752aa4e5da54a) |
 | **相关评测** | [OSWorld 2.0](osworld-2.md) · [MyPCBench](mypcbench.md) · [OS-Marathon](os-marathon.md) · [WorkArena++](workarena-plus-plus.md) |
 <!-- BENCHMARK-CARD:END -->
 

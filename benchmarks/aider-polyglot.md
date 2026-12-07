@@ -18,7 +18,7 @@
 | **核心考察** | 从 C++、Go、Java、JavaScript、Python 与 Rust 六种语言的 697 道 Exercism 题中精选最难的 225 题，联合评测两轮测试修复通过率、代码编辑格式遵循与运行成本。 |
 | **评测维度** | `代码生成与算法` · `调试与缺陷修复` · `多语言代码工程` · `代码与研究仓库` · `执行成功` · `效率与成本` · `可执行验证` |
 | **原始资源** | [📄 论文](https://aider.chat/2024/12/21/polyglot.html) · [💻 代码](https://github.com/Aider-AI/polyglot-benchmark) · [🏆 榜单](https://aider.chat/docs/leaderboards/) · [📊 结构化结果 JSON](../data/results/aider-polyglot.json) |
-| **相关评测** | [Multi-SWE-bench](multi-swe-bench.md) · [LiveCodeBench](livecodebench.md) · [SWE-bench Multilingual](swe-bench-multilingual.md) · [E2E-SWE](e2e-swe.md) |
+| **相关评测** | [MedSWE-Bench](medswe-bench.md) · [NL2Repo-Pro](nl2repo-pro.md) · [SWE-GPU-Bench](swe-gpu-bench.md) · [Multi-SWE-bench](multi-swe-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

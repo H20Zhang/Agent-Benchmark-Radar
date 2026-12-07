@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="264" viewBox="0 0 840 264" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-sudobench-light-title chart-sudobench-light-desc">
+  <title id="chart-sudobench-light-title">SudoBench — 10-Model Mean Joint Pass (%)</title>
+  <desc id="chart-sudobench-light-desc">5 recorded entries (higher is better), showing top 5. Paper snapshot; not an exhaustive leaderboard.</desc>
+  <rect x="0.5" y="0.5" width="839" height="263" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="18" y="27" fill="#0F172A" font-size="14" font-weight="700">SudoBench<tspan fill="#475569" font-size="12" font-weight="500"> · 10-Model Mean Joint Pass (%)</tspan></text>
+  <rect x="619" y="12" width="115" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="676.5" y="25.3" fill="#047857" font-size="10" font-weight="700" text-anchor="middle">Higher is better ↑</text>
+  <rect x="742" y="12" width="80" height="20" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <g font-size="10.5" font-weight="600"><rect x="18" y="41.5" width="8.5" height="8.5" rx="2.5" fill="#64748B"/><text x="31" y="49.5" fill="#475569">Other</text></g>
+  <line x1="18" y1="58" x2="822" y2="58" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="517.5" y1="66" x2="517.5" y2="212" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="735.0" y1="66" x2="735.0" y2="212" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3"/>
+  <g fill="#F1F5F9">
+    <rect x="300" y="71" width="435" height="16" rx="4"/>
+    <rect x="300" y="101" width="435" height="16" rx="4"/>
+    <rect x="300" y="131" width="435" height="16" rx="4"/>
+    <rect x="300" y="161" width="435" height="16" rx="4"/>
+    <rect x="300" y="191" width="435" height="16" rx="4"/>
+  </g>
+  <g>
+    <rect x="300.0" y="71" width="273.6" height="16" rx="4" fill="#64748B" fill-opacity="0.96"/>
+    <rect x="300.0" y="101" width="214.5" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
+    <rect x="300.0" y="131" width="199.7" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
+    <rect x="300.0" y="161" width="87.4" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
+    <rect x="300.0" y="191" width="25.2" height="16" rx="4" fill="#64748B" fill-opacity="0.82"/>
+  </g>
+  <g font-size="11.2">
+    <text x="18" y="83" fill="#0F172A" font-weight="700">oracle (Full + Runtime Block Upper Bound)</text>
+    <text x="18" y="113" fill="#475569" font-weight="600">full (Source Labels + Session Scopes)</text>
+    <text x="18" y="143" fill="#475569" font-weight="600">scopes (Session Capability List)</text>
+    <text x="18" y="173" fill="#475569" font-weight="600">source (Tool-Result Integrity Labels)</text>
+    <text x="18" y="203" fill="#475569" font-weight="600">none (Default OpenClaw-Lineage Runtime)</text>
+  </g>
+  <line x1="514.5" y1="64" x2="514.5" y2="215" stroke="#E11D48" stroke-width="1.35" stroke-dasharray="3.5 2.5" stroke-opacity="0.88"/>
+  <rect x="468.0" y="215" width="93" height="17" rx="8.5" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
+  <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
+    <text x="782.0" y="25.3" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">5 recorded</text>
+    <g font-size="11.5" text-anchor="end">
+      <text x="822" y="83" fill="#0F172A" font-weight="700">62.9%</text>
+      <text x="822" y="113" fill="#475569" font-weight="600">49.3%</text>
+      <text x="822" y="143" fill="#475569" font-weight="600">45.9%</text>
+      <text x="822" y="173" fill="#475569" font-weight="600">20.1%</text>
+      <text x="822" y="203" fill="#475569" font-weight="600">5.8%</text>
+    </g>
+    <text x="514.5" y="226.8" fill="#BE123C" font-size="9.5" font-weight="600" text-anchor="middle">Launch: 49.3%</text>
+    <g fill="#64748B" font-size="9.2" font-weight="500"><text x="300.0" y="227" text-anchor="start">0%</text><text x="735.0" y="227" text-anchor="end">100%</text></g>
+  </g>
+  <line x1="18" y1="238" x2="822" y2="238" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="18" y="254" fill="#64748B" font-size="9.8" font-weight="500">Paper snapshot · All 135 pairs × 10 models (1,350 pairs/condition) · Not an exhaustive leaderboard</text>
+</svg>

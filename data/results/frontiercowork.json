@@ -1,10 +1,10 @@
 {
   "benchmark_id": "frontiercowork",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2027-01-02",
+  "next_sota_check_at": "2027-01-06",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 FrontierCowork 原文表 2（全部 120 项任务六大领域等权均分，0–100，最高推理强度单次运行）；注意 GPT-6.2 Astra 使用 Codex 框架而其余九模型使用 Claude Code，属系统级对比。",

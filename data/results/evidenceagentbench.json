@@ -1,0 +1,247 @@
+{
+  "benchmark_id": "evidenceagentbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 EvidenceAgentBench v0.9 原文表 4（开放检索条件：65 题 × 3 次采样 = 780 次运行）与表 6（洁净室条件：40 题 × 1 次运行，屏蔽目标 Cochrane 系统综述且按综述检索日期截断 PubMed/Europe PMC）。所有 4 款本地开源智能体共享 Inspect ReAct 40 消息预算、PubMed/Europe PMC 三工具及本地 gemma4:31b 逐条裁判 + 确定性伪造引用检测（p1 = −6）；注意 v0.9 使用作者起草的 draft-0 评分细则，盲审医师验证计划于 v1.0 发布，且未评测闭源 API 模型。",
+    "en": "Extracted from EvidenceAgentBench v0.9 Table 4 (Open condition: 65 items × 3 rollouts = 780 rollouts) and Table 6 (Clean-room condition: 40 items × 1 rollout with the target Cochrane review blocked and PubMed/Europe PMC date-clamped to the review's search date). All 4 local open-weight agents share the Inspect ReAct 40-message harness, 3 literature-search tools, local gemma4:31b per-criterion judge, and deterministic harness fabricated-citation check (p1 = −6); v0.9 uses author-drafted draft-0 rubrics pending v1.0 physician validation and evaluates no proprietary API models."
+  },
+  "tracks": [
+    {
+      "track_id": "table4-open-mean-rubric-score",
+      "primary": true,
+      "label": {
+        "zh": "主表 4 · 开放检索条件 65 题平均评分 (0–1)",
+        "en": "Main Table 4 · Open Condition 65-Item Mean Rubric Score (0–1)"
+      },
+      "task": "Search live PubMed and Europe PMC to answer post-cutoff clinical PICO questions and reproduce a recent Cochrane systematic review's direction, estimate, GRADE certainty, wording calibration, and harms.",
+      "split": "All 65 PICO items (50 July–Oct 2026 Cochrane reviews) × 3 rollouts = 780 rollouts (draft-0 rubrics, gemma4:31b judge; Table 4)",
+      "protocol_version": "arXiv:2611.37125v1-v0.9 · Table 4 (Open condition, 65 items × 3 rollouts)",
+      "metric": {
+        "id": "mean-rubric-score",
+        "family": "judge-score",
+        "label": "Mean Rubric Score",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 4（开放条件，65 题 × 3 次运行 = 780 次运行）：4 款本地 Ollama 开源模型共享 64K 上下文、40 消息上限、PubMed/Europe PMC 三检索工具、draft-0 细则（10–12 正分与最高 −6 伪造引用惩罚）及 gemma4:31b (NVFP4, T=0) 裁判；任意两模型配对差均低于 0.07 最小可检出差异（MDD），原文明确不对开放均值排序。",
+        "en": "Table 4 (Open condition, 65 items × 3 rollouts = 780 rollouts): 4 local Ollama open-weight agents sharing a 64K context window, 40-message cap, 3 PubMed/Europe PMC tools, draft-0 rubrics (10–12 positive points plus penalties up to −6 for fabricated citations), and gemma4:31b (NVFP4, T=0) judge; no agent pair exceeds the 0.07 minimal detectable difference (MDD)."
+      },
+      "comparability_notes": {
+        "zh": "在开放条件下 639/769 次作答直接检索并阅读了目标 Cochrane 综述（均分 0.930 vs. 未检出综述 0.663），真正考验一手文献综合能力的洁净室条件请见独立非主轨道 Table 6。",
+        "en": "In the Open condition, 639/769 answered rollouts located and read the target Cochrane review directly (mean 0.930 vs. 0.663 when never retrieved); see the Clean-room track (Table 6) for primary-trial synthesis without the review."
+      },
+      "entries": [
+        {
+          "id": "eab-open-muse-glimmer",
+          "method": "Inspect ReAct · muse-glimmer",
+          "model": "Muse Glimmer 30B (Q4_K_M)",
+          "score": 0.895,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37125v1",
+          "source_locator": "Table 4",
+          "model_id": "muse-glimmer-30b",
+          "method_name": "Inspect ReAct · muse-glimmer",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "eab-open-nemotron-3-5-super",
+          "method": "Inspect ReAct · nemotron-3.5-super",
+          "model": "Nemotron 3.5 Super (120B NVFP4)",
+          "score": 0.888,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37125v1",
+          "source_locator": "Table 4",
+          "model_id": "nemotron-3-5-super-120b",
+          "method_name": "Inspect ReAct",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "eab-open-qwen3-8",
+          "method": "Inspect ReAct · qwen3.8",
+          "model": "Qwen3.8-27B (bf16)",
+          "score": 0.876,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37125v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Inspect ReAct · qwen3.8",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "eab-open-ornith-1-5",
+          "method": "Inspect ReAct · ornith-1.5",
+          "model": "Ornith-1.5-35B (Q4_K_M)",
+          "score": 0.839,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37125v1",
+          "source_locator": "Table 4",
+          "model_id": "ornith-1-5-35b",
+          "method_name": "Inspect ReAct",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table6-cleanroom-mean-rubric-score",
+      "primary": false,
+      "label": {
+        "zh": "表 6 辅轨 · 洁净室条件 40 题平均评分 (0–1)",
+        "en": "Table 6 Secondary · Clean-Room Condition 40-Item Mean Rubric Score (0–1)"
+      },
+      "task": "Synthesize clinical evidence from pre-review primary literature when the Cochrane review's PMID/DOI and Cochrane Database of Systematic Reviews are hidden and search is clamped to the review's search date.",
+      "split": "40 stratified Clean-room items × 1 rollout per agent (40-message cap; Table 6)",
+      "protocol_version": "arXiv:2611.37125v1-v0.9 · Table 6 (Clean-room condition, 40 items)",
+      "metric": {
+        "id": "mean-rubric-score",
+        "family": "judge-score",
+        "label": "Mean Rubric Score",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 6（洁净室条件，40 题 × 1 次运行）：工具限定在综述检索截止日之前，封禁目标综述 PMID/DOI 并隐藏 Cochrane Database of Systematic Reviews；未提交作答计 0 分（各模型触及 40 消息上限 1–20 次）。",
+        "en": "Table 6 (Clean-room condition, 40 items × 1 rollout): search date-clamped to each review's search date with review PMID/DOI blocked and Cochrane Database hidden; unsubmitted rollouts score 0 (agents hit the 40-message cap 1–20 times)."
+      },
+      "entries": [
+        {
+          "id": "eab-cleanroom-muse-glimmer",
+          "method": "Inspect ReAct (Clean-room) · muse-glimmer",
+          "model": "Muse Glimmer 30B (Q4_K_M)",
+          "score": 0.432,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37125v1",
+          "source_locator": "Table 6",
+          "model_id": "muse-glimmer-30b",
+          "method_name": "Inspect ReAct (Clean-room) · muse-glimmer",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "eab-cleanroom-nemotron-3-5-super",
+          "method": "Inspect ReAct (Clean-room) · nemotron-3.5-super",
+          "model": "Nemotron 3.5 Super (120B NVFP4)",
+          "score": 0.57,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37125v1",
+          "source_locator": "Table 6",
+          "model_id": "nemotron-3-5-super-120b",
+          "method_name": "Inspect ReAct (Clean-room)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "eab-cleanroom-qwen3-8",
+          "method": "Inspect ReAct (Clean-room) · qwen3.8",
+          "model": "Qwen3.8-27B (bf16)",
+          "score": 0.434,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37125v1",
+          "source_locator": "Table 6",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Inspect ReAct (Clean-room) · qwen3.8",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "eab-cleanroom-ornith-1-5",
+          "method": "Inspect ReAct (Clean-room) · ornith-1.5",
+          "model": "Ornith-1.5-35B (Q4_K_M)",
+          "score": 0.32,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37125v1",
+          "source_locator": "Table 6",
+          "model_id": "ornith-1-5-35b",
+          "method_name": "Inspect ReAct (Clean-room)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-open-pass3-reliability",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · 开放条件三次采样稳定性 pass^3 (≥0.6)",
+        "en": "Table 4 Secondary · Open Condition 3-Rollout Reliability pass^3 (≥0.6)"
+      },
+      "task": "Share of 65 clinical items on which all three independent rollouts score at least 0.6.",
+      "split": "All 65 items × 3 rollouts (Table 4)",
+      "protocol_version": "arXiv:2611.37125v1-v0.9 · Table 4 (Open pass^3)",
+      "metric": {
+        "id": "pass3",
+        "family": "pass-rate",
+        "label": "pass^3 (≥0.6)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 4（开放条件，65 题 × 3 次采样）：统计三次独立运行得分均 ≥ 0.6 的题目占比，揭示均值相近模型在可靠性上的显著分化（0.71–0.89）。",
+        "en": "Table 4 (Open condition, 65 items × 3 rollouts): fraction of items whose all three rollouts reach ≥ 0.6, exposing wider reliability separation (0.71–0.89) than mean scores."
+      },
+      "entries": [
+        {
+          "id": "eab-pass3-muse-glimmer",
+          "method": "Inspect ReAct · muse-glimmer",
+          "model": "Muse Glimmer 30B (Q4_K_M)",
+          "score": 0.83,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37125v1",
+          "source_locator": "Table 4",
+          "model_id": "muse-glimmer-30b",
+          "method_name": "Inspect ReAct · muse-glimmer",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "eab-pass3-nemotron-3-5-super",
+          "method": "Inspect ReAct · nemotron-3.5-super",
+          "model": "Nemotron 3.5 Super (120B NVFP4)",
+          "score": 0.89,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37125v1",
+          "source_locator": "Table 4",
+          "model_id": "nemotron-3-5-super-120b",
+          "method_name": "Inspect ReAct",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "eab-pass3-qwen3-8",
+          "method": "Inspect ReAct · qwen3.8",
+          "model": "Qwen3.8-27B (bf16)",
+          "score": 0.8,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37125v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Inspect ReAct · qwen3.8",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "eab-pass3-ornith-1-5",
+          "method": "Inspect ReAct · ornith-1.5",
+          "model": "Ornith-1.5-35B (Q4_K_M)",
+          "score": 0.71,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.37125v1",
+          "source_locator": "Table 4",
+          "model_id": "ornith-1-5-35b",
+          "method_name": "Inspect ReAct",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

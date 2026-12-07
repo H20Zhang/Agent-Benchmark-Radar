@@ -16,7 +16,7 @@
 | --- | --- |
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-10-26` |
 | **核心考察** | 将正确记忆是否适合当前科学决策变成可执行测试；编译状态的收益不等于图结构或长程记忆普遍更优。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.34767v1) · [💻 代码](https://github.com/SciValidityBench/SciValidityBench) · [📊 结构化结果 JSON](../data/results/scivaliditybench.json) · [📚 引用 0](https://openalex.org/W7224138020) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.34767v1) · [💻 代码](https://github.com/SciValidityBench/SciValidityBench) · [📊 结构化结果 JSON](../data/results/scivaliditybench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/7db4eaf212a55a51ddfe7ed2d4bdfa56e00ec4f8) |
 | **相关评测** | [LoCoMo](locomo.md) · [LongMemEval](longmemeval.md) · [MemoryAgentBench](memoryagentbench.md) · [MPBench](mpbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

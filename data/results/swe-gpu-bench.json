@@ -1,0 +1,347 @@
+{
+  "benchmark_id": "swe-gpu-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 SWE-GPU-Bench 原文表 2（arXiv:2611.41278v1，30 个 GPU 开源仓库 417 项真实 PR 维护任务，NVIDIA A100/H100 单卡 pass@1）。主轨道记录交互式 Agent 设定的测试解决率 Test (%)（GPT 用 Codex CLI，开源用 OpenCode；附录 B.1 注明早期已下线模型使用有效保留子集分母）；辅助轨道记录单轮金文件直给 Oracle 设定 Test (%)。",
+    "en": "Extracted verbatim from SWE-GPU-Bench Table 2 (arXiv:2611.41278v1, 417 PR maintenance tasks across 30 GPU OSS repos on NVIDIA A100/H100, pass@1). Primary track records interactive Agent Test resolution rate (%) (Codex CLI for GPT, OpenCode for open-weight; Appendix B.1 notes earlier deprecated endpoints use retained valid subsets); secondary track records single-pass Oracle Test (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "swe-gpu-agent-test-pass1",
+      "primary": true,
+      "label": {
+        "zh": "交互式 Agent GPU 仓库解决率 · Test Pass@1 (%)",
+        "en": "Interactive Agent GPU Repo Resolution · Test Pass@1 (%)"
+      },
+      "task": "Resolve real-world multi-language GPU repository maintenance PRs (CUDA/C++/Python/CMake/Bazel) passing native compilation and GPU test suites.",
+      "split": "General GPU repo maintenance set (Agent pass@1 on A100/H100)",
+      "protocol_version": "arXiv:2611.41278v1 · Table 2 (Agent Test %)",
+      "metric": {
+        "id": "test-pass-at-1",
+        "family": "pass-rate",
+        "label": "Test (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：单卡 A100/H100 预配置容器、交互式 Agent pass@1（Codex CLI / OpenCode）测试解决率 Test (%)。",
+        "en": "Table 2: Interactive Agent Test resolution rate (%) on pre-configured A100/H100 containers (Codex CLI / OpenCode, pass@1)."
+      },
+      "entries": [
+        {
+          "id": "codex-cli-gpt-6-astra",
+          "method": "Codex CLI",
+          "model": "GPT-6 Astra",
+          "score": 58.3,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Agent Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex CLI"
+        },
+        {
+          "id": "codex-cli-gpt-6-1-sol",
+          "method": "Codex CLI",
+          "model": "GPT-6.1 Sol",
+          "score": 58.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Agent Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex CLI"
+        },
+        {
+          "id": "codex-cli-gpt-5-6-sol",
+          "method": "Codex CLI",
+          "model": "GPT-5.6 Sol",
+          "score": 56.7,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Agent Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex CLI"
+        },
+        {
+          "id": "opencode-deepseek-v4-1-flash",
+          "method": "OpenCode",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 55.3,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Agent Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "codex-cli-gpt-5-5",
+          "method": "Codex CLI",
+          "model": "GPT-5.5",
+          "score": 48.9,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Agent Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "Codex CLI"
+        },
+        {
+          "id": "opencode-deepseek-v4-pro",
+          "method": "OpenCode",
+          "model": "DeepSeek-V4-Pro",
+          "score": 43.3,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Agent Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "codex-cli-gpt-5-codex",
+          "method": "Codex CLI",
+          "model": "GPT-5-Codex",
+          "score": 33.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Agent Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-codex",
+          "method_name": "Codex CLI"
+        },
+        {
+          "id": "codex-cli-gpt-5-1-codex",
+          "method": "Codex CLI",
+          "model": "GPT-5.1-Codex",
+          "score": 33.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Agent Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-1-codex",
+          "method_name": "Codex CLI"
+        },
+        {
+          "id": "codex-cli-gpt-5-mini",
+          "method": "Codex CLI",
+          "model": "GPT-5 mini",
+          "score": 30.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Agent Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-mini",
+          "method_name": "Codex CLI"
+        },
+        {
+          "id": "opencode-deepseek-v3-1",
+          "method": "OpenCode",
+          "model": "DeepSeek-V3.1",
+          "score": 29.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Agent Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3-1",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "opencode-kimi-k2-5",
+          "method": "OpenCode",
+          "model": "Kimi K2.5",
+          "score": 27.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Agent Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-5",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "opencode-deepseek-v3-2",
+          "method": "OpenCode",
+          "model": "DeepSeek-V3.2",
+          "score": 26.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Agent Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3-2",
+          "method_name": "OpenCode"
+        },
+        {
+          "id": "opencode-deepseek-v4-flash",
+          "method": "OpenCode",
+          "model": "DeepSeek-V4-Flash",
+          "score": 26.3,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Agent Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "OpenCode"
+        }
+      ]
+    },
+    {
+      "track_id": "swe-gpu-oracle-test-pass1",
+      "primary": false,
+      "label": {
+        "zh": "单轮金文件直给解决率 · Oracle Test (%)",
+        "en": "Single-Pass Oracle File Resolution · Oracle Test (%)"
+      },
+      "task": "Generate single-pass search-and-replace patches given the exact gold-modified non-test files without build or test execution feedback.",
+      "split": "General GPU repo maintenance set (Oracle single-pass)",
+      "protocol_version": "arXiv:2611.41278v1 · Table 2 (Oracle Test %)",
+      "metric": {
+        "id": "oracle-test-pass-at-1",
+        "family": "pass-rate",
+        "label": "Oracle Test (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：提供金补丁修改文件的单轮 Oracle 设定测试解决率 Test (%)。",
+        "en": "Table 2: Single-pass Oracle Test resolution rate (%) with gold-modified files supplied."
+      },
+      "entries": [
+        {
+          "id": "oracle-gpt-6-astra",
+          "method": "Oracle (single-pass)",
+          "model": "GPT-6 Astra",
+          "score": 49.2,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Oracle Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "Oracle (single-pass)"
+        },
+        {
+          "id": "oracle-gpt-6-1-sol",
+          "method": "Oracle (single-pass)",
+          "model": "GPT-6.1 Sol",
+          "score": 47.6,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Oracle Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Oracle (single-pass)"
+        },
+        {
+          "id": "oracle-gpt-5-6-sol",
+          "method": "Oracle (single-pass)",
+          "model": "GPT-5.6 Sol",
+          "score": 38.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Oracle Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Oracle (single-pass)"
+        },
+        {
+          "id": "oracle-gpt-5-2",
+          "method": "Oracle (single-pass)",
+          "model": "GPT-5.2",
+          "score": 26.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Oracle Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Oracle (single-pass)"
+        },
+        {
+          "id": "oracle-deepseek-v4-1-flash",
+          "method": "Oracle (single-pass)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 24.3,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Oracle Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Oracle (single-pass)"
+        },
+        {
+          "id": "oracle-deepseek-v4-pro",
+          "method": "Oracle (single-pass)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 21.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Oracle Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Oracle (single-pass)"
+        },
+        {
+          "id": "oracle-claude-sonnet-4",
+          "method": "Oracle (single-pass)",
+          "model": "Claude Sonnet 4",
+          "score": 20.8,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Oracle Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4",
+          "method_name": "Oracle (single-pass)"
+        },
+        {
+          "id": "oracle-gpt-5-codex",
+          "method": "Oracle (single-pass)",
+          "model": "GPT-5-Codex",
+          "score": 20.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Oracle Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-codex",
+          "method_name": "Oracle (single-pass)"
+        },
+        {
+          "id": "oracle-glm-5",
+          "method": "Oracle (single-pass)",
+          "model": "GLM-5",
+          "score": 17.2,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Oracle Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5",
+          "method_name": "Oracle (single-pass)"
+        },
+        {
+          "id": "oracle-kimi-k2-5",
+          "method": "Oracle (single-pass)",
+          "model": "Kimi K2.5",
+          "score": 14.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2611.41278v1",
+          "source_locator": "Table 2 (Oracle Test %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-5",
+          "method_name": "Oracle (single-pass)"
+        }
+      ]
+    }
+  ]
+}

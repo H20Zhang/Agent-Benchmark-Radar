@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-08-10†` |
 | **Core Focus** | Evaluates whether analytics agents return business-correct answers and appropriately clarify, abstain, or refuse under semantic ambiguity, unanswerability, schema drift, and adversarial prompts. |
 | **Evaluation Facets** | `Text-to-SQL` · `End-to-end analytics` · `Data understanding and exploration` · `Data engineering and warehouses` · `Business semantics and delivery` · `Databases and tables` · `Multimodal and GUI` · `Answer quality` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.09254) · [💻 Code](https://github.com/k-w-lee/query_proof) · [📊 Results JSON](../data/results/warehouse-reliability-bench.json) · [📚 Citations: 2](https://openalex.org/W7202212178) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.09254) · [💻 Code](https://github.com/k-w-lee/query_proof) · [📊 Results JSON](../data/results/warehouse-reliability-bench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/8fa93945e0db5cce9a187f6a902f98708833ad7a) |
 | **Related Benchmarks** | [Spider 2.0](spider-2.en.md) · [DataSpace](dataspace.en.md) · [Spider](spider.en.md) · [DSAgentBench](dsagentbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

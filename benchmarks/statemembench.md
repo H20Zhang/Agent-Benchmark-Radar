@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-20` |
 | **核心考察** | 多会话状态修订中，能否区分当前与已被取代的状态、更新依赖，并避免沿用过期信息。 |
 | **评测维度** | `长期召回` · `状态更新` · `对话与长期历史` · `回答质量` · `检索质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.19652) · [📊 结构化结果 JSON](../data/results/statemembench.json) · [📚 引用 16](https://openalex.org/W7203859371) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.19652) · [📊 结构化结果 JSON](../data/results/statemembench.json) · [📚 引用 12](https://www.semanticscholar.org/paper/98c0706a65d781a3b7b726811151d0176e1cefb6) |
 | **相关评测** | [LongMemEval](longmemeval.md) · [membench (staleness)](membench-staleness.md) · [HEAMS](heams.md) · [OmniMemBench](omnimembench.md) |
 <!-- BENCHMARK-CARD:END -->
 

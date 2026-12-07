@@ -1,0 +1,335 @@
+{
+  "benchmark_id": "echomem",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 EchoMem 原文表 2（1,006 题主评测集，历史 ≤100K 词元）：主轨道记录端到端动态细则得分 E2E（0–100），辅轨记录有效投递率 EDR（%）；11 套记忆系统共享 DeepSeek-V4.1-Flash 与 Qwen3-Embedding-8B 及 10 条/2,048 词元投递上限，GT 参考上限（E2E=76.1）未混入系统排名。",
+    "en": "Extracted from EchoMem Table 2 (1,006-instance main set, histories <=100K tokens): primary track records end-to-end dynamic rubric score E2E (0–100) and secondary track records Effective Delivery Rate EDR (%); all 11 systems share DeepSeek-V4.1-Flash, Qwen3-Embedding-8B, and a 10-item / 2,048-token delivery cap, excluding the GT reference ceiling (E2E=76.1) from system rankings."
+  },
+  "tracks": [
+    {
+      "track_id": "e2e-rubric-score-table2",
+      "primary": true,
+      "label": {
+        "zh": "主表 2 · 端到端动态细则得分 E2E (0–100)",
+        "en": "Main Table 2 · End-to-End Dynamic Rubric Score E2E (0–100)"
+      },
+      "task": "Implicit-association memory personalization across 9 regulatory-focus subtypes in long-term multi-session conversations.",
+      "split": "1,006-instance main evaluation set (histories <=100K tokens; Table 2)",
+      "protocol_version": "arXiv:2612.05380v1 · Table 2 (DeepSeek-V4.1-Flash, Qwen3-Embedding-8B, cap 10 items / 2,048 tokens)",
+      "metric": {
+        "id": "e2e-score",
+        "family": "accuracy",
+        "label": "E2E Score",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：EchoMem 1,006 题主评测集（对话历史最高 100K 词元），11 套记忆系统与 GT 参考共享 DeepSeek-V4.1-Flash（记忆操作、回答与主裁判）及 Qwen3-Embedding-8B，每次投递上限 10 条与 2,048 词元；BHR、EDR、UR 为百分比，E2E 为 0–100 动态细则得分。",
+        "en": "Table 2: EchoMem 1,006-instance main evaluation set (conversation histories up to 100K tokens); all 11 memory systems and GT reference share DeepSeek-V4.1-Flash (memory operations, response generation, primary judge) and Qwen3-Embedding-8B with a delivery cap of 10 items and 2,048 tokens; BHR, EDR, and UR are percentages and E2E is on a 0–100 dynamic rubric scale."
+      },
+      "entries": [
+        {
+          "id": "echomem-e2e-personamem-v2",
+          "method": "PersonaMem-v2",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 58.5,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "PersonaMem-v2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-e2e-tdb-am",
+          "method": "TDB-AM",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 54.2,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "TDB-AM",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-e2e-infini",
+          "method": "Infini",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 54.1,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Infini",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-e2e-raptor",
+          "method": "RAPTOR",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 48.4,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "RAPTOR",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-e2e-mem0",
+          "method": "Mem0",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 46.6,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-e2e-lychee-v2",
+          "method": "Lychee-v2",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 45.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Lychee-v2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-e2e-mem0-g",
+          "method": "Mem0^g",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 44.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Mem0^g",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-e2e-simgraph",
+          "method": "SimGraph",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 42.9,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "SimGraph",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-e2e-hypermem",
+          "method": "HyperMem",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 41.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "HyperMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-e2e-descgraph",
+          "method": "DescGraph",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 41.6,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DescGraph",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-e2e-vanilla-rag",
+          "method": "Vanilla RAG",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 41.0,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Vanilla RAG",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "edr-delivery-rate-table2",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 有效投递率 EDR (%)",
+        "en": "Table 2 Secondary · Effective Delivery Rate EDR (%)"
+      },
+      "task": "Share of target implicit memories successfully delivered within the 10-item / 2,048-token context budget.",
+      "split": "1,006-instance main evaluation set (Table 2)",
+      "protocol_version": "arXiv:2612.05380v1 · Table 2 (EDR)",
+      "metric": {
+        "id": "edr",
+        "family": "recall",
+        "label": "Effective Delivery Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：EchoMem 1,006 题主评测集（对话历史最高 100K 词元），11 套记忆系统与 GT 参考共享 DeepSeek-V4.1-Flash（记忆操作、回答与主裁判）及 Qwen3-Embedding-8B，每次投递上限 10 条与 2,048 词元；BHR、EDR、UR 为百分比，E2E 为 0–100 动态细则得分。",
+        "en": "Table 2: EchoMem 1,006-instance main evaluation set (conversation histories up to 100K tokens); all 11 memory systems and GT reference share DeepSeek-V4.1-Flash (memory operations, response generation, primary judge) and Qwen3-Embedding-8B with a delivery cap of 10 items and 2,048 tokens; BHR, EDR, and UR are percentages and E2E is on a 0–100 dynamic rubric scale."
+      },
+      "entries": [
+        {
+          "id": "echomem-edr-personamem-v2",
+          "method": "PersonaMem-v2",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 78.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "PersonaMem-v2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-edr-infini",
+          "method": "Infini",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 68.7,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Infini",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-edr-tdb-am",
+          "method": "TDB-AM",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 61.7,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "TDB-AM",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-edr-raptor",
+          "method": "RAPTOR",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 52.9,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "RAPTOR",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-edr-lychee-v2",
+          "method": "Lychee-v2",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 52.6,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Lychee-v2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-edr-mem0",
+          "method": "Mem0",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 52.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-edr-mem0-g",
+          "method": "Mem0^g",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 50.0,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Mem0^g",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-edr-descgraph",
+          "method": "DescGraph",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 44.2,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DescGraph",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-edr-simgraph",
+          "method": "SimGraph",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 41.7,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "SimGraph",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-edr-hypermem",
+          "method": "HyperMem",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 39.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "HyperMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "echomem-edr-vanilla-rag",
+          "method": "Vanilla RAG",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 34.2,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05380v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Vanilla RAG",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

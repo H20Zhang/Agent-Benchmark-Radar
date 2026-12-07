@@ -1,0 +1,387 @@
+{
+  "benchmark_id": "camact",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "主轨道提取自 CamAct 表 2（400 任务，统一 DeepSeek-V4.1-Flash 骨干与 Qwen3.8-27B 模拟器/裁判下的 Pass Rate %），辅轨分列同表 Step Reward (/100) 与表 4 跨骨干（GPT-6.1-Terra / Claude-5-Sonnet）Pass Rate (%)，避免不同模型骨干混排。",
+    "en": "Primary track extracted from CamAct Table 2 (Pass Rate % on 400 tasks sharing DeepSeek-V4.1-Flash backbone and Qwen3.8-27B simulator/judge); secondary tracks separate Table 2 Step Reward (/100) and Table 4 cross-backbone Pass Rate (GPT-6.1-Terra / Claude-5-Sonnet)."
+  },
+  "tracks": [
+    {
+      "track_id": "pass-rate-deepseek-v4-1-flash-table2",
+      "primary": true,
+      "label": {
+        "zh": "主表 2 · 统一骨干 Pass Rate (%)",
+        "en": "Main Table 2 · Shared-Backbone Pass Rate (%)"
+      },
+      "task": "Personal photo-album visual memory retrieval, preference tracking, and end-to-end application execution.",
+      "split": "Full CamAct (400 tasks across 20 users and 15,606 photos; Table 2)",
+      "protocol_version": "arXiv:2612.05205v1 · Table 2 (DeepSeek-V4.1-Flash agent, Qwen3.8-27B temp-0 simulator/judge)",
+      "metric": {
+        "id": "pass-rate",
+        "family": "task-success",
+        "label": "Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：CamAct 全集 400 项个人相册行动任务（20 位用户、15,606 张照片；134 单轮 / 133 历史依赖 / 133 多轮），全部方法共享 DeepSeek-V4.1-Flash 智能体骨干、Qwen3.8-27B（温度 0）用户模拟器与语义裁判，以及 50 步/10 次回复/30 分钟预算。",
+        "en": "Table 2: Full CamAct 400 personal photo-album action tasks (20 users, 15,606 photos; 134 Single-Turn, 133 History-Dependent, 133 Multi-Turn); all methods share DeepSeek-V4.1-Flash as agent backbone, Qwen3.8-27B (temperature 0) as user simulator and semantic judge, and a 50-step / 10-reply / 30-minute budget."
+      },
+      "entries": [
+        {
+          "id": "camact-pr-camact-clar",
+          "method": "CAMACT-CLAR",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 69.25,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "CAMACT-CLAR",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-pr-codex",
+          "method": "Codex",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 58.5,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-pr-camroll",
+          "method": "CamRoll",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 52.25,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "CamRoll",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-pr-mem0",
+          "method": "Mem0",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 48.75,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-pr-lightmem",
+          "method": "LightMem",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 46.75,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "LightMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-pr-openclaw",
+          "method": "OpenClaw",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 42.5,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OpenClaw",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-pr-hipporag2",
+          "method": "HippoRAG2",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 40.25,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "HippoRAG2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-pr-deepseek-hermes",
+          "method": "Deepseek Hermes",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 34.5,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Deepseek Hermes",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-pr-claude-code",
+          "method": "Claude Code",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 32.5,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-pr-self-rag",
+          "method": "Self-RAG",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 27.75,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Self-RAG",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "step-reward-deepseek-v4-1-flash-table2",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 统一骨干 Step Reward (/100)",
+        "en": "Table 2 Secondary · Shared-Backbone Step Reward (/100)"
+      },
+      "task": "Weighted rubric credit across 2,424 deterministic and semantic checks on 400 personal album tasks.",
+      "split": "Full CamAct (400 tasks; Table 2)",
+      "protocol_version": "arXiv:2612.05205v1 · Table 2 (Step Reward)",
+      "metric": {
+        "id": "step-reward",
+        "family": "accuracy",
+        "label": "Step Reward (/100)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：CamAct 全集 400 项个人相册行动任务（20 位用户、15,606 张照片；134 单轮 / 133 历史依赖 / 133 多轮），全部方法共享 DeepSeek-V4.1-Flash 智能体骨干、Qwen3.8-27B（温度 0）用户模拟器与语义裁判，以及 50 步/10 次回复/30 分钟预算。",
+        "en": "Table 2: Full CamAct 400 personal photo-album action tasks (20 users, 15,606 photos; 134 Single-Turn, 133 History-Dependent, 133 Multi-Turn); all methods share DeepSeek-V4.1-Flash as agent backbone, Qwen3.8-27B (temperature 0) as user simulator and semantic judge, and a 50-step / 10-reply / 30-minute budget."
+      },
+      "entries": [
+        {
+          "id": "camact-sr-camact-clar",
+          "method": "CAMACT-CLAR",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 87.32,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "CAMACT-CLAR",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-sr-camroll",
+          "method": "CamRoll",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 78.53,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "CamRoll",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-sr-codex",
+          "method": "Codex",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 68.43,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-sr-mem0",
+          "method": "Mem0",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 64.76,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-sr-lightmem",
+          "method": "LightMem",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 61.19,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "LightMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-sr-hipporag2",
+          "method": "HippoRAG2",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 58.92,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "HippoRAG2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-sr-openclaw",
+          "method": "OpenClaw",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 56.24,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OpenClaw",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-sr-claude-code",
+          "method": "Claude Code",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 47.03,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-sr-deepseek-hermes",
+          "method": "Deepseek Hermes",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 41.64,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Deepseek Hermes",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-sr-self-rag",
+          "method": "Self-RAG",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 39.88,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Self-RAG",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "cross-model-pass-rate-table4",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · 跨骨干 Pass Rate (%)",
+        "en": "Table 4 Secondary · Cross-Backbone Pass Rate (%)"
+      },
+      "task": "Cross-backbone harness generalization on all 400 CamAct tasks.",
+      "split": "Full CamAct (400 tasks; Table 4)",
+      "protocol_version": "arXiv:2612.05205v1 · Table 4 (GPT-6.1-Terra & Claude-5-Sonnet)",
+      "metric": {
+        "id": "pass-rate",
+        "family": "task-success",
+        "label": "Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4：在 GPT-6.1-Terra 与 Claude-5-Sonnet 骨干上对比 CAMACT-CLAR 与通用底座 Codex / Claude Code（全集 400 题）。",
+        "en": "Table 4: Cross-backbone comparison of CAMACT-CLAR against Codex and Claude Code on GPT-6.1-Terra and Claude-5-Sonnet across all 400 tasks."
+      },
+      "entries": [
+        {
+          "id": "camact-t4-clar-gpt61terra",
+          "method": "CAMACT-CLAR",
+          "model": "GPT-6.1-Terra",
+          "score": 80.75,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "CAMACT-CLAR",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-t4-clar-claude5sonnet",
+          "method": "CAMACT-CLAR",
+          "model": "Claude-5-Sonnet",
+          "score": 70.25,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-sonnet-5",
+          "method_name": "CAMACT-CLAR",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-t4-codex-gpt61terra",
+          "method": "Codex",
+          "model": "GPT-6.1-Terra",
+          "score": 67.5,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "camact-t4-claudecode-claude5sonnet",
+          "method": "Claude Code",
+          "model": "Claude-5-Sonnet",
+          "score": 41.5,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05205v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

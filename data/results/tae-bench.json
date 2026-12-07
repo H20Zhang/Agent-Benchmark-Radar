@@ -1,0 +1,603 @@
+{
+  "benchmark_id": "tae-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 TAE-Bench 原文表 1（27 款模型在统一 OpenCode + 27 MCP 工具底座上的 191 题主榜）。主轨道记录更具区分度的 43 题长程策略推理准确率（%），辅助轨道分别记录策略推理 EIR（%）与 148 题常规执行准确率（%）。",
+    "en": "Extracted verbatim from TAE-Bench Table 1 (27 models on 191 tasks under unified OpenCode + 27-tool MCP harness). Primary track records 43-task Strategy Reasoning Accuracy (%); secondary tracks separate Strategy EIR (%) and 148-task Routine Execution Accuracy (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "strategy-reasoning-43-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "长程策略推理（43 题）主榜 · 准确率 (%)",
+        "en": "Long-Horizon Strategy Reasoning (43 Tasks) · Accuracy (%)"
+      },
+      "task": "Evidence-guided strategy formation across 43 multimodal long-horizon tasks under a unified OpenCode + 27-tool MCP harness.",
+      "split": "Strategy Reasoning (43 tasks, binary zero-partial-credit accuracy)",
+      "protocol_version": "arXiv:2611.38972v1 · Table 1 (Long-horizon Strategy Reasoning)",
+      "metric": {
+        "id": "tae-strategy-accuracy",
+        "family": "task-success",
+        "label": "Strategy Reasoning Acc (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "统一 opencode 1.18.31 底座 + 27 个通用 MCP 工具，固定规则单次选定运行，确定性结果验收。",
+        "en": "Pinned opencode 1.18.31 + 27 general MCP tools, fixed-rule single selected run, deterministic outcome checker."
+      },
+      "comparability_notes": {
+        "zh": "27 款全量模型策略组准确率；不可与 148 题常规执行组或 EIR 效率指标混排。",
+        "en": "All 27 models on the 43-task Strategy split; separate from 148-task Routine Acc and EIR efficiency."
+      },
+      "entries": [
+        {
+          "id": "tae-s-gpt6-astra",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "GPT-6 Astra",
+          "score": 65.1,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 52.4%, 26.2 steps, 934K tok)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-kimi-k3-1-pro",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Kimi-K3.1-Pro",
+          "score": 65.1,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 33.9%, 62.4 steps, 4.85M tok)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-gpt6-1-terra",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "GPT-6.1 Terra",
+          "score": 60.5,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 50.2%, 24.8 steps, 785K tok)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-opus-5-5",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Claude Opus 5.5",
+          "score": 60.5,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 46.2%, 34.2 steps, 2.46M tok)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-opus-5",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Claude Opus 5",
+          "score": 53.5,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 36.9%, 51.6 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-gpt6-1-sol",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "GPT-6.1 Sol",
+          "score": 51.2,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 60.6%, 23.9 steps, 813K tok)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-qwen4-max",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Qwen4-Max",
+          "score": 46.5,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 44.6%, 57.1 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen4-max",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-sonnet-5-5",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Claude Sonnet 5.5",
+          "score": 41.9,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 54.6%, 22.6 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-ds-v4-1-flash",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 41.9,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 22.3%, 92.7 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-qwen3-8-max",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Qwen3.8-Max",
+          "score": 41.9,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 36.1%, 64.3 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-gemini-4-argon",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Gemini-4-Argon",
+          "score": 39.5,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 54.9%, 21.2 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-4-argon",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-hy4",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Hunyuan hy4",
+          "score": 39.5,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 30.6%, 59.8 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "hy4",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-gpt6-sol",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "GPT-6 Sol",
+          "score": 34.9,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 53.5%, 28.4 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-sol",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-kimi-k3",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Kimi-K3",
+          "score": 34.9,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 39.6%, 95.8 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-qwen3-8-flash",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Qwen3.8-Flash",
+          "score": 32.6,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 32.7%, 92.4 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-flash",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-minimax-m3",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "MiniMax-M3",
+          "score": 32.6,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 23.4%, 105.6 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-glm-5-3-flash",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "GLM-5.3-Flash",
+          "score": 30.2,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 34.8%, 75.7 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-haiku-5-5",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Claude Haiku 5.5",
+          "score": 25.6,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 41.2%, 36.9 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-mimo-v2-6-pro",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "MiMo-V2.6-Pro",
+          "score": 25.6,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 39.4%, 67.5 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mimo-v2-6-pro",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-gemini-3-8-flash",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Gemini-3.8-Flash",
+          "score": 23.3,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 28.7%, 85.7 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-gpt6-luna",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "GPT-6 Luna",
+          "score": 20.9,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 42.2%, 39.6 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-luna",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-sonnet-5",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Claude Sonnet 5",
+          "score": 20.9,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 37.1%, 57.0 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-minimax-m3-1-flash",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "MiniMax-M3.1-Flash",
+          "score": 20.9,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 28.2%, 85.3 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3-1-flash",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-mimo-v2-6-flash",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "MiMo-V2.6-Flash",
+          "score": 18.6,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 39.4%, 49.1 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mimo-v2-6-flash",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-gemini-3-1-pro",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Gemini3.1 Pro",
+          "score": 16.3,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 37.8%, 74.4 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-doubao-2-1-lite",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Doubao-Seed-2.1-Lite",
+          "score": 11.6,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 39.1%, 72.6 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "doubao-seed-2-1-lite",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-s-doubao-2-1-pro",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Doubao-Seed-2.1-Pro",
+          "score": 7.0,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (EIR 33.0%, 65.8 steps)",
+          "source_kind": "benchmark-paper",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "OpenCode + 27 MCP Tools"
+        }
+      ]
+    },
+    {
+      "track_id": "strategy-reasoning-43-eir",
+      "primary": false,
+      "label": {
+        "zh": "长程策略推理（43 题）· 有效交互率 EIR (%)",
+        "en": "Long-Horizon Strategy Reasoning (43 Tasks) · Effective Interaction Rate (%)"
+      },
+      "task": "Fraction of non-submit tool calls credited as direct evidence acquisition or causal preparatory work on solved Strategy Reasoning tasks.",
+      "split": "Strategy Reasoning (solved runs among 43 tasks)",
+      "protocol_version": "arXiv:2611.38972v1 · Table 1 (Strategy EIR)",
+      "metric": {
+        "id": "tae-strategy-eir",
+        "family": "efficiency",
+        "label": "Strategy EIR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "仅在各模型自身成功完成的策略题上按人工证据图归因计算 EIR（%）；严格跨模型比较需见正文共同解题交集（表 2）。",
+        "en": "Computed over each model's own solved Strategy tasks via human evidence-graph attribution; strict matched-task comparisons use shared-success intersections (Table 2)."
+      },
+      "comparability_notes": {
+        "zh": "证据效率指标，需与准确率联读以防低覆盖模型虚高。",
+        "en": "Efficiency metric conditioned on solved runs; interpret alongside Accuracy."
+      },
+      "entries": [
+        {
+          "id": "tae-eir-gpt6-1-sol",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "GPT-6.1 Sol",
+          "score": 60.6,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (Strategy EIR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-eir-gemini-4-argon",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Gemini-4-Argon",
+          "score": 54.9,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (Strategy EIR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-4-argon",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-eir-sonnet-5-5",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Claude Sonnet 5.5",
+          "score": 54.6,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (Strategy EIR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-eir-gpt6-astra",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "GPT-6 Astra",
+          "score": 52.4,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (Strategy EIR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-eir-gpt6-1-terra",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "GPT-6.1 Terra",
+          "score": 50.2,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (Strategy EIR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-eir-opus-5-5",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Claude Opus 5.5",
+          "score": 46.2,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (Strategy EIR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-eir-kimi-k3-1-pro",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Kimi-K3.1-Pro",
+          "score": 33.9,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (Strategy EIR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-eir-ds-v4-1-flash",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 22.3,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (Strategy EIR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OpenCode + 27 MCP Tools"
+        }
+      ]
+    },
+    {
+      "track_id": "routine-execution-148-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "长程常规执行（148 题）· 准确率 (%)",
+        "en": "Long-Horizon Routine Execution (148 Tasks) · Accuracy (%)"
+      },
+      "task": "Sustained execution of explicit multi-stage procedures across 148 multimodal tasks.",
+      "split": "Routine Execution (148 tasks)",
+      "protocol_version": "arXiv:2611.38972v1 · Table 1 (Long-horizon Routine Execution)",
+      "metric": {
+        "id": "tae-routine-accuracy",
+        "family": "task-success",
+        "label": "Routine Execution Acc (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "148 项常规执行任务二元准确率（%），头部闭源模型已接近饱和（93.2%）。",
+        "en": "Binary accuracy (%) on the 148 Routine Execution tasks, where top closed models converge at 93.2%."
+      },
+      "comparability_notes": {
+        "zh": "独立于 43 题策略推理主轨。",
+        "en": "Separate from the harder 43-task Strategy Reasoning primary track."
+      },
+      "entries": [
+        {
+          "id": "tae-r-gpt6-astra",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "GPT-6 Astra",
+          "score": 93.2,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (Routine EIR 81.8%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-r-gpt6-1-terra",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "GPT-6.1 Terra",
+          "score": 93.2,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (Routine EIR 72.1%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-r-gpt6-1-sol",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "GPT-6.1 Sol",
+          "score": 93.2,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (Routine EIR 79.9%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-r-kimi-k3-1-pro",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Kimi-K3.1-Pro",
+          "score": 90.5,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (Routine EIR 50.7%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-r-opus-5-5",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Claude Opus 5.5",
+          "score": 87.8,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (Routine EIR 75.6%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "OpenCode + 27 MCP Tools"
+        },
+        {
+          "id": "tae-r-qwen4-max",
+          "method": "OpenCode + 27 MCP Tools",
+          "model": "Qwen4-Max",
+          "score": 87.8,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38972v1",
+          "source_locator": "Table 1 (Routine EIR 57.2%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen4-max",
+          "method_name": "OpenCode + 27 MCP Tools"
+        }
+      ]
+    }
+  ]
+}

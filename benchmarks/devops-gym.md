@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-01-27` |
 | **核心考察** | 覆盖构建配置、运行时监控、Java/Go Issue 修复、测试生成与端到端四阶段流水线的容器化 DevOps 智能体基准（708+ 任务，30+ 真实仓库）。 |
 | **评测维度** | `Issue 修复与补丁` · `终端与系统运维` · `多语言代码工程` · `测试生成与验证` · `代码与研究仓库` · `执行成功` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2601.20882v1) · [💻 代码](https://github.com/ucsb-mlsec/DevOps-Gym) · [🌐 项目](https://devops-gym.com/) · [📊 结构化结果 JSON](../data/results/devops-gym.json) · [📚 引用 22](https://openalex.org/W7126246758) |
-| **相关评测** | [PatchBench](patchbench.md) · [SWE-bench Multilingual](swe-bench-multilingual.md) · [MergeReady-Bench](mergeready-bench.md) · [SWE-bench-Live](swe-bench-live.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2601.20882v1) · [💻 代码](https://github.com/ucsb-mlsec/DevOps-Gym) · [🌐 项目](https://devops-gym.com/) · [📊 结构化结果 JSON](../data/results/devops-gym.json) · [📚 引用 16](https://www.semanticscholar.org/paper/b11371be8ac0cc4afac9ea95b0a071d37e9f7e87) |
+| **相关评测** | [PatchBench](patchbench.md) · [SWE-bench Multilingual](swe-bench-multilingual.md) · [GameSWE](gameswe.md) · [KernelQuest](kernelquest.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

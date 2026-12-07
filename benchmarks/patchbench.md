@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-09-03` |
 | **核心考察** | 面向 32 个 C/C++ 开源项目的 213 项反记忆化复杂漏洞修复基准，结合多 PoC 模糊安全验证与三段式语义保持检查以消除单 PoC 1.83 倍虚高。 |
 | **评测维度** | `Issue 修复与补丁` · `调试与缺陷修复` · `多语言代码工程` · `测试生成与验证` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.04075v1) · [💻 代码](https://github.com/ai-sec-lab/PatchBench) · [📊 结构化结果 JSON](../data/results/patchbench.json) · [📚 引用 6](https://openalex.org/W7208838823) |
-| **相关评测** | [SWE-bench-Live](swe-bench-live.md) · [SWE-Bench Pro V2](swe-bench-pro-v2.md) · [SWE-bench Multilingual](swe-bench-multilingual.md) · [SecPRBench](secprbench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.04075v1) · [💻 代码](https://github.com/ai-sec-lab/PatchBench) · [📊 结构化结果 JSON](../data/results/patchbench.json) · [📚 引用 6](https://www.semanticscholar.org/paper/6e04e2127d22055f16a99317bd5c3636d3403ad2) |
+| **相关评测** | [GameSWE](gameswe.md) · [MedSWE-Bench](medswe-bench.md) · [SWE-bench-Live](swe-bench-live.md) · [SWE-Bench Pro V2](swe-bench-pro-v2.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

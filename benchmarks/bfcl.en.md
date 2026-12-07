@@ -18,7 +18,7 @@
 | **Core Focus** | Evaluates LLM function calling across v1–v4—spanning multi-language AST single-turn, crowd-sourced multilingual live queries, stateful multi-turn execution, and agentic web search, memory, and format sensitivity. |
 | **Evaluation Facets** | `Function and API calling` · `Multi-turn user collaboration` · `Multi-step API composition` · `Conversation and long histories` · `Web and live search` · `Databases and tables` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://proceedings.mlr.press/v267/patil25a.html) · [💻 Code](https://github.com/ShishirPatil/gorilla) · [📦 Data](https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard) · [🌐 Project](https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html) · [🏆 Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) · [📊 Results JSON](../data/results/bfcl.json) · [📚 Citations: 935](https://openalex.org/W7238670041) |
-| **Related Benchmarks** | [τ-Knowledge](tau-knowledge.en.md) · [τ²-Bench](tau2-bench.en.md) · [ToolSandbox](toolsandbox.en.md) · [AppWorld](appworld.en.md) |
+| **Related Benchmarks** | [MultiVerse](multiverse.en.md) · [τ-Knowledge](tau-knowledge.en.md) · [τ²-Bench](tau2-bench.en.md) · [ToolSandbox](toolsandbox.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

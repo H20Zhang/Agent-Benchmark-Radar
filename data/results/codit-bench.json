@@ -1,0 +1,335 @@
+{
+  "benchmark_id": "codit-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 Codit-Bench 原文表 4（arXiv:2612.01110v1，39 开源仓库 516 项只读代码审计寻错任务，统一只读版 mini-swe-agent 与三模型投票裁判）。主轨道记录目标缺陷通过/召回率 Rec.(PassRate %)；辅助轨道记录配对 F1 (%)。",
+    "en": "Extracted verbatim from Codit-Bench Table 4 (arXiv:2612.01110v1, 516 read-only static code-auditing tasks across 39 OSS repos under uniform read-only mini-swe-agent and 3-model majority judge). Primary track records Recall/PassRate (%); secondary track records paired F1 (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "codit-516-pass-rate",
+      "primary": true,
+      "label": {
+        "zh": "静态代码审计寻错通过率（516 题）· PassRate (%)",
+        "en": "Static Code-Auditing Bug Discovery (516 Tasks) · PassRate (%)"
+      },
+      "task": "Identify unknown faulty functions and root-cause explanations via read-only code inspection under bounded call graphs and behavioral specifications without execution.",
+      "split": "Full 516 tasks across 39 OSS repositories",
+      "protocol_version": "arXiv:2612.01110v1 · Table 4 (Rec./PassRate)",
+      "metric": {
+        "id": "pass-rate",
+        "family": "pass-rate",
+        "label": "PassRate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4：516 项只读审计任务、50 步上限、禁止执行与改码、三裁判多数投票下的 Rec.(PassRate %)。",
+        "en": "Table 4: Read-only static auditing Recall/PassRate (%) across 516 tasks (50-step cap, no execution, 3-judge majority vote)."
+      },
+      "entries": [
+        {
+          "id": "claude-opus-5",
+          "method": "mini-swe-agent (read-only)",
+          "model": "Claude Opus 5",
+          "score": 48.06,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (Rec./PassRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "gpt-6-1-sol",
+          "method": "mini-swe-agent (read-only)",
+          "model": "GPT-6.1 Sol",
+          "score": 43.99,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (Rec./PassRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "deepseek-v4-1-flash",
+          "method": "mini-swe-agent (read-only)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 34.88,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (Rec./PassRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "gpt-5-6-sol",
+          "method": "mini-swe-agent (read-only)",
+          "model": "GPT-5.6 Sol",
+          "score": 31.01,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (Rec./PassRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "qwen3-8-flash",
+          "method": "mini-swe-agent (read-only)",
+          "model": "Qwen3.8-Flash",
+          "score": 25.19,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (Rec./PassRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-flash",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "method": "mini-swe-agent (read-only)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 22.09,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (Rec./PassRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "kimi-k3",
+          "method": "mini-swe-agent (read-only)",
+          "model": "Kimi K3",
+          "score": 21.51,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (Rec./PassRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "gpt-5-6-terra",
+          "method": "mini-swe-agent (read-only)",
+          "model": "GPT-5.6 Terra",
+          "score": 16.86,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (Rec./PassRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "gpt-5-6-luna",
+          "method": "mini-swe-agent (read-only)",
+          "model": "GPT-5.6 Luna",
+          "score": 15.31,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (Rec./PassRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "deepseek-v4-flash",
+          "method": "mini-swe-agent (read-only)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 13.18,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (Rec./PassRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "glm-5-3-flash",
+          "method": "mini-swe-agent (read-only)",
+          "model": "GLM-5.3-Flash",
+          "score": 12.02,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (Rec./PassRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "mini-swe-agent (read-only)"
+        }
+      ]
+    },
+    {
+      "track_id": "codit-516-f1",
+      "primary": false,
+      "label": {
+        "zh": "静态寻错综合 F1（516 题）· F1 (%)",
+        "en": "Static Code-Auditing F1 (516 Tasks) · F1 (%)"
+      },
+      "task": "Harmonic mean of target-bug Recall and Precision across all 516 Codit-Bench auditing tasks.",
+      "split": "Full 516 tasks across 39 OSS repositories",
+      "protocol_version": "arXiv:2612.01110v1 · Table 4 (F1)",
+      "metric": {
+        "id": "f1",
+        "family": "f1",
+        "label": "F1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4：同 516 题上的目标缺陷精确率—召回率 F1 (%)。",
+        "en": "Table 4: Paired target-matched F1 (%) across the same 516 static auditing tasks."
+      },
+      "entries": [
+        {
+          "id": "claude-opus-5",
+          "method": "mini-swe-agent (read-only)",
+          "model": "Claude Opus 5",
+          "score": 50.15,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (F1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "deepseek-v4-1-flash",
+          "method": "mini-swe-agent (read-only)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 35.86,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (F1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "gpt-6-1-sol",
+          "method": "mini-swe-agent (read-only)",
+          "model": "GPT-6.1 Sol",
+          "score": 33.6,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (F1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "qwen3-8-flash",
+          "method": "mini-swe-agent (read-only)",
+          "model": "Qwen3.8-Flash",
+          "score": 30.2,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (F1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-flash",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "gpt-5-6-sol",
+          "method": "mini-swe-agent (read-only)",
+          "model": "GPT-5.6 Sol",
+          "score": 26.96,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (F1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "kimi-k3",
+          "method": "mini-swe-agent (read-only)",
+          "model": "Kimi K3",
+          "score": 24.92,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (F1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "method": "mini-swe-agent (read-only)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 22.53,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (F1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "gpt-5-6-terra",
+          "method": "mini-swe-agent (read-only)",
+          "model": "GPT-5.6 Terra",
+          "score": 16.57,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (F1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "deepseek-v4-flash",
+          "method": "mini-swe-agent (read-only)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 16.57,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (F1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "glm-5-3-flash",
+          "method": "mini-swe-agent (read-only)",
+          "model": "GLM-5.3-Flash",
+          "score": 15.68,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (F1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "mini-swe-agent (read-only)"
+        },
+        {
+          "id": "gpt-5-6-luna",
+          "method": "mini-swe-agent (read-only)",
+          "model": "GPT-5.6 Luna",
+          "score": 15.41,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01110v1",
+          "source_locator": "Table 4 (F1 %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "mini-swe-agent (read-only)"
+        }
+      ]
+    }
+  ]
+}

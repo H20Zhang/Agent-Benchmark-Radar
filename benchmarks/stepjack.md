@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-08-06` |
 | **核心考察** | 基于 RedTeamCUA/OSWorld 沙盒构建的 480 例多步间接提示注入 CUA 安全基准，通过引用嵌套将 12 项 CIA 恶意目标自动拆解为看似无害的多页子步骤（k=1,2,3），以确定性环境状态核验与逐步顺从率量化分布式劫持风险。 |
 | **评测维度** | `桌面操作系统操控` · `网页交互执行` · `环境状态核验` · `动态界面与安全鲁棒` · `网页与实时搜索` · `多模态与 GUI` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.06477v1) · [💻 代码](https://github.com/BorealisAI/StepJack) · [📊 结构化结果 JSON](../data/results/stepjack.json) · [📚 引用 10](https://openalex.org/W7202139345) |
-| **相关评测** | [OSWorld 2.0](osworld-2.md) · [Seam](seam.md) · [OS-Omni](os-omni.md) · [MiniWoB++](miniwob-plus-plus.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.06477v1) · [💻 代码](https://github.com/BorealisAI/StepJack) · [📊 结构化结果 JSON](../data/results/stepjack.json) · [📚 引用 10](https://www.semanticscholar.org/paper/c9e82109a3730d313d4d670d349c96672cbee009) |
+| **相关评测** | [OSWorld 2.0](osworld-2.md) · [Seam](seam.md) · [A11yDetectBench](a11ydetectbench.md) · [EgoUseBench](egousebench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

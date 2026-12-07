@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-11-25` |
 | **Core Focus** | Three-tier benchmark (unit, 17-dataset integration, and dynamic agentic system testing) jointly evaluating RAG context compression, reranking alignment, and answer-critical evidence preservation. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Reliability and robustness` · `Documents and corpora` · `Multi-source and heterogeneous data` · `Answer quality` · `Retrieval quality` · `Efficiency and cost` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.35302v1) · [💻 Code](https://github.com/byunsj/unicorn-benchmark) · [📊 Results JSON](../data/results/unicorn.json) · [📚 Citations: 0](https://openalex.org/W7241585195) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.35302v1) · [💻 Code](https://github.com/byunsj/unicorn-benchmark) · [📊 Results JSON](../data/results/unicorn.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/76ef5a64d5674151657a1af6722058bec37bcbf7) |
 | **Related Benchmarks** | [Agent Retrieval Bench](agent-retrieval-bench.en.md) · [MExAS](mexas.en.md) · [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [MERRIN](merrin.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

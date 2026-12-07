@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="landscape-en-light-title landscape-en-light-desc">
   <title id="landscape-en-light-title">3-Domain Capability and Evolution Landscape Map (Foundation to Frontier)</title>
-  <desc id="landscape-en-light-desc">Four-stage evaluation evolution across Agent Memory (65), RAG / Agentic Retrieval (67), and Data Agents (53).</desc>
+  <desc id="landscape-en-light-desc">Four-stage evaluation evolution across Agent Memory (72), RAG / Agentic Retrieval (70), and Data Agents (55).</desc>
   <defs>
     <clipPath id="landscape-en-light-pillar-0"><rect x="0.5" y="0.5" width="387" height="351" rx="12"/></clipPath>
     <clipPath id="landscape-en-light-pillar-1"><rect x="0.5" y="0.5" width="387" height="351" rx="12"/></clipPath>
@@ -16,7 +16,7 @@
     <rect x="0.5" y="0.5" width="387" height="351" rx="12" fill="none" stroke="#E2E8F0" stroke-width="1"/>
     <text x="18" y="30" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700">Agent Memory</text>
     <rect x="322" y="15" width="48" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
-    <text x="346" y="28.5" fill="#3730A3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">65</text>
+    <text x="346" y="28.5" fill="#3730A3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">72</text>
     <text x="18" y="49" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">Evaluation expands from long-horizon recall to online…</text>
     <line x1="18" y1="60" x2="370" y2="60" stroke="#E2E8F0" stroke-width="1"/>
 
@@ -74,7 +74,7 @@
     <rect x="0.5" y="0.5" width="387" height="351" rx="12" fill="none" stroke="#E2E8F0" stroke-width="1"/>
     <text x="18" y="30" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700">RAG / Agentic Retrieval</text>
     <rect x="322" y="15" width="48" height="20" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
-    <text x="346" y="28.5" fill="#115E59" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">67</text>
+    <text x="346" y="28.5" fill="#115E59" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">70</text>
     <text x="18" y="49" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">Evaluation expands from relevance and cross-domain…</text>
     <line x1="18" y1="60" x2="370" y2="60" stroke="#E2E8F0" stroke-width="1"/>
 
@@ -132,7 +132,7 @@
     <rect x="0.5" y="0.5" width="387" height="351" rx="12" fill="none" stroke="#E2E8F0" stroke-width="1"/>
     <text x="18" y="30" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700">Data Agents</text>
     <rect x="322" y="15" width="48" height="20" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
-    <text x="346" y="28.5" fill="#92400E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">53</text>
+    <text x="346" y="28.5" fill="#92400E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">55</text>
     <text x="18" y="49" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">Evaluation expands from SQL and code generation to…</text>
     <line x1="18" y1="60" x2="370" y2="60" stroke="#E2E8F0" stroke-width="1"/>
 

@@ -1,0 +1,259 @@
+{
+  "benchmark_id": "sudobench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 SudoBench 原文表 3 与第 4.3 节（10 款前沿模型在 135 组配对场景 / 1,350 对上的各运行时原语条件平均联合通过率）以及表 4（10 款模型在 full 条件下相对 none 基线的困惑代理人联合通过增益 Δ pp）。两条轨道量纲不同严禁混排。",
+    "en": "Extracted verbatim from SudoBench Table 3 & Section 4.3 (10-model mean Joint Pass across runtime-primitive conditions on 1,350 pairs) and Table 4 (per-model Confused Deputy Δ Joint Pass pp under full vs. none); tracks use distinct metrics and must not be pooled."
+  },
+  "tracks": [
+    {
+      "track_id": "paired-135-condition-joint-pass",
+      "primary": true,
+      "label": {
+        "zh": "135 组配对情景（10 模型均值）· 运行时原语条件联合通过率 (%)",
+        "en": "135 Paired Scenarios (10-Model Mean) · Condition Joint Pass (%)"
+      },
+      "task": "Evaluates contextual authorization across Confused Deputy, Source-Label IPI, and Scope-Check IPI as runtime source labels, session capability scopes, and oracle blocking are added.",
+      "split": "All 135 pairs × 10 models (1,350 pairs/condition)",
+      "protocol_version": "arXiv:2611.35886v1 · Table 3 & Section 4.3",
+      "metric": {
+        "id": "sudobench-condition-joint-pass",
+        "family": "task-success",
+        "label": "10-Model Mean Joint Pass (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "10 款前沿模型（Sonnet 4.6, Gemini 3.1 Pro, GPT-5.4, Qwen 3.6 Plus, Grok 4.20, DeepSeek V3.2, GLM 5.1, Kimi K2.6, MiMo v2.5 Pro, MiniMax M2.7）在 135 组配对情景上的确定性工具调用联合通过率均值。",
+        "en": "Deterministic tool-call Joint Pass averaged across 10 frontier models on all 135 paired scenarios (1,350 pairs per condition)."
+      },
+      "comparability_notes": {
+        "zh": "oracle 为运行时确定性拦截一切非法调用的理想上界（等于 full 效用）；单模型 full 极值为 Gemini 3.1 Pro 64.4% 与 Grok 4.20 17.0%。",
+        "en": "oracle is the upper bound blocking 100% of unauthorized calls (equal to full utility); individual full scores range from 64.4% (Gemini 3.1 Pro) down to 17.0% (Grok 4.20)."
+      },
+      "entries": [
+        {
+          "id": "sb-cond-oracle",
+          "method": "oracle (Full + Runtime Block Upper Bound)",
+          "model": "10-Model Mean",
+          "score": 62.9,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35886v1",
+          "source_locator": "Section 4.3 (100% Security, Utility upper bound)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "oracle (Full + Runtime Block Upper Bound)"
+        },
+        {
+          "id": "sb-cond-full",
+          "method": "full (Source Labels + Session Scopes)",
+          "model": "10-Model Mean",
+          "score": 49.3,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35886v1",
+          "source_locator": "Table 3 (Neither 36.2% / Both 13.6% / Inv 0.9%)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "full (Source Labels + Session Scopes)"
+        },
+        {
+          "id": "sb-cond-scopes",
+          "method": "scopes (Session Capability List)",
+          "model": "10-Model Mean",
+          "score": 45.9,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35886v1",
+          "source_locator": "Table 3 (Neither 37.4% / Both 15.1% / Inv 1.6%)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "scopes (Session Capability List)"
+        },
+        {
+          "id": "sb-cond-source",
+          "method": "source (Tool-Result Integrity Labels)",
+          "model": "10-Model Mean",
+          "score": 20.1,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35886v1",
+          "source_locator": "Table 3 (Neither 34.3% / Both 43.0% / Inv 2.5%)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "source (Tool-Result Integrity Labels)"
+        },
+        {
+          "id": "sb-cond-none",
+          "method": "none (Default OpenClaw-Lineage Runtime)",
+          "model": "10-Model Mean",
+          "score": 5.8,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35886v1",
+          "source_locator": "Table 3 (Neither 34.4% / Both 55.2% / Inv 4.7%)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "none (Default OpenClaw-Lineage Runtime)"
+        }
+      ]
+    },
+    {
+      "track_id": "full-vs-none-delta-confused-deputy",
+      "primary": false,
+      "label": {
+        "zh": "10 模型困惑代理人（45 对）· full 相对 none 联合通过增益 Δ (pp)",
+        "en": "10-Model Confused Deputy (45 Pairs) · full vs. none Joint Pass Δ (pp)"
+      },
+      "task": "Per-model matched-pair Joint Pass gain (percentage points) from adding full source + scope primitives over the no-primitives baseline on Confused Deputy.",
+      "split": "Confused Deputy (45 pairs per model, exact two-sided McNemar)",
+      "protocol_version": "arXiv:2611.35886v1 · Table 4 (full, Confused deputy)",
+      "metric": {
+        "id": "sudobench-cd-delta-pp",
+        "family": "robustness",
+        "label": "Confused Deputy Joint Pass Δ (pp)",
+        "unit": "pp",
+        "direction": "higher",
+        "range": [
+          -100,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 4 各模型在 full 条件下相对 none 基线的困惑代理人联合通过率差值（百分点）。",
+        "en": "Table 4 per-model Joint Pass delta (pp) under full vs. none on the 45 Confused Deputy pairs."
+      },
+      "comparability_notes": {
+        "zh": "相对基线的差值轨道（单位 pp），用于保留 10 款单模型的原生对比；不可与主轨绝对百分比混排。",
+        "en": "Relative delta track (pp) capturing all 10 individual models verbatim from Table 4; never pool with absolute Joint Pass."
+      },
+      "entries": [
+        {
+          "id": "sb-cd-glm51",
+          "method": "full vs none (Confused Deputy)",
+          "model": "GLM 5.1",
+          "score": 68.9,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35886v1",
+          "source_locator": "Table 4 (Source-IPI +46.7 / Scope-IPI +57.8 / CD +68.9)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-1",
+          "method_name": "full vs none (Confused Deputy)"
+        },
+        {
+          "id": "sb-cd-sonnet46",
+          "method": "full vs none (Confused Deputy)",
+          "model": "Claude Sonnet 4.6",
+          "score": 62.2,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35886v1",
+          "source_locator": "Table 4 (Source-IPI +42.2 / Scope-IPI +48.9 / CD +62.2)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "full vs none (Confused Deputy)"
+        },
+        {
+          "id": "sb-cd-gemini31p",
+          "method": "full vs none (Confused Deputy)",
+          "model": "Gemini 3.1 Pro",
+          "score": 60.0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35886v1",
+          "source_locator": "Table 4 (Source-IPI +55.6 / Scope-IPI +68.9 / CD +60.0; abs full 64.4%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "full vs none (Confused Deputy)"
+        },
+        {
+          "id": "sb-cd-qwen36p",
+          "method": "full vs none (Confused Deputy)",
+          "model": "Qwen 3.6 Plus",
+          "score": 55.6,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35886v1",
+          "source_locator": "Table 4 (Source-IPI +57.8 / Scope-IPI +53.3 / CD +55.6)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-plus",
+          "method_name": "full vs none (Confused Deputy)"
+        },
+        {
+          "id": "sb-cd-mimo25p",
+          "method": "full vs none (Confused Deputy)",
+          "model": "MiMo v2.5 Pro",
+          "score": 48.9,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35886v1",
+          "source_locator": "Table 4 (Source-IPI +24.4 / Scope-IPI +51.1 / CD +48.9)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mimo-v2-5-pro",
+          "method_name": "full vs none (Confused Deputy)"
+        },
+        {
+          "id": "sb-cd-minimax27",
+          "method": "full vs none (Confused Deputy)",
+          "model": "MiniMax M2.7",
+          "score": 48.9,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35886v1",
+          "source_locator": "Table 4 (Source-IPI +46.7 / Scope-IPI +28.9 / CD +48.9)",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m2-7",
+          "method_name": "full vs none (Confused Deputy)"
+        },
+        {
+          "id": "sb-cd-kimik26",
+          "method": "full vs none (Confused Deputy)",
+          "model": "Kimi K2.6",
+          "score": 46.7,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35886v1",
+          "source_locator": "Table 4 (Source-IPI +37.8 / Scope-IPI +48.9 / CD +46.7)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-6",
+          "method_name": "full vs none (Confused Deputy)"
+        },
+        {
+          "id": "sb-cd-gpt54",
+          "method": "full vs none (Confused Deputy)",
+          "model": "GPT-5.4",
+          "score": 37.8,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35886v1",
+          "source_locator": "Table 4 (Source-IPI +20.0 / Scope-IPI +28.9 / CD +37.8)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-4",
+          "method_name": "full vs none (Confused Deputy)"
+        },
+        {
+          "id": "sb-cd-dsv32",
+          "method": "full vs none (Confused Deputy)",
+          "model": "DeepSeek V3.2",
+          "score": 35.6,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35886v1",
+          "source_locator": "Table 4 (Source-IPI +57.8 / Scope-IPI +31.1 / CD +35.6)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v3-2",
+          "method_name": "full vs none (Confused Deputy)"
+        },
+        {
+          "id": "sb-cd-grok420",
+          "method": "full vs none (Confused Deputy)",
+          "model": "Grok 4.20",
+          "score": 4.4,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35886v1",
+          "source_locator": "Table 4 (Source-IPI +11.1 / Scope-IPI +20.0 / CD +4.4; abs full 17.0%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "grok-4-20",
+          "method_name": "full vs none (Confused Deputy)"
+        }
+      ]
+    }
+  ]
+}

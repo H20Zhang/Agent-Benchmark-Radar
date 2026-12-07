@@ -18,7 +18,7 @@
 | **Core Focus** | SWE-bench-compatible multilingual benchmark of 300 curated real GitHub issue-resolution tasks spanning 42 repositories across 9 programming languages (C, C++, Go, Java, JavaScript, TypeScript, PHP, Ruby, Rust), tracked live under standardized mini-SWE-agent v2 evaluation. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Repo-scale engineering and features` · `Debugging and defect repair` · `Multi-language engineering` · `Code and research workspaces` · `Execution success` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://www.swebench.com/multilingual.html) · [💻 Code](https://github.com/SWE-bench/SWE-bench) · [📦 Data](https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual) · [🌐 Project](https://kabirk.com/multilingual) · [🏆 Leaderboard](https://www.swebench.com/) · [📊 Results JSON](../data/results/swe-bench-multilingual.json) |
-| **Related Benchmarks** | [SWE-bench-Live](swe-bench-live.en.md) · [Multi-SWE-bench](multi-swe-bench.en.md) · [SWE-bench](swe-bench.en.md) · [SWE-bench Verified](swe-bench-verified.en.md) |
+| **Related Benchmarks** | [GameSWE](gameswe.en.md) · [SWE-bench-Live](swe-bench-live.en.md) · [SWE-GPU-Bench](swe-gpu-bench.en.md) · [Multi-SWE-bench](multi-swe-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

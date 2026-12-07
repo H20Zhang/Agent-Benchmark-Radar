@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-22` |
 | **核心考察** | 在递归检索中，系统自产来源是否挤出独立证据，并形成自我强化的反馈。 |
 | **评测维度** | `相关性与召回` · `语料状态与反馈` · `代码与研究仓库` · `回答质量` · `检索质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.22118) · [📊 结构化结果 JSON](../data/results/rag-collapse.json) · [📚 引用 3](https://openalex.org/W7204167062) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.22118) · [📊 结构化结果 JSON](../data/results/rag-collapse.json) · [📚 引用 1](https://www.semanticscholar.org/paper/eba9ce0d2a0c0accc93c7518ead27c857f6ee44a) |
 | **相关评测** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [KBGym / Training a Knowledge Base](kbgym.md) · [MC-Search](mc-search.md) · [MultiHop-RAG](multihop-rag.md) |
 <!-- BENCHMARK-CARD:END -->
 

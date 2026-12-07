@@ -18,7 +18,7 @@
 | **Core Focus** | Multilingual code-editing benchmark of the 225 hardest Exercism exercises across C++, Go, Java, JavaScript, Python, and Rust, measuring both two-attempt test pass rate and adherence to structured file-editing formats (diff/whole) plus API cost. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Debugging and defect repair` · `Multi-language engineering` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://aider.chat/2024/12/21/polyglot.html) · [💻 Code](https://github.com/Aider-AI/polyglot-benchmark) · [🏆 Leaderboard](https://aider.chat/docs/leaderboards/) · [📊 Results JSON](../data/results/aider-polyglot.json) |
-| **Related Benchmarks** | [Multi-SWE-bench](multi-swe-bench.en.md) · [LiveCodeBench](livecodebench.en.md) · [SWE-bench Multilingual](swe-bench-multilingual.en.md) · [E2E-SWE](e2e-swe.en.md) |
+| **Related Benchmarks** | [MedSWE-Bench](medswe-bench.en.md) · [NL2Repo-Pro](nl2repo-pro.en.md) · [SWE-GPU-Bench](swe-gpu-bench.en.md) · [Multi-SWE-bench](multi-swe-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

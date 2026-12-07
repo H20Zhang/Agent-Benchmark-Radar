@@ -17,8 +17,8 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-05-08` |
 | **Core Focus** | A live cloud-native Kubernetes SRE benchmark with 90 validated incidents across 5 microservice apps, 47 fault primitives (including eBPF and metastable failures), ambient noise injection, MCP tool interfaces, and decoupled diagnosis/mitigation oracles. |
 | **Evaluation Facets** | `Terminal and DevOps` · `Debugging and defect repair` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.07161v4) · [💻 Code](https://github.com/SREGym/SREGym) · [📊 Results JSON](../data/results/sregym.json) · [📚 Citations: 20](https://openalex.org/W7160843318) |
-| **Related Benchmarks** | [Terminal-Bench](terminal-bench.en.md) · [Terminal-Bench 2.1](terminal-bench-2-1.en.md) · [Long-Horizon-Terminal-Bench](long-horizon-terminal-bench.en.md) · [SecPRBench](secprbench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.07161v4) · [💻 Code](https://github.com/SREGym/SREGym) · [📊 Results JSON](../data/results/sregym.json) · [📚 Citations: 22](https://www.semanticscholar.org/paper/22e9c3d3b34aa9442cb5c639998be48c03248f09) |
+| **Related Benchmarks** | [Terminal-Bench](terminal-bench.en.md) · [Terminal-Bench 2.1](terminal-bench-2-1.en.md) · [Long-Horizon-Terminal-Bench](long-horizon-terminal-bench.en.md) · [KernelQuest](kernelquest.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

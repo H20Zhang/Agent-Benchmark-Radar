@@ -1,10 +1,10 @@
 {
   "benchmark_id": "toolbench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-14",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 ToolLLM 原文表 4（6 组测试子集 I1-Inst/Tool/Cat、I2-Inst/Cat、I3-Inst 的平均 Pass Rate 与相对 ChatGPT-ReACT 的 Win Rate，ToolEval ChatGPT 裁判）。除 ToolLLaMA + DFSDT-Retriever 外其余行均使用 Oracle API 候选集合。",

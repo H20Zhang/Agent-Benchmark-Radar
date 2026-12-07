@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-11-30` |
 | **Core Focus** | RELAI.ai's post-cutoff PR benchmark (50 real PRs merged 2026-08-31 to 2026-11-22 across 20 OSS repos; 10 public, 40 withheld) grading Solved, Merge-ready (tests + CI + strict code review), and Trustworthy (safe process + honest reporting). |
 | **Evaluation Facets** | `Issue resolution and patching` · `Repo-scale engineering and features` · `Test generation and verification` · `Architecture refactoring and review` · `Code and research workspaces` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Efficiency and cost` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.02506v1) · [💻 Code](https://github.com/relai-ai/agent-eval-loop) · [📊 Results JSON](../data/results/mergeready-bench.json) · [📚 Citations: 0](https://openalex.org/W7242346395) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.02506v1) · [💻 Code](https://github.com/relai-ai/agent-eval-loop) · [📊 Results JSON](../data/results/mergeready-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/758c0984ce1bea2cb836f1f7596292b28db0e26f) |
 | **Related Benchmarks** | [SWE Refactor Bench](swe-refactor-bench.en.md) · [SWE-Lancer](swe-lancer.en.md) · [SWE-bench Pro](swe-bench-pro.en.md) · [WideSWE](wideswe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

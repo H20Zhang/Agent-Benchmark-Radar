@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-11-24` |
 | **核心考察** | 面向官方统计局 2,241 张英荷双语宽编码 Parquet 表与 820 万三元组语义知识图谱的目录级检索与 DuckDB Text-to-SQL 基准。 |
 | **评测维度** | `Text-to-SQL` · `数据理解与探索` · `业务语义与交付` · `数据库与表格` · `多源与异构数据` · `检索质量` · `执行成功` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.32646v1) · [💻 代码](https://github.com/lagewel001/LOCuST) · [📊 结构化结果 JSON](../data/results/locust.json) · [📚 引用 0](https://openalex.org/W7239808114) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.32646v1) · [💻 代码](https://github.com/lagewel001/LOCuST) · [📊 结构化结果 JSON](../data/results/locust.json) · [📚 引用 0](https://www.semanticscholar.org/paper/baccfcf270c68da22c1cd35683af06e0e6667b6a) |
 | **相关评测** | [BIRD-FanOut & GrainTraps](bird-fanout-graintraps.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [Spider 2.0](spider-2.md) · [DDR-Bench](ddr-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

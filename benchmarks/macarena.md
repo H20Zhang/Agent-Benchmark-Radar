@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-06-04` |
 | **核心考察** | 运行于 Apple Silicon 原生虚拟化框架（UTM）的在线 macOS 基准，包含 421 项全量人工验证任务（50 款应用，含 OSWorld 移植集、macOSWorld 与 49 项原生 macOS 任务），量化跨操作系统掉点与榜单排名反转。 |
 | **评测维度** | `桌面操作系统操控` · `视觉定位与元素识别` · `跨应用工作流` · `环境状态核验` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.06560v1) · [💻 代码](https://github.com/MacPaw/MacArena) · [📊 结构化结果 JSON](../data/results/macarena.json) · [📚 引用 4](https://openalex.org/W7163893052) |
-| **相关评测** | [OSWorld](osworld.md) · [OSWorld-Verified](osworld-verified.md) · [OSWorld 2.0](osworld-2.md) · [MacAgentBench](macagentbench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.06560v1) · [💻 代码](https://github.com/MacPaw/MacArena) · [📊 结构化结果 JSON](../data/results/macarena.json) · [📚 引用 2](https://www.semanticscholar.org/paper/13298225f1b3fa32fa3cd339321c5b2de3dae2b8) |
+| **相关评测** | [OSWorld](osworld.md) · [OSWorld-Verified](osworld-verified.md) · [OSWorld 2.0](osworld-2.md) · [ShellOrScreen](shellorscreen.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

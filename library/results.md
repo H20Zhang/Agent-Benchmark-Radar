@@ -4,35 +4,71 @@
 [返回主入口](../README.zh-CN.md#result-snapshots) · [English](results.en.md) · [近 6 月时间轴](timeline.md) · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [论文方法图谱](../matrix/method-adoption.zh-CN.md) · [评测组合](evaluation-recipes.md) · [多维标签索引](by-facet.md) · [研究空缺与谱系](../docs/opportunities.md)
 
 > [!NOTE]
-> 277 个基准已有结构化结果。SOTA 巡检按饱和度自动排期：已饱和（≥80%）基准默认暂停例行巡检（少数标志性活榜保持 90 天低频复查），前沿/攻坚基准按 14–30 天错峰核验。
+> 313 个基准已有结构化结果。SOTA 巡检按饱和度自动排期：已饱和（≥80%）基准默认暂停例行巡检（少数标志性活榜保持 90 天低频复查），前沿/攻坚基准按 14–30 天错峰核验。
 
-**论文快照**: 198 · **来源快照**: 29 · **榜单快照**: 50 &nbsp;|&nbsp; **SOTA 巡检：** 双周 (14d) `64` · 月度 (30d) `151` · 低频季检 (90d) `23` · 已饱和暂停 `39`
+**论文快照**: 232 · **来源快照**: 29 · **榜单快照**: 52 &nbsp;|&nbsp; **SOTA 巡检：** 双周 (14d) `66` · 月度 (30d) `181` · 低频季检 (90d) `23` · 已饱和暂停 `43`
 
 | Benchmark | 来源类型 | 轨道数 | 上次检查 | 巡检周期 | 下次检查 | 原始记录 |
 |---|---|---:|---|---|---|---|
+| [CamAct](../benchmarks/camact.md) <!-- benchmark-id:camact --> | 论文快照 | 3 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/camact.json) |
+| [EchoMem](../benchmarks/echomem.md) <!-- benchmark-id:echomem --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/echomem.json) |
+| [VeilPRBench](../benchmarks/veilprbench.md) <!-- benchmark-id:veilprbench --> | 论文快照 | 4 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/veilprbench.json) |
+| [BankGateBench](../benchmarks/bankgatebench.md) <!-- benchmark-id:bankgatebench --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/bankgatebench.json) |
 | [dfArena](../benchmarks/dfarena.md) <!-- benchmark-id:dfarena --> | 论文快照 | 4 | 2026-12-04 | 月度 (30d) | 2026-12-22 | [JSON](../data/results/dfarena.json) |
+| [DRM-Bench](../benchmarks/drm-bench.md) <!-- benchmark-id:drm-bench --> | 论文快照 | 3 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/drm-bench.json) |
+| [FantasticML](../benchmarks/fantasticml.md) <!-- benchmark-id:fantasticml --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/fantasticml.json) |
+| [GeoSeek](../benchmarks/geoseek.md) <!-- benchmark-id:geoseek --> | 论文快照 | 3 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/geoseek.json) |
+| [ORGWorld](../benchmarks/orgworld.md) <!-- benchmark-id:orgworld --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/orgworld.json) |
+| [ShellOrScreen](../benchmarks/shellorscreen.md) <!-- benchmark-id:shellorscreen --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/shellorscreen.json) |
 | [W2T-Bench](../benchmarks/w2t-bench.md) <!-- benchmark-id:w2t-bench --> | 论文快照 | 3 | 2026-12-05 | 已饱和暂停 | — | [JSON](../data/results/w2t-bench.json) |
-| [CruxSearch](../benchmarks/cruxsearch.md) <!-- benchmark-id:cruxsearch --> | 论文快照 | 1 | 2026-12-04 | 月度 (30d) | 2026-12-26 | [JSON](../data/results/cruxsearch.json) |
+| [Codit-Bench](../benchmarks/codit-bench.md) <!-- benchmark-id:codit-bench --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/codit-bench.json) |
+| [Continual Orchestration Bench](../benchmarks/continual-orchestration-bench.md) <!-- benchmark-id:continual-orchestration-bench --> | 论文快照 | 3 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/continual-orchestration-bench.json) |
+| [CruxSearch](../benchmarks/cruxsearch.md) <!-- benchmark-id:cruxsearch --> | 论文快照 | 1 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/cruxsearch.json) |
 | [DC-Bench](../benchmarks/dc-bench.md) <!-- benchmark-id:dc-bench --> | 论文快照 | 2 | 2026-12-04 | 月度 (30d) | 2027-01-03 | [JSON](../data/results/dc-bench.json) |
-| [EnterpriseSim](../benchmarks/enterprisesim.md) <!-- benchmark-id:enterprisesim --> | 论文快照 | 3 | 2026-12-05 | 已饱和暂停 | — | [JSON](../data/results/enterprisesim.json) |
+| [EnterpriseSim](../benchmarks/enterprisesim.md) <!-- benchmark-id:enterprisesim --> | 论文快照 | 3 | 2026-12-07 | 已饱和暂停 | — | [JSON](../data/results/enterprisesim.json) |
+| [FineCR](../benchmarks/finecr.md) <!-- benchmark-id:finecr --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/finecr.json) |
 | [InSite-Bench](../benchmarks/insite-bench.md) <!-- benchmark-id:insite-bench --> | 论文快照 | 2 | 2026-12-04 | 已饱和暂停 | — | [JSON](../data/results/insite-bench.json) |
+| [MedSWE-Bench](../benchmarks/medswe-bench.md) <!-- benchmark-id:medswe-bench --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/medswe-bench.json) |
+| [RePin](../benchmarks/repin.md) <!-- benchmark-id:repin --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/repin.json) |
 | [SQL2SQLBench](../benchmarks/sql2sqlbench.md) <!-- benchmark-id:sql2sqlbench --> | 论文快照 | 3 | 2026-12-04 | 月度 (30d) | 2027-01-02 | [JSON](../data/results/sql2sqlbench.json) |
-| [FrontierCowork](../benchmarks/frontiercowork.md) <!-- benchmark-id:frontiercowork --> | 论文快照 | 1 | 2026-12-05 | 月度 (30d) | 2027-01-02 | [JSON](../data/results/frontiercowork.json) |
+| [FrontierCowork](../benchmarks/frontiercowork.md) <!-- benchmark-id:frontiercowork --> | 论文快照 | 1 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/frontiercowork.json) |
 | [LeanExplore Bench](../benchmarks/leanexplore-bench.md) <!-- benchmark-id:leanexplore-bench --> | 论文快照 | 3 | 2026-12-05 | 已饱和暂停 | — | [JSON](../data/results/leanexplore-bench.json) |
-| [MergeReady-Bench](../benchmarks/mergeready-bench.md) <!-- benchmark-id:mergeready-bench --> | 论文快照 | 3 | 2026-12-05 | 月度 (30d) | 2026-12-27 | [JSON](../data/results/mergeready-bench.json) |
+| [MemRR](../benchmarks/memrr.md) <!-- benchmark-id:memrr --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/memrr.json) |
+| [MergeReady-Bench](../benchmarks/mergeready-bench.md) <!-- benchmark-id:mergeready-bench --> | 论文快照 | 3 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/mergeready-bench.json) |
 | [MExAS](../benchmarks/mexas.md) <!-- benchmark-id:mexas --> | 论文快照 | 1 | 2026-12-05 | 月度 (30d) | 2026-12-29 | [JSON](../data/results/mexas.json) |
 | [OmniMemBench](../benchmarks/omnimembench.md) <!-- benchmark-id:omnimembench --> | 论文快照 | 2 | 2026-12-04 | 月度 (30d) | 2027-01-03 | [JSON](../data/results/omnimembench.json) |
-| [ScreenSpot-Efficiency](../benchmarks/screenspot-efficiency.md) <!-- benchmark-id:screenspot-efficiency --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-29 | [JSON](../data/results/screenspot-efficiency.json) |
+| [PhoneBench](../benchmarks/phonebench.md) <!-- benchmark-id:phonebench --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/phonebench.json) |
+| [ScreenSpot-Efficiency](../benchmarks/screenspot-efficiency.md) <!-- benchmark-id:screenspot-efficiency --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/screenspot-efficiency.json) |
+| [StaleWorld](../benchmarks/staleworld.md) <!-- benchmark-id:staleworld --> | 论文快照 | 3 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/staleworld.json) |
 | [StreamDR](../benchmarks/streamdr.md) <!-- benchmark-id:streamdr --> | 论文快照 | 1 | 2026-12-03 | 月度 (30d) | 2026-12-26 | [JSON](../data/results/streamdr.json) |
-| [DSArena](../benchmarks/dsarena.md) <!-- benchmark-id:dsarena --> | 论文快照 | 2 | 2026-12-04 | 低频季检 (90d) | 2027-03-05 | [JSON](../data/results/dsarena.json) |
+| [SWE-GPU-Bench](../benchmarks/swe-gpu-bench.md) <!-- benchmark-id:swe-gpu-bench --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/swe-gpu-bench.json) |
+| [GameSWE](../benchmarks/gameswe.md) <!-- benchmark-id:gameswe --> | 论文快照 | 3 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/gameswe.json) |
+| [GUIOpsBench](../benchmarks/guiopsbench.md) <!-- benchmark-id:guiopsbench --> | 论文快照 | 3 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/guiopsbench.json) |
+| [LaunderBench](../benchmarks/launderbench.md) <!-- benchmark-id:launderbench --> | 论文快照 | 3 | 2026-12-07 | 已饱和暂停 | — | [JSON](../data/results/launderbench.json) |
+| [TAE-Bench](../benchmarks/tae-bench.md) <!-- benchmark-id:tae-bench --> | 论文快照 | 3 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/tae-bench.json) |
+| [DSArena](../benchmarks/dsarena.md) <!-- benchmark-id:dsarena --> | 论文快照 | 2 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/dsarena.json) |
+| [EvidenceAgentBench](../benchmarks/evidenceagentbench.md) <!-- benchmark-id:evidenceagentbench --> | 论文快照 | 3 | 2026-12-07 | 已饱和暂停 | — | [JSON](../data/results/evidenceagentbench.json) |
+| [KernelQuest](../benchmarks/kernelquest.md) <!-- benchmark-id:kernelquest --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/kernelquest.json) |
+| [MultiVerse](../benchmarks/multiverse.md) <!-- benchmark-id:multiverse --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/multiverse.json) |
 | [R²-MobileMemory](../benchmarks/r2-mobilememory.md) <!-- benchmark-id:r2-mobilememory --> | 论文快照 | 3 | 2026-12-04 | 月度 (30d) | 2026-12-23 | [JSON](../data/results/r2-mobilememory.json) |
-| [CoworkerBench](../benchmarks/coworkerbench.md) <!-- benchmark-id:coworkerbench --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-15 | [JSON](../data/results/coworkerbench.json) |
+| [A11yDetectBench](../benchmarks/a11ydetectbench.md) <!-- benchmark-id:a11ydetectbench --> | 论文快照 | 4 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/a11ydetectbench.json) |
+| [CoworkerBench](../benchmarks/coworkerbench.md) <!-- benchmark-id:coworkerbench --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/coworkerbench.json) |
+| [DeltaScience](../benchmarks/deltascience.md) <!-- benchmark-id:deltascience --> | 论文快照 | 3 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/deltascience.json) |
+| [GUITAR-Bench](../benchmarks/guitar-bench.md) <!-- benchmark-id:guitar-bench --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/guitar-bench.json) |
+| [MemGate](../benchmarks/memgate.md) <!-- benchmark-id:memgate --> | 论文快照 | 3 | 2026-12-07 | 已饱和暂停 | — | [JSON](../data/results/memgate.json) |
+| [SudoBench](../benchmarks/sudobench.md) <!-- benchmark-id:sudobench --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/sudobench.json) |
 | [DRBench Pro](../benchmarks/drbench-pro.md) <!-- benchmark-id:drbench-pro --> | 论文快照 | 1 | 2026-12-03 | 月度 (30d) | 2026-12-27 | [JSON](../data/results/drbench-pro.json) |
-| [OS-Omni](../benchmarks/os-omni.md) <!-- benchmark-id:os-omni --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-13 | [JSON](../data/results/os-omni.json) |
+| [EgoUseBench](../benchmarks/egousebench.md) <!-- benchmark-id:egousebench --> | 论文快照 | 3 | 2026-12-07 | 已饱和暂停 | — | [JSON](../data/results/egousebench.json) |
+| [GlassGround](../benchmarks/glassground.md) <!-- benchmark-id:glassground --> | 论文快照 | 3 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/glassground.json) |
+| [NL2Repo-Pro](../benchmarks/nl2repo-pro.md) <!-- benchmark-id:nl2repo-pro --> | 榜单快照 | 3 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/nl2repo-pro.json) |
+| [OS-Omni](../benchmarks/os-omni.md) <!-- benchmark-id:os-omni --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/os-omni.json) |
 | [UniCoRn](../benchmarks/unicorn.md) <!-- benchmark-id:unicorn --> | 论文快照 | 3 | 2026-12-05 | 月度 (30d) | 2026-12-28 | [JSON](../data/results/unicorn.json) |
 | [LOCuST](../benchmarks/locust.md) <!-- benchmark-id:locust --> | 论文快照 | 4 | 2026-12-04 | 月度 (30d) | 2027-01-02 | [JSON](../data/results/locust.json) |
 | [RecurSciBench](../benchmarks/recurscibench.md) <!-- benchmark-id:recurscibench --> | 论文快照 | 4 | 2026-12-05 | 月度 (30d) | 2026-12-26 | [JSON](../data/results/recurscibench.json) |
+| [TACT-Bench](../benchmarks/tact-bench.md) <!-- benchmark-id:tact-bench --> | 论文快照 | 3 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/tact-bench.json) |
 | [Agent Blast Radius](../benchmarks/agent-blast-radius.md) <!-- benchmark-id:agent-blast-radius --> | 论文快照 | 4 | 2026-12-05 | 已饱和暂停 | — | [JSON](../data/results/agent-blast-radius.json) |
+| [GoldiBench](../benchmarks/goldibench.md) <!-- benchmark-id:goldibench --> | 论文快照 | 3 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/goldibench.json) |
+| [RepoClean](../benchmarks/repoclean.md) <!-- benchmark-id:repoclean --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/repoclean.json) |
 | [RoboLiveMem](../benchmarks/robolivemem.md) <!-- benchmark-id:robolivemem --> | 论文快照 | 2 | 2026-12-04 | 月度 (30d) | 2026-12-28 | [JSON](../data/results/robolivemem.json) |
 | [CompareDR](../benchmarks/comparedr.md) <!-- benchmark-id:comparedr --> | 论文快照 | 3 | 2026-12-05 | 已饱和暂停 | — | [JSON](../data/results/comparedr.json) |
 | [BIRD-FanOut & GrainTraps](../benchmarks/bird-fanout-graintraps.md) <!-- benchmark-id:bird-fanout-graintraps --> | 论文快照 | 3 | 2026-12-04 | 月度 (30d) | 2026-12-23 | [JSON](../data/results/bird-fanout-graintraps.json) |
@@ -50,7 +86,7 @@
 | [SynthCorp](../benchmarks/synthcorp.md) <!-- benchmark-id:synthcorp --> | 论文快照 | 1 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/synthcorp.json) |
 | [MemoryDojo](../benchmarks/memorydojo.md) <!-- benchmark-id:memorydojo --> | 论文快照 | 2 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/memorydojo.json) |
 | [ARCBench](../benchmarks/arcbench.md) <!-- benchmark-id:arcbench --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-29 | [JSON](../data/results/arcbench.json) |
-| [SciValidityBench](../benchmarks/scivaliditybench.md) <!-- benchmark-id:scivaliditybench --> | 论文快照 | 1 | 2026-11-17 | 月度 (30d) | 2026-12-07 | [JSON](../data/results/scivaliditybench.json) |
+| [SciValidityBench](../benchmarks/scivaliditybench.md) <!-- benchmark-id:scivaliditybench --> | 论文快照 | 1 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/scivaliditybench.json) |
 | [SecPRBench](../benchmarks/secprbench.md) <!-- benchmark-id:secprbench --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-23 | [JSON](../data/results/secprbench.json) |
 | [CRM-Agent-Bench](../benchmarks/crm-agent-bench.md) <!-- benchmark-id:crm-agent-bench --> | 论文快照 | 3 | 2026-12-05 | 已饱和暂停 | — | [JSON](../data/results/crm-agent-bench.json) |
 | [IGG](../benchmarks/igg.md) <!-- benchmark-id:igg --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2027-01-03 | [JSON](../data/results/igg.json) |
@@ -67,7 +103,7 @@
 | [CUE-Mem](../benchmarks/cue-mem.md) <!-- benchmark-id:cue-mem --> | 论文快照 | 2 | 2026-12-03 | 月度 (30d) | 2026-12-23 | [JSON](../data/results/cue-mem.json) |
 | [MemProbe (stability–plasticity)](../benchmarks/memprobe-stability-plasticity.md) <!-- benchmark-id:memprobe-stability-plasticity --> | 论文快照 | 8 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/memprobe-stability-plasticity.json) |
 | [SWE-Bench Pro V2](../benchmarks/swe-bench-pro-v2.md) <!-- benchmark-id:swe-bench-pro-v2 --> | 榜单快照 | 2 | 2026-12-05 | 已饱和暂停 | — | [JSON](../data/results/swe-bench-pro-v2.json) |
-| [DolphinBench](../benchmarks/dolphinbench.md) <!-- benchmark-id:dolphinbench --> | 来源快照 | 3 | 2026-12-04 | 双周 (14d) | 2026-12-15 | [JSON](../data/results/dolphinbench.json) |
+| [DolphinBench](../benchmarks/dolphinbench.md) <!-- benchmark-id:dolphinbench --> | 来源快照 | 3 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/dolphinbench.json) |
 | [MemCalib](../benchmarks/memcalib.md) <!-- benchmark-id:memcalib --> | 论文快照 | 4 | 2026-12-03 | 月度 (30d) | 2026-12-21 | [JSON](../data/results/memcalib.json) |
 | [ChemCLIR-Bench](../benchmarks/chemclir-bench.md) <!-- benchmark-id:chemclir-bench --> | 论文快照 | 3 | 2026-12-03 | 月度 (30d) | 2026-12-21 | [JSON](../data/results/chemclir-bench.json) |
 | [Mr.LHDR](../benchmarks/mr-lhdr.md) <!-- benchmark-id:mr-lhdr --> | 论文快照 | 2 | 2026-12-03 | 月度 (30d) | 2026-12-27 | [JSON](../data/results/mr-lhdr.json) |
@@ -83,7 +119,7 @@
 | [CrossModalQA](../benchmarks/crossmodalqa.md) <!-- benchmark-id:crossmodalqa --> | 论文快照 | 3 | 2026-12-03 | 月度 (30d) | 2026-12-29 | [JSON](../data/results/crossmodalqa.json) |
 | [MUSES / CiteRoots](../benchmarks/muses-citeroots.md) <!-- benchmark-id:muses-citeroots --> | 论文快照 | 2 | 2026-12-03 | 月度 (30d) | 2026-12-29 | [JSON](../data/results/muses-citeroots.json) |
 | [SCALE-QA](../benchmarks/scale-qa.md) <!-- benchmark-id:scale-qa --> | 论文快照 | 2 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/scale-qa.json) |
-| [InjecMEM](../benchmarks/injecmem.md) <!-- benchmark-id:injecmem --> | 论文快照 | 4 | 2026-12-03 | 双周 (14d) | 2026-12-16 | [JSON](../data/results/injecmem.json) |
+| [InjecMEM](../benchmarks/injecmem.md) <!-- benchmark-id:injecmem --> | 论文快照 | 4 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/injecmem.json) |
 | [Snapshot Compatibility Audit](../benchmarks/snapshot-compatibility-audit.md) <!-- benchmark-id:snapshot-compatibility-audit --> | 论文快照 | 6 | 2026-12-03 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/snapshot-compatibility-audit.json) |
 | [SWE Refactor Bench](../benchmarks/swe-refactor-bench.md) <!-- benchmark-id:swe-refactor-bench --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2027-01-02 | [JSON](../data/results/swe-refactor-bench.json) |
 | [The Compaction Cliff](../benchmarks/compaction-cliff.md) <!-- benchmark-id:compaction-cliff --> | 论文快照 | 2 | 2026-09-30 | 已饱和暂停 | — | [JSON](../data/results/compaction-cliff.json) |
@@ -91,11 +127,11 @@
 | [KBGym / Training a Knowledge Base](../benchmarks/kbgym.md) <!-- benchmark-id:kbgym --> | 论文快照 | 3 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/kbgym.json) |
 | [membench (staleness)](../benchmarks/membench-staleness.md) <!-- benchmark-id:membench-staleness --> | 论文快照 | 3 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/membench-staleness.json) |
 | [RAG Collapse](../benchmarks/rag-collapse.md) <!-- benchmark-id:rag-collapse --> | 论文快照 | 3 | 2026-12-03 | 月度 (30d) | 2026-12-20 | [JSON](../data/results/rag-collapse.json) |
-| [Agent Memory Bakeoff](../benchmarks/agent-memory-bakeoff.md) <!-- benchmark-id:agent-memory-bakeoff --> | 榜单快照 | 2 | 2026-08-31 | 双周 (14d) | 2026-09-12 | [JSON](../data/results/agent-memory-bakeoff.json) |
-| [DreamBench-SWE](../benchmarks/dreambench-swe.md) <!-- benchmark-id:dreambench-swe --> | 论文快照 | 2 | 2026-12-03 | 双周 (14d) | 2026-12-11 | [JSON](../data/results/dreambench-swe.json) |
+| [Agent Memory Bakeoff](../benchmarks/agent-memory-bakeoff.md) <!-- benchmark-id:agent-memory-bakeoff --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/agent-memory-bakeoff.json) |
+| [DreamBench-SWE](../benchmarks/dreambench-swe.md) <!-- benchmark-id:dreambench-swe --> | 论文快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/dreambench-swe.json) |
 | [Utility Under Attack](../benchmarks/utility-under-attack.md) <!-- benchmark-id:utility-under-attack --> | 论文快照 | 4 | 2026-12-03 | 月度 (30d) | 2026-12-27 | [JSON](../data/results/utility-under-attack.json) |
 | [AI4AI-Bench](../benchmarks/ai4ai-bench.md) <!-- benchmark-id:ai4ai-bench --> | 论文快照 | 4 | 2026-12-03 | 月度 (30d) | 2027-01-02 | [JSON](../data/results/ai4ai-bench.json) |
-| [DeltaML-Bench](../benchmarks/deltaml-bench.md) <!-- benchmark-id:deltaml-bench --> | 论文快照 | 2 | 2026-12-03 | 双周 (14d) | 2026-12-16 | [JSON](../data/results/deltaml-bench.json) |
+| [DeltaML-Bench](../benchmarks/deltaml-bench.md) <!-- benchmark-id:deltaml-bench --> | 论文快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/deltaml-bench.json) |
 | [MemTrapBench](../benchmarks/memtrapbench.md) <!-- benchmark-id:memtrapbench --> | 论文快照 | 5 | 2026-12-03 | 月度 (30d) | 2026-12-27 | [JSON](../data/results/memtrapbench.json) |
 | [StateMemBench](../benchmarks/statemembench.md) <!-- benchmark-id:statemembench --> | 论文快照 | 3 | 2026-12-03 | 月度 (30d) | 2026-12-29 | [JSON](../data/results/statemembench.json) |
 | [Thinkingbox](../benchmarks/thinkingbox.md) <!-- benchmark-id:thinkingbox --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-23 | [JSON](../data/results/thinkingbox.json) |
@@ -110,7 +146,7 @@
 | [CAP](../benchmarks/cap.md) <!-- benchmark-id:cap --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-14 | [JSON](../data/results/cap.json) |
 | [DAS-Bench / DAS-Eval](../benchmarks/das-bench.md) <!-- benchmark-id:das-bench --> | 论文快照 | 3 | 2026-12-03 | 月度 (30d) | 2027-01-01 | [JSON](../data/results/das-bench.json) |
 | [StepJack](../benchmarks/stepjack.md) <!-- benchmark-id:stepjack --> | 论文快照 | 3 | 2026-12-05 | 已饱和暂停 | — | [JSON](../data/results/stepjack.json) |
-| [SearchAuditBench](../benchmarks/searchauditbench.md) <!-- benchmark-id:searchauditbench --> | 论文快照 | 4 | 2026-09-06 | 双周 (14d) | 2026-09-19 | [JSON](../data/results/searchauditbench.json) |
+| [SearchAuditBench](../benchmarks/searchauditbench.md) <!-- benchmark-id:searchauditbench --> | 论文快照 | 4 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/searchauditbench.json) |
 | [MAPLE](../benchmarks/maple.md) <!-- benchmark-id:maple --> | 论文快照 | 4 | 2026-12-03 | 月度 (30d) | 2026-12-22 | [JSON](../data/results/maple.json) |
 | [PAST-Bench](../benchmarks/past-bench.md) <!-- benchmark-id:past-bench --> | 论文快照 | 4 | 2026-12-03 | 低频季检 (90d) | 2027-03-05 | [JSON](../data/results/past-bench.json) |
 | [AuthMem-Bench](../benchmarks/authmem-bench.md) <!-- benchmark-id:authmem-bench --> | 论文快照 | 4 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/authmem-bench.json) |
@@ -125,12 +161,12 @@
 | [PM-Bench](../benchmarks/pm-bench.md) <!-- benchmark-id:pm-bench --> | 论文快照 | 3 | 2026-12-03 | 月度 (30d) | 2027-01-02 | [JSON](../data/results/pm-bench.json) |
 | [WANDR](../benchmarks/wandr.md) <!-- benchmark-id:wandr --> | 论文快照 | 3 | 2026-12-03 | 月度 (30d) | 2026-12-27 | [JSON](../data/results/wandr.json) |
 | [DynamicMCPBench](../benchmarks/dynamicmcpbench.md) <!-- benchmark-id:dynamicmcpbench --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2027-01-03 | [JSON](../data/results/dynamicmcpbench.json) |
-| [Long-Horizon-Terminal-Bench](../benchmarks/long-horizon-terminal-bench.md) <!-- benchmark-id:long-horizon-terminal-bench --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-15 | [JSON](../data/results/long-horizon-terminal-bench.json) |
+| [Long-Horizon-Terminal-Bench](../benchmarks/long-horizon-terminal-bench.md) <!-- benchmark-id:long-horizon-terminal-bench --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/long-horizon-terminal-bench.json) |
 | [LitReview Arena / LitReviewBench / LitJudge](../benchmarks/litreview-arena.md) <!-- benchmark-id:litreview-arena --> | 论文快照 | 2 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/litreview-arena.json) |
 | [AgenticDataBench](../benchmarks/agenticdatabench.md) <!-- benchmark-id:agenticdatabench --> | 榜单快照 | 3 | 2026-12-03 | 双周 (14d) | 2026-12-16 | [JSON](../data/results/agenticdatabench.json) |
 | [Mem2ActBench](../benchmarks/mem2actbench.md) <!-- benchmark-id:mem2actbench --> | 论文快照 | 3 | 2026-12-03 | 月度 (30d) | 2026-12-25 | [JSON](../data/results/mem2actbench.json) |
 | [PerMemSafe](../benchmarks/permemsafe.md) <!-- benchmark-id:permemsafe --> | 论文快照 | 2 | 2026-12-03 | 月度 (30d) | 2026-12-30 | [JSON](../data/results/permemsafe.json) |
-| [OSWorld 2.0](../benchmarks/osworld-2.md) <!-- benchmark-id:osworld-2 --> | 榜单快照 | 3 | 2026-12-05 | 双周 (14d) | 2026-12-19 | [JSON](../data/results/osworld-2.json) |
+| [OSWorld 2.0](../benchmarks/osworld-2.md) <!-- benchmark-id:osworld-2 --> | 榜单快照 | 3 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/osworld-2.json) |
 | [ToolBench-X](../benchmarks/toolbench-x.md) <!-- benchmark-id:toolbench-x --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2027-01-02 | [JSON](../data/results/toolbench-x.json) |
 | [MEMPROBE](../benchmarks/memprobe.md) <!-- benchmark-id:memprobe --> | 论文快照 | 2 | 2026-12-03 | 月度 (30d) | 2026-12-28 | [JSON](../data/results/memprobe.json) |
 | [DynamicMem](../benchmarks/dynamicmem.md) <!-- benchmark-id:dynamicmem --> | 论文快照 | 4 | 2026-12-03 | 月度 (30d) | 2026-12-20 | [JSON](../data/results/dynamicmem.json) |
@@ -139,7 +175,7 @@
 | [GateMem](../benchmarks/gatemem.md) <!-- benchmark-id:gatemem --> | 论文快照 | 4 | 2026-12-03 | 月度 (30d) | 2026-12-29 | [JSON](../data/results/gatemem.json) |
 | [MyPCBench](../benchmarks/mypcbench.md) <!-- benchmark-id:mypcbench --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-24 | [JSON](../data/results/mypcbench.json) |
 | [IRTS-ToolBench](../benchmarks/irts-toolbench.md) <!-- benchmark-id:irts-toolbench --> | 论文快照 | 1 | 2026-12-03 | 月度 (30d) | 2026-12-28 | [JSON](../data/results/irts-toolbench.json) |
-| [EvoBrowseComp](../benchmarks/evobrowsecomp.md) <!-- benchmark-id:evobrowsecomp --> | 论文快照 | 5 | 2026-12-03 | 双周 (14d) | 2026-12-16 | [JSON](../data/results/evobrowsecomp.json) |
+| [EvoBrowseComp](../benchmarks/evobrowsecomp.md) <!-- benchmark-id:evobrowsecomp --> | 论文快照 | 5 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/evobrowsecomp.json) |
 | [LoHoSearch](../benchmarks/lohosearch.md) <!-- benchmark-id:lohosearch --> | 论文快照 | 2 | 2026-12-03 | 月度 (30d) | 2026-12-26 | [JSON](../data/results/lohosearch.json) |
 | [MAC-Bench](../benchmarks/mac-bench.md) <!-- benchmark-id:mac-bench --> | 论文快照 | 3 | 2026-12-05 | 月度 (30d) | 2027-01-02 | [JSON](../data/results/mac-bench.json) |
 | [MacArena](../benchmarks/macarena.md) <!-- benchmark-id:macarena --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-26 | [JSON](../data/results/macarena.json) |
@@ -156,11 +192,11 @@
 | [MEMLENS](../benchmarks/memlens.md) <!-- benchmark-id:memlens --> | 论文快照 | 8 | 2026-12-03 | 月度 (30d) | 2026-12-29 | [JSON](../data/results/memlens.json) |
 | [MedMemoryBench](../benchmarks/medmemorybench.md) <!-- benchmark-id:medmemorybench --> | 论文快照 | 4 | 2026-12-03 | 月度 (30d) | 2026-12-24 | [JSON](../data/results/medmemorybench.json) |
 | [SREGym](../benchmarks/sregym.md) <!-- benchmark-id:sregym --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-22 | [JSON](../data/results/sregym.json) |
-| [Terminal-Bench 2.1](../benchmarks/terminal-bench-2-1.md) <!-- benchmark-id:terminal-bench-2-1 --> | 榜单快照 | 2 | 2026-12-05 | 低频季检 (90d) | 2027-03-05 | [JSON](../data/results/terminal-bench-2-1.json) |
+| [Terminal-Bench 2.1](../benchmarks/terminal-bench-2-1.md) <!-- benchmark-id:terminal-bench-2-1 --> | 榜单快照 | 2 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/terminal-bench-2-1.json) |
 | [DataClawBench](../benchmarks/dataclawbench.md) <!-- benchmark-id:dataclawbench --> | 论文快照 | 1 | 2026-12-03 | 月度 (30d) | 2026-12-20 | [JSON](../data/results/dataclawbench.json) |
 | [LongMemEval-V2](../benchmarks/longmemeval-v2.md) <!-- benchmark-id:longmemeval-v2 --> | 来源快照 | 4 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/longmemeval-v2.json) |
-| [SGR-Bench](../benchmarks/sgr-bench.md) <!-- benchmark-id:sgr-bench --> | 论文快照 | 4 | 2026-09-03 | 双周 (14d) | 2026-09-17 | [JSON](../data/results/sgr-bench.json) |
-| [Bright-Pro](../benchmarks/bright-pro.md) <!-- benchmark-id:bright-pro --> | 论文快照 | 4 | 2026-09-03 | 双周 (14d) | 2026-09-11 | [JSON](../data/results/bright-pro.json) |
+| [SGR-Bench](../benchmarks/sgr-bench.md) <!-- benchmark-id:sgr-bench --> | 论文快照 | 4 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/sgr-bench.json) |
+| [Bright-Pro](../benchmarks/bright-pro.md) <!-- benchmark-id:bright-pro --> | 论文快照 | 4 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/bright-pro.json) |
 | [WindowsWorld](../benchmarks/windowsworld.md) <!-- benchmark-id:windowsworld --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-29 | [JSON](../data/results/windowsworld.json) |
 | [Odysseys](../benchmarks/odysseys.md) <!-- benchmark-id:odysseys --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-30 | [JSON](../data/results/odysseys.json) |
 | [MuDABench](../benchmarks/mudabench.md) <!-- benchmark-id:mudabench --> | 论文快照 | 4 | 2026-12-03 | 月度 (30d) | 2026-12-20 | [JSON](../data/results/mudabench.json) |
@@ -170,34 +206,34 @@
 | [ImplicitMemBench](../benchmarks/implicitmembench.md) <!-- benchmark-id:implicitmembench --> | 论文快照 | 5 | 2026-12-03 | 月度 (30d) | 2026-12-26 | [JSON](../data/results/implicitmembench.json) |
 | [LeakDojo](../benchmarks/leakdojo.md) <!-- benchmark-id:leakdojo --> | 论文快照 | 3 | 2026-12-03 | 月度 (30d) | 2026-12-21 | [JSON](../data/results/leakdojo.json) |
 | [ATBench](../benchmarks/atbench.md) <!-- benchmark-id:atbench --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-29 | [JSON](../data/results/atbench.json) |
-| [AutoResearchBench](../benchmarks/autoresearchbench.md) <!-- benchmark-id:autoresearchbench --> | 论文快照 | 2 | 2026-09-04 | 月度 (30d) | 2026-10-01 | [JSON](../data/results/autoresearchbench.json) |
+| [AutoResearchBench](../benchmarks/autoresearchbench.md) <!-- benchmark-id:autoresearchbench --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/autoresearchbench.json) |
 | [EnterpriseOps-Gym](../benchmarks/enterpriseops-gym.md) <!-- benchmark-id:enterpriseops-gym --> | 论文快照 | 1 | 2026-12-05 | 月度 (30d) | 2026-12-29 | [JSON](../data/results/enterpriseops-gym.json) |
 | [AgentFuel](../benchmarks/agentfuel.md) <!-- benchmark-id:agentfuel --> | 论文快照 | 3 | 2026-12-03 | 月度 (30d) | 2026-12-22 | [JSON](../data/results/agentfuel.json) |
 | [TML-Bench](../benchmarks/tml-bench.md) <!-- benchmark-id:tml-bench --> | 论文快照 | 2 | 2026-12-03 | 低频季检 (90d) | 2027-03-09 | [JSON](../data/results/tml-bench.json) |
 | [τ-Knowledge](../benchmarks/tau-knowledge.md) <!-- benchmark-id:tau-knowledge --> | 论文快照 | 3 | 2026-12-05 | 月度 (30d) | 2026-12-30 | [JSON](../data/results/tau-knowledge.json) |
-| [Data Agent Benchmark (DAB)](../benchmarks/data-agent-benchmark.md) <!-- benchmark-id:data-agent-benchmark --> | 榜单快照 | 1 | 2026-12-04 | 低频季检 (90d) | 2027-03-08 | [JSON](../data/results/data-agent-benchmark.json) |
+| [Data Agent Benchmark (DAB)](../benchmarks/data-agent-benchmark.md) <!-- benchmark-id:data-agent-benchmark --> | 榜单快照 | 1 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/data-agent-benchmark.json) |
 | [LifeBench](../benchmarks/lifebench.md) <!-- benchmark-id:lifebench --> | 来源快照 | 3 | 2026-12-03 | 月度 (30d) | 2027-01-02 | [JSON](../data/results/lifebench.json) |
 | [DARE-bench](../benchmarks/dare-bench.md) <!-- benchmark-id:dare-bench --> | 论文快照 | 2 | 2026-12-03 | 月度 (30d) | 2026-12-21 | [JSON](../data/results/dare-bench.json) |
-| [SWE-rebench V2](../benchmarks/swe-rebench-v2.md) <!-- benchmark-id:swe-rebench-v2 --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-29 | [JSON](../data/results/swe-rebench-v2.json) |
+| [SWE-rebench V2](../benchmarks/swe-rebench-v2.md) <!-- benchmark-id:swe-rebench-v2 --> | 论文快照 | 2 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/swe-rebench-v2.json) |
 | [MTRAG-UN](../benchmarks/mtrag-un.md) <!-- benchmark-id:mtrag-un --> | 论文快照 | 4 | 2026-12-03 | 月度 (30d) | 2026-12-24 | [JSON](../data/results/mtrag-un.json) |
 | [MC-Search](../benchmarks/mc-search.md) <!-- benchmark-id:mc-search --> | 论文快照 | 2 | 2026-12-03 | 月度 (30d) | 2026-12-20 | [JSON](../data/results/mc-search.json) |
 | [MemoryArena](../benchmarks/memoryarena.md) <!-- benchmark-id:memoryarena --> | 来源快照 | 5 | 2026-12-04 | 月度 (30d) | 2026-12-30 | [JSON](../data/results/memoryarena.json) |
-| [FeatureBench](../benchmarks/featurebench.md) <!-- benchmark-id:featurebench --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-19 | [JSON](../data/results/featurebench.json) |
+| [FeatureBench](../benchmarks/featurebench.md) <!-- benchmark-id:featurebench --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/featurebench.json) |
 | [LoCoMo-Plus](../benchmarks/locomo-plus.md) <!-- benchmark-id:locomo-plus --> | 论文快照 | 2 | 2026-12-03 | 月度 (30d) | 2027-01-01 | [JSON](../data/results/locomo-plus.json) |
 | [SWE-Bench Mobile](../benchmarks/swe-bench-mobile.md) <!-- benchmark-id:swe-bench-mobile --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-25 | [JSON](../data/results/swe-bench-mobile.json) |
 | [GISA](../benchmarks/gisa.md) <!-- benchmark-id:gisa --> | 论文快照 | 2 | 2026-12-03 | 月度 (30d) | 2026-12-22 | [JSON](../data/results/gisa.json) |
 | [SAGE](../benchmarks/sage.md) <!-- benchmark-id:sage --> | 论文快照 | 3 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/sage.json) |
 | [MemGUI-Bench](../benchmarks/memgui-bench.md) <!-- benchmark-id:memgui-bench --> | 论文快照 | 4 | 2026-12-03 | 月度 (30d) | 2026-12-27 | [JSON](../data/results/memgui-bench.json) |
 | [AgenticRAGTracer](../benchmarks/agenticragtracer.md) <!-- benchmark-id:agenticragtracer --> | 论文快照 | 3 | 2026-12-03 | 月度 (30d) | 2027-01-02 | [JSON](../data/results/agenticragtracer.json) |
-| [AMA-Bench](../benchmarks/ama-bench.md) <!-- benchmark-id:ama-bench --> | 来源快照 | 5 | 2026-12-03 | 双周 (14d) | 2026-12-12 | [JSON](../data/results/ama-bench.json) |
-| [StructMemEval](../benchmarks/structmemeval.md) <!-- benchmark-id:structmemeval --> | 论文快照 | 4 | 2026-12-03 | 双周 (14d) | 2026-12-13 | [JSON](../data/results/structmemeval.json) |
-| [MCP-Atlas](../benchmarks/mcp-atlas.md) <!-- benchmark-id:mcp-atlas --> | 榜单快照 | 2 | 2026-12-05 | 已饱和暂停 | — | [JSON](../data/results/mcp-atlas.json) |
-| [OS-Marathon](../benchmarks/os-marathon.md) <!-- benchmark-id:os-marathon --> | 论文快照 | 3 | 2026-12-05 | 月度 (30d) | 2026-12-25 | [JSON](../data/results/os-marathon.json) |
+| [AMA-Bench](../benchmarks/ama-bench.md) <!-- benchmark-id:ama-bench --> | 来源快照 | 5 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/ama-bench.json) |
+| [StructMemEval](../benchmarks/structmemeval.md) <!-- benchmark-id:structmemeval --> | 论文快照 | 4 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/structmemeval.json) |
+| [MCP-Atlas](../benchmarks/mcp-atlas.md) <!-- benchmark-id:mcp-atlas --> | 榜单快照 | 2 | 2026-12-07 | 已饱和暂停 | — | [JSON](../data/results/mcp-atlas.json) |
+| [OS-Marathon](../benchmarks/os-marathon.md) <!-- benchmark-id:os-marathon --> | 论文快照 | 3 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/os-marathon.json) |
 | [DevOps-Gym](../benchmarks/devops-gym.md) <!-- benchmark-id:devops-gym --> | 论文快照 | 4 | 2026-12-05 | 月度 (30d) | 2026-12-31 | [JSON](../data/results/devops-gym.json) |
 | [DSGym](../benchmarks/dsgym.md) <!-- benchmark-id:dsgym --> | 论文快照 | 2 | 2026-12-03 | 月度 (30d) | 2026-12-30 | [JSON](../data/results/dsgym.json) |
 | [DSAEval](../benchmarks/dsaeval.md) <!-- benchmark-id:dsaeval --> | 论文快照 | 2 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/dsaeval.json) |
 | [CAME-Bench](../benchmarks/came-bench.md) <!-- benchmark-id:came-bench --> | 论文快照 | 3 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/came-bench.json) |
-| [DeepResearch Bench II](../benchmarks/deepresearch-bench-ii.md) <!-- benchmark-id:deepresearch-bench-ii --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-19 | [JSON](../data/results/deepresearch-bench-ii.json) |
+| [DeepResearch Bench II](../benchmarks/deepresearch-bench-ii.md) <!-- benchmark-id:deepresearch-bench-ii --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/deepresearch-bench-ii.json) |
 | [Mem-Gallery](../benchmarks/mem-gallery.md) <!-- benchmark-id:mem-gallery --> | 来源快照 | 5 | 2026-12-03 | 月度 (30d) | 2026-12-25 | [JSON](../data/results/mem-gallery.json) |
 | [RealMem](../benchmarks/realmem.md) <!-- benchmark-id:realmem --> | 论文快照 | 2 | 2026-12-03 | 低频季检 (90d) | 2027-03-14 | [JSON](../data/results/realmem.json) |
 | [DAComp](../benchmarks/dacomp.md) <!-- benchmark-id:dacomp --> | 论文快照 | 2 | 2026-12-03 | 月度 (30d) | 2026-12-23 | [JSON](../data/results/dacomp.json) |
@@ -206,84 +242,84 @@
 | [AgentDS](../benchmarks/agentds.md) <!-- benchmark-id:agentds --> | 论文快照 | 2 | 2026-12-03 | 月度 (30d) | 2026-12-23 | [JSON](../data/results/agentds.json) |
 | [BEAM](../benchmarks/beam.md) <!-- benchmark-id:beam --> | 来源快照 | 7 | 2026-12-04 | 月度 (30d) | 2026-12-30 | [JSON](../data/results/beam.json) |
 | [RAGCap-Bench](../benchmarks/ragcap-bench.md) <!-- benchmark-id:ragcap-bench --> | 论文快照 | 3 | 2026-09-03 | 已饱和暂停 | — | [JSON](../data/results/ragcap-bench.json) |
-| [SWE-bench Pro](../benchmarks/swe-bench-pro.md) <!-- benchmark-id:swe-bench-pro --> | 榜单快照 | 4 | 2026-12-05 | 双周 (14d) | 2026-12-15 | [JSON](../data/results/swe-bench-pro.json) |
+| [SWE-bench Pro](../benchmarks/swe-bench-pro.md) <!-- benchmark-id:swe-bench-pro --> | 榜单快照 | 4 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/swe-bench-pro.json) |
 | [FDABench](../benchmarks/fdabench.md) <!-- benchmark-id:fdabench --> | 论文快照 | 3 | 2026-12-03 | 月度 (30d) | 2026-12-21 | [JSON](../data/results/fdabench.json) |
-| [MCP-Bench](../benchmarks/mcp-bench.md) <!-- benchmark-id:mcp-bench --> | 论文快照 | 3 | 2026-12-05 | 双周 (14d) | 2026-12-16 | [JSON](../data/results/mcp-bench.json) |
-| [MCP-Universe](../benchmarks/mcp-universe.md) <!-- benchmark-id:mcp-universe --> | 榜单快照 | 3 | 2026-12-05 | 双周 (14d) | 2026-12-16 | [JSON](../data/results/mcp-universe.json) |
+| [MCP-Bench](../benchmarks/mcp-bench.md) <!-- benchmark-id:mcp-bench --> | 论文快照 | 3 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/mcp-bench.json) |
+| [MCP-Universe](../benchmarks/mcp-universe.md) <!-- benchmark-id:mcp-universe --> | 榜单快照 | 3 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/mcp-universe.json) |
 | [LiveDRBench](../benchmarks/livedrbench.md) <!-- benchmark-id:livedrbench --> | 论文快照 | 2 | 2026-12-03 | 月度 (30d) | 2026-12-22 | [JSON](../data/results/livedrbench.json) |
-| [BrowseComp-Plus](../benchmarks/browsecomp-plus.md) <!-- benchmark-id:browsecomp-plus --> | 来源快照 | 1 | 2026-12-04 | 低频季检 (90d) | 2027-03-14 | [JSON](../data/results/browsecomp-plus.json) |
-| [OSWorld-Verified](../benchmarks/osworld-verified.md) <!-- benchmark-id:osworld-verified --> | 榜单快照 | 2 | 2026-12-05 | 低频季检 (90d) | 2027-03-15 | [JSON](../data/results/osworld-verified.json) |
-| [MemoryAgentBench](../benchmarks/memoryagentbench.md) <!-- benchmark-id:memoryagentbench --> | 来源快照 | 5 | 2026-12-04 | 双周 (14d) | 2026-12-15 | [JSON](../data/results/memoryagentbench.json) |
-| [DABstep](../benchmarks/dabstep.md) <!-- benchmark-id:dabstep --> | 榜单快照 | 9 | 2026-12-03 | 低频季检 (90d) | 2027-03-04 | [JSON](../data/results/dabstep.json) |
-| [τ²-Bench](../benchmarks/tau2-bench.md) <!-- benchmark-id:tau2-bench --> | 榜单快照 | 4 | 2026-12-05 | 低频季检 (90d) | 2027-03-10 | [JSON](../data/results/tau2-bench.json) |
+| [BrowseComp-Plus](../benchmarks/browsecomp-plus.md) <!-- benchmark-id:browsecomp-plus --> | 来源快照 | 1 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/browsecomp-plus.json) |
+| [OSWorld-Verified](../benchmarks/osworld-verified.md) <!-- benchmark-id:osworld-verified --> | 榜单快照 | 2 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/osworld-verified.json) |
+| [MemoryAgentBench](../benchmarks/memoryagentbench.md) <!-- benchmark-id:memoryagentbench --> | 来源快照 | 5 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/memoryagentbench.json) |
+| [DABstep](../benchmarks/dabstep.md) <!-- benchmark-id:dabstep --> | 榜单快照 | 9 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/dabstep.json) |
+| [τ²-Bench](../benchmarks/tau2-bench.md) <!-- benchmark-id:tau2-bench --> | 榜单快照 | 4 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/tau2-bench.json) |
 | [KramaBench](../benchmarks/kramabench.md) <!-- benchmark-id:kramabench --> | 榜单快照 | 3 | 2026-12-03 | 双周 (14d) | 2026-12-12 | [JSON](../data/results/kramabench.json) |
-| [DeepResearch Bench](../benchmarks/deepresearch-bench.md) <!-- benchmark-id:deepresearch-bench --> | 榜单快照 | 4 | 2026-12-04 | 双周 (14d) | 2026-12-12 | [JSON](../data/results/deepresearch-bench.json) |
+| [DeepResearch Bench](../benchmarks/deepresearch-bench.md) <!-- benchmark-id:deepresearch-bench --> | 榜单快照 | 4 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/deepresearch-bench.json) |
 | [MemBench](../benchmarks/membench.md) <!-- benchmark-id:membench --> | 论文快照 | 4 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/membench.json) |
-| [SWE-bench-Live](../benchmarks/swe-bench-live.md) <!-- benchmark-id:swe-bench-live --> | 榜单快照 | 3 | 2026-12-05 | 双周 (14d) | 2026-12-14 | [JSON](../data/results/swe-bench-live.json) |
-| [LiveSQLBench](../benchmarks/livesqlbench.md) <!-- benchmark-id:livesqlbench --> | 榜单快照 | 2 | 2026-12-03 | 双周 (14d) | 2026-12-16 | [JSON](../data/results/livesqlbench.json) |
-| [CRMArena-Pro](../benchmarks/crmarena-pro.md) <!-- benchmark-id:crmarena-pro --> | 论文快照 | 4 | 2026-12-05 | 双周 (14d) | 2026-12-16 | [JSON](../data/results/crmarena-pro.json) |
-| [Terminal-Bench](../benchmarks/terminal-bench.md) <!-- benchmark-id:terminal-bench --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-18 | [JSON](../data/results/terminal-bench.json) |
+| [SWE-bench-Live](../benchmarks/swe-bench-live.md) <!-- benchmark-id:swe-bench-live --> | 榜单快照 | 3 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/swe-bench-live.json) |
+| [LiveSQLBench](../benchmarks/livesqlbench.md) <!-- benchmark-id:livesqlbench --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/livesqlbench.json) |
+| [CRMArena-Pro](../benchmarks/crmarena-pro.md) <!-- benchmark-id:crmarena-pro --> | 论文快照 | 4 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/crmarena-pro.json) |
+| [Terminal-Bench](../benchmarks/terminal-bench.md) <!-- benchmark-id:terminal-bench --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/terminal-bench.json) |
 | [T²-RAGBench](../benchmarks/t2-ragbench.md) <!-- benchmark-id:t2-ragbench --> | 榜单快照 | 1 | 2026-12-03 | 双周 (14d) | 2026-12-14 | [JSON](../data/results/t2-ragbench.json) |
 | [MLE-Dojo](../benchmarks/mle-dojo.md) <!-- benchmark-id:mle-dojo --> | 论文快照 | 2 | 2026-12-03 | 月度 (30d) | 2026-12-26 | [JSON](../data/results/mle-dojo.json) |
-| [SWE-bench Multilingual](../benchmarks/swe-bench-multilingual.md) <!-- benchmark-id:swe-bench-multilingual --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-17 | [JSON](../data/results/swe-bench-multilingual.json) |
-| [ScreenSpot-Pro](../benchmarks/screenspot-pro.md) <!-- benchmark-id:screenspot-pro --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-13 | [JSON](../data/results/screenspot-pro.json) |
-| [Multi-SWE-bench](../benchmarks/multi-swe-bench.md) <!-- benchmark-id:multi-swe-bench --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-14 | [JSON](../data/results/multi-swe-bench.json) |
-| [Online-Mind2Web](../benchmarks/online-mind2web.md) <!-- benchmark-id:online-mind2web --> | 榜单快照 | 2 | 2026-12-05 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/online-mind2web.json) |
-| [BrowseComp](../benchmarks/browsecomp.md) <!-- benchmark-id:browsecomp --> | 来源快照 | 1 | 2026-12-04 | 低频季检 (90d) | 2027-03-06 | [JSON](../data/results/browsecomp.json) |
-| [SWE-Lancer](../benchmarks/swe-lancer.md) <!-- benchmark-id:swe-lancer --> | 论文快照 | 3 | 2026-12-05 | 双周 (14d) | 2026-12-15 | [JSON](../data/results/swe-lancer.json) |
-| [DataSciBench](../benchmarks/datascibench.md) <!-- benchmark-id:datascibench --> | 来源快照 | 3 | 2026-12-03 | 双周 (14d) | 2026-12-15 | [JSON](../data/results/datascibench.json) |
+| [SWE-bench Multilingual](../benchmarks/swe-bench-multilingual.md) <!-- benchmark-id:swe-bench-multilingual --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/swe-bench-multilingual.json) |
+| [ScreenSpot-Pro](../benchmarks/screenspot-pro.md) <!-- benchmark-id:screenspot-pro --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/screenspot-pro.json) |
+| [Multi-SWE-bench](../benchmarks/multi-swe-bench.md) <!-- benchmark-id:multi-swe-bench --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/multi-swe-bench.json) |
+| [Online-Mind2Web](../benchmarks/online-mind2web.md) <!-- benchmark-id:online-mind2web --> | 榜单快照 | 2 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/online-mind2web.json) |
+| [BrowseComp](../benchmarks/browsecomp.md) <!-- benchmark-id:browsecomp --> | 来源快照 | 1 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/browsecomp.json) |
+| [SWE-Lancer](../benchmarks/swe-lancer.md) <!-- benchmark-id:swe-lancer --> | 论文快照 | 3 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/swe-lancer.json) |
+| [DataSciBench](../benchmarks/datascibench.md) <!-- benchmark-id:datascibench --> | 来源快照 | 3 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/datascibench.json) |
 | [ComplexFuncBench](../benchmarks/complexfuncbench.md) <!-- benchmark-id:complexfuncbench --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-23 | [JSON](../data/results/complexfuncbench.json) |
 | [Aider Polyglot](../benchmarks/aider-polyglot.md) <!-- benchmark-id:aider-polyglot --> | 榜单快照 | 2 | 2026-12-05 | 已饱和暂停 | — | [JSON](../data/results/aider-polyglot.json) |
-| [TheAgentCompany](../benchmarks/theagentcompany.md) <!-- benchmark-id:theagentcompany --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-13 | [JSON](../data/results/theagentcompany.json) |
+| [TheAgentCompany](../benchmarks/theagentcompany.md) <!-- benchmark-id:theagentcompany --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/theagentcompany.json) |
 | [Commit0](../benchmarks/commit0.md) <!-- benchmark-id:commit0 --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-22 | [JSON](../data/results/commit0.json) |
-| [CRMArena](../benchmarks/crmarena.md) <!-- benchmark-id:crmarena --> | 论文快照 | 3 | 2026-12-05 | 双周 (14d) | 2026-12-15 | [JSON](../data/results/crmarena.json) |
-| [Spider 2.0](../benchmarks/spider-2.md) <!-- benchmark-id:spider-2 --> | 榜单快照 | 3 | 2026-12-03 | 低频季检 (90d) | 2027-03-11 | [JSON](../data/results/spider-2.json) |
-| [MLE-bench](../benchmarks/mle-bench.md) <!-- benchmark-id:mle-bench --> | 来源快照 | 1 | 2026-12-04 | 双周 (14d) | 2026-12-12 | [JSON](../data/results/mle-bench.json) |
-| [SWE-bench Multimodal](../benchmarks/swe-bench-multimodal.md) <!-- benchmark-id:swe-bench-multimodal --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-19 | [JSON](../data/results/swe-bench-multimodal.json) |
-| [DA-Code](../benchmarks/da-code.md) <!-- benchmark-id:da-code --> | 来源快照 | 2 | 2026-12-03 | 双周 (14d) | 2026-12-17 | [JSON](../data/results/da-code.json) |
-| [LongMemEval](../benchmarks/longmemeval.md) <!-- benchmark-id:longmemeval --> | 来源快照 | 4 | 2026-12-04 | 低频季检 (90d) | 2027-03-14 | [JSON](../data/results/longmemeval.json) |
-| [WindowsAgentArena](../benchmarks/windowsagentarena.md) <!-- benchmark-id:windowsagentarena --> | 论文快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-19 | [JSON](../data/results/windowsagentarena.json) |
-| [SWE-bench Verified](../benchmarks/swe-bench-verified.md) <!-- benchmark-id:swe-bench-verified --> | 榜单快照 | 3 | 2026-12-05 | 双周 (14d) | 2026-12-19 | [JSON](../data/results/swe-bench-verified.json) |
+| [CRMArena](../benchmarks/crmarena.md) <!-- benchmark-id:crmarena --> | 论文快照 | 3 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/crmarena.json) |
+| [Spider 2.0](../benchmarks/spider-2.md) <!-- benchmark-id:spider-2 --> | 榜单快照 | 3 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/spider-2.json) |
+| [MLE-bench](../benchmarks/mle-bench.md) <!-- benchmark-id:mle-bench --> | 来源快照 | 1 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/mle-bench.json) |
+| [SWE-bench Multimodal](../benchmarks/swe-bench-multimodal.md) <!-- benchmark-id:swe-bench-multimodal --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/swe-bench-multimodal.json) |
+| [DA-Code](../benchmarks/da-code.md) <!-- benchmark-id:da-code --> | 来源快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/da-code.json) |
+| [LongMemEval](../benchmarks/longmemeval.md) <!-- benchmark-id:longmemeval --> | 来源快照 | 4 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/longmemeval.json) |
+| [WindowsAgentArena](../benchmarks/windowsagentarena.md) <!-- benchmark-id:windowsagentarena --> | 论文快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/windowsagentarena.json) |
+| [SWE-bench Verified](../benchmarks/swe-bench-verified.md) <!-- benchmark-id:swe-bench-verified --> | 榜单快照 | 3 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/swe-bench-verified.json) |
 | [ToolSandbox](../benchmarks/toolsandbox.md) <!-- benchmark-id:toolsandbox --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-23 | [JSON](../data/results/toolsandbox.json) |
-| [AppWorld](../benchmarks/appworld.md) <!-- benchmark-id:appworld --> | 榜单快照 | 2 | 2026-12-05 | 低频季检 (90d) | 2027-03-13 | [JSON](../data/results/appworld.json) |
+| [AppWorld](../benchmarks/appworld.md) <!-- benchmark-id:appworld --> | 榜单快照 | 2 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/appworld.json) |
 | [AssistantBench](../benchmarks/assistantbench.md) <!-- benchmark-id:assistantbench --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-14 | [JSON](../data/results/assistantbench.json) |
-| [WorkArena++](../benchmarks/workarena-plus-plus.md) <!-- benchmark-id:workarena-plus-plus --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-13 | [JSON](../data/results/workarena-plus-plus.json) |
-| [BRIGHT](../benchmarks/bright.md) <!-- benchmark-id:bright --> | 榜单快照 | 1 | 2026-12-03 | 双周 (14d) | 2026-12-17 | [JSON](../data/results/bright.json) |
-| [InsightBench](../benchmarks/insightbench.md) <!-- benchmark-id:insightbench --> | 论文快照 | 2 | 2026-10-04 | 双周 (14d) | 2026-10-18 | [JSON](../data/results/insightbench.json) |
-| [RAGBench](../benchmarks/ragbench.md) <!-- benchmark-id:ragbench --> | 论文快照 | 3 | 2026-09-03 | 月度 (30d) | 2026-10-03 | [JSON](../data/results/ragbench.json) |
-| [BigCodeBench](../benchmarks/bigcodebench.md) <!-- benchmark-id:bigcodebench --> | 榜单快照 | 4 | 2026-12-05 | 双周 (14d) | 2026-12-16 | [JSON](../data/results/bigcodebench.json) |
-| [AgentDojo](../benchmarks/agentdojo.md) <!-- benchmark-id:agentdojo --> | 榜单快照 | 3 | 2026-12-05 | 双周 (14d) | 2026-12-19 | [JSON](../data/results/agentdojo.json) |
-| [τ-bench](../benchmarks/tau-bench.md) <!-- benchmark-id:tau-bench --> | 论文快照 | 3 | 2026-12-05 | 双周 (14d) | 2026-12-18 | [JSON](../data/results/tau-bench.json) |
+| [WorkArena++](../benchmarks/workarena-plus-plus.md) <!-- benchmark-id:workarena-plus-plus --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/workarena-plus-plus.json) |
+| [BRIGHT](../benchmarks/bright.md) <!-- benchmark-id:bright --> | 榜单快照 | 1 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/bright.json) |
+| [InsightBench](../benchmarks/insightbench.md) <!-- benchmark-id:insightbench --> | 论文快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/insightbench.json) |
+| [RAGBench](../benchmarks/ragbench.md) <!-- benchmark-id:ragbench --> | 论文快照 | 3 | 2026-12-07 | 月度 (30d) | 2027-01-06 | [JSON](../data/results/ragbench.json) |
+| [BigCodeBench](../benchmarks/bigcodebench.md) <!-- benchmark-id:bigcodebench --> | 榜单快照 | 4 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/bigcodebench.json) |
+| [AgentDojo](../benchmarks/agentdojo.md) <!-- benchmark-id:agentdojo --> | 榜单快照 | 3 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/agentdojo.json) |
+| [τ-bench](../benchmarks/tau-bench.md) <!-- benchmark-id:tau-bench --> | 论文快照 | 3 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/tau-bench.json) |
 | [GUIOdyssey](../benchmarks/gui-odyssey.md) <!-- benchmark-id:gui-odyssey --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-30 | [JSON](../data/results/gui-odyssey.json) |
 | [AndroidControl](../benchmarks/androidcontrol.md) <!-- benchmark-id:androidcontrol --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-22 | [JSON](../data/results/androidcontrol.json) |
 | [CRAG](../benchmarks/crag.md) <!-- benchmark-id:crag --> | 来源快照 | 3 | 2026-12-03 | 月度 (30d) | 2026-12-30 | [JSON](../data/results/crag.json) |
 | [AndroidWorld](../benchmarks/androidworld.md) <!-- benchmark-id:androidworld --> | 来源快照 | 2 | 2026-12-05 | 已饱和暂停 | — | [JSON](../data/results/androidworld.json) |
-| [WorkBench](../benchmarks/workbench.md) <!-- benchmark-id:workbench --> | 论文快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-14 | [JSON](../data/results/workbench.json) |
-| [OSWorld](../benchmarks/osworld.md) <!-- benchmark-id:osworld --> | 来源快照 | 3 | 2026-12-05 | 双周 (14d) | 2026-12-15 | [JSON](../data/results/osworld.json) |
-| [LiveCodeBench](../benchmarks/livecodebench.md) <!-- benchmark-id:livecodebench --> | 榜单快照 | 3 | 2026-12-05 | 低频季检 (90d) | 2027-03-14 | [JSON](../data/results/livecodebench.json) |
-| [WorkArena](../benchmarks/workarena.md) <!-- benchmark-id:workarena --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-16 | [JSON](../data/results/workarena.json) |
-| [LoCoMo](../benchmarks/locomo.md) <!-- benchmark-id:locomo --> | 来源快照 | 6 | 2026-12-04 | 低频季检 (90d) | 2027-03-08 | [JSON](../data/results/locomo.json) |
-| [BFCL (Berkeley Function Calling Leaderboard)](../benchmarks/bfcl.md) <!-- benchmark-id:bfcl --> | 榜单快照 | 3 | 2026-12-05 | 双周 (14d) | 2026-12-19 | [JSON](../data/results/bfcl.json) |
+| [WorkBench](../benchmarks/workbench.md) <!-- benchmark-id:workbench --> | 论文快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/workbench.json) |
+| [OSWorld](../benchmarks/osworld.md) <!-- benchmark-id:osworld --> | 来源快照 | 3 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/osworld.json) |
+| [LiveCodeBench](../benchmarks/livecodebench.md) <!-- benchmark-id:livecodebench --> | 榜单快照 | 3 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/livecodebench.json) |
+| [WorkArena](../benchmarks/workarena.md) <!-- benchmark-id:workarena --> | 榜单快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/workarena.json) |
+| [LoCoMo](../benchmarks/locomo.md) <!-- benchmark-id:locomo --> | 来源快照 | 6 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/locomo.json) |
+| [BFCL (Berkeley Function Calling Leaderboard)](../benchmarks/bfcl.md) <!-- benchmark-id:bfcl --> | 榜单快照 | 3 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/bfcl.json) |
 | [WebVoyager](../benchmarks/webvoyager.md) <!-- benchmark-id:webvoyager --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-26 | [JSON](../data/results/webvoyager.json) |
-| [VisualWebArena](../benchmarks/visualwebarena.md) <!-- benchmark-id:visualwebarena --> | 榜单快照 | 1 | 2026-12-05 | 双周 (14d) | 2026-12-14 | [JSON](../data/results/visualwebarena.json) |
+| [VisualWebArena](../benchmarks/visualwebarena.md) <!-- benchmark-id:visualwebarena --> | 榜单快照 | 1 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/visualwebarena.json) |
 | [ScreenSpot](../benchmarks/screenspot.md) <!-- benchmark-id:screenspot --> | 论文快照 | 1 | 2026-12-05 | 月度 (30d) | 2026-12-24 | [JSON](../data/results/screenspot.json) |
 | [MultiHop-RAG](../benchmarks/multihop-rag.md) <!-- benchmark-id:multihop-rag --> | 论文快照 | 4 | 2026-12-03 | 月度 (30d) | 2026-12-21 | [JSON](../data/results/multihop-rag.json) |
 | [RAGTruth](../benchmarks/ragtruth.md) <!-- benchmark-id:ragtruth --> | 来源快照 | 2 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/ragtruth.json) |
-| [GAIA](../benchmarks/gaia.md) <!-- benchmark-id:gaia --> | 榜单快照 | 3 | 2026-12-05 | 低频季检 (90d) | 2027-03-10 | [JSON](../data/results/gaia.json) |
-| [SWE-bench](../benchmarks/swe-bench.md) <!-- benchmark-id:swe-bench --> | 榜单快照 | 3 | 2026-12-05 | 双周 (14d) | 2026-12-18 | [JSON](../data/results/swe-bench.json) |
+| [GAIA](../benchmarks/gaia.md) <!-- benchmark-id:gaia --> | 榜单快照 | 3 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/gaia.json) |
+| [SWE-bench](../benchmarks/swe-bench.md) <!-- benchmark-id:swe-bench --> | 榜单快照 | 3 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/swe-bench.json) |
 | [MLAgentBench](../benchmarks/mlagentbench.md) <!-- benchmark-id:mlagentbench --> | 论文快照 | 1 | 2026-12-03 | 月度 (30d) | 2026-12-22 | [JSON](../data/results/mlagentbench.json) |
 | [RGB](../benchmarks/rgb.md) <!-- benchmark-id:rgb --> | 论文快照 | 4 | 2026-12-03 | 月度 (30d) | 2026-12-22 | [JSON](../data/results/rgb.json) |
-| [ToolBench (ToolLLM)](../benchmarks/toolbench.md) <!-- benchmark-id:toolbench --> | 论文快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-14 | [JSON](../data/results/toolbench.json) |
-| [WebArena](../benchmarks/webarena.md) <!-- benchmark-id:webarena --> | 榜单快照 | 2 | 2026-12-05 | 低频季检 (90d) | 2027-03-15 | [JSON](../data/results/webarena.json) |
+| [ToolBench (ToolLLM)](../benchmarks/toolbench.md) <!-- benchmark-id:toolbench --> | 论文快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/toolbench.json) |
+| [WebArena](../benchmarks/webarena.md) <!-- benchmark-id:webarena --> | 榜单快照 | 2 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/webarena.json) |
 | [Mind2Web](../benchmarks/mind2web.md) <!-- benchmark-id:mind2web --> | 论文快照 | 3 | 2026-12-05 | 双周 (14d) | 2026-12-16 | [JSON](../data/results/mind2web.json) |
-| [BIRD](../benchmarks/bird.md) <!-- benchmark-id:bird --> | 榜单快照 | 4 | 2026-12-04 | 低频季检 (90d) | 2027-03-16 | [JSON](../data/results/bird.json) |
-| [DS-1000](../benchmarks/ds-1000.md) <!-- benchmark-id:ds-1000 --> | 来源快照 | 2 | 2026-12-03 | 双周 (14d) | 2026-12-13 | [JSON](../data/results/ds-1000.json) |
+| [BIRD](../benchmarks/bird.md) <!-- benchmark-id:bird --> | 榜单快照 | 4 | 2026-12-07 | 低频季检 (90d) | 2027-03-07 | [JSON](../data/results/bird.json) |
+| [DS-1000](../benchmarks/ds-1000.md) <!-- benchmark-id:ds-1000 --> | 来源快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/ds-1000.json) |
 | [Beyond Goldfish Memory](../benchmarks/beyond-goldfish-memory.md) <!-- benchmark-id:beyond-goldfish-memory --> | 论文快照 | 4 | 2026-09-30 | 低频季检 (90d) | 2027-01-05 | [JSON](../data/results/beyond-goldfish-memory.json) |
 | [MBPP](../benchmarks/mbpp.md) <!-- benchmark-id:mbpp --> | 来源快照 | 2 | 2026-12-05 | 已饱和暂停 | — | [JSON](../data/results/mbpp.json) |
 | [HumanEval](../benchmarks/humaneval.md) <!-- benchmark-id:humaneval --> | 来源快照 | 3 | 2026-12-05 | 已饱和暂停 | — | [JSON](../data/results/humaneval.json) |
-| [BEIR](../benchmarks/beir.md) <!-- benchmark-id:beir --> | 来源快照 | 6 | 2026-12-03 | 双周 (14d) | 2026-12-17 | [JSON](../data/results/beir.json) |
-| [KILT](../benchmarks/kilt.md) <!-- benchmark-id:kilt --> | 来源快照 | 5 | 2026-12-03 | 双周 (14d) | 2026-12-13 | [JSON](../data/results/kilt.json) |
-| [HotpotQA](../benchmarks/hotpotqa.md) <!-- benchmark-id:hotpotqa --> | 来源快照 | 2 | 2026-12-03 | 双周 (14d) | 2026-12-17 | [JSON](../data/results/hotpotqa.json) |
+| [BEIR](../benchmarks/beir.md) <!-- benchmark-id:beir --> | 来源快照 | 6 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/beir.json) |
+| [KILT](../benchmarks/kilt.md) <!-- benchmark-id:kilt --> | 来源快照 | 5 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/kilt.json) |
+| [HotpotQA](../benchmarks/hotpotqa.md) <!-- benchmark-id:hotpotqa --> | 来源快照 | 2 | 2026-12-07 | 双周 (14d) | 2026-12-21 | [JSON](../data/results/hotpotqa.json) |
 | [Spider](../benchmarks/spider.md) <!-- benchmark-id:spider --> | 来源快照 | 3 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/spider.json) |
 | [MiniWoB++](../benchmarks/miniwob-plus-plus.md) <!-- benchmark-id:miniwob-plus-plus --> | 榜单快照 | 2 | 2026-12-05 | 双周 (14d) | 2026-12-18 | [JSON](../data/results/miniwob-plus-plus.json) |
 | [WikiSQL](../benchmarks/wikisql.md) <!-- benchmark-id:wikisql --> | 来源快照 | 2 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/wikisql.json) |

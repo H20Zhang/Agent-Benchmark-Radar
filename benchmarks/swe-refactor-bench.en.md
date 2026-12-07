@@ -17,8 +17,8 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-08-24` |
 | **Core Focus** | A whole-repository stack migration benchmark of 20 OSS codebases (867,062 LoC across language, framework, platform, and build-toolchain migrations) evaluated via a 3-stage anti-blindness pipeline combining audit vetoes, 130,118 behavioural tests, and 6-agent adversarial verification. |
 | **Evaluation Facets** | `Repo-scale engineering and features` · `Multi-language engineering` · `Test generation and verification` · `Architecture refactoring and review` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.23564v1) · [🌐 Project](https://lab.einsia.ai/swe-refactor-bench) · [📊 Results JSON](../data/results/swe-refactor-bench.json) · [📚 Citations: 11](https://openalex.org/W7204204864) |
-| **Related Benchmarks** | [MergeReady-Bench](mergeready-bench.en.md) · [SecPRBench](secprbench.en.md) · [TestSuiteBench](testsuitebench.en.md) · [E2E-SWE](e2e-swe.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.23564v1) · [🌐 Project](https://lab.einsia.ai/swe-refactor-bench) · [📊 Results JSON](../data/results/swe-refactor-bench.json) · [📚 Citations: 11](https://www.semanticscholar.org/paper/d2bd15589f8cc086da44aa7b977bd35d5b8733f5) |
+| **Related Benchmarks** | [MergeReady-Bench](mergeready-bench.en.md) · [MedSWE-Bench](medswe-bench.en.md) · [SecPRBench](secprbench.en.md) · [TestSuiteBench](testsuitebench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

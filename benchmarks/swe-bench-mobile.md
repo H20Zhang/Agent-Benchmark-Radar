@@ -18,7 +18,7 @@
 | **核心考察** | 基于小红书约 5GB 生产级 Swift/Obj-C iOS 仓库的托管式多模态移动开发基准（50 项含 PRD 与 Figma 的任务、449 条静态 diff 意图断言测试）。 |
 | **评测维度** | `仓库级工程与特性` · `多语言代码工程` · `架构重构与审查` · `代码与研究仓库` · `多模态与 GUI` · `执行成功` · `效率与成本` · `确定性指标` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2602.09540v1) · [🌐 项目](https://swebenchmobile.com/) · [📊 结构化结果 JSON](../data/results/swe-bench-mobile.json) · [📚 引用 13](https://www.semanticscholar.org/paper/0bc543b5df20a19ab3820f91df9b0ed96129770f) |
-| **相关评测** | [WideSWE](wideswe.md) · [SWE Refactor Bench](swe-refactor-bench.md) · [E2E-SWE](e2e-swe.md) · [SWE-bench Pro](swe-bench-pro.md) |
+| **相关评测** | [NL2Repo-Pro](nl2repo-pro.md) · [WideSWE](wideswe.md) · [SWE Refactor Bench](swe-refactor-bench.md) · [E2E-SWE](e2e-swe.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

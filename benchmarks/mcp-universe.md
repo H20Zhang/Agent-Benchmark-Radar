@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2025-08-20` |
 | **核心考察** | Salesforce 推出的真实多服务器 MCP 执行校验基准，覆盖 11 个在线 MCP 服务器、6 大领域与 231 项高难任务，以代码级动态校验器持续追踪 Function Calls 与 ReAct 实时榜单。 |
 | **评测维度** | `函数与 API 调用` · `MCP 与多工具编排` · `职场办公自动化` · `多步 API 组合编程` · `网页与实时搜索` · `代码与研究仓库` · `多源与异构数据` · `回答质量` · `执行成功` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2508.14704) · [💻 代码](https://github.com/SalesforceAIResearch/MCP-Universe) · [🏆 榜单](https://mcp-universe.github.io/) · [📊 结构化结果 JSON](../data/results/mcp-universe.json) · [📚 引用 153](https://openalex.org/W4415240829) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2508.14704) · [💻 代码](https://github.com/SalesforceAIResearch/MCP-Universe) · [🏆 榜单](https://mcp-universe.github.io/) · [📊 结构化结果 JSON](../data/results/mcp-universe.json) · [📚 引用 133](https://www.semanticscholar.org/paper/6935b713ca7e42dfa2ec93b0adacc16b291edc1d) |
 | **相关评测** | [MCP-Bench](mcp-bench.md) · [MCP-Atlas](mcp-atlas.md) · [AppWorld](appworld.md) · [DynamicMCPBench](dynamicmcpbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

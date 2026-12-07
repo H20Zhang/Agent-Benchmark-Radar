@@ -1,10 +1,10 @@
 {
   "benchmark_id": "os-omni",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-13",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "逐字提取自 OS-Omni v1 论文表 1（300 项任务、纯截图 + 3 步历史窗口、确定性终态评分）。主轨道记录 7 轨道等权 Macro-Avg，次轨道记录 300 题等权 Micro-Avg。",

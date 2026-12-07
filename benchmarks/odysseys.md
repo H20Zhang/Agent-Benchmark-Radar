@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-04-27` |
 | **核心考察** | 基于 248 名用户真实 Chrome 浏览历史构建的 200 项实时开放互联网长程跨站网页基准，以每题平均 6.1 条分项量规裁判（完美通过 κ=0.849）与轨迹效率指标诊断多站点上下文保持与长程执行瓶颈。 |
 | **评测维度** | `网页交互执行` · `跨应用工作流` · `动态界面与安全鲁棒` · `长程多步界面规划` · `网页与实时搜索` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `轨迹质量` · `效率与成本` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2604.24964v1) · [🌐 项目](https://odysseys-website.pages.dev) · [📊 结构化结果 JSON](../data/results/odysseys.json) · [📚 引用 36](https://openalex.org/W7157878540) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2604.24964v1) · [🌐 项目](https://odysseys-website.pages.dev) · [📊 结构化结果 JSON](../data/results/odysseys.json) · [📚 引用 29](https://www.semanticscholar.org/paper/f40d01af18a719f5aaedc0b4067396a2de24a382) |
 | **相关评测** | [OSWorld 2.0](osworld-2.md) · [CAP](cap.md) · [MyPCBench](mypcbench.md) · [Online-Mind2Web](online-mind2web.md) |
 <!-- BENCHMARK-CARD:END -->
 

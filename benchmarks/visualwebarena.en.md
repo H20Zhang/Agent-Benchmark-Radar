@@ -18,7 +18,7 @@
 | **Core Focus** | Multimodal extension of WebArena with 910 visually grounded web tasks across Classifieds (65,955 listings), Shopping, and Reddit requiring image perception, OCR, multimodal input queries, and visual execution verification. |
 | **Evaluation Facets** | `Web action execution` · `Visual grounding and element localization` · `Environment state verification` · `Long-horizon UI planning` · `Web and live search` · `Multimodal and GUI` · `Answer quality` · `Execution success` · `Deterministic metric` · `Executable verification` · `LLM judge` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2401.13649) · [💻 Code](https://github.com/web-arena-x/visualwebarena) · [🌐 Project](https://jykoh.com/vwa) · [🏆 Leaderboard](https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?gid=2044883967#gid=2044883967) · [📊 Results JSON](../data/results/visualwebarena.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/29940eb40e36ba67f0d2ceb5571ebbc299eee11b) |
-| **Related Benchmarks** | [WebArena](webarena.en.md) · [OSWorld 2.0](osworld-2.en.md) · [OSWorld](osworld.en.md) · [Online-Mind2Web](online-mind2web.en.md) |
+| **Related Benchmarks** | [GUIOpsBench](guiopsbench.en.md) · [WebArena](webarena.en.md) · [OSWorld 2.0](osworld-2.en.md) · [OSWorld](osworld.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

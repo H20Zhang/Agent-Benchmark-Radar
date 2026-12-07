@@ -1,10 +1,10 @@
 {
   "benchmark_id": "bird",
   "tracking_status": "live",
-  "verified_at": "2026-12-04",
-  "sota_checked_at": "2026-12-04",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "quarterly",
-  "next_sota_check_at": "2027-03-16",
+  "next_sota_check_at": "2027-03-07",
   "sota_check_override": "quarterly",
   "tracks": [
     {

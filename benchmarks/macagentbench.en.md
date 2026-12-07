@@ -18,7 +18,7 @@
 | **Core Focus** | Containerized real-world macOS benchmark of 676 tasks across 25 applications (~60% hybrid GUI+CLI) with deterministic rule-based and 5-dimension checkpoint scoring, systematically separating backbone, framework (Pure GUI vs AgentS3 vs OpenClaw), and skill-library effects across 16 models. |
 | **Evaluation Facets** | `Desktop OS control` · `Cross-app workflow` · `Environment state verification` · `Long-horizon UI planning` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.22557v1) · [💻 Code](https://github.com/JetAstra/MacAgentBench) · [📊 Results JSON](../data/results/macagentbench.json) · [📚 Citations: 6](https://www.semanticscholar.org/paper/48120160e07740d1d200fd5d568ad8088a3b9f3a) |
-| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [WindowsWorld](windowsworld.en.md) · [OS-Omni](os-omni.en.md) · [MyPCBench](mypcbench.en.md) |
+| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [ShellOrScreen](shellorscreen.en.md) · [WindowsWorld](windowsworld.en.md) · [OS-Omni](os-omni.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

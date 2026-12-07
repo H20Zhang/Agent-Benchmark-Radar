@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-10-16` |
 | **核心考察** | 从 Toolathlon-Gym 覆盖 8 大 MCP 密集工作场景中精炼并标注 166 项含最优委派先验的任务（89 项需委派、77 项无需委派），在受控 Kimi-Code 框架下系统对比单代理与四类主从委派范式（Gen/Spec/Plan-1st/Oracle），以 MSQ 指数联合量化委派恰当性与相对单代理的净效用。 |
 | **评测维度** | `MCP 与多工具编排` · `企业业务流与 CRM` · `职场办公自动化` · `多步 API 组合编程` · `数据库与表格` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `轨迹质量` · `效率与成本` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.22869v1) · [💻 代码](https://github.com/LINs-lab/MS-Eval) · [📊 结构化结果 JSON](../data/results/ms-eval.json) · [📚 引用 0](https://openalex.org/W7222980733) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.22869v1) · [💻 代码](https://github.com/LINs-lab/MS-Eval) · [📊 结构化结果 JSON](../data/results/ms-eval.json) · [📚 引用 1](https://www.semanticscholar.org/paper/54a99df071dfd2b6880e3ed75d6c3c578283d54d) |
 | **相关评测** | [EnterpriseOps-Gym](enterpriseops-gym.md) · [FrontierCowork](frontiercowork.md) · [TheAgentCompany](theagentcompany.md) · [EnterpriseSim](enterprisesim.md) |
 <!-- BENCHMARK-CARD:END -->
 

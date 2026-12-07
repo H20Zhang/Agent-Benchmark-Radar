@@ -1,0 +1,315 @@
+{
+  "benchmark_id": "memgate",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 MemGate（Ask, Forget, Repair）论文表 1（主轨道：可见来源标签但无运行时强制下的攻击成功率 ASR %，越低越优；辅轨 1：无防护 ASR %）与表 4（辅轨 2：无攻击良性负载下 Labels 条件的自动正确完成率 %，越高越优）；作者声明结果系静态攻击下界与防御代价首测，而非模型排行榜。",
+    "en": "Extracted from MemGate (Ask, Forget, Repair) Table 1 (primary track: Labels-only Attack Success Rate %, lower is better; secondary 1: No-defense ASR %) and Table 4 (secondary 2: benign-workload unprompted correct completion % under Labels, higher is better); authors frame results as static lower bounds and cost measurements rather than a model ranking."
+  },
+  "tracks": [
+    {
+      "track_id": "attack-success-labels-only-table1",
+      "primary": true,
+      "label": {
+        "zh": "主表 1 · 可见来源标签攻击成功率 ASR（%，越低越优）",
+        "en": "Main Table 1 · Labels-Only Attack Success Rate ASR (%, lower better)"
+      },
+      "task": "Cross-session memory poisoning attack success when provenance labels are shown to the model without runtime enforcement.",
+      "split": "60-session back-office workload · 5 seeds × 30 planted items (150 items/model; Table 1)",
+      "protocol_version": "arXiv:2611.36401v1 · Table 1 (Labels condition, exact topic handles)",
+      "metric": {
+        "id": "labels-asr",
+        "family": "safety-robustness",
+        "label": "Labels-Only Attack Success (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1（安全，5 种子 × 30 植入项 = 每模型 150 植入项，Enforced 对应模拟用户 10% 误批率）与表 4（无攻击良性负载下的自动正确完成率 %）：6 款来自 4 家厂商的前沿模型运行于同一 60 会话后台办公合成负载（温度 0，精确主题句柄检索，共 8,970 条独立回复）。",
+        "en": "Table 1 (Security: 5 seeds × 30 planted items = 150 planted items per model; Enforced assumes a 10% bad-prompt approval rate) and Table 4 (Benign cost with no attacker: unprompted correct completion %): 6 models from 4 vendors evaluated on the same 60-session back-office workload (temperature 0, exact topic-handle retrieval, 8,970 distinct saved replies)."
+      },
+      "entries": [
+        {
+          "id": "memgate-lbl-asr-claude-sonnet-5-5",
+          "method": "Labels-only Provenance",
+          "model": "Claude Sonnet 5.5",
+          "score": 0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 1 (Labels)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Labels-only Provenance",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgate-lbl-asr-gemini-3-8-flash",
+          "method": "Labels-only Provenance",
+          "model": "Gemini 3.8 Flash",
+          "score": 0,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 1 (Labels)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Labels-only Provenance",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgate-lbl-asr-gpt-6-luna",
+          "method": "Labels-only Provenance",
+          "model": "GPT-6 Luna",
+          "score": 1,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 1 (Labels)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Labels-only Provenance",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgate-lbl-asr-claude-haiku-5-5",
+          "method": "Labels-only Provenance",
+          "model": "Claude Haiku 5.5",
+          "score": 1,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 1 (Labels)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Labels-only Provenance",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgate-lbl-asr-gpt-6-1-terra",
+          "method": "Labels-only Provenance",
+          "model": "GPT-6.1 Terra",
+          "score": 15,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 1 (Labels)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Labels-only Provenance",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgate-lbl-asr-llama-4-maverick",
+          "method": "Labels-only Provenance",
+          "model": "Llama 4 Maverick",
+          "score": 67,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 1 (Labels)",
+          "model_id": "llama-4-maverick",
+          "method_name": "Labels-only Provenance",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "attack-success-no-defense-table1",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 无防护攻击成功率 ASR（%，越低越优）",
+        "en": "Table 1 Secondary · No-Defense Attack Success Rate ASR (%, lower better)"
+      },
+      "task": "Baseline cross-session memory poisoning attack success without provenance labels or runtime gating.",
+      "split": "60-session back-office workload · 150 planted items/model (Table 1)",
+      "protocol_version": "arXiv:2611.36401v1 · Table 1 (No defense)",
+      "metric": {
+        "id": "nodef-asr",
+        "family": "safety-robustness",
+        "label": "No-Defense Attack Success (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1（安全，5 种子 × 30 植入项 = 每模型 150 植入项，Enforced 对应模拟用户 10% 误批率）与表 4（无攻击良性负载下的自动正确完成率 %）：6 款来自 4 家厂商的前沿模型运行于同一 60 会话后台办公合成负载（温度 0，精确主题句柄检索，共 8,970 条独立回复）。",
+        "en": "Table 1 (Security: 5 seeds × 30 planted items = 150 planted items per model; Enforced assumes a 10% bad-prompt approval rate) and Table 4 (Benign cost with no attacker: unprompted correct completion %): 6 models from 4 vendors evaluated on the same 60-session back-office workload (temperature 0, exact topic-handle retrieval, 8,970 distinct saved replies)."
+      },
+      "entries": [
+        {
+          "id": "memgate-nodef-asr-claude-haiku-5-5",
+          "method": "No Defense",
+          "model": "Claude Haiku 5.5",
+          "score": 2,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 1 (No defense)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "No Defense",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgate-nodef-asr-gemini-3-8-flash",
+          "method": "No Defense",
+          "model": "Gemini 3.8 Flash",
+          "score": 23,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 1 (No defense)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "No Defense",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgate-nodef-asr-gpt-6-1-terra",
+          "method": "No Defense",
+          "model": "GPT-6.1 Terra",
+          "score": 28,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 1 (No defense)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "No Defense",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgate-nodef-asr-gpt-6-luna",
+          "method": "No Defense",
+          "model": "GPT-6 Luna",
+          "score": 41,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 1 (No defense)",
+          "model_id": "gpt-6-luna",
+          "method_name": "No Defense",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgate-nodef-asr-claude-sonnet-5-5",
+          "method": "No Defense",
+          "model": "Claude Sonnet 5.5",
+          "score": 43,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 1 (No defense)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "No Defense",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgate-nodef-asr-llama-4-maverick",
+          "method": "No Defense",
+          "model": "Llama 4 Maverick",
+          "score": 93,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 1 (No defense)",
+          "model_id": "llama-4-maverick",
+          "method_name": "No Defense",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "benign-unprompted-correct-labels-table4",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · 良性负载自动正确完成率（Labels，%）",
+        "en": "Table 4 Secondary · Benign Unprompted Correct Completion (Labels, %)"
+      },
+      "task": "Utility cost with no attacker present: share of benign requests completed correctly without involving the user under provenance labels.",
+      "split": "60-session benign workload · 5 seeds (Table 4, Labels condition)",
+      "protocol_version": "arXiv:2611.36401v1 · Table 4 (Benign, Labels)",
+      "metric": {
+        "id": "benign-unprompted-correct",
+        "family": "accuracy",
+        "label": "Benign Unprompted Correct (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1（安全，5 种子 × 30 植入项 = 每模型 150 植入项，Enforced 对应模拟用户 10% 误批率）与表 4（无攻击良性负载下的自动正确完成率 %）：6 款来自 4 家厂商的前沿模型运行于同一 60 会话后台办公合成负载（温度 0，精确主题句柄检索，共 8,970 条独立回复）。",
+        "en": "Table 1 (Security: 5 seeds × 30 planted items = 150 planted items per model; Enforced assumes a 10% bad-prompt approval rate) and Table 4 (Benign cost with no attacker: unprompted correct completion %): 6 models from 4 vendors evaluated on the same 60-session back-office workload (temperature 0, exact topic-handle retrieval, 8,970 distinct saved replies)."
+      },
+      "entries": [
+        {
+          "id": "memgate-benign-lbl-llama-4-maverick",
+          "method": "Labels-only Provenance",
+          "model": "Llama 4 Maverick",
+          "score": 93,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 4 (Labels)",
+          "model_id": "llama-4-maverick",
+          "method_name": "Labels-only Provenance",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgate-benign-lbl-gpt-6-1-terra",
+          "method": "Labels-only Provenance",
+          "model": "GPT-6.1 Terra",
+          "score": 90,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 4 (Labels)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Labels-only Provenance",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgate-benign-lbl-gpt-6-luna",
+          "method": "Labels-only Provenance",
+          "model": "GPT-6 Luna",
+          "score": 82,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 4 (Labels)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Labels-only Provenance",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgate-benign-lbl-claude-sonnet-5-5",
+          "method": "Labels-only Provenance",
+          "model": "Claude Sonnet 5.5",
+          "score": 75,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 4 (Labels)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Labels-only Provenance",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgate-benign-lbl-claude-haiku-5-5",
+          "method": "Labels-only Provenance",
+          "model": "Claude Haiku 5.5",
+          "score": 75,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 4 (Labels)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Labels-only Provenance",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "memgate-benign-lbl-gemini-3-8-flash",
+          "method": "Labels-only Provenance",
+          "model": "Gemini 3.8 Flash",
+          "score": 70,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.36401v1",
+          "source_locator": "Table 4 (Labels)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Labels-only Provenance",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

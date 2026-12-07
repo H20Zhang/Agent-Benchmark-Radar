@@ -14,7 +14,7 @@
 | --- | --- |
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-09-10` |
 | **核心考察** | 测长程多模态研究的最终答案，以及受前置依赖约束的中间结论覆盖。 |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.11318) · [💻 代码](https://github.com/minghaoguo20/Mr-LHDR) · [📦 数据](https://huggingface.co/datasets/Henryeahhh/Mr-LHDR) · [📊 结构化结果 JSON](../data/results/mr-lhdr.json) · [📚 引用 0](https://openalex.org/W7212195672) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.11318) · [💻 代码](https://github.com/minghaoguo20/Mr-LHDR) · [📦 数据](https://huggingface.co/datasets/Henryeahhh/Mr-LHDR) · [📊 结构化结果 JSON](../data/results/mr-lhdr.json) · [📚 引用 0](https://www.semanticscholar.org/paper/b3756de559be1c40f7a91d5c83e63eff187e45e8) |
 | **相关评测** | [LoHoSearch](lohosearch.md) · [BrowseComp](browsecomp.md) · [GISA](gisa.md) · [LiveBrowseComp](livebrowsecomp.md) |
 <!-- BENCHMARK-CARD:END -->
 

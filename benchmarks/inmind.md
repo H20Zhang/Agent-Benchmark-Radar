@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-07-27†` |
 | **核心考察** | 旧事实与新问题词义相远、只有借助常识才能建立联系时，记忆能否被正确调出并应用。 |
 | **评测维度** | `长期召回` · `用户状态与个性化` · `对话与长期历史` · `检索质量` · `确定性指标` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.24368) · [💻 代码](https://github.com/imlrz/InMind) · [📊 结构化结果 JSON](../data/results/inmind.json) · [📚 引用 4](https://openalex.org/W7171554207) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.24368) · [💻 代码](https://github.com/imlrz/InMind) · [📊 结构化结果 JSON](../data/results/inmind.json) · [📚 引用 4](https://www.semanticscholar.org/paper/1654c6adad236d9cb98d8b2d76264a3c82962515) |
 | **相关评测** | [HEAMS](heams.md) · [PerMemSafe](permemsafe.md) · [LoCoMo-Plus](locomo-plus.md) · [MemoryArena](memoryarena.md) |
 <!-- BENCHMARK-CARD:END -->
 

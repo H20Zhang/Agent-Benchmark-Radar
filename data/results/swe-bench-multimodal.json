@@ -1,10 +1,10 @@
 {
   "benchmark_id": "swe-bench-multimodal",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-19",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "swebench-official-leaderboards-json",
   "comparability_notes": {
     "zh": "主轨道直接提取自官方 swebench.com Multimodal 实时榜单（517 道测试题，单次尝试）；原论文表 3（2024-10）五套初始基线保留于独立辅助轨道。",

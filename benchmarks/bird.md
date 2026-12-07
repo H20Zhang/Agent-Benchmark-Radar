@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · ↗ 过渡 (Transition) · `2023-05†` |
 | **核心考察** | 处理大型真实数据库中的脏值、外部知识、复杂 SQL 和执行效率。 |
 | **评测维度** | `Text-to-SQL` · `端到端分析` · `数据理解与探索` · `数据库与表格` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2305.03111) · [📊 结构化结果 JSON](../data/results/bird.json) · [📚 引用 1,474](https://www.semanticscholar.org/paper/8f831f341e959955a495730d81996e62c57cc0bd) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2305.03111) · [📊 结构化结果 JSON](../data/results/bird.json) · [📚 引用 1,475](https://www.semanticscholar.org/paper/8f831f341e959955a495730d81996e62c57cc0bd) |
 | **相关评测** | [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [Spider 2.0](spider-2.md) · [DA-Code](da-code.md) |
 <!-- BENCHMARK-CARD:END -->
 

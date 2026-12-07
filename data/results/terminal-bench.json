@@ -1,10 +1,10 @@
 {
   "benchmark_id": "terminal-bench",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-18",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "tbench-ai-live-and-paper-table2",
   "comparability_notes": {
     "zh": "严格按基准大版本拆分轨道：主轨道收录 tbench.ai 当前官方实时主榜 Terminal-Bench 4.1（2026-09 至 2026-11 多轮平均解决率与 95% CI）；正式论文 arXiv:2601.11868v1 表 2 的 Terminal-Bench 2.0（89 题，32,155 次试验）完整保留在独立辅助轨道，杜绝跨版本混排。",

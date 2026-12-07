@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · ↗ Transition · `2024-09-12` |
 | **Core Focus** | Cloud-parallelizable real Windows 11 OS agent benchmark of 154 execution-verified tasks across 11 Windows applications and 6 domains, introducing Docker-in-Azure parallel evaluation (~20 min full run) and the Navi multimodal agent. |
 | **Evaluation Facets** | `Desktop OS control` · `Visual grounding and element localization` · `Environment state verification` · `Long-horizon UI planning` · `Documents and corpora` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2409.08264) · [💻 Code](https://github.com/microsoft/WindowsAgentArena) · [🌐 Project](https://microsoft.github.io/WindowsAgentArena/) · [📊 Results JSON](../data/results/windowsagentarena.json) · [📚 Citations: 311](https://openalex.org/W4403666347) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2409.08264) · [💻 Code](https://github.com/microsoft/WindowsAgentArena) · [🌐 Project](https://microsoft.github.io/WindowsAgentArena/) · [📊 Results JSON](../data/results/windowsagentarena.json) · [📚 Citations: 249](https://www.semanticscholar.org/paper/39c5b07079e3b92aca9629d7cce694f276b9d9c6) |
 | **Related Benchmarks** | [OSWorld](osworld.en.md) · [OSWorld-Verified](osworld-verified.en.md) · [OSWorld-Science](osworld-science.en.md) · [OSWorld 2.0](osworld-2.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

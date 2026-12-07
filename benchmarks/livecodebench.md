@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🏛️ 基石 (Foundation) · `2024-03-12` |
 | **核心考察** | 从 LeetCode、AtCoder 与 CodeForces 持续采集带发布时间戳的竞赛题，围绕代码生成、自修复、代码执行与测试输出预测四类场景提供防污染算法评测。 |
 | **评测维度** | `代码生成与算法` · `调试与缺陷修复` · `测试生成与验证` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2403.07974) · [💻 代码](https://github.com/LiveCodeBench/LiveCodeBench) · [📦 数据](https://huggingface.co/datasets/livecodebench/code_generation_lite) · [🏆 榜单](https://livecodebench.github.io/leaderboard.html) · [📊 结构化结果 JSON](../data/results/livecodebench.json) · [📚 引用 2,922](https://openalex.org/W4392822190) |
-| **相关评测** | [PatchBench](patchbench.md) · [SecPRBench](secprbench.md) · [Aider Polyglot](aider-polyglot.md) · [E2E-SWE](e2e-swe.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2403.07974) · [💻 代码](https://github.com/LiveCodeBench/LiveCodeBench) · [📦 数据](https://huggingface.co/datasets/livecodebench/code_generation_lite) · [🏆 榜单](https://livecodebench.github.io/leaderboard.html) · [📊 结构化结果 JSON](../data/results/livecodebench.json) · [📚 引用 2,790](https://www.semanticscholar.org/paper/afe0998d191f3ea8490c7df100a3ffc5dcc62c5e) |
+| **相关评测** | [KernelQuest](kernelquest.md) · [MedSWE-Bench](medswe-bench.md) · [PatchBench](patchbench.md) · [VeilPRBench](veilprbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

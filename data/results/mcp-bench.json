@@ -1,10 +1,10 @@
 {
   "benchmark_id": "mcp-bench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-16",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 MCP-Bench 原文表 3–5（20 款模型，28 个实时 MCP 服务器 / 250 个工具，104 项任务）。主轨道记录表 3 单/多服务器综合总分（0–1），辅助轨道分别保留表 4 单服务器（56 题）与表 5 多服务器（48 题）总分。",

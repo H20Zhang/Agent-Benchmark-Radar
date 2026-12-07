@@ -1,10 +1,10 @@
 {
   "benchmark_id": "data-agent-benchmark",
   "tracking_status": "live",
-  "verified_at": "2026-12-04",
-  "sota_checked_at": "2026-12-04",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "quarterly",
-  "next_sota_check_at": "2027-03-08",
+  "next_sota_check_at": "2027-03-07",
   "sota_check_override": "quarterly",
   "tracks": [
     {
@@ -147,6 +147,19 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "promptql-claude-fable-5-2",
+          "method": "PromptQL · Claude-Fable-5.2 · hints · n=5",
+          "model": "Claude-Fable-5.2",
+          "score": 88.99,
+          "date": "2026-11-20",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/146",
+          "source_locator": "Official README Leaderboard Rank #12 (PR #146, untuned prompt, hints, n=5)",
+          "note": "Official leaderboard untuned general-purpose entry (#2 untuned overall behind Alibaba QwenPaw-Data · Claude-Opus-5.5).",
+          "model_id": "claude-fable-5-2",
+          "method_name": "PromptQL · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "datagallery-opus55-oct",
           "method": "DataGallery · Claude-Opus-5.5 · tuned · hints · n=5",
           "score": 88.86,
@@ -162,8 +175,8 @@
           "score": 88.58,
           "date": "2026-10-30",
           "source": "https://github.com/ucbepic/DataAgentBench/pull/131",
-          "model_id": "claude-opus-5-5",
-          "method_name": "Scrybe (AlphaSygnal) · Jev-1.14 · hints · n=5",
+          "model_id": null,
+          "method_name": "Scrybe (AlphaSygnal) · Claude-Opus-5.5 + Jev-1.14 · hints · n=5",
           "source_kind": "official-leaderboard"
         },
         {
@@ -205,6 +218,19 @@
           "source": "https://github.com/ucbepic/DataAgentBench/pull/88",
           "model_id": "claude-opus-5",
           "method_name": "Permute EQ · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "promptql-gpt-6-2-astra",
+          "method": "PromptQL · GPT-6.2-Astra (max effort) · hints · n=5",
+          "model": "GPT-6.2-Astra",
+          "score": 86.52,
+          "date": "2026-11-20",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/146",
+          "source_locator": "Official README Leaderboard Rank #18 (PR #146, untuned prompt, hints, n=5)",
+          "note": "Official leaderboard untuned general-purpose entry evaluated at max reasoning effort.",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "PromptQL · (max effort) · hints · n=5",
           "source_kind": "official-leaderboard"
         },
         {

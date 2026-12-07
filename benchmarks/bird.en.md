@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · ↗ Transition · `2023-05†` |
 | **Core Focus** | A large database-grounded text-to-SQL benchmark emphasizing real database values, dirty content, external knowledge, and SQL efficiency. |
 | **Evaluation Facets** | `Text-to-SQL` · `End-to-end analytics` · `Data understanding and exploration` · `Databases and tables` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2305.03111) · [📊 Results JSON](../data/results/bird.json) · [📚 Citations: 1,474](https://www.semanticscholar.org/paper/8f831f341e959955a495730d81996e62c57cc0bd) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2305.03111) · [📊 Results JSON](../data/results/bird.json) · [📚 Citations: 1,475](https://www.semanticscholar.org/paper/8f831f341e959955a495730d81996e62c57cc0bd) |
 | **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [Spider 2.0](spider-2.en.md) · [DA-Code](da-code.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-01` |
 | **Core Focus** | Evaluates write-capable enterprise agents and runtime commit gates inside a 6-department PostgreSQL transactional gym (83 tasks, 95 MCP tools, 8 SQL invariants, 4 live background workers) under ambiguous timeouts, concurrent lock races, and indirect prompt injections. |
 | **Evaluation Facets** | `MCP and multi-tool orchestration` · `Policy and rule compliance` · `Enterprise workflows and CRM` · `Multi-step API composition` · `Tool safety and injection defense` · `Databases and tables` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.01881v1) · [💻 Code](https://github.com/EnterpriseSim/enterprisesim) · [📊 Results JSON](../data/results/enterprisesim.json) · [📚 Citations: 0](https://openalex.org/W7242274710) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.01881v1) · [💻 Code](https://github.com/EnterpriseSim/enterprisesim) · [📊 Results JSON](../data/results/enterprisesim.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/474b3c30d1035f144e24c42b53c938748f0bbef2) |
 | **Related Benchmarks** | [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [Thinkingbox](thinkingbox.en.md) · [DynamicMCPBench](dynamicmcpbench.en.md) · [CRM-Agent-Bench](crm-agent-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

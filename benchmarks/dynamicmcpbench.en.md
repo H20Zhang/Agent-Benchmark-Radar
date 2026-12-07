@@ -18,7 +18,7 @@
 | **Core Focus** | A reusable forward-generated MCP benchmark framework that distills live successful trajectories over 121 MCP servers into path-agnostic effect checkpoints, forbidden minefields, and partial orders (1,845-task corpus, 750-task balanced 15-category slice), scoring 24 API and local models with deterministic replay under pass^3. |
 | **Evaluation Facets** | `Function and API calling` · `MCP and multi-tool orchestration` · `Multi-step API composition` · `Tool safety and injection defense` · `Web and live search` · `Databases and tables` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `Human evaluation` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.20531v1) · [📦 Data](https://huggingface.co/datasets/TokenWasteGroup/DynamicMCPBench) · [📊 Results JSON](../data/results/dynamicmcpbench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/7416308123460043a107d884e89964b9211b2d31) |
-| **Related Benchmarks** | [EnterpriseSim](enterprisesim.en.md) · [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [MCP-Atlas](mcp-atlas.en.md) · [MCP-Bench](mcp-bench.en.md) |
+| **Related Benchmarks** | [EnterpriseSim](enterprisesim.en.md) · [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [MCP-Atlas](mcp-atlas.en.md) · [MultiVerse](multiverse.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

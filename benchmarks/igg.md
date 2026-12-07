@@ -18,7 +18,7 @@
 | **核心考察** | 在 16 个可控 Playwright 应用模拟环境中构建 601 项覆盖 7 类可见性约束（视口滚动、悬停消歧、弹窗/可拖动遮挡、延时与动态轮播）的交互式 GUI 定位基准，精确解耦“目标可见性恢复”与静态截图定位。 |
 | **评测维度** | `网页交互执行` · `视觉定位与元素识别` · `环境状态核验` · `动态界面与安全鲁棒` · `网页与实时搜索` · `多模态与 GUI` · `执行成功` · `轨迹质量` · `效率与成本` · `确定性指标` · `可执行验证` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2610.32536v1) · [💻 代码](https://github.com/kaist-ami/IGG) · [🌐 项目](https://igg-bench.github.io/) · [📊 结构化结果 JSON](../data/results/igg.json) · [📚 引用 1](https://www.semanticscholar.org/paper/ba79050dfc306e7da617b584c83175b798536ed8) |
-| **相关评测** | [OSWorld 2.0](osworld-2.md) · [VisualWebArena](visualwebarena.md) · [Seam](seam.md) · [MiniWoB++](miniwob-plus-plus.md) |
+| **相关评测** | [OSWorld 2.0](osworld-2.md) · [GUIOpsBench](guiopsbench.md) · [VisualWebArena](visualwebarena.md) · [Seam](seam.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

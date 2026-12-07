@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-09-30` |
 | **核心考察** | 面向专业科研软件操控的计算机代理基准，覆盖 7 大学科、14 套科研软件与 146 项科学家共创任务，以确定性科学工件部分分验证器与多维消融评估 12 个前沿多模态模型的 GUI/CLI 协同科研执行能力。 |
 | **评测维度** | `桌面操作系统操控` · `视觉定位与元素识别` · `环境状态核验` · `长程多步界面规划` · `文档与语料库` · `代码与研究仓库` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `轨迹质量` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.39903v1) · [💻 代码](https://github.com/DiscoAILab/OSWorld-Science) · [📦 数据](https://huggingface.co/datasets/SciAILab/OSWorld-Science-data) · [🌐 项目](https://discoailab.github.io/osworld-science-page/) · [📊 结构化结果 JSON](../data/results/osworld-science.json) · [📚 引用 3](https://openalex.org/W7215094851) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2609.39903v1) · [💻 代码](https://github.com/DiscoAILab/OSWorld-Science) · [📦 数据](https://huggingface.co/datasets/SciAILab/OSWorld-Science-data) · [🌐 项目](https://discoailab.github.io/osworld-science-page/) · [📊 结构化结果 JSON](../data/results/osworld-science.json) · [📚 引用 2](https://www.semanticscholar.org/paper/5405a44e58f5674466ab15f4d717b55824b02141) |
 | **相关评测** | [WindowsAgentArena](windowsagentarena.md) · [OSWorld](osworld.md) · [OSWorld-Verified](osworld-verified.md) · [OSWorld 2.0](osworld-2.md) |
 <!-- BENCHMARK-CARD:END -->
 

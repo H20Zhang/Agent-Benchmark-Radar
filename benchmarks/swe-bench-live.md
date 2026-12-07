@@ -18,7 +18,7 @@
 | **核心考察** | 基于自动构建 Docker 测试环境的 RepoLaunch 流水线，按月持续采集新鲜 GitHub Issue 的防污染动态 SWE 基准（首发 93 仓库 1,319 题，现已扩至多语言与 Windows）。 |
 | **评测维度** | `Issue 修复与补丁` · `仓库级工程与特性` · `调试与缺陷修复` · `多语言代码工程` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `可执行验证` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2505.23419) · [💻 代码](https://github.com/microsoft/SWE-bench-Live) · [📦 数据](https://huggingface.co/datasets/SWE-bench-Live/SWE-bench-Live) · [🏆 榜单](https://swe-bench-live.github.io/) · [📊 结构化结果 JSON](../data/results/swe-bench-live.json) · [📚 引用 115](https://www.semanticscholar.org/paper/ad6482acfc6678be76068a5476bf096b73c8bcb6) |
-| **相关评测** | [SWE-bench Multilingual](swe-bench-multilingual.md) · [Multi-SWE-bench](multi-swe-bench.md) · [PatchBench](patchbench.md) · [SWE-bench Pro](swe-bench-pro.md) |
+| **相关评测** | [GameSWE](gameswe.md) · [SWE-bench Multilingual](swe-bench-multilingual.md) · [SWE-GPU-Bench](swe-gpu-bench.md) · [Multi-SWE-bench](multi-swe-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

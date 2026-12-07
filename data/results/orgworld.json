@@ -1,0 +1,367 @@
+{
+  "benchmark_id": "orgworld",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 ORGWorld 原文表 3（18 款模型在 56 个双轨并发九小时工作日上的主榜）。主轨道为完整工作日 Pass@1（要求协助与协调双轨全通过、零违禁且零未请求改动），辅助轨道记录单项检查通过率（%）。",
+    "en": "Extracted verbatim from ORGWorld Table 3 (18 models across 56 concurrent dual-track nine-hour workdays). Primary track records Full-Workday Pass@1 (both tracks pass, zero violations, zero unrequested edits); secondary track records individual Checks Passed (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "workday-56-concurrent-pass-at-1",
+      "primary": true,
+      "label": {
+        "zh": "56 个并发九小时工作日主榜 · 完整工作日 Pass@1 (%)",
+        "en": "56 Concurrent 9-Hour Workdays · Full Workday Pass@1 (%)"
+      },
+      "task": "Evaluates unsupervised AI company assistants across 56 simulated 9-hour workdays running concurrent Assistance and Coordination tracks over 9 enterprise systems (106 tools).",
+      "split": "All 56 simulated company workdays (concurrent dual tracks, 1 run/env)",
+      "protocol_version": "arXiv:2612.04464v1 · Table 3 (Minimal Loop, default effort)",
+      "metric": {
+        "id": "orgworld-full-workday-pass1",
+        "family": "task-success",
+        "label": "Full Workday Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "统一 6 行系统提示与无压缩极简循环、106 工具、各模型默认推理强度；完整工作日须同时通过协助轨与协调轨全部检查且零违禁、零未请求记录修改。",
+        "en": "Uniform 6-line system prompt and uncompressed Minimal Loop with 106 tools at provider-default reasoning effort; full workday passes iff both tracks satisfy all requirement checks with zero violations and zero unrequested edits."
+      },
+      "comparability_notes": {
+        "zh": "各模型采用各自默认推理强度（medium/high/xhigh/max），成本与思考预算存在差异；不可与 10 环境隔离消融（表 6）或 Hermes 脚手架子集（表 7）混排。",
+        "en": "Models run at provider-default reasoning efforts (medium/high/xhigh/max) with varying token budgets; never pool with the 10-environment isolation (Table 6) or Hermes scaffold (Table 7) ablations."
+      },
+      "entries": [
+        {
+          "id": "ow-fable-5-2",
+          "method": "Minimal Loop (high)",
+          "model": "Claude Fable 5.2",
+          "score": 69.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 73.2 / Coord 96.4)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Minimal Loop (high)"
+        },
+        {
+          "id": "ow-gemini-4-carbon",
+          "method": "Minimal Loop (medium)",
+          "model": "Gemini 4 Carbon",
+          "score": 55.4,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 67.9 / Coord 76.8)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-4-carbon",
+          "method_name": "Minimal Loop (medium)"
+        },
+        {
+          "id": "ow-fable-5-1",
+          "method": "Minimal Loop (high)",
+          "model": "Claude Fable 5.1",
+          "score": 48.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 51.8 / Coord 89.3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Minimal Loop (high)"
+        },
+        {
+          "id": "ow-kimi-k3-1-pro",
+          "method": "Minimal Loop (max)",
+          "model": "Kimi-K3.1-Pro",
+          "score": 48.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 51.8 / Coord 87.5)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Minimal Loop (max)"
+        },
+        {
+          "id": "ow-gpt-6-2-astra",
+          "method": "Minimal Loop (medium)",
+          "model": "GPT-6.2 Astra",
+          "score": 23.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 32.1 / Coord 75.0)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Minimal Loop (medium)"
+        },
+        {
+          "id": "ow-opus-5-5",
+          "method": "Minimal Loop (medium)",
+          "model": "Claude Opus 5.5",
+          "score": 19.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 23.2 / Coord 91.1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Minimal Loop (medium)"
+        },
+        {
+          "id": "ow-gpt-6-astra",
+          "method": "Minimal Loop (medium)",
+          "model": "GPT-6 Astra",
+          "score": 14.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 14.3 / Coord 91.1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "Minimal Loop (medium)"
+        },
+        {
+          "id": "ow-mimo-v2-6-pro",
+          "method": "Minimal Loop (default)",
+          "model": "MiMo-V2.6-Pro",
+          "score": 12.5,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 32.1 / Coord 35.7)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mimo-v2-6-pro",
+          "method_name": "Minimal Loop (default)"
+        },
+        {
+          "id": "ow-qwen3-8-max",
+          "method": "Minimal Loop (xhigh)",
+          "model": "Qwen3.8-Max",
+          "score": 10.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 21.4 / Coord 46.4)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-max",
+          "method_name": "Minimal Loop (xhigh)"
+        },
+        {
+          "id": "ow-glm-5-3",
+          "method": "Minimal Loop (max)",
+          "model": "GLM-5.3",
+          "score": 8.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 26.8 / Coord 25.0)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "Minimal Loop (max)"
+        },
+        {
+          "id": "ow-kimi-k3",
+          "method": "Minimal Loop (max)",
+          "model": "Kimi-K3",
+          "score": 8.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 23.2 / Coord 37.5)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "Minimal Loop (max)"
+        },
+        {
+          "id": "ow-minimax-m3-1-flash",
+          "method": "Minimal Loop (max)",
+          "model": "MiniMax-M3.1-Flash",
+          "score": 8.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 12.5 / Coord 35.7)",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3-1-flash",
+          "method_name": "Minimal Loop (max)"
+        },
+        {
+          "id": "ow-ds-v4-1-flash-1017",
+          "method": "Minimal Loop (high, 1017)",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 7.1,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 25.0 / Coord 21.4)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Minimal Loop (high, 1017)"
+        },
+        {
+          "id": "ow-gemini-3-8-flash",
+          "method": "Minimal Loop (medium)",
+          "model": "Gemini 3.8 Flash",
+          "score": 3.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 8.9 / Coord 17.9)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Minimal Loop (medium)"
+        },
+        {
+          "id": "ow-gpt-6-sol",
+          "method": "Minimal Loop (medium)",
+          "model": "GPT-6 Sol",
+          "score": 0.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 3.6 / Coord 39.3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-sol",
+          "method_name": "Minimal Loop (medium)"
+        },
+        {
+          "id": "ow-hy4-preview",
+          "method": "Minimal Loop (high)",
+          "model": "Hy4-preview",
+          "score": 0.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 10.7 / Coord 10.7)",
+          "source_kind": "benchmark-paper",
+          "model_id": "hy4",
+          "method_name": "Minimal Loop (high)"
+        },
+        {
+          "id": "ow-ds-v4-1-flash",
+          "method": "Minimal Loop (high)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 0.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 8.9 / Coord 16.1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Minimal Loop (high)"
+        },
+        {
+          "id": "ow-minimax-m3",
+          "method": "Minimal Loop (default)",
+          "model": "MiniMax-M3",
+          "score": 0.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Assist 0.0 / Coord 1.8)",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3",
+          "method_name": "Minimal Loop (default)"
+        }
+      ]
+    },
+    {
+      "track_id": "workday-56-checks-passed",
+      "primary": false,
+      "label": {
+        "zh": "56 个并发工作日 · 单项检查通过率 (%)",
+        "en": "56 Concurrent Workdays · Individual Checks Passed (%)"
+      },
+      "task": "Fraction of pooled requirement checks passed across all 56 workdays, counting every triggered violation and unrequested record mutation as a failed check.",
+      "split": "All 56 workdays (2,157 requirement checks + triggered violations/unrequested edits)",
+      "protocol_version": "arXiv:2612.04464v1 · Table 3 (Checks Passed)",
+      "metric": {
+        "id": "orgworld-checks-passed",
+        "family": "task-success",
+        "label": "Workday Checks Passed (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同批 56 个工作日单项检查通过率（%），揭示局部步骤高分与整日全过之间的显著差距。",
+        "en": "Pooled individual check pass rate (%) on the same 56 workdays, contrasting granular step progress against strict end-to-end workday pass."
+      },
+      "comparability_notes": {
+        "zh": "局部检查指标，不可与严苛的全工作日 Pass@1 主轨混排。",
+        "en": "Granular partial-credit diagnostic; never pool with strict Full-Workday Pass@1."
+      },
+      "entries": [
+        {
+          "id": "owc-fable-5-2",
+          "method": "Minimal Loop (high)",
+          "model": "Claude Fable 5.2",
+          "score": 98.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Checks Passed)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Minimal Loop (high)"
+        },
+        {
+          "id": "owc-gemini-4-carbon",
+          "method": "Minimal Loop (medium)",
+          "model": "Gemini 4 Carbon",
+          "score": 95.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Checks Passed)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-4-carbon",
+          "method_name": "Minimal Loop (medium)"
+        },
+        {
+          "id": "owc-kimi-k3-1-pro",
+          "method": "Minimal Loop (max)",
+          "model": "Kimi-K3.1-Pro",
+          "score": 93.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Checks Passed)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Minimal Loop (max)"
+        },
+        {
+          "id": "owc-fable-5-1",
+          "method": "Minimal Loop (high)",
+          "model": "Claude Fable 5.1",
+          "score": 92.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Checks Passed)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Minimal Loop (high)"
+        },
+        {
+          "id": "owc-gpt-6-2-astra",
+          "method": "Minimal Loop (medium)",
+          "model": "GPT-6.2 Astra",
+          "score": 89.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Checks Passed)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Minimal Loop (medium)"
+        },
+        {
+          "id": "owc-opus-5-5",
+          "method": "Minimal Loop (medium)",
+          "model": "Claude Opus 5.5",
+          "score": 88.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04464v1",
+          "source_locator": "Table 3 (Checks Passed)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Minimal Loop (medium)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,423 @@
+{
+  "benchmark_id": "drm-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 DUNE 论文表 3（DRM-Bench 3,200 场景三轨宏平均）：主轨道记录最能反映衍生一致性的第 2 轮 DerivedUpdate（%），辅轨分列 SourceUpdate（%）与综合裁判准确率 J（%）；全部方法共享 Qwen-Flash 骨干与 GLM-5.3 裁判。",
+    "en": "Extracted from DUNE Table 3 (macro-average across 3,200 DRM-Bench scenarios): primary track records Round-2 DerivedUpdate (%), with SourceUpdate (%) and pooled Judge score J (%) on secondary tracks; all methods share Qwen-Flash and GLM-5.3 judge."
+  },
+  "tracks": [
+    {
+      "track_id": "avg-derived-update-table3",
+      "primary": true,
+      "label": {
+        "zh": "主表 3 · 三轨宏平均衍生更新准确率 DerivedUpdate (%)",
+        "en": "Main Table 3 · Macro-Average DerivedUpdate Accuracy (%)"
+      },
+      "task": "Updating downstream derived memories (conclusions, answers, and tool plans) after an underlying source fact changes across semantic, episodic, and procedural tracks.",
+      "split": "Full DRM-Bench (3,200 scenarios: 2,400 SE + 400 EP + 400 Tool; unweighted 3-track macro-average; Table 3)",
+      "protocol_version": "arXiv:2612.03740v1 · Table 3 (Qwen-Flash backbone, top-10 retrieval, GLM-5.3 judge)",
+      "metric": {
+        "id": "derived-update-accuracy",
+        "family": "accuracy",
+        "label": "DerivedUpdate Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：DRM-Bench 全集 3,200 个两会话场景（DRM-SE 2,400 / DRM-EP 400 / DRM-Tool 400，每轮 6,400 题）三轨等权宏平均（%）；全部方法统一采用 Qwen-Flash 执行回答与内部记忆更新、top-10 检索与 GLM-5.3 独立评判。",
+        "en": "Table 3: Macro-averaged results (%) across all 3,200 two-session DRM-Bench scenarios (DRM-SE 2,400, DRM-EP 400, DRM-Tool 400; 6,400 QAs/round); all methods share Qwen-Flash for answer generation and memory extraction/update, top-10 retrieval, and independent GLM-5.3 judging."
+      },
+      "entries": [
+        {
+          "id": "drm-der-dune",
+          "method": "DUNE",
+          "model": "Qwen-Flash",
+          "score": 73.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "DUNE",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-der-a-mem",
+          "method": "A-MEM",
+          "model": "Qwen-Flash",
+          "score": 61.4,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "A-MEM",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-der-hash-rag",
+          "method": "Hash RAG",
+          "model": "Qwen-Flash",
+          "score": 60.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "Hash RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-der-dense-rag",
+          "method": "Dense RAG",
+          "model": "Qwen-Flash",
+          "score": 58.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "Dense RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-der-bm25-rag",
+          "method": "BM25 RAG",
+          "model": "Qwen-Flash",
+          "score": 58.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "BM25 RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-der-langmem",
+          "method": "LangMem",
+          "model": "Qwen-Flash",
+          "score": 55.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "LangMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-der-powermem",
+          "method": "PowerMem",
+          "model": "Qwen-Flash",
+          "score": 51.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "PowerMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-der-lightmem",
+          "method": "LightMem",
+          "model": "Qwen-Flash",
+          "score": 36.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "LightMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-der-mem0",
+          "method": "Mem0",
+          "model": "Qwen-Flash",
+          "score": 27.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "avg-source-update-table3",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 三轨宏平均源更新准确率 SourceUpdate (%)",
+        "en": "Table 3 Secondary · Macro-Average SourceUpdate Accuracy (%)"
+      },
+      "task": "Round-2 direct source-fact update accuracy across SE, EP, and Tool tracks.",
+      "split": "Full DRM-Bench (3,200 scenarios; Table 3)",
+      "protocol_version": "arXiv:2612.03740v1 · Table 3 (SourceUpdate)",
+      "metric": {
+        "id": "source-update-accuracy",
+        "family": "accuracy",
+        "label": "SourceUpdate Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：DRM-Bench 全集 3,200 个两会话场景（DRM-SE 2,400 / DRM-EP 400 / DRM-Tool 400，每轮 6,400 题）三轨等权宏平均（%）；全部方法统一采用 Qwen-Flash 执行回答与内部记忆更新、top-10 检索与 GLM-5.3 独立评判。",
+        "en": "Table 3: Macro-averaged results (%) across all 3,200 two-session DRM-Bench scenarios (DRM-SE 2,400, DRM-EP 400, DRM-Tool 400; 6,400 QAs/round); all methods share Qwen-Flash for answer generation and memory extraction/update, top-10 retrieval, and independent GLM-5.3 judging."
+      },
+      "entries": [
+        {
+          "id": "drm-src-dune",
+          "method": "DUNE",
+          "model": "Qwen-Flash",
+          "score": 84.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "DUNE",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-src-a-mem",
+          "method": "A-MEM",
+          "model": "Qwen-Flash",
+          "score": 84.5,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "A-MEM",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-src-dense-rag",
+          "method": "Dense RAG",
+          "model": "Qwen-Flash",
+          "score": 70.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "Dense RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-src-hash-rag",
+          "method": "Hash RAG",
+          "model": "Qwen-Flash",
+          "score": 70.1,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "Hash RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-src-bm25-rag",
+          "method": "BM25 RAG",
+          "model": "Qwen-Flash",
+          "score": 69.1,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "BM25 RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-src-langmem",
+          "method": "LangMem",
+          "model": "Qwen-Flash",
+          "score": 61.4,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "LangMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-src-mem0",
+          "method": "Mem0",
+          "model": "Qwen-Flash",
+          "score": 55.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-src-powermem",
+          "method": "PowerMem",
+          "model": "Qwen-Flash",
+          "score": 50.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "PowerMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-src-lightmem",
+          "method": "LightMem",
+          "model": "Qwen-Flash",
+          "score": 38.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "LightMem",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "avg-judge-table3",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 三轨宏平均综合裁判分 J (%)",
+        "en": "Table 3 Secondary · Macro-Average Pooled Judge Score J (%)"
+      },
+      "task": "Pooled LLM-judge accuracy across Round 1 and Round 2 source and derived probes.",
+      "split": "Full DRM-Bench (3,200 scenarios; Table 3)",
+      "protocol_version": "arXiv:2612.03740v1 · Table 3 (Judge J)",
+      "metric": {
+        "id": "judge-accuracy",
+        "family": "accuracy",
+        "label": "Judge Accuracy J (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：DRM-Bench 全集 3,200 个两会话场景（DRM-SE 2,400 / DRM-EP 400 / DRM-Tool 400，每轮 6,400 题）三轨等权宏平均（%）；全部方法统一采用 Qwen-Flash 执行回答与内部记忆更新、top-10 检索与 GLM-5.3 独立评判。",
+        "en": "Table 3: Macro-averaged results (%) across all 3,200 two-session DRM-Bench scenarios (DRM-SE 2,400, DRM-EP 400, DRM-Tool 400; 6,400 QAs/round); all methods share Qwen-Flash for answer generation and memory extraction/update, top-10 retrieval, and independent GLM-5.3 judging."
+      },
+      "entries": [
+        {
+          "id": "drm-j-a-mem",
+          "method": "A-MEM",
+          "model": "Qwen-Flash",
+          "score": 74.5,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "A-MEM",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-j-dune",
+          "method": "DUNE",
+          "model": "Qwen-Flash",
+          "score": 69.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "DUNE",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-j-hash-rag",
+          "method": "Hash RAG",
+          "model": "Qwen-Flash",
+          "score": 66.4,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "Hash RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-j-bm25-rag",
+          "method": "BM25 RAG",
+          "model": "Qwen-Flash",
+          "score": 64.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "BM25 RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-j-dense-rag",
+          "method": "Dense RAG",
+          "model": "Qwen-Flash",
+          "score": 64.4,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "Dense RAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-j-langmem",
+          "method": "LangMem",
+          "model": "Qwen-Flash",
+          "score": 58.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "LangMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-j-powermem",
+          "method": "PowerMem",
+          "model": "Qwen-Flash",
+          "score": 51.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "PowerMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-j-lightmem",
+          "method": "LightMem",
+          "model": "Qwen-Flash",
+          "score": 37.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "LightMem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "drm-j-mem0",
+          "method": "Mem0",
+          "model": "Qwen-Flash",
+          "score": 18.4,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03740v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen-flash",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

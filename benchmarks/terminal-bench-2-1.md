@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-05-06` |
 | **核心考察** | 通过持续校验修复 28/89 项任务与验证器缺陷的 2026 版容器化终端基准，Harbor Hub 实时 445-trial 榜已达 87.4%（GPT-6 Astra）并附自动反作弊审计。 |
 | **评测维度** | `终端与系统运维` · `调试与缺陷修复` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.08417v1) · [💻 代码](https://github.com/harbor-framework/terminal-bench-2-1) · [🌐 项目](https://www.tbench.ai/news/terminal-bench-2-1) · [🏆 榜单](https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard) · [📊 结构化结果 JSON](../data/results/terminal-bench-2-1.json) · [📚 引用 2](https://openalex.org/W7225417676) |
-| **相关评测** | [SREGym](sregym.md) · [Long-Horizon-Terminal-Bench](long-horizon-terminal-bench.md) · [Terminal-Bench](terminal-bench.md) · [LiveCodeBench](livecodebench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.08417v1) · [💻 代码](https://github.com/harbor-framework/terminal-bench-2-1) · [🌐 项目](https://www.tbench.ai/news/terminal-bench-2-1) · [🏆 榜单](https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard) · [📊 结构化结果 JSON](../data/results/terminal-bench-2-1.json) · [📚 引用 4](https://www.semanticscholar.org/paper/9f3037909e33b7ad8fd637dad22f363b94b7ecfa) |
+| **相关评测** | [SREGym](sregym.md) · [Long-Horizon-Terminal-Bench](long-horizon-terminal-bench.md) · [Terminal-Bench](terminal-bench.md) · [KernelQuest](kernelquest.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

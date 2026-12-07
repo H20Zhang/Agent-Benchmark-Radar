@@ -18,7 +18,7 @@
 | **核心考察** | WebArena 的多模态视觉扩展基准，在分类广告（65,955 条商品）、购物与 Reddit 三个自托管网站上构建 910 项必须依赖图像感知、OCR 与图文输入理解的可执行网页任务。 |
 | **评测维度** | `网页交互执行` · `视觉定位与元素识别` · `环境状态核验` · `长程多步界面规划` · `网页与实时搜索` · `多模态与 GUI` · `回答质量` · `执行成功` · `确定性指标` · `可执行验证` · `LLM Judge` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2401.13649) · [💻 代码](https://github.com/web-arena-x/visualwebarena) · [🌐 项目](https://jykoh.com/vwa) · [🏆 榜单](https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/edit?gid=2044883967#gid=2044883967) · [📊 结构化结果 JSON](../data/results/visualwebarena.json) · [📚 引用 0](https://www.semanticscholar.org/paper/29940eb40e36ba67f0d2ceb5571ebbc299eee11b) |
-| **相关评测** | [WebArena](webarena.md) · [OSWorld 2.0](osworld-2.md) · [OSWorld](osworld.md) · [Online-Mind2Web](online-mind2web.md) |
+| **相关评测** | [GUIOpsBench](guiopsbench.md) · [WebArena](webarena.md) · [OSWorld 2.0](osworld-2.md) · [OSWorld](osworld.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

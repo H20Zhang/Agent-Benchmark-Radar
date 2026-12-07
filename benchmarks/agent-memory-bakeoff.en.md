@@ -16,7 +16,7 @@
 | **Core Focus** | Component-level benchmark for cross-vocabulary retrieval from synthetic organizational memories, with a controlled write-time enrichment intervention. |
 | **Evaluation Facets** | `Long-term recall` · `Structured memory` · `Documents and corpora` · `Code and research workspaces` · `Retrieval quality` · `Deterministic metric` |
 | **Primary Artifacts** | [📦 Repo](https://github.com/JaysonRawlins/agent-memory-bakeoff) · [📊 Results JSON](../data/results/agent-memory-bakeoff.json) |
-| **Related Benchmarks** | [MEMPROBE](memprobe.en.md) · [WorldMemArena](worldmemarena.en.md) · [DC-Bench](dc-bench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) |
+| **Related Benchmarks** | [MEMPROBE](memprobe.en.md) · [WorldMemArena](worldmemarena.en.md) · [DC-Bench](dc-bench.en.md) · [EchoMem](echomem.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

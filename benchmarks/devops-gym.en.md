@@ -17,8 +17,8 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-01-27` |
 | **Core Focus** | An end-to-end containerized benchmark evaluating AI coding agents across four real-world DevOps stages—build & configuration, runtime monitoring, issue resolving, and test generation—plus sequential four-stage pipelines across 30+ Java and Go repositories. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Terminal and DevOps` · `Multi-language engineering` · `Test generation and verification` · `Code and research workspaces` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.20882v1) · [💻 Code](https://github.com/ucsb-mlsec/DevOps-Gym) · [🌐 Project](https://devops-gym.com/) · [📊 Results JSON](../data/results/devops-gym.json) · [📚 Citations: 22](https://openalex.org/W7126246758) |
-| **Related Benchmarks** | [PatchBench](patchbench.en.md) · [SWE-bench Multilingual](swe-bench-multilingual.en.md) · [MergeReady-Bench](mergeready-bench.en.md) · [SWE-bench-Live](swe-bench-live.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.20882v1) · [💻 Code](https://github.com/ucsb-mlsec/DevOps-Gym) · [🌐 Project](https://devops-gym.com/) · [📊 Results JSON](../data/results/devops-gym.json) · [📚 Citations: 16](https://www.semanticscholar.org/paper/b11371be8ac0cc4afac9ea95b0a071d37e9f7e87) |
+| **Related Benchmarks** | [PatchBench](patchbench.en.md) · [SWE-bench Multilingual](swe-bench-multilingual.en.md) · [GameSWE](gameswe.en.md) · [KernelQuest](kernelquest.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

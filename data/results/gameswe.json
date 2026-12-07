@@ -1,0 +1,351 @@
+{
+  "benchmark_id": "gameswe",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 GameSWE 原文表 2 与表 9（arXiv:2611.39516v1，12 款热门游戏、5 种语言、150 项真实开源 Mod 任务，统一文本+Shell 脚手架 pass@1，零 Mock 零 LLM 裁判实机运行时验证）。主轨道记录论文主指标 12 游戏等权均值 Game avg. (%)；两个辅助轨道分别记录 100 项修复（Repair）与 50 项构建（Construction）解决率。",
+    "en": "Extracted verbatim from GameSWE Tables 2 & 9 (arXiv:2611.39516v1, 150 open-source mod tasks across 12 real games and 5 languages under a uniform text+shell scaffold, pass@1, zero-mock/zero-LLM-judge live host-runtime grading). Primary track records the paper's headline 12-game equal-weight average (%); secondary tracks separate pooled Repair (100 tasks) and Construction (50 tasks)."
+  },
+  "tracks": [
+    {
+      "track_id": "gameswe-12game-avg-pass1",
+      "primary": true,
+      "label": {
+        "zh": "实时游戏宿主解决率（12 游戏等权均值，150 题）· Pass@1 (%)",
+        "en": "Live Game-Runtime Resolution (12-Game Avg., 150 Tasks) · Pass@1 (%)"
+      },
+      "task": "Build or repair game mods across 12 games and 5 languages that compile, load into the live game/server alongside pinned dependency mods, pass all stateful F2P/P2P fixtures, and shut down cleanly.",
+      "split": "Full 150 tasks (12-game equal-weight average, pass@1)",
+      "protocol_version": "arXiv:2611.39516v1 · Table 2 & Table 9 (Game avg.)",
+      "metric": {
+        "id": "game-avg-resolution-rate",
+        "family": "pass-rate",
+        "label": "Game avg. (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2/表9：统一文本+Shell 脚手架、无实时游戏访问、12 游戏等权平均实机解决率 (%)。",
+        "en": "Tables 2 & 9: Uniform text+shell scaffold without live runtime access, 12-game equal-weight resolution rate (%)."
+      },
+      "entries": [
+        {
+          "id": "claude-opus-5-5",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "Claude Opus 5.5",
+          "score": 69.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 & Table 9 (Game avg., 103/150 pooled)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "gpt-6-astra",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "GPT-6 Astra",
+          "score": 61.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 & Table 9 (Game avg., 93/150 pooled)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "kimi-k3-1-pro",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "Kimi K3.1 Pro",
+          "score": 49.5,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 & Table 9 (Game avg., 74/150 pooled)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "deepseek-v4-1-flash",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 44.9,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 & Table 9 (Game avg., 67/150 pooled)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "minimax-m3-1-flash",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "MiniMax M3.1 Flash",
+          "score": 25.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 & Table 9 (Game avg., 37/150 pooled)",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3-1-flash",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "glm-5-3-flash",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "GLM-5.3-Flash",
+          "score": 22.5,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 & Table 9 (Game avg., 34/150 pooled)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "qwen3-8-27b",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "Qwen3.8-27B",
+          "score": 17.2,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 & Table 9 (Game avg., 25/150 pooled)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Uniform Text+Shell Scaffold"
+        }
+      ]
+    },
+    {
+      "track_id": "gameswe-repair-100-pass1",
+      "primary": false,
+      "label": {
+        "zh": "实机 Mod 修复解决率（100 题）· Repair (%)",
+        "en": "Live-Runtime Mod Repair (100 Tasks) · Repair (%)"
+      },
+      "task": "Resolve 100 mod repair tasks (reverted upstream fixes, latent defects, and freshly injected bugs) inside live game runtimes.",
+      "split": "Repair subset (100 tasks, pooled)",
+      "protocol_version": "arXiv:2611.39516v1 · Table 2 (Total Rep.)",
+      "metric": {
+        "id": "repair-pass-at-1",
+        "family": "pass-rate",
+        "label": "Repair (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：100 项修复任务的汇总实机解决率 (%)。",
+        "en": "Table 2: Pooled live-runtime resolution rate (%) over 100 repair tasks."
+      },
+      "entries": [
+        {
+          "id": "claude-opus-5-5",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "Claude Opus 5.5",
+          "score": 75.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 (Total Rep. %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "gpt-6-astra",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "GPT-6 Astra",
+          "score": 71.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 (Total Rep. %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "kimi-k3-1-pro",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "Kimi K3.1 Pro",
+          "score": 61.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 (Total Rep. %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "deepseek-v4-1-flash",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 56.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 (Total Rep. %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "minimax-m3-1-flash",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "MiniMax M3.1 Flash",
+          "score": 35.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 (Total Rep. %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3-1-flash",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "glm-5-3-flash",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "GLM-5.3-Flash",
+          "score": 26.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 (Total Rep. %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "qwen3-8-27b",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "Qwen3.8-27B",
+          "score": 24.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 (Total Rep. %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Uniform Text+Shell Scaffold"
+        }
+      ]
+    },
+    {
+      "track_id": "gameswe-construction-50-pass1",
+      "primary": false,
+      "label": {
+        "zh": "实机 Mod 从零构建解决率（50 题）· Construction (%)",
+        "en": "Live-Runtime Mod Construction (50 Tasks) · Construction (%)"
+      },
+      "task": "Implement 50 new mod features from empty/skeleton projects against documented host game APIs.",
+      "split": "Construction subset (50 tasks, pooled)",
+      "protocol_version": "arXiv:2611.39516v1 · Table 2 (Total Con.)",
+      "metric": {
+        "id": "construction-pass-at-1",
+        "family": "pass-rate",
+        "label": "Construction (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：50 项从零构建任务的汇总实机解决率 (%)。",
+        "en": "Table 2: Pooled live-runtime resolution rate (%) over 50 construction tasks."
+      },
+      "entries": [
+        {
+          "id": "claude-opus-5-5",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "Claude Opus 5.5",
+          "score": 56.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 (Total Con. %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "gpt-6-astra",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "GPT-6 Astra",
+          "score": 44.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 (Total Con. %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "kimi-k3-1-pro",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "Kimi K3.1 Pro",
+          "score": 26.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 (Total Con. %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "deepseek-v4-1-flash",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 22.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 (Total Con. %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "glm-5-3-flash",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "GLM-5.3-Flash",
+          "score": 16.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 (Total Con. %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "minimax-m3-1-flash",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "MiniMax M3.1 Flash",
+          "score": 4.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 (Total Con. %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3-1-flash",
+          "method_name": "Uniform Text+Shell Scaffold"
+        },
+        {
+          "id": "qwen3-8-27b",
+          "method": "Uniform Text+Shell Scaffold",
+          "model": "Qwen3.8-27B",
+          "score": 2.0,
+          "date": "2026-11-29",
+          "source": "https://arxiv.org/html/2611.39516v1",
+          "source_locator": "Table 2 (Total Con. %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Uniform Text+Shell Scaffold"
+        }
+      ]
+    }
+  ]
+}

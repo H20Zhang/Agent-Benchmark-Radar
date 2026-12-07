@@ -1,10 +1,10 @@
 {
   "benchmark_id": "locomo",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-12-04",
-  "sota_checked_at": "2026-12-04",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "quarterly",
-  "next_sota_check_at": "2027-03-08",
+  "next_sota_check_at": "2027-03-07",
   "sota_check_override": "quarterly",
   "tracks": [
     {
@@ -316,6 +316,58 @@
         ]
       },
       "entries": [
+        {
+          "id": "mem-infinity-4b-deepseek-v4-1-flash",
+          "method": "Mem-∞-4B",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 95.0,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05129v1",
+          "source_locator": "Table 7 (LoCoMo Cat 1–4)",
+          "conditions": "1,540 non-adversarial QA pairs (SH 96.7%, MH 95.0%, Temp 95.6%, OD 78.1%); naive RAG over Mem-∞-4B; DeepSeek-V4.1-Flash answerer; GPT-4o-mini judge (Mem0 prompt)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Mem-∞-4B",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mem-infinity-1b-deepseek-v4-1-flash",
+          "method": "Mem-∞-1B",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 94.9,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05129v1",
+          "source_locator": "Table 7 (LoCoMo Cat 1–4)",
+          "conditions": "1,540 non-adversarial QA pairs (SH 96.7%, MH 95.7%, Temp 94.4%, OD 78.1%); naive RAG over Mem-∞-1B; DeepSeek-V4.1-Flash answerer; GPT-4o-mini judge (Mem0 prompt)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Mem-∞-1B",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mem-infinity-1b-gpt41mini",
+          "method": "Mem-∞-1B",
+          "model": "GPT-4.1-mini",
+          "score": 94.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05129v1",
+          "source_locator": "Table 7 (LoCoMo Cat 1–4)",
+          "conditions": "1,540 non-adversarial QA pairs (SH 96.0%, MH 94.7%, Temp 93.2%, OD 82.3%); naive RAG over Mem-∞-1B; GPT-4.1-mini answerer; GPT-4o-mini judge (Mem0 prompt)",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Mem-∞-1B",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mem-infinity-4b-gpt41mini",
+          "method": "Mem-∞-4B",
+          "model": "GPT-4.1-mini",
+          "score": 94.1,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05129v1",
+          "source_locator": "Table 7 (LoCoMo Cat 1–4)",
+          "conditions": "1,540 non-adversarial QA pairs (SH 95.6%, MH 94.3%, Temp 93.8%, OD 81.3%); naive RAG over Mem-∞-4B; GPT-4.1-mini answerer; GPT-4o-mini judge (Mem0 prompt)",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "Mem-∞-4B",
+          "source_kind": "method-paper"
+        },
         {
           "id": "smartsearch-indexed-4omini",
           "method": "SmartSearch (indexed)",

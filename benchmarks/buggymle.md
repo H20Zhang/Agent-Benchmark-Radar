@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-11-18` |
 | **核心考察** | 面向多文件机器学习仓库的难度分级调试评测基准（BuggyMLEBench-Lite），在 22 个 MLE-Bench Lite 仓库上通过可控故障注入与两阶段因果核验构建 88 项任务（1/5/10/50 缺陷四档），并配套代码复杂度指数（CCI）与 6,674 份合成缺陷仓库。 |
 | **评测维度** | `数据代码生成` · `ML Engineering` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.25088v1) · [📊 结构化结果 JSON](../data/results/buggymle.json) · [📚 引用 0](https://openalex.org/W7237081272) |
-| **相关评测** | [DA-Code](da-code.md) · [RecurSciBench](recurscibench.md) · [DARE-bench](dare-bench.md) · [TML-Bench](tml-bench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.25088v1) · [📊 结构化结果 JSON](../data/results/buggymle.json) · [📚 引用 0](https://www.semanticscholar.org/paper/670553a0a7bb1a0aa84a39a9b37599a290ba4703) |
+| **相关评测** | [FantasticML](fantasticml.md) · [DeltaScience](deltascience.md) · [DA-Code](da-code.md) · [RecurSciBench](recurscibench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

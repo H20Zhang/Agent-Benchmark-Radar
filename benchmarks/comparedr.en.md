@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-11-22` |
 | **Core Focus** | Combines task-specific pointwise audits with passage-linked pairwise comparisons and selective evidence verification across 40 bilingual tasks, 360 deep-research reports, and 80 blinded human preference pairs. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Trajectory diagnosis` · `Documents and corpora` · `Web and live search` · `Answer quality` · `Retrieval quality` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.29549v1) · [💻 Code](https://github.com/CompareDR/CompareDR) · [📊 Results JSON](../data/results/comparedr.json) · [📚 Citations: 0](https://openalex.org/W7239366269) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.29549v1) · [💻 Code](https://github.com/CompareDR/CompareDR) · [📊 Results JSON](../data/results/comparedr.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c8dba320ac5db0e0ae3a447b0cc9e4fea995f242) |
 | **Related Benchmarks** | [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [MC-Search](mc-search.en.md) · [DeepResearch Bench II](deepresearch-bench-ii.en.md) · [DRBench Pro](drbench-pro.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -2657,7 +2657,10 @@
       "matrix_group": "other",
       "open_weights": false,
       "aliases": [
-        "Hy4"
+        "Hy4",
+        "Hy4-preview",
+        "Hunyuan hy4",
+        "hy4-preview"
       ]
     },
     "kimi-k3-1-pro": {
@@ -4111,7 +4114,8 @@
       "aliases": [
         "Muse Glimmer 30B",
         "Muse-Glimmer-30B",
-        "muse-glimmer-30b"
+        "muse-glimmer-30b",
+        "Muse Glimmer-30B"
       ]
     },
     "muse-wonder-1-0": {
@@ -4219,6 +4223,264 @@
         "xlam2-8b",
         "xLAM-2-8B",
         "xLAM 2 8B"
+      ]
+    },
+    "qwen-flash": {
+      "display": "Qwen-Flash",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": false,
+      "aliases": [
+        "Qwen-Flash",
+        "Qwen Flash",
+        "qwen-flash"
+      ]
+    },
+    "glm-4-6v-flash": {
+      "display": "GLM-4.6V-Flash",
+      "family": "Zhipu",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "GLM-4.6V-Flash",
+        "glm-4.6v-flash"
+      ]
+    },
+    "internvl3-5-8b": {
+      "display": "InternVL3.5-8B",
+      "family": "OpenGVLab",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "InternVL3.5-8B",
+        "internvl3.5-8b"
+      ]
+    },
+    "ornith-1-5-35b": {
+      "display": "Ornith 1.5 35B",
+      "family": "Ornith",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Ornith 1.5 35B",
+        "Ornith-1.5-35B",
+        "ornith-1.5:35b",
+        "ornith-1.5"
+      ]
+    },
+    "muse-wonder-full": {
+      "display": "Muse Wonder Full",
+      "family": "Muse",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Muse Wonder Full",
+        "Muse-Wonder-Full",
+        "muse-wonder-full"
+      ]
+    },
+    "hy4-flash": {
+      "display": "HY4 Flash",
+      "family": "Tencent",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "HY4 Flash",
+        "HY4-Flash",
+        "hy4-flash",
+        "Hy4 Flash"
+      ]
+    },
+    "qwen3-5-2b": {
+      "display": "Qwen3.5-2B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen3.5-2B",
+        "Qwen-3.5-2B",
+        "Qwen 3.5 2B",
+        "qwen3.5-2b"
+      ]
+    },
+    "qwen3-5-0-8b": {
+      "display": "Qwen3.5-0.8B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "aliases": [
+        "Qwen3.5-0.8B",
+        "Qwen-3.5-0.8B",
+        "Qwen 3.5 0.8B",
+        "qwen3.5-0.8b"
+      ]
+    },
+    "holo3-1-35b-a3b": {
+      "display": "Holo3.1-35B-A3B",
+      "family": "H Company",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Holo3.1-35B-A3B",
+        "Holo-3.1-35B-A3B",
+        "Holo3.1 35B A3B",
+        "holo3.1-35b-a3b"
+      ]
+    },
+    "holo4-35b": {
+      "display": "Holo4-35B",
+      "family": "H Company",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Holo4-35B",
+        "Holo4 35B",
+        "holo4-35b"
+      ]
+    },
+    "holo4-27b": {
+      "display": "Holo4-27B",
+      "family": "H Company",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Holo4-27B",
+        "Holo4 27B",
+        "holo4-27b"
+      ]
+    },
+    "ui-mate-27b": {
+      "display": "UI-Mate-27B",
+      "family": "UI-Mate",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "UI-Mate-27B",
+        "UI-Mate 27B",
+        "ui-mate-27b"
+      ]
+    },
+    "kv-ground-8b": {
+      "display": "KV-Ground-8B",
+      "family": "Kingsware",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "KV-Ground-8B",
+        "KV-Ground-GuiOwl1.5-8B",
+        "KV-Ground-8B-BaseGuiOwl1.5-0315",
+        "kv-ground-8b"
+      ]
+    },
+    "jev-1-14": {
+      "display": "Jev 1.14",
+      "family": "TypeSafe AI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Jev 1.14",
+        "Jev-1.14",
+        "jev-1.14"
+      ]
+    },
+    "step-3-7-flash": {
+      "display": "Step-3.7-Flash",
+      "family": "StepFun",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Step-3.7-Flash",
+        "Step-3.7 Flash",
+        "step-3.7-flash"
+      ]
+    },
+    "ui-tars-2b": {
+      "display": "UI-TARS-2B",
+      "family": "ByteDance",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "UI-TARS-2B",
+        "UI-TARS 2B",
+        "ui-tars-2b"
+      ]
+    },
+    "ui-tars-7b": {
+      "display": "UI-TARS-7B",
+      "family": "ByteDance",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "UI-TARS-7B",
+        "UI-TARS 7B",
+        "ui-tars-7b"
+      ]
+    },
+    "ui-tars-72b": {
+      "display": "UI-TARS-72B",
+      "family": "ByteDance",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "UI-TARS-72B",
+        "UI-TARS 72B",
+        "ui-tars-72b"
+      ]
+    },
+    "opencua-72b": {
+      "display": "OpenCUA-72B",
+      "family": "XLANG",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "OpenCUA-72B",
+        "OpenCUA 72B",
+        "opencua-72b"
+      ]
+    },
+    "doubao-seed-2-1-turbo": {
+      "display": "Doubao-Seed-2.1-Turbo",
+      "family": "ByteDance",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Doubao-Seed-2.1-Turbo",
+        "Doubao Seed 2.1 Turbo",
+        "doubao-seed-2.1-turbo"
+      ]
+    },
+    "seed-1-6": {
+      "display": "Seed-1.6",
+      "family": "ByteDance",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Seed-1.6",
+        "Seed 1.6",
+        "seed-1.6",
+        "seed-1-6"
+      ]
+    },
+    "internvl-7b": {
+      "display": "InternVL-7B",
+      "family": "OpenGVLab",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "InternVL-7B",
+        "InternVL 7B",
+        "internvl-7b"
+      ]
+    },
+    "doubao-seed-2-1-lite": {
+      "display": "Doubao-Seed-2.1-Lite",
+      "family": "ByteDance",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Doubao-Seed-2.1-Lite",
+        "Doubao Seed 2.1 Lite",
+        "doubao-seed-2-1-lite"
       ]
     }
   }

@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-11-21` |
 | **Core Focus** | A persona-stratified extension of BIRD-Python pairing 1,534 matched SQL and pandas analytics tasks with controlled Novice/Expert rewrites, three schema representations, and 8-dimensional AST complexity annotations. |
 | **Evaluation Facets** | `Text-to-SQL` · `Data code generation` · `Business semantics and delivery` · `Databases and tables` · `Execution success` · `Robustness and safety` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.28542v1) · [📊 Results JSON](../data/results/bird-persona.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/4e2895548b3aea2b06dc48facd812f63a3fdcd63) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.28542v1) · [📊 Results JSON](../data/results/bird-persona.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/4e2895548b3aea2b06dc48facd812f63a3fdcd63) |
 | **Related Benchmarks** | [BIRD-FanOut & GrainTraps](bird-fanout-graintraps.en.md) · [CAT-BIRD & CAT-Spider](cat-bird-spider.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [DDR-Bench](ddr-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -1,0 +1,495 @@
+{
+  "benchmark_id": "glassground",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "benchmark-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 GlassGround 论文表 1（全集 3,250 题 / 52,000 物理实例）与表 6（500 题 / 8,000 物理实例匹配子集）。主轨严格记录全集 52,000 实例单次前向物理准确率，闭源模型 500 题子集与两步 ReGround 分别置于独立副轨。",
+    "en": "Extracted verbatim from GlassGround Table 1 (full 3,250 tasks / 52,000 physical instances) and Table 6 (matched 500-task / 8,000-instance subset). Primary track strictly records full 52k Single-pass Physical accuracy; the 500-task closed-model subset and 2-call ReGround are isolated on secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-physical-single-pass-52k",
+      "primary": true,
+      "label": {
+        "zh": "表 1 全集（52,000 物理实例 · 单次前向）· 定位准确率（%）",
+        "en": "Table 1 Full Suite (52,000 Physical Instances · Single-Pass) · Grounding Accuracy (%)"
+      },
+      "task": "Single-pass point-in-polygon GUI element localization from real egocentric wearable-camera captures across 4 wearables and 4 lighting conditions.",
+      "split": "Full GlassGround (3,250 tasks × 16 conditions = 52,000 physical instances)",
+      "protocol_version": "arXiv:2611.33760v1 · Table 1 (Physical Single-pass)",
+      "metric": {
+        "id": "physical-grounding-accuracy",
+        "family": "localization-accuracy",
+        "label": "Physical Grounding Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "全集 52,000 物理相机实例，单次前向推理（无截图、无矫正、无局部重定位）；开源基线均值 48.48%（对应 Clean 截图 94.80%）。",
+        "en": "Full 52,000 physical camera instances, single forward pass (no clean screenshot, rectification, or zoom); open baseline mean 48.48% (vs. 94.80% Clean)."
+      },
+      "comparability_notes": {
+        "zh": "全集轨道仅含开源基线及 PairDistill 适配模型；闭源模型 500 题子集见副轨。",
+        "en": "Full 52k track covers open baselines and PairDistill; closed-model 500-task subset is tracked separately below."
+      },
+      "entries": [
+        {
+          "id": "gg-phys-ui-venus-2-9b-plus-pd",
+          "method": "PairDistill (Single-pass)",
+          "model": "UI-Venus-2-9B",
+          "score": 64.48,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (Single-pass Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "PairDistill (Single-pass)"
+        },
+        {
+          "id": "gg-phys-mai-ui-8b-plus-pd",
+          "method": "PairDistill (Single-pass)",
+          "model": "MAI-UI-8B",
+          "score": 57.96,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (Single-pass Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mai-ui-8b",
+          "method_name": "PairDistill (Single-pass)"
+        },
+        {
+          "id": "gg-phys-qwen3-8-27b",
+          "method": "Direct (Single-pass)",
+          "model": "Qwen3.8-27B",
+          "score": 56.04,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (Single-pass Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "gg-phys-ui-venus-2-9b",
+          "method": "Direct (Single-pass)",
+          "model": "UI-Venus-2-9B",
+          "score": 55.13,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (Single-pass Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "gg-phys-indeed-ui-32b",
+          "method": "Direct (Single-pass)",
+          "model": "Indeed-UI-32B",
+          "score": 50.28,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (Single-pass Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "indeed-ui-32b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "gg-phys-ui-mate-27b",
+          "method": "Direct (Single-pass)",
+          "model": "UI-Mate-27B",
+          "score": 49.77,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (Single-pass Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-mate-27b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "gg-phys-gui-owl-1-5-32b",
+          "method": "Direct (Single-pass)",
+          "model": "GUI-Owl-1.5-32B",
+          "score": 49.07,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (Single-pass Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-32b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "gg-phys-kv-ground-8b",
+          "method": "Direct (Single-pass)",
+          "model": "KV-Ground-8B",
+          "score": 47.93,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (Single-pass Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kv-ground-8b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "gg-phys-holo3-1-35b-a3b",
+          "method": "Direct (Single-pass)",
+          "model": "Holo3.1-35B-A3B",
+          "score": 46.78,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (Single-pass Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "holo3-1-35b-a3b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "gg-phys-mai-ui-8b",
+          "method": "Direct (Single-pass)",
+          "model": "MAI-UI-8B",
+          "score": 45.8,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (Single-pass Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mai-ui-8b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "gg-phys-gui-owl-1-5-8b",
+          "method": "Direct (Single-pass)",
+          "model": "GUI-Owl-1.5-8B",
+          "score": 44.28,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (Single-pass Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-8b",
+          "method_name": "Direct (Single-pass)"
+        },
+        {
+          "id": "gg-phys-muse-glimmer-30b",
+          "method": "Direct (Single-pass)",
+          "model": "Muse Glimmer-30B",
+          "score": 39.76,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (Single-pass Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "muse-glimmer-30b",
+          "method_name": "Direct (Single-pass)"
+        }
+      ]
+    },
+    {
+      "track_id": "table6-matched-500-physical-single-pass",
+      "primary": false,
+      "label": {
+        "zh": "表 6 匹配子集（500 题 / 8,000 实例 · 单次前向）· 定位准确率（%）",
+        "en": "Table 6 Matched Subset (500 Tasks / 8,000 Instances · Single-Pass) · Grounding Accuracy (%)"
+      },
+      "task": "Matched 500-task (8,000 physical instance) comparison across closed-source VLMs and open baselines.",
+      "split": "Stratified matched subset (500 clean tasks / 8,000 physical instances)",
+      "protocol_version": "arXiv:2611.33760v1 · Table 6 (Matched 500 Physical Single-pass)",
+      "metric": {
+        "id": "physical-grounding-accuracy-500",
+        "family": "localization-accuracy",
+        "label": "Matched-500 Physical Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "分层 500 题 / 8,000 物理实例匹配子集，包含 3 款闭源模型与开源对照。",
+        "en": "Stratified 500-task / 8,000-instance matched subset comparing 3 closed VLMs and open baselines."
+      },
+      "comparability_notes": {
+        "zh": "子集轨道，不可与全集 52,000 实例直接混排。",
+        "en": "Subset track; do not mix directly with full 52,000-instance scores."
+      },
+      "entries": [
+        {
+          "id": "gg-s500-claude-sonnet-5-5",
+          "method": "Direct (Single-pass, 500-sub)",
+          "model": "Claude Sonnet 5.5",
+          "score": 70.29,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 6 (Matched-500 Physical Single-pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Direct (Single-pass, 500-sub)"
+        },
+        {
+          "id": "gg-s500-ui-venus-2-9b-plus-pd",
+          "method": "PairDistill (500-sub)",
+          "model": "UI-Venus-2-9B",
+          "score": 64.21,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 6 (Matched-500 Physical Single-pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "PairDistill (500-sub)"
+        },
+        {
+          "id": "gg-s500-gpt-6-luna",
+          "method": "Direct (Single-pass, 500-sub)",
+          "model": "GPT-6 Luna",
+          "score": 58.35,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 6 (Matched-500 Physical Single-pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-luna",
+          "method_name": "Direct (Single-pass, 500-sub)"
+        },
+        {
+          "id": "gg-s500-mai-ui-8b-plus-pd",
+          "method": "PairDistill (500-sub)",
+          "model": "MAI-UI-8B",
+          "score": 57.71,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 6 (Matched-500 Physical Single-pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mai-ui-8b",
+          "method_name": "PairDistill (500-sub)"
+        },
+        {
+          "id": "gg-s500-qwen3-8-27b",
+          "method": "Direct (Single-pass, 500-sub)",
+          "model": "Qwen3.8-27B",
+          "score": 55.99,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 6 (Matched-500 Physical Single-pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Direct (Single-pass, 500-sub)"
+        },
+        {
+          "id": "gg-s500-ui-venus-2-9b",
+          "method": "Direct (Single-pass, 500-sub)",
+          "model": "UI-Venus-2-9B",
+          "score": 54.76,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 6 (Matched-500 Physical Single-pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "Direct (Single-pass, 500-sub)"
+        },
+        {
+          "id": "gg-s500-indeed-ui-32b",
+          "method": "Direct (Single-pass, 500-sub)",
+          "model": "Indeed-UI-32B",
+          "score": 50.31,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 6 (Matched-500 Physical Single-pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "indeed-ui-32b",
+          "method_name": "Direct (Single-pass, 500-sub)"
+        },
+        {
+          "id": "gg-s500-jev-1-14",
+          "method": "Direct (Single-pass, 500-sub)",
+          "model": "Jev 1.14",
+          "score": 16.53,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 6 (Matched-500 Physical Single-pass)",
+          "source_kind": "benchmark-paper",
+          "model_id": "jev-1-14",
+          "method_name": "Direct (Single-pass, 500-sub)"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-physical-reground-52k",
+      "primary": false,
+      "label": {
+        "zh": "表 1 全集（52,000 物理实例 · ReGround 两步重定位）· 定位准确率（%）",
+        "en": "Table 1 Full Suite (52,000 Physical Instances · ReGround 2-Call) · Grounding Accuracy (%)"
+      },
+      "task": "Two-call local crop-and-reground accuracy on the full 52,000 physical GlassGround instances.",
+      "split": "Full GlassGround (52,000 physical instances, ReGround)",
+      "protocol_version": "arXiv:2611.33760v1 · Table 1 (ReGround Physical)",
+      "metric": {
+        "id": "reground-physical-accuracy",
+        "family": "localization-accuracy",
+        "label": "ReGround Physical Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "允许 1 次额外局部裁切放大重定位（ReGround）。",
+        "en": "Permits one additional local crop-and-reground call (ReGround)."
+      },
+      "comparability_notes": {
+        "zh": "两步推理轨道，与单次前向主轨严格分离。",
+        "en": "Two-call inference track separated from Single-pass primary track."
+      },
+      "entries": [
+        {
+          "id": "gg-rg-ui-venus-2-9b-plus-pd",
+          "method": "PairDistill + ReGround",
+          "model": "UI-Venus-2-9B",
+          "score": 69.62,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (ReGround Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "PairDistill + ReGround"
+        },
+        {
+          "id": "gg-rg-mai-ui-8b-plus-pd",
+          "method": "PairDistill + ReGround",
+          "model": "MAI-UI-8B",
+          "score": 64.36,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (ReGround Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mai-ui-8b",
+          "method_name": "PairDistill + ReGround"
+        },
+        {
+          "id": "gg-rg-qwen3-8-27b",
+          "method": "ReGround (2-call)",
+          "model": "Qwen3.8-27B",
+          "score": 64.13,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (ReGround Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "ReGround (2-call)"
+        },
+        {
+          "id": "gg-rg-ui-venus-2-9b",
+          "method": "ReGround (2-call)",
+          "model": "UI-Venus-2-9B",
+          "score": 63.68,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (ReGround Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "ReGround (2-call)"
+        },
+        {
+          "id": "gg-rg-indeed-ui-32b",
+          "method": "ReGround (2-call)",
+          "model": "Indeed-UI-32B",
+          "score": 57.57,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (ReGround Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "indeed-ui-32b",
+          "method_name": "ReGround (2-call)"
+        },
+        {
+          "id": "gg-rg-ui-mate-27b",
+          "method": "ReGround (2-call)",
+          "model": "UI-Mate-27B",
+          "score": 59.93,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (ReGround Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "ui-mate-27b",
+          "method_name": "ReGround (2-call)"
+        },
+        {
+          "id": "gg-rg-gui-owl-1-5-32b",
+          "method": "ReGround (2-call)",
+          "model": "GUI-Owl-1.5-32B",
+          "score": 57.09,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (ReGround Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-32b",
+          "method_name": "ReGround (2-call)"
+        },
+        {
+          "id": "gg-rg-kv-ground-8b",
+          "method": "ReGround (2-call)",
+          "model": "KV-Ground-8B",
+          "score": 56.16,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (ReGround Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kv-ground-8b",
+          "method_name": "ReGround (2-call)"
+        },
+        {
+          "id": "gg-rg-holo3-1-35b-a3b",
+          "method": "ReGround (2-call)",
+          "model": "Holo3.1-35B-A3B",
+          "score": 59.69,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (ReGround Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "holo3-1-35b-a3b",
+          "method_name": "ReGround (2-call)"
+        },
+        {
+          "id": "gg-rg-mai-ui-8b",
+          "method": "ReGround (2-call)",
+          "model": "MAI-UI-8B",
+          "score": 59.03,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (ReGround Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "mai-ui-8b",
+          "method_name": "ReGround (2-call)"
+        },
+        {
+          "id": "gg-rg-gui-owl-1-5-8b",
+          "method": "ReGround (2-call)",
+          "model": "GUI-Owl-1.5-8B",
+          "score": 53.62,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (ReGround Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gui-owl-1-5-8b",
+          "method_name": "ReGround (2-call)"
+        },
+        {
+          "id": "gg-rg-muse-glimmer-30b",
+          "method": "ReGround (2-call)",
+          "model": "Muse Glimmer-30B",
+          "score": 62.88,
+          "date": "2026-11-25",
+          "source": "https://arxiv.org/html/2611.33760v1",
+          "source_locator": "Table 1 (ReGround Physical)",
+          "source_kind": "benchmark-paper",
+          "model_id": "muse-glimmer-30b",
+          "method_name": "ReGround (2-call)"
+        }
+      ]
+    }
+  ]
+}

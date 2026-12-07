@@ -1,0 +1,287 @@
+{
+  "benchmark_id": "a11ydetectbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "benchmark-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 A11yDetectBench 论文表 II（browser-use 标准设置、25 步、3 次同步重复均值，0.00–1.00 比例）。原文明确不跨四类异质 WCAG 检查强行汇总单一总分，因此按类别分轨记录：主轨记录占比最大类别 Links（282/686 题）的 L3 缺陷清单召回率，其余三类（Errors/status、Keyboard、Focus）L3 缺陷清单召回率置于独立副轨。",
+    "en": "Extracted verbatim from A11yDetectBench Table II (standard browser-use, 25 steps, 3-repeat mean, 0.00–1.00 ratio). Because the authors intentionally avoid pooling across heterogeneous WCAG categories, each category is kept on its own track: primary track records Links (largest category, 282/686 tasks) L3 Issue-list Recall, with Errors/status, Keyboard, and Focus L3 Recall on sibling tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-links-issue-list-l3-recall",
+      "primary": true,
+      "label": {
+        "zh": "表 II（Links 类别 282 题 · L3 缺陷清单）· 元素级召回率 Recall（0–1）",
+        "en": "Table II (Links Category, 282 Tasks · L3 Issue-List) · Element Recall (0–1)"
+      },
+      "task": "Element-level accessibility issue-list recall under category-only L3 disclosure on WebArena Links tasks.",
+      "split": "Links category L3 issue-list (36 page-scope tasks, browser-use 25 steps, 3 repeats)",
+      "protocol_version": "arXiv:2611.35506v1 · Table II (Links, Issue-list L3 Recall)",
+      "metric": {
+        "id": "issue-list-l3-recall",
+        "family": "recall",
+        "label": "Links L3 Issue-List Recall (0-1)",
+        "unit": "ratio",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "browser-use 标准设置（temp=0、25 步、3 次重复），L3 仅披露 Links 类别，确定性结构化报告匹配。",
+        "en": "Standard browser-use (temp=0, 25 steps, 3 repeats), L3 category-only disclosure on Links, deterministic structured report matching."
+      },
+      "comparability_notes": {
+        "zh": "不跨 WCAG 类别混排；Keyboard/Errors/Focus 见以下独立副轨。",
+        "en": "Do not pool across WCAG categories; Keyboard, Errors/status, and Focus appear on separate tracks below."
+      },
+      "entries": [
+        {
+          "id": "a11y-links-l3-kimi-k2-6",
+          "method": "browser-use (25 steps)",
+          "model": "Kimi-K2.6",
+          "score": 0.48,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35506v1",
+          "source_locator": "Table II (Links, Issue-list L3 Recall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-6",
+          "method_name": "browser-use (25 steps)"
+        },
+        {
+          "id": "a11y-links-l3-gpt-5-5",
+          "method": "browser-use (25 steps)",
+          "model": "GPT-5.5",
+          "score": 0.33,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35506v1",
+          "source_locator": "Table II (Links, Issue-list L3 Recall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "browser-use (25 steps)"
+        },
+        {
+          "id": "a11y-links-l3-gpt-5-2",
+          "method": "browser-use (25 steps)",
+          "model": "GPT-5.2",
+          "score": 0.21,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35506v1",
+          "source_locator": "Table II (Links, Issue-list L3 Recall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "browser-use (25 steps)"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-errors-issue-list-l3-recall",
+      "primary": false,
+      "label": {
+        "zh": "表 II（Errors/status 类别 · L3 缺陷清单）· 元素级召回率 Recall（0–1）",
+        "en": "Table II (Errors/status Category · L3 Issue-List) · Element Recall (0–1)"
+      },
+      "task": "Element-level L3 issue-list recall on WebArena Errors/status tasks.",
+      "split": "Errors/status category L3 issue-list (21 page-scope tasks, 25 steps)",
+      "protocol_version": "arXiv:2611.35506v1 · Table II (Errors/status, Issue-list L3 Recall)",
+      "metric": {
+        "id": "errors-l3-recall",
+        "family": "recall",
+        "label": "Errors/status L3 Recall (0-1)",
+        "unit": "ratio",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "browser-use 25 步，Errors/status 类别 L3 缺陷清单。",
+        "en": "browser-use 25 steps, Errors/status L3 issue-list."
+      },
+      "comparability_notes": {
+        "zh": "Errors/status 独立类别轨。",
+        "en": "Errors/status category track."
+      },
+      "entries": [
+        {
+          "id": "a11y-err-l3-gpt-5-5",
+          "method": "browser-use (25 steps)",
+          "model": "GPT-5.5",
+          "score": 0.4,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35506v1",
+          "source_locator": "Table II (Errors/status, Issue-list L3 Recall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "browser-use (25 steps)"
+        },
+        {
+          "id": "a11y-err-l3-kimi-k2-6",
+          "method": "browser-use (25 steps)",
+          "model": "Kimi-K2.6",
+          "score": 0.36,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35506v1",
+          "source_locator": "Table II (Errors/status, Issue-list L3 Recall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-6",
+          "method_name": "browser-use (25 steps)"
+        },
+        {
+          "id": "a11y-err-l3-gpt-5-2",
+          "method": "browser-use (25 steps)",
+          "model": "GPT-5.2",
+          "score": 0.3,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35506v1",
+          "source_locator": "Table II (Errors/status, Issue-list L3 Recall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "browser-use (25 steps)"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-keyboard-issue-list-l3-recall",
+      "primary": false,
+      "label": {
+        "zh": "表 II（Keyboard 类别 · L3 缺陷清单）· 元素级召回率 Recall（0–1）",
+        "en": "Table II (Keyboard Category · L3 Issue-List) · Element Recall (0–1)"
+      },
+      "task": "Element-level L3 issue-list recall on WebArena Keyboard tasks.",
+      "split": "Keyboard category L3 issue-list (23 page-scope tasks, 25 steps)",
+      "protocol_version": "arXiv:2611.35506v1 · Table II (Keyboard, Issue-list L3 Recall)",
+      "metric": {
+        "id": "keyboard-l3-recall",
+        "family": "recall",
+        "label": "Keyboard L3 Recall (0-1)",
+        "unit": "ratio",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "browser-use 25 步，Keyboard 类别 L3 缺陷清单。",
+        "en": "browser-use 25 steps, Keyboard L3 issue-list."
+      },
+      "comparability_notes": {
+        "zh": "Keyboard 独立类别轨。",
+        "en": "Keyboard category track."
+      },
+      "entries": [
+        {
+          "id": "a11y-kb-l3-gpt-5-5",
+          "method": "browser-use (25 steps)",
+          "model": "GPT-5.5",
+          "score": 0.38,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35506v1",
+          "source_locator": "Table II (Keyboard, Issue-list L3 Recall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "browser-use (25 steps)"
+        },
+        {
+          "id": "a11y-kb-l3-kimi-k2-6",
+          "method": "browser-use (25 steps)",
+          "model": "Kimi-K2.6",
+          "score": 0.38,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35506v1",
+          "source_locator": "Table II (Keyboard, Issue-list L3 Recall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-6",
+          "method_name": "browser-use (25 steps)"
+        },
+        {
+          "id": "a11y-kb-l3-gpt-5-2",
+          "method": "browser-use (25 steps)",
+          "model": "GPT-5.2",
+          "score": 0.1,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35506v1",
+          "source_locator": "Table II (Keyboard, Issue-list L3 Recall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "browser-use (25 steps)"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-focus-issue-list-l3-recall",
+      "primary": false,
+      "label": {
+        "zh": "表 II（Focus 类别 · L3 缺陷清单）· 元素级召回率 Recall（0–1）",
+        "en": "Table II (Focus Category · L3 Issue-List) · Element Recall (0–1)"
+      },
+      "task": "Element-level L3 issue-list recall on WebArena Focus tasks.",
+      "split": "Focus category L3 issue-list (14 page-scope tasks, 25 steps)",
+      "protocol_version": "arXiv:2611.35506v1 · Table II (Focus, Issue-list L3 Recall)",
+      "metric": {
+        "id": "focus-l3-recall",
+        "family": "recall",
+        "label": "Focus L3 Recall (0-1)",
+        "unit": "ratio",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "browser-use 25 步，Focus 类别 L3 缺陷清单。",
+        "en": "browser-use 25 steps, Focus L3 issue-list."
+      },
+      "comparability_notes": {
+        "zh": "Focus 独立类别轨（全基准最难类别，Precision 仅 0.02–0.03）。",
+        "en": "Focus category track (hardest category; Precision 0.02–0.03)."
+      },
+      "entries": [
+        {
+          "id": "a11y-foc-l3-kimi-k2-6",
+          "method": "browser-use (25 steps)",
+          "model": "Kimi-K2.6",
+          "score": 0.1,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35506v1",
+          "source_locator": "Table II (Focus, Issue-list L3 Recall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-6",
+          "method_name": "browser-use (25 steps)"
+        },
+        {
+          "id": "a11y-foc-l3-gpt-5-5",
+          "method": "browser-use (25 steps)",
+          "model": "GPT-5.5",
+          "score": 0.03,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35506v1",
+          "source_locator": "Table II (Focus, Issue-list L3 Recall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-5",
+          "method_name": "browser-use (25 steps)"
+        },
+        {
+          "id": "a11y-foc-l3-gpt-5-2",
+          "method": "browser-use (25 steps)",
+          "model": "GPT-5.2",
+          "score": 0.01,
+          "date": "2026-11-26",
+          "source": "https://arxiv.org/html/2611.35506v1",
+          "source_locator": "Table II (Focus, Issue-list L3 Recall)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "browser-use (25 steps)"
+        }
+      ]
+    }
+  ]
+}

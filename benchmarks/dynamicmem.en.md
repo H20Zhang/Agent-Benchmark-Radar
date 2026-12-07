@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-06-22†` |
 | **Core Focus** | Evaluates whether personal-assistant memory infers and updates attributes, habits, and preferences from months of distributed multi-application behavior. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `User state and personalization` · `Robustness and safety` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.22877) · [💻 Code](https://github.com/wenyaxie023/DynamicMem) · [📦 Data](https://huggingface.co/datasets/xiewenya/dynamicmem) · [📊 Results JSON](../data/results/dynamicmem.json) · [📚 Citations: 12](https://openalex.org/W7165636227) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.22877) · [💻 Code](https://github.com/wenyaxie023/DynamicMem) · [📦 Data](https://huggingface.co/datasets/xiewenya/dynamicmem) · [📊 Results JSON](../data/results/dynamicmem.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/3ec6edd820d52abe3b15a6f25624be0997d2d39c) |
 | **Related Benchmarks** | [Mem2ActBench](mem2actbench.en.md) · [MemoryArena](memoryarena.en.md) · [R²-MobileMemory](r2-mobilememory.en.md) · [HEAMS](heams.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

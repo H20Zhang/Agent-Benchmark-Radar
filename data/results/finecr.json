@@ -1,0 +1,143 @@
+{
+  "benchmark_id": "finecr",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 FineCR 原文表 10 与表 11（arXiv:2612.01019v1，349 轮审查实例 / 500 条人工核验评论，统一 mini-swe-agent v2.4.6，独立未参评裁判 GPT-6 Luna）。主轨道记录更难的 Task A 提出审查评论完整通过率 CorrectRate (%)；辅助轨道记录同批 349 实例的 Task B 解决审查评论通过率 CorrectRate (%)。",
+    "en": "Extracted verbatim from FineCR Tables 10 & 11 (arXiv:2612.01019v1, 349 review-round instances / 500 manually verified comments under uniform mini-swe-agent v2.4.6 and held-out GPT-6 Luna judge). Primary track records Task A Review Comment Generation CorrectRate (%); secondary track records paired Task B Review Comment Resolution CorrectRate (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "finecr-task-a-generation-correctrate",
+      "primary": true,
+      "label": {
+        "zh": "审查问题提出完整通过率（Task A，349 轮）· CorrectRate (%)",
+        "en": "Review Comment Generation (Task A, 349 Instances) · CorrectRate (%)"
+      },
+      "task": "Independently raise all human-verified actionable review issues across 14 fine-grained practitioner criteria on a PR review round.",
+      "split": "Full 349 review-round instances (500 comments, 240 PRs, 10 Python repos)",
+      "protocol_version": "arXiv:2612.01019v1 · Table 10 (Task A CorrectRate)",
+      "metric": {
+        "id": "correct-rate-task-a",
+        "family": "pass-rate",
+        "label": "Task A CorrectRate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表10：mini-swe-agent v2.4.6 + 3 次反序去偏 GPT-6 Luna 问题级裁判在 349 轮实例上的 CorrectRate (%)。",
+        "en": "Table 10: Task A full-instance CorrectRate (%) under mini-swe-agent v2.4.6 and 3× order-debiased GPT-6 Luna issue-level judge."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-6-luna",
+          "method": "mini-swe-agent v2.4.6",
+          "model": "GPT-5.6 Luna",
+          "score": 45.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01019v1",
+          "source_locator": "Table 10 (Task A CorrectRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "mini-swe-agent v2.4.6"
+        },
+        {
+          "id": "qwen3-5-9b",
+          "method": "mini-swe-agent v2.4.6",
+          "model": "Qwen3.5-9B",
+          "score": 26.4,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01019v1",
+          "source_locator": "Table 10 (Task A CorrectRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "mini-swe-agent v2.4.6"
+        },
+        {
+          "id": "qwen3-coder-30b",
+          "method": "mini-swe-agent v2.4.6",
+          "model": "Qwen3-Coder-30B-A3B",
+          "score": 25.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01019v1",
+          "source_locator": "Table 10 (Task A CorrectRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-coder-30b",
+          "method_name": "mini-swe-agent v2.4.6"
+        }
+      ]
+    },
+    {
+      "track_id": "finecr-task-b-resolution-correctrate",
+      "primary": false,
+      "label": {
+        "zh": "审查评论解决通过率（Task B，349 轮）· CorrectRate (%)",
+        "en": "Review Comment Resolution (Task B, 349 Instances) · CorrectRate (%)"
+      },
+      "task": "Revise repository code to satisfy all actionable human review comments on the exact same 349 review-round instances.",
+      "split": "Full 349 review-round instances (RRSJ judge)",
+      "protocol_version": "arXiv:2612.01019v1 · Table 11 (Task B CorrectRate)",
+      "metric": {
+        "id": "correct-rate-task-b",
+        "family": "pass-rate",
+        "label": "Task B CorrectRate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表11：mini-swe-agent v2.4.6 + 3 种子投票 GPT-6 Luna RRSJ 裁判在同 349 轮实例上的解决率 CorrectRate (%)。",
+        "en": "Table 11: Paired Task B resolution CorrectRate (%) judged by 3-seed GPT-6 Luna RRSJ across the same 349 instances."
+      },
+      "entries": [
+        {
+          "id": "gpt-5-6-luna",
+          "method": "mini-swe-agent v2.4.6",
+          "model": "GPT-5.6 Luna",
+          "score": 86.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01019v1",
+          "source_locator": "Table 11 (Task B CorrectRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "mini-swe-agent v2.4.6"
+        },
+        {
+          "id": "qwen3-coder-30b",
+          "method": "mini-swe-agent v2.4.6",
+          "model": "Qwen3-Coder-30B-A3B",
+          "score": 57.3,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01019v1",
+          "source_locator": "Table 11 (Task B CorrectRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-coder-30b",
+          "method_name": "mini-swe-agent v2.4.6"
+        },
+        {
+          "id": "qwen3-5-9b",
+          "method": "mini-swe-agent v2.4.6",
+          "model": "Qwen3.5-9B",
+          "score": 46.4,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01019v1",
+          "source_locator": "Table 11 (Task B CorrectRate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "mini-swe-agent v2.4.6"
+        }
+      ]
+    }
+  ]
+}

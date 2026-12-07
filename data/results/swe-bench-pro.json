@@ -1,10 +1,10 @@
 {
   "benchmark_id": "swe-bench-pro",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-15",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "scale-official-leaderboard-json",
   "comparability_notes": {
     "zh": "严格按 Scale 官网 scale.com/leaderboard/swe_bench_pro_public 脚注（*Run with mini-swe-agent harness）与公开/商业分集拆为四条纯净轨道：主轨道为与论文表 1 完全同协议的 Public (N=731, SWE-Agent)（15 款模型，最高 45.89%）；2026 年新增的 Public mini-swe-agent (*，最高 61.5%)、Commercial SWE-Agent（最高 27.74%）与 Commercial mini-swe-agent (*，最高 51.5%) 分别独立建轨，杜绝跨脚手架混排。",

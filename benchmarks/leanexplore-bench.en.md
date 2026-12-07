@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-11-30` |
 | **Core Focus** | Evaluates Lean 4 Mathlib declaration retrieval across 3,200 queries (640 dev / 2,560 test) spanning 4 buckets (9 query forms: names/keywords, natural language, formal statements/proof states, and real Zulip questions) via an engine-agnostic CLI and pooled multi-answer relevance keys. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Documents and corpora` · `Code and research workspaces` · `Retrieval quality` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.00494v1) · [💻 Code](https://github.com/lean-explore/lean-explore-bench) · [📦 Data](https://huggingface.co/datasets/project-numina/lean-explore-bench) · [🏆 Leaderboard](https://www.leanexplore.com/research/benchmark) · [📊 Results JSON](../data/results/leanexplore-bench.json) · [📚 Citations: 0](https://openalex.org/W7242030268) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.00494v1) · [💻 Code](https://github.com/lean-explore/lean-explore-bench) · [📦 Data](https://huggingface.co/datasets/project-numina/lean-explore-bench) · [🏆 Leaderboard](https://www.leanexplore.com/research/benchmark) · [📊 Results JSON](../data/results/leanexplore-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/bed09d9171f2ce6761b366a090360ab533650cf8) |
 | **Related Benchmarks** | [Bright-Pro](bright-pro.en.md) · [MC-Search](mc-search.en.md) · [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

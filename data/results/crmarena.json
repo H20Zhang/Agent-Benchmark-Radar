@@ -1,10 +1,10 @@
 {
   "benchmark_id": "crmarena",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-15",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 CRMArena 原文表 2（1,170 条可答查询，9 项任务：KQA 用 F1，其余 8 项用 Exact Match）。严格按智能体框架分为 Function Calling（主轨道）、ReAct 与 Act 三条独立轨道，不混排不同执行范式。",

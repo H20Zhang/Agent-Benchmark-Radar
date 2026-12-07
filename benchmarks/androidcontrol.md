@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · ↗ 过渡 (Transition) · `2024-06-06` |
 | **核心考察** | Google Research 覆盖 833 款真实 Android 应用与 15,283 条人工演示的大规模移动端控制基准，同步标注高层目标与低层单步指令并设四重分布外划分，量化微调数据扩展规律。 |
 | **评测维度** | `移动端 GUI 操控` · `视觉定位与元素识别` · `多模态与 GUI` · `离线执行轨迹` · `执行成功` · `轨迹质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2406.03679) · [💻 代码](https://github.com/google-research/google-research/tree/master/android_control) · [📊 结构化结果 JSON](../data/results/androidcontrol.json) · [📚 引用 250](https://www.semanticscholar.org/paper/d8ba1f488269420ed8440c31dfa987b8782c62f1) |
-| **相关评测** | [GUIOdyssey](gui-odyssey.md) · [ScreenSpot-Efficiency](screenspot-efficiency.md) · [ScreenSpot](screenspot.md) · [Mind2Web](mind2web.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2406.03679) · [💻 代码](https://github.com/google-research/google-research/tree/master/android_control) · [📊 结构化结果 JSON](../data/results/androidcontrol.json) · [📚 引用 251](https://www.semanticscholar.org/paper/d8ba1f488269420ed8440c31dfa987b8782c62f1) |
+| **相关评测** | [GUIOdyssey](gui-odyssey.md) · [ScreenSpot-Efficiency](screenspot-efficiency.md) · [ScreenSpot](screenspot.md) · [GlassGround](glassground.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

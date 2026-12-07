@@ -1,0 +1,236 @@
+{
+  "benchmark_id": "fantasticml",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 FantasticML（arXiv:2612.03329v1）表 2 与第 5.1–5.2 节（并核对 fantastic-ml.com 官方榜单）。主轨道记录全部 48 项前沿 ML 研究任务在 0–100 Units of Progress 无参考标度下的单次运行均分（复现人类 SOTA 均分为 28.9）；次轨道记录各模型超越复现人类 SOTA 的任务数（/48）。每款模型在各自原生代码智能体框架与最高推理强度下运行 1 次（Qwen4-Max 运行于 Claude Code）；因安全分类器拦截，Claude Fable 5.2 与 Claude Opus 5.5 在 Protein Inverse Folding 上、GPT-6.2 Astra 在 Availability Poisoning 与 Protein Inverse Folding 上均计入回退模型得分。",
+    "en": "Extracted verbatim from FantasticML (arXiv:2612.03329v1) Table 2 and Sections 5.1–5.2 (cross-checked against fantastic-ml.com). Primary track records the 48-task mean score on the 0–100 reference-free Units of Progress scale (reproduced Human SOTA mean is 28.9); secondary track records the count of tasks beating reproduced Human SOTA (/48). Each model runs once per task at maximum reasoning effort in its native coding harness (Qwen4-Max in Claude Code); due to safety classifier refusals, fallback model scores are included on 1 task for Claude Fable 5.2 and Claude Opus 5.5 and on 2 tasks for GPT-6.2 Astra."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-units-of-progress",
+      "primary": true,
+      "label": {
+        "zh": "全量 48 项前沿 ML 研究任务 · 均值（Units of Progress, 0–100）",
+        "en": "All 48 Frontier ML Research Tasks · Mean Score (Units of Progress, 0–100)"
+      },
+      "task": "Autonomous algorithm discovery and implementation across 48 expert-verified frontier machine learning research tasks spanning 7 areas.",
+      "split": "FantasticML full 48 tasks (7 areas, single run/task, isolated Harbor GPU verifier)",
+      "protocol_version": "arXiv:2612.03329v1 · Table 2 (native harness, max reasoning effort, includes fallback scores on safety-refused tasks)",
+      "metric": {
+        "id": "units-of-progress-mean",
+        "family": "normalized-score",
+        "label": "Mean Task Score (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2：48 项专家核验前沿 ML 任务（复现人类 SOTA 均分 28.9），各模型在最高推理强度原生框架下单次运行，Units of Progress 0–100 标度均分（含安全拒答回退项）。",
+        "en": "Table 2: 48 expert-verified frontier ML research tasks (reproduced Human SOTA mean 28.9), single run per task in native coding harness at max reasoning effort, 0–100 Units of Progress mean score (includes safety-refusal fallbacks)."
+      },
+      "entries": [
+        {
+          "id": "claude-code-claude-fable-5-2",
+          "method": "Claude Code (max effort)",
+          "model": "Claude Fable 5.2",
+          "score": 34.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03329v1",
+          "source_locator": "Table 2 (Overall mean across 48 tasks; 1 fallback task)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code (max effort)"
+        },
+        {
+          "id": "claude-code-claude-opus-5-5",
+          "method": "Claude Code (max effort)",
+          "model": "Claude Opus 5.5",
+          "score": 31.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03329v1",
+          "source_locator": "Table 2 (Overall mean across 48 tasks; 1 fallback task)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (max effort)"
+        },
+        {
+          "id": "codex-cli-gpt-6-2-astra",
+          "method": "Codex CLI (max effort)",
+          "model": "GPT-6.2 Astra",
+          "score": 30.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03329v1",
+          "source_locator": "Table 2 (Overall mean across 48 tasks; 2 GPT-6 Astra fallback tasks)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex CLI (max effort)"
+        },
+        {
+          "id": "antigravity-gemini-4-carbon",
+          "method": "Antigravity (max effort)",
+          "model": "Gemini 4 Carbon",
+          "score": 28.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03329v1",
+          "source_locator": "Table 2 (Overall mean across 48 tasks)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-4-carbon",
+          "method_name": "Antigravity (max effort)"
+        },
+        {
+          "id": "muse-code-muse-wonder-full",
+          "method": "Muse Code (max effort)",
+          "model": "Muse Wonder Full",
+          "score": 27.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03329v1",
+          "source_locator": "Table 2 (Overall mean across 48 tasks)",
+          "source_kind": "benchmark-paper",
+          "model_id": "muse-wonder-full",
+          "method_name": "Muse Code (max effort)"
+        },
+        {
+          "id": "claude-code-qwen4-max",
+          "method": "Claude Code (max effort)",
+          "model": "Qwen4-Max",
+          "score": 24.9,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03329v1",
+          "source_locator": "Table 2 (Overall mean across 48 tasks)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen4-max",
+          "method_name": "Claude Code (max effort)"
+        },
+        {
+          "id": "kimi-code-kimi-k3-1-pro",
+          "method": "Kimi Code (max effort)",
+          "model": "Kimi K3.1 Pro",
+          "score": 24.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03329v1",
+          "source_locator": "Table 2 (Overall mean across 48 tasks)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Kimi Code (max effort)"
+        }
+      ]
+    },
+    {
+      "track_id": "above-human-sota-tasks",
+      "primary": false,
+      "label": {
+        "zh": "超越复现人类 SOTA 任务数（/48）",
+        "en": "Tasks Above Reproduced Human SOTA (/48)"
+      },
+      "task": "Count of FantasticML tasks on which the agent submission surpasses the best reproduced published human SOTA.",
+      "split": "FantasticML full 48 tasks",
+      "protocol_version": "arXiv:2612.03329v1 · Table 2 & fantastic-ml.com Leaderboard",
+      "metric": {
+        "id": "above-human-sota-count",
+        "family": "task-success",
+        "label": "Tasks Above Human SOTA",
+        "unit": "tasks",
+        "direction": "higher",
+        "range": [
+          0,
+          48
+        ]
+      },
+      "entries": [
+        {
+          "id": "above-sota-claude-fable-5-2",
+          "method": "Claude Code (max effort)",
+          "model": "Claude Fable 5.2",
+          "score": 34,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03329v1",
+          "source_locator": "Table 2 & Section 5.2 (34/48 above human SOTA)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code (max effort)"
+        },
+        {
+          "id": "above-sota-claude-opus-5-5",
+          "method": "Claude Code (max effort)",
+          "model": "Claude Opus 5.5",
+          "score": 31,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03329v1",
+          "source_locator": "Table 2 (31/48 above human SOTA)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (max effort)"
+        },
+        {
+          "id": "above-sota-gpt-6-2-astra",
+          "method": "Codex CLI (max effort)",
+          "model": "GPT-6.2 Astra",
+          "score": 28,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03329v1",
+          "source_locator": "Table 2 (28/48 above human SOTA)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex CLI (max effort)"
+        },
+        {
+          "id": "above-sota-gemini-4-carbon",
+          "method": "Antigravity (max effort)",
+          "model": "Gemini 4 Carbon",
+          "score": 27,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03329v1",
+          "source_locator": "Table 2 (27/48 above human SOTA)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-4-carbon",
+          "method_name": "Antigravity (max effort)"
+        },
+        {
+          "id": "above-sota-muse-wonder-full",
+          "method": "Muse Code (max effort)",
+          "model": "Muse Wonder Full",
+          "score": 24,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03329v1",
+          "source_locator": "Table 2 (24/48 above human SOTA)",
+          "source_kind": "benchmark-paper",
+          "model_id": "muse-wonder-full",
+          "method_name": "Muse Code (max effort)"
+        },
+        {
+          "id": "above-sota-qwen4-max",
+          "method": "Claude Code (max effort)",
+          "model": "Qwen4-Max",
+          "score": 13,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03329v1",
+          "source_locator": "Table 2 (13/48 above human SOTA)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen4-max",
+          "method_name": "Claude Code (max effort)"
+        },
+        {
+          "id": "above-sota-kimi-k3-1-pro",
+          "method": "Kimi Code (max effort)",
+          "model": "Kimi K3.1 Pro",
+          "score": 12,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03329v1",
+          "source_locator": "Table 2 (12/48 above human SOTA)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Kimi Code (max effort)"
+        }
+      ]
+    }
+  ],
+  "verification_timezone": "Asia/Shanghai"
+}

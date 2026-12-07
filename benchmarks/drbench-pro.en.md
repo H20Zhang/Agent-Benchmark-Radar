@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-11-25` |
 | **Core Focus** | Uses Wikipedia-derived local knowledge trees and 44,102 relation-aligned rubrics to separately score deep research breadth across directions and depth along knowledge chains. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Documents and corpora` · `Web and live search` · `Answer quality` · `Retrieval quality` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.34852v1) · [💻 Code](https://github.com/ZJU-REAL/DRBenchPro) · [📊 Results JSON](../data/results/drbench-pro.json) · [📚 Citations: 0](https://openalex.org/W7240104886) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.34852v1) · [💻 Code](https://github.com/ZJU-REAL/DRBenchPro) · [📊 Results JSON](../data/results/drbench-pro.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d0ef6790f40d9338e8f64591af44626330c752b9) |
 | **Related Benchmarks** | [CompareDR](comparedr.en.md) · [DeepResearch Bench II](deepresearch-bench-ii.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [MC-Search](mc-search.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

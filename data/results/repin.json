@@ -1,0 +1,305 @@
+{
+  "benchmark_id": "repin",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 RePin 表 3（主轨道：Uniform 64 帧 E→P 位置追踪准确率 %，随机基线 25%，人类 64 帧 90.8%）与表 5（辅轨：物体搬动三题全对率 U: all 3 %）；注意 2 个闭源模型测 600 题抽样自由生成，7 个开源模型测全量无思维链首词元打分。",
+    "en": "Extracted from RePin Table 3 (primary track: Uniform 64-frame E->P Place Tracking accuracy %, chance 25%, human 64-frame 90.8%) and Table 5 (secondary track: Tracking across moves U: all 3 %); note proprietary models run free-form generation on 600-question samples while open-weight models use zero-shot first-token logits on the full split."
+  },
+  "tracks": [
+    {
+      "track_id": "event-to-place-uniform64-table3",
+      "primary": true,
+      "label": {
+        "zh": "主表 3 · 事件到位置追踪 E→P（Uniform 64 帧，%）",
+        "en": "Main Table 3 · Event-to-Place Tracking E->P (Uniform 64 frames, %)"
+      },
+      "task": "Out-of-view object Place Tracking from a generic past interaction event description over 64 uniformly sampled egocentric video frames.",
+      "split": "RePin Place Tracking E->P (full 2,880 Qs open-weight / 600-Q stratified sample proprietary; Table 3)",
+      "protocol_version": "arXiv:2612.01173v1 · Table 3 (E->P, Uniform 64 frames, 448x448, chance 25%)",
+      "metric": {
+        "id": "place-tracking-accuracy",
+        "family": "accuracy",
+        "label": "E→P Place Tracking Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3（Uniform 64 帧、通用事件描述，四选一随机基线 25%）：ID/PT 为准确率（%），DE 为四方向宏召回（%）；7 个开源模型测全量 5,669 题（零样本首词元对数概率），2 个闭源模型测分层抽样（ID/PT 各 600 题及 DE 挑战子集，自由生成）；人类 64 帧/全视频基线为 ID 89.2/96.7、PT 90.8/96.7、DE 90.0/97.5。",
+        "en": "Table 3 (Uniform 64 frames, generic event wording, 4-choice chance 25%): ID/PT report accuracy (%) and DE reports 4-direction macro recall (%); 7 open-weight VLMs run zero-shot first-token logit scoring on the full 5,669 questions, while 2 proprietary VLMs generate answers on 600-question stratified ID/PT samples and the DE challenge subset; human 64-frame/full-video baselines are ID 89.2/96.7, PT 90.8/96.7, DE 90.0/97.5."
+      },
+      "entries": [
+        {
+          "id": "repin-ep-gpt-6-1-sol",
+          "method": "GPT-6.1 Sol",
+          "model": "GPT-6.1 Sol",
+          "score": 67.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 3 (E->P unif.)",
+          "conditions": "Stratified 600-question PT sample; free-form generation; uniform 64 frames",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-ep-gemini-3-8-flash",
+          "method": "Gemini 3.8 Flash",
+          "model": "Gemini 3.8 Flash",
+          "score": 65.2,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 3 (E->P unif.)",
+          "conditions": "Stratified 600-question PT sample; free-form generation; uniform 64 frames",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-ep-qwen3-6-27b",
+          "method": "Qwen3.6-27B",
+          "model": "Qwen3.6-27B",
+          "score": 38.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 3 (E->P unif.)",
+          "conditions": "Full PT set (2,880 Qs); zero-shot first-token logit; uniform 64 frames",
+          "model_id": "qwen3-6-27b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-ep-glm-4-6v-flash",
+          "method": "GLM-4.6V-Flash",
+          "model": "GLM-4.6V-Flash",
+          "score": 35.3,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 3 (E->P unif.)",
+          "conditions": "Full PT set (2,880 Qs); zero-shot first-token logit; uniform 64 frames",
+          "model_id": "glm-4-6v-flash",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-ep-gemma-4-31b",
+          "method": "Gemma 4 31B",
+          "model": "Gemma 4 31B",
+          "score": 35.1,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 3 (E->P unif.)",
+          "conditions": "Full PT set (2,880 Qs); zero-shot first-token logit; uniform 64 frames",
+          "model_id": "gemma-4-31b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-ep-qwen3-vl-8b",
+          "method": "Qwen3-VL-8B",
+          "model": "Qwen3-VL-8B",
+          "score": 34.9,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 3 (E->P unif.)",
+          "conditions": "Full PT set (2,880 Qs); zero-shot first-token logit; uniform 64 frames",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-ep-qwen3-5-9b",
+          "method": "Qwen3.5-9B",
+          "model": "Qwen3.5-9B",
+          "score": 33.3,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 3 (E->P unif.)",
+          "conditions": "Full PT set (2,880 Qs); zero-shot first-token logit; uniform 64 frames",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-ep-internvl3-5-8b",
+          "method": "InternVL3.5-8B",
+          "model": "InternVL3.5-8B",
+          "score": 30.5,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 3 (E->P unif.)",
+          "conditions": "Full PT set (2,880 Qs); zero-shot first-token logit; uniform 64 frames",
+          "model_id": "internvl3-5-8b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-ep-gemma-4-12b",
+          "method": "Gemma 4 12B",
+          "model": "Gemma 4 12B",
+          "score": 29.6,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 3 (E->P unif.)",
+          "conditions": "Full PT set (2,880 Qs); zero-shot first-token logit; uniform 64 frames",
+          "model_id": "gemma-4-12b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "tracking-across-moves-all3-table5",
+      "primary": false,
+      "label": {
+        "zh": "表 5 辅轨 · 物体搬动三题全对率 U: all 3 (%)",
+        "en": "Table 5 Secondary · Tracking Across Moves U: all 3 (%)"
+      },
+      "task": "Joint accuracy across all three queries in a temporal group containing an object move under 64 uniformly sampled frames.",
+      "split": "RePin temporal move groups (E->P Uniform 64 frames; chance 1.6%; Table 5)",
+      "protocol_version": "arXiv:2612.01173v1 · Table 5 (U: all 3)",
+      "metric": {
+        "id": "move-all3-accuracy",
+        "family": "exact-match",
+        "label": "Move Group All-3 Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表5：含物体搬动的时间组三题全对率（U: all 3，64 帧均匀采样，随机基线 1.6%）。",
+        "en": "Table 5: All-three-correct rate on temporal groups containing an object move (U: all 3, 64 uniform frames, chance 1.6%)."
+      },
+      "entries": [
+        {
+          "id": "repin-move-gpt-6-1-sol",
+          "method": "GPT-6.1 Sol",
+          "model": "GPT-6.1 Sol",
+          "score": 28.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 5 (U: all 3)",
+          "conditions": "Stratified 600-question PT sample; free-form generation; uniform 64 frames",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-move-gemini-3-8-flash",
+          "method": "Gemini 3.8 Flash",
+          "model": "Gemini 3.8 Flash",
+          "score": 23.5,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 5 (U: all 3)",
+          "conditions": "Stratified 600-question PT sample; free-form generation; uniform 64 frames",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-move-qwen3-6-27b",
+          "method": "Qwen3.6-27B",
+          "model": "Qwen3.6-27B",
+          "score": 3.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 5 (U: all 3)",
+          "conditions": "Full PT set (2,880 Qs); zero-shot first-token logit; uniform 64 frames",
+          "model_id": "qwen3-6-27b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-move-gemma-4-31b",
+          "method": "Gemma 4 31B",
+          "model": "Gemma 4 31B",
+          "score": 2.9,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 5 (U: all 3)",
+          "conditions": "Full PT set (2,880 Qs); zero-shot first-token logit; uniform 64 frames",
+          "model_id": "gemma-4-31b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-move-glm-4-6v-flash",
+          "method": "GLM-4.6V-Flash",
+          "model": "GLM-4.6V-Flash",
+          "score": 1.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 5 (U: all 3)",
+          "conditions": "Full PT set (2,880 Qs); zero-shot first-token logit; uniform 64 frames",
+          "model_id": "glm-4-6v-flash",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-move-qwen3-5-9b",
+          "method": "Qwen3.5-9B",
+          "model": "Qwen3.5-9B",
+          "score": 1.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 5 (U: all 3)",
+          "conditions": "Full PT set (2,880 Qs); zero-shot first-token logit; uniform 64 frames",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-move-qwen3-vl-8b",
+          "method": "Qwen3-VL-8B",
+          "model": "Qwen3-VL-8B",
+          "score": 1.6,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 5 (U: all 3)",
+          "conditions": "Full PT set (2,880 Qs); zero-shot first-token logit; uniform 64 frames",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-move-gemma-4-12b",
+          "method": "Gemma 4 12B",
+          "model": "Gemma 4 12B",
+          "score": 1.3,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 5 (U: all 3)",
+          "conditions": "Full PT set (2,880 Qs); zero-shot first-token logit; uniform 64 frames",
+          "model_id": "gemma-4-12b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "repin-move-internvl3-5-8b",
+          "method": "InternVL3.5-8B",
+          "model": "InternVL3.5-8B",
+          "score": 0.6,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.01173v1",
+          "source_locator": "Table 5 (U: all 3)",
+          "conditions": "Full PT set (2,880 Qs); zero-shot first-token logit; uniform 64 frames",
+          "model_id": "internvl3-5-8b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

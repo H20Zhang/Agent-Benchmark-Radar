@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-04-27` |
 | **Core Focus** | Live-internet long-horizon web agent benchmark of 200 multi-site tasks derived from real human browsing journeys, introducing fine-grained rubric grading (6.1 rubrics/task, kappa=0.849 human agreement) and Trajectory Efficiency. |
 | **Evaluation Facets** | `Web action execution` · `Cross-app workflow` · `Dynamic UI and safety robustness` · `Long-horizon UI planning` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2604.24964v1) · [🌐 Project](https://odysseys-website.pages.dev) · [📊 Results JSON](../data/results/odysseys.json) · [📚 Citations: 36](https://openalex.org/W7157878540) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2604.24964v1) · [🌐 Project](https://odysseys-website.pages.dev) · [📊 Results JSON](../data/results/odysseys.json) · [📚 Citations: 29](https://www.semanticscholar.org/paper/f40d01af18a719f5aaedc0b4067396a2de24a382) |
 | **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [CAP](cap.en.md) · [MyPCBench](mypcbench.en.md) · [Online-Mind2Web](online-mind2web.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

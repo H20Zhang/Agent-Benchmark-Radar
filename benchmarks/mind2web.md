@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🏛️ 基石 (Foundation) · `2023-06-09` |
 | **核心考察** | 首个大规模真实世界通用网页智能体基准，覆盖 137 个真实网站与 31 个领域的 2,350 项多步任务，并确立了跨任务、跨网站与跨领域三层离线泛化评测体系。 |
 | **评测维度** | `网页交互执行` · `视觉定位与元素识别` · `网页与实时搜索` · `离线执行轨迹` · `执行成功` · `轨迹质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2306.06070) · [💻 代码](https://github.com/OSU-NLP-Group/Mind2Web) · [📦 数据](https://huggingface.co/datasets/osunlp/Mind2Web) · [🌐 项目](https://osu-nlp-group.github.io/Mind2Web/) · [📊 结构化结果 JSON](../data/results/mind2web.json) · [📚 引用 1,752](https://www.semanticscholar.org/paper/58f8925a8b87054ad0635a6398a7fe24935b1604) |
-| **相关评测** | [IGG](igg.md) · [ScreenSpot](screenspot.md) · [VisualWebArena](visualwebarena.md) · [ScreenSpot-Efficiency](screenspot-efficiency.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2306.06070) · [💻 代码](https://github.com/OSU-NLP-Group/Mind2Web) · [📦 数据](https://huggingface.co/datasets/osunlp/Mind2Web) · [🌐 项目](https://osu-nlp-group.github.io/Mind2Web/) · [📊 结构化结果 JSON](../data/results/mind2web.json) · [📚 引用 1,753](https://www.semanticscholar.org/paper/58f8925a8b87054ad0635a6398a7fe24935b1604) |
+| **相关评测** | [GUIOpsBench](guiopsbench.md) · [IGG](igg.md) · [ScreenSpot](screenspot.md) · [VisualWebArena](visualwebarena.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

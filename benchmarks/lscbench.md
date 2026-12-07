@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-10-10` |
 | **核心考察** | 阿里巴巴面向默认安全编码的 7 语言 24 类 CWE 基准（150 真实漏洞场景 × 函数/文件/仓库三粒度 = 450 题中性需求，Harbor 隔离功能与 PoC 安全双验）。 |
 | **评测维度** | `代码生成与算法` · `仓库级工程与特性` · `多语言代码工程` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.14766v1) · [💻 代码](https://github.com/alibaba/last-secure-code-benchmark) · [🌐 项目](https://last-secure-code-benchmark.github.io/) · [📊 结构化结果 JSON](../data/results/lscbench.json) · [📚 引用 2](https://openalex.org/W7221798944) |
-| **相关评测** | [E2E-SWE](e2e-swe.md) · [SWE-bench-Live](swe-bench-live.md) · [SWE-bench Pro](swe-bench-pro.md) · [SWE-rebench V2](swe-rebench-v2.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.14766v1) · [💻 代码](https://github.com/alibaba/last-secure-code-benchmark) · [🌐 项目](https://last-secure-code-benchmark.github.io/) · [📊 结构化结果 JSON](../data/results/lscbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/327ef846f4548c27df64eaf1c52dfb9cad768617) |
+| **相关评测** | [E2E-SWE](e2e-swe.md) · [NL2Repo-Pro](nl2repo-pro.md) · [GameSWE](gameswe.md) · [MedSWE-Bench](medswe-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

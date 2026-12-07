@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-07-09` |
 | **核心考察** | 跨 9 领域 46 项 90 分钟长程容器终端任务基准（均 239 轮、9.8M tokens），以确定性密集子任务奖励 R∈[0,1] 评测长程自主耐力（Pass@1 最高 28.3%）。 |
 | **评测维度** | `仓库级工程与特性` · `终端与系统运维` · `调试与缺陷修复` · `代码与研究仓库` · `执行成功` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.08964v3) · [🌐 项目](https://zli12321.github.io/LHTB/) · [📊 结构化结果 JSON](../data/results/long-horizon-terminal-bench.json) · [📚 引用 52](https://openalex.org/W7168172066) |
-| **相关评测** | [Terminal-Bench](terminal-bench.md) · [SWE-Lancer](swe-lancer.md) · [SREGym](sregym.md) · [Terminal-Bench 2.1](terminal-bench-2-1.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2607.08964v3) · [🌐 项目](https://zli12321.github.io/LHTB/) · [📊 结构化结果 JSON](../data/results/long-horizon-terminal-bench.json) · [📚 引用 50](https://www.semanticscholar.org/paper/e00f9866d6bd7a031e0ee992462a1bd0d581b5e8) |
+| **相关评测** | [Terminal-Bench](terminal-bench.md) · [SWE-Lancer](swe-lancer.md) · [MedSWE-Bench](medswe-bench.md) · [SREGym](sregym.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

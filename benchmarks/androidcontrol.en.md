@@ -17,8 +17,8 @@
 | **Area & Stage** | Computer-Use & GUI Agents · ↗ Transition · `2024-06-06` |
 | **Core Focus** | Large-scale mobile UI control dataset of 15,283 human demonstrations across 833 Android apps with paired high-level goals and low-level step instructions, screenshots, and accessibility trees designed to measure in-domain vs. OOD scaling laws. |
 | **Evaluation Facets** | `Mobile GUI control` · `Visual grounding and element localization` · `Multimodal and GUI` · `Offline execution traces` · `Execution success` · `Trajectory quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2406.03679) · [💻 Code](https://github.com/google-research/google-research/tree/master/android_control) · [📊 Results JSON](../data/results/androidcontrol.json) · [📚 Citations: 250](https://www.semanticscholar.org/paper/d8ba1f488269420ed8440c31dfa987b8782c62f1) |
-| **Related Benchmarks** | [GUIOdyssey](gui-odyssey.en.md) · [ScreenSpot-Efficiency](screenspot-efficiency.en.md) · [ScreenSpot](screenspot.en.md) · [Mind2Web](mind2web.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2406.03679) · [💻 Code](https://github.com/google-research/google-research/tree/master/android_control) · [📊 Results JSON](../data/results/androidcontrol.json) · [📚 Citations: 251](https://www.semanticscholar.org/paper/d8ba1f488269420ed8440c31dfa987b8782c62f1) |
+| **Related Benchmarks** | [GUIOdyssey](gui-odyssey.en.md) · [ScreenSpot-Efficiency](screenspot-efficiency.en.md) · [ScreenSpot](screenspot.en.md) · [GlassGround](glassground.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

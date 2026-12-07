@@ -18,7 +18,7 @@
 | **核心考察** | 由 93 名资深开发者三审筛选出的 500 道高质量 SWE-bench Python 黄金子集，结合 Docker 沙箱与标准化 Bash Only（mini-SWE-agent）榜单成为行业核心坐标。 |
 | **评测维度** | `Issue 修复与补丁` · `仓库级工程与特性` · `调试与缺陷修复` · `代码与研究仓库` · `执行成功` · `可执行验证` |
 | **原始资源** | [📄 论文](https://openai.com/index/introducing-swe-bench-verified/) · [💻 代码](https://github.com/SWE-bench/SWE-bench) · [📦 数据](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified) · [🌐 项目](https://www.swebench.com/verified.html) · [🏆 榜单](https://www.swebench.com/) · [📊 结构化结果 JSON](../data/results/swe-bench-verified.json) |
-| **相关评测** | [SWE-bench](swe-bench.md) · [SWE-bench Multilingual](swe-bench-multilingual.md) · [SWE-Lancer](swe-lancer.md) · [SWE-bench-Live](swe-bench-live.md) |
+| **相关评测** | [SWE-bench](swe-bench.md) · [SWE-bench Multilingual](swe-bench-multilingual.md) · [SWE-Lancer](swe-lancer.md) · [GameSWE](gameswe.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

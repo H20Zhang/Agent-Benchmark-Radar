@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-10-23` |
 | **核心考察** | Salesforce 推出的 555 项自包含有状态多轮企业 CRM 基准（9 大业务域、36 项能力标签），通过按任务声明的合取可执行契约（动作、参数、顺序、回复、目标状态与负向禁用/受保护状态）同时检验结果、轨迹、合规与运维成本。 |
 | **评测维度** | `函数与 API 调用` · `业务规则与合规执行` · `多轮用户协同交互` · `企业业务流与 CRM` · `工具安全与越权防护` · `对话与长期历史` · `数据库与表格` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.32004v1) · [💻 代码](https://github.com/salesforce-misc/crm-agent-bench) · [📊 结构化结果 JSON](../data/results/crm-agent-bench.json) · [📚 引用 3](https://openalex.org/W7223700031) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.32004v1) · [💻 代码](https://github.com/salesforce-misc/crm-agent-bench) · [📊 结构化结果 JSON](../data/results/crm-agent-bench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/f56c3a3ddf04fa95d3255b1492d84279f2b2b7e9) |
 | **相关评测** | [CoworkerBench](coworkerbench.md) · [τ-bench](tau-bench.md) · [τ-Knowledge](tau-knowledge.md) · [τ²-Bench](tau2-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

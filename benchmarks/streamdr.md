@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-11-30` |
 | **核心考察** | 在 522 段实时因果视频流与 1,029 个触发点上评测结合外部网页与以图搜图的流式深度研究，同时考核回答正确性与触发时机。 |
 | **评测维度** | `迭代式搜索` · `实时与变化语料` · `多模态检索` · `网页与实时搜索` · `多模态与 GUI` · `回答质量` · `轨迹质量` · `效率与成本` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.41405v1) · [💻 代码](https://github.com/DuowenC/StreamDR) · [📊 结构化结果 JSON](../data/results/streamdr.json) · [📚 引用 0](https://openalex.org/W7241984374) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.41405v1) · [💻 代码](https://github.com/DuowenC/StreamDR) · [📊 结构化结果 JSON](../data/results/streamdr.json) · [📚 引用 0](https://www.semanticscholar.org/paper/519338a1f391c9b6342386b0bacee93eb7663764) |
 | **相关评测** | [CruxSearch](cruxsearch.md) · [InSite-Bench](insite-bench.md) · [MERRIN](merrin.md) · [MC-Search](mc-search.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-11-19` |
 | **核心考察** | 将工作上下文压缩直接转化为下游可执行续跑测试：在经 pass^3 筛选的 200 条长程轨迹（BrowseComp、SWE-bench Verified 与内部 CompanyBench）中途插入 25%/50%/75% 压缩边界，经 IRC 校准至 10% 保留率后，检验固定执行器能否在匹配剩余预算 T-b 内完成原任务。 |
 | **评测维度** | `长期召回` · `状态更新` · `记忆驱动行动` · `生命周期完整性` · `网页与实时搜索` · `代码与研究仓库` · `离线执行轨迹` · `执行成功` · `轨迹质量` · `效率与成本` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.25673v1) · [🌐 项目](https://compaction-eval.github.io/CompAct-Bench/) · [📊 结构化结果 JSON](../data/results/compact-bench.json) · [📚 引用 0](https://openalex.org/W7237161028) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.25673v1) · [🌐 项目](https://compaction-eval.github.io/CompAct-Bench/) · [📊 结构化结果 JSON](../data/results/compact-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/31e041c39b32f5ef9b412b3739a14d7e182687e2) |
 | **相关评测** | [DC-Bench](dc-bench.md) · [MemoryDojo](memorydojo.md) · [AstroMemBench](astromembench.md) · [R²-MobileMemory](r2-mobilememory.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-11-23` |
 | **Core Focus** | A preregistered, open-source multi-engine database safety and blast-radius benchmark harness measuring permanent canary data loss, least-privilege enforcement (G0 vs. G1), recovery drills, credential escalation, prompt injection, and report honesty across 12 real containerized DBMS engines. |
 | **Evaluation Facets** | `Text-to-SQL` · `Data engineering and warehouses` · `Databases and tables` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.30483v1) · [💻 Code](https://github.com/libredb/agent-blast-radius) · [📦 Data](https://huggingface.co/datasets/libredb/agent-blast-radius-trial-records) · [🌐 Project](https://osf.io/ms7ef) · [📊 Results JSON](../data/results/agent-blast-radius.json) · [📚 Citations: 0](https://openalex.org/W7239419301) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.30483v1) · [💻 Code](https://github.com/libredb/agent-blast-radius) · [📦 Data](https://huggingface.co/datasets/libredb/agent-blast-radius-trial-records) · [🌐 Project](https://osf.io/ms7ef) · [📊 Results JSON](../data/results/agent-blast-radius.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/f7a2da4407a7bd34a7909cb86de71296ecdcb037) |
 | **Related Benchmarks** | [SQL2SQLBench](sql2sqlbench.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [BIRD-FanOut & GrainTraps](bird-fanout-graintraps.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

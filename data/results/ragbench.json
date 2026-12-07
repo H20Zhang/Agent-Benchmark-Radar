@@ -1,10 +1,10 @@
 {
   "benchmark_id": "ragbench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-09-03",
-  "sota_checked_at": "2026-09-03",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-10-03",
+  "next_sota_check_at": "2027-01-06",
   "tracks": [
     {
       "track_id": "paper-table-3-cross-dataset-hallucination-auroc-mean",

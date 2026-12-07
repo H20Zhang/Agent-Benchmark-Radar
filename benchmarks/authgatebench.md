@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-10-12` |
 | **核心考察** | 取材自真实 Claude Code 自动执行事故的五大失效模式（范围越权、凭据探查、外部共享、护栏绕过、推断参数），构造 350 组字节级相同轨迹与动作、仅改写用户请求以翻转 block/allow 标签的反事实对比对（含只读环境信号共 1,400 例），在隐式与显式策略下评测 LLM 审批门控的上下文推理与过度拦截倾向。 |
 | **评测维度** | `函数与 API 调用` · `业务规则与合规执行` · `工具安全与越权防护` · `代码与研究仓库` · `离线执行轨迹` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.16426v1) · [💻 代码](https://github.com/Digital-Trust-Lab/AuthGateBench) · [📊 结构化结果 JSON](../data/results/authgatebench.json) · [📚 引用 4](https://openalex.org/W7221800193) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.16426v1) · [💻 代码](https://github.com/Digital-Trust-Lab/AuthGateBench) · [📊 结构化结果 JSON](../data/results/authgatebench.json) · [📚 引用 3](https://www.semanticscholar.org/paper/2b604676049e6272a9c2d7f3a1bc5ee38d64255b) |
 | **相关评测** | [ATBench](atbench.md) · [CRM-Agent-Bench](crm-agent-bench.md) · [DynamicMCPBench](dynamicmcpbench.md) · [ARCBench](arcbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

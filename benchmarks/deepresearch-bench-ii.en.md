@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-01-13` |
 | **Core Focus** | Evaluates bilingual deep-research agents on 132 grounded tasks derived from CC-licensed expert review articles via 9,430 fine-grained binary rubrics across Information Recall, Analysis, and Presentation. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Iterative agentic search` · `Documents and corpora` · `Web and live search` · `Answer quality` · `Retrieval quality` · `Robustness and safety` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.08536v3) · [💻 Code](https://github.com/imlrz/DeepResearch-Bench-II) · [📦 Data](https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-II-Dataset) · [🏆 Leaderboard](https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard) · [📊 Results JSON](../data/results/deepresearch-bench-ii.json) · [📚 Citations: 49](https://openalex.org/W7124180632) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.08536v3) · [💻 Code](https://github.com/imlrz/DeepResearch-Bench-II) · [📦 Data](https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-II-Dataset) · [🏆 Leaderboard](https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard) · [📊 Results JSON](../data/results/deepresearch-bench-ii.json) · [📚 Citations: 44](https://www.semanticscholar.org/paper/5b22355ffe8731534d50270d6df3a1fac4fda00e) |
 | **Related Benchmarks** | [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [Bright-Pro](bright-pro.en.md) · [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

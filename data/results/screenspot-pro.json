@@ -1,10 +1,10 @@
 {
   "benchmark_id": "screenspot-pro",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-13",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {
     "zh": "提取自 ScreenSpot-Pro 官方实时排行榜 `gui-agent.github.io/grounding-leaderboard/`（101 款模型，2026-12-05 核验）。主轨道严格限定单次前向直接定位（Single-pass，最高 73.37%）；多轮缩放/代理搜索/多模型级联（最高 85.71%）严格独立置于次级轨道，避免推理算力预算混排。",
@@ -74,7 +74,7 @@
           "source": "https://gui-agent.github.io/grounding-leaderboard/",
           "source_locator": "results/screenspot_pro.json (KV-Ground-GuiOwl1.5-0315-8B)",
           "source_kind": "official-leaderboard",
-          "model_id": null,
+          "model_id": "kv-ground-8b",
           "method_name": "Direct (Single-pass)"
         },
         {
@@ -86,7 +86,7 @@
           "source": "https://gui-agent.github.io/grounding-leaderboard/",
           "source_locator": "results/screenspot_pro.json (Duvo Eye-1)",
           "source_kind": "official-leaderboard",
-          "model_id": null,
+          "model_id": "holo3-1-35b-a3b",
           "method_name": "Duvo Eye-1 (LoRA)"
         },
         {
@@ -238,7 +238,7 @@
           "source": "https://gui-agent.github.io/grounding-leaderboard/",
           "source_locator": "results/screenspot_pro.json (GroundCascade Indeed-UI-32B + KV-Ground-8B)",
           "source_kind": "official-leaderboard",
-          "model_id": "indeed-ui-32b",
+          "model_id": null,
           "method_name": "GroundCascade"
         },
         {
@@ -276,6 +276,18 @@
           "source_kind": "official-leaderboard",
           "model_id": "holo2-235b-a22b",
           "method_name": "Agentic Grounding"
+        },
+        {
+          "id": "ssp-mp-dvb-fovea",
+          "method": "DVB-Fovea (5-Proposal Consensus)",
+          "model": "Qwen3.8-27B + Holo1.5-3B + Qwen3.5-9B",
+          "score": 74.38,
+          "date": "2026-12-04",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (DVB-Fovea)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "DVB-Fovea (5-Proposal Consensus)"
         },
         {
           "id": "ssp-mp-screenseeker-osatlas",

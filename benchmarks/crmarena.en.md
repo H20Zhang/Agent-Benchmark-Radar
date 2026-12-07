@@ -18,7 +18,7 @@
 | **Core Focus** | Evaluates LLM agents inside a live synthetic Salesforce CRM organization spanning 16 interconnected business objects, 9 expert-designed tasks across 3 customer-service personas (Agent, Analyst, Manager), and 1,170 answerable queries plus non-answerable controls under Act, ReAct, and Function Calling. |
 | **Evaluation Facets** | `Function and API calling` · `Policy and rule compliance` · `Enterprise workflows and CRM` · `Workplace automation` · `Documents and corpora` · `Databases and tables` · `Answer quality` · `Execution success` · `Deterministic metric` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2411.02305) · [💻 Code](https://github.com/SalesforceAIResearch/CRMArena) · [📦 Data](https://huggingface.co/datasets/Salesforce/CRMArena) · [📊 Results JSON](../data/results/crmarena.json) · [📚 Citations: 105](https://www.semanticscholar.org/paper/0d73f0f5cfa58b96c023dd0dc1940faf3451c0ce) |
-| **Related Benchmarks** | [FrontierCowork](frontiercowork.en.md) · [CRMArena-Pro](crmarena-pro.en.md) · [τ-Knowledge](tau-knowledge.en.md) · [τ²-Bench](tau2-bench.en.md) |
+| **Related Benchmarks** | [FrontierCowork](frontiercowork.en.md) · [CRMArena-Pro](crmarena-pro.en.md) · [ORGWorld](orgworld.en.md) · [τ-Knowledge](tau-knowledge.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

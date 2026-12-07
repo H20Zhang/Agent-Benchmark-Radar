@@ -17,8 +17,8 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-11-30` |
 | **Core Focus** | Evaluates LLM cowork agents on 120 Harbor-containerized real-world professional tasks across six domains (office, communication, research, engineering, business ops, media design) targeting six temporal/spatial cowork challenges with hidden programmatic verifiers. |
 | **Evaluation Facets** | `Policy and rule compliance` · `Enterprise workflows and CRM` · `Workplace automation` · `Multi-step API composition` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.41685v1) · [💻 Code](https://github.com/nf202/FrontierCowork) · [📊 Results JSON](../data/results/frontiercowork.json) · [📚 Citations: 0](https://openalex.org/W7242006100) |
-| **Related Benchmarks** | [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [MS-Eval](ms-eval.en.md) · [TheAgentCompany](theagentcompany.en.md) · [CoworkerBench](coworkerbench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.41685v1) · [💻 Code](https://github.com/nf202/FrontierCowork) · [📊 Results JSON](../data/results/frontiercowork.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/9106d1380df08ba3dcebca566896089321a4e312) |
+| **Related Benchmarks** | [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [MS-Eval](ms-eval.en.md) · [TheAgentCompany](theagentcompany.en.md) · [ORGWorld](orgworld.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

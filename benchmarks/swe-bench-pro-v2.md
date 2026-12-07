@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-09-22` |
 | **核心考察** | Scale AI 与 Reflection AI 耗时 404 小时人工重构的 642 题多语言 SWE 洁净基准（修复 391 题、废弃 89 题、断网洁净容器防作弊重评分），已在 2026 秋季旗舰上达 99.4% 饱和。 |
 | **评测维度** | `Issue 修复与补丁` · `调试与缺陷修复` · `多语言代码工程` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.24206v2) · [💻 代码](https://github.com/scaleapi/SWE-bench_Pro-os) · [🏆 榜单](https://scale.com/leaderboard/swe_bench_pro_public) · [📊 结构化结果 JSON](../data/results/swe-bench-pro-v2.json) · [📚 引用 7](https://openalex.org/W7223019374) |
-| **相关评测** | [PatchBench](patchbench.md) · [SWE-bench-Live](swe-bench-live.md) · [SWE-bench Multilingual](swe-bench-multilingual.md) · [Multi-SWE-bench](multi-swe-bench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.24206v2) · [💻 代码](https://github.com/scaleapi/SWE-bench_Pro-os) · [🏆 榜单](https://scale.com/leaderboard/swe_bench_pro_public) · [📊 结构化结果 JSON](../data/results/swe-bench-pro-v2.json) · [📚 引用 9](https://www.semanticscholar.org/paper/e3743f41775248cd409b0695c79d59e700547b9c) |
+| **相关评测** | [GameSWE](gameswe.md) · [PatchBench](patchbench.md) · [SWE-bench-Live](swe-bench-live.md) · [SWE-bench Multilingual](swe-bench-multilingual.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

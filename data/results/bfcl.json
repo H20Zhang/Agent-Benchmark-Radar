@@ -1,10 +1,10 @@
 {
   "benchmark_id": "bfcl",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-19",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {
     "zh": "主轨道直接拉取自官方实时 BFCL V4 榜单（gorilla.cs.berkeley.edu/data_overall.csv，共 109 个模型，2026-12-05 核验）；V3 有状态多轮子集（Multi Turn Acc，800 题）与 ICML 2025 论文表 1 历史快照严格拆分在独立辅助轨道。",

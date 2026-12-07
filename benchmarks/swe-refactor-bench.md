@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-08-24` |
 | **核心考察** | 涵盖 20 个开源仓库（86.7 万行代码）四大类全仓技术栈迁移的基准，首创迁移审计否决 + 13 万行为测试 + 6 智能体对抗反例的三阶段反盲区验收协议。 |
 | **评测维度** | `仓库级工程与特性` · `多语言代码工程` · `测试生成与验证` · `架构重构与审查` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.23564v1) · [🌐 项目](https://lab.einsia.ai/swe-refactor-bench) · [📊 结构化结果 JSON](../data/results/swe-refactor-bench.json) · [📚 引用 11](https://openalex.org/W7204204864) |
-| **相关评测** | [MergeReady-Bench](mergeready-bench.md) · [SecPRBench](secprbench.md) · [TestSuiteBench](testsuitebench.md) · [E2E-SWE](e2e-swe.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.23564v1) · [🌐 项目](https://lab.einsia.ai/swe-refactor-bench) · [📊 结构化结果 JSON](../data/results/swe-refactor-bench.json) · [📚 引用 11](https://www.semanticscholar.org/paper/d2bd15589f8cc086da44aa7b977bd35d5b8733f5) |
+| **相关评测** | [MergeReady-Bench](mergeready-bench.md) · [MedSWE-Bench](medswe-bench.md) · [SecPRBench](secprbench.md) · [TestSuiteBench](testsuitebench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

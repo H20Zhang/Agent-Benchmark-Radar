@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-11-27` |
 | **Core Focus** | A live blinded pairwise human-preference arena evaluating end-to-end LLM data science agents on real user-submitted datasets and open-ended analytical deliverables inside the LAMBDA runtime. |
 | **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `Business semantics and delivery` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Trajectory quality` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.36888v1) · [🌐 Project](https://lambda.com.ai/) · [🏆 Leaderboard](https://lambda.com.ai/dsarena) · [📊 Results JSON](../data/results/dsarena.json) · [📚 Citations: 0](https://openalex.org/W7241599431) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.36888v1) · [🌐 Project](https://lambda.com.ai/) · [🏆 Leaderboard](https://lambda.com.ai/dsarena) · [📊 Results JSON](../data/results/dsarena.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/10415e44d89af8d4bdeb501f9482c3b648b90931) |
 | **Related Benchmarks** | [Spider 2.0](spider-2.en.md) · [DAComp](dacomp.en.md) · [Data Exploration Benchmark](data-exploration-benchmark.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

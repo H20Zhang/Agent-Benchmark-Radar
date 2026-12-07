@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-02-11` |
 | **核心考察** | 基于测试依赖图自动剥离构建的复杂端到端特性研发基准（24 个 Python 仓库、200 题 Full / 30 题 Lite、3,825 个 Docker 环境，均 790.2 行代码、15.7 文件）。 |
 | **评测维度** | `代码生成与算法` · `仓库级工程与特性` · `代码与研究仓库` · `执行成功` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.10975v1) · [💻 代码](https://github.com/LiberCoders/FeatureBench) · [🏆 榜单](https://libercoders.github.io/FeatureBench/) · [📊 结构化结果 JSON](../data/results/featurebench.json) · [📚 引用 62](https://openalex.org/W7128715130) |
-| **相关评测** | [E2E-SWE](e2e-swe.md) · [LSCBench](lscbench.md) · [LiveCodeBench](livecodebench.md) · [SWE-bench](swe-bench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2602.10975v1) · [💻 代码](https://github.com/LiberCoders/FeatureBench) · [🏆 榜单](https://libercoders.github.io/FeatureBench/) · [📊 结构化结果 JSON](../data/results/featurebench.json) · [📚 引用 57](https://www.semanticscholar.org/paper/3da0ac2c5c9252d3374a9e563ef49be61bd93b44) |
+| **相关评测** | [E2E-SWE](e2e-swe.md) · [LSCBench](lscbench.md) · [NL2Repo-Pro](nl2repo-pro.md) · [LiveCodeBench](livecodebench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

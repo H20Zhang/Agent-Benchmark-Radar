@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · ↗ 过渡 (Transition) · `2025-06†` |
 | **核心考察** | 多步网页研究、证据收集、引用质量和长篇报告生成。 |
 | **评测维度** | `相关性与召回` · `文档与语料库` · `网页与实时搜索` · `代码与研究仓库` · `回答质量` · `检索质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.11763) · [💻 代码](https://github.com/Ayanami0730/deep_research_bench) · [📊 结构化结果 JSON](../data/results/deepresearch-bench.json) · [📚 引用 367](https://openalex.org/W4415069437) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.11763) · [💻 代码](https://github.com/Ayanami0730/deep_research_bench) · [📊 结构化结果 JSON](../data/results/deepresearch-bench.json) · [📚 引用 306](https://www.semanticscholar.org/paper/cca73506ab839718879a49ccce389d33907aa053) |
 | **相关评测** | [BrowseComp-Plus](browsecomp-plus.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [AutoResearchBench](autoresearchbench.md) · [MC-Search](mc-search.md) |
 <!-- BENCHMARK-CARD:END -->
 

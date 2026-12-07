@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🏛️ Foundation · `2024-02-27` |
 | **Core Focus** | Long-horizon conversational-memory benchmark spanning QA, event summarization, and multimodal dialogue generation over very long multi-session conversations. |
 | **Evaluation Facets** | `Long-term recall` · `Multimodal memory` · `Conversation and long histories` · `Multimodal and GUI` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2024.acl-long.747/) · [💻 Code](https://github.com/snap-research/locomo) · [📊 Results JSON](../data/results/locomo.json) · [📚 Citations: 1,246](https://www.semanticscholar.org/paper/0bf3a1867f7245b8a702093901c66b08b518eafc) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2024.acl-long.747/) · [💻 Code](https://github.com/snap-research/locomo) · [📊 Results JSON](../data/results/locomo.json) · [📚 Citations: 1,249](https://www.semanticscholar.org/paper/0bf3a1867f7245b8a702093901c66b08b518eafc) |
 | **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [Beyond Goldfish Memory](beyond-goldfish-memory.en.md) · [WorldMemArena](worldmemarena.en.md) · [LongMemEval-V2](longmemeval-v2.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="LoCoMo primary-track score comparison chart (Overall accuracy)" src="../assets/charts/locomo-light.svg" width="100%" />
 </picture>
 
-<sub>Overall accuracy (%) · 41 recorded entries · 11 backbone models · Best recorded: 90% (Backboard / Gemini 2.5 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/locomo.json)</sub>
+<sub>Overall accuracy (%) · 45 recorded entries · 11 backbone models · Best recorded: 90% (Backboard / Gemini 2.5 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/locomo.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

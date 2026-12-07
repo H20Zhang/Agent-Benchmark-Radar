@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-11-25` |
 | **Core Focus** | Live cross-platform computer-use benchmark evaluating generalist agents on 300 long-horizon stateful tasks across Windows, Linux, macOS, iOS, Android, Web, and cross-device desktop-mobile workflows with deterministic final-state verification. |
 | **Evaluation Facets** | `Desktop OS control` · `Web action execution` · `Mobile GUI control` · `Cross-app workflow` · `Environment state verification` · `Long-horizon UI planning` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.34232v1) · [💻 Code](https://github.com/OS-Copilot/OS-Omni) · [🌐 Project](https://os-copilot.github.io/OS-Omni-Home/) · [📊 Results JSON](../data/results/os-omni.json) · [📚 Citations: 0](https://openalex.org/W7240047157) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.34232v1) · [💻 Code](https://github.com/OS-Copilot/OS-Omni) · [🌐 Project](https://os-copilot.github.io/OS-Omni-Home/) · [📊 Results JSON](../data/results/os-omni.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/4812759c622f13d5e16e64ea9a2752aa4e5da54a) |
 | **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [MyPCBench](mypcbench.en.md) · [OS-Marathon](os-marathon.en.md) · [WorkArena++](workarena-plus-plus.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

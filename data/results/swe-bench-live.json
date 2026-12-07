@@ -1,10 +1,10 @@
 {
   "benchmark_id": "swe-bench-live",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-14",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "swebench-live-official-reports-jsonl",
   "comparability_notes": {
     "zh": "提取自官方 swe-bench-live.github.io/reports-0605.jsonl（2026-12 实时快照）。主轨道严格筛选完整 300 题分母的 Python Lite 榜单（剔除 267 题不全运行以保持分母一致）；2025-05 论文 Full（1,319 题）与官方 Verified（500 题）保留在独立辅助轨道。",

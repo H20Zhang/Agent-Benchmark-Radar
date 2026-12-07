@@ -17,8 +17,8 @@
 | **Area & Stage** | Coding & SWE Agents · 🏛️ Foundation · `2024-03-12` |
 | **Core Focus** | Contamination-free, continuously updated competitive-programming benchmark collecting timestamped problems from LeetCode, AtCoder, and CodeForces across code generation, self-repair, code execution, and test output prediction. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Debugging and defect repair` · `Test generation and verification` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2403.07974) · [💻 Code](https://github.com/LiveCodeBench/LiveCodeBench) · [📦 Data](https://huggingface.co/datasets/livecodebench/code_generation_lite) · [🏆 Leaderboard](https://livecodebench.github.io/leaderboard.html) · [📊 Results JSON](../data/results/livecodebench.json) · [📚 Citations: 2,922](https://openalex.org/W4392822190) |
-| **Related Benchmarks** | [PatchBench](patchbench.en.md) · [SecPRBench](secprbench.en.md) · [Aider Polyglot](aider-polyglot.en.md) · [E2E-SWE](e2e-swe.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2403.07974) · [💻 Code](https://github.com/LiveCodeBench/LiveCodeBench) · [📦 Data](https://huggingface.co/datasets/livecodebench/code_generation_lite) · [🏆 Leaderboard](https://livecodebench.github.io/leaderboard.html) · [📊 Results JSON](../data/results/livecodebench.json) · [📚 Citations: 2,790](https://www.semanticscholar.org/paper/afe0998d191f3ea8490c7df100a3ffc5dcc62c5e) |
+| **Related Benchmarks** | [KernelQuest](kernelquest.en.md) · [MedSWE-Bench](medswe-bench.en.md) · [PatchBench](patchbench.en.md) · [VeilPRBench](veilprbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

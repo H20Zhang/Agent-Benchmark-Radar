@@ -1,10 +1,10 @@
 {
   "benchmark_id": "livesqlbench",
   "tracking_status": "live",
-  "verified_at": "2026-12-03",
-  "sota_checked_at": "2026-12-03",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-16",
+  "next_sota_check_at": "2026-12-21",
   "tracks": [
     {
       "track_id": "base-full-v1-overall",

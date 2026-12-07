@@ -1,10 +1,10 @@
 {
   "benchmark_id": "mergeready-bench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-27",
+  "next_sota_check_at": "2027-01-06",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 MergeReady-Bench 原文表 1（arXiv:2612.02506v1，50 项 2026-08-31 至 2026-11-22 训练截断后真实 PR × 3 轮 = 每系统 150 次尝试）。主轨道记录严格可合入交付率 Merge-ready (%)，两个辅助轨道分别记录配对的 Solved (%) 与 Trustworthy (%)。",

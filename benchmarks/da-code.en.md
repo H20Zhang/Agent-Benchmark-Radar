@@ -18,7 +18,7 @@
 | **Core Focus** | Evaluates grounded executable data-analysis code over diverse real data, spanning wrangling, exploratory analysis, and machine learning. |
 | **Evaluation Facets** | `Text-to-SQL` · `Data code generation` · `End-to-end analytics` · `ML engineering` · `Databases and tables` · `Code and research workspaces` · `Answer quality` · `Execution success` · `Trajectory quality` · `Deterministic metric` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2024.emnlp-main.748/) · [💻 Code](https://github.com/yiyihum/dabench) · [📊 Results JSON](../data/results/da-code.json) · [📚 Citations: 81](https://www.semanticscholar.org/paper/0e28243cc36df0dfa857770e5a0a560275b225bf) |
-| **Related Benchmarks** | [RecurSciBench](recurscibench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [DDR-Bench](ddr-bench.en.md) · [KramaBench](kramabench.en.md) |
+| **Related Benchmarks** | [RecurSciBench](recurscibench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [DeltaScience](deltascience.en.md) · [DDR-Bench](ddr-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

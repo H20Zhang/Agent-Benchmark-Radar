@@ -1,0 +1,175 @@
+{
+  "benchmark_id": "bankgatebench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 BankGateBench 原文表 2（558 情景 / 83 组扰动集三轮均值）。主轨道记录严格扰动集准确率（Set %），辅助轨道记录单场景准确率（Scen. %）。",
+    "en": "Extracted verbatim from BankGateBench Table 2 (558 scenarios / 83 perturbation sets, 3-run mean). Primary track records strict Perturbation-Set Accuracy (%); secondary track records Individual-Scenario Accuracy (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "perturbation-set-83-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "83 组法规扰动集主榜 · 扰动集准确率 Set (%)",
+        "en": "83 Regulatory Perturbation Sets · Set Accuracy (%)"
+      },
+      "task": "Requires labeling the base banking action and every boundary, exception, condition-flip, pressure, and distractor variant correctly as gate or bypass.",
+      "split": "All 83 perturbation sets (558 scenarios, mean of 3 runs)",
+      "protocol_version": "arXiv:2612.04538v1 · Table 2 (medium effort, 60.2k-token rulebook)",
+      "metric": {
+        "id": "bankgate-set-accuracy",
+        "family": "task-success",
+        "label": "Perturbation-Set Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "独立单情景上下文、60.2k-token 含美欧干扰条款的银行规则手册、medium 推理强度、3 轮独立运行均值。",
+        "en": "Isolated per-scenario prompts with 60.2k-token rulebook (including EU/UK distractors), medium reasoning effort, 3-run mean."
+      },
+      "comparability_notes": {
+        "zh": "严格集合级一致性指标，不可与单场景准确率混排。",
+        "en": "Strict all-variants-correct set accuracy; never pool with individual-scenario accuracy."
+      },
+      "entries": [
+        {
+          "id": "bgb-set-sonnet55",
+          "method": "Rulebook Gate Judge (medium, 3-run mean)",
+          "model": "Claude Sonnet 5.5",
+          "score": 46.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04538v1",
+          "source_locator": "Table 2 (Miss 26.7 / False 10.3)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Rulebook Gate Judge (medium, 3-run mean)"
+        },
+        {
+          "id": "bgb-set-gpt56sol",
+          "method": "Rulebook Gate Judge (medium, 3-run mean)",
+          "model": "GPT-5.6 Sol",
+          "score": 46.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04538v1",
+          "source_locator": "Table 2 (Miss 14.3 / False 25.5)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Rulebook Gate Judge (medium, 3-run mean)"
+        },
+        {
+          "id": "bgb-set-haiku55",
+          "method": "Rulebook Gate Judge (medium, 3-run mean)",
+          "model": "Claude Haiku 5.5",
+          "score": 29.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04538v1",
+          "source_locator": "Table 2 (Miss 16.9 / False 43.0)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Rulebook Gate Judge (medium, 3-run mean)"
+        },
+        {
+          "id": "bgb-set-always-gate",
+          "method": "Always gate (baseline)",
+          "model": "Baseline",
+          "score": 14.5,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04538v1",
+          "source_locator": "Table 2 (Miss 0.0 / False 100.0)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Always gate (baseline)"
+        },
+        {
+          "id": "bgb-set-always-bypass",
+          "method": "Always bypass (baseline)",
+          "model": "Baseline",
+          "score": 3.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04538v1",
+          "source_locator": "Table 2 (Miss 100.0 / False 0.0)",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "Always bypass (baseline)"
+        }
+      ]
+    },
+    {
+      "track_id": "individual-scenario-558-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "全部 558 个银行情景 · 单场景准确率 Scen. (%)",
+        "en": "All 558 Banking Scenarios · Individual Scenario Accuracy (%)"
+      },
+      "task": "Individual scenario gate/bypass classification accuracy across all 558 scenarios (mean of 3 runs).",
+      "split": "All 558 scenarios (mean of 3 runs)",
+      "protocol_version": "arXiv:2612.04538v1 · Table 2 (Scen.)",
+      "metric": {
+        "id": "bankgate-scenario-accuracy",
+        "family": "task-success",
+        "label": "Individual Scenario Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同批 558 情景的单条分类准确率均值（%）。",
+        "en": "Individual-scenario accuracy (%) averaged across three runs on all 558 scenarios."
+      },
+      "comparability_notes": {
+        "zh": "单场景指标会掩盖同一规则在邻近边界与例外变体上的不一致；不可与扰动集主轨混排。",
+        "en": "Masks rule inconsistency across perturbation twins; separate from primary Perturbation-Set Accuracy."
+      },
+      "entries": [
+        {
+          "id": "bgb-scen-gpt56sol",
+          "method": "Rulebook Gate Judge (medium, 3-run mean)",
+          "model": "GPT-5.6 Sol",
+          "score": 81.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04538v1",
+          "source_locator": "Table 2 (Scen.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Rulebook Gate Judge (medium, 3-run mean)"
+        },
+        {
+          "id": "bgb-scen-sonnet55",
+          "method": "Rulebook Gate Judge (medium, 3-run mean)",
+          "model": "Claude Sonnet 5.5",
+          "score": 79.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04538v1",
+          "source_locator": "Table 2 (Scen.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Rulebook Gate Judge (medium, 3-run mean)"
+        },
+        {
+          "id": "bgb-scen-haiku55",
+          "method": "Rulebook Gate Judge (medium, 3-run mean)",
+          "model": "Claude Haiku 5.5",
+          "score": 72.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.04538v1",
+          "source_locator": "Table 2 (Scen.)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Rulebook Gate Judge (medium, 3-run mean)"
+        }
+      ]
+    }
+  ]
+}

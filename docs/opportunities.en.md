@@ -3,7 +3,7 @@
 
 | 🎯 Views | 🧩 Matrices & Web |
 |---|---|
-| [🎯 By Saturation](../README.md) · [🔥 Frontier <50% (84)](../views/frontier.md) · [📅 By Time (280)](../library/timeline.en.md) · [📈 Most Tested](../views/most-tested.md) · [⚙️ Executable (55)](../library/by-facet.en.md) | [🧩 Model × Benchmark](../matrix/model-x-benchmark.md) · [🔬 Method Adoption](../matrix/method-adoption.md) · **🔭 Opportunities** · [🌐 Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](opportunities.md) |
+| [🎯 By Saturation](../README.md) · [🔥 Frontier <50% (95)](../views/frontier.md) · [📅 By Time (316)](../library/timeline.en.md) · [📈 Most Tested](../views/most-tested.md) · [⚙️ Executable (67)](../library/by-facet.en.md) | [🧩 Model × Benchmark](../matrix/model-x-benchmark.md) · [🔬 Method Adoption](../matrix/method-adoption.md) · **🔭 Opportunities** · [🌐 Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](opportunities.md) |
 
 [Frontier Shifts (3)](#frontier-shifts) · [Open Research Opportunities (6)](#open-opportunities) · [Three-Domain Genealogy Atlas (3)](#genealogy-atlas)
 
@@ -19,7 +19,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/landscape-en-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/landscape-en-light.svg" />
-  <img alt="Agent Benchmark Radar three-domain evolution landscape (280 benchmarks across foundation, transition, and frontier stages)" src="../assets/landscape-en-light.svg" width="100%" />
+  <img alt="Agent Benchmark Radar three-domain evolution landscape (316 benchmarks across foundation, transition, and frontier stages)" src="../assets/landscape-en-light.svg" width="100%" />
 </picture>
 
 <a id="frontier-shifts"></a>

@@ -1,0 +1,363 @@
+{
+  "benchmark_id": "guiopsbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "benchmark-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 GUIOpsBench 论文表 I（Ops-Action Grounding 框内命中率）与表 II（Ops-Task Completion 四云平台均值 SR）；主轨记录 VisionOnly 纯截图任务成功率，DOM+SoM 多智能体 TrajMAS 与单步定位分别独立建轨。",
+    "en": "Extracted verbatim from GUIOpsBench Table I (Ops-Action Grounding Box-Hit Acc) and Table II (Ops-Task Completion 4-cloud average SR); primary track records VisionOnly screenshot-only SR while DOM+SoM TrajMAS and Grounding occupy separate secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-vision-only-task-sr",
+      "primary": true,
+      "label": {
+        "zh": "表 II（四大云控制台 · VisionOnly 纯视觉）· 任务成功率 SR（%）",
+        "en": "Table II (4 Cloud Consoles · VisionOnly) · Ops-Task Completion SR (%)"
+      },
+      "task": "Pure screenshot pixel-coordinate execution of SOP-guided cloud console tasks across AWS, Google Cloud, Alibaba Cloud, and Volcengine.",
+      "split": "4 live cloud consoles (Alibaba, AWS, GCP, Volcengine; VisionOnly, max 20 steps)",
+      "protocol_version": "arXiv:2611.38462v1 · Table II (VisionOnly Final Avg SR)",
+      "metric": {
+        "id": "vision-only-sr",
+        "family": "task-success",
+        "label": "VisionOnly Avg SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Playwright 实时云控制台，仅输入原始截图并预测像素坐标，greedy decoding temp=0，上限 20 步。",
+        "en": "Live Playwright cloud consoles, raw screenshots + pixel coordinates only, greedy decoding temp=0, max 20 steps."
+      },
+      "comparability_notes": {
+        "zh": "严格纯视觉基线；DOM+SoM 多智能体（TrajMAS，最高 50.1%）单列于次级轨道。",
+        "en": "Strictly screenshot-only baseline; DOM+SoM TrajMAS (up to 50.1%) is separated on the secondary track."
+      },
+      "entries": [
+        {
+          "id": "go-vo-gpt-5-2",
+          "method": "VisionOnly (20 steps)",
+          "model": "GPT-5.2",
+          "score": 13.7,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table II (VisionOnly Final Avg SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "VisionOnly (20 steps)"
+        },
+        {
+          "id": "go-vo-claude-sonnet-4-5",
+          "method": "VisionOnly (20 steps)",
+          "model": "Claude Sonnet 4.5",
+          "score": 2.4,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table II (VisionOnly Final Avg SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "VisionOnly (20 steps)"
+        },
+        {
+          "id": "go-vo-gemini-3-flash",
+          "method": "VisionOnly (20 steps)",
+          "model": "Gemini 3 Flash",
+          "score": 7.3,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table II (VisionOnly Final Avg SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "VisionOnly (20 steps)"
+        },
+        {
+          "id": "go-vo-seed-1-6",
+          "method": "VisionOnly (20 steps)",
+          "model": "Seed-1.6",
+          "score": 5.3,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table II (VisionOnly Final Avg SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "seed-1-6",
+          "method_name": "VisionOnly (20 steps)"
+        },
+        {
+          "id": "go-vo-gpt-4o",
+          "method": "VisionOnly (20 steps)",
+          "model": "GPT-4o",
+          "score": 6.6,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table II (VisionOnly Final Avg SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "VisionOnly (20 steps)"
+        },
+        {
+          "id": "go-vo-qwen3-vl-235b",
+          "method": "VisionOnly (20 steps)",
+          "model": "Qwen3-VL-235B",
+          "score": 3.7,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table II (VisionOnly Final Avg SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-vl-235b",
+          "method_name": "VisionOnly (20 steps)"
+        },
+        {
+          "id": "go-vo-internvl-7b",
+          "method": "VisionOnly (20 steps)",
+          "model": "InternVL-7B",
+          "score": 3.7,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table II (VisionOnly Final Avg SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "internvl-7b",
+          "method_name": "VisionOnly (20 steps)"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-trajmas-dom-task-sr",
+      "primary": false,
+      "label": {
+        "zh": "表 II（四大云控制台 · TrajMAS DOM+SoM 多智能体）· 任务成功率 SR（%）",
+        "en": "Table II (4 Cloud Consoles · TrajMAS DOM+SoM) · Ops-Task Completion SR (%)"
+      },
+      "task": "DOM + Set-of-Mark multi-agent execution (TrajMAS) across AWS, Google Cloud, Alibaba Cloud, and Volcengine consoles.",
+      "split": "4 live cloud consoles (TrajMAS DOM+SoM, max 20 steps)",
+      "protocol_version": "arXiv:2611.38462v1 · Table II (TrajMAS Final Avg SR)",
+      "metric": {
+        "id": "trajmas-sr",
+        "family": "task-success",
+        "label": "TrajMAS Avg SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "四智能体 TrajMAS 脚手架 + CDP DOM Set-of-Mark 索引。",
+        "en": "Four-agent TrajMAS scaffold using CDP DOM Set-of-Mark element indices."
+      },
+      "comparability_notes": {
+        "zh": "DOM+SoM 辅助脚手架轨道，不可与纯截图 VisionOnly 混排。",
+        "en": "DOM+SoM assisted scaffold track; do not mix with VisionOnly pixel grounding."
+      },
+      "entries": [
+        {
+          "id": "go-tm-gpt-5-2",
+          "method": "TrajMAS (DOM+SoM, 20 steps)",
+          "model": "GPT-5.2",
+          "score": 50.1,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table II (TrajMAS Final Avg SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "TrajMAS (DOM+SoM, 20 steps)"
+        },
+        {
+          "id": "go-tm-claude-sonnet-4-5",
+          "method": "TrajMAS (DOM+SoM, 20 steps)",
+          "model": "Claude Sonnet 4.5",
+          "score": 48.9,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table II (TrajMAS Final Avg SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "TrajMAS (DOM+SoM, 20 steps)"
+        },
+        {
+          "id": "go-tm-gemini-3-flash",
+          "method": "TrajMAS (DOM+SoM, 20 steps)",
+          "model": "Gemini 3 Flash",
+          "score": 46.9,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table II (TrajMAS Final Avg SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "TrajMAS (DOM+SoM, 20 steps)"
+        },
+        {
+          "id": "go-tm-seed-1-6",
+          "method": "TrajMAS (DOM+SoM, 20 steps)",
+          "model": "Seed-1.6",
+          "score": 31.4,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table II (TrajMAS Final Avg SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "seed-1-6",
+          "method_name": "TrajMAS (DOM+SoM, 20 steps)"
+        },
+        {
+          "id": "go-tm-gpt-4o",
+          "method": "TrajMAS (DOM+SoM, 20 steps)",
+          "model": "GPT-4o",
+          "score": 28.5,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table II (TrajMAS Final Avg SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "TrajMAS (DOM+SoM, 20 steps)"
+        },
+        {
+          "id": "go-tm-qwen3-vl-235b",
+          "method": "TrajMAS (DOM+SoM, 20 steps)",
+          "model": "Qwen3-VL-235B",
+          "score": 26.9,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table II (TrajMAS Final Avg SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-vl-235b",
+          "method_name": "TrajMAS (DOM+SoM, 20 steps)"
+        },
+        {
+          "id": "go-tm-internvl-7b",
+          "method": "TrajMAS (DOM+SoM, 20 steps)",
+          "model": "InternVL-7B",
+          "score": 25.0,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table II (TrajMAS Final Avg SR)",
+          "source_kind": "benchmark-paper",
+          "model_id": "internvl-7b",
+          "method_name": "TrajMAS (DOM+SoM, 20 steps)"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-ops-action-grounding",
+      "primary": false,
+      "label": {
+        "zh": "表 I（5,033 样本 · Ops-Action Grounding）· 框内命中率（%）",
+        "en": "Table I (5,033 Samples · Ops-Action Grounding) · Box-Hit Accuracy (%)"
+      },
+      "task": "Single-step pixel localization on dense cloud management console screenshots across 4 providers.",
+      "split": "Ops-Action Grounding (5,033 samples, 4 cloud platforms)",
+      "protocol_version": "arXiv:2611.38462v1 · Table I (Box-Hit Average)",
+      "metric": {
+        "id": "box-hit-accuracy",
+        "family": "localization-accuracy",
+        "label": "Grounding Box-Hit Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "严格点落目标元素框内命中率，四平台平均。",
+        "en": "Strict point-in-bbox hit accuracy averaged across the four cloud platforms."
+      },
+      "comparability_notes": {
+        "zh": "单步视觉定位轨道。",
+        "en": "Single-step visual grounding track."
+      },
+      "entries": [
+        {
+          "id": "go-gr-gpt-5-2",
+          "method": "Direct (Box-Hit)",
+          "model": "GPT-5.2",
+          "score": 19.09,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table I (Average Grounding Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-2",
+          "method_name": "Direct (Box-Hit)"
+        },
+        {
+          "id": "go-gr-claude-sonnet-4-5",
+          "method": "Direct (Box-Hit)",
+          "model": "Claude Sonnet 4.5",
+          "score": 1.07,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table I (Average Grounding Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Direct (Box-Hit)"
+        },
+        {
+          "id": "go-gr-gemini-3-flash",
+          "method": "Direct (Box-Hit)",
+          "model": "Gemini 3 Flash",
+          "score": 4.27,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table I (Average Grounding Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-flash",
+          "method_name": "Direct (Box-Hit)"
+        },
+        {
+          "id": "go-gr-seed-1-6",
+          "method": "Direct (Box-Hit)",
+          "model": "Seed-1.6",
+          "score": 1.6,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table I (Average Grounding Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "seed-1-6",
+          "method_name": "Direct (Box-Hit)"
+        },
+        {
+          "id": "go-gr-gpt-4o",
+          "method": "Direct (Box-Hit)",
+          "model": "GPT-4o",
+          "score": 7.69,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table I (Average Grounding Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-4o",
+          "method_name": "Direct (Box-Hit)"
+        },
+        {
+          "id": "go-gr-qwen3-vl-235b",
+          "method": "Direct (Box-Hit)",
+          "model": "Qwen3-VL-235B",
+          "score": 2.13,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table I (Average Grounding Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-vl-235b",
+          "method_name": "Direct (Box-Hit)"
+        },
+        {
+          "id": "go-gr-internvl-7b",
+          "method": "Direct (Box-Hit)",
+          "model": "InternVL-7B",
+          "score": 1.19,
+          "date": "2026-11-28",
+          "source": "https://arxiv.org/html/2611.38462v1",
+          "source_locator": "Table I (Average Grounding Acc)",
+          "source_kind": "benchmark-paper",
+          "model_id": "internvl-7b",
+          "method_name": "Direct (Box-Hit)"
+        }
+      ]
+    }
+  ]
+}

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · ↗ 过渡 (Transition) · `2025-07†` |
 | **核心考察** | 增量多轮交互中的检索、测试时学习、长程理解和选择性遗忘。 |
 | **评测维度** | `长期召回` · `状态更新` · `记忆驱动行动` · `权限与治理` · `检索质量` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2507.05257) · [💻 代码](https://github.com/HUST-AI-HYZ/MemoryAgentBench) · [📊 结构化结果 JSON](../data/results/memoryagentbench.json) · [📚 引用 391](https://openalex.org/W4415971869) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2507.05257) · [💻 代码](https://github.com/HUST-AI-HYZ/MemoryAgentBench) · [📊 结构化结果 JSON](../data/results/memoryagentbench.json) · [📚 引用 357](https://www.semanticscholar.org/paper/dc7c687809737422a7e2ce870ad55746675d60f2) |
 | **相关评测** | [StructMemEval](structmemeval.md) · [LongMemEval](longmemeval.md) · [HEAMS](heams.md) · [MemBench](membench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="MemoryAgentBench 主轨道成绩对比图（Overall Score）" src="../assets/charts/memoryagentbench-light.svg" width="100%" />
 </picture>
 
-<sub>Overall Score (%) · 39 条已记录结果 · 7 个骨干模型 · 已记录最佳：63.64%（LongMemOS / DeepSeek-V4.1-Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memoryagentbench.json)</sub>
+<sub>Overall Score (%) · 41 条已记录结果 · 8 个骨干模型 · 已记录最佳：63.64%（LongMemOS / DeepSeek-V4.1-Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memoryagentbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-08-21` |
 | **核心考察** | 遭受虚假记忆投毒后，正常任务效用保留了多少，以及记忆筛查和来源排序防御付出什么代价。 |
 | **评测维度** | `长期召回` · `生命周期完整性` · `文档与语料库` · `代码与研究仓库` · `检索质量` · `鲁棒性与安全` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.21230) · [💻 代码](https://github.com/quantifylabs/aegis-memory/tree/6d2863083361f7a5c8e12b4512346c94cb453c2c) · [📊 结构化结果 JSON](../data/results/utility-under-attack.json) · [📚 引用 5](https://openalex.org/W7204122721) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.21230) · [💻 代码](https://github.com/quantifylabs/aegis-memory/tree/6d2863083361f7a5c8e12b4512346c94cb453c2c) · [📊 结构化结果 JSON](../data/results/utility-under-attack.json) · [📚 引用 5](https://www.semanticscholar.org/paper/aff09b98f3ade8fd4296515e699e76b49c83406b) |
 | **相关评测** | [The Compaction Cliff](compaction-cliff.md) · [InjecMEM](injecmem.md) · [GateMem](gatemem.md) · [WorldMemArena](worldmemarena.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -18,7 +18,7 @@
 | **Core Focus** | Human-validated 500-instance subset of SWE-bench screened by 93 professional Python developers for unambiguous problem descriptions and fair unit tests, paired with containerized Docker evaluation and a standardized Bash Only (mini-SWE-agent) leaderboard. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Repo-scale engineering and features` · `Debugging and defect repair` · `Code and research workspaces` · `Execution success` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://openai.com/index/introducing-swe-bench-verified/) · [💻 Code](https://github.com/SWE-bench/SWE-bench) · [📦 Data](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified) · [🌐 Project](https://www.swebench.com/verified.html) · [🏆 Leaderboard](https://www.swebench.com/) · [📊 Results JSON](../data/results/swe-bench-verified.json) |
-| **Related Benchmarks** | [SWE-bench](swe-bench.en.md) · [SWE-bench Multilingual](swe-bench-multilingual.en.md) · [SWE-Lancer](swe-lancer.en.md) · [SWE-bench-Live](swe-bench-live.en.md) |
+| **Related Benchmarks** | [SWE-bench](swe-bench.en.md) · [SWE-bench Multilingual](swe-bench-multilingual.en.md) · [SWE-Lancer](swe-lancer.en.md) · [GameSWE](gameswe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

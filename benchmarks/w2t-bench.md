@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-12-02` |
 | **核心考察** | 在三个领域 150 个实体 × 8 属性（1,200 单元格）的网页表格补全任务上，结合真值参考域名排除、2026 冬奥会截断后事实与无裁判确定性指标，诊断网页 RAG 管线的检索—匹配—抽取—融合全链路瓶颈。 |
 | **评测维度** | `推理密集检索` · `迭代式搜索` · `实时与变化语料` · `网页与实时搜索` · `数据库与表格` · `回答质量` · `检索质量` · `效率与成本` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.03623v1) · [💻 代码](https://github.com/wbsg-uni-mannheim/web-to-table) · [📦 数据](https://github.com/wbsg-uni-mannheim/web-to-table/tree/main/data) · [📊 结构化结果 JSON](../data/results/w2t-bench.json) · [📚 引用 0](https://openalex.org/W7242373975) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.03623v1) · [💻 代码](https://github.com/wbsg-uni-mannheim/web-to-table) · [📦 数据](https://github.com/wbsg-uni-mannheim/web-to-table/tree/main/data) · [📊 结构化结果 JSON](../data/results/w2t-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/57d83f569d47b56805769c0ed22cc1e24da1e0b7) |
 | **相关评测** | [GISA](gisa.md) · [MERRIN](merrin.md) · [EvoBrowseComp](evobrowsecomp.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) |
 <!-- BENCHMARK-CARD:END -->
 

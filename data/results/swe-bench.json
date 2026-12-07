@@ -1,10 +1,10 @@
 {
   "benchmark_id": "swe-bench",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-18",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "swebench-official-leaderboards-json",
   "comparability_notes": {
     "zh": "主轨道直接提取自官方 swebench.com Test 榜单（完整 2,294 实例，系统级端到端解决率，含单次与多次尝试差异须审慎解读）；原论文表 5 无交互 BM25 基线与官方 SWE-bench Lite（300 题）分别保留在独立辅助轨道。",

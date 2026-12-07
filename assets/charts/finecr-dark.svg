@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="204" viewBox="0 0 840 204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="chart-finecr-dark-title chart-finecr-dark-desc">
+  <title id="chart-finecr-dark-title">FineCR — Task A CorrectRate (%)</title>
+  <desc id="chart-finecr-dark-desc">3 recorded entries (higher is better), showing top 3. Paper snapshot; not an exhaustive leaderboard.</desc>
+  <rect x="0.5" y="0.5" width="839" height="203" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="18" y="27" fill="#F0F6FC" font-size="14" font-weight="700">FineCR<tspan fill="#94A3B8" font-size="12" font-weight="500"> · Task A CorrectRate (%)</tspan></text>
+  <rect x="619" y="12" width="115" height="20" rx="10" fill="#022C22" stroke="#065F46" stroke-width="1"/>
+  <text x="676.5" y="25.3" fill="#6EE7B7" font-size="10" font-weight="700" text-anchor="middle">Higher is better ↑</text>
+  <rect x="742" y="12" width="80" height="20" rx="10" fill="#21262D" stroke="#30363D" stroke-width="1"/>
+  <g font-size="10.5" font-weight="600"><rect x="18" y="41.5" width="8.5" height="8.5" rx="2.5" fill="#818CF8"/><text x="31" y="49.5" fill="#94A3B8">OpenAI</text><rect x="85" y="41.5" width="8.5" height="8.5" rx="2.5" fill="#A78BFA"/><text x="98" y="49.5" fill="#94A3B8">Qwen</text></g>
+  <line x1="18" y1="58" x2="822" y2="58" stroke="#21262D" stroke-width="1"/>
+  <line x1="517.5" y1="66" x2="517.5" y2="152" stroke="#21262D" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="735.0" y1="66" x2="735.0" y2="152" stroke="#21262D" stroke-width="1" stroke-dasharray="2 3"/>
+  <g fill="#21262D">
+    <rect x="300" y="71" width="435" height="16" rx="4"/>
+    <rect x="300" y="101" width="435" height="16" rx="4"/>
+    <rect x="300" y="131" width="435" height="16" rx="4"/>
+  </g>
+  <g>
+    <rect x="300.0" y="71" width="199.2" height="16" rx="4" fill="#818CF8" fill-opacity="0.96"/>
+    <rect x="300.0" y="101" width="114.8" height="16" rx="4" fill="#A78BFA" fill-opacity="0.82"/>
+    <rect x="300.0" y="131" width="112.2" height="16" rx="4" fill="#A78BFA" fill-opacity="0.82"/>
+  </g>
+  <g font-size="11.2">
+    <text x="18" y="83" fill="#F0F6FC" font-weight="700">mini-swe-agent v2.4.6<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · GPT-5.6 Luna</tspan></text>
+    <text x="18" y="113" fill="#94A3B8" font-weight="600">mini-swe-agent v2.4.6<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · Qwen3.5-9B</tspan></text>
+    <text x="18" y="143" fill="#94A3B8" font-weight="600">mini-swe-agent v2.4.6<tspan fill="#8B949E" font-weight="400" font-size="10.4"> · Qwen3-Coder-30B…</tspan></text>
+  </g>
+  <line x1="499.2" y1="64" x2="499.2" y2="155" stroke="#FB7185" stroke-width="1.35" stroke-dasharray="3.5 2.5" stroke-opacity="0.88"/>
+  <rect x="452.7" y="155" width="93" height="17" rx="8.5" fill="#2C1219" stroke="#881337" stroke-width="1"/>
+  <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
+    <text x="782.0" y="25.3" fill="#C9D1D9" font-size="10" font-weight="600" text-anchor="middle">3 recorded</text>
+    <g font-size="11.5" text-anchor="end">
+      <text x="822" y="83" fill="#F0F6FC" font-weight="700">45.8%</text>
+      <text x="822" y="113" fill="#94A3B8" font-weight="600">26.4%</text>
+      <text x="822" y="143" fill="#94A3B8" font-weight="600">25.8%</text>
+    </g>
+    <text x="499.2" y="166.8" fill="#FDA4AF" font-size="9.5" font-weight="600" text-anchor="middle">Launch: 45.8%</text>
+    <g fill="#8B949E" font-size="9.2" font-weight="500"><text x="300.0" y="167" text-anchor="start">0%</text><text x="735.0" y="167" text-anchor="end">100%</text></g>
+  </g>
+  <line x1="18" y1="178" x2="822" y2="178" stroke="#21262D" stroke-width="1"/>
+  <text x="18" y="194" fill="#8B949E" font-size="9.8" font-weight="500">Paper snapshot · Full 349 review-round instances (500 comments, 240 PRs, 10 Python repos) · Not an exhaustive leaderboard</text>
+</svg>

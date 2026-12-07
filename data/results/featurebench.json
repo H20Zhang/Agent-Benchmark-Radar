@@ -1,10 +1,10 @@
 {
   "benchmark_id": "featurebench",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-19",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {
     "zh": "严格按切分隔离：主轨道为完整 200 题 Full（arXiv 表 2 + 官方 full.json，8 条记录）；辅助轨道为官方实时 30 题 Lite（lite.json，20 条记录，含 2026 年春季新模型 Claude Opus 4.7 46.7%）。二者切分规模相差 6.7 倍，绝不混池比较。",

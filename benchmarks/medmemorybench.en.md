@@ -15,8 +15,8 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-12†` |
 | **Core Focus** | Evaluates streaming accumulation, clinical-state tracking, and memory saturation over long synthetic patient-assistant histories. |
 | **Evaluation Facets** | `State update` · `Conversation and long histories` · `Answer quality` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.11814) · [💻 Code](https://github.com/AQ-MedAI/MedMemoryBench) · [📦 Data](https://huggingface.co/datasets/Cyan27/MedMemoryBench) · [📊 Results JSON](../data/results/medmemorybench.json) · [📚 Citations: 9](https://openalex.org/W7161041920) |
-| **Related Benchmarks** | [GroupMemBench](groupmembench.en.md) · [HEAMS](heams.en.md) · [OmniMemBench](omnimembench.en.md) · [LongMemEval](longmemeval.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.11814) · [💻 Code](https://github.com/AQ-MedAI/MedMemoryBench) · [📦 Data](https://huggingface.co/datasets/Cyan27/MedMemoryBench) · [📊 Results JSON](../data/results/medmemorybench.json) · [📚 Citations: 6](https://www.semanticscholar.org/paper/96cb8f53fbe9c1a06e107998c686d84ed7d2fe82) |
+| **Related Benchmarks** | [GroupMemBench](groupmembench.en.md) · [HEAMS](heams.en.md) · [DRM-Bench](drm-bench.en.md) · [OmniMemBench](omnimembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

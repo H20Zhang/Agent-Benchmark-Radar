@@ -17,8 +17,8 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-05-06` |
 | **Core Focus** | The continuously validated 2026 revision of Terminal-Bench repairing 28 of 89 containerized terminal tasks (16 spec-verifier mismatches, 12 drift, 8 environment defects) with 445-trial Harbor Hub live tracking and automated hack detection. |
 | **Evaluation Facets** | `Terminal and DevOps` · `Debugging and defect repair` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.08417v1) · [💻 Code](https://github.com/harbor-framework/terminal-bench-2-1) · [🌐 Project](https://www.tbench.ai/news/terminal-bench-2-1) · [🏆 Leaderboard](https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard) · [📊 Results JSON](../data/results/terminal-bench-2-1.json) · [📚 Citations: 2](https://openalex.org/W7225417676) |
-| **Related Benchmarks** | [SREGym](sregym.en.md) · [Long-Horizon-Terminal-Bench](long-horizon-terminal-bench.en.md) · [Terminal-Bench](terminal-bench.en.md) · [LiveCodeBench](livecodebench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.08417v1) · [💻 Code](https://github.com/harbor-framework/terminal-bench-2-1) · [🌐 Project](https://www.tbench.ai/news/terminal-bench-2-1) · [🏆 Leaderboard](https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard) · [📊 Results JSON](../data/results/terminal-bench-2-1.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/9f3037909e33b7ad8fd637dad22f363b94b7ecfa) |
+| **Related Benchmarks** | [SREGym](sregym.en.md) · [Long-Horizon-Terminal-Bench](long-horizon-terminal-bench.en.md) · [Terminal-Bench](terminal-bench.en.md) · [KernelQuest](kernelquest.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

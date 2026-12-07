@@ -18,7 +18,7 @@
 | **核心考察** | Salesforce 发布的企业级 CRM 智能体基准，在 16 类互联 Salesforce 对象沙箱中通过 9 项客服岗位任务与 1,170 条可答查询系统对比 Act、ReAct 与 Function Calling。 |
 | **评测维度** | `函数与 API 调用` · `业务规则与合规执行` · `企业业务流与 CRM` · `职场办公自动化` · `文档与语料库` · `数据库与表格` · `回答质量` · `执行成功` · `确定性指标` · `可执行验证` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2411.02305) · [💻 代码](https://github.com/SalesforceAIResearch/CRMArena) · [📦 数据](https://huggingface.co/datasets/Salesforce/CRMArena) · [📊 结构化结果 JSON](../data/results/crmarena.json) · [📚 引用 105](https://www.semanticscholar.org/paper/0d73f0f5cfa58b96c023dd0dc1940faf3451c0ce) |
-| **相关评测** | [FrontierCowork](frontiercowork.md) · [CRMArena-Pro](crmarena-pro.md) · [τ-Knowledge](tau-knowledge.md) · [τ²-Bench](tau2-bench.md) |
+| **相关评测** | [FrontierCowork](frontiercowork.md) · [CRMArena-Pro](crmarena-pro.md) · [ORGWorld](orgworld.md) · [τ-Knowledge](tau-knowledge.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

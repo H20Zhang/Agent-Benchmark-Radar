@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-10-24` |
 | **核心考察** | 面向 9 大 C/C++/Rust 底层系统的合入前智能体安全代码审查基准（265 组真实漏洞引入提交 + 265 组已修复配对提交，准则先行裁判 + 噪音与根因诊断剖析）。 |
 | **评测维度** | `调试与缺陷修复` · `多语言代码工程` · `测试生成与验证` · `架构重构与审查` · `代码与研究仓库` · `鲁棒性与安全` · `效率与成本` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.33509v2) · [💻 代码](https://github.com/secprbench/secprbench) · [🌐 项目](https://secprbench.github.io/) · [📊 结构化结果 JSON](../data/results/secprbench.json) · [📚 引用 1](https://openalex.org/W7224137982) |
-| **相关评测** | [SWE Refactor Bench](swe-refactor-bench.md) · [PatchBench](patchbench.md) · [MergeReady-Bench](mergeready-bench.md) · [TestSuiteBench](testsuitebench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2610.33509v2) · [💻 代码](https://github.com/secprbench/secprbench) · [🌐 项目](https://secprbench.github.io/) · [📊 结构化结果 JSON](../data/results/secprbench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/655a1d9ab0303d2c7a25d3bdf116d2a9951bf2dc) |
+| **相关评测** | [VeilPRBench](veilprbench.md) · [SWE Refactor Bench](swe-refactor-bench.md) · [MedSWE-Bench](medswe-bench.md) · [PatchBench](patchbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

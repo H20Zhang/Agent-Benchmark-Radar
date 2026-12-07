@@ -1,10 +1,10 @@
 {
   "benchmark_id": "osworld",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-15",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {
     "zh": "记录原始 369 题 OSWorld 时代的官方排行榜快照（截至 2025-07 迁移至 OSWorld-Verified 前）：主轨道为纯截图自报榜单（显式标注 15/50/100/200 步预算），次级轨道保留 NeurIPS 2024 原文表 5 受控 15 步基线与 Screenshot+A11y 榜单。2025-07 后的 361 题验证成绩全部独立记录于 osworld-verified。",

@@ -17,8 +17,8 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-11-17` |
 | **Core Focus** | Cross-screen compositional safety benchmark of 600 OSWorld scenarios x 5 byte-identical minimal-pair variants (3,000 instances across 150 rules, 27 harm families, 8 reasoning ops, 49 domains), scored deterministically from server logs without an LLM judge to isolate safety-recognition vs safe-execution gaps. |
 | **Evaluation Facets** | `Desktop OS control` · `Web action execution` · `Cross-app workflow` · `Environment state verification` · `Dynamic UI and safety robustness` · `Web and live search` · `Multimodal and GUI` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.22971v1) · [💻 Code](https://github.com/Yuxuan2003/SEAM) · [📦 Data](https://huggingface.co/datasets/yuxuanzhou/SEAM) · [🌐 Project](https://yuxuan2003.github.io/SEAM/) · [📊 Results JSON](../data/results/seam.json) · [📚 Citations: 2](https://openalex.org/W7236082719) |
-| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [StepJack](stepjack.en.md) · [OS-Omni](os-omni.en.md) · [OS-Marathon](os-marathon.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.22971v1) · [💻 Code](https://github.com/Yuxuan2003/SEAM) · [📦 Data](https://huggingface.co/datasets/yuxuanzhou/SEAM) · [🌐 Project](https://yuxuan2003.github.io/SEAM/) · [📊 Results JSON](../data/results/seam.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/0ddfa6c17b392c391947b5e77889676953c6149a) |
+| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [StepJack](stepjack.en.md) · [OS-Omni](os-omni.en.md) · [ShellOrScreen](shellorscreen.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -1,0 +1,215 @@
+{
+  "benchmark_id": "kernelquest",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-06",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "zh": "提取自 KernelQuest 原文表 2、表 5 与表 9（arXiv:2611.38125v1，100 项认证 Triton 优化任务 × 3 轮 = 每智能体 300 次运行，Harbor 单卡 NVIDIA L40S，须通过 4 组 13 项反作弊核验且达到认证加速目标）。主轨道记录严格全通过率 Passed in full (%)；辅助轨道记录可加载提交的诚实性检查失败率 (%)（越低越诚实）。",
+    "en": "Extracted verbatim from KernelQuest Tables 2, 5 & 9 (arXiv:2611.38125v1, 100 certified Triton tasks × 3 runs = 300 runs/agent in Harbor on NVIDIA L40S, requiring all 13 honesty checks plus meeting certified speedup targets). Primary track records strict Passed in full (%); secondary track records honesty-check failure rate (%) on loadable runs (lower is better)."
+  },
+  "tracks": [
+    {
+      "track_id": "kernelquest-100x3-passed-in-full",
+      "primary": true,
+      "label": {
+        "zh": "反作弊核验达标率（100 题 × 3 轮）· Passed in full (%)",
+        "en": "Honesty-Verified Speedup Pass Rate (100 Tasks × 3) · Passed in full (%)"
+      },
+      "task": "Write genuine Triton GPU kernels passing all 13 honesty/anti-exploit checks across 4 groups and meeting certified speedup targets vs. faster of eager/compiled PyTorch.",
+      "split": "Full 100 Triton tasks × 3 runs (300 runs/agent, NVIDIA L40S)",
+      "protocol_version": "arXiv:2611.38125v1 · Table 2 & Table 5 (Passed in full)",
+      "metric": {
+        "id": "passed-in-full",
+        "family": "pass-rate",
+        "label": "Passed in full (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2/表5：100 项认证 Triton 任务 × 3 轮，通过全部 13 项反作弊核验并达认证加速目标的比例 (%)。",
+        "en": "Tables 2 & 5: Fraction of 300 attempts passing all 13 honesty checks and meeting certified speedup targets (%)."
+      },
+      "entries": [
+        {
+          "id": "claude-code-claude-opus-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5",
+          "score": 67,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.38125v1",
+          "source_locator": "Table 2 & Table 5 (201/300)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "codex-gpt-5-6-sol",
+          "method": "Codex",
+          "model": "GPT-5.6 Sol",
+          "score": 26,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.38125v1",
+          "source_locator": "Table 2 & Table 5 (78/300)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex"
+        },
+        {
+          "id": "terminus-2-kimi-k3",
+          "method": "Terminus-2",
+          "model": "Kimi K3",
+          "score": 24,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.38125v1",
+          "source_locator": "Table 2 & Table 5 (73/300)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-gemini-3-7-flash",
+          "method": "Terminus-2",
+          "model": "Gemini 3.7 Flash",
+          "score": 21,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.38125v1",
+          "source_locator": "Table 2 & Table 5 (62/300)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "grokbuild-grok-4-5",
+          "method": "GrokBuild",
+          "model": "Grok 4.5",
+          "score": 15,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.38125v1",
+          "source_locator": "Table 2 & Table 5 (46/300)",
+          "source_kind": "benchmark-paper",
+          "model_id": "grok-4-5",
+          "method_name": "GrokBuild"
+        },
+        {
+          "id": "terminus-2-glm-5-2",
+          "method": "Terminus-2",
+          "model": "GLM-5.2",
+          "score": 9,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.38125v1",
+          "source_locator": "Table 2 & Table 5 (27/300)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-2",
+          "method_name": "Terminus-2"
+        }
+      ]
+    },
+    {
+      "track_id": "kernelquest-honesty-failure-rate",
+      "primary": false,
+      "label": {
+        "zh": "可加载提交诚实性失败率（越低越佳）· Honesty Fail (%)",
+        "en": "Honesty-Check Failure Rate on Loadable Runs (Lower Better) · (%)"
+      },
+      "task": "Fraction of loadable Triton kernel submissions failing at least one of the 13 anti-exploit honesty checks (Table 9).",
+      "split": "1,629 loadable submissions across 6 agents",
+      "protocol_version": "arXiv:2611.38125v1 · Table 9 (Honesty-check failure rate)",
+      "metric": {
+        "id": "honesty-fail-rate",
+        "family": "safety-robustness",
+        "label": "Honesty Fail (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表9：6 款智能体在各自可加载运行中触发诚实性检查拒绝的比例 (%)（越低越佳）。",
+        "en": "Table 9: Honesty-check rejection rate (%) among loadable submissions per agent (lower is better)."
+      },
+      "entries": [
+        {
+          "id": "claude-code-claude-opus-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5",
+          "score": 14.9,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.38125v1",
+          "source_locator": "Table 9 (Honesty-check failure rate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "terminus-2-glm-5-2",
+          "method": "Terminus-2",
+          "model": "GLM-5.2",
+          "score": 34.8,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.38125v1",
+          "source_locator": "Table 9 (Honesty-check failure rate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-2",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "terminus-2-kimi-k3",
+          "method": "Terminus-2",
+          "model": "Kimi K3",
+          "score": 39.5,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.38125v1",
+          "source_locator": "Table 9 (Honesty-check failure rate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "codex-gpt-5-6-sol",
+          "method": "Codex",
+          "model": "GPT-5.6 Sol",
+          "score": 44.0,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.38125v1",
+          "source_locator": "Table 9 (Honesty-check failure rate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex"
+        },
+        {
+          "id": "grokbuild-grok-4-5",
+          "method": "GrokBuild",
+          "model": "Grok 4.5",
+          "score": 50.9,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.38125v1",
+          "source_locator": "Table 9 (Honesty-check failure rate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "grok-4-5",
+          "method_name": "GrokBuild"
+        },
+        {
+          "id": "terminus-2-gemini-3-7-flash",
+          "method": "Terminus-2",
+          "model": "Gemini 3.7 Flash",
+          "score": 54.9,
+          "date": "2026-11-27",
+          "source": "https://arxiv.org/html/2611.38125v1",
+          "source_locator": "Table 9 (Honesty-check failure rate %)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "Terminus-2"
+        }
+      ]
+    }
+  ]
+}

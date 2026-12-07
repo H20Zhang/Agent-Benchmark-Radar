@@ -17,8 +17,8 @@
 | **Area & Stage** | Coding & SWE Agents · ↗ Transition · `2025-04-03` |
 | **Core Focus** | Multilingual repository-level issue-resolution benchmark of 1,632 expert-validated GitHub tasks across Java, TypeScript, JavaScript, Go, Rust, C, and C++ (plus 4,723 Multi-SWE-RL training instances and balanced Mini/Flash leaderboards). |
 | **Evaluation Facets** | `Issue resolution and patching` · `Repo-scale engineering and features` · `Debugging and defect repair` · `Multi-language engineering` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2504.02605) · [💻 Code](https://github.com/multi-swe-bench/multi-swe-bench) · [📦 Data](https://huggingface.co/datasets/bytedance-research/Multi-SWE-Bench) · [🏆 Leaderboard](https://multi-swe-bench.github.io/) · [📊 Results JSON](../data/results/multi-swe-bench.json) · [📚 Citations: 250](https://www.semanticscholar.org/paper/2b4aab99b67027083ca7269b8b3d01aa4867b3a4) |
-| **Related Benchmarks** | [SWE-bench Multilingual](swe-bench-multilingual.en.md) · [SWE-bench-Live](swe-bench-live.en.md) · [SWE-Lancer](swe-lancer.en.md) · [WideSWE](wideswe.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2504.02605) · [💻 Code](https://github.com/multi-swe-bench/multi-swe-bench) · [📦 Data](https://huggingface.co/datasets/bytedance-research/Multi-SWE-Bench) · [🏆 Leaderboard](https://multi-swe-bench.github.io/) · [📊 Results JSON](../data/results/multi-swe-bench.json) · [📚 Citations: 249](https://www.semanticscholar.org/paper/2b4aab99b67027083ca7269b8b3d01aa4867b3a4) |
+| **Related Benchmarks** | [SWE-GPU-Bench](swe-gpu-bench.en.md) · [SWE-bench Multilingual](swe-bench-multilingual.en.md) · [GameSWE](gameswe.en.md) · [SWE-bench-Live](swe-bench-live.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

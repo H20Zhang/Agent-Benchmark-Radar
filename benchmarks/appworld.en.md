@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🏛️ Foundation · `2024-07-26` |
 | **Core Focus** | Evaluates interactive coding and multi-API tool agents in a self-contained execution engine of 9 everyday apps, 457 APIs, and ~100 simulated users across 750 tasks (Test-Normal & unseen-app Test-Challenge), graded via programmatic database unit tests (TGC/SGC). |
 | **Evaluation Facets** | `Function and API calling` · `Workplace automation` · `Multi-step API composition` · `Databases and tables` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2407.18901) · [💻 Code](https://github.com/stonybrooknlp/appworld) · [🌐 Project](https://appworld.dev/appworld) · [🏆 Leaderboard](https://appworld.dev/appworld/leaderboard) · [📊 Results JSON](../data/results/appworld.json) · [📚 Citations: 599](https://www.semanticscholar.org/paper/19430ba54cc873dc5061bb53601fc576486d5a3c) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2407.18901) · [💻 Code](https://github.com/stonybrooknlp/appworld) · [🌐 Project](https://appworld.dev/appworld) · [🏆 Leaderboard](https://appworld.dev/appworld/leaderboard) · [📊 Results JSON](../data/results/appworld.json) · [📚 Citations: 601](https://www.semanticscholar.org/paper/19430ba54cc873dc5061bb53601fc576486d5a3c) |
 | **Related Benchmarks** | [MCP-Universe](mcp-universe.en.md) · [MCP-Bench](mcp-bench.en.md) · [BFCL (Berkeley Function Calling Leaderboard)](bfcl.en.md) · [DynamicMCPBench](dynamicmcpbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · ↗ Transition · `2025-01-17` |
 | **Core Focus** | Benchmarks multi-step constrained function calling under 128K long contexts across 1,000 real-API samples in 5 travel-booking domains (Hotels, Flights, Car Rental, Attraction, Cross-domain), requiring parameter value reasoning, long opaque-token extraction, and ComplexEval automatic evaluation. |
 | **Evaluation Facets** | `Function and API calling` · `Multi-step API composition` · `Documents and corpora` · `Web and live search` · `Answer quality` · `Execution success` · `Trajectory quality` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2501.10132) · [💻 Code](https://github.com/THUDM/ComplexFuncBench) · [📊 Results JSON](../data/results/complexfuncbench.json) · [📚 Citations: 84](https://openalex.org/W4406604156) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2501.10132) · [💻 Code](https://github.com/THUDM/ComplexFuncBench) · [📊 Results JSON](../data/results/complexfuncbench.json) · [📚 Citations: 67](https://www.semanticscholar.org/paper/3898d9cd946fd5bbc4ee50ce2a71834d9e2663fd) |
 | **Related Benchmarks** | [MCP-Bench](mcp-bench.en.md) · [MCP-Atlas](mcp-atlas.en.md) · [ToolBench (ToolLLM)](toolbench.en.md) · [DynamicMCPBench](dynamicmcpbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

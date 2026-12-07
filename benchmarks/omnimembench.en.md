@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-11-30` |
 | **Core Focus** | Evaluates long-term omni-modal agent memory across interleaved text, image, audio, and video dialogues with fixed-evidence 128K–1M scaling and content-based retrieval diagnostics (Clue Coverage & Entry Relevance). |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Multimodal memory` · `Conversation and long histories` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Retrieval quality` · `Efficiency and cost` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.41580v1) · [💻 Code](https://github.com/jshmshijh/OmniMemBench) · [📦 Data](https://huggingface.co/datasets/jshmsjh/OmniMemBench) · [📊 Results JSON](../data/results/omnimembench.json) · [📚 Citations: 0](https://openalex.org/W7242018382) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.41580v1) · [💻 Code](https://github.com/jshmshijh/OmniMemBench) · [📦 Data](https://huggingface.co/datasets/jshmsjh/OmniMemBench) · [📊 Results JSON](../data/results/omnimembench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c5a8f9fc09c1a73a467b397e8d5a660ddafe0629) |
 | **Related Benchmarks** | [LongMemEval-V2](longmemeval-v2.en.md) · [AstroMemBench](astromembench.en.md) · [HEAMS](heams.en.md) · [MEMLENS](memlens.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

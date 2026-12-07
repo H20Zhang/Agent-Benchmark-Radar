@@ -1,8 +1,8 @@
 {
   "benchmark_id": "enterprisesim",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "paused",
   "next_sota_check_at": null,
   "extraction_source": "note-evidence",

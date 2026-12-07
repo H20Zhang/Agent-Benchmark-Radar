@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-11-12` |
 | **Core Focus** | Evaluates agent memory systems in deterministic embodied spacecraft tasks across 16 operational subchallenges, separating same-session execution from cross-session restart continuity. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Multimodal memory` · `Memory-driven action` · `Conversation and long histories` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.16590v1) · [💻 Code](https://github.com/flyingView/AstroMemBench-v1) · [📊 Results JSON](../data/results/astromembench.json) · [📚 Citations: 0](https://openalex.org/W7226023322) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.16590v1) · [💻 Code](https://github.com/flyingView/AstroMemBench-v1) · [📊 Results JSON](../data/results/astromembench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/fb02283a36bf8f3ab8f17b39843146e7e6cdf1b7) |
 | **Related Benchmarks** | [R²-MobileMemory](r2-mobilememory.en.md) · [RoboLiveMem](robolivemem.en.md) · [MEMLENS](memlens.en.md) · [LongMemEval-V2](longmemeval-v2.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

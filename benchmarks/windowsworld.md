@@ -18,7 +18,7 @@
 | **核心考察** | 面向真实职业跨应用工作流的 Windows 桌面过程感知基准，覆盖 17 款生产力软件、16 类职业画像与 181 项 L1–L4 任务（77.9% 跨应用），以平均每题 4.97 个中间检查点定位早期失效与不可行任务幻觉。 |
 | **评测维度** | `桌面操作系统操控` · `跨应用工作流` · `环境状态核验` · `长程多步界面规划` · `文档与语料库` · `代码与研究仓库` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `轨迹质量` · `效率与成本` · `可执行验证` · `LLM Judge` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2604.27776v1) · [💻 代码](https://github.com/HITsz-TMG/WindowsWorld) · [📊 结构化结果 JSON](../data/results/windowsworld.json) · [📚 引用 9](https://www.semanticscholar.org/paper/1b4ceeae1abfbb14c2f68321389980fca7667e91) |
-| **相关评测** | [OSWorld 2.0](osworld-2.md) · [MacAgentBench](macagentbench.md) · [MyPCBench](mypcbench.md) · [OS-Marathon](os-marathon.md) |
+| **相关评测** | [OSWorld 2.0](osworld-2.md) · [MacAgentBench](macagentbench.md) · [MyPCBench](mypcbench.md) · [ShellOrScreen](shellorscreen.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

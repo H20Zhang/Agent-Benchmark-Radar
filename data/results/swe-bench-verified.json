@@ -1,10 +1,10 @@
 {
   "benchmark_id": "swe-bench-verified",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-19",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "swebench-official-leaderboards-json",
   "comparability_notes": {
     "zh": "严格按 swebench.com/verified.html 官方规范拆分轨道：主轨道仅收录统一 mini-SWE-agent v2.0.0（单次尝试、工具调用）的 Bash Only 赛道以保证模型间严格可比；开放定制智能体赛道（Verified Full Systems，最高 79.2%）与 2024-08 OpenAI 首版 GPT-4o 基线分别保留在独立辅助轨道。",

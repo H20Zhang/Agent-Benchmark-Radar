@@ -1,10 +1,10 @@
 {
   "benchmark_id": "windowsagentarena",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-19",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "主轨道 verbatim 提取自 WindowsAgentArena（ICML 2025）表 4 全部 154 题受控 Navi 消融（UIA 树 × 视觉解析器 × 4 模型）；无 UIA 纯视觉解析轨道单独列于次级轨道以维持模态可比性。",

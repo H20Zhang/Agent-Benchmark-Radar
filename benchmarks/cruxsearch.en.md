@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-12-01` |
 | **Core Focus** | Evaluates Reasoning-in-the-Loop multimodal agentic web search across 223 expert-verified tasks in four reasoning-driven families (Correction, Reduction, Clue Unification, X-View Closure). |
 | **Evaluation Facets** | `Reasoning-intensive retrieval` · `Iterative agentic search` · `Multimodal retrieval` · `Web and live search` · `Multimodal and GUI` · `Answer quality` · `Trajectory quality` · `Efficiency and cost` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.02042v2) · [💻 Code](https://github.com/cruxsearch/CruxSearch) · [📦 Data](https://huggingface.co/datasets/sunminhao/CruxSearch) · [📊 Results JSON](../data/results/cruxsearch.json) · [📚 Citations: 1](https://openalex.org/W7242172900) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.02042v2) · [💻 Code](https://github.com/cruxsearch/CruxSearch) · [📦 Data](https://huggingface.co/datasets/sunminhao/CruxSearch) · [📊 Results JSON](../data/results/cruxsearch.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/e38fad829b5b7870c7bf92bb497bc812c9b7e6bc) |
 | **Related Benchmarks** | [StreamDR](streamdr.en.md) · [MC-Search](mc-search.en.md) · [InSite-Bench](insite-bench.en.md) · [MERRIN](merrin.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

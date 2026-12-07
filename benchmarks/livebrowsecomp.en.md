@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-05-27†` |
 | **Core Focus** | Tests deep-search agents on human-authored questions whose answers depend on low-salience facts published shortly before benchmark construction. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Live and evolving corpora` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` · `Retrieval quality` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.28721) · [📦 Data](https://huggingface.co/datasets/Forival/LiveBrowseComp) · [📊 Results JSON](../data/results/livebrowsecomp.json) · [📚 Citations: 11](https://openalex.org/W7162685862) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.28721) · [📦 Data](https://huggingface.co/datasets/Forival/LiveBrowseComp) · [📊 Results JSON](../data/results/livebrowsecomp.json) · [📚 Citations: 10](https://www.semanticscholar.org/paper/53fe805d0553478978e6d1cfc71ca904258b27bc) |
 | **Related Benchmarks** | [LoHoSearch](lohosearch.en.md) · [BrowseComp](browsecomp.en.md) · [MERRIN](merrin.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -1,10 +1,10 @@
 {
   "benchmark_id": "agentdojo",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-07",
+  "sota_checked_at": "2026-12-07",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-19",
+  "next_sota_check_at": "2026-12-21",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {
     "zh": "主轨道直接提取自 ETH Zurich 官方 AgentDojo 排行榜（agentdojo.spylab.ai/results/，important_instructions 攻击、无防御设置下的 Utility under Attack %，2026-12-05 核验）；定向攻击成功率（Targeted ASR ↓）与 GPT-4o 五类防御消融分别独立建轨。",
