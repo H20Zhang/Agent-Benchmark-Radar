@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2025-08-28` |
 | **核心考察** | Accenture 发布的 28 服务器 / 250 工具跨领域 MCP 编排基准，以 104 项模糊高目标单/多服务器任务结合规则校验与乱序均值化 LLM 裁判评测规划与信息落地。 |
 | **评测维度** | `函数与 API 调用` · `MCP 与多工具编排` · `职场办公自动化` · `多步 API 组合编程` · `文档与语料库` · `网页与实时搜索` · `多源与异构数据` · `执行成功` · `轨迹质量` · `效率与成本` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2508.20453) · [💻 代码](https://github.com/Accenture/mcp-bench) · [📊 结构化结果 JSON](../data/results/mcp-bench.json) · [📚 引用 153](https://www.semanticscholar.org/paper/59fc74abfc134648270e1317d53ad7eb5f8205ba) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2508.20453) · [💻 代码](https://github.com/Accenture/mcp-bench) · [📊 结构化结果 JSON](../data/results/mcp-bench.json) · [📚 引用 154](https://www.semanticscholar.org/paper/59fc74abfc134648270e1317d53ad7eb5f8205ba) |
 | **相关评测** | [MCP-Universe](mcp-universe.md) · [DynamicMCPBench](dynamicmcpbench.md) · [MCP-Atlas](mcp-atlas.md) · [MS-Eval](ms-eval.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🏛️ 基石 (Foundation) · `2024-06-17` |
 | **核心考察** | 在零售（115 题）与航空（50 题）客服场景中以模拟用户多轮对话、严格领域政策与数据库终态核验评测智能体，并首创多次一致率指标 pass^k。 |
 | **评测维度** | `函数与 API 调用` · `业务规则与合规执行` · `多轮用户协同交互` · `企业业务流与 CRM` · `对话与长期历史` · `数据库与表格` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2406.12045) · [💻 代码](https://github.com/sierra-research/tau-bench) · [📊 结构化结果 JSON](../data/results/tau-bench.json) · [📚 引用 1,971](https://www.semanticscholar.org/paper/70aa016c1f68fd5c0261f26ad20017b8307650af) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2406.12045) · [💻 代码](https://github.com/sierra-research/tau-bench) · [📊 结构化结果 JSON](../data/results/tau-bench.json) · [📚 引用 1,973](https://www.semanticscholar.org/paper/70aa016c1f68fd5c0261f26ad20017b8307650af) |
 | **相关评测** | [CRM-Agent-Bench](crm-agent-bench.md) · [τ²-Bench](tau2-bench.md) · [τ-Knowledge](tau-knowledge.md) · [MultiVerse](multiverse.md) |
 <!-- BENCHMARK-CARD:END -->
 

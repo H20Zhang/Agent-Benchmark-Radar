@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2025-08-28` |
 | **Core Focus** | Evaluates 20 LLMs across 104 complex fuzzy-instruction tasks (56 single-server and 48 multi-server spanning 2–3 servers) connected to 28 live open-source MCP servers and 250 tools, combining rule-based schema/execution checks with prompt-shuffled o4-mini rubric judging. |
 | **Evaluation Facets** | `Function and API calling` · `MCP and multi-tool orchestration` · `Workplace automation` · `Multi-step API composition` · `Documents and corpora` · `Web and live search` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2508.20453) · [💻 Code](https://github.com/Accenture/mcp-bench) · [📊 Results JSON](../data/results/mcp-bench.json) · [📚 Citations: 153](https://www.semanticscholar.org/paper/59fc74abfc134648270e1317d53ad7eb5f8205ba) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2508.20453) · [💻 Code](https://github.com/Accenture/mcp-bench) · [📊 Results JSON](../data/results/mcp-bench.json) · [📚 Citations: 154](https://www.semanticscholar.org/paper/59fc74abfc134648270e1317d53ad7eb5f8205ba) |
 | **Related Benchmarks** | [MCP-Universe](mcp-universe.en.md) · [DynamicMCPBench](dynamicmcpbench.en.md) · [MCP-Atlas](mcp-atlas.en.md) · [MS-Eval](ms-eval.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · ↗ 过渡 (Transition) · `2024-06-22` |
 | **核心考察** | 覆盖 7 大领域 139 个 Python 标准/第三方库与 723 种函数调用的 1,140 道任务（含 148 题 Hard 子集），区分结构化补全（Complete）与自然语言指令（Instruct）评测实用代码组合能力。 |
 | **评测维度** | `代码生成与算法` · `代码与研究仓库` · `执行成功` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2406.15877) · [💻 代码](https://github.com/bigcode-project/bigcodebench) · [📦 数据](https://huggingface.co/datasets/bigcode/bigcodebench) · [🏆 榜单](https://bigcode-bench.github.io/) · [📊 结构化结果 JSON](../data/results/bigcodebench.json) · [📚 引用 823](https://www.semanticscholar.org/paper/f2e0b3d6a02dac33872f0a0b42affdcf454715cb) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2406.15877) · [💻 代码](https://github.com/bigcode-project/bigcodebench) · [📦 数据](https://huggingface.co/datasets/bigcode/bigcodebench) · [🏆 榜单](https://bigcode-bench.github.io/) · [📊 结构化结果 JSON](../data/results/bigcodebench.json) · [📚 引用 824](https://www.semanticscholar.org/paper/f2e0b3d6a02dac33872f0a0b42affdcf454715cb) |
 | **相关评测** | [LiveCodeBench](livecodebench.md) · [E2E-SWE](e2e-swe.md) · [FeatureBench](featurebench.md) · [KernelQuest](kernelquest.md) |
 <!-- BENCHMARK-CARD:END -->
 

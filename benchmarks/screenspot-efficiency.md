@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-11-30` |
 | **核心考察** | 基于 6 大平台、5 种界面语言、238 款应用真实录屏构建的 9,160 项 GUI 定位效率基准（5,149 常规 + 4,011 时敏），由 11 位人类专家逐题标定参考耗时并提出 H-GATE 精度—耗时联合指标，横跨 7 类 GPU 与 38 个开源模型系统揭示实时定位效率瓶颈。 |
 | **评测维度** | `桌面操作系统操控` · `网页交互执行` · `移动端 GUI 操控` · `视觉定位与元素识别` · `动态界面与安全鲁棒` · `多模态与 GUI` · `多源与异构数据` · `离线执行轨迹` · `执行成功` · `效率与成本` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.41659v1) · [💻 代码](https://github.com/DANG-ai/ScreenSpot-Efficiency-Code) · [📦 数据](https://huggingface.co/datasets/DDAI-D/ScreenSpot-Efficiency) · [🌐 项目](https://dang-ai.github.io/ScreenSpot-Efficiency) · [📊 结构化结果 JSON](../data/results/screenspot-efficiency.json) · [📚 引用 0](https://www.semanticscholar.org/paper/53e5fc279649269ec636d3204f29c8678922a8c5) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.41659v1) · [💻 代码](https://github.com/DANG-ai/ScreenSpot-Efficiency-Code) · [📦 数据](https://huggingface.co/datasets/DDAI-D/ScreenSpot-Efficiency) · [🌐 项目](https://dang-ai.github.io/ScreenSpot-Efficiency) · [📊 结构化结果 JSON](../data/results/screenspot-efficiency.json) · [📚 引用 0](https://www.semanticscholar.org/paper/dbe2ac36951587d9bc29565b5a8912d0b18d5665) |
 | **相关评测** | [ScreenSpot](screenspot.md) · [GlassGround](glassground.md) · [OSWorld 2.0](osworld-2.md) · [Online-Mind2Web](online-mind2web.md) |
 <!-- BENCHMARK-CARD:END -->
 

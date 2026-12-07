@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🏛️ 基石 (Foundation) · `2024-01-17` |
 | **核心考察** | 跨移动（iOS/Android）、桌面（macOS/Windows）与网页三端的基石级纯视觉 GUI 定位基准，包含 600+ 截图与 1,200+ 人工指令，将文本元素与图标/控件定位显式解耦评测。 |
 | **评测维度** | `桌面操作系统操控` · `网页交互执行` · `移动端 GUI 操控` · `视觉定位与元素识别` · `网页与实时搜索` · `多模态与 GUI` · `回答质量` · `执行成功` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2401.10935) · [💻 代码](https://github.com/njucckevin/SeeClick) · [📦 数据](https://huggingface.co/datasets/rootsautomation/ScreenSpot) · [📊 结构化结果 JSON](../data/results/screenspot.json) · [📚 引用 781](https://www.semanticscholar.org/paper/f9b39a6a7e40986b46f7796f3a805d70d7e3931a) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2401.10935) · [💻 代码](https://github.com/njucckevin/SeeClick) · [📦 数据](https://huggingface.co/datasets/rootsautomation/ScreenSpot) · [📊 结构化结果 JSON](../data/results/screenspot.json) · [📚 引用 782](https://www.semanticscholar.org/paper/f9b39a6a7e40986b46f7796f3a805d70d7e3931a) |
 | **相关评测** | [ScreenSpot-Efficiency](screenspot-efficiency.md) · [OS-Omni](os-omni.md) · [VisualWebArena](visualwebarena.md) · [OSWorld](osworld.md) |
 <!-- BENCHMARK-CARD:END -->
 

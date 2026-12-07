@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2025-05-29` |
 | **Core Focus** | Continuously updated, contamination-resistant repository issue-resolution benchmark powered by RepoLaunch—an automated agentic pipeline that builds instance-level Docker test environments—expanding from 1,319 post-2024 Python tasks (93 repos) to rolling Lite/Verified, 6 non-Python languages, and Windows. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Repo-scale engineering and features` · `Debugging and defect repair` · `Multi-language engineering` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2505.23419) · [💻 Code](https://github.com/microsoft/SWE-bench-Live) · [📦 Data](https://huggingface.co/datasets/SWE-bench-Live/SWE-bench-Live) · [🏆 Leaderboard](https://swe-bench-live.github.io/) · [📊 Results JSON](../data/results/swe-bench-live.json) · [📚 Citations: 115](https://www.semanticscholar.org/paper/ad6482acfc6678be76068a5476bf096b73c8bcb6) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2505.23419) · [💻 Code](https://github.com/microsoft/SWE-bench-Live) · [📦 Data](https://huggingface.co/datasets/SWE-bench-Live/SWE-bench-Live) · [🏆 Leaderboard](https://swe-bench-live.github.io/) · [📊 Results JSON](../data/results/swe-bench-live.json) · [📚 Citations: 116](https://www.semanticscholar.org/paper/ad6482acfc6678be76068a5476bf096b73c8bcb6) |
 | **Related Benchmarks** | [GameSWE](gameswe.en.md) · [SWE-bench Multilingual](swe-bench-multilingual.en.md) · [SWE-GPU-Bench](swe-gpu-bench.en.md) · [Multi-SWE-bench](multi-swe-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

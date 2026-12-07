@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2025-06-09` |
 | **Core Focus** | Generalizes τ-bench to dual-control Dec-POMDP environments where both agent and user execute tools over shared state (Telecom: 114 tasks sampled from 2,285 compositional tasks, 13 agent + 30 user tools), pairs audited Retail (115) & Airline (50) domains, and tracks live 2026 Standard 3-domain plus Banking Knowledge leaderboards. |
 | **Evaluation Facets** | `Function and API calling` · `Policy and rule compliance` · `Multi-turn user collaboration` · `Enterprise workflows and CRM` · `Multi-step API composition` · `Conversation and long histories` · `Documents and corpora` · `Databases and tables` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.07982) · [💻 Code](https://github.com/sierra-research/tau2-bench) · [🏆 Leaderboard](https://taubench.com/) · [📊 Results JSON](../data/results/tau2-bench.json) · [📚 Citations: 849](https://www.semanticscholar.org/paper/91c12fc38719eae97e812c6d59a37de5de288c75) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.07982) · [💻 Code](https://github.com/sierra-research/tau2-bench) · [🏆 Leaderboard](https://taubench.com/) · [📊 Results JSON](../data/results/tau2-bench.json) · [📚 Citations: 850](https://www.semanticscholar.org/paper/91c12fc38719eae97e812c6d59a37de5de288c75) |
 | **Related Benchmarks** | [τ-Knowledge](tau-knowledge.en.md) · [τ-bench](tau-bench.en.md) · [CRM-Agent-Bench](crm-agent-bench.en.md) · [MultiVerse](multiverse.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

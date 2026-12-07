@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🧩 先驱 (Precursor) · `2023-07-31` |
 | **核心考察** | 在 49 个类别的 16,464 个真实 RapidAPI 接口上评测大模型多工具检索、多步调用与决策树规划能力，采用 ToolEval 通过率与胜率打分。 |
 | **评测维度** | `函数与 API 调用` · `多步 API 组合编程` · `网页与实时搜索` · `多源与异构数据` · `回答质量` · `执行成功` · `轨迹质量` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2307.16789) · [💻 代码](https://github.com/OpenBMB/ToolBench) · [📊 结构化结果 JSON](../data/results/toolbench.json) · [📚 引用 2,769](https://www.semanticscholar.org/paper/0bfc804e31eecfd77f45e4ee7f4d629fffdcd628) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2307.16789) · [💻 代码](https://github.com/OpenBMB/ToolBench) · [📊 结构化结果 JSON](../data/results/toolbench.json) · [📚 引用 2,773](https://www.semanticscholar.org/paper/0bfc804e31eecfd77f45e4ee7f4d629fffdcd628) |
 | **相关评测** | [MCP-Atlas](mcp-atlas.md) · [ComplexFuncBench](complexfuncbench.md) · [MCP-Bench](mcp-bench.md) · [DynamicMCPBench](dynamicmcpbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

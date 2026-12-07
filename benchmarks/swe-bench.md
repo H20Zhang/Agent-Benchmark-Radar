@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🏛️ 基石 (Foundation) · `2023-10-10` |
 | **核心考察** | 从 12 个主流开源 Python 仓库提取 2,294 个真实 GitHub Issue 与 PR 补丁任务，通过 fail-to-pass 与 pass-to-pass 单元测试执行奠定仓库级软件工程评测基石。 |
 | **评测维度** | `Issue 修复与补丁` · `仓库级工程与特性` · `调试与缺陷修复` · `代码与研究仓库` · `执行成功` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2310.06770) · [💻 代码](https://github.com/SWE-bench/SWE-bench) · [📦 数据](https://huggingface.co/datasets/princeton-nlp/SWE-bench) · [🏆 榜单](https://www.swebench.com/) · [📊 结构化结果 JSON](../data/results/swe-bench.json) · [📚 引用 5,348](https://www.semanticscholar.org/paper/94a5f96308729e31c1ffbc0f0618db87795092fe) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2310.06770) · [💻 代码](https://github.com/SWE-bench/SWE-bench) · [📦 数据](https://huggingface.co/datasets/princeton-nlp/SWE-bench) · [🏆 榜单](https://www.swebench.com/) · [📊 结构化结果 JSON](../data/results/swe-bench.json) · [📚 引用 5,353](https://www.semanticscholar.org/paper/94a5f96308729e31c1ffbc0f0618db87795092fe) |
 | **相关评测** | [SWE-bench Multilingual](swe-bench-multilingual.md) · [SWE-bench Verified](swe-bench-verified.md) · [SWE-Lancer](swe-lancer.md) · [GameSWE](gameswe.md) |
 <!-- BENCHMARK-CARD:END -->
 

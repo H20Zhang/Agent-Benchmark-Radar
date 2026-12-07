@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · ↗ 过渡 (Transition) · `2025-04-03` |
 | **核心考察** | 覆盖 Java、TS、JS、Go、Rust、C、C++ 七门非 Python 语言的 1,632 道专家核验真实仓库 Issue 任务（附 Mini/Flash 榜单与 4,723 条 RL 数据），系统暴露跨语言泛化断崖。 |
 | **评测维度** | `Issue 修复与补丁` · `仓库级工程与特性` · `调试与缺陷修复` · `多语言代码工程` · `代码与研究仓库` · `执行成功` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2504.02605) · [💻 代码](https://github.com/multi-swe-bench/multi-swe-bench) · [📦 数据](https://huggingface.co/datasets/bytedance-research/Multi-SWE-Bench) · [🏆 榜单](https://multi-swe-bench.github.io/) · [📊 结构化结果 JSON](../data/results/multi-swe-bench.json) · [📚 引用 249](https://www.semanticscholar.org/paper/2b4aab99b67027083ca7269b8b3d01aa4867b3a4) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2504.02605) · [💻 代码](https://github.com/multi-swe-bench/multi-swe-bench) · [📦 数据](https://huggingface.co/datasets/bytedance-research/Multi-SWE-Bench) · [🏆 榜单](https://multi-swe-bench.github.io/) · [📊 结构化结果 JSON](../data/results/multi-swe-bench.json) · [📚 引用 250](https://www.semanticscholar.org/paper/2b4aab99b67027083ca7269b8b3d01aa4867b3a4) |
 | **相关评测** | [SWE-GPU-Bench](swe-gpu-bench.md) · [SWE-bench Multilingual](swe-bench-multilingual.md) · [GameSWE](gameswe.md) · [SWE-bench-Live](swe-bench-live.md) |
 <!-- BENCHMARK-CARD:END -->
 

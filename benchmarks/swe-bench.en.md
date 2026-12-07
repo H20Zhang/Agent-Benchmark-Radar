@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🏛️ Foundation · `2023-10-10` |
 | **Core Focus** | Repository-level software engineering benchmark of 2,294 real GitHub issues and resolving pull requests across 12 popular Python codebases, graded by applying generated git patches and running fail-to-pass and pass-to-pass unit tests. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Repo-scale engineering and features` · `Debugging and defect repair` · `Code and research workspaces` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2310.06770) · [💻 Code](https://github.com/SWE-bench/SWE-bench) · [📦 Data](https://huggingface.co/datasets/princeton-nlp/SWE-bench) · [🏆 Leaderboard](https://www.swebench.com/) · [📊 Results JSON](../data/results/swe-bench.json) · [📚 Citations: 5,348](https://www.semanticscholar.org/paper/94a5f96308729e31c1ffbc0f0618db87795092fe) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2310.06770) · [💻 Code](https://github.com/SWE-bench/SWE-bench) · [📦 Data](https://huggingface.co/datasets/princeton-nlp/SWE-bench) · [🏆 Leaderboard](https://www.swebench.com/) · [📊 Results JSON](../data/results/swe-bench.json) · [📚 Citations: 5,353](https://www.semanticscholar.org/paper/94a5f96308729e31c1ffbc0f0618db87795092fe) |
 | **Related Benchmarks** | [SWE-bench Multilingual](swe-bench-multilingual.en.md) · [SWE-bench Verified](swe-bench-verified.en.md) · [SWE-Lancer](swe-lancer.en.md) · [GameSWE](gameswe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

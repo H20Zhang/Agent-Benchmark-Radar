@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🏛️ Foundation · `2024-01-17` |
 | **Core Focus** | Foundational cross-platform GUI visual grounding benchmark spanning 600+ screenshots and 1,200+ instructions across Mobile (iOS/Android), Desktop (macOS/Windows), and Web, decomposing text vs. icon/widget localization. |
 | **Evaluation Facets** | `Desktop OS control` · `Web action execution` · `Mobile GUI control` · `Visual grounding and element localization` · `Web and live search` · `Multimodal and GUI` · `Answer quality` · `Execution success` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2401.10935) · [💻 Code](https://github.com/njucckevin/SeeClick) · [📦 Data](https://huggingface.co/datasets/rootsautomation/ScreenSpot) · [📊 Results JSON](../data/results/screenspot.json) · [📚 Citations: 781](https://www.semanticscholar.org/paper/f9b39a6a7e40986b46f7796f3a805d70d7e3931a) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2401.10935) · [💻 Code](https://github.com/njucckevin/SeeClick) · [📦 Data](https://huggingface.co/datasets/rootsautomation/ScreenSpot) · [📊 Results JSON](../data/results/screenspot.json) · [📚 Citations: 782](https://www.semanticscholar.org/paper/f9b39a6a7e40986b46f7796f3a805d70d7e3931a) |
 | **Related Benchmarks** | [ScreenSpot-Efficiency](screenspot-efficiency.en.md) · [OS-Omni](os-omni.en.md) · [VisualWebArena](visualwebarena.en.md) · [OSWorld](osworld.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

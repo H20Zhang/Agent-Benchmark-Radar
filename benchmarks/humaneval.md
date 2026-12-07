@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🧩 先驱 (Precursor) · `2021-07-07` |
 | **核心考察** | 通过 164 道手写 Python 单函数编程题、沙箱单元测试执行与无偏 pass@k 估计量，评测代码模型依据文档字符串生成功能正确代码的基础能力。 |
 | **评测维度** | `代码生成与算法` · `代码与研究仓库` · `执行成功` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2107.03374) · [💻 代码](https://github.com/openai/human-eval) · [🏆 榜单](https://evalplus.github.io/leaderboard.html) · [📊 结构化结果 JSON](../data/results/humaneval.json) · [📚 引用 13,251](https://www.semanticscholar.org/paper/acbdbf49f9bc3f151b93d9ca9a06009f4f6eb269) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2107.03374) · [💻 代码](https://github.com/openai/human-eval) · [🏆 榜单](https://evalplus.github.io/leaderboard.html) · [📊 结构化结果 JSON](../data/results/humaneval.json) · [📚 引用 13,262](https://www.semanticscholar.org/paper/acbdbf49f9bc3f151b93d9ca9a06009f4f6eb269) |
 | **相关评测** | [MBPP](mbpp.md) · [LiveCodeBench](livecodebench.md) · [E2E-SWE](e2e-swe.md) · [FeatureBench](featurebench.md) |
 <!-- BENCHMARK-CARD:END -->
 

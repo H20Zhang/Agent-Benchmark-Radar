@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · ↗ 过渡 (Transition) · `2024-01-25` |
 | **核心考察** | 在 15 个真实公开网站（Amazon、Booking、GitHub、Google Flights/Maps 等）上构建 643 项在线免登录多模态网页任务，开创实时互联网视觉标记浏览与 GPT-4V 轨迹自动评测范式。 |
 | **评测维度** | `网页交互执行` · `视觉定位与元素识别` · `动态界面与安全鲁棒` · `网页与实时搜索` · `多模态与 GUI` · `回答质量` · `执行成功` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2401.13919) · [💻 代码](https://github.com/MinorJerry/WebVoyager) · [📊 结构化结果 JSON](../data/results/webvoyager.json) · [📚 引用 573](https://www.semanticscholar.org/paper/19261c6ad20c6c1e5585a8afcb88196173cbc8a6) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2401.13919) · [💻 代码](https://github.com/MinorJerry/WebVoyager) · [📊 结构化结果 JSON](../data/results/webvoyager.json) · [📚 引用 574](https://www.semanticscholar.org/paper/19261c6ad20c6c1e5585a8afcb88196173cbc8a6) |
 | **相关评测** | [Online-Mind2Web](online-mind2web.md) · [ScreenSpot-Efficiency](screenspot-efficiency.md) · [IGG](igg.md) · [VisualWebArena](visualwebarena.md) |
 <!-- BENCHMARK-CARD:END -->
 

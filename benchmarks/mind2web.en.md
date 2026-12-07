@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🏛️ Foundation · `2023-06-09` |
 | **Core Focus** | First large-scale real-world generalist web agent dataset with 2,350 crowdsourced multi-step tasks across 137 real websites and 31 domains, introducing Cross-Task, Cross-Website, and Cross-Domain generalization splits. |
 | **Evaluation Facets** | `Web action execution` · `Visual grounding and element localization` · `Web and live search` · `Offline execution traces` · `Execution success` · `Trajectory quality` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2306.06070) · [💻 Code](https://github.com/OSU-NLP-Group/Mind2Web) · [📦 Data](https://huggingface.co/datasets/osunlp/Mind2Web) · [🌐 Project](https://osu-nlp-group.github.io/Mind2Web/) · [📊 Results JSON](../data/results/mind2web.json) · [📚 Citations: 1,753](https://www.semanticscholar.org/paper/58f8925a8b87054ad0635a6398a7fe24935b1604) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2306.06070) · [💻 Code](https://github.com/OSU-NLP-Group/Mind2Web) · [📦 Data](https://huggingface.co/datasets/osunlp/Mind2Web) · [🌐 Project](https://osu-nlp-group.github.io/Mind2Web/) · [📊 Results JSON](../data/results/mind2web.json) · [📚 Citations: 1,755](https://www.semanticscholar.org/paper/58f8925a8b87054ad0635a6398a7fe24935b1604) |
 | **Related Benchmarks** | [GUIOpsBench](guiopsbench.en.md) · [IGG](igg.en.md) · [ScreenSpot](screenspot.en.md) · [VisualWebArena](visualwebarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
