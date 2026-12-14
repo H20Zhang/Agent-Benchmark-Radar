@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · ↗ Transition · `2025-04-04` |
 | **Core Focus** | High-resolution professional desktop GUI grounding benchmark spanning 23 specialized applications (VS Code, PyCharm, Photoshop, Blender, AutoCAD, SolidWorks, MATLAB, Vivado, etc.) and 3 OSes across 6 categories, exposing extreme icon-localization difficulty. |
 | **Evaluation Facets** | `Desktop OS control` · `Visual grounding and element localization` · `Code and research workspaces` · `Multimodal and GUI` · `Answer quality` · `Execution success` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2504.07981) · [💻 Code](https://github.com/likaixin2000/ScreenSpot-Pro-GUI-Grounding) · [📦 Data](https://huggingface.co/datasets/likaixin/ScreenSpot-Pro) · [🏆 Leaderboard](https://gui-agent.github.io/grounding-leaderboard/) · [📊 Results JSON](../data/results/screenspot-pro.json) · [📚 Citations: 363](https://www.semanticscholar.org/paper/df7b286e53d66c6881966b5e6904f7fa5e6d774b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2504.07981) · [💻 Code](https://github.com/likaixin2000/ScreenSpot-Pro-GUI-Grounding) · [📦 Data](https://huggingface.co/datasets/likaixin/ScreenSpot-Pro) · [🏆 Leaderboard](https://gui-agent.github.io/grounding-leaderboard/) · [📊 Results JSON](../data/results/screenspot-pro.json) · [📚 Citations: 364](https://www.semanticscholar.org/paper/df7b286e53d66c6881966b5e6904f7fa5e6d774b) |
 | **Related Benchmarks** | [OSWorld](osworld.en.md) · [ScreenSpot](screenspot.en.md) · [OSWorld-Verified](osworld-verified.en.md) · [TerminalWorld Multimodal](terminalworld-multimodal.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

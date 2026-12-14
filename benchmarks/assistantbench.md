@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · ↗ 过渡 (Transition) · `2024-07-22` |
 | **核心考察** | 用 214 项覆盖 258 个真实网站、需人工耗时数分钟的跨站点综合查询任务（33 验证 + 181 隐藏测试）与自动类型化评分器评测网页与工具助手。 |
 | **评测维度** | `函数与 API 调用` · `职场办公自动化` · `网页与实时搜索` · `多源与异构数据` · `回答质量` · `执行成功` · `效率与成本` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2407.15711) · [💻 代码](https://github.com/oriyor/assistantbench) · [📦 数据](https://huggingface.co/datasets/AssistantBench/AssistantBench) · [🌐 项目](https://assistantbench.github.io/) · [🏆 榜单](https://huggingface.co/spaces/AssistantBench/leaderboard) · [📊 结构化结果 JSON](../data/results/assistantbench.json) · [📚 引用 210](https://www.semanticscholar.org/paper/2026c795a2c0ea07d860bc01843c01f02ed16faf) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2407.15711) · [💻 代码](https://github.com/oriyor/assistantbench) · [📦 数据](https://huggingface.co/datasets/AssistantBench/AssistantBench) · [🌐 项目](https://assistantbench.github.io/) · [🏆 榜单](https://huggingface.co/spaces/AssistantBench/leaderboard) · [📊 结构化结果 JSON](../data/results/assistantbench.json) · [📚 引用 211](https://www.semanticscholar.org/paper/2026c795a2c0ea07d860bc01843c01f02ed16faf) |
 | **相关评测** | [GAIA](gaia.md) · [MCP-Universe](mcp-universe.md) · [MCP-Bench](mcp-bench.md) · [AppWorld](appworld.md) |
 <!-- BENCHMARK-CARD:END -->
 

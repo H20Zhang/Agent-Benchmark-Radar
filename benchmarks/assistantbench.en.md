@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · ↗ Transition · `2024-07-22` |
 | **Core Focus** | Evaluates web and search-tool agents on 214 realistic, time-consuming open-web tasks (33 public validation + 181 hidden-answer test) spanning 258+ websites and 525+ pages with structured string/number/JSON automatic scoring. |
 | **Evaluation Facets** | `Function and API calling` · `Workplace automation` · `Web and live search` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2407.15711) · [💻 Code](https://github.com/oriyor/assistantbench) · [📦 Data](https://huggingface.co/datasets/AssistantBench/AssistantBench) · [🌐 Project](https://assistantbench.github.io/) · [🏆 Leaderboard](https://huggingface.co/spaces/AssistantBench/leaderboard) · [📊 Results JSON](../data/results/assistantbench.json) · [📚 Citations: 210](https://www.semanticscholar.org/paper/2026c795a2c0ea07d860bc01843c01f02ed16faf) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2407.15711) · [💻 Code](https://github.com/oriyor/assistantbench) · [📦 Data](https://huggingface.co/datasets/AssistantBench/AssistantBench) · [🌐 Project](https://assistantbench.github.io/) · [🏆 Leaderboard](https://huggingface.co/spaces/AssistantBench/leaderboard) · [📊 Results JSON](../data/results/assistantbench.json) · [📚 Citations: 211](https://www.semanticscholar.org/paper/2026c795a2c0ea07d860bc01843c01f02ed16faf) |
 | **Related Benchmarks** | [GAIA](gaia.en.md) · [MCP-Universe](mcp-universe.en.md) · [MCP-Bench](mcp-bench.en.md) · [AppWorld](appworld.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

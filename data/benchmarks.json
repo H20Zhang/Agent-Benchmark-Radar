@@ -38,7 +38,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 1283,
+      "count": 1284,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -126,7 +126,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 1079,
+      "count": 1082,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -272,7 +272,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 368,
+      "count": 369,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -868,7 +868,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 6390,
+      "count": 6398,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -1008,7 +1008,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 2437,
+      "count": 2439,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -1089,7 +1089,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 386,
+      "count": 387,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -1234,7 +1234,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 177,
+      "count": 178,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -1304,7 +1304,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 757,
+      "count": 758,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -1762,7 +1762,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 1777,
+      "count": 1778,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -1835,7 +1835,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 2525,
+      "count": 2530,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -1979,7 +1979,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 1493,
+      "count": 1497,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -2057,7 +2057,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 435,
+      "count": 437,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -2305,7 +2305,7 @@
     },
     "last_verified": "2026-09-23",
     "citations": {
-      "count": 24,
+      "count": 25,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -2722,7 +2722,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 70,
+      "count": 71,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -3248,7 +3248,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 259,
+      "count": 260,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -3407,7 +3407,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 521,
+      "count": 525,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -3631,7 +3631,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 26,
+      "count": 27,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -3710,12 +3710,12 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 7,
-      "source": "openalex",
+      "count": 4,
+      "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
-      "paper_id": "W7166817630",
-      "url": "https://openalex.org/W7166817630"
+      "paper_id": "86a759efe844ee45c11a69226b1478fee2bf1238",
+      "url": "https://www.semanticscholar.org/paper/86a759efe844ee45c11a69226b1478fee2bf1238"
     },
     "first_public_at": null,
     "publication_at": null,
@@ -4838,7 +4838,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 63,
+      "count": 64,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -6195,7 +6195,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 7,
+      "count": 8,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -10141,7 +10141,7 @@
       }
     ],
     "citations": {
-      "count": 702,
+      "count": 707,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -10669,7 +10669,7 @@
     },
     "last_verified": "2026-09-05",
     "citations": {
-      "count": 9,
+      "count": 10,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -15924,7 +15924,7 @@
       "swe-bench"
     ],
     "citations": {
-      "count": 13407,
+      "count": 13422,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -16019,7 +16019,7 @@
       "swe-bench"
     ],
     "citations": {
-      "count": 5342,
+      "count": 5350,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -16118,7 +16118,7 @@
       "swe-bench-pro"
     ],
     "citations": {
-      "count": 5484,
+      "count": 5496,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -16217,7 +16217,7 @@
       "aider-polyglot"
     ],
     "citations": {
-      "count": 2831,
+      "count": 2836,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -16313,7 +16313,7 @@
       "commit0"
     ],
     "citations": {
-      "count": 835,
+      "count": 838,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -17113,7 +17113,7 @@
       "commit0"
     ],
     "citations": {
-      "count": 888,
+      "count": 891,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -17314,7 +17314,7 @@
       "multi-swe-bench"
     ],
     "citations": {
-      "count": 443,
+      "count": 444,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -17709,7 +17709,7 @@
       "featurebench"
     ],
     "citations": {
-      "count": 52,
+      "count": 53,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -17910,7 +17910,7 @@
       "mergeready-bench"
     ],
     "citations": {
-      "count": 23,
+      "count": 24,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -18110,7 +18110,7 @@
       "long-horizon-terminal-bench"
     ],
     "citations": {
-      "count": 12,
+      "count": 13,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -18208,7 +18208,7 @@
       "mergeready-bench"
     ],
     "citations": {
-      "count": 6,
+      "count": 7,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -19112,7 +19112,7 @@
       "webvoyager"
     ],
     "citations": {
-      "count": 1778,
+      "count": 1780,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -19218,7 +19218,7 @@
       "workarena"
     ],
     "citations": {
-      "count": 2749,
+      "count": 2755,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -19319,7 +19319,7 @@
       "visualwebarena"
     ],
     "citations": {
-      "count": 795,
+      "count": 797,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -19525,7 +19525,7 @@
       "mind2web"
     ],
     "citations": {
-      "count": 578,
+      "count": 579,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -19627,7 +19627,7 @@
       "osworld"
     ],
     "citations": {
-      "count": 499,
+      "count": 501,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -19734,7 +19734,7 @@
       "webarena"
     ],
     "citations": {
-      "count": 1706,
+      "count": 1712,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -19835,7 +19835,7 @@
       "memgui-bench"
     ],
     "citations": {
-      "count": 594,
+      "count": 595,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -20034,7 +20034,7 @@
       "screenspot"
     ],
     "citations": {
-      "count": 230,
+      "count": 231,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -20138,7 +20138,7 @@
       "online-mind2web"
     ],
     "citations": {
-      "count": 137,
+      "count": 139,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -20448,7 +20448,7 @@
       "windowsagentarena"
     ],
     "citations": {
-      "count": 363,
+      "count": 364,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -20675,7 +20675,7 @@
       "os-marathon"
     ],
     "citations": {
-      "count": 83,
+      "count": 84,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -21973,7 +21973,7 @@
       "osworld-2"
     ],
     "citations": {
-      "count": 2,
+      "count": 3,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -22398,7 +22398,7 @@
       "toolsandbox"
     ],
     "citations": {
-      "count": 2826,
+      "count": 2829,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -22817,7 +22817,7 @@
       "bfcl"
     ],
     "citations": {
-      "count": 2050,
+      "count": 2059,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -23025,7 +23025,7 @@
       "appworld"
     ],
     "citations": {
-      "count": 210,
+      "count": 211,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -23131,7 +23131,7 @@
       "mcp-universe"
     ],
     "citations": {
-      "count": 624,
+      "count": 626,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -23234,7 +23234,7 @@
       "appworld"
     ],
     "citations": {
-      "count": 462,
+      "count": 464,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -23338,7 +23338,7 @@
       "tau-bench"
     ],
     "citations": {
-      "count": 109,
+      "count": 110,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -23654,7 +23654,7 @@
       "theagentcompany"
     ],
     "citations": {
-      "count": 82,
+      "count": 83,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -23760,7 +23760,7 @@
       "bfcl"
     ],
     "citations": {
-      "count": 884,
+      "count": 889,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -26773,7 +26773,7 @@
       "recurscibench"
     ],
     "citations": {
-      "count": 3,
+      "count": 4,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -30763,7 +30763,7 @@
       "ai4ai-bench"
     ],
     "citations": {
-      "count": 6,
+      "count": 7,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
@@ -30962,7 +30962,7 @@
       "mlagentbench"
     ],
     "citations": {
-      "count": 0,
+      "count": 1,
       "source": "semantic-scholar",
       "updated_at": "2026-12-14",
       "status": "ok",
