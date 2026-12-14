@@ -1,32 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="295" viewBox="0 0 1200 295" role="img" aria-labelledby="taxonomy-matrix-en-dark-title taxonomy-matrix-en-dark-desc">
   <title id="taxonomy-matrix-en-dark-title">Domain by Evaluator Heatmap and Evaluation Environment Distribution</title>
-  <desc id="taxonomy-matrix-en-dark-desc">Domain by evaluator heatmap across 257 tagged benchmarks, paired with the distribution across 8 evaluation environments.</desc>
+  <desc id="taxonomy-matrix-en-dark-desc">Domain by evaluator heatmap across 300 tagged benchmarks, paired with the distribution across 8 evaluation environments.</desc>
   <defs>
     <clipPath id="taxonomy-matrix-en-dark-env-0"><rect x="238" y="56" width="252" height="12" rx="4"/></clipPath>
-    <clipPath id="taxonomy-matrix-en-dark-env-1"><rect x="238" y="84" width="143" height="12" rx="4"/></clipPath>
-    <clipPath id="taxonomy-matrix-en-dark-env-2"><rect x="238" y="112" width="139" height="12" rx="4"/></clipPath>
-    <clipPath id="taxonomy-matrix-en-dark-env-3"><rect x="238" y="140" width="129" height="12" rx="4"/></clipPath>
+    <clipPath id="taxonomy-matrix-en-dark-env-1"><rect x="238" y="84" width="153" height="12" rx="4"/></clipPath>
+    <clipPath id="taxonomy-matrix-en-dark-env-2"><rect x="238" y="112" width="131" height="12" rx="4"/></clipPath>
+    <clipPath id="taxonomy-matrix-en-dark-env-3"><rect x="238" y="140" width="130" height="12" rx="4"/></clipPath>
     <clipPath id="taxonomy-matrix-en-dark-env-4"><rect x="238" y="168" width="125" height="12" rx="4"/></clipPath>
-    <clipPath id="taxonomy-matrix-en-dark-env-5"><rect x="238" y="196" width="122" height="12" rx="4"/></clipPath>
-    <clipPath id="taxonomy-matrix-en-dark-env-6"><rect x="238" y="224" width="90" height="12" rx="4"/></clipPath>
-    <clipPath id="taxonomy-matrix-en-dark-env-7"><rect x="238" y="252" width="18" height="12" rx="4"/></clipPath>
+    <clipPath id="taxonomy-matrix-en-dark-env-5"><rect x="238" y="196" width="119" height="12" rx="4"/></clipPath>
+    <clipPath id="taxonomy-matrix-en-dark-env-6"><rect x="238" y="224" width="92" height="12" rx="4"/></clipPath>
+    <clipPath id="taxonomy-matrix-en-dark-env-7"><rect x="238" y="252" width="29" height="12" rx="4"/></clipPath>
   </defs>
 
   <!-- Left Panel: Domain x Evaluator Heatmap -->
   <g transform="translate(0, 4)">
     <rect x="0.5" y="0.5" width="629" height="286" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
     <text x="22" y="28" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" letter-spacing="0.3">DOMAIN × EVALUATOR MATRIX</text>
-    <text x="608" y="28" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="end">257/316 tagged</text>
+    <text x="608" y="28" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="end">300/359 tagged</text>
     <line x1="22" y1="40" x2="608" y2="40" stroke="#21262D" stroke-width="1"/>
 
       <text x="223.5" y="61" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700" text-anchor="middle">Deterministic</text>
-      <text x="223.5" y="75" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="500" text-anchor="middle">n=151</text>
+      <text x="223.5" y="75" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="500" text-anchor="middle">n=188</text>
       <text x="334.5" y="61" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700" text-anchor="middle">Executable</text>
-      <text x="334.5" y="75" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="500" text-anchor="middle">n=155</text>
+      <text x="334.5" y="75" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="500" text-anchor="middle">n=185</text>
       <text x="445.5" y="61" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700" text-anchor="middle">LLM Judge</text>
-      <text x="445.5" y="75" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="500" text-anchor="middle">n=84</text>
+      <text x="445.5" y="75" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="500" text-anchor="middle">n=100</text>
       <text x="556.5" y="61" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700" text-anchor="middle">Human</text>
-      <text x="556.5" y="75" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="500" text-anchor="middle">n=45</text>
+      <text x="556.5" y="75" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="500" text-anchor="middle">n=50</text>
 
       <g>
         <rect x="22" y="85" width="3.5" height="19" rx="1.75" fill="#818CF8"/>
@@ -34,23 +34,23 @@
 
         <g transform="translate(172, 82)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#818CF8" fill-opacity="0.7" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">30 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(63%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#818CF8" fill-opacity="0.67" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">35 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(64%)</tspan></text>
         </g>
         <g transform="translate(283, 82)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#818CF8" fill-opacity="0.37" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">14 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(29%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#818CF8" fill-opacity="0.35" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">16 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(29%)</tspan></text>
         </g>
         <g transform="translate(394, 82)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#818CF8" fill-opacity="0.43" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">17 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(35%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#818CF8" fill-opacity="0.41" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">20 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(36%)</tspan></text>
         </g>
         <g transform="translate(505, 82)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#818CF8" fill-opacity="0.16" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">4 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(8%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#818CF8" fill-opacity="0.15" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">4 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(7%)</tspan></text>
         </g>
       </g>
       <g>
@@ -59,23 +59,23 @@
 
         <g transform="translate(172, 112)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#2DD4BF" fill-opacity="0.75" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">32 <tspan fill="#334155" font-size="9.5" font-weight="500">(70%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#2DD4BF" fill-opacity="0.65" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">34 <tspan fill="#334155" font-size="9.5" font-weight="500">(69%)</tspan></text>
         </g>
         <g transform="translate(283, 112)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#2DD4BF" fill-opacity="0.16" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">4 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(9%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#2DD4BF" fill-opacity="0.15" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">4 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(8%)</tspan></text>
         </g>
         <g transform="translate(394, 112)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#2DD4BF" fill-opacity="0.56" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">23 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(50%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#2DD4BF" fill-opacity="0.5" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">25 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(51%)</tspan></text>
         </g>
         <g transform="translate(505, 112)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#2DD4BF" fill-opacity="0.43" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">17 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(37%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#2DD4BF" fill-opacity="0.38" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">18 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(37%)</tspan></text>
         </g>
       </g>
       <g>
@@ -84,23 +84,23 @@
 
         <g transform="translate(172, 142)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#FBBF24" fill-opacity="0.45" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">18 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(41%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#FBBF24" fill-opacity="0.55" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">28 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(52%)</tspan></text>
         </g>
         <g transform="translate(283, 142)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#FBBF24" fill-opacity="0.83" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">36 <tspan fill="#334155" font-size="9.5" font-weight="500">(82%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#FBBF24" fill-opacity="0.85" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">46 <tspan fill="#334155" font-size="9.5" font-weight="500">(85%)</tspan></text>
         </g>
         <g transform="translate(394, 142)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#FBBF24" fill-opacity="0.27" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">9 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(20%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#FBBF24" fill-opacity="0.25" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">10 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(19%)</tspan></text>
         </g>
         <g transform="translate(505, 142)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#FBBF24" fill-opacity="0.25" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">8 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(18%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#FBBF24" fill-opacity="0.23" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">9 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(17%)</tspan></text>
         </g>
       </g>
       <g>
@@ -109,23 +109,23 @@
 
         <g transform="translate(172, 172)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">4 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(10%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#60A5FA" fill-opacity="0.25" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">10 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(22%)</tspan></text>
         </g>
         <g transform="translate(283, 172)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#60A5FA" fill-opacity="0.85" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">37 <tspan fill="#334155" font-size="9.5" font-weight="500">(93%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#60A5FA" fill-opacity="0.78" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">42 <tspan fill="#334155" font-size="9.5" font-weight="500">(91%)</tspan></text>
         </g>
         <g transform="translate(394, 172)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#60A5FA" fill-opacity="0.25" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">8 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(20%)</tspan></text>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">10 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(22%)</tspan></text>
         </g>
         <g transform="translate(505, 172)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#60A5FA" fill-opacity="0.06" stroke="#60A5FA" stroke-opacity="0.14" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">0 <tspan fill="#8B949E" font-size="9.5" font-weight="500">(0%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#60A5FA" fill-opacity="0.1" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">1 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(2%)</tspan></text>
         </g>
       </g>
       <g>
@@ -134,23 +134,23 @@
 
         <g transform="translate(172, 202)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#F472B6" fill-opacity="0.75" stroke="#F472B6" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">32 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(80%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#F472B6" fill-opacity="0.72" stroke="#F472B6" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">38 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(83%)</tspan></text>
         </g>
         <g transform="translate(283, 202)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#F472B6" fill-opacity="0.68" stroke="#F472B6" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">29 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(73%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#F472B6" fill-opacity="0.65" stroke="#F472B6" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">34 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(74%)</tspan></text>
         </g>
         <g transform="translate(394, 202)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#F472B6" fill-opacity="0.33" stroke="#F472B6" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">12 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(30%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#F472B6" fill-opacity="0.31" stroke="#F472B6" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">14 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(30%)</tspan></text>
         </g>
         <g transform="translate(505, 202)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#F472B6" fill-opacity="0.29" stroke="#F472B6" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">10 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(25%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#F472B6" fill-opacity="0.26" stroke="#F472B6" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">11 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(24%)</tspan></text>
         </g>
       </g>
       <g>
@@ -159,23 +159,23 @@
 
         <g transform="translate(172, 232)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#A3E635" fill-opacity="0.81" stroke="#A3E635" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">35 <tspan fill="#334155" font-size="9.5" font-weight="500">(90%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#A3E635" fill-opacity="0.8" stroke="#A3E635" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">43 <tspan fill="#334155" font-size="9.5" font-weight="500">(86%)</tspan></text>
         </g>
         <g transform="translate(283, 232)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#A3E635" fill-opacity="0.81" stroke="#A3E635" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">35 <tspan fill="#334155" font-size="9.5" font-weight="500">(90%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#A3E635" fill-opacity="0.8" stroke="#A3E635" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">43 <tspan fill="#334155" font-size="9.5" font-weight="500">(86%)</tspan></text>
         </g>
         <g transform="translate(394, 232)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
-          <rect x="0" y="0" width="103" height="25" rx="6" fill="#A3E635" fill-opacity="0.39" stroke="#A3E635" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">15 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(38%)</tspan></text>
+          <rect x="0" y="0" width="103" height="25" rx="6" fill="#A3E635" fill-opacity="0.43" stroke="#A3E635" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">21 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(42%)</tspan></text>
         </g>
         <g transform="translate(505, 232)">
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#0D1117"/>
           <rect x="0" y="0" width="103" height="25" rx="6" fill="#A3E635" fill-opacity="0.2" stroke="#A3E635" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">6 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(15%)</tspan></text>
+          <text x="51.5" y="16.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">7 <tspan fill="#E2E8F0" font-size="9.5" font-weight="500">(14%)</tspan></text>
         </g>
       </g>
     <rect x="22" y="266" width="11" height="9" rx="2" fill="#818CF8" fill-opacity="0.1"/><rect x="36" y="266" width="11" height="9" rx="2" fill="#818CF8" fill-opacity="0.3"/><rect x="50" y="266" width="11" height="9" rx="2" fill="#818CF8" fill-opacity="0.55"/><rect x="64" y="266" width="11" height="9" rx="2" fill="#818CF8" fill-opacity="0.82"/>
@@ -216,50 +216,50 @@
       <g>
         <text x="20" y="65.5" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="500">Code and research workspaces</text>
         <rect x="238" y="56" width="252" height="12" rx="4" fill="#21262D"/>
-        <g clip-path="url(#taxonomy-matrix-en-dark-env-0)"><rect x="238" y="56" width="35" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="273" y="56" width="51" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="324" y="56" width="55" height="12" fill="#FBBF24" fill-opacity="0.92"/><rect x="379" y="56" width="70" height="12" fill="#60A5FA" fill-opacity="0.92"/><rect x="449" y="56" width="18" height="12" fill="#F472B6" fill-opacity="0.92"/><rect x="467" y="56" width="23" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
-        <text x="532" y="66" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="end">143</text>
+        <g clip-path="url(#taxonomy-matrix-en-dark-env-0)"><rect x="238" y="56" width="32" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="270" y="56" width="44" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="314" y="56" width="61" height="12" fill="#FBBF24" fill-opacity="0.92"/><rect x="375" y="56" width="70" height="12" fill="#60A5FA" fill-opacity="0.92"/><rect x="445" y="56" width="18" height="12" fill="#F472B6" fill-opacity="0.92"/><rect x="463" y="56" width="27" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
+        <text x="532" y="66" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="end">165</text>
       </g>
       <g>
         <text x="20" y="93.5" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="500">Multi-source and heterogeneous data</text>
         <rect x="238" y="84" width="252" height="12" rx="4" fill="#21262D"/>
-        <g clip-path="url(#taxonomy-matrix-en-dark-env-1)"><rect x="238" y="84" width="19" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="257" y="84" width="14" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="271" y="84" width="30" height="12" fill="#FBBF24" fill-opacity="0.92"/><rect x="301" y="84" width="4" height="12" fill="#60A5FA" fill-opacity="0.92"/><rect x="305" y="84" width="30" height="12" fill="#F472B6" fill-opacity="0.92"/><rect x="335" y="84" width="46" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
-        <text x="532" y="94" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="end">81</text>
+        <g clip-path="url(#taxonomy-matrix-en-dark-env-1)"><rect x="238" y="84" width="18" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="256" y="84" width="15" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="271" y="84" width="35" height="12" fill="#FBBF24" fill-opacity="0.92"/><rect x="306" y="84" width="3" height="12" fill="#60A5FA" fill-opacity="0.92"/><rect x="309" y="84" width="32" height="12" fill="#F472B6" fill-opacity="0.92"/><rect x="341" y="84" width="50" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
+        <text x="532" y="94" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="end">100</text>
       </g>
       <g>
         <text x="20" y="121.5" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="500">Multimodal and GUI</text>
         <rect x="238" y="112" width="252" height="12" rx="4" fill="#21262D"/>
-        <g clip-path="url(#taxonomy-matrix-en-dark-env-2)"><rect x="238" y="112" width="33" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="271" y="112" width="18" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="289" y="112" width="12" height="12" fill="#FBBF24" fill-opacity="0.92"/><rect x="301" y="112" width="4" height="12" fill="#60A5FA" fill-opacity="0.92"/><rect x="305" y="112" width="69" height="12" fill="#F472B6" fill-opacity="0.92"/><rect x="374" y="112" width="3" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
-        <text x="532" y="122" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="end">79</text>
+        <g clip-path="url(#taxonomy-matrix-en-dark-env-2)"><rect x="238" y="112" width="30" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="268" y="112" width="15" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="283" y="112" width="11" height="12" fill="#FBBF24" fill-opacity="0.92"/><rect x="294" y="112" width="3" height="12" fill="#60A5FA" fill-opacity="0.92"/><rect x="297" y="112" width="69" height="12" fill="#F472B6" fill-opacity="0.92"/><rect x="366" y="112" width="3" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
+        <text x="532" y="122" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" text-anchor="end">86</text>
       </g>
       <g>
-        <text x="20" y="149.5" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="500">Documents and corpora</text>
+        <text x="20" y="149.5" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="500">Databases and tables</text>
         <rect x="238" y="140" width="252" height="12" rx="4" fill="#21262D"/>
-        <g clip-path="url(#taxonomy-matrix-en-dark-env-3)"><rect x="238" y="140" width="12" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="250" y="140" width="62" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="312" y="140" width="18" height="12" fill="#FBBF24" fill-opacity="0.92"/><rect x="330" y="140" width="2" height="12" fill="#60A5FA" fill-opacity="0.92"/><rect x="332" y="140" width="11" height="12" fill="#F472B6" fill-opacity="0.92"/><rect x="343" y="140" width="24" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
-        <text x="532" y="150" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" text-anchor="end">73</text>
+        <g clip-path="url(#taxonomy-matrix-en-dark-env-3)"><rect x="238" y="140" width="12" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="250" y="140" width="15" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="265" y="140" width="50" height="12" fill="#FBBF24" fill-opacity="0.92"/><rect x="315" y="140" width="2" height="12" fill="#60A5FA" fill-opacity="0.92"/><rect x="317" y="140" width="2" height="12" fill="#F472B6" fill-opacity="0.92"/><rect x="319" y="140" width="49" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
+        <text x="532" y="150" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" text-anchor="end">85</text>
       </g>
       <g>
-        <text x="20" y="177.5" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="500">Databases and tables</text>
+        <text x="20" y="177.5" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="500">Documents and corpora</text>
         <rect x="238" y="168" width="252" height="12" rx="4" fill="#21262D"/>
-        <g clip-path="url(#taxonomy-matrix-en-dark-env-4)"><rect x="238" y="168" width="12" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="250" y="168" width="18" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="268" y="168" width="51" height="12" fill="#FBBF24" fill-opacity="0.92"/><rect x="319" y="168" width="2" height="12" fill="#F472B6" fill-opacity="0.92"/><rect x="321" y="168" width="42" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
-        <text x="532" y="178" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" text-anchor="end">71</text>
+        <g clip-path="url(#taxonomy-matrix-en-dark-env-4)"><rect x="238" y="168" width="11" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="249" y="168" width="55" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="304" y="168" width="18" height="12" fill="#FBBF24" fill-opacity="0.92"/><rect x="322" y="168" width="2" height="12" fill="#60A5FA" fill-opacity="0.92"/><rect x="324" y="168" width="11" height="12" fill="#F472B6" fill-opacity="0.92"/><rect x="335" y="168" width="28" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
+        <text x="532" y="178" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" text-anchor="end">82</text>
       </g>
       <g>
         <text x="20" y="205.5" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="500">Web and live search</text>
         <rect x="238" y="196" width="252" height="12" rx="4" fill="#21262D"/>
-        <g clip-path="url(#taxonomy-matrix-en-dark-env-5)"><rect x="238" y="196" width="11" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="249" y="196" width="39" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="288" y="196" width="9" height="12" fill="#FBBF24" fill-opacity="0.92"/><rect x="297" y="196" width="2" height="12" fill="#60A5FA" fill-opacity="0.92"/><rect x="299" y="196" width="44" height="12" fill="#F472B6" fill-opacity="0.92"/><rect x="343" y="196" width="17" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
-        <text x="532" y="206" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" text-anchor="end">69</text>
+        <g clip-path="url(#taxonomy-matrix-en-dark-env-5)"><rect x="238" y="196" width="11" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="249" y="196" width="37" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="286" y="196" width="8" height="12" fill="#FBBF24" fill-opacity="0.92"/><rect x="294" y="196" width="3" height="12" fill="#60A5FA" fill-opacity="0.92"/><rect x="297" y="196" width="43" height="12" fill="#F472B6" fill-opacity="0.92"/><rect x="340" y="196" width="17" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
+        <text x="532" y="206" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" text-anchor="end">78</text>
       </g>
       <g>
         <text x="20" y="233.5" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="500">Conversation and long histories</text>
         <rect x="238" y="224" width="252" height="12" rx="4" fill="#21262D"/>
-        <g clip-path="url(#taxonomy-matrix-en-dark-env-6)"><rect x="238" y="224" width="62" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="300" y="224" width="2" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="302" y="224" width="5" height="12" fill="#FBBF24" fill-opacity="0.92"/><rect x="307" y="224" width="21" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
-        <text x="532" y="234" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" text-anchor="end">51</text>
+        <g clip-path="url(#taxonomy-matrix-en-dark-env-6)"><rect x="238" y="224" width="58" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="296" y="224" width="2" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="298" y="224" width="5" height="12" fill="#FBBF24" fill-opacity="0.92"/><rect x="303" y="224" width="27" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
+        <text x="532" y="234" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" text-anchor="end">60</text>
       </g>
       <g>
         <text x="20" y="261.5" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="500">Offline execution traces</text>
         <rect x="238" y="252" width="252" height="12" rx="4" fill="#21262D"/>
-        <g clip-path="url(#taxonomy-matrix-en-dark-env-7)"><rect x="238" y="252" width="5" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="243" y="252" width="2" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="245" y="252" width="7" height="12" fill="#F472B6" fill-opacity="0.92"/><rect x="252" y="252" width="4" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
-        <text x="532" y="262" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" text-anchor="end">10</text>
+        <g clip-path="url(#taxonomy-matrix-en-dark-env-7)"><rect x="238" y="252" width="12" height="12" fill="#818CF8" fill-opacity="0.92"/><rect x="250" y="252" width="2" height="12" fill="#2DD4BF" fill-opacity="0.92"/><rect x="252" y="252" width="8" height="12" fill="#F472B6" fill-opacity="0.92"/><rect x="260" y="252" width="7" height="12" fill="#A3E635" fill-opacity="0.92"/></g>
+        <text x="532" y="262" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" text-anchor="end">19</text>
       </g>
   </g>
 </svg>

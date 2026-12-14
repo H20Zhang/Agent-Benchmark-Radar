@@ -16,7 +16,7 @@
 | **Core Focus** | Tests whether persistent agent memory preserves evolving authorization state and whether false permissions propagate into unauthorized downstream actions. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Authority and governance` · `Lifecycle integrity` · `Databases and tables` · `Execution success` · `Robustness and safety` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.01836) · [📊 Results JSON](../data/results/eal-bench.json) · [📚 Citations: 16](https://www.semanticscholar.org/paper/321ff40ee3edf9c85616321af56a0e73615d689d) |
-| **Related Benchmarks** | [StaleWorld](staleworld.en.md) · [MemGate](memgate.en.md) · [MemoryDojo](memorydojo.en.md) · [CompAct-Bench](compact-bench.en.md) |
+| **Related Benchmarks** | [StaleWorld](staleworld.en.md) · [MemGate](memgate.en.md) · [MemoryDojo](memorydojo.en.md) · [WebArena-Drift](webarena-drift.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

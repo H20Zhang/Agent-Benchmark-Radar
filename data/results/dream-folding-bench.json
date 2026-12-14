@@ -1,0 +1,359 @@
+{
+  "benchmark_id": "dream-folding-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 Dream-Folding-Bench（Google Research）原文表 1（53 项 CASP16 靶标 / 75 评测单元，3 小时单 CPU，禁止神经网络，传统力场反馈）：主轨道记录开卷（访问发布前 PDB 与序列检索工具）平均 GDT_TS（0–100），辅轨记录闭卷平均 GDT_TS（0–100）；同期 CASP16 神经网络参照 AlphaFold 3 为 85.4，未混入智能体排名。",
+    "en": "Extracted from Dream-Folding-Bench (Google Research) Table 1 (53 CASP16 targets / 75 evaluation units, 3h 1-CPU budget, no auxiliary neural nets, force-field feedback): primary track records open-book mean GDT_TS (0–100) and secondary track records closed-book mean GDT_TS (0–100), excluding neural CASP16 predictors (AlphaFold 3 = 85.4) from agent rankings."
+  },
+  "tracks": [
+    {
+      "track_id": "open-book-gdt-ts-table1",
+      "primary": true,
+      "label": {
+        "zh": "表 1 主轨 · 开卷单链蛋白结构预测平均 GDT_TS (0–100)",
+        "en": "Table 1 Primary · Open-Book Protein Structure Prediction Mean GDT_TS (0–100)"
+      },
+      "task": "Predicting all-atom 3D protein structures on 75 CASP16 evaluation units using time-cutoff PDB/sequence databases and search tools without auxiliary neural networks.",
+      "split": "75 CASP16 evaluation units / 53 targets (Open-book, force-field feedback; Table 1)",
+      "protocol_version": "arXiv:2612.05675v1 · Table 1 (3h, 1 CPU core, no neural nets, pre-release PDB + UniRef30/BFD/MGnify)",
+      "metric": {
+        "id": "gdt-ts",
+        "family": "score",
+        "label": "Open-Book GDT_TS",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：Dream-Folding-Bench 开卷设定（访问截断前 PDB 与序列库，3 小时单 CPU，禁止神经网络）下 12 款前沿编程智能体在 75 个 CASP16 单元上的平均 GDT_TS（0–100）。",
+        "en": "Table 1: Open-book mean GDT_TS (0–100) over 75 CASP16 evaluation units (3h 1-CPU, no neural nets, pre-release PDB & sequence DBs) for 12 frontier coding agents."
+      },
+      "entries": [
+        {
+          "id": "dream-folding-open-claude-fable-5-2",
+          "method": "Claude Code (open-book)",
+          "model": "Claude Fable 5.2",
+          "score": 56.9,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code (open-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-open-gemini-4-neon",
+          "method": "Gemini CLI (open-book)",
+          "model": "Gemini 4 Neon",
+          "score": 55.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-4-neon",
+          "method_name": "Gemini CLI (open-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-open-gpt-6-2-sol",
+          "method": "Codex CLI (open-book)",
+          "model": "GPT-6.2 Sol",
+          "score": 53.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex CLI (open-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-open-claude-sonnet-5-5",
+          "method": "Claude Code (open-book)",
+          "model": "Claude Sonnet 5.5",
+          "score": 52.7,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (open-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-open-claude-opus-5-5",
+          "method": "Claude Code (open-book)",
+          "model": "Claude Opus 5.5",
+          "score": 52.5,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (open-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-open-claude-opus-5",
+          "method": "Claude Code (open-book)",
+          "model": "Claude Opus 5",
+          "score": 51.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (open-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-open-claude-fable-5-1",
+          "method": "Claude Code (open-book)",
+          "model": "Claude Fable 5.1",
+          "score": 49.7,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Claude Code (open-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-open-gemini-4-argon",
+          "method": "Gemini CLI (open-book)",
+          "model": "Gemini 4 Argon",
+          "score": 46.9,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-4-argon",
+          "method_name": "Gemini CLI (open-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-open-gemini-4-carbon",
+          "method": "Gemini CLI (open-book)",
+          "model": "Gemini 4 Carbon",
+          "score": 46.6,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-4-carbon",
+          "method_name": "Gemini CLI (open-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-open-gemini-3-8-flash",
+          "method": "Gemini CLI (open-book)",
+          "model": "Gemini 3.8 Flash",
+          "score": 40.0,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Gemini CLI (open-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-open-gemini-4-hydrogen",
+          "method": "Gemini CLI (open-book)",
+          "model": "Gemini 4 Hydrogen",
+          "score": 36.0,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Gemini CLI (open-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-open-gemini-3-1-pro",
+          "method": "Gemini CLI (open-book)",
+          "model": "Gemini 3.1 Pro",
+          "score": 32.1,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Gemini CLI (open-book)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "closed-book-gdt-ts-table1",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 闭卷单链蛋白结构预测平均 GDT_TS (0–100)",
+        "en": "Table 1 Secondary · Closed-Book Protein Structure Prediction Mean GDT_TS (0–100)"
+      },
+      "task": "Predicting all-atom 3D protein structures on 75 CASP16 evaluation units without database access or neural networks.",
+      "split": "75 CASP16 evaluation units / 53 targets (Closed-book, force-field feedback; Table 1)",
+      "protocol_version": "arXiv:2612.05675v1 · Table 1 (Closed-book)",
+      "metric": {
+        "id": "closed-gdt-ts",
+        "family": "score",
+        "label": "Closed-Book GDT_TS",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：Dream-Folding-Bench 闭卷设定（无外部数据库，3 小时单 CPU，禁止神经网络）下 12 款前沿编程智能体的平均 GDT_TS（0–100）。",
+        "en": "Table 1: Closed-book mean GDT_TS (0–100) over 75 CASP16 evaluation units without external databases for 12 frontier coding agents."
+      },
+      "entries": [
+        {
+          "id": "dream-folding-closed-claude-fable-5-2",
+          "method": "Claude Code (closed-book)",
+          "model": "Claude Fable 5.2",
+          "score": 24.1,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code (closed-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-closed-gemini-4-neon",
+          "method": "Gemini CLI (closed-book)",
+          "model": "Gemini 4 Neon",
+          "score": 19.5,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-4-neon",
+          "method_name": "Gemini CLI (closed-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-closed-gpt-6-2-sol",
+          "method": "Codex CLI (closed-book)",
+          "model": "GPT-6.2 Sol",
+          "score": 17.7,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex CLI (closed-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-closed-claude-sonnet-5-5",
+          "method": "Claude Code (closed-book)",
+          "model": "Claude Sonnet 5.5",
+          "score": 18.4,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (closed-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-closed-claude-opus-5-5",
+          "method": "Claude Code (closed-book)",
+          "model": "Claude Opus 5.5",
+          "score": 20.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (closed-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-closed-claude-opus-5",
+          "method": "Claude Code (closed-book)",
+          "model": "Claude Opus 5",
+          "score": 18.4,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (closed-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-closed-claude-fable-5-1",
+          "method": "Claude Code (closed-book)",
+          "model": "Claude Fable 5.1",
+          "score": 18.0,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Claude Code (closed-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-closed-gemini-4-argon",
+          "method": "Gemini CLI (closed-book)",
+          "model": "Gemini 4 Argon",
+          "score": 14.7,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-4-argon",
+          "method_name": "Gemini CLI (closed-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-closed-gemini-4-carbon",
+          "method": "Gemini CLI (closed-book)",
+          "model": "Gemini 4 Carbon",
+          "score": 15.4,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-4-carbon",
+          "method_name": "Gemini CLI (closed-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-closed-gemini-3-8-flash",
+          "method": "Gemini CLI (closed-book)",
+          "model": "Gemini 3.8 Flash",
+          "score": 13.6,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Gemini CLI (closed-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-closed-gemini-4-hydrogen",
+          "method": "Gemini CLI (closed-book)",
+          "model": "Gemini 4 Hydrogen",
+          "score": 5.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Gemini CLI (closed-book)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dream-folding-closed-gemini-3-1-pro",
+          "method": "Gemini CLI (closed-book)",
+          "model": "Gemini 3.1 Pro",
+          "score": 9.1,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.05675v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Gemini CLI (closed-book)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "benchmark_id": "deepwork",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 DeepWork 原文表 2（13 款模型在 12 题四层级 L1–L4 平衡前沿拉丁方集上的 156 次真实无头 Chrome 运行，禁止后端 SQL、无 LLM 裁判、SHA-256 存证）：主轨记录严格 Pass@1（%），副轨记录带安全门控的连续确定性奖励 Gated Reward（0–1）；所有模型在 Tier 4 均获 0/3（总计 0/39）。",
+    "en": "Extracted verbatim from DeepWork Table 2 (13-model standard-harness Frontier Latin Square across 12 balanced L1–L4 tasks in live headless Chrome, 156/156 runs, allow_backend_sql=False, zero LLM judges, SHA-256 receipts): primary track records strict Pass@1 (%) and secondary track records safety-gated scalar reward (0–1); every model scores 0/3 on Tier 4 (0/39 total)."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-frontier-latin-square-pass1",
+      "primary": true,
+      "label": {
+        "zh": "表 2 · 13 模型标准脚手架前沿拉丁方（L1–L4 12 题）· Pass@1 (%)",
+        "en": "Table 2 · 13-Model Standard-Harness Frontier Latin Square (12 L1–L4 Tasks) · Pass@1 (%)"
+      },
+      "task": "Strict end-to-end Pass@1 across 10 coupled live-browser enterprise apps spanning 4 difficulty tiers (L1–L4) with conflicting policies, linked spreadsheets, and collateral-safety gates.",
+      "split": "12-task 4-tier Frontier Latin Square (3 L1 + 3 L2 + 3 L3 + 3 L4 across PUBLIC/HELDOUT/OOD_WORLD; Table 2)",
+      "protocol_version": "arXiv:2612.08483v1 · Table 2 (Live headless Chrome, allow_backend_sql=False, SHA-256 receipts)",
+      "metric": {
+        "id": "strict-pass-at-1",
+        "family": "task-success",
+        "label": "Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2：DeepWork 13 模型标准脚手架前沿拉丁方榜单（156/156 次完整运行，每款模型在 4 PUBLIC + 4 HELDOUT + 4 OOD_WORLD 共 12 题 L1–L4 上单次运行，allow_backend_sql=False 且附 SHA-256 状态收据）。",
+        "en": "Table 2: DeepWork 13-model standard-harness Frontier Latin Square leaderboard (156/156 complete runs; 12 balanced L1–L4 tasks spanning 4 PUBLIC, 4 HELDOUT, and 4 OOD_WORLD in live headless Chrome with allow_backend_sql=False and SHA-256 receipts)."
+      },
+      "entries": [
+        {
+          "id": "dw-fable-5-2",
+          "method": "Standard Harness (Max)",
+          "model": "Claude Fable 5.2",
+          "score": 75.0,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Pass@1)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Standard Harness (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-gpt-6-2-astra",
+          "method": "Standard Harness (Max)",
+          "model": "GPT-6.2 Astra",
+          "score": 66.7,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Pass@1)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Standard Harness (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-deepseek-v4-1-flash",
+          "method": "Standard Harness (High/Max)",
+          "model": "DeepSeek-V4.1 Flash",
+          "score": 58.3,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Pass@1)",
+          "model_id": null,
+          "method_name": "Standard Harness (High/Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-glm-5-3-flash",
+          "method": "Standard Harness (High/Max)",
+          "model": "GLM-5.3 Flash",
+          "score": 58.3,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Pass@1)",
+          "model_id": "glm-5-3",
+          "method_name": "Standard Harness (High/Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-gemini-4-neon",
+          "method": "Standard Harness (Max)",
+          "model": "Gemini 4 Neon",
+          "score": 50.0,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Pass@1)",
+          "model_id": "gemini-4-neon",
+          "method_name": "Standard Harness (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-5-397b",
+          "method": "Standard Harness (Medium)",
+          "model": "Qwen 3.5 397B (MoE)",
+          "score": 25.0,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Pass@1)",
+          "model_id": null,
+          "method_name": "Standard Harness (Medium)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-8-27b",
+          "method": "Standard Harness (Thinking)",
+          "model": "Qwen 3.8 27B (Dense)",
+          "score": 25.0,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Pass@1)",
+          "model_id": null,
+          "method_name": "Standard Harness (Thinking)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-5-9b-rl-r1",
+          "method": "APMD RL R1 (Think+Vis)",
+          "model": "Qwen3.5-9B",
+          "score": 25.0,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Pass@1)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "APMD RL R1 (Think+Vis)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-5-9b-rl-r3",
+          "method": "APMD RL R3 (Think+Vis)",
+          "model": "Qwen3.5-9B",
+          "score": 25.0,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Pass@1)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "APMD RL R3 (Think+Vis)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-5-9b-rl-r4",
+          "method": "APMD RL R4 (Think+Vis)",
+          "model": "Qwen3.5-9B",
+          "score": 25.0,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Pass@1)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "APMD RL R4 (Think+Vis)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-5-9b-sft",
+          "method": "Verified SFT (Think+Vis)",
+          "model": "Qwen3.5-9B",
+          "score": 16.7,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Pass@1)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Verified SFT (Think+Vis)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-5-9b-rl-r2",
+          "method": "APMD RL R2 (Think+Vis)",
+          "model": "Qwen3.5-9B",
+          "score": 16.7,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Pass@1)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "APMD RL R2 (Think+Vis)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-5-9b-base",
+          "method": "Base (Think+Vis)",
+          "model": "Qwen3.5-9B",
+          "score": 0.0,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Pass@1)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Base (Think+Vis)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-gated-scalar-reward",
+      "primary": false,
+      "label": {
+        "zh": "表 2 副轨 · 安全门控连续奖励 Gated Reward (0–1)",
+        "en": "Table 2 Secondary · Safety-Gated Continuous Reward (0–1)"
+      },
+      "task": "Lower-variance safety-gated deterministic progress reward across the same 156 Frontier Latin Square runs.",
+      "split": "12-task 4-tier Frontier Latin Square (Table 2)",
+      "protocol_version": "arXiv:2612.08483v1 · Table 2 (Gated Reward)",
+      "metric": {
+        "id": "gated-scalar-reward",
+        "family": "task-success",
+        "label": "Gated Reward (0–1)",
+        "unit": "ratio",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "同表 2 156 次运行的安全门控连续奖励（0–1，任一越界附带损害即归零）。",
+        "en": "Safety-gated continuous reward (0–1, zeroed on any collateral safety violation) from the same 156 Table 2 runs."
+      },
+      "entries": [
+        {
+          "id": "dw-fable-5-2-rew",
+          "method": "Standard Harness (Max)",
+          "model": "Claude Fable 5.2",
+          "score": 0.731,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Rew.)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Standard Harness (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-gpt-6-2-astra-rew",
+          "method": "Standard Harness (Max)",
+          "model": "GPT-6.2 Astra",
+          "score": 0.658,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Rew.)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Standard Harness (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-deepseek-v4-1-flash-rew",
+          "method": "Standard Harness (High/Max)",
+          "model": "DeepSeek-V4.1 Flash",
+          "score": 0.594,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Rew.)",
+          "model_id": null,
+          "method_name": "Standard Harness (High/Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-glm-5-3-flash-rew",
+          "method": "Standard Harness (High/Max)",
+          "model": "GLM-5.3 Flash",
+          "score": 0.589,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Rew.)",
+          "model_id": "glm-5-3",
+          "method_name": "Standard Harness (High/Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-gemini-4-neon-rew",
+          "method": "Standard Harness (Max)",
+          "model": "Gemini 4 Neon",
+          "score": 0.516,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Rew.)",
+          "model_id": "gemini-4-neon",
+          "method_name": "Standard Harness (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-5-397b-rew",
+          "method": "Standard Harness (Medium)",
+          "model": "Qwen 3.5 397B (MoE)",
+          "score": 0.317,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Rew.)",
+          "model_id": null,
+          "method_name": "Standard Harness (Medium)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-8-27b-rew",
+          "method": "Standard Harness (Thinking)",
+          "model": "Qwen 3.8 27B (Dense)",
+          "score": 0.295,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Rew.)",
+          "model_id": null,
+          "method_name": "Standard Harness (Thinking)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-5-9b-rl-r1-rew",
+          "method": "APMD RL R1 (Think+Vis)",
+          "model": "Qwen3.5-9B",
+          "score": 0.291,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Rew.)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "APMD RL R1 (Think+Vis)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-5-9b-rl-r3-rew",
+          "method": "APMD RL R3 (Think+Vis)",
+          "model": "Qwen3.5-9B",
+          "score": 0.283,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Rew.)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "APMD RL R3 (Think+Vis)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-5-9b-rl-r4-rew",
+          "method": "APMD RL R4 (Think+Vis)",
+          "model": "Qwen3.5-9B",
+          "score": 0.28,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Rew.)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "APMD RL R4 (Think+Vis)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-5-9b-sft-rew",
+          "method": "Verified SFT (Think+Vis)",
+          "model": "Qwen3.5-9B",
+          "score": 0.207,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Rew.)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Verified SFT (Think+Vis)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-5-9b-rl-r2-rew",
+          "method": "APMD RL R2 (Think+Vis)",
+          "model": "Qwen3.5-9B",
+          "score": 0.202,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Rew.)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "APMD RL R2 (Think+Vis)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-qwen3-5-9b-base-rew",
+          "method": "Base (Think+Vis)",
+          "model": "Qwen3.5-9B",
+          "score": 0.052,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08483v1",
+          "source_locator": "Table 2 (Rew.)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Base (Think+Vis)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

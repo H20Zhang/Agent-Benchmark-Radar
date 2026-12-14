@@ -1,10 +1,10 @@
 {
   "benchmark_id": "cap",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-14",
+  "next_sota_check_at": "2026-12-28",
   "extraction_source": "benchmark-paper",
   "comparability_notes": {
     "zh": "逐字提取自 CAP 论文表 2（198 项评测集，GPT-4o 可验证 Agent-as-a-Judge）；遵循原文 Section 5 Finding 1 将部分完成度（Partial Completion %）设为主轨，并将严格成功率（Success Rate %）与开源同框架 Browser-Use 2 轨道分列保存。",

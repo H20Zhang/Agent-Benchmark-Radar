@@ -16,7 +16,7 @@
 | **核心考察** | 考察真实财务报告中的文本与表格检索，以及检索后的数值推理。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `可靠性与鲁棒性` · `文档与语料库` · `数据库与表格` · `回答质量` · `检索质量` · `鲁棒性与安全` · `可执行验证` |
 | **原始资源** | [📄 论文](https://aclanthology.org/2026.eacl-long.8/) · [💻 代码](https://github.com/uhh-hcds/g4kmu-paper) · [📦 数据](https://huggingface.co/datasets/G4KMU/t2-ragbench) · [📊 结构化结果 JSON](../data/results/t2-ragbench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/ddaa0ae18f1c2ae8f1e6633848ab883cb200f43e) |
-| **相关评测** | [EnterpriseRAG-Bench](enterpriserag-bench.md) · [LeakDojo](leakdojo.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [MERRIN](merrin.md) |
+| **相关评测** | [EnterpriseRAG-Bench](enterpriserag-bench.md) · [SpreadRAG](spreadrag.md) · [LeakDojo](leakdojo.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="T²-RAGBench 主轨道成绩对比图（Weighted average Number Match）" src="../assets/charts/t2-ragbench-light.svg" width="100%" />
 </picture>
 
-<sub>Weighted average Number Match (%) · 8 条已记录结果 · 3 个骨干模型 · 已记录最佳：73.7%（Metadata-aware BM25 / GPT-5.4） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/t2-ragbench.json)</sub>
+<sub>Weighted average Number Match (%) · 9 条已记录结果 · 4 个骨干模型 · 已记录最佳：76.8%（Structure-aware Hybrid RRF + Company/Year Boost (BM25 + modernbert-embed-base) / Claude Sonnet 5.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/t2-ragbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-12-01` |
 | **核心考察** | 跨 33 个开源生物医学仓库、8 大转化医学域与 8 种语言的 81 项无公式提示功能级 SWE 基准，通过 669 项对抗误区校验的科学不变式断言与离线去历史容器暴露 86.1% 静默科学失效。 |
 | **评测维度** | `仓库级工程与特性` · `调试与缺陷修复` · `多语言代码工程` · `测试生成与验证` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.01540v1) · [📊 结构化结果 JSON](../data/results/medswe-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/6940c05850c76b5560f540ecf27da4022865f745) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.01540v1) · [📊 结构化结果 JSON](../data/results/medswe-bench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/6940c05850c76b5560f540ecf27da4022865f745) |
 | **相关评测** | [TestSuiteBench](testsuitebench.md) · [SWE Refactor Bench](swe-refactor-bench.md) · [GameSWE](gameswe.md) · [PatchBench](patchbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

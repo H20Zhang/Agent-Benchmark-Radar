@@ -1,0 +1,255 @@
+{
+  "benchmark_id": "revision-ready-memory",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 Revision-Ready Memory 原文表 1（200 题四领域压缩与反事实修正分离，主轨记录 4 种压缩/基线记忆条件，完整未压缩轨迹 91% 作参考未混入压缩排名）、表 2（100 题等长笔记消融）与表 3（400 题隐藏探针规则同一性审计，Oracle 100% 除外）。",
+    "en": "Extracted from Revision-Ready Memory Table 1 (200-item four-domain compression vs. counterfactual revision; primary track covers 4 compressed/baseline memory settings excluding uncompressed Full trace 91% reference), Table 2 (100-item paired note-format ablation), and Table 3 (400-item rule-identity audit excluding Oracle 100%)."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-counterfactual-revision-200",
+      "primary": true,
+      "label": {
+        "zh": "表 1 主轨 · 200 题压缩记忆反事实修正准确率 (%)",
+        "en": "Table 1 Primary · 200-Item Compressed-Memory Counterfactual Revision (%)"
+      },
+      "task": "Recomputing derived quantities after a turn-6 premise change using only compressed turn-1 reasoning memory.",
+      "split": "Latent Premise 200 items across planning, logic, configuration, persona (Table 1; compressed/baseline conditions)",
+      "protocol_version": "arXiv:2612.16362v1 · Table 1 (greedy decoding, DeepSeek-Flash; uncompressed Full trace ceiling 91%)",
+      "metric": {
+        "id": "counterfactual-revision-acc",
+        "family": "accuracy",
+        "label": "Counterfactual Revision (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：Latent Premise 200 题四领域基准（planning、logic、configuration、persona；DeepSeek-Flash 贪婪解码），对比 5 种首轮推演压缩记忆在 Turn-5 召回准确率（%）与 Turn-6 反事实前提修正准确率（%）上的分离效应，并附近似笔记字符长度。",
+        "en": "Table 1: Latent Premise 200-item four-domain benchmark (planning, logic, configuration, persona; greedy decoding on DeepSeek-Flash), comparing Turn-5 recall accuracy (%) versus Turn-6 counterfactual premise-revision accuracy (%) and approximate character length across five turn-1 memory formats."
+      },
+      "entries": [
+        {
+          "id": "rrm-t1-sum120",
+          "method": "Summary (120-char budget)",
+          "model": "DeepSeek-Flash",
+          "score": 88.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16362v1",
+          "source_locator": "Table 1",
+          "conditions": "~90 chars; Recall 100%; greedy decoding",
+          "model_id": "deepseek-flash",
+          "method_name": "Summary (120-char budget)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rrm-t1-rag2",
+          "method": "RAG (top-2 sentences)",
+          "model": "DeepSeek-Flash",
+          "score": 64.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16362v1",
+          "source_locator": "Table 1",
+          "conditions": "Recall 70%; greedy decoding",
+          "model_id": "deepseek-flash",
+          "method_name": "RAG (top-2 sentences)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rrm-t1-sum30",
+          "method": "Summary (30-char budget)",
+          "model": "DeepSeek-Flash",
+          "score": 57.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16362v1",
+          "source_locator": "Table 1",
+          "conditions": "~32 chars; Recall 98%; configuration subset drops to 14%",
+          "model_id": "deepseek-flash",
+          "method_name": "Summary (30-char budget)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rrm-t1-none",
+          "method": "No Memory",
+          "model": "DeepSeek-Flash",
+          "score": 28.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16362v1",
+          "source_locator": "Table 1",
+          "conditions": "0 chars; Recall 0%",
+          "model_id": "deepseek-flash",
+          "method_name": "No Memory",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-paired-note-format-100",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 100 题等长笔记格式配对修正准确率 (%)",
+        "en": "Table 2 Secondary · 100-Item Length-Matched Note-Format Revision (%)"
+      },
+      "task": "Recomputing corrected quantity after cap change from deterministic length-matched notes (125–133 chars).",
+      "split": "100 paired planning items across 3 readers (Table 2)",
+      "protocol_version": "arXiv:2612.16362v1 · Table 2",
+      "metric": {
+        "id": "paired-revision-acc",
+        "family": "accuracy",
+        "label": "Corrected Quantity Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：100 道配对计划题，三种确定性等长笔记格式（125–133 字符）在 DeepSeek-Flash、Qwen3-4B 与 Qwen3-1.7B 上的修正准确率（%）。",
+        "en": "Table 2: 100 paired planning items comparing three deterministic length-matched note formats (125–133 chars) across DeepSeek-Flash, Qwen3-4B, and Qwen3-1.7B."
+      },
+      "entries": [
+        {
+          "id": "rrm-t2-rule-flash",
+          "method": "Rule with labeled operands",
+          "model": "DeepSeek-Flash",
+          "score": 100.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16362v1",
+          "source_locator": "Table 2",
+          "conditions": "133 chars",
+          "model_id": "deepseek-flash",
+          "method_name": "Rule with labeled operands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rrm-t2-rule-4b",
+          "method": "Rule with labeled operands",
+          "model": "Qwen3-4B",
+          "score": 98.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16362v1",
+          "source_locator": "Table 2",
+          "conditions": "133 chars; 0% stale reuse",
+          "model_id": "qwen3-4b",
+          "method_name": "Rule with labeled operands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rrm-t2-rule-17b",
+          "method": "Rule with labeled operands",
+          "model": "Qwen3-1.7B",
+          "score": 65.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16362v1",
+          "source_locator": "Table 2",
+          "conditions": "133 chars",
+          "model_id": "qwen3-1-7b",
+          "method_name": "Rule with labeled operands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rrm-t2-cmp-17b",
+          "method": "Selected value + comparison",
+          "model": "Qwen3-1.7B",
+          "score": 62.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16362v1",
+          "source_locator": "Table 2",
+          "conditions": "128 chars",
+          "model_id": "qwen3-1-7b",
+          "method_name": "Selected value + comparison",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rrm-t2-sel-4b",
+          "method": "Selected value",
+          "model": "Qwen3-4B",
+          "score": 58.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16362v1",
+          "source_locator": "Table 2",
+          "conditions": "125 chars; 20% stale reuse among failures",
+          "model_id": "qwen3-4b",
+          "method_name": "Selected value",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rrm-t2-sel-17b",
+          "method": "Selected value",
+          "model": "Qwen3-1.7B",
+          "score": 49.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16362v1",
+          "source_locator": "Table 2",
+          "conditions": "125 chars",
+          "model_id": "qwen3-1-7b",
+          "method_name": "Selected value",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-rule-identity-audit-400",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 400 题隐藏探针规则同一性 (%)",
+        "en": "Table 3 Secondary · 400-Item Hidden-Probe Rule Identity (%)"
+      },
+      "task": "Preserving the exact executable dependency rule verified by two hidden operand-binding probes.",
+      "split": "400 paired rule-identity items (Table 3; Oracle 100% excluded)",
+      "protocol_version": "arXiv:2612.16362v1 · Table 3",
+      "metric": {
+        "id": "rule-identity",
+        "family": "exact-match",
+        "label": "Rule Identity (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：400 题隐藏探针规则同一性审计（Writer 与 Grammar selector 源自各自实验轨迹，不可直接跨实验排序，展示高答案率与低规则同一性的背离）。",
+        "en": "Table 3: 400-item hidden-probe rule-identity audit (Writer and Grammar selector use separate traces and demonstrate divergence between answer accuracy and rule identity)."
+      },
+      "entries": [
+        {
+          "id": "rrm-t3-writer",
+          "method": "Writer (frozen ledger)",
+          "model": "Qwen3-4B",
+          "score": 94.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16362v1",
+          "source_locator": "Table 3",
+          "conditions": "374/400 identity; revision accuracy 86% (345/400); 0% right-answer-wrong-rule",
+          "model_id": "qwen3-4b",
+          "method_name": "Writer (frozen ledger)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rrm-t3-selector",
+          "method": "Grammar selector",
+          "model": "DeepSeek-Flash",
+          "score": 65.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16362v1",
+          "source_locator": "Table 3",
+          "conditions": "Revision accuracy 98% yet 33% right-answer-wrong-rule",
+          "model_id": "deepseek-flash",
+          "method_name": "Grammar selector",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

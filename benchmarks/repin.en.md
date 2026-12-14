@@ -18,7 +18,7 @@
 | **Core Focus** | Benchmarks interaction-grounded object memory in HD-EPIC egocentric video across 5,669 questions (20,653 question-reference pairs) linking past use events to Instance Identification, out-of-view Place Tracking across object moves, and Direction Estimation. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Multimodal memory` · `Multimodal and GUI` · `Answer quality` · `Deterministic metric` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.01173v1) · [🌐 Project](https://vjwq.github.io/RePin) · [📊 Results JSON](../data/results/repin.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/4bc99e2cd00e184d04cd27ef05254c6d4c8f10b4) |
-| **Related Benchmarks** | [LongMemEval-V2](longmemeval-v2.en.md) · [AstroMemBench](astromembench.en.md) · [MEMLENS](memlens.en.md) · [OmniMemBench](omnimembench.en.md) |
+| **Related Benchmarks** | [LongMemEval-V2](longmemeval-v2.en.md) · [LifeTrail](lifetrail.en.md) · [AstroMemBench](astromembench.en.md) · [MEMLENS](memlens.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

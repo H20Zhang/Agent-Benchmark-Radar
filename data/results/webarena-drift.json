@@ -1,0 +1,297 @@
+{
+  "benchmark_id": "webarena-drift",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 WebArena-Drift 原文表 5 与表 6（4 站点 129 项评测任务、漂移后环境 E1）：主轨道记录在线策略任务成功率 SR（%↑，不含全量重训上界 Rebuild 58.1%/61.2%），辅轨记录记忆陈旧率 MSR（%↓）。",
+    "en": "Extracted from WebArena-Drift Tables 5 & 6 (129 test tasks across 4 sites in drifted environment E1): primary track records online Task Success Rate SR (%↑, excluding full-retrain Rebuild ceiling 58.1%/61.2%), secondary track records Memory Staleness Rate MSR (%↓)."
+  },
+  "tracks": [
+    {
+      "track_id": "table6-post-drift-e1-sr",
+      "primary": true,
+      "label": {
+        "zh": "表 5/6 主轨 · 漂移后环境 E1 任务成功率 SR (%)",
+        "en": "Tables 5/6 Primary · Post-Drift E1 Task Success Rate SR (%)"
+      },
+      "task": "Web task execution under 80 UI/workflow drift rules while reusing and maintaining pre-drift externalized memory.",
+      "split": "129 evaluation tasks across shopping (45), shopping_admin (35), gitlab (30), reddit (19) in drifted E1",
+      "protocol_version": "arXiv:2612.11614v1 · Tables 5–6 (online maintenance strategies in E1; Rebuild upper bound excluded from rankings)",
+      "metric": {
+        "id": "post-drift-sr",
+        "family": "task-success",
+        "label": "Task Success Rate SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表5与表6：WebArena-Drift 4 站点 129 项评测任务在漂移后环境 E1 中的任务成功率 SR（%↑）与记忆陈旧率 MSR（%↓），涵盖 Gemini-2.5-Flash 与 Gemini-2.5-Pro 两个骨干及在线维护策略（无记忆对照、未修复 RB、Random-Delete、MemoryRepair-Delete、MemoryRepair）与全量重跑训练集重建上界 Rebuild。",
+        "en": "Tables 5 & 6: Post-drift environment E1 Task Success Rate SR (%↑) and Memory Staleness Rate MSR (%↓) on 129 evaluation tasks across 4 WebArena sites for Gemini-2.5-Flash and Gemini-2.5-Pro, comparing No Memory, unrepaired RB, Random-Delete, MemoryRepair-Delete, MemoryRepair, and full-retrain Rebuild upper bound."
+      },
+      "entries": [
+        {
+          "id": "wd-sr-pro-mr",
+          "method": "RB + MemoryRepair",
+          "model": "Gemini 2.5 Pro",
+          "score": 54.3,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 5; Table 6",
+          "conditions": "E1 drifted environment; MSR 20.3%, MU 0.0 pp vs No Memory (54.3%); mean 7.0 steps",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "RB + MemoryRepair",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-sr-pro-nomem",
+          "method": "No Memory",
+          "model": "Gemini 2.5 Pro",
+          "score": 54.3,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 5",
+          "conditions": "E1 drifted environment; memory-free baseline; mean 7.7 steps",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "No Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-sr-pro-mrdel",
+          "method": "MemoryRepair-Delete",
+          "model": "Gemini 2.5 Pro",
+          "score": 53.2,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 6",
+          "conditions": "E1 drifted environment; MSR 22.1%",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "MemoryRepair-Delete",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-sr-pro-randdel",
+          "method": "Random-Delete",
+          "model": "Gemini 2.5 Pro",
+          "score": 51.2,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 6",
+          "conditions": "E1 drifted environment; MSR 23.2%",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Random-Delete",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-sr-flash-mr",
+          "method": "RB + MemoryRepair",
+          "model": "Gemini 2.5 Flash",
+          "score": 51.2,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 5; Table 6",
+          "conditions": "E1 drifted environment; MSR 20.5%, MU +10.1 pp vs No Memory (41.1%); mean 7.2 steps",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "RB + MemoryRepair",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-sr-flash-mrdel",
+          "method": "MemoryRepair-Delete",
+          "model": "Gemini 2.5 Flash",
+          "score": 50.8,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 6",
+          "conditions": "E1 drifted environment; MSR 21.1%",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "MemoryRepair-Delete",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-sr-pro-rb",
+          "method": "RB (Unrepaired)",
+          "model": "Gemini 2.5 Pro",
+          "score": 50.4,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 5; Table 6",
+          "conditions": "E1 drifted environment; MSR 23.1%, MU -3.9 pp vs No Memory; mean 7.8 steps",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "RB (Unrepaired)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-sr-flash-rb",
+          "method": "RB (Unrepaired)",
+          "model": "Gemini 2.5 Flash",
+          "score": 44.2,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 5; Table 6",
+          "conditions": "E1 drifted environment; MSR 25.9%, MU +3.1 pp vs No Memory; mean 9.5 steps",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "RB (Unrepaired)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-sr-flash-nomem",
+          "method": "No Memory",
+          "model": "Gemini 2.5 Flash",
+          "score": 41.1,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 5",
+          "conditions": "E1 drifted environment; memory-free baseline; mean 8.3 steps",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "No Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-sr-flash-randdel",
+          "method": "Random-Delete",
+          "model": "Gemini 2.5 Flash",
+          "score": 39.5,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 6",
+          "conditions": "E1 drifted environment; MSR 23.3%",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Random-Delete",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table6-post-drift-e1-msr",
+      "primary": false,
+      "label": {
+        "zh": "表 6 辅轨 · 漂移后环境 E1 记忆陈旧率 MSR (% ↓)",
+        "en": "Table 6 Secondary · Post-Drift E1 Memory Staleness Rate MSR (% ↓)"
+      },
+      "task": "Fraction of stored pre-drift memory entries judged stale after UI and workflow drift in E1.",
+      "split": "Drifted environment E1 memory bank evaluation (Table 6)",
+      "protocol_version": "arXiv:2612.11614v1 · Table 6 (MSR↓)",
+      "metric": {
+        "id": "memory-staleness-rate",
+        "family": "error-rate",
+        "label": "Memory Staleness Rate MSR (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表5与表6：WebArena-Drift 4 站点 129 项评测任务在漂移后环境 E1 中的任务成功率 SR（%↑）与记忆陈旧率 MSR（%↓），涵盖 Gemini-2.5-Flash 与 Gemini-2.5-Pro 两个骨干及在线维护策略（无记忆对照、未修复 RB、Random-Delete、MemoryRepair-Delete、MemoryRepair）与全量重跑训练集重建上界 Rebuild。",
+        "en": "Tables 5 & 6: Post-drift environment E1 Task Success Rate SR (%↑) and Memory Staleness Rate MSR (%↓) on 129 evaluation tasks across 4 WebArena sites for Gemini-2.5-Flash and Gemini-2.5-Pro, comparing No Memory, unrepaired RB, Random-Delete, MemoryRepair-Delete, MemoryRepair, and full-retrain Rebuild upper bound."
+      },
+      "entries": [
+        {
+          "id": "wd-msr-pro-mr",
+          "method": "RB + MemoryRepair",
+          "model": "Gemini 2.5 Pro",
+          "score": 20.3,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 6",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "RB + MemoryRepair",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-msr-flash-mr",
+          "method": "RB + MemoryRepair",
+          "model": "Gemini 2.5 Flash",
+          "score": 20.5,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 6",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "RB + MemoryRepair",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-msr-flash-mrdel",
+          "method": "MemoryRepair-Delete",
+          "model": "Gemini 2.5 Flash",
+          "score": 21.1,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 6",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "MemoryRepair-Delete",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-msr-pro-mrdel",
+          "method": "MemoryRepair-Delete",
+          "model": "Gemini 2.5 Pro",
+          "score": 22.1,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 6",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "MemoryRepair-Delete",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-msr-pro-rb",
+          "method": "RB (Unrepaired)",
+          "model": "Gemini 2.5 Pro",
+          "score": 23.1,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 6",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "RB (Unrepaired)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-msr-pro-randdel",
+          "method": "Random-Delete",
+          "model": "Gemini 2.5 Pro",
+          "score": 23.2,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 6",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "Random-Delete",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-msr-flash-randdel",
+          "method": "Random-Delete",
+          "model": "Gemini 2.5 Flash",
+          "score": 23.3,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 6",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Random-Delete",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wd-msr-flash-rb",
+          "method": "RB (Unrepaired)",
+          "model": "Gemini 2.5 Flash",
+          "score": 25.9,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11614v1",
+          "source_locator": "Table 6",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "RB (Unrepaired)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

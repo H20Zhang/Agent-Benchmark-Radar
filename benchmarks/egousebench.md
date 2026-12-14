@@ -18,7 +18,7 @@
 | **核心考察** | 依托 74+ 小时真实第一视角穿戴视频与本地持久化 Amazon/YouTube/Google Maps 仿真构建的 693 项 Ego Use 基准，以同源 200 题三元组对比显式 Computer-Use（均值 86.1%）、离线（64.2%）与在线动态演进（63.4%，相对降 26.3%），揭示跨帧状态修订与开源闭源 48 pp 断层。 |
 | **评测维度** | `网页交互执行` · `环境状态核验` · `动态界面与安全鲁棒` · `长程多步界面规划` · `网页与实时搜索` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2611.34466v2) · [📦 数据](https://huggingface.co/datasets/yurun-chen/EgoUseBench) · [📊 结构化结果 JSON](../data/results/egousebench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/fad092e2f4d6e7310a60bdca4e2daad82ce3f63f) |
-| **相关评测** | [OSWorld 2.0](osworld-2.md) · [GUITAR-Bench](guitar-bench.md) · [OS-Omni](os-omni.md) · [PhoneBench](phonebench.md) |
+| **相关评测** | [DeepWork](deepwork.md) · [OSWorld 2.0](osworld-2.md) · [GUITAR-Bench](guitar-bench.md) · [OS-Omni](os-omni.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

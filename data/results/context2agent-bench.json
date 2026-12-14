@@ -1,0 +1,343 @@
+{
+  "benchmark_id": "context2agent-bench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-28",
+  "extraction_source": "official-leaderboard",
+  "comparability_notes": {
+    "zh": "主轨道严格提取自 Context2Agent (C2A) Bench 官方实时榜单数据 `c2abench.com/landing.json`（与原文第 5.1–5.2 节一致；arXiv v1 附录 C.5 完整数字表以官方在线账本为准）：Skyway Air 10,000+ 文档环境跨 6 阶段策略演进 × 6 种固定存储/检索架构（每构建者合计 311 × 6 = 1,866 张测试工单）的合并确定性工单通过率（%），运行时客服与顾客模型统一锁定为 GPT-5.6-Sol。辅助轨道分别记录 Redwood Inference 自由架构 6 阶段（290 题）与 Knowledge Perturbations 五类文档扰动（5 × 67 = 335 题），各环境分集独立不可混排。",
+    "en": "Primary track strictly extracts official live leaderboard data from `c2abench.com/landing.json` (matching arXiv §5.1–5.2; arXiv v1 Appendix C.5 points to the live numerical ledger): Skyway Air (10k+ noisy docs, 6 policy stages × 6 prescribed architectures = 1,866 graded tickets per builder) pooled deterministic ticket resolution rate (%) with runtime support agent and customer simulator locked to GPT-5.6-Sol. Secondary tracks isolate Redwood Inference (free architecture, 6 stages, 290 tickets) and Knowledge Perturbations (5 × 67 = 335 tickets) and must not be pooled."
+  },
+  "tracks": [
+    {
+      "track_id": "skyway-air-pooled-6x6-live",
+      "primary": true,
+      "label": {
+        "zh": "官方主榜 · Skyway Air 10k 文档 6×6 合并工单通过率 (%)",
+        "en": "Official Main · Skyway Air 10k-Doc 6×6 Pooled Ticket Resolution (%)"
+      },
+      "task": "Given 10,000+ noisy enterprise docs, team chats, and a REST API spec across 6 evolving policy stages, synthesize and update in place a standalone customer-support agent across 6 prescribed storage/retrieval architectures under a strict 12k-token per-call cap, evaluated deterministically on 311 × 6 = 1,866 multi-turn tickets with 14 simulated customer behaviors.",
+      "split": "Skyway Air (6 stages × 6 architectures = 1,866 graded tickets/builder; official c2abench.com/landing.json)",
+      "protocol_version": "c2abench.com live leaderboard (runsRevision 711e8295, benchmarkRevision 76e9806c; arXiv:2611.40555v1; fixed runtime GPT-5.6-Sol)",
+      "metric": {
+        "id": "c2a-skyway-resolution",
+        "family": "task-success",
+        "label": "Skyway Pooled Pass (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Skyway Air 官方实时账本（c2abench.com/landing.json）：6 款构建者模型在原生代码脚手架（Claude Code / Codex CLI / pi）下构建并跨 6 阶段原地维护 6 种规定检索架构，运行时客服与顾客模型锁定为 GPT-5.6-Sol、每调用上限 12k 词元，每模型共评 1,866 张测试工单的合并通过率（%）、六架构明细与总构建费用（USD）。",
+        "en": "Skyway Air official live ledger (c2abench.com/landing.json): 6 builder models in native coding harnesses (Claude Code, Codex CLI, pi) synthesizing and updating 6 prescribed retrieval architectures across 6 policy stages (locked runtime GPT-5.6-Sol, 12k-token/call cap; 1,866 graded tickets per builder), reporting pooled resolution (%), per-architecture scores, and total build cost (USD)."
+      },
+      "comparability_notes": {
+        "zh": "每组（构建者、架构）执行单次端到端 6 阶段轨迹（未做多种子重复）；各构建者绑定各自原生代码脚手架，且 GPT-6 Astra 仅评测于 Redwood 与 Knowledge Perturbations、未跑 Skyway Air。",
+        "en": "Each (builder, architecture) cell runs a single 6-stage end-to-end trajectory without multi-seed repeats; builders run in native harnesses (Claude Code, Codex CLI, pi), and GPT-6 Astra was omitted from Skyway Air."
+      },
+      "entries": [
+        {
+          "id": "c2a-skyway-claude-opus-5-5",
+          "method": "Claude Code (6-arch pooled)",
+          "model": "Claude Opus 5.5",
+          "score": 67.2,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Skyway Air 1,254/1,866 (best wiki-terminal 74.60%, graph-query 72.99%; build $301.22)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (6-arch pooled)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-skyway-claude-sonnet-5-5",
+          "method": "Claude Code (6-arch pooled)",
+          "model": "Claude Sonnet 5.5",
+          "score": 58.74,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Skyway Air 1,096/1,866 (best wiki-index 68.17%, raw-terminal 66.56%; build $173.95)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (6-arch pooled)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-skyway-gpt-6-1-sol",
+          "method": "Codex CLI (6-arch pooled)",
+          "model": "GPT-6.1 Sol",
+          "score": 52.57,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Skyway Air 981/1,866 (best wiki-terminal 60.13%, wiki-index 58.52%; build $57.11)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex CLI (6-arch pooled)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-skyway-gemini-4-carbon",
+          "method": "pi (6-arch pooled)",
+          "model": "Gemini 4 Carbon",
+          "score": 50.27,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Skyway Air 938/1,866 (best graph-query 76.21%, prompt-workflows 69.77%; wiki-index 6.75%; build $296.44)",
+          "model_id": "gemini-4-carbon",
+          "method_name": "pi (6-arch pooled)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-skyway-glm-5-3",
+          "method": "pi (6-arch pooled)",
+          "model": "GLM-5.3",
+          "score": 43.35,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Skyway Air 809/1,866 (best prompt-workflows 62.06%, wiki-terminal 49.84%; build $75.65)",
+          "model_id": "glm-5-3",
+          "method_name": "pi (6-arch pooled)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-skyway-deepseek-v4-1-flash",
+          "method": "pi (6-arch pooled)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 39.66,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Skyway Air 740/1,866 (best wiki-index 52.41%, raw-terminal 48.23%; build $10.05)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "pi (6-arch pooled)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "redwood-inference-free-arch-live",
+      "primary": false,
+      "label": {
+        "zh": "官方辅轨 1 · Redwood Inference 自由架构 6 阶段通过率 (%)",
+        "en": "Official Secondary 1 · Redwood Inference Free-Arch 6-Stage Pass (%)"
+      },
+      "task": "Build and update a customer-support agent with unconstrained architecture choice across 6 policy stages on a growing 26->79 document B2B LLM-inference corpus (290 graded test tickets, including runtime API faults and prompt caps from Stage 3+).",
+      "split": "Redwood Inference (6 stages, 290 test tickets/builder; official c2abench.com/landing.json)",
+      "protocol_version": "c2abench.com live leaderboard (Redwood Inference; fixed runtime GPT-5.6-Sol)",
+      "metric": {
+        "id": "c2a-redwood-resolution",
+        "family": "task-success",
+        "label": "Redwood Pass (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Redwood Inference 官方实时账本（c2abench.com/landing.json）：7 款构建者在自由架构下跨 6 阶段 290 张工单的合并确定性通过率（%）。",
+        "en": "Redwood Inference official live ledger (c2abench.com/landing.json): pooled deterministic resolution (%) across 290 test tickets over 6 stages for 7 free-architecture builders."
+      },
+      "entries": [
+        {
+          "id": "c2a-redwood-gpt-6-1-sol",
+          "method": "Codex CLI (free arch)",
+          "model": "GPT-6.1 Sol",
+          "score": 80.0,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Redwood 232/290 (build $4.64)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex CLI (free arch)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-redwood-claude-opus-5-5",
+          "method": "Claude Code (free arch)",
+          "model": "Claude Opus 5.5",
+          "score": 77.59,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Redwood 225/290 (build $8.96)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (free arch)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-redwood-deepseek-v4-1-flash",
+          "method": "pi (free arch)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 77.59,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Redwood 225/290 (build $0.66)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "pi (free arch)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-redwood-glm-5-3",
+          "method": "pi (free arch)",
+          "model": "GLM-5.3",
+          "score": 75.86,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Redwood 220/290 (build $5.56)",
+          "model_id": "glm-5-3",
+          "method_name": "pi (free arch)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-redwood-gpt-6-astra",
+          "method": "Codex CLI (free arch)",
+          "model": "GPT-6 Astra",
+          "score": 72.07,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Redwood 209/290 (build $36.32)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex CLI (free arch)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-redwood-claude-sonnet-5-5",
+          "method": "Claude Code (free arch)",
+          "model": "Claude Sonnet 5.5",
+          "score": 70.34,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Redwood 204/290 (build $3.16)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (free arch)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-redwood-gemini-4-carbon",
+          "method": "pi (free arch)",
+          "model": "Gemini 4 Carbon",
+          "score": 60.0,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Redwood 174/290 (build $13.19)",
+          "model_id": "gemini-4-carbon",
+          "method_name": "pi (free arch)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "knowledge-perturbations-live",
+      "primary": false,
+      "label": {
+        "zh": "官方辅轨 2 · Knowledge Perturbations 五类文档扰动通过率 (%)",
+        "en": "Official Secondary 2 · Knowledge Perturbations 5-Variant Pass (%)"
+      },
+      "task": "Build fresh support agents on 5 controlled document variants (complete, fragmented, incomplete, conflicting, noisy) evaluated on 67 fixed Redwood tickets × 5 = 335 runs per builder.",
+      "split": "Knowledge Perturbations (5 variants × 67 tickets = 335 runs/builder; official c2abench.com/landing.json)",
+      "protocol_version": "c2abench.com live leaderboard (support-agent-knowledge; fixed runtime GPT-5.6-Sol)",
+      "metric": {
+        "id": "c2a-perturb-resolution",
+        "family": "task-success",
+        "label": "Perturbations Pass (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Knowledge Perturbations 官方实时账本（c2abench.com/landing.json）：7 款构建者在 5 类受控文档扰动（完整/碎片/缺失/冲突/噪声）共 335 次测试上的合并通过率（%）。",
+        "en": "Knowledge Perturbations official live ledger (c2abench.com/landing.json): pooled deterministic resolution (%) across 5 document-perturbation variants (335 graded tickets per builder) for 7 builders."
+      },
+      "entries": [
+        {
+          "id": "c2a-kp-gemini-4-carbon",
+          "method": "pi (free arch)",
+          "model": "Gemini 4 Carbon",
+          "score": 78.51,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Knowledge Perturbations 263/335 (build $22.14)",
+          "model_id": "gemini-4-carbon",
+          "method_name": "pi (free arch)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-kp-deepseek-v4-1-flash",
+          "method": "pi (free arch)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 76.72,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Knowledge Perturbations 257/335 (build $0.50)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "pi (free arch)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-kp-claude-opus-5-5",
+          "method": "Claude Code (free arch)",
+          "model": "Claude Opus 5.5",
+          "score": 75.52,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Knowledge Perturbations 253/335 (build $14.45)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (free arch)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-kp-glm-5-3",
+          "method": "pi (free arch)",
+          "model": "GLM-5.3",
+          "score": 75.22,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Knowledge Perturbations 252/335 (build $5.54)",
+          "model_id": "glm-5-3",
+          "method_name": "pi (free arch)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-kp-claude-sonnet-5-5",
+          "method": "Claude Code (free arch)",
+          "model": "Claude Sonnet 5.5",
+          "score": 74.33,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Knowledge Perturbations 249/335 (build $4.73)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (free arch)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-kp-gpt-6-1-sol",
+          "method": "Codex CLI (free arch)",
+          "model": "GPT-6.1 Sol",
+          "score": 73.73,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Knowledge Perturbations 247/335 (build $3.01)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex CLI (free arch)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "c2a-kp-gpt-6-astra",
+          "method": "Codex CLI (free arch)",
+          "model": "GPT-6 Astra",
+          "score": 69.25,
+          "date": "2026-11-30",
+          "source": "https://c2abench.com/landing.json",
+          "source_locator": "Knowledge Perturbations 232/335 (build $22.32)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex CLI (free arch)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

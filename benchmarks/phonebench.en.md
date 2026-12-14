@@ -18,7 +18,7 @@
 | **Core Focus** | Multi-app Android emulator benchmark of 338 everyday indirect requests (178-task PhoneBench-Hard leaderboard) across 13 stock and self-hosted open-source apps with whole-device state-diff checkers stress-tested against 409 executed near-miss end states, where top open models drop from 69–85% on AndroidWorld to 10.5% pass@1 (<=2.8% pass^3). |
 | **Evaluation Facets** | `Mobile GUI control` · `Cross-app workflow` · `Environment state verification` · `Dynamic UI and safety robustness` · `Long-horizon UI planning` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.41383v1) · [📊 Results JSON](../data/results/phonebench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/76650867ad4c892cb87eb98671a7892c6ff2b66d) |
-| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [ShellOrScreen](shellorscreen.en.md) · [MobileWorldSafety](mobileworldsafety.en.md) · [OS-Omni](os-omni.en.md) |
+| **Related Benchmarks** | [DeepWork](deepwork.en.md) · [OSWorld 2.0](osworld-2.en.md) · [ShellOrScreen](shellorscreen.en.md) · [MobileWorld-Safety](mobileworld-safety.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

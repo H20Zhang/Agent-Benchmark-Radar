@@ -1,0 +1,431 @@
+{
+  "benchmark_id": "mi-mmsearch",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 MI-MMSearch 原文表 2（全部 339 题：1 图 98 题、2 图 144 题、3 图 97 题）：主轨道记录统一 6 工具 ReAct 代理框架（50 轮上限、Serper Google/Lens + Scrape/Jina + Python 沙箱 + SQLite 缓存、gpt-4o-1120 语义裁判）下的 Agent Inference 总准确率（%）；辅轨记录最具区分度的 3-Image 子集（97 题）Agent Inference 准确率（%）。附录表 E.1 人类参考上限（总分 83.19%，3 图 76.29%）未混入模型排名。",
+    "en": "Extracted from MI-MMSearch Table 2 (all 339 questions: 98 1-image, 144 2-image, 97 3-image): primary track records overall Agent Inference accuracy (%) under the unified 6-tool ReAct harness (50-turn cap, Serper Google/Lens + Scrape/Jina + Python sandbox + SQLite cache, gpt-4o-1120 semantic judge); secondary track records 3-image subset (n=97) Agent Inference accuracy (%). Human reference performance from Table E.1 (83.19% overall, 76.29% on 3-image) is excluded from model rankings."
+  },
+  "tracks": [
+    {
+      "track_id": "agent-inference-overall-table2",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · Agent Inference 总准确率 (%)",
+        "en": "Table 2 Primary · Agent Inference Overall Accuracy (%)"
+      },
+      "task": "Multi-image vision-centric agentic web search requiring cross-image grounding, distributed visual evidence aggregation, and interleaved image-text tool use.",
+      "split": "Full 339 questions (98 1-image, 144 2-image, 97 3-image; Table 2 Agent Inference)",
+      "protocol_version": "arXiv:2612.17347v1 · Table 2 (ReAct 6-tool harness, T=50, temp=0.6, gpt-4o-1120 judge)",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Overall Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：MI-MMSearch 全部 339 题（1 图 98 题、2 图 144 题、3 图 97 题），统一 ReAct 代理框架配备 6 项多模态与检索工具（text_search、image_search、crop_and_search、image_zoom_in、web_visit、python_code），最多 50 轮、temperature=0.6、SQLite 检索缓存，由 gpt-4o-1120（temperature=0）判定语义等价准确率（%）。",
+        "en": "Table 2: MI-MMSearch full 339 questions (98 1-image, 144 2-image, 97 3-image) under a unified ReAct agent harness with 6 multimodal/retrieval tools (text_search, image_search, crop_and_search, image_zoom_in, web_visit, python_code), 50-turn cap, temperature=0.6, SQLite retrieval cache, and gpt-4o-1120 (temperature=0) semantic-equivalence judging (%)."
+      },
+      "entries": [
+        {
+          "id": "mi-mmsearch-agent-gemini-3-flash-preview",
+          "method": "ReAct 6-tool agent · Gemini-3-Flash-Preview",
+          "model": "Gemini-3-Flash-Preview",
+          "score": 72.27,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Overall)",
+          "model_id": "gemini-3-flash",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-agent-claude-4-7-opus",
+          "method": "ReAct 6-tool agent · Claude-4.7-Opus",
+          "model": "Claude-4.7-Opus",
+          "score": 69.61,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Overall)",
+          "model_id": "claude-opus-4-7",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-agent-claude-4-6-sonnet",
+          "method": "ReAct 6-tool agent · Claude-4.6-Sonnet",
+          "model": "Claude-4.6-Sonnet",
+          "score": 69.02,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Overall)",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-agent-gpt-5-2",
+          "method": "ReAct 6-tool agent · gpt-5.2",
+          "model": "gpt-5.2",
+          "score": 57.52,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Overall)",
+          "model_id": "gpt-5-2",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-agent-gemini-2-5-pro",
+          "method": "ReAct 6-tool agent · Gemini-2.5-Pro",
+          "model": "Gemini-2.5-Pro",
+          "score": 56.63,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Overall)",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-agent-gemini-2-5-flash",
+          "method": "ReAct 6-tool agent · Gemini-2.5-Flash",
+          "model": "Gemini-2.5-Flash",
+          "score": 46.31,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Overall)",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-agent-gpt-4o",
+          "method": "ReAct 6-tool agent · gpt-4o",
+          "model": "gpt-4o",
+          "score": 28.31,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Overall)",
+          "model_id": "gpt-4o",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-agent-vision-deepresearch-8b",
+          "method": "ReAct 6-tool agent · Vision-DeepResearch-8B",
+          "model": "Vision-DeepResearch-8B",
+          "score": 14.74,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Overall)",
+          "model_id": null,
+          "method_name": "ReAct 6-tool agent · Vision-DeepResearch-8B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-agent-qwen3-vl-30b-a3b-instruct",
+          "method": "ReAct 6-tool agent · Qwen3-VL-30B-A3B-Instruct",
+          "model": "Qwen3-VL-30B-A3B-Instruct",
+          "score": 14.45,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Overall)",
+          "model_id": "qwen3-vl-30b",
+          "method_name": "ReAct 6-tool agent · A3B-Instruct",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-agent-webwatcher-7b",
+          "method": "ReAct 6-tool agent · WebWatcher-7B",
+          "model": "WebWatcher-7B",
+          "score": 14.15,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Overall)",
+          "model_id": null,
+          "method_name": "ReAct 6-tool agent · WebWatcher-7B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-agent-qwen3-vl-30b-a3b-thinking",
+          "method": "ReAct 6-tool agent · Qwen3-VL-30B-A3B-Thinking",
+          "model": "Qwen3-VL-30B-A3B-Thinking",
+          "score": 12.38,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Overall)",
+          "model_id": "qwen3-vl-30b",
+          "method_name": "ReAct 6-tool agent · A3B-Thinking",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-agent-qwen3-vl-8b-thinking",
+          "method": "ReAct 6-tool agent · Qwen3-VL-8B-Thinking",
+          "model": "Qwen3-VL-8B-Thinking",
+          "score": 8.84,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Overall)",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "ReAct 6-tool agent · Thinking",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-agent-qwen3-vl-8b-instruct",
+          "method": "ReAct 6-tool agent · Qwen3-VL-8B-Instruct",
+          "model": "Qwen3-VL-8B-Instruct",
+          "score": 8.25,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Overall)",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-agent-mmsearch-r1-7b",
+          "method": "ReAct 6-tool agent · MMSearch-R1-7B",
+          "model": "MMSearch-R1-7B",
+          "score": 4.71,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Overall)",
+          "model_id": null,
+          "method_name": "ReAct 6-tool agent · MMSearch-R1-7B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-agent-deepeyes-v2-7b",
+          "method": "ReAct 6-tool agent · DeepEyes-V2-7B",
+          "model": "DeepEyes-V2-7B",
+          "score": 3.83,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Overall)",
+          "model_id": null,
+          "method_name": "ReAct 6-tool agent · DeepEyes-V2-7B",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "agent-inference-3-image-table2",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 3-Image 子集准确率 (%)",
+        "en": "Table 2 Secondary · 3-Image Subset Accuracy (%)"
+      },
+      "task": "Hardest 3-image split (n=97) testing cross-image evidence aggregation across three distinct visual entities.",
+      "split": "3-Image subset (97 questions; Table 2 Agent Inference)",
+      "protocol_version": "arXiv:2612.17347v1 · Table 2 (3-Image subset, n=97)",
+      "metric": {
+        "id": "accuracy-3img",
+        "family": "accuracy",
+        "label": "3-Image Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：MI-MMSearch 3-Image 子集（97 题）Agent Inference 语义等价准确率（%），其余评测协议与主轨完全一致。",
+        "en": "Table 2: MI-MMSearch 3-image subset (n=97) Agent Inference semantic-equivalence accuracy (%) under the same 6-tool ReAct harness and gpt-4o-1120 judge."
+      },
+      "entries": [
+        {
+          "id": "mi-mmsearch-3img-gemini-3-flash-preview",
+          "method": "ReAct 6-tool agent · Gemini-3-Flash-Preview",
+          "model": "Gemini-3-Flash-Preview",
+          "score": 67.01,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Num Images 3)",
+          "model_id": "gemini-3-flash",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-3img-claude-4-7-opus",
+          "method": "ReAct 6-tool agent · Claude-4.7-Opus",
+          "model": "Claude-4.7-Opus",
+          "score": 63.91,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Num Images 3)",
+          "model_id": "claude-opus-4-7",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-3img-claude-4-6-sonnet",
+          "method": "ReAct 6-tool agent · Claude-4.6-Sonnet",
+          "model": "Claude-4.6-Sonnet",
+          "score": 63.91,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Num Images 3)",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-3img-gpt-5-2",
+          "method": "ReAct 6-tool agent · gpt-5.2",
+          "model": "gpt-5.2",
+          "score": 52.57,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Num Images 3)",
+          "model_id": "gpt-5-2",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-3img-gemini-2-5-pro",
+          "method": "ReAct 6-tool agent · Gemini-2.5-Pro",
+          "model": "Gemini-2.5-Pro",
+          "score": 46.39,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Num Images 3)",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-3img-gemini-2-5-flash",
+          "method": "ReAct 6-tool agent · Gemini-2.5-Flash",
+          "model": "Gemini-2.5-Flash",
+          "score": 37.11,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Num Images 3)",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-3img-gpt-4o",
+          "method": "ReAct 6-tool agent · gpt-4o",
+          "model": "gpt-4o",
+          "score": 25.77,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Num Images 3)",
+          "model_id": "gpt-4o",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-3img-qwen3-vl-30b-a3b-instruct",
+          "method": "ReAct 6-tool agent · Qwen3-VL-30B-A3B-Instruct",
+          "model": "Qwen3-VL-30B-A3B-Instruct",
+          "score": 9.27,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Num Images 3)",
+          "model_id": "qwen3-vl-30b",
+          "method_name": "ReAct 6-tool agent · A3B-Instruct",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-3img-qwen3-vl-8b-thinking",
+          "method": "ReAct 6-tool agent · Qwen3-VL-8B-Thinking",
+          "model": "Qwen3-VL-8B-Thinking",
+          "score": 9.27,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Num Images 3)",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "ReAct 6-tool agent · Thinking",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-3img-qwen3-vl-30b-a3b-thinking",
+          "method": "ReAct 6-tool agent · Qwen3-VL-30B-A3B-Thinking",
+          "model": "Qwen3-VL-30B-A3B-Thinking",
+          "score": 8.24,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Num Images 3)",
+          "model_id": "qwen3-vl-30b",
+          "method_name": "ReAct 6-tool agent · A3B-Thinking",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-3img-webwatcher-7b",
+          "method": "ReAct 6-tool agent · WebWatcher-7B",
+          "model": "WebWatcher-7B",
+          "score": 7.21,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Num Images 3)",
+          "model_id": null,
+          "method_name": "ReAct 6-tool agent · WebWatcher-7B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-3img-vision-deepresearch-8b",
+          "method": "ReAct 6-tool agent · Vision-DeepResearch-8B",
+          "model": "Vision-DeepResearch-8B",
+          "score": 5.15,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Num Images 3)",
+          "model_id": null,
+          "method_name": "ReAct 6-tool agent · Vision-DeepResearch-8B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-3img-qwen3-vl-8b-instruct",
+          "method": "ReAct 6-tool agent · Qwen3-VL-8B-Instruct",
+          "model": "Qwen3-VL-8B-Instruct",
+          "score": 4.12,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Num Images 3)",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "ReAct 6-tool agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-3img-mmsearch-r1-7b",
+          "method": "ReAct 6-tool agent · MMSearch-R1-7B",
+          "model": "MMSearch-R1-7B",
+          "score": 3.09,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Num Images 3)",
+          "model_id": null,
+          "method_name": "ReAct 6-tool agent · MMSearch-R1-7B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mi-mmsearch-3img-deepeyes-v2-7b",
+          "method": "ReAct 6-tool agent · DeepEyes-V2-7B",
+          "model": "DeepEyes-V2-7B",
+          "score": 2.06,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.17347v1",
+          "source_locator": "Table 2 (Agent Inference · Num Images 3)",
+          "model_id": null,
+          "method_name": "ReAct 6-tool agent · DeepEyes-V2-7B",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

@@ -18,7 +18,7 @@
 | **核心考察** | Turing Labs 推出的反奖励黑客 Triton GPU 内核优化验证器（4 组 13 项诚实性核验）与百题专家认证加速基准，在 1,800 次运行中拦下 813 次违规提交（含 228 次达标作弊）并将专家标定违规漏放率从 86.6%–96.7% 压至 2.9%。 |
 | **评测维度** | `代码生成与算法` · `终端与系统运维` · `测试生成与验证` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2611.38125v1) · [🌐 项目](https://labs.turing.com/benchmarks/kernelquest) · [📊 结构化结果 JSON](../data/results/kernelquest.json) · [📚 引用 0](https://www.semanticscholar.org/paper/da1668d6cad509cf7fd837641508882579422dbe) |
-| **相关评测** | [LiveCodeBench](livecodebench.md) · [DevOps-Gym](devops-gym.md) · [MedSWE-Bench](medswe-bench.md) · [MergeReady-Bench](mergeready-bench.md) |
+| **相关评测** | [Search-Engine Bench](search-engine-bench.md) · [Spec2Repo](spec2repo.md) · [NL2FullStack](nl2fullstack.md) · [LiveCodeBench](livecodebench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

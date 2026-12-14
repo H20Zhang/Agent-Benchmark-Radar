@@ -1,0 +1,383 @@
+{
+  "benchmark_id": "fdabench2",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 FDABench2 原文表 3（FDABench2-Lite，193 题/49 项测试，13 款前沿模型固定 Codex 框架与结构化记忆）：主轨道记录综合有经验准确率 Acc. w/ exp.（0–1），辅轨记录数据空间变更前后联合正确率 Joint（0–1），以呈现总体准确率与变更泛化瓶颈之间的显著反差。",
+    "en": "Extracted from FDABench2 Table 3 (FDABench2-Lite, 193 queries / 49 tests, 13 frontier models sharing the Codex harness and structured memory): primary track records overall Accuracy with experience (Acc. w/ exp., 0–1) and secondary track records Data Space Changes Joint accuracy (0–1) to expose the sharp gap under evolving rules."
+  },
+  "tracks": [
+    {
+      "track_id": "fdabench2-lite-acc-with-exp-table3",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · FDABench2-Lite 综合有经验准确率 Acc. w/ exp. (0–1)",
+        "en": "Table 3 Primary · FDABench2-Lite Overall Accuracy with Experience (0–1)"
+      },
+      "task": "Continual learning across procedural reuse, data space understanding, and data space changes over 15 enterprise data spaces.",
+      "split": "FDABench2-Lite · 193 queries / 49 tests (Table 3, Codex + structured memory)",
+      "protocol_version": "arXiv:2612.16865v1 · Table 3 (Codex harness, structured memory, B2 change update)",
+      "metric": {
+        "id": "acc-with-exp",
+        "family": "accuracy",
+        "label": "Acc. w/ exp.",
+        "unit": "0-1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表3：FDABench2-Lite（193 题、49 项测试），13 款前沿模型固定 Codex 框架与结构化记忆；Acc. w/ exp. 为 Acc@3、Use 与 New 三项准确率均值（0–1）。",
+        "en": "Table 3: FDABench2-Lite (193 queries, 49 tests) across 13 frontier models with Codex harness and structured memory; Acc. w/ exp. is the mean of Acc@3, Use, and New (0–1)."
+      },
+      "entries": [
+        {
+          "id": "fdabench2-lite-acc-grok-4-6",
+          "method": "Codex + Structured Memory",
+          "model": "Grok-4.6",
+          "score": 0.89,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "grok-4-6",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-acc-deepseek-v4-1-flash",
+          "method": "Codex + Structured Memory",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 0.86,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-acc-gpt-6-astra",
+          "method": "Codex + Structured Memory",
+          "model": "GPT-6-Astra",
+          "score": 0.8,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-acc-gpt-6-sol",
+          "method": "Codex + Structured Memory",
+          "model": "GPT-6-Sol",
+          "score": 0.77,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-sol",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-acc-deepseek-v4-pro",
+          "method": "Codex + Structured Memory",
+          "model": "DeepSeek-V4-Pro",
+          "score": 0.77,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-acc-kimi-k3",
+          "method": "Codex + Structured Memory",
+          "model": "Kimi-K3",
+          "score": 0.77,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "kimi-k3",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-acc-gpt-5-6-sol",
+          "method": "Codex + Structured Memory",
+          "model": "GPT-5.6-Sol",
+          "score": 0.75,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-acc-gemini-3-1-pro",
+          "method": "Codex + Structured Memory",
+          "model": "Gemini-3.1-Pro",
+          "score": 0.75,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-acc-gpt-6-luna",
+          "method": "Codex + Structured Memory",
+          "model": "GPT-6-Luna",
+          "score": 0.72,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-acc-hy4",
+          "method": "Codex + Structured Memory",
+          "model": "HY4-Preview",
+          "score": 0.72,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "hy4",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-acc-glm-5-3-flash",
+          "method": "Codex + Structured Memory",
+          "model": "GLM-5.3-Flash",
+          "score": 0.7,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-acc-qwen3-7-max",
+          "method": "Codex + Structured Memory",
+          "model": "Qwen-3.7-Max",
+          "score": 0.68,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-acc-glm-5-3",
+          "method": "Codex + Structured Memory",
+          "model": "GLM-5.3",
+          "score": 0.66,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "glm-5-3",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "fdabench2-lite-joint-change-table3",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 数据空间变更前后联合正确率 Joint (0–1)",
+        "en": "Table 3 Secondary · Data Space Changes Joint Accuracy (0–1)"
+      },
+      "task": "Simultaneously answering pre-change historical queries and post-change updated queries correctly after a data space rule change (B2).",
+      "split": "FDABench2-Lite · Data Space Changes (48 queries, Table 3)",
+      "protocol_version": "arXiv:2612.16865v1 · Table 3 (B2 memory update, Joint)",
+      "metric": {
+        "id": "joint-change-acc",
+        "family": "accuracy",
+        "label": "Joint Accuracy",
+        "unit": "0-1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表3：FDABench2-Lite 数据空间变更子集（48 题，B2 自主更新记忆），要求变更前后查询同时答对。",
+        "en": "Table 3: FDABench2-Lite Data Space Changes subset (48 queries, B2 memory update), requiring both pre-change retention and post-change adaptation."
+      },
+      "entries": [
+        {
+          "id": "fdabench2-lite-joint-grok-4-6",
+          "method": "Codex + Structured Memory",
+          "model": "Grok-4.6",
+          "score": 0.75,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "grok-4-6",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-joint-deepseek-v4-1-flash",
+          "method": "Codex + Structured Memory",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 0.75,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-joint-gpt-6-astra",
+          "method": "Codex + Structured Memory",
+          "model": "GPT-6-Astra",
+          "score": 0.5,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-joint-gpt-6-sol",
+          "method": "Codex + Structured Memory",
+          "model": "GPT-6-Sol",
+          "score": 0.38,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-sol",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-joint-deepseek-v4-pro",
+          "method": "Codex + Structured Memory",
+          "model": "DeepSeek-V4-Pro",
+          "score": 0.38,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-joint-kimi-k3",
+          "method": "Codex + Structured Memory",
+          "model": "Kimi-K3",
+          "score": 0.5,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "kimi-k3",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-joint-gpt-5-6-sol",
+          "method": "Codex + Structured Memory",
+          "model": "GPT-5.6-Sol",
+          "score": 0.38,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-joint-gemini-3-1-pro",
+          "method": "Codex + Structured Memory",
+          "model": "Gemini-3.1-Pro",
+          "score": 0.25,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-joint-gpt-6-luna",
+          "method": "Codex + Structured Memory",
+          "model": "GPT-6-Luna",
+          "score": 0.25,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-joint-hy4",
+          "method": "Codex + Structured Memory",
+          "model": "HY4-Preview",
+          "score": 0.5,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "hy4",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-joint-glm-5-3-flash",
+          "method": "Codex + Structured Memory",
+          "model": "GLM-5.3-Flash",
+          "score": 0.29,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-joint-qwen3-7-max",
+          "method": "Codex + Structured Memory",
+          "model": "Qwen-3.7-Max",
+          "score": 0.38,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fdabench2-lite-joint-glm-5-3",
+          "method": "Codex + Structured Memory",
+          "model": "GLM-5.3",
+          "score": 0.38,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16865v1",
+          "source_locator": "Table 3",
+          "model_id": "glm-5-3",
+          "method_name": "Codex + Structured Memory",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

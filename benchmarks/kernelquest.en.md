@@ -18,7 +18,7 @@
 | **Core Focus** | Turing Labs' anti-exploit Triton GPU kernel optimization verifier (13 honesty checks across 4 groups) and 100-task certified benchmark spanning 4 scope levels and 21 task families on NVIDIA L40S Harbor containers. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Terminal and DevOps` · `Test generation and verification` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.38125v1) · [🌐 Project](https://labs.turing.com/benchmarks/kernelquest) · [📊 Results JSON](../data/results/kernelquest.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/da1668d6cad509cf7fd837641508882579422dbe) |
-| **Related Benchmarks** | [LiveCodeBench](livecodebench.en.md) · [DevOps-Gym](devops-gym.en.md) · [MedSWE-Bench](medswe-bench.en.md) · [MergeReady-Bench](mergeready-bench.en.md) |
+| **Related Benchmarks** | [Search-Engine Bench](search-engine-bench.en.md) · [Spec2Repo](spec2repo.en.md) · [NL2FullStack](nl2fullstack.en.md) · [LiveCodeBench](livecodebench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

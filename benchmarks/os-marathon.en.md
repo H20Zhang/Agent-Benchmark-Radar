@@ -18,7 +18,7 @@
 | **Core Focus** | Evaluates computer-use agents on 242 long-horizon, repetitive Ubuntu desktop workflows across 7 environments and 7 difficulty levels (expense reporting and transcript entry), using Sub-Workflow Accuracy (SWA) and strict Success Rate (SR) to expose iterative drift. |
 | **Evaluation Facets** | `Desktop OS control` · `Web action execution` · `Cross-app workflow` · `Environment state verification` · `Long-horizon UI planning` · `Documents and corpora` · `Web and live search` · `Multimodal and GUI` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.20650v1) · [🌐 Project](https://os-marathon.github.io/) · [📊 Results JSON](../data/results/os-marathon.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/ad1267fd3d2b4c63bc42f15ba48ceb7df2422581) |
-| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [OS-Omni](os-omni.en.md) · [MyPCBench](mypcbench.en.md) · [OSWorld](osworld.en.md) |
+| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [OS-Omni](os-omni.en.md) · [HealthOpsBench](healthopsbench.en.md) · [MyPCBench](mypcbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

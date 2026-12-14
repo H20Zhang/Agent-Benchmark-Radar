@@ -16,7 +16,7 @@
 | **Core Focus** | Evaluates end-to-end retrieval and numerical reasoning over real financial reports containing both text and tables, using context-independent questions. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Reliability and robustness` · `Documents and corpora` · `Databases and tables` · `Answer quality` · `Retrieval quality` · `Robustness and safety` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.eacl-long.8/) · [💻 Code](https://github.com/uhh-hcds/g4kmu-paper) · [📦 Data](https://huggingface.co/datasets/G4KMU/t2-ragbench) · [📊 Results JSON](../data/results/t2-ragbench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/ddaa0ae18f1c2ae8f1e6633848ab883cb200f43e) |
-| **Related Benchmarks** | [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [LeakDojo](leakdojo.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [MERRIN](merrin.en.md) |
+| **Related Benchmarks** | [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [SpreadRAG](spreadrag.en.md) · [LeakDojo](leakdojo.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="T²-RAGBench primary-track score comparison chart (Weighted average Number Match)" src="../assets/charts/t2-ragbench-light.svg" width="100%" />
 </picture>
 
-<sub>Weighted average Number Match (%) · 8 recorded entries · 3 backbone models · Best recorded: 73.7% (Metadata-aware BM25 / GPT-5.4) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/t2-ragbench.json)</sub>
+<sub>Weighted average Number Match (%) · 9 recorded entries · 4 backbone models · Best recorded: 76.8% (Structure-aware Hybrid RRF + Company/Year Boost (BM25 + modernbert-embed-base) / Claude Sonnet 5.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/t2-ragbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

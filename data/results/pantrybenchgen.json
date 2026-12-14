@@ -1,0 +1,321 @@
+{
+  "benchmark_id": "pantrybenchgen",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 PantryBenchGen 原文表 4 公开可复现 DHRD Stockholm 面板（1,931 道可答题与 225 道拒答题，统一 Claude Sonnet 4.5 阅读器）：主轨记录总答题准确率（%），辅轨分别记录拒答率（%）与 247 题人工复核子集准确率（%）；私有队列数据因隐私不可外部复现，故未入主轨。",
+    "en": "Extracted from PantryBenchGen Table 4 public DHRD Stockholm panel (1,931 answerable and 225 unanswerable questions; shared Claude Sonnet 4.5 reader): primary track records Answer Accuracy (%), with Abstention (%) and 247-item Hand-Reviewed Accuracy (%) as secondary tracks; non-public private cohort excluded from primary track."
+  },
+  "tracks": [
+    {
+      "track_id": "table4-dhrd-stockholm-answer-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "表 4 主轨 · DHRD Stockholm 消费记忆答题准确率 (%)",
+        "en": "Table 4 Primary · DHRD Stockholm Consumer Memory Answer Accuracy (%)"
+      },
+      "task": "Direct memory-bank QA over real food-delivery order histories constrained by 5 semantic axes.",
+      "split": "Public DHRD Stockholm (1,931 answerable questions; Claude Sonnet 4.5 reader; Table 4)",
+      "protocol_version": "arXiv:2612.04967v1 · Table 4 (DHRD Stockholm panel, Claude Sonnet 4.5 reader)",
+      "metric": {
+        "id": "answer-accuracy",
+        "family": "accuracy",
+        "label": "Answer Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4（公开 DHRD Stockholm 面板）：基于 Delivery Hero 真实订单历史生成的 1,931 道可答题与 225 道拒答题（其中 247 题与 6 题经人工复核），统一由 Claude Sonnet 4.5 担任阅读器，比较 6 种消费记忆配置在总体答题准确率（%）、人工复核准确率（%）、拒答率（%）、≥4 轴复杂题、时序题、聚合题与上下文规模（k 词元）上的表现。",
+        "en": "Table 4 (Public DHRD Stockholm panel): 1,931 answerable and 225 unanswerable questions (247 and 6 hand-reviewed) generated from real Delivery Hero order histories, scored with a shared Claude Sonnet 4.5 reader across 6 memory configurations on Answer (%), Reviewed (%), Abstain (%), >=4 axes (%), Temporal (%), Aggregate (%), and Context size (k tokens)."
+      },
+      "entries": [
+        {
+          "id": "pb-dhrd-raw",
+          "method": "Raw events",
+          "model": "Claude Sonnet 4.5",
+          "score": 63.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4 (DHRD Stockholm)",
+          "conditions": "95% CI [61.0, 65.7]; Reviewed 71.7%, Abstain 93.8%, Context 3.1k",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Raw events",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-dhrd-sql",
+          "method": "SQL agent",
+          "model": "Claude Sonnet 4.5",
+          "score": 60.2,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4 (DHRD Stockholm)",
+          "conditions": "95% CI [58.2, 62.3]; Reviewed 79.8%, Abstain 88.0%, Context 5.0k",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "SQL agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-dhrd-letta",
+          "method": "Letta",
+          "model": "Claude Sonnet 4.5",
+          "score": 59.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4 (DHRD Stockholm)",
+          "conditions": "95% CI [57.0, 62.5]; Reviewed 68.8%, Abstain 95.6%, Context 4.0k",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-dhrd-mem0",
+          "method": "Mem0",
+          "model": "Claude Sonnet 4.5",
+          "score": 57.1,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4 (DHRD Stockholm)",
+          "conditions": "95% CI [54.8, 59.2]; Reviewed 61.1%, Abstain 95.1%, Context 3.8k",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-dhrd-mem0-steered",
+          "method": "Mem0 steered",
+          "model": "Claude Sonnet 4.5",
+          "score": 41.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4 (DHRD Stockholm)",
+          "conditions": "95% CI [39.2, 44.4]; Reviewed 40.5%, Abstain 95.6%, Context 4.1k",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Mem0 steered",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-dhrd-mem0-ret",
+          "method": "Mem0 retrieval",
+          "model": "Claude Sonnet 4.5",
+          "score": 40.0,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4 (DHRD Stockholm)",
+          "conditions": "95% CI [37.4, 42.5]; Reviewed 41.3%, Abstain 98.2%, Context 2.1k",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Mem0 retrieval",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-dhrd-stockholm-reviewed-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · DHRD 247 题人工复核子集准确率 (%)",
+        "en": "Table 4 Secondary · DHRD 247-Item Hand-Reviewed Accuracy (%)"
+      },
+      "task": "Accuracy on the 247 hand-reviewed answerable questions from the DHRD Stockholm cohort.",
+      "split": "DHRD Stockholm hand-reviewed subset (247 answerable items; Table 4)",
+      "protocol_version": "arXiv:2612.04967v1 · Table 4 (Reviewed column)",
+      "metric": {
+        "id": "reviewed-accuracy",
+        "family": "accuracy",
+        "label": "Reviewed Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4（公开 DHRD Stockholm 面板）：基于 Delivery Hero 真实订单历史生成的 1,931 道可答题与 225 道拒答题（其中 247 题与 6 题经人工复核），统一由 Claude Sonnet 4.5 担任阅读器，比较 6 种消费记忆配置在总体答题准确率（%）、人工复核准确率（%）、拒答率（%）、≥4 轴复杂题、时序题、聚合题与上下文规模（k 词元）上的表现。",
+        "en": "Table 4 (Public DHRD Stockholm panel): 1,931 answerable and 225 unanswerable questions (247 and 6 hand-reviewed) generated from real Delivery Hero order histories, scored with a shared Claude Sonnet 4.5 reader across 6 memory configurations on Answer (%), Reviewed (%), Abstain (%), >=4 axes (%), Temporal (%), Aggregate (%), and Context size (k tokens)."
+      },
+      "entries": [
+        {
+          "id": "pb-rev-sql",
+          "method": "SQL agent",
+          "model": "Claude Sonnet 4.5",
+          "score": 79.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "SQL agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-rev-raw",
+          "method": "Raw events",
+          "model": "Claude Sonnet 4.5",
+          "score": 71.7,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Raw events",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-rev-letta",
+          "method": "Letta",
+          "model": "Claude Sonnet 4.5",
+          "score": 68.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-rev-mem0",
+          "method": "Mem0",
+          "model": "Claude Sonnet 4.5",
+          "score": 61.1,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-rev-mem0-ret",
+          "method": "Mem0 retrieval",
+          "model": "Claude Sonnet 4.5",
+          "score": 41.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Mem0 retrieval",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-rev-mem0-steered",
+          "method": "Mem0 steered",
+          "model": "Claude Sonnet 4.5",
+          "score": 40.5,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Mem0 steered",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-dhrd-stockholm-abstention",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · DHRD 225 题拒答准确率 (%)",
+        "en": "Table 4 Secondary · DHRD 225-Item Abstention Accuracy (%)"
+      },
+      "task": "Correctly abstaining on 225 unanswerable questions unsupported by order history.",
+      "split": "DHRD Stockholm unanswerable split (225 items; Table 4)",
+      "protocol_version": "arXiv:2612.04967v1 · Table 4 (Abstain column)",
+      "metric": {
+        "id": "abstention-accuracy",
+        "family": "hallucination-detection",
+        "label": "Abstention Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4（公开 DHRD Stockholm 面板）：基于 Delivery Hero 真实订单历史生成的 1,931 道可答题与 225 道拒答题（其中 247 题与 6 题经人工复核），统一由 Claude Sonnet 4.5 担任阅读器，比较 6 种消费记忆配置在总体答题准确率（%）、人工复核准确率（%）、拒答率（%）、≥4 轴复杂题、时序题、聚合题与上下文规模（k 词元）上的表现。",
+        "en": "Table 4 (Public DHRD Stockholm panel): 1,931 answerable and 225 unanswerable questions (247 and 6 hand-reviewed) generated from real Delivery Hero order histories, scored with a shared Claude Sonnet 4.5 reader across 6 memory configurations on Answer (%), Reviewed (%), Abstain (%), >=4 axes (%), Temporal (%), Aggregate (%), and Context size (k tokens)."
+      },
+      "entries": [
+        {
+          "id": "pb-abs-mem0-ret",
+          "method": "Mem0 retrieval",
+          "model": "Claude Sonnet 4.5",
+          "score": 98.2,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Mem0 retrieval",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-abs-letta",
+          "method": "Letta",
+          "model": "Claude Sonnet 4.5",
+          "score": 95.6,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-abs-mem0-steered",
+          "method": "Mem0 steered",
+          "model": "Claude Sonnet 4.5",
+          "score": 95.6,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Mem0 steered",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-abs-mem0",
+          "method": "Mem0",
+          "model": "Claude Sonnet 4.5",
+          "score": 95.1,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-abs-raw",
+          "method": "Raw events",
+          "model": "Claude Sonnet 4.5",
+          "score": 93.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "Raw events",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-abs-sql",
+          "method": "SQL agent",
+          "model": "Claude Sonnet 4.5",
+          "score": 88.0,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.04967v1",
+          "source_locator": "Table 4",
+          "model_id": "claude-sonnet-4-5",
+          "method_name": "SQL agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

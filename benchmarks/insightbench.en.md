@@ -16,7 +16,7 @@
 | **Core Focus** | Evaluates end-to-end business analytics from question formulation through insight extraction and actionable recommendations. |
 | **Evaluation Facets** | `End-to-end analytics` · `Business semantics and delivery` · `Answer quality` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2407.06423) · [💻 Code](https://github.com/ServiceNow/insight-bench) · [📊 Results JSON](../data/results/insightbench.json) · [📚 Citations: 44](https://www.semanticscholar.org/paper/739526c3ba9536953b65373d66d3469138e227ef) |
-| **Related Benchmarks** | [DSArena](dsarena.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [StatABench](statabench.en.md) · [TML-Bench](tml-bench.en.md) |
+| **Related Benchmarks** | [FDABench2](fdabench2.en.md) · [OntologyBench (Enterprise Data)](ontologybench-enterprise.en.md) · [DSArena](dsarena.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

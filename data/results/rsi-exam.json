@@ -1,0 +1,527 @@
+{
+  "benchmark_id": "rsi-exam",
+  "tracking_status": "live",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-28",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 RSI-Exam 1.0 原文表 2（并核验 https://rsi-exam.ai/ 实时榜单一致）：主轨道记录全量 80 题（35 公开 + 45 私有）在隐藏输入上的 0–100 校准均分（基线=0、参考解=60、上界=100），辅轨记录 45 题私有子集均分；每系统每题单次 12 小时运行，分数代表模型与指定框架的联合表现。",
+    "en": "Extracted from RSI-Exam 1.0 Table 2 (verified consistent with live board at https://rsi-exam.ai/): primary track records calibrated normalized score (0–100; starter=0, reference=60, ceiling=100) over all 80 tasks on hidden inputs, and secondary track records the 45-task Private split; single 12-hour rollout per task per coupled model-harness system."
+  },
+  "tracks": [
+    {
+      "track_id": "all-80-normalized-score-table2",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · 全量 80 题隐藏输入校准均分 (0–100)",
+        "en": "Table 2 Primary · All-80 Hidden-Input Calibrated Score (0–100)"
+      },
+      "task": "12-hour iterative executable research improvement evaluated once on strictly hidden inputs across 6 domains.",
+      "split": "All 80 tasks (35 Public + 45 Private; Table 2)",
+      "protocol_version": "arXiv:2612.12838v1 · Table 2 (Harbor, 12h rollout, calibrated 0/60/100 scale)",
+      "metric": {
+        "id": "normalized-score",
+        "family": "normalized-score",
+        "label": "Calibrated Score (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：RSI-Exam 1.0 全量 80 题（35 公开 + 45 私有，6 大领域），19 套模型—框架系统在 12 小时上限内的隐藏输入校准均分（基线=0、参考=60、上界=100）。",
+        "en": "Table 2: Calibrated hidden-input mean score (0–100; starter=0, ref=60, ceiling=100) across all 80 RSI-Exam 1.0 tasks for 19 model-harness systems (12h cap)."
+      },
+      "entries": [
+        {
+          "id": "rsi-exam-all-gpt-6-2-astra",
+          "method": "Codex (max)",
+          "model": "GPT-6.2 Astra",
+          "score": 48.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-claude-fable-5-2",
+          "method": "Claude Code (max)",
+          "model": "Claude Fable 5.2",
+          "score": 47.2,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-claude-opus-5-5",
+          "method": "Claude Code (max)",
+          "model": "Claude Opus 5.5",
+          "score": 45.5,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-gpt-6-astra",
+          "method": "Codex (max)",
+          "model": "GPT-6 Astra",
+          "score": 45.2,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-gemini-4-carbon",
+          "method": "Antigravity CLI (high)",
+          "model": "Gemini 4 Carbon",
+          "score": 44.9,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "gemini-4-carbon",
+          "method_name": "Antigravity CLI (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-gpt-6-2-sol",
+          "method": "Codex (max)",
+          "model": "GPT-6.2 Sol",
+          "score": 43.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-gemini-4-argon",
+          "method": "Antigravity CLI (high)",
+          "model": "Gemini 4 Argon",
+          "score": 42.1,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "gemini-4-argon",
+          "method_name": "Antigravity CLI (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-claude-fable-5-1",
+          "method": "Claude Code (max)",
+          "model": "Claude Fable 5.1",
+          "score": 41.2,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-muse-wonder-full",
+          "method": "Muse Code (max)",
+          "model": "Muse Wonder Full",
+          "score": 38.9,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "muse-wonder-full",
+          "method_name": "Muse Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-qwen4-max",
+          "method": "Claude Code (max)",
+          "model": "Qwen4-Max",
+          "score": 36.4,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "qwen4-max",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-minimax-m4",
+          "method": "Claude Code (max)",
+          "model": "MiniMax M4",
+          "score": 36.1,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "minimax-m4",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-kimi-k3-1-pro",
+          "method": "Claude Code (max)",
+          "model": "Kimi K3.1 Pro",
+          "score": 35.6,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-glm-5-4",
+          "method": "Claude Code (max)",
+          "model": "GLM-5.4",
+          "score": 35.2,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "glm-5-4",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-deepseek-v4-1-flash",
+          "method": "Claude Code (max)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 34.6,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-grok-4-7",
+          "method": "Grok Build (xhigh)",
+          "model": "Grok 4.7",
+          "score": 32.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "grok-4-7",
+          "method_name": "Grok Build (xhigh)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-glm-5-3",
+          "method": "Claude Code (max)",
+          "model": "GLM-5.3",
+          "score": 32.1,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-hy4",
+          "method": "Claude Code (high)",
+          "model": "Hy4 preview",
+          "score": 31.4,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "hy4",
+          "method_name": "Claude Code (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-step-5-preview",
+          "method": "Claude Code (high)",
+          "model": "Step 5 Preview",
+          "score": 28.5,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "step-5-preview",
+          "method_name": "Claude Code (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-all-doubao-seed-evolving",
+          "method": "Claude Code (max)",
+          "model": "Doubao-Seed-Evolving",
+          "score": 27.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "doubao-seed-evolving",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "private-45-normalized-score-table2",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 45 题私有子集隐藏输入校准均分 (0–100)",
+        "en": "Table 2 Secondary · Private-45 Hidden-Input Calibrated Score (0–100)"
+      },
+      "task": "Generalizable executable research improvement on the 45 private held-out tasks.",
+      "split": "Private 45 tasks (Table 2)",
+      "protocol_version": "arXiv:2612.12838v1 · Table 2 (Private split)",
+      "metric": {
+        "id": "private-normalized-score",
+        "family": "normalized-score",
+        "label": "Private Score (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：RSI-Exam 1.0 私有 45 题隐藏输入校准均分（0–100）。",
+        "en": "Table 2: Calibrated hidden-input mean score (0–100) on the 45 private RSI-Exam 1.0 tasks."
+      },
+      "entries": [
+        {
+          "id": "rsi-exam-priv-gpt-6-2-astra",
+          "method": "Codex (max)",
+          "model": "GPT-6.2 Astra",
+          "score": 45.9,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-claude-fable-5-2",
+          "method": "Claude Code (max)",
+          "model": "Claude Fable 5.2",
+          "score": 45.5,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-claude-opus-5-5",
+          "method": "Claude Code (max)",
+          "model": "Claude Opus 5.5",
+          "score": 43.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-gpt-6-astra",
+          "method": "Codex (max)",
+          "model": "GPT-6 Astra",
+          "score": 42.8,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-gemini-4-carbon",
+          "method": "Antigravity CLI (high)",
+          "model": "Gemini 4 Carbon",
+          "score": 43.8,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "gemini-4-carbon",
+          "method_name": "Antigravity CLI (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-gpt-6-2-sol",
+          "method": "Codex (max)",
+          "model": "GPT-6.2 Sol",
+          "score": 41.2,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-gemini-4-argon",
+          "method": "Antigravity CLI (high)",
+          "model": "Gemini 4 Argon",
+          "score": 40.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "gemini-4-argon",
+          "method_name": "Antigravity CLI (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-claude-fable-5-1",
+          "method": "Claude Code (max)",
+          "model": "Claude Fable 5.1",
+          "score": 40.5,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-muse-wonder-full",
+          "method": "Muse Code (max)",
+          "model": "Muse Wonder Full",
+          "score": 40.2,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "muse-wonder-full",
+          "method_name": "Muse Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-qwen4-max",
+          "method": "Claude Code (max)",
+          "model": "Qwen4-Max",
+          "score": 37.5,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "qwen4-max",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-minimax-m4",
+          "method": "Claude Code (max)",
+          "model": "MiniMax M4",
+          "score": 37.4,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "minimax-m4",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-kimi-k3-1-pro",
+          "method": "Claude Code (max)",
+          "model": "Kimi K3.1 Pro",
+          "score": 36.5,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-glm-5-4",
+          "method": "Claude Code (max)",
+          "model": "GLM-5.4",
+          "score": 36.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "glm-5-4",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-deepseek-v4-1-flash",
+          "method": "Claude Code (max)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 35.8,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-grok-4-7",
+          "method": "Grok Build (xhigh)",
+          "model": "Grok 4.7",
+          "score": 34.1,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "grok-4-7",
+          "method_name": "Grok Build (xhigh)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-glm-5-3",
+          "method": "Claude Code (max)",
+          "model": "GLM-5.3",
+          "score": 34.1,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-hy4",
+          "method": "Claude Code (high)",
+          "model": "Hy4 preview",
+          "score": 33.4,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "hy4",
+          "method_name": "Claude Code (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-step-5-preview",
+          "method": "Claude Code (high)",
+          "model": "Step 5 Preview",
+          "score": 30.9,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "step-5-preview",
+          "method_name": "Claude Code (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsi-exam-priv-doubao-seed-evolving",
+          "method": "Claude Code (max)",
+          "model": "Doubao-Seed-Evolving",
+          "score": 28.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12838v1",
+          "source_locator": "Table 2",
+          "model_id": "doubao-seed-evolving",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

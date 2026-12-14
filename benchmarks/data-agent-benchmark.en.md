@@ -17,8 +17,8 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-03†` |
 | **Core Focus** | Evaluates enterprise data agents on questions requiring integration, transformation, and analysis across multiple heterogeneous database systems. |
 | **Evaluation Facets** | `Text-to-SQL` · `Data code generation` · `End-to-end analytics` · `Data understanding and exploration` · `Data engineering and warehouses` · `Databases and tables` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.20576) · [💻 Code](https://github.com/ucbepic/DataAgentBench) · [📊 Results JSON](../data/results/data-agent-benchmark.json) · [📚 Citations: 23](https://www.semanticscholar.org/paper/69ddb757f0bd296a99c4cb121780873a174a5377) |
-| **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [KramaBench](kramabench.en.md) · [DA-Code](da-code.en.md) · [DataTrace](datatrace.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.20576) · [💻 Code](https://github.com/ucbepic/DataAgentBench) · [📊 Results JSON](../data/results/data-agent-benchmark.json) · [📚 Citations: 24](https://www.semanticscholar.org/paper/69ddb757f0bd296a99c4cb121780873a174a5377) |
+| **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [KramaBench](kramabench.en.md) · [FDABench2](fdabench2.en.md) · [OntologyBench (Enterprise Data)](ontologybench-enterprise.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -28,7 +28,7 @@
   <img alt="Data Agent Benchmark (DAB) primary-track score comparison chart (Pass@1)" src="../assets/charts/data-agent-benchmark-light.svg" width="100%" />
 </picture>
 
-<sub>Pass@1 (%) · 64 recorded entries · 27 backbone models · Best recorded: 99.17% (DataGallery + semantic layer · tuned · hints · n=5 / Qwen3.8-Max) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/data-agent-benchmark.json)</sub>
+<sub>Pass@1 (%) · 67 recorded entries · 28 backbone models · Best recorded: 99.17% (DataGallery + semantic layer · tuned · hints · n=5 / Qwen3.8-Max) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/data-agent-benchmark.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

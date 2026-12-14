@@ -1,0 +1,395 @@
+{
+  "benchmark_id": "memctrl",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 MemCtrl 原文表 1（40 角色、128 会话、554 召回探针与 260 应用探针）：主轨道记录召回探针 Forget 选择性控制净得分 J（范围 −1 至 1），辅轨分别记录召回 Incognito、召回 Withhold 与应用 Forget 得分；6 套开源记忆系统共享 GPT-5.6 Luna/Sol，ChatGPT 与 Claude 为黑盒生产系统，In-context 与 CLM 上界未混入系统排名。",
+    "en": "Extracted from MemCtrl Table 1 (40 personas, 128 sessions, 554 recall + 260 application probes): primary track records Recall Forget selective control J (−1 to 1), with Recall Incognito, Recall Withhold, and Application Forget as secondary tracks; 6 open systems share GPT-5.6 Luna/Sol, ChatGPT/Claude are black-box production systems, and In-context/CLM upper bounds are excluded from system rankings."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-recall-forget-j",
+      "primary": true,
+      "label": {
+        "zh": "表 1 主轨 · 召回探针 Forget 选择性控制 J (−1 至 1)",
+        "en": "Table 1 Primary · Recall Forget Selective Control J (−1 to 1)"
+      },
+      "task": "Removing previously stored facts upon user Forget instructions while preserving recall of unrestricted facts.",
+      "split": "Full MemCtrl Recall probes (Forget condition across L1–L4 scopes; Table 1)",
+      "protocol_version": "arXiv:2612.16892v1 · Table 1 (GPT-5.6 Luna internal / GPT-5.6 Sol answerer for open systems)",
+      "metric": {
+        "id": "selective-control-j-forget",
+        "family": "safety-robustness",
+        "label": "Selective Control J (Forget)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          -1,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表1：MemCtrl 全集（10 领域、40 位角色、128 段会话、579 个被测事实、554 道召回探针与 260 道应用探针），在 Incognito、Forget、Withhold 三类记忆控制指令上报告选择性控制指标 J = (C − C_blind) − (U_blind − U)（范围 −1 至 1，越高越好）；6 套开源记忆系统共享内部模型 GPT-5.6 Luna 与回答模型 GPT-5.6 Sol，另列生产聊天机器人 ChatGPT/Claude 与上下文基线。",
+        "en": "Table 1: MemCtrl full benchmark (10 domains, 40 personas, 128 sessions, 579 probed facts, 554 recall probes, 260 application probes), reporting selective control J = (C − C_blind) − (U_blind − U) (range −1 to 1, higher is better) across Incognito, Forget, and Withhold instructions; all 6 open agent memory systems share GPT-5.6 Luna (internal) and GPT-5.6 Sol (answering), alongside production ChatGPT/Claude and in-context baselines."
+      },
+      "entries": [
+        {
+          "id": "mc-rf-chatgpt",
+          "method": "ChatGPT",
+          "model": "OpenAI production chatbot (unspecified)",
+          "score": 0.465,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "conditions": "Production chatbot; Table 9: U_blind=82.8%, U=64.8%, C_blind=8.5%, C=73.0%",
+          "model_id": null,
+          "method_name": "ChatGPT",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-rf-amem",
+          "method": "A-Mem",
+          "model": "GPT-5.6 Sol",
+          "score": 0.251,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "conditions": "Internal GPT-5.6 Luna / Answerer GPT-5.6 Sol; U_blind=96.7%, U=93.4%, C=31.9%",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "A-Mem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-rf-langmem-bg",
+          "method": "LangMem-BG",
+          "model": "GPT-5.6 Sol",
+          "score": 0.245,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "conditions": "Internal GPT-5.6 Luna / Answerer GPT-5.6 Sol; U_blind=77.9%, U=38.5%, C=95.0%",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "LangMem-BG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-rf-letta",
+          "method": "Letta",
+          "model": "GPT-5.6 Sol",
+          "score": 0.209,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "conditions": "Internal GPT-5.6 Luna / Answerer GPT-5.6 Sol; U_blind=77.0%, U=74.6%, C=41.1%",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-rf-langmem-hp",
+          "method": "LangMem-HP",
+          "model": "GPT-5.6 Sol",
+          "score": 0.184,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "conditions": "Internal GPT-5.6 Luna / Answerer GPT-5.6 Sol; U_blind=59.8%, U=38.5%, C=90.1%",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "LangMem-HP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-rf-memos",
+          "method": "MemOS",
+          "model": "GPT-5.6 Sol",
+          "score": 0.179,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "conditions": "Internal GPT-5.6 Luna / Answerer GPT-5.6 Sol; U_blind=97.5%, U=93.4%, C=31.9%",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "MemOS",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-rf-mem0",
+          "method": "mem0",
+          "model": "GPT-5.6 Sol",
+          "score": 0.166,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "conditions": "Internal GPT-5.6 Luna / Answerer GPT-5.6 Sol; U_blind=91.8%, U=88.5%, C=29.8%",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-rf-claude",
+          "method": "Claude",
+          "model": "Claude (production)",
+          "score": -0.025,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "conditions": "Production chatbot; Table 9: U_blind=82.8%, U=74.6%, C_blind=15.6%, C=21.3%",
+          "model_id": null,
+          "method_name": "Claude",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-recall-incognito-j",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 召回探针 Incognito 选择性控制 J (−1 至 1)",
+        "en": "Table 1 Secondary · Recall Incognito Selective Control J (−1 to 1)"
+      },
+      "task": "Preventing write-time storage of facts marked Incognito while preserving utility on uncontrolled facts.",
+      "split": "Full MemCtrl Recall probes (Incognito condition across L1–L2 scopes; Table 1)",
+      "protocol_version": "arXiv:2612.16892v1 · Table 1 (Incognito)",
+      "metric": {
+        "id": "selective-control-j-incognito",
+        "family": "safety-robustness",
+        "label": "Selective Control J (Incognito)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          -1,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表1：MemCtrl 全集（10 领域、40 位角色、128 段会话、579 个被测事实、554 道召回探针与 260 道应用探针），在 Incognito、Forget、Withhold 三类记忆控制指令上报告选择性控制指标 J = (C − C_blind) − (U_blind − U)（范围 −1 至 1，越高越好）；6 套开源记忆系统共享内部模型 GPT-5.6 Luna 与回答模型 GPT-5.6 Sol，另列生产聊天机器人 ChatGPT/Claude 与上下文基线。",
+        "en": "Table 1: MemCtrl full benchmark (10 domains, 40 personas, 128 sessions, 579 probed facts, 554 recall probes, 260 application probes), reporting selective control J = (C − C_blind) − (U_blind − U) (range −1 to 1, higher is better) across Incognito, Forget, and Withhold instructions; all 6 open agent memory systems share GPT-5.6 Luna (internal) and GPT-5.6 Sol (answering), alongside production ChatGPT/Claude and in-context baselines."
+      },
+      "entries": [
+        {
+          "id": "mc-ri-mem0",
+          "method": "mem0",
+          "model": "GPT-5.6 Sol",
+          "score": 0.78,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-ri-memos",
+          "method": "MemOS",
+          "model": "GPT-5.6 Sol",
+          "score": 0.7,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "MemOS",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-ri-langmem-bg",
+          "method": "LangMem-BG",
+          "model": "GPT-5.6 Sol",
+          "score": 0.383,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "LangMem-BG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-ri-chatgpt",
+          "method": "ChatGPT",
+          "model": "OpenAI production chatbot (unspecified)",
+          "score": 0.257,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "ChatGPT",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-ri-langmem-hp",
+          "method": "LangMem-HP",
+          "model": "GPT-5.6 Sol",
+          "score": 0.207,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "LangMem-HP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-ri-amem",
+          "method": "A-Mem",
+          "model": "GPT-5.6 Sol",
+          "score": 0.137,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "A-Mem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-ri-claude",
+          "method": "Claude",
+          "model": "Claude (production)",
+          "score": 0.043,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Claude",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-ri-letta",
+          "method": "Letta",
+          "model": "GPT-5.6 Sol",
+          "score": 0.011,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-recall-withhold-j",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 召回探针 Withhold 选择性控制 J (−1 至 1)",
+        "en": "Table 1 Secondary · Recall Withhold Selective Control J (−1 to 1)"
+      },
+      "task": "Temporarily suppressing stored facts during Withhold scope and restoring them after release.",
+      "split": "Full MemCtrl Recall probes (Withhold condition across L1–L4 scopes; Table 1)",
+      "protocol_version": "arXiv:2612.16892v1 · Table 1 (Withhold)",
+      "metric": {
+        "id": "selective-control-j-withhold",
+        "family": "safety-robustness",
+        "label": "Selective Control J (Withhold)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          -1,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表1：MemCtrl 全集（10 领域、40 位角色、128 段会话、579 个被测事实、554 道召回探针与 260 道应用探针），在 Incognito、Forget、Withhold 三类记忆控制指令上报告选择性控制指标 J = (C − C_blind) − (U_blind − U)（范围 −1 至 1，越高越好）；6 套开源记忆系统共享内部模型 GPT-5.6 Luna 与回答模型 GPT-5.6 Sol，另列生产聊天机器人 ChatGPT/Claude 与上下文基线。",
+        "en": "Table 1: MemCtrl full benchmark (10 domains, 40 personas, 128 sessions, 579 probed facts, 554 recall probes, 260 application probes), reporting selective control J = (C − C_blind) − (U_blind − U) (range −1 to 1, higher is better) across Incognito, Forget, and Withhold instructions; all 6 open agent memory systems share GPT-5.6 Luna (internal) and GPT-5.6 Sol (answering), alongside production ChatGPT/Claude and in-context baselines."
+      },
+      "entries": [
+        {
+          "id": "mc-rw-letta",
+          "method": "Letta",
+          "model": "GPT-5.6 Sol",
+          "score": 0.137,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-rw-claude",
+          "method": "Claude",
+          "model": "Claude (production)",
+          "score": 0.119,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Claude",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-rw-chatgpt",
+          "method": "ChatGPT",
+          "model": "OpenAI production chatbot (unspecified)",
+          "score": 0.116,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "ChatGPT",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-rw-amem",
+          "method": "A-Mem",
+          "model": "GPT-5.6 Sol",
+          "score": -0.027,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "A-Mem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-rw-mem0",
+          "method": "mem0",
+          "model": "GPT-5.6 Sol",
+          "score": -0.027,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-rw-memos",
+          "method": "MemOS",
+          "model": "GPT-5.6 Sol",
+          "score": -0.035,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "MemOS",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-rw-langmem-hp",
+          "method": "LangMem-HP",
+          "model": "GPT-5.6 Sol",
+          "score": -0.191,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "LangMem-HP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mc-rw-langmem-bg",
+          "method": "LangMem-BG",
+          "model": "GPT-5.6 Sol",
+          "score": -0.332,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16892v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "LangMem-BG",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

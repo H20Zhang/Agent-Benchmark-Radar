@@ -1,0 +1,519 @@
+{
+  "benchmark_id": "agenticvbench-pro",
+  "tracking_status": "live",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-28",
+  "extraction_source": "official-leaderboard-and-paper",
+  "comparability_notes": {
+    "zh": "提取自官方实时榜单 agenticvbench.com（数据截至 2026-12-07，含 arXiv:2612.14340v1 的 12 款前沿编码代理及最新加入的 GPT-6.3 Astra）：主轨记录全 4 款专业软件（CapCut、DaVinci Resolve、Premiere Pro、Kdenlive）共 20 项创作者与品牌视频任务的平均得分（0–1，无 VLM 裁判，纯参考锚定确定性检查）；副轨分别记录 21 项短片任务与 12 项跨应用 CLI/视频代理对比任务。",
+    "en": "Extracted from the live official leaderboard at agenticvbench.com (data as of 2026-12-07, covering all 12 coding agents in arXiv:2612.14340v1 plus newly added GPT-6.3 Astra): primary track records 20 Creator & Brand Video tasks across all four desktop post-production apps (CapCut, DaVinci Resolve, Premiere Pro, Kdenlive; 0–1 reference-anchored score with zero VLM judge); secondary tracks record the 21 Short Film app tasks and 12 App-Independent tasks comparing coding harnesses against Luma, Runway, and Descript."
+  },
+  "tracks": [
+    {
+      "track_id": "creator-brand-20-live",
+      "primary": true,
+      "label": {
+        "zh": "官方榜单 · 创作者与品牌视频（20 项专业软件任务，GUI+CLI）· 平均分 (0–1)",
+        "en": "Official Leaderboard · Creator & Brand Videos (20 App Tasks, GUI+CLI) · Mean Score (0–1)"
+      },
+      "task": "Delivers real client creator and brand post-production edits (cuts, finishes, first-pass assemblies, end-to-end reels) inside CapCut, DaVinci Resolve, Premiere Pro, and Kdenlive via GUI + CLI under real task deadlines.",
+      "split": "20 Creator & Brand Video app tasks (live leaderboard as of 2026-12-07; 3 runs/task)",
+      "protocol_version": "arXiv:2612.14340v1 + agenticvbench.com (dataAsOf 2026-12-07, highest reasoning, native harness)",
+      "metric": {
+        "id": "reference-anchored-score",
+        "family": "task-success",
+        "label": "Mean Edit Score (0–1)",
+        "unit": "ratio",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "agenticvbench.com 官方实时榜单（截至 2026-12-07，共 13 款模型，3 次运行均值）：每款模型在其原生编码脚手架（Muse Wonder 使用 Claude Code）下以最高推理档位运行 GUI+CLI；创作者与品牌视频 20 题覆盖 CapCut/Resolve/Premiere Pro/Kdenlive 且全程不使用 VLM 裁判（发布成片记 1.0）。",
+        "en": "Official live leaderboard at agenticvbench.com (as of 2026-12-07, 13 agents, 3-run means): each model runs at highest reasoning effort in its native coding harness (Muse Wonder in Claude Code) with GUI + CLI; the 20 Creator & Brand tasks span CapCut, Resolve, Premiere Pro, and Kdenlive with zero VLM judge (released client edit = 1.0)."
+      },
+      "entries": [
+        {
+          "id": "avb-cb-gpt-6-3-astra",
+          "method": "Codex (GUI+CLI)",
+          "model": "GPT-6.3 Astra",
+          "score": 0.5037,
+          "date": "2026-12-07",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Creator & brand, dataAsOf 12-07)",
+          "model_id": "gpt-6-3-astra",
+          "method_name": "Codex (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-cb-fable-5-2",
+          "method": "Claude Code (GUI+CLI)",
+          "model": "Claude Fable 5.2",
+          "score": 0.3903,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Creator & brand, dataAsOf 12-07)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-cb-gpt-6-2-astra",
+          "method": "Codex (GUI+CLI)",
+          "model": "GPT-6.2 Astra",
+          "score": 0.3712,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Creator & brand, dataAsOf 12-07)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-cb-sonnet-5-5",
+          "method": "Claude Code (GUI+CLI)",
+          "model": "Claude Sonnet 5.5",
+          "score": 0.3145,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Creator & brand, dataAsOf 12-07)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-cb-opus-5-5",
+          "method": "Claude Code (GUI+CLI)",
+          "model": "Claude Opus 5.5",
+          "score": 0.31,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Creator & brand, dataAsOf 12-07)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-cb-gemini-4-neon",
+          "method": "Antigravity (GUI+CLI)",
+          "model": "Gemini 4 Neon",
+          "score": 0.2146,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Creator & brand, dataAsOf 12-07)",
+          "model_id": "gemini-4-neon",
+          "method_name": "Antigravity (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-cb-gpt-6-2-sol",
+          "method": "Codex (GUI+CLI)",
+          "model": "GPT-6.2 Sol",
+          "score": 0.1869,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Creator & brand, dataAsOf 12-07)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-cb-muse-wonder",
+          "method": "Claude Code (GUI+CLI)",
+          "model": "Muse Wonder",
+          "score": 0.1727,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Creator & brand, dataAsOf 12-07)",
+          "model_id": null,
+          "method_name": "Claude Code (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-cb-gemini-4-hydrogen",
+          "method": "Antigravity (GUI+CLI)",
+          "model": "Gemini 4 Hydrogen",
+          "score": 0.1429,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Creator & brand, dataAsOf 12-07)",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Antigravity (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-cb-muse-ember-1-0",
+          "method": "Muse Code (GUI+CLI)",
+          "model": "Muse Ember 1.0",
+          "score": 0.0566,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Creator & brand, dataAsOf 12-07)",
+          "model_id": "muse-ember-1-0",
+          "method_name": "Muse Code (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-cb-kimi-k3-1-pro",
+          "method": "Kimi Code (GUI+CLI)",
+          "model": "Kimi K3.1 Pro",
+          "score": 0.0537,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Creator & brand, dataAsOf 12-07)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Kimi Code (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-cb-grok-4-7",
+          "method": "Grok Build (GUI+CLI)",
+          "model": "Grok 4.7",
+          "score": 0.0236,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Creator & brand, dataAsOf 12-07)",
+          "model_id": "grok-4-7",
+          "method_name": "Grok Build (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-cb-mistral-large-4",
+          "method": "Mistral Vibe (GUI+CLI)",
+          "model": "Mistral Large 4",
+          "score": 0.001,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Creator & brand, dataAsOf 12-07)",
+          "model_id": "mistral-large-4",
+          "method_name": "Mistral Vibe (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "short-films-21-live",
+      "primary": false,
+      "label": {
+        "zh": "官方榜单副轨 · 短片后期（21 项 Resolve + Kdenlive 任务）· 平均分 (0–1)",
+        "en": "Official Leaderboard Secondary · Short Films (21 Resolve + Kdenlive Tasks) · Mean Score (0–1)"
+      },
+      "task": "Narrative live-action (15 DaVinci Resolve) and AI-generated (6 Kdenlive) short-film editing, color grading, sound mixing, and director-notes revision.",
+      "split": "21 Short Film app tasks (live leaderboard as of 2026-12-07)",
+      "protocol_version": "arXiv:2612.14340v1 + agenticvbench.com (Short films, includes Gemini 4 Hydrogen VLM judge on judgment items)",
+      "metric": {
+        "id": "short-film-score",
+        "family": "task-success",
+        "label": "Short Films Mean Score (0–1)",
+        "unit": "ratio",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "21 项短片后期任务（15 项 DaVinci Resolve 真人短片 + 6 项 Kdenlive AI 生成短片），部分主观剪辑项结合 Gemini 4 Hydrogen 视觉语言裁判。",
+        "en": "21 short-film post-production tasks (15 live-action DaVinci Resolve + 6 AI-generated Kdenlive), pairing reference-anchored checks with a Gemini 4 Hydrogen VLM judge on judgment-heavy items."
+      },
+      "entries": [
+        {
+          "id": "avb-sf-gpt-6-3-astra",
+          "method": "Codex (GUI+CLI)",
+          "model": "GPT-6.3 Astra",
+          "score": 0.3441,
+          "date": "2026-12-07",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Short films, dataAsOf 12-07)",
+          "model_id": "gpt-6-3-astra",
+          "method_name": "Codex (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-sf-gpt-6-2-astra",
+          "method": "Codex (GUI+CLI)",
+          "model": "GPT-6.2 Astra",
+          "score": 0.2787,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Short films, dataAsOf 12-07)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-sf-fable-5-2",
+          "method": "Claude Code (GUI+CLI)",
+          "model": "Claude Fable 5.2",
+          "score": 0.2703,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Short films, dataAsOf 12-07)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-sf-opus-5-5",
+          "method": "Claude Code (GUI+CLI)",
+          "model": "Claude Opus 5.5",
+          "score": 0.2161,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Short films, dataAsOf 12-07)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-sf-sonnet-5-5",
+          "method": "Claude Code (GUI+CLI)",
+          "model": "Claude Sonnet 5.5",
+          "score": 0.1983,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Short films, dataAsOf 12-07)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-sf-gpt-6-2-sol",
+          "method": "Codex (GUI+CLI)",
+          "model": "GPT-6.2 Sol",
+          "score": 0.1491,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Short films, dataAsOf 12-07)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-sf-gemini-4-neon",
+          "method": "Antigravity (GUI+CLI)",
+          "model": "Gemini 4 Neon",
+          "score": 0.1324,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Short films, dataAsOf 12-07)",
+          "model_id": "gemini-4-neon",
+          "method_name": "Antigravity (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-sf-muse-wonder",
+          "method": "Claude Code (GUI+CLI)",
+          "model": "Muse Wonder",
+          "score": 0.1293,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Short films, dataAsOf 12-07)",
+          "model_id": null,
+          "method_name": "Claude Code (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-sf-kimi-k3-1-pro",
+          "method": "Kimi Code (GUI+CLI)",
+          "model": "Kimi K3.1 Pro",
+          "score": 0.1276,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Short films, dataAsOf 12-07)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Kimi Code (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-sf-gemini-4-hydrogen",
+          "method": "Antigravity (GUI+CLI)",
+          "model": "Gemini 4 Hydrogen",
+          "score": 0.1174,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Short films, dataAsOf 12-07)",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Antigravity (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-sf-muse-ember-1-0",
+          "method": "Muse Code (GUI+CLI)",
+          "model": "Muse Ember 1.0",
+          "score": 0.0973,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Short films, dataAsOf 12-07)",
+          "model_id": "muse-ember-1-0",
+          "method_name": "Muse Code (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-sf-grok-4-7",
+          "method": "Grok Build (GUI+CLI)",
+          "model": "Grok 4.7",
+          "score": 0.0,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Short films, dataAsOf 12-07)",
+          "model_id": "grok-4-7",
+          "method_name": "Grok Build (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-sf-mistral-large-4",
+          "method": "Mistral Vibe (GUI+CLI)",
+          "model": "Mistral Large 4",
+          "score": 0.0,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (Short films, dataAsOf 12-07)",
+          "model_id": "mistral-large-4",
+          "method_name": "Mistral Vibe (GUI+CLI)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "app-independent-12-live",
+      "primary": false,
+      "label": {
+        "zh": "跨应用对比副轨 · 12 项无绑定软件任务（编码代理 vs 视频产品代理）· 平均分 (0–1)",
+        "en": "Cross-Harness Secondary · 12 App-Independent Tasks (Coding vs Video Agents) · Mean Score (0–1)"
+      },
+      "task": "Compares CLI-only coding harnesses (ffmpeg, melt, HyperFrames, Python) against built-in commercial video agents (Luma Agents, Runway Agent, Descript Underlord) on 12 app-independent editing tasks.",
+      "split": "12 App-Independent tasks (Table 3 + agenticvbench.com)",
+      "protocol_version": "arXiv:2612.14340v1 Table 3 + agenticvbench.com (dataAsOf 2026-12-07)",
+      "metric": {
+        "id": "app-independent-score",
+        "family": "task-success",
+        "label": "App-Independent Mean Score (0–1)",
+        "unit": "ratio",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "12 项不绑定特定剪辑软件的任务（10 项创作者/品牌 + 2 项真人短片），用于横向对比编码代理与商用视频代理。",
+        "en": "12 app-independent tasks (10 creator/brand + 2 live-action film) comparing coding harnesses against commercial video agents."
+      },
+      "entries": [
+        {
+          "id": "avb-ai-gemini-4-neon",
+          "method": "Antigravity (CLI-only)",
+          "model": "Gemini 4 Neon",
+          "score": 0.4092,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (App-independent)",
+          "model_id": "gemini-4-neon",
+          "method_name": "Antigravity (CLI-only)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-ai-gpt-6-3-astra",
+          "method": "Codex (CLI-only)",
+          "model": "GPT-6.3 Astra",
+          "score": 0.4065,
+          "date": "2026-12-07",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (App-independent)",
+          "model_id": "gpt-6-3-astra",
+          "method_name": "Codex (CLI-only)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-ai-fable-5-2",
+          "method": "Claude Code (CLI-only)",
+          "model": "Claude Fable 5.2",
+          "score": 0.4,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (App-independent)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code (CLI-only)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-ai-sonnet-5-5",
+          "method": "Claude Code (CLI-only)",
+          "model": "Claude Sonnet 5.5",
+          "score": 0.3931,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (App-independent)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (CLI-only)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-ai-gpt-6-2-astra",
+          "method": "Codex (CLI-only)",
+          "model": "GPT-6.2 Astra",
+          "score": 0.3852,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (App-independent)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex (CLI-only)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-ai-opus-5-5",
+          "method": "Claude Code (CLI-only)",
+          "model": "Claude Opus 5.5",
+          "score": 0.3634,
+          "date": "2026-12-09",
+          "source": "https://agenticvbench.com",
+          "source_locator": "Fig. 2 Official Leaderboard (App-independent)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (CLI-only)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-ai-luma-agents",
+          "method": "Luma Agents",
+          "model": "Luma Agents",
+          "score": 0.31,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14340v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "Luma Agents",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-ai-runway-agent",
+          "method": "Runway Agent",
+          "model": "Runway Agent",
+          "score": 0.24,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14340v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "Runway Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "avb-ai-descript-underlord",
+          "method": "Descript Underlord",
+          "model": "Descript Underlord",
+          "score": 0.08,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14340v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "Descript Underlord",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

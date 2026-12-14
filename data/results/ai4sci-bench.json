@@ -1,0 +1,311 @@
+{
+  "benchmark_id": "ai4sci-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 AI4Sci-Bench 原文表 6（100 项跨 6 学科端到端科研分析任务，每题 3 次独立尝试，已剔除确认假阳性与超时通过）：主轨道记录单次通过率 Pass@1（%），辅轨记录三次至少过一次 Pass@3（%）；各模型运行于厂商原生 CLI 框架。",
+    "en": "Extracted from AI4Sci-Bench Table 6 (100 end-to-end scientific analysis tasks across 6 fields, 3 attempts/task, excluding confirmed verifier false positives and post-timeout passes): primary track records Pass@1 (%) and secondary track records Pass@3 (%); models run in native vendor CLI harnesses."
+  },
+  "tracks": [
+    {
+      "track_id": "pass-at-1-table6",
+      "primary": true,
+      "label": {
+        "zh": "表 6 主轨 · 100 项科学分析任务 Pass@1 (%)",
+        "en": "Table 6 Primary · Pass@1 Across 100 Scientific Tasks (%)"
+      },
+      "task": "End-to-end computational scientific data analysis across 6 fields (known-answer, expert-workflow, and open-problem tiers) graded by offline verifier re-execution.",
+      "split": "All 100 tasks (20 Tier 1, 41 Tier 2, 39 Tier 3; 3 attempts/task; Table 6)",
+      "protocol_version": "arXiv:2612.13502v1 · Table 6 (Harbor sandboxes, native harnesses, k=3)",
+      "metric": {
+        "id": "pass-at-1",
+        "family": "pass-at-k",
+        "label": "Pass@1",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表6：AI4Sci-Bench 全量 100 题（6 大领域、每题 3 次尝试），7 款闭源前沿模型共 10 组推理强度臂在原生 CLI 框架下的 Pass@1（%）。",
+        "en": "Table 6: Pass@1 (%) across all 100 AI4Sci-Bench tasks (6 fields, 3 attempts/task) for 7 frontier models across 10 native-harness reasoning-effort arms."
+      },
+      "entries": [
+        {
+          "id": "ai4sci-p1-gpt-6-2-astra-high",
+          "method": "Codex CLI (high)",
+          "model": "GPT-6.2 Astra",
+          "score": 24.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p1-gpt-6-2-astra-max",
+          "method": "Codex CLI (max)",
+          "model": "GPT-6.2 Astra",
+          "score": 24.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex CLI (max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p1-claude-fable-5-2-max",
+          "method": "Claude Code (max)",
+          "model": "Claude Fable 5.2",
+          "score": 20.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code (max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p1-claude-fable-5-2-high",
+          "method": "Claude Code (high)",
+          "model": "Claude Fable 5.2",
+          "score": 16.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p1-gemini-4-neon-xhigh",
+          "method": "Gemini CLI (xhigh)",
+          "model": "Gemini 4 Neon",
+          "score": 14.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "gemini-4-neon",
+          "method_name": "Gemini CLI (xhigh)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p1-gemini-4-carbon-high",
+          "method": "Antigravity CLI (high)",
+          "model": "Gemini 4 Carbon",
+          "score": 11.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "gemini-4-carbon",
+          "method_name": "Antigravity CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p1-gemini-4-neon-high",
+          "method": "Gemini CLI (high)",
+          "model": "Gemini 4 Neon",
+          "score": 11.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "gemini-4-neon",
+          "method_name": "Gemini CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p1-claude-opus-5-5-high",
+          "method": "Claude Code (high)",
+          "model": "Claude Opus 5.5",
+          "score": 7.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p1-gpt-6-astra-high",
+          "method": "Codex CLI (high)",
+          "model": "GPT-6 Astra",
+          "score": 5.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p1-claude-fable-5-1-high",
+          "method": "Claude Code (high)",
+          "model": "Claude Fable 5.1",
+          "score": 3.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Claude Code (high)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "pass-at-3-table6",
+      "primary": false,
+      "label": {
+        "zh": "表 6 辅轨 · 100 项科学分析任务 Pass@3 (%)",
+        "en": "Table 6 Secondary · Pass@3 Across 100 Scientific Tasks (%)"
+      },
+      "task": "Probability of passing at least one of three independent attempts on 100 end-to-end scientific analysis tasks.",
+      "split": "All 100 tasks (3 attempts/task; Table 6)",
+      "protocol_version": "arXiv:2612.13502v1 · Table 6 (Pass@3)",
+      "metric": {
+        "id": "pass-at-3",
+        "family": "pass-at-k",
+        "label": "Pass@3",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表6：AI4Sci-Bench 全量 100 题在 3 次尝试内至少通过 1 次的比例 Pass@3（%）。",
+        "en": "Table 6: Share of 100 AI4Sci-Bench tasks passed in at least one of three attempts (Pass@3, %)."
+      },
+      "entries": [
+        {
+          "id": "ai4sci-p3-gpt-6-2-astra-high",
+          "method": "Codex CLI (high)",
+          "model": "GPT-6.2 Astra",
+          "score": 35.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p3-gpt-6-2-astra-max",
+          "method": "Codex CLI (max)",
+          "model": "GPT-6.2 Astra",
+          "score": 33.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex CLI (max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p3-claude-fable-5-2-max",
+          "method": "Claude Code (max)",
+          "model": "Claude Fable 5.2",
+          "score": 39.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code (max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p3-claude-fable-5-2-high",
+          "method": "Claude Code (high)",
+          "model": "Claude Fable 5.2",
+          "score": 33.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p3-gemini-4-neon-xhigh",
+          "method": "Gemini CLI (xhigh)",
+          "model": "Gemini 4 Neon",
+          "score": 23.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "gemini-4-neon",
+          "method_name": "Gemini CLI (xhigh)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p3-gemini-4-carbon-high",
+          "method": "Antigravity CLI (high)",
+          "model": "Gemini 4 Carbon",
+          "score": 25.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "gemini-4-carbon",
+          "method_name": "Antigravity CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p3-gemini-4-neon-high",
+          "method": "Gemini CLI (high)",
+          "model": "Gemini 4 Neon",
+          "score": 22.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "gemini-4-neon",
+          "method_name": "Gemini CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p3-claude-opus-5-5-high",
+          "method": "Claude Code (high)",
+          "model": "Claude Opus 5.5",
+          "score": 20.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p3-gpt-6-astra-high",
+          "method": "Codex CLI (high)",
+          "model": "GPT-6 Astra",
+          "score": 16.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ai4sci-p3-claude-fable-5-1-high",
+          "method": "Claude Code (high)",
+          "model": "Claude Fable 5.1",
+          "score": 11.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/pdf/2612.13502v1",
+          "source_locator": "Table 6",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Claude Code (high)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

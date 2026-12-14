@@ -16,7 +16,7 @@
 | **核心考察** | 面向仓库规模 dbt 转换的可执行数据工程基准，在 DuckDB 与 Snowflake 上做隐藏行级核验。 |
 | **评测维度** | `数据工程与 Warehouse` · `数据库与表格` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `可执行验证` |
 | **原始资源** | [📦 仓库](https://github.com/Snowflake-Labs/data-eng-bench) |
-| **相关评测** | [DataTrace](datatrace.md) · [Agent Blast Radius](agent-blast-radius.md) · [dfArena](dfarena.md) · [SQL2SQLBench](sql2sqlbench.md) |
+| **相关评测** | [DataTrace](datatrace.md) · [OntologyBench (Enterprise Data)](ontologybench-enterprise.md) · [Agent Blast Radius](agent-blast-radius.md) · [CSVStorm](csvstorm.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- EVIDENCE:reading:START -->

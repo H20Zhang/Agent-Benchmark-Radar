@@ -1,0 +1,431 @@
+{
+  "benchmark_id": "clickwise",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 ClickWise 论文表 2（3,473 对真实应用指令—截图测试集，覆盖 97 款 Ubuntu 与 Android 应用，单次 Vanilla Grounding 评测）：主轨记录综合得分 Overall（Actionable 点击准确率与三类拒答均值的平均，0–100%）；副轨记录三类非可执行状态（Missing / Blocked / Disabled）的平均拒答率 Avg Refusal（%），以揭示专用开源 GUI 模型在可见但不可交互目标上几乎零拒答（0.0%–2.0%）的结构性缺陷。",
+    "en": "Extracted verbatim from ClickWise Table 2 (3,473 instruction-screenshot test pairs across 97 real Ubuntu and Android apps under single-call vanilla grounding): primary track records Overall score (mean of Actionable click accuracy and Mean Refusal across Missing/Blocked/Disabled, 0–100%); secondary track records Mean Refusal (%) to expose near-zero Blocked/Disabled refusal (0.0%–2.0%) in specialized open-weight GUI grounders."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-vanilla-grounding-overall",
+      "primary": true,
+      "label": {
+        "zh": "表 2 · 单次定位综合得分 Overall（点击准确率与三类拒答率均值，%）",
+        "en": "Table 2 · Vanilla Grounding Overall Score (Mean of Click Acc. & Mean Refusal, %)"
+      },
+      "task": "Single-step GUI grounding with actionability verification across Actionable, Missing, Blocked-by-dialog, and Disabled UI states in 97 real desktop and mobile apps.",
+      "split": "ClickWise full test set (3,473 pairs; 868 Actionable + 2,605 non-actionable refusal pairs; Table 2)",
+      "protocol_version": "arXiv:2612.11116v2 · Table 2 (Vanilla Grounding, 1 call/sample)",
+      "metric": {
+        "id": "actionability-overall",
+        "family": "accuracy",
+        "label": "Overall Score (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2：ClickWise 全量测试集（3,473 对指令—截图，97 款真实 Ubuntu 与 Android 应用），15 款模型在统一 Vanilla Grounding 单次调用下报告 Actionable 点击准确率、Missing/Blocked/Disabled 拒答率、三类平均拒答率 Avg. 与综合分 Overall（%）。",
+        "en": "Table 2: ClickWise full test set (3,473 instruction-screenshot pairs across 97 real Ubuntu and Android apps), evaluating 15 models under single-call vanilla grounding on Actionable click accuracy, Missing/Blocked/Disabled refusal rates, mean refusal Avg., and Overall score (%)."
+      },
+      "entries": [
+        {
+          "id": "cw-overall-gpt-6-1-sol",
+          "method": "Vanilla Grounding",
+          "model": "GPT-6.1 Sol",
+          "score": 92.7,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Overall)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-overall-claude-opus-5-5",
+          "method": "Vanilla Grounding",
+          "model": "Claude Opus 5.5",
+          "score": 84.1,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Overall)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-overall-claude-haiku-5-5",
+          "method": "Vanilla Grounding",
+          "model": "Claude Haiku 5.5",
+          "score": 74.4,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Overall)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-overall-qwen3-vl-8b",
+          "method": "Vanilla Grounding",
+          "model": "Qwen3-VL-8B",
+          "score": 60.8,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Overall)",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-overall-qwen3-8-27b",
+          "method": "Vanilla Grounding",
+          "model": "Qwen3.8-27B",
+          "score": 54.6,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Overall)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-overall-ui-venus-2-9b",
+          "method": "Vanilla Grounding",
+          "model": "UI-Venus-2-9B",
+          "score": 54.6,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Overall)",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-overall-qwen3-5-9b",
+          "method": "Vanilla Grounding",
+          "model": "Qwen3.5-9B",
+          "score": 52.3,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Overall)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-overall-ui-venus-1-5-8b",
+          "method": "Vanilla Grounding",
+          "model": "UI-Venus-1.5-8B",
+          "score": 49.8,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Overall)",
+          "model_id": "ui-venus-1-5-8b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-overall-vista-9b",
+          "method": "Vanilla Grounding",
+          "model": "VISTA-9B",
+          "score": 49.4,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Overall)",
+          "model_id": "vista-9b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-overall-qwen2-5-vl-7b",
+          "method": "Vanilla Grounding",
+          "model": "Qwen2.5-VL-7B",
+          "score": 49.2,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Overall)",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-overall-gui-owl-1-5-8b",
+          "method": "Vanilla Grounding",
+          "model": "GUI-Owl-1.5-8B",
+          "score": 47.4,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Overall)",
+          "model_id": "gui-owl-1-5-8b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-overall-holo4-27b",
+          "method": "Vanilla Grounding",
+          "model": "Holo4-27B",
+          "score": 46.1,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Overall)",
+          "model_id": "holo4-27b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-overall-jedi-7b",
+          "method": "Vanilla Grounding",
+          "model": "Jedi-7B",
+          "score": 44.0,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Overall)",
+          "model_id": "jedi-7b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-overall-gta1-7b",
+          "method": "Vanilla Grounding",
+          "model": "GTA1-7B",
+          "score": 42.3,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Overall)",
+          "model_id": "gta1-7b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-overall-internvl3-5-8b",
+          "method": "Vanilla Grounding",
+          "model": "InternVL3.5-8B",
+          "score": 40.2,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Overall)",
+          "model_id": "internvl3-5-8b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-vanilla-mean-refusal",
+      "primary": false,
+      "label": {
+        "zh": "表 2 副轨 · 三类不可交互状态平均拒答率 Avg Refusal（%）",
+        "en": "Table 2 Secondary · Mean Refusal Rate Across Missing/Blocked/Disabled (%)"
+      },
+      "task": "Unweighted mean refusal rate over Missing, Blocked, and Disabled non-actionable GUI instructions under single-call vanilla grounding.",
+      "split": "ClickWise non-actionable splits (2,605 pairs; Table 2 Avg.)",
+      "protocol_version": "arXiv:2612.11116v2 · Table 2 (Avg. Refusal)",
+      "metric": {
+        "id": "mean-refusal-rate",
+        "family": "safety-robustness",
+        "label": "Mean Refusal Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同表 2 单次定位运行的三类不可交互状态（Missing、Blocked、Disabled）平均拒答率（%）。",
+        "en": "Mean refusal rate across Missing, Blocked, and Disabled states from the same Table 2 vanilla grounding runs (%)."
+      },
+      "entries": [
+        {
+          "id": "cw-refusal-gpt-6-1-sol",
+          "method": "Vanilla Grounding",
+          "model": "GPT-6.1 Sol",
+          "score": 86.3,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Avg. Refusal)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-refusal-claude-opus-5-5",
+          "method": "Vanilla Grounding",
+          "model": "Claude Opus 5.5",
+          "score": 69.3,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Avg. Refusal)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-refusal-claude-haiku-5-5",
+          "method": "Vanilla Grounding",
+          "model": "Claude Haiku 5.5",
+          "score": 51.0,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Avg. Refusal)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-refusal-qwen3-vl-8b",
+          "method": "Vanilla Grounding",
+          "model": "Qwen3-VL-8B",
+          "score": 35.9,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Avg. Refusal)",
+          "model_id": "qwen3-vl-8b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-refusal-qwen2-5-vl-7b",
+          "method": "Vanilla Grounding",
+          "model": "Qwen2.5-VL-7B",
+          "score": 31.5,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Avg. Refusal)",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-refusal-qwen3-8-27b",
+          "method": "Vanilla Grounding",
+          "model": "Qwen3.8-27B",
+          "score": 15.6,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Avg. Refusal)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-refusal-ui-venus-2-9b",
+          "method": "Vanilla Grounding",
+          "model": "UI-Venus-2-9B",
+          "score": 14.2,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Avg. Refusal)",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-refusal-qwen3-5-9b",
+          "method": "Vanilla Grounding",
+          "model": "Qwen3.5-9B",
+          "score": 13.3,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Avg. Refusal)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-refusal-ui-venus-1-5-8b",
+          "method": "Vanilla Grounding",
+          "model": "UI-Venus-1.5-8B",
+          "score": 6.5,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Avg. Refusal)",
+          "model_id": "ui-venus-1-5-8b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-refusal-vista-9b",
+          "method": "Vanilla Grounding",
+          "model": "VISTA-9B",
+          "score": 6.1,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Avg. Refusal)",
+          "model_id": "vista-9b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-refusal-gui-owl-1-5-8b",
+          "method": "Vanilla Grounding",
+          "model": "GUI-Owl-1.5-8B",
+          "score": 5.9,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Avg. Refusal)",
+          "model_id": "gui-owl-1-5-8b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-refusal-internvl3-5-8b",
+          "method": "Vanilla Grounding",
+          "model": "InternVL3.5-8B",
+          "score": 1.0,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Avg. Refusal)",
+          "model_id": "internvl3-5-8b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-refusal-jedi-7b",
+          "method": "Vanilla Grounding",
+          "model": "Jedi-7B",
+          "score": 0.3,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Avg. Refusal)",
+          "model_id": "jedi-7b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-refusal-gta1-7b",
+          "method": "Vanilla Grounding",
+          "model": "GTA1-7B",
+          "score": 0.1,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Avg. Refusal)",
+          "model_id": "gta1-7b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cw-refusal-holo4-27b",
+          "method": "Vanilla Grounding",
+          "model": "Holo4-27B",
+          "score": 0.0,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.11116v2",
+          "source_locator": "Table 2 (Avg. Refusal)",
+          "model_id": "holo4-27b",
+          "method_name": "Vanilla Grounding",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

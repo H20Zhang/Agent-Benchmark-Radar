@@ -1,0 +1,287 @@
+{
+  "benchmark_id": "matplotgym",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 matplotgym 原文表 5（668 项跨 11 学科科学图复现任务，每题 3 次尝试，共 18,036 回合）：主轨道记录 0–100 确定性程序化均分，辅轨记录 11 学科等权均分（消除 Physics 与 ML 占 60% 的样本偏斜）。",
+    "en": "Extracted from matplotgym Table 5 (668 scientific figure-reproduction tasks across 11 fields, 3 attempts/task, 18,036 episodes): primary track records overall deterministic mean score (0–100) and secondary track records 11-field balanced mean (mitigating the 60% Physics + ML skew)."
+  },
+  "tracks": [
+    {
+      "track_id": "mean-score-668-table5",
+      "primary": true,
+      "label": {
+        "zh": "表 5 主轨 · 668 项科学图复现确定性均分 (0–100)",
+        "en": "Table 5 Primary · Deterministic Mean Figure Score Across 668 Tasks (0–100)"
+      },
+      "task": "Reproducing published scientific figures from raw data and paper claims via sandboxed Python plotting code graded by 6 deterministic checks.",
+      "split": "All 668 tasks from 265 papers across 11 fields (3 attempts/task; Table 5)",
+      "protocol_version": "arXiv:2612.08586v1 · Table 5 (plain-text sandbox protocol, 6 weighted checks, no LLM judge)",
+      "metric": {
+        "id": "figure-score",
+        "family": "score",
+        "label": "Mean Figure Score (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表5：matplotgym 全量 668 题（每题 3 次尝试），9 款模型在统一纯文本沙箱协议下的 0–100 六项加权确定性均分。",
+        "en": "Table 5: Deterministic 0–100 mean score across all 668 matplotgym tasks (3 attempts/task) for 9 models under a unified plain-text sandbox protocol."
+      },
+      "entries": [
+        {
+          "id": "matplotgym-mean-gpt-6-astra",
+          "method": "Plain-text sandbox agent",
+          "model": "GPT-6 Astra",
+          "score": 58.0,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "gpt-6-astra",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-mean-claude-opus-5",
+          "method": "Plain-text sandbox agent",
+          "model": "Claude Opus 5",
+          "score": 56.5,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "claude-opus-5",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-mean-claude-sonnet-5",
+          "method": "Plain-text sandbox agent",
+          "model": "Claude Sonnet 5",
+          "score": 56.1,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-mean-gpt-5-5",
+          "method": "Plain-text sandbox agent",
+          "model": "GPT-5.5",
+          "score": 55.9,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "gpt-5-5",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-mean-gpt-5-1",
+          "method": "Plain-text sandbox agent",
+          "model": "GPT-5.1",
+          "score": 51.3,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "gpt-5-1",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-mean-gpt-oss-120b",
+          "method": "Plain-text sandbox agent",
+          "model": "gpt-oss-120b",
+          "score": 50.7,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "gpt-oss-120b",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-mean-qwen3-8-27b",
+          "method": "Plain-text sandbox agent",
+          "model": "Qwen3.8-27B",
+          "score": 49.3,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-mean-gemma-4-31b",
+          "method": "Plain-text sandbox agent",
+          "model": "Gemma 4 31B",
+          "score": 44.1,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "gemma-4-31b",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-mean-claude-haiku-4-5",
+          "method": "Plain-text sandbox agent",
+          "model": "Claude Haiku 4.5",
+          "score": 31.8,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "field-balanced-mean-table5",
+      "primary": false,
+      "label": {
+        "zh": "表 5 辅轨 · 11 学科等权均分 (0–100)",
+        "en": "Table 5 Secondary · 11-Field Balanced Mean Score (0–100)"
+      },
+      "task": "Equal-weight mean across all 11 scientific fields on matplotgym figure reproduction.",
+      "split": "11 scientific fields equal-weighted (Table 5)",
+      "protocol_version": "arXiv:2612.08586v1 · Table 5 (Field-balanced mean)",
+      "metric": {
+        "id": "field-balanced-score",
+        "family": "score",
+        "label": "Field-Balanced Score (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表5：matplotgym 11 个科学领域等权平均的 0–100 确定性均分。",
+        "en": "Table 5: Equal-weighted 11-field mean score (0–100) on matplotgym."
+      },
+      "entries": [
+        {
+          "id": "matplotgym-bal-gpt-6-astra",
+          "method": "Plain-text sandbox agent",
+          "model": "GPT-6 Astra",
+          "score": 57.0,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "gpt-6-astra",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-bal-claude-opus-5",
+          "method": "Plain-text sandbox agent",
+          "model": "Claude Opus 5",
+          "score": 56.2,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "claude-opus-5",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-bal-claude-sonnet-5",
+          "method": "Plain-text sandbox agent",
+          "model": "Claude Sonnet 5",
+          "score": 54.6,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-bal-gpt-5-5",
+          "method": "Plain-text sandbox agent",
+          "model": "GPT-5.5",
+          "score": 54.1,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "gpt-5-5",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-bal-gpt-5-1",
+          "method": "Plain-text sandbox agent",
+          "model": "GPT-5.1",
+          "score": 49.0,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "gpt-5-1",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-bal-gpt-oss-120b",
+          "method": "Plain-text sandbox agent",
+          "model": "gpt-oss-120b",
+          "score": 48.3,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "gpt-oss-120b",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-bal-qwen3-8-27b",
+          "method": "Plain-text sandbox agent",
+          "model": "Qwen3.8-27B",
+          "score": 45.9,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-bal-gemma-4-31b",
+          "method": "Plain-text sandbox agent",
+          "model": "Gemma 4 31B",
+          "score": 41.8,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "gemma-4-31b",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "matplotgym-bal-claude-haiku-4-5",
+          "method": "Plain-text sandbox agent",
+          "model": "Claude Haiku 4.5",
+          "score": 30.2,
+          "date": "2026-12-05",
+          "source": "https://arxiv.org/html/2612.08586v1",
+          "source_locator": "Table 5",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Plain-text sandbox agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

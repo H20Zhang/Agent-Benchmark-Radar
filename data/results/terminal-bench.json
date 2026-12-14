@@ -1,14 +1,14 @@
 {
   "benchmark_id": "terminal-bench",
   "tracking_status": "live",
-  "verified_at": "2026-12-07",
-  "sota_checked_at": "2026-12-07",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-21",
+  "next_sota_check_at": "2026-12-28",
   "extraction_source": "tbench-ai-live-and-paper-table2",
   "comparability_notes": {
-    "zh": "严格按基准大版本拆分轨道：主轨道收录 tbench.ai 当前官方实时主榜 Terminal-Bench 4.1（2026-09 至 2026-11 多轮平均解决率与 95% CI）；正式论文 arXiv:2601.11868v1 表 2 的 Terminal-Bench 2.0（89 题，32,155 次试验）完整保留在独立辅助轨道，杜绝跨版本混排。",
-    "en": "Strictly version-partitioned: the primary track captures the live official tbench.ai Terminal-Bench 4.1 leaderboard (Sep–Nov 2026 multi-trial accuracy with 95% CIs); formal paper Table 2 results on Terminal-Bench 2.0 (89 tasks, 32,155 trials) are kept on a separate secondary track."
+    "zh": "严格按基准大版本拆分轨道：主轨道收录 tbench.ai 当前官方实时主榜 Terminal-Bench 4.1（2026-09 至 2026-12 多轮平均解决率与 95% CI，含 2026-12-11 新登第二的 Codex + GPT-6.3 Astra 68.18%）；正式论文 arXiv:2601.11868v1 表 2 的 Terminal-Bench 2.0（89 题，32,155 次试验）完整保留在独立辅助轨道，杜绝跨版本混排。",
+    "en": "Strictly version-partitioned: the primary track captures the live official tbench.ai Terminal-Bench 4.1 leaderboard (Sep–Dec 2026 multi-trial accuracy with 95% CIs, including the Dec 11, 2026 #2 entry Codex + GPT-6.3 Astra at 68.18%); formal paper Table 2 results on Terminal-Bench 2.0 (89 tasks, 32,155 trials) remain on a separate secondary track."
   },
   "tracks": [
     {
@@ -20,7 +20,7 @@
       },
       "task": "Hard end-to-end containerized Linux CLI tasks evaluated via multi-trial final container state verification on live Terminal-Bench 4.1.",
       "split": "Terminal-Bench 4.1 Live Leaderboard (multi-trial average accuracy)",
-      "protocol_version": "tbench.ai Terminal-Bench 4.1 (2026-11)",
+      "protocol_version": "tbench.ai Terminal-Bench 4.1 (2026-12)",
       "metric": {
         "id": "tb41-accuracy",
         "family": "task-success",
@@ -33,8 +33,8 @@
         ]
       },
       "conditions": {
-        "zh": "官方 tbench.ai Terminal-Bench 4.1 实时主榜（2026-09 至 2026-11，多轮重复试验平均解决率，Agent + Model 联合评测）。",
-        "en": "Official tbench.ai Terminal-Bench 4.1 live leaderboard (Sep–Nov 2026, multi-trial mean resolution rate across agent + model pairs)."
+        "zh": "官方 tbench.ai Terminal-Bench 4.1 实时主榜（2026-09 至 2026-12，多轮重复试验平均解决率，Agent + Model 联合评测）。",
+        "en": "Official tbench.ai Terminal-Bench 4.1 live leaderboard (Sep–Dec 2026, multi-trial mean resolution rate across agent + model pairs)."
       },
       "entries": [
         {
@@ -47,6 +47,18 @@
           "source_locator": "Terminal-Bench 4.1 (#1, ±2.9%)",
           "model_id": "copilot-fusion",
           "method_name": "GitHub Copilot",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-codex-gpt63astra",
+          "method": "Codex + GPT-6.3 Astra",
+          "model": "GPT-6.3 Astra",
+          "score": 68.18,
+          "date": "2026-12-11",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (#2, ±2.1%)",
+          "model_id": "gpt-6-3-astra",
+          "method_name": "Codex",
           "source_kind": "official-leaderboard"
         },
         {
@@ -155,6 +167,42 @@
           "source_locator": "Terminal-Bench 4.1 (#12, ±4.2%)",
           "model_id": "kimi-k3-1-pro",
           "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-musecode-museember11",
+          "method": "Muse Code + Muse Ember 1.1",
+          "model": "Muse Ember 1.1",
+          "score": 47.27,
+          "date": "2026-12-07",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (±3.6%)",
+          "model_id": "muse-ember-1-1",
+          "method_name": "Muse Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-cc-glm54",
+          "method": "Claude Code + GLM 5.4",
+          "model": "GLM 5.4",
+          "score": 44.24,
+          "date": "2026-12-02",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (±3.4%)",
+          "model_id": "glm-5-4",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-miniswe-ergo10",
+          "method": "mini-swe-agent + Amazon Ergo 1.0",
+          "model": "Amazon Ergo 1.0",
+          "score": 33.94,
+          "date": "2026-12-01",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (±3.8%)",
+          "model_id": "amazon-ergo-1-0",
+          "method_name": "mini-swe-agent",
           "source_kind": "official-leaderboard"
         }
       ]

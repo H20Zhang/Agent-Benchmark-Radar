@@ -18,7 +18,7 @@
 | **Core Focus** | Evaluates derived memory maintenance across 3,200 two-session scenarios spanning semantic (2,400), episodic (400), and procedural tool-use (400) tracks, testing whether updating a source fact invalidates and revises previously written-back downstream conclusions. |
 | **Evaluation Facets** | `State update` · `Structured memory` · `Lifecycle integrity` · `Conversation and long histories` · `Documents and corpora` · `Offline execution traces` · `Answer quality` · `Deterministic metric` · `LLM judge` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.03740v1) · [📊 Results JSON](../data/results/drm-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/a81033447e0f3847e6312791f720aa0b9a2a7be7) |
-| **Related Benchmarks** | [HEAMS](heams.en.md) · [DC-Bench](dc-bench.en.md) · [PerMemSafe](permemsafe.en.md) · [MemEvoBench](memevobench.en.md) |
+| **Related Benchmarks** | [CoMem](comem.en.md) · [Revision-Ready Memory](revision-ready-memory.en.md) · [HEAMS](heams.en.md) · [DC-Bench](dc-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

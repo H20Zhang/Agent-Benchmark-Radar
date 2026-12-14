@@ -17,8 +17,8 @@
 | **Area & Stage** | Agent Memory · ↗ Transition · `2025-07†` |
 | **Core Focus** | Evaluates memory agents under incremental multi-turn interaction across retrieval, test-time learning, long-range understanding, and selective forgetting. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Memory-driven action` · `Authority and governance` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2507.05257) · [💻 Code](https://github.com/HUST-AI-HYZ/MemoryAgentBench) · [📊 Results JSON](../data/results/memoryagentbench.json) · [📚 Citations: 358](https://www.semanticscholar.org/paper/dc7c687809737422a7e2ce870ad55746675d60f2) |
-| **Related Benchmarks** | [StructMemEval](structmemeval.en.md) · [LongMemEval](longmemeval.en.md) · [HEAMS](heams.en.md) · [MemBench](membench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2507.05257) · [💻 Code](https://github.com/HUST-AI-HYZ/MemoryAgentBench) · [📊 Results JSON](../data/results/memoryagentbench.json) · [📚 Citations: 368](https://www.semanticscholar.org/paper/dc7c687809737422a7e2ce870ad55746675d60f2) |
+| **Related Benchmarks** | [StructMemEval](structmemeval.en.md) · [LongMemEval](longmemeval.en.md) · [HEAMS](heams.en.md) · [LifeTrail](lifetrail.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -28,7 +28,7 @@
   <img alt="MemoryAgentBench primary-track score comparison chart (Overall Score)" src="../assets/charts/memoryagentbench-light.svg" width="100%" />
 </picture>
 
-<sub>Overall Score (%) · 41 recorded entries · 8 backbone models · Best recorded: 63.64% (LongMemOS / DeepSeek-V4.1-Flash) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memoryagentbench.json)</sub>
+<sub>Overall Score (%) · 44 recorded entries · 9 backbone models · Best recorded: 63.64% (LongMemOS / DeepSeek-V4.1-Flash) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memoryagentbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

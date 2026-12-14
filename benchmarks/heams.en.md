@@ -18,7 +18,7 @@
 | **Core Focus** | Evaluates agent memory systems as custodians of user persistent information across 10 benchmarks spanning performance, efficiency, privacy, user sovereignty, and security through a common 4-operation interface and pluggable governance layer. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `User state and personalization` · `Authority and governance` · `Lifecycle integrity` · `Conversation and long histories` · `Multi-source and heterogeneous data` · `Answer quality` · `Retrieval quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `LLM judge` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.20144v1) · [💻 Code](https://github.com/milatechtransfer/heams) · [🌐 Project](https://milatechtransfer.github.io/heams/) · [📊 Results JSON](../data/results/heams.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/c787a2fdead70f0e4c06f0a8ceaa3ee2fc7dd454) |
-| **Related Benchmarks** | [PerMemSafe](permemsafe.en.md) · [OmniMemBench](omnimembench.en.md) · [R²-MobileMemory](r2-mobilememory.en.md) · [SP-Mem Privacy-Aware Memory Benchmark](sp-mem.en.md) |
+| **Related Benchmarks** | [PerMemSafe](permemsafe.en.md) · [MemCtrl](memctrl.en.md) · [LifeTrail](lifetrail.en.md) · [CoMem](comem.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -1,0 +1,187 @@
+{
+  "benchmark_id": "terminalworld-multimodal",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 TerminalWorld Multimodal（arXiv:2612.00173v1）表 1（200 题 Hard 子集、纯像素屏幕观测、键盘与鼠标输入、禁用后端 shell 与直接文件访问、600 轮与 2 小时上限、隐藏程序验证器）：记录 12 款前沿多模态模型（7 款闭源 + 5 款开源权重）在其官方脚手架下的总体成功率（%）。",
+    "en": "Extracted verbatim from TerminalWorld Multimodal (arXiv:2612.00173v1) Table 1 (200-task hard subset, pixel-only rendered screen observations, keystroke & mouse input with backend shell and direct file access blocked, 600-turn / 2-hour cap, hidden programmatic verifiers) across 12 frontier MLLMs (7 proprietary, 5 open-weight) in their official harnesses."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-hard-200-pixel-sr",
+      "primary": true,
+      "label": {
+        "zh": "表 1 · 200 题 Hard 子集（纯像素屏幕 + 键鼠交互）· 总体成功率 (%)",
+        "en": "Table 1 · 200-Task Hard Subset (Pixel Screen + Keystroke/Mouse) · Overall Success Rate (%)"
+      },
+      "task": "Solves visual TUI workflows across 60 interactive terminal applications (3D CAD, science, graphic design, real-time games, sysadmin) strictly by observing rendered screen pixels and sending keystrokes/mouse inputs.",
+      "split": "Hard subset (200 tasks across 8 grouped categories; Table 1)",
+      "protocol_version": "arXiv:2612.00173v1 · Table 1 (Pixel observations, high reasoning, official harness, 600 turns / 2h)",
+      "metric": {
+        "id": "hard-subset-success-rate",
+        "family": "task-success",
+        "label": "Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 1：TerminalWorld Multimodal 200 题 Hard 子集（无网络 Docker 沙箱，仅提供渲染屏幕像素与键鼠工具、禁止后端 shell 与直接读文件；12 款模型搭配各自官方脚手架、high 推理档位、600 轮/2 小时上限，由隐藏程序验证器二元判定）。",
+        "en": "Table 1: TerminalWorld Multimodal 200-task hard subset (network-free Docker sandbox exposing only rendered pixel observations and keystroke/mouse actions with shell and direct file access blocked; 12 models in official harnesses, high reasoning effort, 600 turns / 2-hour cap, binary hidden programmatic verification)."
+      },
+      "entries": [
+        {
+          "id": "twm-gpt-6-astra",
+          "method": "Codex (Pixels)",
+          "model": "GPT-6 Astra",
+          "score": 45.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00173v1",
+          "source_locator": "Table 1 (Overall 200)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (Pixels)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "twm-gpt-6-1-sol",
+          "method": "Codex (Pixels)",
+          "model": "GPT-6.1 Sol",
+          "score": 40.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00173v1",
+          "source_locator": "Table 1 (Overall 200)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex (Pixels)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "twm-gemini-4-argon",
+          "method": "Antigravity (Pixels)",
+          "model": "Gemini 4 Argon",
+          "score": 29.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00173v1",
+          "source_locator": "Table 1 (Overall 200)",
+          "model_id": "gemini-4-argon",
+          "method_name": "Antigravity (Pixels)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "twm-claude-opus-5",
+          "method": "Claude Code (Pixels)",
+          "model": "Claude Opus 5",
+          "score": 28.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00173v1",
+          "source_locator": "Table 1 (Overall 200)",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (Pixels)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "twm-muse-wonder",
+          "method": "Muse Code (Pixels)",
+          "model": "Muse Wonder",
+          "score": 19.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00173v1",
+          "source_locator": "Table 1 (Overall 200)",
+          "model_id": null,
+          "method_name": "Muse Code (Pixels)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "twm-muse-spark-1-3",
+          "method": "Muse Code (Pixels)",
+          "model": "Muse Spark 1.3",
+          "score": 13.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00173v1",
+          "source_locator": "Table 1 (Overall 200)",
+          "model_id": "muse-spark",
+          "method_name": "Muse Code (Pixels)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "twm-kimi-k3",
+          "method": "Kimi Code (Pixels)",
+          "model": "Kimi K3",
+          "score": 12.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00173v1",
+          "source_locator": "Table 1 (Overall 200)",
+          "model_id": "kimi-k3",
+          "method_name": "Kimi Code (Pixels)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "twm-grok-4-7",
+          "method": "Grok Build (Pixels)",
+          "model": "Grok 4.7",
+          "score": 7.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00173v1",
+          "source_locator": "Table 1 (Overall 200)",
+          "model_id": "grok-4-7",
+          "method_name": "Grok Build (Pixels)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "twm-mistral-large-4",
+          "method": "Vibe (Pixels)",
+          "model": "Mistral Large 4",
+          "score": 6.0,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00173v1",
+          "source_locator": "Table 1 (Overall 200)",
+          "model_id": "mistral-large-4",
+          "method_name": "Vibe (Pixels)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "twm-deepseek-v4-1-flash",
+          "method": "DeepSeek Harness (Pixels)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 4.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00173v1",
+          "source_locator": "Table 1 (Overall 200)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DeepSeek Harness (Pixels)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "twm-glm-5-3-flash",
+          "method": "ZCode (Pixels)",
+          "model": "GLM-5.3-Flash",
+          "score": 3.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00173v1",
+          "source_locator": "Table 1 (Overall 200)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "ZCode (Pixels)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "twm-minimax-m3-1-flash",
+          "method": "MiniMax Code (Pixels)",
+          "model": "MiniMax-M3.1-Flash",
+          "score": 2.5,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00173v1",
+          "source_locator": "Table 1 (Overall 200)",
+          "model_id": "minimax-m3-1-flash",
+          "method_name": "MiniMax Code (Pixels)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

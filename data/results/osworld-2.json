@@ -1,10 +1,10 @@
 {
   "benchmark_id": "osworld-2",
   "tracking_status": "live",
-  "verified_at": "2026-12-07",
-  "sota_checked_at": "2026-12-07",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-21",
+  "next_sota_check_at": "2026-12-28",
   "extraction_source": "official-leaderboard-and-paper",
   "comparability_notes": {
     "zh": "主轨道记录官方实时榜单 v2.1 全集 500 步完全通过率（更新至 2026-12-01）；论文首版 v2026.06.24（表 3）与 v2026.08.08 分别保留在独立历史轨道，严格防止跨版本与跨脚手架混排。",
@@ -52,6 +52,18 @@
           "source_kind": "official-leaderboard",
           "model_id": "claude-opus-5-5",
           "method_name": "NVIDIA Open Computer Agent (NOCA)"
+        },
+        {
+          "id": "darwinx-claude-opus-4-8-v2-1",
+          "method": "Darwinx (450 steps)",
+          "model": "Claude Opus 4.8",
+          "score": 44.44,
+          "date": "2026-10-12",
+          "source": "https://osworld-v2.xlang.ai",
+          "source_locator": "official-results.json (v2.1, full, 450 steps)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Darwinx (450 steps)"
         },
         {
           "id": "claude-opus-5-max-v2-1",
@@ -273,6 +285,18 @@
         "en": "Separate v2026.08.08 version track."
       },
       "entries": [
+        {
+          "id": "darwinx-claude-opus-4-8-v0808",
+          "method": "Darwinx (450 steps)",
+          "model": "Claude Opus 4.8",
+          "score": 37.65,
+          "date": "2026-10-12",
+          "source": "https://osworld-v2.xlang.ai",
+          "source_locator": "official-results.json (v2026.08.08, full, 450 steps)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Darwinx (450 steps)"
+        },
         {
           "id": "claude-opus-5-max-v0808",
           "method": "Claude Opus 5 (max)",

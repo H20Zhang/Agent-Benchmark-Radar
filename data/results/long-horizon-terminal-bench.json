@@ -1,14 +1,14 @@
 {
   "benchmark_id": "long-horizon-terminal-bench",
   "tracking_status": "live",
-  "verified_at": "2026-12-07",
-  "sota_checked_at": "2026-12-07",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-21",
+  "next_sota_check_at": "2026-12-28",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {
-    "zh": "提取自 LHTB arXiv v3 与官方实时榜单 script.js（2026-12-05 核验），全部 22 条已验证记录共享 46 题 × 90 分钟预算（21 条用 Terminus-2，GPT-5.3 Codex 用 Codex；4 款 Anthropic 模型由 Lehigh 大学核验提交）。主轨道为严格通过率 Pass@1 (R≥0.95, %)，辅助轨道为平均密集子任务奖励 R (0–1)。",
-    "en": "Extracted from LHTB arXiv v3 and official live leaderboard script.js (verified 2026-12-05); all 22 verified entries share the 46-task 90-minute protocol (21 on Terminus-2, GPT-5.3 Codex on Codex; 4 Anthropic models Lehigh-verified). Primary track records strict Pass@1 (R≥0.95, %); secondary track records Mean Normalized Reward R (0–1)."
+    "zh": "严格按协议大版本拆分：主轨道与第二轨道保留 LHTB 1.0（2026-07，46 题 × 90 分钟，22 条记录）；第三、四辅助轨道收录 LHTB 2.0（2026-10 首测、2026-11 重评、2026-12-03 反作弊审计将 7 次经公网下载参考解的试验归零后的 77 题 × 3 小时榜单，15 款模型共享 Terminus-2），严禁跨版本混排。",
+    "en": "Strictly version-partitioned: primary and second tracks preserve LHTB 1.0 (July 2026, 46 tasks × 90 min, 22 entries); third and fourth secondary tracks record LHTB 2.0 (77 tasks × 3-hour budget, 15 models on Terminus-2, following the Nov 2026 re-grading and Dec 3, 2026 issue-#38 audit zeroing 7 reference-leak trials). Never pooled across 1.0 and 2.0."
   },
   "tracks": [
     {
@@ -591,6 +591,422 @@
           "source_locator": "arXiv v3 & script.js",
           "source_kind": "official-leaderboard",
           "model_id": "grok-4-20",
+          "method_name": "Terminus-2"
+        }
+      ]
+    },
+    {
+      "track_id": "lhtb-2-0-77-mean-reward",
+      "primary": false,
+      "label": {
+        "zh": "LHTB 2.0（77 题，3 小时，2026-12 审计后）· 平均密集奖励 R (0–1)",
+        "en": "LHTB 2.0 (77 tasks, 3-hr budget, post-Dec 2026 audit) · Mean Reward R (0–1)"
+      },
+      "task": "Mean normalized dense reward across all 77 LHTB 2.0 tasks (46 original + 31 new) under Terminus-2 with a 3-hour budget, post-Dec 2026 issue-#38 leakage audit.",
+      "split": "LHTB 2.0 All 77 tasks (3-hour budget, post-Dec 2026 audit)",
+      "protocol_version": "github.com/zli12321/LHTB LHTB 2.0 (post-2026-12-03 audit)",
+      "metric": {
+        "id": "lhtb2-mean-reward",
+        "family": "task-progress",
+        "label": "LHTB 2.0 Mean Reward (0–1)",
+        "unit": "ratio",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "LHTB 2.0 全部 77 题 × 3 小时预算（每 30 分钟检查点 + 二值反馈），Terminus-2，15 款模型（2026-12-03 将 7 次公网参考解泄露试验归零后的官方最终成绩）。",
+        "en": "LHTB 2.0 all 77 tasks × 3-hour budget (30-min verifier checkpoints with binary feedback), Terminus-2 across 15 models, post-Dec 3, 2026 audit zeroing 7 reference-leak trials."
+      },
+      "entries": [
+        {
+          "id": "lhtb2-reward-gpt-6-astra",
+          "method": "Terminus-2",
+          "model": "GPT-6-astra",
+          "score": 0.687,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (36/77 solved, 32/77 strict)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-reward-gpt-5-6-sol",
+          "method": "Terminus-2",
+          "model": "GPT-5.6-sol",
+          "score": 0.668,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (32/77 solved, 29/77 strict)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-reward-kimi-k3",
+          "method": "Terminus-2",
+          "model": "Kimi K3",
+          "score": 0.549,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (15/77 solved, 10/77 strict)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-reward-hy4",
+          "method": "Terminus-2",
+          "model": "Hunyuan hy4",
+          "score": 0.532,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (15/77 solved, 14/77 strict)",
+          "source_kind": "official-leaderboard",
+          "model_id": "hy4",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-reward-deepseek-v4-pro",
+          "method": "Terminus-2",
+          "model": "DeepSeek V4 Pro",
+          "score": 0.516,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (8/77 solved, 6/77 strict)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-reward-glm-5-3",
+          "method": "Terminus-2",
+          "model": "GLM-5.3",
+          "score": 0.506,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (9/77 solved, 6/77 strict)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-reward-glm-5-2",
+          "method": "Terminus-2",
+          "model": "GLM-5.2",
+          "score": 0.503,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (8/77 solved, 6/77 strict)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-2",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-reward-deepseek-v4-flash",
+          "method": "Terminus-2",
+          "model": "DeepSeek V4 Flash",
+          "score": 0.487,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (7/77 solved, 4/77 strict)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-reward-gemini-3-8-flash",
+          "method": "Terminus-2",
+          "model": "Gemini 3.8 Flash",
+          "score": 0.474,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (15/77 solved, 11/77 strict)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-reward-minimax-m3",
+          "method": "Terminus-2",
+          "model": "MiniMax M3",
+          "score": 0.467,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (5/77 solved, 5/77 strict)",
+          "source_kind": "official-leaderboard",
+          "model_id": "minimax-m3",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-reward-doubao-seed-2-1-pro",
+          "method": "Terminus-2",
+          "model": "Doubao Seed 2.1 Pro",
+          "score": 0.454,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (8/77 solved, 8/77 strict)",
+          "source_kind": "official-leaderboard",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-reward-kimi-k2-6",
+          "method": "Terminus-2",
+          "model": "Kimi K2.6",
+          "score": 0.42,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (2/77 solved, 2/77 strict)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k2-6",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-reward-qwen3-8-max",
+          "method": "Terminus-2",
+          "model": "Qwen 3.8 Max",
+          "score": 0.42,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (7/77 solved, 2/77 strict)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-max",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-reward-grok-4-6",
+          "method": "Terminus-2",
+          "model": "Grok-4.6",
+          "score": 0.42,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (10/77 solved, 4/77 strict)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-6",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-reward-gemini-3-1-pro",
+          "method": "Terminus-2",
+          "model": "Gemini 3.1 Pro",
+          "score": 0.413,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (5/77 solved, 5/77 strict)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Terminus-2"
+        }
+      ]
+    },
+    {
+      "track_id": "lhtb-2-0-77-solved-r095",
+      "primary": false,
+      "label": {
+        "zh": "LHTB 2.0（77 题，3 小时，2026-12 审计后）· 解决率 R≥0.95 (%)",
+        "en": "LHTB 2.0 (77 tasks, 3-hr budget, post-Dec 2026 audit) · Solved Rate R≥0.95 (%)"
+      },
+      "task": "Percentage of all 77 LHTB 2.0 tasks solved at R >= 0.95 under Terminus-2 (3-hour budget, post-Dec 2026 issue-#38 audit).",
+      "split": "LHTB 2.0 All 77 tasks (3-hour budget, post-Dec 2026 audit)",
+      "protocol_version": "github.com/zli12321/LHTB LHTB 2.0 (post-2026-12-03 audit)",
+      "metric": {
+        "id": "lhtb2-solved-r095",
+        "family": "pass-at-k",
+        "label": "LHTB 2.0 Solved R≥0.95 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "LHTB 2.0 全部 77 题 × 3 小时预算下达到 R≥0.95 的解决率（%），按官方 solved/77 换算并保留精确分子。",
+        "en": "Share of 77 LHTB 2.0 tasks reaching R >= 0.95 (%) under the 3-hour Terminus-2 protocol (converted from exact solved/77 counts)."
+      },
+      "entries": [
+        {
+          "id": "lhtb2-solved-gpt-6-astra",
+          "method": "Terminus-2",
+          "model": "GPT-6-astra",
+          "score": 46.8,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (36/77 solved, R≥0.95)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-6-astra",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-solved-gpt-5-6-sol",
+          "method": "Terminus-2",
+          "model": "GPT-5.6-sol",
+          "score": 41.6,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (32/77 solved, R≥0.95)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-solved-gemini-3-8-flash",
+          "method": "Terminus-2",
+          "model": "Gemini 3.8 Flash",
+          "score": 19.5,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (15/77 solved, R≥0.95)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-solved-hy4",
+          "method": "Terminus-2",
+          "model": "Hunyuan hy4",
+          "score": 19.5,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (15/77 solved, R≥0.95)",
+          "source_kind": "official-leaderboard",
+          "model_id": "hy4",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-solved-kimi-k3",
+          "method": "Terminus-2",
+          "model": "Kimi K3",
+          "score": 19.5,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (15/77 solved, R≥0.95)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-solved-grok-4-6",
+          "method": "Terminus-2",
+          "model": "Grok-4.6",
+          "score": 13.0,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (10/77 solved, R≥0.95)",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-6",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-solved-glm-5-3",
+          "method": "Terminus-2",
+          "model": "GLM-5.3",
+          "score": 11.7,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (9/77 solved, R≥0.95)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-solved-deepseek-v4-pro",
+          "method": "Terminus-2",
+          "model": "DeepSeek V4 Pro",
+          "score": 10.4,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (8/77 solved, R≥0.95)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-solved-doubao-seed-2-1-pro",
+          "method": "Terminus-2",
+          "model": "Doubao Seed 2.1 Pro",
+          "score": 10.4,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (8/77 solved, R≥0.95)",
+          "source_kind": "official-leaderboard",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-solved-glm-5-2",
+          "method": "Terminus-2",
+          "model": "GLM-5.2",
+          "score": 10.4,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (8/77 solved, R≥0.95)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-2",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-solved-deepseek-v4-flash",
+          "method": "Terminus-2",
+          "model": "DeepSeek V4 Flash",
+          "score": 9.1,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (7/77 solved, R≥0.95)",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-solved-qwen3-8-max",
+          "method": "Terminus-2",
+          "model": "Qwen 3.8 Max",
+          "score": 9.1,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (7/77 solved, R≥0.95)",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-8-max",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-solved-gemini-3-1-pro",
+          "method": "Terminus-2",
+          "model": "Gemini 3.1 Pro",
+          "score": 6.5,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (5/77 solved, R≥0.95)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-solved-minimax-m3",
+          "method": "Terminus-2",
+          "model": "MiniMax M3",
+          "score": 6.5,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (5/77 solved, R≥0.95)",
+          "source_kind": "official-leaderboard",
+          "model_id": "minimax-m3",
+          "method_name": "Terminus-2"
+        },
+        {
+          "id": "lhtb2-solved-kimi-k2-6",
+          "method": "Terminus-2",
+          "model": "Kimi K2.6",
+          "score": 2.6,
+          "date": "2026-12-03",
+          "source": "https://github.com/zli12321/LHTB",
+          "source_locator": "LHTB 2.0 All 77 tasks (2/77 solved, R≥0.95)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k2-6",
           "method_name": "Terminus-2"
         }
       ]

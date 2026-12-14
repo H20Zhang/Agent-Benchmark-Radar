@@ -1,10 +1,10 @@
 {
   "benchmark_id": "deepresearch-bench-ii",
   "tracking_status": "live",
-  "verified_at": "2026-12-07",
-  "sota_checked_at": "2026-12-07",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-21",
+  "next_sota_check_at": "2026-12-28",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {
     "zh": "官方排行榜已于 2026 年 8–10 月将 DeepResearch Bench II 默认裁判从原论文的 Gemini 2.5 Pro 迁移至 GPT-5.5 文本裁判（并暂时剔除存在问题的第 112、114 题，仅在剩余 130 题上评测）。主轨道记录现行官方 GPT-5.5 文本裁判排行榜（14 个系统），历史 Gemini 2.5 Pro 裁判排行榜（19 个系统，含原论文 v1/v3 表 3 全部 8 个系统）完整保留在独立非主轨道中，严禁跨裁判混排。",
@@ -19,8 +19,8 @@
         "en": "Official Leaderboard (GPT-5.5 Text-Only Judge) · DRB-II Total Score (%)"
       },
       "task": "Evaluate long-form deep research reports against fine-grained binary rubrics extracted from expert review articles across Information Recall, Analysis, and Presentation.",
-      "split": "130 active bilingual tasks (Tasks 112 & 114 excluded); official live GPT-5.5 text-only eval (data_drb2/leaderboard.csv, 2026-12-03)",
-      "protocol_version": "official-leaderboard-2026-12-05-drb2-gpt-5.5-text-only",
+      "split": "130 active bilingual tasks (Tasks 112 & 114 excluded); official live GPT-5.5 text-only eval (data_drb2/leaderboard.csv, 2026-12-09)",
+      "protocol_version": "official-leaderboard-2026-12-09-drb2-gpt-5.5-text-only",
       "metric": {
         "id": "rubric-pass-rate",
         "family": "score",
@@ -41,6 +41,18 @@
         "en": "All 14 systems are verified by the maintainers under the GPT-5.5 text-only judge, though commercial/custom DRA search backends, compute budgets, and blocked-source enforcement differ, and 4 legacy systems have 125–129 valid tasks rather than 130."
       },
       "entries": [
+        {
+          "id": "drb2-gpt55-infini-ai-20261209",
+          "method": "Infini-AI DeepResearch (2026-12-09 update)",
+          "model": "Infini-AI DeepResearch",
+          "score": 68.85,
+          "date": "2026-12-09",
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "source_locator": "data_drb2/leaderboard.csv (commit 1fa4eb5b)",
+          "model_id": null,
+          "method_name": "Infini-AI DeepResearch (2026-12-09 update)",
+          "source_kind": "official-leaderboard"
+        },
         {
           "id": "drb2-gpt55-tersemind",
           "method": "TerseMind DeepResearch",

@@ -1,10 +1,10 @@
 {
   "benchmark_id": "mind2web",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-16",
+  "next_sota_check_at": "2026-12-28",
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "主轨道提取自 Mind2Web 论文（NeurIPS 2023）表 2 Cross-Task Step SR（%），Cross-Website 与 Cross-Domain Step SR 及整任务 SR 保留在独立次级轨道；GPT-4* 为 50 题子集评测。",

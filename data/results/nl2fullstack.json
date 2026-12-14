@@ -1,0 +1,187 @@
+{
+  "benchmark_id": "nl2fullstack",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 NL2FullStack 原文表 4（arXiv:2612.11756v1，89 项跨 8 行业与 17 类数据建模失效族的 Node/Express + PostgreSQL 全栈应用构建任务，OpenHands CLI 0.62.0、每任务 5 次独立构建共 2,225 次运行、200 步 / 4 小时上限、零 LLM 裁判确定性三层评测）：主轨道记录全部三层联合通过率 Pass Rate (%)；辅轨记录核心区分层 Tier B（HTTP 业务逻辑重放）通过率 (%)。",
+    "en": "Extracted verbatim from NL2FullStack Table 4 (arXiv:2612.11756v1, 89 Node/Express + PostgreSQL full-stack and data-modeling tasks across 8 sectors and 17 failure families; OpenHands CLI 0.62.0, 5 attempts/task = 2,225 runs, 200-step / 4-hour cap, deterministic 3-tier grading with no LLM judge). Primary track records joint 3-tier Pass Rate (%); secondary track records Tier B (HTTP business-logic replay) Pass Rate (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "nl2fullstack-89-passrate-table4",
+      "primary": true,
+      "label": {
+        "zh": "主表 4 · 89 题三层联合通过率 Pass Rate (%)",
+        "en": "Main Table 4 · 89-Task 3-Tier Joint Pass Rate (%)"
+      },
+      "task": "Build bootable Node/Express + PostgreSQL full-stack applications from business briefs and engineering contracts, graded deterministically across Tier A (raw-SQL DB invariants), Tier B (hidden HTTP workload replay), and Tier C (UI wiring).",
+      "split": "Full 89 tasks (9 public + 80 held-out; 5 attempts each; OpenHands CLI 0.62.0)",
+      "protocol_version": "arXiv:2612.11756v1 · Table 4 (OpenHands CLI, 200 steps / 4h, 5 attempts/task)",
+      "metric": {
+        "id": "pass-rate",
+        "family": "pass-rate",
+        "label": "Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4（arXiv:2612.11756v1，89 项跨 8 行业全栈数据建模任务，OpenHands CLI 0.62.0、每任务 5 次构建共 2,225 次运行，200 步 / 4 小时上限，Qwen3.8-Max 单轮思考预算限 4,000 词元）：三层联合通过率 Pass Rate (%)、pass@5 (%) 及 Tier A/B/C 分层通过率。",
+        "en": "Table 4 (arXiv:2612.11756v1, 89 full-stack data-modeling tasks across 8 sectors, OpenHands CLI 0.62.0, 5 attempts/task = 2,225 runs, 200-step / 4-hour cap, Qwen3.8-Max capped at 4,000 thinking tokens/turn): joint Pass Rate (%), pass@5 (%), and Tier A/B/C pass rates."
+      },
+      "entries": [
+        {
+          "id": "nlfs-pr-claude-opus-4-8",
+          "method": "OpenHands + Claude Opus 4.8",
+          "model": "Claude Opus 4.8",
+          "score": 67.6,
+          "date": "2026-11-03",
+          "source": "https://arxiv.org/html/2612.11756v1",
+          "source_locator": "Table 4 (Pass rate 67.6%, 95% CI [60.2, 74.8], pass@5 85.4%)",
+          "model_id": "claude-opus-4-8",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nlfs-pr-gpt-5-6-sol",
+          "method": "OpenHands + GPT-5.6 Sol",
+          "model": "GPT-5.6 Sol",
+          "score": 55.5,
+          "date": "2026-11-03",
+          "source": "https://arxiv.org/html/2612.11756v1",
+          "source_locator": "Table 4 (Pass rate 55.5%, 95% CI [47.4, 63.4], pass@5 76.4%)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nlfs-pr-kimi-k3",
+          "method": "OpenHands + Kimi K3",
+          "model": "Kimi K3",
+          "score": 53.3,
+          "date": "2026-11-03",
+          "source": "https://arxiv.org/html/2612.11756v1",
+          "source_locator": "Table 4 (Pass rate 53.3%, 95% CI [46.1, 60.4], pass@5 79.8%)",
+          "model_id": "kimi-k3",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nlfs-pr-qwen3-8-max",
+          "method": "OpenHands + Qwen3.8-Max",
+          "model": "Qwen3.8-Max",
+          "score": 45.6,
+          "date": "2026-11-03",
+          "source": "https://arxiv.org/html/2612.11756v1",
+          "source_locator": "Table 4 (Pass rate 45.6%, 95% CI [39.8, 51.2], pass@5 85.4%)",
+          "model_id": "qwen3-8-max",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nlfs-pr-deepseek-v4-pro",
+          "method": "OpenHands + DeepSeek V4 Pro",
+          "model": "DeepSeek V4 Pro",
+          "score": 33.5,
+          "date": "2026-11-03",
+          "source": "https://arxiv.org/html/2612.11756v1",
+          "source_locator": "Table 4 (Pass rate 33.5%, 95% CI [27.6, 39.3], pass@5 74.2%)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "nl2fullstack-89-tierb-table4",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · Tier B 业务逻辑重放通过率 (%)",
+        "en": "Table 4 Secondary · Tier B HTTP Business-Logic Pass Rate (%)"
+      },
+      "task": "Fraction of graded attempts passing Tier B (hidden seeded HTTP write/read/anomaly workload replay against the hidden gold implementation).",
+      "split": "Full 89 tasks × 5 attempts (Table 4, Tier B)",
+      "protocol_version": "arXiv:2612.11756v1 · Table 4 (Tier B)",
+      "metric": {
+        "id": "tier-b-pass-rate",
+        "family": "pass-rate",
+        "label": "Tier B Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "nlfs-tb-claude-opus-4-8",
+          "method": "OpenHands + Claude Opus 4.8",
+          "model": "Claude Opus 4.8",
+          "score": 74.0,
+          "date": "2026-11-03",
+          "source": "https://arxiv.org/html/2612.11756v1",
+          "source_locator": "Table 4 (Tier A/B/C 96/74/93%)",
+          "model_id": "claude-opus-4-8",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nlfs-tb-gpt-5-6-sol",
+          "method": "OpenHands + GPT-5.6 Sol",
+          "model": "GPT-5.6 Sol",
+          "score": 70.0,
+          "date": "2026-11-03",
+          "source": "https://arxiv.org/html/2612.11756v1",
+          "source_locator": "Table 4 (Tier A/B/C 90/70/90%)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nlfs-tb-kimi-k3",
+          "method": "OpenHands + Kimi K3",
+          "model": "Kimi K3",
+          "score": 61.0,
+          "date": "2026-11-03",
+          "source": "https://arxiv.org/html/2612.11756v1",
+          "source_locator": "Table 4 (Tier A/B/C 90/61/89%)",
+          "model_id": "kimi-k3",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nlfs-tb-qwen3-8-max",
+          "method": "OpenHands + Qwen3.8-Max",
+          "model": "Qwen3.8-Max",
+          "score": 60.0,
+          "date": "2026-11-03",
+          "source": "https://arxiv.org/html/2612.11756v1",
+          "source_locator": "Table 4 (Tier A/B/C 87/60/77%)",
+          "model_id": "qwen3-8-max",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nlfs-tb-deepseek-v4-pro",
+          "method": "OpenHands + DeepSeek V4 Pro",
+          "model": "DeepSeek V4 Pro",
+          "score": 51.0,
+          "date": "2026-11-03",
+          "source": "https://arxiv.org/html/2612.11756v1",
+          "source_locator": "Table 4 (Tier A/B/C 88/51/65%)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "benchmark_id": "spreadrag",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 SpreadRAG 原文表 3、表 1 与表 2（全部 31,089 题、369,281 段英文维基百科语料精确全量打分，每题需 m=2–7 段不同条目证据）：主轨道记录表 3 八款原生单向量稠密检索器在各自高分散度顶部双十分位（top two spread deciles）上的 High-Spread Recall@20（0–1 标度）；辅轨一记录表 1 在 Qwen3-Embedding-4B 上不同检索接口（单向量、重排、3/7 子查询分解）的高分散度 Recall@20；辅轨二记录表 2 下游生成模型（Qwen3.6-27B、Gemma-4-31B-it）在 Top-10 检索上下文下的高分散度必答主张覆盖率（Required-Claim Coverage）。",
+    "en": "Extracted from SpreadRAG Tables 3, 1, and 2 (all 31,089 audited queries scored exactly against the 369,281-passage English Wikipedia corpus, m=2–7 distinct-article gold passages per query): primary track records Table 3 native single-vector dense retriever High-Spread Recall@20 (top two model-specific spread deciles, 0–1 scale); secondary track 1 records Table 1 retrieval-interface interventions on Qwen3-Embedding-4B; secondary track 2 records Table 2 downstream high-spread required-claim coverage for Qwen3.6-27B and Gemma-4-31B-it under top-10 retrieved context."
+  },
+  "tracks": [
+    {
+      "track_id": "high-spread-recall20-table3",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 高证据分散度 Recall@20 (0–1)",
+        "en": "Table 3 Primary · High-Spread Recall@20 (0–1)"
+      },
+      "task": "Multi-evidence single-vector dense retrieval under high geometric evidence spread across m=2–7 distinct Wikipedia gold passages.",
+      "split": "31,089 audited queries over 369,281 passages · top two evidence-spread deciles (Table 3)",
+      "protocol_version": "arXiv:2612.14861v1 · Table 3 (exact full-corpus inner-product scoring, native pooling/formatting)",
+      "metric": {
+        "id": "high-spread-recall-at-20",
+        "family": "recall",
+        "label": "High-Spread Recall@20",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表3：SpreadRAG 全部 31,089 道双侧审计多跳查询与 369,281 段固定英文维基百科语料（m∈{2,…,7}），各原生稠密编码器按原生池化与格式全量精确打分（无 ANN 近似误差）；Low 与 High 分别为各模型自身嵌入空间下证据分散度最低与最高两个十分位，Drop = Low − High。",
+        "en": "Table 3: SpreadRAG all 31,089 two-sided audited multi-hop queries scored exactly against the 369,281-passage Wikipedia corpus (m in {2,...,7}, no ANN approximation error) using each dense encoder's native pooling and formatting; Low and High denote each model's bottom and top two evidence-spread deciles, and Drop = Low - High."
+      },
+      "entries": [
+        {
+          "id": "spreadrag-hsr20-nemotron-3-embed-1b",
+          "method": "Nemotron-3-Embed-1B",
+          "model": "Nemotron-3-Embed-1B",
+          "score": 0.456,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 3 (Recall@20 · high)",
+          "model_id": null,
+          "method_name": "Nemotron-3-Embed-1B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-hsr20-embeddinggemma-300m",
+          "method": "EmbeddingGemma-300M",
+          "model": "EmbeddingGemma-300M",
+          "score": 0.24,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 3 (Recall@20 · high)",
+          "model_id": null,
+          "method_name": "EmbeddingGemma-300M",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-hsr20-lfm2-5-350m",
+          "method": "LFM2.5-350M",
+          "model": "LFM2.5-350M",
+          "score": 0.238,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 3 (Recall@20 · high)",
+          "model_id": null,
+          "method_name": "LFM2.5-350M",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-hsr20-qwen3-embedding-4b",
+          "method": "Qwen3-Embedding-4B",
+          "model": "Qwen3-Embedding-4B",
+          "score": 0.236,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 3 (Recall@20 · high)",
+          "model_id": null,
+          "method_name": "Qwen3-Embedding-4B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-hsr20-qwen3-embedding-8b",
+          "method": "Qwen3-Embedding-8B",
+          "model": "Qwen3-Embedding-8B",
+          "score": 0.235,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 3 (Recall@20 · high)",
+          "model_id": null,
+          "method_name": "Qwen3-Embedding-8B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-hsr20-qwen3-embedding-0-6b",
+          "method": "Qwen3-Embedding-0.6B",
+          "model": "Qwen3-Embedding-0.6B",
+          "score": 0.172,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 3 (Recall@20 · high)",
+          "model_id": null,
+          "method_name": "Qwen3-Embedding-0.6B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-hsr20-arctic-embed-l",
+          "method": "Arctic-Embed-L",
+          "model": "Arctic-Embed-L",
+          "score": 0.155,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 3 (Recall@20 · high)",
+          "model_id": null,
+          "method_name": "Arctic-Embed-L",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-hsr20-e5-mistral-7b",
+          "method": "E5-Mistral-7B",
+          "model": "E5-Mistral-7B",
+          "score": 0.067,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 3 (Recall@20 · high)",
+          "model_id": "mistral-7b",
+          "method_name": "E5",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "retrieval-interface-high-spread-table1",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 检索接口干预高分散度 Recall@20 (Qwen3-Embedding-4B)",
+        "en": "Table 1 Secondary · Retrieval-Interface High-Spread Recall@20 (Qwen3-Embedding-4B)"
+      },
+      "task": "Compare single-vector dense retrieval, 8B cross-encoder reranking, and multi-query decomposition QD(n) under Qwen3-Embedding-4B.",
+      "split": "31,089 queries · top two spread deciles (Table 1; non-compute-matched multi-query)",
+      "protocol_version": "arXiv:2612.14861v1 · Table 1 (Qwen3-Embedding-4B base + 8B reranker / QD(n) max-fusion)",
+      "metric": {
+        "id": "high-spread-recall-at-20",
+        "family": "recall",
+        "label": "High-Spread Recall@20",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表1：固定 Qwen3-Embedding-4B 召回器，对比单向量 Dense、Top-100 8B 交叉编码器重排以及 3/7 子查询最大分数融合 QD(n) 在高分散度顶部双十分位上的 Recall@20（QD(n) 执行 n 次全库检索，非等算力对照）。",
+        "en": "Table 1: Fixed Qwen3-Embedding-4B first-stage encoder comparing Dense, top-100 8B cross-encoder reranking, and n-sub-query max-fusion QD(n) on high-spread top-two deciles Recall@20 (QD(n) runs n full-corpus searches; not compute-matched)."
+      },
+      "entries": [
+        {
+          "id": "spreadrag-if-qd-7-subq",
+          "method": "QD (7 sub-q) · Qwen3-Embedding-4B",
+          "model": "Qwen3-Embedding-4B",
+          "score": 0.628,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 1 (high)",
+          "model_id": null,
+          "method_name": "QD (7 sub-q) · Qwen3-Embedding-4B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-if-qd-7-rerank",
+          "method": "QD (7)+Rerank · Qwen3-Embedding-4B",
+          "model": "Qwen3-Embedding-4B",
+          "score": 0.554,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 1 (high)",
+          "model_id": null,
+          "method_name": "QD (7)+Rerank · Qwen3-Embedding-4B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-if-qd-3-subq",
+          "method": "QD (3 sub-q) · Qwen3-Embedding-4B",
+          "model": "Qwen3-Embedding-4B",
+          "score": 0.377,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 1 (high)",
+          "model_id": null,
+          "method_name": "QD (3 sub-q) · Qwen3-Embedding-4B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-if-qd-3-rerank",
+          "method": "QD (3)+Rerank · Qwen3-Embedding-4B",
+          "model": "Qwen3-Embedding-4B",
+          "score": 0.363,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 1 (high)",
+          "model_id": null,
+          "method_name": "QD (3)+Rerank · Qwen3-Embedding-4B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-if-dense-rerank",
+          "method": "Dense+Rerank · Qwen3-Embedding-4B",
+          "model": "Qwen3-Embedding-4B",
+          "score": 0.246,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 1 (high)",
+          "model_id": null,
+          "method_name": "Dense+Rerank · Qwen3-Embedding-4B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-if-dense",
+          "method": "Dense · Qwen3-Embedding-4B",
+          "model": "Qwen3-Embedding-4B",
+          "score": 0.236,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 1 (high)",
+          "model_id": null,
+          "method_name": "Dense · Qwen3-Embedding-4B",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "downstream-claim-coverage-high-spread-table2",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 下游高分散度必答主张覆盖率 (0–1)",
+        "en": "Table 2 Secondary · Downstream High-Spread Required-Claim Coverage (0–1)"
+      },
+      "task": "End-to-end RAG answer generation measuring fraction of passage-aligned required claims expressed under top-10 retrieved context.",
+      "split": "Top 20% spread within each evidence count (Table 2 · High; top-10 retrieved context)",
+      "protocol_version": "arXiv:2612.14861v1 · Table 2 (deterministic generation, Qwen3.6-27B soft claim judge)",
+      "metric": {
+        "id": "required-claim-coverage",
+        "family": "accuracy",
+        "label": "Required-Claim Coverage (High Spread)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表2：SpreadRAG 下游回答生成（Top-10 检索上下文，确定性解码，Qwen3.6-27B 裁判软语义匹配每段必答主张），报告高分散度（各证据数内最高 20%）的必答主张覆盖率（0–1）。",
+        "en": "Table 2: SpreadRAG downstream answer generation (top-10 retrieved passages, deterministic decoding, Qwen3.6-27B soft semantic claim judge) reporting required-claim coverage (0–1) on the top 20% spread slice within each evidence count."
+      },
+      "entries": [
+        {
+          "id": "spreadrag-cov-qwen3-6-27b-nemotron3",
+          "method": "Qwen3.6-27B · Retrieved (Nemotron-3-Embed-1B)",
+          "model": "Qwen3.6-27B",
+          "score": 0.54,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 2 (High)",
+          "model_id": "qwen3-6-27b",
+          "method_name": "Retrieved (Nemotron-3-Embed-1B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-cov-gemma-4-31b-nemotron3",
+          "method": "Gemma-4-31B-it · Retrieved (Nemotron-3-Embed-1B)",
+          "model": "Gemma-4-31B-it",
+          "score": 0.532,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 2 (High)",
+          "model_id": "gemma-4-31b",
+          "method_name": "Retrieved (Nemotron-3-Embed-1B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-cov-qwen3-6-27b-embeddinggemma",
+          "method": "Qwen3.6-27B · Retrieved (EmbeddingGemma)",
+          "model": "Qwen3.6-27B",
+          "score": 0.364,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 2 (High)",
+          "model_id": "qwen3-6-27b",
+          "method_name": "Retrieved (EmbeddingGemma)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-cov-gemma-4-31b-embeddinggemma",
+          "method": "Gemma-4-31B-it · Retrieved (EmbeddingGemma)",
+          "model": "Gemma-4-31B-it",
+          "score": 0.358,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 2 (High)",
+          "model_id": "gemma-4-31b",
+          "method_name": "Retrieved (EmbeddingGemma)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-cov-qwen3-6-27b-qwen3embed",
+          "method": "Qwen3.6-27B · Retrieved (Qwen3-Embedding-4B)",
+          "model": "Qwen3.6-27B",
+          "score": 0.282,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 2 (High)",
+          "model_id": "qwen3-6-27b",
+          "method_name": "Retrieved (Qwen3-Embedding-4B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spreadrag-cov-gemma-4-31b-qwen3embed",
+          "method": "Gemma-4-31B-it · Retrieved (Qwen3-Embedding-4B)",
+          "model": "Gemma-4-31B-it",
+          "score": 0.277,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14861v1",
+          "source_locator": "Table 2 (High)",
+          "model_id": "gemma-4-31b",
+          "method_name": "Retrieved (Qwen3-Embedding-4B)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

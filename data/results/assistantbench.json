@@ -1,14 +1,14 @@
 {
   "benchmark_id": "assistantbench",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-14",
-  "extraction_source": "note-evidence",
+  "next_sota_check_at": "2026-12-28",
+  "extraction_source": "official-leaderboard",
   "comparability_notes": {
-    "zh": "主轨道严格记录 181 题隐藏 Test 集（原文表 1 与表 7，GPT-4 Turbo 与 Claude 3.5 Sonnet）；Princeton HAL 第三方复现的 Browser-Use 榜单（2025 推理模型，33 题公开 Validation 集）独立保留于辅助轨道，严禁跨分集混排。",
-    "en": "Primary track strictly records the 181-task private Test split (Tables 1 & 7, GPT-4 Turbo and Claude 3.5 Sonnet); Princeton HAL's reproduced Browser-Use leaderboard on the 33-task public Validation split is strictly isolated on a secondary track."
+    "zh": "主轨道严格记录 181 题隐藏 Test 集：除原文表 1 & 7 基线（GPT-4 Turbo 与 Claude 3.5 Sonnet）外，2026-12-14 补录经官方 HuggingFace Space 维护者合并 PR #5（app.py 元数据修订）与提交存档核验的榜首成绩 Autobot ChatGPT-HQ + GPT-5.6 Sol Ultra（50.7%，EM 27.1%）；官方 Space 自 2026-10-17 起因私有结果库加载报错处于 RUNTIME_ERROR。Princeton HAL 第三方复现的 33 题公开 Validation 榜单独立保留于辅助轨道，严禁跨分集混排。",
+    "en": "Primary track strictly records the 181-task private Test split: alongside original paper Tables 1 & 7 baselines (GPT-4 Turbo and Claude 3.5 Sonnet), the 2026-12-14 audit adds the verified #1 official hidden-test submission Autobot ChatGPT-HQ + GPT-5.6 Sol Ultra (50.7%, 27.1% EM), confirmed via maintainer-merged HF Space PR #5 (app.py override) and captured leaderboard evidence (note: the HF Space itself has been in RUNTIME_ERROR since 2026-10-17 loading private dataset Ori/results). Princeton HAL's 33-task public Validation runs remain strictly isolated on the secondary track."
   },
   "tracks": [
     {
@@ -41,6 +41,18 @@
         "en": "Closed-book fallback ensembles (→CB) boost answer rate and accuracy at the cost of precision; never pool with 33-task HAL Validation runs."
       },
       "entries": [
+        {
+          "id": "ab-autobot-gpt56-sol",
+          "method": "Autobot ChatGPT-HQ",
+          "model": "GPT-5.6 Sol",
+          "score": 50.7,
+          "date": "2026-09-02",
+          "source": "https://huggingface.co/spaces/AssistantBench/leaderboard/discussions/5",
+          "source_locator": "Official HF Space PR #5 & captured 181-task Test leaderboard (Rank #1; 100% Answer Rate, 50.7% Precision, 27.1% EM; Easy 88.0 / Med 67.7 / Hard 39.7)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Autobot ChatGPT-HQ"
+        },
         {
           "id": "ab-spa-cb-claude35",
           "method": "SPA → Closed-book",

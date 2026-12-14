@@ -1,0 +1,211 @@
+{
+  "benchmark_id": "search-engine-bench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-28",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 Search-Engine Bench 原文表 1 及官方实时榜单 search-engine-bench.github.io/leaderboard/（arXiv:2612.16984v1，47 项容器化搜索系统构建与优化任务：31 项核心检索管线、8 项模型训练、8 项 RAG 系统；24 CPU + 23 单卡 A100-40GB，1–6 小时开发预算，私有保留查询 + 延迟/内存/合规门控）。主轨道记录 14 套配置（全部最高推理努力，单次 Score@1）的 0–100 宏平均得分。",
+    "en": "Extracted verbatim from Search-Engine Bench Table 1 and official leaderboard search-engine-bench.github.io/leaderboard/ (arXiv:2612.16984v1, 47 containerized search-stack engineering tasks: 31 Core Search Pipeline, 8 Model Training, 8 RAG; 24 CPU + 23 single A100-40GB GPU, 1–6h budgets, private held-out queries with latency/memory/compliance gates). Primary track records unweighted mean Score@1 (0–100) across 14 max-effort configurations."
+  },
+  "tracks": [
+    {
+      "track_id": "search-engine-bench-47-score1",
+      "primary": true,
+      "label": {
+        "zh": "主表 1 · 全量 47 题宏平均 Score@1 (%)",
+        "en": "Main Table 1 · Overall 47-Task Mean Score@1 (%)"
+      },
+      "task": "Autonomously build and optimize end-to-end search engines (indexing, ANN/sparse retrieval, reranking, backbone training, RAG) in isolated Harbor containers verified on private held-out queries under strict latency/memory/compliance gates.",
+      "split": "Full 47 tasks (24 CPU + 23 single A100-40GB GPU; 658 runs)",
+      "protocol_version": "arXiv:2612.16984v1 · Table 1 & official leaderboard (max effort, 1–6h budget)",
+      "metric": {
+        "id": "score-at-1",
+        "family": "composite",
+        "label": "Score@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1（arXiv:2612.16984v1）：47 项搜索栈工程任务（24 CPU + 23 单卡 NVIDIA A100-40GB，1–6 小时预算），14 套前沿编码代理配置（Codex 或 Claude Code，最高推理努力）在私有保留查询与有效性/合规门控下的 Score@1 (0–100)、95% Bootstrap 置信区间与开发成本。",
+        "en": "Table 1 (arXiv:2612.16984v1): 47 search-stack engineering tasks (24 CPU + 23 single NVIDIA A100-40GB GPU, 1–6h budget) across 14 max-effort coding-agent configurations (Codex or Claude Code), reporting held-out gated Score@1 (0–100), 95% bootstrap CIs, and API cost."
+      },
+      "entries": [
+        {
+          "id": "seb-claude-fable-5-2",
+          "method": "Claude Code + Claude Fable 5.2",
+          "model": "Claude Fable 5.2",
+          "score": 52.7,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16984v1",
+          "source_locator": "Table 1 (Score@1, 95% CI [46.0, 59.4], $1154.29)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "seb-claude-opus-5-5",
+          "method": "Claude Code + Claude Opus 5.5",
+          "model": "Claude Opus 5.5",
+          "score": 48.4,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16984v1",
+          "source_locator": "Table 1 (Score@1, 95% CI [40.3, 56.5], $498.74)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "seb-gpt-6-1-sol",
+          "method": "Codex + GPT-6.1 Sol",
+          "model": "GPT-6.1 Sol",
+          "score": 46.4,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16984v1",
+          "source_locator": "Table 1 (Score@1, 95% CI [39.6, 53.2], $250.79)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "seb-gpt-6-astra",
+          "method": "Codex + GPT-6 Astra",
+          "model": "GPT-6 Astra",
+          "score": 45.9,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16984v1",
+          "source_locator": "Table 1 (Score@1, 95% CI [39.3, 52.4], $1339.08)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "seb-gpt-6-1-terra",
+          "method": "Codex + GPT-6.1 Terra",
+          "model": "GPT-6.1 Terra",
+          "score": 42.5,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16984v1",
+          "source_locator": "Table 1 (Score@1, 95% CI [36.6, 48.4], $232.30)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "seb-deepseek-v4-1-flash",
+          "method": "Claude Code + DeepSeek-V4.1-Flash-1017",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 27.6,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16984v1",
+          "source_locator": "Table 1 (Score@1, 95% CI [20.8, 34.6], $16.61)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "seb-kimi-k3-1-pro",
+          "method": "Claude Code + Kimi K3.1 Pro",
+          "model": "Kimi K3.1 Pro",
+          "score": 26.6,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16984v1",
+          "source_locator": "Table 1 (Score@1, 95% CI [20.5, 33.2], $240.61)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "seb-kimi-k3",
+          "method": "Claude Code + Kimi K3",
+          "model": "Kimi K3",
+          "score": 25.4,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16984v1",
+          "source_locator": "Table 1 (Score@1, 95% CI [19.3, 32.0], $290.18)",
+          "model_id": "kimi-k3",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "seb-step-5-preview",
+          "method": "Claude Code + Step 5 Preview",
+          "model": "Step 5 Preview",
+          "score": 19.5,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16984v1",
+          "source_locator": "Table 1 (Score@1, 95% CI [14.0, 25.7], $119.11)",
+          "model_id": "step-5-preview",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "seb-mimo-v2-6-pro",
+          "method": "Claude Code + MiMo-V2.6-Pro",
+          "model": "MiMo-V2.6-Pro",
+          "score": 18.6,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16984v1",
+          "source_locator": "Table 1 (Score@1, 95% CI [13.3, 24.6], $17.12)",
+          "model_id": "mimo-v2-6-pro",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "seb-glm-5-3",
+          "method": "Claude Code + GLM-5.3",
+          "model": "GLM-5.3",
+          "score": 18.4,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16984v1",
+          "source_locator": "Table 1 (Score@1, 95% CI [12.5, 24.8], $191.41)",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "seb-glm-5-3-flash",
+          "method": "Claude Code + GLM-5.3-Flash",
+          "model": "GLM-5.3-Flash",
+          "score": 16.4,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16984v1",
+          "source_locator": "Table 1 (Score@1, 95% CI [11.3, 22.2], $24.80)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "seb-mimo-v2-6-flash",
+          "method": "Claude Code + MiMo-V2.6-Flash",
+          "model": "MiMo-V2.6-Flash",
+          "score": 15.3,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16984v1",
+          "source_locator": "Table 1 (Score@1, 95% CI [10.2, 20.9], $6.00)",
+          "model_id": "mimo-v2-6-flash",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "seb-gpt-6-luna",
+          "method": "Codex + GPT-6 Luna",
+          "model": "GPT-6 Luna",
+          "score": 13.1,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16984v1",
+          "source_locator": "Table 1 (Score@1, 95% CI [8.6, 18.6], $13.78)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "benchmark_id": "synthcorp",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-03",
-  "sota_checked_at": "2026-12-03",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
   "sota_check_cadence": "paused",
   "next_sota_check_at": null,
   "extraction_source": "note-evidence",

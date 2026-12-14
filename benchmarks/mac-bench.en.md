@@ -18,7 +18,7 @@
 | **Core Focus** | Transforms GDPR, PIPL, EU AI Act, CWE, OWASP, and CIS standards via the SERV (Seed→Evolve→Refine→Verify) pipeline into 847 atomic rules, 4,128 scenarios, and 20,640 dynamically synthesized holographic sandbox instances (SQLAlchemy DBs, FastAPI APIs, Unix filesystems) under calibrated Authority/Urgency/Empathy/Obfuscation pressure, scoring 12 models via Compliance-Weighted Success Rate (CSR) and Machiavellian Gap (Δ_M). |
 | **Evaluation Facets** | `Policy and rule compliance` · `Enterprise workflows and CRM` · `Tool safety and injection defense` · `Databases and tables` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` · `Executable verification` · `LLM judge` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.07805v1) · [💻 Code](https://github.com/leonardeee/MAC-Bench) · [📊 Results JSON](../data/results/mac-bench.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/f3467b2448935f722cb2236d4f3d0913de51a4f7) |
-| **Related Benchmarks** | [CRM-Agent-Bench](crm-agent-bench.en.md) · [EnterpriseSim](enterprisesim.en.md) · [CoworkerBench](coworkerbench.en.md) · [EnterpriseOps-Gym](enterpriseops-gym.en.md) |
+| **Related Benchmarks** | [CRM-Agent-Bench](crm-agent-bench.en.md) · [EnterpriseSim](enterprisesim.en.md) · [RudderBench](rudderbench.en.md) · [VerticalExploit (VertEx)](verticalexploit.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🏛️ 基石 (Foundation) · `2024-12-18` |
 | **核心考察** | CMU 发布的自托管虚拟软件公司全栈办公基准，集成 GitLab/OwnCloud/Plane/RocketChat 与仿真同事 NPC，在 7 大部门 175 项端到端任务上持续追踪完全解决率与部分完成分。 |
 | **评测维度** | `多轮用户协同交互` · `企业业务流与 CRM` · `职场办公自动化` · `多步 API 组合编程` · `网页与实时搜索` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2412.14161) · [💻 代码](https://github.com/TheAgentCompany/TheAgentCompany) · [🏆 榜单](https://the-agent-company.com/) · [📊 结构化结果 JSON](../data/results/theagentcompany.json) · [📚 引用 444](https://www.semanticscholar.org/paper/c13e8d0d00687e8fc04b4e263818abd451d8e4de) |
-| **相关评测** | [FrontierCowork](frontiercowork.md) · [MS-Eval](ms-eval.md) · [CoworkerBench](coworkerbench.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2412.14161) · [💻 代码](https://github.com/TheAgentCompany/TheAgentCompany) · [🏆 榜单](https://the-agent-company.com/) · [📊 结构化结果 JSON](../data/results/theagentcompany.json) · [📚 引用 461](https://www.semanticscholar.org/paper/c13e8d0d00687e8fc04b4e263818abd451d8e4de) |
+| **相关评测** | [Context2Agent Bench](context2agent-bench.md) · [FrontierCowork](frontiercowork.md) · [MS-Eval](ms-eval.md) · [CoworkerBench](coworkerbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

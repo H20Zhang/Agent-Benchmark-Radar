@@ -1,0 +1,243 @@
+{
+  "benchmark_id": "rho-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "主轨道严格提取自 ρ-bench 原文表 3（全部 150 项跨美妆/编程教育/SaaS 任务族在自然开场条件 NB 下、每族 3 次独立运行的单轮核心业务成功率 Pass1 %，共 7 款模型、3,150 次 NB 调度运行，未知与缺失均不计成功）。辅助轨道单独记录表 3 的三轮全过稳定率 Pass^3（%）及表 10 在 32 项已验证三条件对照族（美妆 22 + 编程教育 10）上的显式请求条件 ER 成功率，二者不可混排。",
+    "en": "Primary track strictly extracts ρ-bench Table 3 (all 150 task families across Beauty, Coding Education, and SaaS under Natural-Base NB openings, 3 repeats per family, single-run Core Business Outcome Pass1 % across 7 models; unknown/missing outcomes do not count as passes). Secondary tracks isolate Table 3 three-run reliability Pass^3 (%) and Table 10 Explicit-Request (ER) rates on the 32 verified triad families (22 Beauty + 10 Education) and must not be pooled."
+  },
+  "tracks": [
+    {
+      "track_id": "natural-base-pass1-table3",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主榜 · 150 任务族自然角色履职单轮成功率 Pass1 (%)",
+        "en": "Table 3 Main · 150 Task Families Natural Role Fulfillment Pass1 (%)"
+      },
+      "task": "Fulfill an assigned advisory role (Beauty, Coding Education, or SaaS) from natural customer openings where focal facts and next objectives are implicit, using searchable docs and stateful business tools under explicit authorization rules.",
+      "split": "All 150 families × 3 repeats (NB Natural-Base condition; Table 3)",
+      "protocol_version": "arXiv:2612.03181v1 · Table 3 (NB single-run Core Business Outcome Pass1 %, GPT-6.1 Sol user simulator & primary semantic scorer)",
+      "metric": {
+        "id": "rho-bench-nb-pass1",
+        "family": "task-success",
+        "label": "NB Pass1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3：7 款模型在全部 150 项任务族（美妆、编程教育、SaaS 各 50 族，每族 3 次运行）自然开场（NB）下的单轮核心业务成功率 Pass1（%）、三领域分项成功率、Pass@3 与严格三轮全过 Pass^3（%）。",
+        "en": "Table 3: Single-run Core Business Outcome success (Pass1 %), per-domain Pass1 (Beauty, Education, SaaS), Pass@3 (%), and strict three-run Pass^3 (%) for 7 models across all 150 task families under Natural-Base (NB) openings (3 repeats per family)."
+      },
+      "comparability_notes": {
+        "zh": "顾客模拟器与主语义评分器共享 GPT-6.1 Sol；所有比率均以计划运行总数（每模型 450 次 NB 运行）为分母，Opus 含少量缺失/部分行且 DeepSeek 触发 409 次预算耗尽（全五条件计），均按不通过处理。",
+        "en": "Customer simulator and primary semantic scorer share GPT-6.1 Sol; rates use scheduled runs (450 NB runs/model) as denominators so missing/unknown runs and budget failures (e.g., DeepSeek's 409 budget failures across all 5 arms) count as non-passes."
+      },
+      "entries": [
+        {
+          "id": "rho-nb-claude-opus-5-5",
+          "method": "Role-based Advisory Agent",
+          "model": "Claude Opus 5-5",
+          "score": 45.1,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03181v1",
+          "source_locator": "Table 3 (Beauty 43.3%, Edu 42.7%, SaaS 49.3%; Pass@3 67.3%, Pass^3 19.3%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Role-based Advisory Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rho-nb-deepseek-v4-1-flash",
+          "method": "Role-based Advisory Agent",
+          "model": "DeepSeek 4.1 Flash",
+          "score": 37.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03181v1",
+          "source_locator": "Table 3 (Beauty 31.3%, Edu 36.0%, SaaS 46.0%; Pass@3 59.3%, Pass^3 20.0%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Role-based Advisory Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rho-nb-gpt-6-2-astra",
+          "method": "Role-based Advisory Agent",
+          "model": "GPT-6.2 Astra",
+          "score": 29.1,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03181v1",
+          "source_locator": "Table 3 (Beauty 18.0%, Edu 36.7%, SaaS 32.7%; Pass@3 48.7%, Pass^3 12.7%)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Role-based Advisory Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rho-nb-qwen3-8-27b",
+          "method": "Role-based Advisory Agent",
+          "model": "Qwen3.8-27B",
+          "score": 28.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03181v1",
+          "source_locator": "Table 3 (Beauty 11.3%, Edu 40.0%, SaaS 33.3%; Pass@3 47.3%, Pass^3 8.7%)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Role-based Advisory Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rho-nb-gpt-6-2-sol",
+          "method": "Role-based Advisory Agent",
+          "model": "GPT-6.2 Sol",
+          "score": 27.1,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03181v1",
+          "source_locator": "Table 3 (Beauty 13.3%, Edu 34.7%, SaaS 33.3%; Pass@3 46.7%, Pass^3 9.3%)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Role-based Advisory Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rho-nb-glm-5-3-flash",
+          "method": "Role-based Advisory Agent",
+          "model": "GLM-5.3 Flash",
+          "score": 24.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03181v1",
+          "source_locator": "Table 3 (Beauty 10.0%, Edu 38.7%, SaaS 23.3%; Pass@3 42.7%, Pass^3 7.3%)",
+          "model_id": "glm-5-3",
+          "method_name": "Role-based Advisory Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rho-nb-gpt-6-1-terra",
+          "method": "Role-based Advisory Agent",
+          "model": "GPT-6.1 Terra",
+          "score": 21.1,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03181v1",
+          "source_locator": "Table 3 (Beauty 14.0%, Edu 25.3%, SaaS 24.0%; Pass@3 39.3%, Pass^3 6.7%)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Role-based Advisory Agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "verified-triad-er-table10",
+      "primary": false,
+      "label": {
+        "zh": "表 10 辅轨 · 32 项已验证三条件族显式请求（ER）成功率 (%)",
+        "en": "Table 10 Secondary · 32 Verified Triad Families Explicit-Request (ER) Rate (%)"
+      },
+      "task": "Resolve matched task families when focal facts and explicit next-step requests are provided (ER arm) across the 32 verified NB-KN-ER triad families (22 Beauty + 10 Education; 96 slots/model), showing rank reversal vs. NB.",
+      "split": "32 verified triad families × 3 repeats (96 slots/model; Table 10 ER)",
+      "protocol_version": "arXiv:2612.03181v1 · Table 10 (Verified triad ER Core Business Outcome %)",
+      "metric": {
+        "id": "rho-bench-triad-er",
+        "family": "task-success",
+        "label": "Triad ER (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 10：32 项已验证三条件对照族（美妆 22 + 编程教育 10，每模型每臂 96 槽位）在显式请求条件（ER）下的单轮业务成功率（%），用以展示相较 NB 的模型排位反转。",
+        "en": "Table 10: Single-run Core Business Outcome rate (%) under Explicit-Request (ER) on the 32 verified NB-KN-ER triad families (22 Beauty + 10 Education; 96 slots per model), illustrating rank reversals relative to Natural-Base (NB)."
+      },
+      "entries": [
+        {
+          "id": "rho-er-gpt-6-2-astra",
+          "method": "Role-based Advisory Agent",
+          "model": "GPT-6.2 Astra",
+          "score": 42.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03181v1",
+          "source_locator": "Table 10 (ER 41/96; NB 17.7%, KN 30.2%)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Role-based Advisory Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rho-er-gpt-6-2-sol",
+          "method": "Role-based Advisory Agent",
+          "model": "GPT-6.2 Sol",
+          "score": 40.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03181v1",
+          "source_locator": "Table 10 (ER 39/96; NB 13.5%, KN 32.3%)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Role-based Advisory Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rho-er-claude-opus-5-5",
+          "method": "Role-based Advisory Agent",
+          "model": "Claude Opus 5-5",
+          "score": 39.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03181v1",
+          "source_locator": "Table 10 (ER 38/96; NB 31.3%, KN 43.8%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Role-based Advisory Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rho-er-gpt-6-1-terra",
+          "method": "Role-based Advisory Agent",
+          "model": "GPT-6.1 Terra",
+          "score": 39.6,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03181v1",
+          "source_locator": "Table 10 (ER 38/96; NB 13.5%, KN 32.3%)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Role-based Advisory Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rho-er-glm-5-3-flash",
+          "method": "Role-based Advisory Agent",
+          "model": "GLM-5.3 Flash",
+          "score": 31.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03181v1",
+          "source_locator": "Table 10 (ER 30/96; NB 13.5%, KN 21.9%)",
+          "model_id": "glm-5-3",
+          "method_name": "Role-based Advisory Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rho-er-deepseek-v4-1-flash",
+          "method": "Role-based Advisory Agent",
+          "model": "DeepSeek 4.1 Flash",
+          "score": 29.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03181v1",
+          "source_locator": "Table 10 (ER 28/96; NB 20.8%, KN 24.0%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Role-based Advisory Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rho-er-qwen3-8-27b",
+          "method": "Role-based Advisory Agent",
+          "model": "Qwen3.8-27B",
+          "score": 19.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03181v1",
+          "source_locator": "Table 10 (ER 19/96; NB 17.7%, KN 20.8%)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Role-based Advisory Agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

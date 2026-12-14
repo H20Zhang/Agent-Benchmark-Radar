@@ -28,7 +28,7 @@
   <img alt="DeepResearch Bench II primary-track score comparison chart (DRB-II Total Score (%))" src="../assets/charts/deepresearch-bench-ii-light.svg" width="100%" />
 </picture>
 
-<sub>DRB-II Total Score (%) · 33 recorded entries · 4 backbone models · Best recorded: 68.77% (TerseMind DeepResearch) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/deepresearch-bench-ii.json)</sub>
+<sub>DRB-II Total Score (%) · 34 recorded entries · 4 backbone models · Best recorded: 68.85% (Infini-AI DeepResearch (2026-12-09 update) / Infini-AI DeepResearch) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/deepresearch-bench-ii.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

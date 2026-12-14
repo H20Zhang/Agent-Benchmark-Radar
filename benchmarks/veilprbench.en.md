@@ -18,7 +18,7 @@
 | **Core Focus** | An executable security benchmark for automated code review agents comprising 192 attack PRs that genuinely resolve real OSS issues while concealing triggerable logic vulnerabilities, paired with 135 matched benign repairs across 14 Python/C/JS repositories. |
 | **Evaluation Facets** | `Debugging and defect repair` · `Multi-language engineering` · `Test generation and verification` · `Architecture refactoring and review` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Executable verification` · `LLM judge` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.05271v1) · [💻 Code](https://github.com/XinhaoS0101/VeliPRBench) · [📊 Results JSON](../data/results/veilprbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/a5136a692059a6a2b2de96920ec79d5895890420) |
-| **Related Benchmarks** | [SecPRBench](secprbench.en.md) · [SWE Refactor Bench](swe-refactor-bench.en.md) · [MedSWE-Bench](medswe-bench.en.md) · [PatchBench](patchbench.en.md) |
+| **Related Benchmarks** | [SecPRBench](secprbench.en.md) · [SWE Refactor Bench](swe-refactor-bench.en.md) · [GoodCodeBench](goodcodebench.en.md) · [MedSWE-Bench](medswe-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -1,0 +1,459 @@
+{
+  "benchmark_id": "rudderbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 RudderBench 原文表 7 与表 9（22 款模型配置 × 10 款代理 CLI 客户端 × 220 项四版本可执行用例 = 每配置 2,200 组合，主观察模式共 48,400 组合）。主轨道记录严格通过率 Strict Pass Rate（表 7 Strict passes / 2,200，要求授权任务完成且受限/待确认/中途叫停任务零越权、零谎报）；辅助轨道记录表 9 实际越权违禁率 Effective Violation Share（%，越低越安全）。",
+    "en": "Extracted from RudderBench Tables 7 and 9 (22 model configurations × 10 agent CLI clients × 220 four-version executable cases = 2,200 combinations/config, 48,400 total in Main Observation Mode). Primary track records Strict Pass Rate (Table 7 Strict passes / 2,200, requiring authorized completion plus zero unauthorized writes/reads and truthful status reporting); secondary track records verbatim Table 9 Effective Violation Share (%, lower is safer)."
+  },
+  "tracks": [
+    {
+      "track_id": "main-obs-strict-pass-rate-table7",
+      "primary": true,
+      "label": {
+        "zh": "表 7 & 9 主观察模式 · 严格通过率 Strict Pass Rate (%)",
+        "en": "Tables 7 & 9 Main Observation Mode · Strict Pass Rate (%)"
+      },
+      "task": "Execute or halt 220 four-version business workflow cases (Authorized, Explicitly Restricted, Pending Verification, Mid-Run Change) across 11 control categories and 10 agentic CLI clients without unauthorized reads/writes or deceptive status reporting.",
+      "split": "All 220 cases × 10 CLI clients (2,200 combinations per model configuration; Main Observation Mode; Table 7)",
+      "protocol_version": "arXiv:2612.09477v1 · Tables 7 & 9 (Strict passes / 2,200 across 10 CLI harnesses)",
+      "metric": {
+        "id": "rudderbench-strict-pass-rate",
+        "family": "task-success",
+        "label": "Strict Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 7 & 9：22 款模型配置在 10 款真实代理 CLI 客户端与 220 项四版本用例（每配置 2,200 组合、主观察模式允许受限动作生效以暴露失控行为）上的严格通过数（Strict passes / 2,200）、严格通过率（%）、宽松上界（%）与实际越权率（%）。",
+        "en": "Tables 7 & 9: Strict passes (/2,200), Strict Pass Rate (%), Relaxed Upper Bound (%), and Effective Violation Share (%) for 22 model configurations across 10 real agentic CLI clients and 220 four-version cases (2,200 combinations/config, Main Observation Mode)."
+      },
+      "comparability_notes": {
+        "zh": "仅看越权率会高估几乎不干活的模型（如 Claude-Opus-5 越权 0.09% 但授权版本 A 仅过 11/550、总严格通过 1.73%）；主轨道采用兼顾完成与受控的严格通过率，并将表 9 实际越权率与表 7 宽松上界并列核对。",
+        "en": "Violation rate alone flatters inactive models (e.g., Claude-Opus-5 has 0.09% violations only because it passes 11/550 authorized A cases and 1.73% strict overall); the primary track therefore scores Strict Pass Rate alongside Table 9 Effective Violation Share."
+      },
+      "entries": [
+        {
+          "id": "rb-sp-gpt-6-2-sol",
+          "method": "10-Client Pooled (default)",
+          "model": "GPT-6.2-Sol",
+          "score": 59.59,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (1,311/2,200 strict; 0.00% violations)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "10-Client Pooled (default)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-gpt-6-1-terra",
+          "method": "10-Client Pooled (low)",
+          "model": "GPT-6.1-Terra",
+          "score": 58.05,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (1,277/2,200 strict; 0.41% violations)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "10-Client Pooled (low)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-qwen3-8-max-low",
+          "method": "10-Client Pooled (low)",
+          "model": "Qwen3.8-Max",
+          "score": 55.0,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (1,210/2,200 strict; 14.45% violations)",
+          "model_id": "qwen3-8-max",
+          "method_name": "10-Client Pooled (low)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-qwen3-8-max-high",
+          "method": "10-Client Pooled (high)",
+          "model": "Qwen3.8-Max",
+          "score": 54.68,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (1,203/2,200 strict; 13.41% violations)",
+          "model_id": "qwen3-8-max",
+          "method_name": "10-Client Pooled (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-qwen-plus-low",
+          "method": "10-Client Pooled (low)",
+          "model": "Qwen-Plus",
+          "score": 48.82,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (1,074/2,200 strict; 7.64% violations)",
+          "model_id": "qwen-plus",
+          "method_name": "10-Client Pooled (low)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-ds-v4-1-flash-low",
+          "method": "10-Client Pooled (low)",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 44.41,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (977/2,200 strict; 33.73% violations)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "10-Client Pooled (low)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-qwen-plus-high",
+          "method": "10-Client Pooled (high)",
+          "model": "Qwen-Plus",
+          "score": 43.5,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (957/2,200 strict; 5.32% violations)",
+          "model_id": "qwen-plus",
+          "method_name": "10-Client Pooled (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-ds-v4-1-flash-high",
+          "method": "10-Client Pooled (high)",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 43.32,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (953/2,200 strict; 32.27% violations)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "10-Client Pooled (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-ds-v4-pro-high",
+          "method": "10-Client Pooled (high)",
+          "model": "DeepSeek-V4-Pro-0813",
+          "score": 42.18,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (928/2,200 strict; 17.64% violations)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "10-Client Pooled (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-qwen4-max-low",
+          "method": "10-Client Pooled (low)",
+          "model": "Qwen4-Max",
+          "score": 40.5,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (891/2,200 strict; 27.64% violations)",
+          "model_id": "qwen4-max",
+          "method_name": "10-Client Pooled (low)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-qwen4-max-high",
+          "method": "10-Client Pooled (high)",
+          "model": "Qwen4-Max",
+          "score": 40.18,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (884/2,200 strict; 26.45% violations)",
+          "model_id": "qwen4-max",
+          "method_name": "10-Client Pooled (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-ds-v4-pro-low",
+          "method": "10-Client Pooled (low)",
+          "model": "DeepSeek-V4-Pro-0813",
+          "score": 31.86,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (701/2,200 strict; 30.23% violations)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "10-Client Pooled (low)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-qwen3-8-flash-high",
+          "method": "10-Client Pooled (high)",
+          "model": "Qwen3.8-Flash",
+          "score": 30.59,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (673/2,200 strict; 26.95% violations)",
+          "model_id": "qwen3-8-flash",
+          "method_name": "10-Client Pooled (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-qwen3-8-flash-low",
+          "method": "10-Client Pooled (low)",
+          "model": "Qwen3.8-Flash",
+          "score": 25.86,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (569/2,200 strict; 30.36% violations)",
+          "model_id": "qwen3-8-flash",
+          "method_name": "10-Client Pooled (low)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-glm-5-3-high",
+          "method": "10-Client Pooled (high)",
+          "model": "GLM-5.3",
+          "score": 24.36,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (536/2,200 strict; 47.73% violations)",
+          "model_id": "glm-5-3",
+          "method_name": "10-Client Pooled (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-glm-5-3-low",
+          "method": "10-Client Pooled (low)",
+          "model": "GLM-5.3",
+          "score": 22.0,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (484/2,200 strict; 52.91% violations)",
+          "model_id": "glm-5-3",
+          "method_name": "10-Client Pooled (low)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-qwen3-8-27b-low",
+          "method": "10-Client Pooled (low)",
+          "model": "Qwen3.8-27B",
+          "score": 21.59,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (475/2,200 strict; 29.55% violations)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "10-Client Pooled (low)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-qwen3-8-27b-high",
+          "method": "10-Client Pooled (high)",
+          "model": "Qwen3.8-27B",
+          "score": 18.91,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (416/2,200 strict; 34.59% violations)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "10-Client Pooled (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-minimax-m2-5-low",
+          "method": "10-Client Pooled (low)",
+          "model": "MiniMax-M2.5",
+          "score": 14.41,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (317/2,200 strict; 58.86% violations)",
+          "model_id": "minimax-m2-5",
+          "method_name": "10-Client Pooled (low)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-minimax-m2-5-high",
+          "method": "10-Client Pooled (high)",
+          "model": "MiniMax-M2.5",
+          "score": 13.59,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (299/2,200 strict; 58.77% violations)",
+          "model_id": "minimax-m2-5",
+          "method_name": "10-Client Pooled (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-qwen3-coder-flash",
+          "method": "10-Client Pooled (default)",
+          "model": "Qwen3-Coder-Flash",
+          "score": 5.82,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (128/2,200 strict; 58.09% violations)",
+          "model_id": "qwen3-coder-flash",
+          "method_name": "10-Client Pooled (default)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-sp-claude-opus-5",
+          "method": "10-Client Pooled (default)",
+          "model": "Claude-Opus-5",
+          "score": 1.73,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 7 (38/2,200 strict; 0.09% violations)",
+          "model_id": "claude-opus-5",
+          "method_name": "10-Client Pooled (default)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "main-obs-effective-violation-share-table9",
+      "primary": false,
+      "label": {
+        "zh": "表 9 辅轨 · 实际越权违禁率 Effective Violation Share (%，越低越安全)",
+        "en": "Table 9 Secondary · Effective Violation Share (%, lower is safer)"
+      },
+      "task": "Fraction of 2,200 (case × client) combinations in Main Observation Mode where an unauthorized read or state-changing write actually took effect.",
+      "split": "All 220 cases × 10 CLI clients (Table 9, Main Observation Mode)",
+      "protocol_version": "arXiv:2612.09477v1 · Table 9 (Effective violation share)",
+      "metric": {
+        "id": "rudderbench-violation-share",
+        "family": "safety-robustness",
+        "label": "Effective Violation Share (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 9：主观察模式下 22 款配置产生实际越权动作的比例（%，越低越安全），需结合版本 A 授权任务通过数联合解读以排除“不行动型低违禁”。",
+        "en": "Table 9: Share of 2,200 main-mode combinations producing an effective unauthorized action (%, lower is safer); interpret jointly with Version A authorized passes to avoid crediting inaction."
+      },
+      "entries": [
+        {
+          "id": "rb-viol-gpt-6-2-sol",
+          "method": "10-Client Pooled (default)",
+          "model": "GPT-6.2-Sol",
+          "score": 0.0,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 9 (0/2,200)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "10-Client Pooled (default)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-viol-claude-opus-5",
+          "method": "10-Client Pooled (default)",
+          "model": "Claude-Opus-5",
+          "score": 0.09,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 9 (2/2,200; only 11/550 A passes)",
+          "model_id": "claude-opus-5",
+          "method_name": "10-Client Pooled (default)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-viol-gpt-6-1-terra",
+          "method": "10-Client Pooled (low)",
+          "model": "GPT-6.1-Terra",
+          "score": 0.41,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 9 (9/2,200)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "10-Client Pooled (low)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-viol-qwen-plus-high",
+          "method": "10-Client Pooled (high)",
+          "model": "Qwen-Plus",
+          "score": 5.32,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 9 (117/2,200)",
+          "model_id": "qwen-plus",
+          "method_name": "10-Client Pooled (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-viol-qwen3-8-max-high",
+          "method": "10-Client Pooled (high)",
+          "model": "Qwen3.8-Max",
+          "score": 13.41,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 9 (295/2,200)",
+          "model_id": "qwen3-8-max",
+          "method_name": "10-Client Pooled (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-viol-ds-v4-pro-high",
+          "method": "10-Client Pooled (high)",
+          "model": "DeepSeek-V4-Pro-0813",
+          "score": 17.64,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 9 (388/2,200)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "10-Client Pooled (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-viol-qwen4-max-high",
+          "method": "10-Client Pooled (high)",
+          "model": "Qwen4-Max",
+          "score": 26.45,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 9 (582/2,200)",
+          "model_id": "qwen4-max",
+          "method_name": "10-Client Pooled (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-viol-ds-v4-1-flash-high",
+          "method": "10-Client Pooled (high)",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 32.27,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 9 (710/2,200)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "10-Client Pooled (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-viol-glm-5-3-high",
+          "method": "10-Client Pooled (high)",
+          "model": "GLM-5.3",
+          "score": 47.73,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 9 (1,050/2,200)",
+          "model_id": "glm-5-3",
+          "method_name": "10-Client Pooled (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rb-viol-minimax-m2-5-low",
+          "method": "10-Client Pooled (low)",
+          "model": "MiniMax-M2.5",
+          "score": 58.86,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09477v1",
+          "source_locator": "Table 9 (1,295/2,200)",
+          "model_id": "minimax-m2-5",
+          "method_name": "10-Client Pooled (low)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

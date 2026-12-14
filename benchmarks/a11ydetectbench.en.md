@@ -18,7 +18,7 @@
 | **Core Focus** | Interaction-aware browser-agent web accessibility benchmark of 686 executable tasks across four WebArena apps and four WCAG Assessment categories (Links, Keyboard, Errors/status, Focus), pairing L1–L3 disclosure tasks with repaired no-issue controls and element-level structured report matching. |
 | **Evaluation Facets** | `Web action execution` · `Environment state verification` · `Dynamic UI and safety robustness` · `Web and live search` · `Multimodal and GUI` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` · `Human evaluation` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.35506v1) · [💻 Code](https://github.com/cckkq/A11yDetectBench) · [📊 Results JSON](../data/results/a11ydetectbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/8feaa21ffe73f7139de85e7298e929cd1f636808) |
-| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [Seam](seam.en.md) · [EgoUseBench](egousebench.en.md) · [GUITAR-Bench](guitar-bench.en.md) |
+| **Related Benchmarks** | [DeepWork](deepwork.en.md) · [OSWorld 2.0](osworld-2.en.md) · [Seam](seam.en.md) · [EgoUseBench](egousebench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

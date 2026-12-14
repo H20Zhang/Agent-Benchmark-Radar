@@ -18,7 +18,7 @@
 | **核心考察** | 通过 3,200 个两会话回写场景（语义 2,400 / 情景 400 / 程序工具 400），类比数据库物化视图增量维护，评测底层源事实变化后记忆系统同步更新衍生结论的能力。 |
 | **评测维度** | `状态更新` · `结构化记忆` · `生命周期完整性` · `对话与长期历史` · `文档与语料库` · `离线执行轨迹` · `回答质量` · `确定性指标` · `LLM Judge` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2612.03740v1) · [📊 结构化结果 JSON](../data/results/drm-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/a81033447e0f3847e6312791f720aa0b9a2a7be7) |
-| **相关评测** | [HEAMS](heams.md) · [DC-Bench](dc-bench.md) · [PerMemSafe](permemsafe.md) · [MemEvoBench](memevobench.md) |
+| **相关评测** | [CoMem](comem.md) · [Revision-Ready Memory](revision-ready-memory.md) · [HEAMS](heams.md) · [DC-Bench](dc-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

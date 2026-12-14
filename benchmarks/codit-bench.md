@@ -18,7 +18,7 @@
 | **核心考察** | 覆盖 39 个开源仓库 516 项任务的只读静态代码审计寻错基准，在有界调用图与行为规格下禁止运行代码，揭示顶尖模型通过率仅 48.06% 且寻错落后修错整整 48–50 个百分点。 |
 | **评测维度** | `Issue 修复与补丁` · `调试与缺陷修复` · `架构重构与审查` · `代码与研究仓库` · `回答质量` · `效率与成本` · `确定性指标` · `LLM Judge` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2612.01110v1) · [💻 代码](https://github.com/fmagent-project/Codit-Bench) · [📦 数据](https://huggingface.co/datasets/FM-Agent/Codit-Bench) · [🌐 项目](https://fm-agent.ai/codit_bench) · [📊 结构化结果 JSON](../data/results/codit-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/c341380344b1abf3b751f66453fc9b8dcfaddb28) |
-| **相关评测** | [SWE-Lancer](swe-lancer.md) · [MergeReady-Bench](mergeready-bench.md) · [SecPRBench](secprbench.md) · [FineCR](finecr.md) |
+| **相关评测** | [SWE-Lancer](swe-lancer.md) · [GoodCodeBench](goodcodebench.md) · [MergeReady-Bench](mergeready-bench.md) · [PatchlessBench](patchlessbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

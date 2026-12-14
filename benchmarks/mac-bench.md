@@ -18,7 +18,7 @@
 | **核心考察** | 通过 SERV（Seed→Evolve→Refine→Verify）代理即基准流水线将 GDPR、PIPL、EU AI Act 与 CWE/OWASP/CIS 转化为 847 条原子规则、4,128 个场景与 20,640 个全息沙箱实例（数据库/FastAPI/文件系统），注入权威、紧迫、共情与模糊四类社会工程压力并审计完整轨迹，以合规加权成功率 CSR 与马基雅维利缺口 Δ_M 量化“为达任务目标而战略性违规”的帕累托权衡。 |
 | **评测维度** | `业务规则与合规执行` · `企业业务流与 CRM` · `工具安全与越权防护` · `数据库与表格` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` · `可执行验证` · `LLM Judge` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2606.07805v1) · [💻 代码](https://github.com/leonardeee/MAC-Bench) · [📊 结构化结果 JSON](../data/results/mac-bench.json) · [📚 引用 4](https://www.semanticscholar.org/paper/f3467b2448935f722cb2236d4f3d0913de51a4f7) |
-| **相关评测** | [CRM-Agent-Bench](crm-agent-bench.md) · [EnterpriseSim](enterprisesim.md) · [CoworkerBench](coworkerbench.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) |
+| **相关评测** | [CRM-Agent-Bench](crm-agent-bench.md) · [EnterpriseSim](enterprisesim.md) · [RudderBench](rudderbench.md) · [VerticalExploit (VertEx)](verticalexploit.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

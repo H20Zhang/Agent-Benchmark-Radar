@@ -1,0 +1,242 @@
+{
+  "benchmark_id": "csvstorm",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 CSVStorm（CIDR 2027）原文表 1（68 份异常 CSV + 1 份对照文件）：主轨道记录整表精确重建准确率（%），涵盖 3 类智能体解析架构 × 4 模型与 5 套传统解析器基线；因最强混合解析器已达 84.1%（≥80%），按饱和优先策略设为 paused 快照。",
+    "en": "Extracted from CSVStorm (CIDR 2027) Table 1 (68 irregular + 1 control CSV file): primary track records exact whole-table reconstruction accuracy (%) across 12 agentic configurations and 5 conventional parsers; paused as a paper snapshot since Hybrid GPT-5.6 Sol already reaches 84.1% (>=80%)."
+  },
+  "tracks": [
+    {
+      "track_id": "exact-reconstruction-accuracy-table1",
+      "primary": true,
+      "label": {
+        "zh": "表 1 主轨 · 69 份异常 CSV 整表精确重建准确率 (%)",
+        "en": "Table 1 Primary · Exact Whole-Table Reconstruction Accuracy Across 69 CSV Files (%)"
+      },
+      "task": "Exact semantic whole-table relational reconstruction from 68 syntactically/semantically polluted CSV files plus 1 control file.",
+      "split": "All 69 files (68 irregular + 1 control; Table 1)",
+      "protocol_version": "arXiv:2612.13274v1 · Table 1 (CIDR 2027, exact whole-table match against human ground truth)",
+      "metric": {
+        "id": "exact-reconstruction-accuracy",
+        "family": "exact-match",
+        "label": "Exact Reconstruction Accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：CSVStorm 全量 69 份文件（68 异常 + 1 对照）上 17 套系统（12 智能体配置 + 5 传统基线）的整表精确重建准确率（%）。",
+        "en": "Table 1: Exact whole-table reconstruction accuracy (%) across all 69 CSVStorm files for 12 agentic configurations and 5 conventional parser baselines."
+      },
+      "entries": [
+        {
+          "id": "csvstorm-acc-hybrid-parser-gpt-5-6-sol",
+          "method": "Hybrid Parser",
+          "model": "GPT-5.6 Sol",
+          "score": 84.1,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Hybrid Parser",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-hybrid-parser-gpt-5-6-luna",
+          "method": "Hybrid Parser",
+          "model": "GPT-5.6 Luna",
+          "score": 79.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Hybrid Parser",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-generated-parser-code-gpt-5-6-sol",
+          "method": "Generated Parser Code",
+          "model": "GPT-5.6 Sol",
+          "score": 75.4,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Generated Parser Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-full-agentic-parsing-gpt-5-6-sol",
+          "method": "Full Agentic Parsing",
+          "model": "GPT-5.6 Sol",
+          "score": 73.9,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Full Agentic Parsing",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-hybrid-parser-gpt-5-4-mini",
+          "method": "Hybrid Parser",
+          "model": "GPT-5.4 Mini",
+          "score": 68.1,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Hybrid Parser",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-generated-parser-code-gpt-5-6-luna",
+          "method": "Generated Parser Code",
+          "model": "GPT-5.6 Luna",
+          "score": 59.4,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Generated Parser Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-full-agentic-parsing-gpt-5-6-luna",
+          "method": "Full Agentic Parsing",
+          "model": "GPT-5.6 Luna",
+          "score": 59.4,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Full Agentic Parsing",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-clevercsv-baseline",
+          "method": "CleverCSV",
+          "score": 55.1,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "CleverCSV",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-duckdb-explicit-baseline",
+          "method": "DuckDB-Explicit*",
+          "score": 43.5,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "DuckDB-Explicit*",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-full-agentic-parsing-gpt-5-4-mini",
+          "method": "Full Agentic Parsing",
+          "model": "GPT-5.4 Mini",
+          "score": 37.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Full Agentic Parsing",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-generated-parser-code-gpt-5-4-mini",
+          "method": "Generated Parser Code",
+          "model": "GPT-5.4 Mini",
+          "score": 34.8,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "Generated Parser Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-duckdb-auto-baseline",
+          "method": "DuckDB-Auto",
+          "score": 34.8,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "DuckDB-Auto",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-pandas-baseline",
+          "method": "Pandas*",
+          "score": 34.8,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Pandas*",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-hybrid-parser-qwen3-5-0-8b",
+          "method": "Hybrid Parser",
+          "model": "Qwen3.5 0.8B",
+          "score": 30.4,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Hybrid Parser",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-pycsv-baseline",
+          "method": "PyCSV",
+          "score": 10.1,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "PyCSV",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-full-agentic-parsing-qwen3-5-0-8b",
+          "method": "Full Agentic Parsing",
+          "model": "Qwen3.5 0.8B",
+          "score": 4.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Full Agentic Parsing",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "csvstorm-acc-generated-parser-code-qwen3-5-0-8b",
+          "method": "Generated Parser Code",
+          "model": "Qwen3.5 0.8B",
+          "score": 1.4,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13274v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Generated Parser Code",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

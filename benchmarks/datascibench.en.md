@@ -18,7 +18,7 @@
 | **Core Focus** | Benchmarks LLM agents on diverse data-science tasks with programmatic Task-Function-Code evaluation and human-verified ground truth. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Executable verification` · `Human evaluation` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2502.13897) · [💻 Code](https://github.com/THUDM/DataSciBench) · [📊 Results JSON](../data/results/datascibench.json) · [📚 Citations: 80](https://www.semanticscholar.org/paper/c4c9f7a2e76a1edfb4ab39eb78b99ff72763111c) |
-| **Related Benchmarks** | [KramaBench](kramabench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [DA-Code](da-code.en.md) · [DABstep](dabstep.en.md) |
+| **Related Benchmarks** | [AI4Sci-Bench](ai4sci-bench.en.md) · [KramaBench](kramabench.en.md) · [FDABench2](fdabench2.en.md) · [matplotgym](matplotgym.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

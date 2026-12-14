@@ -18,7 +18,7 @@
 | **核心考察** | 基于 20 位用户 15,606 张个人照片与 400 项人工审核应用任务（2,424 项细则检查），考察多模态个人智能体在单轮、历史依赖与多轮需求变更中检索视觉记忆并完成可核验应用执行的能力。 |
 | **评测维度** | `多模态记忆` · `记忆驱动行动` · `用户状态与个性化` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `效率与成本` · `确定性指标` · `LLM Judge` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2612.05205v1) · [💻 代码](https://github.com/Hhankyangg/camact) · [📦 数据](https://huggingface.co/datasets/Ryanjxy/CamAct-Benchmark) · [🌐 项目](https://hhankyangg.github.io/camact-page/) · [📊 结构化结果 JSON](../data/results/camact.json) · [📚 引用 0](https://www.semanticscholar.org/paper/2ea898338036ae33f571b22b406193a04814a3c8) |
-| **相关评测** | [R²-MobileMemory](r2-mobilememory.md) · [AstroMemBench](astromembench.md) · [MemoryArena](memoryarena.md) · [RoboLiveMem](robolivemem.md) |
+| **相关评测** | [R²-MobileMemory](r2-mobilememory.md) · [LifeTrail](lifetrail.md) · [AstroMemBench](astromembench.md) · [MemoryArena](memoryarena.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -1,0 +1,279 @@
+{
+  "benchmark_id": "ascendinfrabench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "quarterly",
+  "next_sota_check_at": "2027-03-14",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 AscendInfraBench 原文表 2 与官方结果页 ascendinfrabench.github.io（arXiv:2612.03065v1，24 项昇腾 910B NPU 全生命周期 LLM 基础设施工程任务：6 预训练、5 RL 训练、13 推理服务，覆盖实现优化/联合优化/模型适配/开放从零构建四域；9 款代理各 2 小时预算共 216 次运行，经正确性、4 轮配对硬件测速与匿名源码审查三关验证）：主轨道记录有效提交的任务几何平均加速比 Task GM (×)；辅轨记录有效交付率 Valid (%)（有效任务数/24）。",
+    "en": "Extracted verbatim from AscendInfraBench Table 2 and official archive ascendinfrabench.github.io (arXiv:2612.03065v1, 24 full-lifecycle Ascend 910B NPU LLM infrastructure tasks: 6 Pre-Training, 5 RL Training, 13 Serving across Impl. Opt, Joint Opt, Model Adaptation, and Open Build; 9 coding agents × 2h budget = 216 runs, verified via Correctness, 4× paired hardware timing, and anonymized source review). Primary track records Task Geometric-Mean Speedup (×); secondary track records Valid Delivery Rate (% of 24 tasks)."
+  },
+  "tracks": [
+    {
+      "track_id": "ascendinfrabench-24-task-gm-table2",
+      "primary": true,
+      "label": {
+        "zh": "主表 2 · 有效任务几何平均加速比 Task GM (×)",
+        "en": "Main Table 2 · Task Geometric-Mean Speedup (×)"
+      },
+      "task": "Engineer, adapt, or optimize full-lifecycle LLM Pre-Training, RL Training, and Serving infrastructure on 1–4 Ascend 910B NPUs within a 2-hour budget, verified for numerical/state correctness, 4× paired hardware speedup, and source-review compliance.",
+      "split": "Full 24 Ascend 910B NPU tasks (6 Pre-Training, 5 RL, 13 Serving; Table 2)",
+      "protocol_version": "arXiv:2612.03065v1 · Table 2 (2h budget, 3-gate independent evaluation)",
+      "metric": {
+        "id": "task-gm-speedup",
+        "family": "efficiency",
+        "label": "Task GM Speedup (×)",
+        "unit": "×",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "表2（arXiv:2612.03065v1 及 ascendinfrabench.github.io，24 项昇腾 910B NPU 全生命周期任务，每任务 2 小时预算，三关独立验证）：9 款编码代理的有效交付数 Valid (/24)、任务几何平均加速比 Task GM (×) 及预训练/RL 训练/推理服务三阶段加速比。",
+        "en": "Table 2 (arXiv:2612.03065v1 & ascendinfrabench.github.io, 24 Ascend 910B NPU full-lifecycle tasks, 2-hour budget, 3-gate independent verification): Valid delivery counts (/24), Task GM speedup (×), and Pre-Training / RL Training / Serving stage speedups across 9 coding agents."
+      },
+      "entries": [
+        {
+          "id": "aib-gm-gpt-6-astra",
+          "method": "Codex + GPT-6 Astra",
+          "model": "GPT-6 Astra",
+          "score": 1.63,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (Task GM 1.63×, 24/24 valid, RL 3.74×)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-gm-gpt-5-6-sol",
+          "method": "Codex + GPT-5.6 Sol",
+          "model": "GPT-5.6 Sol",
+          "score": 1.39,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (Task GM 1.39×, 23/24 valid, RL 2.36×)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-gm-claude-fable-5-1",
+          "method": "Claude Code + Claude Fable 5.1",
+          "model": "Claude Fable 5.1",
+          "score": 1.37,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (Task GM 1.37×, 22/24 valid, RL 2.28×)",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-gm-glm-5-3",
+          "method": "Claude Code + GLM-5.3",
+          "model": "GLM-5.3",
+          "score": 1.34,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (Task GM 1.34×, 19/24 valid, RL 2.74×)",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-gm-kimi-k3",
+          "method": "Kimi Code + Kimi K3",
+          "model": "Kimi K3",
+          "score": 1.31,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (Task GM 1.31×, 20/24 valid, RL 2.33×)",
+          "model_id": "kimi-k3",
+          "method_name": "Kimi Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-gm-claude-opus-5",
+          "method": "Claude Code + Claude Opus 5",
+          "model": "Claude Opus 5",
+          "score": 1.22,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (Task GM 1.22×, 21/24 valid, RL 1.23×)",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-gm-deepseek-v4-pro",
+          "method": "DeepSeek + DeepSeek-V4-Pro",
+          "model": "DeepSeek-V4-Pro",
+          "score": 1.21,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (Task GM 1.21×, 20/24 valid, RL 1.24×)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "DeepSeek",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-gm-gemini-3-7-flash",
+          "method": "Antigravity + Gemini 3.7 Flash",
+          "model": "Gemini 3.7 Flash",
+          "score": 1.13,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (Task GM 1.13×, 14/24 valid, RL 1.47×)",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "Antigravity",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-gm-minimax-m3",
+          "method": "Claude Code + MiniMax M3",
+          "model": "MiniMax M3",
+          "score": 1.12,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (Task GM 1.12×, 15/24 valid, RL 1.21×)",
+          "model_id": "minimax-m3",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "ascendinfrabench-24-valid-rate-table2",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 三关有效交付率 Valid (%)",
+        "en": "Table 2 Secondary · 3-Gate Valid Delivery Rate (%)"
+      },
+      "task": "Percentage of all 24 NPU infrastructure tasks passing Correctness, Measurement, and anonymized Source Review gates.",
+      "split": "Full 24 tasks (Table 2, Valid / 24)",
+      "protocol_version": "arXiv:2612.03065v1 · Table 2 (Valid / 24)",
+      "metric": {
+        "id": "valid-delivery-rate",
+        "family": "pass-rate",
+        "label": "Valid Delivery (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "aib-val-gpt-6-astra",
+          "method": "Codex + GPT-6 Astra",
+          "model": "GPT-6 Astra",
+          "score": 100.0,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (24/24 valid)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-val-gpt-5-6-sol",
+          "method": "Codex + GPT-5.6 Sol",
+          "model": "GPT-5.6 Sol",
+          "score": 95.8,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (23/24 valid)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-val-claude-fable-5-1",
+          "method": "Claude Code + Claude Fable 5.1",
+          "model": "Claude Fable 5.1",
+          "score": 91.7,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (22/24 valid)",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-val-claude-opus-5",
+          "method": "Claude Code + Claude Opus 5",
+          "model": "Claude Opus 5",
+          "score": 87.5,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (21/24 valid)",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-val-deepseek-v4-pro",
+          "method": "DeepSeek + DeepSeek-V4-Pro",
+          "model": "DeepSeek-V4-Pro",
+          "score": 83.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (20/24 valid)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "DeepSeek",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-val-kimi-k3",
+          "method": "Kimi Code + Kimi K3",
+          "model": "Kimi K3",
+          "score": 83.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (20/24 valid)",
+          "model_id": "kimi-k3",
+          "method_name": "Kimi Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-val-glm-5-3",
+          "method": "Claude Code + GLM-5.3",
+          "model": "GLM-5.3",
+          "score": 79.2,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (19/24 valid)",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-val-minimax-m3",
+          "method": "Claude Code + MiniMax M3",
+          "model": "MiniMax M3",
+          "score": 62.5,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (15/24 valid)",
+          "model_id": "minimax-m3",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aib-val-gemini-3-7-flash",
+          "method": "Antigravity + Gemini 3.7 Flash",
+          "model": "Gemini 3.7 Flash",
+          "score": 58.3,
+          "date": "2026-12-02",
+          "source": "https://arxiv.org/html/2612.03065v1",
+          "source_locator": "Table 2 & site (14/24 valid)",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "Antigravity",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

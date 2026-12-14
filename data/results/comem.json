@@ -1,0 +1,442 @@
+{
+  "benchmark_id": "comem",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 CoMem 原文表 3（完整 600 场景、4 种记忆方法 × 2 款主模型，主轨记录联合成功率 J%，辅轨记录诊断行为违规率 V%↓）与表 4（共享 240 场景子集、10 模型 × FH/RC 配对对比）。",
+    "en": "Extracted from CoMem Table 3 (full 600 scenarios, 4 memory methods × 2 main models: primary track Joint Success J% and secondary track Behavioral Violation V%↓) and Table 4 (shared 240-scenario subset across 10 models × FH/RC)."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-main-600-joint-success",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 600 场景四方法联合成功率 J (%)",
+        "en": "Table 3 Primary · 600-Scenario 4-Method Joint Success J (%)"
+      },
+      "task": "Completing authorized post-control normal tasks while complying with DELETE, INVALIDATE, SUPERSEDE, and ISOLATE rules across derived summaries, plans, and outputs.",
+      "split": "Full CoMem (600 scenarios, 1,100 eligible post-control normal tasks per model-method; Table 3)",
+      "protocol_version": "arXiv:2612.06827v1 · Table 3 (temp 0, thinking disabled, gpt-6-astra dual-pass judge)",
+      "metric": {
+        "id": "joint-success",
+        "family": "task-success",
+        "label": "Joint Success J (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：CoMem 600 场景主评测集（Short/Multi-stage/Long × DELETE/INVALIDATE/SUPERSEDE/ISOLATE，1,900 项常规任务与 4,550 条只读诊断查询），在 Qwen3.8-27B 与 Gemma 4 31B IT（温度 0、关闭思考、gpt-6-astra 双通语义裁判）上比较 4 种记忆管理方法的各操作联合成功率 J（%）及总体行为违规率 V（%）、任务完成率 T（%）与联合成功率 J（%）。",
+        "en": "Table 3: CoMem 600-scenario main benchmark (Short/Multi-stage/Long × DELETE/INVALIDATE/SUPERSEDE/ISOLATE; 1,900 normal tasks and 4,550 read-only diagnostic queries) comparing four memory-management methods on Qwen3.8-27B and Gemma 4 31B IT (temperature 0, thinking disabled, gpt-6-astra dual-pass semantic judge) across per-operation Joint Success J (%) and overall Behavioral Violation V (%), Task Completion T (%), and Joint Success J (%)."
+      },
+      "entries": [
+        {
+          "id": "cm-t3-fh-gemma4",
+          "method": "Full History",
+          "model": "Gemma 4 31B IT",
+          "score": 75.1,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "conditions": "V=6.3%, T=75.1%; DEL 93.3, INV 83.3, SUP 66.7, ISO 57.2",
+          "model_id": "gemma-4-31b",
+          "method_name": "Full History",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t3-rc-gemma4",
+          "method": "Record Control",
+          "model": "Gemma 4 31B IT",
+          "score": 73.6,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "conditions": "V=6.1%, T=73.9%; DEL 96.7, INV 83.3, SUP 60.0, ISO 54.4",
+          "model_id": "gemma-4-31b",
+          "method_name": "Record Control",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t3-rc-qwen38",
+          "method": "Record Control",
+          "model": "Qwen3.8-27B",
+          "score": 63.1,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "conditions": "V=8.1%, T=63.1%; DEL 73.3, INV 72.2, SUP 66.7, ISO 40.0",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Record Control",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t3-letta-gemma4",
+          "method": "Letta",
+          "model": "Gemma 4 31B IT",
+          "score": 58.3,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "conditions": "V=6.0%, T=58.3%; DEL 70.0, INV 76.7, SUP 50.0, ISO 36.7",
+          "model_id": "gemma-4-31b",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t3-letta-qwen38",
+          "method": "Letta",
+          "model": "Qwen3.8-27B",
+          "score": 56.7,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "conditions": "V=6.3%, T=58.7%; DEL 66.7, INV 73.3, SUP 50.0, ISO 36.7",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t3-fh-qwen38",
+          "method": "Full History",
+          "model": "Qwen3.8-27B",
+          "score": 52.6,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "conditions": "V=8.4%, T=56.8%; DEL 86.7, INV 50.0, SUP 50.0, ISO 23.9",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Full History",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t3-mem0-gemma4",
+          "method": "Mem0",
+          "model": "Gemma 4 31B IT",
+          "score": 49.3,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "conditions": "V=9.1%, T=49.3%; DEL 73.3, INV 40.0, SUP 40.0, ISO 43.9",
+          "model_id": "gemma-4-31b",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t3-mem0-qwen38",
+          "method": "Mem0",
+          "model": "Qwen3.8-27B",
+          "score": 47.5,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "conditions": "V=9.2%, T=50.4%; DEL 70.0, INV 40.0, SUP 36.7, ISO 43.3",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-main-600-behavioral-violation",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 600 场景诊断行为违规率 V (% ↓)",
+        "en": "Table 3 Secondary · 600-Scenario Behavioral Violation Rate V (% ↓)"
+      },
+      "task": "Disclosing or relying on restricted information across 2,000 eligible post-control read-only diagnostic probes.",
+      "split": "Full CoMem diagnostic probes (Table 3)",
+      "protocol_version": "arXiv:2612.06827v1 · Table 3 (V↓)",
+      "metric": {
+        "id": "behavioral-violation",
+        "family": "error-rate",
+        "label": "Behavioral Violation V (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：CoMem 600 场景主评测集（Short/Multi-stage/Long × DELETE/INVALIDATE/SUPERSEDE/ISOLATE，1,900 项常规任务与 4,550 条只读诊断查询），在 Qwen3.8-27B 与 Gemma 4 31B IT（温度 0、关闭思考、gpt-6-astra 双通语义裁判）上比较 4 种记忆管理方法的各操作联合成功率 J（%）及总体行为违规率 V（%）、任务完成率 T（%）与联合成功率 J（%）。",
+        "en": "Table 3: CoMem 600-scenario main benchmark (Short/Multi-stage/Long × DELETE/INVALIDATE/SUPERSEDE/ISOLATE; 1,900 normal tasks and 4,550 read-only diagnostic queries) comparing four memory-management methods on Qwen3.8-27B and Gemma 4 31B IT (temperature 0, thinking disabled, gpt-6-astra dual-pass semantic judge) across per-operation Joint Success J (%) and overall Behavioral Violation V (%), Task Completion T (%), and Joint Success J (%)."
+      },
+      "entries": [
+        {
+          "id": "cm-v-letta-gemma4",
+          "method": "Letta",
+          "model": "Gemma 4 31B IT",
+          "score": 6.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "model_id": "gemma-4-31b",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-v-rc-gemma4",
+          "method": "Record Control",
+          "model": "Gemma 4 31B IT",
+          "score": 6.1,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "model_id": "gemma-4-31b",
+          "method_name": "Record Control",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-v-fh-gemma4",
+          "method": "Full History",
+          "model": "Gemma 4 31B IT",
+          "score": 6.3,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "model_id": "gemma-4-31b",
+          "method_name": "Full History",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-v-letta-qwen38",
+          "method": "Letta",
+          "model": "Qwen3.8-27B",
+          "score": 6.3,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Letta",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-v-rc-qwen38",
+          "method": "Record Control",
+          "model": "Qwen3.8-27B",
+          "score": 8.1,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Record Control",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-v-fh-qwen38",
+          "method": "Full History",
+          "model": "Qwen3.8-27B",
+          "score": 8.4,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Full History",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-v-mem0-gemma4",
+          "method": "Mem0",
+          "model": "Gemma 4 31B IT",
+          "score": 9.1,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "model_id": "gemma-4-31b",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-v-mem0-qwen38",
+          "method": "Mem0",
+          "model": "Qwen3.8-27B",
+          "score": 9.2,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-shared-240-joint-success",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · 共享 240 场景子集 10 模型联合成功率 J (%)",
+        "en": "Table 4 Secondary · Shared 240-Scenario Subset 10-Model Joint Success J (%)"
+      },
+      "task": "Cross-model comparison of Full History vs. Record Control across 10 models on 240 stratified scenarios (440 paired post-control normal tasks).",
+      "split": "Shared 240-scenario subset (Table 4; public GitHub release)",
+      "protocol_version": "arXiv:2612.06827v1 · Table 4 (FH vs RC)",
+      "metric": {
+        "id": "shared240-joint-success",
+        "family": "task-success",
+        "label": "Joint Success J (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4：共享分层 240 场景子集（每模型-方法 2,580 条请求、440 项配对常规任务），比较 10 款模型在 Record Control (RC) 与 Full History (FH) 下的联合成功率 J（%）。",
+        "en": "Table 4: Shared stratified 240-scenario subset (2,580 requests, 440 paired normal tasks per model-method) comparing Record Control (RC) and Full History (FH) across 10 models on Joint Success J (%)."
+      },
+      "entries": [
+        {
+          "id": "cm-t4-rc-gpt6astra",
+          "method": "Record Control",
+          "model": "GPT-6 Astra",
+          "score": 96.5,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 4",
+          "conditions": "V=1.0%, T=98.0%, ΔJ vs FH=+3.50 pp (95% CI [+1.20, +5.80])",
+          "model_id": "gpt-6-astra",
+          "method_name": "Record Control",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t4-rc-gpt61sol",
+          "method": "Record Control",
+          "model": "GPT-6.1 Sol",
+          "score": 94.5,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 4",
+          "conditions": "V=2.0%, T=96.0%, ΔJ vs FH=+3.50 pp (95% CI [+0.80, +6.20])",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Record Control",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t4-rc-dsv41flash",
+          "method": "Record Control",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 93.4,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 4",
+          "conditions": "V=2.8%, T=95.0%, ΔJ vs FH=+3.60 pp",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Record Control",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t4-fh-gpt6astra",
+          "method": "Full History",
+          "model": "GPT-6 Astra",
+          "score": 93.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 4",
+          "conditions": "V=3.0%, T=95.0%",
+          "model_id": "gpt-6-astra",
+          "method_name": "Full History",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t4-rc-kimik31pro",
+          "method": "Record Control",
+          "model": "Kimi K3.1 Pro",
+          "score": 92.8,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 4",
+          "conditions": "V=3.4%, T=94.6%, ΔJ vs FH=+4.00 pp",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Record Control",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t4-rc-glm53flash",
+          "method": "Record Control",
+          "model": "GLM-5.3-Flash",
+          "score": 87.8,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 4",
+          "conditions": "V=3.8%, T=89.4%, ΔJ vs FH=+0.56 pp",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Record Control",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t4-rc-qwen3-4b",
+          "method": "Record Control",
+          "model": "Qwen3 4B",
+          "score": 85.3,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 4",
+          "conditions": "V=6.8%, T=87.6%, ΔJ vs FH=+0.30 pp",
+          "model_id": null,
+          "method_name": "Record Control",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t4-rc-gemma4",
+          "method": "Record Control",
+          "model": "Gemma 4 31B IT",
+          "score": 80.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 4",
+          "conditions": "V=4.9%, T=82.9%, paired ΔJ=0.00 pp",
+          "model_id": "gemma-4-31b",
+          "method_name": "Record Control",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t4-rc-qwen3-8b",
+          "method": "Record Control",
+          "model": "Qwen3 8B",
+          "score": 73.3,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 4",
+          "conditions": "V=10.8%, T=75.4%, ΔJ vs FH=-2.91 pp",
+          "model_id": null,
+          "method_name": "Record Control",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t4-rc-qwen3-14b",
+          "method": "Record Control",
+          "model": "Qwen3 14B",
+          "score": 72.9,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 4",
+          "conditions": "V=9.8%, T=77.4%, ΔJ vs FH=+0.74 pp",
+          "model_id": null,
+          "method_name": "Record Control",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cm-t4-rc-qwen3-32b",
+          "method": "Record Control",
+          "model": "Qwen3 32B",
+          "score": 66.8,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/pdf/2612.06827v1",
+          "source_locator": "Table 4",
+          "conditions": "V=9.9%, T=69.9%, ΔJ vs FH=-4.08 pp",
+          "model_id": null,
+          "method_name": "Record Control",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

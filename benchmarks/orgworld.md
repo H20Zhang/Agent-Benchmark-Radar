@@ -18,7 +18,7 @@
 | **核心考察** | 在涵盖 9 大企业系统、106 个工具、15 位脚本同事与 127 条公司手册规则的 56 个九小时模拟工作日中，通过 2,576 项状态、时序与违禁检查评测智能体同时处理隐式职责与跨部门同事协调的能力。 |
 | **评测维度** | `MCP 与多工具编排` · `业务规则与合规执行` · `多轮用户协同交互` · `企业业务流与 CRM` · `职场办公自动化` · `文档与语料库` · `数据库与表格` · `多源与异构数据` · `执行成功` · `轨迹质量` · `效率与成本` · `确定性指标` · `可执行验证` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2612.04464v1) · [📊 结构化结果 JSON](../data/results/orgworld.json) · [📚 引用 0](https://www.semanticscholar.org/paper/804c5eb3cf14769316d7e3aa9901c73813bcf86d) |
-| **相关评测** | [Continual Orchestration Bench](continual-orchestration-bench.md) · [CoworkerBench](coworkerbench.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) · [Thinkingbox](thinkingbox.md) |
+| **相关评测** | [Cooperation Bench](cooperation-bench.md) · [Context2Agent Bench](context2agent-bench.md) · [Continual Orchestration Bench](continual-orchestration-bench.md) · [CoworkerBench](coworkerbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

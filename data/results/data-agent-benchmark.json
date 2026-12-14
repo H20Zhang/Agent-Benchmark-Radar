@@ -1,10 +1,10 @@
 {
   "benchmark_id": "data-agent-benchmark",
   "tracking_status": "live",
-  "verified_at": "2026-12-07",
-  "sota_checked_at": "2026-12-07",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
   "sota_check_cadence": "quarterly",
-  "next_sota_check_at": "2027-03-07",
+  "next_sota_check_at": "2027-03-14",
   "sota_check_override": "quarterly",
   "tracks": [
     {
@@ -125,6 +125,16 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "aiwork-dataagent-opus55-tuned",
+          "method": "AiWork.DataAgent · Claude-Opus-5.5 · tuned · hints · n=5",
+          "score": 91.76,
+          "date": "2026-12-06",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/155",
+          "model_id": "claude-opus-5-5",
+          "method_name": "AiWork.DataAgent · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "scout-glm52",
           "method": "Scout (OceanBase Lab) · GLM-5.2 · tuned · hints · n=5",
           "score": 90.62,
@@ -187,6 +197,16 @@
           "source": "https://github.com/ucbepic/DataAgentBench/pull/121",
           "model_id": "claude-opus-5-5",
           "method_name": "AIDBS-DataAgent · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "phoenix-cli-hybrid-tuned",
+          "method": "Phoenix-CLI Hybrid · Claude-Opus-5.5 + Claude-Fable-5.2 + GPT-6.2-Astra · tuned · hints · n=5",
+          "score": 88.15,
+          "date": "2026-12-06",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/156",
+          "model_id": null,
+          "method_name": "Phoenix-CLI Hybrid · Claude-Opus-5.5 + Claude-Fable-5.2 + GPT-6.2-Astra · tuned · hints · n=5",
           "source_kind": "official-leaderboard"
         },
         {
@@ -303,6 +323,16 @@
           "source": "https://github.com/ucbepic/DataAgentBench/pull/75",
           "model_id": "glm-5-2",
           "method_name": "Sarvam Code v0.36 · tuned · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "datus-agent-qwen4max-tuned",
+          "method": "Datus Agent · Qwen4-Max · tuned · hints · n=5",
+          "score": 82.07,
+          "date": "2026-12-02",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/151",
+          "model_id": "qwen4-max",
+          "method_name": "Datus Agent · tuned · hints · n=5",
           "source_kind": "official-leaderboard"
         },
         {
@@ -447,8 +477,8 @@
           "score": 74.21,
           "date": "2026-11-22",
           "source": "https://github.com/ucbepic/DataAgentBench/pull/144",
-          "model_id": null,
-          "method_name": "data-agent · DeepSeek-Flash · hints · n=5",
+          "model_id": "deepseek-flash",
+          "method_name": "data-agent · hints · n=5",
           "source_kind": "official-leaderboard"
         },
         {

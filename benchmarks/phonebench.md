@@ -18,7 +18,7 @@
 | **核心考察** | 基于 13 款原生与自托管开源应用构建的 Android 跨应用日常任务基准（338 题全集 / PhoneBench-Hard 178 题主榜），以 409 个近错终态实测校验器把关并审计出旧榜 14%–32% 误放行缺陷，令 AndroidWorld 69%–85% 开源模型暴跌至最高 10.5% pass@1（pass^3 ≤ 2.8%）。 |
 | **评测维度** | `移动端 GUI 操控` · `跨应用工作流` · `环境状态核验` · `动态界面与安全鲁棒` · `长程多步界面规划` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2611.41383v1) · [📊 结构化结果 JSON](../data/results/phonebench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/76650867ad4c892cb87eb98671a7892c6ff2b66d) |
-| **相关评测** | [OSWorld 2.0](osworld-2.md) · [ShellOrScreen](shellorscreen.md) · [MobileWorldSafety](mobileworldsafety.md) · [OS-Omni](os-omni.md) |
+| **相关评测** | [DeepWork](deepwork.md) · [OSWorld 2.0](osworld-2.md) · [ShellOrScreen](shellorscreen.md) · [MobileWorld-Safety](mobileworld-safety.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

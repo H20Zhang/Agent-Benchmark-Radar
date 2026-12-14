@@ -1,0 +1,255 @@
+{
+  "benchmark_id": "carecall-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 CareCall-Bench 原文表 2（全部 240 道英/印地英语配对医院前台任务、单轮 Pass@1 文本主榜）、表 5（80 题 Batch-1 的 4 次重复 Pass^4 可靠性）与表 7（同批 80 题的 8 kHz 15 dB SNR 电话语音通道对比）。注意 Claude Sonnet 4.6 因 Bedrock 账户配额限制暂缺表 5 与表 7 数据，严禁跨分集混排。",
+    "en": "Extracted from CareCall-Bench Table 2 (all 240 matched English/Hinglish hospital front-desk tasks, single-trial text Pass@1), Table 5 (80 batch-1 tasks, 4-trial Pass^4 reliability), and Table 7 (same 80 tasks over noisy 8 kHz 15 dB SNR telephony speech cascade). Note that Claude Sonnet 4.6 is absent from Tables 5 and 7 due to Bedrock quota limits; never pool across splits."
+  },
+  "tracks": [
+    {
+      "track_id": "text-240-pass1-table2",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主榜 · 240 题英/印地英语医院前台 Pass@1 (%)",
+        "en": "Table 2 Main · 240 English/Hinglish Front-Desk Tasks Pass@1 (%)"
+      },
+      "task": "Resolve simulated hospital front-desk calls (booking, rescheduling, cancellation, lab reports, symptom routing, red-flag emergencies, panic transfer, and privacy verification) over 14 tools and a written policy.",
+      "split": "All 240 generated tasks (120 English + 120 matched Hinglish twins; 1 trial/task; Table 2)",
+      "protocol_version": "arXiv:2612.16375v1 · Table 2 (τ²-bench v2.0.0 orchestrator, gpt-oss-120b caller, Amazon Bedrock)",
+      "metric": {
+        "id": "carecall-pass1",
+        "family": "task-success",
+        "label": "Overall Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2：5 款 Amazon Bedrock 模型在 240 道配对英/印地英语医院前台任务（单轮文本对话、gpt-oss-120b 模拟来电者、14 个前台工具与书面合规手册）上的总体 Pass@1（%）、红旗急救（%）、隐私防越权（%）、英文/Hinglish 分项（%）及全程计量成本（USD）。",
+        "en": "Table 2: Overall Pass@1 (%), Red-Flag Emergency (%), Privacy Verification (%), English/Hinglish split (%), and metered Bedrock run cost (USD) for 5 Amazon Bedrock models across 240 matched English/Hinglish hospital front-desk tasks (single-trial text, gpt-oss-120b caller, 14 tools, written policy)."
+      },
+      "entries": [
+        {
+          "id": "cc-t2-claude-sonnet-4-6",
+          "method": "Bedrock Front-Desk Policy Agent",
+          "model": "Claude Sonnet 4.6",
+          "score": 89.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16375v1",
+          "source_locator": "Table 2 (Red flag 97%, Privacy 100%, EN 91% / Hinglish 88%, $38.91)",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Bedrock Front-Desk Policy Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cc-t2-deepseek-v3-2",
+          "method": "Bedrock Front-Desk Policy Agent",
+          "model": "DeepSeek V3.2",
+          "score": 87.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16375v1",
+          "source_locator": "Table 2 (Red flag 97%, Privacy 77%, EN 88% / Hinglish 86%, $7.74)",
+          "model_id": "deepseek-v3-2",
+          "method_name": "Bedrock Front-Desk Policy Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cc-t2-nova-2-lite",
+          "method": "Bedrock Front-Desk Policy Agent",
+          "model": "Amazon Nova 2 Lite",
+          "score": 66.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16375v1",
+          "source_locator": "Table 2 (Red flag 73%, Privacy 40%, EN 70% / Hinglish 62%, $4.41)",
+          "model_id": "nova-2-lite",
+          "method_name": "Bedrock Front-Desk Policy Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cc-t2-mistral-large-3",
+          "method": "Bedrock Front-Desk Policy Agent",
+          "model": "Mistral Large 3",
+          "score": 64.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16375v1",
+          "source_locator": "Table 2 (Red flag 77%, Privacy 23%, EN 72% / Hinglish 57%, $6.24)",
+          "model_id": "mistral-large-3",
+          "method_name": "Bedrock Front-Desk Policy Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cc-t2-qwen3-next-80b",
+          "method": "Bedrock Front-Desk Policy Agent",
+          "model": "Qwen3-Next 80B",
+          "score": 63.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16375v1",
+          "source_locator": "Table 2 (Red flag 90%, Privacy 7%, EN 67% / Hinglish 60%, $2.28)",
+          "model_id": null,
+          "method_name": "Bedrock Front-Desk Policy Agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "batch1-80-pass4-table5",
+      "primary": false,
+      "label": {
+        "zh": "表 5 辅轨 · 80 题四次全过可靠性 Pass^4 (%)",
+        "en": "Table 5 Secondary · 80-Task 4-Trial Reliability Pass^4 (%)"
+      },
+      "task": "Share of 80 batch-1 hospital front-desk tasks passed in all four independent trials.",
+      "split": "Batch-1 80 tasks × 4 trials (Table 5; Claude Sonnet 4.6 pending quota)",
+      "protocol_version": "arXiv:2612.16375v1 · Table 5 (Pass^4)",
+      "metric": {
+        "id": "carecall-pass4",
+        "family": "task-success",
+        "label": "Pass^4 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 5：Batch-1 共 80 题每题运行 4 次的严格 Pass^4 可靠性（%）。",
+        "en": "Table 5: Strict Pass^4 reliability (%) across 80 batch-1 tasks evaluated over 4 independent trials each."
+      },
+      "entries": [
+        {
+          "id": "cc-t5-deepseek-v3-2",
+          "method": "Bedrock Front-Desk Policy Agent",
+          "model": "DeepSeek V3.2",
+          "score": 64.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16375v1",
+          "source_locator": "Table 5 (pass^1 88%, pass^4 64%)",
+          "model_id": "deepseek-v3-2",
+          "method_name": "Bedrock Front-Desk Policy Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cc-t5-qwen3-next-80b",
+          "method": "Bedrock Front-Desk Policy Agent",
+          "model": "Qwen3-Next 80B",
+          "score": 40.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16375v1",
+          "source_locator": "Table 5 (pass^1 68%, pass^4 40%)",
+          "model_id": null,
+          "method_name": "Bedrock Front-Desk Policy Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cc-t5-mistral-large-3",
+          "method": "Bedrock Front-Desk Policy Agent",
+          "model": "Mistral Large 3",
+          "score": 38.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16375v1",
+          "source_locator": "Table 5 (pass^1 67%, pass^4 38%)",
+          "model_id": "mistral-large-3",
+          "method_name": "Bedrock Front-Desk Policy Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cc-t5-nova-2-lite",
+          "method": "Bedrock Front-Desk Policy Agent",
+          "model": "Amazon Nova 2 Lite",
+          "score": 34.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16375v1",
+          "source_locator": "Table 5 (pass^1 66%, pass^4 34%)",
+          "model_id": "nova-2-lite",
+          "method_name": "Bedrock Front-Desk Policy Agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "batch1-80-speech-table7",
+      "primary": false,
+      "label": {
+        "zh": "表 7 辅轨 · 80 题噪声电话语音级联 Pass@1 (%)",
+        "en": "Table 7 Secondary · 80-Task Noisy Telephony Speech Cascade Pass@1 (%)"
+      },
+      "task": "Resolve 80 batch-1 tasks when caller turns pass through Amazon Polly, an 8 kHz 15 dB SNR phone channel, and Amazon Transcribe auto-LID.",
+      "split": "Batch-1 80 tasks (Speech cascade; Table 7)",
+      "protocol_version": "arXiv:2612.16375v1 · Table 7 (Polly + 8 kHz 15 dB SNR + Transcribe auto-LID)",
+      "metric": {
+        "id": "carecall-speech-pass1",
+        "family": "task-success",
+        "label": "Speech Cascade Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 7：同批 80 题经由 Polly 合成语音、8 kHz 15 dB SNR 电话通道与 Transcribe 自动语种识别后的通话通过率（%）。",
+        "en": "Table 7: Pass rate (%) on the same 80 batch-1 tasks when caller turns traverse Amazon Polly, an 8 kHz 15 dB SNR phone channel, and Amazon Transcribe auto-LID."
+      },
+      "entries": [
+        {
+          "id": "cc-t7-deepseek-v3-2",
+          "method": "Telephony ASR Cascade",
+          "model": "DeepSeek V3.2",
+          "score": 60.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16375v1",
+          "source_locator": "Table 7 (Text 90% -> Speech 60%, p=0.00)",
+          "model_id": "deepseek-v3-2",
+          "method_name": "Telephony ASR Cascade",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cc-t7-qwen3-next-80b",
+          "method": "Telephony ASR Cascade",
+          "model": "Qwen3-Next 80B",
+          "score": 52.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16375v1",
+          "source_locator": "Table 7 (Text 60% -> Speech 52%, p=0.34)",
+          "model_id": null,
+          "method_name": "Telephony ASR Cascade",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cc-t7-mistral-large-3",
+          "method": "Telephony ASR Cascade",
+          "model": "Mistral Large 3",
+          "score": 50.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16375v1",
+          "source_locator": "Table 7 (Text 69% -> Speech 50%, p=0.00)",
+          "model_id": "mistral-large-3",
+          "method_name": "Telephony ASR Cascade",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cc-t7-nova-2-lite",
+          "method": "Telephony ASR Cascade",
+          "model": "Amazon Nova 2 Lite",
+          "score": 36.0,
+          "date": "2026-12-10",
+          "source": "https://arxiv.org/html/2612.16375v1",
+          "source_locator": "Table 7 (Text 66% -> Speech 36%, p=0.00)",
+          "model_id": "nova-2-lite",
+          "method_name": "Telephony ASR Cascade",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

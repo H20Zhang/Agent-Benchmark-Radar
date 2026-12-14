@@ -1,0 +1,171 @@
+{
+  "benchmark_id": "smartgridbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "主轨道严格提取自 SmartGridBench 原文表 3（31 项冻结核心变压器运维场景 × 5 轮重复 = 155 次评判轨迹/组，执行模型固定为 Llama-3.1-8B-Instruct，裁判模型为 Llama-4-Maverick-17B-128E-Instruct FP8，六维评分 ≥0.6 计通过；受控对比传输协议与编排策略）。辅助轨道单独记录表 4 的 6 场景 A100 延迟对照（30 轨迹/组）与第 5.3 节 Hosted-70B 补充组，严禁与 155 轨迹 8B 主矩阵混排。",
+    "en": "Primary track strictly extracts SmartGridBench Table 3 (post-freeze 31-scenario core matrix × 5 trials = 155 judged trajectories per cell; fixed actor Llama-3.1-8B-Instruct, judge Llama-4-Maverick-17B-128E-Instruct FP8, 6-dimension score >= 0.6 passes; controlled comparison across tool transport and orchestration architectures). Secondary track isolates the matched 6-scenario A100 latency cohort (Table 4, 30 trials/cell) and Hosted-70B top-up (§5.3), which must not be pooled with the 155-trial 8B matrix."
+  },
+  "tracks": [
+    {
+      "track_id": "core31-8b-judge-pass-table3",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主榜 · 31 场景核心矩阵评判通过率 Judge Pass (%)",
+        "en": "Table 3 Main · 31-Scenario Core Matrix Judge Pass Rate (%)"
+      },
+      "task": "Execute multi-tool smart-grid power transformer diagnostics and maintenance workflows across IoT telemetry, FMSR/DGA fault analysis, TSFM degradation forecasting, and Work Order (WO) APIs under direct Python vs. MCP tool surfaces and AaT vs. Plan-Execute orchestration.",
+      "split": "Post-freeze 31-scenario core matrix × 5 trials (155 judged trials/cell; Table 3)",
+      "protocol_version": "arXiv:2612.00963v1 · Table 3 (Llama-3.1-8B-Instruct actor on A100, Llama-4-Maverick-17B-128E-Instruct 6-dim judge, pass >= 0.6)",
+      "metric": {
+        "id": "smartgridbench-judge-pass",
+        "family": "task-success",
+        "label": "Judge Pass (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3：冻结后 31 项核心变压器运维场景 × 5 次重复（每组 155 次评判轨迹，执行器固定为 Llama-3.1-8B-Instruct，裁判为 Llama-4-Maverick-17B-128E-Instruct FP8）上 7 种传输/编排架构的评判均分与通过率（%）。",
+        "en": "Table 3: Judge mean score (0–1) and pass rate (%, score >= 0.6) across 7 transport and orchestration architectures on the post-freeze 31-scenario transformer-maintenance core matrix × 5 trials (155 judged trials/cell; actor Llama-3.1-8B-Instruct, judge Llama-4-Maverick-17B-128E-Instruct FP8)."
+      },
+      "comparability_notes": {
+        "zh": "本基准定位为受控协议/编排系统评测（同一 8B 模型跨 7 组工具表面与编排架构），表 3 仅含 8B 执行器；第 5.3 节补充的 Llama-3.3-70B-Instruct 样本量不同（AaT 45 次、PE 75 次）单独记录于辅轨。",
+        "en": "Designed as a controlled protocol-and-orchestration systems study holding the actor fixed at Llama-3.1-8B-Instruct across 7 architecture cells; hosted Llama-3.3-70B-Instruct top-ups (§5.3) use smaller sample sizes (45 AaT / 75 PE trials) and are isolated in the secondary track."
+      },
+      "entries": [
+        {
+          "id": "sgb-cell-z",
+          "method": "Verified Plan-Execute MCP (Cell Z)",
+          "model": "Llama-3.1-8B-Instruct",
+          "score": 55.5,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00963v1",
+          "source_locator": "Table 3 (Cell Z: 86/155 pass, mean 0.599)",
+          "model_id": "llama-3-1-8b",
+          "method_name": "Verified Plan-Execute MCP (Cell Z)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sgb-cell-zs",
+          "method": "Verified PE + Self-Ask MCP (Cell ZS)",
+          "model": "Llama-3.1-8B-Instruct",
+          "score": 51.6,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00963v1",
+          "source_locator": "Table 3 (Cell ZS: 80/155 pass, mean 0.620)",
+          "model_id": "llama-3-1-8b",
+          "method_name": "Verified PE + Self-Ask MCP (Cell ZS)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sgb-cell-ys",
+          "method": "Plan-Execute + Self-Ask MCP (Cell YS)",
+          "model": "Llama-3.1-8B-Instruct",
+          "score": 50.3,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00963v1",
+          "source_locator": "Table 3 (Cell YS: 78/155 pass, mean 0.606)",
+          "model_id": "llama-3-1-8b",
+          "method_name": "Plan-Execute + Self-Ask MCP (Cell YS)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sgb-cell-y",
+          "method": "Plan-Execute MCP (Cell Y)",
+          "model": "Llama-3.1-8B-Instruct",
+          "score": 49.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00963v1",
+          "source_locator": "Table 3 (Cell Y: 76/155 pass, mean 0.582)",
+          "model_id": "llama-3-1-8b",
+          "method_name": "Plan-Execute MCP (Cell Y)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sgb-cell-a",
+          "method": "Agent-as-Tool Direct (Cell A)",
+          "model": "Llama-3.1-8B-Instruct",
+          "score": 43.2,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00963v1",
+          "source_locator": "Table 3 (Cell A: 67/155 pass, mean 0.474)",
+          "model_id": "llama-3-1-8b",
+          "method_name": "Agent-as-Tool Direct (Cell A)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sgb-cell-c",
+          "method": "Agent-as-Tool Optimized MCP (Cell C)",
+          "model": "Llama-3.1-8B-Instruct",
+          "score": 39.4,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00963v1",
+          "source_locator": "Table 3 (Cell C: 61/155 pass, mean 0.473)",
+          "model_id": "llama-3-1-8b",
+          "method_name": "Agent-as-Tool Optimized MCP (Cell C)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sgb-cell-b",
+          "method": "Agent-as-Tool MCP Baseline (Cell B)",
+          "model": "Llama-3.1-8B-Instruct",
+          "score": 36.8,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00963v1",
+          "source_locator": "Table 3 (Cell B: 57/155 pass, mean 0.442)",
+          "model_id": "llama-3-1-8b",
+          "method_name": "Agent-as-Tool MCP Baseline (Cell B)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "hosted-70b-topup-sec53",
+      "primary": false,
+      "label": {
+        "zh": "第 5.3 节辅轨 · Hosted-70B 补充验证（75 轨迹）Judge Pass (%)",
+        "en": "Section 5.3 Secondary · Hosted-70B Top-Up (75 Trials) Judge Pass (%)"
+      },
+      "task": "Corroborating hosted Llama-3.3-70B-Instruct evaluation (75 judged PE-family trials) verifying whether a larger backbone removes the need for grounded tool orchestration.",
+      "split": "15-scenario × 5 trials PE-family top-up (75 judged trials; §5.3)",
+      "protocol_version": "arXiv:2612.00963v1 · Section 5.3 (Llama-3.3-70B-Instruct via watsonx, 75 trials)",
+      "metric": {
+        "id": "smartgridbench-70b-pass",
+        "family": "task-success",
+        "label": "Judge Pass (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "第 5.3 节：托管 Llama-3.3-70B-Instruct 在 15 场景 × 5 轮（75 次评判轨迹）上的最优编排单元（Verified PE + Self-Ask）通过率（39/75 = 52.0%，均分 0.644）。",
+        "en": "Section 5.3: Strongest hosted Llama-3.3-70B-Instruct top-up cell (Verified PE + Self-Ask) across 75 judged trials (39/75 = 52.0% pass, mean 0.644)."
+      },
+      "entries": [
+        {
+          "id": "sgb-70b-zs",
+          "method": "Verified PE + Self-Ask MCP (70B Top-Up)",
+          "model": "Llama-3.3-70B-Instruct",
+          "score": 52.0,
+          "date": "2026-12-01",
+          "source": "https://arxiv.org/html/2612.00963v1",
+          "source_locator": "Section 5.3 (39/75 pass, mean 0.644)",
+          "model_id": "llama-3-3-70b",
+          "method_name": "Verified PE + Self-Ask MCP (70B Top-Up)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

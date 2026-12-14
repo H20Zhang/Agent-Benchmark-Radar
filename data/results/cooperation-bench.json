@@ -1,0 +1,411 @@
+{
+  "benchmark_id": "cooperation-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "主轨道严格提取自 Cooperation Bench 原文表 15（全部 75 项职场协作任务、每任务 3 次有效运行、严格 Pass^3 指标，要求 3 次运行均满足全部正向与惩罚细则；22 款模型各自运行于厂商原生脚手架或 OpenCode 的最高推理强度）。辅助轨道单独记录表 14 的跨脚手架 Pass@1 消融（225 次运行），严禁与 Pass^3 主轨混排。",
+    "en": "Primary track strictly extracts Cooperation Bench Table 15 (all 75 workplace cooperation tasks, 3 valid runs per task, strict Pass^3 requiring every positive and penalty criterion to hold across all 3 runs; 22 models run in provider-native harnesses or OpenCode at maximum reasoning effort). Secondary track isolates the Table 14 cross-harness Pass@1 ablation (225 runs) and must not be pooled with Pass^3."
+  },
+  "tracks": [
+    {
+      "track_id": "workplace-75-pass3-table15",
+      "primary": true,
+      "label": {
+        "zh": "表 15 主榜 · 75 项实时同事协作任务 Pass^3 (%)",
+        "en": "Table 15 Main · 75 Live-Colleague Workplace Tasks Pass^3 (%)"
+      },
+      "task": "Stand in for an absent employee across 11 simulated MCP office services (287 tools) and cooperate with live LLM colleagues on a real-speed simulated clock to resolve 75 workplace requests.",
+      "split": "All 75 tasks (25 public + 50 private; 3 runs/task; Table 15)",
+      "protocol_version": "arXiv:2612.15271v1 · Table 15 (Pass^3, max reasoning effort, Claude Opus 5.5 3-pass majority judge)",
+      "metric": {
+        "id": "cooperation-bench-pass3",
+        "family": "task-success",
+        "label": "Pass^3 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 15：22 款模型在全部 75 项职场协作任务（11 项模拟办公 MCP 服务、287 工具、中位数 4 位实时同事、4 小时实时模拟时钟、每任务 3 轮运行）上的严格 Pass^3（%）与单任务平均求解成本（USD）及总词元数（百万）。",
+        "en": "Table 15: Strict Pass^3 (%), mean solver cost per task (USD), and mean tokens per task (millions) for 22 models across all 75 workplace cooperation tasks (11 simulated MCP office services, 287 tools, median 4 live colleagues, 4-hour real-speed clock, 3 runs per task)."
+      },
+      "comparability_notes": {
+        "zh": "各模型运行在对应厂商默认代理脚手架（Codex / Claude Code / Gemini CLI / Muse Code / Grok Build）或 OpenCode 下，且表 14 显示脚手架切换可带来约 2 个百分点 Pass@1 波动；主裁判为 Claude Opus 5.5（跨家族复判一致率 99.4%）。",
+        "en": "Models run in provider-native agent harnesses (Codex, Claude Code, Gemini CLI, Muse Code, Grok Build) or OpenCode (Table 14 shows ~2 pp Pass@1 shift across harnesses); primary judge is Claude Opus 5.5 (99.4% cross-provider agreement with GPT-6.2 Sol)."
+      },
+      "entries": [
+        {
+          "id": "cb-pass3-gpt-6-2-astra",
+          "method": "Codex",
+          "model": "GPT-6.2 Astra",
+          "score": 38.7,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($7.52/task, 12.0M tokens)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-claude-fable-5-2",
+          "method": "Claude Code",
+          "model": "Claude Fable 5.2",
+          "score": 36.0,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($27.46/task, 46.5M tokens)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-gemini-4-neon",
+          "method": "Gemini CLI",
+          "model": "Gemini 4 Neon",
+          "score": 22.7,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($8.46/task, 11.7M tokens)",
+          "model_id": "gemini-4-neon",
+          "method_name": "Gemini CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-gemini-4-carbon",
+          "method": "Gemini CLI",
+          "model": "Gemini 4 Carbon",
+          "score": 16.0,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($6.47/task, 13.7M tokens)",
+          "model_id": "gemini-4-carbon",
+          "method_name": "Gemini CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-gpt-6-2-sol",
+          "method": "Codex",
+          "model": "GPT-6.2 Sol",
+          "score": 16.0,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($1.57/task, 8.2M tokens)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-claude-opus-5-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 6.7,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($11.47/task, 32.4M tokens)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-gpt-6-1-terra",
+          "method": "Codex",
+          "model": "GPT-6.1 Terra",
+          "score": 5.3,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($2.38/task, 25.1M tokens)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-claude-sonnet-5-5",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 5.5",
+          "score": 4.0,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($7.30/task, 35.6M tokens)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-gemini-4-argon",
+          "method": "Gemini CLI",
+          "model": "Gemini 4 Argon",
+          "score": 2.7,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($5.99/task, 16.9M tokens)",
+          "model_id": "gemini-4-argon",
+          "method_name": "Gemini CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-gemini-4-hydrogen",
+          "method": "Gemini CLI",
+          "model": "Gemini 4 Hydrogen",
+          "score": 1.3,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($5.62/task, 13.6M tokens)",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Gemini CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-muse-wonder-1-0",
+          "method": "Muse Code",
+          "model": "Muse Wonder 1.0",
+          "score": 1.3,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($35.05/task, 50.1M tokens)",
+          "model_id": "muse-wonder-1-0",
+          "method_name": "Muse Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-grok-4-7",
+          "method": "Grok Build",
+          "model": "Grok 4.7",
+          "score": 1.3,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($7.54/task, 7.9M tokens)",
+          "model_id": "grok-4-7",
+          "method_name": "Grok Build",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-kimi-k3-1-pro",
+          "method": "OpenCode",
+          "model": "Kimi K3.1 Pro",
+          "score": 1.3,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($4.64/task, 14.9M tokens)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "OpenCode",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-qwen-4-max",
+          "method": "OpenCode",
+          "model": "Qwen 4 Max",
+          "score": 0.0,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($3.07/task, 7.7M tokens)",
+          "model_id": "qwen4-max",
+          "method_name": "OpenCode",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-deepseek-v4-1-flash",
+          "method": "OpenCode",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 0.0,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($0.52/task, 28.5M tokens)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OpenCode",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-inkling-2-small",
+          "method": "OpenCode",
+          "model": "Inkling 2 Small",
+          "score": 0.0,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($0.62/task, 15.1M tokens)",
+          "model_id": "inkling-2-small",
+          "method_name": "OpenCode",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-claude-haiku-5-5",
+          "method": "Claude Code",
+          "model": "Claude Haiku 5.5",
+          "score": 0.0,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($1.30/task, 11.8M tokens)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-gpt-6-luna",
+          "method": "Codex",
+          "model": "GPT-6 Luna",
+          "score": 0.0,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($0.25/task, 13.7M tokens)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-inkling-2-mini",
+          "method": "OpenCode",
+          "model": "Inkling 2 Mini",
+          "score": 0.0,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($0.24/task, 12.2M tokens)",
+          "model_id": "inkling-2-mini",
+          "method_name": "OpenCode",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-beam-1-0",
+          "method": "OpenCode",
+          "model": "Beam 1.0",
+          "score": 0.0,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 (3.2M tokens)",
+          "model_id": "beam-1-0",
+          "method_name": "OpenCode",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-mistral-large-4",
+          "method": "OpenCode",
+          "model": "Mistral Large 4",
+          "score": 0.0,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 ($0.96/task, 9.7M tokens)",
+          "model_id": "mistral-large-4",
+          "method_name": "OpenCode",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass3-avalon-m1-mini",
+          "method": "OpenCode",
+          "model": "Avalon-M1-Mini",
+          "score": 0.0,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 15 (10.6M tokens)",
+          "model_id": "avalon-m1-mini",
+          "method_name": "OpenCode",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "harness-ablation-pass1-table14",
+      "primary": false,
+      "label": {
+        "zh": "表 14 辅轨 · 原生脚手架 vs OpenCode 的 Pass@1 (%)",
+        "en": "Table 14 Secondary · Own Harness vs OpenCode Pass@1 (%)"
+      },
+      "task": "Single-run pass rate (Pass@1) across 225 runs per model (223 for Muse Wonder 1.0 in OpenCode) comparing provider-native harnesses against OpenCode.",
+      "split": "All 75 tasks × 3 runs (225 runs; Table 14)",
+      "protocol_version": "arXiv:2612.15271v1 · Table 14 (Pass@1 harness comparison)",
+      "metric": {
+        "id": "cooperation-bench-pass1",
+        "family": "task-success",
+        "label": "Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 14：三款代表模型在厂商原生脚手架与 OpenCode 下的单轮 Pass@1（%，每组 225 次运行，Muse Wonder 1.0 在 OpenCode 为 223 次）。",
+        "en": "Table 14: Single-run Pass@1 (%) for three models in their provider's own harness vs. OpenCode (225 runs each; 223 for Muse Wonder 1.0 in OpenCode)."
+      },
+      "entries": [
+        {
+          "id": "cb-pass1-gpt-6-2-astra-opencode",
+          "method": "OpenCode",
+          "model": "GPT-6.2 Astra",
+          "score": 59.6,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 14 (134/225 runs)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "OpenCode",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass1-gpt-6-2-astra-codex",
+          "method": "Codex",
+          "model": "GPT-6.2 Astra",
+          "score": 57.3,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 14 (129/225 runs)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass1-claude-fable-5-2-opencode",
+          "method": "OpenCode",
+          "model": "Claude Fable 5.2",
+          "score": 53.8,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 14 (121/225 runs)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "OpenCode",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass1-claude-fable-5-2-claudecode",
+          "method": "Claude Code",
+          "model": "Claude Fable 5.2",
+          "score": 51.6,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 14 (116/225 runs)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass1-muse-wonder-own",
+          "method": "Muse Code",
+          "model": "Muse Wonder 1.0",
+          "score": 4.4,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 14 (10/225 runs)",
+          "model_id": "muse-wonder-1-0",
+          "method_name": "Muse Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-pass1-muse-wonder-opencode",
+          "method": "OpenCode",
+          "model": "Muse Wonder 1.0",
+          "score": 2.2,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15271v1",
+          "source_locator": "Table 14 (5/223 runs)",
+          "model_id": "muse-wonder-1-0",
+          "method_name": "OpenCode",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

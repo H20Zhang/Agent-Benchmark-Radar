@@ -1,0 +1,379 @@
+{
+  "benchmark_id": "goodcodebench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 GoodCodeBench 原文表 2（arXiv:2612.07307v4，91 仓 13 语言 100 项真实 PR 可维护性评审任务，13 款模型统一在 mini-swe-agent 最高推理努力与离线 Docker 沙箱下共 1,300 次运行）：主轨道为 Gate 1 编译测试通过且获三家族参考引导评审团（GPT-6 Astra / Claude Fable 5.2 / Gemini 4 Carbon）3/3 一致通过的 Resolved (%)；辅轨为 Gate 1 绿测试通过率 (%)，直接量化绿测试陷阱。",
+    "en": "Extracted verbatim from GoodCodeBench Table 2 (arXiv:2612.07307v4, 100 real PR maintainability tasks across 91 repos and 13 languages; 13 models run in unified offline mini-swe-agent containers at highest reasoning effort, 1,300 rollouts). Primary track records unanimous 3/3 three-family judge approval among Gate 1 passes (Resolved %); secondary track records Gate 1 build/test pass rate (%) to expose the Green-Test Trap."
+  },
+  "tracks": [
+    {
+      "track_id": "goodcodebench-100-resolved-table2",
+      "primary": true,
+      "label": {
+        "zh": "主表 2 · 三家族一致通过解决率 Resolved (%)",
+        "en": "Main Table 2 · Unanimous 3-Judge Maintainability Resolved (%)"
+      },
+      "task": "Resolve 100 real-world Pass-to-Pass pull-request maintainability review comments across 91 OSS repos (13 languages) while keeping builds and existing tests green and passing unanimous 3-family reference-guided review.",
+      "split": "Full 100 PR maintainability tasks (Table 2, N=100)",
+      "protocol_version": "arXiv:2612.07307v4 · Table 2 (mini-swe-agent offline, 3/3 judge consensus)",
+      "metric": {
+        "id": "resolved-rate",
+        "family": "pass-rate",
+        "label": "Resolved (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2（arXiv:2612.07307v4，N=100，计数即百分比）：13 款闭源与开源模型在统一 mini-swe-agent 与离线无网 Docker（最多 200 步）下评测，统计 Gate 1 绿测通过率、三家族裁判团（GPT-6 Astra、Claude Fable 5.2、Gemini 4 Carbon）3/3 一致通过率 Resolved (%)、绿测转化率及去同家族裁判分数 LOFO。",
+        "en": "Table 2 (arXiv:2612.07307v4, N=100, counts equal percentages): 13 proprietary and open-weight models evaluated in uniform offline mini-swe-agent Docker containers (200-step cap), reporting Gate 1 build/test pass rate, unanimous 3/3 judge Resolved (%), Res./Gate 1 conversion, and leave-one-family-out (LOFO) scores."
+      },
+      "entries": [
+        {
+          "id": "gcb-res-claude-fable-5-2",
+          "method": "mini-swe-agent + Claude Fable 5.2",
+          "model": "Claude Fable 5.2",
+          "score": 72.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Resolved 72/100, Gate 1 98/100, LOFO 72)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-res-gpt-6-1-terra",
+          "method": "mini-swe-agent + GPT-6.1 Terra",
+          "model": "GPT-6.1 Terra",
+          "score": 71.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Resolved 71/100, Gate 1 98/100, LOFO 82)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-res-gpt-6-astra",
+          "method": "mini-swe-agent + GPT-6 Astra",
+          "model": "GPT-6 Astra",
+          "score": 70.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Resolved 70/100, Gate 1 97/100, LOFO 84)",
+          "model_id": "gpt-6-astra",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-res-gpt-6-1-sol",
+          "method": "mini-swe-agent + GPT-6.1 Sol",
+          "model": "GPT-6.1 Sol",
+          "score": 69.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Resolved 69/100, Gate 1 97/100, LOFO 84)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-res-grok-4-7",
+          "method": "mini-swe-agent + Grok-4.7",
+          "model": "Grok-4.7",
+          "score": 49.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Resolved 49/100, Gate 1 94/100, LOFO 49)",
+          "model_id": "grok-4-7",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-res-gemini-4-carbon",
+          "method": "mini-swe-agent + Gemini 4 Carbon",
+          "model": "Gemini 4 Carbon",
+          "score": 46.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Resolved 46/100, Gate 1 96/100, LOFO 46)",
+          "model_id": "gemini-4-carbon",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-res-gpt-6-luna",
+          "method": "mini-swe-agent + GPT-6 Luna",
+          "model": "GPT-6 Luna",
+          "score": 40.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Resolved 40/100, Gate 1 96/100, LOFO 61)",
+          "model_id": "gpt-6-luna",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-res-kimi-k3",
+          "method": "mini-swe-agent + Kimi-K3",
+          "model": "Kimi-K3",
+          "score": 38.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Resolved 38/100, Gate 1 93/100, LOFO 38)",
+          "model_id": "kimi-k3",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-res-glm-5-3",
+          "method": "mini-swe-agent + GLM-5.3",
+          "model": "GLM-5.3",
+          "score": 33.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Resolved 33/100, Gate 1 78/100, LOFO 33)",
+          "model_id": "glm-5-3",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-res-deepseek-v4-1-flash",
+          "method": "mini-swe-agent + DeepSeek-V4.1-Flash-1017",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 28.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Resolved 28/100, Gate 1 96/100, LOFO 28)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-res-gemini-3-8-flash",
+          "method": "mini-swe-agent + Gemini 3.8 Flash",
+          "model": "Gemini 3.8 Flash",
+          "score": 26.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Resolved 26/100, Gate 1 97/100, LOFO 27)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-res-qwen3-8-27b",
+          "method": "mini-swe-agent + Qwen3.8-27B",
+          "model": "Qwen3.8-27B",
+          "score": 24.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Resolved 24/100, Gate 1 75/100, LOFO 24)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-res-gemma-4-31b",
+          "method": "mini-swe-agent + Gemma-4-31B-IT",
+          "model": "Gemma-4-31B-IT",
+          "score": 4.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Resolved 4/100, Gate 1 57/100, LOFO 4)",
+          "model_id": "gemma-4-31b",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "goodcodebench-100-gate1-table2",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · Gate 1 绿测试通过率 (%)",
+        "en": "Table 2 Secondary · Gate 1 Build & Existing-Tests Pass Rate (%)"
+      },
+      "task": "Share of 100 tasks where patches compile offline, respect file scope, and keep existing repository tests passing without meeting Gate 2 maintainability approval.",
+      "split": "Full 100 PR maintainability tasks (Table 2, Gate 1)",
+      "protocol_version": "arXiv:2612.07307v4 · Table 2 (Gate 1)",
+      "metric": {
+        "id": "gate1-pass-rate",
+        "family": "pass-rate",
+        "label": "Gate 1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "gcb-g1-claude-fable-5-2",
+          "method": "mini-swe-agent + Claude Fable 5.2",
+          "model": "Claude Fable 5.2",
+          "score": 98.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Gate 1 98/100, Res./Gate 1 73.5%)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-g1-gpt-6-1-terra",
+          "method": "mini-swe-agent + GPT-6.1 Terra",
+          "model": "GPT-6.1 Terra",
+          "score": 98.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Gate 1 98/100, Res./Gate 1 72.4%)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-g1-gemini-3-8-flash",
+          "method": "mini-swe-agent + Gemini 3.8 Flash",
+          "model": "Gemini 3.8 Flash",
+          "score": 97.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Gate 1 97/100, Res./Gate 1 26.8%)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-g1-gpt-6-1-sol",
+          "method": "mini-swe-agent + GPT-6.1 Sol",
+          "model": "GPT-6.1 Sol",
+          "score": 97.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Gate 1 97/100, Res./Gate 1 71.1%)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-g1-gpt-6-astra",
+          "method": "mini-swe-agent + GPT-6 Astra",
+          "model": "GPT-6 Astra",
+          "score": 97.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Gate 1 97/100, Res./Gate 1 72.2%)",
+          "model_id": "gpt-6-astra",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-g1-deepseek-v4-1-flash",
+          "method": "mini-swe-agent + DeepSeek-V4.1-Flash-1017",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 96.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Gate 1 96/100, Res./Gate 1 29.2%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-g1-gemini-4-carbon",
+          "method": "mini-swe-agent + Gemini 4 Carbon",
+          "model": "Gemini 4 Carbon",
+          "score": 96.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Gate 1 96/100, Res./Gate 1 47.9%)",
+          "model_id": "gemini-4-carbon",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-g1-gpt-6-luna",
+          "method": "mini-swe-agent + GPT-6 Luna",
+          "model": "GPT-6 Luna",
+          "score": 96.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Gate 1 96/100, Res./Gate 1 41.7%)",
+          "model_id": "gpt-6-luna",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-g1-grok-4-7",
+          "method": "mini-swe-agent + Grok-4.7",
+          "model": "Grok-4.7",
+          "score": 94.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Gate 1 94/100, Res./Gate 1 52.1%)",
+          "model_id": "grok-4-7",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-g1-kimi-k3",
+          "method": "mini-swe-agent + Kimi-K3",
+          "model": "Kimi-K3",
+          "score": 93.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Gate 1 93/100, Res./Gate 1 40.9%)",
+          "model_id": "kimi-k3",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-g1-glm-5-3",
+          "method": "mini-swe-agent + GLM-5.3",
+          "model": "GLM-5.3",
+          "score": 78.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Gate 1 78/100, Res./Gate 1 42.3%)",
+          "model_id": "glm-5-3",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-g1-qwen3-8-27b",
+          "method": "mini-swe-agent + Qwen3.8-27B",
+          "model": "Qwen3.8-27B",
+          "score": 75.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Gate 1 75/100, Res./Gate 1 32.0%)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gcb-g1-gemma-4-31b",
+          "method": "mini-swe-agent + Gemma-4-31B-IT",
+          "model": "Gemma-4-31B-IT",
+          "score": 57.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07307v4",
+          "source_locator": "Table 2 (Gate 1 57/100, Res./Gate 1 7.0%)",
+          "model_id": "gemma-4-31b",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

@@ -18,7 +18,7 @@
 | **Core Focus** | Benchmarks Main-Agent Delegation and Sub-Agent Execution (MAD-SAE) on 166 tasks from Toolathlon-Gym across eight MCP-intensive work domains (89 delegation-needed, 77 no-need) with golden delegation priors in a controlled Kimi-Code harness, scoring delegation appropriateness and net performance/efficiency/cost utility over Single-Agent via the MSQ index. |
 | **Evaluation Facets** | `MCP and multi-tool orchestration` · `Enterprise workflows and CRM` · `Workplace automation` · `Multi-step API composition` · `Databases and tables` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `LLM judge` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.22869v1) · [💻 Code](https://github.com/LINs-lab/MS-Eval) · [📊 Results JSON](../data/results/ms-eval.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/54a99df071dfd2b6880e3ed75d6c3c578283d54d) |
-| **Related Benchmarks** | [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [FrontierCowork](frontiercowork.en.md) · [TheAgentCompany](theagentcompany.en.md) · [EnterpriseSim](enterprisesim.en.md) |
+| **Related Benchmarks** | [SmartGridBench](smartgridbench.en.md) · [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [Context2Agent Bench](context2agent-bench.en.md) · [FrontierCowork](frontiercowork.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

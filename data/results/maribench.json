@@ -1,0 +1,467 @@
+{
+  "benchmark_id": "maribench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 MariBench 原文表 2（380 案真实 AIS 流运营监测任务，17 模型中 16 款在 L2 实际调用工具）：主轨道记录 Level 2 严格运营判断总准确率（%），辅轨记录 Level 1 原始数据工具落地准确率（%）；Claude-haiku-4-5 在 L2 无工具调用未计入主轨（L1 为 66%）。",
+    "en": "Extracted from MariBench Table 2 (380 real-world raw AIS operational monitoring cases; 16 of 17 models invoked tools at L2): primary track records Level 2 strict judgment accuracy (%) and secondary track records Level 1 grounding accuracy (%); Claude-haiku-4-5 (66% L1, zero L2 tool calls) appears only in L1."
+  },
+  "tracks": [
+    {
+      "track_id": "l2-strict-judgment-accuracy-table2",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · Level 2 严格运营判断准确率 (%)",
+        "en": "Table 2 Primary · Level 2 Strict Operational Judgment Accuracy (%)"
+      },
+      "task": "Distinguishing genuine maritime anomalies, ETA states, and vessel trajectories from benign AIS artifacts via 9 callable raw-data tools.",
+      "split": "All 380 cases across 3 task families / 17 subtypes (Level 2; Table 2)",
+      "protocol_version": "arXiv:2612.12986v1 · Table 2 (9 AIS tools, strict structured label match)",
+      "metric": {
+        "id": "l2-strict-accuracy",
+        "family": "accuracy",
+        "label": "L2 Strict Judgment Accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：MariBench 380 案（异常诊断 168、ETA 推理 112、轨迹理解 100）上 16 款调用工具模型的 L2 严格运营判断准确率（%）。",
+        "en": "Table 2: Level 2 strict operational judgment accuracy (%) across 380 MariBench AIS cases for all 16 tool-using models."
+      },
+      "entries": [
+        {
+          "id": "maribench-l2-glm-5-2",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "GLM-5.2",
+          "score": 62.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "glm-5-2",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l2-qwen3-7-max",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Qwen3.7-max",
+          "score": 62.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "qwen3-7-max",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l2-qwen3-7-plus",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Qwen3.7-plus",
+          "score": 61.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "qwen3-7-plus",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l2-claude-opus-4-8",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Claude-opus-4-8",
+          "score": 60.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-opus-4-8",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l2-kimi-k2-6",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Kimi-k2.6",
+          "score": 59.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "kimi-k2-6",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l2-gpt-5-5",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "GPT-5.5",
+          "score": 58.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-5-5",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l2-gpt-5-mini",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "GPT-5-mini",
+          "score": 57.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-5-mini",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l2-claude-sonnet-4-6",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Claude-sonnet-4-6",
+          "score": 57.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l2-deepseek-v4-pro",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "DeepSeek-v4-pro",
+          "score": 57.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l2-gpt-5-4",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "GPT-5.4",
+          "score": 56.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-5-4",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l2-gpt-5-4-mini",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "GPT-5.4-mini",
+          "score": 56.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l2-gemini-2-5-flash",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Gemini-2.5-flash",
+          "score": 56.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l2-gpt-5-4-nano",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "GPT-5.4-nano",
+          "score": 55.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-5-4-nano",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l2-gemini-2-5-pro",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Gemini-2.5-pro",
+          "score": 54.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l2-grok-4-3",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Grok-4.3",
+          "score": 51.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "grok-4-3",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l2-mistral-large-3",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Mistral-large-3",
+          "score": 45.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "mistral-large-3",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "l1-grounding-accuracy-table2",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · Level 1 原始 AIS 工具落地准确率 (%)",
+        "en": "Table 2 Secondary · Level 1 Raw AIS Grounding Accuracy (%)"
+      },
+      "task": "Accurately reading and grounding raw vessel AIS metrics via callable tools (380 cases).",
+      "split": "All 380 cases (Level 1; Table 2)",
+      "protocol_version": "arXiv:2612.12986v1 · Table 2 (Level 1 Grounding)",
+      "metric": {
+        "id": "l1-grounding",
+        "family": "grounding-accuracy",
+        "label": "L1 Grounding Accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：MariBench 380 案上全部 17 款模型的 Level 1 原始 AIS 证据落地准确率（%）。",
+        "en": "Table 2: Level 1 raw AIS evidence grounding accuracy (%) across all 17 models on 380 MariBench cases."
+      },
+      "entries": [
+        {
+          "id": "maribench-l1-glm-5-2",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "GLM-5.2",
+          "score": 99.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "glm-5-2",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-qwen3-7-max",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Qwen3.7-max",
+          "score": 98.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "qwen3-7-max",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-qwen3-7-plus",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Qwen3.7-plus",
+          "score": 100.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "qwen3-7-plus",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-claude-opus-4-8",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Claude-opus-4-8",
+          "score": 100.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-opus-4-8",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-kimi-k2-6",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Kimi-k2.6",
+          "score": 100.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "kimi-k2-6",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-gpt-5-5",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "GPT-5.5",
+          "score": 100.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-5-5",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-gpt-5-mini",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "GPT-5-mini",
+          "score": 99.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-5-mini",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-claude-sonnet-4-6",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Claude-sonnet-4-6",
+          "score": 97.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-deepseek-v4-pro",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "DeepSeek-v4-pro",
+          "score": 94.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-gpt-5-4",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "GPT-5.4",
+          "score": 90.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-5-4",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-gpt-5-4-mini",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "GPT-5.4-mini",
+          "score": 90.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-gemini-2-5-flash",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Gemini-2.5-flash",
+          "score": 92.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-gpt-5-4-nano",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "GPT-5.4-nano",
+          "score": 88.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-5-4-nano",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-gemini-2-5-pro",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Gemini-2.5-pro",
+          "score": 96.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-grok-4-3",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Grok-4.3",
+          "score": 88.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "grok-4-3",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-mistral-large-3",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Mistral-large-3",
+          "score": 79.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "mistral-large-3",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "maribench-l1-claude-haiku-4-5",
+          "method": "MariBench 9-Tool AIS Agent",
+          "model": "Claude-haiku-4-5",
+          "score": 66.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12986v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "MariBench 9-Tool AIS Agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

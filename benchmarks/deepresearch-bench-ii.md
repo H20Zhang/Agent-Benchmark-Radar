@@ -28,7 +28,7 @@
   <img alt="DeepResearch Bench II 主轨道成绩对比图（DRB-II Total Score (%)）" src="../assets/charts/deepresearch-bench-ii-light.svg" width="100%" />
 </picture>
 
-<sub>DRB-II Total Score (%) · 33 条已记录结果 · 4 个骨干模型 · 已记录最佳：68.77%（TerseMind DeepResearch） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/deepresearch-bench-ii.json)</sub>
+<sub>DRB-II Total Score (%) · 34 条已记录结果 · 4 个骨干模型 · 已记录最佳：68.85%（Infini-AI DeepResearch (2026-12-09 update) / Infini-AI DeepResearch） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/deepresearch-bench-ii.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

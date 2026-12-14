@@ -18,7 +18,7 @@
 | **核心考察** | 在 1,019 道双专家复核的地球观测因果测试题与 5 颗卫星传感器实时影像档案上，以脱敏时空工具接口和确定性时空定位指标（vIoP）评测行星级多模态搜索智能体。 |
 | **评测维度** | `推理密集检索` · `迭代式搜索` · `多模态检索` · `多模态与 GUI` · `多源与异构数据` · `回答质量` · `检索质量` · `效率与成本` · `确定性指标` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2612.03873v1) · [💻 代码](https://github.com/insait-institute/GeoSeek-interface) · [📊 结构化结果 JSON](../data/results/geoseek.json) · [📚 引用 0](https://www.semanticscholar.org/paper/90749c76eeaa4a37662ca5ce730a57bd81f1e8ba) |
-| **相关评测** | [MC-Search](mc-search.md) · [MERRIN](merrin.md) · [CruxSearch](cruxsearch.md) · [InSite-Bench](insite-bench.md) |
+| **相关评测** | [MC-Search](mc-search.md) · [MERRIN](merrin.md) · [CruxSearch](cruxsearch.md) · [MI-MMSearch](mi-mmsearch.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

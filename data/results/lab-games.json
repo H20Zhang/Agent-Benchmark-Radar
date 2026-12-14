@@ -1,0 +1,331 @@
+{
+  "benchmark_id": "lab-games",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 Lab-Games 原文表 3（11 款原生 CLI 编程智能体 × 6 大隐藏机制环境，每格 3 次重复，1 小时/200 回合，统一 high 推理强度）：主轨道遵循原文聚合约定记录跨 6 环境平均名次 Mean Rank（1–11，越低越好），辅轨补充最具区分度的 Boss Rush 机制理解分 U（-1 至 1，最高仅 0.30）与 Prospect 归一化测试分（最高 72/100）。",
+    "en": "Extracted from Lab-Games Table 3 (11 native-CLI coding agents x 6 hidden-mechanism environments, 3 replicates/cell, 1h / 200 episodes, uniform high effort): primary track follows the paper's headline cross-environment Mean Rank (1–11, lower is better), with secondary tracks for Boss Rush Understanding Score U (best 0.30) and Prospect test score (best 72)."
+  },
+  "tracks": [
+    {
+      "track_id": "mean-rank-6-envs-table3",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 6 环境跨任务平均名次 Mean Rank (1–11，越低越好)",
+        "en": "Table 3 Primary · Mean Rank Across 6 Environments (1–11, lower is better)"
+      },
+      "task": "Autonomous experimental discovery and policy synthesis across 6 deterministic hidden-mechanism environments.",
+      "split": "6 environments x 100 held-out test seeds x 3 replicates (Table 3)",
+      "protocol_version": "arXiv:2612.09581v1 · Table 3 (1h, 200 episodes, uniform high effort, native CLIs)",
+      "metric": {
+        "id": "mean-rank",
+        "family": "ranking",
+        "label": "Mean Rank",
+        "unit": "rank",
+        "direction": "lower",
+        "range": [
+          1,
+          11
+        ]
+      },
+      "conditions": {
+        "zh": "表3：Lab-Games v1.0 6 大环境（每格 3 次重复，1 小时/200 回合，统一 high 强度）上 11 款原生 CLI 编程智能体的跨环境平均名次（越低越好）。",
+        "en": "Table 3: Mean rank across all 6 Lab-Games v1.0 environments (3 replicates/cell, 1h, 200 episodes, uniform high effort) for 11 native-CLI coding agents (lower is better)."
+      },
+      "entries": [
+        {
+          "id": "lab-games-rank-gpt-6-2-astra",
+          "method": "Codex CLI (high)",
+          "model": "gpt-6.2-astra",
+          "score": 1.0,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-rank-gpt-6-2-sol",
+          "method": "Codex CLI (high)",
+          "model": "gpt-6.2-sol",
+          "score": 2.33,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-rank-gemini-4-neon",
+          "method": "Antigravity CLI (high)",
+          "model": "gemini-4-neon",
+          "score": 3.17,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-4-neon",
+          "method_name": "Antigravity CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-rank-claude-fable-5-2",
+          "method": "Claude Code (high)",
+          "model": "claude-fable-5-2",
+          "score": 3.83,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-rank-gemini-4-hydrogen",
+          "method": "Antigravity CLI (high)",
+          "model": "gemini-4-hydrogen",
+          "score": 5.83,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Antigravity CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-rank-claude-opus-5-5",
+          "method": "Claude Code (high)",
+          "model": "claude-opus-5-5",
+          "score": 6.33,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-rank-claude-sonnet-5-5",
+          "method": "Claude Code (high)",
+          "model": "claude-sonnet-5-5",
+          "score": 6.5,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Claude Code (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-rank-gpt-6-sol",
+          "method": "Codex CLI (high)",
+          "model": "gpt-6-sol",
+          "score": 7.17,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-sol",
+          "method_name": "Codex CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-rank-deepseek-v4-1-flash",
+          "method": "DSH (high)",
+          "model": "deepseek-flash",
+          "score": 9.17,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "deepseek-flash",
+          "method_name": "DSH (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-rank-deepseek-v4-pro",
+          "method": "DSH (high)",
+          "model": "deepseek-v4-pro",
+          "score": 9.83,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "DSH (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-rank-gpt-5-6-terra",
+          "method": "Codex CLI (high)",
+          "model": "gpt-5.6-terra",
+          "score": 10.83,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Codex CLI (high)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "boss-rush-understanding-table3",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · Boss Rush (43 机制) 机制理解分 U",
+        "en": "Table 3 Secondary · Boss Rush (43 Mechanisms) Understanding Score U"
+      },
+      "task": "Counterfactual mechanism prediction accuracy (Understanding Score U) on the 43-mechanism Boss Rush environment.",
+      "split": "Boss Rush held-out counterfactual queries (3 replicates; Table 3)",
+      "protocol_version": "arXiv:2612.09581v1 · Table 3 (Boss Rush Understanding U)",
+      "metric": {
+        "id": "understanding-u",
+        "family": "score",
+        "label": "Understanding Score U",
+        "unit": "0-1",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "表3：Lab-Games Boss Rush 环境（43 项隐藏机制）上 model.py 的三重复均值机制理解分 U。",
+        "en": "Table 3: Three-replicate mean Understanding Score U of model.py on the 43-mechanism Boss Rush environment."
+      },
+      "entries": [
+        {
+          "id": "lab-games-boss-u-gpt-6-2-astra",
+          "method": "Codex CLI (high)",
+          "model": "gpt-6.2-astra",
+          "score": 0.3,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-boss-u-gpt-6-2-sol",
+          "method": "Codex CLI (high)",
+          "model": "gpt-6.2-sol",
+          "score": 0.26,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-boss-u-gemini-4-neon",
+          "method": "Antigravity CLI (high)",
+          "model": "gemini-4-neon",
+          "score": 0.11,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-4-neon",
+          "method_name": "Antigravity CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-boss-u-claude-fable-5-2",
+          "method": "Claude Code (high)",
+          "model": "claude-fable-5-2",
+          "score": -0.04,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-boss-u-gemini-4-hydrogen",
+          "method": "Antigravity CLI (high)",
+          "model": "gemini-4-hydrogen",
+          "score": -0.04,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Antigravity CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-boss-u-claude-opus-5-5",
+          "method": "Claude Code (high)",
+          "model": "claude-opus-5-5",
+          "score": -0.04,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-boss-u-claude-sonnet-5-5",
+          "method": "Claude Code (high)",
+          "model": "claude-sonnet-5-5",
+          "score": -0.13,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Claude Code (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-boss-u-gpt-6-sol",
+          "method": "Codex CLI (high)",
+          "model": "gpt-6-sol",
+          "score": 0.0,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-sol",
+          "method_name": "Codex CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-boss-u-deepseek-v4-1-flash",
+          "method": "DSH (high)",
+          "model": "deepseek-flash",
+          "score": -0.13,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "deepseek-flash",
+          "method_name": "DSH (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-boss-u-deepseek-v4-pro",
+          "method": "DSH (high)",
+          "model": "deepseek-v4-pro",
+          "score": -0.15,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "DSH (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-games-boss-u-gpt-5-6-terra",
+          "method": "Codex CLI (high)",
+          "model": "gpt-5.6-terra",
+          "score": -0.14,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09581v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Codex CLI (high)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

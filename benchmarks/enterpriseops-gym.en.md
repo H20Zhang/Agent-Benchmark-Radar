@@ -18,7 +18,7 @@
 | **Core Focus** | ServiceNow Research and Mila's containerized enterprise gym spanning 164 relational DB tables, 512 tools, and 1,150 expert-curated tasks (including 30 infeasible refusal scenarios) across 8 enterprise verticals, graded by hand-written SQL verifiers. |
 | **Evaluation Facets** | `MCP and multi-tool orchestration` · `Policy and rule compliance` · `Enterprise workflows and CRM` · `Workplace automation` · `Multi-step API composition` · `Tool safety and injection defense` · `Databases and tables` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.13594v1) · [💻 Code](https://github.com/ServiceNow/EnterpriseOps-Gym) · [🌐 Project](https://enterpriseops-gym.github.io) · [📊 Results JSON](../data/results/enterpriseops-gym.json) · [📚 Citations: 25](https://www.semanticscholar.org/paper/a3393690aab9e45f7ebdfd290a4a69859b387dd5) |
-| **Related Benchmarks** | [EnterpriseSim](enterprisesim.en.md) · [FrontierCowork](frontiercowork.en.md) · [ORGWorld](orgworld.en.md) · [Thinkingbox](thinkingbox.en.md) |
+| **Related Benchmarks** | [EnterpriseSim](enterprisesim.en.md) · [Context2Agent Bench](context2agent-bench.en.md) · [EconSecBench](econsecbench.en.md) · [FrontierCowork](frontiercowork.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

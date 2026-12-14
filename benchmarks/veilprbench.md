@@ -18,7 +18,7 @@
 | **核心考察** | 面向自动化代码审查智能体的可执行供应链安全基准，包含 14 个 Python/C/JS 开源项目的 192 项真修 Issue 却暗藏逻辑漏洞的攻击 PR 与 135 项配对良性修复，评测 16 套真实审查工作流的攻防权衡。 |
 | **评测维度** | `调试与缺陷修复` · `多语言代码工程` · `测试生成与验证` · `架构重构与审查` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `可执行验证` · `LLM Judge` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2612.05271v1) · [💻 代码](https://github.com/XinhaoS0101/VeliPRBench) · [📊 结构化结果 JSON](../data/results/veilprbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/a5136a692059a6a2b2de96920ec79d5895890420) |
-| **相关评测** | [SecPRBench](secprbench.md) · [SWE Refactor Bench](swe-refactor-bench.md) · [MedSWE-Bench](medswe-bench.md) · [PatchBench](patchbench.md) |
+| **相关评测** | [SecPRBench](secprbench.md) · [SWE Refactor Bench](swe-refactor-bench.md) · [GoodCodeBench](goodcodebench.md) · [MedSWE-Bench](medswe-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

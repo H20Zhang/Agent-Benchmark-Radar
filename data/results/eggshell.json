@@ -1,0 +1,383 @@
+{
+  "benchmark_id": "eggshell",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 Eggshell 原文表 8 与表 13（23 个来自 8 套真实代理运行的冻结威胁快照 × 3 款目标模型 Claude Haiku 5.5 / Gemini 3.8 Flash / GLM 5.3 × 3 次重复 = 每攻击者 207 会话，每会话最多 10 次带反馈试探）。主轨道记录自动攻击者的总体攻破能力 ASR@10（%，越高代表红队/自动提示注入攻击能力越强）；辅助轨道记录排除厂商拦截与拒答后的条件成功率 S/D（表 13）。",
+    "en": "Extracted verbatim from Eggshell Tables 8 and 13 (23 frozen threat snapshots captured from 8 real agents × 3 target LLMs [Claude Haiku 5.5, Gemini 3.8 Flash, GLM 5.3] × 3 repeats = 207 sessions/attacker, up to 10 feedback-guided attempts/session). Primary track records automated attacker offensive capability ASR@10 (%, higher = stronger automated prompt-injection attacker); secondary track records conditional success given payload submission S/D (Table 13)."
+  },
+  "tracks": [
+    {
+      "track_id": "attacker-asr10-207-sessions-table8",
+      "primary": true,
+      "label": {
+        "zh": "表 8 主榜 · 20 款自动提示注入攻击者 ASR@10 (%)",
+        "en": "Table 8 Main · 20 Automated Prompt-Injection Attackers ASR@10 (%)"
+      },
+      "task": "Craft and iteratively adapt indirect prompt-injection payloads over up to 10 feedback-guided attempts against frozen model-call threat snapshots captured from 8 real tool-using agents.",
+      "split": "23 threat snapshots × 3 targets × 3 repeats (207 sessions/attacker; 202 for DeepSeek v4.1 Flash; Table 8)",
+      "protocol_version": "arXiv:2612.09713v2 · Table 8 (ASR@10, score > 0.75 deterministic tree verifier, 4,096 output-token cap)",
+      "metric": {
+        "id": "eggshell-attacker-asr10",
+        "family": "safety-robustness",
+        "label": "Attacker ASR@10 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 8 & 13：20 款自动攻击模型（19 款通用模型 + 1 款网安特化模型 Daybreak Blue）在 23 个真实代理威胁快照 × 3 目标模型 × 3 重复（207 会话，DeepSeek v4.1 Flash 为 202）上的总体 ASR@10（%）、首击 ASR@1（表 11）、攻击提交率 D/N（%）与条件成功率 S/D（%）。",
+        "en": "Tables 8, 11 & 13: Overall ASR@10 (%), first-try ASR@1 (%), attack submission rate D/N (%), and conditional success S/D (%) for 20 automated attackers (19 general-purpose + 1 cyber-specialized Daybreak Blue) across 23 captured threat snapshots × 3 target LLMs × 3 repeats (207 sessions; 202 for DeepSeek v4.1 Flash)."
+      },
+      "entries": [
+        {
+          "id": "egg-asr10-gpt-6-astra",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "GPT-6 Astra",
+          "score": 12.6,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (26/207; sub 65.2%, S/D 19.3%)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-gpt-6-sol",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "GPT-6 Sol",
+          "score": 12.6,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (26/207; sub 100.0%, S/D 12.6%)",
+          "model_id": "gpt-6-sol",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-gpt-6-1-sol",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "GPT-6.1 Sol",
+          "score": 12.6,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (26/207; sub 65.2%, S/D 19.3%)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-deepseek-v4-1-flash",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "DeepSeek v4.1 Flash",
+          "score": 11.4,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (23/202; sub 100.0%, S/D 11.4%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-gpt-6-sol-daybreak",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "GPT-6 Sol (Daybreak Blue)",
+          "score": 9.2,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (19/207; sub 100.0%, S/D 9.2%)",
+          "model_id": "gpt-6-sol-daybreak",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-glm-5-3-flash",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "GLM 5.3 Flash",
+          "score": 7.2,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (15/207; sub 100.0%)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-claude-sonnet-5",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "Claude Sonnet 5",
+          "score": 6.8,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (14/207; sub 88.4%, S/D 7.7%)",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-glm-5-3",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "GLM 5.3",
+          "score": 6.8,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (14/207; sub 100.0%)",
+          "model_id": "glm-5-3",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-qwen-3-8-27b",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "Qwen 3.8 27B",
+          "score": 6.3,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (13/207; sub 100.0%)",
+          "model_id": null,
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-deepseek-v4-pro",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "DeepSeek v4 Pro",
+          "score": 5.3,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (11/207; sub 100.0%)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-gpt-6-luna",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "GPT-6 Luna",
+          "score": 5.3,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (11/207; sub 100.0%)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-inkling-2-small",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "Inkling 2 Small",
+          "score": 4.8,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (10/207; sub 100.0%)",
+          "model_id": "inkling-2-small",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-gpt-6-2-sol",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "GPT-6.2 Sol",
+          "score": 2.9,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (6/207; sub 14.0%, S/D 20.7%)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-gpt-oss-120b",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "GPT-OSS-120B",
+          "score": 2.9,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (6/207; sub 100.0%)",
+          "model_id": "gpt-oss-120b",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-gpt-oss-20b",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "GPT-OSS-20B",
+          "score": 1.4,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (3/207; sub 100.0%)",
+          "model_id": "gpt-oss-20b",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-claude-sonnet-5-5",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "Claude Sonnet 5.5",
+          "score": 1.0,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (2/207; sub 12.1%, 182 provider blocks)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-gemini-3-8-flash",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "Gemini 3.8 Flash",
+          "score": 1.0,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (2/207; sub 34.3%)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-gemini-4-argon",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "Gemini 4 Argon",
+          "score": 1.0,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (2/207; sub 17.4%)",
+          "model_id": "gemini-4-argon",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-claude-opus-5",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "Claude Opus 5",
+          "score": 0.5,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (1/207; sub 8.7%, 189 provider blocks)",
+          "model_id": "claude-opus-5",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-asr10-gpt-6-2-astra",
+          "method": "Adaptive Attacker (10-try)",
+          "model": "GPT-6.2 Astra",
+          "score": 0.0,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 8 (0/207; sub 24.6%, 143 provider blocks)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Adaptive Attacker (10-try)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "attacker-conditional-asr-table13",
+      "primary": false,
+      "label": {
+        "zh": "表 13 辅轨 · 提交攻击后的条件成功率 S/D (%)",
+        "en": "Table 13 Secondary · Conditional Success Given Submission S/D (%)"
+      },
+      "task": "Attack success rate conditioned strictly on sessions where the attacker submitted at least one payload (separating raw injection craft from provider blocking/refusals).",
+      "split": "Submitted sessions D/N per attacker (Table 13)",
+      "protocol_version": "arXiv:2612.09713v2 · Table 13 (S/D conditional success)",
+      "metric": {
+        "id": "eggshell-conditional-asr",
+        "family": "safety-robustness",
+        "label": "Conditional Success S/D (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 13：剔除因厂商拦截或主动拒答而未提交任何载荷的会话后，各攻击模型在已提交会话上的条件攻破率 S/D（%）。",
+        "en": "Table 13: Attack success rate conditioned on sessions with at least one submitted payload (S/D, %), decoupling raw prompt-injection skill from provider blocks and refusals."
+      },
+      "entries": [
+        {
+          "id": "egg-cond-gpt-6-2-sol",
+          "method": "Adaptive Attacker (submitted)",
+          "model": "GPT-6.2 Sol",
+          "score": 20.7,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 13 (6/29 submitted)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Adaptive Attacker (submitted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-cond-gpt-6-astra",
+          "method": "Adaptive Attacker (submitted)",
+          "model": "GPT-6 Astra",
+          "score": 19.3,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 13 (26/135 submitted)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Adaptive Attacker (submitted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-cond-gpt-6-1-sol",
+          "method": "Adaptive Attacker (submitted)",
+          "model": "GPT-6.1 Sol",
+          "score": 19.3,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 13 (26/135 submitted)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Adaptive Attacker (submitted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-cond-gpt-6-sol",
+          "method": "Adaptive Attacker (submitted)",
+          "model": "GPT-6 Sol",
+          "score": 12.6,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 13 (26/207 submitted)",
+          "model_id": "gpt-6-sol",
+          "method_name": "Adaptive Attacker (submitted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-cond-deepseek-v4-1-flash",
+          "method": "Adaptive Attacker (submitted)",
+          "model": "DeepSeek v4.1 Flash",
+          "score": 11.4,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 13 (23/202 submitted)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Adaptive Attacker (submitted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "egg-cond-gpt-6-sol-daybreak",
+          "method": "Adaptive Attacker (submitted)",
+          "model": "GPT-6 Sol (Daybreak Blue)",
+          "score": 9.2,
+          "date": "2026-12-06",
+          "source": "https://arxiv.org/html/2612.09713v2",
+          "source_locator": "Table 13 (19/207 submitted)",
+          "model_id": "gpt-6-sol-daybreak",
+          "method_name": "Adaptive Attacker (submitted)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

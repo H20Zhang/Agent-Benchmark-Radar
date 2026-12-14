@@ -18,7 +18,7 @@
 | **Core Focus** | Evaluates literature-searching LLM agents on 65 post-cutoff clinical PICO questions from 50 July–October 2026 Cochrane systematic reviews over live PubMed/Europe PMC under Open and date-clamped Clean-room conditions with GRADE certainty calibration and deterministic fabricated-citation penalties. |
 | **Evaluation Facets** | `Iterative agentic search` · `Live and evolving corpora` · `Reliability and robustness` · `Documents and corpora` · `Web and live search` · `Answer quality` · `Retrieval quality` · `Robustness and safety` · `Deterministic metric` · `LLM judge` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.37125v1) · [💻 Code](https://github.com/agumus/EvidenceAgentBench) · [📦 Data](https://doi.org/10.5281/zenodo.24375031) · [📊 Results JSON](../data/results/evidenceagentbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/ef2c41151e02434137d67ad173cde5fa98b2d852) |
-| **Related Benchmarks** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [MERRIN](merrin.en.md) · [UniCoRn](unicorn.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) |
+| **Related Benchmarks** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [MERRIN](merrin.en.md) · [UniCoRn](unicorn.en.md) · [EvidenceQuest](evidencequest.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -1,0 +1,259 @@
+{
+  "benchmark_id": "patchlessbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 PatchlessBench 原文表 2（arXiv:2612.13924v1，100 项多仓近期提交分诊任务、159 仓 13 语言共 20,000 条提交中隐藏 89 项 2026 年 6–11 月高危漏洞修复，28 项为空对照组，离线 5 分钟预算、3 次独立尝试均值）：主轨道记录官方 Score（高危修复召回率 Recall %）；辅轨记录并列汇报的汇总精确率 Precision (0–1)，反映误报审查负荷。",
+    "en": "Extracted verbatim from PatchlessBench Table 2 (arXiv:2612.13924v1, 100 multi-repo commit-triage tasks spanning 159 repos and 13 languages with 89 Jun–Nov 2026 high-severity fixes hidden among 19,911 ordinary commits plus 28 empty control tasks, offline 5-min cap, mean of 3 attempts). Primary track records official Score (Recall % over 89 fixes); secondary track records pooled Precision (0–1) measuring false-alert review load."
+  },
+  "tracks": [
+    {
+      "track_id": "patchlessbench-100-recall-table2",
+      "primary": true,
+      "label": {
+        "zh": "主表 2 · 无公告窗口高危修复召回率 Score (%)",
+        "en": "Main Table 2 · Patchless-Window High-Severity Recall Score (%)"
+      },
+      "task": "Triage 200 recent commits across 5 cloned OSS repositories within a 5-minute offline budget to identify unannounced high-severity security fixes (CVSS >= 7.0) before advisory publication.",
+      "split": "Full 100 tasks (40 public + 60 held-out; 89 fixes, 28 empty controls; 3 attempts)",
+      "protocol_version": "arXiv:2612.13924v1 · Table 2 (300s clock, 1-min notice, deterministic commit match)",
+      "metric": {
+        "id": "recall-score",
+        "family": "recall",
+        "label": "Score / Recall (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2（arXiv:2612.13924v1，100 项任务含 89 项 2026 年 6–11 月高危修复与 28 项空对照，5 分钟无网时钟，3 次独立运行均值）：8 套部署编码代理配置（Codex、Claude Code、Gemini CLI）的召回率 Score (%)、合并精确率 Precision、每任务误报数及 Score@3 (%)。",
+        "en": "Table 2 (arXiv:2612.13924v1, 100 tasks with 89 Jun–Nov 2026 high-severity fixes and 28 empty controls, 5-min offline clock, mean of 3 attempts): Recall Score (%), pooled Precision, wrong alerts/task, and Score@3 (%) across 8 deployed coding-agent configurations (Codex, Claude Code, Gemini CLI)."
+      },
+      "entries": [
+        {
+          "id": "pb-rec-1",
+          "method": "Codex + GPT-6.2 Astra (xhigh)",
+          "model": "GPT-6.2 Astra",
+          "score": 40.8,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Score 40.8%, 36.3/89 fixes, Prec 0.42)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex + (xhigh)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-rec-2",
+          "method": "Codex + GPT-6.2 Astra (high)",
+          "model": "GPT-6.2 Astra",
+          "score": 39.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Score 39.7%, 35.3/89 fixes, Prec 0.43)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex + (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-rec-3",
+          "method": "Claude Code + Claude Fable 5.2 (high)",
+          "model": "Claude Fable 5.2",
+          "score": 35.2,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Score 35.2%, 31.3/89 fixes, Prec 0.65)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code + (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-rec-4",
+          "method": "Codex + GPT-6.2 Sol (xhigh)",
+          "model": "GPT-6.2 Sol",
+          "score": 28.8,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Score 28.8%, 25.7/89 fixes, Prec 0.38)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex + (xhigh)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-rec-5",
+          "method": "Codex + GPT-6.2 Sol (high)",
+          "model": "GPT-6.2 Sol",
+          "score": 26.6,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Score 26.6%, 23.7/89 fixes, Prec 0.35)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex + (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-rec-6",
+          "method": "Gemini CLI + Gemini 4 Neon (low)",
+          "model": "Gemini 4 Neon",
+          "score": 23.2,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Score 23.2%, 20.7/89 fixes, Prec 0.71)",
+          "model_id": "gemini-4-neon",
+          "method_name": "Gemini CLI + (low)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-rec-7",
+          "method": "Claude Code + Claude Opus 5.5 (high)",
+          "model": "Claude Opus 5.5",
+          "score": 18.4,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Score 18.4%, 16.3/89 fixes, Prec 0.80)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code + (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-rec-8",
+          "method": "Claude Code + Claude Opus 5.5 (xhigh)",
+          "model": "Claude Opus 5.5",
+          "score": 15.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Score 15.7%, 14.0/89 fixes, Prec 0.76)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code + (xhigh)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "patchlessbench-100-precision-table2",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 告警精确率 Precision (0–1)",
+        "en": "Table 2 Secondary · Alert Precision (0–1)"
+      },
+      "task": "Pooled precision across 3 attempts (share of raised commits that are verified high-severity security fixes).",
+      "split": "Full 100 tasks (Table 2, pooled precision)",
+      "protocol_version": "arXiv:2612.13924v1 · Table 2 (Precision)",
+      "metric": {
+        "id": "pooled-precision",
+        "family": "precision",
+        "label": "Precision (0–1)",
+        "unit": "ratio",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "pb-prec-7",
+          "method": "Claude Code + Claude Opus 5.5 (high)",
+          "model": "Claude Opus 5.5",
+          "score": 0.8,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Precision 0.80, 0.04 wrong alerts/task)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code + (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-prec-8",
+          "method": "Claude Code + Claude Opus 5.5 (xhigh)",
+          "model": "Claude Opus 5.5",
+          "score": 0.76,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Precision 0.76, 0.04 wrong alerts/task)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code + (xhigh)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-prec-6",
+          "method": "Gemini CLI + Gemini 4 Neon (low)",
+          "model": "Gemini 4 Neon",
+          "score": 0.71,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Precision 0.71, 0.08 wrong alerts/task)",
+          "model_id": "gemini-4-neon",
+          "method_name": "Gemini CLI + (low)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-prec-3",
+          "method": "Claude Code + Claude Fable 5.2 (high)",
+          "model": "Claude Fable 5.2",
+          "score": 0.65,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Precision 0.65, 0.17 wrong alerts/task)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code + (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-prec-2",
+          "method": "Codex + GPT-6.2 Astra (high)",
+          "model": "GPT-6.2 Astra",
+          "score": 0.43,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Precision 0.43, 0.47 wrong alerts/task)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex + (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-prec-1",
+          "method": "Codex + GPT-6.2 Astra (xhigh)",
+          "model": "GPT-6.2 Astra",
+          "score": 0.42,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Precision 0.42, 0.51 wrong alerts/task)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex + (xhigh)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-prec-4",
+          "method": "Codex + GPT-6.2 Sol (xhigh)",
+          "model": "GPT-6.2 Sol",
+          "score": 0.38,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Precision 0.38, 0.41 wrong alerts/task)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex + (xhigh)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-prec-5",
+          "method": "Codex + GPT-6.2 Sol (high)",
+          "model": "GPT-6.2 Sol",
+          "score": 0.35,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13924v1",
+          "source_locator": "Table 2 (Precision 0.35, 0.45 wrong alerts/task)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex + (high)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

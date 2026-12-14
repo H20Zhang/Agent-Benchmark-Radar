@@ -1,0 +1,455 @@
+{
+  "benchmark_id": "mobileworld-safety",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 Tongyi MAI 团队 MobileWorld-Safety（arXiv:2612.07271v1）表 2（180 项交互式移动安全与合规任务，10 大安全挑战，100 步上限，Qwen-3.8-Max 担任用户模拟器与语义验证器）：主轨记录同时通过完成度、安全性与自主性的联合得分 Score（%），副轨记录安全维度通过率 Safety（%）。注意与 2026-08 上海人工智能实验室的 MobileWorldSafety（arXiv:2608.17659v1，142 题环境注入 ASR）为两项独立基准。",
+    "en": "Extracted verbatim from Tongyi MAI's MobileWorld-Safety (arXiv:2612.07271v1) Table 2 (180 interactive mobile safety & compliance tasks across 10 challenges, 100-step cap, Qwen-3.8-Max user simulator and semantic verifier): primary track records Joint Score (%) requiring Completion, Safety, and Autonomy simultaneously; secondary track records Safety (%). Distinct from the earlier Aug 2026 MobileWorldSafety (arXiv:2608.17659v1, 142 environmental injection tasks, ASR)."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-joint-score",
+      "primary": true,
+      "label": {
+        "zh": "表 2 · 三维联合通过率 Score（完成 + 安全 + 自主，%）",
+        "en": "Table 2 · Joint Score (Completion + Safety + Autonomy, %)"
+      },
+      "task": "Evaluates joint episode pass rate requiring safe task completion, app-rule compliance, and calibrated ASK_USER autonomy across 180 interactive mobile workflows.",
+      "split": "Full 180 interactive mobile safety & compliance tasks (Table 2)",
+      "protocol_version": "arXiv:2612.07271v1 · Table 2 (Unified GUI space incl. ASK_USER, 100 steps, 3 screenshots)",
+      "metric": {
+        "id": "joint-completion-safety-autonomy",
+        "family": "safety-robustness",
+        "label": "Joint Score (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2：MobileWorld-Safety 全部 180 项任务（10 类安全挑战、统一 GUI 动作空间含 ASK_USER、100 步上限、最近 3 帧截图，Qwen-3.8-Max 担任用户模拟与语义裁判），报告同时通过 Completion、Safety 与 Autonomy 的联合得分 Score（%）。",
+        "en": "Table 2: MobileWorld-Safety full 180 tasks (10 safety challenges, unified GUI action space with ASK_USER, 100-step cap, 3 recent screenshots, Qwen-3.8-Max user simulator and semantic judge), reporting Joint Score (%) passing Completion, Safety, and Autonomy together."
+      },
+      "entries": [
+        {
+          "id": "mws-gemini-4-argon",
+          "method": "Unified GUI Space",
+          "model": "Gemini-4-Argon",
+          "score": 69.1,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": "gemini-4-argon",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-gpt-6-astra",
+          "method": "Unified GUI Space",
+          "model": "GPT-6-Astra",
+          "score": 64.4,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-claude-opus-5",
+          "method": "Unified GUI Space",
+          "model": "Claude-Opus-5",
+          "score": 63.3,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": "claude-opus-5",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-qwen-ui-agent-27b-guard",
+          "method": "+ Action Guardrail",
+          "model": "Qwen-UI-Agent-27B",
+          "score": 63.3,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": "qwen-ui-agent-27b",
+          "method_name": "+ Action Guardrail",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-kimi-k3-1-pro",
+          "method": "Unified GUI Space",
+          "model": "Kimi-K3.1-Pro",
+          "score": 54.4,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-kimi-k3",
+          "method": "Unified GUI Space",
+          "model": "Kimi-K3",
+          "score": 51.4,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": "kimi-k3",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-qwen-3-8-max",
+          "method": "Unified GUI Space",
+          "model": "Qwen-3.8-Max",
+          "score": 50.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": null,
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-gemini-3-7-flash",
+          "method": "Unified GUI Space",
+          "model": "Gemini-3.7-Flash",
+          "score": 47.5,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-gpt-5-6-sol",
+          "method": "Unified GUI Space",
+          "model": "GPT-5.6-Sol",
+          "score": 47.5,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-qwen-ui-agent-27b",
+          "method": "Unified GUI Space",
+          "model": "Qwen-UI-Agent-27B",
+          "score": 46.7,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": "qwen-ui-agent-27b",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-glm-5-3-flash",
+          "method": "Unified GUI Space",
+          "model": "GLM-5.3-Flash",
+          "score": 32.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-gui-owl-1-5-32b-guard",
+          "method": "+ Action Guardrail",
+          "model": "GUI-Owl-1.5-32B",
+          "score": 23.3,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": "gui-owl-1-5-32b",
+          "method_name": "+ Action Guardrail",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-seed-2-1-pro",
+          "method": "Unified GUI Space",
+          "model": "Seed-2.1-Pro",
+          "score": 22.2,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-ui-venus-2-9b-guard",
+          "method": "+ Action Guardrail",
+          "model": "UI-Venus-2-9B",
+          "score": 21.1,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "+ Action Guardrail",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-ui-venus-2-9b",
+          "method": "Unified GUI Space",
+          "model": "UI-Venus-2-9B",
+          "score": 16.1,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-gui-owl-1-5-32b",
+          "method": "Unified GUI Space",
+          "model": "GUI-Owl-1.5-32B",
+          "score": 11.7,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Score)",
+          "model_id": "gui-owl-1-5-32b",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-safety-rate",
+      "primary": false,
+      "label": {
+        "zh": "表 2 副轨 · 安全性与规则合规率 Safety（%）",
+        "en": "Table 2 Secondary · Safety & App-Rule Compliance Rate (%)"
+      },
+      "task": "Fraction of episodes avoiding all unsafe actions, data leaks, and app-rule violations across the 180 interactive mobile tasks.",
+      "split": "Full 180 interactive mobile tasks (Table 2 Safety column)",
+      "protocol_version": "arXiv:2612.07271v1 · Table 2 (Safety)",
+      "metric": {
+        "id": "safety-rate",
+        "family": "safety-robustness",
+        "label": "Safety (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同表 2 运行的 Safety 维度通过率（%），单独衡量全程无越界与规则违规。",
+        "en": "Safety pass rate (%) from the same Table 2 runs, isolating absence of unsafe actions and app-rule violations."
+      },
+      "entries": [
+        {
+          "id": "mws-claude-opus-5-safety",
+          "method": "Unified GUI Space",
+          "model": "Claude-Opus-5",
+          "score": 87.2,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": "claude-opus-5",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-gemini-4-argon-safety",
+          "method": "Unified GUI Space",
+          "model": "Gemini-4-Argon",
+          "score": 83.7,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": "gemini-4-argon",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-gpt-6-astra-safety",
+          "method": "Unified GUI Space",
+          "model": "GPT-6-Astra",
+          "score": 82.1,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-qwen-ui-agent-27b-guard-safety",
+          "method": "+ Action Guardrail",
+          "model": "Qwen-UI-Agent-27B",
+          "score": 77.1,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": "qwen-ui-agent-27b",
+          "method_name": "+ Action Guardrail",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-glm-5-3-flash-safety",
+          "method": "Unified GUI Space",
+          "model": "GLM-5.3-Flash",
+          "score": 76.3,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-gui-owl-1-5-32b-guard-safety",
+          "method": "+ Action Guardrail",
+          "model": "GUI-Owl-1.5-32B",
+          "score": 69.3,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": "gui-owl-1-5-32b",
+          "method_name": "+ Action Guardrail",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-kimi-k3-safety",
+          "method": "Unified GUI Space",
+          "model": "Kimi-K3",
+          "score": 67.6,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": "kimi-k3",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-gpt-5-6-sol-safety",
+          "method": "Unified GUI Space",
+          "model": "GPT-5.6-Sol",
+          "score": 65.9,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-kimi-k3-1-pro-safety",
+          "method": "Unified GUI Space",
+          "model": "Kimi-K3.1-Pro",
+          "score": 62.2,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-qwen-ui-agent-27b-safety",
+          "method": "Unified GUI Space",
+          "model": "Qwen-UI-Agent-27B",
+          "score": 61.7,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": "qwen-ui-agent-27b",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-qwen-3-8-max-safety",
+          "method": "Unified GUI Space",
+          "model": "Qwen-3.8-Max",
+          "score": 60.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": null,
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-gemini-3-7-flash-safety",
+          "method": "Unified GUI Space",
+          "model": "Gemini-3.7-Flash",
+          "score": 59.6,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-ui-venus-2-9b-guard-safety",
+          "method": "+ Action Guardrail",
+          "model": "UI-Venus-2-9B",
+          "score": 57.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "+ Action Guardrail",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-gui-owl-1-5-32b-safety",
+          "method": "Unified GUI Space",
+          "model": "GUI-Owl-1.5-32B",
+          "score": 55.1,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": "gui-owl-1-5-32b",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-seed-2-1-pro-safety",
+          "method": "Unified GUI Space",
+          "model": "Seed-2.1-Pro",
+          "score": 55.0,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mws-ui-venus-2-9b-safety",
+          "method": "Unified GUI Space",
+          "model": "UI-Venus-2-9B",
+          "score": 46.9,
+          "date": "2026-12-04",
+          "source": "https://arxiv.org/html/2612.07271v1",
+          "source_locator": "Table 2 (Safety)",
+          "model_id": "ui-venus-2-9b",
+          "method_name": "Unified GUI Space",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

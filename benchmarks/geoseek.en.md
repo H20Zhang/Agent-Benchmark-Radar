@@ -18,7 +18,7 @@
 | **Core Focus** | Evaluates planetary-scale multimodal search agents on tracing 1,019 dual-reviewed Earth-observation effects back to their physical causes across 5 live satellite sensor archives using coordinate-masked tools and deterministic spatiotemporal localization (vIoP). |
 | **Evaluation Facets** | `Reasoning-intensive retrieval` · `Iterative agentic search` · `Multimodal retrieval` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Retrieval quality` · `Efficiency and cost` · `Deterministic metric` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.03873v1) · [💻 Code](https://github.com/insait-institute/GeoSeek-interface) · [📊 Results JSON](../data/results/geoseek.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/90749c76eeaa4a37662ca5ce730a57bd81f1e8ba) |
-| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [CruxSearch](cruxsearch.en.md) · [InSite-Bench](insite-bench.en.md) |
+| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [CruxSearch](cruxsearch.en.md) · [MI-MMSearch](mi-mmsearch.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

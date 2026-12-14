@@ -1,10 +1,10 @@
 {
   "benchmark_id": "t2-ragbench",
   "tracking_status": "live",
-  "verified_at": "2026-12-03",
-  "sota_checked_at": "2026-12-03",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-14",
+  "next_sota_check_at": "2026-12-28",
   "tracks": [
     {
       "track_id": "official-weighted-average-number-match",
@@ -15,7 +15,7 @@
       },
       "task": "End-to-end text-and-table RAG with retrieval before numerical reasoning",
       "split": "Official leaderboard weighted average across FinQA, ConvFinQA, and TAT-DQA",
-      "protocol_version": "official-live-leaderboard-verified-2026-12-03",
+      "protocol_version": "official-live-leaderboard-verified-2026-12-14",
       "metric": {
         "id": "number-match",
         "family": "task-success",
@@ -28,6 +28,18 @@
         ]
       },
       "entries": [
+        {
+          "id": "claude-sonnet-5-5-structure-aware-rrf",
+          "method": "Claude Sonnet 5.5 · Structure-aware Hybrid RRF + Company/Year Boost (BM25 + modernbert-embed-base)",
+          "model": "Claude Sonnet 5.5",
+          "score": 76.8,
+          "date": "2026-12-03",
+          "source": "https://t2ragbench.demo.hcds.uni-hamburg.de/",
+          "source_locator": "Official leaderboard · W. Avg Total (FinQA 78.1 / ConvFinQA 84.4 / TAT-DQA 73.5)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Structure-aware Hybrid RRF + Company/Year Boost (BM25 + modernbert-embed-base)",
+          "source_kind": "official-leaderboard"
+        },
         {
           "id": "gpt54-metadata-bm25",
           "method": "GPT-5.4 · Metadata-aware BM25",

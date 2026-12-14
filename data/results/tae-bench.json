@@ -1,10 +1,10 @@
 {
   "benchmark_id": "tae-bench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-07",
-  "sota_checked_at": "2026-12-07",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2027-01-06",
+  "next_sota_check_at": "2027-01-13",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 TAE-Bench 原文表 1（27 款模型在统一 OpenCode + 27 MCP 工具底座上的 191 题主榜）。主轨道记录更具区分度的 43 题长程策略推理准确率（%），辅助轨道分别记录策略推理 EIR（%）与 148 题常规执行准确率（%）。",

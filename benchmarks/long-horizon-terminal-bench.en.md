@@ -17,8 +17,8 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-07-09` |
 | **Core Focus** | A 46-task containerized Harbor benchmark across 9 domains testing 90-minute long-horizon terminal persistence (avg 239 episodes, 9.79M tokens, $10.79/task) with deterministic dense subtask rewards R in [0,1] and strict Pass@1 at R>=0.95. |
 | **Evaluation Facets** | `Repo-scale engineering and features` · `Terminal and DevOps` · `Debugging and defect repair` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.08964v3) · [🌐 Project](https://zli12321.github.io/LHTB/) · [📊 Results JSON](../data/results/long-horizon-terminal-bench.json) · [📚 Citations: 50](https://www.semanticscholar.org/paper/e00f9866d6bd7a031e0ee992462a1bd0d581b5e8) |
-| **Related Benchmarks** | [Terminal-Bench](terminal-bench.en.md) · [SWE-Lancer](swe-lancer.en.md) · [MedSWE-Bench](medswe-bench.en.md) · [SREGym](sregym.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.08964v3) · [🌐 Project](https://zli12321.github.io/LHTB/) · [📊 Results JSON](../data/results/long-horizon-terminal-bench.json) · [📚 Citations: 53](https://www.semanticscholar.org/paper/e00f9866d6bd7a031e0ee992462a1bd0d581b5e8) |
+| **Related Benchmarks** | [Terminal-Bench](terminal-bench.en.md) · [AscendInfraBench](ascendinfrabench.en.md) · [SWE-Lancer](swe-lancer.en.md) · [MedSWE-Bench](medswe-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -28,7 +28,7 @@
   <img alt="Long-Horizon-Terminal-Bench primary-track score comparison chart (Pass@1 at R≥0.95 (%))" src="../assets/charts/long-horizon-terminal-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Pass@1 at R≥0.95 (%) · 44 recorded entries · 21 backbone models · Best recorded: 28.3% (Terminus-2 / Grok 4.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/long-horizon-terminal-bench.json)</sub>
+<sub>Pass@1 at R≥0.95 (%) · 74 recorded entries · 28 backbone models · Best recorded: 28.3% (Terminus-2 / Grok 4.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/long-horizon-terminal-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 ## Evidence Boundary & Reading Record

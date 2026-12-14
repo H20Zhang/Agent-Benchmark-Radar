@@ -18,7 +18,7 @@
 | **核心考察** | 基于 OSWorld Ubuntu 底座构建 242 项超长程重复性桌面业务任务（报销单与成绩单录入、7 级难度与 7 类环境），通过子工作流准确率（SWA）与终态成功率（SR）量化代理在百步循环中的一致性退化。 |
 | **评测维度** | `桌面操作系统操控` · `网页交互执行` · `跨应用工作流` · `环境状态核验` · `长程多步界面规划` · `文档与语料库` · `网页与实时搜索` · `多模态与 GUI` · `执行成功` · `轨迹质量` · `效率与成本` · `确定性指标` · `可执行验证` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2601.20650v1) · [🌐 项目](https://os-marathon.github.io/) · [📊 结构化结果 JSON](../data/results/os-marathon.json) · [📚 引用 1](https://www.semanticscholar.org/paper/ad1267fd3d2b4c63bc42f15ba48ceb7df2422581) |
-| **相关评测** | [OSWorld 2.0](osworld-2.md) · [OS-Omni](os-omni.md) · [MyPCBench](mypcbench.md) · [OSWorld](osworld.md) |
+| **相关评测** | [OSWorld 2.0](osworld-2.md) · [OS-Omni](os-omni.md) · [HealthOpsBench](healthopsbench.md) · [MyPCBench](mypcbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

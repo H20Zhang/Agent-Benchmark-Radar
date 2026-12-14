@@ -1,0 +1,383 @@
+{
+  "benchmark_id": "graphtoolbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 GraphToolBench 原文表 XV（19 款开源与闭源模型在 15,376 题 / 671 项离线 FastMCP 函数四阶段评测上的 5 轮均值，各阶段独立评分 0–1）。主轨道记录瓶颈最显著的 Tool Selection（工具调用子图识别，0–1），辅助轨道分别记录 Tool Calling（一次性参数图调用，0–1）与 Response Generation（基于 CPRS 的工具-知识冲突识别，0–1）。",
+    "en": "Extracted verbatim from GraphToolBench Table XV (5-round means for 19 open-source and proprietary LLMs across four independent tool-learning stages on 15,376 queries and 671 offline FastMCP functions, 0–1 scale). Primary track records the bottleneck stage Tool Selection (0–1); secondary tracks isolate Tool Calling and Response Generation (Conflict Identification)."
+  },
+  "tracks": [
+    {
+      "track_id": "tool-selection-stage-table15",
+      "primary": true,
+      "label": {
+        "zh": "表 XV 主轨 · 工具调用子图识别 Tool Selection (0–1)",
+        "en": "Table XV Primary · Sequential Graph Tool Selection (0–1)"
+      },
+      "task": "Identify the exact Tool Invoking Graph subgraph from a distractor-augmented Tool Graph across 671 offline FastMCP Python tools (composite of Tool Matching, 1-Tool Misuse, and Tool Reliance).",
+      "split": "5 evaluation rounds sampled from 15,376 queries / 671 offline MCP tools (Table XV)",
+      "protocol_version": "arXiv:2612.10184v1 · Table XV (GraphToolEval independent stage evaluation, 5 rounds)",
+      "metric": {
+        "id": "graphtool-tool-selection",
+        "family": "accuracy",
+        "label": "Tool Selection Score (0–1)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 XV：19 款开源与闭源 LLM 在 GraphToolEval 四阶段（Task Planning、Tool Selection、Tool Calling、Response Generation 冲突识别，5 轮均值 ± 标准差、0–1 量表）的阶段综合得分。",
+        "en": "Table XV: Five-round mean stage scores (0–1 scale) across Task Planning, Tool Selection, Tool Calling, and Response Generation (Conflict Identification) for 19 open-source and proprietary LLMs under GraphToolEval."
+      },
+      "entries": [
+        {
+          "id": "gtb-ts-claude-opus-4-6",
+          "method": "GraphToolEval (5-round)",
+          "model": "Claude-opus-4.6",
+          "score": 0.769,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.918 / TS 0.769 / TC 0.847 / RG 0.897)",
+          "model_id": "claude-opus-4-6",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-gpt-5-2",
+          "method": "GraphToolEval (5-round)",
+          "model": "GPT-5.2",
+          "score": 0.76,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.940 / TS 0.760 / TC 0.929 / RG 0.947)",
+          "model_id": "gpt-5-2",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-claude-haiku-4-5",
+          "method": "GraphToolEval (5-round)",
+          "model": "Claude-haiku-4.5",
+          "score": 0.717,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.860 / TS 0.717 / TC 0.803 / RG 0.872)",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-glm-5",
+          "method": "GraphToolEval (5-round)",
+          "model": "GLM-5",
+          "score": 0.716,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.933 / TS 0.716 / TC 0.873 / RG 0.914)",
+          "model_id": "glm-5",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-gemini-3-flash",
+          "method": "GraphToolEval (5-round)",
+          "model": "Gemini-3-flash",
+          "score": 0.69,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.894 / TS 0.690 / TC 0.849 / RG 0.904)",
+          "model_id": "gemini-3-flash",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-gpt-4o-mini",
+          "method": "GraphToolEval (5-round)",
+          "model": "GPT-4o-mini",
+          "score": 0.683,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.944 / TS 0.683 / TC 0.875 / RG 0.897)",
+          "model_id": "gpt-4o-mini",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-gpt-3-5-turbo",
+          "method": "GraphToolEval (5-round)",
+          "model": "GPT-3.5-turbo",
+          "score": 0.669,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.928 / TS 0.669 / TC 0.861 / RG 0.877)",
+          "model_id": "gpt-3-5-turbo",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-gemini-2-5-flash",
+          "method": "GraphToolEval (5-round)",
+          "model": "Gemini-2.5-flash",
+          "score": 0.632,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.767 / TS 0.632 / TC 0.797 / RG 0.866)",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-qwen3-32b",
+          "method": "GraphToolEval (5-round)",
+          "model": "Qwen3-32b",
+          "score": 0.594,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.831 / TS 0.594 / TC 0.759 / RG 0.677)",
+          "model_id": "qwen3-32b",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-deepseek-r1-32b",
+          "method": "GraphToolEval (5-round)",
+          "model": "DeepSeek-R1-32b",
+          "score": 0.572,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.852 / TS 0.572 / TC 0.688 / RG 0.474)",
+          "model_id": "deepseek-r1-32b",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-qwen3-14b",
+          "method": "GraphToolEval (5-round)",
+          "model": "Qwen3-14b",
+          "score": 0.557,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.846 / TS 0.557 / TC 0.577 / RG 0.651)",
+          "model_id": "qwen3-14b",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-qwen3-8b",
+          "method": "GraphToolEval (5-round)",
+          "model": "Qwen3-8b",
+          "score": 0.547,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.724 / TS 0.547 / TC 0.589 / RG 0.581)",
+          "model_id": "qwen3-8b",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-deepseek-r1-14b",
+          "method": "GraphToolEval (5-round)",
+          "model": "DeepSeek-R1-14b",
+          "score": 0.531,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.844 / TS 0.531 / TC 0.651 / RG 0.444)",
+          "model_id": "deepseek-r1-14b",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-mistral-nemo-12b",
+          "method": "GraphToolEval (5-round)",
+          "model": "Mistral-nemo-12b",
+          "score": 0.442,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.761 / TS 0.442 / TC 0.570 / RG 0.501)",
+          "model_id": "mistral-nemo-12b",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-mistral-small-22b",
+          "method": "GraphToolEval (5-round)",
+          "model": "Mistral-small-22b",
+          "score": 0.412,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.644 / TS 0.412 / TC 0.642 / RG 0.393)",
+          "model_id": "mistral-small-22b",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-deepseek-r1-7b",
+          "method": "GraphToolEval (5-round)",
+          "model": "DeepSeek-R1-7b",
+          "score": 0.347,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.654 / TS 0.347 / TC 0.467 / RG 0.304)",
+          "model_id": "deepseek-r1-7b",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-mistral-7b",
+          "method": "GraphToolEval (5-round)",
+          "model": "Mistral-7b",
+          "score": 0.322,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.891 / TS 0.322 / TC 0.554 / RG 0.473)",
+          "model_id": "mistral-7b",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-llama2-7b",
+          "method": "GraphToolEval (5-round)",
+          "model": "Llama2-7b",
+          "score": 0.202,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.705 / TS 0.202 / TC 0.376 / RG 0.210)",
+          "model_id": "llama-2-7b",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-ts-llama2-13b",
+          "method": "GraphToolEval (5-round)",
+          "model": "Llama2-13b",
+          "score": 0.157,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV (TP 0.690 / TS 0.157 / TC 0.328 / RG 0.369)",
+          "model_id": "llama-2-13b",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "response-conflict-id-table15",
+      "primary": false,
+      "label": {
+        "zh": "表 XV 辅轨 · 冲突识别 Response Generation (0–1)",
+        "en": "Table XV Secondary · Conflict Identification Response Generation (0–1)"
+      },
+      "task": "Detect and reconcile objective tool-output defects across timeliness (R-Time), domain-barrier (R-Prof), and semantic-ambiguity (R-Ambig) conflicts.",
+      "split": "5 evaluation rounds on CPRS conflict-injected tool outputs (Table XV)",
+      "protocol_version": "arXiv:2612.10184v1 · Table XV (Response Generation / CPRS Conflict Identification)",
+      "metric": {
+        "id": "graphtool-conflict-rg",
+        "family": "accuracy",
+        "label": "Conflict Identification Score (0–1)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 XV：19 款模型在工具输出与内部知识冲突识别阶段（R-Time、R-Prof、R-Ambig 综合，0–1）的 5 轮均值。",
+        "en": "Table XV: Five-round mean conflict-identification scores (R-Time, R-Prof, R-Ambig composite, 0–1 scale) across 19 LLMs."
+      },
+      "entries": [
+        {
+          "id": "gtb-rg-gpt-5-2",
+          "method": "GraphToolEval (5-round)",
+          "model": "GPT-5.2",
+          "score": 0.947,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV",
+          "model_id": "gpt-5-2",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-rg-glm-5",
+          "method": "GraphToolEval (5-round)",
+          "model": "GLM-5",
+          "score": 0.914,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV",
+          "model_id": "glm-5",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-rg-gemini-3-flash",
+          "method": "GraphToolEval (5-round)",
+          "model": "Gemini-3-flash",
+          "score": 0.904,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV",
+          "model_id": "gemini-3-flash",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-rg-claude-opus-4-6",
+          "method": "GraphToolEval (5-round)",
+          "model": "Claude-opus-4.6",
+          "score": 0.897,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV",
+          "model_id": "claude-opus-4-6",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-rg-gpt-4o-mini",
+          "method": "GraphToolEval (5-round)",
+          "model": "GPT-4o-mini",
+          "score": 0.897,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV",
+          "model_id": "gpt-4o-mini",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-rg-qwen3-32b",
+          "method": "GraphToolEval (5-round)",
+          "model": "Qwen3-32b",
+          "score": 0.677,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV",
+          "model_id": "qwen3-32b",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "gtb-rg-deepseek-r1-32b",
+          "method": "GraphToolEval (5-round)",
+          "model": "DeepSeek-R1-32b",
+          "score": 0.474,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10184v1",
+          "source_locator": "Table XV",
+          "model_id": "deepseek-r1-32b",
+          "method_name": "GraphToolEval (5-round)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

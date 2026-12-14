@@ -1,0 +1,339 @@
+{
+  "benchmark_id": "rsi4s-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 RSI4S-Bench 原文表 2（48 项五学科科研项目，7 模型共享 4 小时预算）：主轨道记录 L4（允许元智能体自修改）的组内成对胜率（%），辅轨记录 L3（固定元智能体）与 L5（跨任务迁移链）成对胜率。注：成对胜率属于 7 模型相对排名指标，高胜率不代表任务绝对饱和。",
+    "en": "Extracted from RSI4S-Bench Table 2 (48 scientific projects across 5 domains, 7 models, shared 4h budget): primary track records L4 (self-modifying Meta Agent) pairwise win share (%), with secondary tracks for L3 (fixed Meta Agent) and L5 (transfer chains). Note that win share is cohort-relative and does not indicate absolute saturation."
+  },
+  "tracks": [
+    {
+      "track_id": "l4-pairwise-win-share-table2",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · L4 元智能体自修改成对胜率 (7模型相对 %)",
+        "en": "Table 2 Primary · L4 Self-Modifying Meta Agent Pairwise Win Share (cohort-relative %)"
+      },
+      "task": "Recursive self-improvement across 48 scientific research projects in 5 domains allowing the Meta Agent to modify itself (L4).",
+      "split": "All 48 scientific projects (5 domains, L4; Table 2)",
+      "protocol_version": "arXiv:2612.10785v1 · Table 2 (L4, 4h budget, 7-model pairwise win share)",
+      "metric": {
+        "id": "l4-win-share",
+        "family": "win-rate",
+        "label": "L4 Pairwise Win Share",
+        "unit": "%",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "表2：RSI4S-Bench 48 项科研项目在 L4（元智能体自修改）下 7 款模型的组内成对胜率（%）。",
+        "en": "Table 2: Cohort-relative pairwise win share (%) across 48 RSI4S-Bench scientific projects at L4 (self-modifying Meta Agent)."
+      },
+      "entries": [
+        {
+          "id": "rsi4s-l4-gemini-4-argon",
+          "method": "RSI4S L4 (Self-Modifying Meta)",
+          "model": "Gemini-4-Argon",
+          "score": 85.0,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": "gemini-4-argon",
+          "method_name": "RSI4S L4 (Self-Modifying Meta)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l4-qwen4-max",
+          "method": "RSI4S L4 (Self-Modifying Meta)",
+          "model": "Qwen4-Max",
+          "score": 68.4,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": "qwen4-max",
+          "method_name": "RSI4S L4 (Self-Modifying Meta)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l4-kimi-k3-1-pro",
+          "method": "RSI4S L4 (Self-Modifying Meta)",
+          "model": "Kimi-K3.1-Pro",
+          "score": 52.5,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "RSI4S L4 (Self-Modifying Meta)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l4-deepseek-v4-1-flash",
+          "method": "RSI4S L4 (Self-Modifying Meta)",
+          "model": "Deepseek-4.1-Flash",
+          "score": 49.6,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "RSI4S L4 (Self-Modifying Meta)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l4-qwen3-8-flash",
+          "method": "RSI4S L4 (Self-Modifying Meta)",
+          "model": "Qwen-3.8-Flash",
+          "score": 36.4,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "RSI4S L4 (Self-Modifying Meta)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l4-glm-5-3-flash",
+          "method": "RSI4S L4 (Self-Modifying Meta)",
+          "model": "GLM-5.3-Flash",
+          "score": 36.9,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": "glm-5-3-flash",
+          "method_name": "RSI4S L4 (Self-Modifying Meta)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l4-hy4",
+          "method": "RSI4S L4 (Self-Modifying Meta)",
+          "model": "Hunyuan-4",
+          "score": 21.4,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "RSI4S L4 (Self-Modifying Meta)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "l3-pairwise-win-share-table2",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · L3 固定元智能体成对胜率 (7模型相对 %)",
+        "en": "Table 2 Secondary · L3 Fixed Meta Agent Pairwise Win Share (cohort-relative %)"
+      },
+      "task": "Optimizing research programs across 48 scientific projects under a fixed Meta Agent (L3).",
+      "split": "All 48 scientific projects (L3; Table 2)",
+      "protocol_version": "arXiv:2612.10785v1 · Table 2 (L3)",
+      "metric": {
+        "id": "l3-win-share",
+        "family": "win-rate",
+        "label": "L3 Pairwise Win Share",
+        "unit": "%",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "表2：RSI4S-Bench 48 项科研项目在 L3（固定元智能体）下 7 款模型的组内成对胜率（%）。",
+        "en": "Table 2: Cohort-relative pairwise win share (%) across 48 RSI4S-Bench scientific projects at L3 (fixed Meta Agent)."
+      },
+      "entries": [
+        {
+          "id": "rsi4s-l3-gemini-4-argon",
+          "method": "RSI4S L3 (Fixed Meta)",
+          "model": "Gemini-4-Argon",
+          "score": 86.3,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": "gemini-4-argon",
+          "method_name": "RSI4S L3 (Fixed Meta)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l3-qwen4-max",
+          "method": "RSI4S L3 (Fixed Meta)",
+          "model": "Qwen4-Max",
+          "score": 70.3,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": "qwen4-max",
+          "method_name": "RSI4S L3 (Fixed Meta)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l3-kimi-k3-1-pro",
+          "method": "RSI4S L3 (Fixed Meta)",
+          "model": "Kimi-K3.1-Pro",
+          "score": 50.5,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "RSI4S L3 (Fixed Meta)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l3-deepseek-v4-1-flash",
+          "method": "RSI4S L3 (Fixed Meta)",
+          "model": "Deepseek-4.1-Flash",
+          "score": 52.1,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "RSI4S L3 (Fixed Meta)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l3-qwen3-8-flash",
+          "method": "RSI4S L3 (Fixed Meta)",
+          "model": "Qwen-3.8-Flash",
+          "score": 38.4,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "RSI4S L3 (Fixed Meta)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l3-glm-5-3-flash",
+          "method": "RSI4S L3 (Fixed Meta)",
+          "model": "GLM-5.3-Flash",
+          "score": 31.9,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": "glm-5-3-flash",
+          "method_name": "RSI4S L3 (Fixed Meta)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l3-hy4",
+          "method": "RSI4S L3 (Fixed Meta)",
+          "model": "Hunyuan-4",
+          "score": 20.5,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "RSI4S L3 (Fixed Meta)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "l5-transfer-win-share-table2",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · L5 跨任务迁移链成对胜率 (7模型相对 %)",
+        "en": "Table 2 Secondary · L5 Cross-Task Transfer Win Share (cohort-relative %)"
+      },
+      "task": "Transferring evolved scientific research agents along two multi-step protein and molecule task chains (L5).",
+      "split": "7 tasks across 2 transfer chains (L5; Table 2)",
+      "protocol_version": "arXiv:2612.10785v1 · Table 2 (L5)",
+      "metric": {
+        "id": "l5-win-share",
+        "family": "win-rate",
+        "label": "L5 Transfer Win Share",
+        "unit": "%",
+        "direction": "higher"
+      },
+      "conditions": {
+        "zh": "表2：RSI4S-Bench L5 蛋白质与小分子双迁移链（7 任务）上的 7 模型成对胜率（%）。",
+        "en": "Table 2: Cohort-relative pairwise win share (%) across the 7 tasks of the two RSI4S-Bench L5 transfer chains."
+      },
+      "entries": [
+        {
+          "id": "rsi4s-l5-gemini-4-argon",
+          "method": "RSI4S L5 (Evolved Transfer)",
+          "model": "Gemini-4-Argon",
+          "score": 65.3,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": "gemini-4-argon",
+          "method_name": "RSI4S L5 (Evolved Transfer)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l5-qwen4-max",
+          "method": "RSI4S L5 (Evolved Transfer)",
+          "model": "Qwen4-Max",
+          "score": 86.2,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": "qwen4-max",
+          "method_name": "RSI4S L5 (Evolved Transfer)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l5-kimi-k3-1-pro",
+          "method": "RSI4S L5 (Evolved Transfer)",
+          "model": "Kimi-K3.1-Pro",
+          "score": 51.7,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "RSI4S L5 (Evolved Transfer)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l5-deepseek-v4-1-flash",
+          "method": "RSI4S L5 (Evolved Transfer)",
+          "model": "Deepseek-4.1-Flash",
+          "score": 51.4,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "RSI4S L5 (Evolved Transfer)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l5-qwen3-8-flash",
+          "method": "RSI4S L5 (Evolved Transfer)",
+          "model": "Qwen-3.8-Flash",
+          "score": 39.1,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "RSI4S L5 (Evolved Transfer)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l5-glm-5-3-flash",
+          "method": "RSI4S L5 (Evolved Transfer)",
+          "model": "GLM-5.3-Flash",
+          "score": 25.7,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": "glm-5-3-flash",
+          "method_name": "RSI4S L5 (Evolved Transfer)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rsi4s-l5-hy4",
+          "method": "RSI4S L5 (Evolved Transfer)",
+          "model": "Hunyuan-4",
+          "score": 30.6,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10785v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "RSI4S L5 (Evolved Transfer)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

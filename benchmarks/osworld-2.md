@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-06-28` |
 | **核心考察** | 在31个自托管有状态网站与25款桌面应用构成的可复现Ubuntu环境中，通过108项中位人类耗时1.6小时的长程真实工作流、10类挑战现象、细粒度检查点与8项安全副作用审计评测计算机操控代理。 |
 | **评测维度** | `桌面操作系统操控` · `网页交互执行` · `跨应用工作流` · `环境状态核验` · `动态界面与安全鲁棒` · `长程多步界面规划` · `网页与实时搜索` · `代码与研究仓库` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.29537v1) · [💻 代码](https://github.com/xlang-ai/OSWorld-V2) · [📦 数据](https://huggingface.co/datasets/xlangai/osworld_v2_tasks) · [🌐 项目](https://osworld-v2.xlang.ai) · [📊 结构化结果 JSON](../data/results/osworld-2.json) · [📚 引用 78](https://www.semanticscholar.org/paper/91522113ac6b81e4b6acdab8a8e612557d53449c) |
-| **相关评测** | [ShellOrScreen](shellorscreen.md) · [MyPCBench](mypcbench.md) · [OS-Omni](os-omni.md) · [OS-Marathon](os-marathon.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.29537v1) · [💻 代码](https://github.com/xlang-ai/OSWorld-V2) · [📦 数据](https://huggingface.co/datasets/xlangai/osworld_v2_tasks) · [🌐 项目](https://osworld-v2.xlang.ai) · [📊 结构化结果 JSON](../data/results/osworld-2.json) · [📚 引用 83](https://www.semanticscholar.org/paper/91522113ac6b81e4b6acdab8a8e612557d53449c) |
+| **相关评测** | [DeepWork](deepwork.md) · [ShellOrScreen](shellorscreen.md) · [MyPCBench](mypcbench.md) · [OS-Omni](os-omni.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -28,7 +28,7 @@
   <img alt="OSWorld 2.0 主轨道成绩对比图（Binary Accuracy (%)）" src="../assets/charts/osworld-2-light.svg" width="100%" />
 </picture>
 
-<sub>Binary Accuracy (%) · 17 条已记录结果 · 10 个骨干模型 · 已记录最佳：44.44%（NVIDIA Open Computer Agent (NOCA) / Claude Opus 5.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/osworld-2.json)</sub>
+<sub>Binary Accuracy (%) · 19 条已记录结果 · 10 个骨干模型 · 已记录最佳：44.44%（Darwinx (450 steps) / Claude Opus 4.8） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/osworld-2.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

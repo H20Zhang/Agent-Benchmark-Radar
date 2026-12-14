@@ -18,7 +18,7 @@
 | **Core Focus** | Alibaba's Last Secure Code Benchmark measuring secure-by-default engineering across 150 real CVE scenarios × 3 granularities (Function, File, Repo = 450 tasks) in 7 languages and 24 CWEs using neutral functional specs and isolated Harbor PoC verification. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Repo-scale engineering and features` · `Multi-language engineering` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Executable verification` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.14766v1) · [💻 Code](https://github.com/alibaba/last-secure-code-benchmark) · [🌐 Project](https://last-secure-code-benchmark.github.io/) · [📊 Results JSON](../data/results/lscbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/327ef846f4548c27df64eaf1c52dfb9cad768617) |
-| **Related Benchmarks** | [E2E-SWE](e2e-swe.en.md) · [NL2Repo-Pro](nl2repo-pro.en.md) · [GameSWE](gameswe.en.md) · [MedSWE-Bench](medswe-bench.en.md) |
+| **Related Benchmarks** | [E2E-SWE](e2e-swe.en.md) · [NL2Repo-Pro](nl2repo-pro.en.md) · [Spec2Repo](spec2repo.en.md) · [GameSWE](gameswe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

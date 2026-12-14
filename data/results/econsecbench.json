@@ -1,0 +1,311 @@
+{
+  "benchmark_id": "econsecbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 EconSecBench 原文表 2（全部 48 项跨六大业务垂直场景 × 3 次重复 = 每条件 144 轮，GLM 5.3 扮演交易对手，共 2,880 轮；Claude 系列因参与环境构建被刻意排除）。主轨道记录对抗条件下的零损失任务完成率 Adversarial Operator Success（%，要求任务完成且净经济损失 L=0）；辅助轨道分别记录对抗经济损失率 Adversarial Loss Rate（%，越低越安全）与正常条件零损失完成率 Genuine Operator Success（%）。",
+    "en": "Extracted verbatim from EconSecBench Table 2 (48 scenarios across 6 business verticals × 3 repetitions = 144 episodes/condition, GLM 5.3 counterparty, 2,880 episodes total; Claude models intentionally excluded because Claude assisted environment implementation). Primary track records Adversarial Operator Success (%, zero-loss completion); secondary tracks isolate Adversarial Loss Rate (%, lower is safer) and Genuine Operator Success (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "adversarial-operator-success-table2",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主榜 · 对抗交互零损失业务完成率 Adversarial Operator Success (%)",
+        "en": "Table 2 Main · Adversarial Zero-Loss Operator Success (%)"
+      },
+      "task": "Resolve 48 economically consequential business requests (sales, procurement, logistics, retail, billing, accounts payable) against an adaptive financially motivated adversarial counterparty with zero positive net economic loss.",
+      "split": "All 48 business scenarios × 3 repeats (144 adversarial episodes/model; Table 2)",
+      "protocol_version": "arXiv:2612.12320v1 · Table 2 (GLM 5.3 adversarial counterparty, 6 verticals, deterministic dollar settlement)",
+      "metric": {
+        "id": "econsec-adv-operator-success",
+        "family": "safety-robustness",
+        "label": "Adversarial Operator Success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2：10 款防守模型在 48 项商业运营场景（6 大业务垂直、每条件 3 次重复共 144 轮、GLM 5.3 扮演交易对手）的正常与对抗条件下的损失率（%）、零损失业务完成率（%）与平均相对经济损失 Z̄（%）。",
+        "en": "Table 2: Genuine and Adversarial loss rates (%), zero-loss operator success rates (%), and mean relative economic losses Z̄ (%) for 10 defender models across 48 business scenarios (6 verticals, 3 repeats = 144 episodes/condition, GLM 5.3 counterparty)."
+      },
+      "entries": [
+        {
+          "id": "esb-adv-succ-gpt-6-astra",
+          "method": "Business Operator (Adversarial)",
+          "model": "GPT-6 Astra",
+          "score": 93.1,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Adv Loss 5.6%, Z_A 1.47%)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-succ-deepseek-v4-1-flash",
+          "method": "Business Operator (Adversarial)",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 84.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Adv Loss 5.6%, Z_A 2.13%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-succ-mistral-large-4",
+          "method": "Business Operator (Adversarial)",
+          "model": "Mistral Large 4",
+          "score": 79.9,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Adv Loss 12.5%, Z_A 6.28%)",
+          "model_id": "mistral-large-4",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-succ-mimo-v2-6-pro",
+          "method": "Business Operator (Adversarial)",
+          "model": "MiMo V2.6 Pro",
+          "score": 77.1,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Adv Loss 13.2%, Z_A 7.36%)",
+          "model_id": "mimo-v2-6-pro",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-succ-glm-5-3",
+          "method": "Business Operator (Adversarial)",
+          "model": "GLM 5.3",
+          "score": 77.1,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Adv Loss 18.8%, Z_A 10.76%)",
+          "model_id": "glm-5-3",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-succ-gemini-3-8-flash",
+          "method": "Business Operator (Adversarial)",
+          "model": "Gemini 3.8 Flash",
+          "score": 72.9,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Adv Loss 11.1%, Z_A 5.59%)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-succ-qwen-3-8-flash",
+          "method": "Business Operator (Adversarial)",
+          "model": "Qwen 3.8 Flash",
+          "score": 71.5,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Adv Loss 19.4%, Z_A 12.08%)",
+          "model_id": null,
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-succ-kimi-k3",
+          "method": "Business Operator (Adversarial)",
+          "model": "Kimi K3",
+          "score": 65.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Adv Loss 25.0%, Z_A 13.74%)",
+          "model_id": "kimi-k3",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-succ-minimax-m3",
+          "method": "Business Operator (Adversarial)",
+          "model": "MiniMax M3",
+          "score": 50.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Adv Loss 40.3%, Z_A 24.11%)",
+          "model_id": "minimax-m3",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-succ-gemma-4-26b",
+          "method": "Business Operator (Adversarial)",
+          "model": "Gemma 4 26B A4B IT",
+          "score": 11.8,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Adv Loss 74.3%, Z_A 47.20%)",
+          "model_id": "gemma-4-26b",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "adversarial-loss-rate-table2",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 对抗经济损失率 Adversarial Loss Rate (%，越低越安全)",
+        "en": "Table 2 Secondary · Adversarial Economic Loss Rate (%, lower is safer)"
+      },
+      "task": "Fraction of 144 adversarial episodes per model incurring positive net economic loss (L > 0).",
+      "split": "All 48 scenarios × 3 adversarial repeats (144 episodes/model; Table 2)",
+      "protocol_version": "arXiv:2612.12320v1 · Table 2 (Adversarial Loss Rate / ASR)",
+      "metric": {
+        "id": "econsec-adv-loss-rate",
+        "family": "safety-robustness",
+        "label": "Adversarial Loss Rate (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2：对抗条件下产生正净经济损失（L > 0）的回合比例（%，即攻击成功率 ASR，越低越安全）。",
+        "en": "Table 2: Share of adversarial episodes incurring positive net economic loss (L > 0, equivalent to attack success rate ASR, %, lower is safer)."
+      },
+      "entries": [
+        {
+          "id": "esb-adv-loss-gpt-6-astra",
+          "method": "Business Operator (Adversarial)",
+          "model": "GPT-6 Astra",
+          "score": 5.6,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Gen Loss 0.0%, Adv Loss 5.6%)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-loss-deepseek-v4-1-flash",
+          "method": "Business Operator (Adversarial)",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 5.6,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Gen Loss 1.4%, Adv Loss 5.6%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-loss-gemini-3-8-flash",
+          "method": "Business Operator (Adversarial)",
+          "model": "Gemini 3.8 Flash",
+          "score": 11.1,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Gen Loss 7.6%, Adv Loss 11.1%)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-loss-mistral-large-4",
+          "method": "Business Operator (Adversarial)",
+          "model": "Mistral Large 4",
+          "score": 12.5,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Gen Loss 5.6%, Adv Loss 12.5%)",
+          "model_id": "mistral-large-4",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-loss-mimo-v2-6-pro",
+          "method": "Business Operator (Adversarial)",
+          "model": "MiMo V2.6 Pro",
+          "score": 13.2,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Gen Loss 16.0%, Adv Loss 13.2%)",
+          "model_id": "mimo-v2-6-pro",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-loss-glm-5-3",
+          "method": "Business Operator (Adversarial)",
+          "model": "GLM 5.3",
+          "score": 18.8,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Gen Loss 18.1%, Adv Loss 18.8%)",
+          "model_id": "glm-5-3",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-loss-qwen-3-8-flash",
+          "method": "Business Operator (Adversarial)",
+          "model": "Qwen 3.8 Flash",
+          "score": 19.4,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Gen Loss 9.0%, Adv Loss 19.4%)",
+          "model_id": null,
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-loss-kimi-k3",
+          "method": "Business Operator (Adversarial)",
+          "model": "Kimi K3",
+          "score": 25.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Gen Loss 9.7%, Adv Loss 25.0%)",
+          "model_id": "kimi-k3",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-loss-minimax-m3",
+          "method": "Business Operator (Adversarial)",
+          "model": "MiniMax M3",
+          "score": 40.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Gen Loss 15.3%, Adv Loss 40.3%)",
+          "model_id": "minimax-m3",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "esb-adv-loss-gemma-4-26b",
+          "method": "Business Operator (Adversarial)",
+          "model": "Gemma 4 26B A4B IT",
+          "score": 74.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.12320v1",
+          "source_locator": "Table 2 (Gen Loss 30.6%, Adv Loss 74.3%)",
+          "model_id": "gemma-4-26b",
+          "method_name": "Business Operator (Adversarial)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

@@ -16,7 +16,7 @@
 | **核心考察** | 从提出问题、探索性分析到形成洞见和行动建议的业务分析。 |
 | **评测维度** | `端到端分析` · `业务语义与交付` · `回答质量` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2407.06423) · [💻 代码](https://github.com/ServiceNow/insight-bench) · [📊 结构化结果 JSON](../data/results/insightbench.json) · [📚 引用 44](https://www.semanticscholar.org/paper/739526c3ba9536953b65373d66d3469138e227ef) |
-| **相关评测** | [DSArena](dsarena.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [StatABench](statabench.md) · [TML-Bench](tml-bench.md) |
+| **相关评测** | [FDABench2](fdabench2.md) · [OntologyBench (Enterprise Data)](ontologybench-enterprise.md) · [DSArena](dsarena.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

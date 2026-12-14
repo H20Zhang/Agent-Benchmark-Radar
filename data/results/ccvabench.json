@@ -1,0 +1,239 @@
+{
+  "benchmark_id": "ccvabench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 CCVABench 原文表 1（主实验多轮均值 ± 标准差，5 款开源模型在 124 题电信客服双语集上的 Cross-SOP 与 Single-SOP 合规成功率 R_succ）与附录表 2（9 款含闭源 GPT-5.5 与 Gemini3.5 的单轮 k=1 扩展对照）。主轨道记录表 1 更高难度的 Cross-SOP 多轮均值 R_succ（%），表 2 单轮扩展与表 1 Single-SOP 独立保留于辅轨，严禁混排。",
+    "en": "Extracted from CCVABench Table 1 (multi-run mean ± std across 5 open-weight models on 124 bilingual telecom contact-center tasks) and Appendix Table 2 (single-run k=1 expanded comparison of 9 models including GPT-5.5 and Gemini3.5). Primary track records Table 1 Cross-SOP multi-run R_succ (%); single-run Table 2 and Table 1 Single-SOP are isolated on secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "cross-sop-multirun-rsucc-table1",
+      "primary": true,
+      "label": {
+        "zh": "表 1 主榜 · Cross-SOP 多轮均值合规成功率 R_succ (%)",
+        "en": "Table 1 Main · Cross-SOP Multi-Run Compliance Success R_succ (%)"
+      },
+      "task": "Resolve multi-turn telecom contact-center requests combining two Standard Operating Procedures (SOPs) while strictly satisfying all discrete tool-call and conversational sub-goal compliance requirements.",
+      "split": "Cross-SOP subset of 124 human-verified English/Chinese telecom tasks (multi-run mean ± std; Table 1)",
+      "protocol_version": "arXiv:2612.15236v1 · Table 1 (SkillAgent lightweight harness, multi-run mean ± std)",
+      "metric": {
+        "id": "ccva-cross-sop-rsucc",
+        "family": "task-success",
+        "label": "Cross-SOP R_succ (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 1：统一 SkillAgent 轻量脚手架下 5 款模型在 124 题电信客服双语集（31 套有向图 SOP）Single-SOP 与 Cross-SOP 任务上的多轮均值 ± 标准差成功率 R_succ（%）、子目标合规率 R_sgoals（%）与工具合规率 R_tool（%）。",
+        "en": "Table 1: Multi-run mean ± std success rate R_succ (%), conversational sub-goal compliance R_sgoals (%), and tool-call compliance R_tool (%) for 5 models under the uniform SkillAgent harness on Single-SOP and Cross-SOP telecom contact-center tasks (124 verified bilingual tasks, 31 SOP graphs)."
+      },
+      "entries": [
+        {
+          "id": "ccva-t1-glm-5-2",
+          "method": "SkillAgent",
+          "model": "GLM-5.2",
+          "score": 76.6,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15236v1",
+          "source_locator": "Table 1 (Cross-SOP 76.6 ± 6.2; Single-SOP 92.6 ± 4.1)",
+          "model_id": "glm-5-2",
+          "method_name": "SkillAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ccva-t1-deepseek-v4-pro",
+          "method": "SkillAgent",
+          "model": "DeepSeek-V4-Pro",
+          "score": 72.4,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15236v1",
+          "source_locator": "Table 1 (Cross-SOP 72.4 ± 3.4; Single-SOP 82.9 ± 8.3)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "SkillAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ccva-t1-deepseek-v4-flash",
+          "method": "SkillAgent",
+          "model": "DeepSeek-V4-Flash",
+          "score": 71.4,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15236v1",
+          "source_locator": "Table 1 (Cross-SOP 71.4 ± 3.9; Single-SOP 83.2 ± 7.2)",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "SkillAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ccva-t1-qwen3-6-27b",
+          "method": "SkillAgent",
+          "model": "Qwen3.6-27B",
+          "score": 46.2,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15236v1",
+          "source_locator": "Table 1 (Cross-SOP 46.2 ± 9.5; Single-SOP 59.0 ± 4.6)",
+          "model_id": "qwen3-6-27b",
+          "method_name": "SkillAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ccva-t1-qwen3-6-35b-a3b",
+          "method": "SkillAgent",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 30.2,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15236v1",
+          "source_locator": "Table 1 (Cross-SOP 30.2 ± 14.6; Single-SOP 41.9 ± 18.3)",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "SkillAgent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "cross-sop-k1-expanded-table2",
+      "primary": false,
+      "label": {
+        "zh": "附录表 2 辅轨 · 9 模型单轮（k=1）Cross-SOP R_succ (%)",
+        "en": "Appendix Table 2 Secondary · 9-Model Single-Run (k=1) Cross-SOP R_succ (%)"
+      },
+      "task": "Single-run (k=1) Cross-SOP compliance success rate across 9 open-weight and proprietary models under SkillAgent.",
+      "split": "Cross-SOP tasks (single-run k=1; Appendix Table 2)",
+      "protocol_version": "arXiv:2612.15236v1 · Table 2 (SkillAgent, k=1)",
+      "metric": {
+        "id": "ccva-cross-sop-k1-rsucc",
+        "family": "task-success",
+        "label": "Cross-SOP k=1 R_succ (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2（附录 A.1）：9 款闭源与开源模型在单轮 k=1 协议下的 Cross-SOP 与 Single-SOP 合规成功率（%）。",
+        "en": "Table 2 (Appendix A.1): Single-run (k=1) Cross-SOP and Single-SOP compliance success rates (%) across 9 proprietary and open-weight models."
+      },
+      "entries": [
+        {
+          "id": "ccva-t2-gpt-5-5",
+          "method": "SkillAgent (k=1)",
+          "model": "GPT-5.5",
+          "score": 87.1,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15236v1",
+          "source_locator": "Table 2 (Single-SOP 91.90%, Cross-SOP 87.10%)",
+          "model_id": "gpt-5-5",
+          "method_name": "SkillAgent (k=1)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ccva-t2-glm-5-2",
+          "method": "SkillAgent (k=1)",
+          "model": "GLM-5.2",
+          "score": 83.85,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15236v1",
+          "source_locator": "Table 2 (Single-SOP 88.70%, Cross-SOP 83.85%)",
+          "model_id": "glm-5-2",
+          "method_name": "SkillAgent (k=1)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ccva-t2-kimi-k3",
+          "method": "SkillAgent (k=1)",
+          "model": "KIMI-K3",
+          "score": 73.75,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15236v1",
+          "source_locator": "Table 2 (Single-SOP 93.50%, Cross-SOP 73.75%)",
+          "model_id": "kimi-k3",
+          "method_name": "SkillAgent (k=1)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ccva-t2-deepseek-v4-pro",
+          "method": "SkillAgent (k=1)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 72.55,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15236v1",
+          "source_locator": "Table 2 (Single-SOP 79.00%, Cross-SOP 72.55%)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "SkillAgent (k=1)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ccva-t2-gemini-3-5",
+          "method": "SkillAgent (k=1)",
+          "model": "Gemini3.5",
+          "score": 70.95,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15236v1",
+          "source_locator": "Table 2 (Single-SOP 72.60%, Cross-SOP 70.95%)",
+          "model_id": "gemini-3-5",
+          "method_name": "SkillAgent (k=1)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ccva-t2-deepseek-v4-flash",
+          "method": "SkillAgent (k=1)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 69.35,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15236v1",
+          "source_locator": "Table 2 (Single-SOP 82.25%, Cross-SOP 69.35%)",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "SkillAgent (k=1)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ccva-t2-qwen3-7-max",
+          "method": "SkillAgent (k=1)",
+          "model": "Qwen3.7-Max",
+          "score": 66.15,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15236v1",
+          "source_locator": "Table 2 (Single-SOP 80.65%, Cross-SOP 66.15%)",
+          "model_id": "qwen3-7-max",
+          "method_name": "SkillAgent (k=1)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ccva-t2-qwen3-6-27b",
+          "method": "SkillAgent (k=1)",
+          "model": "Qwen3.6-27B",
+          "score": 53.25,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15236v1",
+          "source_locator": "Table 2 (Single-SOP 56.45%, Cross-SOP 53.25%)",
+          "model_id": "qwen3-6-27b",
+          "method_name": "SkillAgent (k=1)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ccva-t2-qwen3-6-35b-a3b",
+          "method": "SkillAgent (k=1)",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 25.8,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.15236v1",
+          "source_locator": "Table 2 (Single-SOP 46.80%, Cross-SOP 25.80%)",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "SkillAgent (k=1)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

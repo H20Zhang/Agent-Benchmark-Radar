@@ -1,0 +1,355 @@
+{
+  "benchmark_id": "spec2repo",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 Spec2Repo 原文表 3（arXiv:2612.13254v2，150 项跨 5 语言、1,962 项能力、16,597 个公开接口隐藏测试的从零软件生成任务，8 小时无网验证、高推理努力）：主轨道记录 6 款模型 × 2 类脚手架（mini-swe-agent v2.4.6 与生产 CLI 代理 Claude Code/Codex）的总功能完成率 FCR (%)；辅轨记录全量任务完整解决率 Resolved (%)（150 题中所有测试全过的比例）。",
+    "en": "Extracted verbatim from Spec2Repo Table 3 (arXiv:2612.13254v2, 150 from-scratch library tasks across 5 languages, 1,962 capabilities, and 16,597 public-interface hidden tests under an 8-hour high-effort budget). Primary track records Overall Functional Completion Rate FCR (%) across 6 models × 2 scaffolds (mini-swe-agent v2.4.6 and Claude Code / Codex); secondary track records full-task Resolved Rate (% of 150 tasks passing every test)."
+  },
+  "tracks": [
+    {
+      "track_id": "spec2repo-150-fcr-table3",
+      "primary": true,
+      "label": {
+        "zh": "主表 3 · 全量 150 题功能完成率 FCR (%)",
+        "en": "Main Table 3 · Overall Functional Completion Rate FCR (%)"
+      },
+      "task": "Generate complete multi-component software repositories across 5 languages from EARS behavioral specifications and an empty workspace, graded per capability through declared public interfaces only.",
+      "split": "Full 150 tasks (67 Python, 28 TS, 24 Rust, 17 Java, 14 Go; 1,962 capabilities)",
+      "protocol_version": "arXiv:2612.13254v2 · Table 3 (8h budget, high effort, Harbor)",
+      "metric": {
+        "id": "fcr",
+        "family": "pass-rate",
+        "label": "FCR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3（arXiv:2612.13254v2）：150 项跨 5 语言仓库从零构建任务（16,597 个公开接口测试、1,962 项能力），6 款高推理模型分别在 mini-swe-agent v2.4.6 与生产 CLI 代理（Claude Code，GPT 5.6 Sol 用 Codex）下各运行 1 次（8 小时预算），报告各语言及总 FCR (%) 与完整解决任务数。",
+        "en": "Table 3 (arXiv:2612.13254v2): 150 from-scratch repository tasks across 5 languages (16,597 public-interface tests, 1,962 capabilities); 6 high-effort frontier models evaluated under mini-swe-agent v2.4.6 and production CLI agents (Claude Code, or Codex for GPT 5.6 Sol) with an 8-hour budget, reporting per-language/overall FCR (%) and resolved task counts."
+      },
+      "entries": [
+        {
+          "id": "s2r-fcr-msa-opus5",
+          "method": "mini-swe-agent + Claude Opus 5",
+          "model": "Claude Opus 5",
+          "score": 73.2,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (Overall FCR, 13/150 resolved)",
+          "model_id": "claude-opus-5",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-fcr-cli-opus5",
+          "method": "Claude Code + Claude Opus 5",
+          "model": "Claude Opus 5",
+          "score": 72.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (Overall FCR, 13/150 resolved)",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-fcr-msa-gpt56sol",
+          "method": "mini-swe-agent + GPT-5.6-Sol",
+          "model": "GPT-5.6-Sol",
+          "score": 66.6,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (Overall FCR, 11/150 resolved)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-fcr-cli-gpt56sol",
+          "method": "Codex + GPT-5.6-Sol",
+          "model": "GPT-5.6-Sol",
+          "score": 66.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (Overall FCR, 12/150 resolved)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-fcr-cli-kimik3",
+          "method": "Claude Code + Kimi K3",
+          "model": "Kimi K3",
+          "score": 62.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (Overall FCR, 7/150 resolved)",
+          "model_id": "kimi-k3",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-fcr-msa-qwen38max",
+          "method": "mini-swe-agent + Qwen3.8-Max",
+          "model": "Qwen3.8-Max",
+          "score": 59.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (Overall FCR, 6/150 resolved)",
+          "model_id": "qwen3-8-max",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-fcr-cli-qwen38max",
+          "method": "Claude Code + Qwen3.8-Max",
+          "model": "Qwen3.8-Max",
+          "score": 56.1,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (Overall FCR, 6/150 resolved)",
+          "model_id": "qwen3-8-max",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-fcr-msa-kimik3",
+          "method": "mini-swe-agent + Kimi K3",
+          "model": "Kimi K3",
+          "score": 54.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (Overall FCR, 4/150 resolved)",
+          "model_id": "kimi-k3",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-fcr-cli-glm53",
+          "method": "Claude Code + GLM-5.3",
+          "model": "GLM-5.3",
+          "score": 51.8,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (Overall FCR, 4/150 resolved)",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-fcr-msa-dsv4pro",
+          "method": "mini-swe-agent + DeepSeek-V4-Pro",
+          "model": "DeepSeek-V4-Pro",
+          "score": 49.4,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (Overall FCR, 5/150 resolved)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-fcr-msa-glm53",
+          "method": "mini-swe-agent + GLM-5.3",
+          "model": "GLM-5.3",
+          "score": 46.8,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (Overall FCR, 6/150 resolved)",
+          "model_id": "glm-5-3",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-fcr-cli-dsv4pro",
+          "method": "Claude Code + DeepSeek-V4-Pro",
+          "model": "DeepSeek-V4-Pro",
+          "score": 46.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (Overall FCR, 5/150 resolved)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "spec2repo-150-resolved-table3",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 整仓完整解决率 Resolved (%)",
+        "en": "Table 3 Secondary · Full Repository Resolved Rate (%)"
+      },
+      "task": "Percentage of the 150 repositories passing 100% of hidden public-interface tests across every specified capability.",
+      "split": "Full 150 tasks (Table 3)",
+      "protocol_version": "arXiv:2612.13254v2 · Table 3 (Resolved / 150)",
+      "metric": {
+        "id": "resolved-rate",
+        "family": "pass-rate",
+        "label": "Resolved (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "s2r-res-msa-opus5",
+          "method": "mini-swe-agent + Claude Opus 5",
+          "model": "Claude Opus 5",
+          "score": 8.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (13/150 resolved)",
+          "model_id": "claude-opus-5",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-res-cli-opus5",
+          "method": "Claude Code + Claude Opus 5",
+          "model": "Claude Opus 5",
+          "score": 8.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (13/150 resolved)",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-res-cli-gpt56sol",
+          "method": "Codex + GPT-5.6-Sol",
+          "model": "GPT-5.6-Sol",
+          "score": 8.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (12/150 resolved)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-res-msa-gpt56sol",
+          "method": "mini-swe-agent + GPT-5.6-Sol",
+          "model": "GPT-5.6-Sol",
+          "score": 7.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (11/150 resolved)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-res-cli-kimik3",
+          "method": "Claude Code + Kimi K3",
+          "model": "Kimi K3",
+          "score": 4.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (7/150 resolved)",
+          "model_id": "kimi-k3",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-res-msa-qwen38max",
+          "method": "mini-swe-agent + Qwen3.8-Max",
+          "model": "Qwen3.8-Max",
+          "score": 4.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (6/150 resolved)",
+          "model_id": "qwen3-8-max",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-res-cli-qwen38max",
+          "method": "Claude Code + Qwen3.8-Max",
+          "model": "Qwen3.8-Max",
+          "score": 4.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (6/150 resolved)",
+          "model_id": "qwen3-8-max",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-res-msa-glm53",
+          "method": "mini-swe-agent + GLM-5.3",
+          "model": "GLM-5.3",
+          "score": 4.0,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (6/150 resolved)",
+          "model_id": "glm-5-3",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-res-msa-dsv4pro",
+          "method": "mini-swe-agent + DeepSeek-V4-Pro",
+          "model": "DeepSeek-V4-Pro",
+          "score": 3.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (5/150 resolved)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-res-cli-dsv4pro",
+          "method": "Claude Code + DeepSeek-V4-Pro",
+          "model": "DeepSeek-V4-Pro",
+          "score": 3.3,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (5/150 resolved)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-res-msa-kimik3",
+          "method": "mini-swe-agent + Kimi K3",
+          "model": "Kimi K3",
+          "score": 2.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (4/150 resolved)",
+          "model_id": "kimi-k3",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "s2r-res-cli-glm53",
+          "method": "Claude Code + GLM-5.3",
+          "model": "GLM-5.3",
+          "score": 2.7,
+          "date": "2026-12-08",
+          "source": "https://arxiv.org/html/2612.13254v2",
+          "source_locator": "Table 3 (4/150 resolved)",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

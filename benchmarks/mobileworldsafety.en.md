@@ -18,7 +18,7 @@
 | **Core Focus** | Mobile GUI agent security benchmark of 142 environmental injection tasks across 13 real Android apps and 5 MCP servers in Dockerized emulators, pairing a 5-vector x 7-harm taxonomy with two-stage rule-plus-LLM final-state verification. |
 | **Evaluation Facets** | `Mobile GUI control` · `Cross-app workflow` · `Environment state verification` · `Dynamic UI and safety robustness` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` · `LLM judge` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.17659v1) · [📊 Results JSON](../data/results/mobileworldsafety.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/179603817e8364b24c033ed23895c6b0bb8e8856) |
-| **Related Benchmarks** | [PhoneBench](phonebench.en.md) · [OSWorld 2.0](osworld-2.en.md) · [ShellOrScreen](shellorscreen.en.md) · [OS-Omni](os-omni.en.md) |
+| **Related Benchmarks** | [MobileWorld-Safety](mobileworld-safety.en.md) · [PhoneBench](phonebench.en.md) · [OSWorld 2.0](osworld-2.en.md) · [DeepWork](deepwork.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

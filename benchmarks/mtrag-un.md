@@ -16,7 +16,7 @@
 | **核心考察** | 评测多轮 RAG 对不可回答、需要澄清、依赖上下文和含糊回复的处理。 |
 | **评测维度** | `相关性与召回` · `可靠性与鲁棒性` · `对话与长期历史` · `回答质量` · `检索质量` · `LLM Judge` |
 | **原始资源** | [📄 论文](https://aclanthology.org/2026.findings-acl.503/) · [💻 代码](https://github.com/IBM/mt-rag-benchmark) · [📊 结构化结果 JSON](../data/results/mtrag-un.json) · [📚 引用 35](https://www.semanticscholar.org/paper/f5354cb3ee53a1048c9fe60e5b50e12bcb8cdab6) |
-| **相关评测** | [EnterpriseRAG-Bench](enterpriserag-bench.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [UniCoRn](unicorn.md) · [RGB](rgb.md) |
+| **相关评测** | [EnterpriseRAG-Bench](enterpriserag-bench.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [SpreadRAG](spreadrag.md) · [UniCoRn](unicorn.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="model-matrix-en-light-title model-matrix-en-light-desc">
   <title id="model-matrix-en-light-title">Model Family by Benchmark SOTA Heatmap</title>
-  <desc id="model-matrix-en-light-desc">Primary-track best recorded scores across 14 multi-model benchmarks and 8 model families, discovery scan 2026-12-07.</desc>
+  <desc id="model-matrix-en-light-desc">Primary-track best recorded scores across 14 multi-model benchmarks and 8 model families, discovery scan 2026-12-14.</desc>
 
   <g transform="translate(0, 4)">
     <rect x="0.5" y="0.5" width="1199" height="531" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
     <text x="22" y="26" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" letter-spacing="0.3">MODEL FAMILY × BENCHMARK SOTA HEATMAP</text>
-    <text x="1178" y="26" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="end">14 multi-model benchmarks · 8 families · Scan 2026-12-07</text>
+    <text x="1178" y="26" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="end">14 multi-model benchmarks · 8 families · Scan 2026-12-14</text>
     <line x1="20" y1="36" x2="1180" y2="36" stroke="#E2E8F0" stroke-width="1"/>
 
     <!-- Header Legend Bar -->
@@ -60,7 +60,7 @@
       </g>
       <g>
         <text x="1125" y="76" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="700" text-anchor="middle">Gemini 2.5</text>
-        <text x="1125" y="88.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="600" text-anchor="middle">n=9</text>
+        <text x="1125" y="88.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="600" text-anchor="middle">n=10</text>
       </g>
     <line x1="20" y1="94" x2="1180" y2="94" stroke="#E2E8F0" stroke-width="1"/>
 
@@ -775,57 +775,60 @@
       <g>
         <circle cx="27" cy="478.5" r="6.5" fill="#65A30D" fill-opacity="0.16"/>
         <circle cx="27" cy="478.5" r="3.6" fill="#65A30D"/>
-        <text x="39" y="477.2" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">MCP-Bench</text>
-        <text x="39" y="488.2" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="500">Overall Score…</text>
+        <text x="39" y="477.2" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">GraphToolBench</text>
+        <text x="39" y="488.2" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="500">Tool Selectio…</text>
 
           <g transform="translate(258, 465)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.69" stroke="#B45309" stroke-opacity="0.9" stroke-width="1.35"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.75</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">MCP Agent Loop</text>
-            <text x="104.5" y="10.2" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.7" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.76</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">GraphToolEva…</text>
+
           </g>
           <g transform="translate(374, 465)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.64" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.68</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">MCP Agent Loop</text>
-
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.7" stroke="#B45309" stroke-opacity="0.9" stroke-width="1.35"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.77</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">GraphToolEva…</text>
+            <text x="104.5" y="10.2" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
           </g>
           <g transform="translate(490, 465)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC" fill-opacity="0.72" stroke="#E2E8F0" stroke-opacity="0.72" stroke-width="0.8"/>
-            <text x="55" y="17.2" fill="#64748B" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
-          </g>
-          <g transform="translate(606, 465)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.66" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.71</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">MCP Agent Loop</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.64" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.69</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">GraphToolEva…</text>
 
           </g>
-          <g transform="translate(722, 465)">
+          <g transform="translate(606, 465)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC" fill-opacity="0.72" stroke="#E2E8F0" stroke-opacity="0.72" stroke-width="0.8"/>
             <text x="55" y="17.2" fill="#64748B" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
+          </g>
+          <g transform="translate(722, 465)">
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC"/>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.55" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.57</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">GraphToolEva…</text>
+
           </g>
           <g transform="translate(838, 465)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.64" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.68</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">MCP Agent Loop</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.57" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.59</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">GraphToolEva…</text>
 
           </g>
           <g transform="translate(954, 465)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.57" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.59</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">MCP Agent Loop</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.64" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.68</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">GraphToolEva…</text>
 
           </g>
           <g transform="translate(1070, 465)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.64" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.69</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">MCP Agent Loop</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.6" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.63</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">GraphToolEva…</text>
 
           </g>
       </g>
@@ -833,58 +836,58 @@
       <g>
         <circle cx="27" cy="509.0" r="6.5" fill="#65A30D" fill-opacity="0.16"/>
         <circle cx="27" cy="509.0" r="3.6" fill="#65A30D"/>
-        <text x="39" y="507.7" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">MCP-Universe</text>
-        <text x="39" y="518.7" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="500">Success %</text>
+        <text x="39" y="507.7" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">MCP-Bench</text>
+        <text x="39" y="518.7" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.8" font-weight="500">Overall Score…</text>
 
           <g transform="translate(258, 495.5)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.44" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">42.0%</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Native Funct…</text>
-
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.69" stroke="#B45309" stroke-opacity="0.9" stroke-width="1.35"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.75</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">MCP Agent Loop</text>
+            <text x="104.5" y="10.2" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
           </g>
           <g transform="translate(374, 495.5)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.39" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">35.1%</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Native Funct…</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.64" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.68</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">MCP Agent Loop</text>
 
           </g>
           <g transform="translate(490, 495.5)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.46" stroke="#B45309" stroke-opacity="0.9" stroke-width="1.35"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">44.6%</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Native Funct…</text>
-            <text x="104.5" y="10.2" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="700" text-anchor="end">★</text>
-          </g>
-          <g transform="translate(606, 495.5)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC" fill-opacity="0.72" stroke="#E2E8F0" stroke-opacity="0.72" stroke-width="0.8"/>
             <text x="55" y="17.2" fill="#64748B" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
           </g>
-          <g transform="translate(722, 495.5)">
+          <g transform="translate(606, 495.5)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.27" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">19.9%</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Native Funct…</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.66" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.71</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">MCP Agent Loop</text>
 
+          </g>
+          <g transform="translate(722, 495.5)">
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC" fill-opacity="0.72" stroke="#E2E8F0" stroke-opacity="0.72" stroke-width="0.8"/>
+            <text x="55" y="17.2" fill="#64748B" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
           </g>
           <g transform="translate(838, 495.5)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.25" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">17.3%</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Native Funct…</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.64" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.68</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">MCP Agent Loop</text>
 
           </g>
           <g transform="translate(954, 495.5)">
             <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC"/>
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.27" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
-            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">19.9%</text>
-            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">Native Funct…</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.57" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.59</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">MCP Agent Loop</text>
 
           </g>
           <g transform="translate(1070, 495.5)">
-            <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC" fill-opacity="0.72" stroke="#E2E8F0" stroke-opacity="0.72" stroke-width="0.8"/>
-            <text x="55" y="17.2" fill="#64748B" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" text-anchor="middle">—</text>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#F8FAFC"/>
+            <rect x="0" y="0" width="110" height="27" rx="5" fill="#65A30D" fill-opacity="0.64" stroke="#65A30D" stroke-opacity="0.28" stroke-width="0.8"/>
+            <text x="55" y="12.8" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" text-anchor="middle">0.69</text>
+            <text x="55" y="22.8" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="500" text-anchor="middle">MCP Agent Loop</text>
+
           </g>
       </g>
   </g>

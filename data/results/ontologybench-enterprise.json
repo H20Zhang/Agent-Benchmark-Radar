@@ -1,0 +1,275 @@
+{
+  "benchmark_id": "ontologybench-enterprise",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 OntologyBench 原文表 7 与表 8：主轨道记录 T1 本体构建 11 项物理列锚定客观均分（0–1，109 个企业数据单元，4 源等权平均，12 组构建器×模型配置）；辅轨记录 T2 311 道下游分析题在自建本体（self）条件下的综合准确率（%），以对照金标准本体（87.6%–96.5%）揭示自建语义层尚未稳定转化出正向收益。",
+    "en": "Extracted from OntologyBench Tables 7 and 8: primary track records the 11-metric column-anchored T1 objective ontology score (0–1, source-equal average over 109 enterprise data units across 12 builder x LLM runs); secondary track records T2 downstream accuracy (%) on 311 audited questions using self-built ontologies (vs. 87.6%–96.5% with gold ontologies)."
+  },
+  "tracks": [
+    {
+      "track_id": "t1-objective-score-table7",
+      "primary": true,
+      "label": {
+        "zh": "表 7 主轨 · T1 本体构建 11 项客观均分 (0–1)",
+        "en": "Table 7 Primary · T1 11-Metric Objective Ontology Score (0–1)"
+      },
+      "task": "Inducing an executable three-layer Apache Ossie ontology (Semantic, Mapping, Ontology layers) directly from unlinked raw enterprise files.",
+      "split": "109 enterprise data units across 4 sources (BI-Bench, FDABench, RelBench, KramaBench; Table 7)",
+      "protocol_version": "arXiv:2612.10226v1 · Table 7 (source-equal average over 11 physical-column-anchored metrics)",
+      "metric": {
+        "id": "t1-objective-score",
+        "family": "score",
+        "label": "T1 Objective Score",
+        "unit": "0-1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表7：OntologyBench 109 个企业数据单元四源等权平均的 T1 11 项客观指标均分（0–1），覆盖 4 套构建框架与 4 款模型。",
+        "en": "Table 7: Source-equal mean of 11 column-anchored objective metrics (0–1) on T1 ontology construction across 109 enterprise data units."
+      },
+      "entries": [
+        {
+          "id": "ontologybench-enterprise-t1-claude-code-claude-opus-5-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 0.588,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 7",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ontologybench-enterprise-t1-codex-gpt-6-1-sol",
+          "method": "Codex",
+          "model": "GPT-6.1-sol",
+          "score": 0.571,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 7",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ontologybench-enterprise-t1-claude-code-deepseek-v4-1-flash",
+          "method": "Claude Code",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 0.535,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 7",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ontologybench-enterprise-t1-codex-deepseek-v4-1-flash",
+          "method": "Codex",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 0.508,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 7",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ontologybench-enterprise-t1-claude-code-glm-5-3-flash",
+          "method": "Claude Code",
+          "model": "GLM-5.3-Flash",
+          "score": 0.499,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 7",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ontologybench-enterprise-t1-codex-glm-5-3-flash",
+          "method": "Codex",
+          "model": "GLM-5.3-Flash",
+          "score": 0.335,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 7",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ontologybench-enterprise-t1-ogda-glm-5-3-flash",
+          "method": "OGDA",
+          "model": "GLM-5.3-Flash",
+          "score": 0.324,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 7",
+          "model_id": "glm-5-3-flash",
+          "method_name": "OGDA",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ontologybench-enterprise-t1-ogda-deepseek-v4-1-flash",
+          "method": "OGDA",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 0.31,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 7",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OGDA",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ontologybench-enterprise-t1-ogda-gpt-6-1-sol",
+          "method": "OGDA",
+          "model": "GPT-6.1-sol",
+          "score": 0.303,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 7",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "OGDA",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ontologybench-enterprise-t1-auto-ontology-gpt-6-1-sol",
+          "method": "Auto Ontology",
+          "model": "GPT-6.1-sol",
+          "score": 0.258,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 7",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Auto Ontology",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ontologybench-enterprise-t1-auto-ontology-glm-5-3-flash",
+          "method": "Auto Ontology",
+          "model": "GLM-5.3-Flash",
+          "score": 0.255,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 7",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Auto Ontology",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ontologybench-enterprise-t1-auto-ontology-deepseek-v4-1-flash",
+          "method": "Auto Ontology",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 0.252,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 7",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Auto Ontology",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "t2-downstream-self-ontology-table8",
+      "primary": false,
+      "label": {
+        "zh": "表 8 辅轨 · T2 自建本体下游问答准确率 (%)",
+        "en": "Table 8 Secondary · T2 Downstream Accuracy with Self-Built Ontology (%)"
+      },
+      "task": "Answering 311 audited enterprise analytical questions using each solver's own automatically built ontology.",
+      "split": "311 questions across BI-Bench (94), FDABench (118), KramaBench (99) (Table 8, self ontology)",
+      "protocol_version": "arXiv:2612.10226v1 · Table 8 (self ontology, source-official metrics)",
+      "metric": {
+        "id": "t2-downstream-self-acc",
+        "family": "accuracy",
+        "label": "T2 Overall (self)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表8：311 道下游分析题在自建本体（self）条件下的综合准确率（%），采用各源基准官方指标。",
+        "en": "Table 8: Overall downstream accuracy (%) on 311 analytical questions using self-built ontologies under source-official metrics."
+      },
+      "entries": [
+        {
+          "id": "ontologybench-enterprise-t2-self-claude-code-claude-opus-5-5",
+          "method": "Claude Code (self ontology)",
+          "model": "Claude Opus 5.5",
+          "score": 88.0,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 8",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (self ontology)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ontologybench-enterprise-t2-self-codex-gpt-6-1-sol",
+          "method": "Codex (self ontology)",
+          "model": "GPT-6.1-sol",
+          "score": 84.6,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 8",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex (self ontology)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ontologybench-enterprise-t2-self-claude-code-deepseek-v4-1-flash",
+          "method": "Claude Code (self ontology)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 80.3,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 8",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code (self ontology)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ontologybench-enterprise-t2-self-codex-deepseek-v4-1-flash",
+          "method": "Codex (self ontology)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 79.8,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 8",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Codex (self ontology)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ontologybench-enterprise-t2-self-codex-glm-5-3-flash",
+          "method": "Codex (self ontology)",
+          "model": "GLM-5.3-Flash",
+          "score": 77.4,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10226v1",
+          "source_locator": "Table 8",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Codex (self ontology)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

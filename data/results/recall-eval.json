@@ -1,0 +1,227 @@
+{
+  "benchmark_id": "recall-eval",
+  "tracking_status": "live",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2026-12-28",
+  "extraction_source": "official-protocol",
+  "comparability_notes": {
+    "zh": "提取自 huggingface/recall-eval 固定提交 dde312766314aa0e9b52a0066cad8b7bb8a21533 官方 README（2026-12-10 改写 10 道引句泄漏题后重算）：主轨记录 6 个真实编程轨迹集合的均值 MRR（pool=30, top-8 命中），辅轨记录核心 240 题英文代理开发日志 funes-memory MRR。",
+    "en": "Extracted from huggingface/recall-eval pinned commit dde312766314aa0e9b52a0066cad8b7bb8a21533 official README (refreshed 2026-12-10 after rewording 10 quoted-gold questions): primary track records 6-set mean MRR (pool=30, top-8 hits) and secondary track records core 240-question funes-memory MRR."
+  },
+  "tracks": [
+    {
+      "track_id": "readme-mean-mrr-6-sets",
+      "primary": true,
+      "label": {
+        "zh": "官方主表 · 6 编程轨迹集合均值 MRR (pool=30, top-8)",
+        "en": "Official Primary · 6-Set Mean MRR (pool=30, top-8)"
+      },
+      "task": "Retrieving exact answering messages from real multilingual coding-agent session traces (EN/ZH/PT).",
+      "split": "Mean across 6 trace sets (676 questions, 3,642 sessions, 350,569 messages; pool=30, top-8 hits)",
+      "protocol_version": "huggingface/recall-eval@dde3127663 (2026-12-10) · baseline.py --pool 30",
+      "metric": {
+        "id": "mean-mrr",
+        "family": "mrr",
+        "label": "Mean MRR (6 sets)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "官方文档 Other rerankers MRR 表（commit dde312766314aa0e9b52a0066cad8b7bb8a21533）：跨 6 个真实编程代理与代码对话集合（共 676 题、3,642 段会话、350,569 条消息，涵盖英/中/葡三语），在 BM25 召回池 30 条、前 8 条命中（found@8）口径下报告 BM25 及 5 款交叉编码重排器的各集合 MRR 与六集合均值 MRR。",
+        "en": "Official README Other rerankers MRR table (commit dde312766314aa0e9b52a0066cad8b7bb8a21533): across 6 real coding-agent and programming-chat trace sets (676 questions, 3,642 sessions, 350,569 messages in English, Chinese, and Portuguese), reporting per-set MRR and 6-set mean MRR for BM25 and 5 cross-encoder rerankers over BM25's top-30 pool evaluated on top-8 returned hits."
+      },
+      "entries": [
+        {
+          "id": "re-mrr-qwen3-rerank",
+          "method": "BM25 + Qwen3-Reranker-0.6B",
+          "model": "Qwen3-Reranker-0.6B",
+          "score": 0.528,
+          "date": "2026-12-10",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/README.md",
+          "source_locator": "Other rerankers (MRR table)",
+          "conditions": "funes 0.318, sharegpt EN 0.694, ZH 0.670, swe-chat ZH 0.424, PT 0.662, pi 0.400; 499/676 found@8",
+          "model_id": null,
+          "method_name": "BM25 + Qwen3-Reranker-0.6B",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-mrr-bge-v2-m3",
+          "method": "BM25 + bge-reranker-v2-m3",
+          "model": "bge-reranker-v2-m3",
+          "score": 0.524,
+          "date": "2026-12-10",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/README.md",
+          "source_locator": "Other rerankers (MRR table)",
+          "conditions": "funes 0.391, sharegpt EN 0.624, ZH 0.626, swe-chat ZH 0.440, PT 0.575, pi 0.491; 510/676 found@8",
+          "model_id": null,
+          "method_name": "BM25 + bge-reranker-v2-m3",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-mrr-gte-modernbert",
+          "method": "BM25 + gte-reranker-modernbert-base",
+          "model": "gte-reranker-modernbert-base",
+          "score": 0.489,
+          "date": "2026-12-10",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/README.md",
+          "source_locator": "Other rerankers (MRR table)",
+          "conditions": "funes 0.398, sharegpt EN 0.672, ZH 0.531, swe-chat ZH 0.337, PT 0.573, pi 0.424; 496/676 found@8",
+          "model_id": null,
+          "method_name": "BM25 + gte-reranker-modernbert-base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-mrr-bge-base",
+          "method": "BM25 + bge-reranker-base",
+          "model": "bge-reranker-base",
+          "score": 0.489,
+          "date": "2026-12-10",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/README.md",
+          "source_locator": "Other rerankers (MRR table)",
+          "conditions": "funes 0.348, sharegpt EN 0.614, ZH 0.590, swe-chat ZH 0.393, PT 0.513, pi 0.475; 490/676 found@8",
+          "model_id": null,
+          "method_name": "BM25 + bge-reranker-base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-mrr-minilm",
+          "method": "BM25 + ms-marco-MiniLM-L6-v2",
+          "model": "ms-marco-MiniLM-L6-v2",
+          "score": 0.427,
+          "date": "2026-12-10",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/README.md",
+          "source_locator": "Other rerankers (MRR table)",
+          "conditions": "funes 0.355, sharegpt EN 0.665, ZH 0.404, swe-chat ZH 0.253, PT 0.454, pi 0.433; 452/676 found@8",
+          "model_id": null,
+          "method_name": "BM25 + ms-marco-MiniLM-L6-v2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-mrr-bm25",
+          "method": "BM25",
+          "model": "BM25",
+          "score": 0.381,
+          "date": "2026-12-10",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/README.md",
+          "source_locator": "Other rerankers (MRR table)",
+          "conditions": "funes 0.261, sharegpt EN 0.513, ZH 0.403, swe-chat ZH 0.299, PT 0.444, pi 0.369; 444/676 found@8",
+          "model_id": null,
+          "method_name": "BM25",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "readme-funes-memory-mrr",
+      "primary": false,
+      "label": {
+        "zh": "官方辅轨 · funes-memory 核心代理开发轨迹 MRR (240 题)",
+        "en": "Official Secondary · funes-memory Coding-Agent Trace MRR (240 Q)"
+      },
+      "task": "Cross-session retrieval over 139 real Claude Code, Codex, and pi sessions (38,703 messages).",
+      "split": "funes-memory (240 English questions; pool=30, top-8 hits)",
+      "protocol_version": "huggingface/recall-eval@dde3127663 · funes-memory",
+      "metric": {
+        "id": "funes-mrr",
+        "family": "mrr",
+        "label": "MRR (funes-memory)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "官方文档 Other rerankers MRR 表（commit dde312766314aa0e9b52a0066cad8b7bb8a21533）：跨 6 个真实编程代理与代码对话集合（共 676 题、3,642 段会话、350,569 条消息，涵盖英/中/葡三语），在 BM25 召回池 30 条、前 8 条命中（found@8）口径下报告 BM25 及 5 款交叉编码重排器的各集合 MRR 与六集合均值 MRR。",
+        "en": "Official README Other rerankers MRR table (commit dde312766314aa0e9b52a0066cad8b7bb8a21533): across 6 real coding-agent and programming-chat trace sets (676 questions, 3,642 sessions, 350,569 messages in English, Chinese, and Portuguese), reporting per-set MRR and 6-set mean MRR for BM25 and 5 cross-encoder rerankers over BM25's top-30 pool evaluated on top-8 returned hits."
+      },
+      "entries": [
+        {
+          "id": "re-fm-gte",
+          "method": "BM25 + gte-reranker-modernbert-base",
+          "model": "gte-reranker-modernbert-base",
+          "score": 0.398,
+          "date": "2026-12-10",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/README.md",
+          "source_locator": "Other rerankers (MRR table)",
+          "conditions": "140/240 found@8 (gold in BM25 top-30: 161)",
+          "model_id": null,
+          "method_name": "BM25 + gte-reranker-modernbert-base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-fm-bge-m3",
+          "method": "BM25 + bge-reranker-v2-m3",
+          "model": "bge-reranker-v2-m3",
+          "score": 0.391,
+          "date": "2026-12-10",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/README.md",
+          "source_locator": "Other rerankers (MRR table)",
+          "conditions": "140/240 found@8 (pool=50 reaches 0.404 MRR / 148 found@8)",
+          "model_id": null,
+          "method_name": "BM25 + bge-reranker-v2-m3",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-fm-minilm",
+          "method": "BM25 + ms-marco-MiniLM-L6-v2",
+          "model": "ms-marco-MiniLM-L6-v2",
+          "score": 0.355,
+          "date": "2026-12-10",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/README.md",
+          "source_locator": "Other rerankers (MRR table)",
+          "conditions": "133/240 found@8",
+          "model_id": null,
+          "method_name": "BM25 + ms-marco-MiniLM-L6-v2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-fm-bge-base",
+          "method": "BM25 + bge-reranker-base",
+          "model": "bge-reranker-base",
+          "score": 0.348,
+          "date": "2026-12-10",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/README.md",
+          "source_locator": "Other rerankers (MRR table)",
+          "conditions": "129/240 found@8",
+          "model_id": null,
+          "method_name": "BM25 + bge-reranker-base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-fm-qwen3",
+          "method": "BM25 + Qwen3-Reranker-0.6B",
+          "model": "Qwen3-Reranker-0.6B",
+          "score": 0.318,
+          "date": "2026-12-10",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/README.md",
+          "source_locator": "Other rerankers (MRR table)",
+          "conditions": "133/240 found@8",
+          "model_id": null,
+          "method_name": "BM25 + Qwen3-Reranker-0.6B",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-fm-bm25",
+          "method": "BM25",
+          "model": "BM25",
+          "score": 0.261,
+          "date": "2026-12-10",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/README.md",
+          "source_locator": "Other rerankers (MRR table)",
+          "conditions": "112/240 found@8",
+          "model_id": null,
+          "method_name": "BM25",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

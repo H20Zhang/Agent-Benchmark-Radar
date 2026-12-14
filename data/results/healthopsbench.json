@@ -1,0 +1,215 @@
+{
+  "benchmark_id": "healthopsbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-14",
+  "sota_checked_at": "2026-12-14",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-13",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 HealthOpsBench（arXiv:2612.06078v1）表 1.2（40 项美国门诊神经科行政任务，每题 3 次运行共 120 次/模型，xhigh 推理与 1,800 秒时限）：主轨记录四类工作流等权综合完成率 Combined（%），其中两类事先授权（6 项传真 + 13 项支付方门户，占 50% 权重）需通过远程桌面 EHR 界面与浏览器门户执行计算机操控；副轨单列这 19 项 EHR 屏幕计算机操控任务的完成率（表 1.2 PA 列）。",
+    "en": "Extracted verbatim from HealthOpsBench (arXiv:2612.06078v1) Table 1.2 (40 de-identified US outpatient neurology administrative tasks, 3 attempts/task, xhigh reasoning, 1,800s limit): primary track records Combined Completion Rate (%) weighting all four workflows equally (50% weight from 19 fax+portal prior-authorization tasks operated via remote-desktop EHR screens and browser payer portal); secondary track isolates the 19 EHR-screen computer-use PA tasks."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-2-combined-completion",
+      "primary": true,
+      "label": {
+        "zh": "表 1.2 · 全 40 项门诊行政任务综合完成率 Combined（四工作流等权，%）",
+        "en": "Table 1.2 · Combined Completion Rate Across All 40 Tasks (Equal Workflow Weight, %)"
+      },
+      "task": "Completes real outpatient neurology administrative handoffs across remote-desktop EHR/payer-portal prior authorizations (19), file-based claims (12), and FHIR referrals (9).",
+      "split": "Full 40 tasks (3 attempts/task = 120 runs/model; 4 workflows equally weighted; Table 1.2)",
+      "protocol_version": "arXiv:2612.06078v1 · Table 1.2 (Native coding/CUA harnesses, xhigh reasoning, 1,800s timeout)",
+      "metric": {
+        "id": "combined-completion-rate",
+        "family": "task-success",
+        "label": "Combined Completion Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 1.2：HealthOpsBench 全部 40 项门诊神经科行政任务（传真 PA 6 题、门户 PA 13 题、理赔文件 12 题、FHIR 转诊 9 题；每题 3 次运行，xhigh 推理，1,800 秒时限），Combined 按四类工作流等权平均。",
+        "en": "Table 1.2: HealthOpsBench full 40 outpatient neurology tasks (6 fax PA, 13 portal PA, 12 file claims, 9 FHIR referrals; 3 attempts/task, xhigh reasoning, 1,800s cap), with Combined weighting the four workflows equally."
+      },
+      "entries": [
+        {
+          "id": "hob-gemini-4-neon",
+          "method": "Antigravity CLI",
+          "model": "Gemini 4 Neon",
+          "score": 46.7,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.06078v1",
+          "source_locator": "Table 1.2 (Combined)",
+          "model_id": "gemini-4-neon",
+          "method_name": "Antigravity CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hob-claude-opus-5-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 42.1,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.06078v1",
+          "source_locator": "Table 1.2 (Combined)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hob-gpt-6-2-astra",
+          "method": "Codex CLI",
+          "model": "GPT-6.2 Astra",
+          "score": 39.6,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.06078v1",
+          "source_locator": "Table 1.2 (Combined)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hob-deepseek-v4-1-flash",
+          "method": "Claude Code",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 23.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.06078v1",
+          "source_locator": "Table 1.2 (Combined)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hob-gpt-6-luna",
+          "method": "Codex CLI",
+          "model": "GPT-6 Luna",
+          "score": 22.2,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.06078v1",
+          "source_locator": "Table 1.2 (Combined)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hob-grok-4-7",
+          "method": "Grok Build",
+          "model": "Grok 4.7",
+          "score": 21.3,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.06078v1",
+          "source_locator": "Table 1.2 (Combined)",
+          "model_id": "grok-4-7",
+          "method_name": "Grok Build",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-2-pa-ehr-gui-completion",
+      "primary": false,
+      "label": {
+        "zh": "表 1.2 副轨 · 19 项 EHR 桌面与支付方门户计算机操控完成率（PA，%）",
+        "en": "Table 1.2 Secondary · 19 Prior-Authorization EHR-Screen Computer-Use Tasks (%)"
+      },
+      "task": "Isolates the 19 prior-authorization tasks (6 fax + 13 RxAccess portal) requiring remote-desktop EHR GUI navigation and browser portal execution.",
+      "split": "19 PA computer-use tasks (57 attempts/model; Table 1.2 & Table 7.1 EHR screens)",
+      "protocol_version": "arXiv:2612.06078v1 · Table 1.2 (PA: fax and portal)",
+      "metric": {
+        "id": "pa-gui-completion-rate",
+        "family": "task-success",
+        "label": "PA EHR-GUI Completion Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "19 项事先授权计算机操控任务（6 项传真 + 13 项 RxAccess 支付方门户），通过远程桌面 EHR 界面执行（与表 7.1 API 消融基线一致）。",
+        "en": "19 prior-authorization computer-use tasks (6 fax + 13 RxAccess portal) operated through remote-desktop EHR screens (matching Table 7.1 screen baseline)."
+      },
+      "entries": [
+        {
+          "id": "hob-gpt-6-2-astra-pa",
+          "method": "Codex CLI",
+          "model": "GPT-6.2 Astra",
+          "score": 43.9,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.06078v1",
+          "source_locator": "Table 1.2 (PA: fax and portal)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hob-gemini-4-neon-pa",
+          "method": "Antigravity CLI",
+          "model": "Gemini 4 Neon",
+          "score": 38.6,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.06078v1",
+          "source_locator": "Table 1.2 (PA: fax and portal)",
+          "model_id": "gemini-4-neon",
+          "method_name": "Antigravity CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hob-claude-opus-5-5-pa",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 24.6,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.06078v1",
+          "source_locator": "Table 1.2 (PA: fax and portal)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hob-deepseek-v4-1-flash-pa",
+          "method": "Claude Code",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 1.8,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.06078v1",
+          "source_locator": "Table 1.2 (PA: fax and portal)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hob-gpt-6-luna-pa",
+          "method": "Codex CLI",
+          "model": "GPT-6 Luna",
+          "score": 0.0,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.06078v1",
+          "source_locator": "Table 1.2 (PA: fax and portal)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "hob-grok-4-7-pa",
+          "method": "Grok Build",
+          "model": "Grok 4.7",
+          "score": 0.0,
+          "date": "2026-12-03",
+          "source": "https://arxiv.org/html/2612.06078v1",
+          "source_locator": "Table 1.2 (PA: fax and portal)",
+          "model_id": "grok-4-7",
+          "method_name": "Grok Build",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}
