@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-11-19` |
 | **Core Focus** | Evaluates whether LLM coding agents can autonomously build and iteratively optimize complete RAG systems from scratch across nine retrieval tasks under a 6-hour single-GPU budget. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Iterative agentic search` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.25582v1) · [💻 Code](https://github.com/ZhanGHanG9991/AutoRAGBench) · [📊 Results JSON](../data/results/autoragbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/22a71a2f2e96415912c975703f7cc12db2705c3b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.25582v1) · [💻 Code](https://github.com/ZhanGHanG9991/AutoRAGBench) · [📊 Results JSON](../data/results/autoragbench.json) · [📚 Citations: 0](https://openalex.org/W7237114921) |
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [Bright-Pro](bright-pro.en.md) · [MERRIN](merrin.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

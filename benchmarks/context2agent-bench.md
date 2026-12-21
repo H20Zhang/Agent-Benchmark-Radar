@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-11-30` |
 | **核心考察** | 评测构建者智能体从含噪、持续演进的企业文档与群聊中合成并跨 6 阶段原地维护可执行客服智能体的全生命周期基准（668 张工单、Skyway Air 万级文档 6×6 架构矩阵、14 种模拟客户摩擦行为、15,571 条轨迹），结合确定性终态断言与引文校验归因拆分构建与运行时失效。 |
 | **评测维度** | `业务规则与合规执行` · `多轮用户协同交互` · `企业业务流与 CRM` · `职场办公自动化` · `多步 API 组合编程` · `对话与长期历史` · `文档与语料库` · `数据库与表格` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.40555v1) · [💻 代码](https://github.com/c2a-bench/c2a-bench) · [📦 数据](https://huggingface.co/datasets/observeai/c2a-bench) · [🏆 榜单](https://c2abench.com/) · [📊 结构化结果 JSON](../data/results/context2agent-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/7784e430e34e031d3ecade834fee84cba1e47bae) |
-| **相关评测** | [FrontierCowork](frontiercowork.md) · [Cooperation Bench](cooperation-bench.md) · [CoworkerBench](coworkerbench.md) · [Thinkingbox](thinkingbox.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.40555v1) · [💻 代码](https://github.com/c2a-bench/c2a-bench) · [📦 数据](https://huggingface.co/datasets/observeai/c2a-bench) · [🏆 榜单](https://c2abench.com/) · [📊 结构化结果 JSON](../data/results/context2agent-bench.json) · [📚 引用 0](https://openalex.org/W7241956630) |
+| **相关评测** | [FrontierCowork](frontiercowork.md) · [LifeArcBench](lifearcbench.md) · [Cooperation Bench](cooperation-bench.md) · [CoworkerBench](coworkerbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

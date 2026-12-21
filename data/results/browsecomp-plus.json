@@ -1,10 +1,10 @@
 {
   "benchmark_id": "browsecomp-plus",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "quarterly",
-  "next_sota_check_at": "2027-03-14",
+  "next_sota_check_at": "2027-03-21",
   "sota_check_override": "quarterly",
   "tracks": [
     {
@@ -289,6 +289,97 @@
           "model_id": null,
           "method_name": "Search-R1-32B + BM25",
           "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sangfor-multiagent-deepseek-v4-1-flash",
+          "method": "Sangfor multi-agent scaffold (Hybrid BM25 + Qwen3-Embed-8B)",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 95.66,
+          "date": "2026-12-03",
+          "source": "https://huggingface.co/spaces/Tevatron/BrowseComp-Plus",
+          "source_locator": "Tevatron/BrowseComp-Plus-results agent_results.csv (commit 554d28bf, 2026-12-18)",
+          "conditions": "Custom multi-agent scaffold (search, read_document, find_in_document, verify_quote, subagent); official leaderboard Accuracy (%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Sangfor multi-agent scaffold (Hybrid BM25 + Qwen3-Embed-8B)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "cirrus-search-35b-bm25",
+          "method": "Cirrus-Search-35B (BM25)",
+          "model": "Cirrus-Search-35B",
+          "score": 95.54,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/abs/2612.28290v1",
+          "source_locator": "Table 1 (830 questions, BM25)",
+          "conditions": "35B search agent trained from Qwen3.5-35B-A3B via SFT + 2-round async RL over policy-guided synthesized tasks; single-agent BM25 on fixed corpus",
+          "model_id": null,
+          "method_name": "Cirrus-Search-35B (BM25)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "ai21-multiagent-gpt5",
+          "method": "AI21 multi-agent scaffold (Hybrid Qwen2-7B + Reason-ModernColBERT)",
+          "model": "GPT-5",
+          "score": 95.18,
+          "date": "2026-04-28",
+          "source": "https://huggingface.co/spaces/Tevatron/BrowseComp-Plus",
+          "source_locator": "Tevatron/BrowseComp-Plus-results agent_results.csv",
+          "conditions": "AI21 custom multi-agent scaffold coordinating up to 8 agents with search and get_doc; official leaderboard Accuracy (%)",
+          "model_id": "gpt-5",
+          "method_name": "AI21 multi-agent scaffold (Hybrid Qwen2-7B + Reason-ModernColBERT)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "minimal-rag-fts5-gpt61-sol",
+          "method": "Minimal-RAG (SQLite FTS5 BM25)",
+          "model": "GPT-6.1 Sol",
+          "score": 94.1,
+          "date": "2026-10-17",
+          "source": "https://huggingface.co/spaces/Tevatron/BrowseComp-Plus",
+          "source_locator": "Tevatron/BrowseComp-Plus-results agent_results.csv (commit 554d28bf)",
+          "conditions": "Custom SQLite FTS5 BM25 search + character-offset document reader (avg 3.44 calls); official leaderboard Accuracy (%)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Minimal-RAG (SQLite FTS5 BM25)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "soars-pi-serini-gpt55-lb-20261211",
+          "method": "SOARS + Pi-Serini (BM25 + Jev, official leaderboard)",
+          "model": "GPT-5.5",
+          "score": 92.17,
+          "date": "2026-12-11",
+          "source": "https://huggingface.co/spaces/Tevatron/BrowseComp-Plus",
+          "source_locator": "Tevatron/BrowseComp-Plus-results agent_results.csv (commit 554d28bf)",
+          "conditions": "Pi-Serini custom scaffold (BM25 + Jev reranking top-100, read_search_results, line-paginated read_document); official leaderboard Accuracy (%)",
+          "model_id": "gpt-5-5",
+          "method_name": "SOARS + Pi-Serini (BM25 + Jev, official leaderboard)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ragflow-hybrid-deepseek-v4-1-flash",
+          "method": "RAGFlow custom scaffold (Hybrid BM25 + BAAI/bge-m3)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 90.96,
+          "date": "2026-12-14",
+          "source": "https://huggingface.co/spaces/Tevatron/BrowseComp-Plus",
+          "source_locator": "Tevatron/BrowseComp-Plus-results agent_results.csv (commit 554d28bf)",
+          "conditions": "RAGFlow chunked-corpus custom scaffold (search_semantic_chunks, search_bm25_chunks, grep_chunks, list_chunks); official leaderboard Accuracy (%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "RAGFlow custom scaffold (Hybrid BM25 + BAAI/bge-m3)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rdr-8b-pi-deepseek-v4-1-flash",
+          "method": "RDR-8B + BM25 (pi 1.4.0 scaffold)",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 88.8,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/abs/2612.18472",
+          "source_locator": "Tevatron/BrowseComp-Plus-results agent_results.csv (commit 554d28bf)",
+          "conditions": "pi 1.4.0 custom scaffold with recursive RDR-8B dense retrieval + Lucene BM25 + get_document; official leaderboard Accuracy (%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "RDR-8B + BM25 (pi 1.4.0 scaffold)",
+          "source_kind": "method-paper"
         }
       ]
     }

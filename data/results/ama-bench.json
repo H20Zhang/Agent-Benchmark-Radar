@@ -1,10 +1,10 @@
 {
   "benchmark_id": "ama-bench",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-28",
+  "next_sota_check_at": "2027-01-04",
   "tracks": [
     {
       "track_id": "official-leaderboard-qwen3-32b-average-accuracy",
@@ -21,7 +21,7 @@
         "zh": "AMA-Bench 真实世界子集 · 6 类智能体任务 · 2,496 个问答对",
         "en": "AMA-Bench real-world subset · six agent domains · 2,496 QA pairs"
       },
-      "protocol_version": "hf-leaderboard-agent-jsonl-qa-weighted-2026-12-03",
+      "protocol_version": "hf-leaderboard-agent-jsonl-qa-weighted-2026-12-18",
       "metric": {
         "id": "average-accuracy",
         "family": "accuracy",
@@ -43,6 +43,19 @@
           "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
           "model_id": "qwen3-32b",
           "method_name": "starhop",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "taer",
+          "method": "TAER",
+          "model": "Qwen3-32B",
+          "score": 66.99,
+          "date": "2026-10-07",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "source_locator": "data/agent.jsonl (verified=true, promoted 2026-12-18 commit 28caca2eb9)",
+          "conditions": "QA-weighted 2,496-item average (Recall 69.01%, Causal 69.30%, State Updating 66.15%, State Abstraction 60.87%; Embodied AI 85.28%, Game 70.28%, Text2SQL 69.77%, Web 66.94%, OpenWorld 65.83%, Software 46.07%)",
+          "model_id": "qwen3-32b",
+          "method_name": "TAER",
           "source_kind": "official-leaderboard"
         },
         {
@@ -230,6 +243,62 @@
           "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
           "model_id": "qwen3-32b",
           "method_name": "Mem1",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "official-leaderboard-open-backbone-agents",
+      "primary": false,
+      "label": {
+        "zh": "官方排行榜 · 真实轨迹 · 跨骨干记忆智能体（2,496 题，verified=true）",
+        "en": "Official leaderboard · real-world trajectories · open-backbone memory agents (2,496 QA, verified=true)"
+      },
+      "task": {
+        "zh": "长程智能体轨迹上的记忆问答（允许非 Qwen3-32B 骨干模型）",
+        "en": "Memory QA over long-horizon agent trajectories with non-Qwen3-32B agent backbones"
+      },
+      "split": {
+        "zh": "AMA-Bench 真实世界子集 · 6 类智能体任务 · 2,496 个问答对",
+        "en": "AMA-Bench real-world subset · six agent domains · 2,496 QA pairs"
+      },
+      "protocol_version": "hf-leaderboard-agent-jsonl-qa-weighted-2026-12-18-open-backbone",
+      "metric": {
+        "id": "average-accuracy",
+        "family": "accuracy",
+        "label": "Average Accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "gcompact-graph-mimo-v2-6-pro",
+          "method": "GCompact Graph",
+          "model": "MiMo-V2.6-Pro",
+          "score": 81.09,
+          "date": "2026-11-13",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "source_locator": "data/agent.jsonl (verified=true, promoted 2026-12-18 commit 28caca2eb9)",
+          "conditions": "QA-weighted 2,496-item average (Recall 78.19%, Causal 87.58%, State Updating 78.67%, State Abstraction 81.40%; Text2SQL 88.72%, Game 86.67%, OpenWorld 85.00%, Web 83.33%, Embodied AI 81.39%, Software 60.19%)",
+          "model_id": "mimo-v2-6-pro",
+          "method_name": "GCompact Graph",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tam-14-7-0-v6-gpt-5-mini",
+          "method": "TAM 14.7.0 (v6)",
+          "model": "GPT-5-mini",
+          "score": 76.24,
+          "date": "2026-09-30",
+          "source": "https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard",
+          "source_locator": "data/agent.jsonl (verified=true, promoted 2026-12-18 commit 28caca2eb9)",
+          "conditions": "QA-weighted 2,496-item average (Recall 71.04%, Causal 82.72%, State Updating 77.28%, State Abstraction 75.84%; Game 88.61%, Text2SQL 86.60%, OpenWorld 79.44%, Web 78.50%, Embodied AI 65.00%, Software 56.02%)",
+          "model_id": "gpt-5-mini",
+          "method_name": "TAM 14.7.0 (v6)",
           "source_kind": "official-leaderboard"
         }
       ]

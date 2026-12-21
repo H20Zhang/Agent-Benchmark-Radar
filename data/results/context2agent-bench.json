@@ -1,10 +1,10 @@
 {
   "benchmark_id": "context2agent-bench",
   "tracking_status": "live",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-28",
+  "next_sota_check_at": "2027-01-04",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {
     "zh": "主轨道严格提取自 Context2Agent (C2A) Bench 官方实时榜单数据 `c2abench.com/landing.json`（与原文第 5.1–5.2 节一致；arXiv v1 附录 C.5 完整数字表以官方在线账本为准）：Skyway Air 10,000+ 文档环境跨 6 阶段策略演进 × 6 种固定存储/检索架构（每构建者合计 311 × 6 = 1,866 张测试工单）的合并确定性工单通过率（%），运行时客服与顾客模型统一锁定为 GPT-5.6-Sol。辅助轨道分别记录 Redwood Inference 自由架构 6 阶段（290 题）与 Knowledge Perturbations 五类文档扰动（5 × 67 = 335 题），各环境分集独立不可混排。",

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-02` |
 | **核心考察** | 在美妆、编程教育与 SaaS 三大顾问场景的 150 项任务族（750 项交互任务、5 种控制条件）上评测角色型智能体的目标导向主动性（发现隐含事实、形成合规目标、尊重拒绝与授权边界并可靠执行），揭示自然开场与显式指令间的排位反转。 |
 | **评测维度** | `业务规则与合规执行` · `多轮用户协同交互` · `企业业务流与 CRM` · `职场办公自动化` · `对话与长期历史` · `文档与语料库` · `数据库与表格` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.03181v1) · [💻 代码](https://github.com/3ChatAI-NCT/rho-bench) · [📦 数据](https://huggingface.co/datasets/3chat/rho-bench) · [📊 结构化结果 JSON](../data/results/rho-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/406442b783891b654728d6cb9c3644aaa1cdf554) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.03181v1) · [💻 代码](https://github.com/3ChatAI-NCT/rho-bench) · [📦 数据](https://huggingface.co/datasets/3chat/rho-bench) · [📊 结构化结果 JSON](../data/results/rho-bench.json) · [📚 引用 0](https://openalex.org/W7242345867) |
 | **相关评测** | [Context2Agent Bench](context2agent-bench.md) · [CoworkerBench](coworkerbench.md) · [Cooperation Bench](cooperation-bench.md) · [CRMArena-Pro](crmarena-pro.md) |
 <!-- BENCHMARK-CARD:END -->
 

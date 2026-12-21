@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-09` |
 | **核心考察** | 在配备 11 项模拟 MCP 办公服务（287 工具）、真实流速时钟与中位数 4 位实时 LLM 同事的 75 项职场代班任务（25 公开 / 50 私有）上，以严格三轮全过（Pass^3）与正负细则终态评审评测 22 款模型的跨人协作判断力。 |
 | **评测维度** | `MCP 与多工具编排` · `业务规则与合规执行` · `多轮用户协同交互` · `企业业务流与 CRM` · `职场办公自动化` · `对话与长期历史` · `文档与语料库` · `数据库与表格` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.15271v1) · [📦 数据](https://huggingface.co/datasets/ScaleAI/cooperation-bench) · [📊 结构化结果 JSON](../data/results/cooperation-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/911973f49345be5a2dd2686c2633c3e7e5b58926) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.15271v1) · [📦 数据](https://huggingface.co/datasets/ScaleAI/cooperation-bench) · [📊 结构化结果 JSON](../data/results/cooperation-bench.json) · [📚 引用 0](https://openalex.org/W7250276172) |
 | **相关评测** | [Context2Agent Bench](context2agent-bench.md) · [CoworkerBench](coworkerbench.md) · [ORGWorld](orgworld.md) · [Thinkingbox](thinkingbox.md) |
 <!-- BENCHMARK-CARD:END -->
 

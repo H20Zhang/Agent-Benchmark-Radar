@@ -17,8 +17,8 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-12-04` |
 | **Core Focus** | Evaluates Pass-to-Pass repository-level code maintainability across 100 real GitHub PR review tasks spanning 91 repositories, 13 languages, and 7 offline Docker lanes, combining build/test guards (Gate 1), a 3-family reference-guided LLM judge panel (Gate 2), and static complexity/clone telemetry. |
 | **Evaluation Facets** | `Repo-scale engineering and features` · `Debugging and defect repair` · `Multi-language engineering` · `Architecture refactoring and review` · `Code and research workspaces` · `Answer quality` · `Execution success` · `Trajectory quality` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.07307v4) · [💻 Code](https://github.com/PeiYangLiu/GoodCodeBench) · [📦 Data](https://hub.docker.com/r/ttv56/goodcodebench) · [📊 Results JSON](../data/results/goodcodebench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d62476acdbea9e8555b487331d3e791f31381f4d) |
-| **Related Benchmarks** | [PatchlessBench](patchlessbench.en.md) · [NL2Repo-Pro](nl2repo-pro.en.md) · [Spec2Repo](spec2repo.en.md) · [VeilPRBench](veilprbench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.07307v4) · [💻 Code](https://github.com/PeiYangLiu/GoodCodeBench) · [📦 Data](https://hub.docker.com/r/ttv56/goodcodebench) · [📊 Results JSON](../data/results/goodcodebench.json) · [📚 Citations: 1](https://openalex.org/W7247341331) |
+| **Related Benchmarks** | [PatchlessBench](patchlessbench.en.md) · [CyberPlayground](cyberplayground.en.md) · [NL2Repo-Pro](nl2repo-pro.en.md) · [SpaghettiCodeBench](spaghetticodebench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

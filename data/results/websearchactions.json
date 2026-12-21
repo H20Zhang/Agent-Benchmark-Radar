@@ -1,0 +1,171 @@
+{
+  "benchmark_id": "websearchactions",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 WebSearchActions 原文表 3（130,484 已验证标注站点核心上的站点资源选择基准）：主轨道记录全部 583 道已评查询的 nDCG@10（0–1），辅轨道记录 298 道真实英语查询（TREC FedWeb 2014 + ORCAS-I）的 nDCG@10；所有基线均未在基准上微调。",
+    "en": "Extracted verbatim from WebSearchActions Table 3 (site selection over 130,484 validated, annotated open-web endpoints): primary track records nDCG@10 over all 583 scored queries (0–1), and secondary track records nDCG@10 over the 298 real English queries (TREC FedWeb 2014 + ORCAS-I); all selectors run untuned with library defaults."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-site-selection-all-ndcg10",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 全集站点选择 nDCG@10 (583 题)",
+        "en": "Table 3 Primary · Site Selection nDCG@10 (All 583 Queries)"
+      },
+      "task": "Selecting the most relevant website search endpoints from 130,484 validated open-web sites for an information need.",
+      "split": "All 583 scored queries (300 real English + 286 multilingual; 3 skipped with zero relevant sites; Table 3)",
+      "protocol_version": "arXiv:2612.26861v1 · Table 3 (3-family LLM judge majority, 0–3 graded nDCG@10)",
+      "metric": {
+        "id": "site-selection-ndcg10",
+        "family": "ranking",
+        "label": "nDCG@10",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表3：WebSearchActions 站点选择基准（130,484 个已验证且由 gemma4-31b-it 标注的可用站点核心；586 题中 583 道至少含一个相关已评站点：300 道真实英语查询含 75 道 TREC FedWeb 2014 + 225 道非导航 ORCAS-I，另 286 道覆盖 44 种语言生成需求）；由三大家族开源裁判（gpt-oss-120b、DeepSeek-V4-Flash、Mistral-Medium-3.5）按 0–3 分多数决标注 33,075 对（与 Claude Opus 5.5 加权 κ=0.812、与 IR 专家 κ=0.685），报告五组切片的 nDCG@10（范围 0–1，越高越好）。",
+        "en": "Table 3: WebSearchActions site-selection benchmark over 130,484 validated, gemma4-31b-it-annotated working site endpoints (583 scored queries with >=1 relevant judged site out of 586: 300 real English queries from TREC FedWeb 2014 and non-navigational ORCAS-I plus 286 generated needs across 44 languages); 33,075 pooled query-site pairs graded 0–3 by a 3-family open-weight judge majority (gpt-oss-120b, DeepSeek-V4-Flash, Mistral-Medium-3.5; quadratic-weighted kappa=0.812 vs. Claude Opus 5.5 and 0.685 vs. IR expert), reporting nDCG@10 (0–1, higher is better) across five slices."
+      },
+      "entries": [
+        {
+          "id": "wsa-rerank-qwen3-4b",
+          "method": "Rerank (BM25+Dense top-50 -> Qwen3-Reranker-4B)",
+          "model": "Qwen3-Reranker-4B",
+          "score": 0.669,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26861v1",
+          "source_locator": "Table 3",
+          "conditions": "95% CI [0.650, 0.689]; Real=0.677, Generated=0.661, Popular=0.662, Random=0.649",
+          "model_id": null,
+          "method_name": "Rerank (BM25+Dense top-50 -> Qwen3-Reranker-4B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wsa-dense-octen-8b",
+          "method": "Dense (Octen-Embedding-8B)",
+          "model": "Octen-Embedding-8B",
+          "score": 0.503,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26861v1",
+          "source_locator": "Table 3",
+          "conditions": "95% CI [0.480, 0.527]; Real=0.476, Generated=0.531, Popular=0.506, Random=0.507",
+          "model_id": null,
+          "method_name": "Dense (Octen-Embedding-8B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wsa-bm25",
+          "method": "BM25",
+          "model": "BM25",
+          "score": 0.276,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26861v1",
+          "source_locator": "Table 3",
+          "conditions": "95% CI [0.256, 0.299]; Real=0.287, Generated=0.264, Popular=0.272, Random=0.276",
+          "model_id": null,
+          "method_name": "BM25",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wsa-popularity-tranco",
+          "method": "Popularity (Tranco on BM25 top-50)",
+          "model": "Popularity (Tranco)",
+          "score": 0.193,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26861v1",
+          "source_locator": "Table 3",
+          "conditions": "95% CI [0.176, 0.212]; Real=0.217, Generated=0.168, Popular=0.199, Random=0.276",
+          "model_id": null,
+          "method_name": "Popularity (Tranco on BM25 top-50)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-site-selection-real-ndcg10",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 真实英语查询切片 nDCG@10 (298 题)",
+        "en": "Table 3 Secondary · Real English Query Slice nDCG@10 (298 Queries)"
+      },
+      "task": "Site selection restricted to real English information needs from TREC FedWeb 2014 and non-navigational ORCAS-I.",
+      "split": "Real English slice (298 scored queries; Table 3)",
+      "protocol_version": "arXiv:2612.26861v1 · Table 3 (Real slice)",
+      "metric": {
+        "id": "site-selection-real-ndcg10",
+        "family": "ranking",
+        "label": "Real nDCG@10",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表3：WebSearchActions 站点选择基准（130,484 个已验证且由 gemma4-31b-it 标注的可用站点核心；586 题中 583 道至少含一个相关已评站点：300 道真实英语查询含 75 道 TREC FedWeb 2014 + 225 道非导航 ORCAS-I，另 286 道覆盖 44 种语言生成需求）；由三大家族开源裁判（gpt-oss-120b、DeepSeek-V4-Flash、Mistral-Medium-3.5）按 0–3 分多数决标注 33,075 对（与 Claude Opus 5.5 加权 κ=0.812、与 IR 专家 κ=0.685），报告五组切片的 nDCG@10（范围 0–1，越高越好）。",
+        "en": "Table 3: WebSearchActions site-selection benchmark over 130,484 validated, gemma4-31b-it-annotated working site endpoints (583 scored queries with >=1 relevant judged site out of 586: 300 real English queries from TREC FedWeb 2014 and non-navigational ORCAS-I plus 286 generated needs across 44 languages); 33,075 pooled query-site pairs graded 0–3 by a 3-family open-weight judge majority (gpt-oss-120b, DeepSeek-V4-Flash, Mistral-Medium-3.5; quadratic-weighted kappa=0.812 vs. Claude Opus 5.5 and 0.685 vs. IR expert), reporting nDCG@10 (0–1, higher is better) across five slices."
+      },
+      "entries": [
+        {
+          "id": "wsa-real-rerank",
+          "method": "Rerank (Qwen3-Reranker-4B)",
+          "model": "Qwen3-Reranker-4B",
+          "score": 0.677,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26861v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "Rerank (Qwen3-Reranker-4B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wsa-real-dense",
+          "method": "Dense (Octen-Embedding-8B)",
+          "model": "Octen-Embedding-8B",
+          "score": 0.476,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26861v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "Dense (Octen-Embedding-8B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wsa-real-bm25",
+          "method": "BM25",
+          "model": "BM25",
+          "score": 0.287,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26861v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "BM25",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "wsa-real-pop",
+          "method": "Popularity (Tranco)",
+          "model": "Popularity (Tranco)",
+          "score": 0.217,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26861v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "Popularity (Tranco)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "benchmark_id": "lexbench-web-fetch",
+  "tracking_status": "live",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2027-01-04",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 LexBench-Web-Fetch 原文表 3（LB-WF v5.0.0 全部 532 道实时网页内容获取任务，main-content 范围、45 秒超时、最多 1 次重试）：主轨道记录程序化契约任务成功率 TSR (%)，辅轨道记录请求成功率 RSR (%)；注意评测对象为“浏览器 + Markdown 转换”整套配置，且领跑者 Moli 与基准维护方同属 Lexmount。",
+    "en": "Extracted verbatim from LexBench-Web-Fetch Table 3 (LB-WF v5.0.0 across all 532 live-web tasks, main-content scope, 45s timeout, <=1 retry): primary track records deterministic programmatic Task Success Rate TSR (%) and secondary track records Request Success Rate RSR (%). Results evaluate complete browser-plus-Markdown configurations, and leader Moli shares organizational affiliation with Webstone/LB-WF."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-lbwf-v5-main-tsr",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · LB-WF v5.0.0 主内容任务成功率 TSR (%)",
+        "en": "Table 3 Primary · LB-WF v5.0.0 Main-Content Task Success Rate TSR (%)"
+      },
+      "task": "Acquiring contract-compliant live-web content (text, structured records, media links, and files) across 532 real URLs under main-content scope.",
+      "split": "LB-WF v5.0.0 full 532 live-web tasks across 8 categories (main-content scope; Table 3)",
+      "protocol_version": "arXiv:2612.28703v1 · LB-WF v5.0.0 (45s timeout, <=1 retry, programmatic acceptance contracts)",
+      "metric": {
+        "id": "task-success-rate",
+        "family": "task-success",
+        "label": "TSR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：LexBench-Web-Fetch (LB-WF) v5.0.0 全部 532 道实时网页内容获取任务（SW 102、DW 100、PW 100、ARW 100、D 10、EWM 17、DMF 3、A 100），在主内容范围（main-content scope）、45 秒单次超时与最多 1 次重试下评估 5 套本地浏览器网页抓取配置；采用无 LLM 裁判的程序化验收契约，报告任务成功率 TSR (%)、请求成功率 RSR (%)、各子类通过题数及平均延迟 Mean Latency (ms)。",
+        "en": "Table 3: LexBench-Web-Fetch (LB-WF) v5.0.0 across all 532 live-web content acquisition tasks (SW 102, DW 100, PW 100, ARW 100, D 10, EWM 17, DMF 3, A 100) under main-content scope, 45-second timeout, and at most 1 retry across five locally deployed browser-based web-fetching configurations; scored via deterministic programmatic acceptance contracts (no LLM judge), reporting Task Success Rate TSR (%), Request Success Rate RSR (%), per-category passes, and Mean Latency (ms)."
+      },
+      "entries": [
+        {
+          "id": "lbwf-moli",
+          "method": "Moli (v1.1.31, native Markdown)",
+          "model": "Moli v1.1.31",
+          "score": 75.56,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28703v1",
+          "source_locator": "Table 3",
+          "conditions": "RSR=97.37%, Mean Latency=11,385 ms; SW 91/102, DW 80/100, PW 53/100, ARW 72/100, D 0/10, A 90/100",
+          "model_id": null,
+          "method_name": "Moli (v1.1.31, native Markdown)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lbwf-chromium",
+          "method": "Chromium (v156.0.8078.108 + node-html-markdown)",
+          "model": "Chromium v156",
+          "score": 58.65,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28703v1",
+          "source_locator": "Table 3",
+          "conditions": "RSR=97.37%, Mean Latency=5,113 ms; SW 89/102, DW 71/100, PW 57/100, ARW 15/100, D 0/10, A 69/100",
+          "model_id": null,
+          "method_name": "Chromium (v156.0.8078.108 + node-html-markdown)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lbwf-lightpanda",
+          "method": "Lightpanda (v1.0.6, native Markdown)",
+          "model": "Lightpanda v1.0.6",
+          "score": 57.89,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28703v1",
+          "source_locator": "Table 3",
+          "conditions": "RSR=95.11%, Mean Latency=15,621 ms; SW 83/102, DW 57/100, PW 55/100, ARW 24/100, D 0/10, A 77/100",
+          "model_id": null,
+          "method_name": "Lightpanda (v1.0.6, native Markdown)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lbwf-obscura",
+          "method": "Obscura (v0.2.8, native Markdown)",
+          "model": "Obscura v0.2.8",
+          "score": 56.58,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28703v1",
+          "source_locator": "Table 3",
+          "conditions": "RSR=94.92%, Mean Latency=11,322 ms; SW 87/102, DW 44/100, PW 56/100, ARW 16/100, D 0/10, A 84/100",
+          "model_id": null,
+          "method_name": "Obscura (v0.2.8, native Markdown)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lbwf-kitesurf",
+          "method": "Kitesurf (Beta, local CDP)",
+          "model": "Kitesurf Beta",
+          "score": 43.42,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28703v1",
+          "source_locator": "Table 3",
+          "conditions": "RSR=96.05%, Mean Latency=12,829 ms; SW 71/102, DW 30/100, PW 22/100, ARW 18/100, D 1/10, A 77/100",
+          "model_id": null,
+          "method_name": "Kitesurf (Beta, local CDP)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-lbwf-v5-rsr",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 请求成功率 RSR (%) 对照",
+        "en": "Table 3 Secondary · Request Success Rate RSR (%) Control"
+      },
+      "task": "Raw request-level completion rate on LB-WF v5.0.0 contrasting with task-compliant TSR.",
+      "split": "LB-WF v5.0.0 full 532 live-web tasks (Table 3)",
+      "protocol_version": "arXiv:2612.28703v1 · LB-WF v5.0.0 (RSR control)",
+      "metric": {
+        "id": "request-success-rate",
+        "family": "other",
+        "label": "RSR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：LexBench-Web-Fetch (LB-WF) v5.0.0 全部 532 道实时网页内容获取任务（SW 102、DW 100、PW 100、ARW 100、D 10、EWM 17、DMF 3、A 100），在主内容范围（main-content scope）、45 秒单次超时与最多 1 次重试下评估 5 套本地浏览器网页抓取配置；采用无 LLM 裁判的程序化验收契约，报告任务成功率 TSR (%)、请求成功率 RSR (%)、各子类通过题数及平均延迟 Mean Latency (ms)。",
+        "en": "Table 3: LexBench-Web-Fetch (LB-WF) v5.0.0 across all 532 live-web content acquisition tasks (SW 102, DW 100, PW 100, ARW 100, D 10, EWM 17, DMF 3, A 100) under main-content scope, 45-second timeout, and at most 1 retry across five locally deployed browser-based web-fetching configurations; scored via deterministic programmatic acceptance contracts (no LLM judge), reporting Task Success Rate TSR (%), Request Success Rate RSR (%), per-category passes, and Mean Latency (ms)."
+      },
+      "entries": [
+        {
+          "id": "lbwf-rsr-moli",
+          "method": "Moli (v1.1.31)",
+          "model": "Moli v1.1.31",
+          "score": 97.37,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28703v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "Moli (v1.1.31)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lbwf-rsr-chromium",
+          "method": "Chromium (v156.0.8078.108)",
+          "model": "Chromium v156",
+          "score": 97.37,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28703v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "Chromium (v156.0.8078.108)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lbwf-rsr-kitesurf",
+          "method": "Kitesurf (Beta)",
+          "model": "Kitesurf Beta",
+          "score": 96.05,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28703v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "Kitesurf (Beta)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lbwf-rsr-lightpanda",
+          "method": "Lightpanda (v1.0.6)",
+          "model": "Lightpanda v1.0.6",
+          "score": 95.11,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28703v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "Lightpanda (v1.0.6)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lbwf-rsr-obscura",
+          "method": "Obscura (v0.2.8)",
+          "model": "Obscura v0.2.8",
+          "score": 94.92,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28703v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "Obscura (v0.2.8)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

@@ -17,8 +17,8 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-08` |
 | **Core Focus** | Interactive AAAI-27 benchmark of 380 real-world vessel AIS monitoring cases behind 9 callable raw-data tools across grounding (L1), judgment (L2), and action (L3), revealing 79%–100% grounding vs. 45%–62% judgment and 87% median over-escalation on benign controls. |
 | **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `Statistics and causality` · `Databases and tables` · `Multi-source and heterogeneous data` · `Answer quality` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.12986v1) · [💻 Code](https://github.com/luhe-research/MariBench) · [📊 Results JSON](../data/results/maribench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/f3b424985079826c23adc43cb033a471f535b3ba) |
-| **Related Benchmarks** | [AI4Sci-Bench](ai4sci-bench.en.md) · [DataTrace](datatrace.en.md) · [FDABench2](fdabench2.en.md) · [OntologyBench (Enterprise Data)](ontologybench-enterprise.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.12986v1) · [💻 Code](https://github.com/luhe-research/MariBench) · [📊 Results JSON](../data/results/maribench.json) · [📚 Citations: 0](https://openalex.org/W7249496321) |
+| **Related Benchmarks** | [AI4Sci-Bench](ai4sci-bench.en.md) · [StructReveal-Bench](structreveal-bench.en.md) · [DataTrace](datatrace.en.md) · [FDABench2](fdabench2.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

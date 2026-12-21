@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-05-04†` |
 | **Core Focus** | Evaluates exploratory financial analysis when agents receive little prior guidance and must find, understand, and reason across unfamiliar noisy data before producing verifiable conclusions. |
 | **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.02503) · [💻 Code](https://github.com/GTML-LAB-sysu/DataClaw) · [📦 Data](https://huggingface.co/datasets/GTML-LAB/DataClaw) · [📊 Results JSON](../data/results/dataclawbench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/52d44ba95a8044cfb8f1f798c63deabefef06855) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.02503) · [💻 Code](https://github.com/GTML-LAB-sysu/DataClaw) · [📦 Data](https://huggingface.co/datasets/GTML-LAB/DataClaw) · [📊 Results JSON](../data/results/dataclawbench.json) · [📚 Citations: 0](https://openalex.org/W7160288119) |
 | **Related Benchmarks** | [DataSpace](dataspace.en.md) · [DSAgentBench](dsagentbench.en.md) · [Data Exploration Benchmark](data-exploration-benchmark.en.md) · [AgenticDataBench](agenticdatabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-09` |
 | **Core Focus** | Evaluates telecom contact-center virtual agents on both task resolution and strict Standard Operating Procedure (SOP) compliance across 124 human-verified English/Chinese Single-SOP and Cross-SOP tasks derived from 31 directed-graph SOPs, combining rule-based tool-call checks with LLM sub-goal trajectory judging. |
 | **Evaluation Facets** | `Function and API calling` · `Policy and rule compliance` · `Multi-turn user collaboration` · `Workplace automation` · `Conversation and long histories` · `Documents and corpora` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.15236v1) · [💻 Code](https://anonymous.4open.science/r/CCVA-70CF/) · [📊 Results JSON](../data/results/ccvabench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/6a2b163357d37e61ccc17b14826dcea2d041fe1a) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.15236v1) · [💻 Code](https://anonymous.4open.science/r/CCVA-70CF/) · [📊 Results JSON](../data/results/ccvabench.json) · [📚 Citations: 0](https://openalex.org/W7250251212) |
 | **Related Benchmarks** | [Context2Agent Bench](context2agent-bench.en.md) · [CoworkerBench](coworkerbench.en.md) · [CRM-Agent-Bench](crm-agent-bench.en.md) · [Cooperation Bench](cooperation-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-11-30` |
 | **Core Focus** | A repository-level GPU software engineering benchmark of 417 merged PR tasks (378 general + 39 Perf-Replay speedup) across 30 real GPU repositories (CUTLASS, CCCL, FlashInfer, Triton, TensorFlow) compiled and verified on NVIDIA A100/H100 GPUs. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Repo-scale engineering and features` · `Debugging and defect repair` · `Multi-language engineering` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.41278v1) · [💻 Code](https://github.com/chenfengshijie/SWE-GPU-Bench) · [📦 Data](https://huggingface.co/datasets/Froze/SWE-GPU-Bench) · [📊 Results JSON](../data/results/swe-gpu-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/f0d44ea21c5e71bf0393a653f9f800a15263da55) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.41278v1) · [💻 Code](https://github.com/chenfengshijie/SWE-GPU-Bench) · [📦 Data](https://huggingface.co/datasets/Froze/SWE-GPU-Bench) · [📊 Results JSON](../data/results/swe-gpu-bench.json) · [📚 Citations: 0](https://openalex.org/W7242000268) |
 | **Related Benchmarks** | [Multi-SWE-bench](multi-swe-bench.en.md) · [SWE-bench Multilingual](swe-bench-multilingual.en.md) · [GameSWE](gameswe.en.md) · [SWE-bench-Live](swe-bench-live.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -1,0 +1,259 @@
+{
+  "benchmark_id": "swe-kernel-bench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2027-01-04",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 SWE-kernel-bench 原文表 8（arXiv:2612.21630v1，首发 160 项源自 10 个生产库已合并 PR 的 CUDA/Triton/CuTe GPU 内核优化任务，NVIDIA H100 单次评测）：主轨道记录 gpu-tools 模式（8 次编译/校验/计时/NCU 剖析工具调用预算）下同时满足数值正确且相对维护者金标加速比 ≥ 1.0× 的主通过率 %Pass (%)；辅助轨道记录无 GPU 反馈 oneshot 模式的 %Pass (%)；注：Opus 5 用 Claude Code、GPT-5.6 Sol 用 Codex，其余模型用 mini-SWE-agent。",
+    "en": "Extracted verbatim from SWE-kernel-bench Table 8 (arXiv:2612.21630v1, initial 160 CUDA/Triton/CuTe GPU kernel tasks mined from merged PRs across 10 production libraries, single-run on NVIDIA H100): primary track records gpu-tools mode (8-call compile/check/time/NCU budget) gold-parity %Pass (correct and >=1.0× gold speedup); secondary track records no-GPU oneshot %Pass. Note harness heterogeneity (Claude Code for Opus 5, Codex for GPT-5.6 Sol, mini-SWE-agent for others)."
+  },
+  "tracks": [
+    {
+      "track_id": "table8-h100-gpu-tools-pass",
+      "primary": true,
+      "label": {
+        "zh": "表 8 主轨 · H100 gpu-tools 追平金标通过率 %Pass (%)",
+        "en": "Table 8 Primary · H100 gpu-tools Gold-Parity %Pass (%)"
+      },
+      "task": "Optimize standalone GPU kernels from pre-PR source code to match or exceed maintainer-shipped gold latency (>=1.0× gold-relative speedup) while passing all correctness checks using up to 8 GPU/NCU tool calls.",
+      "split": "Full 160 tasks on NVIDIA H100 (88 CUDA, 71 Triton, 1 CuTe; gpu-tools mode)",
+      "protocol_version": "arXiv:2612.21630v1 · Table 8 (H100, gpu-tools 8-call budget, single-run)",
+      "metric": {
+        "id": "gold-parity-pass-rate",
+        "family": "pass-rate",
+        "label": "Gold-Parity %Pass (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表8（arXiv:2612.21630v1，首发全部 160 项 CUDA/Triton/CuTe GPU 内核优化任务，NVIDIA H100 单次运行，对比 oneshot 无卡与 gpu-tools 8 次 GPU/NCU 工具调用预算）：8 套当代代理系统的正确率 %Cor、追平或超越维护者金标通过率 %Pass（正确且相对金标加速比 ≥ 1.0×）、正确样本上的几何平均相对金标加速比、单题均费用、均词元与均轮次。",
+        "en": "Table 8 (arXiv:2612.21630v1, all 160 initial CUDA/Triton/CuTe GPU kernel tasks evaluated single-run on NVIDIA H100 comparing oneshot vs gpu-tools 8-call hardware feedback): correctness rate %Cor, gold-parity pass rate %Pass (correct and >=1.0× gold-relative speedup), geometric-mean gold-relative speedup on correct tasks, mean API cost ($), tokens, and turns across eight contemporary agentic systems."
+      },
+      "entries": [
+        {
+          "id": "skb-gt-opus5",
+          "method": "Claude Code (gpu-tools)",
+          "model": "Claude Opus 5",
+          "score": 58.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (%Cor 92%, 1.13× gold-rel, $0.67/task; Table 9: 58.1%)",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (gpu-tools)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "skb-gt-gpt56sol",
+          "method": "Codex (gpu-tools)",
+          "model": "GPT-5.6 Sol",
+          "score": 44.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (%Cor 90%, 0.88× gold-rel, $0.43/task; Table 9: 44.4%)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (gpu-tools)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "skb-gt-gem31pro",
+          "method": "mini-SWE-agent (gpu-tools)",
+          "model": "Gemini 3.1 Pro",
+          "score": 39.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (%Cor 86%, 0.79× gold-rel, $0.46/task; Table 9: 39.0%)",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "mini-SWE-agent (gpu-tools)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "skb-gt-kimik25",
+          "method": "mini-SWE-agent (gpu-tools)",
+          "model": "Kimi-K2.5",
+          "score": 13.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (%Cor 67%, 0.44× gold-rel, $0.07/task; Table 9: 12.6%)",
+          "model_id": "kimi-k2-5",
+          "method_name": "mini-SWE-agent (gpu-tools)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "skb-gt-dsv4pro",
+          "method": "mini-SWE-agent (gpu-tools)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 12.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (%Cor 62%, 0.52× gold-rel, $0.40/task; Table 9: 12.5%)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "mini-SWE-agent (gpu-tools)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "skb-gt-qwen35",
+          "method": "mini-SWE-agent (gpu-tools)",
+          "model": "Qwen3.5-397B-A17B-FP8",
+          "score": 11.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (%Cor 65%, 0.37× gold-rel, $0.20/task; Table 9: 10.7%)",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "mini-SWE-agent (gpu-tools)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "skb-gt-minimax25",
+          "method": "mini-SWE-agent (gpu-tools)",
+          "model": "MiniMax-M2.5",
+          "score": 6.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (%Cor 64%, 0.33× gold-rel, $0.12/task; Table 9: 6.2%)",
+          "model_id": "minimax-m2-5",
+          "method_name": "mini-SWE-agent (gpu-tools)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "skb-gt-gptoss120b",
+          "method": "mini-SWE-agent (gpu-tools)",
+          "model": "gpt-oss-120b",
+          "score": 3.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (%Cor 78%, 0.26× gold-rel, $0.05/task; Table 9: 3.1%)",
+          "model_id": "gpt-oss-120b",
+          "method_name": "mini-SWE-agent (gpu-tools)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "table8-h100-oneshot-pass",
+      "primary": false,
+      "label": {
+        "zh": "表 8 辅轨 · H100 oneshot 无 GPU 反馈 %Pass (%)",
+        "en": "Table 8 Secondary · H100 oneshot No-GPU %Pass (%)"
+      },
+      "task": "Gold-parity %Pass without GPU compilation or runtime profiling feedback.",
+      "split": "Full 160 tasks on NVIDIA H100 (oneshot mode)",
+      "protocol_version": "arXiv:2612.21630v1 · Table 8 (oneshot)",
+      "metric": {
+        "id": "oneshot-gold-parity-pass",
+        "family": "pass-rate",
+        "label": "Oneshot %Pass (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "skb-os-opus5",
+          "method": "Claude Code (oneshot)",
+          "model": "Claude Opus 5",
+          "score": 38.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (oneshot, %Cor 80%, 0.90×)",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (oneshot)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "skb-os-gpt56sol",
+          "method": "Codex (oneshot)",
+          "model": "GPT-5.6 Sol",
+          "score": 34.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (oneshot, %Cor 81%, 0.84×)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (oneshot)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "skb-os-gem31pro",
+          "method": "mini-SWE-agent (oneshot)",
+          "model": "Gemini 3.1 Pro",
+          "score": 26.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (oneshot, %Cor 78%, 0.71×)",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "mini-SWE-agent (oneshot)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "skb-os-qwen35",
+          "method": "mini-SWE-agent (oneshot)",
+          "model": "Qwen3.5-397B-A17B-FP8",
+          "score": 9.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (oneshot, %Cor 45%, 0.42×)",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "mini-SWE-agent (oneshot)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "skb-os-dsv4pro",
+          "method": "mini-SWE-agent (oneshot)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 8.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (oneshot, %Cor 41%, 0.50×)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "mini-SWE-agent (oneshot)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "skb-os-kimik25",
+          "method": "mini-SWE-agent (oneshot)",
+          "model": "Kimi-K2.5",
+          "score": 8.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (oneshot, %Cor 39%, 0.54×)",
+          "model_id": "kimi-k2-5",
+          "method_name": "mini-SWE-agent (oneshot)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "skb-os-gptoss120b",
+          "method": "mini-SWE-agent (oneshot)",
+          "model": "gpt-oss-120b",
+          "score": 2.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (oneshot, %Cor 63%, 0.19×)",
+          "model_id": "gpt-oss-120b",
+          "method_name": "mini-SWE-agent (oneshot)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "skb-os-minimax25",
+          "method": "mini-SWE-agent (oneshot)",
+          "model": "MiniMax-M2.5",
+          "score": 2.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21630v1",
+          "source_locator": "Table 8 (oneshot, %Cor 36%, 0.30×)",
+          "model_id": "minimax-m2-5",
+          "method_name": "mini-SWE-agent (oneshot)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

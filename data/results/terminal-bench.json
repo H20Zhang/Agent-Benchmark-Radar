@@ -1,14 +1,14 @@
 {
   "benchmark_id": "terminal-bench",
   "tracking_status": "live",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-28",
+  "next_sota_check_at": "2027-01-04",
   "extraction_source": "tbench-ai-live-and-paper-table2",
   "comparability_notes": {
-    "zh": "严格按基准大版本拆分轨道：主轨道收录 tbench.ai 当前官方实时主榜 Terminal-Bench 4.1（2026-09 至 2026-12 多轮平均解决率与 95% CI，含 2026-12-11 新登第二的 Codex + GPT-6.3 Astra 68.18%）；正式论文 arXiv:2601.11868v1 表 2 的 Terminal-Bench 2.0（89 题，32,155 次试验）完整保留在独立辅助轨道，杜绝跨版本混排。",
-    "en": "Strictly version-partitioned: the primary track captures the live official tbench.ai Terminal-Bench 4.1 leaderboard (Sep–Dec 2026 multi-trial accuracy with 95% CIs, including the Dec 11, 2026 #2 entry Codex + GPT-6.3 Astra at 68.18%); formal paper Table 2 results on Terminal-Bench 2.0 (89 tasks, 32,155 trials) remain on a separate secondary track."
+    "zh": "严格按基准大版本拆分轨道：主轨道收录 tbench.ai 当前官方实时主榜 Terminal-Bench 4.1（2026-09 至 2026-12 多轮平均解决率与 95% CI，含 2026-12-11 Codex + GPT-6.3 Astra 68.18%、2026-12-18 Antigravity CLI + Gemini Helium 60.61% 与 2026-12-14 Claude Code + DeepSeek V4.1 Flash 1214 56.97%）；正式论文 arXiv:2601.11868v1 表 2 的 Terminal-Bench 2.0（89 题，32,155 次试验）完整保留在独立辅助轨道，杜绝跨版本混排。",
+    "en": "Strictly version-partitioned: the primary track captures the live official tbench.ai Terminal-Bench 4.1 leaderboard (Sep–Dec 2026 multi-trial accuracy with 95% CIs, including Dec 11 Codex + GPT-6.3 Astra 68.18%, Dec 18 Antigravity CLI + Gemini Helium 60.61%, and Dec 14 Claude Code + DeepSeek V4.1 Flash 1214 56.97%); formal paper Table 2 results on Terminal-Bench 2.0 (89 tasks, 32,155 trials) remain on a separate secondary track."
   },
   "tracks": [
     {
@@ -158,6 +158,18 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "tb41-agy-gemini-helium",
+          "method": "Antigravity CLI + Gemini Helium",
+          "model": "Gemini Helium",
+          "score": 60.61,
+          "date": "2026-12-18",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (#11, ±3.4%, 330 trials)",
+          "model_id": "gemini-helium",
+          "method_name": "Antigravity CLI",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "tb41-cc-kimi-k31pro",
           "method": "Claude Code + Kimi K3.1 Pro",
           "model": "Kimi K3.1 Pro",
@@ -167,6 +179,18 @@
           "source_locator": "Terminal-Bench 4.1 (#12, ±4.2%)",
           "model_id": "kimi-k3-1-pro",
           "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-cc-dsv41flash1214",
+          "method": "Claude Code + DeepSeek V4.1 Flash 1214",
+          "model": "DeepSeek V4.1 Flash 1214",
+          "score": 56.97,
+          "date": "2026-12-14",
+          "source": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+          "source_locator": "Terminal-Bench 4.1 (#18, ±3.6%, 330 trials)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code + 1214",
           "source_kind": "official-leaderboard"
         },
         {

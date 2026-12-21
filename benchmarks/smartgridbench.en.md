@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-01` |
 | **Core Focus** | An AssetOpsBench extension for smart-grid power transformer operations (36 validated scenarios, 4 tool domains: IoT, FMSR/DGA, TSFM, WO, 2,420 judged trajectories) that separates MCP protocol transport overhead from agent orchestration strategy (Agent-as-Tool vs. Plan-Execute/Verification/Self-Ask) and audits a four-rung failure-mitigation ladder. |
 | **Evaluation Facets** | `MCP and multi-tool orchestration` · `Enterprise workflows and CRM` · `Workplace automation` · `Multi-step API composition` · `Databases and tables` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.00963v1) · [💻 Code](https://github.com/HPML6998-S26-Team13/hpml-assetopsbench-smart-grid-mcp) · [📦 Data](https://huggingface.co/datasets/garn-garn/smartgridbench-review-artifact) · [📊 Results JSON](../data/results/smartgridbench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/0cd732e2364d7be10f0208c89bde9860b7fce183) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.00963v1) · [💻 Code](https://github.com/HPML6998-S26-Team13/hpml-assetopsbench-smart-grid-mcp) · [📦 Data](https://huggingface.co/datasets/garn-garn/smartgridbench-review-artifact) · [📊 Results JSON](../data/results/smartgridbench.json) · [📚 Citations: 0](https://openalex.org/W7242250674) |
 | **Related Benchmarks** | [MS-Eval](ms-eval.en.md) · [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [Context2Agent Bench](context2agent-bench.en.md) · [EnterpriseSim](enterprisesim.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

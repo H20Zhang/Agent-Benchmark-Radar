@@ -18,7 +18,7 @@
 | **Core Focus** | Live-internet long-horizon web agent benchmark of 200 multi-site tasks derived from real human browsing journeys, introducing fine-grained rubric grading (6.1 rubrics/task, kappa=0.849 human agreement) and Trajectory Efficiency. |
 | **Evaluation Facets** | `Web action execution` · `Cross-app workflow` · `Dynamic UI and safety robustness` · `Long-horizon UI planning` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `LLM judge` · `Human evaluation` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2604.24964v1) · [🌐 Project](https://odysseys-website.pages.dev) · [📊 Results JSON](../data/results/odysseys.json) · [📚 Citations: 30](https://www.semanticscholar.org/paper/f40d01af18a719f5aaedc0b4067396a2de24a382) |
-| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [DeepWork](deepwork.en.md) · [CAP](cap.en.md) · [MyPCBench](mypcbench.en.md) |
+| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [DeepWork](deepwork.en.md) · [CAP](cap.en.md) · [DuplexGUI](duplexgui.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

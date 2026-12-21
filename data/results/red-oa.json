@@ -1,0 +1,293 @@
+{
+  "benchmark_id": "red-oa",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 ReD-OA 原文表 2 与表 4（8,133 件时间过滤候选专利池）：主轨道记录规模更大且同时涵盖整体与局部属性引证的 ReD-OA-103（229 题）Overall mAP@10（%），辅轨道记录 ReD-OA-102（100 题）Overall mAP@10（%）与 §103 Secondary mAP@10（%）；均按 min(|R(q)|, 10) 归一化。",
+    "en": "Extracted verbatim from ReD-OA Tables 2 and 4 over the 8,133-patent time-filtered pool: primary track records ReD-OA-103 Overall mAP@10 (%) across 229 non-obviousness queries (spanning both holistic Primary and attribute-level Secondary citations), with secondary tracks for ReD-OA-102 Overall (100 novelty queries) and §103 Secondary mAP@10 (%); all AP@10 normalized by min(|R(q)|, 10)."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-redoa-103-overall-map10",
+      "primary": true,
+      "label": {
+        "zh": "表 2/4 主轨 · ReD-OA-103 非显而易见性 Overall mAP@10 (%)",
+        "en": "Table 2/4 Primary · ReD-OA-103 Non-Obviousness Overall mAP@10 (%)"
+      },
+      "task": "Ranking prior U.S. design patents cited as Primary or Secondary prior art in USPTO §103 non-obviousness rejections.",
+      "split": "ReD-OA-103 (229 queries, 338 cited targets over 8,133 time-filtered patents; Tables 2 & 4)",
+      "protocol_version": "arXiv:2612.18571v1 · Tables 2 & 4 (time-filtered pool, mAP@10 normalized by min(|R(q)|, 10))",
+      "metric": {
+        "id": "redoa-103-overall-map10",
+        "family": "ranking",
+        "label": "§103 Overall mAP@10 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：ReD-OA 全集（ReD-OA-102 含 100 道新颖性驳回查询/121 目标专利，ReD-OA-103 含 229 道非显而易见性驳回查询/338 Primary 与 Secondary 目标专利；共享 8,133 件时间过滤候选专利池，仅保留查询审查意见书日期之前公开的专利），在 LAION-2B OpenCLIP（ViT-g/14 与 ViT-L/14）及默认 Claude Sonnet 4.6 设计属性抽取下报告 mAP@10（%，按 min(|R(q)|, 10) 归一化，越高越好），并附两项随机下界对照。",
+        "en": "Table 2: Full ReD-OA benchmark (ReD-OA-102: 100 novelty queries / 121 targets; ReD-OA-103: 229 non-obviousness queries / 338 Primary & Secondary targets over an 8,133-patent time-filtered pool masking any patent published after each query's Office Action date), reporting mAP@10 (%, normalized by min(|R(q)|, 10), higher is better) under LAION-2B OpenCLIP (ViT-g/14 and ViT-L/14) with Claude Sonnet 4.6 design-attribute extraction, alongside two random lower bounds."
+      },
+      "entries": [
+        {
+          "id": "redoa-103-dali-vitg-gpt41",
+          "method": "DALI (ViT-g/14 + GPT-4.1 attributes)",
+          "model": "GPT-4.1",
+          "score": 30.33,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 4",
+          "conditions": "OpenCLIP ViT-g/14 + GPT-4.1 design attributes; §102 Overall=36.46%",
+          "model_id": "gpt-4-1",
+          "method_name": "DALI (ViT-g/14 + attributes)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-103-dali-vitg-sonnet46",
+          "method": "DALI (ViT-g/14 + Claude Sonnet 4.6 attributes)",
+          "model": "Claude Sonnet 4.6",
+          "score": 29.54,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 2",
+          "conditions": "OpenCLIP ViT-g/14 + Claude Sonnet 4.6 design attributes; §102=37.09%, §103 Primary=33.01%, Secondary=25.40%",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "DALI (ViT-g/14 + attributes)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-103-dali-vitl-sonnet46",
+          "method": "DALI (ViT-L/14 + Claude Sonnet 4.6 attributes)",
+          "model": "Claude Sonnet 4.6",
+          "score": 28.83,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 2",
+          "conditions": "OpenCLIP ViT-L/14 + Claude Sonnet 4.6; §102=32.22%, §103 Primary=31.02%, Secondary=24.53%",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "DALI (ViT-L/14 + attributes)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-103-dali-vitg-qwen35",
+          "method": "DALI (ViT-g/14 + Qwen3.5-35B-A3B attributes)",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 27.27,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 4",
+          "conditions": "OpenCLIP ViT-g/14 + open-weight Qwen3.5-35B-A3B attributes; §102=28.68%",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "DALI (ViT-g/14 + attributes)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-103-dali-vitg-gemini25",
+          "method": "DALI (ViT-g/14 + Gemini 2.5 Pro attributes)",
+          "model": "Gemini 2.5 Pro",
+          "score": 27.0,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 4",
+          "conditions": "OpenCLIP ViT-g/14 + Gemini 2.5 Pro attributes; §102=32.97%",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "DALI (ViT-g/14 + attributes)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-103-img-patch-vitg",
+          "method": "Image-Patch MaxSim (ViT-g/14)",
+          "model": "OpenCLIP ViT-g/14",
+          "score": 23.89,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 2",
+          "conditions": "Strongest image-only baseline; §102=28.36%, §103 Primary=29.96%, Secondary=18.67%",
+          "model_id": null,
+          "method_name": "Image-Patch MaxSim (ViT-g/14)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-103-img-patch-vitl",
+          "method": "Image-Patch MaxSim (ViT-L/14)",
+          "model": "OpenCLIP ViT-L/14",
+          "score": 21.17,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Image-Patch MaxSim (ViT-L/14)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-103-txt-tok-vitg",
+          "method": "Text-Token MaxSim (ViT-g/14)",
+          "model": "OpenCLIP ViT-g/14",
+          "score": 18.16,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Text-Token MaxSim (ViT-g/14)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-103-txt-lvl-vitg",
+          "method": "Text-Level MaxSim (ViT-g/14)",
+          "model": "OpenCLIP ViT-g/14",
+          "score": 17.71,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Text-Level MaxSim (ViT-g/14)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-103-img-lvl-vitg",
+          "method": "Image-Level MaxSim (ViT-g/14)",
+          "model": "OpenCLIP ViT-g/14",
+          "score": 17.58,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Image-Level MaxSim (ViT-g/14)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-103-img-mean-vitg",
+          "method": "Image (mean -> sim, ViT-g/14)",
+          "model": "OpenCLIP ViT-g/14",
+          "score": 13.18,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Image (mean -> sim, ViT-g/14)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-103-txt-sim-vitg",
+          "method": "Text (sim -> mean, ViT-g/14)",
+          "model": "OpenCLIP ViT-g/14",
+          "score": 8.55,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Text (sim -> mean, ViT-g/14)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-redoa-102-overall-map10",
+      "primary": false,
+      "label": {
+        "zh": "表 2/4 辅轨 · ReD-OA-102 新颖性 Overall mAP@10 (%)",
+        "en": "Table 2/4 Secondary · ReD-OA-102 Novelty Overall mAP@10 (%)"
+      },
+      "task": "Ranking prior U.S. design patents cited in USPTO §102 novelty rejections.",
+      "split": "ReD-OA-102 (100 queries, 121 cited targets over 8,133 time-filtered patents; Tables 2 & 4)",
+      "protocol_version": "arXiv:2612.18571v1 · Tables 2 & 4 (§102)",
+      "metric": {
+        "id": "redoa-102-overall-map10",
+        "family": "ranking",
+        "label": "§102 Overall mAP@10 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：ReD-OA 全集（ReD-OA-102 含 100 道新颖性驳回查询/121 目标专利，ReD-OA-103 含 229 道非显而易见性驳回查询/338 Primary 与 Secondary 目标专利；共享 8,133 件时间过滤候选专利池，仅保留查询审查意见书日期之前公开的专利），在 LAION-2B OpenCLIP（ViT-g/14 与 ViT-L/14）及默认 Claude Sonnet 4.6 设计属性抽取下报告 mAP@10（%，按 min(|R(q)|, 10) 归一化，越高越好），并附两项随机下界对照。",
+        "en": "Table 2: Full ReD-OA benchmark (ReD-OA-102: 100 novelty queries / 121 targets; ReD-OA-103: 229 non-obviousness queries / 338 Primary & Secondary targets over an 8,133-patent time-filtered pool masking any patent published after each query's Office Action date), reporting mAP@10 (%, normalized by min(|R(q)|, 10), higher is better) under LAION-2B OpenCLIP (ViT-g/14 and ViT-L/14) with Claude Sonnet 4.6 design-attribute extraction, alongside two random lower bounds."
+      },
+      "entries": [
+        {
+          "id": "redoa-102-dali-vitg-sonnet46",
+          "method": "DALI (ViT-g/14 + Claude Sonnet 4.6)",
+          "model": "Claude Sonnet 4.6",
+          "score": 37.09,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "DALI (ViT-g/14 + )",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-102-dali-vitg-gpt41",
+          "method": "DALI (ViT-g/14 + GPT-4.1)",
+          "model": "GPT-4.1",
+          "score": 36.46,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-4-1",
+          "method_name": "DALI (ViT-g/14 + )",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-102-dali-vitg-gemini25",
+          "method": "DALI (ViT-g/14 + Gemini 2.5 Pro)",
+          "model": "Gemini 2.5 Pro",
+          "score": 32.97,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 4",
+          "model_id": "gemini-2-5-pro",
+          "method_name": "DALI (ViT-g/14 + )",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-102-dali-vitl-sonnet46",
+          "method": "DALI (ViT-L/14 + Claude Sonnet 4.6)",
+          "model": "Claude Sonnet 4.6",
+          "score": 32.22,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "DALI (ViT-L/14 + )",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-102-img-patch-vitg",
+          "method": "Image-Patch MaxSim (ViT-g/14)",
+          "model": "OpenCLIP ViT-g/14",
+          "score": 28.36,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Image-Patch MaxSim (ViT-g/14)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "redoa-102-img-mean-vitg",
+          "method": "Image (mean -> sim, ViT-g/14)",
+          "model": "OpenCLIP ViT-g/14",
+          "score": 17.44,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18571v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Image (mean -> sim, ViT-g/14)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

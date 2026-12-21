@@ -4750,6 +4750,82 @@
         "Qwen3 Coder Flash",
         "qwen3-coder-flash"
       ]
+    },
+    "nemotron-3-5-super-vl": {
+      "display": "Nemotron-3.5-Super-VL",
+      "family": "NVIDIA",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Nemotron-3.5-Super-VL",
+        "Nemotron 3.5 Super VL",
+        "nemotron-3.5-super-vl"
+      ]
+    },
+    "ling-3-2-flash": {
+      "display": "Ling-3.2-Flash",
+      "family": "Ant Group",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Ling-3.2-Flash",
+        "ling-3.2-flash"
+      ]
+    },
+    "gemini-helium": {
+      "display": "Gemini Helium",
+      "family": "Google",
+      "matrix_group": "gemini-3",
+      "open_weights": false,
+      "aliases": [
+        "Gemini Helium",
+        "Gemini-Helium",
+        "gemini-helium"
+      ]
+    },
+    "ernie-5-5-flash-preview": {
+      "display": "ERNIE-5.5-Flash-Preview",
+      "family": "Baidu",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "ERNIE-5.5-Flash-Preview",
+        "ERNIE 5.5 Flash Preview",
+        "ernie-5-5-flash-preview"
+      ]
+    },
+    "xing4-1-preview": {
+      "display": "Xing4.1-Preview",
+      "family": "TeleAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Xing4.1-Preview",
+        "Xing 4.1 Preview",
+        "xing4-1-preview"
+      ]
+    },
+    "step-5": {
+      "display": "Step-5",
+      "family": "StepFun",
+      "matrix_group": "other",
+      "open_weights": true,
+      "aliases": [
+        "Step-5",
+        "Step 5",
+        "step-5"
+      ]
+    },
+    "kimi-2-7": {
+      "display": "Kimi-2.7",
+      "family": "Moonshot",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "Kimi-2.7",
+        "Kimi 2.7",
+        "kimi-2-7"
+      ]
     }
   }
 }

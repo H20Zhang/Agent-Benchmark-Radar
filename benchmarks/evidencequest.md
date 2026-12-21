@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-12-10` |
 | **核心考察** | 以 120 道巴西葡萄牙语多跳证据编织数值题、8,977 条目 7 工具离线冻结快照与经人工审计（99.0% 一致）的无 LLM 裁判确定性评分器，系统实现可重放的网络检索智能体评测。 |
 | **评测维度** | `推理密集检索` · `迭代式搜索` · `语料状态与反馈` · `可靠性与鲁棒性` · `网页与实时搜索` · `多源与异构数据` · `回答质量` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.16826v1) · [💻 代码](https://github.com/Polygl0t/EvidenceQuest) · [📦 数据](https://huggingface.co/datasets/Polygl0t/EvidenceQuest) · [📊 结构化结果 JSON](../data/results/evidencequest.json) · [📚 引用 0](https://www.semanticscholar.org/paper/a7e38153eb66b73c4cde5e7ae528525c7408425c) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.16826v1) · [💻 代码](https://github.com/Polygl0t/EvidenceQuest) · [📦 数据](https://huggingface.co/datasets/Polygl0t/EvidenceQuest) · [📊 结构化结果 JSON](../data/results/evidencequest.json) · [📚 引用 0](https://openalex.org/W7250376615) |
 | **相关评测** | [MERRIN](merrin.md) · [GISA](gisa.md) · [MC-Search](mc-search.md) · [DeepResearch Bench II](deepresearch-bench-ii.md) |
 <!-- BENCHMARK-CARD:END -->
 

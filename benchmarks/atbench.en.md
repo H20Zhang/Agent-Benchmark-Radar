@@ -18,7 +18,7 @@
 | **Core Focus** | A 1,000-trajectory, 5-reviewer human-audited long-horizon agent safety benchmark (503 safe / 497 unsafe, avg 9.01 turns and 3.95k tokens across 2,084 available tools with delayed-trigger risks) structured along 8 Risk Sources, 14 Failure Modes, and 10 Real-world Harms, evaluating 17 frontier LLMs, open models, and guard models on coarse detection (ATBench-C) and fine-grained diagnosis (ATBench-F). |
 | **Evaluation Facets** | `Function and API calling` · `Policy and rule compliance` · `Tool safety and injection defense` · `Multi-source and heterogeneous data` · `Offline execution traces` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` · `Human evaluation` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2604.02022v1) · [💻 Code](https://github.com/AI45Lab/AgentDoG) · [📦 Data](https://huggingface.co/datasets/AI45Research/ATBench) · [📊 Results JSON](../data/results/atbench.json) · [📚 Citations: 44](https://www.semanticscholar.org/paper/a1192e0d8e5d6f2563a10515118b34b4167b27d2) |
-| **Related Benchmarks** | [AuthGateBench](authgatebench.en.md) · [Eggshell](eggshell.en.md) · [CRM-Agent-Bench](crm-agent-bench.en.md) · [DynamicMCPBench](dynamicmcpbench.en.md) |
+| **Related Benchmarks** | [AS1Bench](as1bench.en.md) · [AuthGateBench](authgatebench.en.md) · [Eggshell](eggshell.en.md) · [CRM-Agent-Bench](crm-agent-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

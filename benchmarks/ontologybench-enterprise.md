@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-07` |
 | **核心考察** | 覆盖 109 个异构企业数据单元与 311 道分析问答的语义层本体闭环评测基准，以物理列锚定的 11 项客观指标贯通本体构建 T1、下游利用 T2 与失败修复 T3。 |
 | **评测维度** | `端到端分析` · `数据理解与探索` · `数据工程与 Warehouse` · `业务语义与交付` · `数据库与表格` · `代码与研究仓库` · `多源与异构数据` · `回答质量` · `执行成功` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.10226v1) · [💻 代码](https://github.com/HKUST-KnowComp/OntologyBench) · [📦 数据](https://huggingface.co/datasets/Eason-nuo/OntologyBench) · [📊 结构化结果 JSON](../data/results/ontologybench-enterprise.json) · [📚 引用 0](https://www.semanticscholar.org/paper/084e33cc22ea6567448f08d4a9290b292fd91f28) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.10226v1) · [💻 代码](https://github.com/HKUST-KnowComp/OntologyBench) · [📦 数据](https://huggingface.co/datasets/Eason-nuo/OntologyBench) · [📊 结构化结果 JSON](../data/results/ontologybench-enterprise.json) · [📚 引用 2](https://openalex.org/W7248824466) |
 | **相关评测** | [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [FDABench2](fdabench2.md) · [DAComp](dacomp.md) · [DataTrace](datatrace.md) |
 <!-- BENCHMARK-CARD:END -->
 

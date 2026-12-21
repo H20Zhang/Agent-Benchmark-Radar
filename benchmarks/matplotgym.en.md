@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-05` |
 | **Core Focus** | Evaluates scientific data-to-figure analytical judgment across 668 figure-reproduction tasks from 265 published papers in 11 fields using 6 deterministic programmatic checks (no VLM judge), where the strongest model averages 58.0/100 and reliably solves at most 5.1% of tasks. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `Data understanding and exploration` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.08586v1) · [📊 Results JSON](../data/results/matplotgym.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/4ec6c50b7c56e949730e53988ce91b8e7f1f8164) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.08586v1) · [📊 Results JSON](../data/results/matplotgym.json) · [📚 Citations: 0](https://openalex.org/W7247812041) |
 | **Related Benchmarks** | [AI4Sci-Bench](ai4sci-bench.en.md) · [FDABench2](fdabench2.en.md) · [KramaBench](kramabench.en.md) · [Dream-Folding-Bench](dream-folding-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

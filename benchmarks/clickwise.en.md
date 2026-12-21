@@ -17,8 +17,8 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-12-07` |
 | **Core Focus** | Live-verified GUI grounding actionability benchmark of 3,473 instruction-screenshot pairs across 97 real Ubuntu and Android apps, testing click localization, refusal on Missing/Blocked/Disabled UI states, and actionability recovery across 15 models. |
 | **Evaluation Facets** | `Desktop OS control` · `Mobile GUI control` · `Visual grounding and element localization` · `Dynamic UI and safety robustness` · `Multimodal and GUI` · `Offline execution traces` · `Execution success` · `Robustness and safety` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.11116v2) · [💻 Code](https://github.com/yoonsik-park/clickwise) · [📦 Data](https://huggingface.co/datasets/yoonsik-park/clickwise) · [📊 Results JSON](../data/results/clickwise.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/02ae41f3fdd1b5ac336352f060be7e2838e246bc) |
-| **Related Benchmarks** | [ScreenSpot-Efficiency](screenspot-efficiency.en.md) · [GlassGround](glassground.en.md) · [ScreenSpot](screenspot.en.md) · [OSWorld-Verified](osworld-verified.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.11116v2) · [💻 Code](https://github.com/yoonsik-park/clickwise) · [📦 Data](https://huggingface.co/datasets/yoonsik-park/clickwise) · [📊 Results JSON](../data/results/clickwise.json) · [📚 Citations: 0](https://openalex.org/W7248870107) |
+| **Related Benchmarks** | [ScreenSpot-Efficiency](screenspot-efficiency.en.md) · [DuplexGUI](duplexgui.en.md) · [GlassGround](glassground.en.md) · [ScreenSpot](screenspot.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

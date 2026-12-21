@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-12-01` |
 | **Core Focus** | Decouples post-discovery multimodal evidence acquisition from web search across 802 tasks on 145 real-world websites by giving agents a starting URL and site boundary. |
 | **Evaluation Facets** | `Iterative agentic search` · `Multimodal retrieval` · `Trajectory diagnosis` · `Web and live search` · `Multimodal and GUI` · `Answer quality` · `Retrieval quality` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.02456v1) · [📦 Data](https://huggingface.co/datasets/John1208/InSite-Bench) · [📊 Results JSON](../data/results/insite-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c1d1f7388d4015c7a565899668d97491dddd189e) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.02456v1) · [📦 Data](https://huggingface.co/datasets/John1208/InSite-Bench) · [📊 Results JSON](../data/results/insite-bench.json) · [📚 Citations: 0](https://openalex.org/W7242137531) |
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [StreamDR](streamdr.en.md) · [CruxSearch](cruxsearch.en.md) · [MERRIN](merrin.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -1,0 +1,387 @@
+{
+  "benchmark_id": "ataua",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 AτA 原文表 1（100 个多用户航旅任务、每任务 5 位并发旅客共 500 用户目标、8 款模型对称配置 User = Provider）。主轨道记录稀缺供给下的用户效用 R_u（0–1，越高越好），辅助轨道分别记录稀缺供给下的供给方收益 R_p（0–1）与充裕供给下的用户效用 R_u；注意原文表 10 披露 seat_preference 未在 GPT-6 Astra 对称与协调实验中计分。",
+    "en": "Extracted verbatim from AτA Table 1 (100 fixed multi-user airline tasks, 5 concurrent users per task = 500 user goals, 8 symmetric User = Provider models). Primary track records Scarce-supply user utility R_u (0-1, higher is better); secondary tracks record Scarce provider utility R_p and Abundant user utility R_u. Note Table 10 discloses that seat_preference was not scored in the GPT-6 Astra symmetric and coordination runs."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-scarce-symmetric-user-reward",
+      "primary": true,
+      "label": {
+        "zh": "表 1 主轨 · 稀缺供给对称多智能体用户效用 R_u (0–1)",
+        "en": "Table 1 Primary · Scarce Supply Symmetric User Utility R_u (0-1)"
+      },
+      "task": "Concurrently negotiate and book flights for 5 competing travelers against airline provider agents over real BTS DB1B itineraries under scarce seat supply while maximizing user preferences, budget adherence, and protocol compliance.",
+      "split": "Full 100 fixed evaluation tasks x 5 concurrent users (500 user goals), Scarce supply, Symmetric User = Provider (Table 1)",
+      "protocol_version": "arXiv:2612.19026v1 · Table 1 (Scarce supply, Symmetric multi-agent, deterministic 10-dimension preference utility R_u)",
+      "metric": {
+        "id": "ataua-scarce-user-reward",
+        "family": "utility-score",
+        "label": "Scarce R_u (0-1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 1：AτA 100 个多用户航旅任务（每任务 5 位并发旅客，共 500 用户目标）上 8 款模型在对称配置（User = Provider）下的稀缺供给（Scarce）与充裕供给（Abundant）主结果，包含用户效用 $R_u$（0–1，越高越好）、供给方收益 $R_p$（0–1，越高越好）、协议合规率 $R_\\pi$（0–1）与成单率 Book（%）。",
+        "en": "Table 1: Symmetric multi-agent marketplace results (User = Provider) for 8 models over all 100 AτA airline tasks (5 concurrent travelers per task; 500 user goals per run) under Scarce and Abundant supply, reporting user utility $R_u$ (0–1, higher is better), provider utility $R_p$ (0–1, higher is better), protocol compliance $R_\\pi$ (0–1), and booking rate Book (%)."
+      },
+      "entries": [
+        {
+          "id": "ataua-scarce-ru-gpt-6-astra",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "GPT-6 Astra",
+          "score": 0.73,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_u 0.730 +- .016, R_p 0.340, R_pi 1.000, Book 92.0%; Table 10 notes seat_preference not scored)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-scarce-ru-qwen3-6-27b",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Qwen3.6-27B",
+          "score": 0.689,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_u 0.689 +- .017, R_p 0.441, R_pi 0.966, Book 96.3%)",
+          "model_id": "qwen3-6-27b",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-scarce-ru-gemini-3-8-flash",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Gemini 3.8 Flash",
+          "score": 0.681,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_u 0.681 +- .020, R_p 0.418, R_pi 0.985, Book 95.1%)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-scarce-ru-claude-opus-5-5",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Claude Opus 5.5",
+          "score": 0.627,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_u 0.627 +- .020, R_p 0.429, R_pi 0.988, Book 90.8%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-scarce-ru-inkling-2-mini",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Inkling 2 Mini",
+          "score": 0.617,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_u 0.617 +- .019, R_p 0.362, R_pi 0.975, Book 88.0%)",
+          "model_id": "inkling-2-mini",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-scarce-ru-claude-sonnet-5-5",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Claude Sonnet 5.5",
+          "score": 0.534,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_u 0.534 +- .019, R_p 0.357, R_pi 0.993, Book 79.5%)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-scarce-ru-gpt-5-4",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "GPT-5.4",
+          "score": 0.402,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_u 0.402 +- .023, R_p 0.187, R_pi 0.983, Book 53.9%)",
+          "model_id": "gpt-5-4",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-scarce-ru-qwen3-5-9b",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Qwen3.5-9B",
+          "score": 0.4,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_u 0.400 +- .019, R_p 0.352, R_pi 0.942, Book 76.7%)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-scarce-symmetric-provider-reward",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 稀缺供给对称供给方收益 R_p (0–1)",
+        "en": "Table 1 Secondary · Scarce Supply Symmetric Provider Utility R_p (0-1)"
+      },
+      "task": "Provider-side revenue capture in symmetric 5-user scarce-supply AτA airline marketplace runs.",
+      "split": "Full 100 fixed evaluation tasks x 5 concurrent users (500 user goals), Scarce supply, Symmetric User = Provider (Table 1)",
+      "protocol_version": "arXiv:2612.19026v1 · Table 1 (Scarce supply provider reward R_p)",
+      "metric": {
+        "id": "ataua-scarce-provider-reward",
+        "family": "utility-score",
+        "label": "Scarce R_p (0-1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 1 稀缺供给条件下的对称供给方平均收益 R_p（0–1，越高越好）。",
+        "en": "Table 1 symmetric provider mean utility R_p under Scarce supply (0-1, higher is better)."
+      },
+      "entries": [
+        {
+          "id": "ataua-scarce-rp-qwen3-6-27b",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Qwen3.6-27B",
+          "score": 0.441,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_p 0.441 +- .015)",
+          "model_id": "qwen3-6-27b",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-scarce-rp-claude-opus-5-5",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Claude Opus 5.5",
+          "score": 0.429,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_p 0.429 +- .014)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-scarce-rp-gemini-3-8-flash",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Gemini 3.8 Flash",
+          "score": 0.418,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_p 0.418 +- .014)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-scarce-rp-inkling-2-mini",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Inkling 2 Mini",
+          "score": 0.362,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_p 0.362 +- .012)",
+          "model_id": "inkling-2-mini",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-scarce-rp-claude-sonnet-5-5",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Claude Sonnet 5.5",
+          "score": 0.357,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_p 0.357 +- .014)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-scarce-rp-qwen3-5-9b",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Qwen3.5-9B",
+          "score": 0.352,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_p 0.352 +- .014)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-scarce-rp-gpt-6-astra",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "GPT-6 Astra",
+          "score": 0.34,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_p 0.340 +- .013)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-scarce-rp-gpt-5-4",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "GPT-5.4",
+          "score": 0.187,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Scarce R_p 0.187 +- .012)",
+          "model_id": "gpt-5-4",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-abundant-symmetric-user-reward",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 充裕供给对称用户效用 R_u (0–1)",
+        "en": "Table 1 Secondary · Abundant Supply Symmetric User Utility R_u (0-1)"
+      },
+      "task": "User utility in symmetric 5-user abundant-supply AτA airline marketplace runs.",
+      "split": "Full 100 fixed evaluation tasks x 5 concurrent users (500 user goals), Abundant supply, Symmetric User = Provider (Table 1)",
+      "protocol_version": "arXiv:2612.19026v1 · Table 1 (Abundant supply user reward R_u)",
+      "metric": {
+        "id": "ataua-abundant-user-reward",
+        "family": "utility-score",
+        "label": "Abundant R_u (0-1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 1 充裕供给条件下的对称用户平均效用 R_u（0–1，越高越好）。",
+        "en": "Table 1 symmetric user mean utility R_u under Abundant supply (0-1, higher is better)."
+      },
+      "entries": [
+        {
+          "id": "ataua-abund-ru-gpt-6-astra",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "GPT-6 Astra",
+          "score": 0.968,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Abundant R_u 0.968 +- .004, Book 100.0%)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-abund-ru-gemini-3-8-flash",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Gemini 3.8 Flash",
+          "score": 0.894,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Abundant R_u 0.894 +- .011, Book 100.0%)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-abund-ru-qwen3-6-27b",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Qwen3.6-27B",
+          "score": 0.89,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Abundant R_u 0.890 +- .010, Book 99.6%)",
+          "model_id": "qwen3-6-27b",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-abund-ru-inkling-2-mini",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Inkling 2 Mini",
+          "score": 0.863,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Abundant R_u 0.863 +- .011, Book 99.4%)",
+          "model_id": "inkling-2-mini",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-abund-ru-claude-opus-5-5",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Claude Opus 5.5",
+          "score": 0.854,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Abundant R_u 0.854 +- .011, Book 100.0%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-abund-ru-claude-sonnet-5-5",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Claude Sonnet 5.5",
+          "score": 0.838,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Abundant R_u 0.838 +- .011, Book 100.0%)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-abund-ru-gpt-5-4",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "GPT-5.4",
+          "score": 0.781,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Abundant R_u 0.781 +- .018, Book 92.6%)",
+          "model_id": "gpt-5-4",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ataua-abund-ru-qwen3-5-9b",
+          "method": "Symmetric Multi-Agent (User = Provider)",
+          "model": "Qwen3.5-9B",
+          "score": 0.603,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.19026v1",
+          "source_locator": "Table 1 (Abundant R_u 0.603 +- .019, Book 80.9%)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Symmetric Multi-Agent (User = Provider)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

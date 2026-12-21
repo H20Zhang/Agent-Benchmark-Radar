@@ -1,0 +1,259 @@
+{
+  "benchmark_id": "swe-openharmony",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 SWE-OpenHarmony 原文表 3（arXiv:2612.20489v1，7 款应用 UI Base、70 项 OpenHarmony ArkTS 行为 Spec、301 个设备可执行 Hypium 功能点，OpenHarmony CLT 6.1.1 + API 21 模拟器，4 模型 × 2 脚手架 OpenCode 1.17.20 / Pi 0.80.6，中等推理努力单次运行共 560 次）：主轨道记录细粒度功能点通过率 Functional Points Pass (%)（/301），辅轨记录严格全规格解决率 Full Spec Resolved (%)（/70）。",
+    "en": "Extracted verbatim from SWE-OpenHarmony Table 3 (arXiv:2612.20489v1, 7 UI Bases, 70 OpenHarmony ArkTS behavioral Specs, 301 device-executable Hypium functional points on OpenHarmony CLT 6.1.1 + API 21 emulator across 4 models × 2 harnesses OpenCode 1.17.20 & Pi 0.80.6, medium reasoning effort, 560 runs): primary track records Functional-Point Pass Rate (% of 301), secondary track records Full Spec Resolution Rate (% of 70)."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-functional-points-pass",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 设备可执行 Hypium 功能点通过率 (% of 301)",
+        "en": "Table 3 Primary · Device-Executable Hypium Functional-Point Pass Rate (% of 301)"
+      },
+      "task": "Implement 70 OpenHarmony (ArkTS) behavioral Specs across 7 application UI Bases verified via 301 device-executable Hypium functional points on an API 21 emulator.",
+      "split": "All 70 Specs / 301 functional points across 7 apps (medium reasoning effort, single run)",
+      "protocol_version": "arXiv:2612.20489v1 · Table 3 (OpenCode 1.17.20 & Pi 0.80.6, OpenHarmony CLT 6.1.1 / API 21)",
+      "metric": {
+        "id": "functional-points-pass-rate",
+        "family": "pass-rate",
+        "label": "Functional Points Pass (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3（arXiv:2612.20489v1，全部 70 项 OpenHarmony 应用 Spec 与 301 个 Hypium 设备可执行功能点，OpenHarmony CLT 6.1.1 + API 21 模拟器，4 模型 × 2 脚手架共 560 次中等推理努力单次运行）：各配置的互斥失败链计数（ND 未修改 / BF 编译失败 / TF 编译但功能不全）、全规格通过数 Full（/70）、功能点通过数及占比 Points（/301, %）、单次词元（非缓存/缓存/输出，百万）与平均耗时（秒）。",
+        "en": "Table 3 (arXiv:2612.20489v1, all 70 OpenHarmony application Specs and 301 device-executable Hypium functional points on OpenHarmony CLT 6.1.1 + API 21 emulator across 4 models × 2 harnesses totaling 560 medium-effort single runs): mutually exclusive outcome chain counts (ND no-diff / BF build-failure / TF compiled-but-incomplete), Full Specs resolved (/70), Functional Points passed (/301 and %), mean tokens per run (non-cache/cache/output in millions), and mean wall-clock seconds."
+      },
+      "entries": [
+        {
+          "id": "soh-pts-gpt56sol-oc",
+          "method": "OpenCode 1.17.20",
+          "model": "GPT-5.6-Sol",
+          "score": 37.5,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (113/301 pts, 11/70 Full, ND/BF/TF 0/2/57)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "OpenCode 1.17.20",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "soh-pts-gpt56sol-pi",
+          "method": "Pi 0.80.6",
+          "model": "GPT-5.6-Sol",
+          "score": 32.2,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (97/301 pts, 7/70 Full, ND/BF/TF 5/5/53)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Pi 0.80.6",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "soh-pts-glm52-pi",
+          "method": "Pi 0.80.6",
+          "model": "GLM-5.2",
+          "score": 29.9,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (90/301 pts, 9/70 Full, ND/BF/TF 0/0/61)",
+          "model_id": "glm-5-2",
+          "method_name": "Pi 0.80.6",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "soh-pts-kimi27-oc",
+          "method": "OpenCode 1.17.20",
+          "model": "Kimi-2.7",
+          "score": 22.3,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (67/301 pts, 3/70 Full, ND/BF/TF 0/0/67)",
+          "model_id": "kimi-2-7",
+          "method_name": "OpenCode 1.17.20",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "soh-pts-minimax3-oc",
+          "method": "OpenCode 1.17.20",
+          "model": "MiniMax-M3",
+          "score": 20.6,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (62/301 pts, 8/70 Full, ND/BF/TF 1/0/61)",
+          "model_id": "minimax-m3",
+          "method_name": "OpenCode 1.17.20",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "soh-pts-minimax3-pi",
+          "method": "Pi 0.80.6",
+          "model": "MiniMax-M3",
+          "score": 18.3,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (55/301 pts, 5/70 Full, ND/BF/TF 3/3/59)",
+          "model_id": "minimax-m3",
+          "method_name": "Pi 0.80.6",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "soh-pts-glm52-oc",
+          "method": "OpenCode 1.17.20",
+          "model": "GLM-5.2",
+          "score": 17.6,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (53/301 pts, 3/70 Full, ND/BF/TF 0/0/67)",
+          "model_id": "glm-5-2",
+          "method_name": "OpenCode 1.17.20",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "soh-pts-kimi27-pi",
+          "method": "Pi 0.80.6",
+          "model": "Kimi-2.7",
+          "score": 15.3,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (46/301 pts, 4/70 Full, ND/BF/TF 30/1/35)",
+          "model_id": "kimi-2-7",
+          "method_name": "Pi 0.80.6",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-full-spec-resolved",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 严格全规格解决率 Full Spec Resolved (% of 70)",
+        "en": "Table 3 Secondary · Strict Full Spec Resolution Rate (% of 70)"
+      },
+      "task": "Percentage of all 70 Specs where every mapped Hypium functional point passes.",
+      "split": "All 70 Specs",
+      "protocol_version": "arXiv:2612.20489v1 · Table 3 (Full / 70)",
+      "metric": {
+        "id": "full-spec-resolved-rate",
+        "family": "pass-rate",
+        "label": "Full Spec Resolved (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "soh-full-gpt56sol-oc",
+          "method": "OpenCode 1.17.20",
+          "model": "GPT-5.6-Sol",
+          "score": 15.7,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (11/70 Full)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "OpenCode 1.17.20",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "soh-full-glm52-pi",
+          "method": "Pi 0.80.6",
+          "model": "GLM-5.2",
+          "score": 12.9,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (9/70 Full)",
+          "model_id": "glm-5-2",
+          "method_name": "Pi 0.80.6",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "soh-full-minimax3-oc",
+          "method": "OpenCode 1.17.20",
+          "model": "MiniMax-M3",
+          "score": 11.4,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (8/70 Full)",
+          "model_id": "minimax-m3",
+          "method_name": "OpenCode 1.17.20",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "soh-full-gpt56sol-pi",
+          "method": "Pi 0.80.6",
+          "model": "GPT-5.6-Sol",
+          "score": 10.0,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (7/70 Full)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Pi 0.80.6",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "soh-full-minimax3-pi",
+          "method": "Pi 0.80.6",
+          "model": "MiniMax-M3",
+          "score": 7.1,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (5/70 Full)",
+          "model_id": "minimax-m3",
+          "method_name": "Pi 0.80.6",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "soh-full-kimi27-pi",
+          "method": "Pi 0.80.6",
+          "model": "Kimi-2.7",
+          "score": 5.7,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (4/70 Full)",
+          "model_id": "kimi-2-7",
+          "method_name": "Pi 0.80.6",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "soh-full-glm52-oc",
+          "method": "OpenCode 1.17.20",
+          "model": "GLM-5.2",
+          "score": 4.3,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (3/70 Full)",
+          "model_id": "glm-5-2",
+          "method_name": "OpenCode 1.17.20",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "soh-full-kimi27-oc",
+          "method": "OpenCode 1.17.20",
+          "model": "Kimi-2.7",
+          "score": 4.3,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20489v1",
+          "source_locator": "Table 3 (3/70 Full)",
+          "model_id": "kimi-2-7",
+          "method_name": "OpenCode 1.17.20",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

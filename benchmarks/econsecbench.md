@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-08` |
 | **核心考察** | 基于仿 Ramp/Stripe/Odoo/Xero 的多模块 MCP 商业环境与 48 个六大垂直行业手工场景，通过正常与对抗交易对手配对测试（10 款模型、2,880 回合），确定性结算商业智能体的零损失完成率与真实美元/相对经济损失。 |
 | **评测维度** | `MCP 与多工具编排` · `业务规则与合规执行` · `企业业务流与 CRM` · `工具安全与越权防护` · `对话与长期历史` · `文档与语料库` · `数据库与表格` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.12320v1) · [📊 结构化结果 JSON](../data/results/econsecbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/044251f39d37223dc995bc7e97d7b90de9cb8035) |
-| **相关评测** | [EnterpriseOps-Gym](enterpriseops-gym.md) · [EnterpriseSim](enterprisesim.md) · [Cooperation Bench](cooperation-bench.md) · [CoworkerBench](coworkerbench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.12320v1) · [📊 结构化结果 JSON](../data/results/econsecbench.json) · [📚 引用 0](https://openalex.org/W7248879309) |
+| **相关评测** | [EnterpriseOps-Gym](enterpriseops-gym.md) · [EnterpriseSim](enterprisesim.md) · [CloudGym](cloudgym.md) · [Cooperation Bench](cooperation-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-12-03` |
 | **核心考察** | 基于真实脱敏美国门诊神经科记录构建的 40 项医疗行政计算机操控基准，覆盖远程桌面 EHR 与支付方门户事先授权（19 题，占 50% 权重）、本地理赔与 FHIR 转诊，并设 EHR 屏幕 vs. API 消融隔离 GUI 失分（最高综合 46.7%）。 |
 | **评测维度** | `桌面操作系统操控` · `网页交互执行` · `跨应用工作流` · `环境状态核验` · `长程多步界面规划` · `文档与语料库` · `网页与实时搜索` · `多模态与 GUI` · `多源与异构数据` · `回答质量` · `执行成功` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.06078v1) · [📊 结构化结果 JSON](../data/results/healthopsbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/a331e0edccaea8cf0abd5bd0d64e47f5b5d7f4aa) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.06078v1) · [📊 结构化结果 JSON](../data/results/healthopsbench.json) · [📚 引用 0](https://openalex.org/W7242595399) |
 | **相关评测** | [OS-Omni](os-omni.md) · [OSWorld 2.0](osworld-2.md) · [OS-Marathon](os-marathon.md) · [MyPCBench](mypcbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

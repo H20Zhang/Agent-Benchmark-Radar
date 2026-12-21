@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-11-03` |
 | **Core Focus** | Evaluates coding agents on building bootable Node/Express + PostgreSQL full-stack applications from business briefs and contracts across 89 distinct domains (9 public, 80 held-out), using deterministic 3-tier execution grading (raw-SQL DB integrity, hidden HTTP workload replay, UI wiring) with zero LLM judge. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Repo-scale engineering and features` · `Test generation and verification` · `Architecture refactoring and review` · `Web and live search` · `Databases and tables` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.11756v1) · [📊 Results JSON](../data/results/nl2fullstack.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/7da3eebf993539662c4336b08931c935b3900eed) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.11756v1) · [📊 Results JSON](../data/results/nl2fullstack.json) · [📚 Citations: 0](https://openalex.org/W7248879138) |
 | **Related Benchmarks** | [Spec2Repo](spec2repo.en.md) · [E2E-SWE](e2e-swe.en.md) · [MergeReady-Bench](mergeready-bench.en.md) · [Search-Engine Bench](search-engine-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

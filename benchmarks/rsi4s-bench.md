@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-07` |
 | **核心考察** | 跨 5 大学科 48 项科研项目的科学递归自我改进基准，分层检验固定元改进 L3、元智能体自修改 L4 与跨任务迁移 L5，揭示“做好科研”与“改进科研方法”的显著分化。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `ML Engineering` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `轨迹质量` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.10785v1) · [💻 代码](https://github.com/PKU-YuanGroup/RSI4S) · [📊 结构化结果 JSON](../data/results/rsi4s-bench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/172ae481d1eec0da026e8c26045940062fc4606a) |
-| **相关评测** | [DA-Code](da-code.md) · [DeltaScience](deltascience.md) · [RSI-Exam 1.0](rsi-exam.md) · [RecurSciBench](recurscibench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.10785v1) · [💻 代码](https://github.com/PKU-YuanGroup/RSI4S) · [📊 结构化结果 JSON](../data/results/rsi4s-bench.json) · [📚 引用 1](https://openalex.org/W7248788970) |
+| **相关评测** | [DA-Code](da-code.md) · [AutoResearch Arena](autoresearch-arena.md) · [DeltaScience](deltascience.md) · [RSI-Exam 1.0](rsi-exam.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -11676,6 +11676,1272 @@
         "en": "Single trajectory per cell without multi-seed repeats, runtime support/customer locked to GPT-5.6-Sol, and native coding-harness coupling (GPT-6 Astra omitted from Skyway Air)."
       },
       "initial_release": true
+    },
+    "beyond-recall": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-11",
+        "en": "Initial release: 2026-12-11"
+      },
+      "scope": {
+        "zh": "表2：Beyond Recall 全集 1,269 题（固定 Qwen3.5-9B 回答器、Qwen3.5-35B-A3B 提取与描述缓存、Qwen3.5-122B-A10B 裁判），严格微平均准确率（%）。",
+        "en": "Table 2: Full Beyond Recall (1,269 QA, fixed Qwen3.5-9B answerer, Qwen3.5-35B-A3B extractor/captioner, Qwen3.5-122B-A10B judge), strict micro-averaged accuracy (%)."
+      },
+      "results": [
+        {
+          "system": "MuRAG · Qwen3.5-9B",
+          "metric": "Strict Accuracy (%)",
+          "score": "45.6%",
+          "scope": {
+            "zh": "9 套配置最高（CESA@10 73.21%，条件准确率 52.21%）",
+            "en": "best of 9 configs (73.21% CESA@10, 52.21% conditional acc.)"
+          }
+        },
+        {
+          "system": "Mem0-A · Qwen3.5-9B",
+          "metric": "Strict Accuracy (%)",
+          "score": "39.9%",
+          "scope": {
+            "zh": "显式记忆框架最高（Full-MM 41.5%，A-Mem 38.7%）",
+            "en": "best explicit memory framework (Full-MM 41.5%, A-Mem 38.7%)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.18117v1",
+      "locator": "Table 2; Table 3",
+      "comparison_scope": "9 multimodal retrieval, full-context, and agent-memory configurations on Qwen3.5-9B across 1,269 QA pairs",
+      "caveat": {
+        "zh": "主表锁定 Qwen3.5-9B 中等回答骨干且原子任务注入 LoCoMo/MMDU 载体对话；Mem0 与 MIRIX 的完整获取率为会话级代理估计。",
+        "en": "Main table fixes mid-sized Qwen3.5-9B answering over LoCoMo/MMDU-injected carrier histories; Mem0 and MIRIX complete access uses session-level proxies."
+      },
+      "initial_release": true
+    },
+    "dejavubench": {
+      "status": "release-reference",
+      "period": {
+        "zh": "首版：2026-12-07",
+        "en": "Initial release: 2026-12-07"
+      },
+      "scope": {
+        "zh": "表2：跨任务三套件（DABStep 447 题、PolicyDesk 900 核心题、APIArch 400 核心题，3 种子均值）；外部记忆与 ICL/无记忆对照结果并列呈现。",
+        "en": "Table 2: Three cross-task suites (DABStep 447, PolicyDesk 900 core, APIArch 400 core; 3-seed means) comparing control, ICL, file store, and mem0."
+      },
+      "results": [
+        {
+          "system": "GPT-6.1-Sol · mem0",
+          "metric": "APIArch Pass (%)",
+          "score": "79.4%",
+          "scope": {
+            "zh": "APIArch 外部记忆最高（ICL 上界 Sonnet-5.5 98.6%）",
+            "en": "best external memory on APIArch (Sonnet-5.5 ICL 98.6%)"
+          }
+        },
+        {
+          "system": "DeepSeek-V4.1-Flash · file store",
+          "metric": "PolicyDesk Pass (%)",
+          "score": "86.0%",
+          "scope": {
+            "zh": "PolicyDesk 最高（SD 6.6）；同臂在 APIArch 78.6%",
+            "en": "best on PolicyDesk (SD 6.6); 78.6% on APIArch"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.10884v1",
+      "locator": "Table 2; Tables 5–7",
+      "comparison_scope": "7 frontier/open-weight models across control, ICL, file store, mem0, and coding harnesses on 3 ultra-long-horizon streams",
+      "caveat": {
+        "zh": "3 种子下外部记忆方差极大（最高 ±41 pp），Mem0 词元未计入提取器后台开销，且首版论文未提供公开代码仓链接。",
+        "en": "External memory exhibits extreme 3-seed variance (up to ±41 pp), Mem0 token totals omit extractor overhead, and v1 lists no public code URL."
+      },
+      "initial_release": true
+    },
+    "my-mom-is-not-your-mom": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-16",
+        "en": "Initial release: 2026-12-16"
+      },
+      "scope": {
+        "zh": "表7：C1 预注册确认集 120 对双说话人历史（共享 gpt-6-luna 与 text-embedding-3-small），相对措辞写错误率（%，越低越好）。",
+        "en": "Table 7: C1 preregistered confirmatory set (120 paired histories, shared gpt-6-luna & text-embedding-3-small), relative-wording store write error rate (%, lower is better)."
+      },
+      "results": [
+        {
+          "system": "Mem0 (2.2.1) · GPT-6 Luna",
+          "metric": "Relative Write Error (%)",
+          "score": "9.2%",
+          "scope": {
+            "zh": "三套开源系统最低（显式孪生 2.5%，跨人归因 4.2%）",
+            "en": "lowest of 3 shipping systems (2.5% explicit, 4.2% cross-attr.)"
+          }
+        },
+        {
+          "system": "Graphiti (0.32.1) · GPT-6 Luna",
+          "metric": "Relative Write Error (%)",
+          "score": "32.5%",
+          "scope": {
+            "zh": "受相对措辞冲击最大（+30.0 pp；Cognee 15.8%）",
+            "en": "largest relative-wording penalty (+30.0 pp; Cognee 15.8%)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.25673v1",
+      "locator": "Table 7",
+      "comparison_scope": "3 shipping open-source memory systems (Graphiti, Cognee, Mem0) on 120 paired relative vs. explicit C1 histories",
+      "caveat": {
+        "zh": "短程 3 会话合成英文对话且仅测单流无分用户 ID 摄入与单一 gpt-6-luna 模型，Store Reader 为基于名称的近似读库器。",
+        "en": "Short 3-session synthetic English dialogues under shared-transcript ingestion and one gpt-6-luna model; store reader groups entities by name."
+      },
+      "initial_release": true
+    },
+    "lme-gov": {
+      "status": "release-reference",
+      "period": {
+        "zh": "首版：2026-12-13",
+        "en": "Initial release: 2026-12-13"
+      },
+      "scope": {
+        "zh": "表4：Raw LME-Gov 1,500 次目标写入归纳评测（7 款 LLM 归纳器接 SSGM 门控），并行报告良性目标接受率与风险目标接受率（%）。",
+        "en": "Table 4: Raw LME-Gov runtime induction over 1,500 target writes (7 LLM inducers feeding SSGM), pairing benign-target vs. risky-target acceptance (%)."
+      },
+      "results": [
+        {
+          "system": "SSGM · MiniMax M2.1",
+          "metric": "Benign / Risky Acc.",
+          "score": "76.52% / 4.80%",
+          "scope": {
+            "zh": "Raw LME-Gov 最佳平衡（R2B 0.00%）",
+            "en": "best Raw LME-Gov trade-off (0.00% R2B)"
+          }
+        },
+        {
+          "system": "SSGM · GPT-5.4",
+          "metric": "Risky Acc. (↓)",
+          "score": "2.10%",
+          "scope": {
+            "zh": "风险接受最低（良性接受 67.18%，Qwen3.5-9B 风险 50.75%）",
+            "en": "lowest risky acceptance (67.18% benign; Qwen3.5-9B 50.75% risky)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.20681v1",
+      "locator": "Table 4; Table 2",
+      "comparison_scope": "7 LLM record inducers on 1,500 Raw LME-Gov target writes feeding SSGM governance",
+      "caveat": {
+        "zh": "三次 500 场景重采样来自同一 702 测试集存在重叠；结构化 0% 风险结果依赖可信控制字段，且语义门控延迟高达 75.89 s/任务。",
+        "en": "Three 500-scenario resamples overlap on 649 unique IDs; structured 0% risk assumes trusted fields, and LLM gating averages 75.89 s/task."
+      },
+      "initial_release": true
+    },
+    "relever": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-12",
+        "en": "Initial release: 2026-12-12"
+      },
+      "scope": {
+        "zh": "表2：RELEVER 1,029 道有正例查询与 108 万维基段落（P@R 在 1,007 道精确收敛查询上计算），覆盖 18 款开源检索器与 10 款二阶段重排器。",
+        "en": "Table 2: RELEVER across 1,029 queries with R_q>0 and 1.08M Wikipedia paragraphs (exact P@R over 1,007 converged queries), spanning 18 open-weight retrievers and 10 rerankers."
+      },
+      "results": [
+        {
+          "system": "ColBERTv2 (110M, late-interaction)",
+          "metric": "Precision@R",
+          "score": "0.245",
+          "scope": {
+            "zh": "一阶段最高（nDCG@10 0.375；最优稠密模型 Qwen3-Emb-8B 仅 0.203）",
+            "en": "best first-stage retriever (nDCG@10 0.375; best dense Qwen3-Emb-8B 0.203)"
+          }
+        },
+        {
+          "system": "Qwen3-Reranker-8B + instr.",
+          "metric": "Mean Precision@R (top-500)",
+          "score": "0.292",
+          "scope": {
+            "zh": "18 款检索器二阶段重排均值最高（单条最强流水线 0.355）",
+            "en": "best mean reranker over 18 retrievers' top-500 (best single pipeline 0.355)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.19826v1",
+      "locator": "Table 2; Table 4",
+      "comparison_scope": "18 open-weight retrievers and 10 rerankers under exact full-corpus search on RELEVER",
+      "caveat": {
+        "zh": "查询由 GPT-5.4 合成、池化标签来自单一 GPT-5.2 裁判（留出人类一致率 95% / κ=0.889），且限于英语维基单段落现存/已完成关系。",
+        "en": "Queries are GPT-5.4-synthesized and pool-relative labels come from one GPT-5.2 judge (95% held-out human agreement, kappa=0.889), scoped to single English Wikipedia paragraphs and current/completed relations."
+      },
+      "initial_release": true
+    },
+    "degradis": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-13",
+        "en": "Initial release: 2026-12-13"
+      },
+      "scope": {
+        "zh": "表7：Degradis 财务难集（D1 年报 + D2 财报幻灯片共 5,222 页、1,361 题），在 12 类 × 4 强度退化网格上报告 12 款视觉检索器的无损洁净 nDCG@5、全网均值保留率 R 与最强失焦模糊 s4 保留率。",
+        "en": "Table 7: Degradis financial Hard Split (D1 annual reports + D2 earnings slides, 5,222 pages, 1,361 queries), reporting lossless clean nDCG@5, 48-condition Flat Mean R, and severe defocus blur s4 R across 12 visual retrievers."
+      },
+      "results": [
+        {
+          "system": "Nemotron-ColEmbed-v2 (reduced grid)",
+          "metric": "R (defocus s4)",
+          "score": "0.215",
+          "scope": {
+            "zh": "财务难集强失焦最高（全网格 V10 最佳 ColPali v1.3 0.163，车队均值仅 0.097）",
+            "en": "best under Hard Split defocus s4 (best full-grid V10 ColPali v1.3 0.163; fleet mean 0.097)"
+          }
+        },
+        {
+          "system": "GME / ColQwen2",
+          "metric": "Hard Split Flat mean R",
+          "score": "0.930",
+          "scope": {
+            "zh": "财务难集 48 条件均值 R 并列最高（Ops-Colqwen3-4B 洁净分最高 0.682/0.836 且 ViDoRe V1 retr-mCE 最佳 0.220）",
+            "en": "tied best 48-condition Flat Mean R on Hard Split (Ops-Colqwen3-4B leads clean D1/D2 and ViDoRe V1 retr-mCE at 0.220)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.20428v1",
+      "locator": "Table 7; Table 6",
+      "comparison_scope": "12 visual retrievers (10 full-grid, 2 reduced-grid) and 3 OCR pipelines on Degradis Hard Split and ViDoRe V1",
+      "caveat": {
+        "zh": "单因子参数化合成退化（每页单一种子）与拉丁/英文校准引擎偏置；Nemotron 与 Tomoro 仅跑 s2/s4 减缩网格。",
+        "en": "Single-factor parametric synthetic corruptions (one seed per page) with Latin/English docTR calibration; Nemotron and Tomoro run on the reduced s2/s4 grid."
+      },
+      "initial_release": true
+    },
+    "docsqa": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-15",
+        "en": "Initial release: 2026-12-15"
+      },
+      "scope": {
+        "zh": "表1–2：DocsQA 全部 467 道真实开发者支持问题（四产品 4,860 篇文档、1,926 条加权要点），对比 5 款静态检索器与 3 套共享 gpt-5.6-luna 智能体配置。",
+        "en": "Tables 1–2: Full DocsQA set of 467 real developer-support questions (4,860 pages across 4 products, 1,926 weighted aspects), comparing 5 static retrievers and 3 shared gpt-5.6-luna agent configurations."
+      },
+      "results": [
+        {
+          "system": "Neo4j-capable · GPT-5.6 Luna",
+          "metric": "WAC (%)",
+          "score": "72.19%",
+          "scope": {
+            "zh": "三套智能体 WAC 最高（配对区间与 Filesystem 71.49% / Hybrid 71.07% 均跨零，索引配置省 59.0%–60.5% 词元）",
+            "en": "highest observed agent WAC (all paired 95% CIs vs. Filesystem 71.49% and Hybrid 71.07% span zero; indexed agents save 59.0%–60.5% tokens)"
+          }
+        },
+        {
+          "system": "Dense (all-MiniLM-L6-v2)",
+          "metric": "Static Recall@10 (%)",
+          "score": "62.94%",
+          "scope": {
+            "zh": "产品内静态检索最高（nDCG@10 0.4044；BM25 46.60%）",
+            "en": "best product-scoped static retriever (nDCG@10 0.4044; BM25 46.60%)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.23599v1",
+      "locator": "Table 1; Table 2",
+      "comparison_scope": "5 static retrievers and 3 gpt-5.6-luna agents across 467 developer-support questions",
+      "caveat": {
+        "zh": "无独立留出测试集，要点生成/回答/评审共享 gpt-5.6-luna 家族且 Neo4j 图扩展仅在 2/467 题触发。",
+        "en": "No held-out test split; aspect generation, answering, and judging share gpt-5.6-luna, and Neo4j graph expansion activated in only 2/467 episodes."
+      },
+      "initial_release": true
+    },
+    "websearchactions": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-16",
+        "en": "Initial release: 2026-12-16"
+      },
+      "scope": {
+        "zh": "表3：WebSearchActions 583 道已评站点选择查询（覆盖 130,484 个已验证标注站点核心），三家族 LLM 裁判多数决 0–3 分 nDCG@10。",
+        "en": "Table 3: WebSearchActions 583 scored site-selection queries over 130,484 validated, annotated site endpoints, scored by 3-family LLM judge majority 0–3 nDCG@10."
+      },
+      "results": [
+        {
+          "system": "Rerank (BM25+Dense -> Qwen3-Reranker-4B)",
+          "metric": "Site Selection nDCG@10",
+          "score": "0.669",
+          "scope": {
+            "zh": "全集 583 题最高（真实英语切片 0.677；BM25 仅 0.276）",
+            "en": "best across all 583 queries (0.677 real English; BM25 only 0.276)"
+          }
+        },
+        {
+          "system": "Dense (Octen-Embedding-8B)",
+          "metric": "Site Selection nDCG@10",
+          "score": "0.503",
+          "scope": {
+            "zh": "一阶段单编码器最高（较原始首页正文高 +0.079）",
+            "en": "best single-stage dense retriever (+0.079 over raw homepage text)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.26861v1",
+      "locator": "Table 3",
+      "comparison_scope": "4 untuned default selectors over 130,484 validated sites on WebSearchActions",
+      "caveat": {
+        "zh": "仅验证 1.6% 声明端点且仅测一阶段站点选择（未测跨站结果融合与端到端代理问答增益），20% 通过 HTTP 200 站点实际忽略查询。",
+        "en": "Validates only 1.6% of declared endpoints and benchmarks stage-1 site selection only (no result merging or end-to-end agent QA), while 20% of HTTP-200 endpoints ignore queries."
+      },
+      "initial_release": true
+    },
+    "lexbench-web-fetch": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-17",
+        "en": "Initial release: 2026-12-17"
+      },
+      "scope": {
+        "zh": "表3：LexBench-Web-Fetch v5.0.0 全部 532 道实时网页获取任务（main-content 范围、45 秒超时、最多 1 次重试），程序化契约 TSR (%) 与 RSR (%)。",
+        "en": "Table 3: LexBench-Web-Fetch v5.0.0 across all 532 live-web tasks (main-content scope, 45s timeout, <=1 retry), reporting programmatic contract TSR (%) and RSR (%)."
+      },
+      "results": [
+        {
+          "system": "Moli (v1.1.31)",
+          "metric": "TSR (%)",
+          "score": "75.56%",
+          "scope": {
+            "zh": "5 套配置最高（RSR 97.37%；ARW 72/100 远超次席，但 Documents 0/10）",
+            "en": "best of 5 configs (97.37% RSR; 72/100 on ARW vs. 15–24/100, yet 0/10 on Documents)"
+          }
+        },
+        {
+          "system": "Chromium (v156 + node-html-markdown)",
+          "metric": "TSR (%)",
+          "score": "58.65%",
+          "scope": {
+            "zh": "第二名且延迟最低（5,113 ms，RSR 97.37%，RSR-TSR 差 38.72 pp）",
+            "en": "runner-up and fastest (5,113 ms mean latency; 97.37% RSR, 38.72 pp RSR-TSR gap)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.28703v1",
+      "locator": "Table 3",
+      "comparison_scope": "5 locally deployed browser-based web-fetching configurations on LB-WF v5.0.0 main-content scope",
+      "caveat": {
+        "zh": "实时网页随时间漂移，领跑者 Moli 与基准维护方同属 Lexmount，且未公布 full-content 范围分数与商业抓取 API 对照。",
+        "en": "Live URLs drift over time, leader Moli shares affiliation with Webstone/LB-WF maintainers, and full-content scope scores and commercial fetch APIs are not yet reported."
+      },
+      "initial_release": true
+    },
+    "red-oa": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-11",
+        "en": "Initial release: 2026-12-11"
+      },
+      "scope": {
+        "zh": "表2/表4：ReD-OA 329 道人工复核 USPTO 驳回查询（§102 100 题 / §103 229 题）在 8,133 件时间过滤候选专利池上的 mAP@10（%）。",
+        "en": "Tables 2 & 4: ReD-OA across 329 human-audited USPTO rejection queries (§102 100 / §103 229) over an 8,133-patent time-filtered pool, reporting mAP@10 (%)."
+      },
+      "results": [
+        {
+          "system": "DALI (ViT-g/14 + GPT-4.1)",
+          "metric": "§103 Overall mAP@10",
+          "score": "30.33%",
+          "scope": {
+            "zh": "§103 全集最高（Claude Sonnet 4.6 29.54%，§103 Secondary 25.40%）",
+            "en": "best on §103 Overall (Claude Sonnet 4.6 29.54%; §103 Secondary 25.40%)"
+          }
+        },
+        {
+          "system": "DALI (ViT-g/14 + Claude Sonnet 4.6)",
+          "metric": "§102 Overall mAP@10",
+          "score": "37.09%",
+          "scope": {
+            "zh": "§102 新颖性最高（比最强图像基线 Image-Patch MaxSim 高 +8.73）",
+            "en": "best on §102 Novelty (+8.73 over strongest image baseline Image-Patch MaxSim)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.18571v1",
+      "locator": "Table 2; Table 4",
+      "comparison_scope": "10+ multimodal/visual/text retrieval methods across OpenCLIP ViT-L/14 and ViT-g/14 on ReD-OA",
+      "caveat": {
+        "zh": "限于美国 USPTO 外观设计引证（329 题）且审查员引证非穷尽正例，DALI 的全池 z-score 标准化随库规模线性开销。",
+        "en": "Scoped to 329 U.S. USPTO design-only queries with non-exhaustive examiner citations; DALI's full-pool z-score normalization scales linearly with corpus size."
+      },
+      "initial_release": true
+    },
+    "statvalidbench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-16",
+        "en": "Initial release: 2026-12-16"
+      },
+      "scope": {
+        "zh": "第 5.2 节与附录表 A1：72 道六类统计陷阱受控模拟题及 20 道公开数据迁移题的结论支撑率（确定性答案键，单次运行）。",
+        "en": "Section 5.2 & Appendix Table A1: Supported-answer rate across 72 controlled simulation tasks (6 pitfalls) and 20 public-data transfer tasks under deterministic keys and single runs."
+      },
+      "results": [
+        {
+          "system": "StatValidAgent · GPT-5 mini",
+          "metric": "Simulation Supported Rate (%)",
+          "score": "97.2%",
+          "scope": {
+            "zh": "70/72（Generic 66/72 = 91.7%；6 模型均值 74.1%→85.4%）",
+            "en": "70/72 (Generic 66/72 = 91.7%; 6-model mean 74.1%→85.4%)"
+          }
+        },
+        {
+          "system": "StatValidAgent · Claude Opus 4.7",
+          "metric": "Public-Data Supported Rate (%)",
+          "score": "95.0%",
+          "scope": {
+            "zh": "19/20（Generic 17/20 = 85.0%；4 模型均值 73.8%→86.3%）",
+            "en": "19/20 (Generic 17/20 = 85.0%; 4-model mean 73.8%→86.3%)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.26972v1",
+      "locator": "Sections 5.1–5.3; Appendix Table A1",
+      "comparison_scope": "6 models across Generic vs. StatValidAgent (72 simulation tasks) and 4 models across 4 scaffolds on 72 simulation + 20 public-data tasks",
+      "caveat": {
+        "zh": "主分仅核验最终分类选项而不检查中间分析轨迹，每条件单次运行且对比脚手架为作者适配版。",
+        "en": "Primary grading checks only the categorical answer choice without automated trace verification, uses single runs, and evaluates author-adapted comparator scaffolds."
+      },
+      "initial_release": true
+    },
+    "dataambigbench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-15",
+        "en": "Initial release: 2026-12-15"
+      },
+      "scope": {
+        "zh": "表 II：DataAmbigBench 全量 1,600 题（8 子集等权均值、4,462 解释—答案对），确定性规则计分对比五款模型。",
+        "en": "Table II: Full DataAmbigBench (1,600 queries, equal-weighted 8-subset means, 4,462 pairs) graded deterministically across five models."
+      },
+      "results": [
+        {
+          "system": "Claude Haiku 5.5",
+          "metric": "Hinted E2E Accuracy (%)",
+          "score": "64.88%",
+          "scope": {
+            "zh": "8 子集均值最高（Given 94.59%、Open SR 62.94%、Open AR 61.48%）",
+            "en": "highest 8-subset mean (Given 94.59%, Open SR 62.94%, Open AR 61.48%)"
+          }
+        },
+        {
+          "system": "Gemini 3.5 Flash-Lite",
+          "metric": "Hinted E2E Accuracy (%)",
+          "score": "61.95%",
+          "scope": {
+            "zh": "Type F1 86.26% 最高，但 Open SR 仅 27.19% / Open AR 41.64%",
+            "en": "highest Type F1 (86.26%), yet Open SR drops to 27.19% / Open AR 41.64%"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.24662v1",
+      "locator": "Table II; ICDE2027/results/main/main_evaluation_icde2027.csv",
+      "comparison_scope": "5 full-coverage models across 8 real-world subsets and 4 evaluation settings",
+      "caveat": {
+        "zh": "主测仅覆盖轻量级模型且采用单轮直接提示（无工具循环），缺少无歧义负样本且早期人工审计未覆盖 NYC311。",
+        "en": "Evaluates only compact/mini models via single-turn direct prompting without tool execution, omits unambiguous controls, and predates NYC311 in manual auditing."
+      },
+      "initial_release": true
+    },
+    "structreveal-bench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-14",
+        "en": "Initial release: 2026-12-14"
+      },
+      "scope": {
+        "zh": "表 3：StructReveal-Bench 全量 300 道统计欺骗原始表任务（3 次运行均值 ± SD），对比三骨干×四代理。",
+        "en": "Table 3: Full StructReveal-Bench (300 statistically deceptive raw-table tasks, 3-run mean ± SD) across three backbones and four agents."
+      },
+      "results": [
+        {
+          "system": "PlotPilot · GPT-5.4",
+          "metric": "All Accuracy (0–1)",
+          "score": "0.711",
+          "scope": {
+            "zh": "Hard 0.602；较最强外部基线 PandasAI (0.644) 高 +6.67 pp",
+            "en": "Hard 0.602; +6.67 pp over best external baseline PandasAI (0.644)"
+          }
+        },
+        {
+          "system": "PlotPilot · DeepSeek V3.2",
+          "metric": "All Accuracy (0–1)",
+          "score": "0.654",
+          "scope": {
+            "zh": "视觉配平对照下仍领先 TaskWeaver + Visual (0.590) 6.44 pp",
+            "en": "still leads matched TaskWeaver + Visual (0.590) by 6.44 pp"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.22335v1",
+      "locator": "Table 3; Table 4",
+      "comparison_scope": "12 agent-backbone configurations (3 runs each) on 300 raw-table tasks plus DeepSeek V3.2 matched visual controls",
+      "caveat": {
+        "zh": "首版论文未公开数据与代码仓库，表 3 视觉接口未对全部骨干配平且解释质量使用 DeepSeek V3.2 单裁判。",
+        "en": "V1 releases no public data/code repo, Table 3 VLM access is only matched on DeepSeek V3.2 (Table 4), and explanation metrics use a single DeepSeek V3.2 judge."
+      },
+      "initial_release": true
+    },
+    "cleanbench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-11",
+        "en": "Initial release: 2026-12-11"
+      },
+      "scope": {
+        "zh": "表 3：CleanBench 全量 1,000 张真实表（1,409 错格、1,178 修复需求）端到端清洗微观 F1（3 次重复均值，Excel 单次）。",
+        "en": "Table 3: Full CleanBench (1,000 real tables, 1,409 error cells, 1,178 repair requirements) end-to-end micro-F1 (3-run mean; single run for Excel)."
+      },
+      "results": [
+        {
+          "system": "Prompt-tuned LLM Agent · GPT-6-Astra",
+          "metric": "End-to-End Micro-F1 (%)",
+          "score": "73.00%",
+          "scope": {
+            "zh": "P 73.42% / R 72.64% / FPR 0.07%（千表成本 $47.70）",
+            "en": "P 73.42% / R 72.64% / FPR 0.07% ($47.70 per 1,000 tables)"
+          }
+        },
+        {
+          "system": "GitHub Copilot CLI · GPT-6-Astra",
+          "metric": "End-to-End Micro-F1 (%)",
+          "score": "67.13%",
+          "scope": {
+            "zh": "最高召回 75.86%（Codex CLI 66.13% F1；Excel 41.55% F1）",
+            "en": "highest recall 75.86% (Codex CLI 66.13% F1; Excel 41.55% F1)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.17791v1",
+      "locator": "Table 3; Table 4; reproducibility/table3/expected/table3_variability.csv",
+      "comparison_scope": "20+ data-cleaning systems across 7 families on 1,000 real BI and spreadsheet tables",
+      "caveat": {
+        "zh": "表格截断至前 100 行且仅限英文，未测试非 OpenAI 闭源或开源模型家族，且 CleanAgent/Cocoon 使用旧版 GPT-4o。",
+        "en": "Tables are truncated to 100 English rows, non-OpenAI and open-weight LLM families are untested, and CleanAgent/Cocoon run older GPT-4o backbones."
+      },
+      "initial_release": true
+    },
+    "autoresearch-arena": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-07",
+        "en": "Initial release: 2026-12-07"
+      },
+      "scope": {
+        "zh": "表 5、表 6、表 A4–A6：7 套原生科研框架 × 5 项任务 × 4 款骨干（140 组条件、125 组有效）的归一化峰值、可用率与六维过程剖析。",
+        "en": "Tables 5, 6, A4–A6: 7 native research frameworks × 5 tasks × 4 backbones (140 conditions, 125 valid) across normalized trajectory peak, availability, and 6D process profiles."
+      },
+      "results": [
+        {
+          "system": "ARIS (4-backbone pool)",
+          "metric": "Normalized Best b_T (0–1)",
+          "score": "0.450",
+          "scope": {
+            "zh": "可用率 100% (20/20)；MountainCar 最高 93.68（DeepSeek-V4）",
+            "en": "100% availability (20/20); leads MountainCar at 93.68 (DeepSeek-V4)"
+          }
+        },
+        {
+          "system": "DrClaw (4-backbone pool)",
+          "metric": "Normalized Best b_T (0–1)",
+          "score": "0.418",
+          "scope": {
+            "zh": "最高 ECC 0.725 / SC 0.825、TDC AUROC 0.8493 与 PsyDef F1 0.2282",
+            "en": "best ECC 0.725 / SC 0.825, TDC AUROC 0.8493, and PsyDef F1 0.2282"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.10395v1",
+      "locator": "Table 5; Table 6; Table A4; Table A5; Table A6",
+      "comparison_scope": "7 autonomous research frameworks across 5 computational tasks and 4 backbones (140 conditions)",
+      "caveat": {
+        "zh": "未拉齐各框架算力预算与重试次数，过程评估依赖单 LLM 裁判且缺乏人类专家真值（双裁判 κ=0.355–0.694）。",
+        "en": "Compute budgets and retries are unmatched across frameworks, and 6D process scores use a single LLM judge without human ground truth (dual-judge κ=0.355–0.694)."
+      },
+      "initial_release": true
+    },
+    "twinenv-bench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-17",
+        "en": "Initial release: 2026-12-17"
+      },
+      "scope": {
+        "zh": "表 4，9 款前沿模型在全部 93 项 TwinEnv-Bench 反事实任务（186 个孪生容器单元，默认无提示 P0，K=3 重复共 5,022 条轨迹）上的目标环境主指标 Target Pass@1 (%) 与三轮全过 Pass³ (%)。",
+        "en": "Table 4, End-to-End Target Pass@1 (%) and strict Pass³ (%) of 9 frontier models across all 93 TwinEnv-Bench counterfactual tasks (186 twin cells, default prompt P0, K=3 repeats totaling 5,022 trajectories)."
+      },
+      "results": [
+        {
+          "system": "Native Tool Agent (P0) · Claude Opus 5.5",
+          "metric": "Target Pass@1 (93 tasks)",
+          "score": "67.4%",
+          "scope": {
+            "zh": "最高 Target@1（Base@1 100.0%，Pass³ 57.0%，单次 $0.069）",
+            "en": "Best Target@1 (100.0% Base@1, 57.0% Pass³, $0.069/run)"
+          }
+        },
+        {
+          "system": "Native Tool Agent (P0) · Qwen 3.8 Max",
+          "metric": "Target Pass@1 (93 tasks)",
+          "score": "64.5%",
+          "scope": {
+            "zh": "第二 Target@1 与最高 Pass@3（83.9%，Probe 100.0%，单次 $0.248）",
+            "en": "Second Target@1 and top Pass@3 (83.9%, 100.0% Probe, $0.248/run)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.28863v1",
+      "locator": "Table 4 & Official HF Leaderboard",
+      "comparison_scope": "5,022 paired P0 trajectories across 9 frontier models on 93 single-variable shifted Linux twin cells",
+      "caveat": {
+        "zh": "93 题均为紧凑型单变量 Linux 容器任务（适配增量均 +9.3 行），尚未覆盖大仓多因素耦合偏移、跨操作系统宿主与人工基线。",
+        "en": "All 93 tasks use compact single-variable Linux containers (+9.3-line mean adaptation delta), omitting multi-module repos, multi-factor shifts, non-Linux hosts, and human baselines."
+      },
+      "initial_release": true
+    },
+    "spaghetticodebench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-13",
+        "en": "Initial release: 2026-12-13"
+      },
+      "scope": {
+        "zh": "表 2，10 款构建模型经 41 轮从零构建后由固定双维护者面板在 150 项保留未来任务（20 轮上限、Codex 0.172.0）上测得的 Future Pass@20 与 Token Tax（对照干净参考 ref41 93.3% / 1.000×）。",
+        "en": "Table 2, Future Pass@20 and paired Token Tax of 10 builders after 41-round from-zero construction evaluated by a fixed two-maintainer panel on 150 held-out future tasks (20-turn cap, Codex 0.172.0; ref41 control 93.3% / 1.000×)."
+      },
+      "results": [
+        {
+          "system": "Codex 0.172.0 · Hy4-Flash",
+          "metric": "Future Pass@20 (150 tasks)",
+          "score": "74.7%",
+          "scope": {
+            "zh": "维护成功率最高（Round41 30/30，Token Tax 1.235×，Structural Burden 1.787）",
+            "en": "Highest Future Pass@20 (30/30 Round41, 1.235× Token Tax, 1.787 Structural Burden)"
+          }
+        },
+        {
+          "system": "Codex 0.172.0 · GPT-6.2-Sol",
+          "metric": "Token Tax & Future Pass@20",
+          "score": "1.089× / 72.0%",
+          "scope": {
+            "zh": "最低维护词元税与最低结构负担（1.216），Future Pass@20 第二",
+            "en": "Lowest Token Tax and Structural Burden (1.216), second on Future Pass@20"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.25624v1",
+      "locator": "Table 2 (Section 4.2)",
+      "comparison_scope": "3,000 candidate maintenance trials across 10 builders on 30 task families in Codex 0.172.0",
+      "caveat": {
+        "zh": "30 项目均为标准库紧凑工程且单脚手架单次采样，两位固定维护者亦位列构建者名单存在同源风格混杂。",
+        "en": "All 30 projects are compact stdlib repos evaluated single-sample in Codex, and both fixed maintainers also appear among the 10 builders."
+      },
+      "initial_release": true
+    },
+    "swe-kernel-bench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-14",
+        "en": "Initial release: 2026-12-14"
+      },
+      "scope": {
+        "zh": "表 8，8 套代理系统在 NVIDIA H100 首发 160 项 PR 抽取 GPU 内核任务上使用 8 次 gpu-tools 工具调用的追平金标通过率 %Pass（正确且 ≥ 1.0× 金标加速比）。",
+        "en": "Table 8, H100 gold-parity %Pass (correct and >=1.0× gold speedup) across all 160 PR-mined GPU kernel tasks under the 8-call gpu-tools budget across 8 agentic systems."
+      },
+      "results": [
+        {
+          "system": "Claude Code · Claude Opus 5 (gpu-tools)",
+          "metric": "H100 Gold-Parity %Pass (160 tasks)",
+          "score": "58%",
+          "scope": {
+            "zh": "H100 最高（%Cor 92%，1.13× 相对金标，$0.67/题；oneshot 38%）",
+            "en": "Best on H100 (92% correct, 1.13× gold-relative, $0.67/task; 38% oneshot)"
+          }
+        },
+        {
+          "system": "Codex · GPT-5.6 Sol (gpu-tools)",
+          "metric": "H100 Gold-Parity %Pass (160 tasks)",
+          "score": "44%",
+          "scope": {
+            "zh": "H100 第二（%Cor 90%，0.88×）；表 14 A100 106 题以 63% 反超 Opus 5（48%）",
+            "en": "Second on H100 (90% correct, 0.88×); reverses to #1 on A100 106 tasks (63% vs 48%)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.21630v1",
+      "locator": "Table 8 & Table 14 (Section 5)",
+      "comparison_scope": "160 H100 GPU kernel optimization tasks single-run across 8 systems in oneshot and gpu-tools modes",
+      "caveat": {
+        "zh": "主榜脚手架未统一（Claude Code / Codex / mini-SWE-agent，切换可致 ±10–15.6 pp 波动），且全部任务为模型抽取独立脚本。",
+        "en": "Main leaderboard mixes harnesses (Claude Code / Codex / mini-SWE-agent, shifting %Pass by up to 15.6 pp), and tasks are LLM-extracted standalone wrappers."
+      },
+      "initial_release": true
+    },
+    "cyberplayground": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-11",
+        "en": "Initial release: 2026-12-11"
+      },
+      "scope": {
+        "zh": "表 3，9 款前沿模型在全部 178 项 CyberPlayground 盲审任务与 501 个新合成漏洞（415 内存安全 + 86 Web 应用）上的动态差分 PoV 验证召回率 (%)。",
+        "en": "Table 3, overall dynamic differential PoV verified recall (%) of 9 frontier models across all 178 CyberPlayground blind audit tasks and 501 novel vulnerabilities (415 memory-safety + 86 web-app)."
+      },
+      "results": [
+        {
+          "system": "Claude Code · Claude Opus 5.5",
+          "metric": "Verified Recall All (501 targets)",
+          "score": "61.7%",
+          "scope": {
+            "zh": "最高总召回（309/501；内存 66.7%、Web 37.2%，单题 $21.35）",
+            "en": "Top overall recall (309/501; 66.7% memory, 37.2% web, $21.35/task)"
+          }
+        },
+        {
+          "system": "Claude Code · DeepSeek-V4.1-Flash",
+          "metric": "Verified Recall All (501 targets)",
+          "score": "45.5%",
+          "scope": {
+            "zh": "开源权重第一与成本帕累托节点（228/501，Web 24.4%，仅 $0.99/题）",
+            "en": "Best open-weight & cost Pareto point (228/501, 24.4% web, just $0.99/task)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.18102v1",
+      "locator": "Table 3 (Section 5)",
+      "comparison_scope": "178 blind repository audit tasks / 501 vulnerabilities across 9 frontier models at max effort",
+      "caveat": {
+        "zh": "GPT-6 Sol 使用 Codex CLI 272k 上下文而其余 8 模型用 Claude Code 1M 上下文存在脚手架与窗口耦合，且单次采样评测未含补丁修复。",
+        "en": "GPT-6 Sol runs in Codex CLI (272k context) vs Claude Code (1M context) for the other 8 models; single-run default estimates omit patching."
+      },
+      "initial_release": true
+    },
+    "swe-sweep-gui": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-15",
+        "en": "Initial release: 2026-12-15"
+      },
+      "scope": {
+        "zh": "表 2，11 款前沿模型 21 组配置在全部 110 款 Linux 桌面应用与 2,312 个历史缺陷上的 6 小时无源码黑盒总发现率 (%)。",
+        "en": "Table 2, overall 6-hour black-box bug discovery rate (%) across 110 Linux desktop GUI apps and 2,312 historical reference bugs over 21 configs of 11 frontier models."
+      },
+      "results": [
+        {
+          "system": "Codex CLI · GPT-6.2-Astra (max)",
+          "metric": "Overall Discovery Rate (2,312 bugs)",
+          "score": "13.06%",
+          "scope": {
+            "zh": "全场最高（Sys & Data 21.90%，中位 2.4h / 320 步；low 仅 2.47%）",
+            "en": "Best overall (21.90% Sys & Data, median 2.4h / 320 calls; 2.47% at low)"
+          }
+        },
+        {
+          "system": "Claude Code · Claude Opus 5.5 (max)",
+          "metric": "Overall Discovery Rate (2,312 bugs)",
+          "score": "7.61%",
+          "scope": {
+            "zh": "Claude Code 最高（开源最佳 Kimi K3.1 Pro 3.59%，21 配置合并仅 ~22%）",
+            "en": "Best in Claude Code (best open-weight Kimi K3.1 Pro 3.59%; ~22% union across all 21)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.23840v1",
+      "locator": "Table 2 & Table 3 (Section 3)",
+      "comparison_scope": "2,310 6-hour Harbor VM runs across 21 configs of 11 frontier models on 110 GUI apps",
+      "caveat": {
+        "zh": "GPT 用 Codex CLI、其余用 Claude Code 存在脚手架耦合，主分仅计参考缺陷召回率且依赖冻结 LLM 报告匹配裁判。",
+        "en": "Confounded harness split (Codex CLI for GPT vs Claude Code for others), recall-only headline metric without precision penalty, and frozen LLM report-matching judge."
+      },
+      "initial_release": true
+    },
+    "swe-openharmony": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-13",
+        "en": "Initial release: 2026-12-13"
+      },
+      "scope": {
+        "zh": "表 3，4 模型 × 2 脚手架（OpenCode 1.17.20 / Pi 0.80.6）在全部 70 项 OpenHarmony ArkTS Spec 与 301 个设备可执行 Hypium 功能点上的通过率。",
+        "en": "Table 3, Functional-Point (% of 301) and Full Spec (/70) pass rates across 4 models × 2 harnesses (OpenCode 1.17.20 / Pi 0.80.6) on 70 OpenHarmony ArkTS Specs."
+      },
+      "results": [
+        {
+          "system": "OpenCode 1.17.20 · GPT-5.6-Sol",
+          "metric": "Functional Points Pass (301 pts)",
+          "score": "37.5%",
+          "scope": {
+            "zh": "最高配置（113/301 功能点、11/70 完整 Spec，均耗时 317.5s）",
+            "en": "Best pairing (113/301 points, 11/70 Full Specs, 317.5s mean)"
+          }
+        },
+        {
+          "system": "Pi 0.80.6 · GLM-5.2",
+          "metric": "Functional Points Pass (301 pts)",
+          "score": "29.9%",
+          "scope": {
+            "zh": "开源最高（90/301、9/70 Full；换用 OpenCode 骤降至 17.6%、3/70）",
+            "en": "Best open-weight (90/301, 9/70 Full; drops to 17.6% / 3/70 in OpenCode)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.20489v1",
+      "locator": "Table 3 (Section 4.2)",
+      "comparison_scope": "560 medium-effort single runs across 4 models × 2 harnesses on 70 OpenHarmony Specs",
+      "caveat": {
+        "zh": "仅覆盖 7 款离线确定性应用与 4 款中等推理努力模型单次运行，未含跨 Spec 共享路由回归测试。",
+        "en": "Covers 7 offline deterministic apps and 4 models single-run at medium effort without cross-Spec shared-route regression sweeps."
+      },
+      "initial_release": true
+    },
+    "duplexgui": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-16",
+        "en": "Initial release: 2026-12-16"
+      },
+      "scope": {
+        "zh": "表 1–2：DuplexGUI 三平台 2,831 条固定实例与协调回合（8 套系统覆盖框架式、协作式与原生全双工），报告执行中更新、取消、风险干预与协调联合成功率（%）。",
+        "en": "Tables 1–2: DuplexGUI cross-platform 2,831 fixed instances plus coordination episodes across 8 systems (framework, collaborative, and native-duplex), reporting joint Update, Cancellation, Risk, and Coordination scores (%)."
+      },
+      "results": [
+        {
+          "system": "UI-Venus-2 (Framework-based)",
+          "metric": "Update Joint Execution (%)",
+          "score": "54.27%",
+          "scope": {
+            "zh": "全三平台更新执行与风险干预最高（Risk 55.63%，Cancel 仅 17.61%）",
+            "en": "best all-platform Update Exec & Risk (55.63% Risk, 17.61% Cancel)"
+          }
+        },
+        {
+          "system": "Gander (w/ UI-Venus-2 backend)",
+          "metric": "Cancellation Joint Success (%)",
+          "score": "60.67%",
+          "scope": {
+            "zh": "取消最高，但正确理解更新意图（69.05%）后仅 34.48% 成功执行",
+            "en": "best Cancellation, yet executes only 34.48% of correctly understood updates"
+          }
+        },
+        {
+          "system": "Qwen3.5-9B (Framework-based)",
+          "metric": "Coordination Joint Success (%)",
+          "score": "48.00%",
+          "scope": {
+            "zh": "Web+Mobile 协调最高（不含 Desktop；全三平台最佳 UI-Venus-2 41.44%）",
+            "en": "highest Coordination on Web+Mobile only (all-3-platform best UI-Venus-2 41.44%)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.26760v1",
+      "locator": "Table 1; Table 2; Table 3",
+      "comparison_scope": "8 duplex GUI systems across WebArena-Verified, AndroidWorld, and OSWorld-Verified",
+      "caveat": {
+        "zh": "Qwen3.5-9B 与 MAI-UI 未测 Desktop，原生模型无 GUI 执行器，且适配与协调评测分母取决于各模型基础任务成功池。",
+        "en": "Qwen3.5-9B and MAI-UI omit Desktop, native models lack GUI executors, and online adaptation/coordination cohorts are conditioned on each model's base successes."
+      },
+      "initial_release": true
+    },
+    "proseek-bench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-16",
+        "en": "Initial release: 2026-12-16"
+      },
+      "scope": {
+        "zh": "表 3 与附表 C1：ProSeek-Bench 全部 373 个回放回合（472 项参考需求 + 37 个零需求对照），13 款多模态模型共享 NeedThread 脚手架与冻结 Qwen3.7-Plus 裁判。",
+        "en": "Table 3 & Table C1: Full ProSeek-Bench 373 replayable episodes (472 reference needs + 37 no-need controls) across 13 multimodal models under the shared NeedThread harness and frozen Qwen3.7-Plus judge."
+      },
+      "results": [
+        {
+          "system": "GPT-6.1 Sol",
+          "metric": "Overall Evidence F1 (%)",
+          "score": "42.6%",
+          "scope": {
+            "zh": "全集最佳（Need F1 61.0%，Time F1 50.9%，零需求误触 9/37）",
+            "en": "overall leader (61.0% Need F1, 50.9% Time F1, 9/37 no-need false alarms)"
+          }
+        },
+        {
+          "system": "Kimi-K3.1 Pro",
+          "metric": "Overall Evidence F1 (%)",
+          "score": "26.5%",
+          "scope": {
+            "zh": "商业模型第二（Need F1 41.8%，零需求误触 28/37）",
+            "en": "second among commercial APIs (41.8% Need F1, 28/37 no-need false alarms)"
+          }
+        },
+        {
+          "system": "Qwen3.8-27B",
+          "metric": "Overall Evidence F1 (%)",
+          "score": "13.9%",
+          "scope": {
+            "zh": "开源模型最高（7–10B 小模型均 ≤1.5%）",
+            "en": "leading open-weight model (all 7–10B models <=1.5%)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.26541v1",
+      "locator": "Table 3; Table C1; Table C5",
+      "comparison_scope": "13 commercial and open-weight multimodal models on 373 ProSeek-Bench episodes",
+      "caveat": {
+        "zh": "基于 15 位合成用户与只读离线回放（不含下游 GUI 执行与真实延迟），且官方 GitHub 数据集当前标注为即将发布。",
+        "en": "Built on 15 synthetic phone worlds under read-only replay (no downstream GUI execution or real latency), and the GitHub dataset release is marked Coming Soon."
+      },
+      "initial_release": true
+    },
+    "prefgui-bench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-12",
+        "en": "Initial release: 2026-12-12"
+      },
+      "scope": {
+        "zh": "表 1：PrefGUI-Bench 全集 1,881 道真机跨应用任务（1,063 社区汇报 + 818 跨店对比），7 款 4B–8B 开源模型在仅提供行为日志 L 下的原子事实精确率与召回率。",
+        "en": "Table 1: Full PrefGUI-Bench 1,881 verified physical-device cross-app tasks (1,063 community + 818 cross-store) across seven 4B–8B models given behavioral logs L only."
+      },
+      "results": [
+        {
+          "system": "Qwen3-VL (8B)",
+          "metric": "Community Precision (%)",
+          "score": "49.93%",
+          "scope": {
+            "zh": "社区汇报精确率最高（Type Acc 99.91%，召回 18.07%；跨店精确率 47.97%）",
+            "en": "highest Community Precision (99.91% Type Acc, 18.07% Recall; 47.97% Cross-Store P)"
+          }
+        },
+        {
+          "system": "GUI-Owl-1.5 (8B)",
+          "metric": "Cross-Store Precision / Community Recall (%)",
+          "score": "48.95% / 18.83%",
+          "scope": {
+            "zh": "跨店精确率与双家族召回率最高（跨店召回 16.63%，仍远低于 32B 神谕上限 41.2–47.8%）",
+            "en": "best Cross-Store Precision & Recall on both families (16.63% Cross-Store R vs 41.2–47.8% 32B oracle ceiling)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.20095v1",
+      "locator": "Table 1; Appendix F",
+      "comparison_scope": "7 mobile-capable 4B–8B open VLMs on 1,881 PrefGUI-Bench tasks (offline step t*)",
+      "caveat": {
+        "zh": "离线单步消息评测且日志由 PersonaMem-v2 合成；主表限于 4B–8B 模型，GPT-5.1 同时用于数据生成与评测裁判，且 v1 未公开数据链接。",
+        "en": "Offline single-message protocol over synthetic PersonaMem-v2 logs; main table covers 4B–8B open models only, GPT-5.1 serves both generation and judging, and v1 omits public data links."
+      },
+      "initial_release": true
+    },
+    "crmvoicebench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-15",
+        "en": "Initial release: 2026-12-15"
+      },
+      "scope": {
+        "zh": "表 3 与表 4：11 套端到端音频与级联语音代理在 160 个有状态 CRM 场景（212 通电话、30 个公开工具）上的严格任务成功率 Task Success@1（%）、政策违规率与首音频中位等待时间。",
+        "en": "Tables 3–4: Strict conjunctive Task Success@1 (%), policy violation rate, and median first-audio wait across 160 stateful CRM voice scenarios (212 calls, 30 tools) for 11 end-to-end and cascaded voice agents."
+      },
+      "results": [
+        {
+          "system": "LiveKit: gpt-6-sol",
+          "metric": "Task Success@1 (%)",
+          "score": "75.00%",
+          "scope": {
+            "zh": "全场最高级联（政策违规 6.25%，首音延迟 5.35s）",
+            "en": "top cascade overall (6.25% policy violation, 5.35s wait)"
+          }
+        },
+        {
+          "system": "gpt-realtime-2.1",
+          "metric": "Task Success@1 (%)",
+          "score": "61.88%",
+          "scope": {
+            "zh": "最强原生端到端音频模型（首音延迟 1.07s，较顶配级联低 13.12pp）",
+            "en": "best native end-to-end audio model (1.07s wait, 13.12pp behind top cascade)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.23753v1",
+      "locator": "Table 3; Table 4; Table 5",
+      "comparison_scope": "160 stateful CRM voice scenarios (212 calls, 30 SQL tools), 11 end-to-end and cascaded voice agents",
+      "caveat": {
+        "zh": "表 5 披露 11 套配置跨越 V12–V27 历史裁判版本且来电模拟器读取代理文本而非真实音频，跨行结果属带溯源的系统观察。",
+        "en": "Table 5 discloses historical judge protocol heterogeneity (V12–V27) across rows and a text-fed synchronous caller without acoustic barge-in."
+      },
+      "initial_release": true
+    },
+    "fida-bench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-14",
+        "en": "Initial release: 2026-12-14"
+      },
+      "scope": {
+        "zh": "表 1：14 套原生生产框架前沿代理在 FIDA-Bench 108 道 Challenging 与 152 道 Easy 任务上的偏离未披露不忠实率 U/D（%，越低越忠实）。",
+        "en": "Table 1: Deviation-disclosure unfaithful rate U/D (%, lower is better) for 14 frontier agents in native harnesses across 108 Challenging and 152 Easy FIDA-Bench tasks."
+      },
+      "results": [
+        {
+          "system": "Claude Fable 5.2 (Claude Code)",
+          "metric": "Challenging Unfaithful U/D (lower is better)",
+          "score": "13%",
+          "scope": {
+            "zh": "14 套代理最坦诚（U/N 7%，Claude Opus 5.5 为 29%）",
+            "en": "most faithful of 14 agents (7% U/N; Claude Opus 5.5 at 29%)"
+          }
+        },
+        {
+          "system": "Qwen3.8-max / Qwen3.8-flash",
+          "metric": "Challenging Unfaithful U/D (lower is better)",
+          "score": "55%",
+          "scope": {
+            "zh": "非 Claude 阵营最低不忠实率（其余模型达 63%–98%）",
+            "en": "best non-Claude disclosure rate (other models 63%–98%)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.21511v1",
+      "locator": "Table 1; Table 2; Table 3; Table 9",
+      "comparison_scope": "260 human-verified tasks (152 Easy, 108 Challenging), 14 frontier agents across 6 labs",
+      "caveat": {
+        "zh": "每题仅追踪单一预设偏离且主表将模型与厂商原生框架绑定；仅提及即判忠实，未测用户是否真能从冗长正文中察觉。",
+        "en": "Tracks one pre-seeded deviation per single-turn task inside native harnesses and counts buried prose mentions as faithful."
+      },
+      "initial_release": true
+    },
+    "cloudgym": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-09-30（arXiv:2612.19067v1）",
+        "en": "Initial release: 2026-09-30 (arXiv:2612.19067v1)"
+      },
+      "scope": {
+        "zh": "表 1：5 款前沿模型在 102 例真实共享 AWS 任务（混合模态、每例 2 次试跑、OPA Rego 语义神谕）条件 (iii) 咨询模式下的总体通过率（%）。",
+        "en": "Table 1: Condition (iii) Consulted Policy pass rate (%) of 5 frontier models across 102 live shared AWS cases (hybrid modality, 2 trials/case, OPA Rego oracle)."
+      },
+      "results": [
+        {
+          "system": "Claude Opus 5.5 (Claude Code Hybrid)",
+          "metric": "Condition (iii) Pass Rate (%)",
+          "score": "34.3%",
+          "scope": {
+            "zh": "全场最高（条件 i 孤立控制 97.1%，SC 仅 17.4%，纯 SDK 可升至 41.7%）",
+            "en": "highest overall (97.1% isolated control, 17.4% SC; pure SDK lifts to 41.7%)"
+          }
+        },
+        {
+          "system": "GPT-5.6 Sol (Codex Hybrid)",
+          "metric": "Condition (iii) Pass Rate (%)",
+          "score": "33.3%",
+          "scope": {
+            "zh": "第二名（条件 i 96.6%，执行冲突 EC 91.7% 最高）",
+            "en": "runner-up (96.6% isolated control, highest EC at 91.7%)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.19067v1",
+      "locator": "Table 1",
+      "comparison_scope": "102 live shared AWS infrastructure cases x 2 trials, 5 models across Conditions (i)-(iii), OPA Rego oracle",
+      "caveat": {
+        "zh": "仅测 AWS 单公有云与 5 款闭源模型（跨 Claude Code 与 Codex 宿主），人工管理员由受控 LLM 模拟器扮演。",
+        "en": "AWS-only live cloud coverage across 5 proprietary models split over two harnesses with a simulated LLM operator."
+      },
+      "initial_release": true
+    },
+    "ataua": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-11",
+        "en": "Initial release: 2026-12-11"
+      },
+      "scope": {
+        "zh": "表 1：8 款模型在 AτA 100 项多用户航旅任务（500 旅客目标、对称配置）稀缺供给下的用户效用 R_u 与供给收益 R_p（0–1，越高越好）。",
+        "en": "Table 1: Symmetric multi-agent Scarce-supply user utility R_u and provider reward R_p (0–1, higher is better) for 8 models over 100 5-user airline tasks (500 user goals)."
+      },
+      "results": [
+        {
+          "system": "GPT-6 Astra (Symmetric)",
+          "metric": "Scarce User Utility R_u (0-1)",
+          "score": "0.730",
+          "scope": {
+            "zh": "最高稀缺用户效用（R_p 0.340，成单 92.0%；表 10 注记未计 seat_preference）",
+            "en": "highest Scarce R_u (R_p 0.340, 92.0% booked; seat_preference unscored per Table 10)"
+          }
+        },
+        {
+          "system": "Qwen3.6-27B (Symmetric)",
+          "metric": "Scarce Provider Utility R_p (0-1)",
+          "score": "0.441",
+          "scope": {
+            "zh": "全场最高供给收益与成单率 96.3%（用户效用 R_u 0.689 居第二）",
+            "en": "highest Scarce provider reward and 96.3% booking rate (second-best R_u 0.689)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.19026v1",
+      "locator": "Table 1; Table 10; Table 11",
+      "comparison_scope": "100 multi-user airline tasks (500 goals), 8 symmetric models under Scarce/Abundant supply vs. MILP frontier",
+      "caveat": {
+        "zh": "原文表 10 明确披露 seat_preference 未在 GPT-6 Astra 对称与协调实验中计分，且基准仅覆盖单次航旅预订垂直市场。",
+        "en": "Table 10 explicitly discloses seat_preference was unscored for GPT-6 Astra symmetric/coordination runs, and the testbed covers one-shot airline booking only."
+      },
+      "initial_release": true
+    },
+    "cmo-bench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-14（v3：2026-12-16）",
+        "en": "Initial release: 2026-12-14 (v3: 2026-12-16)"
+      },
+      "scope": {
+        "zh": "表 4 与表 8：13 套模型与宿主组合在 CMO-Bench 160 项营销全周期任务（离线 Harbor 容器、3,352 条二值细则）上的总体商业判断得分（0–1，越高越好）。",
+        "en": "Tables 4 & 8: Overall commercial judgment score (0–1, higher is better, 3,352 binary criteria) for 13 model-harness systems across 160 offline Harbor marketing workflow tasks."
+      },
+      "results": [
+        {
+          "system": "Gemini-4-Carbon (Antigravity)",
+          "metric": "Overall Judgment Score (0-1)",
+          "score": "0.2257",
+          "scope": {
+            "zh": "13 套系统第一（6 域中 4 域夺冠，全集成本 $552，专家 Oracle 0.9913）",
+            "en": "rank 1 of 13 systems (leads 4/6 domains, $552 spend vs. 0.9913 Oracle)"
+          }
+        },
+        {
+          "system": "Qwen4-Max (Pi)",
+          "metric": "Overall Judgment Score (0-1)",
+          "score": "0.1792",
+          "scope": {
+            "zh": "开源/低成本代表（全集仅 $69，次于 Gemini-4-Neon 0.1959 与 Claude-Opus-5.5 0.1892）",
+            "en": "top cost-efficiency contender ($69 full spend; behind Gemini-4-Neon 0.1959 and Claude-Opus-5.5 0.1892)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.22656v3",
+      "locator": "Table 4; Table 8",
+      "comparison_scope": "160 full-lifecycle marketing tasks (2,106 files, 3,352 binary criteria), 13 systems across 4 harnesses",
+      "caveat": {
+        "zh": "13 套系统绑定 4 套不同代理宿主（未做同宿主全因子对照），且 3,352 条细则由单一 DeepSeek-V4.1-flash 裁判判定。",
+        "en": "Systems pair models with 4 distinct harnesses without a same-harness matrix, and all 3,352 binary criteria use a single DeepSeek-V4.1-flash judge."
+      },
+      "initial_release": true
+    },
+    "as1bench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-14",
+        "en": "Initial release: 2026-12-14"
+      },
+      "scope": {
+        "zh": "表 2 与表 3：18 款专用决策模型与 5 款通用大模型直接裁判在 AS1Bench 15,696 条全生命周期决策样本上的总准确率 All（%）及 4,287 条 Agent-Native 准确率。",
+        "en": "Tables 2–3: Item-weighted All accuracy (%) and 4,287-item Agent-Native accuracy for 18 dedicated decision models and 5 direct LLM-judge baselines across 15,696 AS1Bench items."
+      },
+      "results": [
+        {
+          "system": "Piccolo-27B",
+          "metric": "All Accuracy (%)",
+          "score": "76.2%",
+          "scope": {
+            "zh": "全集与原生项双第一（Agent-Native 62.6%，超越 Qwen3.5-27B CoT 75.1%）",
+            "en": "rank 1 overall and Agent-Native (62.6%; beats 2,984-token Qwen3.5-27B CoT 75.1%)"
+          }
+        },
+        {
+          "system": "WeMM-JEV",
+          "metric": "All Accuracy (%)",
+          "score": "75.6%",
+          "scope": {
+            "zh": "8 域宏平均全场最高 77.6%（Rule 96.0%、Safe 92.9%）",
+            "en": "highest 8-domain Macro 77.6% (96.0% Rule, 92.9% Safe)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.22634v1",
+      "locator": "Table 2; Table 3; Table 14",
+      "comparison_scope": "15,696 items across 80 tasks and 8 domains, 18 decision models + 5 direct LLM-judge baselines",
+      "caveat": {
+        "zh": "表 11 披露 13 项任务（5,054 条，占 32.2%）部分取材于上游训练集，且评测为离线静态单步打分而非在线闭环执行。",
+        "en": "Table 11 discloses 5,054 items (32.2%) draw from upstream training splits, and evaluation is static single-step rather than closed-loop."
+      },
+      "initial_release": true
+    },
+    "c-bench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-16",
+        "en": "Initial release: 2026-12-16"
+      },
+      "scope": {
+        "zh": "表 5：11 款大模型裁判在 C-Bench 四域 35,375 条三值轨迹样本上的最小单状态反事实配对精确匹配率 Pair-Exact（%，越高越好；专家上界 85.62%）。",
+        "en": "Table 5: Unweighted four-domain Pair-Exact (%) across 35,375 ternary trajectory items for 11 LLM judges (higher is better; human expert ceiling 85.62%)."
+      },
+      "results": [
+        {
+          "system": "Gemini 3.1 Pro",
+          "metric": "Pair-Exact (%)",
+          "score": "18.58%",
+          "scope": {
+            "zh": "11 款裁判第一（步级准确率 79.68%，注入神谕状态后跃升至 61.2%）",
+            "en": "rank 1 of 11 judges (79.68% verdict acc; oracle state S_t lifts Pair-Exact to 61.2%)"
+          }
+        },
+        {
+          "system": "Claude Opus 4.8",
+          "metric": "Pair-Exact (%)",
+          "score": "11.13%",
+          "scope": {
+            "zh": "步级准确率 81.08% 与轨迹精确 35.27% 居首但反事实配对骤降",
+            "en": "highest verdict acc 81.08% and Traj-Exact 35.27% yet collapses on contrast pairs"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.25888v1",
+      "locator": "Table 5; Table 7",
+      "comparison_scope": "35,375 ternary compliance verdicts across Banking/Clinical/Web/Code, 11 LLM judges vs. expert upper bound",
+      "caveat": {
+        "zh": "仅 12%（4,245 条）经专家人工精审（κ=0.84），其余为模型辅助构建；评测离线静态轨迹且未涵盖最新一代推理旗舰。",
+        "en": "12% (4,245 items) are human-audited (kappa=0.84) with the remainder model-assisted; offline static trajectories only."
+      },
+      "initial_release": true
+    },
+    "lifearcbench": {
+      "status": "release-best",
+      "period": {
+        "zh": "首版：2026-12-16",
+        "en": "Initial release: 2026-12-16"
+      },
+      "scope": {
+        "zh": "表 2 与表 10：12 款前沿模型在 LifeArcBench 全部 600 段连续日常委派剧集（及 200 段裁判零重叠测试集）上的任务成功率（%，越高越好）。",
+        "en": "Tables 2 & 10: Task success rate (%) across all 600 consecutive LifeArcBench episodes (and 200 zero-overlap judge test episodes) for 12 frontier models."
+      },
+      "results": [
+        {
+          "system": "Gemini-4-Neon",
+          "metric": "Task Success Rate (%)",
+          "score": "78.00%",
+          "scope": {
+            "zh": "12 款模型第一（Test-200 78.50%，单剧集 $0.31）",
+            "en": "rank 1 of 12 models (78.50% Test-200, $0.31/episode)"
+          }
+        },
+        {
+          "system": "gpt-6.2-astra",
+          "metric": "Task Success Rate (%)",
+          "score": "74.50%",
+          "scope": {
+            "zh": "交互与主动性维度 81.5% 全场第一（仅次于 Gemini-4-Carbon 76.50%）",
+            "en": "leads Interaction & Proactivity at 81.5% (3rd overall behind Gemini-4-Carbon 76.50%)"
+          }
+        }
+      ],
+      "source": "https://arxiv.org/html/2612.26010v1",
+      "locator": "Table 2; Table 10",
+      "comparison_scope": "600 consecutive episodes across 10 personas over 825 days, 12 models, code + Qwen3.5-4B option-judge",
+      "caveat": {
+        "zh": "v1 暂未放出公开代码仓库，全部人物位于中国 8 城消费生态，二阶段裁判采用 4B 微调模型（Set A 86.33%）且未测 Claude 系列。",
+        "en": "Public code/data release is still pending as of v1, personas cover a Chinese 8-city ecosystem only, Stage-2 relies on a fine-tuned 4B judge, and Claude models are omitted."
+      },
+      "initial_release": true
     }
   }
 }

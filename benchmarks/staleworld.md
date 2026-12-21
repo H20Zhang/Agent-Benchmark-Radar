@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-11-30` |
 | **核心考察** | 基于 AppWorld 构建 787 项可执行任务与 3,608 个配对稳定/静默漂移世界，采用每任务双重差分与现行状态审计，评测底层数据库无通知变更下工具智能体记忆的准确率崩溃与误目标写操作风险。 |
 | **评测维度** | `状态更新` · `记忆驱动行动` · `生命周期完整性` · `数据库与表格` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.40585v1) · [📊 结构化结果 JSON](../data/results/staleworld.json) · [📚 引用 1](https://www.semanticscholar.org/paper/5d88eabbda312eda7843d0626051ed0e9a1176e6) |
-| **相关评测** | [EAL-Bench](eal-bench.md) · [MemoryDojo](memorydojo.md) · [CompAct-Bench](compact-bench.md) · [WebArena-Drift](webarena-drift.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.40585v1) · [📊 结构化结果 JSON](../data/results/staleworld.json) · [📚 引用 2](https://openalex.org/W7241978647) |
+| **相关评测** | [DejaVuBench](dejavubench.md) · [EAL-Bench](eal-bench.md) · [MemoryDojo](memorydojo.md) · [CompAct-Bench](compact-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

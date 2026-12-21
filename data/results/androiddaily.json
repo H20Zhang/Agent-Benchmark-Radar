@@ -1,10 +1,10 @@
 {
   "benchmark_id": "androiddaily",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-31",
+  "next_sota_check_at": "2027-01-20",
   "extraction_source": "benchmark-paper",
   "comparability_notes": {
     "zh": "逐字提取自 AndroidDaily 论文表 2（350 项真实闭源 Android 应用任务，真机 ADB、60 步上限、pass@1，GRADE-Gemini-3-Pro 裁判）；各模型使用官方或调优后推理协议，属端到端系统级对比。",

@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2025-05-15` |
 | **Core Focus** | Outcome-verified CLI and DevOps agent benchmark testing autonomous execution in containerized Linux terminals across system administration, kernel/compiler builds, security, scientific computing, and debugging, spanning Terminal-Bench 1.0/2.0 (89 triple-verified tasks) through live Terminal-Bench 4.1 on tbench.ai. |
 | **Evaluation Facets** | `Repo-scale engineering and features` · `Terminal and DevOps` · `Debugging and defect repair` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.11868) · [💻 Code](https://github.com/harbor-framework/terminal-bench) · [🌐 Project](https://www.tbench.ai/news/announcement) · [🏆 Leaderboard](https://www.tbench.ai/leaderboard/terminal-bench/2.0) · [📊 Results JSON](../data/results/terminal-bench.json) · [📚 Citations: 891](https://www.semanticscholar.org/paper/ef0fcf2f99c74918ceed21f529c1b99f782ac33e) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2601.11868) · [💻 Code](https://github.com/harbor-framework/terminal-bench) · [🌐 Project](https://www.tbench.ai/news/announcement) · [🏆 Leaderboard](https://www.tbench.ai/leaderboard/terminal-bench/2.0) · [📊 Results JSON](../data/results/terminal-bench.json) · [📚 Citations: 907](https://openalex.org/W7125193990) |
 | **Related Benchmarks** | [Long-Horizon-Terminal-Bench](long-horizon-terminal-bench.en.md) · [AscendInfraBench](ascendinfrabench.en.md) · [SREGym](sregym.en.md) · [SWE-Lancer](swe-lancer.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="Terminal-Bench primary-track score comparison chart (Resolution Rate (%))" src="../assets/charts/terminal-bench-light.svg" width="100%" />
 </picture>
 
-<sub>Resolution Rate (%) · 24 recorded entries · 22 backbone models · Best recorded: 71.21% (GitHub Copilot / Copilot Fusion) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/terminal-bench.json)</sub>
+<sub>Resolution Rate (%) · 26 recorded entries · 24 backbone models · Best recorded: 71.21% (GitHub Copilot / Copilot Fusion) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/terminal-bench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

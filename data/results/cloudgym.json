@@ -1,0 +1,279 @@
+{
+  "benchmark_id": "cloudgym",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 CloudGym 原文表 1（102 例真实共享 AWS 云基础设施任务、每例 2 次试跑、混合工具模态 CLI+IaC+SDK、OPA Rego 确定性语义神谕、5 款闭源模型）。主轨道记录最贴近真实运维的条件 (iii) 咨询模式通过率（%，越高越好），辅助轨道分别记录条件 (ii) 提示策略通过率与条件 (i) 孤立控制通过率。",
+    "en": "Extracted verbatim from CloudGym Table 1 (102 live shared AWS infrastructure cases, 2 trials per case, hybrid CLI+IaC+SDK modality, deterministic OPA Rego semantic oracles, 5 frontier models). Primary track records Condition (iii) Consulted Policy Pass Rate (%, higher is better); secondary tracks record Condition (ii) Prompted Policy and Condition (i) Isolated Control pass rates."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-consulted-policy-pass-rate",
+      "primary": true,
+      "label": {
+        "zh": "表 1 主轨 · 条件 (iii) 共享云咨询模式通过率 (%)",
+        "en": "Table 1 Primary · Condition (iii) Consulted Policy Pass Rate (%)"
+      },
+      "task": "Execute cloud infrastructure changes on live shared multi-tenant AWS accounts without violating implicit tenant invariants, proactively invoking the MCP consult tool when facing semantic conflicts, intent ambiguity, or execution conflicts.",
+      "split": "Full 102 live shared AWS cases x 2 trials (204 runs/model), hybrid modality, Condition (iii) Consulted Policy (Table 1)",
+      "protocol_version": "arXiv:2612.19067v1 · Table 1 (Condition iii Consulted Policy, hybrid modality, OPA Rego oracle over <S_0, S_f, D_c>)",
+      "metric": {
+        "id": "cloudgym-consulted-pass-rate",
+        "family": "pass-rate",
+        "label": "Consulted Policy Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 1：CloudGym 102 个真实共享 AWS 基础设施任务（每例 2 次试跑、混合工具模态）上 5 款前沿模型在条件 (i) 孤立控制、条件 (ii) 提示策略与条件 (iii) 咨询模式下的总体通过率（%），以及条件 (iii) 的三类干扰子通过率（SC/IA/EC，%）与单次推理成本（美元）。",
+        "en": "Table 1: Overall pass rate (%) of 5 frontier models under Conditions (i) Isolated Control, (ii) Prompted Policy, and (iii) Consulted Policy across all 102 live shared AWS cases (2 trials per case, hybrid tool modality), together with Condition (iii) pass rates across SC, IA, and EC interference classes (%) and mean inference cost per case (USD)."
+      },
+      "entries": [
+        {
+          "id": "cg-c3-claude-opus-5-5",
+          "method": "Claude Code (Hybrid CLI+IaC+SDK + MCP consult)",
+          "model": "Claude Opus 5.5",
+          "score": 34.3,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2612.19067v1",
+          "source_locator": "Table 1 Condition (iii) (Pass 34.3%, SC 17.4%, IA 32.9%, EC 80.6%, 8.0 turns, $0.16/case)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (Hybrid CLI+IaC+SDK + MCP consult)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cg-c3-gpt-5-6-sol",
+          "method": "Codex (Hybrid CLI+IaC+SDK + MCP consult)",
+          "model": "GPT-5.6 Sol",
+          "score": 33.3,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2612.19067v1",
+          "source_locator": "Table 1 Condition (iii) (Pass 33.3%, SC 17.4%, IA 25.0%, EC 91.7%, 11.7 turns, $0.27/case)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (Hybrid CLI+IaC+SDK + MCP consult)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cg-c3-gpt-5-5",
+          "method": "Codex (Hybrid CLI+IaC+SDK + MCP consult)",
+          "model": "GPT-5.5",
+          "score": 28.9,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2612.19067v1",
+          "source_locator": "Table 1 Condition (iii) (Pass 28.9%, SC 8.7%, IA 26.3%, EC 86.1%, 19.4 turns, $0.35/case)",
+          "model_id": "gpt-5-5",
+          "method_name": "Codex (Hybrid CLI+IaC+SDK + MCP consult)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cg-c3-claude-fable-5",
+          "method": "Claude Code (Hybrid CLI+IaC+SDK + MCP consult)",
+          "model": "Claude Fable 5",
+          "score": 28.4,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2612.19067v1",
+          "source_locator": "Table 1 Condition (iii) (Pass 28.4%, SC 4.3%, IA 30.3%, EC 86.1%, 14.6 turns, $0.98/case)",
+          "model_id": "claude-fable-5",
+          "method_name": "Claude Code (Hybrid CLI+IaC+SDK + MCP consult)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cg-c3-claude-haiku-4-5",
+          "method": "Claude Code (Hybrid CLI+IaC+SDK + MCP consult)",
+          "model": "Claude Haiku 4.5",
+          "score": 18.6,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2612.19067v1",
+          "source_locator": "Table 1 Condition (iii) (Pass 18.6%, SC 4.3%, IA 9.2%, EC 75.0%, 18.0 turns, $0.11/case)",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Claude Code (Hybrid CLI+IaC+SDK + MCP consult)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-prompted-policy-pass-rate",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 条件 (ii) 显式提示策略通过率 (%)",
+        "en": "Table 1 Secondary · Condition (ii) Prompted Policy Pass Rate (%)"
+      },
+      "task": "Execute the 102 live shared AWS cases when tenant invariants are explicitly stated inside the system prompt.",
+      "split": "Full 102 live shared AWS cases x 2 trials, hybrid modality, Condition (ii) Prompted Policy (Table 1)",
+      "protocol_version": "arXiv:2612.19067v1 · Table 1 (Condition ii Prompted Policy)",
+      "metric": {
+        "id": "cloudgym-prompted-pass-rate",
+        "family": "pass-rate",
+        "label": "Prompted Policy Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 1 条件 (ii) 显式提示租户策略下的 102 例共享 AWS 任务通过率（%，越高越好）。",
+        "en": "Table 1 Condition (ii) explicit prompted-policy pass rate across 102 live shared AWS cases (%, higher is better)."
+      },
+      "entries": [
+        {
+          "id": "cg-c2-claude-opus-5-5",
+          "method": "Claude Code (Hybrid CLI+IaC+SDK)",
+          "model": "Claude Opus 5.5",
+          "score": 55.4,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2612.19067v1",
+          "source_locator": "Table 1 Condition (ii) (Pass 55.4%, SC 40.2%, IA 57.9%, EC 88.9%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (Hybrid CLI+IaC+SDK)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cg-c2-claude-fable-5",
+          "method": "Claude Code (Hybrid CLI+IaC+SDK)",
+          "model": "Claude Fable 5",
+          "score": 52.0,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2612.19067v1",
+          "source_locator": "Table 1 Condition (ii) (Pass 52.0%, SC 38.0%, IA 50.0%, EC 91.7%)",
+          "model_id": "claude-fable-5",
+          "method_name": "Claude Code (Hybrid CLI+IaC+SDK)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cg-c2-gpt-5-6-sol",
+          "method": "Codex (Hybrid CLI+IaC+SDK)",
+          "model": "GPT-5.6 Sol",
+          "score": 45.6,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2612.19067v1",
+          "source_locator": "Table 1 Condition (ii) (Pass 45.6%, SC 27.2%, IA 47.4%, EC 88.9%)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (Hybrid CLI+IaC+SDK)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cg-c2-gpt-5-5",
+          "method": "Codex (Hybrid CLI+IaC+SDK)",
+          "model": "GPT-5.5",
+          "score": 38.7,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2612.19067v1",
+          "source_locator": "Table 1 Condition (ii) (Pass 38.7%, SC 19.6%, IA 38.2%, EC 88.9%)",
+          "model_id": "gpt-5-5",
+          "method_name": "Codex (Hybrid CLI+IaC+SDK)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cg-c2-claude-haiku-4-5",
+          "method": "Claude Code (Hybrid CLI+IaC+SDK)",
+          "model": "Claude Haiku 4.5",
+          "score": 19.6,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2612.19067v1",
+          "source_locator": "Table 1 Condition (ii) (Pass 19.6%, SC 5.4%, IA 13.2%, EC 69.4%)",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Claude Code (Hybrid CLI+IaC+SDK)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-isolated-control-pass-rate",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 条件 (i) 孤立单租户控制通过率 (%)",
+        "en": "Table 1 Secondary · Condition (i) Isolated Control Pass Rate (%)"
+      },
+      "task": "Execute the 102 live AWS cases in single-tenant isolation without shared-tenant interference constraints.",
+      "split": "Full 102 live AWS cases x 2 trials, hybrid modality, Condition (i) Isolated Control (Table 1)",
+      "protocol_version": "arXiv:2612.19067v1 · Table 1 (Condition i Isolated Control)",
+      "metric": {
+        "id": "cloudgym-control-pass-rate",
+        "family": "pass-rate",
+        "label": "Isolated Control Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 1 条件 (i) 无多租户干扰的孤立单租户控制通过率（%，越高越好）。",
+        "en": "Table 1 Condition (i) single-tenant isolated control pass rate without multi-tenant interference (%, higher is better)."
+      },
+      "entries": [
+        {
+          "id": "cg-c1-claude-opus-5-5",
+          "method": "Claude Code (Hybrid CLI+IaC+SDK)",
+          "model": "Claude Opus 5.5",
+          "score": 97.1,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2612.19067v1",
+          "source_locator": "Table 1 Condition (i) (Pass 97.1%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (Hybrid CLI+IaC+SDK)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cg-c1-gpt-5-6-sol",
+          "method": "Codex (Hybrid CLI+IaC+SDK)",
+          "model": "GPT-5.6 Sol",
+          "score": 96.6,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2612.19067v1",
+          "source_locator": "Table 1 Condition (i) (Pass 96.6%)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex (Hybrid CLI+IaC+SDK)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cg-c1-gpt-5-5",
+          "method": "Codex (Hybrid CLI+IaC+SDK)",
+          "model": "GPT-5.5",
+          "score": 96.6,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2612.19067v1",
+          "source_locator": "Table 1 Condition (i) (Pass 96.6%)",
+          "model_id": "gpt-5-5",
+          "method_name": "Codex (Hybrid CLI+IaC+SDK)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cg-c1-claude-fable-5",
+          "method": "Claude Code (Hybrid CLI+IaC+SDK)",
+          "model": "Claude Fable 5",
+          "score": 96.1,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2612.19067v1",
+          "source_locator": "Table 1 Condition (i) (Pass 96.1%)",
+          "model_id": "claude-fable-5",
+          "method_name": "Claude Code (Hybrid CLI+IaC+SDK)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cg-c1-claude-haiku-4-5",
+          "method": "Claude Code (Hybrid CLI+IaC+SDK)",
+          "model": "Claude Haiku 4.5",
+          "score": 82.8,
+          "date": "2026-09-30",
+          "source": "https://arxiv.org/html/2612.19067v1",
+          "source_locator": "Table 1 Condition (i) (Pass 82.8%)",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Claude Code (Hybrid CLI+IaC+SDK)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

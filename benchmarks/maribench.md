@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-08` |
 | **核心考察** | 基于一年真实船舶原始 AIS 流数据的 380 案交互式运营数据判断基准（AAAI-27），分层测度工具落地、运营判断与告警决策，揭示 88%–100% 落地精度下仍存在 45%–62% 判断瓶颈与 87% 良性过度告警。 |
 | **评测维度** | `端到端分析` · `数据理解与探索` · `统计与因果` · `数据库与表格` · `多源与异构数据` · `回答质量` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.12986v1) · [💻 代码](https://github.com/luhe-research/MariBench) · [📊 结构化结果 JSON](../data/results/maribench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/f3b424985079826c23adc43cb033a471f535b3ba) |
-| **相关评测** | [AI4Sci-Bench](ai4sci-bench.md) · [DataTrace](datatrace.md) · [FDABench2](fdabench2.md) · [OntologyBench (Enterprise Data)](ontologybench-enterprise.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.12986v1) · [💻 代码](https://github.com/luhe-research/MariBench) · [📊 结构化结果 JSON](../data/results/maribench.json) · [📚 引用 0](https://openalex.org/W7249496321) |
+| **相关评测** | [AI4Sci-Bench](ai4sci-bench.md) · [StructReveal-Bench](structreveal-bench.md) · [DataTrace](datatrace.md) · [FDABench2](fdabench2.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-11-30` |
 | **核心考察** | 在事实核查、编程、法律与医学共 10 个语料库上评测代理的穷尽式搜索能力，要求找全全部符合条件的目标文档而非仅定位单个答案。 |
 | **评测维度** | `相关性与召回` · `迭代式搜索` · `可靠性与鲁棒性` · `文档与语料库` · `代码与研究仓库` · `检索质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.41869v1) · [📦 数据](https://huggingface.co/datasets/CogComp/MExAS) · [📊 结构化结果 JSON](../data/results/mexas.json) · [📚 引用 0](https://www.semanticscholar.org/paper/7c4f3a9a5ce0fa50198e2230d35e25ebb36c329d) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.41869v1) · [📦 数据](https://huggingface.co/datasets/CogComp/MExAS) · [📊 结构化结果 JSON](../data/results/mexas.json) · [📚 引用 0](https://openalex.org/W7241996691) |
 | **相关评测** | [Agent Retrieval Bench](agent-retrieval-bench.md) · [UniCoRn](unicorn.md) · [LeakDojo](leakdojo.md) · [MERRIN](merrin.md) |
 <!-- BENCHMARK-CARD:END -->
 

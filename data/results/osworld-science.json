@@ -1,10 +1,10 @@
 {
   "benchmark_id": "osworld-science",
   "tracking_status": "live",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-28",
+  "next_sota_check_at": "2027-01-04",
   "extraction_source": "official-leaderboard-and-paper",
   "comparability_notes": {
     "zh": "逐字提取自 OSWorld-Science 论文 Section 4 / 图 3(b) 及官方项目页 v2026.09 榜单（results_146.json，146 题）。主轨道记录平均部分分（%），次轨道记录严格二值通过率（%）。",

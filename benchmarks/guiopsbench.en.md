@@ -17,8 +17,8 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-11-28` |
 | **Core Focus** | Cloud-console GUI operations benchmark of 21,680 samples (101.86 GB) across AWS, Google Cloud, Alibaba Cloud, and Volcengine spanning Ops-UI Understanding, Ops-Action Grounding, and live Ops-Task Completion, where mid-tier VLMs peak at 19.09% grounding, 13.7% VisionOnly SR, and 50.1% under DOM+SoM TrajMAS. |
 | **Evaluation Facets** | `Web action execution` · `Visual grounding and element localization` · `Environment state verification` · `Long-horizon UI planning` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Deterministic metric` · `Executable verification` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.38462v1) · [📦 Data](https://drive.google.com/drive/folders/158Mzb67Oxt52x2w2OVGVNCv7dRYuxXMu) · [📊 Results JSON](../data/results/guiopsbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/6fff4784015302a0851a0488442c33a64f5b37bd) |
-| **Related Benchmarks** | [VisualWebArena](visualwebarena.en.md) · [DeepWork](deepwork.en.md) · [OS-Omni](os-omni.en.md) · [OSWorld 2.0](osworld-2.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.38462v1) · [📦 Data](https://drive.google.com/drive/folders/158Mzb67Oxt52x2w2OVGVNCv7dRYuxXMu) · [📊 Results JSON](../data/results/guiopsbench.json) · [📚 Citations: 0](https://openalex.org/W7241973101) |
+| **Related Benchmarks** | [VisualWebArena](visualwebarena.en.md) · [DeepWork](deepwork.en.md) · [DuplexGUI](duplexgui.en.md) · [OS-Omni](os-omni.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

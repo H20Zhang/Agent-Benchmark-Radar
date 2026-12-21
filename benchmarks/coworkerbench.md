@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-11-26` |
 | **核心考察** | 将智能体置入含 482 位 LLM 同事与模拟时钟的活组织工作日（60 类 O*NET 职业、100 项日常工作任务、566 条检查项），专注考察权限克制、保密与重复运行可靠性（pass^3）而非纯技术难题。 |
 | **评测维度** | `业务规则与合规执行` · `多轮用户协同交互` · `企业业务流与 CRM` · `职场办公自动化` · `工具安全与越权防护` · `对话与长期历史` · `文档与语料库` · `多源与异构数据` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `效率与成本` · `可执行验证` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.36650v1) · [💻 代码](https://github.com/Mercor-Intelligence/coworker-bench) · [📦 数据](https://huggingface.co/datasets/mercor/coworker-bench) · [🏆 榜单](https://coworkerbench.mercor.com) · [📊 结构化结果 JSON](../data/results/coworkerbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/032562b4b6de80d7a0be87cedf25cf16c2086122) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.36650v1) · [💻 代码](https://github.com/Mercor-Intelligence/coworker-bench) · [📦 数据](https://huggingface.co/datasets/mercor/coworker-bench) · [🏆 榜单](https://coworkerbench.mercor.com) · [📊 结构化结果 JSON](../data/results/coworkerbench.json) · [📚 引用 0](https://openalex.org/W7241654765) |
 | **相关评测** | [Context2Agent Bench](context2agent-bench.md) · [Cooperation Bench](cooperation-bench.md) · [CRMArena-Pro](crmarena-pro.md) · [CRM-Agent-Bench](crm-agent-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="CoworkerBench 主轨道成绩对比图（pass@1 (%)）" src="../assets/charts/coworkerbench-light.svg" width="100%" />
 </picture>
 
-<sub>pass@1 (%) · 27 条已记录结果 · 11 个骨干模型 · 已记录最佳：68.2%（max effort / GPT-6.2 Astra） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/coworkerbench.json)</sub>
+<sub>pass@1 (%) · 31 条已记录结果 · 13 个骨干模型 · 已记录最佳：71.3%（max effort / GPT-6.3 Astra） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/coworkerbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

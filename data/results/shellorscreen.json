@@ -1,10 +1,10 @@
 {
   "benchmark_id": "shellorscreen",
   "tracking_status": "live",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-28",
+  "next_sota_check_at": "2027-01-04",
   "extraction_source": "benchmark-paper",
   "comparability_notes": {
     "zh": "逐字提取自 ShellOrScreen 论文表 2（207 项 Ubuntu 虚拟机任务、无情境提示、上限 100 次调用）；主轨记录总体成功率（%），副轨记录步数加权成功率 SWS（%）。各模型采用附表 S1 所列推理设置。",

@@ -1,0 +1,199 @@
+{
+  "benchmark_id": "cmo-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 CMO-Bench 原文（v3）表 4 与表 8（160 项营销全生命周期任务、2,106 份脱敏多格式文件、3,352 条二值细则、离线 Harbor 容器 pass@1、DeepSeek-V4.1-flash 裁判）。主轨道记录总体判断得分 Overall（0–1，越高越好；专家 Oracle 为 0.9913）；注意 13 套系统搭载 4 套不同代理宿主（Antigravity、Claude Code、Codex、Pi），属系统级（模型+宿主）对比。",
+    "en": "Extracted verbatim from CMO-Bench (v3) Tables 4 and 8 (160 full-campaign-lifecycle marketing tasks, 2,106 sanitized files, 3,352 binary criteria, offline Harbor containers, pass@1, DeepSeek-V4.1-flash judge). Primary track records Overall Judgment Score (0-1, higher is better; practitioner Oracle is 0.9913). Note the 13 systems use 4 different harnesses (Antigravity, Claude Code, Codex, Pi), making this a composite system-level comparison."
+  },
+  "tracks": [
+    {
+      "track_id": "table4-overall-judgment-score",
+      "primary": true,
+      "label": {
+        "zh": "表 4 主轨 · 160 项营销任务总体商业判断得分 Overall (0–1)",
+        "en": "Table 4 Primary · 160-Task Overall Judgment Score (0-1)"
+      },
+      "task": "Execute end-to-end marketing campaign workflows (insight, media planning, influencer ops, content, media ops, measurement review) inside offline multi-file Harbor workspaces evaluated against 3,352 binary commercial criteria.",
+      "split": "Full 160 anchored tasks across 6 domains and 18 scenarios (Table 4, pass@1)",
+      "protocol_version": "arXiv:2612.22656v3 · Table 4 (offline Harbor container, 4 vCPU / 8 GiB RAM, DeepSeek-V4.1-flash binary judge)",
+      "metric": {
+        "id": "cmo-bench-overall-judgment",
+        "family": "rubric-score",
+        "label": "Overall Judgment Score (0-1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 4 与表 8：CMO-Bench 160 项营销全生命周期任务（离线 Harbor 容器、pass@1、3,352 条二值细则宏平均）上 13 套模型与宿主系统的总体判断得分 Overall（0–1，越高越好）、6 大营销职能域分项均值及全集估算 API 成本（美元）。",
+        "en": "Tables 4 and 8: Overall commercial judgment score (0–1, unweighted macro-average over 3,352 binary criteria, higher is better), six work-domain means, and estimated full-suite API cost (USD) for all 13 model-harness systems across the 160 anchored CMO-Bench tasks (offline Harbor containers, pass@1)."
+      },
+      "entries": [
+        {
+          "id": "cmo-gemini-4-carbon-antigravity",
+          "method": "Antigravity v1.5.15",
+          "model": "Gemini 4 Carbon",
+          "score": 0.2257,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.22656v3",
+          "source_locator": "Table 4 & Table 8 (Overall 0.2257, Cost $552, Gate Pass 97.5%)",
+          "model_id": "gemini-4-carbon",
+          "method_name": "Antigravity v1.5.15",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmo-gemini-4-neon-antigravity",
+          "method": "Antigravity v1.5.15",
+          "model": "Gemini 4 Neon",
+          "score": 0.1959,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.22656v3",
+          "source_locator": "Table 4 & Table 8 (Overall 0.1959, Cost $332, Gate Pass 100.0%)",
+          "model_id": "gemini-4-neon",
+          "method_name": "Antigravity v1.5.15",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmo-claude-opus-5-5-claude-code",
+          "method": "Claude Code v2.1.330",
+          "model": "Claude Opus 5.5",
+          "score": 0.1892,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.22656v3",
+          "source_locator": "Table 4 & Table 8 (Overall 0.1892, Cost $294, Gate Pass 99.4%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code v2.1.330",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmo-qwen4-max-pi",
+          "method": "Pi v0.73.1",
+          "model": "Qwen4-Max",
+          "score": 0.1792,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.22656v3",
+          "source_locator": "Table 4 & Table 8 (Overall 0.1792, Cost $69, Gate Pass 100.0%)",
+          "model_id": "qwen4-max",
+          "method_name": "Pi v0.73.1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmo-gpt-6-1-sol-codex",
+          "method": "Codex v0.171.0",
+          "model": "GPT-6.1 Sol",
+          "score": 0.1651,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.22656v3",
+          "source_locator": "Table 4 & Table 8 (Overall 0.1651, Cost $53, Gate Pass 100.0%)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex v0.171.0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmo-gpt-6-2-astra-codex",
+          "method": "Codex v0.171.0",
+          "model": "GPT-6.2 Astra",
+          "score": 0.1605,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.22656v3",
+          "source_locator": "Table 4 & Table 8 (Overall 0.1605, Cost $111, Gate Pass 100.0%)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex v0.171.0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmo-claude-sonnet-5-5-claude-code",
+          "method": "Claude Code v2.1.330",
+          "model": "Claude Sonnet 5.5",
+          "score": 0.1551,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.22656v3",
+          "source_locator": "Table 4 & Table 8 (Overall 0.1551, Cost $272, Gate Pass 99.4%)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code v2.1.330",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmo-gpt-6-2-sol-codex",
+          "method": "Codex v0.171.0",
+          "model": "GPT-6.2 Sol",
+          "score": 0.153,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.22656v3",
+          "source_locator": "Table 4 & Table 8 (Overall 0.1530, Cost $48, Gate Pass 100.0%)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex v0.171.0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmo-minimax-m4-pi",
+          "method": "Pi v0.73.1",
+          "model": "MiniMax-M4",
+          "score": 0.1527,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.22656v3",
+          "source_locator": "Table 4 & Table 8 (Overall 0.1527, Cost $170, Gate Pass 100.0%)",
+          "model_id": "minimax-m4",
+          "method_name": "Pi v0.73.1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmo-glm-5-4-pi",
+          "method": "Pi v0.73.1",
+          "model": "GLM-5.4",
+          "score": 0.1484,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.22656v3",
+          "source_locator": "Table 4 & Table 8 (Overall 0.1484, Cost $161, Gate Pass 99.4%)",
+          "model_id": "glm-5-4",
+          "method_name": "Pi v0.73.1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmo-kimi-k3-1-pro-pi",
+          "method": "Pi v0.73.1",
+          "model": "Kimi-K3.1-Pro",
+          "score": 0.1479,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.22656v3",
+          "source_locator": "Table 4 & Table 8 (Overall 0.1479, Cost $160, Gate Pass 99.4%)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Pi v0.73.1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmo-deepseek-v4-1-flash-pi",
+          "method": "Pi v0.73.1",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 0.1384,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.22656v3",
+          "source_locator": "Table 4 & Table 8 (Overall 0.1384, Cost $155, Gate Pass 100.0%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Pi v0.73.1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmo-grok-4-7-pi",
+          "method": "Pi v0.73.1",
+          "model": "Grok-4.7",
+          "score": 0.1272,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.22656v3",
+          "source_locator": "Table 4 & Table 8 (Overall 0.1272, Cost $303, Gate Pass 96.9%)",
+          "model_id": "grok-4-7",
+          "method_name": "Pi v0.73.1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

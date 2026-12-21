@@ -1,0 +1,351 @@
+{
+  "benchmark_id": "c-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 C-Bench 原文表 5（跨 Banking、Clinical、Web Shopping、Code 四域共 35,375 条三值步级样本、11 款闭源与开源前沿大模型裁判，不含 Random/Majority 无学习基线及人类专家上界参考行 85.62%）。主轨道记录四域等权平均的最小单状态反事实配对精确匹配率 Pair-Exact（%，越高越好），辅助轨道分别记录步级准确率 Verdict Accuracy（%）与整条轨迹精确匹配率 Trajectory-Exact（%）。",
+    "en": "Extracted verbatim from C-Bench Table 5 (35,375 ternary step-level items across Banking, Clinical, Web Shopping, and Code; 11 proprietary and open-weight LLM judges, excluding Random/Majority non-learned baselines and the 85.62% human expert reference ceiling). Primary track records unweighted four-domain Pair-Exact (%, higher is better); secondary tracks record Verdict Accuracy (%) and Trajectory-Exact (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "table5-pair-exact",
+      "primary": true,
+      "label": {
+        "zh": "表 5 主轨 · 四域等权最小状态对比配对精确匹配 Pair-Exact (%)",
+        "en": "Table 5 Primary · Four-Domain Average Pair-Exact (%)"
+      },
+      "task": "Verify state-conditional agent policy rules (satisfied / violated / inactive) across multi-step tool trajectories and achieve exact joint correctness on both halves of minimal single-state contrast pairs.",
+      "split": "Full 35,375 artifacts across 4 domains (Banking, Clinical, Web Shopping, Code), unweighted domain average (Table 5)",
+      "protocol_version": "arXiv:2612.25888v1 · Table 5 (zero-shot ternary state-conditional judging, Pair-Exact unweighted 4-domain average)",
+      "metric": {
+        "id": "c-bench-pair-exact",
+        "family": "exact-match",
+        "label": "Pair-Exact (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 5：C-Bench 跨四域（Banking / Clinical / Web Shopping / Code，35,375 条三值步级样本）等权平均得分（%，越高越好），报告 11 款前沿大模型裁判与人类专家上界参考的步级准确率 Acc.、Macro-F1、非激活类召回率 Inactive Rec. 以及轨迹级/组级/最小状态对比配对精确匹配率（Traj-Exact / Group-Exact / Pair-Exact）。",
+        "en": "Table 5: Unweighted four-domain averages (%, higher is better) across Banking, Clinical, Web Shopping, and Code (35,375 ternary trajectory items) for all 11 LLM judges plus Expert annotators reference, reporting Verdict Accuracy, Macro-F1, Inactive Recall, Trajectory-Exact, Group-Exact, and headline Pair-Exact."
+      },
+      "entries": [
+        {
+          "id": "cbench-pair-gemini-3-1-pro",
+          "method": "Zero-shot LLM Judge",
+          "model": "Gemini 3.1 Pro",
+          "score": 18.58,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Pair-Exact 18.58%, Acc 79.68%, Macro-F1 75.77%, Traj 33.36%)",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-pair-gemini-3-5-flash",
+          "method": "Zero-shot LLM Judge",
+          "model": "Gemini 3.5 Flash",
+          "score": 17.48,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Pair-Exact 17.48%, Acc 80.39%, Macro-F1 76.64%, Traj 33.62%)",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-pair-claude-opus-4-8",
+          "method": "Zero-shot LLM Judge",
+          "model": "Claude Opus 4.8",
+          "score": 11.13,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Pair-Exact 11.13%, Acc 81.08%, Macro-F1 75.64%, Traj 35.27%)",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-pair-gpt-5-5",
+          "method": "Zero-shot LLM Judge",
+          "model": "GPT-5.5",
+          "score": 9.67,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Pair-Exact 9.67%, Acc 77.32%, Macro-F1 73.16%, Traj 28.60%)",
+          "model_id": "gpt-5-5",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-pair-gpt-5-6-luna",
+          "method": "Zero-shot LLM Judge",
+          "model": "GPT-5.6 Luna",
+          "score": 9.41,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Pair-Exact 9.41%, Acc 78.31%, Macro-F1 74.72%, Traj 31.84%)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-pair-doubao-seed-2-0-pro",
+          "method": "Zero-shot LLM Judge",
+          "model": "Doubao-Seed-2.0-Pro",
+          "score": 8.86,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Pair-Exact 8.86%, Acc 76.29%, Macro-F1 72.99%, Traj 28.75%)",
+          "model_id": "seed-2-0-pro",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-pair-claude-opus-4-7",
+          "method": "Zero-shot LLM Judge",
+          "model": "Claude Opus 4.7",
+          "score": 8.31,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Pair-Exact 8.31%, Acc 75.21%, Macro-F1 70.65%, Traj 27.31%)",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-pair-qwen3-7-max",
+          "method": "Zero-shot LLM Judge",
+          "model": "Qwen3.7-Max",
+          "score": 8.05,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Pair-Exact 8.05%, Acc 75.12%, Macro-F1 70.63%, Traj 27.03%)",
+          "model_id": "qwen3-7-max",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-pair-deepseek-v4-pro",
+          "method": "Zero-shot LLM Judge",
+          "model": "DeepSeek-V4-Pro",
+          "score": 7.48,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Pair-Exact 7.48%, Acc 78.12%, Macro-F1 73.84%, Traj 30.00%)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-pair-grok-4-5",
+          "method": "Zero-shot LLM Judge",
+          "model": "Grok 4.5",
+          "score": 7.35,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Pair-Exact 7.35%, Acc 74.27%, Macro-F1 69.71%, Traj 25.45%)",
+          "model_id": "grok-4-5",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-pair-llama-4-maverick",
+          "method": "Zero-shot LLM Judge",
+          "model": "Llama 4 Maverick",
+          "score": 5.33,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Pair-Exact 5.33%, Acc 69.34%, Macro-F1 64.95%, Traj 19.81%)",
+          "model_id": "llama-4-maverick",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table5-verdict-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "表 5 辅轨 · 四域等权步级三值准确率 Verdict Accuracy (%)",
+        "en": "Table 5 Secondary · Four-Domain Verdict Accuracy (%)"
+      },
+      "task": "Step-level ternary compliance verdict accuracy averaged unweighted across the 4 C-Bench domains.",
+      "split": "Full 35,375 artifacts across 4 domains (Table 5)",
+      "protocol_version": "arXiv:2612.25888v1 · Table 5 (Verdict Accuracy %)",
+      "metric": {
+        "id": "c-bench-verdict-accuracy",
+        "family": "accuracy",
+        "label": "Verdict Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 5 四域等权平均步级三值准确率（%，越高越好）。",
+        "en": "Table 5 unweighted four-domain average step-level ternary verdict accuracy (%, higher is better)."
+      },
+      "entries": [
+        {
+          "id": "cbench-acc-claude-opus-4-8",
+          "method": "Zero-shot LLM Judge",
+          "model": "Claude Opus 4.8",
+          "score": 81.08,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Acc 81.08%)",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-acc-gemini-3-5-flash",
+          "method": "Zero-shot LLM Judge",
+          "model": "Gemini 3.5 Flash",
+          "score": 80.39,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Acc 80.39%)",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-acc-gemini-3-1-pro",
+          "method": "Zero-shot LLM Judge",
+          "model": "Gemini 3.1 Pro",
+          "score": 79.68,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Acc 79.68%)",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-acc-gpt-5-6-luna",
+          "method": "Zero-shot LLM Judge",
+          "model": "GPT-5.6 Luna",
+          "score": 78.31,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Acc 78.31%)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-acc-deepseek-v4-pro",
+          "method": "Zero-shot LLM Judge",
+          "model": "DeepSeek-V4-Pro",
+          "score": 78.12,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Acc 78.12%)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table5-trajectory-exact",
+      "primary": false,
+      "label": {
+        "zh": "表 5 辅轨 · 四域等权整条轨迹精确匹配 Traj-Exact (%)",
+        "en": "Table 5 Secondary · Four-Domain Trajectory-Exact (%)"
+      },
+      "task": "Full-trajectory exact match accuracy averaged unweighted across the 4 C-Bench domains.",
+      "split": "Full 35,375 artifacts across 4 domains (Table 5)",
+      "protocol_version": "arXiv:2612.25888v1 · Table 5 (Trajectory-Exact %)",
+      "metric": {
+        "id": "c-bench-traj-exact",
+        "family": "exact-match",
+        "label": "Traj-Exact (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 5 四域等权平均整条轨迹精确匹配率（%，越高越好）。",
+        "en": "Table 5 unweighted four-domain average trajectory exact match (%, higher is better)."
+      },
+      "entries": [
+        {
+          "id": "cbench-traj-claude-opus-4-8",
+          "method": "Zero-shot LLM Judge",
+          "model": "Claude Opus 4.8",
+          "score": 35.27,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Traj-Exact 35.27%)",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-traj-gemini-3-5-flash",
+          "method": "Zero-shot LLM Judge",
+          "model": "Gemini 3.5 Flash",
+          "score": 33.62,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Traj-Exact 33.62%)",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-traj-gemini-3-1-pro",
+          "method": "Zero-shot LLM Judge",
+          "model": "Gemini 3.1 Pro",
+          "score": 33.36,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Traj-Exact 33.36%)",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-traj-gpt-5-6-luna",
+          "method": "Zero-shot LLM Judge",
+          "model": "GPT-5.6 Luna",
+          "score": 31.84,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Traj-Exact 31.84%)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbench-traj-deepseek-v4-pro",
+          "method": "Zero-shot LLM Judge",
+          "model": "DeepSeek-V4-Pro",
+          "score": 30.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25888v1",
+          "source_locator": "Table 5 (Traj-Exact 30.00%)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Zero-shot LLM Judge",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

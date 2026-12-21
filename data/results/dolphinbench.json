@@ -1,10 +1,10 @@
 {
   "benchmark_id": "dolphinbench",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-28",
+  "next_sota_check_at": "2027-01-04",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -191,6 +191,48 @@
           "model_id": "gpt-6-luna",
           "method_name": "Memanto",
           "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "hermes-gpt-6-luna-memanto",
+      "primary": false,
+      "label": {
+        "zh": "辅轨 · Hermes / GPT-6-Luna 跨骨干独立论文评测（600 题）",
+        "en": "Secondary · Hermes / GPT-6-Luna cross-backbone method paper (600 tasks)"
+      },
+      "task": "Tests history-dependent actions in simulated work apps with frozen memory checkpoints and accuracy, total cost, and latency reporting.",
+      "split": "Full 600 tasks across three personas (arXiv:2611.28231v1 Table 1; Hermes harness + GPT-6-Luna, max 6 iterations)",
+      "protocol_version": "arXiv:2611.28231v1 (2026-11-20) · Table 1 (Hermes / GPT-6-Luna)",
+      "metric": {
+        "id": "task-success",
+        "family": "task-success",
+        "label": "Task success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "独立论文在相同 Hermes 框架、相同 600 题与相同裁判下评测 Memanto，但使用更新一代骨干 GPT-6-Luna（且限制每对话最多 6 轮），与主轨固定 GPT-5.6-Luna 不可混排，单列辅轨记录。",
+        "en": "Independent paper evaluates Memanto on the same 600 DolphinBench tasks, Hermes harness, and judge, but with newer GPT-6-Luna backbone and max 6 iterations; kept separate from the primary GPT-5.6-Luna track."
+      },
+      "entries": [
+        {
+          "id": "memanto-gpt-6-luna",
+          "method": "Memanto",
+          "model": "GPT-6-Luna",
+          "score": 83.83,
+          "date": "2026-11-20",
+          "source": "https://arxiv.org/html/2611.28231v1",
+          "source_locator": "Table 1",
+          "source_kind": "method-paper",
+          "conditions": "503/600 tasks passed; total cost $10.86 ($2.17 agent + $8.69 memory, $0.022/passed task); median latency 15.32 s; Hermes harness with GPT-6-Luna (max 6 iterations)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Memanto",
+          "context": "Hermes harness"
         }
       ]
     }

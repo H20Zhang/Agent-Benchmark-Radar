@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-12-07` |
 | **核心考察** | 覆盖 97 款真实 Ubuntu 与 Android 应用共 3,473 对指令—截图的 GUI 定位可操作性基准，系统评测 Actionable 点击与 Missing/Blocked/Disabled 拒答及恢复定位，揭示开源专用 GUI 模型在遮挡与禁用控件上几乎零拒答（≤2.0%）的结构盲区。 |
 | **评测维度** | `桌面操作系统操控` · `移动端 GUI 操控` · `视觉定位与元素识别` · `动态界面与安全鲁棒` · `多模态与 GUI` · `离线执行轨迹` · `执行成功` · `鲁棒性与安全` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.11116v2) · [💻 代码](https://github.com/yoonsik-park/clickwise) · [📦 数据](https://huggingface.co/datasets/yoonsik-park/clickwise) · [📊 结构化结果 JSON](../data/results/clickwise.json) · [📚 引用 0](https://www.semanticscholar.org/paper/02ae41f3fdd1b5ac336352f060be7e2838e246bc) |
-| **相关评测** | [ScreenSpot-Efficiency](screenspot-efficiency.md) · [GlassGround](glassground.md) · [ScreenSpot](screenspot.md) · [OSWorld-Verified](osworld-verified.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.11116v2) · [💻 代码](https://github.com/yoonsik-park/clickwise) · [📦 数据](https://huggingface.co/datasets/yoonsik-park/clickwise) · [📊 结构化结果 JSON](../data/results/clickwise.json) · [📚 引用 0](https://openalex.org/W7248870107) |
+| **相关评测** | [ScreenSpot-Efficiency](screenspot-efficiency.md) · [DuplexGUI](duplexgui.md) · [GlassGround](glassground.md) · [ScreenSpot](screenspot.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

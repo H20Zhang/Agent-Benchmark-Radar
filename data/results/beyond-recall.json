@@ -1,0 +1,232 @@
+{
+  "benchmark_id": "beyond-recall",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 Beyond Recall 原文表 2 与表 3（全集 1,269 题、23,775 段会话，统一 Qwen3.5-9B 回答器、Qwen3.5-35B-A3B 提取与描述缓存、Qwen3.5-122B-A10B 裁判）：主轨记录九套配置在主数据集上的严格微平均准确率（%），辅轨记录表 A9 的多回答骨干稳健性结果。",
+    "en": "Extracted from Beyond Recall Tables 2 and 3 (full 1,269 QA pairs across 23,775 sessions with unified Qwen3.5-9B answerer, Qwen3.5-35B-A3B extraction/captioning, and Qwen3.5-122B-A10B judge): primary track records strict micro-averaged accuracy (%) across all 9 configurations, with Appendix Table A9 backbone-replay results on a secondary track."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-strict-accuracy-qwen3-5-9b",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · 全集 1,269 题严格准确率（固定 Qwen3.5-9B 回答骨干）",
+        "en": "Table 2 Primary · Full 1,269-Q Strict Accuracy (fixed Qwen3.5-9B answerer)"
+      },
+      "task": "Long-term multimodal agent memory QA across 11 tasks in retrieval, reasoning, and management over images, charts, multi-page PDFs, and videos.",
+      "split": "Full Beyond Recall (1,163 trajectories, 1,269 QA pairs, 10.4K avg tokens; 3-run average; Table 2)",
+      "protocol_version": "arXiv:2612.18117v1 · Table 2 (Qwen3.5-9B answerer / Qwen3.5-35B-A3B extractor-captioner / Qwen3.5-122B-A10B judge)",
+      "metric": {
+        "id": "strict-accuracy",
+        "family": "accuracy",
+        "label": "Strict Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：Beyond Recall 主数据集全集（1,163 条多会话轨迹、1,269 道问答、23,775 段带时间戳会话，平均 10.4K 词元；覆盖 1,865 张图像、85 份多页 PDF 与 314 段视频），统一采用 Qwen3.5-9B 回答模型、Qwen3.5-35B-A3B 记忆提取与描述缓存、Qwen3.5-122B-A10B 温度零裁判，报告三次独立运行的严格微平均准确率（%）。",
+        "en": "Table 2: Full Beyond Recall benchmark (1,163 multi-session trajectories, 1,269 QA pairs, 23,775 timestamped sessions, 10.4K average tokens across 1,865 images, 85 multi-page PDFs, and 314 videos), using unified Qwen3.5-9B answering, Qwen3.5-35B-A3B memory extraction/captioning, and temperature-zero Qwen3.5-122B-A10B judging; strict micro-averaged accuracy (%) averaged over three runs."
+      },
+      "entries": [
+        {
+          "id": "br-murag",
+          "method": "MuRAG",
+          "model": "Qwen3.5-9B",
+          "score": 45.6,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18117v1",
+          "source_locator": "Table 2 & Table 3",
+          "conditions": "Ret 52.7, Reas 41.4, Mgmt 40.9; CESA@10 73.21%, Acc|complete 52.21%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "MuRAG",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "br-full-mm",
+          "method": "Full-MM (Full-Context Multimodal)",
+          "model": "Qwen3.5-9B",
+          "score": 41.5,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18117v1",
+          "source_locator": "Table 2 & Table 3",
+          "conditions": "Ret 39.4, Reas 34.3, Mgmt 50.7; CESA 98.55%, Acc|complete 41.11%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Full-MM (Full-Context Multimodal)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "br-mem0-a",
+          "method": "Mem0-A (Agentic/Legacy)",
+          "model": "Qwen3.5-9B",
+          "score": 39.9,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18117v1",
+          "source_locator": "Table 2 & Table 3",
+          "conditions": "Ret 44.6, Reas 34.1, Mgmt 39.7; CESA proxy 79.83%, Acc|complete 43.73%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Mem0-A (Agentic/Legacy)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "br-amem",
+          "method": "A-Mem",
+          "model": "Qwen3.5-9B",
+          "score": 38.7,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18117v1",
+          "source_locator": "Table 2 & Table 3",
+          "conditions": "Ret 46.5, Reas 28.6, Mgmt 38.4; CESA@10 90.70%, Acc|complete 35.62%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "A-Mem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "br-full-cap",
+          "method": "Full-Cap (Full-Context Caption)",
+          "model": "Qwen3.5-9B",
+          "score": 37.0,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18117v1",
+          "source_locator": "Table 2 & Table 3",
+          "conditions": "Ret 40.2, Reas 26.8, Mgmt 42.6; CESA 100.00%, Acc|complete 37.04%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Full-Cap (Full-Context Caption)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "br-mem0-o",
+          "method": "Mem0-O (OSS)",
+          "model": "Qwen3.5-9B",
+          "score": 36.9,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18117v1",
+          "source_locator": "Table 2 & Table 3",
+          "conditions": "Ret 42.4, Reas 28.1, Mgmt 38.2; CESA proxy 68.87%, Acc|complete 41.99%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Mem0-O (OSS)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "br-rag-d",
+          "method": "RAG-D (Dense BGE)",
+          "model": "Qwen3.5-9B",
+          "score": 34.4,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18117v1",
+          "source_locator": "Table 2 & Table 3",
+          "conditions": "Ret 44.8, Reas 23.8, Mgmt 31.5; CESA@10 89.36%, Acc|complete 36.86%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "RAG-D (Dense BGE)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "br-mirix",
+          "method": "MIRIX",
+          "model": "Qwen3.5-9B",
+          "score": 30.5,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18117v1",
+          "source_locator": "Table 2 & Table 3",
+          "conditions": "Ret 34.7, Reas 21.9, Mgmt 33.3; CESA proxy 15.26%, Acc|complete 38.95%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "MIRIX",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "br-rag-h",
+          "method": "RAG-H (Hybrid BGE+BM25)",
+          "model": "Qwen3.5-9B",
+          "score": 30.2,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18117v1",
+          "source_locator": "Table 2 & Table 3",
+          "conditions": "Ret 38.7, Reas 16.2, Mgmt 32.5; CESA@10 72.89%, Acc|complete 35.46%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "RAG-H (Hybrid BGE+BM25)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "tablea9-backbone-replay",
+      "primary": false,
+      "label": {
+        "zh": "表 A9 辅轨 · 冻结证据跨回答骨干重放（1,269 题）",
+        "en": "Table A9 Secondary · Frozen-Evidence Answer-Backbone Replay (1,269 Q)"
+      },
+      "task": "Replaying frozen Full-MM, RAG-Dense, and Mem0-Agentic evidence payloads across stronger answer backbones.",
+      "split": "Full 1,269 questions (Appendix Table A9)",
+      "protocol_version": "arXiv:2612.18117v1 · Appendix Table A9",
+      "metric": {
+        "id": "strict-accuracy",
+        "family": "accuracy",
+        "label": "Strict Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "br-a9-fullmm-27b",
+          "method": "Full-MM",
+          "model": "Qwen3.5-27B",
+          "score": 53.66,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18117v1",
+          "source_locator": "Appendix Table A9",
+          "model_id": "qwen3-5-27b",
+          "method_name": "Full-MM",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "br-a9-ragd-27b",
+          "method": "RAG-Dense",
+          "model": "Qwen3.5-27B",
+          "score": 50.35,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18117v1",
+          "source_locator": "Appendix Table A9",
+          "model_id": "qwen3-5-27b",
+          "method_name": "RAG-Dense",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "br-a9-fullmm-35b",
+          "method": "Full-MM",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 44.92,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18117v1",
+          "source_locator": "Appendix Table A9",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "Full-MM",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "br-a9-mem0a-27b",
+          "method": "Mem0-Agentic",
+          "model": "Qwen3.5-27B",
+          "score": 44.13,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18117v1",
+          "source_locator": "Appendix Table A9",
+          "model_id": "qwen3-5-27b",
+          "method_name": "Mem0-Agentic",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

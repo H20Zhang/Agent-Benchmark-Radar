@@ -338,7 +338,7 @@
           "source": "https://arxiv.org/html/2611.31590v1",
           "source_locator": "Table 2 (GUI L2 pass %)",
           "source_kind": "benchmark-paper",
-          "model_id": "nemotron-3-5-super-120b",
+          "model_id": "nemotron-3-5-super-vl",
           "method_name": "Screenshot-to-PyAutoGUI (100s)"
         }
       ]
@@ -594,7 +594,7 @@
           "source": "https://arxiv.org/html/2611.31590v1",
           "source_locator": "Table 2 (Program L2 pass %)",
           "source_kind": "benchmark-paper",
-          "model_id": "nemotron-3-5-super-120b",
+          "model_id": "nemotron-3-5-super-vl",
           "method_name": "Program Channel (4 renders)"
         },
         {

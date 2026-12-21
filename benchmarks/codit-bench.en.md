@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-12-01` |
 | **Core Focus** | A 516-task read-only static code-auditing benchmark across 39 OSS repositories that pairs bounded function call graphs with behavioral specifications to evaluate unknown-bug discovery without execution or issue hints. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Debugging and defect repair` · `Architecture refactoring and review` · `Code and research workspaces` · `Answer quality` · `Efficiency and cost` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.01110v1) · [💻 Code](https://github.com/fmagent-project/Codit-Bench) · [📦 Data](https://huggingface.co/datasets/FM-Agent/Codit-Bench) · [🌐 Project](https://fm-agent.ai/codit_bench) · [📊 Results JSON](../data/results/codit-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c341380344b1abf3b751f66453fc9b8dcfaddb28) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.01110v1) · [💻 Code](https://github.com/fmagent-project/Codit-Bench) · [📦 Data](https://huggingface.co/datasets/FM-Agent/Codit-Bench) · [🌐 Project](https://fm-agent.ai/codit_bench) · [📊 Results JSON](../data/results/codit-bench.json) · [📚 Citations: 0](https://openalex.org/W7242213703) |
 | **Related Benchmarks** | [SWE-Lancer](swe-lancer.en.md) · [GoodCodeBench](goodcodebench.en.md) · [MergeReady-Bench](mergeready-bench.en.md) · [PatchlessBench](patchlessbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-12-04` |
 | **核心考察** | 面向 91 个开源仓、13 种语言与 7 条离线 Docker 流水线的 100 项真实 PR 可维护性评审任务（Pass-to-Pass），以编译测试门禁（Gate 1）、三家族参考引导裁判团（Gate 2）与静态复杂度/克隆遥测揭示“90.2% 绿测试通过却有 51.4% 评审失败”的绿测试陷阱。 |
 | **评测维度** | `仓库级工程与特性` · `调试与缺陷修复` · `多语言代码工程` · `架构重构与审查` · `代码与研究仓库` · `回答质量` · `执行成功` · `轨迹质量` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.07307v4) · [💻 代码](https://github.com/PeiYangLiu/GoodCodeBench) · [📦 数据](https://hub.docker.com/r/ttv56/goodcodebench) · [📊 结构化结果 JSON](../data/results/goodcodebench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/d62476acdbea9e8555b487331d3e791f31381f4d) |
-| **相关评测** | [PatchlessBench](patchlessbench.md) · [NL2Repo-Pro](nl2repo-pro.md) · [Spec2Repo](spec2repo.md) · [VeilPRBench](veilprbench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.07307v4) · [💻 代码](https://github.com/PeiYangLiu/GoodCodeBench) · [📦 数据](https://hub.docker.com/r/ttv56/goodcodebench) · [📊 结构化结果 JSON](../data/results/goodcodebench.json) · [📚 引用 1](https://openalex.org/W7247341331) |
+| **相关评测** | [PatchlessBench](patchlessbench.md) · [CyberPlayground](cyberplayground.md) · [NL2Repo-Pro](nl2repo-pro.md) · [SpaghettiCodeBench](spaghetticodebench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

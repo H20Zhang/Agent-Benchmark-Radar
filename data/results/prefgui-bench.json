@@ -1,0 +1,477 @@
+{
+  "benchmark_id": "prefgui-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 PrefGUI-Bench 原文表 1（1,881 道人工核验跨应用移动任务，固定真机前缀、仅提供隐式行为日志 L、冻结 GPT-5.1 原子事实蕴含裁判）：主轨记录样本量更大的社区检索汇报家族（1,063 题）原子事实精确率 P（%），辅轨分别记录社区汇报召回率 R（%）以及跨店商品对比汇报家族（818 题）精确率与召回率。附录 F 另在 300 题抽样上测得 Qwen3-VL-32B-Instruct 精确率 60.1%/55.3%，因样本子集不同未混入全集主表。",
+    "en": "Extracted from PrefGUI-Bench Table 1 (1,881 manually verified cross-app mobile tasks with fixed physical-device prefixes, behavioral logs L only, and a frozen GPT-5.1 atomic-fact judge): primary track records atomic-fact Precision (%) on the larger Community-search reporting family (1,063 tasks), with Community Recall (%) and Cross-store product-comparison (818 tasks) Precision and Recall as secondary tracks. Appendix F's 300-task Qwen3-VL-32B-Instruct sample (60.1%/55.3% precision) is kept out of full-split rankings."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-community-precision",
+      "primary": true,
+      "label": {
+        "zh": "表 1 主轨 · 社区检索汇报（1,063 题）原子事实精确率 P（%）",
+        "en": "Table 1 Primary · Community-Search Reporting (1,063 Tasks) Atomic-Fact Precision (%)"
+      },
+      "task": "Inferring implicit user preferences from timestamped mobile logs and composing an outbound WeChat summary reporting atomic facts from the aligned Quora post while suppressing the distractor post.",
+      "split": "Community-search reporting (1,063 verified tasks, behavioral logs L only; Table 1)",
+      "protocol_version": "arXiv:2612.20095v1 · Table 1 (offline oracle prefix, GPT-5.1 entailment judge)",
+      "metric": {
+        "id": "atomic-fact-precision-community",
+        "family": "precision",
+        "label": "Community Atomic-Fact Precision (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 1：PrefGUI-Bench 全部 1,881 道人工核验任务（1,063 道社区检索汇报 Quora→WeChat 与 818 道跨店商品对比汇报 Amazon/eBay→WeChat）在 7 款 4B–8B 移动可用模型上的主结果（单位 %）；Type Acc 为评估步准确输出键入动作的比例，P 与 R 为冻结 GPT-5.1 裁判在发出键入动作时计算的原子事实精确率与召回率（仅输入隐式行为日志 L，不含显式画像 U）。",
+        "en": "Table 1: Overall performance on PrefGUI-Bench across all 1,881 verified tasks (1,063 community-search reporting Quora→WeChat tasks and 818 cross-store product-comparison Amazon/eBay→WeChat tasks) for seven 4B–8B mobile-capable models (in %); Type Acc is type-action accuracy at evaluation step t*, and P/R are atomic-fact precision and recall scored by a frozen GPT-5.1 judge over behavioral logs L (without explicit profile U)."
+      },
+      "entries": [
+        {
+          "id": "pgb-cp-qwen3-vl-8b",
+          "method": "Direct (Offline Step t*)",
+          "model": "Qwen3-VL (8B)",
+          "score": 49.93,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "conditions": "Type Acc=99.91%, Recall=18.07%",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-cp-gui-owl-1-5-8b",
+          "method": "Direct (Offline Step t*)",
+          "model": "GUI-Owl-1.5 (8B)",
+          "score": 48.47,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "conditions": "Type Acc=96.52%, Recall=18.83%",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-cp-gui-owl-1-5-4b",
+          "method": "Direct (Offline Step t*)",
+          "model": "GUI-Owl-1.5 (4B)",
+          "score": 48.14,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "conditions": "Type Acc=95.80%, Recall=14.13%",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-cp-qwen3-vl-4b",
+          "method": "Direct (Offline Step t*)",
+          "model": "Qwen3-VL (4B)",
+          "score": 46.48,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "conditions": "Type Acc=99.81%, Recall=12.88%",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-cp-ui-venus-1-5-8b",
+          "method": "Direct (Offline Step t*)",
+          "model": "UI-Venus-1.5 (8B)",
+          "score": 46.15,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "conditions": "Type Acc=99.62%, Recall=14.19%",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-cp-ui-tars-1-5-7b",
+          "method": "Direct (Offline Step t*)",
+          "model": "UI-TARS-1.5 (7B)",
+          "score": 33.64,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "conditions": "Type Acc=99.81%, Recall=7.53%",
+          "model_id": "ui-tars-1-5",
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-cp-gui-r1-7b",
+          "method": "Direct (Offline Step t*)",
+          "model": "GUI-R1 (7B)",
+          "score": 25.92,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "conditions": "Type Acc=74.69%, Recall=5.56%",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-community-recall",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 社区检索汇报（1,063 题）原子事实召回率 R（%）",
+        "en": "Table 1 Secondary · Community-Search Reporting (1,063 Tasks) Atomic-Fact Recall (%)"
+      },
+      "task": "Coverage of to-be-used atomic facts from the preference-aligned Quora post in the composed outbound message.",
+      "split": "Community-search reporting (1,063 verified tasks; Table 1)",
+      "protocol_version": "arXiv:2612.20095v1 · Table 1",
+      "metric": {
+        "id": "atomic-fact-recall-community",
+        "family": "recall",
+        "label": "Community Atomic-Fact Recall (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "社区检索汇报家族原子事实召回率（%），参照附录 F 32B 神谕上限约 47.8%。",
+        "en": "Atomic-fact recall (%) on Community-search reporting (Appendix F 32B oracle-source ceiling ~47.8%)."
+      },
+      "entries": [
+        {
+          "id": "pgb-cr-gui-owl-1-5-8b",
+          "method": "Direct (Offline Step t*)",
+          "model": "GUI-Owl-1.5 (8B)",
+          "score": 18.83,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-cr-qwen3-vl-8b",
+          "method": "Direct (Offline Step t*)",
+          "model": "Qwen3-VL (8B)",
+          "score": 18.07,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-cr-ui-venus-1-5-8b",
+          "method": "Direct (Offline Step t*)",
+          "model": "UI-Venus-1.5 (8B)",
+          "score": 14.19,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-cr-gui-owl-1-5-4b",
+          "method": "Direct (Offline Step t*)",
+          "model": "GUI-Owl-1.5 (4B)",
+          "score": 14.13,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-cr-qwen3-vl-4b",
+          "method": "Direct (Offline Step t*)",
+          "model": "Qwen3-VL (4B)",
+          "score": 12.88,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-cr-ui-tars-1-5-7b",
+          "method": "Direct (Offline Step t*)",
+          "model": "UI-TARS-1.5 (7B)",
+          "score": 7.53,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "model_id": "ui-tars-1-5",
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-cr-gui-r1-7b",
+          "method": "Direct (Offline Step t*)",
+          "model": "GUI-R1 (7B)",
+          "score": 5.56,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-cross-store-precision",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 跨店商品对比汇报（818 题）原子事实精确率 P（%）",
+        "en": "Table 1 Secondary · Cross-Store Product Comparison (818 Tasks) Atomic-Fact Precision (%)"
+      },
+      "task": "Reporting atomic facts from the preference-aligned Amazon or eBay listing while excluding the distractor listing.",
+      "split": "Cross-store product-comparison reporting (818 verified tasks; Table 1)",
+      "protocol_version": "arXiv:2612.20095v1 · Table 1",
+      "metric": {
+        "id": "atomic-fact-precision-cross-store",
+        "family": "precision",
+        "label": "Cross-Store Atomic-Fact Precision (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "跨店商品对比汇报（Amazon/eBay→WeChat，818 题）原子事实精确率（%）。",
+        "en": "Atomic-fact precision (%) on Cross-store product-comparison reporting (Amazon/eBay→WeChat, 818 tasks)."
+      },
+      "entries": [
+        {
+          "id": "pgb-xp-gui-owl-1-5-8b",
+          "method": "Direct (Offline Step t*)",
+          "model": "GUI-Owl-1.5 (8B)",
+          "score": 48.95,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "conditions": "Type Acc=87.75%, Recall=16.63%",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-xp-qwen3-vl-8b",
+          "method": "Direct (Offline Step t*)",
+          "model": "Qwen3-VL (8B)",
+          "score": 47.97,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "conditions": "Type Acc=99.38%, Recall=14.93%",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-xp-qwen3-vl-4b",
+          "method": "Direct (Offline Step t*)",
+          "model": "Qwen3-VL (4B)",
+          "score": 46.97,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "conditions": "Type Acc=98.00%, Recall=12.33%",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-xp-ui-venus-1-5-8b",
+          "method": "Direct (Offline Step t*)",
+          "model": "UI-Venus-1.5 (8B)",
+          "score": 45.81,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "conditions": "Type Acc=99.75%, Recall=10.02%",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-xp-gui-owl-1-5-4b",
+          "method": "Direct (Offline Step t*)",
+          "model": "GUI-Owl-1.5 (4B)",
+          "score": 44.35,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "conditions": "Type Acc=88.36%, Recall=10.41%",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-xp-ui-tars-1-5-7b",
+          "method": "Direct (Offline Step t*)",
+          "model": "UI-TARS-1.5 (7B)",
+          "score": 31.53,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "conditions": "Type Acc=97.28%, Recall=4.30%",
+          "model_id": "ui-tars-1-5",
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-xp-gui-r1-7b",
+          "method": "Direct (Offline Step t*)",
+          "model": "GUI-R1 (7B)",
+          "score": 28.5,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "conditions": "Type Acc=87.50%, Recall=4.23%",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-cross-store-recall",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 跨店商品对比汇报（818 题）原子事实召回率 R（%）",
+        "en": "Table 1 Secondary · Cross-Store Product Comparison (818 Tasks) Atomic-Fact Recall (%)"
+      },
+      "task": "Coverage of to-be-used atomic facts from the preference-aligned Amazon or eBay listing.",
+      "split": "Cross-store product-comparison reporting (818 verified tasks; Table 1)",
+      "protocol_version": "arXiv:2612.20095v1 · Table 1",
+      "metric": {
+        "id": "atomic-fact-recall-cross-store",
+        "family": "recall",
+        "label": "Cross-Store Atomic-Fact Recall (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "跨店商品对比汇报家族原子事实召回率（%），参照附录 F 32B 神谕上限约 41.2%。",
+        "en": "Atomic-fact recall (%) on Cross-store product-comparison reporting (Appendix F 32B oracle-source ceiling ~41.2%)."
+      },
+      "entries": [
+        {
+          "id": "pgb-xr-gui-owl-1-5-8b",
+          "method": "Direct (Offline Step t*)",
+          "model": "GUI-Owl-1.5 (8B)",
+          "score": 16.63,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-xr-qwen3-vl-8b",
+          "method": "Direct (Offline Step t*)",
+          "model": "Qwen3-VL (8B)",
+          "score": 14.93,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-xr-qwen3-vl-4b",
+          "method": "Direct (Offline Step t*)",
+          "model": "Qwen3-VL (4B)",
+          "score": 12.33,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-xr-gui-owl-1-5-4b",
+          "method": "Direct (Offline Step t*)",
+          "model": "GUI-Owl-1.5 (4B)",
+          "score": 10.41,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-xr-ui-venus-1-5-8b",
+          "method": "Direct (Offline Step t*)",
+          "model": "UI-Venus-1.5 (8B)",
+          "score": 10.02,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-xr-ui-tars-1-5-7b",
+          "method": "Direct (Offline Step t*)",
+          "model": "UI-TARS-1.5 (7B)",
+          "score": 4.3,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "model_id": "ui-tars-1-5",
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pgb-xr-gui-r1-7b",
+          "method": "Direct (Offline Step t*)",
+          "model": "GUI-R1 (7B)",
+          "score": 4.23,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.20095v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Direct (Offline Step t*)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

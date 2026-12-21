@@ -28,7 +28,7 @@
   <img alt="recall-eval 主轨道成绩对比图（Mean MRR (6 sets)）" src="../assets/charts/recall-eval-light.svg" width="100%" />
 </picture>
 
-<sub>Mean MRR (6 sets) · 12 条已记录结果 · 已记录最佳：0.528（BM25 + Qwen3-Reranker-0.6B / Qwen3-Reranker-0.6B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/recall-eval.json)</sub>
+<sub>Mean MRR (6 sets) · 20 条已记录结果 · 已记录最佳：0.538（BM25 + bge-small-en-v1.5 (RRF) + bge-reranker-v2-m3 / bge-small-en-v1.5 + bge-reranker-v2-m3） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/recall-eval.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

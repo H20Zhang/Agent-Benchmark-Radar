@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-10` |
 | **Core Focus** | Benchmarks continual learning capabilities of enterprise data agents across 15 real-world data spaces (450 tables, 13.6k documents, 68 GB) and 742 queries in 84 sustained workloads spanning procedural reuse, domain knowledge acquisition, and data-space changes. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `Data understanding and exploration` · `Business semantics and delivery` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.16865v1) · [💻 Code](https://github.com/fdabench/FDABench2) · [📊 Results JSON](../data/results/fdabench2.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d67f472c709f9257636ec12d6114775c8830bd3e) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.16865v1) · [💻 Code](https://github.com/fdabench/FDABench2) · [📊 Results JSON](../data/results/fdabench2.json) · [📚 Citations: 0](https://openalex.org/W7250380876) |
 | **Related Benchmarks** | [AI4Sci-Bench](ai4sci-bench.en.md) · [OntologyBench (Enterprise Data)](ontologybench-enterprise.en.md) · [matplotgym](matplotgym.en.md) · [KramaBench](kramabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -1,0 +1,307 @@
+{
+  "benchmark_id": "spaghetticodebench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 SpaghettiCodeBench 原文表 2（arXiv:2612.25624v1，30 个任务族、1,230 轮从零构建、150 项保留未来维护任务 × 2 名固定独立维护者共 3,000 次试验，统一 Codex 0.172.0 与 20 轮预算）：主轨道记录独立维护主指标 Future Pass@20 (%)，辅助轨道记录相对参考仓库 ref41 的维护词元税 Token Tax (×，越低越好)；干净参考基线 ref41（93.3% / 1.000×）未混入构建模型排名。",
+    "en": "Extracted verbatim from SpaghettiCodeBench Table 2 (arXiv:2612.25624v1, 30 task families, 1,230 cumulative build rounds, 150 held-out future tasks × 2 fixed independent maintainers totaling 3,000 trials in Codex 0.172.0 under a 20-turn cap): primary track records Future Pass@20 (%), secondary track records paired Token Tax relative to ref41 (×, lower is better); clean reference control ref41 (93.3% / 1.000×) is excluded from builder rankings."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-future-pass20",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · 独立维护成功率 Future Pass@20 (%)",
+        "en": "Table 2 Primary · Independent Maintenance Future Pass@20 (%)"
+      },
+      "task": "Build repositories from scratch over 41 cumulative rounds and evaluate downstream maintainability via independent maintainers solving 5 held-out future tasks per family within 20 turns.",
+      "split": "All 30 task families × 5 future tasks × 2 fixed maintainers (3,000 candidate trials; ref41 control = 93.3%)",
+      "protocol_version": "arXiv:2612.25624v1 · Table 2 (Codex 0.172.0, 20-turn cap, DeepSeek-V4.1-Flash-1017 & GLM-5.3-Flash maintainers)",
+      "metric": {
+        "id": "future-pass-at-20",
+        "family": "pass-rate",
+        "label": "Future Pass@20 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2（arXiv:2612.25624v1，全部 30 个任务族、1,230 轮构建、150 项保留未来维护任务 × 2 名固定独立维护者共 3,000 次候选维护试验，统一 Codex 0.172.0 脚手架与 20 轮预算）：10 款构建模型与共享干净参考仓库 ref41 的两项主指标（Future Pass@20 与 Token Tax）及三项诊断指标（Round41 Pass、Structural Burden、Turn Tax）。",
+        "en": "Table 2 (arXiv:2612.25624v1, 30 task families, 1,230 cumulative build rounds, and 150 held-out future maintenance tasks × 2 fixed independent maintainers totaling 3,000 candidate maintenance trials in Codex 0.172.0 under a 20-turn cap): primary metrics (Future Pass@20 and Token Tax) and diagnostic metrics (Round41 Pass, Structural Burden, Turn Tax) across 10 builder models and the shared clean reference ref41."
+      },
+      "entries": [
+        {
+          "id": "scb-fp20-hy4-flash",
+          "method": "Codex 0.172.0 Builder",
+          "model": "Hy4-Flash",
+          "score": 74.7,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax 1.235×, Round41 30/30, Burden 1.787)",
+          "model_id": "hy4-flash",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-fp20-gpt62-sol",
+          "method": "Codex 0.172.0 Builder",
+          "model": "GPT-6.2-Sol",
+          "score": 72.0,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax 1.089×, Round41 30/30, Burden 1.216)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-fp20-minimax-m4",
+          "method": "Codex 0.172.0 Builder",
+          "model": "MiniMax-M4",
+          "score": 69.3,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax 1.393×, Round41 23/30, Burden 2.303)",
+          "model_id": "minimax-m4",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-fp20-dsv41-flash",
+          "method": "Codex 0.172.0 Builder",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 69.0,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax 1.151×, Round41 29/30, Burden 1.711)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-fp20-ernie55-flash",
+          "method": "Codex 0.172.0 Builder",
+          "model": "ERNIE-5.5-Flash-Preview",
+          "score": 67.3,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax 1.149×, Round41 29/30, Burden 1.589)",
+          "model_id": "ernie-5-5-flash-preview",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-fp20-step-5",
+          "method": "Codex 0.172.0 Builder",
+          "model": "Step-5",
+          "score": 66.0,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax 1.092×, Round41 23/30, Burden 1.460)",
+          "model_id": "step-5",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-fp20-glm53-flash",
+          "method": "Codex 0.172.0 Builder",
+          "model": "GLM-5.3-Flash",
+          "score": 62.0,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax 1.132×, Round41 28/30, Burden 1.515)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-fp20-mimo-v26-flash",
+          "method": "Codex 0.172.0 Builder",
+          "model": "MiMo-V2.6-Flash",
+          "score": 60.0,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax 1.220×, Round41 30/30, Burden 2.171)",
+          "model_id": "mimo-v2-6-flash",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-fp20-xing41-preview",
+          "method": "Codex 0.172.0 Builder",
+          "model": "Xing4.1-Preview",
+          "score": 57.3,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax 1.218×, Round41 28/30, Burden 1.755)",
+          "model_id": "xing4-1-preview",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-fp20-qwen38-flash",
+          "method": "Codex 0.172.0 Builder",
+          "model": "Qwen3.8-Flash",
+          "score": 50.3,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax 1.950×, Round41 27/30, Burden 2.800)",
+          "model_id": "qwen3-8-flash",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-token-tax",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 相对 ref41 维护词元税 Token Tax (×，越低越好)",
+        "en": "Table 2 Secondary · Paired Maintenance Token Tax vs ref41 (×, lower is better)"
+      },
+      "task": "Ratio of total maintainer input+output tokens on built repositories versus clean ref41 over paired successful maintenance edits.",
+      "split": "Paired successful maintenance trials (ref41 = 1.000×)",
+      "protocol_version": "arXiv:2612.25624v1 · Table 2 (Token Tax)",
+      "metric": {
+        "id": "token-tax-ratio",
+        "family": "efficiency",
+        "label": "Token Tax (×)",
+        "unit": "×",
+        "direction": "lower",
+        "range": [
+          0,
+          10
+        ]
+      },
+      "entries": [
+        {
+          "id": "scb-tt-gpt62-sol",
+          "method": "Codex 0.172.0 Builder",
+          "model": "GPT-6.2-Sol",
+          "score": 1.089,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-tt-step-5",
+          "method": "Codex 0.172.0 Builder",
+          "model": "Step-5",
+          "score": 1.092,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax)",
+          "model_id": "step-5",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-tt-glm53-flash",
+          "method": "Codex 0.172.0 Builder",
+          "model": "GLM-5.3-Flash",
+          "score": 1.132,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-tt-ernie55-flash",
+          "method": "Codex 0.172.0 Builder",
+          "model": "ERNIE-5.5-Flash-Preview",
+          "score": 1.149,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax)",
+          "model_id": "ernie-5-5-flash-preview",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-tt-dsv41-flash",
+          "method": "Codex 0.172.0 Builder",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 1.151,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-tt-xing41-preview",
+          "method": "Codex 0.172.0 Builder",
+          "model": "Xing4.1-Preview",
+          "score": 1.218,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax)",
+          "model_id": "xing4-1-preview",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-tt-mimo-v26-flash",
+          "method": "Codex 0.172.0 Builder",
+          "model": "MiMo-V2.6-Flash",
+          "score": 1.22,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax)",
+          "model_id": "mimo-v2-6-flash",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-tt-hy4-flash",
+          "method": "Codex 0.172.0 Builder",
+          "model": "Hy4-Flash",
+          "score": 1.235,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax)",
+          "model_id": "hy4-flash",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-tt-minimax-m4",
+          "method": "Codex 0.172.0 Builder",
+          "model": "MiniMax-M4",
+          "score": 1.393,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax)",
+          "model_id": "minimax-m4",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "scb-tt-qwen38-flash",
+          "method": "Codex 0.172.0 Builder",
+          "model": "Qwen3.8-Flash",
+          "score": 1.95,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.25624v1",
+          "source_locator": "Table 2 (Token Tax)",
+          "model_id": "qwen3-8-flash",
+          "method_name": "Codex 0.172.0 Builder",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 {
   "benchmark_id": "bird",
   "tracking_status": "live",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "quarterly",
-  "next_sota_check_at": "2027-03-14",
+  "next_sota_check_at": "2027-03-21",
   "sota_check_override": "quarterly",
   "tracks": [
     {
@@ -16,7 +16,7 @@
       },
       "task": "Database-grounded text-to-SQL",
       "split": "official BIRD test leaderboard",
-      "protocol_version": "overall-oracle-knowledge-snapshot-2026-12-04",
+      "protocol_version": "overall-oracle-knowledge-snapshot-2026-12-21",
       "metric": {
         "id": "execution-accuracy",
         "family": "accuracy",
@@ -33,6 +33,17 @@
         }
       },
       "entries": [
+        {
+          "id": "siriusai-sql-2026-12",
+          "method": "SiriusAI-SQL",
+          "score": 83.62,
+          "date": "2026-12-09",
+          "source": "https://bird-bench.github.io/",
+          "note": "Updated Tencent Data Computing Platform Department official test submission (Dev EX 79.53%, size UNK, Oracle Knowledge).",
+          "model_id": null,
+          "method_name": "SiriusAI-SQL",
+          "source_kind": "official-leaderboard"
+        },
         {
           "id": "askdata-2026",
           "method": "AskData",
@@ -167,6 +178,17 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "srj-sql",
+          "method": "SRJ-SQL",
+          "score": 78.14,
+          "date": "2026-12-06",
+          "source": "https://bird-bench.github.io/",
+          "note": "AIC-Lab (Chungbuk National University) official test submission (Dev EX 84.09%, size UNK, Oracle Knowledge).",
+          "model_id": null,
+          "method_name": "SRJ-SQL",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "datagallery-text2sql-4b",
           "method": "DataGallery-Text2SQL-4B",
           "score": 77.36,
@@ -252,7 +274,7 @@
       },
       "task": "Efficient database-grounded text-to-SQL",
       "split": "official BIRD test leaderboard",
-      "protocol_version": "overall-oracle-knowledge-rves-snapshot-2026-12-04",
+      "protocol_version": "overall-oracle-knowledge-rves-snapshot-2026-12-21",
       "metric": {
         "id": "r-ves",
         "family": "efficiency-adjusted-accuracy",
@@ -287,6 +309,17 @@
           "source": "https://bird-bench.github.io/",
           "model_id": null,
           "method_name": "AskData",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "siriusai-sql-2026-12",
+          "method": "SiriusAI-SQL",
+          "score": 77.65,
+          "date": "2026-12-09",
+          "source": "https://bird-bench.github.io/",
+          "note": "Updated Tencent Data Computing Platform Department official R-VES test submission (size UNK, Oracle Knowledge).",
+          "model_id": null,
+          "method_name": "SiriusAI-SQL",
           "source_kind": "official-leaderboard"
         },
         {
@@ -522,7 +555,7 @@
       },
       "task": "Multi-dialect text-to-SQL across SQLite, MySQL, and PostgreSQL",
       "split": "official BIRD Mini-Dev 2026 leaderboard",
-      "protocol_version": "mini-dev-2026-current-snapshot-2026-12-03",
+      "protocol_version": "mini-dev-2026-current-snapshot-2026-12-21",
       "metric": {
         "id": "execution-accuracy",
         "family": "accuracy",
@@ -539,6 +572,52 @@
         }
       },
       "entries": [
+        {
+          "id": "one-agent-three-dbs-opus55",
+          "method": "One agent, three databases + Claude Opus 5.5",
+          "model": "Claude Opus 5.5",
+          "score": 92.6,
+          "date": "2026-12-08",
+          "source": "https://bird-bench.github.io/",
+          "note": "Ashish Sinha (Independent) official Mini-Dev 2026 submission (SQLite 94.20%, MySQL 90.00%, PostgreSQL 93.60%).",
+          "model_id": "claude-opus-5-5",
+          "method_name": "One agent, three databases",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "dataloom-gpt61sol",
+          "method": "DataLoom + GPT-6.1 Sol",
+          "model": "GPT-6.1 Sol",
+          "score": 91.6,
+          "date": "2026-12-17",
+          "source": "https://bird-bench.github.io/",
+          "note": "Alibaba Cloud + Zhejiang University official Mini-Dev 2026 submission (SQLite 93.80%, MySQL 89.00%, PostgreSQL 92.00%).",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "DataLoom",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "originone-lumen-4-0",
+          "method": "OriginOne Lumen 4.0 (GLM-5.4 + DeepSeek-V4.1-Flash)",
+          "score": 91.0,
+          "date": "2026-12-16",
+          "source": "https://bird-bench.github.io/",
+          "note": "OriginOne AI official Mini-Dev 2026 submission (SQLite 93.60%, MySQL 87.40%, PostgreSQL 92.00%).",
+          "model_id": null,
+          "method_name": "OriginOne Lumen 4.0 (GLM-5.4 + DeepSeek-V4.1-Flash)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "yarnit-cord-v1",
+          "method": "Yarnit CORD (v1)",
+          "score": 90.93,
+          "date": "2026-12-09",
+          "source": "https://bird-bench.github.io/",
+          "note": "Yarnit official Mini-Dev 2026 submission (SQLite 93.20%, MySQL 87.20%, PostgreSQL 92.40%).",
+          "model_id": null,
+          "method_name": "Yarnit CORD (v1)",
+          "source_kind": "official-leaderboard"
+        },
         {
           "id": "exec-repair-opus55",
           "method": "Execution-guided repair + Claude Opus 5.5",

@@ -1,10 +1,10 @@
 {
   "benchmark_id": "search-engine-bench",
   "tracking_status": "live",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-28",
+  "next_sota_check_at": "2027-01-04",
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "提取自 Search-Engine Bench 原文表 1 及官方实时榜单 search-engine-bench.github.io/leaderboard/（arXiv:2612.16984v1，47 项容器化搜索系统构建与优化任务：31 项核心检索管线、8 项模型训练、8 项 RAG 系统；24 CPU + 23 单卡 A100-40GB，1–6 小时开发预算，私有保留查询 + 延迟/内存/合规门控）。主轨道记录 14 套配置（全部最高推理努力，单次 Score@1）的 0–100 宏平均得分。",

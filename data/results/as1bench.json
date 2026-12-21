@@ -1,0 +1,443 @@
+{
+  "benchmark_id": "as1bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 AS1Bench 原文表 2、表 3 与表 14（15,696 条跨 8 大智能体生命周期域样本、80 项任务、18 款专用决策模型与 5 款通用大模型无思维链直接裁判基线）。主轨道记录全集样本加权准确率 All（%，越高越好），辅助轨道单独记录 4,287 条 Agent-Native 真实智能体轨迹子集准确率（%）。",
+    "en": "Extracted verbatim from AS1Bench Tables 2, 3, and 14 (15,696 items across 8 agent-lifecycle domains, 80 tasks, 18 dedicated decision models and 5 direct no-CoT general LLM-judge baselines). Primary track records item-weighted All accuracy (%, higher is better); secondary track records Agent-Native accuracy on the 4,287 trajectory-native items (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-all-item-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · 15,696 项全集准确率 All (%)",
+        "en": "Table 2 Primary · 15,696-Item All Accuracy (%)"
+      },
+      "task": "Make direct typed Choice, Noul, and Score decisions across 8 agent-lifecycle domains (Memory, Relevance, Skill, Rules, Safety, Trace scoring, Rubrics, Response quality) without chain-of-thought generation.",
+      "split": "Full 15,696 items across 80 tasks (4,287 Agent-Native + 11,409 Adapted; Table 2)",
+      "protocol_version": "arXiv:2612.22634v1 · Table 2 (direct typed no-CoT output, 15,696 items)",
+      "metric": {
+        "id": "as1bench-all-accuracy",
+        "family": "accuracy",
+        "label": "All Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2、表 3 与表 14：AS1Bench 全集（15,696 条样本、80 项任务、8 大智能体生命周期域）上 18 款专用决策模型与 5 款通用大模型直接裁判基线（no-CoT）的总准确率 All（%）、8 域宏平均 Macro（%）、核心域准确率及智能体原生（Agent-Native，4,287 条）与适配子集（Adapted，11,409 条）准确率（%）。",
+        "en": "Tables 2, 3, and 14: Accuracy (%) across all 15,696 AS1Bench items (80 tasks, 8 lifecycle domains) for all 18 dedicated decision models and 5 direct (no-CoT) general LLM-judge baselines, reporting item-weighted All accuracy, 8-domain Macro average, key domain scores, and Agent-Native (4,287 items) vs. Adapted (11,409 items) splits."
+      },
+      "entries": [
+        {
+          "id": "as1-all-piccolo-27b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "Piccolo-27B",
+          "score": 76.2,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 76.2%, Macro 77.4%, Agent-Native 62.6%, Adapted 81.3%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-wemm-jev",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "WeMM-JEV",
+          "score": 75.6,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 75.6%, Macro 77.6%, Agent-Native 58.5%, Adapted 82.1%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-autotrust-decider-pro-27b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "AutoTrust-Decider-Pro-27B",
+          "score": 72.6,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 72.6%, Macro 73.8%, Agent-Native 52.4%, Adapted 80.2%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-jev-1-13-0",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "Jev-1.13.0",
+          "score": 71.6,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 71.6%, Macro 74.8%, Agent-Native 50.4%, Adapted 79.6%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-qwen3-5-27b",
+          "method": "General LLM-Judge baseline (direct no-CoT)",
+          "model": "Qwen3.5-27B",
+          "score": 70.2,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 14 (All 70.2%, Macro 74.7%, Agent-Native 49.1%, Adapted 78.1%)",
+          "model_id": "qwen3-5-27b",
+          "method_name": "General LLM-Judge baseline (direct no-CoT)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-piccolo-9b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "Piccolo-9B",
+          "score": 68.3,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 68.3%, Macro 72.0%, Agent-Native 51.9%, Adapted 74.5%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-jev-omni",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "Jev-Omni",
+          "score": 67.9,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 67.9%, Macro 70.4%, Agent-Native 52.1%, Adapted 73.8%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-deepseek-v3-1-terminus",
+          "method": "General LLM-Judge baseline (direct no-CoT)",
+          "model": "DeepSeek-V3.1-Terminus",
+          "score": 67.1,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 14 (All 67.1%, Macro 70.6%, Agent-Native 57.5%, Adapted 70.7%)",
+          "model_id": "deepseek-v3-1",
+          "method_name": "General LLM-Judge baseline (direct no-CoT)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-piccolo-4b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "Piccolo-4B",
+          "score": 65.9,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 65.9%, Macro 70.0%, Agent-Native 49.4%, Adapted 72.1%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-autotrust-decider-pro-35b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "AutoTrust-Decider-Pro-35B",
+          "score": 65.9,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 65.9%, Macro 69.1%, Agent-Native 43.5%, Adapted 74.3%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-intern-decision-4b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "Intern-Decision-4B",
+          "score": 64.7,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 64.7%, Macro 66.9%, Agent-Native 59.1%, Adapted 66.9%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-jevify-4b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "jevify-4b",
+          "score": 64.3,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 64.3%, Macro 67.8%, Agent-Native 56.3%, Adapted 67.3%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-imajev-4b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "imajev-4b",
+          "score": 62.1,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 62.1%, Macro 67.7%, Agent-Native 44.8%, Adapted 68.5%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-qwen3-5-9b",
+          "method": "General LLM-Judge baseline (direct no-CoT)",
+          "model": "Qwen3.5-9B",
+          "score": 60.3,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 14 (All 60.3%, Macro 66.3%, Agent-Native 41.8%, Adapted 67.3%)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "General LLM-Judge baseline (direct no-CoT)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-qwen3-5-4b",
+          "method": "General LLM-Judge baseline (direct no-CoT)",
+          "model": "Qwen3.5-4B",
+          "score": 58.4,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 14 (All 58.4%, Macro 62.6%, Agent-Native 42.7%, Adapted 64.3%)",
+          "model_id": "qwen3-5-4b",
+          "method_name": "General LLM-Judge baseline (direct no-CoT)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-plumb-4b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "plumb-4b",
+          "score": 58.1,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 58.1%, Macro 62.1%, Agent-Native 42.5%, Adapted 63.9%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-decider-4b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "decider-4b",
+          "score": 58.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 58.0%, Macro 65.1%, Agent-Native 43.2%, Adapted 63.5%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-open-jev-2b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "Open-Jev-2B",
+          "score": 57.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 57.5%, Macro 59.3%, Agent-Native 55.7%, Adapted 58.3%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-jevk5",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "JevK5",
+          "score": 57.4,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 57.4%, Macro 62.6%, Agent-Native 39.4%, Adapted 64.2%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-qwen3-5-2b",
+          "method": "General LLM-Judge baseline (direct no-CoT)",
+          "model": "Qwen3.5-2B",
+          "score": 49.2,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 14 (All 49.2%, Macro 49.8%, Agent-Native 35.1%, Adapted 54.5%)",
+          "model_id": "qwen3-5-2b",
+          "method_name": "General LLM-Judge baseline (direct no-CoT)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-laya-421m",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "Laya-421M",
+          "score": 48.8,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 48.8%, Macro 46.2%, Agent-Native 44.5%, Adapted 50.5%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-valen-preview",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "Valen-Preview",
+          "score": 47.4,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 47.4%, Macro 43.2%, Agent-Native 47.7%, Adapted 47.3%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-all-bosun-0-6b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "Bosun-0.6B",
+          "score": 44.3,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 2 & Table 3 (All 44.3%, Macro 45.1%, Agent-Native 31.9%, Adapted 48.9%)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-agent-native-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "表 3/表 14 辅轨 · 4,287 条 Agent-Native 原生子集准确率 (%)",
+        "en": "Table 3/14 Secondary · 4,287 Agent-Native Items Accuracy (%)"
+      },
+      "task": "Decision accuracy restricted to the 4,287 trajectory-native agent decision items (excluding adapted upstream datasets).",
+      "split": "4,287 Agent-Native items (Table 3 & Table 14)",
+      "protocol_version": "arXiv:2612.22634v1 · Table 3 & Table 14 (Agent-Native subset, direct no-CoT)",
+      "metric": {
+        "id": "as1bench-agent-native-accuracy",
+        "family": "accuracy",
+        "label": "Agent-Native Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3 与表 14 披露的 4,287 条真实智能体原生轨迹决策项准确率（%，越高越好）。",
+        "en": "Accuracy (%) on the 4,287 trajectory-native agent decision items reported in Tables 3 and 14 (higher is better)."
+      },
+      "entries": [
+        {
+          "id": "as1-an-piccolo-27b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "Piccolo-27B",
+          "score": 62.6,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 3 (Agent-Native 62.6%, Delta -18.7pp vs Adapted)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-an-intern-decision-4b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "Intern-Decision-4B",
+          "score": 59.1,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 3 (Agent-Native 59.1%, Delta -7.8pp vs Adapted)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-an-wemm-jev",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "WeMM-JEV",
+          "score": 58.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 3 (Agent-Native 58.5%, Delta -23.6pp vs Adapted)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-an-deepseek-v3-1-terminus",
+          "method": "General LLM-Judge baseline (direct no-CoT)",
+          "model": "DeepSeek-V3.1-Terminus",
+          "score": 57.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 14 (Agent-Native 57.5%, Delta -13.2pp vs Adapted)",
+          "model_id": "deepseek-v3-1",
+          "method_name": "General LLM-Judge baseline (direct no-CoT)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-an-jevify-4b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "jevify-4b",
+          "score": 56.3,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 3 (Agent-Native 56.3%, Delta -11.0pp vs Adapted)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-an-open-jev-2b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "Open-Jev-2B",
+          "score": 55.7,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 3 (Agent-Native 55.7%, Delta -2.6pp vs Adapted)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-an-autotrust-decider-pro-27b",
+          "method": "Dedicated Decision Model (direct typed)",
+          "model": "AutoTrust-Decider-Pro-27B",
+          "score": 52.4,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 3 (Agent-Native 52.4%, Delta -27.8pp vs Adapted)",
+          "model_id": null,
+          "method_name": "Dedicated Decision Model (direct typed)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "as1-an-qwen3-5-27b",
+          "method": "General LLM-Judge baseline (direct no-CoT)",
+          "model": "Qwen3.5-27B",
+          "score": 49.1,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22634v1",
+          "source_locator": "Table 14 (Agent-Native 49.1%, Delta -28.9pp vs Adapted)",
+          "model_id": "qwen3-5-27b",
+          "method_name": "General LLM-Judge baseline (direct no-CoT)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

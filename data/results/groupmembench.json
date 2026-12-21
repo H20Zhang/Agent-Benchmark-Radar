@@ -1,10 +1,10 @@
 {
   "benchmark_id": "groupmembench",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-03",
-  "sota_checked_at": "2026-12-03",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-20",
+  "next_sota_check_at": "2027-01-20",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -66,6 +66,71 @@
           "model_id": "gpt-5",
           "method_name": "BM25",
           "model": "GPT-5"
+        },
+        {
+          "id": "egcforest-glm-5-3",
+          "method": "EGCForest",
+          "model": "GLM-5.3",
+          "score": 57.18,
+          "date": "2026-10-14",
+          "source": "https://arxiv.org/html/2610.19836v1",
+          "source_locator": "Table 4 & Table 8",
+          "source_kind": "method-paper",
+          "conditions": "Official 745-question GroupMemBench corpus; GLM-5.3 answerer; official GPT-5 judge; 3,000-token context budget; Qwen3-Embedding-0.6B",
+          "model_id": "glm-5-3",
+          "method_name": "EGCForest"
+        },
+        {
+          "id": "egcforest-gpt-5",
+          "method": "EGCForest",
+          "model": "GPT-5",
+          "score": 55.7,
+          "date": "2026-10-14",
+          "source": "https://arxiv.org/html/2610.19836v1",
+          "source_locator": "Table 1 & Table 8",
+          "source_kind": "method-paper",
+          "conditions": "Official 745-question GroupMemBench corpus; GPT-5 answerer and GPT-5 judge; 3,000-token budget (Multi-Hop 47.25, Update 32.71, Ambiguity 40.57, Implicit 55.10, Temporal 68.52, Abstention 81.29)",
+          "model_id": "gpt-5",
+          "method_name": "EGCForest"
+        },
+        {
+          "id": "egcforest-deepseek-v4-flash",
+          "method": "EGCForest",
+          "model": "DeepSeek-V4-Flash",
+          "score": 52.35,
+          "date": "2026-10-14",
+          "source": "https://arxiv.org/html/2610.19836v1",
+          "source_locator": "Table 4 & Table 8",
+          "source_kind": "method-paper",
+          "conditions": "Official 745-question GroupMemBench corpus; DeepSeek-V4-Flash answerer; official GPT-5 judge; 3,000-token context budget",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "EGCForest"
+        },
+        {
+          "id": "egcforest-qwen3-5-35b-a3b",
+          "method": "EGCForest",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 47.52,
+          "date": "2026-10-14",
+          "source": "https://arxiv.org/html/2610.19836v1",
+          "source_locator": "Table 4 & Table 8",
+          "source_kind": "method-paper",
+          "conditions": "Official 745-question GroupMemBench corpus; Qwen3.5-35B-A3B answerer; official GPT-5 judge; 3,000-token context budget",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "EGCForest"
+        },
+        {
+          "id": "egcforest-bm25-gpt-5",
+          "method": "BM25 (EGCForest eval)",
+          "model": "GPT-5",
+          "score": 47.11,
+          "date": "2026-10-14",
+          "source": "https://arxiv.org/html/2610.19836v1",
+          "source_locator": "Table 1 & Table 8",
+          "source_kind": "method-paper",
+          "conditions": "Official 745-question GroupMemBench corpus; GPT-5 answerer and GPT-5 judge; EGCForest baseline reproduction",
+          "model_id": "gpt-5",
+          "method_name": "BM25 (EGCForest eval)"
         }
       ]
     },
@@ -124,6 +189,19 @@
           "model_id": "gpt-5",
           "method_name": "Hindsight",
           "model": "GPT-5"
+        },
+        {
+          "id": "egcforest-update",
+          "method": "EGCForest",
+          "model": "GPT-5",
+          "score": 32.71,
+          "date": "2026-10-14",
+          "source": "https://arxiv.org/html/2610.19836v1",
+          "source_locator": "Table 1 & Table 8",
+          "source_kind": "method-paper",
+          "conditions": "Official 745-Q GroupMemBench (107 Knowledge Update items); GPT-5 answerer and GPT-5 judge; 3,000-token budget",
+          "model_id": "gpt-5",
+          "method_name": "EGCForest"
         }
       ]
     },
@@ -169,6 +247,231 @@
           "model_id": "gpt-5",
           "method_name": "Hindsight",
           "model": "GPT-5"
+        },
+        {
+          "id": "egcforest-amb",
+          "method": "EGCForest",
+          "model": "GPT-5",
+          "score": 40.57,
+          "date": "2026-10-14",
+          "source": "https://arxiv.org/html/2610.19836v1",
+          "source_locator": "Table 1 & Table 8",
+          "source_kind": "method-paper",
+          "conditions": "Official 745-Q GroupMemBench (106 Term Ambiguity items); GPT-5 answerer and GPT-5 judge; 3,000-token budget",
+          "model_id": "gpt-5",
+          "method_name": "EGCForest"
+        }
+      ]
+    },
+    {
+      "track_id": "t-mem-self-judged-745",
+      "primary": false,
+      "label": {
+        "zh": "辅轨 · T-Mem 论文 745 题全集（GPT-5.5 / DeepSeek-V4-Flash 自判口径）",
+        "en": "Secondary · T-Mem paper full 745-Q set (GPT-5.5 / DeepSeek-V4-Flash self-judged)"
+      },
+      "task": "Evaluates memory in multi-party conversations over the official 745-question GroupMemBench corpus with non-GPT-5 self-judge backbones.",
+      "split": "Full 745 questions across 4 domains (Table 1; 8,192-token context cap; answerer also serves as judge)",
+      "protocol_version": "arXiv:2610.12874v1 · Table 1 (self-judged GPT-5.5 / DeepSeek-V4-Flash)",
+      "metric": {
+        "id": "overall-accuracy-self-judged",
+        "family": "accuracy",
+        "label": "Overall accuracy (self-judged, %)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "使用相同 745 题官方语料，但以回答模型（GPT-5.5 或 DeepSeek-V4-Flash）同时担任裁判模型且上下文上限为 8,192 token，与原论文 GPT-5 裁判主轨口径不同，单列辅轨记录。",
+        "en": "Evaluated on the full 745-question GroupMemBench corpus under an 8,192-token context cap where the answerer (GPT-5.5 or DeepSeek-V4-Flash) also serves as judge; kept separate from the primary GPT-5-judged track."
+      },
+      "entries": [
+        {
+          "id": "tmem-gpt-5-5",
+          "method": "T-Mem",
+          "model": "GPT-5.5",
+          "score": 63.09,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.12874v1",
+          "source_locator": "Table 1",
+          "source_kind": "method-paper",
+          "conditions": "745 questions; GPT-5.5 (medium reasoning) answerer & judge; 8,192-token cap (Multi-hop 70.88, Update 39.25, Temporal 67.28, Ambiguity 55.66, Implicit 67.35, Abstention 70.50)",
+          "model_id": "gpt-5-5",
+          "method_name": "T-Mem"
+        },
+        {
+          "id": "tmem-deepseek-v4-flash",
+          "method": "T-Mem",
+          "model": "DeepSeek-V4-Flash",
+          "score": 62.68,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.12874v1",
+          "source_locator": "Table 1",
+          "source_kind": "method-paper",
+          "conditions": "745 questions; DeepSeek-V4-Flash (thinking) answerer & judge; 8,192-token cap",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "T-Mem"
+        },
+        {
+          "id": "tmem-hipporag2-deepseek-v4-flash",
+          "method": "HippoRAG2",
+          "model": "DeepSeek-V4-Flash",
+          "score": 54.63,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.12874v1",
+          "source_locator": "Table 1",
+          "source_kind": "method-paper",
+          "conditions": "745 questions; DeepSeek-V4-Flash answerer & judge; top-36 / 8,192-token cap",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "HippoRAG2"
+        },
+        {
+          "id": "tmem-hipporag2-gpt-5-5",
+          "method": "HippoRAG2",
+          "model": "GPT-5.5",
+          "score": 54.5,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.12874v1",
+          "source_locator": "Table 1",
+          "source_kind": "method-paper",
+          "conditions": "745 questions; GPT-5.5 answerer & judge; top-36 / 8,192-token cap",
+          "model_id": "gpt-5-5",
+          "method_name": "HippoRAG2"
+        },
+        {
+          "id": "tmem-hindsight-gpt-5-5",
+          "method": "Hindsight",
+          "model": "GPT-5.5",
+          "score": 51.68,
+          "date": "2026-10-09",
+          "source": "https://arxiv.org/html/2610.12874v1",
+          "source_locator": "Table 1",
+          "source_kind": "method-paper",
+          "conditions": "745 questions; GPT-5.5 answerer & judge; 8,192-token cap",
+          "model_id": "gpt-5-5",
+          "method_name": "Hindsight"
+        }
+      ]
+    },
+    {
+      "track_id": "evogroup-official-scripts-745",
+      "primary": false,
+      "label": {
+        "zh": "辅轨 · EvoGroup 论文交互式 Harness 评测（官方脚本 745 题，裁判未单列）",
+        "en": "Secondary · EvoGroup paper interactive-harness transfer (official 745-Q scripts; judge unpinned)"
+      },
+      "task": "Zero-shot transfer of interactive group-chat agent harnesses (EvoGroup, Codex, Claude Code) on GroupMemBench.",
+      "split": "Full 745 questions (Appendix Table 4; interactive multi-turn harness access to shared corpus)",
+      "protocol_version": "arXiv:2611.03868v1 · Appendix Table 4 (official scripts Pass@1)",
+      "metric": {
+        "id": "pass-at-1-official-scripts",
+        "family": "accuracy",
+        "label": "Pass@1 (official scripts, %)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "EvoGroup 论文附录表 4 使用官方脚本评估交互式代理框架（Codex、Claude Code、EvoGroup），因交互式检索范式与主轨单轮记忆检索不同且论文未显式固定裁判版本，单列辅轨保存。",
+        "en": "EvoGroup Appendix Table 4 evaluates interactive agent harnesses (Codex, Claude Code, EvoGroup) via official scripts; kept separate from the primary single-shot memory-retrieval track because interactive multi-turn tool access differs and judge model version is not explicitly printed."
+      },
+      "entries": [
+        {
+          "id": "evogroup-codex-deepseek-v4-flash",
+          "method": "Codex",
+          "model": "DeepSeek-V4-Flash",
+          "score": 76.51,
+          "date": "2026-11-02",
+          "source": "https://arxiv.org/html/2611.03868v1",
+          "source_locator": "Appendix Table 4",
+          "source_kind": "method-paper",
+          "conditions": "Interactive human-designed harness; official scripts Pass@1",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Codex"
+        },
+        {
+          "id": "evogroup-h0-deepseek-v4-flash",
+          "method": "EvoGroup (H0)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 74.09,
+          "date": "2026-11-02",
+          "source": "https://arxiv.org/html/2611.03868v1",
+          "source_locator": "Appendix Table 4",
+          "source_kind": "method-paper",
+          "conditions": "Base EvoGroup harness transferred to GroupMemBench; official scripts Pass@1",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "EvoGroup (H0)"
+        },
+        {
+          "id": "evogroup-hstar-deepseek-v4-flash",
+          "method": "EvoGroup (H*)",
+          "model": "DeepSeek-V4-Flash",
+          "score": 71.14,
+          "date": "2026-11-02",
+          "source": "https://arxiv.org/html/2611.03868v1",
+          "source_locator": "Appendix Table 4",
+          "source_kind": "method-paper",
+          "conditions": "EverMemBench-evolved frozen harness transferred to GroupMemBench; official scripts Pass@1",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "EvoGroup (H*)"
+        },
+        {
+          "id": "evogroup-claudecode-deepseek-v4-flash",
+          "method": "Claude Code",
+          "model": "DeepSeek-V4-Flash",
+          "score": 66.98,
+          "date": "2026-11-02",
+          "source": "https://arxiv.org/html/2611.03868v1",
+          "source_locator": "Appendix Table 4",
+          "source_kind": "method-paper",
+          "conditions": "Interactive human-designed harness; official scripts Pass@1",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "evogroup-hstar-gpt-5-5",
+          "method": "EvoGroup (H*)",
+          "model": "GPT-5.5",
+          "score": 63.89,
+          "date": "2026-11-02",
+          "source": "https://arxiv.org/html/2611.03868v1",
+          "source_locator": "Appendix Table 4",
+          "source_kind": "method-paper",
+          "conditions": "EverMemBench-evolved frozen harness transferred to GroupMemBench; GPT-5.5 non-thinking; official scripts Pass@1",
+          "model_id": "gpt-5-5",
+          "method_name": "EvoGroup (H*)"
+        },
+        {
+          "id": "evogroup-h0-gpt-5-5",
+          "method": "EvoGroup (H0)",
+          "model": "GPT-5.5",
+          "score": 61.88,
+          "date": "2026-11-02",
+          "source": "https://arxiv.org/html/2611.03868v1",
+          "source_locator": "Appendix Table 4",
+          "source_kind": "method-paper",
+          "conditions": "Base EvoGroup harness; GPT-5.5 non-thinking; official scripts Pass@1",
+          "model_id": "gpt-5-5",
+          "method_name": "EvoGroup (H0)"
+        },
+        {
+          "id": "evogroup-codex-gpt-5-5",
+          "method": "Codex",
+          "model": "GPT-5.5",
+          "score": 55.43,
+          "date": "2026-11-02",
+          "source": "https://arxiv.org/html/2611.03868v1",
+          "source_locator": "Appendix Table 4",
+          "source_kind": "method-paper",
+          "conditions": "Interactive human-designed harness; GPT-5.5 non-thinking; official scripts Pass@1",
+          "model_id": "gpt-5-5",
+          "method_name": "Codex"
         }
       ]
     }

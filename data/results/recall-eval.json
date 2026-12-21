@@ -1,10 +1,10 @@
 {
   "benchmark_id": "recall-eval",
   "tracking_status": "live",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-28",
+  "next_sota_check_at": "2027-01-04",
   "extraction_source": "official-protocol",
   "comparability_notes": {
     "zh": "提取自 huggingface/recall-eval 固定提交 dde312766314aa0e9b52a0066cad8b7bb8a21533 官方 README（2026-12-10 改写 10 道引句泄漏题后重算）：主轨记录 6 个真实编程轨迹集合的均值 MRR（pool=30, top-8 命中），辅轨记录核心 240 题英文代理开发日志 funes-memory MRR。",
@@ -114,6 +114,71 @@
           "model_id": null,
           "method_name": "BM25",
           "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-mrr-bm25-bge-small-rrf-bge-v2-m3",
+          "method": "BM25 + bge-small-en-v1.5 (RRF) + bge-reranker-v2-m3",
+          "model": "bge-small-en-v1.5 + bge-reranker-v2-m3",
+          "score": 0.538,
+          "date": "2026-12-17",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/discussions/6",
+          "source_locator": "Discussion #6 (All 6 sets, fused + reranked; HF Job bucket 6b240a880b2303e8158fc70f)",
+          "conditions": "dataset@c64a365, pool=30 RRF + bge-reranker-v2-m3; funes 0.420, sharegpt EN 0.629, ZH 0.621, swe-chat ZH 0.445, PT 0.638, pi 0.478; 516/676 found@8",
+          "model_id": null,
+          "method_name": "BM25 + bge-small-en-v1.5 (RRF) + bge-reranker-v2-m3",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-mrr-bm25-qwen3-emb-rrf-bge-v2-m3",
+          "method": "BM25 + Qwen3-Embedding-0.6B (RRF) + bge-reranker-v2-m3",
+          "model": "Qwen3-Embedding-0.6B + bge-reranker-v2-m3",
+          "score": 0.535,
+          "date": "2026-12-17",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/discussions/6",
+          "source_locator": "Discussion #6 (All 6 sets, fused + reranked; HF Job bucket 6b240a880b2303e8158fc70f)",
+          "conditions": "dataset@c64a365, pool=30 RRF + bge-reranker-v2-m3; funes 0.400, sharegpt EN 0.624, ZH 0.629, swe-chat ZH 0.445, PT 0.647, pi 0.465; 515/676 found@8",
+          "model_id": null,
+          "method_name": "BM25 + Qwen3-Embedding-0.6B (RRF) + bge-reranker-v2-m3",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-mrr-bm25-minilm-rrf-bge-v2-m3",
+          "method": "BM25 + all-MiniLM-L6-v2 (RRF) + bge-reranker-v2-m3",
+          "model": "all-MiniLM-L6-v2 + bge-reranker-v2-m3",
+          "score": 0.526,
+          "date": "2026-12-17",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/discussions/6",
+          "source_locator": "Discussion #6 (All 6 sets, fused + reranked; HF Job bucket 6b240a880b2303e8158fc70f)",
+          "conditions": "dataset@c64a365, pool=30 RRF + bge-reranker-v2-m3; funes 0.408, sharegpt EN 0.629, ZH 0.609, swe-chat ZH 0.424, PT 0.593, pi 0.491; 505/676 found@8",
+          "model_id": null,
+          "method_name": "BM25 + all-MiniLM-L6-v2 (RRF) + bge-reranker-v2-m3",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-mrr-bm25-bge-m3-rrf-bge-v2-m3",
+          "method": "BM25 + bge-m3 (RRF) + bge-reranker-v2-m3",
+          "model": "bge-m3 + bge-reranker-v2-m3",
+          "score": 0.525,
+          "date": "2026-12-17",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/discussions/6",
+          "source_locator": "Discussion #6 (All 6 sets, fused + reranked; HF Job bucket 6b240a880b2303e8158fc70f)",
+          "conditions": "dataset@c64a365, pool=30 RRF + bge-reranker-v2-m3; funes 0.414, sharegpt EN 0.623, ZH 0.624, swe-chat ZH 0.448, PT 0.587, pi 0.456; 514/676 found@8",
+          "model_id": null,
+          "method_name": "BM25 + bge-m3 (RRF) + bge-reranker-v2-m3",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-mrr-ettin-400m",
+          "method": "BM25 + ettin-reranker-400m-v1",
+          "model": "ettin-reranker-400m-v1",
+          "score": 0.511,
+          "date": "2026-12-17",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/discussions/5",
+          "source_locator": "Discussion #5 (Ettin rerankers 17M-400M; HF Job bucket 6b23a0a50b2303e8158ea60c)",
+          "conditions": "dataset@277337e, pool=30; funes 0.410, sharegpt EN 0.610, ZH 0.533, swe-chat ZH 0.378, PT 0.626, pi 0.511; 510/676 found@8",
+          "model_id": null,
+          "method_name": "BM25 + ettin-reranker-400m-v1",
+          "source_kind": "official-leaderboard"
         }
       ]
     },
@@ -219,6 +284,45 @@
           "conditions": "112/240 found@8",
           "model_id": null,
           "method_name": "BM25",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-fm-bm25-bge-small-rrf-bge-v2-m3",
+          "method": "BM25 + bge-small-en-v1.5 (RRF) + bge-reranker-v2-m3",
+          "model": "bge-small-en-v1.5 + bge-reranker-v2-m3",
+          "score": 0.42,
+          "date": "2026-12-17",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/discussions/6",
+          "source_locator": "Discussion #6 (funes-memory, fused + reranked)",
+          "conditions": "149/240 found@8; dataset@c64a365",
+          "model_id": null,
+          "method_name": "BM25 + bge-small-en-v1.5 (RRF) + bge-reranker-v2-m3",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-fm-bm25-bge-m3-rrf-bge-v2-m3",
+          "method": "BM25 + bge-m3 (RRF) + bge-reranker-v2-m3",
+          "model": "bge-m3 + bge-reranker-v2-m3",
+          "score": 0.414,
+          "date": "2026-12-17",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/discussions/6",
+          "source_locator": "Discussion #6 (funes-memory, fused + reranked)",
+          "conditions": "147/240 found@8; dataset@c64a365",
+          "model_id": null,
+          "method_name": "BM25 + bge-m3 (RRF) + bge-reranker-v2-m3",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "re-fm-ettin-400m",
+          "method": "BM25 + ettin-reranker-400m-v1",
+          "model": "ettin-reranker-400m-v1",
+          "score": 0.41,
+          "date": "2026-12-17",
+          "source": "https://huggingface.co/datasets/huggingface/recall-eval/discussions/5",
+          "source_locator": "Discussion #5 (funes-memory, Ettin 400M)",
+          "conditions": "142/240 found@8; dataset@277337e",
+          "model_id": null,
+          "method_name": "BM25 + ettin-reranker-400m-v1",
           "source_kind": "official-leaderboard"
         }
       ]

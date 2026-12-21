@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-12-08` |
 | **核心考察** | 面向五种语言 150 项多组件软件库从零构建任务，仅提供 EARS 行为规格与空工作区，通过 16,597 个仅调用公开接口的隐藏测试按 1,962 项能力计算功能完成率（FCR），并引入偏离上游规则的防记忆化机制。 |
 | **评测维度** | `代码生成与算法` · `仓库级工程与特性` · `多语言代码工程` · `测试生成与验证` · `架构重构与审查` · `代码与研究仓库` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.13254v2) · [📊 结构化结果 JSON](../data/results/spec2repo.json) · [📚 引用 0](https://www.semanticscholar.org/paper/4124ce2c4e62555e1b507d9140f084213e97b1c6) |
-| **相关评测** | [NL2Repo-Pro](nl2repo-pro.md) · [NL2FullStack](nl2fullstack.md) · [SWE Refactor Bench](swe-refactor-bench.md) · [E2E-SWE](e2e-swe.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.13254v2) · [📊 结构化结果 JSON](../data/results/spec2repo.json) · [📚 引用 0](https://openalex.org/W7249997495) |
+| **相关评测** | [SpaghettiCodeBench](spaghetticodebench.md) · [SWE-OpenHarmony](swe-openharmony.md) · [NL2Repo-Pro](nl2repo-pro.md) · [NL2FullStack](nl2fullstack.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

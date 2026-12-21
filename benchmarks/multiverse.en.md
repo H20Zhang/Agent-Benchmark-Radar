@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-11-27` |
 | **Core Focus** | Evaluates cross-service tool-use delegation across 35 simulated real-world services (809 nested tools) and 796 tasks (396 validation, 400 hidden test) spanning single-turn, behavioral-steering, and reticent multi-turn clarification under five agent harnesses (Bare, Hermes, OpenCode, OpenHands, OpenClaw). |
 | **Evaluation Facets** | `Function and API calling` · `MCP and multi-tool orchestration` · `Policy and rule compliance` · `Multi-turn user collaboration` · `Multi-step API composition` · `Conversation and long histories` · `Databases and tables` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.37957v1) · [🌐 Project](https://multiverse-benchmark.com/) · [📊 Results JSON](../data/results/multiverse.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/5bd65877bc930ba7e4c0020578bbfcc59c9340a6) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.37957v1) · [🌐 Project](https://multiverse-benchmark.com/) · [📊 Results JSON](../data/results/multiverse.json) · [📚 Citations: 2](https://openalex.org/W7241612053) |
 | **Related Benchmarks** | [Thinkingbox](thinkingbox.en.md) · [τ²-Bench](tau2-bench.en.md) · [ToolSandbox](toolsandbox.en.md) · [Context2Agent Bench](context2agent-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

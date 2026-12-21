@@ -28,7 +28,7 @@
   <img alt="recall-eval primary-track score comparison chart (Mean MRR (6 sets))" src="../assets/charts/recall-eval-light.svg" width="100%" />
 </picture>
 
-<sub>Mean MRR (6 sets) · 12 recorded entries · Best recorded: 0.528 (BM25 + Qwen3-Reranker-0.6B / Qwen3-Reranker-0.6B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/recall-eval.json)</sub>
+<sub>Mean MRR (6 sets) · 20 recorded entries · Best recorded: 0.538 (BM25 + bge-small-en-v1.5 (RRF) + bge-reranker-v2-m3 / bge-small-en-v1.5 + bge-reranker-v2-m3) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/recall-eval.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

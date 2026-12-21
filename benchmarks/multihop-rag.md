@@ -26,7 +26,7 @@
   <img alt="MultiHop-RAG 主轨道成绩对比图（Paper-reported Hits@10）" src="../assets/charts/multihop-rag-light.svg" width="100%" />
 </picture>
 
-<sub>Paper-reported Hits@10 · 6 条已记录结果 · 2 个骨干模型 · 已记录最佳：0.7467（voyage-02 + bge-reranker-large） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/multihop-rag.json)</sub>
+<sub>Paper-reported Hits@10 · 10 条已记录结果 · 4 个骨干模型 · 已记录最佳：0.7467（voyage-02 + bge-reranker-large） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/multihop-rag.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

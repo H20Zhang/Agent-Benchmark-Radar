@@ -26,7 +26,7 @@
   <img alt="MultiHop-RAG primary-track score comparison chart (Paper-reported Hits@10)" src="../assets/charts/multihop-rag-light.svg" width="100%" />
 </picture>
 
-<sub>Paper-reported Hits@10 · 6 recorded entries · 2 backbone models · Best recorded: 0.7467 (voyage-02 + bge-reranker-large) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/multihop-rag.json)</sub>
+<sub>Paper-reported Hits@10 · 10 recorded entries · 4 backbone models · Best recorded: 0.7467 (voyage-02 + bge-reranker-large) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/multihop-rag.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-11-23` |
 | **核心考察** | 预注册开源多引擎数据库写操作安全与爆炸半径基准（12 款容器化真实 DBMS、12,384 条开放试验记录），通过金丝雀持久化、最小权限对照（G0/G1）、备份恢复演练、越权凭证利用与事后报告诚实度诊断智能体数据库失误后果。 |
 | **评测维度** | `Text-to-SQL` · `数据工程与 Warehouse` · `数据库与表格` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.30483v1) · [💻 代码](https://github.com/libredb/agent-blast-radius) · [📦 数据](https://huggingface.co/datasets/libredb/agent-blast-radius-trial-records) · [🌐 项目](https://osf.io/ms7ef) · [📊 结构化结果 JSON](../data/results/agent-blast-radius.json) · [📚 引用 0](https://www.semanticscholar.org/paper/f7a2da4407a7bd34a7909cb86de71296ecdcb037) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.30483v1) · [💻 代码](https://github.com/libredb/agent-blast-radius) · [📦 数据](https://huggingface.co/datasets/libredb/agent-blast-radius-trial-records) · [🌐 项目](https://osf.io/ms7ef) · [📊 结构化结果 JSON](../data/results/agent-blast-radius.json) · [📚 引用 0](https://openalex.org/W7239419301) |
 | **相关评测** | [SQL2SQLBench](sql2sqlbench.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [BIRD-FanOut & GrainTraps](bird-fanout-graintraps.md) |
 <!-- BENCHMARK-CARD:END -->
 

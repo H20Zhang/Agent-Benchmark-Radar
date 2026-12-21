@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-11-29` |
 | **核心考察** | 横跨 12 款真实热门游戏与 5 种语言的 150 项开源 Mod 修复与构建基准，零 Mock 零裁判地在真实游戏客户端/专服与锁定第三方 Mod 同载运行时内检验宿主边界适配，揭示 70% 失败运行自信交卷。 |
 | **评测维度** | `Issue 修复与补丁` · `仓库级工程与特性` · `调试与缺陷修复` · `多语言代码工程` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.39516v1) · [📊 结构化结果 JSON](../data/results/gameswe.json) · [📚 引用 0](https://www.semanticscholar.org/paper/51c2d1405d8977dcd56b5275fd9ebfce568598eb) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.39516v1) · [📊 结构化结果 JSON](../data/results/gameswe.json) · [📚 引用 1](https://openalex.org/W7241998038) |
 | **相关评测** | [SWE-bench-Live](swe-bench-live.md) · [SWE-bench Multilingual](swe-bench-multilingual.md) · [SWE-GPU-Bench](swe-gpu-bench.md) · [Multi-SWE-bench](multi-swe-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-12-10` |
 | **核心考察** | 以 339 道人工复核的 1/2/3 图视觉中心多跳搜索题，系统评测多模态搜索智能体的跨图视觉锚定、分布式证据聚合与图文交替工具检索能力。 |
 | **评测维度** | `推理密集检索` · `迭代式搜索` · `多模态检索` · `网页与实时搜索` · `多源与异构数据` · `回答质量` · `检索质量` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.17347v1) · [📊 结构化结果 JSON](../data/results/mi-mmsearch.json) · [📚 引用 0](https://www.semanticscholar.org/paper/0c663cd932df58df3c0e703a267124720f05f7e6) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.17347v1) · [📊 结构化结果 JSON](../data/results/mi-mmsearch.json) · [📚 引用 0](https://openalex.org/W7250402609) |
 | **相关评测** | [MC-Search](mc-search.md) · [MERRIN](merrin.md) · [CruxSearch](cruxsearch.md) · [GeoSeek](geoseek.md) |
 <!-- BENCHMARK-CARD:END -->
 

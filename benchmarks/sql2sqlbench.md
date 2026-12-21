@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-01` |
 | **核心考察** | 基于翻译点定义语言（TPDL）覆盖六大数据库方言 920 个原子翻译点与 1,820 对多表查询的细粒度 SQL 方言翻译基准，配备三级渐进式语义等价验证流水线。 |
 | **评测维度** | `Text-to-SQL` · `数据工程与 Warehouse` · `数据库与表格` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.00785v1) · [💻 代码](https://github.com/TsinghuaDatabaseGroup/SQL2SQLBench) · [📊 结构化结果 JSON](../data/results/sql2sqlbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/fa90fb5879d28e7f8e6b93f6f1bc98c88d667941) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.00785v1) · [💻 代码](https://github.com/TsinghuaDatabaseGroup/SQL2SQLBench) · [📊 结构化结果 JSON](../data/results/sql2sqlbench.json) · [📚 引用 0](https://openalex.org/W7242085231) |
 | **相关评测** | [Agent Blast Radius](agent-blast-radius.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [WikiSQL](wikisql.md) |
 <!-- BENCHMARK-CARD:END -->
 

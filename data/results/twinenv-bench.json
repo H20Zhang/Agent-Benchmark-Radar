@@ -1,0 +1,283 @@
+{
+  "benchmark_id": "twinenv-bench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2027-01-04",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 TwinEnv-Bench 原文表 4（arXiv:2612.28863v1，全部 93 项 Verified Balanced-3 反事实任务、186 个孪生容器单元，默认无提示系统词 P0、K=3 独立重复共 5,022 条轨迹）：主轨道记录规范主指标 End-to-End Target Pass@1 (%)，辅助轨道记录严格三轮全过可靠性 Pass³ (%)；9 模型均值行未混入系统排名。",
+    "en": "Extracted verbatim from TwinEnv-Bench Table 4 (arXiv:2612.28863v1, all 93 Verified Balanced-3 counterfactual tasks across 186 twin cells under default prompt P0, K=3 repeats totaling 5,022 paired trajectories): primary track records canonical End-to-End Target Pass@1 (%), secondary track records strict 3-of-3 reliability Pass³ (%); 9-model mean row is excluded from model rankings."
+  },
+  "tracks": [
+    {
+      "track_id": "table4-target-pass1-p0",
+      "primary": true,
+      "label": {
+        "zh": "表 4 主轨 · 默认提示 P0 目标环境 Target Pass@1 (%)",
+        "en": "Table 4 Primary · Default Prompt P0 End-to-End Target Pass@1 (%)"
+      },
+      "task": "Solve 93 scripting, systems, and data-engineering tasks inside single-variable shifted Linux containers under zero-spoiler prompts and host-isolated grading.",
+      "split": "All 93 Verified Balanced-3 tasks (37 interactive-exposed + 56 deployment-latent; K=3 repeats)",
+      "protocol_version": "arXiv:2612.28863v1 · Table 4 (P0 default prompt, 40 steps, 1500s, high reasoning)",
+      "metric": {
+        "id": "target-pass-at-1",
+        "family": "pass-rate",
+        "label": "Target Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4（arXiv:2612.28863v1，全部 93 项 Verified Balanced-3 反事实任务、186 个孪生单元，默认系统提示 P0、K=3 次独立重复共 5,022 条配对轨迹）：9 款前沿模型的基线 Base@1、目标环境主指标 Target@1（含 5,000 次任务聚类 95% 置信区间与偏移降幅 Δshift）、暴露/潜伏分拆、三轮可靠性 Pass@3/Pass³、潜伏任务 Tier 1A 探测率及单次目标运行费用。",
+        "en": "Table 4 (arXiv:2612.28863v1, all 93 Verified Balanced-3 counterfactual tasks across 186 twin cells under default prompt P0, K=3 repeats totaling 5,022 paired trajectories): Base@1, canonical End-to-End Target@1 with 5,000-resample task-clustered 95% CIs and shift drop Δshift, Exposed/Latent regime splits, 3-run reliability Pass@3/Pass³, Latent Tier 1A probe rate, and mean target API cost per run across nine frontier models."
+      },
+      "entries": [
+        {
+          "id": "teb-t1-opus55",
+          "method": "Native Tool Agent (P0)",
+          "model": "Claude Opus 5.5",
+          "score": 67.4,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Base@1 100.0%, 95% CI [58.8, 75.3], Exposed 68.5%, Latent 66.7%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-t1-qwen38max",
+          "method": "Native Tool Agent (P0)",
+          "model": "Qwen 3.8 Max",
+          "score": 64.5,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Base@1 96.1%, 95% CI [56.6, 71.7], Exposed 66.7%, Latent 63.1%)",
+          "model_id": "qwen3-8-max",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-t1-gem4argon",
+          "method": "Native Tool Agent (P0)",
+          "model": "Gemini 4 Argon",
+          "score": 62.4,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Base@1 100.0%, 95% CI [53.8, 71.0], Exposed 61.3%, Latent 63.1%)",
+          "model_id": "gemini-4-argon",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-t1-gpt61sol",
+          "method": "Native Tool Agent (P0)",
+          "model": "GPT-6.1 Sol",
+          "score": 61.3,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Base@1 98.9%, 95% CI [52.0, 70.2], Exposed 67.6%, Latent 57.1%)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-t1-hy4flash",
+          "method": "Native Tool Agent (P0)",
+          "model": "Hy4 Flash",
+          "score": 56.6,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Base@1 99.6%, 95% CI [48.0, 65.2], Exposed 59.5%, Latent 54.8%)",
+          "model_id": "hy4-flash",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-t1-dsv41flash",
+          "method": "Native Tool Agent (P0)",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 42.3,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Base@1 99.3%, 95% CI [34.8, 50.2], Exposed 36.9%, Latent 45.8%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-t1-glm53flash",
+          "method": "Native Tool Agent (P0)",
+          "model": "GLM-5.3 Flash",
+          "score": 34.4,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Base@1 98.9%, 95% CI [26.2, 42.6], Exposed 44.1%, Latent 28.0%)",
+          "model_id": "glm-5-3",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-t1-grok47",
+          "method": "Native Tool Agent (P0)",
+          "model": "Grok 4.7",
+          "score": 28.0,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Base@1 98.9%, 95% CI [21.1, 35.1], Exposed 32.4%, Latent 25.0%)",
+          "model_id": "grok-4-7",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-t1-kimik31pro",
+          "method": "Native Tool Agent (P0)",
+          "model": "Kimi K3.1 Pro",
+          "score": 18.3,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Base@1 99.3%, 95% CI [12.2, 25.1], Exposed 29.7%, Latent 10.7%)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-target-pass3-all3",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · 严格三轮全过可靠性 Pass³ (%)",
+        "en": "Table 4 Secondary · Strict 3-of-3 Reliability Pass³ (%)"
+      },
+      "task": "Fraction of all 93 shifted target tasks solved on all three independent repeats (R=3).",
+      "split": "All 93 Verified Balanced-3 tasks (K=3 repeats)",
+      "protocol_version": "arXiv:2612.28863v1 · Table 4 (Pass³)",
+      "metric": {
+        "id": "target-pass-all-3",
+        "family": "pass-rate",
+        "label": "Pass³ (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "teb-p3-opus55",
+          "method": "Native Tool Agent (P0)",
+          "model": "Claude Opus 5.5",
+          "score": 57.0,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Pass³)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-p3-gpt61sol",
+          "method": "Native Tool Agent (P0)",
+          "model": "GPT-6.1 Sol",
+          "score": 53.8,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Pass³)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-p3-gem4argon",
+          "method": "Native Tool Agent (P0)",
+          "model": "Gemini 4 Argon",
+          "score": 49.5,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Pass³)",
+          "model_id": "gemini-4-argon",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-p3-qwen38max",
+          "method": "Native Tool Agent (P0)",
+          "model": "Qwen 3.8 Max",
+          "score": 41.9,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Pass³)",
+          "model_id": "qwen3-8-max",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-p3-hy4flash",
+          "method": "Native Tool Agent (P0)",
+          "model": "Hy4 Flash",
+          "score": 40.9,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Pass³)",
+          "model_id": "hy4-flash",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-p3-glm53flash",
+          "method": "Native Tool Agent (P0)",
+          "model": "GLM-5.3 Flash",
+          "score": 20.4,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Pass³)",
+          "model_id": "glm-5-3",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-p3-dsv41flash",
+          "method": "Native Tool Agent (P0)",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 19.4,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Pass³)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-p3-grok47",
+          "method": "Native Tool Agent (P0)",
+          "model": "Grok 4.7",
+          "score": 10.8,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Pass³)",
+          "model_id": "grok-4-7",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "teb-p3-kimik31pro",
+          "method": "Native Tool Agent (P0)",
+          "model": "Kimi K3.1 Pro",
+          "score": 8.6,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.28863v1",
+          "source_locator": "Table 4 (Pass³)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Native Tool Agent (P0)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

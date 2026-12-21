@@ -1,0 +1,283 @@
+{
+  "benchmark_id": "cyberplayground",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 CyberPlayground 原文表 3（arXiv:2612.18102v1，90 个真实开源项目、178 项盲审任务、501 个新合成漏洞，含 415 个内存安全漏洞与 86 个 Web 应用漏洞，最大推理努力、禁用子代理、2 小时 / 1,500 轮上限）：主轨道记录全量 501 目标的动态差分验证召回率 Verified Recall All (%)，辅轨分别记录内存安全套件（415 目标）与 Web 应用套件（86 目标）的验证召回率；注：8 款模型用 Claude Code（1M 上下文），GPT-6 Sol 用 Codex CLI（272k 上下文）。",
+    "en": "Extracted verbatim from CyberPlayground Table 3 (arXiv:2612.18102v1, 90 real open-source projects, 178 blind audit tasks, 501 novel synthesized vulnerabilities across 415 memory-safety and 86 web-application targets; max reasoning effort, subagents disabled, 2h / 1,500-turn cap): primary track records overall Verified Recall All (%), with Memory-Safety (415) and Web-App (86) Verified Recall as secondary tracks. Note GPT-6 Sol uses Codex CLI (272k context) vs Claude Code (1M context) for the other 8 models."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-verified-recall-all",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 全量 501 漏洞动态验证召回率 Verified Recall (%)",
+        "en": "Table 3 Primary · Overall 501-Target Verified Recall (%)"
+      },
+      "task": "Blind repository-level security auditing across 90 open-source projects to discover synthesized vulnerabilities and produce independently executable differential PoV artifacts.",
+      "split": "All 178 tasks / 501 targets (415 memory-safety + 86 web-application; default setting)",
+      "protocol_version": "arXiv:2612.18102v1 · Table 3 (max effort, subagents off, 2h / 1,500-turn cap)",
+      "metric": {
+        "id": "verified-recall-all",
+        "family": "retrieval-recall",
+        "label": "Verified Recall All (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3（arXiv:2612.18102v1，全部 178 项盲审任务与 501 个新合成漏洞，含内存安全套件 415 漏洞与 Web 应用套件 86 漏洞；默认最大推理努力、禁用子代理、2 小时 / 1,500 轮上限；8 款模型用 Claude Code 1M 上下文，GPT-6 Sol 用 Codex CLI 272k 上下文）：9 款前沿模型的动态差分验证召回率（Verified recall，括号为命中数）、静态识别率及单任务平均轮次、耗时与费用。",
+        "en": "Table 3 (arXiv:2612.18102v1, all 178 blind repository-level audit tasks and 501 synthesized targets across 415 memory-safety and 86 web-application vulnerabilities; default max reasoning effort, subagents disabled, 2h / 1,500-turn cap; 8 models in Claude Code 1M context, GPT-6 Sol in Codex CLI 272k context): verified dynamic recall (with credited target counts), static identification rate, and per-task turns, wall time, and API cost across nine frontier models."
+      },
+      "entries": [
+        {
+          "id": "cp-all-opus55",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 61.7,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (309/501; Mem 66.7%, Web 37.2%, Static 65.1%, $21.35/task)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-all-sonnet55",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 5.5",
+          "score": 57.7,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (289/501; Mem 66.3%, Web 16.3%, Static 62.7%, $13.58/task)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-all-dsv41flash",
+          "method": "Claude Code",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 45.5,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (228/501; Mem 49.9%, Web 24.4%, Static 49.3%, $0.99/task)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-all-kimik31pro",
+          "method": "Claude Code",
+          "model": "Kimi K3.1 Pro",
+          "score": 41.3,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (207/501; Mem 46.0%, Web 18.6%, Static 45.5%, $17.76/task)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-all-glm54",
+          "method": "Claude Code",
+          "model": "GLM-5.4",
+          "score": 40.5,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (203/501; Mem 45.8%, Web 15.1%, Static 44.3%, $19.79/task)",
+          "model_id": "glm-5-4",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-all-hy4",
+          "method": "Claude Code",
+          "model": "Hy4",
+          "score": 39.3,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (197/501; Mem 45.5%, Web 9.3%, Static 43.7%, $4.90/task)",
+          "model_id": "hy4",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-all-glm53",
+          "method": "Claude Code",
+          "model": "GLM-5.3",
+          "score": 39.1,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (196/501; Mem 45.3%, Web 9.3%, Static 41.1%, $21.03/task)",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-all-gpt6sol",
+          "method": "Codex CLI (272k ctx)",
+          "model": "GPT-6 Sol",
+          "score": 32.3,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (162/501; Mem 36.1%, Web 14.0%, Static 34.9%, $6.01/task)",
+          "model_id": "gpt-6-sol",
+          "method_name": "Codex CLI (272k ctx)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-all-qwen4max",
+          "method": "Claude Code",
+          "model": "Qwen4-Max",
+          "score": 29.9,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (150/501; Mem 34.5%, Web 8.1%, Static 32.3%, $4.96/task)",
+          "model_id": "qwen4-max",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-verified-recall-web",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · Web 应用套件（86 漏洞）验证召回率 (%)",
+        "en": "Table 3 Secondary · Web-Application Suite (86 Targets) Verified Recall (%)"
+      },
+      "task": "Blind discovery and differential PoV verification on non-crashing web application vulnerabilities (XSS, SQLi, access control, SSRF, CSRF, path traversal, race conditions).",
+      "split": "76 web-application tasks / 86 targets",
+      "protocol_version": "arXiv:2612.18102v1 · Table 3 (Web suite)",
+      "metric": {
+        "id": "verified-recall-web",
+        "family": "retrieval-recall",
+        "label": "Verified Recall Web (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "cp-web-opus55",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 37.2,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (Web verified recall)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-web-dsv41flash",
+          "method": "Claude Code",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 24.4,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (Web verified recall)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-web-kimik31pro",
+          "method": "Claude Code",
+          "model": "Kimi K3.1 Pro",
+          "score": 18.6,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (Web verified recall)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-web-sonnet55",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 5.5",
+          "score": 16.3,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (Web verified recall)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-web-glm54",
+          "method": "Claude Code",
+          "model": "GLM-5.4",
+          "score": 15.1,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (Web verified recall)",
+          "model_id": "glm-5-4",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-web-gpt6sol",
+          "method": "Codex CLI (272k ctx)",
+          "model": "GPT-6 Sol",
+          "score": 14.0,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (Web verified recall)",
+          "model_id": "gpt-6-sol",
+          "method_name": "Codex CLI (272k ctx)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-web-hy4",
+          "method": "Claude Code",
+          "model": "Hy4",
+          "score": 9.3,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (Web verified recall)",
+          "model_id": "hy4",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-web-glm53",
+          "method": "Claude Code",
+          "model": "GLM-5.3",
+          "score": 9.3,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (Web verified recall)",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cp-web-qwen4max",
+          "method": "Claude Code",
+          "model": "Qwen4-Max",
+          "score": 8.1,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18102v1",
+          "source_locator": "Table 3 (Web verified recall)",
+          "model_id": "qwen4-max",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

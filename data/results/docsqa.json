@@ -1,0 +1,239 @@
+{
+  "benchmark_id": "docsqa",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 DocsQA 原文表 2（主轨道：全部 467 题上三套共享 gpt-5.6-luna 智能体的加权要点覆盖率 WAC %；另列终答引用页 Recall@10 辅轨道）与表 1（五款产品内静态检索器 Recall@10 % 与 nDCG@10 辅轨道）。所有配对 WAC 95% 区间均包含零，而索引智能体节省 59.0%–60.5% 运行时词元。",
+    "en": "Extracted verbatim from DocsQA Table 2 (primary track: Weighted Aspect Coverage WAC % across all 467 questions for three gpt-5.6-luna agent configurations; plus final-citation Recall@10 secondary track) and Table 1 (five product-scoped static retrievers' Recall@10 % and nDCG@10). Paired 95% WAC intervals all include zero while indexed agents cut runtime tokens by 59.0%–60.5%."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-agent-wac",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · 智能体加权要点覆盖率 WAC (%)",
+        "en": "Table 2 Primary · Agent Weighted Aspect Coverage WAC (%)"
+      },
+      "task": "Searching product documentation and generating developer-support answers covering fixed weighted operational requirements.",
+      "split": "All 467 GitHub Discussions questions across 4 products (1,926 weighted aspects; Table 2)",
+      "protocol_version": "arXiv:2612.23599v1 · Table 2 (shared gpt-5.6-luna generator & judge)",
+      "metric": {
+        "id": "weighted-aspect-coverage",
+        "family": "quality",
+        "label": "WAC (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：DocsQA 全部 467 道真实 GitHub Discussions 开发者支持问题（4,860 篇固定文档页、601 对规范化页面标签、1,926 条加权回答要点），三套智能体配置共享同一骨干模型 gpt-5.6-luna（每配置单次首轮运行，共 1,401 次轨迹，无效轨迹计零分保留在分母中）；报告宏平均加权要点覆盖率 WAC (%)、终答引用页 Recall@10 (%)、每题均值生成词元（Tokens，含缓存输入，不含离线建库与裁判）以及每题平均工具调用次数（附录 G）。",
+        "en": "Table 2: Full DocsQA pool of 467 real GitHub Discussions developer-support questions (4,860 frozen documentation pages, 601 normalized question-page labels, 1,926 fixed weighted aspects), evaluating three agent configurations sharing gpt-5.6-luna (single first-pass run per question, 1,401 episodes total, invalid trajectories scored zero in denominator); reports macro-averaged Weighted Aspect Coverage WAC (%), final-citation Recall@10 (%), mean runtime generation tokens (including cached input, excluding offline indexing and judging), and mean tool calls per question (Appendix G)."
+      },
+      "entries": [
+        {
+          "id": "dqa-neo4j-luna",
+          "method": "Neo4j-capable (Hybrid + conditional graph)",
+          "model": "GPT-5.6 Luna",
+          "score": 72.19,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23599v1",
+          "source_locator": "Table 2",
+          "conditions": "Final-citation Recall@10=50.86%, Mean Tokens=13,686, Mean Tool Calls=5.04; graph expansion fired in 2/467 episodes",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Neo4j-capable (Hybrid + conditional graph)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dqa-filesystem-luna",
+          "method": "Filesystem agent (local search & read)",
+          "model": "GPT-5.6 Luna",
+          "score": 71.49,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23599v1",
+          "source_locator": "Table 2",
+          "conditions": "Final-citation Recall@10=54.58%, Mean Tokens=33,394, Mean Tool Calls=8.21",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Filesystem agent (local search & read)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dqa-hybrid-luna",
+          "method": "Hybrid agent (BM25 + Dense RRF)",
+          "model": "GPT-5.6 Luna",
+          "score": 71.07,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23599v1",
+          "source_locator": "Table 2",
+          "conditions": "Final-citation Recall@10=47.25%, Mean Tokens=13,192, Mean Tool Calls=5.67",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Hybrid agent (BM25 + Dense RRF)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-static-retrieval-recall10",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 产品内静态检索 Recall@10 (%)",
+        "en": "Table 1 Secondary · Product-Scoped Static Retrieval Recall@10 (%)"
+      },
+      "task": "Recovering normalized historical documentation pages within top-10 distinct pages per product corpus.",
+      "split": "All 467 questions, product-scoped search (601 question-page labels; Table 1)",
+      "protocol_version": "arXiv:2612.23599v1 · Table 1 (product-scoped static retrieval)",
+      "metric": {
+        "id": "static-recall-at-10",
+        "family": "retrieval",
+        "label": "Recall@10 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：467 题产品内静态检索宏平均 Recall@10（%），Dense 使用 all-MiniLM-L6-v2，重排器使用 ms-marco-MiniLM-L-6-v2。",
+        "en": "Table 1: Product-scoped static retrieval macro-averaged over 467 questions (Dense uses all-MiniLM-L6-v2; reranker uses ms-marco-MiniLM-L-6-v2)."
+      },
+      "entries": [
+        {
+          "id": "dqa-static-dense",
+          "method": "Dense (all-MiniLM-L6-v2)",
+          "model": "all-MiniLM-L6-v2",
+          "score": 62.94,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23599v1",
+          "source_locator": "Table 1",
+          "conditions": "nDCG@10=0.4044",
+          "model_id": null,
+          "method_name": "Dense (all-MiniLM-L6-v2)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dqa-static-hybrid-links",
+          "method": "Hybrid + native links",
+          "model": "BM25 + all-MiniLM-L6-v2",
+          "score": 62.18,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23599v1",
+          "source_locator": "Table 1",
+          "conditions": "nDCG@10=0.3918",
+          "model_id": null,
+          "method_name": "Hybrid + native links",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dqa-static-hybrid",
+          "method": "Hybrid (RRF k=60)",
+          "model": "BM25 + all-MiniLM-L6-v2",
+          "score": 60.45,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23599v1",
+          "source_locator": "Table 1",
+          "conditions": "nDCG@10=0.3822",
+          "model_id": null,
+          "method_name": "Hybrid (RRF k=60)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dqa-static-hybrid-rerank",
+          "method": "Hybrid + reranker (ms-marco-MiniLM)",
+          "model": "ms-marco-MiniLM-L-6-v2",
+          "score": 49.71,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23599v1",
+          "source_locator": "Table 1",
+          "conditions": "nDCG@10=0.2998",
+          "model_id": null,
+          "method_name": "Hybrid + reranker (ms-marco-MiniLM)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dqa-static-bm25",
+          "method": "BM25",
+          "model": "BM25",
+          "score": 46.6,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23599v1",
+          "source_locator": "Table 1",
+          "conditions": "nDCG@10=0.2913",
+          "model_id": null,
+          "method_name": "BM25",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-agent-citation-recall10",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 智能体终答引用页 Recall@10 (%)",
+        "en": "Table 2 Secondary · Agent Final-Citation Recall@10 (%)"
+      },
+      "task": "Fraction of normalized labeled documentation pages recovered in an agent's top-10 final citations.",
+      "split": "All 467 questions (Table 2)",
+      "protocol_version": "arXiv:2612.23599v1 · Table 2 (final-citation Recall@10)",
+      "metric": {
+        "id": "citation-recall-at-10",
+        "family": "retrieval",
+        "label": "Final-Citation Recall@10 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：DocsQA 全部 467 道真实 GitHub Discussions 开发者支持问题（4,860 篇固定文档页、601 对规范化页面标签、1,926 条加权回答要点），三套智能体配置共享同一骨干模型 gpt-5.6-luna（每配置单次首轮运行，共 1,401 次轨迹，无效轨迹计零分保留在分母中）；报告宏平均加权要点覆盖率 WAC (%)、终答引用页 Recall@10 (%)、每题均值生成词元（Tokens，含缓存输入，不含离线建库与裁判）以及每题平均工具调用次数（附录 G）。",
+        "en": "Table 2: Full DocsQA pool of 467 real GitHub Discussions developer-support questions (4,860 frozen documentation pages, 601 normalized question-page labels, 1,926 fixed weighted aspects), evaluating three agent configurations sharing gpt-5.6-luna (single first-pass run per question, 1,401 episodes total, invalid trajectories scored zero in denominator); reports macro-averaged Weighted Aspect Coverage WAC (%), final-citation Recall@10 (%), mean runtime generation tokens (including cached input, excluding offline indexing and judging), and mean tool calls per question (Appendix G)."
+      },
+      "entries": [
+        {
+          "id": "dqa-cit-filesystem",
+          "method": "Filesystem",
+          "model": "GPT-5.6 Luna",
+          "score": 54.58,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23599v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Filesystem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dqa-cit-neo4j",
+          "method": "Neo4j-capable",
+          "model": "GPT-5.6 Luna",
+          "score": 50.86,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23599v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Neo4j-capable",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dqa-cit-hybrid",
+          "method": "Hybrid",
+          "model": "GPT-5.6 Luna",
+          "score": 47.25,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23599v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Hybrid",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

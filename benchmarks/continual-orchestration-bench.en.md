@@ -17,8 +17,8 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-01` |
 | **Core Focus** | Evaluates whether enterprise orchestration agents can reuse experience across 128 recurring cross-service episodes (8 workflow families, 18 MCP services, 226 tools) while adapting to unannounced organizational Policy A-to-B shocks under deterministic final-state assertions and reference-call efficiency reward. |
 | **Evaluation Facets** | `MCP and multi-tool orchestration` · `Policy and rule compliance` · `Enterprise workflows and CRM` · `Workplace automation` · `Databases and tables` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.00604v1) · [📊 Results JSON](../data/results/continual-orchestration-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/adc4789e903fc171bdc431f46cbc215540efd26c) |
-| **Related Benchmarks** | [ORGWorld](orgworld.en.md) · [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [EnterpriseSim](enterprisesim.en.md) · [MS-Eval](ms-eval.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.00604v1) · [📊 Results JSON](../data/results/continual-orchestration-bench.json) · [📚 Citations: 1](https://openalex.org/W7242029938) |
+| **Related Benchmarks** | [ORGWorld](orgworld.en.md) · [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [CloudGym](cloudgym.en.md) · [EnterpriseSim](enterprisesim.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-09` |
 | **Core Focus** | Evaluates whether an enterprise agent standing in for an absent employee can cooperate with live simulated colleagues on a real-speed clock across 75 workplace tasks (25 public / 50 private), 11 simulated MCP office services (287 tools), and strict Pass^3 positive-and-penalty final-state rubrics. |
 | **Evaluation Facets** | `MCP and multi-tool orchestration` · `Policy and rule compliance` · `Multi-turn user collaboration` · `Enterprise workflows and CRM` · `Workplace automation` · `Conversation and long histories` · `Documents and corpora` · `Databases and tables` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.15271v1) · [📦 Data](https://huggingface.co/datasets/ScaleAI/cooperation-bench) · [📊 Results JSON](../data/results/cooperation-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/911973f49345be5a2dd2686c2633c3e7e5b58926) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.15271v1) · [📦 Data](https://huggingface.co/datasets/ScaleAI/cooperation-bench) · [📊 Results JSON](../data/results/cooperation-bench.json) · [📚 Citations: 0](https://openalex.org/W7250276172) |
 | **Related Benchmarks** | [Context2Agent Bench](context2agent-bench.en.md) · [CoworkerBench](coworkerbench.en.md) · [ORGWorld](orgworld.en.md) · [Thinkingbox](thinkingbox.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

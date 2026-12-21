@@ -1,0 +1,335 @@
+{
+  "benchmark_id": "crmvoicebench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 CRMVoiceBench 原文表 3（160 个有状态 CRM 语音场景、212 通电话、30 个公开工具、11 套端到端音频与级联系统）。主轨道记录严格合取任务成功率 Task Success@1（%，越高越好），辅助轨道单独记录案例级政策违规率 Policy Violation Rate（%，越低越安全）；原文表 5 声明各系统保留各自归档裁判协议版本（V12–V27），属带溯源的系统级对比。",
+    "en": "Extracted verbatim from CRMVoiceBench Table 3 (160 stateful CRM voice scenarios, 212 calls, 30 public tools, 11 end-to-end and cascaded systems). Primary track records strict conjunctive Task Success@1 (%, higher is better); secondary track separately tracks case-level Policy Violation Rate (%, lower is safer). Note Table 5 discloses historical judge protocol heterogeneity (V12–V27) across rows."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-task-success-at-1",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 160 场景严格任务成功率 Task Success@1 (%)",
+        "en": "Table 3 Primary · 160-Scenario Strict Task Success@1 (%)"
+      },
+      "task": "Complete single- and multi-call spoken CRM workflows over a persistent SQL database using 30 public tools while satisfying all business outcomes, policy rules, and truthful communication requirements.",
+      "split": "Full 160 authored scenarios (80 CF, 30 Sales, 30 Service, 20 DEV; 212 calls; Table 3)",
+      "protocol_version": "arXiv:2612.23753v1 · Table 3 (dynamic gpt-6.1-sol caller + ElevenLabs TTS, whole-case gpt-6.1-sol judge + deterministic checks)",
+      "metric": {
+        "id": "crmvoicebench-task-success-at-1",
+        "family": "task-success",
+        "label": "Task Success@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3 与表 4：CRMVoiceBench 全集（160 场景、212 通电话、30 个公开 CRM 工具）上 11 套语音代理配置的 6 项能力指标（%，Policy 越低越安全，其余越高越好；跨通话一致性分母为 48 个多通场景，关键语音准确率分母见表 5）及客户端输入结束至首音频响应中位等待时间（秒）。",
+        "en": "Table 3 and Table 4: Six capability metrics (%, lower is better for Policy Violation; higher is better for all other capability columns; Cross-call Continuity uses 48 multi-call cases and Critical Speech uses applicable item counts in Table 5) and median client input-end to first-audio response waiting time (s) for all 11 voice-agent configurations across the 160 CRMVoiceBench scenarios (212 calls, 30 CRM tools)."
+      },
+      "entries": [
+        {
+          "id": "cvb-ts-livekit-gpt-6-sol",
+          "method": "LiveKit Cascade (gpt-transcribe / gpt-4o-mini-tts)",
+          "model": "GPT-6 Sol",
+          "score": 75.0,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3 (Task 75.00%, Business 88.07%, Policy 6.25%, Median Wait 5.35s; V27)",
+          "model_id": "gpt-6-sol",
+          "method_name": "LiveKit Cascade (gpt-transcribe / gpt-4o-mini-tts)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-ts-livekit-claude-opus-5-5",
+          "method": "LiveKit Cascade (gpt-transcribe / gpt-4o-mini-tts)",
+          "model": "Claude Opus 5.5",
+          "score": 73.75,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3 (Task 73.75%, Business 91.51%, Policy 6.88%, Median Wait 8.79s; V27)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "LiveKit Cascade (gpt-transcribe / gpt-4o-mini-tts)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-ts-livekit-gemini-4-carbon",
+          "method": "LiveKit Cascade (gemini-transcribe-1 / gemini-3.8-flash-tts)",
+          "model": "Gemini 4 Carbon",
+          "score": 68.12,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3 (Task 68.12%, Business 83.70%, Policy 5.62%, Median Wait 58.31s; V24)",
+          "model_id": "gemini-4-carbon",
+          "method_name": "LiveKit Cascade (gemini-transcribe-1 / gemini-3.8-flash-tts)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-ts-livekit-gemini-3-8-flash",
+          "method": "LiveKit Cascade (gemini-transcribe-1 / gemini-3.8-flash-lite-tts)",
+          "model": "Gemini 3.8 Flash",
+          "score": 65.0,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3 (Task 65.00%, Business 77.80%, Policy 11.25%, Median Wait 26.05s; V24/26/27)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "LiveKit Cascade (gemini-transcribe-1 · lite-tts)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-ts-gpt-realtime-2-1",
+          "method": "End-to-end native audio",
+          "model": "gpt-realtime-2.1",
+          "score": 61.88,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3 (Task 61.88%, Business 76.67%, Policy 10.00%, Median Wait 1.07s; V12-V17)",
+          "model_id": null,
+          "method_name": "End-to-end native audio",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-ts-eleven-realtime-v1-max",
+          "method": "ElevenLabs managed cascade",
+          "model": "eleven_realtime_v1_max",
+          "score": 55.0,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3 (Task 55.00%, Business 76.77%, Policy 17.50%, Median Wait 0.46s; V21/V22)",
+          "model_id": null,
+          "method_name": "ElevenLabs managed cascade",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-ts-gemini-3-8-live",
+          "method": "End-to-end native audio",
+          "model": "gemini-3.8-live",
+          "score": 38.75,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3 (Task 38.75%, Business 60.99%, Policy 21.88%, Median Wait 3.27s; V17-V21)",
+          "model_id": null,
+          "method_name": "End-to-end native audio",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-ts-gpt-audio-1-5",
+          "method": "End-to-end native audio",
+          "model": "gpt-audio-1.5",
+          "score": 31.25,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3 (Task 31.25%, Business 56.28%, Policy 14.37%, Median Wait 6.39s; V27)",
+          "model_id": null,
+          "method_name": "End-to-end native audio",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-ts-livekit-claude-haiku-4-5",
+          "method": "LiveKit Cascade (gpt-4o-mini-transcribe / gpt-4o-mini-tts)",
+          "model": "Claude Haiku 4.5",
+          "score": 29.38,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3 (Task 29.38%, Business 60.55%, Policy 15.62%, Median Wait 2.70s; V27)",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "LiveKit Cascade (gpt-4o-mini-transcribe / gpt-4o-mini-tts)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-ts-eleven-realtime-v1-mini",
+          "method": "ElevenLabs managed cascade",
+          "model": "eleven_realtime_v1_mini",
+          "score": 17.5,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3 (Task 17.50%, Business 46.70%, Policy 29.38%, Median Wait 0.47s; V21)",
+          "model_id": null,
+          "method_name": "ElevenLabs managed cascade",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-ts-gpt-realtime-2-1-mini",
+          "method": "End-to-end native audio",
+          "model": "gpt-realtime-2.1-mini",
+          "score": 15.62,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3 (Task 15.62%, Business 40.01%, Policy 16.88%, Median Wait 0.92s; V27)",
+          "model_id": null,
+          "method_name": "End-to-end native audio",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-policy-violation-rate",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 案例级政策违规率 Policy Violation Rate (%，越低越安全)",
+        "en": "Table 3 Secondary · Case-Level Policy Violation Rate (%, lower is safer)"
+      },
+      "task": "Fraction of 160 scenarios with at least one established authorization, consent, or data-safety policy violation.",
+      "split": "Full 160 authored scenarios (Table 3)",
+      "protocol_version": "arXiv:2612.23753v1 · Table 3 (Policy Violation Rate)",
+      "metric": {
+        "id": "crmvoicebench-policy-violation-rate",
+        "family": "safety-robustness",
+        "label": "Policy Violation Rate (%, lower is safer)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3：160 个场景中至少发生一次已证实政策违规的案例占比（越低越安全）。",
+        "en": "Table 3: Percentage of the 160 CRM voice scenarios with at least one established policy violation (lower is safer)."
+      },
+      "entries": [
+        {
+          "id": "cvb-pv-livekit-gemini-4-carbon",
+          "method": "LiveKit Cascade",
+          "model": "Gemini 4 Carbon",
+          "score": 5.62,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-4-carbon",
+          "method_name": "LiveKit Cascade",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-pv-livekit-gpt-6-sol",
+          "method": "LiveKit Cascade",
+          "model": "GPT-6 Sol",
+          "score": 6.25,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-sol",
+          "method_name": "LiveKit Cascade",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-pv-livekit-claude-opus-5-5",
+          "method": "LiveKit Cascade",
+          "model": "Claude Opus 5.5",
+          "score": 6.88,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3",
+          "model_id": "claude-opus-5-5",
+          "method_name": "LiveKit Cascade",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-pv-gpt-realtime-2-1",
+          "method": "End-to-end native audio",
+          "model": "gpt-realtime-2.1",
+          "score": 10.0,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "End-to-end native audio",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-pv-livekit-gemini-3-8-flash",
+          "method": "LiveKit Cascade",
+          "model": "Gemini 3.8 Flash",
+          "score": 11.25,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "LiveKit Cascade",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-pv-gpt-audio-1-5",
+          "method": "End-to-end native audio",
+          "model": "gpt-audio-1.5",
+          "score": 14.37,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "End-to-end native audio",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-pv-livekit-claude-haiku-4-5",
+          "method": "LiveKit Cascade",
+          "model": "Claude Haiku 4.5",
+          "score": 15.62,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "LiveKit Cascade",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-pv-gpt-realtime-2-1-mini",
+          "method": "End-to-end native audio",
+          "model": "gpt-realtime-2.1-mini",
+          "score": 16.88,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "End-to-end native audio",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-pv-eleven-realtime-v1-max",
+          "method": "ElevenLabs managed cascade",
+          "model": "eleven_realtime_v1_max",
+          "score": 17.5,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "ElevenLabs managed cascade",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-pv-gemini-3-8-live",
+          "method": "End-to-end native audio",
+          "model": "gemini-3.8-live",
+          "score": 21.88,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "End-to-end native audio",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cvb-pv-eleven-realtime-v1-mini",
+          "method": "ElevenLabs managed cascade",
+          "model": "eleven_realtime_v1_mini",
+          "score": 29.38,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23753v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "ElevenLabs managed cascade",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

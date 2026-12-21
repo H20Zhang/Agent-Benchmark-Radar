@@ -1,10 +1,10 @@
 {
   "benchmark_id": "screenspot-pro",
   "tracking_status": "live",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-28",
+  "next_sota_check_at": "2027-01-04",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {
     "zh": "提取自 ScreenSpot-Pro 官方实时排行榜 `gui-agent.github.io/grounding-leaderboard/`（101 款模型，2026-12-05 核验）。主轨道严格限定单次前向直接定位（Single-pass，最高 73.37%）；多轮缩放/代理搜索/多模型级联（最高 85.71%）严格独立置于次级轨道，避免推理算力预算混排。",

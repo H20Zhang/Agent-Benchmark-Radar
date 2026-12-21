@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-11-23` |
 | **Core Focus** | A 200-task repository-level obsolete-code cleanup benchmark across 34 popular Python OSS repos constructed by AST-reinserting historically deleted code into current snapshots, evaluating safe deletion via hidden test suites and deletion coverage. |
 | **Evaluation Facets** | `Repo-scale engineering and features` · `Debugging and defect repair` · `Architecture refactoring and review` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.30350v1) · [📊 Results JSON](../data/results/repoclean.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d8eab4966d20071f18af0d49ba1b5bef6df2d644) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.30350v1) · [📊 Results JSON](../data/results/repoclean.json) · [📚 Citations: 0](https://openalex.org/W7239376517) |
 | **Related Benchmarks** | [AscendInfraBench](ascendinfrabench.en.md) · [SWE-Lancer](swe-lancer.en.md) · [GoodCodeBench](goodcodebench.en.md) · [PatchlessBench](patchlessbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

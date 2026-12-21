@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-07-01` |
 | **核心考察** | 由领域专家成对比较文献综述的覆盖、依据、结构、研究建议与总体效用。 |
 | **评测维度** | `代码与研究仓库` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.21374) · [💻 代码](https://github.com/VanellopeAsher/LitReview-Arena) · [📊 结构化结果 JSON](../data/results/litreview-arena.json) · [📚 引用 0](https://www.semanticscholar.org/paper/da4028dfa1824942b1d0cc86e10ad51f1af0f8d2) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.21374) · [💻 代码](https://github.com/VanellopeAsher/LitReview-Arena) · [📊 结构化结果 JSON](../data/results/litreview-arena.json) · [📚 引用 0](https://openalex.org/W7204199737) |
 | **相关评测** | [BrowseComp-Plus](browsecomp-plus.md) · [Bright-Pro](bright-pro.md) · [LoHoSearch](lohosearch.md) · [ClaimProbe](claimprobe.md) |
 <!-- BENCHMARK-CARD:END -->
 

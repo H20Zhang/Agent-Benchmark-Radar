@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-09-03` |
 | **Core Focus** | Tests person-linked recall, cross-episode identity retrieval and long-term profile inference over a synthetic multimodal life album. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.04438) · [💻 Code](https://github.com/Shidu-Ren/ICM-Bench) · [📦 Data](https://huggingface.co/datasets/ryanren0330/ICM-Bench) · [📊 Results JSON](../data/results/icm-bench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/9986817b7d76b625c7a864a02fa97307645a371b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2609.04438) · [💻 Code](https://github.com/Shidu-Ren/ICM-Bench) · [📦 Data](https://huggingface.co/datasets/ryanren0330/ICM-Bench) · [📊 Results JSON](../data/results/icm-bench.json) · [📚 Citations: 1](https://openalex.org/W7211904709) |
 | **Related Benchmarks** | [DynamicMem](dynamicmem.en.md) · [LoCoMo](locomo.en.md) · [LongMemEval](longmemeval.en.md) · [MemoryAgentBench](memoryagentbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

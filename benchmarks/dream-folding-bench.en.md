@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-03` |
 | **Core Focus** | Google Research benchmark evaluating 12 frontier coding agents on all-atom 3D protein structure prediction across 53 CASP16 targets (75 evaluation units) under 3h CPU budgets without auxiliary neural networks, where Claude Fable 5.2 reaches 56.9 GDT_TS open-book and 24.1 closed-book. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `Data understanding and exploration` · `Databases and tables` · `Code and research workspaces` · `Answer quality` · `Execution success` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.05675v1) · [💻 Code](https://github.com/google-research/dream-folding-bench) · [🌐 Project](https://zhengkid.github.io/dream-folding-bench/) · [📊 Results JSON](../data/results/dream-folding-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/004c04098b152f4f68ff5c2f5324e5548c0d0a87) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.05675v1) · [💻 Code](https://github.com/google-research/dream-folding-bench) · [🌐 Project](https://zhengkid.github.io/dream-folding-bench/) · [📊 Results JSON](../data/results/dream-folding-bench.json) · [📚 Citations: 2](https://openalex.org/W7242614290) |
 | **Related Benchmarks** | [FDABench2](fdabench2.en.md) · [AI4Sci-Bench](ai4sci-bench.en.md) · [KramaBench](kramabench.en.md) · [matplotgym](matplotgym.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

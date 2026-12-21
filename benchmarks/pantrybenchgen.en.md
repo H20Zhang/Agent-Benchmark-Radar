@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-12-03` |
 | **Core Focus** | Semantic-axis-constrained consumer memory benchmark generator and DHRD order-history evaluation (1,931 answerable + 225 abstention questions) that audits Vendi diversity, checks axis adherence via Stanza, and scores Raw events, SQL, Letta, and Mem0 directly. |
 | **Evaluation Facets** | `Long-term recall` · `Structured memory` · `User state and personalization` · `Databases and tables` · `Offline execution traces` · `Answer quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.04967v1) · [📊 Results JSON](../data/results/pantrybenchgen.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/b4d3512b853641efd2c3ba4d4d6a094aad69cae4) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.04967v1) · [📊 Results JSON](../data/results/pantrybenchgen.json) · [📚 Citations: 0](https://openalex.org/W7242542831) |
 | **Related Benchmarks** | [HEAMS](heams.en.md) · [EchoMem](echomem.en.md) · [LifeTrail](lifetrail.en.md) · [DC-Bench](dc-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

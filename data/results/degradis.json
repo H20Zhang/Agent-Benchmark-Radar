@@ -1,0 +1,527 @@
+{
+  "benchmark_id": "degradis",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 Degradis 原文表 7（财务难集 D1/D2 5,222 页，主轨道记录最强失焦模糊 s4 下的相对鲁棒性保留率 R = m_corr / m_clean，揭示 90.3% 坍缩前沿瓶颈；辅轨道记录全部 48 种条件均值 R）与表 6（ViDoRe V1 10 子集全网均值 R 与 retr-mCE）；注意 Nemotron-ColEmbed-v2 与 Tomoro-ColQwen3-8B 在减缩网格（s2/s4）上评测。",
+    "en": "Extracted verbatim from Degradis Table 7 (Hard Split D1/D2 financial pages, 5,222 pages: primary track records severe defocus blur s4 relative robustness R = m_corr / m_clean capturing the 90.3% collapse frontier; secondary tracks record 48-condition Flat Mean R and Table 6 ViDoRe V1 Mean R / retr-mCE). Nemotron-ColEmbed-v2 and Tomoro-ColQwen3-8B run on the reduced s2/s4 grid."
+  },
+  "tracks": [
+    {
+      "track_id": "table7-hard-split-defocus-s4-r",
+      "primary": true,
+      "label": {
+        "zh": "表 7 主轨 · 财务难集失焦模糊 s4 相对保留率 R (0–1)",
+        "en": "Table 7 Primary · Hard Split Defocus Blur s4 Relative Robustness R (0–1)"
+      },
+      "task": "Retaining nDCG@5 retrieval quality on dense financial annual reports and earnings slides under severe defocus blur (severity 4).",
+      "split": "Hard Split (D1 ViDoRe V3 Finance + D2 REAL-MM-RAG FinSlides, 5,222 pages, 1,361 queries; defocus_blur s4; Table 7)",
+      "protocol_version": "arXiv:2612.20428v1 · Table 7 (JPEG-q85 clean baseline)",
+      "metric": {
+        "id": "relative-robustness-r-defocus-s4",
+        "family": "safety-robustness",
+        "label": "R (defocus s4)",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表7：Degradis 财务难集（Hard split，含 ViDoRe V3 英文年报 D1 2,942 页/309 题与 REAL-MM-RAG 财报幻灯片 D2 2,280 页/1,052 题，两子集等权宏平均）；Clean D1/D2 为无损洁净页 nDCG@5，Flat mean R 为全部 48 种退化条件（12 类 × 4 强度，† 标记系统仅测 s2/s4 减缩网格）相对洁净 JPEG 基线的 nDCG@5 保留率均值，R (defocus s4) 为最强失焦模糊（s4）下的保留率，末列附 ViDoRe V1 全网均值 R（表 6）作对照。",
+        "en": "Table 7: Degradis Hard Split (equal-weight macro-average of D1 ViDoRe V3 Finance 2,942 pages / 309 queries and D2 REAL-MM-RAG FinSlides 2,280 slides / 1,052 queries); Clean D1/D2 report lossless clean nDCG@5, Flat mean R averages corrupted/clean-JPEG nDCG@5 ratios across all 48 conditions (12 types × 4 severities; † denotes reduced s2/s4 grid), R (defocus s4) reports retention under severe defocus blur (s4), alongside ViDoRe V1 Mean R (Table 6) for reference."
+      },
+      "entries": [
+        {
+          "id": "deg-hs-d4-nemotron-colembed-v2",
+          "method": "Nemotron-ColEmbed-v2†",
+          "model": "Nemotron-ColEmbed-v2",
+          "score": 0.215,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "conditions": "Clean D1=0.677, Clean D2=0.897, Hard Flat Mean R=0.921, ViDoRe V1 Mean R=0.982 (reduced s2/s4 grid)",
+          "model_id": null,
+          "method_name": "Nemotron-ColEmbed-v2†",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-d4-colpali-v1-3",
+          "method": "ColPali v1.3",
+          "model": "ColPali v1.3",
+          "score": 0.163,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "conditions": "Clean D1=0.429, Clean D2=0.656, Hard Flat Mean R=0.885, ViDoRe V1 Mean R=0.960 (full 48-condition grid)",
+          "model_id": null,
+          "method_name": "ColPali v1.3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-d4-gme",
+          "method": "GME",
+          "model": "GME",
+          "score": 0.127,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "conditions": "Clean D1=0.478, Clean D2=0.633, Hard Flat Mean R=0.930, ViDoRe V1 Mean R=0.979 (full 48-condition grid)",
+          "model_id": null,
+          "method_name": "GME",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-d4-colqwen2",
+          "method": "ColQwen2",
+          "model": "ColQwen2",
+          "score": 0.122,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "conditions": "Clean D1=0.498, Clean D2=0.569, Hard Flat Mean R=0.930, ViDoRe V1 Mean R=0.984 (full 48-condition grid)",
+          "model_id": null,
+          "method_name": "ColQwen2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-d4-dse",
+          "method": "DSE",
+          "model": "DSE",
+          "score": 0.114,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "conditions": "Clean D1=0.514, Clean D2=0.675, Hard Flat Mean R=0.927, ViDoRe V1 Mean R=0.984 (full 48-condition grid)",
+          "model_id": null,
+          "method_name": "DSE",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-d4-tomoro-colqwen3-8b",
+          "method": "Tomoro-ColQwen3-8B†",
+          "model": "Tomoro-ColQwen3-8B",
+          "score": 0.099,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "conditions": "Clean D1=0.676, Clean D2=0.900, Hard Flat Mean R=0.902, ViDoRe V1 Mean R=0.980 (reduced s2/s4 grid)",
+          "model_id": null,
+          "method_name": "Tomoro-ColQwen3-8B†",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-d4-ops-colqwen3-4b",
+          "method": "Ops-Colqwen3-4B",
+          "model": "Ops-Colqwen3-4B",
+          "score": 0.095,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "conditions": "Clean D1=0.682, Clean D2=0.836, Hard Flat Mean R=0.929, ViDoRe V1 Mean R=0.983 (full 48-condition grid)",
+          "model_id": null,
+          "method_name": "Ops-Colqwen3-4B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-d4-jina-v4-single",
+          "method": "jina-v4 (single)",
+          "model": "jina-v4 (single)",
+          "score": 0.084,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "conditions": "Clean D1=0.487, Clean D2=0.605, Hard Flat Mean R=0.908, ViDoRe V1 Mean R=0.977 (full 48-condition grid)",
+          "model_id": null,
+          "method_name": "jina-v4 (single)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-d4-colqwen2-5",
+          "method": "ColQwen2.5",
+          "model": "ColQwen2.5",
+          "score": 0.081,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "conditions": "Clean D1=0.584, Clean D2=0.758, Hard Flat Mean R=0.899, ViDoRe V1 Mean R=0.976 (full 48-condition grid)",
+          "model_id": null,
+          "method_name": "ColQwen2.5",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-d4-qwen3-vl-embedding-2b",
+          "method": "Qwen3-VL-Embedding-2B",
+          "model": "Qwen3-VL-Embedding-2B",
+          "score": 0.079,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "conditions": "Clean D1=0.546, Clean D2=0.621, Hard Flat Mean R=0.903, ViDoRe V1 Mean R=0.987 (full 48-condition grid)",
+          "model_id": null,
+          "method_name": "Qwen3-VL-Embedding-2B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-d4-jina-v4-multi",
+          "method": "jina-v4 (multi)",
+          "model": "jina-v4 (multi)",
+          "score": 0.062,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "conditions": "Clean D1=0.603, Clean D2=0.832, Hard Flat Mean R=0.914, ViDoRe V1 Mean R=0.978 (full 48-condition grid)",
+          "model_id": null,
+          "method_name": "jina-v4 (multi)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-d4-colmodernvbert",
+          "method": "ColModernVBERT",
+          "model": "ColModernVBERT",
+          "score": 0.039,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "conditions": "Clean D1=0.498, Clean D2=0.639, Hard Flat Mean R=0.886, ViDoRe V1 Mean R=0.947 (full 48-condition grid)",
+          "model_id": null,
+          "method_name": "ColModernVBERT",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table7-hard-split-flat-mean-r",
+      "primary": false,
+      "label": {
+        "zh": "表 7 辅轨 · 财务难集 48 条件均值相对保留率 R (0–1)",
+        "en": "Table 7 Secondary · Hard Split Flat Mean Relative Robustness R (0–1)"
+      },
+      "task": "Mean relative nDCG@5 retention across all 12 corruption types and 4 severities on the financial Hard Split.",
+      "split": "Hard Split (D1 + D2; 48 corrupted conditions; Table 7)",
+      "protocol_version": "arXiv:2612.20428v1 · Table 7 (Flat mean R)",
+      "metric": {
+        "id": "hard-split-flat-mean-r",
+        "family": "safety-robustness",
+        "label": "Flat mean R",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表7：Degradis 财务难集（Hard split，含 ViDoRe V3 英文年报 D1 2,942 页/309 题与 REAL-MM-RAG 财报幻灯片 D2 2,280 页/1,052 题，两子集等权宏平均）；Clean D1/D2 为无损洁净页 nDCG@5，Flat mean R 为全部 48 种退化条件（12 类 × 4 强度，† 标记系统仅测 s2/s4 减缩网格）相对洁净 JPEG 基线的 nDCG@5 保留率均值，R (defocus s4) 为最强失焦模糊（s4）下的保留率，末列附 ViDoRe V1 全网均值 R（表 6）作对照。",
+        "en": "Table 7: Degradis Hard Split (equal-weight macro-average of D1 ViDoRe V3 Finance 2,942 pages / 309 queries and D2 REAL-MM-RAG FinSlides 2,280 slides / 1,052 queries); Clean D1/D2 report lossless clean nDCG@5, Flat mean R averages corrupted/clean-JPEG nDCG@5 ratios across all 48 conditions (12 types × 4 severities; † denotes reduced s2/s4 grid), R (defocus s4) reports retention under severe defocus blur (s4), alongside ViDoRe V1 Mean R (Table 6) for reference."
+      },
+      "entries": [
+        {
+          "id": "deg-hs-mean-gme",
+          "method": "GME",
+          "model": "GME",
+          "score": 0.93,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "model_id": null,
+          "method_name": "GME",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-mean-colqwen2",
+          "method": "ColQwen2",
+          "model": "ColQwen2",
+          "score": 0.93,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "model_id": null,
+          "method_name": "ColQwen2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-mean-ops-colqwen3-4b",
+          "method": "Ops-Colqwen3-4B",
+          "model": "Ops-Colqwen3-4B",
+          "score": 0.929,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "model_id": null,
+          "method_name": "Ops-Colqwen3-4B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-mean-dse",
+          "method": "DSE",
+          "model": "DSE",
+          "score": 0.927,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "model_id": null,
+          "method_name": "DSE",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-mean-nemotron-colembed-v2",
+          "method": "Nemotron-ColEmbed-v2†",
+          "model": "Nemotron-ColEmbed-v2",
+          "score": 0.921,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "model_id": null,
+          "method_name": "Nemotron-ColEmbed-v2†",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-mean-jina-v4-multi",
+          "method": "jina-v4 (multi)",
+          "model": "jina-v4 (multi)",
+          "score": 0.914,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "model_id": null,
+          "method_name": "jina-v4 (multi)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-mean-jina-v4-single",
+          "method": "jina-v4 (single)",
+          "model": "jina-v4 (single)",
+          "score": 0.908,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "model_id": null,
+          "method_name": "jina-v4 (single)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-mean-qwen3-vl-embedding-2b",
+          "method": "Qwen3-VL-Embedding-2B",
+          "model": "Qwen3-VL-Embedding-2B",
+          "score": 0.903,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "model_id": null,
+          "method_name": "Qwen3-VL-Embedding-2B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-mean-tomoro-colqwen3-8b",
+          "method": "Tomoro-ColQwen3-8B†",
+          "model": "Tomoro-ColQwen3-8B",
+          "score": 0.902,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "model_id": null,
+          "method_name": "Tomoro-ColQwen3-8B†",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-mean-colqwen2-5",
+          "method": "ColQwen2.5",
+          "model": "ColQwen2.5",
+          "score": 0.899,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "model_id": null,
+          "method_name": "ColQwen2.5",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-mean-colmodernvbert",
+          "method": "ColModernVBERT",
+          "model": "ColModernVBERT",
+          "score": 0.886,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "model_id": null,
+          "method_name": "ColModernVBERT",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "deg-hs-mean-colpali-v1-3",
+          "method": "ColPali v1.3",
+          "model": "ColPali v1.3",
+          "score": 0.885,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 7",
+          "model_id": null,
+          "method_name": "ColPali v1.3",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table6-vidore-v1-retr-mce",
+      "primary": false,
+      "label": {
+        "zh": "表 6 辅轨 · ViDoRe V1 相对锚点退化误差 retr-mCE（越低越好）",
+        "en": "Table 6 Secondary · ViDoRe V1 Retrieval Mean Corruption Error retr-mCE (lower better)"
+      },
+      "task": "Absolute retrieval error (1 - nDCG@5) normalized against Tesseract -> BM25 anchor (1.000) on scope T5.",
+      "split": "ViDoRe V1 scope T5 (5 subsets, s1–s4; Table 6)",
+      "protocol_version": "arXiv:2612.20428v1 · Table 6 (retr-mCE, anchor Tesseract->BM25 = 1.000)",
+      "metric": {
+        "id": "retr-mce",
+        "family": "safety-robustness",
+        "label": "retr-mCE",
+        "unit": "",
+        "direction": "lower"
+      },
+      "conditions": {
+        "zh": "表6：ViDoRe V1 范围 T5 上相对 Tesseract->BM25 锚点（1.000）的退化误差比值（越低越好），综合反映洁净检索质量与抗退化稳定性。",
+        "en": "Table 6: Corruption error ratio on ViDoRe V1 scope T5 normalized to Tesseract->BM25 anchor (1.000, lower is better), reflecting both clean quality and corruption resilience."
+      },
+      "entries": [
+        {
+          "id": "mce-ops-colqwen3-4b",
+          "method": "Ops-Colqwen3-4B",
+          "model": "Ops-Colqwen3-4B",
+          "score": 0.22,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "Ops-Colqwen3-4B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mce-jina-v4-multi",
+          "method": "jina-v4 (multi)",
+          "model": "jina-v4 (multi)",
+          "score": 0.257,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "jina-v4 (multi)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mce-colqwen2",
+          "method": "ColQwen2",
+          "model": "ColQwen2",
+          "score": 0.28,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "ColQwen2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mce-colqwen2-5",
+          "method": "ColQwen2.5",
+          "model": "ColQwen2.5",
+          "score": 0.315,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "ColQwen2.5",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mce-gme",
+          "method": "GME",
+          "model": "GME",
+          "score": 0.338,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "GME",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mce-dse",
+          "method": "DSE",
+          "model": "DSE",
+          "score": 0.376,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "DSE",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mce-jina-v4-single",
+          "method": "jina-v4 (single)",
+          "model": "jina-v4 (single)",
+          "score": 0.427,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "jina-v4 (single)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mce-colpali-v1-3",
+          "method": "ColPali v1.3",
+          "model": "ColPali v1.3",
+          "score": 0.49,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "ColPali v1.3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mce-qwen3-vl-emb-2b",
+          "method": "Qwen3-VL-Embedding-2B",
+          "model": "Qwen3-VL-Embedding-2B",
+          "score": 0.534,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "Qwen3-VL-Embedding-2B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mce-colmodernvbert",
+          "method": "ColModernVBERT",
+          "model": "ColModernVBERT",
+          "score": 0.606,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "ColModernVBERT",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mce-tesseract-bm25",
+          "method": "Tesseract -> BM25 (anchor)",
+          "model": "Tesseract -> BM25",
+          "score": 1.0,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20428v1",
+          "source_locator": "Table 6",
+          "model_id": null,
+          "method_name": "Tesseract -> BM25 (anchor)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

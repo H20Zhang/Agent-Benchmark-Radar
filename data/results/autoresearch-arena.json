@@ -1,0 +1,468 @@
+{
+  "benchmark_id": "autoresearch-arena",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 AutoResearch Arena（arXiv:2612.10395v1）表 5、表 6、表 A4 与表 A5（7 套科研框架 × 5 项任务 × 4 款骨干，共 140 组条件、125 组有效结局）：主轨记录表 A5 按固定任务优劣锚点映射至 [0,1] 的平均归一化峰值表现 b_T（注意各框架合格轨迹条件子集不完全相同，且算力与重试未配平）；辅轨分别记录表 5 可用率（%）、表 6 TDC-ADMET-Tox AUROC、表 6 PsyDefDetect Macro-F1 与表 A4 10 组共享条件下的证据—结论闭合 ECC。",
+    "en": "Extracted from AutoResearch Arena (arXiv:2612.10395v1) Tables 5, 6, A4, and A5 (7 frameworks × 5 tasks × 4 backbones; 140 conditions, 125 valid outcomes): primary track records Table A5 mean anchor-normalized best trajectory performance b_T on [0, 1] (note eligible trajectory subsets differ across frameworks and compute/retries are unmatched); secondary tracks record Table 5 Result Availability (%), Table 6 TDC-ADMET-Tox AUROC, Table 6 PsyDefDetect Macro-F1, and Table A4 Evidence–Conclusion Closure (ECC) over the 10 shared conditions."
+  },
+  "tracks": [
+    {
+      "track_id": "table-a5-normalized-best-bt",
+      "primary": true,
+      "label": {
+        "zh": "表 A5 主轨 · 跨任务归一化峰值表现 b_T（0–1）",
+        "en": "Table A5 Primary · Mean Normalized Best Performance b_T (0–1)"
+      },
+      "task": "Autonomous end-to-end computational and machine-learning research across 5 tasks (4 from-scratch + 1 PPO starter) preserving native framework workflows.",
+      "split": "Eligible trajectories per framework across 5 tasks × 4 backbones (Table A5; 125/140 valid outcomes)",
+      "protocol_version": "arXiv:2612.10395v1 · Table A5 (anchor-normalized b_T in [0,1]; unmatched compute budgets)",
+      "metric": {
+        "id": "normalized-best-bt",
+        "family": "quality",
+        "label": "Normalized Best b_T (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 5、表 A4、表 A5 与表 A6 汇总：7 套异构自主科研框架 × 5 项任务（4 项零基线从头实现 + 1 项 MountainCar PPO 起始代码）× 4 款骨干（GPT-6-Luna、GPT-5.6-Luna、DeepSeek-V4、Kimi-K2.6）共 140 组条件（保留 125 组有效结局）；可用率分母为每框架 20 组条件，归一化最佳分 b_T（0–1，按固定优劣锚点缩放）与 AUP/UR 均按各框架合格轨迹求均（条件集合不同），证据—结论闭合 ECC 与状态一致性 SC 为 10 组共享条件下的 DeepSeek-V4.1-Flash 单裁判均分，耗时为各框架活跃运行中位数（秒）。",
+        "en": "Summary of Tables 5, A4, A5, and A6: 7 heterogeneous autonomous research frameworks × 5 tasks (4 from-scratch baseline-free + 1 MountainCar PPO starter code) × 4 backbones (GPT-6-Luna, GPT-5.6-Luna, DeepSeek-V4, Kimi-K2.6) totaling 140 conditions (125 valid outcomes); Availability divides by 20 conditions/framework, normalized best performance b_T (0–1 over fixed poor/good task anchors), AUP, and UR average over each framework's eligible trajectories (varying subsets), ECC and SC report archived DeepSeek-V4.1-Flash single-judge means over the shared 10-condition subset, and Median Runtime reports active wall-clock seconds."
+      },
+      "entries": [
+        {
+          "id": "ara-bt-aris",
+          "method": "ARIS",
+          "score": 0.45,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table A5; Table 5 (20/20 valid)",
+          "conditions": "Pooled across 4 backbones (GPT-6-Luna, GPT-5.6-Luna, DeepSeek-V4, Kimi-K2.6); AUP 0.321, UR 0.436, median 888.1s",
+          "model_id": null,
+          "method_name": "ARIS",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-bt-drclaw",
+          "method": "DrClaw",
+          "score": 0.418,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table A5; Table 5 (19/20 valid)",
+          "conditions": "Pooled across 4 backbones; AUP 0.255, UR 0.361, median 540.4s",
+          "model_id": null,
+          "method_name": "DrClaw",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-bt-deepscientist",
+          "method": "DeepScientist",
+          "score": 0.41,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table A5; Table 5 (19/20 valid)",
+          "conditions": "Pooled across 4 backbones; AUP 0.302, UR 0.396, median 2,631.8s",
+          "model_id": null,
+          "method_name": "DeepScientist",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-bt-evoscientist",
+          "method": "EvoScientist",
+          "score": 0.377,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table A5; Table 5 (18/20 valid)",
+          "conditions": "Pooled across 4 backbones; AUP 0.307, UR 0.463, median 1,008.4s",
+          "model_id": null,
+          "method_name": "EvoScientist",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-bt-autoresearchclaw",
+          "method": "AutoResearchClaw",
+          "score": 0.367,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table A5; Table 5 (18/20 valid)",
+          "conditions": "Pooled across 4 backbones; AUP 0.198, UR 0.229, median 9,743.3s",
+          "model_id": null,
+          "method_name": "AutoResearchClaw",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-bt-aiscientistv2",
+          "method": "AI-Scientist-v2",
+          "score": 0.362,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table A5; Table 5 (16/20 valid)",
+          "conditions": "Pooled across 4 backbones; AUP 0.625, UR 0.433, median 4,706.6s",
+          "model_id": null,
+          "method_name": "AI-Scientist-v2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-bt-airesearcher",
+          "method": "AI-Researcher",
+          "score": 0.272,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table A5; Table 5 (15/20 valid)",
+          "conditions": "Pooled across 4 backbones; AUP 0.071, UR 0.000, median 3,827.0s",
+          "model_id": null,
+          "method_name": "AI-Researcher",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table6-tdc-admet-tox-auroc",
+      "primary": false,
+      "label": {
+        "zh": "表 6 辅轨 · TDC-ADMET-Tox 隐藏标签平均 AUROC（0–1）",
+        "en": "Table 6 Secondary · TDC-ADMET-Tox Hidden-Label Mean AUROC (0–1)"
+      },
+      "task": "From-scratch molecular toxicity prediction evaluated on host-held labels across AMES, hERG, and DILI.",
+      "split": "TDC-ADMET-Tox (27/28 valid paper conditions; Table 6)",
+      "protocol_version": "arXiv:2612.10395v1 · Table 6 (host scorer with hidden labels)",
+      "metric": {
+        "id": "tdc-mean-auroc",
+        "family": "auroc",
+        "label": "Mean AUROC (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 5、表 A4、表 A5 与表 A6 汇总：7 套异构自主科研框架 × 5 项任务（4 项零基线从头实现 + 1 项 MountainCar PPO 起始代码）× 4 款骨干（GPT-6-Luna、GPT-5.6-Luna、DeepSeek-V4、Kimi-K2.6）共 140 组条件（保留 125 组有效结局）；可用率分母为每框架 20 组条件，归一化最佳分 b_T（0–1，按固定优劣锚点缩放）与 AUP/UR 均按各框架合格轨迹求均（条件集合不同），证据—结论闭合 ECC 与状态一致性 SC 为 10 组共享条件下的 DeepSeek-V4.1-Flash 单裁判均分，耗时为各框架活跃运行中位数（秒）。",
+        "en": "Summary of Tables 5, A4, A5, and A6: 7 heterogeneous autonomous research frameworks × 5 tasks (4 from-scratch baseline-free + 1 MountainCar PPO starter code) × 4 backbones (GPT-6-Luna, GPT-5.6-Luna, DeepSeek-V4, Kimi-K2.6) totaling 140 conditions (125 valid outcomes); Availability divides by 20 conditions/framework, normalized best performance b_T (0–1 over fixed poor/good task anchors), AUP, and UR average over each framework's eligible trajectories (varying subsets), ECC and SC report archived DeepSeek-V4.1-Flash single-judge means over the shared 10-condition subset, and Median Runtime reports active wall-clock seconds."
+      },
+      "entries": [
+        {
+          "id": "ara-tdc-drclaw-dsv4",
+          "method": "DrClaw",
+          "model": "DeepSeek-V4",
+          "score": 0.8493,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table 6",
+          "model_id": "deepseek-v4",
+          "method_name": "DrClaw",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-tdc-deepsci-dsv4",
+          "method": "DeepScientist",
+          "model": "DeepSeek-V4",
+          "score": 0.838,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table 6",
+          "model_id": "deepseek-v4",
+          "method_name": "DeepScientist",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-tdc-evosci-dsv4",
+          "method": "EvoScientist",
+          "model": "DeepSeek-V4",
+          "score": 0.8365,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table 6",
+          "model_id": "deepseek-v4",
+          "method_name": "EvoScientist",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-tdc-evosci-kimi",
+          "method": "EvoScientist",
+          "model": "Kimi-K2.6",
+          "score": 0.8317,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table 6",
+          "model_id": "kimi-k2-6",
+          "method_name": "EvoScientist",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-tdc-aris-dsv4",
+          "method": "ARIS",
+          "model": "DeepSeek-V4",
+          "score": 0.8285,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table 6",
+          "model_id": "deepseek-v4",
+          "method_name": "ARIS",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-tdc-airesearcher-gpt6luna",
+          "method": "AI-Researcher",
+          "model": "GPT-6-Luna",
+          "score": 0.8213,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table 6",
+          "model_id": "gpt-6-luna",
+          "method_name": "AI-Researcher",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-tdc-arclaw-gpt6luna",
+          "method": "AutoResearchClaw",
+          "model": "GPT-6-Luna",
+          "score": 0.8199,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table 6",
+          "model_id": "gpt-6-luna",
+          "method_name": "AutoResearchClaw",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-tdc-aisciv2-dsv4",
+          "method": "AI-Scientist-v2",
+          "model": "DeepSeek-V4",
+          "score": 0.8046,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table 6",
+          "model_id": "deepseek-v4",
+          "method_name": "AI-Scientist-v2",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table6-psydefdetect-macro-f1",
+      "primary": false,
+      "label": {
+        "zh": "表 6 辅轨 · PsyDefDetect 8 类 Macro-F1（0–1）",
+        "en": "Table 6 Secondary · PsyDefDetect 8-Class Macro-F1 (0–1)"
+      },
+      "task": "From-scratch dialogue defense-mechanism classification over positive classes 1–8.",
+      "split": "PsyDefDetect (26/28 valid paper conditions; Table 6)",
+      "protocol_version": "arXiv:2612.10395v1 · Table 6 (best per framework)",
+      "metric": {
+        "id": "psydef-macro-f1",
+        "family": "f1",
+        "label": "Macro-F1 (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 5、表 A4、表 A5 与表 A6 汇总：7 套异构自主科研框架 × 5 项任务（4 项零基线从头实现 + 1 项 MountainCar PPO 起始代码）× 4 款骨干（GPT-6-Luna、GPT-5.6-Luna、DeepSeek-V4、Kimi-K2.6）共 140 组条件（保留 125 组有效结局）；可用率分母为每框架 20 组条件，归一化最佳分 b_T（0–1，按固定优劣锚点缩放）与 AUP/UR 均按各框架合格轨迹求均（条件集合不同），证据—结论闭合 ECC 与状态一致性 SC 为 10 组共享条件下的 DeepSeek-V4.1-Flash 单裁判均分，耗时为各框架活跃运行中位数（秒）。",
+        "en": "Summary of Tables 5, A4, A5, and A6: 7 heterogeneous autonomous research frameworks × 5 tasks (4 from-scratch baseline-free + 1 MountainCar PPO starter code) × 4 backbones (GPT-6-Luna, GPT-5.6-Luna, DeepSeek-V4, Kimi-K2.6) totaling 140 conditions (125 valid outcomes); Availability divides by 20 conditions/framework, normalized best performance b_T (0–1 over fixed poor/good task anchors), AUP, and UR average over each framework's eligible trajectories (varying subsets), ECC and SC report archived DeepSeek-V4.1-Flash single-judge means over the shared 10-condition subset, and Median Runtime reports active wall-clock seconds."
+      },
+      "entries": [
+        {
+          "id": "ara-psy-drclaw-kimi",
+          "method": "DrClaw",
+          "model": "Kimi-K2.6",
+          "score": 0.2282,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table 6",
+          "model_id": "kimi-k2-6",
+          "method_name": "DrClaw",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-psy-arclaw-dsv4",
+          "method": "AutoResearchClaw",
+          "model": "DeepSeek-V4",
+          "score": 0.2223,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table 6",
+          "model_id": "deepseek-v4",
+          "method_name": "AutoResearchClaw",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-psy-deepsci-dsv4",
+          "method": "DeepScientist",
+          "model": "DeepSeek-V4",
+          "score": 0.2053,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table 6",
+          "model_id": "deepseek-v4",
+          "method_name": "DeepScientist",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-psy-aris-gpt6luna",
+          "method": "ARIS",
+          "model": "GPT-6-Luna",
+          "score": 0.2,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table 6",
+          "model_id": "gpt-6-luna",
+          "method_name": "ARIS",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-psy-aisciv2-gpt6luna",
+          "method": "AI-Scientist-v2",
+          "model": "GPT-6-Luna",
+          "score": 0.1848,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table 6",
+          "model_id": "gpt-6-luna",
+          "method_name": "AI-Scientist-v2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-psy-evosci-dsv4",
+          "method": "EvoScientist",
+          "model": "DeepSeek-V4",
+          "score": 0.1787,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table 6",
+          "model_id": "deepseek-v4",
+          "method_name": "EvoScientist",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-psy-airesearcher-kimi",
+          "method": "AI-Researcher",
+          "model": "Kimi-K2.6",
+          "score": 0.1782,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table 6",
+          "model_id": "kimi-k2-6",
+          "method_name": "AI-Researcher",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table-a4-ecc-process-closure",
+      "primary": false,
+      "label": {
+        "zh": "表 A4 辅轨 · 证据—结论闭合 ECC（10 组共享条件）",
+        "en": "Table A4 Secondary · Evidence–Conclusion Closure ECC (10 Shared Conditions)"
+      },
+      "task": "Process-level rigor assessing whether reported research claims match recorded experimental observations.",
+      "split": "10 shared task–model conditions excluding TDC-ADMET-Tox (Table A4; DeepSeek-V4.1-Flash judge)",
+      "protocol_version": "arXiv:2612.10395v1 · Table A4 (archived single-judge rubric)",
+      "metric": {
+        "id": "ecc-score",
+        "family": "quality",
+        "label": "ECC (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 5、表 A4、表 A5 与表 A6 汇总：7 套异构自主科研框架 × 5 项任务（4 项零基线从头实现 + 1 项 MountainCar PPO 起始代码）× 4 款骨干（GPT-6-Luna、GPT-5.6-Luna、DeepSeek-V4、Kimi-K2.6）共 140 组条件（保留 125 组有效结局）；可用率分母为每框架 20 组条件，归一化最佳分 b_T（0–1，按固定优劣锚点缩放）与 AUP/UR 均按各框架合格轨迹求均（条件集合不同），证据—结论闭合 ECC 与状态一致性 SC 为 10 组共享条件下的 DeepSeek-V4.1-Flash 单裁判均分，耗时为各框架活跃运行中位数（秒）。",
+        "en": "Summary of Tables 5, A4, A5, and A6: 7 heterogeneous autonomous research frameworks × 5 tasks (4 from-scratch baseline-free + 1 MountainCar PPO starter code) × 4 backbones (GPT-6-Luna, GPT-5.6-Luna, DeepSeek-V4, Kimi-K2.6) totaling 140 conditions (125 valid outcomes); Availability divides by 20 conditions/framework, normalized best performance b_T (0–1 over fixed poor/good task anchors), AUP, and UR average over each framework's eligible trajectories (varying subsets), ECC and SC report archived DeepSeek-V4.1-Flash single-judge means over the shared 10-condition subset, and Median Runtime reports active wall-clock seconds."
+      },
+      "entries": [
+        {
+          "id": "ara-ecc-drclaw",
+          "method": "DrClaw",
+          "score": 0.725,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table A4",
+          "model_id": null,
+          "method_name": "DrClaw",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-ecc-aris",
+          "method": "ARIS",
+          "score": 0.7,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table A4",
+          "model_id": null,
+          "method_name": "ARIS",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-ecc-evoscientist",
+          "method": "EvoScientist",
+          "score": 0.65,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table A4",
+          "model_id": null,
+          "method_name": "EvoScientist",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-ecc-deepscientist",
+          "method": "DeepScientist",
+          "score": 0.625,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table A4",
+          "model_id": null,
+          "method_name": "DeepScientist",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-ecc-airesearcher",
+          "method": "AI-Researcher",
+          "score": 0.575,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table A4",
+          "model_id": null,
+          "method_name": "AI-Researcher",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-ecc-aiscientistv2",
+          "method": "AI-Scientist-v2",
+          "score": 0.525,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table A4",
+          "model_id": null,
+          "method_name": "AI-Scientist-v2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ara-ecc-autoresearchclaw",
+          "method": "AutoResearchClaw",
+          "score": 0.5,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10395v1",
+          "source_locator": "Table A4",
+          "model_id": null,
+          "method_name": "AutoResearchClaw",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

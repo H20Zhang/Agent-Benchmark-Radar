@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-12-08` |
 | **核心考察** | 评测编码代理在开源漏洞“无公告窗口期”（修复提交已公开但安全公告尚未发布，中位间隔 42 天）内从海量常规提交中识别高危安全修复的能力：100 项 5 分钟无网分诊任务（每题 5 仓 × 40 条近期提交、含 89 项 2026 年 6–11 月高危修复与 28 项空对照，60 题私有保留）。 |
 | **评测维度** | `仓库级工程与特性` · `调试与缺陷修复` · `多语言代码工程` · `架构重构与审查` · `代码与研究仓库` · `检索质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.13924v1) · [🌐 项目](https://otori.ai) · [📊 结构化结果 JSON](../data/results/patchlessbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/34047e1485fb58915ac031261b73da838807647f) |
-| **相关评测** | [GoodCodeBench](goodcodebench.md) · [MedSWE-Bench](medswe-bench.md) · [SecPRBench](secprbench.md) · [Spec2Repo](spec2repo.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.13924v1) · [🌐 项目](https://otori.ai) · [📊 结构化结果 JSON](../data/results/patchlessbench.json) · [📚 引用 0](https://openalex.org/W7250142510) |
+| **相关评测** | [GoodCodeBench](goodcodebench.md) · [CyberPlayground](cyberplayground.md) · [MedSWE-Bench](medswe-bench.md) · [SecPRBench](secprbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

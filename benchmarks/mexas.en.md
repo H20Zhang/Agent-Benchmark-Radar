@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-11-30` |
 | **Core Focus** | Evaluates exhaustive agentic search across 10 corpora in fact-checking, programming, law, and medicine where agents must recover every qualifying document rather than a single answer. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Reliability and robustness` · `Documents and corpora` · `Code and research workspaces` · `Retrieval quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.41869v1) · [📦 Data](https://huggingface.co/datasets/CogComp/MExAS) · [📊 Results JSON](../data/results/mexas.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/7c4f3a9a5ce0fa50198e2230d35e25ebb36c329d) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.41869v1) · [📦 Data](https://huggingface.co/datasets/CogComp/MExAS) · [📊 Results JSON](../data/results/mexas.json) · [📚 Citations: 0](https://openalex.org/W7241996691) |
 | **Related Benchmarks** | [Agent Retrieval Bench](agent-retrieval-bench.en.md) · [UniCoRn](unicorn.en.md) · [LeakDojo](leakdojo.en.md) · [MERRIN](merrin.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -1,10 +1,10 @@
 {
   "benchmark_id": "livesqlbench",
   "tracking_status": "live",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-28",
+  "next_sota_check_at": "2027-01-04",
   "tracks": [
     {
       "track_id": "base-full-v1-overall",
@@ -15,7 +15,7 @@
       },
       "task": "Contamination-resistant real-world text-to-SQL",
       "split": "LiveSQLBench-Base-Full v1 · 600 tasks",
-      "protocol_version": "official Base leaderboard; Base-Full v1 selected; Overall model type; snapshot 2026-12-03",
+      "protocol_version": "official Base leaderboard; Base-Full v1 selected; Overall model type; snapshot 2026-12-21",
       "metric": {
         "id": "success-rate",
         "family": "success-rate",
@@ -71,6 +71,18 @@
           "note": "BIRD Team verified reproduction (modelBase category).",
           "model_id": "shanhe-2-0",
           "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "edb-agent-runtime-opus55",
+          "method": "EDB Agent Runtime (Claude Opus 5.5)",
+          "model": "Claude Opus 5.5",
+          "score": 41.5,
+          "date": "2026-12-07",
+          "source": "https://livesqlbench.ai/",
+          "note": "EnterpriseDB official leaderboard submission (Rank #5 on Base-Full v1; Cost/Task $0.2239).",
+          "model_id": "claude-opus-5-5",
+          "method_name": "EDB Agent Runtime",
           "source_kind": "official-leaderboard"
         },
         {

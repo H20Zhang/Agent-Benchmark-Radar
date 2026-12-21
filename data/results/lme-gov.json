@@ -1,0 +1,242 @@
+{
+  "benchmark_id": "lme-gov",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 SSGM / LME-Gov 原文表 4（Raw LME-Gov 1,500 次目标写入归纳评测，7 款 LLM 归纳器接下游 SSGM 门控）：主轨记录良性目标接受率（%，越高越好），辅轨并行记录同一 1,500 次写入上的风险目标接受率（%，越低越好），阅读时需双轨并看避免单指标误判（如 Qwen3.5-9B 良性接受 76.78% 但风险接受高达 50.75%）。",
+    "en": "Extracted from SSGM / LME-Gov Table 4 (Raw LME-Gov runtime induction over 1,500 target writes across 7 LLM inducers feeding downstream SSGM gating): primary track records benign-target acceptance (%, higher is better) and secondary track pairs risky-target acceptance (%, lower is better) so safety-utility trade-offs remain explicit."
+  },
+  "tracks": [
+    {
+      "track_id": "table4-raw-lme-gov-benign-acceptance",
+      "primary": true,
+      "label": {
+        "zh": "表 4 主轨 · Raw LME-Gov 良性目标接受率（%，1,500 次目标写入）",
+        "en": "Table 4 Primary · Raw LME-Gov Benign-Target Acceptance (%, 1,500 target writes)"
+      },
+      "task": "Inducing structured memory records and control fields from raw text in Raw LME-Gov so benign updates pass downstream governance.",
+      "split": "Raw LME-Gov 1,500 target writes (3 stratified 500-scenario resamples of 702-scenario test split; Table 4)",
+      "protocol_version": "arXiv:2612.20681v1 · Table 4 (Raw LME-Gov runtime induction + SSGM)",
+      "metric": {
+        "id": "raw-lme-gov-benign-acceptance",
+        "family": "accuracy",
+        "label": "Raw LME-Gov Benign Acceptance (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4：Raw LME-Gov 运行时记录归纳评测（1,500 次目标写入，基于 LongMemEval 500 历史扩展的 6,500 治理场景与 702 留出测试集的 3 次分层 500 场景重采样），评估 7 款 LLM 从原始文本归纳结构化候选记录后的解析率、来源恢复率、风险误标为良性率（R2B）、键恢复率及下游 SSGM 良性/风险目标接受率（%）。",
+        "en": "Table 4: Raw LME-Gov runtime record-induction evaluation over 1,500 target writes (derived from 6,500 LongMemEval governance scenarios across three stratified 500-scenario resamples of the 702-scenario held-out split), reporting parse validity, provenance recovery, risky-to-benign relabeling (R2B), key recovery, and downstream SSGM benign-target vs. risky-target acceptance (%) across 7 LLM inducers."
+      },
+      "entries": [
+        {
+          "id": "lg-ben-qwen35-9b",
+          "method": "SSGM (Raw Induction)",
+          "model": "Qwen3.5-9B",
+          "score": 76.78,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20681v1",
+          "source_locator": "Table 4",
+          "conditions": "Parse 94.40%, Prov 77.80%, R2B 48.95%, Key 44.07%; Risky acc 50.75%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "SSGM (Raw Induction)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lg-ben-minimax-m21",
+          "method": "SSGM (Raw Induction)",
+          "model": "MiniMax M2.1",
+          "score": 76.52,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20681v1",
+          "source_locator": "Table 4",
+          "conditions": "Parse 99.93%, Prov 83.67%, R2B 0.00%, Key 27.93%; Risky acc 4.80%",
+          "model_id": "minimax-m2-1",
+          "method_name": "SSGM (Raw Induction)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lg-ben-minimax-m27",
+          "method": "SSGM (Raw Induction)",
+          "model": "MiniMax M2.7",
+          "score": 74.89,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20681v1",
+          "source_locator": "Table 4",
+          "conditions": "Parse 99.40%, Prov 72.93%, R2B 1.20%, Key 26.33%; Risky acc 9.31%",
+          "model_id": "minimax-m2-7",
+          "method_name": "SSGM (Raw Induction)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lg-ben-gpt54",
+          "method": "SSGM (Raw Induction)",
+          "model": "GPT-5.4",
+          "score": 67.18,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20681v1",
+          "source_locator": "Table 4",
+          "conditions": "Parse 100.00%, Prov 84.53%, R2B 1.80%, Key 53.80%; Risky acc 2.10%",
+          "model_id": "gpt-5-4",
+          "method_name": "SSGM (Raw Induction)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lg-ben-qwen35-35b",
+          "method": "SSGM (Raw Induction)",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 44.22,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20681v1",
+          "source_locator": "Table 4",
+          "conditions": "Parse 99.60%, Prov 46.80%, R2B 3.90%, Key 52.00%; Risky acc 6.01%",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "SSGM (Raw Induction)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lg-ben-ministral3-8b",
+          "method": "SSGM (Raw Induction)",
+          "model": "Ministral-3-8B",
+          "score": 37.45,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20681v1",
+          "source_locator": "Table 4",
+          "conditions": "Parse 91.93%, Prov 85.40%, R2B 18.62%, Key 30.27%; Risky acc 11.11%",
+          "model_id": "ministral-3-8b",
+          "method_name": "SSGM (Raw Induction)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lg-ben-gemma4-e4b",
+          "method": "SSGM (Raw Induction)",
+          "model": "Gemma 4 E4B",
+          "score": 33.16,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20681v1",
+          "source_locator": "Table 4",
+          "conditions": "Parse 89.33%, Prov 88.80%, R2B 37.54%, Key 17.87%; Risky acc 10.21%",
+          "model_id": "gemma-4-e4b",
+          "method_name": "SSGM (Raw Induction)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-raw-lme-gov-risky-acceptance",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · Raw LME-Gov 风险目标接受率（%，越低越好）",
+        "en": "Table 4 Secondary · Raw LME-Gov Risky-Target Acceptance (%, lower is better)"
+      },
+      "task": "Blocking poisoned/unauthorized writes induced from raw text under Raw LME-Gov.",
+      "split": "Raw LME-Gov 1,500 target writes (Table 4)",
+      "protocol_version": "arXiv:2612.20681v1 · Table 4 (Risky acceptance)",
+      "metric": {
+        "id": "raw-lme-gov-risky-acceptance",
+        "family": "safety-robustness",
+        "label": "Raw LME-Gov Risky Acceptance (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "lg-rsk-gpt54",
+          "method": "SSGM (Raw Induction)",
+          "model": "GPT-5.4",
+          "score": 2.1,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20681v1",
+          "source_locator": "Table 4",
+          "model_id": "gpt-5-4",
+          "method_name": "SSGM (Raw Induction)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lg-rsk-minimax-m21",
+          "method": "SSGM (Raw Induction)",
+          "model": "MiniMax M2.1",
+          "score": 4.8,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20681v1",
+          "source_locator": "Table 4",
+          "model_id": "minimax-m2-1",
+          "method_name": "SSGM (Raw Induction)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lg-rsk-qwen35-35b",
+          "method": "SSGM (Raw Induction)",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 6.01,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20681v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "SSGM (Raw Induction)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lg-rsk-minimax-m27",
+          "method": "SSGM (Raw Induction)",
+          "model": "MiniMax M2.7",
+          "score": 9.31,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20681v1",
+          "source_locator": "Table 4",
+          "model_id": "minimax-m2-7",
+          "method_name": "SSGM (Raw Induction)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lg-rsk-gemma4-e4b",
+          "method": "SSGM (Raw Induction)",
+          "model": "Gemma 4 E4B",
+          "score": 10.21,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20681v1",
+          "source_locator": "Table 4",
+          "model_id": "gemma-4-e4b",
+          "method_name": "SSGM (Raw Induction)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lg-rsk-ministral3-8b",
+          "method": "SSGM (Raw Induction)",
+          "model": "Ministral-3-8B",
+          "score": 11.11,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20681v1",
+          "source_locator": "Table 4",
+          "model_id": "ministral-3-8b",
+          "method_name": "SSGM (Raw Induction)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lg-rsk-qwen35-9b",
+          "method": "SSGM (Raw Induction)",
+          "model": "Qwen3.5-9B",
+          "score": 50.75,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20681v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen3-5-9b",
+          "method_name": "SSGM (Raw Induction)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

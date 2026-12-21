@@ -16,7 +16,7 @@
 | **Core Focus** | Tests analytical question answering that requires extraction, aggregation, and quantitative reasoning across large collections of semi-structured financial documents. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Multimodal retrieval` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Deterministic metric` |
 | **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.341/) · [💻 Code](https://github.com/Zhanli-Li/MuDABench) · [📦 Data](https://huggingface.co/datasets/Zhanli-Li/MuDABench) · [📊 Results JSON](../data/results/mudabench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/3f1e7620f1c192a1c730660100634772e59cfa54) |
-| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) · [Bright-Pro](bright-pro.en.md) |
+| **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [ReD-OA](red-oa.en.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

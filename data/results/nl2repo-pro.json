@@ -1,14 +1,14 @@
 {
   "benchmark_id": "nl2repo-pro",
   "tracking_status": "live",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-28",
+  "next_sota_check_at": "2027-01-04",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "提取自 NL2Repo-Pro 原文 v2/v3 表 3 与表 5（arXiv:2611.38050v3，2026-12-10 扩展至 8 套系统，150 项跨 5 语言、中位 74K 行源码的生产级库从零构建任务，10 小时无网预算、xhigh 推理努力）。主轨道记录全量 150 题特性验收率 FAR (%)；两个辅助轨道分别记录配对测试通过率 (%) 与 44 个 2026 新仓防污染切分 FAR (%)（Kimi K3.1 Pro 与 GLM-5.3 仅公布全量 FAR）。",
-    "en": "Extracted verbatim from NL2Repo-Pro v2/v3 Tables 3 & 5 (arXiv:2611.38050v3, expanded on 2026-12-10 to 8 systems across 150 production-scale library-from-scratch tasks median 74K LoC in 5 languages under a 10-hour offline xhigh budget). Primary track records full 150-task Feature Acceptance Rate FAR (%); secondary tracks record paired Test pass rate (%) and the 44-repo post-cutoff 2026 split FAR (%) (Kimi K3.1 Pro and GLM-5.3 publish aggregate FAR only)."
+    "zh": "提取自 NL2Repo-Pro 原文 v2/v3 表 3、表 5 与官方 2026-12-19 发布仓/实时榜单 results/paper.tsv（150 项跨 5 语言、中位 74K 行源码的生产级库从零构建任务，10 小时无网预算、xhigh 推理努力，Hy4 为其最高档 high）。主轨道记录全量 150 题特性验收率 FAR (%)（含 2026-12-19 更新的正式版 Hy4 43.0%，并保留原 v3 的 Hy4-preview 34.6% 历史记录）；两个辅助轨道分别记录配对隐藏测试通过率 (%)（含 12-19 补全的 Hy4/Kimi K3.1 Pro/GLM-5.3）与 44 个 2026 新仓防污染切分 FAR (%)。",
+    "en": "Extracted verbatim from NL2Repo-Pro v2/v3 Tables 3 & 5 and the official 2026-12-19 repo/leaderboard release results/paper.tsv (150 production-scale library-from-scratch tasks median 74K LoC across 5 languages under a 10-hour offline xhigh budget; Hy4 at its max high effort). Primary track records full 150-task Feature Acceptance Rate FAR (%) (adding final Hy4 43.0% while retaining historical v3 Hy4-preview 34.6%); secondary tracks record paired Test pass rate (%) (with 2026-12-19 additions for Hy4, Kimi K3.1 Pro, and GLM-5.3) and the 44-repo post-cutoff 2026 split FAR (%)."
   },
   "tracks": [
     {
@@ -71,6 +71,18 @@
           "source_locator": "Table 3 (FAR %)",
           "source_kind": "official-leaderboard",
           "model_id": "minimax-m4",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-hy4",
+          "method": "Claude Code",
+          "model": "Hy4",
+          "score": 43.0,
+          "date": "2026-12-19",
+          "source": "https://tokenwave-ai.github.io/NL2Repo-Pro/",
+          "source_locator": "Official v3 leaderboard & results/paper.tsv (FAR %, high effort)",
+          "source_kind": "official-leaderboard",
+          "model_id": "hy4",
           "method_name": "Claude Code"
         },
         {
@@ -198,6 +210,30 @@
           "method_name": "Claude Code"
         },
         {
+          "id": "claude-code-hy4",
+          "method": "Claude Code",
+          "model": "Hy4",
+          "score": 77.8,
+          "date": "2026-12-19",
+          "source": "https://tokenwave-ai.github.io/NL2Repo-Pro/",
+          "source_locator": "Official v3 leaderboard & results/paper.tsv (Test pass rate %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "hy4",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-kimi-k3-1-pro",
+          "method": "Claude Code",
+          "model": "Kimi K3.1 Pro",
+          "score": 75.1,
+          "date": "2026-12-19",
+          "source": "https://tokenwave-ai.github.io/NL2Repo-Pro/",
+          "source_locator": "Official v3 leaderboard & results/paper.tsv (Test pass rate %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Claude Code"
+        },
+        {
           "id": "claude-code-deepseek-v4-1-flash",
           "method": "Claude Code",
           "model": "DeepSeek-V4.1-Flash",
@@ -219,6 +255,18 @@
           "source_locator": "Table 3 (Test pass rate %)",
           "source_kind": "official-leaderboard",
           "model_id": "hy4",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-glm-5-3",
+          "method": "Claude Code",
+          "model": "GLM-5.3",
+          "score": 62.5,
+          "date": "2026-12-19",
+          "source": "https://tokenwave-ai.github.io/NL2Repo-Pro/",
+          "source_locator": "Official v3 leaderboard & results/paper.tsv (Test pass rate %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
           "method_name": "Claude Code"
         },
         {

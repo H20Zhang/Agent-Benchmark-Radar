@@ -1,10 +1,10 @@
 {
   "benchmark_id": "windowsworld",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-29",
+  "next_sota_check_at": "2027-01-20",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "逐字提取自 WindowsWorld 论文表 2（181 项 L1–L4 任务）。主轨道记录严格受控的 Hybrid（截图+可访问性树）终态完成率 S_final，纯截图基础模型与外置定位代理框架分列独立次轨道。",

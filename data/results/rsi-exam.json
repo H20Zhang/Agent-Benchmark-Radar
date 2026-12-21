@@ -1,10 +1,10 @@
 {
   "benchmark_id": "rsi-exam",
   "tracking_status": "live",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-28",
+  "next_sota_check_at": "2027-01-04",
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "提取自 RSI-Exam 1.0 原文表 2（并核验 https://rsi-exam.ai/ 实时榜单一致）：主轨道记录全量 80 题（35 公开 + 45 私有）在隐藏输入上的 0–100 校准均分（基线=0、参考解=60、上界=100），辅轨记录 45 题私有子集均分；每系统每题单次 12 小时运行，分数代表模型与指定框架的联合表现。",

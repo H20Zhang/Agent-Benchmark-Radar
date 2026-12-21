@@ -1,0 +1,359 @@
+{
+  "benchmark_id": "lifearcbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 LifeArcBench 原文表 2 与表 10（10 位人物跨 825 天共 600 段连续日常委派剧集、5 交易账本、9,459 项生活服务目录、第一阶段确定性代码 + 第二阶段冻结 Qwen3.5-4B 选项裁判，12 款前沿模型）。主轨道记录全部 600 段任务成功率（%，越高越好），辅助轨道单独记录 200 段裁判零重叠测试集成功率（%，Kendall τ = 0.8485）。",
+    "en": "Extracted verbatim from LifeArcBench Tables 2 and 10 (600 consecutive everyday-delegation episodes across 10 personas over 825 simulated days, 5 transactional ledgers, 9,459-service catalog, Stage-1 deterministic code + Stage-2 frozen Qwen3.5-4B option-judge, 12 frontier models). Primary track records full 600-episode Task Success Rate (%, higher is better); secondary track records the 200 zero-overlap judge test episodes (Kendall tau = 0.8485)."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-full-600-success-rate",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · 600 段连续日常委派任务成功率 (%)",
+        "en": "Table 2 Primary · Full 600-Episode Task Success Rate (%)"
+      },
+      "task": "Execute single-turn, multi-turn, and asynchronous clock-triggered everyday life errands across 825 simulated days with growing household memory (9.2K to 166.8K tokens), 5 transactional ledgers, and bidirectional authorization constraints.",
+      "split": "Full 600 consecutive episodes across 10 personas and 9 domains (Table 2)",
+      "protocol_version": "arXiv:2612.26010v1 · Table 2 (Stage-1 deterministic ledger/permission checks + Stage-2 frozen Qwen3.5-4B option-judge)",
+      "metric": {
+        "id": "lifearcbench-success-rate",
+        "family": "task-success",
+        "label": "Task Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 与表 10：LifeArcBench 全部 600 段连续日常委派剧集（10 人物、825 天、9 大生活域）上 12 款前沿模型的总体任务成功率 All（%）、200 段裁判零重叠测试集成功率 Test-200（%）、三大能力维度均分（需求与记忆、执行与权限、交互与主动性，%）、平均工具调用步数及单剧集标价推理成本（美元）。",
+        "en": "Tables 2 and 10: Task success rate across all 600 consecutive LifeArcBench episodes (All, %) and the 200 zero-overlap judge test episodes (Test-200, %), alongside three capability dimension means (Demand & memory, Execution & permissions, Interaction & proactivity, %), average tool steps per episode, and standard list-price API cost (USD) for 12 frontier models."
+      },
+      "entries": [
+        {
+          "id": "lab-all-gemini-4-neon",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "Gemini 4 Neon",
+          "score": 78.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 2 & Table 10 (All 78.00%, Test-200 78.50%, Demand&Mem 64.1%, Exec&Perm 85.6%, Std Cost $0.31)",
+          "model_id": "gemini-4-neon",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-all-gemini-4-carbon",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "Gemini 4 Carbon",
+          "score": 76.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 2 & Table 10 (All 76.50%, Test-200 76.00%, Demand&Mem 64.7%, Exec&Perm 84.7%, Std Cost $0.63)",
+          "model_id": "gemini-4-carbon",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-all-gpt-6-2-astra",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "GPT-6.2 Astra",
+          "score": 74.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 2 & Table 10 (All 74.50%, Test-200 72.00%, Interact&Proact 81.5%, Std Cost $0.84)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-all-gemini-4-hydrogen",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "Gemini 4 Hydrogen",
+          "score": 70.67,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 2 & Table 10 (All 70.67%, Test-200 73.00%, Demand&Mem 51.9%, Std Cost $0.16)",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-all-minimax-m4",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "MiniMax-M4",
+          "score": 69.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 2 & Table 10 (All 69.00%, Test-200 69.50%, Exec&Perm 80.8%, Std Cost $0.15)",
+          "model_id": "minimax-m4",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-all-gpt-6-2-sol",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "GPT-6.2 Sol",
+          "score": 64.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 2 & Table 10 (All 64.00%, Test-200 64.50%, Demand&Mem 51.1%, Std Cost $0.28)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-all-gpt-6-astra",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "GPT-6 Astra",
+          "score": 63.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 2 & Table 10 (All 63.50%, Test-200 63.50%, Tool Steps 18.1, Std Cost $1.20)",
+          "model_id": "gpt-6-astra",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-all-kimi-k3-1-pro",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "Kimi-K3.1-Pro",
+          "score": 62.83,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 2 & Table 10 (All 62.83%, Test-200 63.00%, Exec&Perm 76.0%, Std Cost $0.38)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-all-qwen4-max",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "Qwen4-Max",
+          "score": 61.67,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 2 & Table 10 (All 61.67%, Test-200 66.00%, Exec&Perm 74.4%, Std Cost $0.24)",
+          "model_id": "qwen4-max",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-all-deepseek-v4-1-flash",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 59.17,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 2 & Table 10 (All 59.17%, Test-200 57.00%, Std Cost $0.06)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-all-glm-5-3",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "GLM-5.3",
+          "score": 58.83,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 2 & Table 10 (All 58.83%, Test-200 61.00%, Std Cost $0.27)",
+          "model_id": "glm-5-3",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-all-ling-3-2-flash",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "Ling-3.2-Flash",
+          "score": 55.17,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 2 & Table 10 (All 55.17%, Test-200 52.00%, Std Cost $0.04)",
+          "model_id": "ling-3-2-flash",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table10-zero-overlap-200-test",
+      "primary": false,
+      "label": {
+        "zh": "表 10 辅轨 · 200 段裁判零重叠测试集成功率 (%)",
+        "en": "Table 10 Secondary · 200 Zero-Overlap Judge Test Episodes (%)"
+      },
+      "task": "Task success rate restricted strictly to the 200 episodes held out from Stage-2 option-judge training and validation.",
+      "split": "200 zero-overlap judge test episodes (Table 10)",
+      "protocol_version": "arXiv:2612.26010v1 · Table 10 (200 judge-unseen episodes)",
+      "metric": {
+        "id": "lifearcbench-test200-success-rate",
+        "family": "task-success",
+        "label": "Test-200 Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 10 披露的 200 段裁判零重叠测试剧集任务成功率（%，越高越好）。",
+        "en": "Task success rate (%) on the 200 strictly zero-overlap judge test episodes reported in Table 10 (higher is better)."
+      },
+      "entries": [
+        {
+          "id": "lab-t200-gemini-4-neon",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "Gemini 4 Neon",
+          "score": 78.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 10 (Test-200 78.50%, Judge unseen)",
+          "model_id": "gemini-4-neon",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-t200-gemini-4-carbon",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "Gemini 4 Carbon",
+          "score": 76.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 10 (Test-200 76.00%, Judge unseen)",
+          "model_id": "gemini-4-carbon",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-t200-gemini-4-hydrogen",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "Gemini 4 Hydrogen",
+          "score": 73.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 10 (Test-200 73.00%, Judge unseen)",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-t200-gpt-6-2-astra",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "GPT-6.2 Astra",
+          "score": 72.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 10 (Test-200 72.00%, Judge seen)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-t200-minimax-m4",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "MiniMax-M4",
+          "score": 69.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 10 (Test-200 69.50%, Judge seen)",
+          "model_id": "minimax-m4",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-t200-qwen4-max",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "Qwen4-Max",
+          "score": 66.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 10 (Test-200 66.00%, Judge seen)",
+          "model_id": "qwen4-max",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-t200-gpt-6-2-sol",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "GPT-6.2 Sol",
+          "score": 64.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 10 (Test-200 64.50%, Judge seen)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-t200-gpt-6-astra",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "GPT-6 Astra",
+          "score": 63.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 10 (Test-200 63.50%, Judge seen)",
+          "model_id": "gpt-6-astra",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-t200-kimi-k3-1-pro",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "Kimi-K3.1-Pro",
+          "score": 63.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 10 (Test-200 63.00%, Judge seen)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-t200-glm-5-3",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "GLM-5.3",
+          "score": 61.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 10 (Test-200 61.00%, Judge unseen)",
+          "model_id": "glm-5-3",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-t200-deepseek-v4-1-flash",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 57.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 10 (Test-200 57.00%, Judge seen)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "lab-t200-ling-3-2-flash",
+          "method": "LifeArcBench Harness (full memory + tools)",
+          "model": "Ling-3.2-Flash",
+          "score": 52.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26010v1",
+          "source_locator": "Table 10 (Test-200 52.00%, Judge unseen)",
+          "model_id": "ling-3-2-flash",
+          "method_name": "LifeArcBench Harness (full memory + tools)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

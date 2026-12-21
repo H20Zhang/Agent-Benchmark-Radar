@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-12-03` |
 | **Core Focus** | Evaluates implicit memory associations across 1,309 long-horizon conversational instances (up to 193K tokens) organized into 9 constraint- and optimization-oriented subtypes, decomposing pipeline failure into retention (BHR), delivery (EDR), utilization (UR), and rubric-scored E2E. |
 | **Evaluation Facets** | `Long-term recall` · `Structured memory` · `User state and personalization` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.05380v1) · [💻 Code](https://github.com/Collab-Gen/EchoMem) · [📊 Results JSON](../data/results/echomem.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/425e89420cbb8484e1002946e106da44665c8936) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.05380v1) · [💻 Code](https://github.com/Collab-Gen/EchoMem) · [📊 Results JSON](../data/results/echomem.json) · [📚 Citations: 0](https://openalex.org/W7242542818) |
 | **Related Benchmarks** | [PantryBenchGen](pantrybenchgen.en.md) · [HEAMS](heams.en.md) · [MEMPROBE](memprobe.en.md) · [InMind](inmind.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

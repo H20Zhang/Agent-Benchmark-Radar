@@ -1,0 +1,653 @@
+{
+  "benchmark_id": "relever",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 RELEVER 原文表 2（全部 18 款开源检索器在 1,080,071 段落全库精确检索下的主结果，主轨道记录精确 P@R，辅轨道记录 nDCG@10）与表 4（10 款二阶段重排器在 18 检索器 top-500 上的均值 P@R）；所有一阶段模型仅接收自然语言查询句。",
+    "en": "Extracted verbatim from RELEVER Table 2 (18 open-weight retrievers under exact full-corpus search over 1,080,071 Wikipedia paragraphs: primary track records exact P@R over 1,007 converged queries, secondary tracks record first-stage nDCG@10 and Table 4 second-stage reranker macro-mean P@R across the 18 retrievers' top-500 lists)."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-first-stage-p-at-r",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · 一阶段检索精确 P@R (0–1)",
+        "en": "Table 2 Primary · First-Stage Retrieval Precision@R (0–1)"
+      },
+      "task": "Exhaustive first-stage retrieval of Wikipedia paragraphs explicitly asserting a queried relation between a dynamic entity type and an anchor entity.",
+      "split": "RELEVER full corpus (1,080,071 paragraphs; 1,007 converged exact-P@R queries; Table 2)",
+      "protocol_version": "arXiv:2612.19826v1 · Table 2 (exact full-corpus search, pooled GPT-5.2 judge)",
+      "metric": {
+        "id": "precision-at-r",
+        "family": "retrieval",
+        "label": "Precision@R",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表2：RELEVER 全部 1,029 道有正例查询（共 1,080,071 篇英语维基百科段落、2,239,519 对由人类验证 GPT-5.2 裁判标注的池化相关性标签；其中 P@R 在 1,007 道扩展池收敛查询上精确计算），在全语料精确检索设置下报告 18 款开源检索器（16 款 MTEB/RTEB 头部稠密模型与 2 款延迟交互模型）的宏平均 nDCG@10、P@10、P@R、MRR 与 R@500（范围 0–1，越高越好）。",
+        "en": "Table 2: RELEVER full evaluation set (1,029 queries with R_q>0 over 1,080,071 English Wikipedia paragraphs and 2,239,519 pooled GPT-5.2 judgments validated at kappa=0.889 held-out human agreement; exact P@R over 1,007 converged queries), reporting macro-averaged nDCG@10, P@10, P@R, MRR, and R@500 (0–1 scale, higher is better) for 18 open-weight retrievers (16 top MTEB/RTEB dense models and 2 late-interaction models) under exact full-corpus search."
+      },
+      "entries": [
+        {
+          "id": "relever-pr-colbertv2",
+          "method": "ColBERTv2 (late, 0.11B)",
+          "model": "ColBERTv2",
+          "score": 0.245,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.375, P@10=0.345, MRR=0.547, R@500=0.687",
+          "model_id": null,
+          "method_name": "ColBERTv2 (late, 0.11B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-jina-v4-late",
+          "method": "jina-v4 (late) (late, 3.9B)",
+          "model": "jina-v4 (late)",
+          "score": 0.242,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.346, P@10=0.322, MRR=0.519, R@500=0.716",
+          "model_id": null,
+          "method_name": "jina-v4 (late) (late, 3.9B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-qwen3-emb-8b",
+          "method": "Qwen3-Emb-8B (dense, 8B)",
+          "model": "Qwen3-Emb-8B",
+          "score": 0.203,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.304, P@10=0.286, MRR=0.458, R@500=0.582",
+          "model_id": null,
+          "method_name": "Qwen3-Emb-8B (dense, 8B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-ict-querit-v1",
+          "method": "ICT-Querit-v1 (dense, 4B)",
+          "model": "ICT-Querit-v1",
+          "score": 0.197,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.316, P@10=0.294, MRR=0.479, R@500=0.577",
+          "model_id": null,
+          "method_name": "ICT-Querit-v1 (dense, 4B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-qwen3-emb-4b",
+          "method": "Qwen3-Emb-4B (dense, 4B)",
+          "model": "Qwen3-Emb-4B",
+          "score": 0.192,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.298, P@10=0.280, MRR=0.448, R@500=0.534",
+          "model_id": null,
+          "method_name": "Qwen3-Emb-4B (dense, 4B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-jasper-en-vl-v1",
+          "method": "jasper-en-vl-v1 (dense, 1.6B)",
+          "model": "jasper-en-vl-v1",
+          "score": 0.186,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.271, P@10=0.248, MRR=0.442, R@500=0.577",
+          "model_id": null,
+          "method_name": "jasper-en-vl-v1 (dense, 1.6B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-mod-embedding",
+          "method": "MoD-Embedding (dense, 4B)",
+          "model": "MoD-Embedding",
+          "score": 0.184,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.280, P@10=0.260, MRR=0.439, R@500=0.539",
+          "model_id": null,
+          "method_name": "MoD-Embedding (dense, 4B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-jina-v5-omni-small",
+          "method": "jina-v5-omni-small (dense, 1.6B)",
+          "model": "jina-v5-omni-small",
+          "score": 0.183,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.288, P@10=0.267, MRR=0.447, R@500=0.539",
+          "model_id": null,
+          "method_name": "jina-v5-omni-small (dense, 1.6B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-octen-4b",
+          "method": "Octen-4B (dense, 4B)",
+          "model": "Octen-4B",
+          "score": 0.181,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.271, P@10=0.252, MRR=0.432, R@500=0.550",
+          "model_id": null,
+          "method_name": "Octen-4B (dense, 4B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-octen-8b",
+          "method": "Octen-8B (dense, 8B)",
+          "model": "Octen-8B",
+          "score": 0.173,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.251, P@10=0.234, MRR=0.412, R@500=0.549",
+          "model_id": null,
+          "method_name": "Octen-8B (dense, 8B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-jasper-tc-600m",
+          "method": "Jasper-TC-600M (dense, 0.6B)",
+          "model": "Jasper-TC-600M",
+          "score": 0.162,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.253, P@10=0.233, MRR=0.416, R@500=0.500",
+          "model_id": null,
+          "method_name": "Jasper-TC-600M (dense, 0.6B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-octen-0-6b",
+          "method": "Octen-0.6B (dense, 0.6B)",
+          "model": "Octen-0.6B",
+          "score": 0.159,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.247, P@10=0.225, MRR=0.410, R@500=0.481",
+          "model_id": null,
+          "method_name": "Octen-0.6B (dense, 0.6B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-lgai-emb-preview",
+          "method": "LGAI-Emb-Preview (dense, 7B)",
+          "model": "LGAI-Emb-Preview",
+          "score": 0.146,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.187, P@10=0.177, MRR=0.324, R@500=0.492",
+          "model_id": null,
+          "method_name": "LGAI-Emb-Preview (dense, 7B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-f2llm-v2-14b",
+          "method": "F2LLM-v2-14B (dense, 14B)",
+          "model": "F2LLM-v2-14B",
+          "score": 0.143,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.217, P@10=0.196, MRR=0.384, R@500=0.454",
+          "model_id": null,
+          "method_name": "F2LLM-v2-14B (dense, 14B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-f2llm-v2-8b",
+          "method": "F2LLM-v2-8B (dense, 8B)",
+          "model": "F2LLM-v2-8B",
+          "score": 0.141,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.227, P@10=0.204, MRR=0.397, R@500=0.444",
+          "model_id": null,
+          "method_name": "F2LLM-v2-8B (dense, 8B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-f2llm-v2-4b",
+          "method": "F2LLM-v2-4B (dense, 4B)",
+          "model": "F2LLM-v2-4B",
+          "score": 0.136,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.218, P@10=0.196, MRR=0.383, R@500=0.429",
+          "model_id": null,
+          "method_name": "F2LLM-v2-4B (dense, 4B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-qzhou-embedding",
+          "method": "QZhou-Embedding (dense, 7B)",
+          "model": "QZhou-Embedding",
+          "score": 0.122,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.205, P@10=0.192, MRR=0.354, R@500=0.369",
+          "model_id": null,
+          "method_name": "QZhou-Embedding (dense, 7B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-pr-jina-v5-text-small",
+          "method": "jina-v5-text-small (dense, 0.6B)",
+          "model": "jina-v5-text-small",
+          "score": 0.073,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "conditions": "nDCG@10=0.109, P@10=0.103, MRR=0.207, R@500=0.265",
+          "model_id": null,
+          "method_name": "jina-v5-text-small (dense, 0.6B)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-first-stage-ndcg10",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 一阶段检索 nDCG@10 (0–1)",
+        "en": "Table 2 Secondary · First-Stage Retrieval nDCG@10 (0–1)"
+      },
+      "task": "Early precision ranking of paragraphs explicitly asserting a queried relation over 1.08M Wikipedia paragraphs.",
+      "split": "RELEVER full corpus (1,029 queries with R_q>0; Table 2)",
+      "protocol_version": "arXiv:2612.19826v1 · Table 2 (nDCG@10)",
+      "metric": {
+        "id": "ndcg-at-10",
+        "family": "ranking",
+        "label": "nDCG@10",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表2：RELEVER 全部 1,029 道有正例查询（共 1,080,071 篇英语维基百科段落、2,239,519 对由人类验证 GPT-5.2 裁判标注的池化相关性标签；其中 P@R 在 1,007 道扩展池收敛查询上精确计算），在全语料精确检索设置下报告 18 款开源检索器（16 款 MTEB/RTEB 头部稠密模型与 2 款延迟交互模型）的宏平均 nDCG@10、P@10、P@R、MRR 与 R@500（范围 0–1，越高越好）。",
+        "en": "Table 2: RELEVER full evaluation set (1,029 queries with R_q>0 over 1,080,071 English Wikipedia paragraphs and 2,239,519 pooled GPT-5.2 judgments validated at kappa=0.889 held-out human agreement; exact P@R over 1,007 converged queries), reporting macro-averaged nDCG@10, P@10, P@R, MRR, and R@500 (0–1 scale, higher is better) for 18 open-weight retrievers (16 top MTEB/RTEB dense models and 2 late-interaction models) under exact full-corpus search."
+      },
+      "entries": [
+        {
+          "id": "relever-ndcg10-colbertv2",
+          "method": "ColBERTv2 (late, 0.11B)",
+          "model": "ColBERTv2",
+          "score": 0.375,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "ColBERTv2 (late, 0.11B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-jina-v4-late",
+          "method": "jina-v4 (late) (late, 3.9B)",
+          "model": "jina-v4 (late)",
+          "score": 0.346,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "jina-v4 (late) (late, 3.9B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-ict-querit-v1",
+          "method": "ICT-Querit-v1 (dense, 4B)",
+          "model": "ICT-Querit-v1",
+          "score": 0.316,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "ICT-Querit-v1 (dense, 4B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-qwen3-emb-8b",
+          "method": "Qwen3-Emb-8B (dense, 8B)",
+          "model": "Qwen3-Emb-8B",
+          "score": 0.304,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Qwen3-Emb-8B (dense, 8B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-qwen3-emb-4b",
+          "method": "Qwen3-Emb-4B (dense, 4B)",
+          "model": "Qwen3-Emb-4B",
+          "score": 0.298,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Qwen3-Emb-4B (dense, 4B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-jina-v5-omni-small",
+          "method": "jina-v5-omni-small (dense, 1.6B)",
+          "model": "jina-v5-omni-small",
+          "score": 0.288,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "jina-v5-omni-small (dense, 1.6B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-mod-embedding",
+          "method": "MoD-Embedding (dense, 4B)",
+          "model": "MoD-Embedding",
+          "score": 0.28,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "MoD-Embedding (dense, 4B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-octen-4b",
+          "method": "Octen-4B (dense, 4B)",
+          "model": "Octen-4B",
+          "score": 0.271,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Octen-4B (dense, 4B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-jasper-en-vl-v1",
+          "method": "jasper-en-vl-v1 (dense, 1.6B)",
+          "model": "jasper-en-vl-v1",
+          "score": 0.271,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "jasper-en-vl-v1 (dense, 1.6B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-jasper-tc-600m",
+          "method": "Jasper-TC-600M (dense, 0.6B)",
+          "model": "Jasper-TC-600M",
+          "score": 0.253,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Jasper-TC-600M (dense, 0.6B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-octen-8b",
+          "method": "Octen-8B (dense, 8B)",
+          "model": "Octen-8B",
+          "score": 0.251,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Octen-8B (dense, 8B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-octen-0-6b",
+          "method": "Octen-0.6B (dense, 0.6B)",
+          "model": "Octen-0.6B",
+          "score": 0.247,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "Octen-0.6B (dense, 0.6B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-f2llm-v2-8b",
+          "method": "F2LLM-v2-8B (dense, 8B)",
+          "model": "F2LLM-v2-8B",
+          "score": 0.227,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "F2LLM-v2-8B (dense, 8B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-f2llm-v2-4b",
+          "method": "F2LLM-v2-4B (dense, 4B)",
+          "model": "F2LLM-v2-4B",
+          "score": 0.218,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "F2LLM-v2-4B (dense, 4B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-f2llm-v2-14b",
+          "method": "F2LLM-v2-14B (dense, 14B)",
+          "model": "F2LLM-v2-14B",
+          "score": 0.217,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "F2LLM-v2-14B (dense, 14B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-qzhou-embedding",
+          "method": "QZhou-Embedding (dense, 7B)",
+          "model": "QZhou-Embedding",
+          "score": 0.205,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "QZhou-Embedding (dense, 7B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-lgai-emb-preview",
+          "method": "LGAI-Emb-Preview (dense, 7B)",
+          "model": "LGAI-Emb-Preview",
+          "score": 0.187,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "LGAI-Emb-Preview (dense, 7B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "relever-ndcg10-jina-v5-text-small",
+          "method": "jina-v5-text-small (dense, 0.6B)",
+          "model": "jina-v5-text-small",
+          "score": 0.109,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 2",
+          "model_id": null,
+          "method_name": "jina-v5-text-small (dense, 0.6B)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-reranker-mean-p-at-r",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · 二阶段重排器宏平均 P@R（18 检索器 top-500）",
+        "en": "Table 4 Secondary · Pointwise Reranker Mean Precision@R (top-500 across 18 retrievers)"
+      },
+      "task": "Second-stage pointwise reranking of each first-stage retriever's top-500 candidates on RELEVER.",
+      "split": "Table 4 · Macro-averaged across all 18 first-stage retrievers' top-500 lists",
+      "protocol_version": "arXiv:2612.19826v1 · Table 4 (reranking depth 500)",
+      "metric": {
+        "id": "reranker-mean-precision-at-r",
+        "family": "ranking",
+        "label": "Mean Precision@R",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表4：在全部 18 款一阶段检索器的 top-500 候选池上运行 10 款重排器并取宏平均（无重排一阶段均值为 0.170 P@R / 0.259 nDCG@10）；+ instr. 表示显式注入 (t, r, e) 任务指令。",
+        "en": "Table 4: Pointwise reranking of each of the 18 first-stage retrievers' top-500 lists (unreranked mean P@R=0.170, nDCG@10=0.259); '+ instr.' supplies explicit per-query (t, r, e) instructions."
+      },
+      "entries": [
+        {
+          "id": "rr-qwen3-8b-instr",
+          "method": "Qwen3-Reranker-8B + instr.",
+          "model": "Qwen3-Reranker-8B",
+          "score": 0.292,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 4",
+          "conditions": "nDCG@10=0.514 (+0.255); best single pipeline P@R=0.355",
+          "model_id": null,
+          "method_name": "Qwen3-Reranker-8B + instr.",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-qwen3-8b",
+          "method": "Qwen3-Reranker-8B",
+          "model": "Qwen3-Reranker-8B",
+          "score": 0.256,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 4",
+          "conditions": "nDCG@10=0.404 (+0.144)",
+          "model_id": null,
+          "method_name": "Qwen3-Reranker-8B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-qwen3-4b",
+          "method": "Qwen3-Reranker-4B",
+          "model": "Qwen3-Reranker-4B",
+          "score": 0.245,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 4",
+          "conditions": "nDCG@10=0.408 (+0.149)",
+          "model_id": null,
+          "method_name": "Qwen3-Reranker-4B",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-ms-marco-minilm",
+          "method": "ms-marco-MiniLM-L-12-v2",
+          "model": "ms-marco-MiniLM-L-12-v2",
+          "score": 0.232,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 4",
+          "conditions": "nDCG@10=0.410 (+0.151)",
+          "model_id": null,
+          "method_name": "ms-marco-MiniLM-L-12-v2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-bge-v2-gemma",
+          "method": "bge-reranker-v2-gemma",
+          "model": "bge-reranker-v2-gemma",
+          "score": 0.232,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 4",
+          "conditions": "nDCG@10=0.384 (+0.125)",
+          "model_id": null,
+          "method_name": "bge-reranker-v2-gemma",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-gte-moderncolbert",
+          "method": "GTE-ModernColBERT-v1",
+          "model": "GTE-ModernColBERT-v1",
+          "score": 0.228,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 4",
+          "conditions": "nDCG@10=0.357 (+0.097)",
+          "model_id": null,
+          "method_name": "GTE-ModernColBERT-v1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-bge-v2-m3",
+          "method": "bge-reranker-v2-m3",
+          "model": "bge-reranker-v2-m3",
+          "score": 0.223,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 4",
+          "conditions": "nDCG@10=0.390 (+0.131)",
+          "model_id": null,
+          "method_name": "bge-reranker-v2-m3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-mxbai-large-v2",
+          "method": "mxbai-rerank-large-v2",
+          "model": "mxbai-rerank-large-v2",
+          "score": 0.201,
+          "date": "2026-12-12",
+          "source": "https://arxiv.org/html/2612.19826v1",
+          "source_locator": "Table 4",
+          "conditions": "nDCG@10=0.266 (+0.007)",
+          "model_id": null,
+          "method_name": "mxbai-rerank-large-v2",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

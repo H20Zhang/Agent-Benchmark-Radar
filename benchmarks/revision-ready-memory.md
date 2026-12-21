@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-12-10` |
 | **核心考察** | 评测压缩后的推理工作记忆在前提变更时能否正确重算并保留原计算规则，包含 200 题四领域召回-修正分离集、100 题等长笔记消融与 400 题隐藏探针规则同一性审计，揭示 98% 召回或答题率下潜藏的规则坍缩。 |
 | **评测维度** | `状态更新` · `结构化记忆` · `生命周期完整性` · `对话与长期历史` · `离线执行轨迹` · `回答质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.16362v1) · [💻 代码](https://github.com/Dongwu259/revision-ready-memory) · [📊 结构化结果 JSON](../data/results/revision-ready-memory.json) · [📚 引用 0](https://www.semanticscholar.org/paper/06a58cb5785163c8ba025947c8f1d17054da1d7c) |
-| **相关评测** | [CoMem](comem.md) · [DRM-Bench](drm-bench.md) · [HEAMS](heams.md) · [DC-Bench](dc-bench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.16362v1) · [💻 代码](https://github.com/Dongwu259/revision-ready-memory) · [📊 结构化结果 JSON](../data/results/revision-ready-memory.json) · [📚 引用 1](https://openalex.org/W7250277352) |
+| **相关评测** | [CoMem](comem.md) · [DRM-Bench](drm-bench.md) · [HEAMS](heams.md) · [DejaVuBench](dejavubench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

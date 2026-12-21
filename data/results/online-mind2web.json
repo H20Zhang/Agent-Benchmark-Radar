@@ -1,10 +1,10 @@
 {
   "benchmark_id": "online-mind2web",
   "tracking_status": "live",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "quarterly",
-  "next_sota_check_at": "2027-03-14",
+  "next_sota_check_at": "2027-03-21",
   "sota_check_override": "quarterly",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {

@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-12-10` |
 | **核心考察** | 基于 Harbor 容器框架评测编码代理自主构建与优化全栈搜索引擎的能力，涵盖 47 项真实任务（31 项核心检索管线、8 项模型训练、8 项 RAG；24 CPU + 23 单卡 GPU），严格隔离公开验证集开发与私有保留查询上的延迟/内存/合规门控评测。 |
 | **评测维度** | `代码生成与算法` · `仓库级工程与特性` · `终端与系统运维` · `架构重构与审查` · `代码与研究仓库` · `检索质量` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.16984v1) · [💻 代码](https://github.com/VectorSpaceLab/Search-Engine-Bench) · [🏆 榜单](https://search-engine-bench.github.io/leaderboard/) · [📊 结构化结果 JSON](../data/results/search-engine-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/a668733fa3c39325996baf37ab3c5f2131fea636) |
-| **相关评测** | [Spec2Repo](spec2repo.md) · [AscendInfraBench](ascendinfrabench.md) · [NL2Repo-Pro](nl2repo-pro.md) · [NL2FullStack](nl2fullstack.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.16984v1) · [💻 代码](https://github.com/VectorSpaceLab/Search-Engine-Bench) · [🏆 榜单](https://search-engine-bench.github.io/leaderboard/) · [📊 结构化结果 JSON](../data/results/search-engine-bench.json) · [📚 引用 0](https://openalex.org/W7250337900) |
+| **相关评测** | [SpaghettiCodeBench](spaghetticodebench.md) · [Spec2Repo](spec2repo.md) · [AscendInfraBench](ascendinfrabench.md) · [NL2Repo-Pro](nl2repo-pro.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

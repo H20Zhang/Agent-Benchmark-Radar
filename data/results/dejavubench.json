@@ -1,0 +1,389 @@
+{
+  "benchmark_id": "dejavubench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 DejaVuBench 原文表 2 与表 5–7（3 种子均值与标准差）：主轨记录新建超长程技能组合套件 APIArch（400 核心题 + 100 噪声例外题）上的外部记忆与代理框架臂（不含每题消耗 141 万词元的 ICL 上界），辅轨分别记录 APIArch 全臂（含 ICL 98.6%）、PolicyDesk（900 核心题含 4 次政策变更）与 DABStep（447 题）。",
+    "en": "Extracted from DejaVuBench Table 2 and Tables 5–7 (3-seed mean and SD): primary track records external-memory and non-ICL agent harness arms on the newly built APIArch suite (400 core + 100 exception tasks; excluding 1.41M-token/task ICL context caching), while secondary tracks preserve APIArch ICL, PolicyDesk (900 core tasks with 4 policy shifts), and DABStep (447 tasks)."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-apiarch-external-memory",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · APIArch 外部记忆与代理框架通过率（400 核心题，3 种子均值）",
+        "en": "Table 2 Primary · APIArch External-Memory & Agent Harness Pass Rate (400 core tasks, 3-seed mean)"
+      },
+      "task": "Online cross-task procedural memory learning and skill composition over 500 financial HTTP API tasks with 100 interleaved scoped exceptions.",
+      "split": "APIArch 400 core tasks of 500-task stream (3 seeds; Table 2 & Table 7; external memory & control/harness arms)",
+      "protocol_version": "arXiv:2612.10884v1 · Table 2 & Table 7 (APIArch non-ICL arms)",
+      "metric": {
+        "id": "apiarch-pass-rate",
+        "family": "pass-rate",
+        "label": "APIArch Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：DejaVuBench 跨任务持续学习主结果（三套件：DABStep 447 题、PolicyDesk 900 核心题+100 干扰题、APIArch 400 核心题+100 噪声例外题；每轮处理 6M–35M 新词元），在 7 款模型上比较 control（无记忆）、ICL（上下文内压缩）、file store、mem0 与 Claude Code/Codex，报告 3 种子平均通过率（%）及括号内标准差。",
+        "en": "Table 2: DejaVuBench cross-task continual learning main results across DABStep (447 tasks), PolicyDesk (900 core + 100 interruption tasks), and APIArch (400 core + 100 interleaved noise/exception tasks; 6M–35M new tokens per run), comparing control, ICL, file store, mem0, and Claude Code/Codex across 7 models with 3-seed mean pass rate (%) and SD."
+      },
+      "entries": [
+        {
+          "id": "dj-api-gpt61-mem0",
+          "method": "Mem0",
+          "model": "GPT-6.1 Sol",
+          "score": 79.4,
+          "standard_deviation": 4.3,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 7",
+          "conditions": "3 seeds; mean reward 0.931; 203.9k in / 3.1k out tokens per task",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-api-ds41-file",
+          "method": "File store",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 78.6,
+          "standard_deviation": 0.6,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 7",
+          "conditions": "3 seeds; mean reward 0.929; 721.9k in / 12.6k out tokens per task",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "File store",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-api-ds41-ctrl",
+          "method": "Control (no memory)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 74.4,
+          "standard_deviation": 1.4,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 7",
+          "conditions": "3 seeds; 1,757.6k in / 91.6k out tokens per task",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Control (no memory)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-api-gpt61-ctrl",
+          "method": "Control (no memory)",
+          "model": "GPT-6.1 Sol",
+          "score": 72.2,
+          "standard_deviation": 1.1,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 7",
+          "conditions": "3 seeds; 193.2k in / 3.0k out tokens per task",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Control (no memory)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-api-gpt61-codex",
+          "method": "Codex",
+          "model": "GPT-6.1 Sol",
+          "score": 70.8,
+          "standard_deviation": 0.4,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 7",
+          "conditions": "3 seeds; 259.1k in / 3.9k out tokens per task",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-api-ds41-mem0",
+          "method": "Mem0",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 68.8,
+          "standard_deviation": 4.1,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 7",
+          "conditions": "3 seeds; 1,322.1k in / 58.0k out tokens per task",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-api-sonnet55-cc",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 5.5",
+          "score": 62.4,
+          "standard_deviation": 1.7,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 7",
+          "conditions": "3 seeds; 909.5k in / 12.7k out tokens per task",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-api-sonnet55-ctrl",
+          "method": "Control (no memory)",
+          "model": "Claude Sonnet 5.5",
+          "score": 57.9,
+          "standard_deviation": 2.4,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 7",
+          "conditions": "3 seeds; 408.3k in / 11.1k out tokens per task",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Control (no memory)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-api-qwen38-file",
+          "method": "File store",
+          "model": "Qwen3.8-27B",
+          "score": 53.8,
+          "standard_deviation": 5.8,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 7",
+          "conditions": "3 seeds; 578.3k in / 12.1k out tokens per task",
+          "model_id": "qwen3-8-27b",
+          "method_name": "File store",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-api-nemotron-mem0",
+          "method": "Mem0",
+          "model": "Nemotron-3.5-Super-VL",
+          "score": 34.9,
+          "standard_deviation": 8.7,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 7",
+          "conditions": "3 seeds; 866.4k in / 42.2k out tokens per task",
+          "model_id": "nemotron-3-5-super-vl",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-api-gpt61-file",
+          "method": "File store",
+          "model": "GPT-6.1 Sol",
+          "score": 32.4,
+          "standard_deviation": 41.0,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 7",
+          "conditions": "3 seeds; severe seed collapse (SD 41.0 pp)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "File store",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-api-sonnet55-file",
+          "method": "File store",
+          "model": "Claude Sonnet 5.5",
+          "score": 31.8,
+          "standard_deviation": 39.8,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 7",
+          "conditions": "3 seeds; severe seed collapse (SD 39.8 pp)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "File store",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-policydesk-all",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · PolicyDesk 通过率（900 核心工单含 4 次政策变更，3 种子均值）",
+        "en": "Table 2 Secondary · PolicyDesk Pass Rate (900 core tasks with 4 policy shifts, 3-seed mean)"
+      },
+      "task": "Operational ticketing under 4 unannounced mid-stream policy changes and 100 interruptions.",
+      "split": "PolicyDesk 900 core tasks of 1,000-task stream (Table 2 & Table 6)",
+      "protocol_version": "arXiv:2612.10884v1 · Table 2 & Table 6",
+      "metric": {
+        "id": "policydesk-pass-rate",
+        "family": "pass-rate",
+        "label": "PolicyDesk Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "dj-pd-ds41-file",
+          "method": "File store",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 86.0,
+          "standard_deviation": 6.6,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 6",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "File store",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-pd-ds41-icl",
+          "method": "ICL",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 84.1,
+          "standard_deviation": 19.1,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 6",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "ICL",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-pd-nemotron-mem0",
+          "method": "Mem0",
+          "model": "Nemotron-3.5-Super-VL",
+          "score": 68.0,
+          "standard_deviation": 5.7,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 6",
+          "model_id": "nemotron-3-5-super-vl",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-pd-sonnet55-icl",
+          "method": "ICL",
+          "model": "Claude Sonnet 5.5",
+          "score": 65.3,
+          "standard_deviation": 24.1,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 6",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "ICL",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-pd-sonnet55-file",
+          "method": "File store",
+          "model": "Claude Sonnet 5.5",
+          "score": 63.7,
+          "standard_deviation": 23.2,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 6",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "File store",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-pd-gpt61-mem0",
+          "method": "Mem0",
+          "model": "GPT-6.1 Sol",
+          "score": 54.6,
+          "standard_deviation": 2.4,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 6",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-dabstep-all",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · DABStep 通过率（447 题，3 种子均值）",
+        "en": "Table 2 Secondary · DABStep Pass Rate (447 tasks, 3-seed mean)"
+      },
+      "task": "Cross-task analytical experience reuse over 447 DABStep tasks.",
+      "split": "DABStep 447 valid tasks (Table 2 & Table 5)",
+      "protocol_version": "arXiv:2612.10884v1 · Table 2 & Table 5",
+      "metric": {
+        "id": "dabstep-pass-rate",
+        "family": "pass-rate",
+        "label": "DABStep Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "dj-dab-gpt61-icl",
+          "method": "ICL",
+          "model": "GPT-6.1 Sol",
+          "score": 82.3,
+          "standard_deviation": 0.6,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 5",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "ICL",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-dab-gpt61-mem0",
+          "method": "Mem0",
+          "model": "GPT-6.1 Sol",
+          "score": 78.6,
+          "standard_deviation": 5.8,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 5",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-dab-sonnet55-file",
+          "method": "File store",
+          "model": "Claude Sonnet 5.5",
+          "score": 72.6,
+          "standard_deviation": 17.2,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 5",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "File store",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dj-dab-gpt6luna-mem0",
+          "method": "Mem0",
+          "model": "GPT-6 Luna",
+          "score": 71.4,
+          "standard_deviation": 9.2,
+          "date": "2026-12-07",
+          "source": "https://arxiv.org/html/2612.10884v1",
+          "source_locator": "Table 2 & Table 5",
+          "model_id": "gpt-6-luna",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

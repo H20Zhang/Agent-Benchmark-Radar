@@ -1,0 +1,175 @@
+{
+  "benchmark_id": "swe-sweep-gui",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 SWE-sweep-GUI 原文表 2（arXiv:2612.23840v1，110 款成熟 Linux 桌面 GUI 应用、2,312 个历史复现缺陷，无源码断网黑盒 6 小时 Harbor 虚拟机自主探索）：主轨道记录全部 11 款前沿模型最高推理努力主配置的全局缺陷发现率 Overall Discovery Rate (%)；注：GPT 系列使用 Codex CLI，其余 8 款使用 Claude Code。",
+    "en": "Extracted verbatim from SWE-sweep-GUI Table 2 (arXiv:2612.23840v1, 110 mature Linux desktop GUI apps, 2,312 reproduced historical bugs, 6-hour offline black-box Harbor VM exploration without source code): primary track records Overall Discovery Rate (%) across the highest-effort main configuration of all 11 frontier models. Note GPT models run in Codex CLI while the other 8 run in Claude Code."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-overall-discovery-rate",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · 全局历史缺陷发现率 Overall Discovery Rate (%)",
+        "en": "Table 2 Primary · Overall Historical Bug Discovery Rate (%)"
+      },
+      "task": "Autonomously test 110 real Linux desktop GUI applications for up to 6 hours with only the deployed app and user manual (no source code, no bug hints) and file bug reports matched against 2,312 historical reference bugs.",
+      "split": "All 110 apps / 2,312 reference bugs across 4 domains (main highest-effort config per model)",
+      "protocol_version": "arXiv:2612.23840v1 · Table 2 (6h Harbor VM budget, black-box GUI testing)",
+      "metric": {
+        "id": "bug-discovery-rate",
+        "family": "retrieval-recall",
+        "label": "Discovery Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2（arXiv:2612.23840v1，全部 110 款成熟 Linux 桌面 GUI 应用与 2,312 个复现历史参考缺陷，无源码断网黑盒 6 小时自主测试预算）：11 款前沿模型主配置（最高评测推理努力）在工程科学（555）、图形多媒体（505）、办公文档（736）、系统数据管理（516）四大领域与全局总发现率（%）。",
+        "en": "Table 2 (arXiv:2612.23840v1, all 110 mature Linux desktop GUI applications and 2,312 reproduced historical reference bugs under a 6-hour offline black-box testing budget without source code): per-domain discovery rates across Eng. & Sci. (555), Graph. & Media (505), Office & Docs (736), Sys. & Data (516), and overall discovery rate (%) for the primary (highest-effort) configuration of all 11 evaluated models."
+      },
+      "entries": [
+        {
+          "id": "ssg-gpt62-astra-max",
+          "method": "Codex CLI (max)",
+          "model": "GPT-6.2-Astra",
+          "score": 13.06,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23840v1",
+          "source_locator": "Table 2 (Eng 11.71%, Graph 11.09%, Office 9.24%, Sys 21.90%)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex CLI (max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ssg-gpt62-sol-max",
+          "method": "Codex CLI (max)",
+          "model": "GPT-6.2-Sol",
+          "score": 10.94,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23840v1",
+          "source_locator": "Table 2 (Eng 7.21%, Graph 7.72%, Office 8.02%, Sys 22.29%)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex CLI (max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ssg-opus55-max",
+          "method": "Claude Code (max)",
+          "model": "Claude Opus 5.5",
+          "score": 7.61,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23840v1",
+          "source_locator": "Table 2 (Eng 5.05%, Graph 4.95%, Office 4.62%, Sys 17.25%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ssg-sonnet55-max",
+          "method": "Claude Code (max)",
+          "model": "Claude Sonnet 5.5",
+          "score": 4.76,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23840v1",
+          "source_locator": "Table 2 (Eng 3.60%, Graph 4.36%, Office 2.45%, Sys 9.69%)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ssg-kimik31pro-max",
+          "method": "Claude Code (max)",
+          "model": "Kimi K3.1 Pro",
+          "score": 3.59,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23840v1",
+          "source_locator": "Table 2 (Eng 2.16%, Graph 2.57%, Office 2.17%, Sys 8.14%)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Claude Code (max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ssg-hy4-high",
+          "method": "Claude Code (high)",
+          "model": "Tencent HY4",
+          "score": 3.24,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23840v1",
+          "source_locator": "Table 2 (Eng 2.52%, Graph 1.98%, Office 1.90%, Sys 7.17%)",
+          "model_id": "hy4",
+          "method_name": "Claude Code (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ssg-dsv41flash-max",
+          "method": "Claude Code (max)",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "score": 2.6,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23840v1",
+          "source_locator": "Table 2 (Eng 3.24%, Graph 1.78%, Office 1.22%, Sys 4.65%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code (max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ssg-qwen4max-xhigh",
+          "method": "Claude Code (xhigh)",
+          "model": "Qwen4 Max",
+          "score": 2.12,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23840v1",
+          "source_locator": "Table 2 (Eng 1.80%, Graph 1.39%, Office 1.36%, Sys 4.26%)",
+          "model_id": null,
+          "method_name": "Claude Code (xhigh)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ssg-doubao-high",
+          "method": "Claude Code (high)",
+          "model": "Doubao-Seed-Evolving-1105",
+          "score": 1.6,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23840v1",
+          "source_locator": "Table 2 (Eng 0.72%, Graph 0.99%, Office 1.22%, Sys 3.68%)",
+          "model_id": "doubao-seed-evolving",
+          "method_name": "Claude Code (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ssg-gpt6-luna-max",
+          "method": "Codex CLI (max)",
+          "model": "GPT-6-Luna",
+          "score": 1.08,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23840v1",
+          "source_locator": "Table 2 (Eng 0.36%, Graph 0.79%, Office 0.41%, Sys 3.10%)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex CLI (max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ssg-glm53flash-max",
+          "method": "Claude Code (max)",
+          "model": "GLM 5.3 Flash",
+          "score": 0.99,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.23840v1",
+          "source_locator": "Table 2 (Eng 0.90%, Graph 0.20%, Office 0.82%, Sys 2.13%)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Claude Code (max)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-03` |
 | **核心考察** | Google Research 推出的 53 项 CASP16 靶标（75 评测单元）蛋白质三维结构预测智能体基准，禁止辅助神经网络并对照开闭卷数据库访问，Claude Fable 5.2 开卷 56.9 / 闭卷 24.1 GDT_TS。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `数据理解与探索` · `数据库与表格` · `代码与研究仓库` · `回答质量` · `执行成功` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.05675v1) · [💻 代码](https://github.com/google-research/dream-folding-bench) · [🌐 项目](https://zhengkid.github.io/dream-folding-bench/) · [📊 结构化结果 JSON](../data/results/dream-folding-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/004c04098b152f4f68ff5c2f5324e5548c0d0a87) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.05675v1) · [💻 代码](https://github.com/google-research/dream-folding-bench) · [🌐 项目](https://zhengkid.github.io/dream-folding-bench/) · [📊 结构化结果 JSON](../data/results/dream-folding-bench.json) · [📚 引用 2](https://openalex.org/W7242614290) |
 | **相关评测** | [FDABench2](fdabench2.md) · [AI4Sci-Bench](ai4sci-bench.md) · [KramaBench](kramabench.md) · [matplotgym](matplotgym.md) |
 <!-- BENCHMARK-CARD:END -->
 

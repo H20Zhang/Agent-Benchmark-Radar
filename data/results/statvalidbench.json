@@ -1,0 +1,503 @@
+{
+  "benchmark_id": "statvalidbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 StatValidBench（arXiv:2612.26972v1）第 5.1–5.3 节与附录表 A1：主轨记录 72 道受控模拟题的结论支撑率（%，由原文精确题数 /72 换算，覆盖 6 模型 Generic/StatValidAgent 与 4 模型 CodeAct/ScienceAgent Self-Debug）；辅轨记录表 A1 的 20 道公开数据迁移题支撑率（%，精确题数 /20）。所有条件均为单次运行且采用确定性选项匹配，不核验中间轨迹正确性。",
+    "en": "Extracted from StatValidBench (arXiv:2612.26972v1) Sections 5.1–5.3 and Appendix Table A1: primary track records Supported-Answer Rate (%) on the 72 controlled simulation tasks (converted from exact paper counts /72 across 6 models for Generic/StatValidAgent and 4 models for CodeAct/ScienceAgent Self-Debug); secondary track records the 20-task public-data transfer subset from Table A1 (/20). All conditions use single runs and deterministic answer-choice matching without automated trace verification."
+  },
+  "tracks": [
+    {
+      "track_id": "simulation-72-supported-rate",
+      "primary": true,
+      "label": {
+        "zh": "主轨 · 72 道受控模拟题结论支撑率（%）",
+        "en": "Primary · 72 Controlled Simulation Tasks Supported-Answer Rate (%)"
+      },
+      "task": "Producing statistically supported conclusions across six study-design pitfall settings from raw CSV tables and study context.",
+      "split": "72 controlled simulation tasks (6 statistical settings × 12 tasks; Sections 5.1–5.3 & Table A1)",
+      "protocol_version": "arXiv:2612.26972v1 · Sections 5.1–5.3 & Table A1 (single run, executable keys, α=0.05)",
+      "metric": {
+        "id": "supported-answer-rate",
+        "family": "accuracy",
+        "label": "Supported-Answer Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "附录表 A1：四款模型在 Generic Agent (G)、StatValidAgent (S)、CodeAct (C) 与 ScienceAgent Self-Debug (D) 四种脚手架下，于 72 道受控模拟题（六类统计陷阱各 12 题，可执行参考答案）与 20 道公开数据迁移题（12 份 BLADE 数据集，统计专家复核答案）上的结论支撑题数（单次运行，共享任务包与评分规则）。",
+        "en": "Appendix Table A1: Supported-answer counts across four models under Generic Agent (G), StatValidAgent (S), CodeAct (C), and ScienceAgent Self-Debug (D) on 72 controlled simulation tasks (12 per statistical setting with executable reference keys) and 20 public-data transfer tasks (12 BLADE datasets with expert-confirmed keys); single run per condition under identical packets and scoring."
+      },
+      "entries": [
+        {
+          "id": "svb-sim-statvalid-gpt5mini",
+          "method": "StatValidAgent",
+          "model": "GPT-5 mini",
+          "score": 97.2,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Section 5.2 & Table A1 (70/72)",
+          "model_id": "gpt-5-mini",
+          "method_name": "StatValidAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-statvalid-opus47",
+          "method": "StatValidAgent",
+          "model": "Claude Opus 4.7",
+          "score": 95.8,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Section 5.2 & Table A1 (69/72)",
+          "model_id": "claude-opus-4-7",
+          "method_name": "StatValidAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-statvalid-dsv4pro",
+          "method": "StatValidAgent",
+          "model": "DeepSeek V4 Pro",
+          "score": 95.8,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Section 5.2 & Table A1 (69/72)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "StatValidAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-selfdebug-gpt5mini",
+          "method": "ScienceAgent Self-Debug (adapted)",
+          "model": "GPT-5 mini",
+          "score": 94.4,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (68/72)",
+          "model_id": "gpt-5-mini",
+          "method_name": "ScienceAgent Self-Debug (adapted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-codeact-gpt5mini",
+          "method": "CodeAct (adapted)",
+          "model": "GPT-5 mini",
+          "score": 93.1,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (67/72)",
+          "model_id": "gpt-5-mini",
+          "method_name": "CodeAct (adapted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-selfdebug-opus47",
+          "method": "ScienceAgent Self-Debug (adapted)",
+          "model": "Claude Opus 4.7",
+          "score": 93.1,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (67/72)",
+          "model_id": "claude-opus-4-7",
+          "method_name": "ScienceAgent Self-Debug (adapted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-selfdebug-dsv4pro",
+          "method": "ScienceAgent Self-Debug (adapted)",
+          "model": "DeepSeek V4 Pro",
+          "score": 93.1,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (67/72)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "ScienceAgent Self-Debug (adapted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-generic-gpt5mini",
+          "method": "Generic Agent",
+          "model": "GPT-5 mini",
+          "score": 91.7,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Section 5.2 & Table A1 (66/72)",
+          "model_id": "gpt-5-mini",
+          "method_name": "Generic Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-statvalid-gem25flash",
+          "method": "StatValidAgent",
+          "model": "Gemini 2.5 Flash",
+          "score": 91.7,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Section 5.2 & Table A1 (66/72)",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "StatValidAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-codeact-opus47",
+          "method": "CodeAct (adapted)",
+          "model": "Claude Opus 4.7",
+          "score": 91.7,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (66/72)",
+          "model_id": "claude-opus-4-7",
+          "method_name": "CodeAct (adapted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-generic-opus47",
+          "method": "Generic Agent",
+          "model": "Claude Opus 4.7",
+          "score": 90.3,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Section 5.2 & Table A1 (65/72)",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Generic Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-codeact-dsv4pro",
+          "method": "CodeAct (adapted)",
+          "model": "DeepSeek V4 Pro",
+          "score": 90.3,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (65/72)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "CodeAct (adapted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-generic-dsv4pro",
+          "method": "Generic Agent",
+          "model": "DeepSeek V4 Pro",
+          "score": 87.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Section 5.2 & Table A1 (63/72)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Generic Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-statvalid-qwen3cn",
+          "method": "StatValidAgent",
+          "model": "Qwen3 Coder Next",
+          "score": 84.7,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Section 5.2 (61/72)",
+          "model_id": null,
+          "method_name": "StatValidAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-selfdebug-gem25flash",
+          "method": "ScienceAgent Self-Debug (adapted)",
+          "model": "Gemini 2.5 Flash",
+          "score": 84.7,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (61/72)",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "ScienceAgent Self-Debug (adapted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-codeact-gem25flash",
+          "method": "CodeAct (adapted)",
+          "model": "Gemini 2.5 Flash",
+          "score": 79.2,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (57/72)",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "CodeAct (adapted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-generic-gem25flash",
+          "method": "Generic Agent",
+          "model": "Gemini 2.5 Flash",
+          "score": 75.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Section 5.2 & Table A1 (54/72)",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Generic Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-generic-qwen3cn",
+          "method": "Generic Agent",
+          "model": "Qwen3 Coder Next",
+          "score": 58.3,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Section 5.2 (42/72)",
+          "model_id": null,
+          "method_name": "Generic Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-statvalid-gpt4omini",
+          "method": "StatValidAgent",
+          "model": "GPT-4o mini",
+          "score": 47.2,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Section 5.2 (34/72)",
+          "model_id": "gpt-4o-mini",
+          "method_name": "StatValidAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-sim-generic-gpt4omini",
+          "method": "Generic Agent",
+          "model": "GPT-4o mini",
+          "score": 41.7,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Section 5.2 (30/72)",
+          "model_id": "gpt-4o-mini",
+          "method_name": "Generic Agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "public-data-20-supported-rate",
+      "primary": false,
+      "label": {
+        "zh": "辅轨 · 20 道公开数据迁移题结论支撑率（%）",
+        "en": "Secondary · 20 Public-Data Transfer Tasks Supported-Answer Rate (%)"
+      },
+      "task": "Transfer evaluation of statistical conclusion support on 20 expert-confirmed tasks derived from 12 BLADE datasets.",
+      "split": "20 public-data tasks (12 BLADE datasets; Table A1)",
+      "protocol_version": "arXiv:2612.26972v1 · Table A1 (4 models × 4 scaffolds, expert-confirmed keys)",
+      "metric": {
+        "id": "supported-answer-rate-public",
+        "family": "accuracy",
+        "label": "Public-Data Supported Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "附录表 A1：四款模型在 Generic Agent (G)、StatValidAgent (S)、CodeAct (C) 与 ScienceAgent Self-Debug (D) 四种脚手架下，于 72 道受控模拟题（六类统计陷阱各 12 题，可执行参考答案）与 20 道公开数据迁移题（12 份 BLADE 数据集，统计专家复核答案）上的结论支撑题数（单次运行，共享任务包与评分规则）。",
+        "en": "Appendix Table A1: Supported-answer counts across four models under Generic Agent (G), StatValidAgent (S), CodeAct (C), and ScienceAgent Self-Debug (D) on 72 controlled simulation tasks (12 per statistical setting with executable reference keys) and 20 public-data transfer tasks (12 BLADE datasets with expert-confirmed keys); single run per condition under identical packets and scoring."
+      },
+      "entries": [
+        {
+          "id": "svb-pub-statvalid-opus47",
+          "method": "StatValidAgent",
+          "model": "Claude Opus 4.7",
+          "score": 95.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (19/20)",
+          "model_id": "claude-opus-4-7",
+          "method_name": "StatValidAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-pub-statvalid-dsv4pro",
+          "method": "StatValidAgent",
+          "model": "DeepSeek V4 Pro",
+          "score": 90.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (18/20)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "StatValidAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-pub-statvalid-gpt5mini",
+          "method": "StatValidAgent",
+          "model": "GPT-5 mini",
+          "score": 85.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (17/20)",
+          "model_id": "gpt-5-mini",
+          "method_name": "StatValidAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-pub-generic-opus47",
+          "method": "Generic Agent",
+          "model": "Claude Opus 4.7",
+          "score": 85.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (17/20)",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Generic Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-pub-selfdebug-opus47",
+          "method": "ScienceAgent Self-Debug (adapted)",
+          "model": "Claude Opus 4.7",
+          "score": 85.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (17/20)",
+          "model_id": "claude-opus-4-7",
+          "method_name": "ScienceAgent Self-Debug (adapted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-pub-codeact-opus47",
+          "method": "CodeAct (adapted)",
+          "model": "Claude Opus 4.7",
+          "score": 80.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (16/20)",
+          "model_id": "claude-opus-4-7",
+          "method_name": "CodeAct (adapted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-pub-generic-dsv4pro",
+          "method": "Generic Agent",
+          "model": "DeepSeek V4 Pro",
+          "score": 80.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (16/20)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Generic Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-pub-selfdebug-dsv4pro",
+          "method": "ScienceAgent Self-Debug (adapted)",
+          "model": "DeepSeek V4 Pro",
+          "score": 80.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (16/20)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "ScienceAgent Self-Debug (adapted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-pub-statvalid-gem25flash",
+          "method": "StatValidAgent",
+          "model": "Gemini 2.5 Flash",
+          "score": 75.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (15/20)",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "StatValidAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-pub-selfdebug-gpt5mini",
+          "method": "ScienceAgent Self-Debug (adapted)",
+          "model": "GPT-5 mini",
+          "score": 75.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (15/20)",
+          "model_id": "gpt-5-mini",
+          "method_name": "ScienceAgent Self-Debug (adapted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-pub-codeact-dsv4pro",
+          "method": "CodeAct (adapted)",
+          "model": "DeepSeek V4 Pro",
+          "score": 75.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (15/20)",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "CodeAct (adapted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-pub-generic-gpt5mini",
+          "method": "Generic Agent",
+          "model": "GPT-5 mini",
+          "score": 70.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (14/20)",
+          "model_id": "gpt-5-mini",
+          "method_name": "Generic Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-pub-codeact-gpt5mini",
+          "method": "CodeAct (adapted)",
+          "model": "GPT-5 mini",
+          "score": 70.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (14/20)",
+          "model_id": "gpt-5-mini",
+          "method_name": "CodeAct (adapted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-pub-selfdebug-gem25flash",
+          "method": "ScienceAgent Self-Debug (adapted)",
+          "model": "Gemini 2.5 Flash",
+          "score": 65.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (13/20)",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "ScienceAgent Self-Debug (adapted)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-pub-generic-gem25flash",
+          "method": "Generic Agent",
+          "model": "Gemini 2.5 Flash",
+          "score": 60.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (12/20)",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "Generic Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "svb-pub-codeact-gem25flash",
+          "method": "CodeAct (adapted)",
+          "model": "Gemini 2.5 Flash",
+          "score": 60.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26972v1",
+          "source_locator": "Table A1 (12/20)",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "CodeAct (adapted)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

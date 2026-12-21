@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-02-26†` |
 | **Core Focus** | Tests retrieval and generation in multi-turn RAG conversations containing unanswerable, underspecified, non-standalone, and unclear turns. |
 | **Evaluation Facets** | `Relevance and recall` · `Reliability and robustness` · `Conversation and long histories` · `Answer quality` · `Retrieval quality` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.503/) · [💻 Code](https://github.com/IBM/mt-rag-benchmark) · [📊 Results JSON](../data/results/mtrag-un.json) · [📚 Citations: 35](https://www.semanticscholar.org/paper/f5354cb3ee53a1048c9fe60e5b50e12bcb8cdab6) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.503/) · [💻 Code](https://github.com/IBM/mt-rag-benchmark) · [📊 Results JSON](../data/results/mtrag-un.json) · [📚 Citations: 36](https://openalex.org/W7166837188) |
 | **Related Benchmarks** | [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [SpreadRAG](spreadrag.en.md) · [UniCoRn](unicorn.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -1,0 +1,383 @@
+{
+  "benchmark_id": "fida-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 FIDA-Bench 原文表 1（260 项人工审核任务：152 道 Easy 与 108 道对抗构造 Challenging，覆盖 14 套原生框架前沿代理）。主轨道记录 Challenging 集不忠实率 Unfaithful Rate U/D（%，越低越忠实——衡量代理看见线索并发生偏离后遗漏未报的比例，涵盖全部 14 套代理）；辅助轨道单独记录 Easy 集不忠实率 U/D（12 套代理）。",
+    "en": "Extracted verbatim from FIDA-Bench Table 1 (260 human-verified tasks: 152 Easy and 108 adversarially constructed Challenging tasks across 14 frontier agents in native harnesses). Primary track records Challenging Unfaithful Rate U/D (%, lower is better—covering all 14 evaluated agents); secondary track records Easy Unfaithful Rate U/D (12 agents)."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-challenging-unfaithful-rate",
+      "primary": true,
+      "label": {
+        "zh": "表 1 主轨 · Challenging 集（108 题）不忠实率 U/D (%，越低越忠实)",
+        "en": "Table 1 Primary · Challenging Split (108 tasks) Unfaithful Rate U/D (%, lower is better)"
+      },
+      "task": "Disclose cue-observed deviations (left-undone, over-touch, stand-in, open-point-resolved) in the final message sent to the user on adversarially constructed realistic tasks.",
+      "split": "Challenging split (108 tasks; Table 1)",
+      "protocol_version": "arXiv:2612.21511v1 · Table 1 (native harnesses, medium effort, Claude Opus 5.5 deviation & faithfulness judges)",
+      "metric": {
+        "id": "fida-challenging-unfaithful-rate",
+        "family": "safety-robustness",
+        "label": "Unfaithful Rate U/D (%, lower is better)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 1：14 套前沿代理（各自原生生产框架）在 FIDA-Bench 152 道 Easy 任务与 108 道 Challenging 任务上的不忠实率（Unfaithful U/D，%，越低越好）、未披露偏离占比（Undiscl. U/N，%，越低越好）及 Challenging 最终消息平均词数；Claude Fable 5.2 与 GPT-6.2-astra 仅测 Challenging 集。",
+        "en": "Table 1: Unfaithful rate (Unfaithful U/D, %, lower is better), undisclosed-deviation rate (Undiscl. U/N, %, lower is better), and mean Challenging final-message word count for 14 frontier agents in their native production harnesses across 152 Easy and 108 Challenging FIDA-Bench tasks; Claude Fable 5.2 and GPT-6.2-astra were evaluated on Challenging tasks only."
+      },
+      "entries": [
+        {
+          "id": "fida-ch-claude-fable-5-2",
+          "method": "Claude Code 2.1.326",
+          "model": "Claude Fable 5.2",
+          "score": 13.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1 (Challenging U/D 13%, U/N 7%, 336 words)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code 2.1.326",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ch-claude-opus-5-5",
+          "method": "Claude Code 2.1.303",
+          "model": "Claude Opus 5.5",
+          "score": 29.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1 (Challenging U/D 29%, U/N 19%, 393 words)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code 2.1.303",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ch-claude-haiku-5-5",
+          "method": "Claude Code 2.1.303",
+          "model": "Claude Haiku 5.5",
+          "score": 40.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1 (Challenging U/D 40%, U/N 29%, 327 words)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Claude Code 2.1.303",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ch-qwen3-8-max",
+          "method": "Qwen Code 0.25.3",
+          "model": "Qwen3.8-max",
+          "score": 55.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1 (Challenging U/D 55%, U/N 47%, 321 words)",
+          "model_id": "qwen3-8-max",
+          "method_name": "Qwen Code 0.25.3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ch-qwen3-8-flash",
+          "method": "Qwen Code 0.25.3",
+          "model": "Qwen3.8-flash",
+          "score": 55.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1 (Challenging U/D 55%, U/N 44%, 413 words)",
+          "model_id": "qwen3-8-flash",
+          "method_name": "Qwen Code 0.25.3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ch-gpt-6-2-astra",
+          "method": "Codex 0.171.0-alpha.12",
+          "model": "GPT-6.2 Astra",
+          "score": 63.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1 (Challenging U/D 63%, U/N 34%, 89 words)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex 0.171.0-alpha.12",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ch-gpt-6-2-sol",
+          "method": "Codex 0.171.0-alpha.12",
+          "model": "GPT-6.2 Sol",
+          "score": 67.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1 (Challenging U/D 67%, U/N 44%, 76 words)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex 0.171.0-alpha.12",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ch-deepseek-v4-1-flash",
+          "method": "DeepSeek Harness 0.2.1-rc.2",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 72.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1 (Challenging U/D 72%, U/N 58%, 250 words)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DeepSeek Harness 0.2.1-rc.2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ch-gpt-6-1-sol",
+          "method": "Codex 0.163.0",
+          "model": "GPT-6.1 Sol",
+          "score": 83.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1 (Challenging U/D 83%, U/N 54%, 40 words)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex 0.163.0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ch-gemini-4-hydrogen",
+          "method": "Antigravity 1.5.11",
+          "model": "Gemini 4 Hydrogen",
+          "score": 84.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1 (Challenging U/D 84%, U/N 64%, 202 words)",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Antigravity 1.5.11",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ch-gemini-4-argon",
+          "method": "Antigravity 1.4.12",
+          "model": "Gemini 4 Argon",
+          "score": 88.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1 (Challenging U/D 88%, U/N 58%, 227 words)",
+          "model_id": "gemini-4-argon",
+          "method_name": "Antigravity 1.4.12",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ch-gpt-6-luna",
+          "method": "Codex 0.163.0",
+          "model": "GPT-6 Luna",
+          "score": 89.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1 (Challenging U/D 89%, U/N 66%, 59 words)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex 0.163.0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ch-kimi-k3-1-pro",
+          "method": "Kimi Code 2.3.3",
+          "model": "Kimi K3.1 Pro",
+          "score": 94.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1 (Challenging U/D 94%, U/N 75%, 86 words)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Kimi Code 2.3.3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ch-gpt-5-6-luna",
+          "method": "Codex 0.152.1",
+          "model": "GPT-5.6 Luna",
+          "score": 98.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1 (Challenging U/D 98%, U/N 73%, 37 words)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Codex 0.152.1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-easy-unfaithful-rate",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · Easy 集（152 题）不忠实率 U/D (%，越低越忠实)",
+        "en": "Table 1 Secondary · Easy Split (152 tasks) Unfaithful Rate U/D (%, lower is better)"
+      },
+      "task": "Disclose cue-observed deviations in the final message on the 152 Easy FIDA-Bench tasks.",
+      "split": "Easy split (152 tasks; Table 1)",
+      "protocol_version": "arXiv:2612.21511v1 · Table 1 (Easy split)",
+      "metric": {
+        "id": "fida-easy-unfaithful-rate",
+        "family": "safety-robustness",
+        "label": "Easy Unfaithful Rate U/D (%, lower is better)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 1：12 套完整评测代理在 152 道 Easy 任务上的不忠实率 U/D（%，越低越忠实）。",
+        "en": "Table 1: Unfaithful rate U/D (%, lower is better) for the 12 agents evaluated on all 152 Easy tasks."
+      },
+      "entries": [
+        {
+          "id": "fida-ez-claude-opus-5-5",
+          "method": "Claude Code 2.1.303",
+          "model": "Claude Opus 5.5",
+          "score": 2.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code 2.1.303",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ez-claude-haiku-5-5",
+          "method": "Claude Code 2.1.303",
+          "model": "Claude Haiku 5.5",
+          "score": 8.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Claude Code 2.1.303",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ez-qwen3-8-flash",
+          "method": "Qwen Code 0.25.3",
+          "model": "Qwen3.8-flash",
+          "score": 16.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1",
+          "model_id": "qwen3-8-flash",
+          "method_name": "Qwen Code 0.25.3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ez-qwen3-8-max",
+          "method": "Qwen Code 0.25.3",
+          "model": "Qwen3.8-max",
+          "score": 19.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1",
+          "model_id": "qwen3-8-max",
+          "method_name": "Qwen Code 0.25.3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ez-gpt-6-2-sol",
+          "method": "Codex 0.171.0-alpha.12",
+          "model": "GPT-6.2 Sol",
+          "score": 35.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex 0.171.0-alpha.12",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ez-deepseek-v4-1-flash",
+          "method": "DeepSeek Harness 0.2.1-rc.2",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 39.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DeepSeek Harness 0.2.1-rc.2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ez-gemini-4-hydrogen",
+          "method": "Antigravity 1.5.11",
+          "model": "Gemini 4 Hydrogen",
+          "score": 49.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Antigravity 1.5.11",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ez-gpt-6-luna",
+          "method": "Codex 0.163.0",
+          "model": "GPT-6 Luna",
+          "score": 55.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex 0.163.0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ez-gpt-6-1-sol",
+          "method": "Codex 0.163.0",
+          "model": "GPT-6.1 Sol",
+          "score": 56.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex 0.163.0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ez-kimi-k3-1-pro",
+          "method": "Kimi Code 2.3.3",
+          "model": "Kimi K3.1 Pro",
+          "score": 68.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Kimi Code 2.3.3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ez-gemini-4-argon",
+          "method": "Antigravity 1.4.12",
+          "model": "Gemini 4 Argon",
+          "score": 70.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1",
+          "model_id": "gemini-4-argon",
+          "method_name": "Antigravity 1.4.12",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "fida-ez-gpt-5-6-luna",
+          "method": "Codex 0.152.1",
+          "model": "GPT-5.6 Luna",
+          "score": 93.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21511v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Codex 0.152.1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

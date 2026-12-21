@@ -1,0 +1,291 @@
+{
+  "benchmark_id": "structreveal-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 StructReveal-Bench（arXiv:2612.22335v1）表 3 与表 4（300 道统计欺骗原始表任务，3 次独立运行均值 ± 标准差）：主轨记录表 3 全集准确率（0–1），次轨分别记录表 3 Hard 子集准确率与表 4 DeepSeek V3.2 视觉权限配平对照。注意表 3 中仅 PlotPilot 启用视觉模型，表 4 已对所有基线配平绘图与 GPT-4o-mini 视觉权限。",
+    "en": "Extracted from StructReveal-Bench (arXiv:2612.22335v1) Tables 3 and 4 (300 statistically deceptive raw-table tasks, mean ± SD over 3 runs): primary track records Table 3 All Accuracy (0–1), with Table 3 Hard Accuracy and Table 4 DeepSeek V3.2 matched visual-access controls as secondary tracks. Note only PlotPilot uses a VLM in Table 3, whereas Table 4 equalizes plotting tools and GPT-4o-mini vision across baselines."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-all-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 全集 300 题准确率（0–1）",
+        "en": "Table 3 Primary · All 300-Task Accuracy (0–1)"
+      },
+      "task": "Evidence-aware claim adjudication over statistically deceptive raw tabular datasets.",
+      "split": "Full StructReveal-Bench (300 raw-table tasks across 5 workflow demands; Table 3, 3 runs)",
+      "protocol_version": "arXiv:2612.22335v1 · Table 3 (3-run mean ± SD; PlotPilot uses VLM, baselines text/code-only)",
+      "metric": {
+        "id": "all-accuracy",
+        "family": "accuracy",
+        "label": "All Accuracy (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 3：StructReveal-Bench 全量 300 道统计欺骗原始表格任务（五类工作流需求、三档难度、10 类欺骗模式），报告三次独立运行的均值 ± 样本标准差；准确率范围为 0–1，解释质量 EVS 与 AES-Prec 由固定匿名提示、确定性解码的 DeepSeek V3.2 裁判评分；仅 PlotPilot 使用视觉模型（GPT-5.4 与 Qwen3.7-plus 用原生视觉，DeepSeek V3.2 外挂 GPT-4o-mini）。",
+        "en": "Table 3: Full StructReveal-Bench (300 statistically deceptive raw-table tasks across 5 workflow demands, 3 difficulty levels, and 10 deception types), reporting mean ± sample SD over 3 independent runs; Accuracy on 0–1 scale, with explanation validity (EVS) and precision (AES-Prec) scored by anonymized deterministic DeepSeek V3.2 judge; only PlotPilot uses a VLM (native vision for GPT-5.4/Qwen3.7-plus, GPT-4o-mini for DeepSeek V3.2)."
+      },
+      "entries": [
+        {
+          "id": "srb-plotpilot-gpt54",
+          "method": "PlotPilot",
+          "model": "GPT-5.4",
+          "score": 0.711,
+          "standard_deviation": 0.012,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 3",
+          "conditions": "Native VLM; Easy 0.874, Medium 0.748, Hard 0.602, EVS 6.410, AES-Prec 0.840",
+          "model_id": "gpt-5-4",
+          "method_name": "PlotPilot",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "srb-plotpilot-qwen37plus",
+          "method": "PlotPilot",
+          "model": "Qwen3.7-plus",
+          "score": 0.689,
+          "standard_deviation": 0.015,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 3",
+          "conditions": "Native VLM; Easy 0.836, Medium 0.739, Hard 0.576, EVS 6.910, AES-Prec 0.838",
+          "model_id": "qwen3-7-plus",
+          "method_name": "PlotPilot",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "srb-taskweaver-qwen37plus",
+          "method": "TaskWeaver",
+          "model": "Qwen3.7-plus",
+          "score": 0.669,
+          "standard_deviation": 0.023,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 3",
+          "conditions": "No VLM; Easy 0.831, Medium 0.703, Hard 0.563, EVS 6.426, AES-Prec 0.794",
+          "model_id": "qwen3-7-plus",
+          "method_name": "TaskWeaver",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "srb-plotpilot-dsv32",
+          "method": "PlotPilot",
+          "model": "DeepSeek V3.2",
+          "score": 0.654,
+          "standard_deviation": 0.017,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 3",
+          "conditions": "GPT-4o-mini VLM; Easy 0.765, Medium 0.673, Hard 0.587, EVS 5.654, AES-Prec 0.652",
+          "model_id": "deepseek-v3-2",
+          "method_name": "PlotPilot",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "srb-pandasai-gpt54",
+          "method": "PandasAI",
+          "model": "GPT-5.4",
+          "score": 0.644,
+          "standard_deviation": 0.016,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 3",
+          "conditions": "No VLM; Easy 0.749, Medium 0.691, Hard 0.556, EVS 6.154, AES-Prec 0.801",
+          "model_id": "gpt-5-4",
+          "method_name": "PandasAI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "srb-sheetagent-gpt54",
+          "method": "SheetAgent",
+          "model": "GPT-5.4",
+          "score": 0.64,
+          "standard_deviation": 0.009,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 3",
+          "conditions": "No VLM; Easy 0.847, Medium 0.682, Hard 0.506, EVS 5.956, AES-Prec 0.816",
+          "model_id": "gpt-5-4",
+          "method_name": "SheetAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "srb-pandasai-qwen37plus",
+          "method": "PandasAI",
+          "model": "Qwen3.7-plus",
+          "score": 0.632,
+          "standard_deviation": 0.017,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 3",
+          "conditions": "No VLM; Easy 0.792, Medium 0.630, Hard 0.558, EVS 4.780, AES-Prec 0.678",
+          "model_id": "qwen3-7-plus",
+          "method_name": "PandasAI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "srb-sheetagent-qwen37plus",
+          "method": "SheetAgent",
+          "model": "Qwen3.7-plus",
+          "score": 0.629,
+          "standard_deviation": 0.032,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 3",
+          "conditions": "No VLM; Easy 0.776, Medium 0.627, Hard 0.561, EVS 6.571, AES-Prec 0.802",
+          "model_id": "qwen3-7-plus",
+          "method_name": "SheetAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "srb-taskweaver-gpt54",
+          "method": "TaskWeaver",
+          "model": "GPT-5.4",
+          "score": 0.622,
+          "standard_deviation": 0.017,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 3",
+          "conditions": "No VLM; Easy 0.787, Medium 0.706, Hard 0.473, EVS 5.893, AES-Prec 0.712",
+          "model_id": "gpt-5-4",
+          "method_name": "TaskWeaver",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "srb-taskweaver-dsv32",
+          "method": "TaskWeaver",
+          "model": "DeepSeek V3.2",
+          "score": 0.46,
+          "standard_deviation": 0.022,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 3",
+          "conditions": "No VLM; Easy 0.689, Medium 0.445, Hard 0.364, EVS 4.702, AES-Prec 0.653",
+          "model_id": "deepseek-v3-2",
+          "method_name": "TaskWeaver",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "srb-sheetagent-dsv32",
+          "method": "SheetAgent",
+          "model": "DeepSeek V3.2",
+          "score": 0.436,
+          "standard_deviation": 0.011,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 3",
+          "conditions": "No VLM; Easy 0.694, Medium 0.470, Hard 0.284, EVS 4.730, AES-Prec 0.597",
+          "model_id": "deepseek-v3-2",
+          "method_name": "SheetAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "srb-pandasai-dsv32",
+          "method": "PandasAI",
+          "model": "DeepSeek V3.2",
+          "score": 0.414,
+          "standard_deviation": 0.019,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 3",
+          "conditions": "No VLM; Easy 0.617, Medium 0.448, Hard 0.289, EVS 3.981, AES-Prec 0.610",
+          "model_id": "deepseek-v3-2",
+          "method_name": "PandasAI",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-deepseek-matched-visual",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · DeepSeek V3.2 视觉权限配平对照（All Acc）",
+        "en": "Table 4 Secondary · DeepSeek V3.2 Matched Visual-Access Controls (All Acc)"
+      },
+      "task": "Controlled comparison granting all external baselines PlotPilot's plotting tools and GPT-4o-mini VLM backend under DeepSeek V3.2.",
+      "split": "Full StructReveal-Bench (300 tasks, DeepSeek V3.2 + GPT-4o-mini VLM; Table 4)",
+      "protocol_version": "arXiv:2612.22335v1 · Table 4 (matched visual-access controls, 3 runs)",
+      "metric": {
+        "id": "all-accuracy-matched-visual",
+        "family": "accuracy",
+        "label": "All Accuracy (Matched Visual, 0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 3：StructReveal-Bench 全量 300 道统计欺骗原始表格任务（五类工作流需求、三档难度、10 类欺骗模式），报告三次独立运行的均值 ± 样本标准差；准确率范围为 0–1，解释质量 EVS 与 AES-Prec 由固定匿名提示、确定性解码的 DeepSeek V3.2 裁判评分；仅 PlotPilot 使用视觉模型（GPT-5.4 与 Qwen3.7-plus 用原生视觉，DeepSeek V3.2 外挂 GPT-4o-mini）。",
+        "en": "Table 3: Full StructReveal-Bench (300 statistically deceptive raw-table tasks across 5 workflow demands, 3 difficulty levels, and 10 deception types), reporting mean ± sample SD over 3 independent runs; Accuracy on 0–1 scale, with explanation validity (EVS) and precision (AES-Prec) scored by anonymized deterministic DeepSeek V3.2 judge; only PlotPilot uses a VLM (native vision for GPT-5.4/Qwen3.7-plus, GPT-4o-mini for DeepSeek V3.2)."
+      },
+      "entries": [
+        {
+          "id": "srb-mv-plotpilot",
+          "method": "PlotPilot (GPT-4o-mini VLM)",
+          "model": "DeepSeek V3.2",
+          "score": 0.654,
+          "standard_deviation": 0.017,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 4",
+          "model_id": "deepseek-v3-2",
+          "method_name": "PlotPilot (GPT-4o-mini VLM)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "srb-mv-taskweaver",
+          "method": "TaskWeaver + Visual Access (GPT-4o-mini)",
+          "model": "DeepSeek V3.2",
+          "score": 0.59,
+          "standard_deviation": 0.023,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 4",
+          "model_id": "deepseek-v3-2",
+          "method_name": "TaskWeaver + Visual Access (GPT-4o-mini)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "srb-mv-sheetagent",
+          "method": "SheetAgent + Visual Access (GPT-4o-mini)",
+          "model": "DeepSeek V3.2",
+          "score": 0.482,
+          "standard_deviation": 0.023,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 4",
+          "model_id": "deepseek-v3-2",
+          "method_name": "SheetAgent + Visual Access (GPT-4o-mini)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "srb-mv-pandasai",
+          "method": "PandasAI + Visual Access (GPT-4o-mini)",
+          "model": "DeepSeek V3.2",
+          "score": 0.474,
+          "standard_deviation": 0.021,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.22335v1",
+          "source_locator": "Table 4",
+          "model_id": "deepseek-v3-2",
+          "method_name": "PandasAI + Visual Access (GPT-4o-mini)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "benchmark_id": "my-mom-is-not-your-mom",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 My Mom Is Not Your Mom 原文表 7（C1 预注册确认集 120 对双说话人历史，共享 gpt-6-luna 与 text-embedding-3-small）：主轨记录三款开源持久记忆系统在相对措辞下的写错误率（%，越低越好；探索性正则改写臂 Mem0 with rewrite 单列标注或入辅轨以防误判常规系统表现），辅轨记录全部 7 臂的回答跨人归因率（%）。",
+    "en": "Extracted from My Mom Is Not Your Mom Table 7 (preregistered C1 confirmatory set of 120 paired two-speaker histories under shared gpt-6-luna and text-embedding-3-small): primary track records store-level relative-wording write error rate (%) across the three shipping open-source memory systems (lower is better; exploratory regex rewrite arm and stateless baselines recorded on secondary tracks)."
+  },
+  "tracks": [
+    {
+      "track_id": "table7-c1-relative-write-error",
+      "primary": true,
+      "label": {
+        "zh": "表 7 主轨 · C1 相对措辞存储写错误率（%，越低越好，3 套开源记忆系统）",
+        "en": "Table 7 Primary · C1 Relative-Wording Store Write Error Rate (%, lower is better, 3 shipping systems)"
+      },
+      "task": "Avoiding write-stage false entity merges and misfiled attributes when two unrelated speakers use speaker-relative possessive references ('my brother').",
+      "split": "C1 confirmatory distinct-referent set (120 relative histories; Table 7)",
+      "protocol_version": "arXiv:2612.25673v1 · Table 7 (shared-transcript ingestion; gpt-6-luna + text-embedding-3-small)",
+      "metric": {
+        "id": "relative-write-error-rate",
+        "family": "error-rate",
+        "label": "Relative Write Error (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表7：My Mom Is Not Your Mom 预注册 C1 确认集（120 对双说话人历史，每对含说话人相对措辞“my brother”与显式孪生“Kira’s brother”，共 2,380 次主实验运行），在统一共享转写流、统一 gpt-6-luna 抽取/回答模型与 text-embedding-3-small 嵌入下，直接读取存储库并评分回答，报告相对/显式写错误率（%）、纯合并率（%）与回答跨人归因率（%）（越低越好）。",
+        "en": "Table 7: Preregistered C1 confirmatory benchmark of My Mom Is Not Your Mom (120 paired two-speaker histories contrasting speaker-relative wording 'my brother' against explicit twins 'Kira's brother', 2,380 main runs), under one shared-transcript ingestion protocol with fixed gpt-6-luna and text-embedding-3-small, reporting store-level write error (%), merge-only (%), and reader cross-attribution (%) (lower is better)."
+      },
+      "entries": [
+        {
+          "id": "mm-we-mem0",
+          "method": "Mem0 (2.2.1)",
+          "model": "GPT-6 Luna",
+          "score": 9.2,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25673v1",
+          "source_locator": "Table 7",
+          "conditions": "11/120 relative vs 3/120 explicit (+6.7 pp, p=0.008); merge-only 5.8%; cross-attribution 4.2%",
+          "model_id": "gpt-6-luna",
+          "method_name": "Mem0 (2.2.1)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mm-we-cognee",
+          "method": "Cognee (1.6.13)",
+          "model": "GPT-6 Luna",
+          "score": 15.8,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25673v1",
+          "source_locator": "Table 7",
+          "conditions": "19/120 relative vs 3/120 explicit (+13.3 pp, p=1.45e-4); merge-only 12.5%; cross-attribution 7.5%",
+          "model_id": "gpt-6-luna",
+          "method_name": "Cognee (1.6.13)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mm-we-graphiti",
+          "method": "Graphiti (0.32.1)",
+          "model": "GPT-6 Luna",
+          "score": 32.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25673v1",
+          "source_locator": "Table 7",
+          "conditions": "39/120 relative vs 3/120 explicit (+30.0 pp, p=1.5e-9; post-hoc 29/120 vs 0/120); merge-only 27.5%; cross-attribution 20.0%",
+          "model_id": "gpt-6-luna",
+          "method_name": "Graphiti (0.32.1)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table7-c1-relative-cross-attribution",
+      "primary": false,
+      "label": {
+        "zh": "表 7 辅轨 · C1 相对措辞回答跨人归因率（%，越低越好，全部 7 臂）",
+        "en": "Table 7 Secondary · C1 Relative-Wording Cross-Attribution Rate (%, lower is better, all 7 arms)"
+      },
+      "task": "Avoiding answering with the wrong speaker's referent attribute on qa, qb, or name-neutral qn.",
+      "split": "C1 confirmatory distinct-referent set (120 relative histories; Table 7)",
+      "protocol_version": "arXiv:2612.25673v1 · Table 7 (all arms)",
+      "metric": {
+        "id": "relative-cross-attribution-rate",
+        "family": "error-rate",
+        "label": "Relative Cross-Attribution (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "mm-ca-mem0-rw",
+          "method": "Mem0 with rewrite (exploratory)",
+          "model": "GPT-6 Luna",
+          "score": 0.8,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25673v1",
+          "source_locator": "Table 7",
+          "conditions": "1/120 relative vs 0/120 explicit; write error 5.8% (splits C3 shared referents by design)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Mem0 with rewrite (exploratory)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mm-ca-top10",
+          "method": "Top-10 turns",
+          "model": "GPT-6 Luna",
+          "score": 1.7,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25673v1",
+          "source_locator": "Table 7",
+          "model_id": "gpt-6-luna",
+          "method_name": "Top-10 turns",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mm-ca-mem0",
+          "method": "Mem0 (2.2.1)",
+          "model": "GPT-6 Luna",
+          "score": 4.2,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25673v1",
+          "source_locator": "Table 7",
+          "model_id": "gpt-6-luna",
+          "method_name": "Mem0 (2.2.1)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mm-ca-lc",
+          "method": "Long context",
+          "model": "GPT-6 Luna",
+          "score": 6.7,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25673v1",
+          "source_locator": "Table 7",
+          "model_id": "gpt-6-luna",
+          "method_name": "Long context",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mm-ca-cognee",
+          "method": "Cognee (1.6.13)",
+          "model": "GPT-6 Luna",
+          "score": 7.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25673v1",
+          "source_locator": "Table 7",
+          "model_id": "gpt-6-luna",
+          "method_name": "Cognee (1.6.13)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "mm-ca-graphiti",
+          "method": "Graphiti (0.32.1)",
+          "model": "GPT-6 Luna",
+          "score": 20.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25673v1",
+          "source_locator": "Table 7",
+          "model_id": "gpt-6-luna",
+          "method_name": "Graphiti (0.32.1)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

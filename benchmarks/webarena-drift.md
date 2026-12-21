@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-12-07` |
 | **核心考察** | 在 4 个可执行 WebArena 站点注入 80 条界面与工作流漂移规则（526 训练 / 129 测试任务），通过记忆陈旧率 MSR 与记忆效用 MU 诊断 GUI 代理外置经验记忆漂移失效及选择性在线修复收益。 |
 | **评测维度** | `状态更新` · `记忆驱动行动` · `生命周期完整性` · `网页与实时搜索` · `多模态与 GUI` · `执行成功` · `鲁棒性与安全` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.11614v1) · [📊 结构化结果 JSON](../data/results/webarena-drift.json) · [📚 引用 0](https://www.semanticscholar.org/paper/fe1f5443dafee8dee9fe22a08e486a90f6d41438) |
-| **相关评测** | [CompAct-Bench](compact-bench.md) · [MemoryDojo](memorydojo.md) · [EAL-Bench](eal-bench.md) · [StaleWorld](staleworld.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.11614v1) · [📊 结构化结果 JSON](../data/results/webarena-drift.json) · [📚 引用 0](https://openalex.org/W7248845968) |
+| **相关评测** | [CompAct-Bench](compact-bench.md) · [MemoryDojo](memorydojo.md) · [DejaVuBench](dejavubench.md) · [EAL-Bench](eal-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

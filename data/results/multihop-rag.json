@@ -1,13 +1,13 @@
 {
   "benchmark_id": "multihop-rag",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-03",
-  "sota_checked_at": "2026-12-03",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-21",
+  "next_sota_check_at": "2027-01-20",
   "comparability_notes": {
-    "zh": "保留表5检索结果主轨道，并补录表6端到端生成准确率（2,556全题检索证据）与标准证据 oracle（2,255非空题，分母不等故单列轨道）；表5论文定义与官方代码口径差异尚未确认。",
-    "en": "Preserves Table 5 retrieval tracks as primary and adds Table 6 generation accuracy tracks for retrieved evidence (all 2,556 queries) and gold oracle evidence (2,255 non-null queries, separated due to unequal denominators and oracle status)."
+    "zh": "保留表5固定 256 词元 LlamaIndex 检索主轨道与表6端到端生成轨道，并新增官方 Hugging Face 排行榜（yixuantt/MultiHop-RAG，2026-12-17 commit fb88dc9a）非主轨道记录不限分块框架（如 Lumimax 0.9295 Hit@10 / 0.6459 Accuracy）；另注 Ontology-RAG Light Mode（arXiv:2612.05414v2，100 词句切块）报告 92.24% Hits@10，因分块口径不同不混入主轨道。",
+    "en": "Preserves Table 5 fixed 256-token LlamaIndex retrieval tracks as primary and Table 6 generation tracks verbatim, while adding separate non-primary tracks for the official Hugging Face leaderboard (yixuantt/MultiHop-RAG, updated 2026-12-17 commit fb88dc9a, allowing custom chunk-free frameworks such as Lumimax at 0.9295 Hit@10 / 0.6459 Accuracy). Ontology-RAG Light Mode (arXiv:2612.05414v2, ~100-word sentence chunks, 92.24% Hits@10) is excluded from the primary track due to chunking differences."
   },
   "tracks": [
     {
@@ -197,6 +197,114 @@
           "model_id": "mixtral-8x7b",
           "method_name": "Oracle (gold chunks)",
           "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "official-hf-leaderboard-hits10",
+      "primary": false,
+      "label": {
+        "zh": "官方排行榜（不限分块框架）· Hit@10",
+        "en": "Official HF Leaderboard (unconstrained frameworks) · Hit@10"
+      },
+      "task": "Multi-hop evidence retrieval under official Hugging Face leaderboard submissions allowing custom chunking/indexing architectures",
+      "split": "Official HF Space leaderboard (yixuantt/MultiHop-RAG; custom chunking allowed)",
+      "protocol_version": "hf-space-yixuantt-multihop-rag-2026-12-17",
+      "metric": {
+        "id": "leaderboard-hit10",
+        "family": "retrieval",
+        "label": "Official Leaderboard Hit@10",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "官方 Hugging Face 排行榜（yixuantt/MultiHop-RAG data.jsonl，2026-12-17 commit fb88dc9a）：允许自定义框架与无固定 256-token 分块（Lumimax 标注 Chunk Size=None、Reranker=None）；与表 5 固定 256 词元 LlamaIndex 轨道口径不同，单独成轨。",
+        "en": "Official Hugging Face leaderboard (yixuantt/MultiHop-RAG data.jsonl, 2026-12-17 commit fb88dc9a): allows custom non-chunked frameworks (Lumimax lists Chunk Size=None, Reranker=None); kept separate from the fixed 256-token LlamaIndex Table 5 track."
+      },
+      "entries": [
+        {
+          "id": "lumimax-deepseek-v4-1-flash-hit10",
+          "method": "Lumimax (no fixed chunking)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 0.9295,
+          "date": "2026-12-17",
+          "source": "https://huggingface.co/spaces/yixuantt/MultiHop-RAG",
+          "source_locator": "data.jsonl (commit fb88dc9a, 2026-12-17)",
+          "conditions": "Official leaderboard verified entry (https://www.lumimax.ai); Chat & Embedding: deepseek-v4.1-flash; Reranker: None; Chunk Size: None; MRR@10=0.7425, Accuracy=0.6459",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Lumimax (no fixed chunking)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "naive-rag-voyage02-lb-hit10",
+          "method": "naive_RAG (voyage-02 + bge-reranker-large, 256-token)",
+          "model": "voyage-02 + bge-reranker-large",
+          "score": 0.6506,
+          "date": "2024-09-04",
+          "source": "https://huggingface.co/spaces/yixuantt/MultiHop-RAG",
+          "source_locator": "data.jsonl (official baseline row)",
+          "conditions": "Official leaderboard reference row; MRR@10=0.3934, Chunk Size=256",
+          "model_id": null,
+          "method_name": "naive_RAG (voyage-02 + bge-reranker-large, 256-token)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "official-hf-leaderboard-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "官方排行榜（不限分块框架）· 回答准确率",
+        "en": "Official HF Leaderboard (unconstrained frameworks) · Answer Accuracy"
+      },
+      "task": "End-to-end multi-hop answer accuracy on the official Hugging Face leaderboard",
+      "split": "Official HF Space leaderboard (yixuantt/MultiHop-RAG; end-to-end accuracy)",
+      "protocol_version": "hf-space-yixuantt-multihop-rag-2026-12-17",
+      "metric": {
+        "id": "leaderboard-accuracy",
+        "family": "accuracy",
+        "label": "Official Leaderboard Accuracy",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "官方 Hugging Face 排行榜（yixuantt/MultiHop-RAG data.jsonl，2026-12-17 commit fb88dc9a）端到端回答准确率（0–1 标度）。",
+        "en": "Official Hugging Face leaderboard (yixuantt/MultiHop-RAG data.jsonl, 2026-12-17 commit fb88dc9a) end-to-end answer accuracy (0–1 scale)."
+      },
+      "entries": [
+        {
+          "id": "lumimax-deepseek-v4-1-flash-acc",
+          "method": "Lumimax",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 0.6459,
+          "date": "2026-12-17",
+          "source": "https://huggingface.co/spaces/yixuantt/MultiHop-RAG",
+          "source_locator": "data.jsonl (commit fb88dc9a, 2026-12-17)",
+          "conditions": "Chat & Embedding: deepseek-v4.1-flash; Hit@10=0.9295, MRR@10=0.7425",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Lumimax",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "naive-rag-gpt4-lb-acc",
+          "method": "naive_RAG (voyage-02 + bge-reranker-large)",
+          "model": "GPT-4",
+          "score": 0.56,
+          "date": "2024-09-04",
+          "source": "https://huggingface.co/spaces/yixuantt/MultiHop-RAG",
+          "source_locator": "data.jsonl (official baseline row)",
+          "conditions": "Official leaderboard GPT-4 baseline row; Hit@10=0.6506, MRR@10=0.3934",
+          "model_id": "gpt-4",
+          "method_name": "naive_RAG (voyage-02 + bge-reranker-large)",
+          "source_kind": "official-leaderboard"
         }
       ]
     }

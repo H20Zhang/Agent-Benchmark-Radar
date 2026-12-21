@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🏛️ Foundation · `2023-11-21` |
 | **Core Focus** | Evaluates general AI assistants on 466 real-world, conceptually simple yet multi-step questions requiring web browsing, multimodal file reading, code execution, and tool coordination graded by quasi-exact match. |
 | **Evaluation Facets** | `Function and API calling` · `Workplace automation` · `Documents and corpora` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2311.12983) · [📦 Data](https://huggingface.co/datasets/gaia-benchmark/GAIA) · [🏆 Leaderboard](https://huggingface.co/spaces/gaia-benchmark/leaderboard) · [📊 Results JSON](../data/results/gaia.json) · [📚 Citations: 1,530](https://www.semanticscholar.org/paper/ab8169d6e4dfabfe7c30ebec1bb871bf3e1551cd) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2311.12983) · [📦 Data](https://huggingface.co/datasets/gaia-benchmark/GAIA) · [🏆 Leaderboard](https://huggingface.co/spaces/gaia-benchmark/leaderboard) · [📊 Results JSON](../data/results/gaia.json) · [📚 Citations: 1,926](https://openalex.org/W4388964563) |
 | **Related Benchmarks** | [AssistantBench](assistantbench.en.md) · [MCP-Bench](mcp-bench.en.md) · [MCP-Universe](mcp-universe.en.md) · [FrontierCowork](frontiercowork.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="GAIA primary-track score comparison chart (GAIA Test Accuracy (%))" src="../assets/charts/gaia-light.svg" width="100%" />
 </picture>
 
-<sub>GAIA Test Accuracy (%) · 23 recorded entries · 8 backbone models · Best recorded: 94.35% (Keen AgenticOS V1.1 (DeepSeek/Kimi/Claude) / Multi-model ensemble) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/gaia.json)</sub>
+<sub>GAIA Test Accuracy (%) · 24 recorded entries · 8 backbone models · Best recorded: 94.68% (Keen AgenticOS V1.2 (DeepSeek/Kimi/Claude) / Multi-model ensemble) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/gaia.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

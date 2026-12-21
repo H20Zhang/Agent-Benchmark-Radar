@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-12-03` |
 | **Core Focus** | Evaluates whether personal agents can retrieve visual memories from photo albums (20 users, 15,606 photos) to execute 400 verifiable application tasks across communication, organization, and planning under single-turn, history-dependent, and multi-turn settings. |
 | **Evaluation Facets** | `Multimodal memory` · `Memory-driven action` · `User state and personalization` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.05205v1) · [💻 Code](https://github.com/Hhankyangg/camact) · [📦 Data](https://huggingface.co/datasets/Ryanjxy/CamAct-Benchmark) · [🌐 Project](https://hhankyangg.github.io/camact-page/) · [📊 Results JSON](../data/results/camact.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/2ea898338036ae33f571b22b406193a04814a3c8) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.05205v1) · [💻 Code](https://github.com/Hhankyangg/camact) · [📦 Data](https://huggingface.co/datasets/Ryanjxy/CamAct-Benchmark) · [🌐 Project](https://hhankyangg.github.io/camact-page/) · [📊 Results JSON](../data/results/camact.json) · [📚 Citations: 0](https://openalex.org/W7242542881) |
 | **Related Benchmarks** | [R²-MobileMemory](r2-mobilememory.en.md) · [LifeTrail](lifetrail.en.md) · [AstroMemBench](astromembench.en.md) · [MemoryArena](memoryarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

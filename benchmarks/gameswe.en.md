@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-11-29` |
 | **Core Focus** | A 150-task coding-agent benchmark built from open-source mods across 12 real games and 5 languages where submissions compile, load into the live game/server alongside pinned third-party mods, and pass stateful in-game F2P/P2P tests without mocks or LLM judges. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Repo-scale engineering and features` · `Debugging and defect repair` · `Multi-language engineering` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.39516v1) · [📊 Results JSON](../data/results/gameswe.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/51c2d1405d8977dcd56b5275fd9ebfce568598eb) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.39516v1) · [📊 Results JSON](../data/results/gameswe.json) · [📚 Citations: 1](https://openalex.org/W7241998038) |
 | **Related Benchmarks** | [SWE-bench-Live](swe-bench-live.en.md) · [SWE-bench Multilingual](swe-bench-multilingual.en.md) · [SWE-GPU-Bench](swe-gpu-bench.en.md) · [Multi-SWE-bench](multi-swe-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

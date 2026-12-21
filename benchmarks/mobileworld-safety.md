@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-12-04` |
 | **核心考察** | Tongyi MAI 发布的 180 题交互式移动安全与合规基准，覆盖 10 大安全挑战与细粒度应用治理规则，以完成度 × 安全性 × 校准自主性（ASK_USER）三重合取为联合主指标（最强 Gemini-4-Argon 69.1%）。 |
 | **评测维度** | `移动端 GUI 操控` · `跨应用工作流` · `环境状态核验` · `动态界面与安全鲁棒` · `网页与实时搜索` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.07271v1) · [💻 代码](https://github.com/Tongyi-MAI/MobileWorld-Safety) · [📊 结构化结果 JSON](../data/results/mobileworld-safety.json) · [📚 引用 0](https://www.semanticscholar.org/paper/e324f4fc17f7baf2f59c8ebcc09fbf99c75d95ad) |
-| **相关评测** | [MobileWorldSafety](mobileworldsafety.md) · [PhoneBench](phonebench.md) · [OSWorld 2.0](osworld-2.md) · [DeepWork](deepwork.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.07271v1) · [💻 代码](https://github.com/Tongyi-MAI/MobileWorld-Safety) · [📊 结构化结果 JSON](../data/results/mobileworld-safety.json) · [📚 引用 0](https://openalex.org/W7247340439) |
+| **相关评测** | [MobileWorldSafety](mobileworldsafety.md) · [PhoneBench](phonebench.md) · [ProSeek-Bench](proseek-bench.md) · [DuplexGUI](duplexgui.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

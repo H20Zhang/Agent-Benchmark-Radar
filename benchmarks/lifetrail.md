@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-12-05` |
 | **核心考察** | 基于 154 位真实用户长达 3 个月的 18 万余条穿戴式多模态生活记录（LifeAtlas），通过 1,327 道涵盖 16 项任务的选择题与 100 题高难子集评测个人助手的多模态记忆、个性化推断与主动协助能力。 |
 | **评测维度** | `长期召回` · `状态更新` · `多模态记忆` · `记忆驱动行动` · `用户状态与个性化` · `多源与异构数据` · `离线执行轨迹` · `回答质量` · `检索质量` · `效率与成本` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.09085v1) · [🌐 项目](https://wangzixuan-looki.github.io/lifetrail.github.io) · [📊 结构化结果 JSON](../data/results/lifetrail.json) · [📚 引用 0](https://www.semanticscholar.org/paper/d09d2ccd21c4f653e44c832d60d466313456bdec) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.09085v1) · [🌐 项目](https://wangzixuan-looki.github.io/lifetrail.github.io) · [📊 结构化结果 JSON](../data/results/lifetrail.json) · [📚 引用 0](https://openalex.org/W7247811549) |
 | **相关评测** | [R²-MobileMemory](r2-mobilememory.md) · [AstroMemBench](astromembench.md) · [HEAMS](heams.md) · [LongMemEval-V2](longmemeval-v2.md) |
 <!-- BENCHMARK-CARD:END -->
 

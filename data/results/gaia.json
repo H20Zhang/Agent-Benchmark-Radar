@@ -1,15 +1,15 @@
 {
   "benchmark_id": "gaia",
   "tracking_status": "live",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "quarterly",
-  "next_sota_check_at": "2027-03-14",
+  "next_sota_check_at": "2027-03-21",
   "sota_check_override": "quarterly",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {
-    "zh": "主轨道提取自官方 HuggingFace GAIA 排行榜公开结果库（gaia-benchmark/results_public，2023 Test 集 301 道隐藏答案题，截至 2026-12-05 核验）；165 题公开 Validation 集与 2023 原文表 4 首发基线分别保留在独立辅助轨道，严禁混排。",
-    "en": "Primary track extracted verbatim from the official HuggingFace GAIA leaderboard public results dataset (gaia-benchmark/results_public, 2023 Test split, 301 hidden-answer tasks, verified 2026-12-05); the 165-task public Validation split and 2023 paper Table 4 baselines are strictly separated onto secondary tracks."
+    "zh": "主轨道提取自官方 HuggingFace GAIA 排行榜公开结果库（gaia-benchmark/results_public，2023 Test 集 301 道隐藏答案题，截至 2026-12-21 核验）；165 题公开 Validation 集与 2023 原文表 4 首发基线分别保留在独立辅助轨道，严禁混排。",
+    "en": "Primary track extracted verbatim from the official HuggingFace GAIA leaderboard public results dataset (gaia-benchmark/results_public, 2023 Test split, 301 hidden-answer tasks, verified 2026-12-21); the 165-task public Validation split and 2023 paper Table 4 baselines are strictly separated onto secondary tracks."
   },
   "tracks": [
     {
@@ -21,7 +21,7 @@
       },
       "task": "General multi-tool assistant question answering over live web, multimodal attachments, and code execution on the hidden-answer GAIA 2023 Test split.",
       "split": "GAIA 2023 Test (301 hidden-answer tasks: L1 93, L2 159, L3 49)",
-      "protocol_version": "HuggingFace gaia-benchmark/results_public (2023 Test, verified 2026-12-05)",
+      "protocol_version": "HuggingFace gaia-benchmark/results_public (2023 Test, verified 2026-12-21)",
       "metric": {
         "id": "gaia-test-accuracy",
         "family": "task-success",
@@ -42,6 +42,18 @@
         "en": "Multi-model systems (model_id=null) and single-backbone systems represent system-level comparisons; Validation split scores are strictly separated."
       },
       "entries": [
+        {
+          "id": "keen-agenticos-v1-2",
+          "method": "Keen AgenticOS V1.2 (DeepSeek/Kimi/Claude)",
+          "model": "Multi-model ensemble",
+          "score": 94.68,
+          "date": "2026-12-14",
+          "source": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+          "source_locator": "gaia-benchmark/results_public (test, KeenData; L1 98.92%, L2 93.71%, L3 89.80%)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Keen AgenticOS V1.2 (DeepSeek/Kimi/Claude)"
+        },
         {
           "id": "keen-agenticos-v1-1",
           "method": "Keen AgenticOS V1.1 (DeepSeek/Kimi/Claude)",

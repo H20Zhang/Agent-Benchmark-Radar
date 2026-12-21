@@ -17,8 +17,8 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-12-09` |
 | **Core Focus** | Stress-tests multi-evidence RAG retrieval along geometric evidence spread—the minimum spherical-cap radius enclosing m=2–7 gold passages—across 31,089 two-sided audited Wikipedia queries over a 369,281-passage corpus. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Reliability and robustness` · `Documents and corpora` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.14861v1) · [📦 Data](https://huggingface.co/datasets/Sahngmin/SpreadRAG) · [📊 Results JSON](../data/results/spreadrag.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/dc35dce3cf69b22f5677c57d23d5a0b2f34ed285) |
-| **Related Benchmarks** | [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [MERRIN](merrin.en.md) · [T²-RAGBench](t2-ragbench.en.md) · [MC-Search](mc-search.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.14861v1) · [📦 Data](https://huggingface.co/datasets/Sahngmin/SpreadRAG) · [📊 Results JSON](../data/results/spreadrag.json) · [📚 Citations: 0](https://openalex.org/W7250243002) |
+| **Related Benchmarks** | [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [RELEVER](relever.en.md) · [MERRIN](merrin.en.md) · [T²-RAGBench](t2-ragbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

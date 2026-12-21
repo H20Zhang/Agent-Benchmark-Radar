@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-12-02` |
 | **核心考察** | 面向昇腾 910B NPU 全生命周期 LLM 基础设施工程的 24 项实机任务，覆盖预训练（6）、RL 训练（5）与推理服务（13）三阶段及实现优化、联合优化、模型适配与开放从零构建四域，经数值/状态恢复校验、4 轮配对硬件测速与匿名源码审查三关验证。 |
 | **评测维度** | `仓库级工程与特性` · `终端与系统运维` · `调试与缺陷修复` · `架构重构与审查` · `代码与研究仓库` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.03065v1) · [🌐 项目](https://ascendinfrabench.github.io/) · [📊 结构化结果 JSON](../data/results/ascendinfrabench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/5c9b9ffe42dda630f0ae2b11b810d8efe3ae5fbf) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.03065v1) · [🌐 项目](https://ascendinfrabench.github.io/) · [📊 结构化结果 JSON](../data/results/ascendinfrabench.json) · [📚 引用 2](https://openalex.org/W7242345848) |
 | **相关评测** | [Search-Engine Bench](search-engine-bench.md) · [RepoClean](repoclean.md) · [SWE-Lancer](swe-lancer.md) · [GoodCodeBench](goodcodebench.md) |
 <!-- BENCHMARK-CARD:END -->
 

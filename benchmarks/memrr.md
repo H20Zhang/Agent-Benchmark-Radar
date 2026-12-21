@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-11-30` |
 | **核心考察** | 通过 10 个百万词元级多会话图文场景与 2,271 问答对（覆盖指代消解、指代演化理解与语义推理 3 维 7 子类），评测长期多模态记忆的跨模态实体关联与演化指代推理能力。 |
 | **评测维度** | `长期召回` · `结构化记忆` · `多模态记忆` · `对话与长期历史` · `多模态与 GUI` · `回答质量` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.40794v1) · [💻 代码](https://anonymous.4open.science/r/MemRR_benchmarking-0E78/) · [📊 结构化结果 JSON](../data/results/memrr.json) · [📚 引用 0](https://www.semanticscholar.org/paper/267257cbab726b3280ea3f02409cd485895dc0e6) |
-| **相关评测** | [LoCoMo](locomo.md) · [WorldMemArena](worldmemarena.md) · [OmniMemBench](omnimembench.md) · [MEMLENS](memlens.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.40794v1) · [💻 代码](https://anonymous.4open.science/r/MemRR_benchmarking-0E78/) · [📊 结构化结果 JSON](../data/results/memrr.json) · [📚 引用 0](https://openalex.org/W7241947002) |
+| **相关评测** | [LoCoMo](locomo.md) · [WorldMemArena](worldmemarena.md) · [Beyond Recall](beyond-recall.md) · [OmniMemBench](omnimembench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

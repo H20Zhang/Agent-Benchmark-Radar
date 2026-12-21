@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-12-03` |
 | **核心考察** | 基于调节定向理论将长期对话隐式记忆关联划分为 9 个约束/优化子类（1,309 题、历史最长 193K 词元），通过存储留存 BHR、有效投递 EDR、利用率 UR 与实例级动态细则 E2E 四阶段诊断 11 套记忆系统的隐式记忆瓶颈。 |
 | **评测维度** | `长期召回` · `结构化记忆` · `用户状态与个性化` · `对话与长期历史` · `回答质量` · `检索质量` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.05380v1) · [💻 代码](https://github.com/Collab-Gen/EchoMem) · [📊 结构化结果 JSON](../data/results/echomem.json) · [📚 引用 0](https://www.semanticscholar.org/paper/425e89420cbb8484e1002946e106da44665c8936) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.05380v1) · [💻 代码](https://github.com/Collab-Gen/EchoMem) · [📊 结构化结果 JSON](../data/results/echomem.json) · [📚 引用 0](https://openalex.org/W7242542818) |
 | **相关评测** | [PantryBenchGen](pantrybenchgen.md) · [HEAMS](heams.md) · [MEMPROBE](memprobe.md) · [InMind](inmind.md) |
 <!-- BENCHMARK-CARD:END -->
 

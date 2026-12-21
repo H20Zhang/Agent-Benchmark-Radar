@@ -1,10 +1,10 @@
 {
   "benchmark_id": "enterpriseops-gym",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-29",
+  "next_sota_check_at": "2027-01-20",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 EnterpriseOps-Gym 原文表 2（1,150 项任务、oracle 工具模式、3 次平均严格 SQL pass@1）。第三方独立榜单（如 Artificial Analysis）因配置不同未混入本轨道。",

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-11-03` |
 | **核心考察** | 面向 89 个独立业务域（9 公开、80 私有）的 Node/Express + PostgreSQL 全栈应用与数据建模构建基准，采用零 LLM 裁判的确定性三层评测（Tier A 原始 SQL 数据库约束、Tier B 隐藏 HTTP 业务逻辑重放、Tier C 前端界面连线），揭示“过度严格拒写”以 15:1 至 106:1 压倒漏检的核心失效模式。 |
 | **评测维度** | `代码生成与算法` · `仓库级工程与特性` · `测试生成与验证` · `架构重构与审查` · `网页与实时搜索` · `数据库与表格` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.11756v1) · [📊 结构化结果 JSON](../data/results/nl2fullstack.json) · [📚 引用 0](https://www.semanticscholar.org/paper/7da3eebf993539662c4336b08931c935b3900eed) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.11756v1) · [📊 结构化结果 JSON](../data/results/nl2fullstack.json) · [📚 引用 0](https://openalex.org/W7248879138) |
 | **相关评测** | [Spec2Repo](spec2repo.md) · [E2E-SWE](e2e-swe.md) · [MergeReady-Bench](mergeready-bench.md) · [Search-Engine Bench](search-engine-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-02` |
 | **核心考察** | 由领域专家核验的 48 项 2026 年前沿机器学习研究任务基准，横跨七大方向，每题中位复现 10 个竞争方法并在防作弊 Harbor GPU 验证容器内以无参考 Units of Progress 标度打分。 |
 | **评测维度** | `数据代码生成` · `ML Engineering` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.03329v1) · [💻 代码](https://github.com/imbernoulli/fantastic-ml) · [🌐 项目](https://fantastic-ml.com) · [📊 结构化结果 JSON](../data/results/fantasticml.json) · [📚 引用 4](https://www.semanticscholar.org/paper/bb094f913ae1d81a0683274218c380ee5ddb62f4) |
-| **相关评测** | [RSI-Exam 1.0](rsi-exam.md) · [DeltaScience](deltascience.md) · [Lab-Games](lab-games.md) · [RecurSciBench](recurscibench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.03329v1) · [💻 代码](https://github.com/imbernoulli/fantastic-ml) · [🌐 项目](https://fantastic-ml.com) · [📊 结构化结果 JSON](../data/results/fantasticml.json) · [📚 引用 6](https://openalex.org/W7242490381) |
+| **相关评测** | [RSI-Exam 1.0](rsi-exam.md) · [DeltaScience](deltascience.md) · [AutoResearch Arena](autoresearch-arena.md) · [Lab-Games](lab-games.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

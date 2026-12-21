@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-02` |
 | **Core Focus** | Evaluates AI agents as unsupervised company coworkers across 56 simulated nine-hour workdays spanning 9 enterprise systems, 106 tools, 15 scripted colleagues, a 127-rule handbook, and two concurrent Assistance and Coordination tracks verified by 2,576 state, temporal, and violation checks. |
 | **Evaluation Facets** | `MCP and multi-tool orchestration` · `Policy and rule compliance` · `Multi-turn user collaboration` · `Enterprise workflows and CRM` · `Workplace automation` · `Documents and corpora` · `Databases and tables` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.04464v1) · [📊 Results JSON](../data/results/orgworld.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/804c5eb3cf14769316d7e3aa9901c73813bcf86d) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.04464v1) · [📊 Results JSON](../data/results/orgworld.json) · [📚 Citations: 2](https://openalex.org/W7242543074) |
 | **Related Benchmarks** | [Cooperation Bench](cooperation-bench.en.md) · [Context2Agent Bench](context2agent-bench.en.md) · [Continual Orchestration Bench](continual-orchestration-bench.en.md) · [CoworkerBench](coworkerbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

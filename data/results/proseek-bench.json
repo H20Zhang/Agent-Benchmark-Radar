@@ -1,0 +1,580 @@
+{
+  "benchmark_id": "proseek-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 ProSeek-Bench 原文表 3 与附表 C1（373 个可回放移动回合，含 472 项参考需求与 37 个零需求对照，13 款多模态模型共享 NeedThread 脚手架与冻结 Qwen3.7-Plus 裁判）：主轨记录原文指定的主指标全集 Evidence F1（%），辅轨分别记录嵌套上层的 Need F1（%）与 Time F1（%）。",
+    "en": "Extracted from ProSeek-Bench Table 3 and Table C1 (373 replayable mobile episodes, 472 reference needs, 37 no-need controls; all 13 multimodal models share the NeedThread harness and frozen Qwen3.7-Plus judge): primary track records the paper's designated primary metric Overall Evidence F1 (%), with nested Need F1 (%) and Time F1 (%) as secondary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-all-evidence-f1",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 全集嵌套证据支撑 Evidence F1（%）",
+        "en": "Table 3 Primary · Overall Nested Evidence F1 (%)"
+      },
+      "task": "Recognizing implicit user needs from unfolding mobile GUI streams, actively querying off-screen phone records, and committing evidence-grounded proposals within valid timing windows.",
+      "split": "All 373 replayable episodes (122 GUI-Only, 183 Active, 68 Long-Term; 37 no-need controls)",
+      "protocol_version": "arXiv:2612.26541v1 · Table 3 / Table C1 (NeedThread harness, 20 query cap, Qwen3.7-Plus judge)",
+      "metric": {
+        "id": "evidence-f1",
+        "family": "f1",
+        "label": "Overall Evidence F1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3 与附表 C1：ProSeek-Bench 全部 373 个回放回合（122 个 GUI-Only、183 个 Active、68 个 Long-Term；含 472 项参考需求与 37 个零需求对照）在统一 NeedThread 脚手架与冻结 Qwen3.7-Plus 裁判下的嵌套 Need–Time–Evidence 微平均 F1（%）及每回合平均有效查询步数（Mean Steps），主指标为全集 Evidence F1（%）。",
+        "en": "Table 3 and Table C1: Main results on ProSeek-Bench across all 373 replayable episodes (122 GUI-Only, 183 Active, 68 Long-Term; 472 reference needs and 37 no-need controls) under the shared NeedThread harness and frozen Qwen3.7-Plus judge, reporting nested Need, Time, and Evidence micro-F1 (%) across all episodes, per-class Evidence F1 (%), and mean accepted search queries per episode (Mean Steps); overall Evidence F1 (%) is the primary metric."
+      },
+      "entries": [
+        {
+          "id": "psb-ev-gpt-6-1-sol",
+          "method": "NeedThread (shared harness)",
+          "model": "GPT-6.1 Sol",
+          "score": 42.6,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3; Table C1",
+          "conditions": "P=38.3%, R=48.1%, Mean Steps=9.96; GUI-Only=44.0%, Active=43.3%, Long-Term=40.9%",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-ev-kimi-k3-1-pro",
+          "method": "NeedThread (shared harness)",
+          "model": "Kimi-K3.1 Pro",
+          "score": 26.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3; Table C1",
+          "conditions": "P=20.4%, R=37.7%, Mean Steps=5.83",
+          "model_id": null,
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-ev-deepseek-v4-1-flash",
+          "method": "NeedThread (shared harness)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 22.3,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3; Table C1",
+          "conditions": "P=16.9%, R=32.6%, Mean Steps=7.41",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-ev-qwen3-8-flash",
+          "method": "NeedThread (shared harness)",
+          "model": "Qwen3.8-Flash",
+          "score": 20.8,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3; Table C1",
+          "conditions": "P=16.9%, R=26.9%, Mean Steps=4.92",
+          "model_id": "qwen3-8-flash",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-ev-doubao-seed-2-1-pro",
+          "method": "NeedThread (shared harness)",
+          "model": "Doubao-Seed-2.1-Pro",
+          "score": 20.1,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3; Table C1",
+          "conditions": "P=14.9%, R=31.1%, Mean Steps=6.37",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-ev-glm-5-3-flash",
+          "method": "NeedThread (shared harness)",
+          "model": "GLM-5.3-Flash",
+          "score": 17.7,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3; Table C1",
+          "conditions": "P=13.5%, R=25.6%, Mean Steps=4.35",
+          "model_id": "glm-5-3-flash",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-ev-qwen3-8-27b",
+          "method": "NeedThread (shared harness)",
+          "model": "Qwen3.8-27B",
+          "score": 13.9,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3; Table C1",
+          "conditions": "P=12.1%, R=16.3%, Mean Steps=3.66",
+          "model_id": "qwen3-8-27b",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-ev-gemma-4-31b-it",
+          "method": "NeedThread (shared harness)",
+          "model": "Gemma-4-31B-IT",
+          "score": 7.8,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3; Table C1",
+          "conditions": "P=7.3%, R=8.5%, Mean Steps=2.45",
+          "model_id": "gemma-4-31b",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-ev-qwen3-5-35b-a3b",
+          "method": "NeedThread (shared harness)",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 4.3,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3; Table C1",
+          "conditions": "P=4.5%, R=4.2%, Mean Steps=4.65",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-ev-mimo-vl-7b-sft",
+          "method": "NeedThread (shared harness)",
+          "model": "MiMo-VL-7B-SFT",
+          "score": 1.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3; Table C1",
+          "conditions": "P=1.1%, R=2.5%, Mean Steps=1.63",
+          "model_id": null,
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-ev-glm-4-6v-flash",
+          "method": "NeedThread (shared harness)",
+          "model": "GLM-4.6V-Flash (9B)",
+          "score": 0.3,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3; Table C1",
+          "conditions": "P=0.3%, R=0.4%, Mean Steps=1.85; 201 terminal protocol failures",
+          "model_id": "glm-4-6v-flash",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-ev-step3-vl-10b",
+          "method": "NeedThread (shared harness)",
+          "model": "Step3-VL-10B",
+          "score": 0.3,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3; Table C1",
+          "conditions": "P=0.4%, R=0.2%, Mean Steps=2.71; 224 terminal protocol failures",
+          "model_id": null,
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-ev-internvl3-5-8b",
+          "method": "NeedThread (shared harness)",
+          "model": "InternVL3.5-8B",
+          "score": 0.2,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3; Table C1",
+          "conditions": "P=0.2%, R=0.2%, Mean Steps=1.60; 64 terminal protocol failures",
+          "model_id": "internvl3-5-8b",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-all-need-f1",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 全集隐含需求匹配 Need F1（%）",
+        "en": "Table 3 Secondary · Overall Implicit Need F1 (%)"
+      },
+      "task": "Matching proactive proposals to human-adjudicated reference needs regardless of timing or evidence acquisition.",
+      "split": "All 373 replayable episodes (Table 3 / Table C1)",
+      "protocol_version": "arXiv:2612.26541v1 · Table 3 (Need level)",
+      "metric": {
+        "id": "need-f1",
+        "family": "f1",
+        "label": "Overall Need F1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "嵌套第一层需求匹配微平均 F1（%），不要求介入时间窗或提交前已获证据。",
+        "en": "First-level nested Need micro-F1 (%) without requiring timing-window or acquired-evidence checks."
+      },
+      "entries": [
+        {
+          "id": "psb-nd-gpt-6-1-sol",
+          "method": "NeedThread (shared harness)",
+          "model": "GPT-6.1 Sol",
+          "score": 61.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-nd-kimi-k3-1-pro",
+          "method": "NeedThread (shared harness)",
+          "model": "Kimi-K3.1 Pro",
+          "score": 41.8,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-nd-qwen3-8-flash",
+          "method": "NeedThread (shared harness)",
+          "model": "Qwen3.8-Flash",
+          "score": 39.8,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen3-8-flash",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-nd-deepseek-v4-1-flash",
+          "method": "NeedThread (shared harness)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 39.7,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-nd-glm-5-3-flash",
+          "method": "NeedThread (shared harness)",
+          "model": "GLM-5.3-Flash",
+          "score": 34.6,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "glm-5-3-flash",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-nd-doubao-seed-2-1-pro",
+          "method": "NeedThread (shared harness)",
+          "model": "Doubao-Seed-2.1-Pro",
+          "score": 34.2,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-nd-qwen3-8-27b",
+          "method": "NeedThread (shared harness)",
+          "model": "Qwen3.8-27B",
+          "score": 30.8,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen3-8-27b",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-nd-gemma-4-31b-it",
+          "method": "NeedThread (shared harness)",
+          "model": "Gemma-4-31B-IT",
+          "score": 22.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "gemma-4-31b",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-nd-qwen3-5-35b-a3b",
+          "method": "NeedThread (shared harness)",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 13.9,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-nd-mimo-vl-7b-sft",
+          "method": "NeedThread (shared harness)",
+          "model": "MiMo-VL-7B-SFT",
+          "score": 8.4,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-nd-internvl3-5-8b",
+          "method": "NeedThread (shared harness)",
+          "model": "InternVL3.5-8B",
+          "score": 1.6,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "internvl3-5-8b",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-nd-step3-vl-10b",
+          "method": "NeedThread (shared harness)",
+          "model": "Step3-VL-10B",
+          "score": 1.4,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-nd-glm-4-6v-flash",
+          "method": "NeedThread (shared harness)",
+          "model": "GLM-4.6V-Flash (9B)",
+          "score": 0.9,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "glm-4-6v-flash",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-all-time-f1",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 全集嵌套时间窗 Time F1（%）",
+        "en": "Table 3 Secondary · Overall Nested Timing-Window Time F1 (%)"
+      },
+      "task": "Committing need-matched proactive proposals inside option-specific valid intervention windows.",
+      "split": "All 373 replayable episodes (Table 3 / Table C1)",
+      "protocol_version": "arXiv:2612.26541v1 · Table 3 (Time level)",
+      "metric": {
+        "id": "time-f1",
+        "family": "f1",
+        "label": "Overall Time F1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "嵌套第二层时间窗微平均 F1（%），要求提案既匹配参考需求又落入方案专属有效介入帧区间。",
+        "en": "Second-level nested Time micro-F1 (%) requiring both Need match and submission within the option-specific valid frame window."
+      },
+      "entries": [
+        {
+          "id": "psb-tm-gpt-6-1-sol",
+          "method": "NeedThread (shared harness)",
+          "model": "GPT-6.1 Sol",
+          "score": 50.9,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-tm-kimi-k3-1-pro",
+          "method": "NeedThread (shared harness)",
+          "model": "Kimi-K3.1 Pro",
+          "score": 34.4,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-tm-deepseek-v4-1-flash",
+          "method": "NeedThread (shared harness)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 32.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-tm-qwen3-8-flash",
+          "method": "NeedThread (shared harness)",
+          "model": "Qwen3.8-Flash",
+          "score": 30.6,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen3-8-flash",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-tm-doubao-seed-2-1-pro",
+          "method": "NeedThread (shared harness)",
+          "model": "Doubao-Seed-2.1-Pro",
+          "score": 27.1,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-tm-glm-5-3-flash",
+          "method": "NeedThread (shared harness)",
+          "model": "GLM-5.3-Flash",
+          "score": 26.6,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "glm-5-3-flash",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-tm-qwen3-8-27b",
+          "method": "NeedThread (shared harness)",
+          "model": "Qwen3.8-27B",
+          "score": 21.8,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen3-8-27b",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-tm-gemma-4-31b-it",
+          "method": "NeedThread (shared harness)",
+          "model": "Gemma-4-31B-IT",
+          "score": 14.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "gemma-4-31b",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-tm-qwen3-5-35b-a3b",
+          "method": "NeedThread (shared harness)",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 8.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-tm-mimo-vl-7b-sft",
+          "method": "NeedThread (shared harness)",
+          "model": "MiMo-VL-7B-SFT",
+          "score": 3.9,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-tm-glm-4-6v-flash",
+          "method": "NeedThread (shared harness)",
+          "model": "GLM-4.6V-Flash (9B)",
+          "score": 0.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "glm-4-6v-flash",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-tm-step3-vl-10b",
+          "method": "NeedThread (shared harness)",
+          "model": "Step3-VL-10B",
+          "score": 0.3,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "psb-tm-internvl3-5-8b",
+          "method": "NeedThread (shared harness)",
+          "model": "InternVL3.5-8B",
+          "score": 0.2,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26541v1",
+          "source_locator": "Table 3",
+          "model_id": "internvl3-5-8b",
+          "method_name": "NeedThread (shared harness)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

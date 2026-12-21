@@ -17,8 +17,8 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-08` |
 | **Core Focus** | Benchmarks recursive self-improvement in executable research across 80 expert-contributed tasks (35 public, 45 private) in 6 domains over 12-hour loops graded once on hidden inputs using a calibrated 0/60/100 scale, where the best of 19 systems scores 48.7. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `ML engineering` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.12838v1) · [💻 Code](https://github.com/aiming-lab/RSI-Exam) · [📦 Data](https://huggingface.co/datasets/RSI-Exam/RSI-Exam-1.0) · [🏆 Leaderboard](https://rsi-exam.ai/) · [📊 Results JSON](../data/results/rsi-exam.json) · [📚 Citations: 7](https://www.semanticscholar.org/paper/e950c9b9bcc4b4c03893f5b24cb7fcc42f2ecd5e) |
-| **Related Benchmarks** | [DeltaScience](deltascience.en.md) · [RecurSciBench](recurscibench.en.md) · [DA-Code](da-code.en.md) · [RSI4S-Bench](rsi4s-bench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.12838v1) · [💻 Code](https://github.com/aiming-lab/RSI-Exam) · [📦 Data](https://huggingface.co/datasets/RSI-Exam/RSI-Exam-1.0) · [🏆 Leaderboard](https://rsi-exam.ai/) · [📊 Results JSON](../data/results/rsi-exam.json) · [📚 Citations: 4](https://openalex.org/W7249488504) |
+| **Related Benchmarks** | [DeltaScience](deltascience.en.md) · [AutoResearch Arena](autoresearch-arena.en.md) · [RecurSciBench](recurscibench.en.md) · [DA-Code](da-code.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

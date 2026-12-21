@@ -1,10 +1,10 @@
 {
   "benchmark_id": "agenticvbench-pro",
   "tracking_status": "live",
-  "verified_at": "2026-12-14",
-  "sota_checked_at": "2026-12-14",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2026-12-28",
+  "next_sota_check_at": "2027-01-04",
   "extraction_source": "official-leaderboard-and-paper",
   "comparability_notes": {
     "zh": "提取自官方实时榜单 agenticvbench.com（数据截至 2026-12-07，含 arXiv:2612.14340v1 的 12 款前沿编码代理及最新加入的 GPT-6.3 Astra）：主轨记录全 4 款专业软件（CapCut、DaVinci Resolve、Premiere Pro、Kdenlive）共 20 项创作者与品牌视频任务的平均得分（0–1，无 VLM 裁判，纯参考锚定确定性检查）；副轨分别记录 21 项短片任务与 12 项跨应用 CLI/视频代理对比任务。",

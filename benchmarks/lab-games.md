@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-06` |
 | **核心考察** | 面向编程智能体主动实验发现能力的 6 环境确定性基准，要求同时提交策略程序与反事实机制预测器并实现无 LLM 裁判的精确机制真值打分。 |
 | **评测维度** | `数据代码生成` · `数据理解与探索` · `ML Engineering` · `统计与因果` · `代码与研究仓库` · `执行成功` · `轨迹质量` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.09581v1) · [💻 代码](https://github.com/xieTwim/Lab-Games) · [📦 数据](https://huggingface.co/datasets/xieTwim/Lab-Games) · [📊 结构化结果 JSON](../data/results/lab-games.json) · [📚 引用 0](https://www.semanticscholar.org/paper/f9e60a77a64eb387f0f6bb49d5f0ffdae85dca97) |
-| **相关评测** | [AI4Sci-Bench](ai4sci-bench.md) · [DeltaScience](deltascience.md) · [FantasticML](fantasticml.md) · [FDABench2](fdabench2.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.09581v1) · [💻 代码](https://github.com/xieTwim/Lab-Games) · [📦 数据](https://huggingface.co/datasets/xieTwim/Lab-Games) · [📊 结构化结果 JSON](../data/results/lab-games.json) · [📚 引用 0](https://openalex.org/W7248830084) |
+| **相关评测** | [AI4Sci-Bench](ai4sci-bench.md) · [DeltaScience](deltascience.md) · [AutoResearch Arena](autoresearch-arena.md) · [StructReveal-Bench](structreveal-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

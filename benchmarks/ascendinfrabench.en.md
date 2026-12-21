@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-12-02` |
 | **Core Focus** | Evaluates coding agents on full-lifecycle LLM infrastructure engineering across 24 Ascend 910B NPU tasks spanning Pre-Training (6), RL Training (5), and Serving (13) across 4 scopes (Implementation Optimization, Joint Optimization, Model Adaptation, Open Build), verified via numerical/state checks, 4× paired hardware timing, and anonymized source review. |
 | **Evaluation Facets** | `Repo-scale engineering and features` · `Terminal and DevOps` · `Debugging and defect repair` · `Architecture refactoring and review` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.03065v1) · [🌐 Project](https://ascendinfrabench.github.io/) · [📊 Results JSON](../data/results/ascendinfrabench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/5c9b9ffe42dda630f0ae2b11b810d8efe3ae5fbf) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.03065v1) · [🌐 Project](https://ascendinfrabench.github.io/) · [📊 Results JSON](../data/results/ascendinfrabench.json) · [📚 Citations: 2](https://openalex.org/W7242345848) |
 | **Related Benchmarks** | [Search-Engine Bench](search-engine-bench.en.md) · [RepoClean](repoclean.en.md) · [SWE-Lancer](swe-lancer.en.md) · [GoodCodeBench](goodcodebench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

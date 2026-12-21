@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-11-26` |
 | **Core Focus** | Places an AI agent for a simulated workday among 482 LLM coworkers across 60 O*NET occupations (100 everyday tasks, 566 checks), isolating organizational judgment, authority restraint, discretion, and repeated-run reliability (pass^3) from technical difficulty. |
 | **Evaluation Facets** | `Policy and rule compliance` · `Multi-turn user collaboration` · `Enterprise workflows and CRM` · `Workplace automation` · `Tool safety and injection defense` · `Conversation and long histories` · `Documents and corpora` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Efficiency and cost` · `Executable verification` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.36650v1) · [💻 Code](https://github.com/Mercor-Intelligence/coworker-bench) · [📦 Data](https://huggingface.co/datasets/mercor/coworker-bench) · [🏆 Leaderboard](https://coworkerbench.mercor.com) · [📊 Results JSON](../data/results/coworkerbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/032562b4b6de80d7a0be87cedf25cf16c2086122) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.36650v1) · [💻 Code](https://github.com/Mercor-Intelligence/coworker-bench) · [📦 Data](https://huggingface.co/datasets/mercor/coworker-bench) · [🏆 Leaderboard](https://coworkerbench.mercor.com) · [📊 Results JSON](../data/results/coworkerbench.json) · [📚 Citations: 0](https://openalex.org/W7241654765) |
 | **Related Benchmarks** | [Context2Agent Bench](context2agent-bench.en.md) · [Cooperation Bench](cooperation-bench.en.md) · [CRMArena-Pro](crmarena-pro.en.md) · [CRM-Agent-Bench](crm-agent-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="CoworkerBench primary-track score comparison chart (pass@1 (%))" src="../assets/charts/coworkerbench-light.svg" width="100%" />
 </picture>
 
-<sub>pass@1 (%) · 27 recorded entries · 11 backbone models · Best recorded: 68.2% (max effort / GPT-6.2 Astra) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/coworkerbench.json)</sub>
+<sub>pass@1 (%) · 31 recorded entries · 13 backbone models · Best recorded: 71.3% (max effort / GPT-6.3 Astra) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/coworkerbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

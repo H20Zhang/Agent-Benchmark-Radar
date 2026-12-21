@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-11-30` |
 | **Core Focus** | Evaluates causal streaming-video deep research combining live visual streams with external web and reverse-image search across 522 videos and 1,029 trigger points, scoring correctness and response timing. |
 | **Evaluation Facets** | `Iterative agentic search` · `Live and evolving corpora` · `Multimodal retrieval` · `Web and live search` · `Multimodal and GUI` · `Answer quality` · `Trajectory quality` · `Efficiency and cost` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.41405v1) · [💻 Code](https://github.com/DuowenC/StreamDR) · [📊 Results JSON](../data/results/streamdr.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/519338a1f391c9b6342386b0bacee93eb7663764) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.41405v1) · [💻 Code](https://github.com/DuowenC/StreamDR) · [📊 Results JSON](../data/results/streamdr.json) · [📚 Citations: 0](https://openalex.org/W7241984374) |
 | **Related Benchmarks** | [CruxSearch](cruxsearch.en.md) · [InSite-Bench](insite-bench.en.md) · [MERRIN](merrin.en.md) · [MC-Search](mc-search.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

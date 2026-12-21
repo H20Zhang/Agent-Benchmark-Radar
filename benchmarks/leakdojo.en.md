@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-04-07†` |
 | **Core Focus** | Provides a configurable diagnostic framework for measuring extraction of private RAG database content across attacks, models, corpora, pipeline choices, and defenses. |
 | **Evaluation Facets** | `Relevance and recall` · `Reliability and robustness` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.287/) · [💻 Code](https://github.com/yeasen-z/LeakDojo) · [📊 Results JSON](../data/results/leakdojo.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/824d4b562281ab3020e716cfff9db02f7f4e61a1) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.287/) · [💻 Code](https://github.com/yeasen-z/LeakDojo) · [📊 Results JSON](../data/results/leakdojo.json) · [📚 Citations: 2](https://openalex.org/W7166854845) |
 | **Related Benchmarks** | [MExAS](mexas.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [T²-RAGBench](t2-ragbench.en.md) · [Agent Retrieval Bench](agent-retrieval-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

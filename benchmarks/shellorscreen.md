@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-12-02` |
 | **核心考察** | 面向用户正在使用中的混合 Shell+GUI 个人助理基准（207 项 Ubuntu 虚拟机任务、4 类隐含情境），要求代理在请求未明示前提下自主感知现场状态、决定走命令行或屏幕并保护进行中工作，15 款模型最高仅 59.9%（13 款不足半数）。 |
 | **评测维度** | `桌面操作系统操控` · `跨应用工作流` · `环境状态核验` · `动态界面与安全鲁棒` · `长程多步界面规划` · `代码与研究仓库` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.04217v1) · [💻 代码](https://github.com/fbj2333/ShellOrScreen) · [📊 结构化结果 JSON](../data/results/shellorscreen.json) · [📚 引用 0](https://www.semanticscholar.org/paper/575cb5f8ca5542145f50803c97264120cb0cc243) |
-| **相关评测** | [OSWorld 2.0](osworld-2.md) · [AgenticVBench Pro](agenticvbench-pro.md) · [DeepWork](deepwork.md) · [MacAgentBench](macagentbench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.04217v1) · [💻 代码](https://github.com/fbj2333/ShellOrScreen) · [📊 结构化结果 JSON](../data/results/shellorscreen.json) · [📚 引用 1](https://openalex.org/W7242510859) |
+| **相关评测** | [OSWorld 2.0](osworld-2.md) · [AgenticVBench Pro](agenticvbench-pro.md) · [DeepWork](deepwork.md) · [DuplexGUI](duplexgui.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

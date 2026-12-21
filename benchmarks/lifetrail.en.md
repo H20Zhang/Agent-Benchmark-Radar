@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-12-05` |
 | **Core Focus** | Evaluates multimodal personal memory, personalization, proactive assistance, and visual/audio grounding via 1,327 MCQs across 16 tasks built on LifeAtlas, a 3-month real-world wearable dataset of 180k+ records from 154 users. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Multimodal memory` · `Memory-driven action` · `User state and personalization` · `Multi-source and heterogeneous data` · `Offline execution traces` · `Answer quality` · `Retrieval quality` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.09085v1) · [🌐 Project](https://wangzixuan-looki.github.io/lifetrail.github.io) · [📊 Results JSON](../data/results/lifetrail.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d09d2ccd21c4f653e44c832d60d466313456bdec) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.09085v1) · [🌐 Project](https://wangzixuan-looki.github.io/lifetrail.github.io) · [📊 Results JSON](../data/results/lifetrail.json) · [📚 Citations: 0](https://openalex.org/W7247811549) |
 | **Related Benchmarks** | [R²-MobileMemory](r2-mobilememory.en.md) · [AstroMemBench](astromembench.en.md) · [HEAMS](heams.en.md) · [LongMemEval-V2](longmemeval-v2.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

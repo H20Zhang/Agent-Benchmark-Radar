@@ -17,8 +17,8 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-12-04` |
 | **Core Focus** | 600-scenario benchmark (1,900 normal tasks, 4,550 diagnostic queries across DELETE, INVALIDATE, SUPERSEDE, and ISOLATE) measuring whether source-record memory controls propagate into derived summaries, plans, and task outputs without breaking task continuity. |
 | **Evaluation Facets** | `State update` · `Structured memory` · `Authority and governance` · `Lifecycle integrity` · `Conversation and long histories` · `Offline execution traces` · `Answer quality` · `Execution success` · `Robustness and safety` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.06827v1) · [💻 Code](https://github.com/Nemophilist117/CoMem) · [📊 Results JSON](../data/results/comem.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/3970f4a6b90a56a607d886eff471c686f12db2c8) |
-| **Related Benchmarks** | [HEAMS](heams.en.md) · [DRM-Bench](drm-bench.en.md) · [Revision-Ready Memory](revision-ready-memory.en.md) · [MemCtrl](memctrl.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.06827v1) · [💻 Code](https://github.com/Nemophilist117/CoMem) · [📊 Results JSON](../data/results/comem.json) · [📚 Citations: 0](https://openalex.org/W7247341033) |
+| **Related Benchmarks** | [HEAMS](heams.en.md) · [DRM-Bench](drm-bench.en.md) · [LME-Gov (SSGM)](lme-gov.en.md) · [Revision-Ready Memory](revision-ready-memory.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

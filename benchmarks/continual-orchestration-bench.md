@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-01` |
 | **核心考察** | 基于 AutomationBench 构建 8 大跨服务企业工作流家族、128 个双流顺序回合（覆盖 18 个 MCP 服务与 226 个固定工具），通过确定性终态断言与参考调用效率奖励，评测编排智能体在重复任务提效与隐蔽组织政策突变后的持续适应能力。 |
 | **评测维度** | `MCP 与多工具编排` · `业务规则与合规执行` · `企业业务流与 CRM` · `职场办公自动化` · `数据库与表格` · `多源与异构数据` · `执行成功` · `轨迹质量` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.00604v1) · [📊 结构化结果 JSON](../data/results/continual-orchestration-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/adc4789e903fc171bdc431f46cbc215540efd26c) |
-| **相关评测** | [ORGWorld](orgworld.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) · [EnterpriseSim](enterprisesim.md) · [MS-Eval](ms-eval.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.00604v1) · [📊 结构化结果 JSON](../data/results/continual-orchestration-bench.json) · [📚 引用 1](https://openalex.org/W7242029938) |
+| **相关评测** | [ORGWorld](orgworld.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) · [CloudGym](cloudgym.md) · [EnterpriseSim](enterprisesim.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

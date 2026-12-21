@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-11-27` |
 | **核心考察** | 在 35 项自包含模拟真实服务（809 个嵌套 API 工具）与 796 项任务（396 验证、400 隐藏测试）上，跨单轮、行为指令转向与克制型多轮澄清四类设定及五套终端脚手架（Bare/Hermes/OpenCode/OpenHands/OpenClaw）系统评测工具委托可靠性。 |
 | **评测维度** | `函数与 API 调用` · `MCP 与多工具编排` · `业务规则与合规执行` · `多轮用户协同交互` · `多步 API 组合编程` · `对话与长期历史` · `数据库与表格` · `多源与异构数据` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.37957v1) · [🌐 项目](https://multiverse-benchmark.com/) · [📊 结构化结果 JSON](../data/results/multiverse.json) · [📚 引用 0](https://www.semanticscholar.org/paper/5bd65877bc930ba7e4c0020578bbfcc59c9340a6) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.37957v1) · [🌐 项目](https://multiverse-benchmark.com/) · [📊 结构化结果 JSON](../data/results/multiverse.json) · [📚 引用 2](https://openalex.org/W7241612053) |
 | **相关评测** | [Thinkingbox](thinkingbox.md) · [τ²-Bench](tau2-bench.md) · [ToolSandbox](toolsandbox.md) · [Context2Agent Bench](context2agent-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

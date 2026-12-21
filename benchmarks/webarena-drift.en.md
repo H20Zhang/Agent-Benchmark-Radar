@@ -17,8 +17,8 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-12-07` |
 | **Core Focus** | Controlled live-web diagnostic benchmark injecting 80 UI/workflow drift rules across 4 WebArena sites (526 train / 129 test tasks) to measure externalized memory staleness (MSR), negative post-drift utility (MU), and selective memory repair. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Lifecycle integrity` · `Web and live search` · `Multimodal and GUI` · `Execution success` · `Robustness and safety` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.11614v1) · [📊 Results JSON](../data/results/webarena-drift.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/fe1f5443dafee8dee9fe22a08e486a90f6d41438) |
-| **Related Benchmarks** | [CompAct-Bench](compact-bench.en.md) · [MemoryDojo](memorydojo.en.md) · [EAL-Bench](eal-bench.en.md) · [StaleWorld](staleworld.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.11614v1) · [📊 Results JSON](../data/results/webarena-drift.json) · [📚 Citations: 0](https://openalex.org/W7248845968) |
+| **Related Benchmarks** | [CompAct-Bench](compact-bench.en.md) · [MemoryDojo](memorydojo.en.md) · [DejaVuBench](dejavubench.en.md) · [EAL-Bench](eal-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

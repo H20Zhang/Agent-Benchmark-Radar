@@ -17,8 +17,8 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-12-05` |
 | **Core Focus** | Four-tier (L1–L4) live headless-Chrome enterprise browser benchmark and copy-on-write forkable RL gym of 306 tasks across 10 coupled enterprise apps and 6 verticals with zero SQL shortcuts, zero LLM judges, and signed SHA-256 receipts, where every evaluated model scores 0.0% on Tier 4. |
 | **Evaluation Facets** | `Web action execution` · `Cross-app workflow` · `Environment state verification` · `Dynamic UI and safety robustness` · `Long-horizon UI planning` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.08483v1) · [📊 Results JSON](../data/results/deepwork.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/087c7bfecb50d997f6899a2fefde82a9e7026c97) |
-| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [OS-Omni](os-omni.en.md) · [ShellOrScreen](shellorscreen.en.md) · [EgoUseBench](egousebench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.08483v1) · [📊 Results JSON](../data/results/deepwork.json) · [📚 Citations: 0](https://openalex.org/W7247812365) |
+| **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [DuplexGUI](duplexgui.en.md) · [OS-Omni](os-omni.en.md) · [ShellOrScreen](shellorscreen.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -17,8 +17,8 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-11-25` |
 | **Core Focus** | Paired native-screenshot and egocentric wearable-camera GUI grounding benchmark of 3,250 tasks (52,000 physical instances across 4 wearables x 4 lighting conditions on Android & iOS) holding GUI state and targets fixed, exposing a 46.3 pp drop from 94.80% clean screenshots to 48.48% physical camera views. |
 | **Evaluation Facets** | `Mobile GUI control` · `Visual grounding and element localization` · `Dynamic UI and safety robustness` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.33760v1) · [💻 Code](https://github.com/yunnw/GlassGround) · [📊 Results JSON](../data/results/glassground.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/836143059fee93a8112342e76e69a19557f889f9) |
-| **Related Benchmarks** | [ScreenSpot-Efficiency](screenspot-efficiency.en.md) · [ClickWise](clickwise.en.md) · [PhoneBench](phonebench.en.md) · [MobileWorld-Safety](mobileworld-safety.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.33760v1) · [💻 Code](https://github.com/yunnw/GlassGround) · [📊 Results JSON](../data/results/glassground.json) · [📚 Citations: 0](https://openalex.org/W7240040748) |
+| **Related Benchmarks** | [ScreenSpot-Efficiency](screenspot-efficiency.en.md) · [ClickWise](clickwise.en.md) · [ProSeek-Bench](proseek-bench.en.md) · [DuplexGUI](duplexgui.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

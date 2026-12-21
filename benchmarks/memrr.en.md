@@ -17,8 +17,8 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-11-30` |
 | **Core Focus** | Benchmarks cross-modal referential reasoning in long-term multimodal memory across 10 multi-session scenarios (2,271 QA pairs, ~1.2M multimodal tokens/scenario) spanning reference resolution, temporal referential understanding, and semantic inference. |
 | **Evaluation Facets** | `Long-term recall` · `Structured memory` · `Multimodal memory` · `Conversation and long histories` · `Multimodal and GUI` · `Answer quality` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.40794v1) · [💻 Code](https://anonymous.4open.science/r/MemRR_benchmarking-0E78/) · [📊 Results JSON](../data/results/memrr.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/267257cbab726b3280ea3f02409cd485895dc0e6) |
-| **Related Benchmarks** | [LoCoMo](locomo.en.md) · [WorldMemArena](worldmemarena.en.md) · [OmniMemBench](omnimembench.en.md) · [MEMLENS](memlens.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.40794v1) · [💻 Code](https://anonymous.4open.science/r/MemRR_benchmarking-0E78/) · [📊 Results JSON](../data/results/memrr.json) · [📚 Citations: 0](https://openalex.org/W7241947002) |
+| **Related Benchmarks** | [LoCoMo](locomo.en.md) · [WorldMemArena](worldmemarena.en.md) · [Beyond Recall](beyond-recall.en.md) · [OmniMemBench](omnimembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

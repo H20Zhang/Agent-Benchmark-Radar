@@ -17,8 +17,8 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-12-10` |
 | **Core Focus** | Evaluates autonomous coding agents on building and optimizing full-stack search engines across 47 Harbor-containerized tasks (31 core search pipelines, 8 model training, 8 RAG; 24 CPU + 23 single-GPU), separating public validation development from private held-out query verification under strict latency, memory, and compliance gates. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Repo-scale engineering and features` · `Terminal and DevOps` · `Architecture refactoring and review` · `Code and research workspaces` · `Retrieval quality` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.16984v1) · [💻 Code](https://github.com/VectorSpaceLab/Search-Engine-Bench) · [🏆 Leaderboard](https://search-engine-bench.github.io/leaderboard/) · [📊 Results JSON](../data/results/search-engine-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/a668733fa3c39325996baf37ab3c5f2131fea636) |
-| **Related Benchmarks** | [Spec2Repo](spec2repo.en.md) · [AscendInfraBench](ascendinfrabench.en.md) · [NL2Repo-Pro](nl2repo-pro.en.md) · [NL2FullStack](nl2fullstack.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.16984v1) · [💻 Code](https://github.com/VectorSpaceLab/Search-Engine-Bench) · [🏆 Leaderboard](https://search-engine-bench.github.io/leaderboard/) · [📊 Results JSON](../data/results/search-engine-bench.json) · [📚 Citations: 0](https://openalex.org/W7250337900) |
+| **Related Benchmarks** | [SpaghettiCodeBench](spaghetticodebench.en.md) · [Spec2Repo](spec2repo.en.md) · [AscendInfraBench](ascendinfrabench.en.md) · [NL2Repo-Pro](nl2repo-pro.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -17,8 +17,8 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-12-08` |
 | **Core Focus** | Evaluates whether coding agents can spot unannounced high-severity security fixes (CVSS >= 7.0) inside the pre-advisory patchless window across 100 offline commit-triage tasks (5 cloned repos × 40 commits = 200 commits each; 89 verified Jun–Nov 2026 fixes across 159 repos and 13 languages, 60 tasks held out). |
 | **Evaluation Facets** | `Repo-scale engineering and features` · `Debugging and defect repair` · `Multi-language engineering` · `Architecture refactoring and review` · `Code and research workspaces` · `Retrieval quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.13924v1) · [🌐 Project](https://otori.ai) · [📊 Results JSON](../data/results/patchlessbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/34047e1485fb58915ac031261b73da838807647f) |
-| **Related Benchmarks** | [GoodCodeBench](goodcodebench.en.md) · [MedSWE-Bench](medswe-bench.en.md) · [SecPRBench](secprbench.en.md) · [Spec2Repo](spec2repo.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.13924v1) · [🌐 Project](https://otori.ai) · [📊 Results JSON](../data/results/patchlessbench.json) · [📚 Citations: 0](https://openalex.org/W7250142510) |
+| **Related Benchmarks** | [GoodCodeBench](goodcodebench.en.md) · [CyberPlayground](cyberplayground.en.md) · [MedSWE-Bench](medswe-bench.en.md) · [SecPRBench](secprbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

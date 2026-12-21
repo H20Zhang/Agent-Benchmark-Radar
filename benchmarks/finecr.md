@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-12-01` |
 | **核心考察** | 基于 10 个 SWE-bench Python 仓库 240 个 PR 的 500 条人工核验可执行评论（349 轮实例、14 项工业审查准则并追溯至解决提交），首次配对评测“提出代码审查意见 vs 按意见修改代码”的双任务落差。 |
 | **评测维度** | `Issue 修复与补丁` · `测试生成与验证` · `架构重构与审查` · `代码与研究仓库` · `回答质量` · `执行成功` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.01019v1) · [📊 结构化结果 JSON](../data/results/finecr.json) · [📚 引用 0](https://www.semanticscholar.org/paper/53bda151e792d1f0f944b19df716b3d2e5e779e3) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.01019v1) · [📊 结构化结果 JSON](../data/results/finecr.json) · [📚 引用 0](https://openalex.org/W7242085693) |
 | **相关评测** | [MergeReady-Bench](mergeready-bench.md) · [Codit-Bench](codit-bench.md) · [VeilPRBench](veilprbench.md) · [SWE Refactor Bench](swe-refactor-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

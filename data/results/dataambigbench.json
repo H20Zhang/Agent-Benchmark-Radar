@@ -1,0 +1,367 @@
+{
+  "benchmark_id": "dataambigbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 DataAmbigBench（arXiv:2612.24662v1）表 II 与官方 ICDE 2027 复现主表 CSV：主轨记录五款全量覆盖模型在全部八子集（1,600 题、4,462 解释—答案对）上的等权平均 Hinted E2E Accuracy（%），辅轨分别记录无提示 Open Surfacing Rate（SR %）、Open Answer-only Recall（AR %）与 Condition-Given Accuracy（%）。仅测试 NYC311 的 DeepSeek-V4-Flash 未混入全集排名。",
+    "en": "Extracted from DataAmbigBench (arXiv:2612.24662v1) Table II and the official ICDE 2027 main results CSV: primary track records equal-weighted 8-subset mean Hinted E2E Accuracy (%) across the five full-coverage models (1,600 queries, 4,462 pairs), with Open Surfacing Rate (SR %), Open Answer-only Recall (AR %), and Condition-Given Accuracy (%) as secondary tracks. DeepSeek-V4-Flash (NYC311 only) is excluded from full-benchmark rankings."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-hinted-e2e-mean",
+      "primary": true,
+      "label": {
+        "zh": "表 II 主轨 · 八子集均值 Hinted E2E 准确率（%）",
+        "en": "Table II Primary · 8-Subset Mean Hinted E2E Accuracy (%)"
+      },
+      "task": "Identifying all valid analytical interpretations and computing condition-specific answers for underspecified queries when prompted about potential ambiguity.",
+      "split": "Full DataAmbigBench (1,600 queries across 8 real-world subsets, 4,462 pairs; Table II)",
+      "protocol_version": "arXiv:2612.24662v1 · Table II (equal-weighted 8-subset mean, relaxed answer + normalized condition match)",
+      "metric": {
+        "id": "hinted-e2e-accuracy",
+        "family": "accuracy",
+        "label": "Hinted E2E Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 II 八子集等权宏观均值（1,600 道歧义分析查询、4,462 组解释—答案对，每源 200 题，跨 SEC、TAT-QA、Online Retail II、AmbigDocs、OpinionQA、U.S. Code、SF311、NYC311 八类真实数据源与八维歧义）；全部指标为百分比（%）且由确定性文本/数值/条件归一化规则计分（无 LLM 裁判）；由表 II 及官方主表 CSV 中各模型全部八子集行直接求均（另测 DeepSeek-V4-Flash 仅覆盖 NYC311）。",
+        "en": "Table II equal-weighted 8-subset macro means (1,600 ambiguous analytical queries, 4,462 interpretation-answer pairs, 200 per source across SEC, TAT-QA, Online Retail II, AmbigDocs, OpinionQA, U.S. Code, SF311, and NYC311 spanning eight ambiguity dimensions); all metrics in % graded by deterministic text/numeric/condition normalization without an LLM judge, averaged directly across all eight subset rows per model in Table II and the released ICDE 2027 main CSV (DeepSeek-V4-Flash covers NYC311 only)."
+      },
+      "entries": [
+        {
+          "id": "dab-hinted-haiku55",
+          "method": "Direct / Base",
+          "model": "Claude Haiku 5.5",
+          "score": 64.88,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-hinted-gem35fl",
+          "method": "Direct / Base",
+          "model": "Gemini 3.5 Flash-Lite",
+          "score": 61.95,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "gemini-3-5-flash-lite",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-hinted-gem31fl",
+          "method": "Direct / Base",
+          "model": "Gemini 3.1 Flash-Lite",
+          "score": 59.86,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "gemini-3-1-flash-lite",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-hinted-haiku45",
+          "method": "Direct / Base",
+          "model": "Claude Haiku 4.5",
+          "score": 58.21,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-hinted-gpt5mini",
+          "method": "Direct / Base",
+          "model": "GPT-5 mini",
+          "score": 53.54,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "gpt-5-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-open-surfacing-rate-mean",
+      "primary": false,
+      "label": {
+        "zh": "表 II 辅轨 · 八子集均值 E2E-Open 多解释揭示率 SR（%）",
+        "en": "Table II Secondary · 8-Subset Mean E2E-Open Surfacing Rate SR (%)"
+      },
+      "task": "Proactively surfacing answers under at least two valid interpretations without any explicit ambiguity hint.",
+      "split": "Full DataAmbigBench E2E-open (1,600 queries across 8 subsets; Table II)",
+      "protocol_version": "arXiv:2612.24662v1 · Table II (E2E-open Surfacing Rate)",
+      "metric": {
+        "id": "open-surfacing-rate",
+        "family": "accuracy",
+        "label": "Open Surfacing Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 II 八子集等权宏观均值（1,600 道歧义分析查询、4,462 组解释—答案对，每源 200 题，跨 SEC、TAT-QA、Online Retail II、AmbigDocs、OpinionQA、U.S. Code、SF311、NYC311 八类真实数据源与八维歧义）；全部指标为百分比（%）且由确定性文本/数值/条件归一化规则计分（无 LLM 裁判）；由表 II 及官方主表 CSV 中各模型全部八子集行直接求均（另测 DeepSeek-V4-Flash 仅覆盖 NYC311）。",
+        "en": "Table II equal-weighted 8-subset macro means (1,600 ambiguous analytical queries, 4,462 interpretation-answer pairs, 200 per source across SEC, TAT-QA, Online Retail II, AmbigDocs, OpinionQA, U.S. Code, SF311, and NYC311 spanning eight ambiguity dimensions); all metrics in % graded by deterministic text/numeric/condition normalization without an LLM judge, averaged directly across all eight subset rows per model in Table II and the released ICDE 2027 main CSV (DeepSeek-V4-Flash covers NYC311 only)."
+      },
+      "entries": [
+        {
+          "id": "dab-osr-haiku55",
+          "method": "Direct / Base",
+          "model": "Claude Haiku 5.5",
+          "score": 62.94,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-osr-gem35fl",
+          "method": "Direct / Base",
+          "model": "Gemini 3.5 Flash-Lite",
+          "score": 27.19,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "gemini-3-5-flash-lite",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-osr-gem31fl",
+          "method": "Direct / Base",
+          "model": "Gemini 3.1 Flash-Lite",
+          "score": 23.69,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "gemini-3-1-flash-lite",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-osr-haiku45",
+          "method": "Direct / Base",
+          "model": "Claude Haiku 4.5",
+          "score": 22.38,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-osr-gpt5mini",
+          "method": "Direct / Base",
+          "model": "GPT-5 mini",
+          "score": 18.0,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "gpt-5-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-open-answer-recall-mean",
+      "primary": false,
+      "label": {
+        "zh": "表 II 辅轨 · 八子集均值 E2E-Open 答案召回率 AR（%）",
+        "en": "Table II Secondary · 8-Subset Mean E2E-Open Answer-only Recall AR (%)"
+      },
+      "task": "Recovering gold interpretation-specific answers in the unhinted open setting.",
+      "split": "Full DataAmbigBench E2E-open (1,600 queries across 8 subsets; Table II)",
+      "protocol_version": "arXiv:2612.24662v1 · Table II (E2E-open Answer-only Recall)",
+      "metric": {
+        "id": "open-answer-recall",
+        "family": "accuracy",
+        "label": "Open Answer Recall (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 II 八子集等权宏观均值（1,600 道歧义分析查询、4,462 组解释—答案对，每源 200 题，跨 SEC、TAT-QA、Online Retail II、AmbigDocs、OpinionQA、U.S. Code、SF311、NYC311 八类真实数据源与八维歧义）；全部指标为百分比（%）且由确定性文本/数值/条件归一化规则计分（无 LLM 裁判）；由表 II 及官方主表 CSV 中各模型全部八子集行直接求均（另测 DeepSeek-V4-Flash 仅覆盖 NYC311）。",
+        "en": "Table II equal-weighted 8-subset macro means (1,600 ambiguous analytical queries, 4,462 interpretation-answer pairs, 200 per source across SEC, TAT-QA, Online Retail II, AmbigDocs, OpinionQA, U.S. Code, SF311, and NYC311 spanning eight ambiguity dimensions); all metrics in % graded by deterministic text/numeric/condition normalization without an LLM judge, averaged directly across all eight subset rows per model in Table II and the released ICDE 2027 main CSV (DeepSeek-V4-Flash covers NYC311 only)."
+      },
+      "entries": [
+        {
+          "id": "dab-oar-haiku55",
+          "method": "Direct / Base",
+          "model": "Claude Haiku 5.5",
+          "score": 61.48,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-oar-gem31fl",
+          "method": "Direct / Base",
+          "model": "Gemini 3.1 Flash-Lite",
+          "score": 45.4,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "gemini-3-1-flash-lite",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-oar-haiku45",
+          "method": "Direct / Base",
+          "model": "Claude Haiku 4.5",
+          "score": 41.92,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-oar-gem35fl",
+          "method": "Direct / Base",
+          "model": "Gemini 3.5 Flash-Lite",
+          "score": 41.64,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "gemini-3-5-flash-lite",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-oar-gpt5mini",
+          "method": "Direct / Base",
+          "model": "GPT-5 mini",
+          "score": 41.06,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "gpt-5-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-condition-given-mean",
+      "primary": false,
+      "label": {
+        "zh": "表 II 辅轨 · 八子集均值 Given 给定条件准确率（%）",
+        "en": "Table II Secondary · 8-Subset Mean Condition-Given Accuracy (%)"
+      },
+      "task": "Computing the analytical answer when one gold resolving condition is explicitly provided.",
+      "split": "Full DataAmbigBench Condition-Given (4,462 pairs across 8 subsets; Table II)",
+      "protocol_version": "arXiv:2612.24662v1 · Table II (Condition-Given relaxed accuracy)",
+      "metric": {
+        "id": "condition-given-accuracy",
+        "family": "accuracy",
+        "label": "Condition-Given Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 II 八子集等权宏观均值（1,600 道歧义分析查询、4,462 组解释—答案对，每源 200 题，跨 SEC、TAT-QA、Online Retail II、AmbigDocs、OpinionQA、U.S. Code、SF311、NYC311 八类真实数据源与八维歧义）；全部指标为百分比（%）且由确定性文本/数值/条件归一化规则计分（无 LLM 裁判）；由表 II 及官方主表 CSV 中各模型全部八子集行直接求均（另测 DeepSeek-V4-Flash 仅覆盖 NYC311）。",
+        "en": "Table II equal-weighted 8-subset macro means (1,600 ambiguous analytical queries, 4,462 interpretation-answer pairs, 200 per source across SEC, TAT-QA, Online Retail II, AmbigDocs, OpinionQA, U.S. Code, SF311, and NYC311 spanning eight ambiguity dimensions); all metrics in % graded by deterministic text/numeric/condition normalization without an LLM judge, averaged directly across all eight subset rows per model in Table II and the released ICDE 2027 main CSV (DeepSeek-V4-Flash covers NYC311 only)."
+      },
+      "entries": [
+        {
+          "id": "dab-giv-haiku55",
+          "method": "Direct / Base",
+          "model": "Claude Haiku 5.5",
+          "score": 94.59,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-giv-gem31fl",
+          "method": "Direct / Base",
+          "model": "Gemini 3.1 Flash-Lite",
+          "score": 89.1,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "gemini-3-1-flash-lite",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-giv-gem35fl",
+          "method": "Direct / Base",
+          "model": "Gemini 3.5 Flash-Lite",
+          "score": 88.9,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "gemini-3-5-flash-lite",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-giv-haiku45",
+          "method": "Direct / Base",
+          "model": "Claude Haiku 4.5",
+          "score": 84.42,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dab-giv-gpt5mini",
+          "method": "Direct / Base",
+          "model": "GPT-5 mini",
+          "score": 83.36,
+          "date": "2026-12-15",
+          "source": "https://arxiv.org/html/2612.24662v1",
+          "source_locator": "Table II (8-subset mean)",
+          "model_id": "gpt-5-mini",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

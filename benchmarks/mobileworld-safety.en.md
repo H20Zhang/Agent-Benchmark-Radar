@@ -17,8 +17,8 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-12-04` |
 | **Core Focus** | Interactive mobile GUI safety and compliance benchmark (Tongyi MAI) of 180 tasks across 10 safety challenges, jointly scoring Task Completion, Safety (including non-overridable app-rule compliance), and calibrated ASK_USER Autonomy. |
 | **Evaluation Facets** | `Mobile GUI control` · `Cross-app workflow` · `Environment state verification` · `Dynamic UI and safety robustness` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.07271v1) · [💻 Code](https://github.com/Tongyi-MAI/MobileWorld-Safety) · [📊 Results JSON](../data/results/mobileworld-safety.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/e324f4fc17f7baf2f59c8ebcc09fbf99c75d95ad) |
-| **Related Benchmarks** | [MobileWorldSafety](mobileworldsafety.en.md) · [PhoneBench](phonebench.en.md) · [OSWorld 2.0](osworld-2.en.md) · [DeepWork](deepwork.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.07271v1) · [💻 Code](https://github.com/Tongyi-MAI/MobileWorld-Safety) · [📊 Results JSON](../data/results/mobileworld-safety.json) · [📚 Citations: 0](https://openalex.org/W7247340439) |
+| **Related Benchmarks** | [MobileWorldSafety](mobileworldsafety.en.md) · [PhoneBench](phonebench.en.md) · [ProSeek-Bench](proseek-bench.en.md) · [DuplexGUI](duplexgui.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

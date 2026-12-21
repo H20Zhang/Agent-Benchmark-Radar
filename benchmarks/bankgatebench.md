@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-02` |
 | **核心考察** | 基于 104 条编译自真实美欧金融法规与银行手册的可执行规则，在 5 大银行业务域的 558 个情景（83 组多变体扰动集）上确定性评测银行智能体对单步待执行操作触发人工审批门控的准确度与一致性。 |
 | **评测维度** | `业务规则与合规执行` · `企业业务流与 CRM` · `工具安全与越权防护` · `文档与语料库` · `数据库与表格` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.04538v1) · [📊 结构化结果 JSON](../data/results/bankgatebench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/c940834d767a142117eba0b5fe9740fca7d22b62) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.04538v1) · [📊 结构化结果 JSON](../data/results/bankgatebench.json) · [📚 引用 1](https://openalex.org/W7242542631) |
 | **相关评测** | [CRMArena-Pro](crmarena-pro.md) · [EconSecBench](econsecbench.md) · [CRM-Agent-Bench](crm-agent-bench.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) |
 <!-- BENCHMARK-CARD:END -->
 

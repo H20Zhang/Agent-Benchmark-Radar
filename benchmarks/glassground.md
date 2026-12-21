@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-11-25` |
 | **核心考察** | 将原生移动截图与 4 款穿戴设备 × 4 种光照第一视角相机实拍严格配对的物理 GUI 定位基准（3,250 题 / 52,000 实例，Android 与 iOS），暴露 10 款开源模型均分从洁净截图 94.80% 骤降至实拍 48.48%，且近三分之二掉点来自真实光学退化而非缩放形变。 |
 | **评测维度** | `移动端 GUI 操控` · `视觉定位与元素识别` · `动态界面与安全鲁棒` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.33760v1) · [💻 代码](https://github.com/yunnw/GlassGround) · [📊 结构化结果 JSON](../data/results/glassground.json) · [📚 引用 0](https://www.semanticscholar.org/paper/836143059fee93a8112342e76e69a19557f889f9) |
-| **相关评测** | [ScreenSpot-Efficiency](screenspot-efficiency.md) · [ClickWise](clickwise.md) · [PhoneBench](phonebench.md) · [MobileWorld-Safety](mobileworld-safety.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.33760v1) · [💻 代码](https://github.com/yunnw/GlassGround) · [📊 结构化结果 JSON](../data/results/glassground.json) · [📚 引用 0](https://openalex.org/W7240040748) |
+| **相关评测** | [ScreenSpot-Efficiency](screenspot-efficiency.md) · [ClickWise](clickwise.md) · [ProSeek-Bench](proseek-bench.md) · [DuplexGUI](duplexgui.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

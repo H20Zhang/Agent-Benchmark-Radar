@@ -1,0 +1,433 @@
+{
+  "benchmark_id": "cleanbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 CleanBench（arXiv:2612.17791v1）表 3 及官方仓库 SHA-256 校验的 reproducibility/table3/expected/table3_variability.csv（1,000 张真实表格、1,409 错格、1,178 修复需求）：主轨记录端到端微观 F1（%），辅轨记录精确率与召回率。注意不同方法家族存在模型代际差异（CleanAgent/Cocoon 用 GPT-4o，自优化与编程代理用 GPT-4.1 至 GPT-6-Astra）且 Excel/Google Sheets 为单次运行。",
+    "en": "Extracted from CleanBench (arXiv:2612.17791v1) Table 3 and SHA-256-verified reproducibility/table3/expected/table3_variability.csv (1,000 real tables, 1,409 error cells, 1,178 repair requirements): primary track records end-to-end micro F1 (%), with Precision and Recall as secondary tracks. Note backbone generations differ across method families (GPT-4o for CleanAgent/Cocoon vs. GPT-4.1..GPT-6-Astra for prompt-tuned/coding agents) and commercial tools run once."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-e2e-micro-f1",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 端到端数据清洗微观 F1（%）",
+        "en": "Table 3 Primary · End-to-End Correction Micro-F1 (%)"
+      },
+      "task": "Detecting and repairing naturally occurring spelling, formatting, and consistency errors across 1,000 real relational and spreadsheet tables.",
+      "split": "Full CleanBench (1,000 tables, 364,804 cells, 1,409 error cells, 1,178 repair requirements; Table 3)",
+      "protocol_version": "arXiv:2612.17791v1 · Table 3 (consistency-improvement micro-F1, 3-run mean; 1 run for Excel/Sheets)",
+      "metric": {
+        "id": "e2e-micro-f1",
+        "family": "f1",
+        "label": "End-to-End Micro-F1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3 与官方复现包 table3_variability.csv：全量 1,000 张真实表格（500 关系表 + 500 电子表格，364,804 单元格、1,409 错误单元格与 842 豁免歧义单元格，召回分母 1,178 项修复需求），报告 3 次重复均值（Excel 与 Google Sheets 为单次运行）的端到端微观精确率 P、召回率 R、F1、干净单元格误报率 FPR（越低越好）及三类错误分项召回率（%）。",
+        "en": "Table 3 & official reproducibility bundle table3_variability.csv: All 1,000 real-world tables (500 BI relational + 500 spreadsheets, 364,804 cells, 1,409 labeled error cells, 842 FP-immune ambiguous cells; recall denominator 1,178 repair requirements), reporting 3-run means (single run for Excel/Google Sheets) of micro Precision, Recall, F1, clean-cell FPR (lower is better), and per-error-type recall (%)."
+      },
+      "entries": [
+        {
+          "id": "cb-gpt6astra-prompt",
+          "method": "Prompt-tuned LLM Agent",
+          "model": "GPT-6-Astra",
+          "score": 73.0,
+          "standard_deviation": 1.2,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "Low reasoning, 3 runs; P 73.42%, R 72.64%, FPR 0.07%",
+          "model_id": "gpt-6-astra",
+          "method_name": "Prompt-tuned LLM Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-gpt6astra-copilot",
+          "method": "GitHub Copilot CLI",
+          "model": "GPT-6-Astra",
+          "score": 67.13,
+          "standard_deviation": 0.45,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "Copilot CLI 1.0.88, low reasoning, 300s/table, 3 runs; P 60.20%, R 75.86%, FPR 0.15%",
+          "model_id": "gpt-6-astra",
+          "method_name": "GitHub Copilot CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-gpt6astra-codex",
+          "method": "OpenAI Codex CLI",
+          "model": "GPT-6-Astra",
+          "score": 66.13,
+          "standard_deviation": 1.08,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "Codex CLI 0.158.0, low reasoning, 300s/table, 3 runs; P 58.85%, R 75.47%, FPR 0.16%",
+          "model_id": "gpt-6-astra",
+          "method_name": "OpenAI Codex CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-gpt55-prompt",
+          "method": "Prompt-tuned LLM Agent",
+          "model": "GPT-5.5",
+          "score": 57.66,
+          "standard_deviation": 4.64,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "Reasoning effort none, 3 runs; P 56.77%, R 58.69%, FPR 0.13%",
+          "model_id": "gpt-5-5",
+          "method_name": "Prompt-tuned LLM Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-excel",
+          "method": "Microsoft Excel Clean Data",
+          "score": 41.55,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "Commercial system, 1 run; P 78.35%, R 28.27%, FPR 0.02%",
+          "model_id": null,
+          "method_name": "Microsoft Excel Clean Data",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-gpt41-prompt",
+          "method": "Prompt-tuned LLM Agent",
+          "model": "GPT-4.1",
+          "score": 28.59,
+          "standard_deviation": 1.01,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "3 runs; P 23.66%, R 36.33%, FPR 0.38%",
+          "model_id": "gpt-4-1",
+          "method_name": "Prompt-tuned LLM Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-gpt52-prompt",
+          "method": "Prompt-tuned LLM Agent",
+          "model": "GPT-5.2",
+          "score": 21.31,
+          "standard_deviation": 0.89,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "Reasoning effort none, 3 runs; P 13.19%, R 55.66%, FPR 1.18%",
+          "model_id": "gpt-5-2",
+          "method_name": "Prompt-tuned LLM Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-cocoon-gpt4o",
+          "method": "Cocoon",
+          "model": "GPT-4o",
+          "score": 10.89,
+          "standard_deviation": 1.78,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "GPT-4o-2024-11-20, 3 runs; P 6.38%, R 37.07%, FPR 1.73%",
+          "model_id": "gpt-4o",
+          "method_name": "Cocoon",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-symspell",
+          "method": "SymSpell",
+          "score": 4.86,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "Dictionary lookup, 3 runs; P 2.65%, R 29.20%, FPR 3.44%",
+          "model_id": null,
+          "method_name": "SymSpell",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-neuspell",
+          "method": "NeuSpell",
+          "score": 1.9,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "Pretrained neural speller, 3 runs; P 0.98%, R 28.52%, FPR 9.17%",
+          "model_id": null,
+          "method_name": "NeuSpell",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-uniclean",
+          "method": "UniClean",
+          "score": 0.62,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "Constraint-based (GPT-5.2 inferred constraints); P 0.52%, R 0.76%, FPR 0.47%",
+          "model_id": null,
+          "method_name": "UniClean",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-nadeef",
+          "method": "NADEEF",
+          "score": 0.5,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "Constraint-based (GPT-5.2 inferred constraints); P 0.48%, R 0.51%, FPR 0.34%",
+          "model_id": null,
+          "method_name": "NADEEF",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-cleanagent-gpt4o",
+          "method": "CleanAgent",
+          "model": "GPT-4o",
+          "score": 0.48,
+          "standard_deviation": 0.01,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "GPT-4o-2024-11-20, 3 runs; P 0.25%, R 7.13%, FPR 9.30%",
+          "model_id": "gpt-4o",
+          "method_name": "CleanAgent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-bigdansing",
+          "method": "BigDansing",
+          "score": 0.21,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "Constraint-based (GPT-5.2 inferred constraints); P 0.12%, R 0.59%, FPR 1.54%",
+          "model_id": null,
+          "method_name": "BigDansing",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-katara",
+          "method": "KATARA (KB)",
+          "score": 0.06,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "Knowledge-based; P 0.04%, R 0.34%, FPR 3.11%",
+          "model_id": null,
+          "method_name": "KATARA (KB)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-google-sheets",
+          "method": "Google Sheets Smart Cleanup",
+          "score": 0.0,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3; table3_variability.csv",
+          "conditions": "Commercial system, 1 run; P 0.00%, R 0.00%, FPR 3.04%",
+          "model_id": null,
+          "method_name": "Google Sheets Smart Cleanup",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-e2e-precision",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 端到端微观精确率（%）",
+        "en": "Table 3 Secondary · End-to-End Micro-Precision (%)"
+      },
+      "task": "Precision of proposed cell repairs over 1,000 real tables (0.39% error prevalence).",
+      "split": "Full CleanBench (1,000 tables; Table 3)",
+      "protocol_version": "arXiv:2612.17791v1 · Table 3 (Precision %)",
+      "metric": {
+        "id": "e2e-micro-precision",
+        "family": "precision",
+        "label": "End-to-End Precision (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3 与官方复现包 table3_variability.csv：全量 1,000 张真实表格（500 关系表 + 500 电子表格，364,804 单元格、1,409 错误单元格与 842 豁免歧义单元格，召回分母 1,178 项修复需求），报告 3 次重复均值（Excel 与 Google Sheets 为单次运行）的端到端微观精确率 P、召回率 R、F1、干净单元格误报率 FPR（越低越好）及三类错误分项召回率（%）。",
+        "en": "Table 3 & official reproducibility bundle table3_variability.csv: All 1,000 real-world tables (500 BI relational + 500 spreadsheets, 364,804 cells, 1,409 labeled error cells, 842 FP-immune ambiguous cells; recall denominator 1,178 repair requirements), reporting 3-run means (single run for Excel/Google Sheets) of micro Precision, Recall, F1, clean-cell FPR (lower is better), and per-error-type recall (%)."
+      },
+      "entries": [
+        {
+          "id": "cb-p-excel",
+          "method": "Microsoft Excel Clean Data",
+          "score": 78.35,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "Microsoft Excel Clean Data",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-p-gpt6astra-prompt",
+          "method": "Prompt-tuned LLM Agent",
+          "model": "GPT-6-Astra",
+          "score": 73.42,
+          "standard_deviation": 2.63,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-astra",
+          "method_name": "Prompt-tuned LLM Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-p-gpt6astra-copilot",
+          "method": "GitHub Copilot CLI",
+          "model": "GPT-6-Astra",
+          "score": 60.2,
+          "standard_deviation": 0.78,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-astra",
+          "method_name": "GitHub Copilot CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-p-gpt6astra-codex",
+          "method": "OpenAI Codex CLI",
+          "model": "GPT-6-Astra",
+          "score": 58.85,
+          "standard_deviation": 0.97,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-astra",
+          "method_name": "OpenAI Codex CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-p-gpt55-prompt",
+          "method": "Prompt-tuned LLM Agent",
+          "model": "GPT-5.5",
+          "score": 56.77,
+          "standard_deviation": 4.71,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-5-5",
+          "method_name": "Prompt-tuned LLM Agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-e2e-recall",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 端到端微观召回率（%）",
+        "en": "Table 3 Secondary · End-to-End Micro-Recall (%)"
+      },
+      "task": "Recall of 1,178 repair requirements across 1,000 real tables.",
+      "split": "Full CleanBench (1,000 tables; Table 3)",
+      "protocol_version": "arXiv:2612.17791v1 · Table 3 (Recall %)",
+      "metric": {
+        "id": "e2e-micro-recall",
+        "family": "recall",
+        "label": "End-to-End Recall (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3 与官方复现包 table3_variability.csv：全量 1,000 张真实表格（500 关系表 + 500 电子表格，364,804 单元格、1,409 错误单元格与 842 豁免歧义单元格，召回分母 1,178 项修复需求），报告 3 次重复均值（Excel 与 Google Sheets 为单次运行）的端到端微观精确率 P、召回率 R、F1、干净单元格误报率 FPR（越低越好）及三类错误分项召回率（%）。",
+        "en": "Table 3 & official reproducibility bundle table3_variability.csv: All 1,000 real-world tables (500 BI relational + 500 spreadsheets, 364,804 cells, 1,409 labeled error cells, 842 FP-immune ambiguous cells; recall denominator 1,178 repair requirements), reporting 3-run means (single run for Excel/Google Sheets) of micro Precision, Recall, F1, clean-cell FPR (lower is better), and per-error-type recall (%)."
+      },
+      "entries": [
+        {
+          "id": "cb-r-gpt6astra-copilot",
+          "method": "GitHub Copilot CLI",
+          "model": "GPT-6-Astra",
+          "score": 75.86,
+          "standard_deviation": 0.34,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-astra",
+          "method_name": "GitHub Copilot CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-r-gpt6astra-codex",
+          "method": "OpenAI Codex CLI",
+          "model": "GPT-6-Astra",
+          "score": 75.47,
+          "standard_deviation": 1.33,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-astra",
+          "method_name": "OpenAI Codex CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-r-gpt6astra-prompt",
+          "method": "Prompt-tuned LLM Agent",
+          "model": "GPT-6-Astra",
+          "score": 72.64,
+          "standard_deviation": 0.79,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-6-astra",
+          "method_name": "Prompt-tuned LLM Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-r-gpt55-prompt",
+          "method": "Prompt-tuned LLM Agent",
+          "model": "GPT-5.5",
+          "score": 58.69,
+          "standard_deviation": 5.58,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3",
+          "model_id": "gpt-5-5",
+          "method_name": "Prompt-tuned LLM Agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cb-r-excel",
+          "method": "Microsoft Excel Clean Data",
+          "score": 28.27,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17791v1",
+          "source_locator": "Table 3",
+          "model_id": null,
+          "method_name": "Microsoft Excel Clean Data",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

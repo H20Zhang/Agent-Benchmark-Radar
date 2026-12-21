@@ -1,8 +1,8 @@
 {
   "benchmark_id": "swe-bench-pro-v2",
   "tracking_status": "live",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
   "sota_check_cadence": "paused",
   "next_sota_check_at": null,
   "extraction_source": "note-evidence",

@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-11-30` |
 | **Core Focus** | Visual terminal computer-use benchmark of 365 tasks across 60 interactive TUI applications in 12 categories (3D CAD, scientific analysis, graphic design, real-time control), where sandboxed agents observe rendered screens and act strictly via keystrokes and mouse input (best 45.5% on 200 hard tasks; open-weight <= 12.0%). |
 | **Evaluation Facets** | `Desktop OS control` · `Visual grounding and element localization` · `Cross-app workflow` · `Environment state verification` · `Long-horizon UI planning` · `Code and research workspaces` · `Multimodal and GUI` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.00173v1) · [💻 Code](https://github.com/terminalworld/TerminalWorld-Multimodal) · [📊 Results JSON](../data/results/terminalworld-multimodal.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d0ece17483ea49b05dd06b728fb27c18e3a86896) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.00173v1) · [💻 Code](https://github.com/terminalworld/TerminalWorld-Multimodal) · [📊 Results JSON](../data/results/terminalworld-multimodal.json) · [📚 Citations: 0](https://openalex.org/W7242030295) |
 | **Related Benchmarks** | [OSWorld](osworld.en.md) · [OSWorld-Verified](osworld-verified.en.md) · [AgenticVBench Pro](agenticvbench-pro.en.md) · [OSWorld 2.0](osworld-2.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

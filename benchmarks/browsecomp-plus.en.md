@@ -26,7 +26,7 @@
   <img alt="BrowseComp-Plus primary-track score comparison chart (Accuracy)" src="../assets/charts/browsecomp-plus-light.svg" width="100%" />
 </picture>
 
-<sub>Accuracy (%) · 23 recorded entries · 14 backbone models · Best recorded: 91.1% (SOARS + Pi-Serini (BM25 + Jev) / GPT-5.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/browsecomp-plus.json)</sub>
+<sub>Accuracy (%) · 30 recorded entries · 15 backbone models · Best recorded: 95.66% (Sangfor multi-agent scaffold (Hybrid BM25 + Qwen3-Embed-8B) / DeepSeek-V4.1-Flash) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/browsecomp-plus.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

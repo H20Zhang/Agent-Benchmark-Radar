@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-11-23` |
 | **核心考察** | 基于 34 个高星 Python 开源仓库历史纯删代码重注入构建的 200 项仓库级废弃代码清理基准，以隐藏全套测试与删除覆盖率揭示顶尖模型 GPT-6 Astra 仅解决 23.0%，且不显式提示清理时删除覆盖暴跌 28–37 个百分点。 |
 | **评测维度** | `仓库级工程与特性` · `调试与缺陷修复` · `架构重构与审查` · `代码与研究仓库` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.30350v1) · [📊 结构化结果 JSON](../data/results/repoclean.json) · [📚 引用 0](https://www.semanticscholar.org/paper/d8eab4966d20071f18af0d49ba1b5bef6df2d644) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.30350v1) · [📊 结构化结果 JSON](../data/results/repoclean.json) · [📚 引用 0](https://openalex.org/W7239376517) |
 | **相关评测** | [AscendInfraBench](ascendinfrabench.md) · [SWE-Lancer](swe-lancer.md) · [GoodCodeBench](goodcodebench.md) · [PatchlessBench](patchlessbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

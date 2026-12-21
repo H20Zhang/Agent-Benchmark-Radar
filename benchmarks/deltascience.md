@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-11-26` |
 | **核心考察** | 面向真实科研与工业研发交付物的多学科智能体评测平台，在隔离 Bohrium 沙箱中以连续物理验收指标与五次运行可靠性（pass@1/pass@5/pass^5）评测 65 项私密跨学科任务及版本化 Model + Harness 配置。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `ML Engineering` · `统计与因果` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.35868) · [💻 代码](https://github.com/deepmodeling/DeltaScience) · [🌐 项目](https://deltascience.bohrium.com/) · [📊 结构化结果 JSON](../data/results/deltascience.json) · [📚 引用 2](https://www.semanticscholar.org/paper/07b6224f439294a179e0b0a42fb041206c8990d9) |
-| **相关评测** | [AI4Sci-Bench](ai4sci-bench.md) · [RSI-Exam 1.0](rsi-exam.md) · [HEP-Ex-Bench](hep-ex-bench.md) · [Lab-Games](lab-games.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.35868) · [💻 代码](https://github.com/deepmodeling/DeltaScience) · [🌐 项目](https://deltascience.bohrium.com/) · [📊 结构化结果 JSON](../data/results/deltascience.json) · [📚 引用 2](https://openalex.org/W7241658387) |
+| **相关评测** | [AI4Sci-Bench](ai4sci-bench.md) · [RSI-Exam 1.0](rsi-exam.md) · [AutoResearch Arena](autoresearch-arena.md) · [HEP-Ex-Bench](hep-ex-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-11-23` |
 | **Core Focus** | Professional editing benchmark of 500 tasks across darktable, RawTherapee, GIMP, Inkscape, and Blender (+160 real PlayRaw edits) across both GUI and Program channels with judge-free re-rendered CIEDE2000/closeness scoring, separating operation (99–100% L1) from quantitative effect judgement (best 32.7% GUI L2 / 19.0% Program L2). |
 | **Evaluation Facets** | `Desktop OS control` · `Environment state verification` · `Long-horizon UI planning` · `Code and research workspaces` · `Multimodal and GUI` · `Execution success` · `Trajectory quality` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.31590v1) · [💻 Code](https://github.com/uservan/GoldiBench) · [📦 Data](https://huggingface.co/datasets/VanWang/GoldiBench) · [🌐 Project](https://uservan.github.io/GoldiBench) · [📊 Results JSON](../data/results/goldibench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/f67f239bebadaa22c60c980c419e27d1e9ab5e21) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.31590v1) · [💻 Code](https://github.com/uservan/GoldiBench) · [📦 Data](https://huggingface.co/datasets/VanWang/GoldiBench) · [🌐 Project](https://uservan.github.io/GoldiBench) · [📊 Results JSON](../data/results/goldibench.json) · [📚 Citations: 0](https://openalex.org/W7239846798) |
 | **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [MacAgentBench](macagentbench.en.md) · [OSWorld-Science](osworld-science.en.md) · [OSWorld](osworld.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

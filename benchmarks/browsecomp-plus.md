@@ -26,7 +26,7 @@
   <img alt="BrowseComp-Plus 主轨道成绩对比图（Accuracy）" src="../assets/charts/browsecomp-plus-light.svg" width="100%" />
 </picture>
 
-<sub>Accuracy (%) · 23 条已记录结果 · 14 个骨干模型 · 已记录最佳：91.1%（SOARS + Pi-Serini (BM25 + Jev) / GPT-5.5） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/browsecomp-plus.json)</sub>
+<sub>Accuracy (%) · 30 条已记录结果 · 15 个骨干模型 · 已记录最佳：95.66%（Sangfor multi-agent scaffold (Hybrid BM25 + Qwen3-Embed-8B) / DeepSeek-V4.1-Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/browsecomp-plus.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

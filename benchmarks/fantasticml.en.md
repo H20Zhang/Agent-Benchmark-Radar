@@ -17,8 +17,8 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-02` |
 | **Core Focus** | An expert-verified benchmark of 48 active 2026 ML research questions across seven areas, reproducing a median of 10 competing methods per task inside red-teamed Harbor GPU containers and scoring agents on a reference-free Units of Progress scale. |
 | **Evaluation Facets** | `Data code generation` · `ML engineering` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.03329v1) · [💻 Code](https://github.com/imbernoulli/fantastic-ml) · [🌐 Project](https://fantastic-ml.com) · [📊 Results JSON](../data/results/fantasticml.json) · [📚 Citations: 4](https://www.semanticscholar.org/paper/bb094f913ae1d81a0683274218c380ee5ddb62f4) |
-| **Related Benchmarks** | [RSI-Exam 1.0](rsi-exam.en.md) · [DeltaScience](deltascience.en.md) · [Lab-Games](lab-games.en.md) · [RecurSciBench](recurscibench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.03329v1) · [💻 Code](https://github.com/imbernoulli/fantastic-ml) · [🌐 Project](https://fantastic-ml.com) · [📊 Results JSON](../data/results/fantasticml.json) · [📚 Citations: 6](https://openalex.org/W7242490381) |
+| **Related Benchmarks** | [RSI-Exam 1.0](rsi-exam.en.md) · [DeltaScience](deltascience.en.md) · [AutoResearch Arena](autoresearch-arena.en.md) · [Lab-Games](lab-games.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

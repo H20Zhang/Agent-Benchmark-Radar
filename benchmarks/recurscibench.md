@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-11-24` |
 | **核心考察** | 面向数据驱动科研递归自进化（RSI）智能体的冻结状态迁移评测基准，含物理、化学、地球与空间、生命科学 4 领域 58 个任务族（96 项可执行任务），检验同类、跨类与跨领域迁移泛化。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `ML Engineering` · `代码与研究仓库` · `回答质量` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.32508v1) · [🏆 榜单](https://www.scihorizon.cn/SelfEvolution) · [📊 结构化结果 JSON](../data/results/recurscibench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/0cf0991f255d50cfe1146e15563061d08a0955b8) |
-| **相关评测** | [RSI-Exam 1.0](rsi-exam.md) · [DA-Code](da-code.md) · [DeltaScience](deltascience.md) · [RSI4S-Bench](rsi4s-bench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.32508v1) · [🏆 榜单](https://www.scihorizon.cn/SelfEvolution) · [📊 结构化结果 JSON](../data/results/recurscibench.json) · [📚 引用 1](https://openalex.org/W7239734871) |
+| **相关评测** | [RSI-Exam 1.0](rsi-exam.md) · [DA-Code](da-code.md) · [AutoResearch Arena](autoresearch-arena.md) · [DeltaScience](deltascience.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

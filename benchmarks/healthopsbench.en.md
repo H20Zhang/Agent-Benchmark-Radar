@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-12-03` |
 | **Core Focus** | Real-practice outpatient neurology administrative benchmark of 40 de-identified tasks across remote-desktop EHR screens and browser payer portal (19 prior-auth tasks, 50% weight), local claims files (12), and FHIR referrals (9), paired with a controlled EHR-screens vs. API computer-use ablation. |
 | **Evaluation Facets** | `Desktop OS control` · `Web action execution` · `Cross-app workflow` · `Environment state verification` · `Long-horizon UI planning` · `Documents and corpora` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.06078v1) · [📊 Results JSON](../data/results/healthopsbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/a331e0edccaea8cf0abd5bd0d64e47f5b5d7f4aa) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.06078v1) · [📊 Results JSON](../data/results/healthopsbench.json) · [📚 Citations: 0](https://openalex.org/W7242595399) |
 | **Related Benchmarks** | [OS-Omni](os-omni.en.md) · [OSWorld 2.0](osworld-2.en.md) · [OS-Marathon](os-marathon.en.md) · [MyPCBench](mypcbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

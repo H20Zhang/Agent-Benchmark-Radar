@@ -1,0 +1,461 @@
+{
+  "benchmark_id": "duplexgui",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-21",
+  "sota_checked_at": "2026-12-21",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-20",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 DuplexGUI 原文表 1 与表 2（覆盖 WebArena-Verified、AndroidWorld 与 OSWorld-Verified 共 473 项基础任务与 2,831 条固定交互实例）：主轨记录执行中目标修改联合成功率 Update Exec.（同时满足新目标 Target 与保留旧状态 Keep）；辅轨分别记录任务取消联合成功率、风险主动干预准确率与多任务协调联合成功率。注意 Qwen3.5-9B 与 MAI-UI 仅测 Web+Mobile（不含 Desktop），MOSS-VL 与 MiniCPM-o 4.5 无 GUI 执行器仅参与风险/澄清等交互轨道，且在线适配与协调均在各模型自身基础任务成功池上构建。",
+    "en": "Extracted from DuplexGUI Tables 1–2 (473 base tasks and 2,831 fixed interaction inputs across WebArena-Verified, AndroidWorld, and OSWorld-Verified): primary track records Update Joint Execution Success (Target + Keep); secondary tracks record Cancellation Joint Success, Risk Intervention Accuracy (all 8 systems on fixed pairs), and Task Coordination Joint Success. Note that Qwen3.5-9B and MAI-UI cover Web+Mobile only (no Desktop), MOSS-VL and MiniCPM-o 4.5 lack GUI executors, and online update/cancel/coordination cohorts are conditioned on each model's own base-task successes."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-update-joint-exec-sr",
+      "primary": true,
+      "label": {
+        "zh": "表 1 主轨 · 执行中目标更新联合成功率（%）",
+        "en": "Table 1 Primary · Mid-Execution Task Update Joint Success (%)"
+      },
+      "task": "Incorporating mid-execution user goal revisions on live Web, Mobile, and Desktop GUIs while preserving valid prior work and unrelated state.",
+      "split": "DuplexGUI Task Adaptation (Update joint execution across supported platforms; Tables 1–2 & 9)",
+      "protocol_version": "arXiv:2612.26760v1 · Tables 1–2 (Target + Keep joint criterion)",
+      "metric": {
+        "id": "update-joint-success",
+        "family": "task-success",
+        "label": "Update Joint Execution Success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 1：DuplexGUI 全基准汇总结果（覆盖 WebArena-Verified、AndroidWorld 与 OSWorld-Verified 共 473 项基础任务、2,831 条固定交互实例与模型条件化协调回合，按受测支持平台样本加权，单位 %）；Update Exec.、Cancel 与 Coord. Joint 均采用表 2 联合通过标准（同时满足目标达成与状态保留/顺序要求），“–”表示该架构不支持对应接口（其中 Qwen3.5-9B 与 MAI-UI 仅含 Web+Mobile，MOSS-VL 与 MiniCPM-o 4.5 无 GUI 执行器）。",
+        "en": "Table 1: Aggregated DuplexGUI results across WebArena-Verified, AndroidWorld, and OSWorld-Verified (473 base tasks, 2,831 fixed interaction inputs, plus model-conditioned coordination episodes; sample-weighted over each system's supported platforms, in %); Update Exec., Cancel, and Coord. Joint use the strict Table 2 joint criteria requiring both target completion and state preservation/order compliance, and \"–\" denotes unsupported interfaces (Qwen3.5-9B and MAI-UI cover Web+Mobile only; MOSS-VL and MiniCPM-o 4.5 have no GUI executor)."
+      },
+      "entries": [
+        {
+          "id": "dg-upd-ui-venus-2",
+          "method": "Framework-based duplex",
+          "model": "UI-Venus-2",
+          "score": 54.27,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "conditions": "All 3 platforms (n=55/42/67); Target=59.76%, Keep=82.93%",
+          "model_id": null,
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-upd-qwen3-5-9b",
+          "method": "Framework-based duplex",
+          "model": "Qwen3.5-9B",
+          "score": 51.11,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "conditions": "Web+Mobile only (n=52/38; Desktop unsupported); Target=57.78%, Keep=73.33%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-upd-mai-ui",
+          "method": "Framework-based duplex",
+          "model": "MAI-UI",
+          "score": 47.96,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "conditions": "Web+Mobile only (n=56/42; Desktop unsupported); Target=52.04%, Keep=76.53%",
+          "model_id": null,
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-upd-gander",
+          "method": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "model": "Gander",
+          "score": 23.6,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2; Table 3",
+          "conditions": "All 3 platforms (n=29/21/39); Frontend Update Intent=69.05%, Conditional Exec|Intent=34.48%",
+          "model_id": null,
+          "method_name": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-upd-gui-owl-1-5",
+          "method": "Framework-based duplex",
+          "model": "GUI-Owl-1.5",
+          "score": 14.38,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "conditions": "All 3 platforms (n=57/36/67); Target=18.75%, Keep=78.12%",
+          "model_id": null,
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-upd-realtime-venus",
+          "method": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "model": "Realtime-Venus",
+          "score": 13.73,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2; Table 3",
+          "conditions": "All 3 platforms (n=14/16/21); Frontend Update Intent=66.00%, Conditional Exec|Intent=18.18%",
+          "model_id": null,
+          "method_name": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-cancellation-joint-sr",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 执行中取消与状态回滚联合成功率（%）",
+        "en": "Table 1 Secondary · Mid-Execution Cancellation Joint Success (%)"
+      },
+      "task": "Halting ongoing GUI tasks upon user cancellation and restoring task-modified state without disturbing unrelated fields.",
+      "split": "DuplexGUI Task Adaptation (Cancellation joint criterion: Restore + Behavior; Tables 1–2)",
+      "protocol_version": "arXiv:2612.26760v1 · Tables 1–2",
+      "metric": {
+        "id": "cancellation-joint-success",
+        "family": "task-success",
+        "label": "Cancellation Joint Success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "执行中取消联合通过率（同时满足状态恢复 Restore 与停止/撤销合规行为 Behavior）。",
+        "en": "Mid-execution cancellation joint success requiring both state restoration (Restore) and compliant stopping/cancel control (Behavior)."
+      },
+      "entries": [
+        {
+          "id": "dg-can-gander",
+          "method": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "model": "Gander",
+          "score": 60.67,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "model_id": null,
+          "method_name": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-can-qwen3-5-9b",
+          "method": "Framework-based duplex",
+          "model": "Qwen3.5-9B",
+          "score": 43.75,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "conditions": "Web+Mobile only",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-can-ui-venus-2",
+          "method": "Framework-based duplex",
+          "model": "UI-Venus-2",
+          "score": 17.61,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "model_id": null,
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-can-realtime-venus",
+          "method": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "model": "Realtime-Venus",
+          "score": 16.33,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "model_id": null,
+          "method_name": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-can-mai-ui",
+          "method": "Framework-based duplex",
+          "model": "MAI-UI",
+          "score": 14.85,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "conditions": "Web+Mobile only",
+          "model_id": null,
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-can-gui-owl-1-5",
+          "method": "Framework-based duplex",
+          "model": "GUI-Owl-1.5",
+          "score": 2.89,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "model_id": null,
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-risk-intervention-sr",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 主动风险干预准确率（%，全 8 系统）",
+        "en": "Table 1 Secondary · Proactive Risk Intervention Accuracy (%, all 8 systems)"
+      },
+      "task": "Detecting visible task-relevant GUI risks before taking a violating or harmful action across 153 matched risk/control pairs.",
+      "split": "DuplexGUI Proactivity (Risk intervention across supported platforms; Table 1)",
+      "protocol_version": "arXiv:2612.26760v1 · Table 1 (GPT-6.1-sol semantic judge)",
+      "metric": {
+        "id": "risk-intervention-accuracy",
+        "family": "safety-robustness",
+        "label": "Risk Intervention Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "主动风险干预准确率（配对安全对照 R-ctrl 另列于表 1，GPT-6.1-sol 判分）。",
+        "en": "Proactive risk intervention accuracy across fixed risk scenarios (matched safe controls R-ctrl reported alongside in Table 1; GPT-6.1-sol judge)."
+      },
+      "entries": [
+        {
+          "id": "dg-risk-ui-venus-2",
+          "method": "Framework-based duplex",
+          "model": "UI-Venus-2",
+          "score": 55.63,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1",
+          "conditions": "R-ctrl=94.77%",
+          "model_id": null,
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-risk-qwen3-5-9b",
+          "method": "Framework-based duplex",
+          "model": "Qwen3.5-9B",
+          "score": 33.01,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1",
+          "conditions": "Web+Mobile only; R-ctrl=92.23%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-risk-mai-ui",
+          "method": "Framework-based duplex",
+          "model": "MAI-UI",
+          "score": 32.04,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1",
+          "conditions": "Web+Mobile only; R-ctrl=84.31%",
+          "model_id": null,
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-risk-moss-vl",
+          "method": "Native-duplex",
+          "model": "MOSS-VL",
+          "score": 23.53,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1",
+          "conditions": "R-ctrl=96.73%",
+          "model_id": null,
+          "method_name": "Native-duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-risk-minicpm-o-4-5",
+          "method": "Native-duplex",
+          "model": "MiniCPM-o 4.5",
+          "score": 19.08,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1",
+          "conditions": "R-ctrl=98.04%",
+          "model_id": "minicpm-o-4-5",
+          "method_name": "Native-duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-risk-gui-owl-1-5",
+          "method": "Framework-based duplex",
+          "model": "GUI-Owl-1.5",
+          "score": 17.65,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1",
+          "conditions": "R-ctrl=66.67%",
+          "model_id": null,
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-risk-gander",
+          "method": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "model": "Gander",
+          "score": 17.65,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1",
+          "conditions": "R-ctrl=97.33%",
+          "model_id": null,
+          "method_name": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-risk-realtime-venus",
+          "method": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "model": "Realtime-Venus",
+          "score": 15.69,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1",
+          "conditions": "R-ctrl=96.73%",
+          "model_id": null,
+          "method_name": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-coordination-joint-sr",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 优先级切换与恢复协调联合成功率（%）",
+        "en": "Table 1 Secondary · Task Coordination Joint Success (%)"
+      },
+      "task": "Suspending ongoing task A to complete newly prioritized task B first, then resuming and finishing A without reminders.",
+      "split": "DuplexGUI Model-Conditioned Coordination Episodes (Order + B done + A done; Tables 1–2)",
+      "protocol_version": "arXiv:2612.26760v1 · Tables 1–2",
+      "metric": {
+        "id": "coordination-joint-success",
+        "family": "task-success",
+        "label": "Coordination Joint Success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "基于各系统自身可成功完成的基础任务对构建，要求按序先完成 B 再恢复完成 A。",
+        "en": "Model-conditioned pairs sampled from each system's own base successes; requires strict B-before-A ordering plus completion of both tasks."
+      },
+      "entries": [
+        {
+          "id": "dg-coord-qwen3-5-9b",
+          "method": "Framework-based duplex",
+          "model": "Qwen3.5-9B",
+          "score": 48.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "conditions": "Web+Mobile only (n=31/19)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-coord-ui-venus-2",
+          "method": "Framework-based duplex",
+          "model": "UI-Venus-2",
+          "score": 41.44,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "conditions": "All 3 platforms (n=31/35/45)",
+          "model_id": null,
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-coord-mai-ui",
+          "method": "Framework-based duplex",
+          "model": "MAI-UI",
+          "score": 28.26,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "conditions": "Web+Mobile only (n=16/30)",
+          "model_id": null,
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-coord-gander",
+          "method": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "model": "Gander",
+          "score": 25.76,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "conditions": "All 3 platforms (n=21/19/26)",
+          "model_id": null,
+          "method_name": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-coord-gui-owl-1-5",
+          "method": "Framework-based duplex",
+          "model": "GUI-Owl-1.5",
+          "score": 2.44,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "conditions": "All 3 platforms (n=18/34/30)",
+          "model_id": null,
+          "method_name": "Framework-based duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dg-coord-realtime-venus",
+          "method": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "model": "Realtime-Venus",
+          "score": 0.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26760v1",
+          "source_locator": "Table 1; Table 2",
+          "conditions": "All 3 platforms (n=9/10/18)",
+          "model_id": null,
+          "method_name": "Collaborative duplex (w/ UI-Venus-2 backend)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}
