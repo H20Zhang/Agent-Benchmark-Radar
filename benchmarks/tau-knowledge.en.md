@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-03-04` |
 | **Core Focus** | Sierra and Princeton's 2026 τ-bench successor (τ-Banking: 97 tasks, 698 unstructured KB documents, 51 documentation-gated discoverable tools) evaluating live user-agent coordination over dense/sparse retrieval, terminal search, and deterministic database state updates. |
 | **Evaluation Facets** | `Function and API calling` · `Policy and rule compliance` · `Multi-turn user collaboration` · `Enterprise workflows and CRM` · `Multi-step API composition` · `Conversation and long histories` · `Documents and corpora` · `Databases and tables` · `Retrieval quality` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.04370v1) · [💻 Code](https://github.com/sierra-research/tau2-bench/tree/dev/tau3) · [📊 Results JSON](../data/results/tau-knowledge.json) · [📚 Citations: 84](https://openalex.org/W7133596291) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2603.04370v1) · [💻 Code](https://github.com/sierra-research/tau2-bench/tree/dev/tau3) · [📊 Results JSON](../data/results/tau-knowledge.json) · [📚 Citations: 87](https://openalex.org/W7133596291) |
 | **Related Benchmarks** | [τ²-Bench](tau2-bench.en.md) · [Context2Agent Bench](context2agent-bench.en.md) · [CRM-Agent-Bench](crm-agent-bench.en.md) · [τ-bench](tau-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

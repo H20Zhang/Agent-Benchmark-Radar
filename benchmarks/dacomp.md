@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2025-12†` |
 | **核心考察** | 代码仓库级数据工程和开放式数据分析。 |
 | **评测维度** | `端到端分析` · `数据理解与探索` · `数据工程与 Warehouse` · `业务语义与交付` · `代码与研究仓库` · `执行成功` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2512.04324) · [💻 代码](https://github.com/ByteDance-Seed/DAComp) · [📊 结构化结果 JSON](../data/results/dacomp.json) · [📚 引用 39](https://openalex.org/W4417086569) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2512.04324) · [💻 代码](https://github.com/ByteDance-Seed/DAComp) · [📊 结构化结果 JSON](../data/results/dacomp.json) · [📚 引用 40](https://openalex.org/W4417086569) |
 | **相关评测** | [OntologyBench (Enterprise Data)](ontologybench-enterprise.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [FDABench2](fdabench2.md) · [DataTrace](datatrace.md) |
 <!-- BENCHMARK-CARD:END -->
 

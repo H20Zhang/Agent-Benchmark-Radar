@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-06-28` |
 | **Core Focus** | Evaluates computer-use agents on 108 long-horizon, multi-hour real-world desktop workflows spanning 31 self-hosted websites and 25 desktop applications with 10 challenge phenomena, fine-grained partial checkpoints, and safety side-effect audits. |
 | **Evaluation Facets** | `Desktop OS control` · `Web action execution` · `Cross-app workflow` · `Environment state verification` · `Dynamic UI and safety robustness` · `Long-horizon UI planning` · `Web and live search` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.29537v1) · [💻 Code](https://github.com/xlang-ai/OSWorld-V2) · [📦 Data](https://huggingface.co/datasets/xlangai/osworld_v2_tasks) · [🌐 Project](https://osworld-v2.xlang.ai) · [📊 Results JSON](../data/results/osworld-2.json) · [📚 Citations: 147](https://openalex.org/W7166727921) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.29537v1) · [💻 Code](https://github.com/xlang-ai/OSWorld-V2) · [📦 Data](https://huggingface.co/datasets/xlangai/osworld_v2_tasks) · [🌐 Project](https://osworld-v2.xlang.ai) · [📊 Results JSON](../data/results/osworld-2.json) · [📚 Citations: 149](https://openalex.org/W7166727921) |
 | **Related Benchmarks** | [DuplexGUI](duplexgui.en.md) · [DeepWork](deepwork.en.md) · [ShellOrScreen](shellorscreen.en.md) · [MyPCBench](mypcbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

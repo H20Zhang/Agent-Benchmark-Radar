@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-11-26` |
 | **Core Focus** | Evaluates contextual authorization in LLM agents across 135 paired scenarios (270 tasks) spanning confused deputy, source-label indirect prompt injection, and scope-check indirect prompt injection while varying runtime source labels, session capability scopes, and oracle enforcement across 10 frontier models. |
 | **Evaluation Facets** | `Policy and rule compliance` · `Enterprise workflows and CRM` · `Tool safety and injection defense` · `Documents and corpora` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.35886v1) · [💻 Code](https://github.com/wang-research-lab/SudoBench) · [📦 Data](https://huggingface.co/datasets/WangResearchLab/SudoBench) · [📊 Results JSON](../data/results/sudobench.json) · [📚 Citations: 7](https://openalex.org/W7241634458) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.35886v1) · [💻 Code](https://github.com/wang-research-lab/SudoBench) · [📦 Data](https://huggingface.co/datasets/WangResearchLab/SudoBench) · [📊 Results JSON](../data/results/sudobench.json) · [📚 Citations: 8](https://openalex.org/W7241634458) |
 | **Related Benchmarks** | [EconSecBench](econsecbench.en.md) · [CoworkerBench](coworkerbench.en.md) · [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [EnterpriseSim](enterprisesim.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

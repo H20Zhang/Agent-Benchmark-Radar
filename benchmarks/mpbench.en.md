@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · ↗ Transition · `2026-06-03` |
 | **Core Focus** | Benchmarks six persistent-memory poisoning classes across write channels and later-session retrieval behavior. |
 | **Evaluation Facets** | `Long-term recall` · `Lifecycle integrity` · `Conversation and long histories` · `Web and live search` · `Retrieval quality` · `Robustness and safety` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.04329) · [📊 Results JSON](../data/results/mpbench.json) · [📚 Citations: 96](https://openalex.org/W7163550999) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.04329) · [📊 Results JSON](../data/results/mpbench.json) · [📚 Citations: 97](https://openalex.org/W7163550999) |
 | **Related Benchmarks** | [HEAMS](heams.en.md) · [InjecMEM](injecmem.en.md) · [PerMemSafe](permemsafe.en.md) · [The Compaction Cliff](compaction-cliff.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

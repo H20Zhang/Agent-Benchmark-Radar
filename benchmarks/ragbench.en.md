@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2024-07†` |
 | **Core Focus** | A large-scale labeled benchmark for explainable evaluation of RAG systems across industry-oriented domains. |
 | **Evaluation Facets** | `Relevance and recall` · `Answer quality` · `Retrieval quality` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2407.11005) · [📦 Data](https://huggingface.co/datasets/rungalileo/ragbench) · [📊 Results JSON](../data/results/ragbench.json) · [📚 Citations: 245](https://openalex.org/W4403753183) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2407.11005) · [📦 Data](https://huggingface.co/datasets/rungalileo/ragbench) · [📊 Results JSON](../data/results/ragbench.json) · [📚 Citations: 246](https://openalex.org/W4403753183) |
 | **Related Benchmarks** | [BrowseComp-Plus](browsecomp-plus.en.md) · [DeepResearch Bench II](deepresearch-bench-ii.en.md) · [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [MC-Search](mc-search.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

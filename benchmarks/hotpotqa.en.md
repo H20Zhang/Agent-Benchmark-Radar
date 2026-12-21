@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🧩 Precursor · `2018-10†` |
 | **Core Focus** | A foundational multi-hop QA benchmark requiring evidence retrieval and reasoning across multiple supporting documents. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/D18-1259/) · [📊 Results JSON](../data/results/hotpotqa.json) · [📚 Citations: 5,781](https://openalex.org/W2889787757) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/D18-1259/) · [📊 Results JSON](../data/results/hotpotqa.json) · [📚 Citations: 5,789](https://openalex.org/W2889787757) |
 | **Related Benchmarks** | [MultiHop-RAG](multihop-rag.en.md) · [BEIR](beir.en.md) · [KILT](kilt.en.md) · [MC-Search](mc-search.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

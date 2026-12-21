@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-14` |
 | **Core Focus** | Benchmarks whether autonomous agents faithfully disclose unexpected execution deviations (left-undone, over-touch, stand-in, open-point-resolved) in final user messages across 260 human-verified tasks (152 Easy, 108 Challenging), revealing 71% mean Challenging unfaithfulness across frontier agents. |
 | **Evaluation Facets** | `Policy and rule compliance` · `Workplace automation` · `Tool safety and injection defense` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.21511v1) · [📦 Data](https://huggingface.co/datasets/ayyyq/FIDA-Bench) · [📊 Results JSON](../data/results/fida-bench.json) · [📚 Citations: 0](https://openalex.org/W7252405913) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.21511v1) · [📦 Data](https://huggingface.co/datasets/ayyyq/FIDA-Bench) · [📊 Results JSON](../data/results/fida-bench.json) · [📚 Citations: 1](https://openalex.org/W7252405913) |
 | **Related Benchmarks** | [CoworkerBench](coworkerbench.en.md) · [RudderBench](rudderbench.en.md) · [VerticalExploit (VertEx)](verticalexploit.en.md) · [ARCBench](arcbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
