@@ -1,9 +1,10 @@
 <a id="top"></a>
 # Research Opportunities, Frontier Shifts & Genealogy Atlas
 
-| 🎯 Views | 🧩 Matrices & Web |
-|---|---|
-| [🎯 By Saturation](../README.md) · [🔥 Frontier <50% (114)](../views/frontier.md) · [📅 By Time (391)](../library/timeline.en.md) · [📈 Most Tested](../views/most-tested.md) · [⚙️ Executable (103)](../library/by-facet.en.md) | [🧩 Model × Benchmark](../matrix/model-x-benchmark.md) · [🔬 Method Adoption](../matrix/method-adoption.md) · **🔭 Opportunities** · [🌐 Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](opportunities.md) |
+[Home](../README.md) · [Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](opportunities.md)
+
+**Browse** · [Frontier](../views/frontier.md) · [Timeline](../library/timeline.en.md) · [Most tested](../views/most-tested.md) · [Executable](../library/by-facet.en.md#open-executable-ready)<br>
+**Analyze** · [Models](../matrix/model-x-benchmark.md) · [Methods](../matrix/method-adoption.md) · **Research gaps**
 
 [Frontier Shifts (3)](#frontier-shifts) · [Open Research Opportunities (6)](#open-opportunities) · [Three-Domain Genealogy Atlas (3)](#genealogy-atlas)
 

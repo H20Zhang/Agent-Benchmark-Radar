@@ -1,9 +1,10 @@
 <a id="top"></a>
 # 按发布时间浏览全部基准（391 项）
 
-| 🎯 视图切换 | 🧩 矩阵与网页 |
-|---|---|
-| [🎯 按饱和度](../README.zh-CN.md) · [🔥 前沿 <50% (114)](../views/frontier.zh-CN.md) · **📅 按时间 (391)** · [📈 热度/引用](../views/most-tested.zh-CN.md) · [⚙️ 可执行 (103)](../library/by-facet.md) | [🧩 模型 × 基准](../matrix/model-x-benchmark.zh-CN.md) · [🔬 方法图谱](../matrix/method-adoption.zh-CN.md) · [🔭 研究空缺](../docs/opportunities.md) · [🌐 在线网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](timeline.en.md) |
+[首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](timeline.en.md)
+
+**浏览** · [前沿](../views/frontier.zh-CN.md) · **时间线** · [评测热度](../views/most-tested.zh-CN.md) · [可执行](../library/by-facet.md#open-executable-ready)<br>
+**分析** · [模型](../matrix/model-x-benchmark.zh-CN.md) · [方法](../matrix/method-adoption.zh-CN.md) · [研究机会](../docs/opportunities.md#open-opportunities)
 
 [近六个月 (242)](#recent-6m) · [2026-12](#month-2026-12) · [2026-11](#month-2026-11) · [2026-10](#month-2026-10) · [2026-09](#month-2026-09) · [2026-08](#month-2026-08) · [2026-07](#month-2026-07) · [2026-06](#month-2026-06) · [更早归档 (149)](#earlier-archive) · [2026](#year-2026) · [2025](#year-2025) · [2024](#year-2024) · [2023](#year-2023) · [2022 及更早](#year-legacy)
 

@@ -1,9 +1,10 @@
 <a id="top"></a>
 # Paper / Method Adoption Atlas & Benchmark Progress
 
-| 🎯 Views | 🧩 Matrices & Web |
-|---|---|
-| [🎯 By Saturation](../README.md) · [🔥 Frontier <50% (114)](../views/frontier.md) · [📅 By Time (391)](../library/timeline.en.md) · [📈 Most Tested](../views/most-tested.md) · [⚙️ Executable (103)](../library/by-facet.en.md) | [🧩 Model × Benchmark](../matrix/model-x-benchmark.md) · **🔬 Method Adoption** · [🔭 Opportunities](../docs/opportunities.en.md) · [🌐 Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](method-adoption.zh-CN.md) |
+[Home](../README.md) · [Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](method-adoption.zh-CN.md)
+
+**Browse** · [Frontier](../views/frontier.md) · [Timeline](../library/timeline.en.md) · [Most tested](../views/most-tested.md) · [Executable](../library/by-facet.en.md#open-executable-ready)<br>
+**Analyze** · [Models](../matrix/model-x-benchmark.md) · **Methods** · [Research gaps](../docs/opportunities.en.md#open-opportunities)
 
 > [!NOTE]
 > **Scope & evidence boundaries:** Aggregated from `data/eval-summary.json` across **388 / 391** benchmarks with structured results, **7711** recorded entries, and **1317** distinct methods/frameworks. Every score retains its native primary-track metric (`↓` = lower is better) and links directly to its original paper, leaderboard, or audit source; adoption count reflects coverage breadth, not quality rank.

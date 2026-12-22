@@ -1,9 +1,10 @@
 <a id="top"></a>
 # 研究空缺、前沿迁移与评测谱系
 
-| 🎯 视图切换 | 🧩 矩阵与网页 |
-|---|---|
-| [🎯 按饱和度](../README.zh-CN.md) · [🔥 前沿 <50% (114)](../views/frontier.zh-CN.md) · [📅 按时间 (391)](../library/timeline.md) · [📈 热度/引用](../views/most-tested.zh-CN.md) · [⚙️ 可执行 (103)](../library/by-facet.md) | [🧩 模型 × 基准](../matrix/model-x-benchmark.zh-CN.md) · [🔬 方法图谱](../matrix/method-adoption.zh-CN.md) · **🔭 研究空缺** · [🌐 在线网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](opportunities.en.md) |
+[首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](opportunities.en.md)
+
+**浏览** · [前沿](../views/frontier.zh-CN.md) · [时间线](../library/timeline.md) · [评测热度](../views/most-tested.zh-CN.md) · [可执行](../library/by-facet.md#open-executable-ready)<br>
+**分析** · [模型](../matrix/model-x-benchmark.zh-CN.md) · [方法](../matrix/method-adoption.zh-CN.md) · **研究机会**
 
 [前沿结构迁移 (3)](#frontier-shifts) · [开放研究空缺 (6)](#open-opportunities) · [三领域演进谱系 (3)](#genealogy-atlas)
 

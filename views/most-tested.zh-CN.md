@@ -1,9 +1,10 @@
 <a id="top"></a>
 # 📈 按评测热度与学术引用排序
 
-| 🎯 视图切换 | 🧩 矩阵与网页 |
-|---|---|
-| [🎯 按饱和度](../README.zh-CN.md) · [🔥 前沿 <50% (114)](../views/frontier.zh-CN.md) · [📅 按时间 (391)](../library/timeline.md) · **📈 热度/引用** · [⚙️ 可执行 (103)](../library/by-facet.md) | [🧩 模型 × 基准](../matrix/model-x-benchmark.zh-CN.md) · [🔬 方法图谱](../matrix/method-adoption.zh-CN.md) · [🔭 研究空缺](../docs/opportunities.md) · [🌐 在线网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](most-tested.md) |
+[首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](most-tested.md)
+
+**浏览** · [前沿](../views/frontier.zh-CN.md) · [时间线](../library/timeline.md) · **评测热度** · [可执行](../library/by-facet.md#open-executable-ready)<br>
+**分析** · [模型](../matrix/model-x-benchmark.zh-CN.md) · [方法](../matrix/method-adoption.zh-CN.md) · [研究机会](../docs/opportunities.md#open-opportunities)
 
 [最受评测关注（Top 50）](#most-evaluated) · [最高学术引用经典（Top 50）](#most-cited)
 

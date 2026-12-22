@@ -1,9 +1,10 @@
 <a id="top"></a>
 # 🔥 前沿未解基准（饱和度 <50% · 共 114 项）
 
-| 🎯 视图切换 | 🧩 矩阵与网页 |
-|---|---|
-| [🎯 按饱和度](../README.zh-CN.md) · **🔥 前沿 <50% (114)** · [📅 按时间 (391)](../library/timeline.md) · [📈 热度/引用](../views/most-tested.zh-CN.md) · [⚙️ 可执行 (103)](../library/by-facet.md) | [🧩 模型 × 基准](../matrix/model-x-benchmark.zh-CN.md) · [🔬 方法图谱](../matrix/method-adoption.zh-CN.md) · [🔭 研究空缺](../docs/opportunities.md) · [🌐 在线网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](frontier.md) |
+[首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](frontier.md)
+
+**浏览** · **前沿** · [时间线](../library/timeline.md) · [评测热度](../views/most-tested.zh-CN.md) · [可执行](../library/by-facet.md#open-executable-ready)<br>
+**分析** · [模型](../matrix/model-x-benchmark.zh-CN.md) · [方法](../matrix/method-adoption.zh-CN.md) · [研究机会](../docs/opportunities.md#open-opportunities)
 
 🟣 15 Agent Memory · 🟢 29 RAG / Agentic Retrieval · 🟠 16 Data Agents · 🔵 21 Coding & SWE Agents · 🩷 17 Computer-Use & GUI Agents · 🟡 16 Tool-Use & Enterprise Workflows · **65** 🆕 近 6 月新发 · **82** 💻 开源代码
 

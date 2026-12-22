@@ -31,7 +31,7 @@
 | Compare model families on the same benchmark | [Model × Benchmark](matrix/model-x-benchmark.md) |
 | Identify gaps in what benchmarks measure | [Research opportunities](docs/opportunities.en.md#open-opportunities) |
 
-**Browse by domain** · [🟣 Memory (83)](#registry-memory) · [🟢 RAG (79)](#registry-rag) · [🟠 Data (70)](#registry-data) · [🔵 Coding (52)](#registry-coding) · [🩷 GUI (49)](#registry-gui) · [🟡 Tool (58)](#registry-tool)
+**Browse by domain** · [Memory](#registry-memory) · [RAG](#registry-rag) · [Data](#registry-data) · [Coding](#registry-coding) · [GUI](#registry-gui) · [Tools](#registry-tool)
 
 [Most tested](views/most-tested.md) · [Method adoption](matrix/method-adoption.md)
 

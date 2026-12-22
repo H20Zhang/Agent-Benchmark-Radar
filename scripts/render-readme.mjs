@@ -298,7 +298,26 @@ function scorecardRow(x,lang,{prefix='',showDomain=false}={}) {
   }
 
   const col6=saturationCell(ev,lang);
-  return `| ${col1} | ${col2} | ${col3} | ${col4} | ${col5} | ${col6} |`;
+  const home=[
+    item('saturation',zh?'首页':'Home',readmeFile(lang,prefix)),
+    `[${zh?'在线检索':'Live Explorer'}](${liveExplorerHref(lang)})`,
+    langSwitch,
+  ].filter(Boolean);
+  const browse=[
+    item('frontier',zh?'前沿':'Frontier',frontierFile(lang,prefix)),
+    item('timeline',zh?'时间线':'Timeline',timelineFile(lang,prefix)),
+    item('popular',zh?'评测热度':'Most tested',mostTestedFile(lang,prefix)),
+    item('facets',zh?'可执行':'Executable',facetFile(lang,prefix)+'#open-executable-ready'),
+  ];
+  const compare=[
+    item('model-matrix',zh?'模型':'Models',modelMatrixFile(lang,prefix)),
+    item('method-adoption',zh?'方法':'Methods',adoptionFile(lang,prefix)),
+    item('opportunities',zh?'研究机会':'Research gaps',oppFile(lang,prefix)+'#open-opportunities'),
+  ];
+  return `${home.join(' · ')}
+
+**${zh?'浏览':'Browse'}** · ${browse.join(' · ')}<br>
+**${zh?'分析':'Analyze'}** · ${compare.join(' · ')}`;
 }
 function identity(x,lang,prefix='') { return `[${clean(x.name)}](${note(x,lang,prefix)}) <!-- benchmark-id:${x.id} -->`; }
 function pictureWithPrefix(name,lang,alt,prefix='') {
@@ -306,36 +325,22 @@ function pictureWithPrefix(name,lang,alt,prefix='') {
 }
 const LIVE_EXPLORER_URL='https://h20zhang.github.io/Agent-Benchmark-Radar/';
 const liveExplorerHref=(lang)=>lang==='zh'?`${LIVE_EXPLORER_URL}?lang=zh`:LIVE_EXPLORER_URL;
+function domainLinks(lang,current=null) {
+  const labels=lang==='zh'?['记忆','检索','数据','编程','界面','工具']:['Memory','RAG','Data','Coding','GUI','Tools'];
+  const links=areas.map((a,i)=>{
+    const label=labels[i];
+    if(a===current) return `**${label}**`;
+    const href=current ? `${suffix[a]}${lang==='zh'?'.zh-CN':''}.md` : `#registry-${suffix[a]}`;
+    return `[${label}](${href})`;
+  });
+  return links.join(' · ');
+}
 function viewSwitcher(lang,active,prefix='',langSwitch='') {
   const zh=lang==='zh';
-  const frontierCount=records.filter(x=>getSaturationTier(evalBenchmarks[x.id])==='frontier').length;
   const item=(key,label,href)=>key===active?`**${label}**`:`[${label}](${href})`;
-  const col1=[
-    item('saturation',zh?'🎯 按饱和度':'🎯 By Saturation',readmeFile(lang,prefix)),
-    item('frontier',zh?`🔥 前沿 <50% (${frontierCount})`:`🔥 Frontier <50% (${frontierCount})`,frontierFile(lang,prefix)),
-    item('timeline',zh?`📅 按时间 (${records.length})`:`📅 By Time (${records.length})`,timelineFile(lang,prefix)),
-    item('popular',zh?'📈 热度/引用':'📈 Most Tested',mostTestedFile(lang,prefix)),
-    item('facets',zh?`⚙️ 可执行 (${openExecutableRecords.length})`:`⚙️ Executable (${openExecutableRecords.length})`,facetFile(lang,prefix)),
-  ].join(' · ');
-  const col2=[
-    item('model-matrix',zh?'🧩 模型 × 基准':'🧩 Model × Benchmark',modelMatrixFile(lang,prefix)),
-    item('method-adoption',zh?'🔬 方法图谱':'🔬 Method Adoption',adoptionFile(lang,prefix)),
-    item('opportunities',zh?'🔭 研究空缺':'🔭 Opportunities',oppFile(lang,prefix)),
-    `[🌐 ${zh?'在线网页':'Live Explorer'}](${liveExplorerHref(lang)})`,
-    ...(langSwitch?[langSwitch]:[]),
-  ].join(' · ');
   if(prefix==='') {
-    const areaShort={
-      'agent-memory':zh?'🟣 记忆':'🟣 Memory',
-      rag:zh?'🟢 检索':'🟢 RAG',
-      'data-agent':zh?'🟠 数据':'🟠 Data',
-      'coding-swe':zh?'🔵 编程':'🔵 Coding',
-      'computer-use':zh?'🩷 界面':'🩷 GUI',
-      'tool-workflow':zh?'🟡 工具':'🟡 Tool',
-    };
-    const col3=areas
-      .map(a=>`[${areaShort[a]} (${records.filter(x=>x.area===a).length})](#registry-${suffix[a]})`)
-      .join(' · ');
+    const frontierCount=records.filter(x=>getSaturationTier(evalBenchmarks[x.id])==='frontier').length;
+    const domains=domainLinks(lang);
     return zh ? `## 探索评测基准
 
 | 我想… | 从这里开始 |
@@ -346,7 +351,7 @@ function viewSwitcher(lang,active,prefix='',langSwitch='') {
 | 对比不同模型家族在同一基准上的成绩 | [模型 × 基准](${modelMatrixFile(lang)}) |
 | 看看现有评测还遗漏了哪些能力 | [研究机会](${oppFile(lang)}#open-opportunities) |
 
-**按领域浏览** · ${col3}
+**按领域浏览** · ${domains}
 
 [评测热度](${mostTestedFile(lang)}) · [方法图谱](${adoptionFile(lang)})` : `## Explore Benchmarks
 
@@ -358,11 +363,30 @@ function viewSwitcher(lang,active,prefix='',langSwitch='') {
 | Compare model families on the same benchmark | [Model × Benchmark](${modelMatrixFile(lang)}) |
 | Identify gaps in what benchmarks measure | [Research opportunities](${oppFile(lang)}#open-opportunities) |
 
-**Browse by domain** · ${col3}
+**Browse by domain** · ${domains}
 
 [Most tested](${mostTestedFile(lang)}) · [Method adoption](${adoptionFile(lang)})`;
   }
-  return `| ${zh?'🎯 视图切换 | 🧩 矩阵与网页':'🎯 Views | 🧩 Matrices & Web'} |\n|---|---|\n| ${col1} | ${col2} |`;
+  const home=[
+    item('saturation',zh?'首页':'Home',readmeFile(lang,prefix)),
+    `[${zh?'在线检索':'Live Explorer'}](${liveExplorerHref(lang)})`,
+    langSwitch,
+  ].filter(Boolean);
+  const browse=[
+    item('frontier',zh?'前沿':'Frontier',frontierFile(lang,prefix)),
+    item('timeline',zh?'时间线':'Timeline',timelineFile(lang,prefix)),
+    item('popular',zh?'评测热度':'Most tested',mostTestedFile(lang,prefix)),
+    item('facets',zh?'可执行':'Executable',facetFile(lang,prefix)+'#open-executable-ready'),
+  ];
+  const analyze=[
+    item('model-matrix',zh?'模型':'Models',modelMatrixFile(lang,prefix)),
+    item('method-adoption',zh?'方法':'Methods',adoptionFile(lang,prefix)),
+    item('opportunities',zh?'研究机会':'Research gaps',oppFile(lang,prefix)+'#open-opportunities'),
+  ];
+  return `${home.join(' · ')}
+
+**${zh?'浏览':'Browse'}** · ${browse.join(' · ')}<br>
+**${zh?'分析':'Analyze'}** · ${analyze.join(' · ')}`;
 }
 function intro(lang) {
   const zh=lang==='zh';
@@ -513,13 +537,7 @@ function domainPage(area,lang) {
     ? `[English](${suffix[area]}.md)`
     : `[简体中文](${suffix[area]}.zh-CN.md)`;
   const nav=viewSwitcher(lang,'domain-'+area,'../',langToggle);
-  const domainTabs=areas
-    .map(a=>{
-      const cnt=records.filter(x=>x.area===a).length;
-      const lbl=`${dot[a]} ${names[a]} (${cnt})`;
-      return a===area?`**${lbl}**`:`[${lbl}](${suffix[a]}${zh?'.zh-CN':''}.md)`;
-    })
-    .join(' · ');
+  const domainTabs=domainLinks(lang,area);
 
   const tierBlocks=[];
   for(const tier of tierOrder){
@@ -541,7 +559,7 @@ function domainPage(area,lang) {
 
 ${nav}
 
-**${zh?'🧭 六大领域切换':'🧭 Switch Domain'}:** ${domainTabs}
+**${zh?'领域':'Domains'}** · ${domainTabs}
 
 ${statsLine}
 

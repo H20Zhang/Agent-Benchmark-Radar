@@ -31,7 +31,7 @@
 | 对比不同模型家族在同一基准上的成绩 | [模型 × 基准](matrix/model-x-benchmark.zh-CN.md) |
 | 看看现有评测还遗漏了哪些能力 | [研究机会](docs/opportunities.md#open-opportunities) |
 
-**按领域浏览** · [🟣 记忆 (83)](#registry-memory) · [🟢 检索 (79)](#registry-rag) · [🟠 数据 (70)](#registry-data) · [🔵 编程 (52)](#registry-coding) · [🩷 界面 (49)](#registry-gui) · [🟡 工具 (58)](#registry-tool)
+**按领域浏览** · [记忆](#registry-memory) · [检索](#registry-rag) · [数据](#registry-data) · [编程](#registry-coding) · [界面](#registry-gui) · [工具](#registry-tool)
 
 [评测热度](views/most-tested.zh-CN.md) · [方法图谱](matrix/method-adoption.zh-CN.md)
 

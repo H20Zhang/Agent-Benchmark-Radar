@@ -1,11 +1,12 @@
 <a id="top"></a>
 # 🩷 Computer-Use & GUI Agents · 完整饱和度榜单（49 项）
 
-| 🎯 视图切换 | 🧩 矩阵与网页 |
-|---|---|
-| [🎯 按饱和度](../README.zh-CN.md) · [🔥 前沿 <50% (114)](../views/frontier.zh-CN.md) · [📅 按时间 (391)](../library/timeline.md) · [📈 热度/引用](../views/most-tested.zh-CN.md) · [⚙️ 可执行 (103)](../library/by-facet.md) | [🧩 模型 × 基准](../matrix/model-x-benchmark.zh-CN.md) · [🔬 方法图谱](../matrix/method-adoption.zh-CN.md) · [🔭 研究空缺](../docs/opportunities.md) · [🌐 在线网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](gui.md) |
+[首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](gui.md)
 
-**🧭 六大领域切换:** [🟣 Agent Memory (83)](memory.zh-CN.md) · [🟢 RAG / Agentic Retrieval (79)](rag.zh-CN.md) · [🟠 Data Agents (70)](data.zh-CN.md) · [🔵 Coding & SWE Agents (52)](coding.zh-CN.md) · **🩷 Computer-Use & GUI Agents (49)** · [🟡 Tool-Use & Enterprise Workflows (58)](tool.zh-CN.md)
+**浏览** · [前沿](../views/frontier.zh-CN.md) · [时间线](../library/timeline.md) · [评测热度](../views/most-tested.zh-CN.md) · [可执行](../library/by-facet.md#open-executable-ready)<br>
+**分析** · [模型](../matrix/model-x-benchmark.zh-CN.md) · [方法](../matrix/method-adoption.zh-CN.md) · [研究机会](../docs/opportunities.md#open-opportunities)
+
+**领域** · [记忆](memory.zh-CN.md) · [检索](rag.zh-CN.md) · [数据](data.zh-CN.md) · [编程](coding.zh-CN.md) · **界面** · [工具](tool.zh-CN.md)
 
 **49 个基准** · 🔵 17 前沿（<50%） · 🟡 24 攻坚（50–80%） · 🔴 8 近饱和（≥80%） · ⚪ 0 无界 · [🧩 本域模型矩阵](../matrix/model-x-benchmark.zh-CN.md#matrix-gui) · [🔬 本域方法图谱](../matrix/method-adoption.zh-CN.md#adoption-gui) · [🏠 返回精简主页](../README.zh-CN.md#registry-gui)
 

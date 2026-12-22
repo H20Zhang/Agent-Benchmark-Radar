@@ -1,9 +1,10 @@
 <a id="top"></a>
 # 论文方法采用图谱与基准进展总览
 
-| 🎯 视图切换 | 🧩 矩阵与网页 |
-|---|---|
-| [🎯 按饱和度](../README.zh-CN.md) · [🔥 前沿 <50% (114)](../views/frontier.zh-CN.md) · [📅 按时间 (391)](../library/timeline.md) · [📈 热度/引用](../views/most-tested.zh-CN.md) · [⚙️ 可执行 (103)](../library/by-facet.md) | [🧩 模型 × 基准](../matrix/model-x-benchmark.zh-CN.md) · **🔬 方法图谱** · [🔭 研究空缺](../docs/opportunities.md) · [🌐 在线网页](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](method-adoption.md) |
+[首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](method-adoption.md)
+
+**浏览** · [前沿](../views/frontier.zh-CN.md) · [时间线](../library/timeline.md) · [评测热度](../views/most-tested.zh-CN.md) · [可执行](../library/by-facet.md#open-executable-ready)<br>
+**分析** · [模型](../matrix/model-x-benchmark.zh-CN.md) · **方法** · [研究机会](../docs/opportunities.md#open-opportunities)
 
 > [!NOTE]
 > **范围与证据边界：** 本页基于 `data/eval-summary.json` 汇总 **388 / 391** 个含结构化结果基准上的 **7711** 条评测记录与 **1317** 种方法/框架。所有成绩均保留原生主轨道指标（`↓` 表示越低越好）并直达原始论文、官方榜单或第三方复现出处；覆盖基准数反映收录广度而非综合排名。

@@ -1,11 +1,12 @@
 <a id="top"></a>
 # 🟣 Agent Memory · Complete Saturation Registry (83)
 
-| 🎯 Views | 🧩 Matrices & Web |
-|---|---|
-| [🎯 By Saturation](../README.md) · [🔥 Frontier <50% (114)](../views/frontier.md) · [📅 By Time (391)](../library/timeline.en.md) · [📈 Most Tested](../views/most-tested.md) · [⚙️ Executable (103)](../library/by-facet.en.md) | [🧩 Model × Benchmark](../matrix/model-x-benchmark.md) · [🔬 Method Adoption](../matrix/method-adoption.md) · [🔭 Opportunities](../docs/opportunities.en.md) · [🌐 Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](memory.zh-CN.md) |
+[Home](../README.md) · [Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](memory.zh-CN.md)
 
-**🧭 Switch Domain:** **🟣 Agent Memory (83)** · [🟢 RAG / Agentic Retrieval (79)](rag.md) · [🟠 Data Agents (70)](data.md) · [🔵 Coding & SWE Agents (52)](coding.md) · [🩷 Computer-Use & GUI Agents (49)](gui.md) · [🟡 Tool-Use & Enterprise Workflows (58)](tool.md)
+**Browse** · [Frontier](../views/frontier.md) · [Timeline](../library/timeline.en.md) · [Most tested](../views/most-tested.md) · [Executable](../library/by-facet.en.md#open-executable-ready)<br>
+**Analyze** · [Models](../matrix/model-x-benchmark.md) · [Methods](../matrix/method-adoption.md) · [Research gaps](../docs/opportunities.en.md#open-opportunities)
+
+**Domains** · **Memory** · [RAG](rag.md) · [Data](data.md) · [Coding](coding.md) · [GUI](gui.md) · [Tools](tool.md)
 
 **83 benchmarks** · 🔵 15 Frontier (<50%) · 🟡 48 Climb (50–80%) · 🔴 17 Saturated (≥80%) · ⚪ 3 Unbounded · [🧩 Domain Model Matrix](../matrix/model-x-benchmark.md#matrix-memory) · [🔬 Domain Method Adoption](../matrix/method-adoption.md#adoption-memory) · [🏠 Back to Main README](../README.md#registry-memory)
 
