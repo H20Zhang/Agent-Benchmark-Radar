@@ -17,10 +17,22 @@
 [![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-2026--12--21-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.en.md)
 [![Validate](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml/badge.svg)](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml)
 [![Exports](https://img.shields.io/badge/Exports-BibTeX%20%7C%20CSV%20%7C%20llms.txt-D97706?style=flat-square&labelColor=1E293B)](exports/benchmarks.bib)
-
-**Which LLM Agent benchmarks are saturated — and which are still unsolved?**
-
 </div>
+
+**Agent Benchmark Radar** helps you find agent benchmarks with room for improvement and check the metrics, experimental setup, and sources behind reported scores.
+
+## Quick start · No installation required
+
+1. Open the [Frontier list](views/frontier.md) to see 114 benchmarks below 50% saturation.
+2. Try [AutoResearchBench](benchmarks/autoresearchbench.en.md). It tests whether an agent can find a specific paper or retrieve a complete set of relevant papers.
+3. Check the ReAct results in [Table 2 of the paper](https://arxiv.org/html/2604.25256v1). At release, the best scores were 9.39% accuracy on Deep Research and 9.31% set overlap (IoU) on Wide Research.
+
+## Choose a benchmark
+
+- [Browse by release date](library/timeline.en.md) to spot new benchmarks across six domains.
+- [Filter by evaluator and environment](library/by-facet.en.md) to check what you can reproduce.
+- [Compare model coverage](matrix/model-x-benchmark.md) to find baselines tested on the same benchmark.
+- [Trace methods across benchmarks](matrix/method-adoption.md) to see where each approach has been evaluated.
 
 | 🎯 Views | 🧩 Matrices & Web | 🧭 6 Domains |
 |---|---|---|

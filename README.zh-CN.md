@@ -17,10 +17,22 @@
 [![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-2026--12--21-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.md)
 [![Validate](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml/badge.svg)](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml)
 [![Exports](https://img.shields.io/badge/Exports-BibTeX%20%7C%20CSV%20%7C%20llms.txt-D97706?style=flat-square&labelColor=1E293B)](exports/benchmarks.bib)
-
-**哪些 LLM Agent 基准已经饱和、哪些仍待攻克？**
-
 </div>
+
+**Agent Benchmark Radar** 帮你挑选仍有提升空间的 Agent 评测基准，并核对已有结果的指标、实验设置和原始出处。
+
+## 快速上手 · 无需安装
+
+1. 打开[前沿基准列表](views/frontier.zh-CN.md)，查看饱和度低于 50% 的 114 个基准。
+2. 以 [AutoResearchBench](benchmarks/autoresearchbench.md) 为例，看看它如何评测查找指定论文和找全相关论文这两种能力。
+3. 查看[原论文表 2](https://arxiv.org/html/2604.25256v1) 中的 ReAct 结果。发布时，Deep Research 的最高准确率为 9.39%，Wide Research 的最高集合交并比（IoU）为 9.31%。
+
+## 如何挑选基准
+
+- [按发布时间浏览](library/timeline.md)，跟踪六个领域的新基准。
+- [按评测方式和环境筛选](library/by-facet.md)，判断能否在自己的环境中复现。
+- [对照模型与基准](matrix/model-x-benchmark.zh-CN.md)，找出在同一基准上有结果的候选基线。
+- [查看方法图谱](matrix/method-adoption.zh-CN.md)，了解哪些方法已在多个基准上接受评测。
 
 | 🎯 视图切换 | 🧩 矩阵与网页 | 🧭 六大领域 |
 |---|---|---|
