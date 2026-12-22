@@ -336,7 +336,31 @@ function viewSwitcher(lang,active,prefix='',langSwitch='') {
     const col3=areas
       .map(a=>`[${areaShort[a]} (${records.filter(x=>x.area===a).length})](#registry-${suffix[a]})`)
       .join(' · ');
-    return `| ${zh?'🎯 视图切换 | 🧩 矩阵与网页 | 🧭 六大领域':'🎯 Views | 🧩 Matrices & Web | 🧭 6 Domains'} |\n|---|---|---|\n| ${col1} | ${col2} | ${col3} |`;
+    return zh ? `## 探索评测基准
+
+| 我想… | 从这里开始 |
+|---|---|
+| 找到仍有提升空间的任务 | [前沿基准（${frontierCount} 个，饱和度 <50%）](${frontierFile(lang)}) |
+| 了解最近发布了哪些基准 | [发布时间线](${timelineFile(lang)}) |
+| 找到公开代码和数据、支持自动评测的基准 | [可执行基准（${openExecutableRecords.length} 个）](${facetFile(lang)}#open-executable-ready) |
+| 对比不同模型家族在同一基准上的成绩 | [模型 × 基准](${modelMatrixFile(lang)}) |
+| 看看现有评测还遗漏了哪些能力 | [研究机会](${oppFile(lang)}#open-opportunities) |
+
+**按领域浏览** · ${col3}
+
+[评测热度](${mostTestedFile(lang)}) · [方法图谱](${adoptionFile(lang)})` : `## Explore Benchmarks
+
+| I want to… | Start here |
+|---|---|
+| Find tasks with room for improvement | [Frontier (${frontierCount} below 50% saturation)](${frontierFile(lang)}) |
+| See what’s new | [Release timeline](${timelineFile(lang)}) |
+| Find public code, datasets, and automated evaluation | [Executable benchmarks (${openExecutableRecords.length})](${facetFile(lang)}#open-executable-ready) |
+| Compare model families on the same benchmark | [Model × Benchmark](${modelMatrixFile(lang)}) |
+| Identify gaps in what benchmarks measure | [Research opportunities](${oppFile(lang)}#open-opportunities) |
+
+**Browse by domain** · ${col3}
+
+[Most tested](${mostTestedFile(lang)}) · [Method adoption](${adoptionFile(lang)})`;
   }
   return `| ${zh?'🎯 视图切换 | 🧩 矩阵与网页':'🎯 Views | 🧩 Matrices & Web'} |\n|---|---|\n| ${col1} | ${col2} |`;
 }
@@ -357,32 +381,6 @@ function intro(lang) {
     ? `Agent Benchmark Radar 双语实证评测雷达（${records.length} 个基准，发现扫描 ${period.asOf}）`
     : `Agent Benchmark Radar bilingual evidence-first registry (${records.length} benchmarks, discovery scan ${period.asOf})`;
 
-  const frontierCount=records.filter(x=>getSaturationTier(evalBenchmarks[x.id])==='frontier').length;
-  const example=note(byId.get('autoresearchbench'),lang);
-  const guide=zh ? `## 快速上手 · 无需安装
-
-1. 打开[前沿基准列表](${frontierFile(lang)})，查看饱和度低于 50% 的 ${frontierCount} 个基准。
-2. 以 [AutoResearchBench](${example}) 为例，看看它如何评测查找指定论文和找全相关论文这两种能力。
-3. 查看[原论文表 2](https://arxiv.org/html/2604.25256v1) 中的 ReAct 结果。发布时，Deep Research 的最高准确率为 9.39%，Wide Research 的最高集合交并比（IoU）为 9.31%。
-
-## 如何挑选基准
-
-- [按发布时间浏览](${timelineFile(lang)})，跟踪六个领域的新基准。
-- [按评测方式和环境筛选](${facetFile(lang)})，判断能否在自己的环境中复现。
-- [对照模型与基准](${modelMatrixFile(lang)})，找出在同一基准上有结果的候选基线。
-- [查看方法图谱](${adoptionFile(lang)})，了解哪些方法已在多个基准上接受评测。` : `## Quick start · No installation required
-
-1. Open the [Frontier list](${frontierFile(lang)}) to see ${frontierCount} benchmarks below 50% saturation.
-2. Try [AutoResearchBench](${example}). It tests whether an agent can find a specific paper or retrieve a complete set of relevant papers.
-3. Check the ReAct results in [Table 2 of the paper](https://arxiv.org/html/2604.25256v1). At release, the best scores were 9.39% accuracy on Deep Research and 9.31% set overlap (IoU) on Wide Research.
-
-## Choose a benchmark
-
-- [Browse by release date](${timelineFile(lang)}) to spot new benchmarks across six domains.
-- [Filter by evaluator and environment](${facetFile(lang)}) to check what you can reproduce.
-- [Compare model coverage](${modelMatrixFile(lang)}) to find baselines tested on the same benchmark.
-- [Trace methods across benchmarks](${adoptionFile(lang)}) to see where each approach has been evaluated.`;
-
   return `${anchor('top')}
 
 <div align="center">
@@ -399,8 +397,6 @@ ${exportBadge}
 </div>
 
 ${zh?'**Agent Benchmark Radar** 帮你挑选仍有提升空间的 Agent 评测基准，并核对已有结果的指标、实验设置和原始出处。':'**Agent Benchmark Radar** helps you find agent benchmarks with room for improvement and check the metrics, experimental setup, and sources behind reported scores.'}
-
-${guide}
 
 ${viewSwitcher(lang,'saturation','')}`;
 }

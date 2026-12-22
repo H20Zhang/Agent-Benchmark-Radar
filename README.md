@@ -21,22 +21,19 @@
 
 **Agent Benchmark Radar** helps you find agent benchmarks with room for improvement and check the metrics, experimental setup, and sources behind reported scores.
 
-## Quick start · No installation required
+## Explore Benchmarks
 
-1. Open the [Frontier list](views/frontier.md) to see 114 benchmarks below 50% saturation.
-2. Try [AutoResearchBench](benchmarks/autoresearchbench.en.md). It tests whether an agent can find a specific paper or retrieve a complete set of relevant papers.
-3. Check the ReAct results in [Table 2 of the paper](https://arxiv.org/html/2604.25256v1). At release, the best scores were 9.39% accuracy on Deep Research and 9.31% set overlap (IoU) on Wide Research.
+| I want to… | Start here |
+|---|---|
+| Find tasks with room for improvement | [Frontier (114 below 50% saturation)](views/frontier.md) |
+| See what’s new | [Release timeline](library/timeline.en.md) |
+| Find public code, datasets, and automated evaluation | [Executable benchmarks (103)](library/by-facet.en.md#open-executable-ready) |
+| Compare model families on the same benchmark | [Model × Benchmark](matrix/model-x-benchmark.md) |
+| Identify gaps in what benchmarks measure | [Research opportunities](docs/opportunities.en.md#open-opportunities) |
 
-## Choose a benchmark
+**Browse by domain** · [🟣 Memory (83)](#registry-memory) · [🟢 RAG (79)](#registry-rag) · [🟠 Data (70)](#registry-data) · [🔵 Coding (52)](#registry-coding) · [🩷 GUI (49)](#registry-gui) · [🟡 Tool (58)](#registry-tool)
 
-- [Browse by release date](library/timeline.en.md) to spot new benchmarks across six domains.
-- [Filter by evaluator and environment](library/by-facet.en.md) to check what you can reproduce.
-- [Compare model coverage](matrix/model-x-benchmark.md) to find baselines tested on the same benchmark.
-- [Trace methods across benchmarks](matrix/method-adoption.md) to see where each approach has been evaluated.
-
-| 🎯 Views | 🧩 Matrices & Web | 🧭 6 Domains |
-|---|---|---|
-| **🎯 By Saturation** · [🔥 Frontier <50% (114)](views/frontier.md) · [📅 By Time (391)](library/timeline.en.md) · [📈 Most Tested](views/most-tested.md) · [⚙️ Executable (103)](library/by-facet.en.md) | [🧩 Model × Benchmark](matrix/model-x-benchmark.md) · [🔬 Method Adoption](matrix/method-adoption.md) · [🔭 Opportunities](docs/opportunities.en.md) · [🌐 Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) | [🟣 Memory (83)](#registry-memory) · [🟢 RAG (79)](#registry-rag) · [🟠 Data (70)](#registry-data) · [🔵 Coding (52)](#registry-coding) · [🩷 GUI (49)](#registry-gui) · [🟡 Tool (58)](#registry-tool) |
+[Most tested](views/most-tested.md) · [Method adoption](matrix/method-adoption.md)
 
 <!-- ONBOARDING:END -->
 
