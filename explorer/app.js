@@ -22,9 +22,8 @@ const AREA_COLOR_VAR = {
 const STAGES = ['foundation', 'transition', 'frontier', 'precursor'];
 const EVALUATORS = ['executable', 'deterministic', 'llm-judge', 'human'];
 const SATURATION_TIERS = ['frontier', 'climbing', 'saturated', 'unbounded'];
-const SATURATION_TIER_RANK = { frontier: 0, climbing: 1, saturated: 2, unbounded: 3 };
 const OVERVIEW_SORT_OPTIONS = [
-  'tier-asc',
+  'name-asc', 'name-desc',
   'sat-asc',
   'sat-desc',
   'date-desc',
@@ -138,18 +137,19 @@ const I18N = {
         `Frontier (<50%): ${f} · Climbing (50–80%): ${c} · Saturated (≥80%): ${s} · Unbounded: ${u}`,
     },
     sortOptions: {
-      'tier-asc': 'Saturation Tier (Frontier → Saturated)',
-      'sat-asc': 'Saturation % (Low → High)',
-      'sat-desc': 'Saturation % (High → Low)',
-      'date-desc': 'Release Date (Newest)',
-      'date-asc': 'Release Date (Oldest)',
-      'tested-desc': 'Tested Count',
-      'tested-asc': 'Tested Count (Low → High)',
-      'citations-desc': 'Citations',
-      'citations-asc': 'Citations (Low → High)',
+      'name-asc': 'Name A–Z',
+      'name-desc': 'Name Z–A',
+      'sat-asc': 'Saturation ↑',
+      'sat-desc': 'Saturation ↓',
+      'date-desc': 'Newest first',
+      'date-asc': 'Oldest first',
+      'tested-desc': 'Results ↓',
+      'tested-asc': 'Results ↑',
+      'citations-desc': 'Citations ↓',
+      'citations-asc': 'Citations ↑',
     },
     common: {
-      resetFilters: 'Reset filters',
+      resetFilters: 'Reset',
       all: 'All',
       openWeights: 'Open',
       closedWeights: 'Proprietary',
@@ -163,11 +163,11 @@ const I18N = {
       entriesCount: (n) => `${n} entr${n === 1 ? 'y' : 'ies'}`,
       methodsCount: (n) => `${n} method${n === 1 ? '' : 's'}`,
       modelsCount: (n) => `${n} model${n === 1 ? '' : 's'}`,
-      showingOf: (a, b) => `Showing ${a} of ${b} benchmarks`,
+      showingOf: (a, b) => `${a} / ${b}`,
       copied: 'Copied!',
     },
     overview: {
-      searchPlaceholder: 'Search benchmark, capability, model, or method...',
+      searchPlaceholder: 'Search benchmarks, tasks, models…',
       emptyTitle: 'No benchmarks match your filters',
       emptyBody: 'Try clearing a filter pill or broadening your search query.',
     },
@@ -175,7 +175,7 @@ const I18N = {
       benchmark: 'Benchmark',
       stage: 'Stage',
       summary: 'What it measures',
-      artifacts: 'Artifacts',
+      artifacts: 'Links',
       date: 'Date',
       citations: 'Citations',
       methods: 'Methods',
@@ -190,7 +190,6 @@ const I18N = {
       data: 'Data',
       leaderboard: 'Board',
       project: 'Project',
-      note: 'Note',
       rawJson: 'Results JSON',
     },
     matrix: {
@@ -201,7 +200,7 @@ const I18N = {
       allModels: 'All Models',
       openWeights: 'Open-Weights Only',
       filterRows: 'Filter rows...',
-      caveat: "Each cell reports the best recorded score on that benchmark's primary track and native metric. Click any cell for exact model, method, split, date, and source paper. Scores are not averaged across incompatible metrics.",
+      caveat: 'Compare models within a row. Select a score for the method and source.',
       heatLow: 'Lower',
       heatHigh: 'Higher (%)',
       summary: (rows, cols, filled) => `${rows} benchmarks × ${cols} model groups · ${filled} recorded SOTA cells`,
@@ -295,13 +294,10 @@ const I18N = {
       emptyTitle: 'No benchmarks in this window',
       emptyBody: 'Expand the time window or switch domain filters.',
       clearMonth: 'Clear month',
-      readingNote: 'Reading Note',
       bestLabel: 'Best',
     },
     inspector: {
       copyLink: 'Copy Link',
-      readNoteEn: 'Reading Note (EN)',
-      readNoteZh: 'Reading Note (中文)',
       overviewSection: 'Overview & Evaluation Coordinates',
       scale: 'Scale & Denominators',
       capabilities: 'Capabilities',
@@ -312,7 +308,6 @@ const I18N = {
       scoresSection: 'Primary Track Scores',
       openInVisualizer: 'Open in Full Visualizer',
       noScoresTitle: 'No structured leaderboard snapshot yet',
-      noScoresBody: 'Consult the bilingual reading note for paper-table evidence, experimental setup, and caveats.',
       citations: 'Citations',
       releaseProvenance: {
         first_public_at: 'Verified first public release',
@@ -322,7 +317,6 @@ const I18N = {
       },
     },
     footer: {
-      note: 'Zero-build static evaluation explorer · Evidence-first, never fabricated.',
     },
     errors: {
       fileProtocolTitle: 'Local HTTP server required to load JSON data',
@@ -425,18 +419,19 @@ const I18N = {
         `前沿未解 (<50%): ${f} · 活跃攻坚 (50–80%): ${c} · 近饱和 (≥80%): ${s} · 无界/纯协议: ${u}`,
     },
     sortOptions: {
-      'tier-asc': '饱和度分层（前沿 → 近饱和）',
-      'sat-asc': '饱和度 %（低 → 高）',
-      'sat-desc': '饱和度 %（高 → 低）',
-      'date-desc': '发布时间（最新优先）',
-      'date-asc': '发布时间（最早优先）',
-      'tested-desc': '已测条目数（高 → 低）',
-      'tested-asc': '已测条目数（低 → 高）',
-      'citations-desc': '引用数（高 → 低）',
-      'citations-asc': '引用数（低 → 高）',
+      'name-asc': '名称 A–Z',
+      'name-desc': '名称 Z–A',
+      'sat-asc': '饱和度 ↑',
+      'sat-desc': '饱和度 ↓',
+      'date-desc': '最新发布',
+      'date-asc': '最早发布',
+      'tested-desc': '结果数 ↓',
+      'tested-asc': '结果数 ↑',
+      'citations-desc': '引用数 ↓',
+      'citations-asc': '引用数 ↑',
     },
     common: {
-      resetFilters: '重置筛选',
+      resetFilters: '重置',
       all: '全部',
       openWeights: '开源权重',
       closedWeights: '闭源',
@@ -450,11 +445,11 @@ const I18N = {
       entriesCount: (n) => `${n} 条记录`,
       methodsCount: (n) => `${n} 个方法`,
       modelsCount: (n) => `${n} 个模型`,
-      showingOf: (a, b) => `显示 ${a} / ${b} 个基准`,
+      showingOf: (a, b) => `${a} / ${b}`,
       copied: '已复制链接',
     },
     overview: {
-      searchPlaceholder: '搜索基准名称、能力标签、模型或方法…',
+      searchPlaceholder: '搜索基准、任务、模型或方法…',
       emptyTitle: '没有符合当前筛选条件的基准',
       emptyBody: '请尝试取消部分筛选标签或放宽搜索关键词。',
     },
@@ -462,7 +457,7 @@ const I18N = {
       benchmark: '基准名称',
       stage: '阶段',
       summary: '考察内容',
-      artifacts: '开源资产',
+      artifacts: '资源',
       date: '发布时间',
       citations: '引用数',
       methods: '评测方法数',
@@ -477,7 +472,6 @@ const I18N = {
       data: '数据',
       leaderboard: '榜单',
       project: '项目',
-      note: '解读',
       rawJson: '结果 JSON',
     },
     matrix: {
@@ -488,7 +482,7 @@ const I18N = {
       allModels: '全部模型组',
       openWeights: '仅开源权重',
       filterRows: '筛选基准行…',
-      caveat: '每个单元格展示该基准主轨道原生指标下的最高已记录成绩。点击任意单元格可查看具体模型、方法、切分、日期与原始出处；不同指标与协议不可跨行简单求平均。',
+      caveat: '同一行比较模型。点击分数查看方法和出处。',
       heatLow: '较低',
       heatHigh: '较高 (%)',
       summary: (rows, cols, filled) => `${rows} 个基准 × ${cols} 个模型组 · 共 ${filled} 个已记录 SOTA 单元格`,
@@ -582,13 +576,10 @@ const I18N = {
       emptyTitle: '该时间窗口内暂无匹配基准',
       emptyBody: '请扩大时间窗口或切换领域筛选。',
       clearMonth: '清除月份筛选',
-      readingNote: '阅读笔记',
       bestLabel: '最高分',
     },
     inspector: {
       copyLink: '复制链接',
-      readNoteEn: '英文解读',
-      readNoteZh: '中文解读',
       overviewSection: '概览与评测坐标',
       scale: '规模与分母',
       capabilities: '考察能力',
@@ -599,7 +590,6 @@ const I18N = {
       scoresSection: '主轨道评测成绩',
       openInVisualizer: '在可视化器中展开',
       noScoresTitle: '暂未录入结构化榜单快照',
-      noScoresBody: '请点击上方双语阅读笔记查看原文主表、实验设定与局限边界。',
       citations: '引用数',
       releaseProvenance: {
         first_public_at: '已核验最早公开版本',
@@ -609,7 +599,6 @@ const I18N = {
       },
     },
     footer: {
-      note: '零构建静态评测浏览器 · 实证优先，绝不编造数据。',
     },
     errors: {
       fileProtocolTitle: '需要通过本地 HTTP 服务器访问以加载 JSON 数据',
@@ -646,7 +635,7 @@ const state = {
     openCodeData: false,
     hasScores: false,
     flagshipOnly: false,
-    sort: 'tier-asc',
+    sort: 'sat-asc',
   },
 
   matrix: {
@@ -739,6 +728,12 @@ function formatScoreValue(score) {
     str = score.toFixed(2);
   }
   return str.replace(/(\.\d*?[1-9])0+$/, '$1').replace(/\.0+$/, '');
+}
+
+// Some legacy splits contain serialized bilingual dictionaries.
+function splitText(track) {
+  const split = track?.split;
+  return typeof split === 'string' && !split.trim().startsWith('{') ? split : '';
 }
 
 function formatScore(score, unit = '') {
@@ -857,7 +852,7 @@ function renderSaturationBar(bm) {
 
   return `
     <div class="sat-bar-track">
-      <span class="sat-bar-tick" style="left:50%" aria-hidden="true"></span>
+  
       <span class="sat-bar-tick" style="left:80%" aria-hidden="true"></span>
       <div class="sat-bar-fill sat-${tier}" style="width:${barWidth.toFixed(1)}%"></div>
       ${launchTick}
@@ -882,10 +877,6 @@ function repoDocHref(relPath) {
     return `${GITHUB_BLOB_BASE}${relPath}`;
   }
   return `../${relPath}`;
-}
-
-function notePath(id, lang = state.lang) {
-  return repoDocHref(`benchmarks/${encodeURIComponent(id)}${lang === 'en' ? '.en' : ''}.md`);
 }
 
 function rawResultPath(id) {
@@ -1254,7 +1245,7 @@ function readFilters(params) {
   for (const key of quickOptions) f[key] = params.get(key) === '1';
   f.search = params.get('q') || '';
   document.getElementById('overview-search').value = f.search;
-  document.querySelector('.more-filters').open = f.stage !== 'all' || f.evaluator !== 'all' || quickOptions.some(k => f[k]);
+  showFilters(false);
 }
 
 function syncUrlParams() {
@@ -1326,6 +1317,19 @@ function matchesOverviewFilters(bm, { ignoreSaturation = false, ignoreDomain = f
   return true;
 }
 
+function showFilters(open) {
+  document.getElementById('overview-filters').hidden = !open;
+  document.getElementById('expand-filters').setAttribute('aria-expanded', String(open));
+}
+
+function filterSelect(id, key, options) {
+  const el = document.getElementById(id);
+  el.setAttribute('aria-label', t('filters.' + key));
+  el.innerHTML = Object.entries(options).map(([value, label]) =>
+    `<option value="${value}">${escHtml(label)}</option>`).join('');
+  el.value = state.overview[key];
+}
+
 function renderOverviewFilters() {
   const domainEl = document.getElementById('filter-domain');
   if (domainEl) {
@@ -1334,6 +1338,10 @@ function renderOverviewFilters() {
       all: domainPool.length,
       ...Object.fromEntries(AREAS.map((a) => [a, domainPool.filter((b) => b.area === a).length])),
     };
+    filterSelect('domain-select', 'domain', {
+      all: state.lang === 'zh' ? '全部领域' : 'All domains',
+      ...Object.fromEntries(AREAS.map(a => [a, domainLabel(a, true)])),
+    });
     domainEl.innerHTML = ['all', ...AREAS]
       .map((d) => {
         const isActive = state.overview.domain === d;
@@ -1345,28 +1353,9 @@ function renderOverviewFilters() {
       .join('');
   }
 
-  const satEl = document.getElementById('filter-saturation');
-  if (satEl) {
-    const satPool = state.benchmarks.filter((bm) => matchesOverviewFilters(bm, { ignoreSaturation: true }));
-    const satCounts = {
-      all: satPool.length,
-      frontier: 0,
-      climbing: 0,
-      saturated: 0,
-      unbounded: 0,
-    };
-    for (const bm of satPool) {
-      satCounts[safeSaturationTier(bm.saturationTier)] += 1;
-    }
-    satEl.innerHTML = ['all', ...SATURATION_TIERS]
-      .map((tier) => {
-        const isActive = state.overview.saturation === tier;
-        const active = isActive ? ' is-active' : '';
-        const label = tier === 'all' ? t('saturation.all') : t(`saturation.pills.${tier}`);
-        return `<button type="button" class="pill-btn sat-${tier}${active}" aria-pressed="${isActive}" data-filter-saturation="${tier}">${escHtml(label)} <span class="pill-count">${satCounts[tier]}</span></button>`;
-      })
-      .join('');
-  }
+  filterSelect('sat-select', 'saturation', state.lang === 'zh'
+    ? { all:'全部饱和度', frontier:'低于 50%', climbing:'50% 至 <80%', saturated:'80% 及以上', unbounded:'无可比数值' }
+    : { all:'All levels', frontier:'Below 50%', climbing:'50% to <80%', saturated:'80% and above', unbounded:'No comparable score' });
 
   const stageEl = document.getElementById('filter-stage');
   if (stageEl) {
@@ -1438,12 +1427,8 @@ function getFilteredOverview() {
       const exact = x => x.id === query || x.name.toLowerCase() === query;
       if (exact(a) !== exact(b)) return exact(a) ? -1 : 1;
     }
-    if (sortKey === 'tier-asc') {
-      const ra = SATURATION_TIER_RANK[safeSaturationTier(a.saturationTier)];
-      const rb = SATURATION_TIER_RANK[safeSaturationTier(b.saturationTier)];
-      if (ra !== rb) return ra - rb;
-      return cmpNullable(a.saturationPct, b.saturationPct, 1, a, b);
-    }
+    if (sortKey === 'name-asc') return a.name.localeCompare(b.name);
+    if (sortKey === 'name-desc') return b.name.localeCompare(a.name);
     if (sortKey === 'sat-asc') {
       return cmpNullable(a.saturationPct, b.saturationPct, 1, a, b);
     }
@@ -1470,59 +1455,6 @@ function getFilteredOverview() {
     }
     return tieBreak(a, b);
   });
-}
-
-function renderScoreCell(bm) {
-  const ev = bm.eval;
-  const best = ev?.best_recorded;
-  const launch = ev?.launch_baseline;
-  const track = ev?.primary_track;
-  const unit = track?.unit || '%';
-  const isLower = track?.direction === 'lower';
-  const hasBest = best && typeof best.score === 'number' && Number.isFinite(best.score);
-  const bestStr = hasBest ? formatScore(best.score, unit) : null;
-  const launchStr =
-    launch && typeof launch.score === 'number' && Number.isFinite(launch.score)
-      ? formatScore(launch.score, unit)
-      : null;
-  const bestWho = hasBest ? best.method_name || best.model_display || '' : '';
-  const hasPct = typeof bm.saturationPct === 'number' && Number.isFinite(bm.saturationPct);
-
-  const pctReadout = hasPct
-    ? `<span class="sat-pct-readout">${escHtml(formatSaturationPct(bm.saturationPct))}${isLower ? ` <span class="sat-solved-tag">${escHtml(t('saturation.solvedTag'))}</span>` : ''}</span>`
-    : `<span class="sat-pct-readout is-muted">—</span>`;
-
-  let scoreLineHtml = '';
-  if (hasBest) {
-    const launchPart = launchStr
-      ? `<span class="score-launch">${escHtml(launchStr)}</span><span class="score-arrow">→</span>`
-      : '';
-    const nativeHint = `${t('saturation.nativeLowerHint')}${track?.metric_label ? ' · ' + track.metric_label : ''}`;
-    const bestPart = isLower
-      ? `<span class="native-dir-pill" title="${escHtml(nativeHint)}">↓ ${escHtml(bestStr)}</span>`
-      : `<span class="score-best">${escHtml(bestStr)}</span>`;
-    scoreLineHtml = `<div class="score-range-nums"><span class="score-range-left">${launchPart}${bestPart}</span></div>`;
-  } else {
-    scoreLineHtml = `<div class="score-range-nums"><span class="num-muted">${escHtml(t('saturation.noScore'))}</span></div>`;
-  }
-
-  const titleParts = [
-    t(`saturation.pills.${safeSaturationTier(bm.saturationTier)}`),
-    track?.metric_label || '',
-    bestWho,
-  ].filter(Boolean);
-
-  return `
-    <div class="score-range-cell" title="${escHtml(titleParts.join(' · '))}">
-      <div class="sat-cell-head">
-        ${renderSaturationBadge(bm.saturationTier, true)}
-        ${pctReadout}
-      </div>
-      ${renderSaturationBar(bm)}
-      ${scoreLineHtml}
-      ${bestWho ? `<span class="score-best-sub">${escHtml(bestWho)}</span>` : ''}
-    </div>
-  `;
 }
 
 // Keep the shortlist independent of searches and filters. Only IDs stay on this device.
@@ -1573,23 +1505,35 @@ function togglePick(id) {
     else dialog.close();
   }
 }
+function clearPicks() {
+  picked.clear();
+  try { localStorage.removeItem('abr-picks'); } catch { /* session only */ }
+  for (const button of document.querySelectorAll('[data-pick]')) {
+    const bm = state.byId.get(button.dataset.pick);
+    if (bm) setPickButton(button, bm);
+  }
+  updateComparison();
+  document.getElementById('comparison').close();
+}
 function renderComparison() {
   const zh = state.lang === 'zh';
   const records = [...picked].map(id => state.byId.get(id)).filter(Boolean);
   const title = zh ? '基准对比' : 'Compare benchmarks';
   document.getElementById('comparison-title').textContent = title + ' (' + records.length + ')';
   document.getElementById('compare-close').setAttribute('aria-label', zh ? '关闭' : 'Close');
+  document.getElementById('clear-picks').textContent = zh ? '清空' : 'Clear all';
   const fields = [
     [zh ? '领域' : 'Domain', b => escHtml(domainLabel(b.area, true))],
     [zh ? '任务' : 'Task', b => escHtml((zh && b.zhSummary) || b.summary || '—')],
     [zh ? '评测方式' : 'Evaluator', b => b.evaluators.map(k => escHtml(state.facetLabels.get(k)?.[state.lang] || k)).join(', ')],
-    [zh ? '规模' : 'Scale', b => escHtml(b.scale || '')],
+    [zh ? '发布日期' : 'Released', b => escHtml(b.release.date + (b.release.isLegacy ? '†' : ''))],
+    [zh ? '饱和度' : 'Saturation', b => Number.isFinite(b.saturationPct) ? formatSaturationPct(b.saturationPct) : '—'],
     [zh ? '主指标' : 'Metric', b => escHtml(b.eval?.primary_track?.metric_label || '')],
-    [zh ? '收录最高表现' : 'Best recorded', b => {
+    [zh ? '最佳记录' : 'Best recorded', b => {
       const track = b.eval?.primary_track, best = b.eval?.best_recorded;
       if (!Number.isFinite(best?.score)) return '—';
       return escHtml(formatScore(best.score, track?.unit || '')) + (track?.direction === 'lower' ? ' ↓' : '') +
-        '<br>' + escHtml(best.method_name || best.model_display || '');
+        '<br>' + escHtml([best.method_name, best.model_display].filter(Boolean).join(' · '));
     }],
     [zh ? '资源' : 'Sources', b => extractArtifacts(b).map(a =>
       `<a href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escHtml(t('artifacts.'+a.kind))}</a>`).join(' · ')],
@@ -1599,17 +1543,19 @@ function renderComparison() {
   const rows = fields.map(([label, value]) =>
     `<tr><th scope="row">${label}</th>${records.map(b => '<td>' + (value(b) || '—') + '</td>').join('')}</tr>`);
   document.getElementById('comparison-content').innerHTML = `
-    <p>${zh ? '各列使用各自的评测协议和指标，分数不能直接横比。' : 'Scores use different metrics and protocols. Compare tasks and evaluation setups first.'}</p>
+    <p>${zh ? '不同指标的分数不能直接比较。' : 'Scores with different metrics aren’t directly comparable.'}</p>
     <div class="compare-scroll"><table><thead><tr><th></th>${columns.join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
 
 function renderOverviewTable() {
   syncUrlParams();
   updateComparison();
-  const extra = document.querySelector('.more-filters summary');
+  const extra = document.querySelector('#expand-filters span');
+  document.getElementById('inspector-close').setAttribute('aria-label',state.lang==='zh'?'关闭':'Close');
   const f = state.overview;
   const count = Number(f.stage !== 'all') + Number(f.evaluator !== 'all') + quickOptions.filter(k => f[k]).length;
-  extra.textContent = t('filters.more') + (count ? ' (' + count + ')' : '');
+  extra.parentElement.classList.toggle('has-options', count > 0);
+  extra.textContent = (state.lang === 'zh' ? '筛选' : 'Filters') + (count ? ' (' + count + ')' : '');
   renderOverviewFilters();
   const rows = getFilteredOverview();
 
@@ -1638,17 +1584,13 @@ function renderOverviewTable() {
     const ind = btn.querySelector('.sort-ind');
     if (!ind) return;
     const cur = state.overview.sort;
-    if (key === 'saturation' && (cur === 'tier-asc' || cur === 'sat-asc' || cur === 'sat-desc')) {
-      ind.textContent = cur === 'sat-desc' ? '▼' : '▲';
-    } else if (key === 'date' && (cur === 'date-desc' || cur === 'date-asc')) {
-      ind.textContent = cur === 'date-asc' ? '▲' : '▼';
-    } else if (key === 'citations' && (cur === 'citations-desc' || cur === 'citations-asc')) {
-      ind.textContent = cur === 'citations-asc' ? '▲' : '▼';
-    } else if (key === 'tested' && (cur === 'tested-desc' || cur === 'tested-asc')) {
-      ind.textContent = cur === 'tested-asc' ? '▲' : '▼';
-    } else {
-      ind.textContent = '';
-    }
+    const field = key === 'saturation' ? 'sat' : key;
+    const active = cur.startsWith(field + '-');
+    const asc = cur.endsWith('-asc');
+    ind.textContent = active ? (asc ? '↑' : '↓') : '↕';
+    const th = btn.closest('th');
+    if (active) th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+    else th.removeAttribute('aria-sort');
   });
 
   const tbody = document.getElementById('overview-tbody');
@@ -1666,6 +1608,8 @@ function renderOverviewTable() {
   tbody.innerHTML = rows
     .map((bm) => {
       const sum = state.lang === 'zh' ? bm.zhSummary || bm.summary : bm.summary;
+      const links = extractArtifacts(bm).filter(a => ['paper','repo','code','data','leaderboard'].includes(a.kind)).slice(0,2)
+        .map(a => `<a data-stop-row="true" href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escHtml(t('artifacts.' + a.kind))}</a>`).join(' ');
       const dateDisplay = bm.release.date + (bm.release.isLegacy ? '†' : '');
       const testedTitle = bm.testedCount
         ? `${t('common.entriesCount', bm.testedCount)} · ${t('common.methodsCount', bm.methodCount)}`
@@ -1694,9 +1638,10 @@ function renderOverviewTable() {
             <span class="num-cell${bm.testedCount ? '' : ' num-muted'}"${testedTitle ? ` title="${escHtml(testedTitle)}"` : ''}>${bm.testedCount ? escHtml(formatNum(bm.testedCount)) : '—'}</span>
           </td>
           <td class="col-score">
-            ${renderSaturationBar(bm)}
-            <span class="num-cell">${Number.isFinite(bm.saturationPct) ? escHtml(formatSaturationPct(bm.saturationPct)) : '—'}</span>
+            <div class="sat-inline">${renderSaturationBar(bm)}
+            <span class="num-cell">${Number.isFinite(bm.saturationPct) ? escHtml(formatSaturationPct(bm.saturationPct)) : '—'}</span></div>
           </td>
+          <td class="col-links">${links || '—'}</td>
         </tr>
       `;
     })
@@ -1710,6 +1655,10 @@ function renderMatrixView() {
   // Domain pills
   const domainEl = document.getElementById('matrix-domain-pills');
   if (domainEl) {
+    filterSelect('domain-select', 'domain', {
+      all: state.lang === 'zh' ? '全部领域' : 'All domains',
+      ...Object.fromEntries(AREAS.map(a => [a, domainLabel(a, true)])),
+    });
     domainEl.innerHTML = ['all', ...AREAS]
       .map((d) => {
         const active = state.matrix.domain === d ? ' is-active' : '';
@@ -1996,6 +1945,10 @@ function renderVisualizerView() {
   // Domain pills
   const domainEl = document.getElementById('viz-domain-pills');
   if (domainEl) {
+    filterSelect('domain-select', 'domain', {
+      all: state.lang === 'zh' ? '全部领域' : 'All domains',
+      ...Object.fromEntries(AREAS.map(a => [a, domainLabel(a, true)])),
+    });
     domainEl.innerHTML = ['all', ...AREAS]
       .map((d) => {
         const active = state.viz.domain === d ? ' is-active' : '';
@@ -2298,7 +2251,7 @@ function renderBenchmarkCanvas(container, bm) {
           ? `
         <div class="track-meta-strip">
           <div class="track-meta-item"><span class="track-meta-label">${escHtml(t('viz.trackLabel'))}:</span><span class="track-meta-val">${escHtml(trackLabel)}</span></div>
-          ${track.split ? `<div class="track-meta-item"><span class="track-meta-label">${escHtml(t('viz.splitLabel'))}:</span><span class="track-meta-val">${escHtml(track.split)}</span></div>` : ''}
+          ${splitText(track) ? `<div class="track-meta-item"><span class="track-meta-label">${escHtml(t('viz.splitLabel'))}:</span><span class="track-meta-val">${escHtml(splitText(track))}</span></div>` : ''}
           <div class="track-meta-item"><span class="track-meta-label">${escHtml(t('viz.metricLabel'))}:</span><span class="track-meta-val mono">${escHtml(track.metric_label || unit)} (${escHtml(unit)})</span></div>
           <div class="track-meta-item"><span class="track-meta-label">${escHtml(t('viz.directionLabel'))}:</span><span class="track-meta-val">${direction === 'lower' ? '↓ ' + escHtml(t('common.lowerBetter')) : '↑ ' + escHtml(t('common.higherBetter'))}</span></div>
           ${ev?.verified_at ? `<div class="track-meta-item"><span class="track-meta-label">${escHtml(t('viz.verifiedLabel'))}:</span><span class="track-meta-val mono">${escHtml(ev.verified_at)}</span></div>` : ''}
@@ -2308,28 +2261,6 @@ function renderBenchmarkCanvas(container, bm) {
       }
 
       ${renderScoreBarChartSvg(bm, false)}
-    </div>
-
-    <div class="canvas-card">
-      <h3 class="section-title" style="margin-bottom:10px;">${escHtml(t('viz.comparabilityTitle'))}</h3>
-      <div class="comparability-grid">
-        <div class="evidence-box">
-          <h4 class="evidence-box-title">${escHtml(t('viz.measurementStrength'))}</h4>
-          <p>${escHtml(bm.measurement_strength || '—')}</p>
-        </div>
-        <div class="evidence-box">
-          <h4 class="evidence-box-title">${escHtml(t('viz.coverageGap'))}</h4>
-          <p>${escHtml(bm.coverage_gap || '—')}</p>
-        </div>
-      </div>
-      ${
-        Array.isArray(bm.confounders) && bm.confounders.length > 0
-          ? `<div style="margin-top:12px;">
-               <div class="evidence-box-title">${escHtml(t('viz.confounders'))}</div>
-               <div class="confounder-list">${bm.confounders.map((c) => `<span class="confounder-chip">${escHtml(c)}</span>`).join('')}</div>
-             </div>`
-          : ''
-      }
     </div>
 
     <div class="table-card">
@@ -2514,6 +2445,10 @@ function renderLatestView() {
   // Domain pills
   const domainEl = document.getElementById('latest-domain-pills');
   if (domainEl) {
+    filterSelect('domain-select', 'domain', {
+      all: state.lang === 'zh' ? '全部领域' : 'All domains',
+      ...Object.fromEntries(AREAS.map(a => [a, domainLabel(a, true)])),
+    });
     domainEl.innerHTML = ['all', ...AREAS]
       .map((d) => {
         const active = state.latest.domain === d ? ' is-active' : '';
@@ -2689,7 +2624,7 @@ function renderLatestView() {
           </div>
           <div class="bm-card-footer">
             <div class="artifact-chips">${artLinks}</div>
-            <a class="art-chip" href="${escHtml(notePath(bm.id))}" target="_blank" rel="noopener noreferrer">${escHtml(t('latest.readingNote'))} ↗</a>
+            <button type="button" class="pick" data-pick="${escHtml(bm.id)}" ${pickAttributes(bm)}></button>
           </div>
         </article>
       `;
@@ -2841,148 +2776,41 @@ function renderInspector(id) {
 
   document.getElementById('inspector-pick').dataset.pick = id;
   updateComparison();
-  headerMeta.innerHTML = `
-    <span class="domain-badge ${bm.area}"><span class="domain-dot ${bm.area}"></span>${escHtml(domainLabel(bm.area))}</span>
-    <span class="stage-badge ${escHtml(bm.evolution_role || 'frontier')}">${escHtml(stageLabel(bm.evolution_role))}</span>
-    ${renderSaturationBadge(bm.saturationTier, true)}
-    ${bm.isFlagship ? `<span class="stage-badge">${escHtml(t('common.flagship'))} ★</span>` : ''}
-  `;
-
-  const mainSummary = state.lang === 'zh' ? bm.zhSummary || bm.summary : bm.summary;
-  const dateDisplay = bm.release.date + (bm.release.isLegacy ? '†' : '');
-  const provText = t(`inspector.releaseProvenance.${bm.release.field}`);
-
-  const arts = extractArtifacts(bm);
-  const artButtons = arts
-    .map(
-      (a) =>
-        `<a class="inspector-link-btn" href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escHtml(t(`artifacts.${a.kind}`))} ↗</a>`
-    )
-    .join('');
-
-  // Facets localized via taxonomy.json
-  const facetChips = [];
-  if (bm.facet_assignments && typeof bm.facet_assignments === 'object') {
-    for (const ids of Object.values(bm.facet_assignments)) {
-      if (!Array.isArray(ids)) continue;
-      for (const optId of ids) {
-        const lbl = state.facetLabels.get(optId)?.[state.lang] || optId;
-        facetChips.push(`<span class="tag-chip">${escHtml(lbl)}</span>`);
-      }
-    }
-  }
-
-  const citeUrl = safeUrl(bm.citations?.url);
-  const citePart =
-    bm.citationCount != null
-      ? citeUrl
-        ? `<a href="${escHtml(citeUrl)}" target="_blank" rel="noopener noreferrer" class="mono">${escHtml(t('inspector.citations'))}: <strong>${escHtml(formatNum(bm.citationCount))}</strong> ↗</a>`
-        : `<span class="mono">${escHtml(t('inspector.citations'))}: <strong>${escHtml(formatNum(bm.citationCount))}</strong></span>`
-      : '';
-
-  const scoresSectionHtml = bm.hasResults
-    ? `
-      <div class="inspector-section">
-        <div class="inspector-section-head">
-          <h3 class="inspector-section-title">${escHtml(t('inspector.scoresSection'))}</h3>
-          <button type="button" class="btn-ghost btn-sm" data-jump-viz-bm="${escHtml(bm.id)}">${escHtml(t('inspector.openInVisualizer'))} →</button>
-        </div>
-        <div class="evidence-box" style="padding:14px;">
-          ${renderScoreBarChartSvg(bm, true)}
-        </div>
-      </div>
-    `
-    : `
-      <div class="inspector-section">
-        <h3 class="inspector-section-title">${escHtml(t('inspector.scoresSection'))}</h3>
-        <div class="evidence-box">
-          <strong>${escHtml(t('inspector.noScoresTitle'))}</strong>
-          <p style="margin-top:4px;">${escHtml(t('inspector.noScoresBody'))}</p>
-        </div>
-      </div>
-    `;
-
+  const zh = state.lang === 'zh';
+  const track = bm.eval?.primary_track;
+  const lower = track?.direction === 'lower';
+  const rows = (track?.entries || []).filter(e => Number.isFinite(e.score))
+    .sort((a,b) => lower ? a.score - b.score : b.score - a.score);
+  const links = extractArtifacts(bm).map(a =>
+    `<a class="inspector-link-btn" href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escHtml(t('artifacts.' + a.kind))} ↗</a>`
+  ).join('');
+  headerMeta.innerHTML = `<span class="domain-dot ${bm.area}"></span>
+    <strong>${escHtml(domainLabel(bm.area,true))}</strong>`;
+  const resultRows = rows.map(e => {
+    const source = safeUrl(e.source);
+    const score = escHtml(formatScore(e.score, track.unit || ''));
+    const method = e.method_name || e.id || '—';
+    const model = e.model_display && !method.toLowerCase().includes(e.model_display.toLowerCase()) ? e.model_display : '';
+    return `<tr><td>${escHtml(method)}${model ? '<small>' + escHtml(model) + '</small>' : ''}</td>
+      <td>${escHtml(e.date || '—')}</td>
+      <td>${source ? `<a href="${escHtml(source)}" target="_blank" rel="noopener noreferrer">${score} ↗</a>` : score}</td></tr>`;
+  }).join('');
+  const metric = track?.metric_label;
+  const date = bm.release.date + (bm.release.isLegacy ? '†' : '');
   body.innerHTML = `
     <div>
       <h2 class="inspector-title" id="inspector-title">${escHtml(bm.name)}</h2>
-      <div class="inspector-meta-line">
-        <span class="mono">${escHtml(dateDisplay)}</span>
-        <span>·</span>
-        <span>${escHtml(provText)}</span>
-        ${citePart ? `<span>·</span>${citePart}` : ''}
+      <div class="inspector-meta-line">${escHtml(date)} · ${escHtml(t('inspector.releaseProvenance.'+bm.release.field))}
+        ${Number.isFinite(bm.saturationPct) ? ' · ' + escHtml(t('filters.saturation')) + ' ' + formatSaturationPct(bm.saturationPct) : ''}
       </div>
     </div>
-
-    <div>
-      <p class="inspector-summary">${escHtml(mainSummary)}</p>
-    </div>
-
-    <div class="inspector-links">
-      <a class="inspector-link-btn is-primary" href="${escHtml(notePath(bm.id, state.lang))}" target="_blank" rel="noopener noreferrer">${escHtml(state.lang === 'zh' ? t('inspector.readNoteZh') : t('inspector.readNoteEn'))} ↗</a>
-      ${bm.hasResults ? `<a class="inspector-link-btn" href="${escHtml(rawResultPath(bm.id))}" target="_blank" rel="noopener noreferrer">${escHtml(t('artifacts.rawJson'))} ↗</a>` : ''}
-      ${artButtons}
-    </div>
-
-    <div class="inspector-sat-strip">
-      ${renderScoreCell(bm)}
-    </div>
-
-    ${scoresSectionHtml}
-
-    <details class="protocol-details">
-      <summary>${state.lang === 'zh' ? '评测设置与局限' : 'Evaluation setup and limitations'}</summary>
-    <div class="inspector-section">
-      <div class="spec-grid">
-        <div class="spec-card span-2">
-          <div class="spec-label">${escHtml(t('inspector.scale'))}</div>
-          <div class="spec-value">${escHtml(bm.scale || '—')}</div>
-        </div>
-        <div class="spec-card">
-          <div class="spec-label">${escHtml(t('inspector.capabilities'))}</div>
-          <div class="chip-list">${(bm.capabilities || []).map((c) => `<span class="tag-chip mono">${escHtml(c)}</span>`).join('') || '—'}</div>
-        </div>
-        <div class="spec-card">
-          <div class="spec-label">${escHtml(t('inspector.environment'))}</div>
-          <div class="chip-list">${(bm.environment || []).map((c) => `<span class="tag-chip mono">${escHtml(c)}</span>`).join('') || '—'}</div>
-        </div>
-        <div class="spec-card span-2">
-          <div class="spec-label">${escHtml(t('inspector.protocol'))}</div>
-          <div class="chip-list">${(bm.protocol || []).map((c) => `<span class="tag-chip mono">${escHtml(c)}</span>`).join('') || '—'}</div>
-        </div>
-        ${
-          facetChips.length > 0
-            ? `<div class="spec-card span-2">
-                 <div class="spec-label">${escHtml(t('inspector.facets'))}</div>
-                 <div class="chip-list">${facetChips.join('')}</div>
-               </div>`
-            : ''
-        }
-      </div>
-    </div>
-
-    <div class="inspector-section">
-      <h3 class="inspector-section-title">${escHtml(t('inspector.evidenceSection'))}</h3>
-      <div class="comparability-grid">
-        <div class="evidence-box">
-          <h4 class="evidence-box-title">${escHtml(t('viz.measurementStrength'))}</h4>
-          <p>${escHtml(bm.measurement_strength || '—')}</p>
-        </div>
-        <div class="evidence-box">
-          <h4 class="evidence-box-title">${escHtml(t('viz.coverageGap'))}</h4>
-          <p>${escHtml(bm.coverage_gap || '—')}</p>
-        </div>
-      </div>
-      ${
-        Array.isArray(bm.confounders) && bm.confounders.length > 0
-          ? `<div class="evidence-box">
-               <h4 class="evidence-box-title">${escHtml(t('viz.confounders'))}</h4>
-               <div class="confounder-list">${bm.confounders.map((c) => `<span class="confounder-chip">${escHtml(c)}</span>`).join('')}</div>
-             </div>`
-          : ''
-      }
-    </div>
-
-    </details>
+    <p class="inspector-summary">${escHtml((zh && bm.zhSummary) || bm.summary || '')}</p>
+    ${links ? '<div class="inspector-links">' + links + '</div>' : ''}
+    ${rows.length ? `<section class="source-results">
+      <h3>${escHtml(metric || t('inspector.scoresSection'))} · ${escHtml(t(lower ? 'common.lowerBetter' : 'common.higherBetter'))}</h3>
+      <table><thead><tr><th>${zh?'方法 / 模型':'Method / model'}</th><th>${zh?'日期':'Date'}</th><th>${zh?'分数':'Score'}</th></tr></thead>
+      <tbody>${resultRows}</tbody></table></section>` :
+      `<p class="section-sub">${escHtml(t('inspector.noScoresTitle'))}</p>`}
   `;
 }
 
@@ -3052,7 +2880,7 @@ function renderCellModal(data) {
       <div class="kv-v">${escHtml(trackLabel)}</div>
 
       <div class="kv-k">${escHtml(t('matrix.cellSplit'))}</div>
-      <div class="kv-v">${escHtml(track?.split || '—')}</div>
+      <div class="kv-v">${escHtml(splitText(track) || '—')}</div>
 
       <div class="kv-k">${escHtml(t('matrix.cellDate'))}</div>
       <div class="kv-v mono">${escHtml(cell.date || bm.eval?.verified_at || '—')}</div>
@@ -3193,6 +3021,7 @@ function hideTooltip() {
    Event Wiring
    ========================================================================== */
 function bindEvents() {
+  document.getElementById('clear-picks').addEventListener('click', clearPicks);
   document.getElementById('compare-open').addEventListener('click', () => {
     renderComparison();
     document.getElementById('comparison').showModal();
@@ -3257,6 +3086,7 @@ function bindEvents() {
   document.getElementById('overview-reset')?.addEventListener('click', () => {
     state.overview.search = '';
     state.overview.sort = defaults.sort;
+    showFilters(false);
     state.overview.domain = 'all';
     state.overview.saturation = 'all';
     state.overview.stage = 'all';
@@ -3276,7 +3106,16 @@ function bindEvents() {
     }
   });
 
-  document.getElementById('overview-filters')?.addEventListener('click', (e) => {
+  document.getElementById('expand-filters').addEventListener('click', () => {
+    showFilters(document.getElementById('overview-filters').hidden);
+  });
+  for (const [id, key] of [['domain-select', 'domain'], ['sat-select', 'saturation']]) {
+    document.getElementById(id).addEventListener('change', event => {
+      state.overview[key] = event.target.value;
+      renderOverviewTable();
+    });
+  }
+  document.getElementById('panel-overview').addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
     if (btn.dataset.filterDomain) {
@@ -3303,17 +3142,10 @@ function bindEvents() {
     if (!btn?.dataset.sort) return;
     const col = btn.dataset.sort;
     const cur = state.overview.sort;
-    if (col === 'saturation') {
-      if (cur === 'tier-asc') state.overview.sort = 'sat-asc';
-      else if (cur === 'sat-asc') state.overview.sort = 'sat-desc';
-      else state.overview.sort = 'tier-asc';
-    } else if (col === 'date') {
-      state.overview.sort = cur === 'date-desc' ? 'date-asc' : 'date-desc';
-    } else if (col === 'citations') {
-      state.overview.sort = cur === 'citations-desc' ? 'citations-asc' : 'citations-desc';
-    } else if (col === 'tested') {
-      state.overview.sort = cur === 'tested-desc' ? 'tested-asc' : 'tested-desc';
-    }
+    const field = col === 'saturation' ? 'sat' : col;
+    const first = field === 'name' || field === 'sat' ? 'asc' : 'desc';
+    const next = cur === field + '-asc' ? 'desc' : cur === field + '-desc' ? 'asc' : first;
+    state.overview.sort = field + '-' + next;
     renderOverviewTable();
   });
 

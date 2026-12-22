@@ -18,7 +18,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=directory-2" />
+  <link rel="stylesheet" href="./style.css?v=tables-3" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -43,39 +43,7 @@
         </a>
       </div>
 
-      <div class="topbar-actions">
-        <a class="nav-ext-link" id="readme-link" href="../README.md" target="_blank" rel="noopener noreferrer">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2.5 3.5A1.5 1.5 0 0 1 4 2h8.5v11.5H4a1.5 1.5 0 0 0-1.5 1V3.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
-            <path d="M2.5 13a1.5 1.5 0 0 1 1.5-1.5h8.5" stroke="currentColor" stroke-width="1.35" />
-            <path d="M5.5 5.5h4.5M5.5 8h3.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
-          </svg>
-          <span data-i18n="topbar.readme">GitHub</span>
-        </a>
-
-        <div class="lang-switch" role="group" aria-label="Language switch">
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-        </div>
-
-        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
-          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
-            <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main-content" class="main-wrap">
-    <!-- Primary Tab Navigation -->
-    <div class="tabs-bar-wrap">
-      <div class="container">
-        <nav class="tabs-bar" role="tablist" aria-label="Explorer views" id="primary-tabs">
+<nav class="tabs-bar" role="tablist" aria-label="Explorer views" id="primary-tabs">
           <button type="button" class="tab-btn is-active" role="tab" id="tab-overview" data-tab="overview" aria-selected="true" aria-controls="panel-overview">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <rect x="2" y="2.5" width="12" height="11" rx="1.8" stroke="currentColor" stroke-width="1.35" />
@@ -114,8 +82,36 @@
             <span class="tab-count" id="tab-count-latest">—</span>
           </button>
         </nav>
+      <div class="topbar-actions">
+        <a class="nav-ext-link" id="readme-link" aria-label="GitHub" href="../README.md" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.5 3.5A1.5 1.5 0 0 1 4 2h8.5v11.5H4a1.5 1.5 0 0 0-1.5 1V3.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+            <path d="M2.5 13a1.5 1.5 0 0 1 1.5-1.5h8.5" stroke="currentColor" stroke-width="1.35" />
+            <path d="M5.5 5.5h4.5M5.5 8h3.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+          </svg>
+          <span data-i18n="topbar.readme">GitHub</span>
+        </a>
+
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
+            <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </button>
       </div>
     </div>
+  </header>
+
+  <main id="main-content" class="main-wrap">
+
 
     <!-- Loading / Error Banner -->
     <div class="container">
@@ -147,30 +143,15 @@
               <button type="button" class="search-clear" id="overview-search-clear" hidden aria-label="Clear search">&times;</button>
             </div>
 
-            <div class="overview-meta-right">
-              <div class="sort-select-wrap">
-                <label class="sort-select-label" for="overview-sort" data-i18n="filters.sortBy">Sort</label>
-                <select id="overview-sort" class="sort-select" aria-label="Sort benchmarks"></select>
-              </div>
-              <span class="result-counter" id="overview-count" role="status">Loading…</span>
-              <button type="button" class="pill-btn" id="compare-open" aria-haspopup="dialog" hidden></button>
-              <button type="button" class="btn-ghost btn-sm" id="overview-reset" hidden data-i18n="common.resetFilters">Reset filters</button>
-            </div>
+            <select id="domain-select" class="sort-select"></select>
+            <select id="sat-select" class="sort-select"></select>
+            <select id="overview-sort" class="sort-select" aria-label="Sort benchmarks"></select>
+            <button id="expand-filters" type="button" aria-controls="overview-filters" aria-expanded="false" class="btn-ghost">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M2 5h4m4 0h8M2 15h8m4 0h4"/><circle cx="8" cy="5" r="2"/><circle cx="12" cy="15" r="2"/></svg>
+              <span></span>
+            </button>
           </div>
-
-          <div class="filter-groups" id="overview-filters">
-            <div class="filter-group">
-              <span class="filter-label" data-i18n="filters.domain">Domain</span>
-              <div class="pill-row" id="filter-domain"></div>
-            </div>
-
-            <div class="filter-group">
-              <span class="filter-label" data-i18n="filters.saturation">Saturation</span>
-              <div class="pill-row" id="filter-saturation"></div>
-            </div>
-
-            <details class="more-filters">
-              <summary data-i18n="filters.more">More filters</summary>
+          <div id="overview-filters" class="filter-groups" hidden>
               <div class="filter-group">
               <span class="filter-label" data-i18n="filters.stage">Stage</span>
               <div class="pill-row" id="filter-stage"></div>
@@ -185,16 +166,23 @@
               <span class="filter-label" data-i18n="filters.quick">Quick</span>
               <div class="pill-row" id="filter-toggles"></div>
             </div>
-            </details>
+
           </div>
         </div>
 
+        <div class="results-line">
+          <div id="filter-domain" class="pill-row"></div>
+          <div class="result-tools">
+            <span class="result-counter" id="overview-count" role="status">…</span>
+            <button type="button" id="overview-reset" hidden data-i18n="common.resetFilters">Reset</button>
+          </div>
+        </div>
         <div class="table-card">
           <div class="table-scroll">
             <table class="data-table" id="overview-table">
               <thead>
                 <tr>
-                  <th class="col-name sticky-col" data-i18n="table.benchmark">Benchmark</th>
+                  <th class="col-name sticky-col"><button type="button" class="sort-btn" data-sort="name"><span data-i18n="table.benchmark">Benchmark</span><span class="sort-ind"></span></button></th>
                   <th class="col-summary" data-i18n="table.summary">What it measures</th>
                   <th class="col-date is-sortable" data-sort="date">
                     <button type="button" class="sort-btn" data-sort="date">
@@ -214,6 +202,7 @@
                       <span class="sort-ind" aria-hidden="true"></span>
                     </button>
                   </th>
+                  <th class="col-links" data-i18n="table.artifacts">Links</th>
                 </tr>
               </thead>
               <tbody id="overview-tbody"></tbody>
@@ -437,8 +426,9 @@
   </footer>
 
   <!-- Slide-Over Benchmark Inspector Drawer -->
+  <button type="button" class="pill-btn" id="compare-open" aria-haspopup="dialog" hidden></button>
   <dialog id="comparison" aria-labelledby="comparison-title">
-    <header><h2 id="comparison-title"></h2><form method="dialog"><button class="icon-btn" id="compare-close" autofocus>×</button></form></header>
+    <header><h2 id="comparison-title"></h2><button type="button" id="clear-picks" class="btn-ghost btn-sm"></button><form method="dialog"><button class="icon-btn" id="compare-close" autofocus>×</button></form></header>
     <div id="comparison-content"></div>
   </dialog>
   <div class="modal-backdrop" id="inspector-backdrop" hidden>
@@ -469,6 +459,6 @@
   <!-- Floating Tooltip for Interactive SVG Charts -->
   <div class="chart-tooltip" id="chart-tooltip" hidden role="tooltip"></div>
 
-  <script type="module" src="./app.js?v=directory-2"></script>
+  <script type="module" src="./app.js?v=tables-3"></script>
 </body>
 </html>
