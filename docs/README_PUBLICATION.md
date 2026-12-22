@@ -1,24 +1,12 @@
-# README-first publication
+# Benchmark directory and web explorer
 
-The Chinese and English README files are the primary user reading surfaces. The
-standalone website is retired and the legacy `web/` directory has been removed;
-standalone renderer helper modules live in `scripts/lib/` and historical website
-specs are archived in `docs/archive/`. Pages serves only a retirement handoff to
-GitHub, never an Astro app. Ordinary README/data updates do not redeploy Pages.
-Do not re-enable the website without a new decision.
+The English and Chinese README files list every benchmark once under its domain.
+Select a name to open the [web explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/)
+with that benchmark selected. Links use the canonical ID and the README language,
+for example `?lang=zh&benchmark=locomo`. The inspector lives in `explorer/app.js`.
 
-## Reader path
-
-Chronology comes first, followed immediately by every benchmark in three complete
-area tables. Month and area anchors let readers jump without opening a separate
-site or expanding cards. Benchmark names link to the matching language's authored
-note. Paper, repository, dataset and leaderboard links remain directly accessible.
-Citations are context, not rank. Unknown citation counts stay distinct from zero.
-
-Optional selection guidance and research interpretation live in
-`library/evaluation-recipes*.md`, `library/results*.md` and
-`docs/reading-guide*.md`. They do not interrupt the main lists. All accepted benchmark
-notes remain available; there is no fixed inclusion limit.
+Keep the directory compact. Domain headings carry the label and count.
+The timeline and domain scorecards retain summaries, dates, scores and sources.
 
 ## Update sources, then generate both languages
 
@@ -43,11 +31,9 @@ timestamps.
 
 ## Acceptance
 
-The reader contract checks the exact canonical membership and chronology of every
-table, direct note and source links, one-sentence summary parity, truthful date
-labels, citation values and bilingual ID/order equivalence. Source integrity tests
-and the complete legacy Library validation remain. Visual assumptions from the
-retired website do not govern the README.
+The directory checks cover canonical IDs, names, domains, language, and order.
+The timeline and domain checks cover chronology, summaries, dates, citations,
+and links to benchmark notes and sources.
 
 ## Historical result headers
 

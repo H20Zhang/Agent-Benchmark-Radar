@@ -21,6 +21,8 @@ class ReadmePrimary(unittest.TestCase):
     def setUpClass(cls):
         cls.zh = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
         cls.en = (ROOT / "README.md").read_text(encoding="utf-8")
+        cls.tl_zh = (ROOT / "library/timeline.md").read_text(encoding="utf-8")
+        cls.tl_en = (ROOT / "library/timeline.en.md").read_text(encoding="utf-8")
         cls.records = json.loads((ROOT / "data/benchmarks.json").read_text(encoding="utf-8"))
 
     def test_publication_is_deterministic_and_current(self):
@@ -36,48 +38,55 @@ class ReadmePrimary(unittest.TestCase):
     def test_missing_or_duplicate_rows_are_rejected(self):
         line = next(
             x
-            for x in table_block(self.zh, "TABLE-FIRST:AREA:agent-memory").splitlines()
-            if ID.search(x)
+            for x in table_block(self.zh, "DIRECTORY:agent-memory").splitlines()
+            if "&benchmark=" in x
         )
         self.assertTrue(validate(self.zh.replace(line, "", 1), self.en, self.records))
         self.assertTrue(
             validate(self.zh.replace(line, line + "\n" + line, 1), self.en, self.records)
         )
 
+    def test_directory_links_preserve_language_and_identity(self):
+        self.assertEqual([], validate(self.zh, self.en, self.records))
+        for wrong in ("lang=zh&benchmark=locomo", "lang=en&benchmark=unknown"):
+            edited = self.en.replace("lang=en&benchmark=locomo)", wrong + ")", 1)
+            self.assertNotEqual(edited, self.en)
+            self.assertTrue(validate(self.zh, edited, self.records))
+
     def test_date_uncertainty_cannot_be_erased(self):
         self.assertTrue(
-            validate(self.zh.replace("2026-09-01†", "2026-09-01", 1), self.en, self.records)
+            validate_timeline(self.tl_zh.replace("2026-09-01†", "2026-09-01", 1), self.tl_en, self.records)
         )
 
     def test_wrong_summary_is_rejected(self):
         locales = json.loads((ROOT / "data/locales/zh/benchmarks.json").read_text(encoding="utf-8"))
         target_summary = locales["locomo"]["summary"]
-        self.assertIn(target_summary, self.zh)
+        self.assertIn(target_summary, self.tl_zh)
         self.assertTrue(
-            validate(
-                self.zh.replace(target_summary, "这是错误描述", 1),
-                self.en,
+            validate_timeline(
+                self.tl_zh.replace(target_summary, "这是错误描述", 1),
+                self.tl_en,
                 self.records,
             )
         )
 
     def test_wrong_language_note_is_rejected(self):
-        self.assertIn("benchmarks/locomo.en.md", self.en)
+        self.assertIn("benchmarks/locomo.en.md", self.tl_en)
         self.assertTrue(
-            validate(
-                self.zh,
-                self.en.replace("benchmarks/locomo.en.md", "benchmarks/locomo.md", 1),
+            validate_timeline(
+                self.tl_zh,
+                self.tl_en.replace("benchmarks/locomo.en.md", "benchmarks/locomo.md", 1),
                 self.records,
             )
         )
 
     def test_direct_code_resource_cannot_be_removed(self):
         self.assertTrue(
-            validate(
-                self.zh.replace(
+            validate_timeline(
+                self.tl_zh.replace(
                     "https://github.com/snap-research/locomo", "https://example.invalid"
                 ),
-                self.en,
+                self.tl_en,
                 self.records,
             )
         )
@@ -94,11 +103,11 @@ class ReadmePrimary(unittest.TestCase):
         )
         self.assertIsNotNone(sample, "Expected at least one non-zero verified citation")
         token = f"📚 [{sample['count']:,}]({sample['url']})"
-        self.assertIn(token, self.zh)
+        self.assertIn(token, self.tl_zh)
         self.assertTrue(
-            validate(
-                self.zh.replace(token, f"📚 [0]({sample['url']})", 1),
-                self.en,
+            validate_timeline(
+                self.tl_zh.replace(token, f"📚 [0]({sample['url']})", 1),
+                self.tl_en,
                 self.records,
             )
         )
@@ -117,9 +126,9 @@ class ReadmePrimary(unittest.TestCase):
             }[unknown_sample["area"]]
             domain_zh = (ROOT / f"domains/{area_sfx}.zh-CN.md").read_text(encoding="utf-8")
             self.assertIn("📚 —", domain_zh)
-            if "📚 —" in self.zh:
+            if "📚 —" in self.tl_zh:
                 self.assertTrue(
-                    validate(self.zh.replace("📚 —", "📚 0", 1), self.en, self.records)
+                    validate_timeline(self.tl_zh.replace("📚 —", "📚 0", 1), self.tl_en, self.records)
                 )
 
     def test_root_has_no_score_ranking_or_hidden_rows(self):

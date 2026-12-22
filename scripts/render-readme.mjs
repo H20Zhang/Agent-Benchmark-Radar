@@ -1,5 +1,5 @@
 import {spawnSync} from 'node:child_process';
-/** README is the primary publication surface. This uses only Node's standard library. */
+/** The README indexes benchmarks and links to the web explorer. This uses only Node's standard library. */
 import {readFileSync, writeFileSync, existsSync, mkdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {resolve, dirname} from 'node:path';
@@ -319,35 +319,6 @@ function domainLinks(lang,current=null) {
 function viewSwitcher(lang,active,prefix='',langSwitch='') {
   const zh=lang==='zh';
   const item=(key,label,href)=>key===active?`**${label}**`:`[${label}](${href})`;
-  if(prefix==='') {
-    const frontierCount=records.filter(x=>getSaturationTier(evalBenchmarks[x.id])==='frontier').length;
-    const domains=domainLinks(lang);
-    return zh ? `## 探索评测基准
-
-| 我想… | 从这里开始 |
-|---|---|
-| 找到仍有提升空间的任务 | [前沿基准（${frontierCount} 个，饱和度 <50%）](${frontierFile(lang)}) |
-| 了解最近发布了哪些基准 | [发布时间线](${timelineFile(lang)}) |
-| 找到公开代码和数据、支持自动评测的基准 | [可执行基准（${openExecutableRecords.length} 个）](${facetFile(lang)}#open-executable-ready) |
-| 对比不同模型家族在同一基准上的成绩 | [模型 × 基准](${modelMatrixFile(lang)}) |
-| 看看现有评测还遗漏了哪些能力 | [研究机会](${oppFile(lang)}#open-opportunities) |
-
-**按领域浏览** · ${domains}
-
-[评测热度](${mostTestedFile(lang)}) · [方法图谱](${adoptionFile(lang)})` : `## Explore Benchmarks
-
-| I want to… | Start here |
-|---|---|
-| Find tasks with room for improvement | [Frontier (${frontierCount} below 50% saturation)](${frontierFile(lang)}) |
-| See what’s new | [Release timeline](${timelineFile(lang)}) |
-| Find public code, datasets, and automated evaluation | [Executable benchmarks (${openExecutableRecords.length})](${facetFile(lang)}#open-executable-ready) |
-| Compare model families on the same benchmark | [Model × Benchmark](${modelMatrixFile(lang)}) |
-| Identify gaps in what benchmarks measure | [Research opportunities](${oppFile(lang)}#open-opportunities) |
-
-**Browse by domain** · ${domains}
-
-[Most tested](${mostTestedFile(lang)}) · [Method adoption](${adoptionFile(lang)})`;
-  }
   const home=[
     item('saturation',zh?'首页':'Home',readmeFile(lang,prefix)),
     `[${zh?'在线检索':'Live Explorer'}](${liveExplorerHref(lang)})`,
@@ -401,115 +372,34 @@ ${ciBadge}
 ${exportBadge}
 </div>
 
-${zh?'**Agent Benchmark Radar** 帮你挑选仍有提升空间的 Agent 评测基准，并核对已有结果的指标、实验设置和原始出处。':'**Agent Benchmark Radar** helps you find agent benchmarks with room for improvement and check the metrics, experimental setup, and sources behind reported scores.'}
-
-${viewSwitcher(lang,'saturation','')}`;
+${zh?`**Agent Benchmark Radar** 收录六个领域的智能体评测基准。点击名称即可在[网页版](${liveExplorerHref(lang)})查看任务介绍、评测结果和原始出处。`:`**Agent Benchmark Radar** tracks agent benchmarks across six domains. Select a name to see tasks, results, and sources in the [web explorer](${liveExplorerHref(lang)}).`}`;
 }
-function flagshipOverview(lang) {
-  return anchor('flagship-overview');
-}
-function recent(lang) {
+function directory(lang) {
   const zh=lang==='zh';
-  const latestItems=chronological(records).slice(0,12);
-  const rows=latestItems.map(x=>scorecardRow(x,lang,{prefix:'',showDomain:true}));
-  const heading=zh
-    ? `## 🆕 最新入库与发布动态（最新 ${latestItems.length} 项）`
-    : `## 🆕 Latest Benchmarks (Newest ${latestItems.length})`;
-  const sub=zh
-    ? `跨六大领域按发布时间倒序速览最新基准 · [📅 查看全部 ${records.length} 项完整时间线](${timelineFile('zh')}) · [🌐 在线交互网页全量检索](${liveExplorerHref('zh')})`
-    : `Newest benchmarks across all six domains · [📅 Full ${records.length}-benchmark timeline](${timelineFile('en')}) · [🌐 Search all in Live Explorer](${liveExplorerHref('en')})`;
-  return `${anchor('release-timeline')}${anchor('timeline')}${anchor('latest')}${anchor('periods')}
-${heading}
+  const labels=['智能体记忆','检索增强生成','数据分析','编程与软件工程','计算机与界面操作','工具调用与企业工作流'];
+  const base=LIVE_EXPLORER_URL+'?lang='+lang+'&benchmark=';
+  const sections=areas.map((area,i)=>{
+    const group=records.filter(x=>x.area===area).sort((a,b)=>{
+      const left=a.name.toLowerCase(), right=b.name.toLowerCase();
+      return left<right?-1:left>right?1:0;
+    });
+    const links=group.map(x=>`[${clean(x.name)}](${base}${encodeURIComponent(x.id)})`);
+    const lines=[];
+    for(let j=0;j<links.length;j+=6) lines.push('- '+links.slice(j,j+6).join(' · '));
+    return `${anchor('benchmark-'+suffix[area])}${anchor('registry-'+suffix[area])}
+### ${dot[area]} ${zh?labels[i]:names[area]} (${group.length})
 
-${sub}
+${block('DIRECTORY:'+area,lines.join('\n'))}`;
+  });
+  return `${anchor('flagship-overview')}${anchor('release-timeline')}${anchor('timeline')}${anchor('latest')}${anchor('periods')}
+${anchor('field-map')}${anchor('all-benchmarks')}
+## ${zh?'基准目录':'Benchmarks'} (${records.length})
 
-${block('TABLE-FIRST:LATEST',`${scorecardHeader(lang)}\n${rows.join('\n')}`)}
+${domainLinks(lang)}
 
-${back(lang)}`;
+${sections.join('\n\n')}`;
 }
-function domainSpotlightItems(area) {
-  const subset=records.filter(x=>x.area===area);
-  const curated=(evalSummary.flagship_ids?.[area]||[]).filter(id=>subset.some(x=>x.id===id));
-  let flagshipPool=curated.map(id=>byId.get(id)).filter(Boolean);
-  if(flagshipPool.length<6) {
-    const picked=new Set(flagshipPool.map(x=>x.id));
-    const extras=[...subset]
-      .filter(x=>!picked.has(x.id))
-      .sort((a,b)=>{
-        const ea=evalBenchmarks[a.id]||{}, eb=evalBenchmarks[b.id]||{};
-        return (b.importance||0)-(a.importance||0)
-          || (eb.entry_count||0)-(ea.entry_count||0)
-          || ((b.citations?.count||0)-(a.citations?.count||0))
-          || releaseDate(b).date.localeCompare(releaseDate(a).date)
-          || a.name.localeCompare(b.name);
-      });
-    flagshipPool=[...flagshipPool,...extras.slice(0,6-flagshipPool.length)];
-  }
-  const flagships=chronological(flagshipPool.slice(0,8));
-  const flagshipIds=new Set(flagships.map(x=>x.id));
-  const frontierRemainder=chronological(
-    subset.filter(x=>!flagshipIds.has(x.id)&&getSaturationTier(evalBenchmarks[x.id])==='frontier'),
-  );
-  return {subset,flagships,frontierRemainder};
-}
-function fullTables(lang) {
-  const zh=lang==='zh';
-  const matched=records.filter(x=>x.citations?.status==='ok');
-  const dates=matched.map(x=>x.citations.updated_at).sort();
-  const stamp=dates[0]===dates.at(-1)?dates[0]:`${dates[0]} — ${dates.at(-1)}`;
-  const sourceNames=[...new Set(matched.map(x=>x.citations.source))].sort().map(s=>s==='openalex'?'OpenAlex':'Semantic Scholar').join(' / ')||'Semantic Scholar';
 
-  const allTiers=countTiers(records);
-  const sched=evalTotals.sota_schedule||{};
-  const schedSummary=zh
-    ? ` · SOTA 巡检调度：\`${sched.biweekly||0}\` 双周 / \`${sched.monthly||0}\` 月度 / \`${sched.quarterly||0}\` 低频季检 / \`${sched.paused||0}\` 已饱和暂停`
-    : ` · SOTA schedule: \`${sched.biweekly||0}\` biweekly / \`${sched.monthly||0}\` monthly / \`${sched.quarterly||0}\` quarterly / \`${sched.paused||0}\` paused`;
-  const overallSummary=zh
-    ? `**${records.length} 个基准** · 🔵 **${allTiers.frontier}** 前沿（<50%） · 🟡 **${allTiers.climbing}** 攻坚（50–80%） · 🔴 **${allTiers.saturated}** 近饱和（≥80%） · ⚪ **${allTiers.unbounded}** 无界 · 扫描 **${period.asOf}**（${isoDay(period.recent.start)} — ${period.asOf}：${recentItems.length} 🆕）${schedSummary}`
-    : `**${records.length} benchmarks** · 🔵 **${allTiers.frontier}** Frontier (<50%) · 🟡 **${allTiers.climbing}** Climb (50–80%) · 🔴 **${allTiers.saturated}** Saturated (≥80%) · ⚪ **${allTiers.unbounded}** Unbounded · Scan **${period.asOf}** (${isoDay(period.recent.start)} — ${period.asOf}: ${recentItems.length} 🆕)${schedSummary}`;
-
-  const citationMetaBody=zh
-    ? `> [!NOTE]\n> **v6 首页精简视图：** 首页每个领域仅展示 **⭐ Flagship 核心坐标** 与 **🔵 Frontier (<50%) 未饱和榜单**；点击各领域标题旁的「完整分域表」可查看 100% 全量四梯队总表，或进入 [🌐 在线交互网页](${liveExplorerHref('zh')}) 进行全量多维检索。\n>\n> **图例：** 🔵 \`<50%\` 前沿未解 · 🟡 \`50–80%\` 活跃攻坚 · 🔴 \`≥80%\` 近饱和 · ⚪ 无界/纯协议 · 🆕 近六个月发布 · 🛡️ 越低越好 · **†** 首发时间待核验 · \`—\` 未知（绝不代表 \`0\`）。引用来自 ${sourceNames}（核验 **${stamp}**）。`
-    : `> [!NOTE]\n> **v6 Focused Landing View:** Each domain section below spotlights **⭐ Flagship coordinates** and **🔵 Frontier (<50%) unsolved benchmarks**. Open any domain's dedicated full table (\`domains/*.md\`) for the complete 4-tier registry, or use the [🌐 Live Web Explorer](${liveExplorerHref('en')}) for instant full-registry search and filtering.\n>\n> **Legend:** 🔵 \`<50%\` Frontier · 🟡 \`50–80%\` Active Climb · 🔴 \`≥80%\` Near-Saturated · ⚪ Unbounded/Protocol · 🆕 Last 6m · 🛡️ Lower-is-better · **†** Unverified historical date · \`—\` Unknown/N/A, never \`0\`. Citations via ${sourceNames} (checked **${stamp}**).`;
-
-  const domainTabRow=areas
-    .map(a=>`[${dot[a]} ${names[a]} (${records.filter(x=>x.area===a).length})](${domainFile(a,lang)})`)
-    .join(' · ');
-
-  let text=`${anchor('field-map')}${anchor('all-benchmarks')}\n## ${zh?'六大领域核心与未饱和前沿榜单（Flagship + Frontier <50%）':'Six-Domain Flagship & Frontier (<50%) Scorecard'}\n\n${overallSummary}\n\n${zh?'**📋 完整分域全表：** ':'**📋 Full Domain Tables:** '}${domainTabRow}\n\n${block('CITATION-META',citationMetaBody)}\n\n`;
-
-  for(const a of areas){
-    const {subset,flagships,frontierRemainder}=domainSpotlightItems(a);
-    const areaTiers=countTiers(subset);
-    const fullHref=domainFile(a,lang);
-    const areaBreakdown=zh
-      ? `🔵 ${areaTiers.frontier} 前沿 · 🟡 ${areaTiers.climbing} 攻坚 · 🔴 ${areaTiers.saturated} 近饱和 · ⚪ ${areaTiers.unbounded} 无界 — [**📋 查看本域全部 ${subset.length} 项完整表 ↗**](${fullHref}) · [模型矩阵](${modelMatrixFile('zh')}#matrix-${suffix[a]}) · [方法图谱](${adoptionFile('zh')}#adoption-${suffix[a]})`
-      : `🔵 ${areaTiers.frontier} Frontier · 🟡 ${areaTiers.climbing} Climb · 🔴 ${areaTiers.saturated} Saturated · ⚪ ${areaTiers.unbounded} Unbounded — [**📋 Full ${names[a]} Table (${subset.length}) ↗**](${fullHref}) · [Model Matrix](${modelMatrixFile('en')}#matrix-${suffix[a]}) · [Method Adoption](${adoptionFile('en')}#adoption-${suffix[a]})`;
-
-    const blocks=[];
-    if(flagships.length>0){
-      const rows=flagships.map(x=>scorecardRow(x,lang));
-      blocks.push(`#### ⭐ ${zh?'Flagship 核心坐标':'Flagship Coordinates'} · ${flagships.length}\n\n${scorecardHeader(lang)}\n${rows.join('\n')}`);
-    }
-    if(frontierRemainder.length>0){
-      const rows=frontierRemainder.map(x=>scorecardRow(x,lang));
-      blocks.push(`#### ${tierHeadings[lang].frontier} · ${frontierRemainder.length}\n\n${scorecardHeader(lang)}\n${rows.join('\n')}`);
-    }
-    const blockBody=blocks.length>0
-      ? blocks.join('\n\n')
-      : (zh?`_该领域已纳入 v6 六大领域架构，首批经典里程碑与 2026 前沿基准即将入库。_`:`_Registered in the v6 six-domain architecture; inaugural classic landmarks and 2026 frontier benchmarks are queued for intake._`);
-
-    const hiddenCount=Math.max(0,subset.length-flagships.length-frontierRemainder.length);
-    const footerCta=hiddenCount>0
-      ? (zh
-        ? `> ➡️ 另有 **${hiddenCount}** 项攻坚/近饱和/无界基准收录于 [**📋 ${names[a]} 完整全表（共 ${subset.length} 项）**](${fullHref})，或在 [**🌐 Web Explorer**](${liveExplorerHref('zh')}) 中按维度筛选。`
-        : `> ➡️ **${hiddenCount}** additional climbing, saturated, and unbounded benchmarks are tracked in the [**📋 complete ${names[a]} table (${subset.length} total)**](${fullHref}) and searchable in the [**🌐 Live Web Explorer**](${liveExplorerHref('en')}).`)
-      : '';
-
-    text+=`${anchor('benchmark-'+suffix[a])}${anchor('registry-'+suffix[a])}\n### ${dot[a]} ${names[a]} · ${subset.length}\n\n${areaBreakdown}\n\n${block('TABLE-FIRST:AREA:'+a,blockBody)}\n\n${footerCta?footerCta+'\n\n':''}${back(lang)}\n\n`;
-  }
-  return text.trim();
-}
 function domainPage(area,lang) {
   const zh=lang==='zh';
   const subset=records.filter(x=>x.area===area);
@@ -551,11 +441,7 @@ ${back(lang)}
 }
 function further(lang) {
   const zh=lang==='zh';
-  const exportLinks=[
-    optLink('BibTeX','exports/benchmarks.bib'),
-    optLink('CSV','exports/benchmarks.csv'),
-    optLink('llms.txt','llms.txt'),
-  ].join(' · ');
+  const ext=zh?'':'.en';
   const governanceLinks=[
     `[${zh?'收录规则':'Curation'}](CURATION.md)`,
     `[${zh?'日期与证据规范':'Schema'}](SCHEMA.md)`,
@@ -563,64 +449,25 @@ function further(lang) {
     `[${zh?'维护说明':'Maintenance'}](docs/README_PUBLICATION.md)`,
   ].join(' · ');
 
-  const gridRows=zh
-    ? [
-        `| [**🔥 前沿未解（<50% 饱和度）**](${frontierFile('zh')}) | ${records.filter(x=>getSaturationTier(evalBenchmarks[x.id])==='frontier').length} 个基准 | 预过滤全部低饱和前沿难题，按最难优先排序（2% → 47%），一眼锁定高空间研究方向 |`,
-        `| [**📅 按发布时间浏览全部基准**](${timelineFile('zh')}) | 全部 ${records.length} 项（近 6 月按月 + 历史按年） | 与首页完全一致的 6 列饱和度评分表，一键在「按饱和度」与「按时间」间切换 |`,
-        `| [**📈 按评测热度与引用排序**](${mostTestedFile('zh')}) | Top 50 评测最热 + Top 50 最高引用 | 预排序对比社区最常评测的活跃基准与学术高引经典基石 |`,
-        `| [**模型 × 基准 SOTA 矩阵**](${modelMatrixFile('zh')}) | ${withGroupCount} 基准 × ${matrixGroups.length} 模型族 · ${evalTotals.unique_models} 独立模型 | 按三领域展开完整模型家族 SOTA 矩阵与单模型评测覆盖排行，每格直达原论文出处 |`,
-        `| [**论文方法采用与进展图谱**](${adoptionFile('zh')}) | ${evalTotals.benchmarks_with_results} 基准 · ${evalTotals.total_entries} 条成绩 · ${evalTotals.unique_methods} 种方法 | 追踪跨基准论文方法覆盖广度，以及全部 ${evalTotals.benchmarks_with_results} 个基准的首发基线、最佳记录与独立图表 |`,
-        `| [**🌐 在线交互网页（GitHub Pages）**](${liveExplorerHref('zh')}) | 零构建静态 Web 看板（[离线运行说明](explorer/README.md)） | 自由搜索、多维饱和度筛选、交互式 Model × Benchmark 热力图与单基准成绩可视化 |`,
-        `| [**按研究问题选评测**](library/evaluation-recipes.md) | ${recipes.length} 个评测组合 | 按研究主张给出 Core 与 Complement 组合、适用边界及下一步验证 |`,
-        `| [**多维标签与可执行索引**](library/by-facet.md) | ${facetedRecords.length} 项已标注 · ${openExecutableRecords.length} 项开源可执行 | 按验证方式、评测环境、评测目标与领域能力交叉检索 |`,
-        `| [**研究空缺、前沿迁移与谱系**](docs/opportunities.md) | ${opportunities.length} 项空缺 · ${frontierShifts.length} 项迁移 · 3 领域谱系 | 梳理尚未被充分评测的问题坐标、结构性变化与演进脉络 |`,
-        `| [**编辑阅读指南与能力地图**](docs/reading-guide.md) | 3 幅领域能力图 | 编辑观察与能力演进地图，与原始基准表分开阅读 |`,
-        `| [**结构化结果来源索引**](library/results.md) | ${results.size} 个基准 | 查看各基准结构化轨道、核验日期与原始 JSON，不在首页混排分数 |`,
-        `| [**周期研究摘要**](digests/README.md) | 周度与月度归档 | 按入库时间闭环的周期综合摘要，追踪评价对象变化 |`,
-        `| [**完整 Library**](library/README.md) | 全部 ${records.length} 项 | 完整时间线与三领域演进归档索引 |`,
-        `| **机器可读导出** | ${exportLinks} | 面向论文引用、表格分析与 LLM 检索的标准导出格式 |`,
-      ]
-    : [
-        `| [**🔥 Frontier Unsolved (<50%)**](${frontierFile('en')}) | ${records.filter(x=>getSaturationTier(evalBenchmarks[x.id])==='frontier').length} benchmarks | Pre-filtered open-headroom benchmarks sorted hardest-first (2% → 47%) across all three domains |`,
-        `| [**📅 All Benchmarks by Release Time**](${timelineFile('en')}) | All ${records.length} benchmarks (${recentItems.length} recent by month + ${records.length-recentItems.length} earlier by year) | Identical 6-column saturation scorecard sorted newest-first — one click between By Saturation and By Time |`,
-        `| [**📈 Most Tested & Most Cited**](${mostTestedFile('en')}) | Top 50 evaluated + Top 50 cited | Pre-sorted views ranking community evaluation activity and citation landmarks |`,
-        `| [**Model × Benchmark SOTA Matrix**](${modelMatrixFile('en')}) | ${withGroupCount} benchmarks × ${matrixGroups.length} model families · ${evalTotals.unique_models} models | Full three-domain model-family SOTA matrices and individual model coverage leaderboard with primary sources |`,
-        `| [**Paper / Method Adoption & Progress**](${adoptionFile('en')}) | ${evalTotals.benchmarks_with_results} benchmarks · ${evalTotals.total_entries} recorded results · ${evalTotals.unique_methods} methods | Cross-benchmark method adoption atlas plus per-benchmark launch baselines, best scores, and charts |`,
-        `| [**🌐 Live Web Explorer (GitHub Pages)**](${liveExplorerHref('en')}) | Zero-build static web app ([local guide](explorer/README.md)) | Free-form search, saturation filters, interactive SOTA matrix, and per-benchmark score visualizer |`,
-        `| [**Evaluation recipes**](library/evaluation-recipes.en.md) | ${recipes.length} suites | Core and Complement suites by research claim, with claim boundaries and next validations |`,
-        `| [**Multi-dimension facet index**](library/by-facet.en.md) | ${facetedRecords.length} tagged · ${openExecutableRecords.length} open & executable | Cross-slice by evaluator type, environment, objective, and domain capabilities |`,
-        `| [**Opportunities, shifts & genealogy**](docs/opportunities.en.md) | ${opportunities.length} gaps · ${frontierShifts.length} shifts · 3-area atlas | Open evaluation coordinates, structural frontier shifts, and foundation-to-frontier lineage |`,
-        `| [**Editorial reading guide**](docs/reading-guide.en.md) | 3 capability maps | Editorial observations and capability maps, separated from raw benchmark tables |`,
-        `| [**Result source index**](library/results.en.md) | ${results.size} benchmarks | Structured tracks, verification dates, and raw JSON sources; no cross-benchmark ranking on root |`,
-        `| [**Research compactions**](digests/README.md) | Weekly & monthly digests | Immutable closed-period syntheses tracking changes in evaluation objects |`,
-        `| [**Full Library**](library/README.en.md) | All ${records.length} benchmarks | Complete chronological and three-area evolution archive |`,
-        `| **Machine-readable exports** | ${exportLinks} | Standard exports for citation managers, spreadsheets, and LLM indexing |`,
-      ];
-
   const familyLine=zh
     ? '**Research Radar 姊妹库（专题方法）：** [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)'
     : '**Sibling Research Radars (methods):** [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)';
 
   return `${anchor('reading-paths')}
-## ${zh?'选评测与深入阅读':'Selection and further reading'}
-
-> [!NOTE]
-> ${zh?'以下页面为辅助阅读与检索工具，不是基准质量排名；正式实验仍需核对任务、模型、工具、预算和判分协议。':'These surfaces are reading and navigation aids, not benchmark quality rankings. Verify tasks, models, tools, budgets, and scoring protocols before running an evaluation.'}
+## ${zh?'资源':'Resources'}
 
 ${anchor('evaluation-recipes')}${anchor('recipe-memory')}${anchor('recipe-rag')}${anchor('recipe-data')}${anchor('recipe-coding')}${anchor('recipe-gui')}${anchor('recipe-tool')}
 ${anchor('frontier-signals')}${anchor('frontier')}${anchor('changes')}${anchor('evolution')}${anchor('evaluation-frontiers')}
 ${anchor('result-snapshots')}
 ${anchor('library')}
 
-| ${zh?'阅读与导出入口 | 覆盖范围 | 说明':'Surface | Coverage | Purpose'} |
-|---|---|---|
-${gridRows.join('\n')}
+- ${zh?'浏览':'Browse'} · [${zh?'时间线':'Timeline'}](${timelineFile(lang)}) · [${zh?'前沿':'Frontier'}](${frontierFile(lang)}) · [${zh?'可执行':'Executable'}](${facetFile(lang)}#open-executable-ready) · [${zh?'评测热度':'Most tested'}](${mostTestedFile(lang)})
+- ${zh?'分析':'Analyze'} · [${zh?'模型':'Models'}](${modelMatrixFile(lang)}) · [${zh?'方法':'Methods'}](${adoptionFile(lang)}) · [${zh?'研究机会':'Research gaps'}](${oppFile(lang)}#open-opportunities) · [${zh?'评测组合':'Evaluation recipes'}](library/evaluation-recipes${ext}.md)
+- ${zh?'导出':'Export'} · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [llms.txt](llms.txt)
 
 ${familyLine}
 
----
-
-${zh?`README 为主注册表入口，同时提供[在线交互网页](${liveExplorerHref('zh')})（零构建 GitHub Pages）。`:`The README is the primary registry surface, paired with the [Live Web Explorer](${liveExplorerHref('en')}) (zero-build GitHub Pages).`} ${governanceLinks}
+${governanceLinks}
 
 ${back(lang)}`;
 }
@@ -1286,7 +1133,7 @@ const outputs=new Map();
 for(const lang of ['zh','en']){
   const s=lang==='en'?'.en':'';
   const readmePath=lang==='zh'?'README.zh-CN.md':'README.md';
-  outputs.set(readmePath,`${block('ONBOARDING',intro(lang))}\n\n${flagshipOverview(lang)}\n\n${recent(lang)}\n\n${fullTables(lang)}\n\n${further(lang)}\n`);
+  outputs.set(readmePath,`${block('ONBOARDING',intro(lang))}\n\n${directory(lang)}\n\n${further(lang)}\n`);
   for(const a of areas){
     outputs.set(domainFile(a,lang),domainPage(a,lang));
   }

@@ -1,4 +1,4 @@
-"""Reader-facing invariants, independent of the dormant website and template wording."""
+"""Reader-facing invariants, for the bilingual directory and detailed scorecards."""
 from __future__ import annotations
 
 import calendar
@@ -270,118 +270,41 @@ def validate_domain_pages(records):
 
 def validate(zh, en, records):
     errors = []
-    locales, start, end = _window_and_locales()
-    by_id = {x['id']: x for x in records}
     observations = {}
-
     for filename, text, lang in (('README.zh-CN.md', zh, 'zh'), ('README.md', en, 'en')):
         def fail(message, _filename=filename):
             errors.append(f'{_filename}: {message}')
 
-        for word in ('## 最新条目深读', '## Three Areas', '## 三个方向的演化'):
-            if word in text:
-                fail('retired reader surface returned: ' + word)
-        if '<!-- TABLE-FIRST:RECENT:START -->' in text:
-            fail('TABLE-FIRST:RECENT must live in library/timeline*.md, not root README')
-
         ids = ANCHOR.findall(text)
         if len(ids) != len(set(ids)):
             fail('duplicate local anchors')
-        needed = (
-            'top',
-            'release-timeline',
-            'all-benchmarks',
-            'registry-memory',
-            'registry-rag',
-            'registry-data',
-            'registry-coding',
-            'registry-gui',
-            'registry-tool',
-            'reading-paths',
-            'evaluation-frontiers',
-            'library',
-        )
-        positions = []
-        for target in needed:
-            marker = f'<a id="{target}"></a>'
-            if text.count(marker) != 1:
-                fail('missing or duplicate ' + target)
-            else:
-                positions.append(text.index(marker))
-        if positions != sorted(positions):
-            fail('timeline / complete registry / optional reading order drift')
-        if f'{start.isoformat()} — {end.isoformat()}' not in text:
-            fail('date window drift')
+        for target in ('top', 'release-timeline', 'all-benchmarks', 'reading-paths',
+                       'evaluation-frontiers', 'library', *('registry-' + AREA_SUFFIX[a] for a in AREAS)):
+            if target not in ids:
+                fail('missing anchor ' + target)
         for target in LINK.findall(HTML_COMMENT.sub('', text)):
             if target.startswith('#') and target[1:] not in ids:
                 fail('missing anchor ' + target)
-
-        # Validate root Latest spotlight block
-        latest_label = 'TABLE-FIRST:LATEST'
-        try:
-            latest_body = table_block(text, latest_label)
-        except ValueError as ex:
-            fail(str(ex))
-        else:
-            if 'What changed' in latest_body or '带来的变化' in latest_body:
-                fail('parallel change column returned')
-            for line in latest_body.splitlines():
-                cleaned_line = HTML_COMMENT.sub('', line).strip()
-                if cleaned_line.startswith('|'):
-                    if not cleaned_line.endswith('|') or len(cleaned_line.split('|')[1:-1]) != 6:
-                        fail(latest_label + ' must have exactly 6 visible columns')
-            latest_rows = [line for line in latest_body.splitlines() if ID.search(line)]
-            latest_found = [ID.search(line)[1] for line in latest_rows]
-            if len(latest_found) != len(set(latest_found)) or not latest_found:
-                fail(latest_label + ' missing or duplicate ids')
-            observations[(lang, latest_label)] = latest_found
-            _validate_subtable_chronology(latest_body, latest_label, by_id, fail)
-            for line in latest_rows:
-                _validate_scorecard_row(line, lang, by_id, locales, '', fail)
-
+        base = f'https://h20zhang.github.io/Agent-Benchmark-Radar/?lang={lang}&benchmark='
+        if text.count('&benchmark=') != len(records):
+            fail('expected one explorer link per benchmark')
         for area in AREAS:
-            sfx = AREA_SUFFIX[area]
-            expected_domain_link = f'domains/{sfx}{".zh-CN" if lang == "zh" else ""}.md'
-            if expected_domain_link not in text:
-                fail(f'missing link to dedicated domain page {expected_domain_link}')
-
-            label = f'TABLE-FIRST:AREA:{area}'
+            label = 'DIRECTORY:' + area
             try:
                 body = table_block(text, label)
             except ValueError as ex:
                 fail(str(ex))
                 continue
-            if 'What changed' in body or '带来的变化' in body:
-                fail('parallel change column returned')
-
-            for line in body.splitlines():
-                cleaned_line = HTML_COMMENT.sub('', line).strip()
-                if cleaned_line.startswith('|'):
-                    if not cleaned_line.endswith('|') or len(cleaned_line.split('|')[1:-1]) != 6:
-                        fail(label + ' must have exactly 6 visible columns')
-
-            rows = [line for line in body.splitlines() if ID.search(line)]
-            found = [ID.search(line)[1] for line in rows]
-            area_ids = {x['id'] for x in records if x['area'] == area}
-            if len(found) != len(set(found)):
-                fail(label + ' duplicate canonical ids')
-            if not set(found).issubset(area_ids):
-                fail(label + ' unexpected cross-area or unknown canonical ids')
-            if area_ids and not found:
-                fail(label + ' populated domain must render spotlight rows')
-            observations[(lang, label)] = found
-            _validate_subtable_chronology(body, label, by_id, fail)
-
-            for line in rows:
-                _validate_scorecard_row(line, lang, by_id, locales, '', fail)
-
-    if observations.get(('zh', 'TABLE-FIRST:LATEST')) != observations.get(('en', 'TABLE-FIRST:LATEST')):
-        errors.append('Chinese/English identity or order drift: TABLE-FIRST:LATEST')
-
+            expected = {base + x['id']: x['name'].replace('|', '&#124;') for x in records if x['area'] == area}
+            links = re.findall(r'\[([^\]]+)\]\(([^)]+)\)', body)
+            if len(links) != len(expected) or {url: name for name, url in links} != expected:
+                fail(label + ' missing, duplicate, mislabeled or misdirected benchmark')
+            if re.sub(r'\[[^\]]+\]\([^)]+\)', '', body).strip(' ·-\n'):
+                fail(label + ' only benchmark links belong in the directory')
+            observations[lang, area] = [name for name, _ in links]
     for area in AREAS:
-        label = f'TABLE-FIRST:AREA:{area}'
-        if observations.get(('zh', label)) != observations.get(('en', label)):
-            errors.append('Chinese/English identity or order drift: ' + label)
+        if observations.get(('zh', area)) != observations.get(('en', area)):
+            errors.append('Chinese/English order drift: ' + area)
 
     errors.extend(validate_domain_pages(records))
 
