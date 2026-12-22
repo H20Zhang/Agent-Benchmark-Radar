@@ -298,26 +298,7 @@ function scorecardRow(x,lang,{prefix='',showDomain=false}={}) {
   }
 
   const col6=saturationCell(ev,lang);
-  const home=[
-    item('saturation',zh?'首页':'Home',readmeFile(lang,prefix)),
-    `[${zh?'在线检索':'Live Explorer'}](${liveExplorerHref(lang)})`,
-    langSwitch,
-  ].filter(Boolean);
-  const browse=[
-    item('frontier',zh?'前沿':'Frontier',frontierFile(lang,prefix)),
-    item('timeline',zh?'时间线':'Timeline',timelineFile(lang,prefix)),
-    item('popular',zh?'评测热度':'Most tested',mostTestedFile(lang,prefix)),
-    item('facets',zh?'可执行':'Executable',facetFile(lang,prefix)+'#open-executable-ready'),
-  ];
-  const compare=[
-    item('model-matrix',zh?'模型':'Models',modelMatrixFile(lang,prefix)),
-    item('method-adoption',zh?'方法':'Methods',adoptionFile(lang,prefix)),
-    item('opportunities',zh?'研究机会':'Research gaps',oppFile(lang,prefix)+'#open-opportunities'),
-  ];
-  return `${home.join(' · ')}
-
-**${zh?'浏览':'Browse'}** · ${browse.join(' · ')}<br>
-**${zh?'分析':'Analyze'}** · ${compare.join(' · ')}`;
+  return `| ${col1} | ${col2} | ${col3} | ${col4} | ${col5} | ${col6} |`;
 }
 function identity(x,lang,prefix='') { return `[${clean(x.name)}](${note(x,lang,prefix)}) <!-- benchmark-id:${x.id} -->`; }
 function pictureWithPrefix(name,lang,alt,prefix='') {
