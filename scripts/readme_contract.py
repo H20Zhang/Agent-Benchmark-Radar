@@ -307,8 +307,20 @@ def validate(zh, en, records):
             links = re.findall(r'\[([^\]]+)\]\(([^)]+)\)', body)
             if len(links) != len(expected) or {url: name for name, url in links} != expected:
                 fail(label + ' missing, duplicate, mislabeled or misdirected benchmark')
-            if re.sub(r'\[[^\]]+\]\([^)]+\)', '', body).strip(' ·-\n'):
-                fail(label + ' only benchmark links belong in the directory')
+            lines = body.strip().splitlines()
+            if len(lines) != len(expected) + 2:
+                fail(label + ' expected one table row per benchmark')
+            dates = []
+            for row in lines[2:]:
+                cells = [c.strip() for c in row.split('|')[1:-1]]
+                if len(cells) != 3 or not re.fullmatch(r'\[[^\]]+\]\([^)]+\)', cells[0]):
+                    fail(label + ' expected a benchmark link, date and saturation')
+                    continue
+                dates.append(cells[1].rstrip('†'))
+                if not re.fullmatch(r'—|(?:100|\d{1,2}(?:\.\d)?)%', cells[2]):
+                    fail(label + ' invalid saturation')
+            if dates != sorted(dates, reverse=True):
+                fail(label + ' expected newest releases first')
             observations[lang, area] = [name for name, _ in links]
     for area in AREAS:
         if observations.get(('zh', area)) != observations.get(('en', area)):

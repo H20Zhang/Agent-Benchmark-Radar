@@ -33,13 +33,14 @@ class TableFirstReadmeContractTest(unittest.TestCase):
                 ):
                     self.assertNotIn(heading, text)
 
-    def test_directory_contains_only_links_and_timeline_retains_scorecards(self):
+    def test_directory_has_three_columns_and_timeline_retains_scorecards(self):
         for language, text in self.readmes.items():
             for area in ("agent-memory", "rag", "data-agent", "coding-swe", "computer-use", "tool-workflow"):
                 block = self._block(text, f"DIRECTORY:{area}")
                 self.assertIn("&benchmark=", block)
                 self.assertNotIn("<sub>", block)
-                self.assertNotIn("|", block)
+                for line in block.strip().splitlines():
+                    self.assertEqual(3, len(line.split("|")[1:-1]))
 
         for rel in ("library/timeline.md", "library/timeline.en.md"):
             with self.subTest(timeline=rel):

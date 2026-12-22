@@ -379,23 +379,28 @@ function directory(lang) {
   const labels=['智能体记忆','检索增强生成','数据分析','编程与软件工程','计算机与界面操作','工具调用与企业工作流'];
   const base=LIVE_EXPLORER_URL+'?lang='+lang+'&benchmark=';
   const sections=areas.map((area,i)=>{
-    const group=records.filter(x=>x.area===area).sort((a,b)=>{
-      const left=a.name.toLowerCase(), right=b.name.toLowerCase();
-      return left<right?-1:left>right?1:0;
+    const group=chronological(records.filter(x=>x.area===area));
+    const rows=group.map(x=>{
+      const date=releaseDate(x);
+      const pct=getSaturationPct(evalBenchmarks[x.id]);
+      const value=pct===null?'—':Number(pct.toFixed(1))+'%';
+      const url=base+encodeURIComponent(x.id);
+      return `| [${clean(x.name)}](${url}) | ${date.date}${date.field==='legacy_recorded_at'?'†':''} | ${value} |`;
     });
-    const links=group.map(x=>`[${clean(x.name)}](${base}${encodeURIComponent(x.id)})`);
-    const lines=[];
-    for(let j=0;j<links.length;j+=6) lines.push('- '+links.slice(j,j+6).join(' · '));
+    const header=zh?'| 基准 | 发布日期 | 饱和度 |':'| Benchmark | Released | Saturation |';
+    const table=[header,'|:---|:---|---:|',...rows].join('\n');
     return `${anchor('benchmark-'+suffix[area])}${anchor('registry-'+suffix[area])}
 ### ${dot[area]} ${zh?labels[i]:names[area]} (${group.length})
 
-${block('DIRECTORY:'+area,lines.join('\n'))}`;
+${block('DIRECTORY:'+area,table)}`;
   });
   return `${anchor('flagship-overview')}${anchor('release-timeline')}${anchor('timeline')}${anchor('latest')}${anchor('periods')}
 ${anchor('field-map')}${anchor('all-benchmarks')}
 ## ${zh?'基准目录':'Benchmarks'} (${records.length})
 
 ${domainLinks(lang)}
+
+${zh?'按发布时间倒序排列。饱和度按各基准的主指标计算，越高表示剩余提升空间越小。† 表示历史记录日期，— 表示无可比数值。':'Newest first. Saturation tracks progress on each benchmark’s primary metric. Higher values mean less headroom. † marks a historical record date. — means no comparable score.'}
 
 ${sections.join('\n\n')}`;
 }

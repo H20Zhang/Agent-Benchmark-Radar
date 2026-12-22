@@ -2922,3 +2922,29 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep search and results visible above the fold. */
+.more-filters summary, .protocol-details summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: .86rem;
+  font-weight: 600;
+}
+.more-filters[open] { flex-basis: 100%; }
+.more-filters .filter-group, .protocol-details .inspector-section { margin-top: 12px; }
+#overview-table .col-score { min-width: 108px; width: 14%; }
+#overview-table .col-score .num-cell { font-variant-numeric: tabular-nums; }
+#overview-table .col-name { width: 23%; min-width: 150px; overflow-wrap: anywhere; }
+#overview-table .col-summary { min-width: 230px; }
+#overview-table tbody td { padding-block: 10px; }
+@media (max-width: 900px) {
+  #overview-table .col-methods { display: none; }
+}
+@media (max-width: 740px) {
+  #overview-table .col-summary { display: none; }
+  #overview-table .col-score { min-width: 88px; width: 28%; }
+  #overview-table .col-name { min-width: 0; width: 46%; }
+  #overview-table th, #overview-table tbody td { padding-inline: 7px; }
+  #overview-table .col-date { font-size: .75rem; }
+  .tabs-bar .tab-btn { padding-inline: 10px; }
+}

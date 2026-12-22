@@ -45,7 +45,7 @@ const FAMILY_COLORS = {
 const I18N = {
   en: {
     brand: { badge: 'Interactive Explorer' },
-    topbar: { readme: 'Registry README', themeToggle: 'Toggle light / dark theme' },
+    topbar: { readme: 'GitHub', themeToggle: 'Toggle light / dark theme' },
     hero: {
       eyebrow: 'EVIDENCE-FIRST BENCHMARK TELEMETRY · ZERO-BUILD',
       title: 'Explore Full-Stack LLM Agent Evaluations Across 6 Domains',
@@ -65,10 +65,10 @@ const I18N = {
       scanSub: 'latest evidence snapshot',
     },
     tabs: {
-      overview: 'Master Overview',
-      matrix: 'Model × Benchmark Matrix',
-      visualizer: 'Method & Score Visualizer',
-      latest: 'Latest Benchmarks Radar',
+      overview: 'Benchmarks',
+      matrix: 'Models',
+      visualizer: 'Methods',
+      latest: 'Latest',
     },
     domains: {
       all: 'All Domains',
@@ -102,6 +102,7 @@ const I18N = {
       human: 'Human',
     },
     filters: {
+      more: 'More filters',
       domain: 'Domain',
       saturation: 'Saturation',
       stage: 'Stage',
@@ -177,7 +178,7 @@ const I18N = {
       methods: 'Methods',
       tested: 'Tested',
       scoreRange: 'Launch → Best',
-      saturationScore: 'Saturation & Best',
+      saturationScore: 'Saturation',
     },
     artifacts: {
       paper: 'Paper',
@@ -331,7 +332,7 @@ const I18N = {
 
   zh: {
     brand: { badge: '交互式评测浏览器' },
-    topbar: { readme: '主注册表 README', themeToggle: '切换浅色 / 深色主题' },
+    topbar: { readme: 'GitHub', themeToggle: '切换浅色 / 深色主题' },
     hero: {
       eyebrow: '实证优先 · 零构建评测遥测面板',
       title: '探索六大数字世界 LLM Agent 评测基准',
@@ -351,10 +352,10 @@ const I18N = {
       scanSub: '最新证据快照日期',
     },
     tabs: {
-      overview: '总览表',
-      matrix: '模型 × 基准矩阵',
-      visualizer: '方法覆盖与成绩可视化',
-      latest: '最新基准雷达',
+      overview: '基准',
+      matrix: '模型',
+      visualizer: '方法',
+      latest: '最新',
     },
     domains: {
       all: '全部领域',
@@ -388,6 +389,7 @@ const I18N = {
       human: '人工评估',
     },
     filters: {
+      more: '更多筛选',
       domain: '领域',
       saturation: '饱和度',
       stage: '阶段',
@@ -463,7 +465,7 @@ const I18N = {
       methods: '评测方法数',
       tested: '已测数',
       scoreRange: '首发基线 → 最高分',
-      saturationScore: '饱和度与成绩',
+      saturationScore: '饱和度',
     },
     artifacts: {
       paper: '论文',
@@ -1257,108 +1259,9 @@ function syncUrlParams() {
    ========================================================================== */
 function renderTelemetry() {
   const totals = state.evalSummary?.totals || {};
-  const totalBms = totals.benchmarks ?? state.benchmarks.length;
   const withResults = totals.benchmarks_with_results ?? state.benchmarks.filter((b) => b.hasResults).length;
-  const totalTracks = totals.total_tracks ?? state.benchmarks.filter((b) => b.eval?.primary_track).length;
-  const totalEntries = totals.total_entries ?? state.benchmarks.reduce((acc, b) => acc + (b.eval?.entry_count || 0), 0);
-  const uniqueModels = totals.unique_models ?? (state.evalSummary?.models?.length || 0);
-  const uniqueMethods = totals.unique_methods ?? (state.evalSummary?.methods?.length || 0);
-
-  const areaCountsAll = Object.fromEntries(
-    AREAS.map((a) => [a, state.benchmarks.filter((b) => b.area === a).length])
-  );
-  const totalCountSafe = Math.max(1, Object.values(areaCountsAll).reduce((acc, n) => acc + n, 0));
-  const pctScored = totalBms > 0 ? Math.round((withResults / totalBms) * 100) : 0;
-
-  const rawSatTiers = totals.saturation_tiers;
-  const satTotals =
-    rawSatTiers && typeof rawSatTiers === 'object'
-      ? {
-          frontier: Number(rawSatTiers.frontier) || 0,
-          climbing: Number(rawSatTiers.climbing) || 0,
-          saturated: Number(rawSatTiers.saturated) || 0,
-          unbounded: Number(rawSatTiers.unbounded) || 0,
-        }
-      : {
-          frontier: state.benchmarks.filter((b) => b.saturationTier === 'frontier').length,
-          climbing: state.benchmarks.filter((b) => b.saturationTier === 'climbing').length,
-          saturated: state.benchmarks.filter((b) => b.saturationTier === 'saturated').length,
-          unbounded: state.benchmarks.filter((b) => b.saturationTier === 'unbounded').length,
-        };
-  const satTotalSafe = Math.max(
-    1,
-    satTotals.frontier + satTotals.climbing + satTotals.saturated + satTotals.unbounded
-  );
-  const satBarTitle = t(
-    'saturation.kpiTitle',
-    satTotals.frontier,
-    satTotals.climbing,
-    satTotals.saturated,
-    satTotals.unbounded
-  );
-
-  // Domain legend chips in hero
-  const legendEl = document.getElementById('hero-domain-legend');
-  if (legendEl) {
-    legendEl.innerHTML = AREAS.map((area) => {
-      const cnt = areaCountsAll[area] || 0;
-      return `
-        <span class="domain-chip-stat">
-          <span class="domain-dot ${area}"></span>
-          <span>${escHtml(domainLabel(area))}</span>
-          <span class="mono">${cnt}</span>
-        </span>
-      `;
-    }).join('');
-  }
-
-  // 6 KPI cards
-  const kpiEl = document.getElementById('kpi-strip');
-  if (kpiEl) {
-    const domainSegsHtml = AREAS.filter((a) => (areaCountsAll[a] || 0) > 0)
-      .map((a) => `<span style="width:${((areaCountsAll[a] || 0) / totalCountSafe) * 100}%;background:${AREA_COLOR_VAR[a]}"></span>`)
-      .join('');
-    kpiEl.innerHTML = `
-      <div class="kpi-card">
-        <span class="kpi-label">${escHtml(t('kpi.benchmarks'))}</span>
-        <span class="kpi-value">${escHtml(formatNum(totalBms))}</span>
-        <div class="kpi-domain-bar" aria-hidden="true">
-          ${domainSegsHtml}
-        </div>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">${escHtml(t('kpi.withScores'))}</span>
-        <span class="kpi-value">${escHtml(formatNum(withResults))}</span>
-        <span class="kpi-sub"><span class="mono">${pctScored}%</span> ${escHtml(t('kpi.coverageSub'))}</span>
-        <div class="kpi-domain-bar" title="${escHtml(satBarTitle)}" aria-label="${escHtml(satBarTitle)}">
-          <span style="width:${((satTotals.frontier / satTotalSafe) * 100).toFixed(2)}%;background:var(--sat-frontier)"></span>
-          <span style="width:${((satTotals.climbing / satTotalSafe) * 100).toFixed(2)}%;background:var(--sat-climbing)"></span>
-          <span style="width:${((satTotals.saturated / satTotalSafe) * 100).toFixed(2)}%;background:var(--sat-saturated)"></span>
-          <span style="width:${((satTotals.unbounded / satTotalSafe) * 100).toFixed(2)}%;background:var(--sat-unbounded)"></span>
-        </div>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">${escHtml(t('kpi.entries'))}</span>
-        <span class="kpi-value">${escHtml(formatNum(totalEntries))}</span>
-        <span class="kpi-sub"><span class="mono">${escHtml(formatNum(totalTracks))}</span> ${escHtml(t('kpi.tracksSub'))}</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">${escHtml(t('kpi.models'))}</span>
-        <span class="kpi-value">${escHtml(formatNum(uniqueModels))}</span>
-        <span class="kpi-sub">${escHtml(t('kpi.modelsSub'))}</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">${escHtml(t('kpi.methods'))}</span>
-        <span class="kpi-value">${escHtml(formatNum(uniqueMethods))}</span>
-        <span class="kpi-sub">${escHtml(t('kpi.methodsSub'))}</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">${escHtml(t('kpi.scanDate'))}</span>
-        <span class="kpi-value kpi-date">${escHtml(state.asOfDate)}</span>
-        <span class="kpi-sub">${escHtml(t('kpi.scanSub'))}</span>
-      </div>
-    `;
-  }
+  const stamp = document.getElementById('scan-date');
+  if (stamp) stamp.textContent = t('kpi.scanDate') + ' · ' + state.asOfDate;
 
   // Tab badge counts
   const setTabCount = (id, val) => {
@@ -1644,25 +1547,6 @@ function renderOverviewTable() {
   tbody.innerHTML = rows
     .map((bm) => {
       const sum = state.lang === 'zh' ? bm.zhSummary || bm.summary : bm.summary;
-      const arts = extractArtifacts(bm);
-      const artHtml = arts
-        .slice(0, 4)
-        .map(
-          (a) =>
-            `<a class="art-chip" href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer" data-stop-row="true">${escHtml(t(`artifacts.${a.kind}`))}</a>`
-        )
-        .join('');
-
-      const evalTags = bm.evaluators
-        .slice(0, 2)
-        .map((e) => state.facetLabels.get(e)?.[state.lang] || t(`evaluators.${e}`))
-        .map((lbl) => `<span class="mini-tag">${escHtml(lbl)}</span>`)
-        .join('');
-
-      const flagshipMark = bm.isFlagship
-        ? `<span class="flagship-star" title="${escHtml(t('common.flagship'))}">★</span>`
-        : '';
-
       const dateDisplay = bm.release.date + (bm.release.isLegacy ? '†' : '');
       const testedTitle = bm.testedCount
         ? `${t('common.entriesCount', bm.testedCount)} · ${t('common.methodsCount', bm.methodCount)}`
@@ -1677,34 +1561,22 @@ function renderOverviewTable() {
                 <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(bm.id)}">${escHtml(bm.name)}</button>
                 <div class="bm-sub-meta">
                   <span>${escHtml(domainLabel(bm.area, true))}</span>
-                  ${flagshipMark}
                 </div>
               </div>
             </div>
           </td>
-          <td class="col-stage">
-            <span class="stage-badge ${escHtml(bm.evolution_role || 'frontier')}">${escHtml(stageLabel(bm.evolution_role))}</span>
-          </td>
           <td class="col-summary">
             <div class="summary-text">${escHtml(sum)}</div>
-            ${evalTags ? `<div class="mini-tags">${evalTags}</div>` : ''}
-          </td>
-          <td class="col-artifacts">
-            <div class="artifact-chips">
-              ${artHtml || `<span class="num-muted">—</span>`}
-            </div>
           </td>
           <td class="col-date">
             <span class="num-cell">${escHtml(dateDisplay)}</span>
-          </td>
-          <td class="col-citations">
-            <span class="num-cell${bm.citationCount == null ? ' num-muted' : ''}">${bm.citationCount != null ? escHtml(formatNum(bm.citationCount)) : '—'}</span>
           </td>
           <td class="col-methods">
             <span class="num-cell${bm.testedCount ? '' : ' num-muted'}"${testedTitle ? ` title="${escHtml(testedTitle)}"` : ''}>${bm.testedCount ? escHtml(formatNum(bm.testedCount)) : '—'}</span>
           </td>
           <td class="col-score">
-            ${renderScoreCell(bm)}
+            ${renderSaturationBar(bm)}
+            <span class="num-cell">${Number.isFinite(bm.saturationPct) ? escHtml(formatSaturationPct(bm.saturationPct)) : '—'}</span>
           </td>
         </tr>
       `;
@@ -2845,7 +2717,6 @@ function renderInspector(id) {
   `;
 
   const mainSummary = state.lang === 'zh' ? bm.zhSummary || bm.summary : bm.summary;
-  const altSummary = state.lang === 'zh' ? bm.summary : bm.zhSummary;
   const dateDisplay = bm.release.date + (bm.release.isLegacy ? '†' : '');
   const provText = t(`inspector.releaseProvenance.${bm.release.field}`);
 
@@ -2899,13 +2770,6 @@ function renderInspector(id) {
       </div>
     `;
 
-  const sotaCadence = bm.eval?.sota_check_cadence;
-  const sotaCheckedAt = bm.eval?.sota_checked_at;
-  const sotaNextAt = bm.eval?.next_sota_check_at;
-  const sotaScheduleLine = sotaCadence && sotaCadence !== 'unscheduled'
-    ? `<span class="mono">${escHtml(state.lang === 'zh' ? 'SOTA巡检' : 'SOTA check')}: <strong>${escHtml(sotaCadence)}</strong>${sotaCheckedAt ? ` (${escHtml(sotaCheckedAt)}${sotaNextAt ? ` → ${escHtml(sotaNextAt)}` : ''})` : ''}</span>`
-    : '';
-
   body.innerHTML = `
     <div>
       <h2 class="inspector-title" id="inspector-title">${escHtml(bm.name)}</h2>
@@ -2914,18 +2778,15 @@ function renderInspector(id) {
         <span>·</span>
         <span>${escHtml(provText)}</span>
         ${citePart ? `<span>·</span>${citePart}` : ''}
-        ${sotaScheduleLine ? `<span>·</span>${sotaScheduleLine}` : ''}
       </div>
     </div>
 
     <div>
       <p class="inspector-summary">${escHtml(mainSummary)}</p>
-      ${altSummary && altSummary !== mainSummary ? `<p class="inspector-alt-summary">${escHtml(altSummary)}</p>` : ''}
     </div>
 
     <div class="inspector-links">
       <a class="inspector-link-btn is-primary" href="${escHtml(notePath(bm.id, state.lang))}" target="_blank" rel="noopener noreferrer">${escHtml(state.lang === 'zh' ? t('inspector.readNoteZh') : t('inspector.readNoteEn'))} ↗</a>
-      <a class="inspector-link-btn" href="${escHtml(notePath(bm.id, state.lang === 'zh' ? 'en' : 'zh'))}" target="_blank" rel="noopener noreferrer">${escHtml(state.lang === 'zh' ? t('inspector.readNoteEn') : t('inspector.readNoteZh'))} ↗</a>
       ${bm.hasResults ? `<a class="inspector-link-btn" href="${escHtml(rawResultPath(bm.id))}" target="_blank" rel="noopener noreferrer">${escHtml(t('artifacts.rawJson'))} ↗</a>` : ''}
       ${artButtons}
     </div>
@@ -2934,8 +2795,11 @@ function renderInspector(id) {
       ${renderScoreCell(bm)}
     </div>
 
+    ${scoresSectionHtml}
+
+    <details class="protocol-details">
+      <summary>${state.lang === 'zh' ? '评测设置与局限' : 'Evaluation setup and limitations'}</summary>
     <div class="inspector-section">
-      <h3 class="inspector-section-title">${escHtml(t('inspector.overviewSection'))}</h3>
       <div class="spec-grid">
         <div class="spec-card span-2">
           <div class="spec-label">${escHtml(t('inspector.scale'))}</div>
@@ -2986,7 +2850,7 @@ function renderInspector(id) {
       }
     </div>
 
-    ${scoresSectionHtml}
+    </details>
   `;
 }
 
