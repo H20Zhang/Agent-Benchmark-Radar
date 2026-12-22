@@ -4,22 +4,21 @@
 
 <div align="center">
 
-**English** · [简体中文](README.zh-CN.md) · **[🌐 Live Web Explorer ↗](https://h20zhang.github.io/Agent-Benchmark-Radar/)**
+**English** · [简体中文](README.zh-CN.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-en-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-en-light.svg" />
-  <img alt="Agent Benchmark Radar bilingual evidence-first registry (391 benchmarks, discovery scan 2026-12-21)" src="assets/hero-en-light.svg" width="100%" />
+  <img alt="Agent Benchmark Radar · 391 benchmarks · 2026-12-21" src="assets/hero-en-light.svg" width="100%" />
 </picture>
 
-[![Live Explorer](https://img.shields.io/badge/Live%20Web-Explorer-0EA5E9?style=flat-square&labelColor=1E293B)](https://h20zhang.github.io/Agent-Benchmark-Radar/)
-[![Benchmarks](https://img.shields.io/badge/Benchmarks-391-4F46E5?style=flat-square&labelColor=1E293B)](#all-benchmarks)
-[![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-2026--12--21-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.en.md)
-[![Validate](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml/badge.svg)](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml)
-[![Exports](https://img.shields.io/badge/Exports-BibTeX%20%7C%20CSV%20%7C%20llms.txt-D97706?style=flat-square&labelColor=1E293B)](exports/benchmarks.bib)
+**[Search & compare](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en) · [New releases](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&sort=date-desc) · [Below 50% saturation](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&saturation=frontier) · [Open code & data](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&openCodeData=1)**
+
 </div>
 
-**Agent Benchmark Radar** tracks agent benchmarks across six domains. Select a name to see tasks, results, and sources in the [web explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/).
+Select a benchmark to see its tasks, scores, and sources. In the explorer, use **+** to select benchmarks, then choose **Compare**.
+
+[![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-2026--12--21-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.en.md) · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [Contribute](CONTRIBUTING.md)
 
 <!-- ONBOARDING:END -->
 
@@ -124,6 +123,8 @@ Newest first. Saturation tracks progress on each benchmark’s primary metric. H
 
 <!-- DIRECTORY:agent-memory:END -->
 
+[↑ All domains](#all-benchmarks) · [Filter this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=agent-memory&sort=date-desc)
+
 <a id="benchmark-rag"></a><a id="registry-rag"></a>
 ### 🟢 RAG / Agentic Retrieval (79)
 
@@ -213,6 +214,8 @@ Newest first. Saturation tracks progress on each benchmark’s primary metric. H
 
 <!-- DIRECTORY:rag:END -->
 
+[↑ All domains](#all-benchmarks) · [Filter this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=rag&sort=date-desc)
+
 <a id="benchmark-data"></a><a id="registry-data"></a>
 ### 🟠 Data Agents (70)
 
@@ -293,6 +296,8 @@ Newest first. Saturation tracks progress on each benchmark’s primary metric. H
 
 <!-- DIRECTORY:data-agent:END -->
 
+[↑ All domains](#all-benchmarks) · [Filter this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=data-agent&sort=date-desc)
+
 <a id="benchmark-coding"></a><a id="registry-coding"></a>
 ### 🔵 Coding & SWE Agents (52)
 
@@ -355,6 +360,8 @@ Newest first. Saturation tracks progress on each benchmark’s primary metric. H
 
 <!-- DIRECTORY:coding-swe:END -->
 
+[↑ All domains](#all-benchmarks) · [Filter this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=coding-swe&sort=date-desc)
+
 <a id="benchmark-gui"></a><a id="registry-gui"></a>
 ### 🩷 Computer-Use & GUI Agents (49)
 
@@ -413,6 +420,8 @@ Newest first. Saturation tracks progress on each benchmark’s primary metric. H
 | [MiniWoB++](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=miniwob-plus-plus) | 2018-02-24 | 74.9% |
 
 <!-- DIRECTORY:computer-use:END -->
+
+[↑ All domains](#all-benchmarks) · [Filter this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=computer-use&sort=date-desc)
 
 <a id="benchmark-tool"></a><a id="registry-tool"></a>
 ### 🟡 Tool-Use & Enterprise Workflows (58)
@@ -481,6 +490,8 @@ Newest first. Saturation tracks progress on each benchmark’s primary metric. H
 | [ToolBench (ToolLLM)](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=toolbench) | 2023-07-31 | 71.1% |
 
 <!-- DIRECTORY:tool-workflow:END -->
+
+[↑ All domains](#all-benchmarks) · [Filter this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=tool-workflow&sort=date-desc)
 
 <a id="reading-paths"></a>
 ## Resources

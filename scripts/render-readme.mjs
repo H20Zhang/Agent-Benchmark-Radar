@@ -343,36 +343,32 @@ function viewSwitcher(lang,active,prefix='',langSwitch='') {
 function intro(lang) {
   const zh=lang==='zh';
   const scanBadge=period.asOf.replace(/-/g,'--');
-  const topLangBar=zh
-    ? `[English](README.md) · **简体中文** · **[🌐 在线交互网页 ↗](${liveExplorerHref('zh')})**`
-    : `**English** · [简体中文](README.zh-CN.md) · **[🌐 Live Web Explorer ↗](${liveExplorerHref('en')})**`;
-  const webBadge=`[![Live Explorer](https://img.shields.io/badge/Live%20Web-Explorer-0EA5E9?style=flat-square&labelColor=1E293B)](${liveExplorerHref(lang)})`;
-  const countBadge=`[![Benchmarks](https://img.shields.io/badge/Benchmarks-${records.length}-4F46E5?style=flat-square&labelColor=1E293B)](#all-benchmarks)`;
-  const scanBadgeMd=`[![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-${scanBadge}-0D9488?style=flat-square&labelColor=1E293B)](${timelineFile(lang)})`;
-  const ciBadge=`[![Validate](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml/badge.svg)](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml)`;
-  const exportTarget=has('exports/benchmarks.bib')?'exports/benchmarks.bib':'#reading-paths';
-  const exportBadge=`[![Exports](https://img.shields.io/badge/Exports-BibTeX%20%7C%20CSV%20%7C%20llms.txt-D97706?style=flat-square&labelColor=1E293B)](${exportTarget})`;
-
+  const web=LIVE_EXPLORER_URL+'?lang='+lang;
   const heroAlt=zh
-    ? `Agent Benchmark Radar 双语实证评测雷达（${records.length} 个基准，发现扫描 ${period.asOf}）`
-    : `Agent Benchmark Radar bilingual evidence-first registry (${records.length} benchmarks, discovery scan ${period.asOf})`;
-
+    ? `Agent Benchmark Radar · ${records.length} 个基准 · ${period.asOf}`
+    : `Agent Benchmark Radar · ${records.length} benchmarks · ${period.asOf}`;
+  const links=[
+    [zh?'搜索与对比':'Search & compare',web],
+    [zh?'最新发布':'New releases',web+'&sort=date-desc'],
+    [zh?'低饱和度':'Below 50% saturation',web+'&saturation=frontier'],
+    [zh?'代码和数据公开':'Open code & data',web+'&openCodeData=1'],
+  ];
+  const shortcuts=links.map(([label,url])=>`[${label}](${url})`).join(' · ');
   return `${anchor('top')}
 
 <div align="center">
 
-${topLangBar}
+${zh?'[English](README.md) · **简体中文**':'**English** · [简体中文](README.zh-CN.md)'}
 
 ${pictureWithPrefix('hero',lang,heroAlt)}
 
-${webBadge}
-${countBadge}
-${scanBadgeMd}
-${ciBadge}
-${exportBadge}
+**${shortcuts}**
+
 </div>
 
-${zh?`**Agent Benchmark Radar** 收录六个领域的智能体评测基准。点击名称即可在[网页版](${liveExplorerHref(lang)})查看任务介绍、评测结果和原始出处。`:`**Agent Benchmark Radar** tracks agent benchmarks across six domains. Select a name to see tasks, results, and sources in the [web explorer](${liveExplorerHref(lang)}).`}`;
+${zh?'点击基准名称查看任务、成绩和出处。在网页用 **+** 选择多个基准，再点 **对比**。':'Select a benchmark to see its tasks, scores, and sources. In the explorer, use **+** to select benchmarks, then choose **Compare**.'}
+
+[![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-${scanBadge}-0D9488?style=flat-square&labelColor=1E293B)](${timelineFile(lang)}) · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [${zh?'贡献指南':'Contribute'}](CONTRIBUTING.md)`;
 }
 function directory(lang) {
   const zh=lang==='zh';
@@ -392,7 +388,9 @@ function directory(lang) {
     return `${anchor('benchmark-'+suffix[area])}${anchor('registry-'+suffix[area])}
 ### ${dot[area]} ${zh?labels[i]:names[area]} (${group.length})
 
-${block('DIRECTORY:'+area,table)}`;
+${block('DIRECTORY:'+area,table)}
+
+[${zh?'↑ 返回目录':'↑ All domains'}](#all-benchmarks) · [${zh?'在网页筛选本领域':'Filter this domain'}](${LIVE_EXPLORER_URL}?lang=${lang}&domain=${area}&sort=date-desc)`;
   });
   return `${anchor('flagship-overview')}${anchor('release-timeline')}${anchor('timeline')}${anchor('latest')}${anchor('periods')}
 ${anchor('field-map')}${anchor('all-benchmarks')}

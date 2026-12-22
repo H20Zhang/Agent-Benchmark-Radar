@@ -18,7 +18,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=e840a7a" />
+  <link rel="stylesheet" href="./style.css?v=directory-2" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -152,7 +152,8 @@
                 <label class="sort-select-label" for="overview-sort" data-i18n="filters.sortBy">Sort</label>
                 <select id="overview-sort" class="sort-select" aria-label="Sort benchmarks"></select>
               </div>
-              <span class="result-counter" id="overview-count">Loading…</span>
+              <span class="result-counter" id="overview-count" role="status">Loading…</span>
+              <button type="button" class="pill-btn" id="compare-open" aria-haspopup="dialog" hidden></button>
               <button type="button" class="btn-ghost btn-sm" id="overview-reset" hidden data-i18n="common.resetFilters">Reset filters</button>
             </div>
           </div>
@@ -436,11 +437,16 @@
   </footer>
 
   <!-- Slide-Over Benchmark Inspector Drawer -->
+  <dialog id="comparison" aria-labelledby="comparison-title">
+    <header><h2 id="comparison-title"></h2><form method="dialog"><button class="icon-btn" id="compare-close" autofocus>×</button></form></header>
+    <div id="comparison-content"></div>
+  </dialog>
   <div class="modal-backdrop" id="inspector-backdrop" hidden>
     <div class="drawer" id="inspector-drawer" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
       <div class="drawer-header">
         <div class="drawer-header-meta" id="inspector-header-meta"></div>
         <div class="drawer-header-actions">
+          <button type="button" class="pick" id="inspector-pick"></button>
           <button type="button" class="btn-ghost btn-sm" id="inspector-copy-link" data-i18n="inspector.copyLink">Copy Link</button>
           <button type="button" class="icon-btn" id="inspector-close" aria-label="Close inspector">&times;</button>
         </div>
@@ -463,6 +469,6 @@
   <!-- Floating Tooltip for Interactive SVG Charts -->
   <div class="chart-tooltip" id="chart-tooltip" hidden role="tooltip"></div>
 
-  <script type="module" src="./app.js?v=e840a7a"></script>
+  <script type="module" src="./app.js?v=directory-2"></script>
 </body>
 </html>

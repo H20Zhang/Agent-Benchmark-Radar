@@ -28,6 +28,9 @@ const OVERVIEW_SORT_OPTIONS = [
   'sat-asc',
   'sat-desc',
   'date-desc',
+  'date-asc',
+  'tested-asc',
+  'citations-asc',
   'tested-desc',
   'citations-desc',
 ];
@@ -176,7 +179,7 @@ const I18N = {
       date: 'Date',
       citations: 'Citations',
       methods: 'Methods',
-      tested: 'Tested',
+      tested: 'Results',
       scoreRange: 'Launch → Best',
       saturationScore: 'Saturation',
     },
@@ -463,7 +466,7 @@ const I18N = {
       date: '发布时间',
       citations: '引用数',
       methods: '评测方法数',
-      tested: '已测数',
+      tested: '结果数',
       scoreRange: '首发基线 → 最高分',
       saturationScore: '饱和度',
     },
@@ -1238,6 +1241,22 @@ function toggleTheme() {
   }
 }
 
+const queryOptions = { domain: AREAS, saturation: SATURATION_TIERS, stage: STAGES, evaluator: EVALUATORS, sort: OVERVIEW_SORT_OPTIONS };
+const quickOptions = ['openCodeData', 'hasScores', 'flagshipOnly'];
+const defaults = { ...state.overview };
+
+function readFilters(params) {
+  const f = state.overview;
+  for (const [key, values] of Object.entries(queryOptions)) {
+    const value = params.get(key);
+    f[key] = values.includes(value) ? value : defaults[key];
+  }
+  for (const key of quickOptions) f[key] = params.get(key) === '1';
+  f.search = params.get('q') || '';
+  document.getElementById('overview-search').value = f.search;
+  document.querySelector('.more-filters').open = f.stage !== 'all' || f.evaluator !== 'all' || quickOptions.some(k => f[k]);
+}
+
 function syncUrlParams() {
   try {
     const url = new URL(window.location.href);
@@ -1248,7 +1267,18 @@ function syncUrlParams() {
     } else {
       url.searchParams.delete('benchmark');
     }
-    window.history.replaceState(null, '', url.toString());
+    for (const key of Object.keys(queryOptions)) {
+      const value = state.overview[key];
+      if (value === defaults[key]) url.searchParams.delete(key);
+      else url.searchParams.set(key, value);
+    }
+    for (const key of quickOptions) {
+      if (state.overview[key]) url.searchParams.set(key, '1');
+      else url.searchParams.delete(key);
+    }
+    if (state.overview.search) url.searchParams.set('q', state.overview.search);
+    else url.searchParams.delete('q');
+    if (location.href !== url.href) window.history.replaceState(history.state, '', url);
   } catch {
     // ignore
   }
@@ -1292,7 +1322,7 @@ function matchesOverviewFilters(bm, { ignoreSaturation = false, ignoreDomain = f
   if (f.openCodeData && !bm.hasOpenCodeData) return false;
   if (f.hasScores && !bm.hasResults) return false;
   if (f.flagshipOnly && !bm.isFlagship) return false;
-  if (q && !bm.searchBlob.includes(q)) return false;
+  if (q && !q.split(/\s+/).every(token => bm.searchBlob.includes(token))) return false;
   return true;
 }
 
@@ -1389,6 +1419,7 @@ function renderOverviewFilters() {
 
 function getFilteredOverview() {
   const sortKey = state.overview.sort;
+  const query = state.overview.search.trim().toLowerCase();
   const list = state.benchmarks.filter((bm) => matchesOverviewFilters(bm));
 
   const tieBreak = (a, b) => b.release.date.localeCompare(a.release.date) || a.name.localeCompare(b.name);
@@ -1403,6 +1434,10 @@ function getFilteredOverview() {
   };
 
   return [...list].sort((a, b) => {
+    if (query) {
+      const exact = x => x.id === query || x.name.toLowerCase() === query;
+      if (exact(a) !== exact(b)) return exact(a) ? -1 : 1;
+    }
     if (sortKey === 'tier-asc') {
       const ra = SATURATION_TIER_RANK[safeSaturationTier(a.saturationTier)];
       const rb = SATURATION_TIER_RANK[safeSaturationTier(b.saturationTier)];
@@ -1490,7 +1525,91 @@ function renderScoreCell(bm) {
   `;
 }
 
+// Keep the shortlist independent of searches and filters. Only IDs stay on this device.
+const picked = new Set();
+function restorePicks() {
+  try {
+    const ids = JSON.parse(localStorage.getItem('abr-picks') || '[]');
+    if (Array.isArray(ids)) for (const id of ids) if (state.byId.has(id)) picked.add(id);
+  } catch { /* Private browsing can disable storage. */ }
+}
+function pickLabel(bm) {
+  const selected = picked.has(bm.id);
+  const verb = state.lang === 'zh'
+    ? (selected ? '移出对比' : '加入对比')
+    : (selected ? 'Remove from comparison' : 'Add to comparison');
+  return verb + ' · ' + bm.name;
+}
+function pickAttributes(bm) {
+  const label = escHtml(pickLabel(bm));
+  return `aria-pressed="${picked.has(bm.id)}" title="${label}" aria-label="${label}"`;
+}
+function updateComparison() {
+  const btn = document.getElementById('compare-open');
+  btn.hidden = picked.size === 0;
+  btn.textContent = (state.lang === 'zh' ? '对比' : 'Compare') + ' (' + picked.size + ')';
+  const inspector = document.getElementById('inspector-pick');
+  const bm = state.byId.get(inspector.dataset.pick);
+  if (bm) setPickButton(inspector, bm);
+}
+function setPickButton(button, bm) {
+  button.setAttribute('aria-pressed', String(picked.has(bm.id)));
+  button.title = pickLabel(bm);
+  button.setAttribute('aria-label', button.title);
+}
+function togglePick(id) {
+  const bm = state.byId.get(id);
+  if (!bm) return;
+  if (picked.has(id)) picked.delete(id);
+  else picked.add(id);
+  try { localStorage.setItem('abr-picks', JSON.stringify([...picked])); } catch { /* session only */ }
+  for (const button of document.querySelectorAll('[data-pick]')) {
+    if (button.dataset.pick === id) setPickButton(button, bm);
+  }
+  updateComparison();
+  const dialog = document.getElementById('comparison');
+  if (dialog.open) {
+    if (picked.size) renderComparison();
+    else dialog.close();
+  }
+}
+function renderComparison() {
+  const zh = state.lang === 'zh';
+  const records = [...picked].map(id => state.byId.get(id)).filter(Boolean);
+  const title = zh ? '基准对比' : 'Compare benchmarks';
+  document.getElementById('comparison-title').textContent = title + ' (' + records.length + ')';
+  document.getElementById('compare-close').setAttribute('aria-label', zh ? '关闭' : 'Close');
+  const fields = [
+    [zh ? '领域' : 'Domain', b => escHtml(domainLabel(b.area, true))],
+    [zh ? '任务' : 'Task', b => escHtml((zh && b.zhSummary) || b.summary || '—')],
+    [zh ? '评测方式' : 'Evaluator', b => b.evaluators.map(k => escHtml(state.facetLabels.get(k)?.[state.lang] || k)).join(', ')],
+    [zh ? '规模' : 'Scale', b => escHtml(b.scale || '')],
+    [zh ? '主指标' : 'Metric', b => escHtml(b.eval?.primary_track?.metric_label || '')],
+    [zh ? '收录最高表现' : 'Best recorded', b => {
+      const track = b.eval?.primary_track, best = b.eval?.best_recorded;
+      if (!Number.isFinite(best?.score)) return '—';
+      return escHtml(formatScore(best.score, track?.unit || '')) + (track?.direction === 'lower' ? ' ↓' : '') +
+        '<br>' + escHtml(best.method_name || best.model_display || '');
+    }],
+    [zh ? '资源' : 'Sources', b => extractArtifacts(b).map(a =>
+      `<a href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escHtml(t('artifacts.'+a.kind))}</a>`).join(' · ')],
+  ];
+  const columns = records.map(b => `<th scope="col"><button type="button" class="pick" data-pick="${escHtml(b.id)}" ${pickAttributes(b)}></button>
+    <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(b.id)}">${escHtml(b.name)}</button></th>`);
+  const rows = fields.map(([label, value]) =>
+    `<tr><th scope="row">${label}</th>${records.map(b => '<td>' + (value(b) || '—') + '</td>').join('')}</tr>`);
+  document.getElementById('comparison-content').innerHTML = `
+    <p>${zh ? '各列使用各自的评测协议和指标，分数不能直接横比。' : 'Scores use different metrics and protocols. Compare tasks and evaluation setups first.'}</p>
+    <div class="compare-scroll"><table><thead><tr><th></th>${columns.join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+}
+
 function renderOverviewTable() {
+  syncUrlParams();
+  updateComparison();
+  const extra = document.querySelector('.more-filters summary');
+  const f = state.overview;
+  const count = Number(f.stage !== 'all') + Number(f.evaluator !== 'all') + quickOptions.filter(k => f[k]).length;
+  extra.textContent = t('filters.more') + (count ? ' (' + count + ')' : '');
   renderOverviewFilters();
   const rows = getFilteredOverview();
 
@@ -1505,7 +1624,7 @@ function renderOverviewTable() {
     state.overview.evaluator !== 'all' ||
     state.overview.openCodeData ||
     state.overview.hasScores ||
-    state.overview.flagshipOnly;
+    state.overview.flagshipOnly || state.overview.sort !== defaults.sort;
 
   const resetBtn = document.getElementById('overview-reset');
   if (resetBtn) resetBtn.hidden = !hasAnyFilter;
@@ -1556,11 +1675,11 @@ function renderOverviewTable() {
         <tr class="is-clickable" data-open-inspector="${escHtml(bm.id)}">
           <td class="col-name sticky-col">
             <div class="bm-cell-title">
-              <span class="domain-dot ${bm.area}" title="${escHtml(domainLabel(bm.area))}"></span>
+              <button type="button" class="pick" data-pick="${escHtml(bm.id)}" ${pickAttributes(bm)}></button>
               <div>
                 <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(bm.id)}">${escHtml(bm.name)}</button>
                 <div class="bm-sub-meta">
-                  <span>${escHtml(domainLabel(bm.area, true))}</span>
+                  <span class="domain-dot ${bm.area}"></span><span>${escHtml(domainLabel(bm.area, true))}</span>
                 </div>
               </div>
             </div>
@@ -2678,11 +2797,17 @@ function renderMomentumChart(monthsArr, peakMonth) {
 /* ==========================================================================
    Slide-Over Benchmark Inspector Drawer
    ========================================================================== */
-function openInspector(id) {
+let returnFocus;
+function openInspector(id, push = true) {
   const bm = state.byId.get(id);
   if (!bm) return;
+  if (!state.inspectorId) {
+    returnFocus = document.activeElement;
+    if (push) history.pushState({ inspector: true }, '', location.href);
+  }
   state.inspectorId = id;
   renderInspector(id);
+  document.getElementById('inspector-body').scrollTop = 0;
 
   const backdrop = document.getElementById('inspector-backdrop');
   if (backdrop) {
@@ -2693,11 +2818,16 @@ function openInspector(id) {
   document.getElementById('inspector-close')?.focus();
 }
 
-function closeInspector() {
+function closeInspector(fromHistory = false) {
+  if (fromHistory !== true && history.state?.inspector) {
+    history.back();
+    return;
+  }
   state.inspectorId = null;
   const backdrop = document.getElementById('inspector-backdrop');
   if (backdrop) backdrop.hidden = true;
   if (!state.cellModalData) document.body.style.overflow = '';
+  if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
   syncUrlParams();
 }
 
@@ -2709,6 +2839,8 @@ function renderInspector(id) {
   const body = document.getElementById('inspector-body');
   if (!headerMeta || !body) return;
 
+  document.getElementById('inspector-pick').dataset.pick = id;
+  updateComparison();
   headerMeta.innerHTML = `
     <span class="domain-badge ${bm.area}"><span class="domain-dot ${bm.area}"></span>${escHtml(domainLabel(bm.area))}</span>
     <span class="stage-badge ${escHtml(bm.evolution_role || 'frontier')}">${escHtml(stageLabel(bm.evolution_role))}</span>
@@ -2970,7 +3102,10 @@ function setActiveTab(tab, updateUrl = true) {
 }
 
 function jumpToVisualizerBenchmark(bmId) {
-  if (state.inspectorId) closeInspector();
+  if (state.inspectorId) {
+    history.replaceState(null, '', location.href);
+    closeInspector(true);
+  }
   state.viz.mode = 'benchmark';
   state.viz.domain = 'all';
   state.viz.search = '';
@@ -3058,6 +3193,16 @@ function hideTooltip() {
    Event Wiring
    ========================================================================== */
 function bindEvents() {
+  document.getElementById('compare-open').addEventListener('click', () => {
+    renderComparison();
+    document.getElementById('comparison').showModal();
+  });
+  window.addEventListener('popstate', () => {
+    const params = new URLSearchParams(location.search);
+    const id = params.get('benchmark');
+    if (state.byId.has(id)) openInspector(id, false);
+    else if (state.inspectorId) closeInspector(true);
+  });
   // Language switcher
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => setLang(btn.dataset.lang));
@@ -3089,7 +3234,10 @@ function bindEvents() {
   // Tabs
   document.getElementById('primary-tabs')?.addEventListener('click', (e) => {
     const btn = e.target.closest('.tab-btn');
-    if (btn?.dataset.tab) setActiveTab(btn.dataset.tab);
+    if (btn?.dataset.tab && state.activeTab !== btn.dataset.tab) {
+      setActiveTab(btn.dataset.tab);
+      window.scrollTo(0, 0);
+    }
   });
 
   // Tab 1: Overview search & filters
@@ -3108,6 +3256,7 @@ function bindEvents() {
 
   document.getElementById('overview-reset')?.addEventListener('click', () => {
     state.overview.search = '';
+    state.overview.sort = defaults.sort;
     state.overview.domain = 'all';
     state.overview.saturation = 'all';
     state.overview.stage = 'all';
@@ -3264,6 +3413,11 @@ function bindEvents() {
 
   // Global delegated clicks: inspector opener, cell modal opener, jump to visualizer, SVG bars & month bars
   document.addEventListener('click', (e) => {
+    const pick = e.target.closest('[data-pick]');
+    if (pick) {
+      togglePick(pick.dataset.pick);
+      return;
+    }
     // External links inside clickable rows should NOT open inspector
     if (e.target.closest('[data-stop-row="true"]')) return;
 
@@ -3281,6 +3435,7 @@ function bindEvents() {
 
     const inspTrigger = e.target.closest('[data-open-inspector]');
     if (inspTrigger) {
+      if (inspTrigger.closest("dialog")) inspTrigger.closest("dialog").close();
       openInspector(inspTrigger.dataset.openInspector);
       return;
     }
@@ -3332,7 +3487,10 @@ function bindEvents() {
   document.getElementById('inspector-copy-link')?.addEventListener('click', async (e) => {
     const btn = e.currentTarget;
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      const link = new URL(location.origin + location.pathname);
+      link.searchParams.set('lang', state.lang);
+      link.searchParams.set('benchmark', state.inspectorId);
+      await navigator.clipboard.writeText(link.href);
       const orig = btn.textContent;
       btn.textContent = t('common.copied');
       setTimeout(() => {
@@ -3346,6 +3504,7 @@ function bindEvents() {
   // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (document.getElementById("comparison").open) return;
       if (state.cellModalData) {
         closeCellModal();
       } else if (state.inspectorId) {
@@ -3408,20 +3567,18 @@ async function init() {
   const params = new URLSearchParams(window.location.search);
   const initialTab = params.get('tab') || (window.location.hash ? window.location.hash.slice(1) : 'overview');
   const initialBm = params.get('benchmark');
-  const initialSat = params.get('saturation');
-  if (initialSat && SATURATION_TIERS.includes(initialSat)) {
-    state.overview.saturation = initialSat;
-  }
+  readFilters(params);
 
   const ok = await loadAllData();
   if (!ok) return;
 
   renderTelemetry();
+  restorePicks();
   setActiveTab(initialTab, false);
   syncUrlParams();
 
   if (initialBm && state.byId.has(initialBm)) {
-    openInspector(initialBm);
+    openInspector(initialBm, false);
   }
 }
 

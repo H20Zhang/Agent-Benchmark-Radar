@@ -4,22 +4,21 @@
 
 <div align="center">
 
-[English](README.md) · **简体中文** · **[🌐 在线交互网页 ↗](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh)**
+[English](README.md) · **简体中文**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-zh-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-zh-light.svg" />
-  <img alt="Agent Benchmark Radar 双语实证评测雷达（391 个基准，发现扫描 2026-12-21）" src="assets/hero-zh-light.svg" width="100%" />
+  <img alt="Agent Benchmark Radar · 391 个基准 · 2026-12-21" src="assets/hero-zh-light.svg" width="100%" />
 </picture>
 
-[![Live Explorer](https://img.shields.io/badge/Live%20Web-Explorer-0EA5E9?style=flat-square&labelColor=1E293B)](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh)
-[![Benchmarks](https://img.shields.io/badge/Benchmarks-391-4F46E5?style=flat-square&labelColor=1E293B)](#all-benchmarks)
-[![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-2026--12--21-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.md)
-[![Validate](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml/badge.svg)](https://github.com/H20Zhang/Agent-Benchmark-Radar/actions/workflows/validate.yml)
-[![Exports](https://img.shields.io/badge/Exports-BibTeX%20%7C%20CSV%20%7C%20llms.txt-D97706?style=flat-square&labelColor=1E293B)](exports/benchmarks.bib)
+**[搜索与对比](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [最新发布](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&sort=date-desc) · [低饱和度](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&saturation=frontier) · [代码和数据公开](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&openCodeData=1)**
+
 </div>
 
-**Agent Benchmark Radar** 收录六个领域的智能体评测基准。点击名称即可在[网页版](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh)查看任务介绍、评测结果和原始出处。
+点击基准名称查看任务、成绩和出处。在网页用 **+** 选择多个基准，再点 **对比**。
+
+[![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-2026--12--21-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.md) · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [贡献指南](CONTRIBUTING.md)
 
 <!-- ONBOARDING:END -->
 
@@ -124,6 +123,8 @@
 
 <!-- DIRECTORY:agent-memory:END -->
 
+[↑ 返回目录](#all-benchmarks) · [在网页筛选本领域](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=agent-memory&sort=date-desc)
+
 <a id="benchmark-rag"></a><a id="registry-rag"></a>
 ### 🟢 检索增强生成 (79)
 
@@ -213,6 +214,8 @@
 
 <!-- DIRECTORY:rag:END -->
 
+[↑ 返回目录](#all-benchmarks) · [在网页筛选本领域](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=rag&sort=date-desc)
+
 <a id="benchmark-data"></a><a id="registry-data"></a>
 ### 🟠 数据分析 (70)
 
@@ -293,6 +296,8 @@
 
 <!-- DIRECTORY:data-agent:END -->
 
+[↑ 返回目录](#all-benchmarks) · [在网页筛选本领域](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=data-agent&sort=date-desc)
+
 <a id="benchmark-coding"></a><a id="registry-coding"></a>
 ### 🔵 编程与软件工程 (52)
 
@@ -355,6 +360,8 @@
 
 <!-- DIRECTORY:coding-swe:END -->
 
+[↑ 返回目录](#all-benchmarks) · [在网页筛选本领域](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=coding-swe&sort=date-desc)
+
 <a id="benchmark-gui"></a><a id="registry-gui"></a>
 ### 🩷 计算机与界面操作 (49)
 
@@ -413,6 +420,8 @@
 | [MiniWoB++](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=miniwob-plus-plus) | 2018-02-24 | 74.9% |
 
 <!-- DIRECTORY:computer-use:END -->
+
+[↑ 返回目录](#all-benchmarks) · [在网页筛选本领域](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=computer-use&sort=date-desc)
 
 <a id="benchmark-tool"></a><a id="registry-tool"></a>
 ### 🟡 工具调用与企业工作流 (58)
@@ -481,6 +490,8 @@
 | [ToolBench (ToolLLM)](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=toolbench) | 2023-07-31 | 71.1% |
 
 <!-- DIRECTORY:tool-workflow:END -->
+
+[↑ 返回目录](#all-benchmarks) · [在网页筛选本领域](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=tool-workflow&sort=date-desc)
 
 <a id="reading-paths"></a>
 ## 资源

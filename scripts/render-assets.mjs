@@ -453,16 +453,16 @@ function renderHeroSvg(lang, themeName, stats) {
     ? "Agent Benchmark Radar — 双语实证评测基准雷达"
     : "Agent Benchmark Radar — Bilingual Evidence-First Benchmark Registry";
   const desc = zh
-    ? `收录 ${stats.total} 个基准，覆盖 Agent Memory、RAG / 检索与 Data Agent，提供 ${stats.total * 2} 篇双语解读，发现扫描日期 ${stats.asOf}。`
-    : `${stats.total} benchmarks across Agent Memory, RAG / Retrieval, and Data Agents, ${stats.total * 2} bilingual notes, discovery scan ${stats.asOf}.`;
+    ? `收录 ${stats.total} 个基准，覆盖六个领域，提供 ${stats.total * 2} 篇双语解读，发现扫描日期 ${stats.asOf}。`
+    : `${stats.total} benchmarks across six domains, ${stats.total * 2} bilingual notes, discovery scan ${stats.asOf}.`;
 
   const eyebrow = zh
     ? "AGENT 评测雷达 · 双语实证库"
     : "AGENT EVALUATION RADAR · BILINGUAL";
   const eyebrowW = zh ? 228 : 268;
   const subtitle = zh
-    ? "面向 Agent Memory、RAG / 检索与 Data Agent 的证据优先评测库，直达论文、代码与双语解读。"
-    : "Evidence-first registry of Agent Memory, RAG / Retrieval, and Data Agent benchmarks — papers, code & notes.";
+    ? "按任务选择评测基准，比较评测方法，追溯原始结果。"
+    : "Find benchmarks for your task, compare evaluation methods and check published results.";
 
   const chips = [
     {
@@ -476,8 +476,8 @@ function renderHeroSvg(lang, themeName, stats) {
       x: 232,
       w: 222,
       accent: t.rag,
-      value: "3",
-      label: zh ? "领域 · 记忆 / 检索 / 数据" : "Domains · Memory / RAG / Data",
+      value: String(AREAS.length),
+      label: zh ? "评测领域" : "Domains",
     },
     {
       x: 466,
