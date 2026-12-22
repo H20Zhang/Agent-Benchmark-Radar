@@ -182,7 +182,12 @@ def validate_timeline(tl_zh, tl_en, records):
         if recorded_dates != sorted(recorded_dates, reverse=True):
             fail(label + ' not chronological')
 
-        for line in rows:
+        all_rows = [line for line in text.splitlines() if ID.search(line)]
+        if sorted(ID.search(line)[1] for line in all_rows) != sorted(by_id):
+            fail('timeline must include each canonical benchmark exactly once')
+        for line in all_rows:
+            if len(HTML_COMMENT.sub('', line).strip().split('|')[1:-1]) != 6:
+                fail('scorecard must have exactly 6 visible columns')
             _validate_scorecard_row(line, lang, by_id, locales, '../', fail)
 
     if observations.get(('zh', 'TABLE-FIRST:RECENT')) != observations.get(('en', 'TABLE-FIRST:RECENT')):
@@ -285,6 +290,9 @@ def validate(zh, en, records):
         for target in LINK.findall(HTML_COMMENT.sub('', text)):
             if target.startswith('#') and target[1:] not in ids:
                 fail('missing anchor ' + target)
+        for word in ('## 最新条目深读', '## Three Areas', '## 三个方向的演化'):
+            if word in text:
+                fail('retired reader surface returned: ' + word)
         base = f'https://h20zhang.github.io/Agent-Benchmark-Radar/?lang={lang}&benchmark='
         if text.count('&benchmark=') != len(records):
             fail('expected one explorer link per benchmark')

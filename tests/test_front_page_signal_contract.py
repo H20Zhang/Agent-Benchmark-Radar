@@ -10,7 +10,7 @@ class FrontPageSignalContractTest(unittest.TestCase):
         for readme_name, suffix in (("README.zh-CN.md", ""), ("README.md", ".en")):
             main = (ROOT / readme_name).read_text(encoding="utf-8")
             guide = (ROOT / f"docs/reading-guide{suffix}.md").read_text(encoding="utf-8")
-            self.assertLess(main.index('TABLE-FIRST:AREA:data-agent:END'), main.index('<a id="frontier-signals"></a>'))
+            self.assertLess(main.index('DIRECTORY:tool-workflow:END'), main.index('<a id="frontier-signals"></a>'))
             self.assertNotIn('FRONTIER-SIGNALS:START', main)
             block = guide.split('<!-- FRONTIER-SIGNALS:START -->')[1].split('<!-- FRONTIER-SIGNALS:END -->')[0]
             self.assertEqual(3, len([x for x in block.splitlines() if x.startswith('| **')]))

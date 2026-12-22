@@ -50,12 +50,11 @@ class CitationProjectionTest(unittest.TestCase):
         for filename in ("README.md", "README.zh-CN.md"):
             text = (ROOT / filename).read_text(encoding="utf-8")
             with self.subTest(filename=filename):
-                self.assertIn("CITATION-META:START", text)
-                registry_heading = text.index('<a id="all-benchmarks"></a>')
-                citation_context = text.index("<!-- CITATION-META:START -->")
-                first_registry = text.index('<a id="registry-memory"></a>')
-                self.assertLess(registry_heading, citation_context)
-                self.assertLess(citation_context, first_registry)
+                self.assertNotIn("📚", text)
+                for area in AREAS:
+                    count = sum(r["area"] == area for r in self.records)
+                    section = text.split(f'<a id="registry-{AREA_SUFFIX[area]}"></a>')[1]
+                    self.assertIn(f"({count})", section.split("<!-- DIRECTORY:")[0])
 
         for area in AREAS:
             sfx = AREA_SUFFIX[area]

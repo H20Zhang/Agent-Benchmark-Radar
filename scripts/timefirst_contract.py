@@ -134,6 +134,7 @@ def _is_table_first(text: str) -> bool:
     return (
         "<!-- TABLE-FIRST:RECENT:START -->" in text
         or "<!-- TABLE-FIRST:AREA:agent-memory:START -->" in text
+        or "<!-- DIRECTORY:agent-memory:START -->" in text
     )
 
 

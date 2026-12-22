@@ -6,8 +6,8 @@ class EvaluationRecipeRoutingTest(unittest.TestCase):
         for readme_name, suffix in (("README.zh-CN.md", ""), ("README.md", ".en")):
             text=(ROOT/readme_name).read_text(encoding="utf-8")
             for area in ("memory", "rag", "data"):
-                self.assertIn(f"#registry-{area}", text.split("ONBOARDING:END")[0])
-            self.assertLess(text.index('TABLE-FIRST:AREA:data-agent:END'),text.index('<a id="evaluation-recipes"></a>'))
+                self.assertIn(f"#registry-{area}", text.split("DIRECTORY:agent-memory:START")[0])
+            self.assertLess(text.index('DIRECTORY:tool-workflow:END'),text.index('<a id="evaluation-recipes"></a>'))
             self.assertIn(f"library/evaluation-recipes{suffix}.md", text)
     def test_recipe_tables_preserve_bilingual_membership_and_roles(self):
         expected=json.loads((ROOT/'data/recipes.json').read_text())

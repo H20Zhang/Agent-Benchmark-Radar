@@ -33,28 +33,13 @@ class TableFirstReadmeContractTest(unittest.TestCase):
                 ):
                     self.assertNotIn(heading, text)
 
-    def test_main_tables_use_one_what_it_tests_column(self):
+    def test_directory_contains_only_links_and_timeline_retains_scorecards(self):
         for language, text in self.readmes.items():
-            with self.subTest(language=language):
-                for label in (
-                    "TABLE-FIRST:AREA:agent-memory",
-                    "TABLE-FIRST:AREA:rag",
-                    "TABLE-FIRST:AREA:data-agent",
-                ):
-                    block = self._block(text, label)
-                    for line in block.splitlines():
-                        visible = HTML_COMMENT_RE.sub("", line).strip()
-                        if visible.startswith("|"):
-                            self.assertTrue(visible.endswith("|"), (language, label, line))
-                            self.assertEqual(
-                                6,
-                                len(visible.split("|")[1:-1]),
-                                (language, label, line),
-                            )
-                    self.assertNotIn("相较以往", block)
-                    self.assertNotIn("带来的变化", block)
-                    self.assertNotIn("What changed", block)
-                    self.assertNotIn("Why it changed the question", block)
+            for area in ("agent-memory", "rag", "data-agent", "coding-swe", "computer-use", "tool-workflow"):
+                block = self._block(text, f"DIRECTORY:{area}")
+                self.assertIn("&benchmark=", block)
+                self.assertNotIn("<sub>", block)
+                self.assertNotIn("|", block)
 
         for rel in ("library/timeline.md", "library/timeline.en.md"):
             with self.subTest(timeline=rel):
@@ -103,13 +88,13 @@ class TableFirstReadmeContractTest(unittest.TestCase):
                     self.assertNotIn("**主干：**", section)
                     self.assertNotIn("**Defining chain:**", section)
 
-    def test_complete_area_tables_remain_in_main_readme(self):
+    def test_domain_directories_precede_resources(self):
         for language, text in self.readmes.items():
             with self.subTest(language=language):
                 self.assertNotIn("TABLE-FIRST:RECENT:START", text)
                 before_library = text[: text.index('<a id="library"></a>')]
                 for area in ("agent-memory", "rag", "data-agent"):
-                    self.assertIn(f"TABLE-FIRST:AREA:{area}:START", before_library)
+                    self.assertIn(f"DIRECTORY:{area}:START", before_library)
 
 
 if __name__ == "__main__":

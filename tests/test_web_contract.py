@@ -35,14 +35,15 @@ class WebPublicationContractTest(unittest.TestCase):
         self.assertNotIn("npm run build", text)
         self.assertNotIn("smoke-live.py", text)
 
-    def test_readmes_are_self_contained_primary_reading_surfaces(self):
+    def test_directory_links_to_localized_explorer(self):
         for readme_name, suffix in (("README.zh-CN.md", ""), ("README.md", ".en")):
             text = (ROOT / readme_name).read_text(encoding="utf-8")
             self.assertIn(SITE_URL, text)
             for area in ("agent-memory", "rag", "data-agent"):
-                self.assertIn(f"TABLE-FIRST:AREA:{area}:START", text)
-            self.assertIn(f"benchmarks/locomo{suffix}.md", text)
-            self.assertIn("https://github.com/snap-research/locomo", text)
+                self.assertIn(f"DIRECTORY:{area}:START", text)
+            lang = "en" if suffix else "zh"
+            self.assertIn(f"?lang={lang}&benchmark=locomo)", text)
+            self.assertNotIn("<!-- benchmark-id:", text)
 
     def test_retired_web_directory_removed_and_renderer_lib_is_standalone(self):
         self.assertFalse((ROOT / "web").exists())

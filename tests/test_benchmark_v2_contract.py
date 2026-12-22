@@ -48,15 +48,18 @@ class PublicProjectionV3Test(unittest.TestCase):
         self.assertTrue(any("retired reader surface" in e for e in errors), errors)
 
     def test_parallel_change_column_is_rejected(self):
+        from readme_contract import validate_timeline
+        en = (ROOT / "library/timeline.en.md").read_text(encoding="utf-8")
+        zh = (ROOT / "library/timeline.md").read_text(encoding="utf-8")
         for header in (
             "| Benchmark & Summary | Release & Eval | Artifacts & Cites | Tested | Recorded Best (Model / Method) | Saturation |",
         ):
-            if header in self.en:
-                mutated = self.en.replace(header, header[:-1] + " What changed |", 1)
+            if header in en:
+                mutated = en.replace(header, header[:-1] + " What changed |", 1)
                 break
         else:
             self.fail("scorecard table header not found")
-        errors = validate_reading.validate_public_readme(self.zh, mutated, self.records)
+        errors = validate_timeline(zh, mutated, self.records)
         self.assertTrue(
             any("6 visible columns" in e or "parallel change column" in e for e in errors),
             errors,
