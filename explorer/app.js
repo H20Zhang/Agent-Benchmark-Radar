@@ -205,16 +205,16 @@ const I18N = {
       caveat: 'Compare models within a row. Select a score for the method and source.',
       heatLow: 'Lower',
       heatHigh: 'Higher (%)',
-      summary: (rows, cols, filled) => `${rows} benchmarks × ${cols} model groups · ${filled} recorded SOTA cells`,
+      summary: (rows, cols, filled) => `${rows} benchmarks × ${cols} model groups · ${filled} results`,
       emptyTitle: 'No matrix cells match the active filters',
       emptyBody: 'Switch from Flagship to All with Model Scores or broaden the domain filter.',
-      modelLeaderboardTitle: 'Individual Model Coverage Leaderboard',
+      modelLeaderboardTitle: 'Model coverage',
       modelLeaderboardSub: 'Ranked by number of benchmarks with recorded evaluation entries.',
       searchModels: 'Search models or families...',
       colModel: 'Model',
       colFamily: 'Family',
       colGroup: 'Matrix Group',
-      colCoverage: 'Benchmark Coverage',
+      colCoverage: 'Benchmarks',
       colBenchmarks: 'Evaluated Benchmarks',
       modelEmptyTitle: 'No models match your filter',
       modelEmptyBody: 'Try another model name or toggle off Open-Weights Only.',
@@ -285,14 +285,14 @@ const I18N = {
       w90d: '90 Days',
       w6m: '6 Months',
       wAll: 'All',
-      momentumTitle: 'Monthly Release Momentum',
+      momentumTitle: 'Monthly releases',
       momentumSub: (count, peakMonth, peakCount) =>
         peakMonth
           ? `${count} releases in view · Peak: ${peakMonth} (${peakCount}) · Click any bar to filter by month`
           : `${count} releases in view`,
       gridHeading: (count, month) =>
         month ? `Benchmarks in ${month} (${count})` : `Newest Benchmarks (${count})`,
-      dateLegend: '† marks historical date not yet classified as first public release; month-only dates retain source precision.',
+      dateLegend: '† Historical record date',
       emptyTitle: 'No benchmarks in this window',
       emptyBody: 'Expand the time window or switch domain filters.',
       clearMonth: 'Clear month',
@@ -489,7 +489,7 @@ const I18N = {
       caveat: '同一行比较模型。点击分数查看方法和出处。',
       heatLow: '较低',
       heatHigh: '较高 (%)',
-      summary: (rows, cols, filled) => `${rows} 个基准 × ${cols} 个模型组 · 共 ${filled} 个已记录 SOTA 单元格`,
+      summary: (rows, cols, filled) => `${rows} 个基准 × ${cols} 个模型组 · ${filled} 条成绩`,
       emptyTitle: '当前筛选下无匹配矩阵记录',
       emptyBody: '可切换为「全部含模型成绩」或放宽领域筛选。',
       modelLeaderboardTitle: '单模型评测覆盖排行',
@@ -515,8 +515,8 @@ const I18N = {
       cellSourceBtn: '直达出处论文 / 榜单',
     },
     viz: {
-      byBenchmark: '按基准查看',
-      byMethod: '按方法 / 框架查看',
+      byBenchmark: '按基准',
+      byMethod: '按方法',
       searchPlaceholder: '快速过滤列表…',
       rankedByEntries: (n) => `${n} 个含成绩基准（按已测方法数排序）`,
       rankedByAdoption: (n) => `${n} 个方法（按跨基准覆盖数排序）`,
@@ -569,14 +569,14 @@ const I18N = {
       w90d: '近 90 天',
       w6m: '近 6 个月',
       wAll: '全部时间',
-      momentumTitle: '月度发布趋势',
+      momentumTitle: '每月发布量',
       momentumSub: (count, peakMonth, peakCount) =>
         peakMonth
           ? `当前窗口共 ${count} 项 · 峰值：${peakMonth}（${peakCount} 项）· 点击柱条可按月筛选`
           : `当前窗口共 ${count} 项`,
       gridHeading: (count, month) =>
         month ? `${month} 发布的基准（${count} 项）` : `最新收录基准（${count} 项）`,
-      dateLegend: '† 表示历史记录日期、首发事件类型待复核；仅有月份时不补造具体日期。',
+      dateLegend: '† 历史记录日期',
       emptyTitle: '该时间窗口内暂无匹配基准',
       emptyBody: '请扩大时间窗口或切换领域筛选。',
       clearMonth: '清除月份筛选',
@@ -652,7 +652,7 @@ const state = {
   },
 
   viz: {
-    mode: 'benchmark', // 'benchmark' | 'method'
+    mode: 'method', // 'benchmark' | 'method'
     search: '',
     domain: 'all',
     selectedBenchmarkId: null,
@@ -791,10 +791,6 @@ function deriveSaturationTier(pct) {
   return 'saturated';
 }
 
-function safeSaturationTier(tier) {
-  return SATURATION_TIERS.includes(tier) ? tier : 'unbounded';
-}
-
 function resolveSaturation(ev) {
   const hasExplicit =
     ev &&
@@ -823,45 +819,6 @@ function formatSaturationPct(pct) {
   if (typeof pct !== 'number' || !Number.isFinite(pct)) return '—';
   const rounded = Math.round(pct * 10) / 10;
   return `${Number.isInteger(rounded) ? rounded : rounded.toFixed(1)}%`;
-}
-
-function renderSaturationBadge(tier, compact = false) {
-  const safeTier = safeSaturationTier(tier);
-  const cls = compact ? `sat-badge sat-badge-sm sat-${safeTier}` : `sat-badge sat-${safeTier}`;
-  return `<span class="${cls}">${escHtml(t(`saturation.badges.${safeTier}`))}</span>`;
-}
-
-function renderSaturationBar(bm) {
-  const tier = safeSaturationTier(bm.saturationTier);
-  const pct = bm.saturationPct;
-  const track = bm.eval?.primary_track;
-  const launch = bm.eval?.launch_baseline;
-  const unit = track?.unit || '%';
-
-  if (typeof pct !== 'number' || !Number.isFinite(pct)) {
-    return `<div class="sat-bar-track is-unbounded" title="${escHtml(t('saturation.unboundedNote'))}"></div>`;
-  }
-
-  const clamped = Math.max(0, Math.min(100, pct));
-  const barWidth = clamped === 0 ? 0 : Math.max(2, clamped);
-  const launchPct = launch ? getNormalizedPct(launch, track) : null;
-  const launchStr =
-    launch && typeof launch.score === 'number' && Number.isFinite(launch.score)
-      ? formatScore(launch.score, unit)
-      : null;
-  const launchTick =
-    launchPct != null && launchStr
-      ? `<span class="score-bar-launch-tick" style="left:${Math.max(0, Math.min(99, launchPct)).toFixed(1)}%" title="${escHtml(t('viz.launchBaseline'))}: ${escHtml(launchStr)}"></span>`
-      : '';
-
-  return `
-    <div class="sat-bar-track">
-  
-      <span class="sat-bar-tick" style="left:80%" aria-hidden="true"></span>
-      <div class="sat-bar-fill sat-${tier}" style="width:${barWidth.toFixed(1)}%"></div>
-      ${launchTick}
-    </div>
-  `;
 }
 
 function domainLabel(area, short = false) {
@@ -1527,7 +1484,6 @@ function renderComparison() {
   document.getElementById('clear-picks').textContent = zh ? '清空' : 'Clear all';
   const fields = [
     [zh ? '领域' : 'Domain', b => escHtml(domainLabel(b.area, true))],
-    [zh ? '任务' : 'Task', b => escHtml((zh && b.zhSummary) || b.summary || '—')],
     [zh ? '评测方式' : 'Evaluator', b => b.evaluators.map(k => escHtml(state.facetLabels.get(k)?.[state.lang] || k)).join(', ')],
     [zh ? '发布日期' : 'Released', b => escHtml(b.release.date + (b.release.isLegacy ? '†' : ''))],
     [zh ? '最佳得分（换算后）' : 'Best score (scaled)', b => Number.isFinite(b.saturationPct) ? formatSaturationPct(b.saturationPct) : '—'],
@@ -1540,7 +1496,9 @@ function renderComparison() {
     }],
     [zh ? '资源' : 'Sources', b => extractArtifacts(b).map(a =>
       `<a href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escHtml(t('artifacts.'+a.kind))}</a>`).join(' · ')],
+    [zh ? '任务' : 'Task', b => escHtml((zh && b.zhSummary) || b.summary || '—')],
   ];
+  document.getElementById('comparison').style.setProperty('--columns', records.length);
   const columns = records.map(b => `<th scope="col"><button type="button" class="pick" data-pick="${escHtml(b.id)}" ${pickAttributes(b)}></button>
     <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(b.id)}">${escHtml(b.name)}</button></th>`);
   const rows = fields.map(([label, value]) =>
@@ -1608,8 +1566,11 @@ function renderOverviewTable() {
   }
 
   emptyEl.hidden = true;
-  tbody.innerHTML = rows
-    .map((bm) => {
+  tbody.innerHTML = benchmarkRows(rows);
+}
+
+function benchmarkRows(rows) {
+  return rows.map((bm) => {
       const sum = state.lang === 'zh' ? bm.zhSummary || bm.summary : bm.summary;
       const links = extractArtifacts(bm).filter(a => ['paper','repo','code','data','leaderboard'].includes(a.kind)).slice(0,2)
         .map(a => `<a data-stop-row="true" href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escHtml(t('artifacts.' + a.kind))}</a>`).join(' ');
@@ -1626,7 +1587,7 @@ function renderOverviewTable() {
               <div>
                 <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(bm.id)}">${escHtml(bm.name)}</button>
                 <div class="bm-sub-meta">
-                  <span>${escHtml(domainLabel(bm.area, true))}</span>
+                  <span>${escHtml(domainLabel(bm.area, true))}</span><span class="compact-date">· ${escHtml(dateDisplay)}</span>
                 </div>
               </div>
             </div>
@@ -1715,6 +1676,7 @@ function renderMatrixView() {
 
   // Count per column coverage across visible rows
   let totalFilled = 0;
+  thead.closest('table').style.setProperty('--groups', Math.max(1, cols.length));
   const colCounts = cols.map((g) => {
     let c = 0;
     for (const bm of rows) {
@@ -1738,10 +1700,10 @@ function renderMatrixView() {
           (g, idx) => `
           <th>
             <span class="matrix-col-label">${escHtml(g.label)}</span>
-            <span class="matrix-col-sub">
-              <span>${escHtml(g.family || '')}</span>
+            <span class="matrix-col-sub" title="${escHtml(g.family || '')}">
+
               ${g.open_weights ? `<span class="open-badge">${escHtml(t('common.openWeights'))}</span>` : ''}
-              <span class="mono">(${colCounts[idx]})</span>
+              <span>${colCounts[idx]} ${state.lang === "zh" ? "项" : "rows"}</span>
             </span>
           </th>
         `
@@ -1859,23 +1821,20 @@ function renderModelLeaderboard() {
   }
 
   emptyEl.hidden = true;
-  const maxCov = Math.max(1, filtered[0].benchmark_count || 1);
+
 
   tbody.innerHTML = filtered
     .map((m, idx) => {
       const cov = m.benchmark_count || 0;
-      const pct = Math.max(4, Math.round((cov / maxCov) * 100));
+
       const groupLbl = groupMap.get(m.matrix_group) || m.matrix_group || '—';
       const bmIds = Array.isArray(m.benchmarks) ? m.benchmarks : [];
       const chips = bmIds
-        .slice(0, 8)
         .map((id) => {
           const bm = state.byId.get(id);
           return `<button type="button" class="bm-mini-chip" data-open-inspector="${escHtml(id)}">${escHtml(bm ? bm.name : id)}</button>`;
         })
         .join('');
-      const more = bmIds.length > 8 ? `<span class="mini-tag">+${bmIds.length - 8}</span>` : '';
-
       return `
         <tr>
           <td class="col-rank num-cell">${idx + 1}</td>
@@ -1891,13 +1850,10 @@ function renderModelLeaderboard() {
           </td>
           <td><span class="num-cell">${escHtml(groupLbl)}</span></td>
           <td>
-            <div class="cov-bar-wrap">
-              <div class="cov-bar-track"><div class="cov-bar-fill" style="width:${pct}%"></div></div>
-              <span class="num-cell"><strong>${cov}</strong></span>
-            </div>
-          </td>
-          <td>
-            <div class="bm-link-chips">${chips}${more}</div>
+            <details class="model-coverage">
+              <summary aria-label="${escHtml(t('common.benchmarksCount', cov))}">${cov}</summary>
+              <div class="bm-link-chips">${chips}</div>
+            </details>
           </td>
         </tr>
       `;
@@ -1994,7 +1950,7 @@ function renderVisualizerView() {
       })
       .join('');
 
-    const current = state.byId.get(state.viz.selectedBenchmarkId);
+    const current = items.find(b => b.id === state.viz.selectedBenchmarkId);
     if (current) {
       renderBenchmarkCanvas(canvasEl, current);
     } else {
@@ -2195,31 +2151,24 @@ function renderBenchmarkCanvas(container, bm) {
   const direction = track?.direction || 'higher';
   entries.sort((a, b) => (direction === 'lower' ? (a.score ?? Infinity) - (b.score ?? Infinity) : (b.score ?? -Infinity) - (a.score ?? -Infinity)));
 
-  const statusKey = ev?.tracking_status || 'paper-snapshot';
   const trackLabel = track?.label?.[state.lang] || track?.label?.en || track?.track_id || '—';
   const unit = track?.unit || '%';
 
   const tableRows = entries
     .map((e, idx) => {
       const src = safeUrl(e.source);
-      const kindLbl = e.source_kind ? t(`viz.sourceKinds.${e.source_kind}`) : '—';
+
       return `
         <tr>
           <td class="col-rank num-cell">${idx + 1}</td>
-          <td><strong>${escHtml(e.method_name || e.id || '—')}</strong></td>
+          <td><strong>${escHtml(e.method_name || e.id || '—')}</strong><small class="mobile-model">${escHtml(e.model_display || '')}</small></td>
           <td>
             ${escHtml(e.model_display || '—')}
             ${e.open_weights ? ` <span class="open-badge">${escHtml(t('common.openWeights'))}</span>` : ''}
           </td>
-          <td>
-            <span class="family-pill">
-              <span class="family-dot" style="background:${familyColor(e.model_family)}"></span>
-              ${escHtml(e.model_family || 'Other')}
-            </span>
-          </td>
           <td class="num-cell"><strong>${escHtml(formatScore(e.score, unit))}</strong></td>
           <td class="num-cell">${escHtml(e.date || '—')}</td>
-          <td><span class="mini-tag">${escHtml(kindLbl)}</span></td>
+
           <td>
             ${src ? `<a class="art-chip" href="${escHtml(src)}" target="_blank" rel="noopener noreferrer">${escHtml(t('common.source'))} ↗</a>` : '—'}
           </td>
@@ -2232,12 +2181,6 @@ function renderBenchmarkCanvas(container, bm) {
     <div class="canvas-card">
       <div class="canvas-head">
         <div>
-          <div class="pill-row">
-            <span class="domain-badge ${bm.area}"><span class="domain-dot ${bm.area}"></span>${escHtml(domainLabel(bm.area))}</span>
-            <span class="stage-badge ${escHtml(bm.evolution_role || 'frontier')}">${escHtml(stageLabel(bm.evolution_role))}</span>
-            ${renderSaturationBadge(bm.saturationTier, true)}
-            <span class="mini-tag">${escHtml(t(`viz.status.${statusKey}`))}</span>
-          </div>
           <h2 class="canvas-title">${escHtml(bm.name)}</h2>
           <p class="section-sub">${escHtml(state.lang === 'zh' ? bm.zhSummary || bm.summary : bm.summary)}</p>
         </div>
@@ -2247,21 +2190,10 @@ function renderBenchmarkCanvas(container, bm) {
         </div>
       </div>
 
-      ${
-        track
-          ? `
-        <div class="track-meta-strip">
-          <div class="track-meta-item"><span class="track-meta-label">${escHtml(t('viz.trackLabel'))}:</span><span class="track-meta-val">${escHtml(trackLabel)}</span></div>
-          ${splitText(track) ? `<div class="track-meta-item"><span class="track-meta-label">${escHtml(t('viz.splitLabel'))}:</span><span class="track-meta-val">${escHtml(splitText(track))}</span></div>` : ''}
-          <div class="track-meta-item"><span class="track-meta-label">${escHtml(t('viz.metricLabel'))}:</span><span class="track-meta-val mono">${escHtml(track.metric_label || unit)} (${escHtml(unit)})</span></div>
-          <div class="track-meta-item"><span class="track-meta-label">${escHtml(t('viz.directionLabel'))}:</span><span class="track-meta-val">${direction === 'lower' ? '↓ ' + escHtml(t('common.lowerBetter')) : '↑ ' + escHtml(t('common.higherBetter'))}</span></div>
-          ${ev?.verified_at ? `<div class="track-meta-item"><span class="track-meta-label">${escHtml(t('viz.verifiedLabel'))}:</span><span class="track-meta-val mono">${escHtml(ev.verified_at)}</span></div>` : ''}
-        </div>
-      `
-          : ''
-      }
-
-      ${renderScoreBarChartSvg(bm, false)}
+      ${track ? `<div class="metric-line">${escHtml(track.metric_label || trackLabel)} · ${escHtml(t(direction === 'lower' ? 'common.lowerBetter' : 'common.higherBetter'))}</div>` : ''}
+      <details class="score-chart"><summary>${state.lang === 'zh' ? '成绩图表' : 'Score chart'}</summary>
+        ${renderScoreBarChartSvg(bm, false)}
+      </details>
     </div>
 
     <div class="table-card">
@@ -2270,16 +2202,16 @@ function renderBenchmarkCanvas(container, bm) {
         <span class="result-counter">${escHtml(t('common.entriesCount', entries.length))}</span>
       </div>
       <div class="table-scroll">
-        <table class="data-table">
+        <table class="data-table by-benchmark">
           <thead>
             <tr>
               <th class="col-rank">${escHtml(t('viz.colRank'))}</th>
               <th>${escHtml(t('viz.colMethod'))}</th>
               <th>${escHtml(t('viz.colModel'))}</th>
-              <th>${escHtml(t('viz.colFamily'))}</th>
+
               <th>${escHtml(t('viz.colScore'))}</th>
               <th>${escHtml(t('viz.colDate'))}</th>
-              <th>${escHtml(t('viz.colSourceKind'))}</th>
+
               <th>${escHtml(t('viz.colSource'))}</th>
             </tr>
           </thead>
@@ -2350,16 +2282,6 @@ function renderMethodChartSvg(method) {
 
 function renderMethodCanvas(container, method) {
   const evals = Array.isArray(method.benchmarks) ? method.benchmarks : [];
-  const areaCounts = Object.fromEntries(AREAS.map((a) => [a, 0]));
-  for (const item of evals) {
-    const area = state.byId.get(item.benchmark_id)?.area;
-    if (area && areaCounts[area] !== undefined) areaCounts[area] += 1;
-  }
-
-  const domainBadges = AREAS.filter((a) => areaCounts[a] > 0)
-    .map((a) => `<span class="domain-badge ${a}"><span class="domain-dot ${a}"></span>${escHtml(domainLabel(a, true))} · ${areaCounts[a]}</span>`)
-    .join('');
-
   const rowsHtml = evals
     .map((item) => {
       const bm = state.byId.get(item.benchmark_id);
@@ -2369,7 +2291,7 @@ function renderMethodCanvas(container, method) {
       return `
         <tr>
           <td>
-            <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(item.benchmark_id)}">${escHtml(bm ? bm.name : item.benchmark_id)}</button>
+            <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(item.benchmark_id)}">${escHtml(bm ? bm.name : item.benchmark_id)}</button><small class="mobile-model">${escHtml(item.model_display || '')}</small>
           </td>
           <td><span class="domain-badge ${area}"><span class="domain-dot ${area}"></span>${escHtml(domainLabel(area, true))}</span></td>
           <td class="num-cell"><strong>${escHtml(formatScore(item.score, unit))}</strong></td>
@@ -2389,11 +2311,12 @@ function renderMethodCanvas(container, method) {
     <div class="canvas-card">
       <div class="canvas-head">
         <div>
-          <div class="pill-row">${domainBadges}</div>
+
           <h2 class="canvas-title">${escHtml(method.name || method.id)}</h2>
           <p class="section-sub">${escHtml(t('viz.methodAcross', method.benchmark_count || evals.length))}</p>
         </div>
       </div>
+      <details class="score-chart"><summary>${state.lang === 'zh' ? '成绩图表' : 'Score chart'}</summary>
       <div class="caveat-strip" style="margin-top:12px;">
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.35" />
@@ -2402,6 +2325,7 @@ function renderMethodCanvas(container, method) {
         <span>${escHtml(t('viz.methodChartNote'))}</span>
       </div>
       ${renderMethodChartSvg(method)}
+      </details>
     </div>
 
     <div class="table-card">
@@ -2410,7 +2334,7 @@ function renderMethodCanvas(container, method) {
         <span class="result-counter">${escHtml(t('common.benchmarksCount', evals.length))}</span>
       </div>
       <div class="table-scroll">
-        <table class="data-table">
+        <table class="data-table by-method">
           <thead>
             <tr>
               <th>${escHtml(t('viz.colBenchmark'))}</th>
@@ -2563,6 +2487,7 @@ function renderLatestView() {
   const emptyEl = document.getElementById('latest-empty');
   if (!gridEl || !emptyEl) return;
 
+  gridEl.closest('table').hidden = !visibleCards.length;
   if (visibleCards.length === 0) {
     gridEl.innerHTML = '';
     emptyEl.innerHTML = `<strong>${escHtml(t('latest.emptyTitle'))}</strong>${escHtml(t('latest.emptyBody'))}`;
@@ -2571,65 +2496,7 @@ function renderLatestView() {
   }
 
   emptyEl.hidden = true;
-  gridEl.innerHTML = visibleCards
-    .map((bm) => {
-      const sum = state.lang === 'zh' ? bm.zhSummary || bm.summary : bm.summary;
-      const dateStr = bm.release.date + (bm.release.isLegacy ? '†' : '');
-      const arts = extractArtifacts(bm).slice(0, 3);
-      const best = bm.eval?.best_recorded;
-      const track = bm.eval?.primary_track;
-      const unit = track?.unit || '%';
-      const isLower = track?.direction === 'lower';
-      const hasBest = best && typeof best.score === 'number' && Number.isFinite(best.score);
-      const hasPct = typeof bm.saturationPct === 'number' && Number.isFinite(bm.saturationPct);
-
-      const cardSatPct = hasPct
-        ? `<span class="sat-pct-readout">${escHtml(formatSaturationPct(bm.saturationPct))}${isLower ? ` <span class="sat-solved-tag">${escHtml(t('saturation.solvedTag'))}</span>` : ''}</span>`
-        : `<span class="sat-pct-readout is-muted">—</span>`;
-
-      const bestMetricHtml = hasBest
-        ? isLower
-          ? `<span class="native-dir-pill" title="${escHtml(t('saturation.nativeLowerHint'))}${track?.metric_label ? ' · ' + escHtml(track.metric_label) : ''}">↓ ${escHtml(formatScore(best.score, unit))}</span>`
-          : `<span>${escHtml(t('latest.bestLabel'))}: <strong>${escHtml(formatScore(best.score, unit))}</strong></span>`
-        : '';
-
-      const artLinks = arts
-        .map((a) => `<a class="art-chip" href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escHtml(t(`artifacts.${a.kind}`))}</a>`)
-        .join('');
-
-      return `
-        <article class="bm-card ${bm.area}">
-          <div class="bm-card-top">
-            <span class="bm-card-date">${escHtml(dateStr)}</span>
-            <div class="pill-row">
-              <span class="domain-badge ${bm.area}"><span class="domain-dot ${bm.area}"></span>${escHtml(domainLabel(bm.area, true))}</span>
-              <span class="stage-badge ${escHtml(bm.evolution_role || 'frontier')}">${escHtml(stageLabel(bm.evolution_role))}</span>
-            </div>
-          </div>
-          <h3 class="bm-card-title">
-            <button type="button" data-open-inspector="${escHtml(bm.id)}">${escHtml(bm.name)}</button>
-          </h3>
-          <p class="bm-card-summary">${escHtml(sum)}</p>
-          <div class="bm-card-sat">
-            <div class="sat-cell-head">
-              ${renderSaturationBadge(bm.saturationTier, true)}
-              ${cardSatPct}
-            </div>
-            ${renderSaturationBar(bm)}
-          </div>
-          <div class="bm-card-metrics">
-            ${bm.citationCount != null ? `<span>${escHtml(t('table.citations'))}: <strong>${escHtml(formatNum(bm.citationCount))}</strong></span>` : ''}
-            ${bestMetricHtml}
-            ${bm.testedCount ? `<span>${escHtml(t('common.entriesCount', bm.testedCount))}</span>` : ''}
-          </div>
-          <div class="bm-card-footer">
-            <div class="artifact-chips">${artLinks}</div>
-            <button type="button" class="pick" data-pick="${escHtml(bm.id)}" ${pickAttributes(bm)}></button>
-          </div>
-        </article>
-      `;
-    })
-    .join('');
+  gridEl.innerHTML = benchmarkRows(visibleCards);
 }
 
 function renderMomentumChart(monthsArr, peakMonth) {

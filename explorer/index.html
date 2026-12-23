@@ -18,7 +18,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=tables-3" />
+  <link rel="stylesheet" href="./style.css?v=tables-4" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -291,7 +291,6 @@
                     <th data-i18n="matrix.colFamily">Family</th>
                     <th data-i18n="matrix.colGroup">Matrix Group</th>
                     <th data-i18n="matrix.colCoverage">Benchmark Coverage</th>
-                    <th data-i18n="matrix.colBenchmarks">Evaluated Benchmarks</th>
                   </tr>
                 </thead>
                 <tbody id="model-lb-tbody"></tbody>
@@ -359,26 +358,39 @@
           </div>
         </div>
 
-        <div class="momentum-card">
+        <details class="release-chart">
+          <summary data-i18n="latest.momentumTitle"></summary>
           <div class="momentum-head">
             <div>
-              <h2 class="section-title" data-i18n="latest.momentumTitle">Monthly Release Momentum</h2>
+              
               <p class="section-sub" id="latest-momentum-sub"></p>
             </div>
             <div class="momentum-actions">
-              <span class="active-month-chip" id="latest-month-chip" hidden></span>
+
               <div class="domain-inline-legend" id="latest-chart-legend"></div>
             </div>
           </div>
           <div class="svg-chart-wrap" id="latest-momentum-chart"></div>
-        </div>
+        </details>
 
         <div class="latest-cards-header">
-          <h2 class="section-title" id="latest-grid-heading"></h2>
+          <h2 class="section-title" id="latest-grid-heading"></h2><span class="active-month-chip" id="latest-month-chip" hidden></span>
           <span class="date-legend-note" data-i18n="latest.dateLegend">† marks historical date not yet classified as first public release; month-only dates retain source precision.</span>
         </div>
 
-        <div class="cards-grid" id="latest-cards-grid"></div>
+        <div class="table-card">
+          <table class="data-table" id="latest-table">
+            <thead><tr>
+              <th class="col-name" data-i18n="table.benchmark"></th>
+              <th class="col-summary" data-i18n="table.summary"></th>
+              <th class="col-date" data-i18n="table.date"></th>
+              <th class="col-methods" data-i18n="table.tested"></th>
+              <th class="col-score" data-i18n="table.saturationScore"></th>
+              <th class="col-links" data-i18n="table.artifacts"></th>
+            </tr></thead>
+            <tbody id="latest-cards-grid"></tbody>
+          </table>
+        </div>
         <div id="latest-empty" class="empty-state" hidden></div>
       </section>
     </div>
@@ -434,6 +446,6 @@
   <!-- Floating Tooltip for Interactive SVG Charts -->
   <div class="chart-tooltip" id="chart-tooltip" hidden role="tooltip"></div>
 
-  <script type="module" src="./app.js?v=tables-3"></script>
+  <script type="module" src="./app.js?v=tables-4"></script>
 </body>
 </html>
