@@ -636,7 +636,8 @@ const state = {
     saturation: 'all',
     stage: 'all',
     evaluator: 'all',
-    openCodeData: false,
+    code:false, data:false, board:false,
+    objective:'all', environment:'all', capability:'all', minModels:'all',
     hasScores: false,
     flagshipOnly: false,
     sort: 'sat-asc',
@@ -961,11 +962,12 @@ async function loadAllData() {
     return false;
   }
 
-  const [evalRes, bmRes, zhRes, taxRes] = await Promise.allSettled([
+  const [evalRes, bmRes, zhRes, taxRes, taskRes] = await Promise.allSettled([
     fetchJson(DATA_PATHS.evalSummary),
     fetchJson(DATA_PATHS.benchmarks),
     fetchJson(DATA_PATHS.zhLocales),
     fetchJson(DATA_PATHS.taxonomy),
+    fetchJson('./tasks.json'),
   ]);
 
   if (bmRes.status !== 'fulfilled' || !Array.isArray(bmRes.value)) {
@@ -997,6 +999,10 @@ async function loadAllData() {
     }
   }
 
+  for (const key of ['objective','environment','capability']) {
+    queryOptions[key]=taxonomy.facets.filter(f=>key==='capability'?f.area:f.id===key)
+      .flatMap(f=>f.options.map(o=>o.id));
+  }
   // Flagship IDs
   state.flagshipSet.clear();
   if (evalSummary?.flagship_ids && typeof evalSummary.flagship_ids === 'object') {
@@ -1019,9 +1025,11 @@ async function loadAllData() {
     const release = resolveReleaseDate(raw);
     if (release.date > maxDate) maxDate = release.date;
 
+    const task=taskRes.value?.[raw.id];
     const zhSum = zhLocales?.[raw.id]?.summary || '';
     const artifacts = raw.artifacts || {};
-    const hasOpenCodeData = Boolean((artifacts.code || artifacts.repo) && (artifacts.data || artifacts.dataset));
+    const resources = {code:safeUrl(artifacts.code || artifacts.repo), data:safeUrl(artifacts.data || artifacts.dataset), board:safeUrl(artifacts.leaderboard)};
+    const modelCount = Object.values(ev?.sota_by_model||{}).filter(e=>Number.isFinite(e.score)).length;
     const evaluators = Array.isArray(raw.facet_assignments?.evaluator) ? raw.facet_assignments.evaluator : [];
     const citationCount = typeof raw.citations?.count === 'number' ? raw.citations.count : null;
 
@@ -1041,7 +1049,7 @@ async function loadAllData() {
       raw.name,
       raw.area,
       raw.evolution_role,
-      raw.summary,
+      raw.summary, task?.zh, task?.en,
       zhSum,
       raw.scale,
       ...(raw.capabilities || []),
@@ -1054,11 +1062,11 @@ async function loadAllData() {
     const record = {
       ...raw,
       area: safeArea(raw.area),
-      zhSummary: zhSum,
+      zhSummary: zhSum, task,
       release,
       eval: ev,
       hasResults: Boolean(ev && (ev.has_results || entries.length > 0 || ev.best_recorded)),
-      hasOpenCodeData,
+      resources, modelCount,
       evaluators,
       citationCount,
       testedCount,
@@ -1129,6 +1137,7 @@ function setLang(lang, updateUrl = true) {
   }
 
   applyStaticI18n();
+  document.querySelectorAll('.phone-sheet .icon-btn').forEach(el=>el.setAttribute('aria-label',cn('关闭','Close')));
   if (updateUrl) syncUrlParams();
 
   if (state.benchmarks.length > 0) {
@@ -1166,7 +1175,9 @@ function toggleTheme() {
 }
 
 const queryOptions = { domain: AREAS, saturation: SATURATION_TIERS, stage: STAGES, evaluator: EVALUATORS, sort: OVERVIEW_SORT_OPTIONS };
-const quickOptions = ['openCodeData', 'hasScores', 'flagshipOnly'];
+const quickOptions = ['code','data','board','hasScores','flagshipOnly'];
+const facetKeys = ['objective','environment','capability','minModels','saturation','evaluator'];
+queryOptions.minModels=['2+','5+','10+','20+'];
 const defaults = { ...state.overview };
 
 function readFilters(params) {
@@ -1176,6 +1187,7 @@ function readFilters(params) {
     f[key] = values.includes(value) ? value : defaults[key];
   }
   for (const key of quickOptions) f[key] = params.get(key) === '1';
+  if(params.get('openCodeData')==='1') f.code=f.data=true;
   f.search = params.get('q') || '';
   document.getElementById('overview-search').value = f.search;
   showFilters(false);
@@ -1190,7 +1202,7 @@ function syncUrlParams() {
   const url = new URL(location.href);
   const params = url.searchParams;
   url.hash='';
-  for(const k of [...Object.keys(queryOptions),...quickOptions,'q','window','month','scope','weights','on','item','scores','shared','benchmark']) params.delete(k);
+  for(const k of [...Object.keys(queryOptions),...quickOptions,'openCodeData','q','window','month','scope','weights','on','item','scores','shared','benchmark']) params.delete(k);
   params.set('lang',state.lang);
   params.set('tab',state.activeTab);
   if(state.inspectorId) params.set('benchmark',state.inspectorId);
@@ -1208,8 +1220,8 @@ function syncUrlParams() {
   } else {
     const dir=currentDirectory();
     if(dir) {
-      if(dir.search && !dir.scores) params.set('q',dir.search);
-      if(dir.open && !dir.scores) params.set('weights','open');
+      if(dir.search && (!dir.scores || !dir.ids.length)) params.set('q',dir.search);
+      if(dir.open && (!dir.scores || !dir.ids.length)) params.set('weights','open');
       if(scopeId) params.set('on',scopeId);
       for(const id of dir.ids) params.append('item',id);
       if(dir.scores) params.set('scores','1');
@@ -1242,10 +1254,11 @@ function restoreView() {
     const dir=directories[tab];
     scopeId=state.byId.has(p.get('on')) && activeDomain(p.get('on')) ? p.get('on') : '';
     dir.ids=[...new Set(p.getAll('item'))].filter(id=>dir.records.has(id));
+    dir.picking=false;
     dir.search=p.get('q') || '';
     dir.open=tab==='models' && p.get('weights')==='open';
-    dir.scores=dir.ids.length>0 && p.get('scores')==='1';
-    dir.shared=dir.scores && dir.ids.length>1 && p.get('shared')==='1';
+    dir.scores=p.get('scores')==='1' && (dir.ids.length>0 || !p.has('item'));
+    dir.shared=dir.scores && dir.ids.length!==1 && p.get('shared')==='1';
   }
   const id=p.get('benchmark');
   if(state.inspectorId) closeInspector(true,false);
@@ -1283,17 +1296,118 @@ function matchesOverviewFilters(bm, { ignoreSaturation = false, ignoreDomain = f
   if (!ignoreSaturation && f.saturation !== 'all' && bm.saturationTier !== f.saturation) return false;
   if (f.stage !== 'all' && bm.evolution_role !== f.stage) return false;
   if (f.evaluator !== 'all' && !bm.evaluators.includes(f.evaluator)) return false;
-  if (f.openCodeData && !bm.hasOpenCodeData) return false;
+  if (['code','data','board'].some(k=>f[k]&&!bm.resources[k])) return false;
+  if (f.minModels!=='all' && bm.modelCount<parseInt(f.minModels,10)) return false;
+  for(const key of ['environment','objective','capability']) {
+    if(f[key]==='all') continue;
+    const facet=key==='capability'?state.taxonomy.facets.find(facet=>facet.area===f.domain)?.id:key;
+    if(!bm.facet_assignments?.[facet]?.includes(f[key])) return false;
+  }
   if (f.hasScores && !bm.hasResults) return false;
   if (f.flagshipOnly && !bm.isFlagship) return false;
   if (q && !q.split(/\s+/).every(token => bm.searchBlob.includes(token))) return false;
   return true;
 }
 
+const compactView = matchMedia('(max-width: 740px)');
 function showFilters(open) {
-  document.getElementById('overview-filters').hidden = !open;
-  document.getElementById('expand-filters').setAttribute('aria-expanded', String(open));
+  const filters = document.getElementById('overview-filters');
+  const sheet = document.getElementById('filter-sheet');
+  const trigger = document.getElementById('expand-filters');
+  trigger.setAttribute('aria-expanded', String(open));
+  filters.hidden = !open;
+  if (!open) {
+    if (sheet.open) sheet.close();
+    document.getElementById('filter-slot').append(filters);
+  } else if (compactView.matches) {
+    sheet.querySelector('h2').textContent = cn('筛选基准', 'Filter benchmarks');
+    document.getElementById('reset-advanced').textContent = t('common.resetFilters');
+    sheet.querySelector('footer').before(filters);
+    sheet.showModal();
+    filters.scrollTop = 0;
+  }
 }
+
+// Use the same options as the desktop select, including its current domain.
+function bindPicker() {
+  const sheet = document.getElementById('scope-sheet');
+  const input = document.getElementById('scope-search');
+  const choices = document.getElementById('scope-choices');
+  let options = [];
+  function filterOptions() {
+    const q = input.value.toLowerCase().trim();
+    const matches = options.filter(o => !q || (o.text + ' ' + o.value).toLowerCase().includes(q));
+    if (q) matches.sort((a,b)=>Number(b.text.toLowerCase()===q)-Number(a.text.toLowerCase()===q));
+    choices.innerHTML = matches.map(o =>
+      `<button type="button" data-scope-id="${escHtml(o.value)}" aria-pressed="${o.selected}">${escHtml(o.text)}</button>`
+    ).join('') || `<p>${cn('当前领域没有匹配的基准','No matching benchmarks in this domain.')}</p>`;
+    choices.scrollTop = 0;
+  }
+  document.getElementById('index-controls').addEventListener('click', e => {
+    if (!e.target.closest('#scope-open')) return;
+    options = [...document.getElementById('index-benchmark').options];
+    sheet.querySelector('h2').textContent = state.overview.domain === 'all' ?
+      cn('选择基准','Choose a benchmark') : domainLabel(state.overview.domain,true) + cn('基准',' benchmarks');
+    input.value = '';
+    input.placeholder = cn('搜索基准名称…','Search benchmarks…');
+    input.setAttribute('aria-label',input.placeholder);
+    filterOptions();
+    sheet.showModal();
+  });
+  input.addEventListener('input',filterOptions);
+  choices.addEventListener('click', e => {
+    const item = e.target.closest('[data-scope-id]');
+    if (!item) return;
+    scopeId = item.dataset.scopeId;
+    sheet.close();
+    renderDirectory();
+    document.getElementById('scope-open').focus({preventScroll:true});
+  });
+  sheet.addEventListener('close', () => {
+    choices.replaceChildren();
+    options = [];
+  });
+}
+
+function bindTouchControls() {
+  bindPicker();
+  new ResizeObserver(() => {
+    const details=document.querySelectorAll('#overview-tbody .task-detail td');
+    if(!details.length) return;
+    const count=visibleColumnCount();
+    if(count) details.forEach(td=>{if(td.colSpan!==count) td.colSpan=count});
+  }).observe(document.getElementById('overview-table'));
+  const sheet = document.getElementById('filter-sheet');
+  sheet.addEventListener('close', () => {
+    if (!sheet.open) showFilters(false);
+  });
+  document.getElementById('reset-advanced').addEventListener('click', () => {
+    resetAdvanced();
+    renderOverviewTable();
+  });
+  document.getElementById('apply-filters').addEventListener('click', () => sheet.close());
+  for (const dialog of document.querySelectorAll('.phone-sheet')) {
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog && e.clientY < dialog.getBoundingClientRect().top) dialog.close();
+    });
+  }
+  for(const input of document.querySelectorAll('input[type=search]')) {
+    input.enterKeyHint = 'done';
+    input.autocapitalize = 'off';
+    input.setAttribute('autocorrect','off');
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.isComposing && compactView.matches) input.blur();
+    });
+  }
+  compactView.addEventListener('change', () => {
+    showFilters(false);
+    document.getElementById('scope-sheet').close();
+    if (!directories.models) return;
+    if (currentDirectory()) renderDirectory();
+    updateComparison();
+  });
+}
+
 
 function filterSelect(id, key, options) {
   const el = document.getElementById(id);
@@ -1302,6 +1416,53 @@ function filterSelect(id, key, options) {
     `<option value="${value}">${escHtml(label)}</option>`).join('');
   el.value = state.overview[key];
 }
+
+function availableFacets() {
+  const get = id => state.taxonomy.facets.find(f => f.id===id);
+  const domain = state.taxonomy.facets.find(f => f.area===state.overview.domain);
+  const labels = f => Object.fromEntries((f?.options||[]).map(o=>[o.id,o.label[state.lang]]));
+  const opts = values => ({all:t('common.all'),...values});
+  return [
+    ...(domain ? [['capability',cn('具体能力','Capability'),opts(labels(domain))]] : []),
+    ['environment',cn('任务环境','Environment'),opts(labels(get('environment')))],
+    ['objective',cn('评测目标','Objective'),opts(labels(get('objective')))],
+    ['evaluator',cn('评分方式','Grading'),opts(labels(get('evaluator')))],
+    ['minModels',cn('有成绩的模型数','Models with scores'),opts({'2+':'2+', '5+':'5+', '10+':'10+', '20+':'20+'})],
+    ['saturation',cn('最佳得分范围','Best score range'),opts({
+      frontier:'< 50%',climbing:'50% – < 80%',saturated:'≥ 80%',unbounded:cn('无可比数值','Unscaled')})],
+  ];
+}
+
+function resetAdvanced() {
+  for (const k of [...facetKeys,'stage',...quickOptions]) state.overview[k]=defaults[k];
+}
+
+function renderAdvanced() {
+  const f = state.overview;
+  const facets=availableFacets();
+  const active = [];
+  const resourceLabels = {
+    code:cn('代码','Code'),data:cn('数据集','Dataset'),board:cn('排行榜','Leaderboard'),
+    hasScores:t('filters.hasScores'),flagshipOnly:t('filters.flagshipOnly')
+  };
+  document.getElementById('filter-toggles').innerHTML=['code','data','board'].map(k=>
+    `<button type="button" class="pill-btn${f[k]?' is-active':''}" data-filter-toggle="${k}" aria-pressed="${f[k]}">${resourceLabels[k]}</button>`).join('');
+  document.getElementById('resources-title').textContent=cn('包含资源','Resources');
+  for(const k of quickOptions) if(f[k]) active.push([k,resourceLabels[k]]);
+  if(f.stage!=='all') active.push(['stage',t('stages.'+f.stage)]);
+  document.getElementById('facet-selects').innerHTML=facets.map(([key,label,options])=>{
+    if(f[key]!=='all') active.push([key,key==='minModels'?options[f[key]]+cn(' 个模型',' models'):options[f[key]]]);
+    return `<label>${label}<select class="sort-select" data-facet="${key}">${Object.entries(options).map(([value,name])=>
+      `<option value="${escHtml(value)}"${f[key]===value?' selected':''}>${escHtml(name)}</option>`).join('')}</select></label>`;
+  }).join('');
+  const chips = document.getElementById('active-facets');
+  chips.hidden=!active.length;
+  chips.innerHTML=active.map(([key,label])=>`<button type="button" data-unset="${key}">${escHtml(label)} ×</button>`).join('');
+  const extra = document.getElementById('expand-filters');
+  extra.classList.toggle('has-options',active.length>0);
+  extra.querySelector('span').textContent=cn('筛选','Filters')+(active.length?` (${active.length})`:'');
+}
+
 
 function renderOverviewFilters() {
   const domainEl = document.getElementById('filter-domain');
@@ -1325,46 +1486,7 @@ function renderOverviewFilters() {
       .join('');
   }
 
-  filterSelect('sat-select', 'saturation', state.lang === 'zh'
-    ? { all:'全部分数', frontier:'低于 50%', climbing:'50% 至 <80%', saturated:'80% 及以上', unbounded:'无可比数值' }
-    : { all:'All scores', frontier:'Below 50%', climbing:'50% to <80%', saturated:'80% and above', unbounded:'No comparable score' });
-
-  const stageEl = document.getElementById('filter-stage');
-  if (stageEl) {
-    const presentStages = STAGES.filter((s) => s !== 'precursor' || state.benchmarks.some((b) => b.evolution_role === 'precursor'));
-    stageEl.innerHTML = ['all', ...presentStages]
-      .map((s) => {
-        const active = state.overview.stage === s ? ' is-active' : '';
-        return `<button type="button" class="pill-btn${active}" data-filter-stage="${s}">${escHtml(t(`stages.${s}`))}</button>`;
-      })
-      .join('');
-  }
-
-  const evalEl = document.getElementById('filter-evaluator');
-  if (evalEl) {
-    evalEl.innerHTML = ['all', ...EVALUATORS]
-      .map((e) => {
-        const active = state.overview.evaluator === e ? ' is-active' : '';
-        const label = e === 'all' ? t('evaluators.all') : (state.facetLabels.get(e)?.[state.lang] || t(`evaluators.${e}`));
-        return `<button type="button" class="pill-btn${active}" data-filter-evaluator="${e}">${escHtml(label)}</button>`;
-      })
-      .join('');
-  }
-
-  const togglesEl = document.getElementById('filter-toggles');
-  if (togglesEl) {
-    const items = [
-      { key: 'openCodeData', label: t('filters.openCodeData'), on: state.overview.openCodeData },
-      { key: 'hasScores', label: t('filters.hasScores'), on: state.overview.hasScores },
-      { key: 'flagshipOnly', label: t('filters.flagshipOnly'), on: state.overview.flagshipOnly },
-    ];
-    togglesEl.innerHTML = items
-      .map(
-        (it) =>
-          `<button type="button" class="pill-btn${it.on ? ' is-active' : ''}" aria-pressed="${it.on}" data-filter-toggle="${it.key}">${escHtml(it.label)}</button>`
-      )
-      .join('');
-  }
+  renderAdvanced();
 
   const sortEl = document.getElementById('overview-sort');
   if (sortEl) {
@@ -1450,8 +1572,18 @@ function pickAttributes(bm) {
 }
 function updateComparison() {
   const btn = document.getElementById('compare-open');
-  btn.hidden = picked.size === 0;
-  btn.textContent = cn('基准对比','Compare benchmarks') + ' (' + picked.size + ')';
+  const tray = document.getElementById('benchmark-tray');
+  const badge = document.getElementById('picked-count');
+  badge.hidden = !picked.size || state.activeTab === 'overview';
+  badge.textContent = String(picked.size);
+  tray.hidden = btn.hidden = !picked.size || (compactView.matches && state.activeTab !== 'overview');
+  const label = compactView.matches ? cn('对比','Compare') : cn('基准对比','Compare benchmarks');
+  btn.textContent = `${label} (${picked.size})`;
+  const list = document.getElementById('chosen-benchmarks');
+  list.innerHTML = compactView.matches && !tray.hidden ? [...picked].map(id => {
+    const bm = state.byId.get(id);
+    return `<button class="chosen" data-pick="${escHtml(id)}" aria-label="${escHtml(pickLabel(bm))}">${escHtml(bm.name)} ×</button>`;
+  }).join('') : '';
   const inspector = document.getElementById('inspector-pick');
   const bm = state.byId.get(inspector.dataset.pick);
   if (bm) setPickButton(inspector, bm);
@@ -1471,6 +1603,10 @@ function togglePick(id) {
     if (button.dataset.pick === id) setPickButton(button, bm);
   }
   updateComparison();
+  if (picked.has(id)) {
+    const strip = document.getElementById('chosen-benchmarks');
+    strip.scrollLeft = strip.scrollWidth;
+  }
   const dialog = document.getElementById('comparison');
   if (dialog.open) {
     if (picked.size) renderComparison();
@@ -1508,7 +1644,7 @@ function renderComparison() {
     }],
     [zh ? '资源' : 'Sources', b => extractArtifacts(b).map(a =>
       `<a href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escHtml(t('artifacts.'+a.kind))}</a>`).join(' · ')],
-    [zh ? '任务' : 'Task', b => escHtml((zh && b.zhSummary) || b.summary || '—')],
+    [zh ? '任务' : 'Task', b => escHtml(taskText(b))],
   ];
   document.getElementById('comparison').style.setProperty('--columns', records.length);
   const columns = records.map(b => `<th scope="col"><button type="button" class="pick" data-pick="${escHtml(b.id)}" ${pickAttributes(b)}></button>
@@ -1516,26 +1652,25 @@ function renderComparison() {
   const rows = fields.map(([label, value]) =>
     `<tr><th scope="row">${label}</th>${records.map(b => '<td>' + (value(b) || '—') + '</td>').join('')}</tr>`);
   document.getElementById('comparison-content').innerHTML = `
-    <p>${zh ? '不同指标的分数不能直接比较。' : 'Scores with different metrics aren’t directly comparable.'}</p>
+    <p>${zh ? '不同指标的分数不能直接比较。' : 'Scores with different metrics aren’t directly comparable.'}${records.length>2 && compactView.matches?cn(' 左右滑动查看更多。',' Swipe to see more.'):''}</p>
     <div class="compare-scroll"><table><thead><tr><th></th>${columns.join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
 
 function renderOverviewTable() {
+  const f=state.overview;
+  if (f.capability!=='all' && !state.taxonomy.facets.some(d=>d.area===f.domain && d.options.some(o=>o.id===f.capability))) f.capability='all';
   renderTimeline();
   syncUrlParams();
   updateComparison();
-  const extra = document.querySelector('#expand-filters span');
   const guide = document.getElementById('score-guide');
   guide.title = t('table.scoreGuide');
   guide.setAttribute('aria-label', guide.title);
   document.getElementById('overview-sort').setAttribute('aria-label', t('filters.sortBy'));
-  document.getElementById('inspector-close').setAttribute('aria-label',state.lang==='zh'?'关闭':'Close');
-  const f = state.overview;
-  const count = Number(f.saturation !== 'all') + Number(f.stage !== 'all') + Number(f.evaluator !== 'all') + quickOptions.filter(k => f[k]).length;
-  extra.parentElement.classList.toggle('has-options', count > 0);
-  extra.textContent = (state.lang === 'zh' ? '筛选' : 'Filters') + (count ? ' (' + count + ')' : '');
+
   renderOverviewFilters();
   const rows = getFilteredOverview();
+  const total = formatNum(rows.length);
+  document.getElementById('apply-filters').textContent = cn(`查看 ${total} 项结果`, `Show ${total} ${rows.length === 1 ? 'result' : 'results'}`);
 
   const countEl = document.getElementById('overview-count');
   if (countEl) {
@@ -1546,12 +1681,7 @@ function renderOverviewTable() {
   const hasAnyFilter = state.latest.window!=='all' || !!state.latest.selectedMonth ||
     Boolean(state.overview.search.trim()) ||
     state.overview.domain !== 'all' ||
-    state.overview.saturation !== 'all' ||
-    state.overview.stage !== 'all' ||
-    state.overview.evaluator !== 'all' ||
-    state.overview.openCodeData ||
-    state.overview.hasScores ||
-    state.overview.flagshipOnly || state.overview.sort !== defaults.sort;
+    [...facetKeys,'stage'].some(k=>f[k]!=='all') || quickOptions.some(k=>f[k]) || f.sort !== defaults.sort;
 
   const resetBtn = document.getElementById('overview-reset');
   if (resetBtn) resetBtn.hidden = !hasAnyFilter;
@@ -1589,9 +1719,53 @@ function renderOverviewTable() {
   tbody.innerHTML = benchmarkRows(rows);
 }
 
+function taskText(bm) {
+  return bm.task?.[state.lang] || (state.lang==='zh' && bm.zhSummary) || bm.summary || '';
+}
+
+function moreButton(bm) {
+  return `<button type="button" class="task-more" data-more="${escHtml(bm.id)}" aria-expanded="false" aria-label="${escHtml(cn('展开任务','More about')+' · '+bm.name)}">${cn('更多','More')}</button>`;
+}
+
+function visibleColumnCount() {
+  return [...document.querySelectorAll('#overview-table thead th')].filter(el=>el.offsetWidth).length;
+}
+
+function toggleTask(button) {
+  const row=button.closest('tr');
+  const bm=state.byId.get(button.dataset.more);
+  const opening=button.getAttribute('aria-expanded')!=='true';
+  for (const control of row.querySelectorAll('.task-more')) {
+    control.setAttribute('aria-expanded',String(opening));
+    control.textContent=opening?cn('收起','Less'):cn('更多','More');
+    control.setAttribute('aria-label',(opening?cn('收起','Collapse'):cn('展开任务','More about'))+' · '+bm.name);
+  }
+  if (!opening) {
+    row.nextElementSibling?.remove();
+    return;
+  }
+  const track=bm.eval?.primary_track;
+  const metric=track?.label?.[state.lang] || track?.metric_label;
+  const grading=bm.evaluators.map(k=>state.facetLabels.get(k)?.[state.lang] || k).join(' · ');
+  const domainFacet=state.taxonomy.facets.find(f=>f.area===bm.area);
+  const skill=domainFacet?.options.filter(o=>bm.facet_assignments?.[domainFacet.id]?.includes(o.id)).map(o=>o.label[state.lang]).join(' · ');
+  const details=document.createElement('tr');
+  details.className='task-detail';
+  details.innerHTML=`<td colspan="${visibleColumnCount()}">
+      <div class="expanded-task">
+        <p class="compact-task">${escHtml(taskText(bm))}</p>
+        ${skill?`<p><strong>${cn('具体能力','Skills')}</strong> ${escHtml(skill)}</p>`:''}
+        ${metric?`<p><strong>${cn('主指标','Metric')}</strong> ${escHtml(metric)} ${track.direction==='lower'?'↓':'↑'}</p>`:''}
+        ${grading?`<p><strong>${cn('评分方式','Grading')}</strong> ${escHtml(grading)}</p>`:''}
+        <button type="button" data-open-inspector="${escHtml(bm.id)}">${cn('成绩与来源','Results and sources')} →</button>
+      </div>
+    </td>`;
+  row.after(details);
+}
+
 function benchmarkRows(rows) {
   return rows.map((bm) => {
-      const sum = state.lang === 'zh' ? bm.zhSummary || bm.summary : bm.summary;
+      const sum = taskText(bm);
       const links = extractArtifacts(bm).filter(a => ['paper','repo','code','data','leaderboard'].includes(a.kind)).slice(0,2)
         .map(a => `<a data-stop-row="true" href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escHtml(t('artifacts.' + a.kind))}</a>`).join(' ');
       const dateDisplay = bm.release.date + (bm.release.isLegacy ? '†' : '');
@@ -1607,13 +1781,13 @@ function benchmarkRows(rows) {
               <div>
                 <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(bm.id)}">${escHtml(bm.name)}</button>
                 <div class="bm-sub-meta">
-                  <span>${escHtml(domainLabel(bm.area, true))}</span><span class="compact-date">· ${escHtml(dateDisplay)}</span>
+                  <span>${escHtml(domainLabel(bm.area, true))}</span><span class="compact-date">· ${escHtml(dateDisplay)}</span>${moreButton(bm)}
                 </div>
               </div>
             </div>
           </td>
           <td class="col-summary">
-            <div class="summary-text">${escHtml(sum)}</div>
+            <div class="summary-text">${escHtml(sum)} ${moreButton(bm)}</div>
           </td>
           <td class="col-date">
             <span class="num-cell">${escHtml(dateDisplay)}</span>
@@ -1849,13 +2023,56 @@ function resultCell(item,id) {
   const entry = item.results.get(id);
   if (!Number.isFinite(entry?.score)) return '—';
   const track = state.byId.get(id).eval?.primary_track;
-  const score = escHtml(formatScore(entry.score,entry.unit || track?.unit || ''));
+  const unit=entry.unit || track?.unit || '';
+  const score = escHtml(formatScore(entry.score,['score','0-1','0–1','0-100','0–100'].includes(unit)?'':unit));
   const source = safeUrl(entry.source);
   const context = scoreContext(entry);
   return `${source ? `<a href="${escHtml(source)}" target="_blank" rel="noopener noreferrer">${score} ↗</a>` : score}
     ${context ? `<small>${escHtml(context)}</small>` : ''}`;
 }
 function inScope(id) { return activeDomain(id) && (!scopeId || id === scopeId); }
+// Without a manual selection, take the six most widely scored items in the
+// current scope. Choosing columns freezes them across domain changes.
+function suggestedColumns(dir) {
+  const q=dir.search.trim().toLowerCase().split(/\s+/);
+  const counts=[];
+  for(const m of dir.records.values()) {
+    if(dir.open && !m.open || !q.every(token=>m.search.includes(token))) continue;
+    let n=0;
+    for(const [id,entry] of m.results) if(inScope(id) && Number.isFinite(entry?.score)) n++;
+    if(n) {
+      const score=m.results.get(scopeId)?.score;
+      const lower=state.byId.get(scopeId)?.eval?.primary_track?.direction==='lower';
+      counts.push([m,scopeId?(lower?-score:score):n]);
+    }
+  }
+  return counts.sort((a,b)=>b[1]-a[1] || a[0].name.localeCompare(b[0].name)).slice(0,6).map(([m])=>m);
+}
+
+function matrixCells(items,id) {
+  const values=items.map(m=>m.results.get(id)?.score);
+  const scores=values.filter(Number.isFinite);
+  const low=Math.min(...scores),high=Math.max(...scores);
+  const lower=state.byId.get(id).eval?.primary_track?.direction==='lower';
+  return items.map((m,i)=>{
+    const s=values[i];
+    if(!Number.isFinite(s)) return '<td class="no-result">—</td>';
+    // Color only where the row gives a meaningful comparison.
+    const strength=high===low?null:(lower ? high-s : s-low)/(high-low);
+    const color=strength===null?'':` style="--shade:var(--heat-${1+Math.round(4*strength)}-bg)"`;
+    return `<td><div class="matrix-value"${color}>${resultCell(m,id)}</div></td>`;
+  }).join('');
+}
+
+function renderViewSwitch(dir,models) {
+  const view=document.getElementById('directory-views');
+  view.innerHTML=`<button data-index-action="list" aria-pressed="${!dir.scores}">${cn('列表','List')}</button>
+    <button data-index-action="matrix" aria-pressed="${dir.scores}">${cn('对比矩阵','Matrix')}</button>
+    ${models?`<button id="group-switch">${cn('模型组','Model groups')}</button>`:''}
+    ${dir.scores?`<button data-index-action="add">${cn('自选对比','Choose columns')}</button>`:''}`;
+}
+
+
 function renderDirectory() {
   const tab = state.activeTab;
   const dir = currentDirectory();
@@ -1864,10 +2081,18 @@ function renderDirectory() {
   const target = document.getElementById('directory');
   const input = document.getElementById('directory-search');
   input.placeholder = models ? cn('搜索模型或系列，如 GPT-4o','Search models or families, e.g. GPT-4o') : cn('搜索方法，如 Mem0','Search methods, e.g. Mem0');
-  if(models && window.matchMedia('(max-width:520px)').matches) input.placeholder=cn('搜索模型…','Search models…');
+  if(compactView.matches) input.placeholder=models?cn('搜索模型…','Search models…'):cn('搜索方法…','Search methods…');
   input.setAttribute('aria-label',input.placeholder);
   if (input.value !== dir.search) input.value = dir.search;
-  target.querySelector('.index-search').hidden = dir.scores;
+  const auto=dir.scores && !dir.ids.length;
+  const listFilters=!dir.scores || auto;
+  target.querySelector('.index-search').hidden = !listFilters;
+  const pickMode=document.getElementById('pick-mode');
+  pickMode.hidden=dir.scores;
+  pickMode.textContent=dir.picking?cn('退出多选','Done selecting'):cn('＋ 选取对比','＋ Compare');
+  pickMode.setAttribute('aria-pressed',String(!!dir.picking));
+  target.classList.toggle('pick-mode',!!dir.picking && !dir.scores);
+  renderViewSwitch(dir,models);
   const controls = document.getElementById('index-controls');
   const domain = state.overview.domain;
   const domainButtons = ['all',...AREAS].map(d => `<button type="button" data-area="${d}" aria-pressed="${d===domain}">${escHtml(d==='all'?t('common.all'):domainLabel(d,true))}</button>`).join('');
@@ -1877,35 +2102,45 @@ function renderDirectory() {
   controls.innerHTML = `<div class="index-domains">${domainButtons}</div>
     <div class="scope-tools">
       <select id="index-benchmark" class="sort-select" aria-label="${t('table.benchmark')}"><option value="">${cn('全部基准','All benchmarks')}</option>${bmOptions}</select>
-      ${models&&!dir.scores?`<label><input type="checkbox" id="index-open" ${dir.open?'checked':''}> ${cn('仅开放权重','Open weights')}</label>`:''}
-      ${domain!=='all'||scopeId||(!dir.scores && (dir.search||dir.open))?`<button data-index-action="reset">${t('common.resetFilters')}</button>`:''}
+      <button type="button" id="scope-open" aria-haspopup="dialog" aria-controls="scope-sheet"><span>${escHtml(state.byId.get(scopeId)?.name || cn('全部基准','All benchmarks'))}</span></button>
+      ${models&&listFilters?`<label><input type="checkbox" id="index-open" ${dir.open?'checked':''}> ${cn('仅开放权重','Open weights')}</label>`:''}
+      ${domain!=='all'||scopeId||(listFilters && (dir.search||dir.open))?`<button data-index-action="reset">${t('common.resetFilters')}</button>`:''}
     </div>`;
-  document.getElementById('group-switch').hidden = !models || dir.scores;
-  document.getElementById('group-switch').textContent = cn('模型组矩阵','Group matrix');
-  const selected = dir.ids.map(id=>dir.records.get(id)).filter(Boolean);
+  const selected = auto ? suggestedColumns(dir) : dir.ids.map(id=>dir.records.get(id)).filter(Boolean);
   const tools = document.getElementById('index-selection');
-  tools.hidden = !selected.length;
+  tools.hidden = !selected.length || dir.scores;
   tools.classList.toggle('picking',!dir.scores);
-  tools.innerHTML = `${dir.scores?`<button data-index-action="list">← ${models?cn('模型列表','Models'):cn('方法列表','Methods')}</button>`:''}
-    ${selected.map(m=>`<button class="chosen" data-select-item="${escHtml(m.id)}" aria-label="${escHtml(cn('移除 ','Remove ')+m.name)}">${escHtml(m.name)} ×</button>`).join('')}
-    ${dir.scores?`<button data-index-action="add">+ ${cn('添加对比','Add to compare')}</button>`:`<button class="index-go" data-index-action="scores">${selected.length>1?cn('对比','Compare'):cn('查看成绩','View scores')} →</button>`}`;
+  tools.innerHTML = `
+    <div class="chosen-list">${selected.map(m=>`<button class="chosen" data-select-item="${escHtml(m.id)}" aria-label="${escHtml(cn('移除 ','Remove ')+m.name)}">${escHtml(m.name)} ×</button>`).join('')}</div>
+    <button class="index-go" data-index-action="scores">${selected.length>1?cn('对比','Compare')+' ('+selected.length+')':cn('查看成绩','View scores')} →</button>`;
   const results = document.getElementById('index-results');
+  if (dir.picking && !dir.scores) {
+    controls.insertAdjacentHTML('beforeend', `<span class="pick-help">${cn('点名称选取，可继续搜索并添加。','Tap names to select. Search again to add more.')}</span>`);
+  }
   const empty = cn('当前条件下没有记录，请更换基准或清除筛选。','No records. Change the benchmark or reset the filters.');
   if (dir.scores && selected.length) {
     const ids = [...new Set(selected.flatMap(item=>[...item.results.keys()]))].filter(inScope);
-    const shared = id=>selected.every(m=>Number.isFinite(m.results.get(id)?.score));
-    const common = ids.filter(shared);
-    const shown = (selected.length>1 && dir.shared ? common : ids).sort((a,b)=>Number(shared(b))-Number(shared(a)) || state.byId.get(a).name.localeCompare(state.byId.get(b).name));
-    results.innerHTML = `<div class="index-meta"><span>${cn('主指标最佳记录 · 点击分数查看来源','Best primary scores · Select a score for its source')}</span>
-      ${selected.length>1?`<label><input type="checkbox" id="index-common" ${dir.shared?'checked':''}> ${cn('只看共同成绩','Shared only')} (${common.length})</label>`:''}</div>
-      ${shown.length ? `<div class="index-scroll"><table class="scores-grid" style="--n:${selected.length}"><thead><tr>
-        <th>${t('table.benchmark')}</th>${selected.map(m=>`<th>${escHtml(m.name)}</th>`).join('')}</tr></thead>
+    const filled = id=>selected.reduce((n,m)=>n+Number(Number.isFinite(m.results.get(id)?.score)),0);
+    const common=ids.filter(id=>filled(id)>=(auto?2:selected.length));
+    const pool=auto?ids.filter(id=>filled(id)>0):ids;
+    const shown = (selected.length>1 && dir.shared ? common : pool).sort((a,b)=>filled(b)-filled(a) || state.byId.get(a).name.localeCompare(state.byId.get(b).name));
+    const hints = selected.length===1 ? cn('主指标最佳成绩','Best primary scores') :
+      (auto ? (scopeId?cn(`得分前 ${selected.length} · `,`Top ${selected.length} by score · `):cn(`覆盖前 ${selected.length} · `,`Top ${selected.length} by coverage · `)):'')+cn('每行颜色越深，表现越好','Darker is better within a row');
+    results.innerHTML = `<div class="index-meta"><span>${hints}</span>
+      ${selected.length>1?`<label><input type="checkbox" id="index-common" ${dir.shared?'checked':''}> ${auto?cn('至少两列有成绩','At least two scores'):cn('只看共同成绩','Shared only')} (${common.length})</label>`:''}</div>
+      ${shown.length ? `<div class="index-scroll ${selected.length>2?'wide':'pair'}"><table class="scores-grid" style="--n:${selected.length}"><thead><tr>
+        <th scope="col">${t('table.benchmark')}${selected.length>2&&compactView.matches?`<small>${cn('左右滑动 ↔','Swipe ↔')}</small>`:''}</th>${selected.map(m=>`<th scope="col">${selected.length>1?`<button class="remove-column" data-select-item="${escHtml(m.id)}" aria-label="${escHtml(cn('移除 ','Remove ')+m.name)}">${escHtml(m.name)} ×</button>`:escHtml(m.name)}</th>`).join('')}</tr></thead>
         <tbody>${shown.map(id=>{
           const bm=state.byId.get(id),track=bm.eval?.primary_track;
           return `<tr><td>${benchmarkLink(id)}<small>${escHtml(track?.metric_label || '')} ${track?.direction==='lower'?'↓':track?.direction==='higher'?'↑':''}</small></td>
-            ${selected.map(m=>`<td>${resultCell(m,id)}</td>`).join('')}</tr>`;
+            ${matrixCells(selected,id)}</tr>`;
         }).join('')}</tbody></table></div>
         <p class="index-note">${cn('— 表示未收录该主指标成绩。不同方法和底座模型可能影响结果。','— No primary score recorded. Methods and base models may differ.')}</p>`:`<p class="empty-state">${ids.length?cn('没有共同成绩，取消勾选可查看全部。','No shared scores. Uncheck Shared only to see all.'):empty}</p>`}`;
+    syncUrlParams();
+    return;
+  }
+  if (auto) {
+    results.innerHTML=`<p class="empty-state">${empty}</p>`;
     syncUrlParams();
     return;
   }
@@ -2336,6 +2571,7 @@ function renderInspector(id) {
   const body = document.getElementById('inspector-body');
   if (!headerMeta || !body) return;
 
+  document.getElementById('inspector-close').setAttribute('aria-label',cn('关闭','Close'));
   document.getElementById('inspector-pick').dataset.pick = id;
   updateComparison();
   const zh = state.lang === 'zh';
@@ -2366,7 +2602,7 @@ function renderInspector(id) {
         ${Number.isFinite(bm.saturationPct) ? ' · ' + escHtml(t('filters.saturation')) + ' ' + formatSaturationPct(bm.saturationPct) : ''}
       </div>
     </div>
-    <p class="inspector-summary">${escHtml((zh && bm.zhSummary) || bm.summary || '')}</p>
+    <p class="inspector-summary">${escHtml(taskText(bm))}</p>
     ${links ? '<div class="inspector-links">' + links + '</div>' : ''}
     ${rows.length ? `<div class="related-links">
       <button type="button" data-related="models">${cn('查看模型成绩','View models')} →</button>
@@ -2583,24 +2819,38 @@ function bindDirectory() {
   });
   root.addEventListener('click', e => {
     const button=e.target.closest('button');
-    if(!button) return;
+    if(!button) {
+      // Let the entire label cell open a result on a phone.
+      if (compactView.matches && !e.target.closest('a')) {
+        e.target.closest('td:first-child')?.querySelector('.index-name')?.click();
+      }
+      return;
+    }
     const dir=currentDirectory();
     const {area,selectItem,results,indexAction}=button.dataset;
-    if (area) {
+    if (button.id==='pick-mode') {
+      dir.picking=!dir.picking;
+    } else if (area) {
       state.overview.domain=area;
       if(scopeId && !activeDomain(scopeId)) scopeId='';
-    } else if(selectItem) {
-      dir.ids=dir.ids.includes(selectItem) ? dir.ids.filter(id=>id!==selectItem) : [...dir.ids,selectItem];
+    } else if(selectItem || (results && dir.picking)) {
+      const id=selectItem || results;
+      if(dir.scores && !dir.ids.length) {dir.ids=suggestedColumns(dir).map(m=>m.id);dir.shared=false;}
+      dir.ids=dir.ids.includes(id) ? dir.ids.filter(v=>v!==id) : [...dir.ids,id];
       if(dir.ids.length<2) dir.shared=false;
       if(!dir.ids.length) dir.scores=false;
-    } else if(results || indexAction==='scores') {
+    } else if(results || indexAction==='scores' || indexAction==='matrix') {
+      if(dir.scores) return;
+      dir.picking=false;
       if(results && !dir.ids.includes(results)) dir.ids.push(results);
       dir.scores=true;
       dir.shared=false;
       pushView();
       window.scrollTo(0,0);
     } else if(indexAction==='add' || indexAction==='list') {
+      if (!dir.scores) return;
       dir.scores=false;
+      dir.picking=indexAction==='add';
       if(indexAction==='add') {
         dir.search='';
         dir.open=false;
@@ -2620,6 +2870,10 @@ function bindDirectory() {
       return;
     } else return;
     renderDirectory();
+    if(selectItem && button.classList.contains('pick') && dir.ids.includes(selectItem)) {
+      const strip = root.querySelector('.chosen-list');
+      strip.scrollLeft = strip.scrollWidth;
+    }
     if(indexAction==='add') root.querySelector('input').focus();
     if(selectItem && button.classList.contains('pick')) {
       const next = root.querySelector(`.pick[data-select-item="${CSS.escape(selectItem)}"]`);
@@ -2632,7 +2886,7 @@ function bindDirectory() {
     if(!dest) return;
     scopeId=state.inspectorId;
     if(!activeDomain(scopeId)) state.overview.domain='all';
-    Object.assign(directories[dest],{ids:[],scores:false,search:'',open:false,shared:false});
+    Object.assign(directories[dest],{picking:false,ids:[],scores:false,search:'',open:false,shared:false});
     // Keep the drawer in history so Back returns to this exact result.
     closeInspector(true, false);
     setActiveTab(dest);
@@ -2660,6 +2914,7 @@ function bindEvents() {
     } else restoreView();
   });
   bindDirectory();
+  bindTouchControls();
   // Language switcher
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => setLang(btn.dataset.lang));
@@ -2691,16 +2946,17 @@ function bindEvents() {
   // Tabs
   document.getElementById('primary-tabs')?.addEventListener('click', (e) => {
     const btn = e.target.closest('.tab-btn');
+    if (compactView.matches && btn?.dataset.tab===state.activeTab) window.scrollTo(0,0);
     if (directories.models && btn?.dataset.tab && state.activeTab !== btn.dataset.tab) {
       if(state.activeTab==='overview' && directories[btn.dataset.tab]) {
         const q=state.overview.search.trim().toLowerCase();
         const match=q && state.benchmarks.find(b=>b.hasResults && matchesOverviewFilters(b) && (b.name.toLowerCase()===q || b.id===q));
         scopeId=match?.id || '';
-        if(match) Object.assign(directories[btn.dataset.tab],{search:'',open:false,ids:[],scores:false,shared:false});
+        if(match) Object.assign(directories[btn.dataset.tab],{picking:false,search:'',open:false,ids:[],scores:false,shared:false});
       }
       const dest=directories[btn.dataset.tab];
       if(dest && scopeId && dest.lastScope!==scopeId) {
-        Object.assign(dest,{ids:[],scores:false,shared:false,search:'',open:false});
+        Object.assign(dest,{picking:false,ids:[],scores:false,shared:false,search:'',open:false});
       }
       setActiveTab(btn.dataset.tab);
       window.scrollTo(0, 0);
@@ -2728,12 +2984,7 @@ function bindEvents() {
     state.latest.selectedMonth=null;
     showFilters(false);
     state.overview.domain = 'all';
-    state.overview.saturation = 'all';
-    state.overview.stage = 'all';
-    state.overview.evaluator = 'all';
-    state.overview.openCodeData = false;
-    state.overview.hasScores = false;
-    state.overview.flagshipOnly = false;
+    resetAdvanced();
     if (ovSearch) ovSearch.value = '';
     renderOverviewTable();
   });
@@ -2749,26 +3000,25 @@ function bindEvents() {
   document.getElementById('expand-filters').addEventListener('click', () => {
     showFilters(document.getElementById('overview-filters').hidden);
   });
-  for (const [id, key] of [['domain-select', 'domain'], ['sat-select', 'saturation']]) {
-    document.getElementById(id).addEventListener('change', event => {
-      state.overview[key] = event.target.value;
-      renderOverviewTable();
-    });
-  }
+  document.getElementById('domain-select').addEventListener('change', e=>{
+    state.overview.domain=e.target.value;
+    renderOverviewTable();
+  });
+  document.getElementById('facet-selects').addEventListener('change',e=>{
+    const key=e.target.dataset.facet;
+    if (!facetKeys.includes(key)) return;
+    state.overview[key]=e.target.value;
+    renderOverviewTable();
+    document.querySelector(`[data-facet="${key}"]`)?.focus({preventScroll:true});
+  });
   document.getElementById('panel-overview').addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
     if (btn.dataset.filterDomain) {
       state.overview.domain = btn.dataset.filterDomain;
       renderOverviewTable();
-    } else if (btn.dataset.filterSaturation) {
-      state.overview.saturation = btn.dataset.filterSaturation;
-      renderOverviewTable();
-    } else if (btn.dataset.filterStage) {
-      state.overview.stage = btn.dataset.filterStage;
-      renderOverviewTable();
-    } else if (btn.dataset.filterEvaluator) {
-      state.overview.evaluator = btn.dataset.filterEvaluator;
+    } else if (btn.dataset.unset) {
+      state.overview[btn.dataset.unset] = defaults[btn.dataset.unset];
       renderOverviewTable();
     } else if (btn.dataset.filterToggle) {
       const k = btn.dataset.filterToggle;
@@ -2832,6 +3082,11 @@ function bindEvents() {
 
   // Delegate clicks on dynamic table rows and charts.
   document.addEventListener('click', (e) => {
+    const more = e.target.closest('[data-more]');
+    if (more) {
+      toggleTask(more);
+      return;
+    }
     const pick = e.target.closest('[data-pick]');
     if (pick) {
       togglePick(pick.dataset.pick);
@@ -2953,7 +3208,7 @@ function bindEvents() {
     const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable;
     if (isTyping) return;
 
-    if (e.key === '/') {
+    if (e.key === '/' && !document.querySelector('.phone-sheet[open]')) {
       e.preventDefault();
       if(state.inspectorId || state.cellModalData || document.getElementById('comparison').open) return;
       const inputId = state.activeTab==='overview' ? 'overview-search' : state.activeTab==='matrix' ? 'matrix-search' : 'directory-search';

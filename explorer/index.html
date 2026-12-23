@@ -18,7 +18,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=views-7" />
+  <link rel="stylesheet" href="./style.css?v=touch-1" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -37,7 +37,7 @@
 <nav class="tabs-bar" role="tablist" aria-label="Explorer views" id="primary-tabs">
           <button type="button" class="tab-btn is-active" role="tab" id="tab-overview" data-tab="overview" aria-selected="true" aria-controls="panel-overview">
             <span data-i18n="tabs.overview">Benchmarks</span>
-            <span class="tab-count" id="tab-count-overview">—</span>
+            <span class="tab-count" id="tab-count-overview">—</span><span id="picked-count" hidden></span>
           </button>
 
           <button type="button" class="tab-btn" role="tab" id="tab-models" data-tab="models" aria-selected="false" aria-controls="directory">
@@ -117,27 +117,16 @@
               <span></span>
             </button>
           </div>
-          <div id="overview-filters" class="filter-groups" hidden>
-            <div class="filter-group">
-              <label for="sat-select" class="filter-label" data-i18n="filters.saturation">Best score</label>
-              <select id="sat-select" class="sort-select"></select>
+          <div id="filter-slot">
+            <div id="overview-filters" hidden>
+              <div class="filter-group"><span id="resources-title" class="filter-label"></span><div class="pill-row" id="filter-toggles"></div></div>
+              <div id="facet-selects"></div>
             </div>
-              <div class="filter-group">
-              <span class="filter-label" data-i18n="filters.stage">Stage</span>
-              <div class="pill-row" id="filter-stage"></div>
-            </div>
-
-            <div class="filter-group">
-              <span class="filter-label" data-i18n="filters.evaluator">Evaluator</span>
-              <div class="pill-row" id="filter-evaluator"></div>
-            </div>
-
-            <div class="filter-group">
-              <span class="filter-label" data-i18n="filters.quick">Quick</span>
-              <div class="pill-row" id="filter-toggles"></div>
-            </div>
-
           </div>
+          <dialog class="phone-sheet" id="filter-sheet" aria-labelledby="filter-title">
+            <header><h2 id="filter-title"></h2><form method="dialog"><button class="icon-btn" autofocus>×</button></form></header>
+            <footer><button type="button" id="reset-advanced"></button><button type="button" id="apply-filters"></button></footer>
+          </dialog>
         </div>
 
         <div class="results-line">
@@ -156,6 +145,7 @@
             <select id="overview-sort" class="sort-select" aria-label="Sort benchmarks"></select>
           </div>
         </div>
+        <div id="active-facets" hidden></div>
         <div class="window-info" hidden><span id="latest-window-meta"></span><span class="active-month-chip" id="latest-month-chip" hidden></span>
         <details class="release-chart">
           <summary data-i18n="latest.momentumTitle"></summary>
@@ -283,12 +273,13 @@
 
       </section>
       <section id="directory" class="tab-panel" role="tabpanel" hidden>
+        <div id="directory-views"></div>
         <div class="index-search">
           <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <circle cx="7" cy="7" r="4.75"/><path d="m11 11 3 3"/>
           </svg>
           <input type="search" id="directory-search" autocomplete="off" spellcheck="false">
-          <button id="group-switch" type="button" hidden></button>
+          <button id="pick-mode" type="button"></button>
         </div>
         <div id="index-controls"></div>
         <div id="index-selection" hidden></div>
@@ -313,8 +304,16 @@
     </div>
   </footer>
 
-  <!-- Slide-Over Benchmark Inspector Drawer -->
-  <button type="button" class="pill-btn" id="compare-open" aria-haspopup="dialog" hidden></button>
+  <dialog class="phone-sheet" id="scope-sheet" aria-labelledby="scope-title">
+    <header><h2 id="scope-title"></h2><form method="dialog"><button class="icon-btn">×</button></form></header>
+    <input type="search" id="scope-search" autocomplete="off" spellcheck="false" autofocus>
+    <div id="scope-choices"></div>
+  </dialog>
+
+  <div id="benchmark-tray" hidden>
+    <div class="chosen-list" id="chosen-benchmarks"></div>
+    <button type="button" class="pill-btn" id="compare-open" aria-haspopup="dialog" hidden></button>
+  </div>
   <dialog id="comparison" aria-labelledby="comparison-title">
     <header><h2 id="comparison-title"></h2><button type="button" id="clear-picks" class="btn-ghost btn-sm"></button><form method="dialog"><button class="icon-btn" id="compare-close" autofocus>×</button></form></header>
     <div id="comparison-content"></div>
@@ -347,6 +346,6 @@
   <!-- Floating Tooltip for Interactive SVG Charts -->
   <div class="chart-tooltip" id="chart-tooltip" hidden role="tooltip"></div>
 
-  <script type="module" src="./app.js?v=views-7"></script>
+  <script type="module" src="./app.js?v=touch-1"></script>
 </body>
 </html>

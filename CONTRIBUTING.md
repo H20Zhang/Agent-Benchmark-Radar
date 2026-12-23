@@ -75,6 +75,22 @@ We strongly welcome corrections and scope-bounded empirical updates:
   ```
 - **Contribute structured results:** Add or update `data/results/<id>.json` with explicit model/method, split, metric/unit, experimental conditions, primary source URL, result date, and verification date (`SCHEMA.md` scope-bounded result contract). Never substitute a later leaderboard or single baseline for a release-time reference.
 
+#### Refresh a benchmark
+
+Run `python scripts/refresh_queue.py --limit 10` to plan work. Use `--due-only` to exclude upcoming checks, `--id locomo --json` to inspect one decision or `--all --json` to export the full queue. Planning is read-only. One check covers **all methods and models for the same benchmark**. Verify the current board, benchmark authors' materials and later evaluations. Keep splits, metrics and protocols separate.
+
+The planner uses citation count (30%), distinct evaluation papers (35%), flagship status and importance (20%) and live tracking (15%). Counts scale logarithmically. Papers are recognized external method-paper IDs across recorded tracks, deduplicated within a benchmark. They are a coverage proxy. A citation alone does not establish use. Older benchmarks and scores near the ceiling extend the interval. Defaults range from 7 to 180 days. Explicit overrides take precedence. The planner recalculates on demand, independently of the legacy cadence fields maintained for compatibility by `sota_check_queue.py`.
+
+After verifying sources, update `data/results/<id>.json`. Normalize the changed file, record the check even if the best score did not change, and rebuild the model and method indexes together. Use the actual check date. Leave incomplete checks unmarked.
+
+```bash
+python scripts/normalize_results.py --files data/results/locomo.json
+python scripts/sota_check_queue.py --mark-checked locomo --date YYYY-MM-DD
+python scripts/build_eval_index.py
+```
+
+For the explorer, add a sentence in each language to `explorer/tasks.json` describing what the agent receives and what it must do. The original summary is the fallback.
+
 ### 4. Local Validation Commands
 
 Run the full validation gate before opening a pull request (all files must use LF `\n` line endings):
@@ -163,6 +179,14 @@ python scripts/intake.py --url https://example.org/benchmark --title "MyBench" \
   python scripts/verify_arxiv_dates.py --limit 20 --apply
   ```
 - **补充结构化结果：** 在 `data/results/<id>.json` 中记录附带模型/方法、数据划分、指标单位、实验条件、一手来源链接、结果日期与核验日期的结果条目（详见 `SCHEMA.md`）。不得用后续榜单或单条基线替代原始发布参考结果。
+
+#### 按基准刷新模型与方法
+
+运行 `python scripts/refresh_queue.py --limit 10` 查看下一批。加 `--due-only` 只看待核查项，`--area agent-memory` 限定领域，`--id locomo --json` 查看单项依据，`--all --json` 导出完整队列。查询队列不会修改数据。
+
+每次选一个基准，查官方榜单、原论文和后续评测，按评测协议、数据划分和指标分别维护所有模型与方法。引用数占 30%，使用该基准的已收录方法论文数占 35%，重点基准标记和重要性占 20%，活跃榜单占 15%。前两项按对数缩放。同一篇方法论文跨模型、跨评测项只算一次。论文数仅反映收录范围，引用不代表实际使用。发布越久、成绩越接近上限，间隔越长，默认 7 至 180 天。显式指定的周期优先。日常选题用动态队列，旧脚本保留原有日历字段以兼容已有流程。
+
+核查完成后更新 `data/results/<id>.json`，按上面的命令规范化数据、记录实际检查日期，并同时重建模型和方法索引。即使成绩没有变化也要记录核查，未查完则保留原日期。网页的一句话任务说明放在 `explorer/tasks.json`，写明输入和要做的事，缺省时回退到原摘要。
 
 ### 4. 本地校验命令
 
