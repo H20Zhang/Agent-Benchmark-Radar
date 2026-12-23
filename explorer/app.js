@@ -3,6 +3,8 @@
  * Pure ES Modules · Zero external dependencies · Bilingual EN / 中文 · Light / Dark
  */
 
+import {buildComparisons, comparisonData} from './comparisons.js';
+
 const DATA_PATHS = {
   evalSummary: '../data/eval-summary.json',
   benchmarks: '../data/benchmarks.json',
@@ -167,7 +169,7 @@ const I18N = {
       copied: 'Copied!',
     },
     overview: {
-      searchPlaceholder: 'Search benchmarks…',
+      searchPlaceholder: 'Search benchmarks',
       emptyTitle: 'No benchmarks match your filters',
       emptyBody: 'Try clearing a filter pill or broadening your search query.',
     },
@@ -201,7 +203,7 @@ const I18N = {
       allScored: 'All with Model Scores',
       allModels: 'All Models',
       openWeights: 'Open-Weights Only',
-      filterRows: 'Search benchmarks…',
+      filterRows: 'Search benchmarks',
       caveat: 'Compare models within a row. Select a score for the method and source.',
       heatLow: 'Lower',
       heatHigh: 'Higher (%)',
@@ -451,7 +453,7 @@ const I18N = {
       copied: '已复制链接',
     },
     overview: {
-      searchPlaceholder: '搜索基准、任务、模型…',
+      searchPlaceholder: '搜索基准',
       emptyTitle: '没有符合当前筛选条件的基准',
       emptyBody: '请尝试取消部分筛选标签或放宽搜索关键词。',
     },
@@ -1201,7 +1203,7 @@ function syncUrlParams() {
   const url = new URL(location.href);
   const params = url.searchParams;
   url.hash='';
-  for(const k of [...Object.keys(queryOptions),...quickOptions,'openCodeData','q','window','month','scope','weights','on','item','scores','shared','choose','benchmark']) params.delete(k);
+  for(const k of [...Object.keys(queryOptions),...quickOptions,'openCodeData','q','window','month','scope','weights','on','item','scores','shared','choose','benchmark','base','method']) params.delete(k);
   params.set('lang',state.lang);
   params.set('tab',state.activeTab);
   if(state.inspectorId) params.set('benchmark',state.inspectorId);
@@ -1224,12 +1226,16 @@ function syncUrlParams() {
         if(dir.open) params.set('weights','open');
       }
       if(scopeId) params.set('on',scopeId);
+      if(['choose','compare','matrix'].includes(dir.view) && dir.control!==defaultControl(dir.view)) {
+        params.set(state.activeTab==='models'?'method':'base',dir.control);
+      }
       if(dir.view==='choose') params.set('choose','1');
       const ids = dir.view==='detail' ? [dir.detail] : ['choose','compare'].includes(dir.view) ? dir.ids : [];
       for(const id of ids) params.append('item',id);
       if(['detail','compare','matrix'].includes(dir.view)) {
         params.set('scores','1');
         if(dir.shared) params.set('shared','1');
+        else if(dir.view==='compare') params.set('shared','0');
       }
     }
   }
@@ -1266,7 +1272,11 @@ function restoreView() {
       : (p.get('choose')==='1'||ids.length?'choose':'list');
     dir.detail=dir.view==='detail' ? ids[0] : null;
     dir.ids=dir.view==='detail' ? [] : ids;
-    dir.shared=!!scores && ids.length!==1 && p.get('shared')==='1';
+    dir.shared=dir.view==='compare' ? p.get('shared')!=='0' : dir.view==='matrix' && p.get('shared')==='1';
+    const control=p.get(tab==='models'?'method':'base');
+    dir.control=['choose','compare','matrix'].includes(dir.view) &&
+      (control==='same' || control==='any' || dir.labels.has(control)) ? control : defaultControl(dir.view);
+    dir.filtersOpen=false;
   }
   const id=p.get('benchmark');
   if(state.inspectorId) closeInspector(true,false);
@@ -1326,55 +1336,95 @@ function showFilters(open) {
   filters.hidden = !open;
   if (!open) {
     if (sheet.open) sheet.close();
+    const line=filters.querySelector('.results-line');
+    if(line) document.querySelector('#panel-overview .control-surface').after(line);
     document.getElementById('filter-slot').append(filters);
   } else if (compactView.matches) {
     sheet.querySelector('h2').textContent = cn('筛选基准', 'Filter benchmarks');
     document.getElementById('reset-advanced').textContent = t('common.resetFilters');
+    filters.prepend(document.querySelector('#panel-overview .results-line'));
     sheet.querySelector('footer').before(filters);
     sheet.showModal();
     filters.scrollTop = 0;
   }
 }
 
-// Use the same options as the desktop select, including its current domain.
+// Both pickers support text search, including on a small screen.
+function controlButton(dir,control) {
+  const models=state.activeTab==='models';
+  const same=models?cn('同一方法','Same method'):cn('同一底座','Same base');
+  const any=models?cn('不限方法','Any method'):cn('不限底座','Any base');
+  const field=models?cn('固定方法','Fix method'):cn('固定底座模型','Fix base model');
+  const label=control==='same'?same:control==='any'?any:dir.labels.get(control);
+  const btn=document.createElement('button');
+  btn.id='setup-open';
+  btn.type='button';
+  btn.setAttribute('aria-haspopup','dialog');
+  btn.setAttribute('aria-controls','scope-sheet');
+  btn.setAttribute('aria-label',field+' · '+label);
+  btn.title=field+' · '+label;
+  btn.innerHTML=`<span>${escHtml(label)}</span>`;
+  return btn;
+}
+
+function setupChoices(dir,models) {
+  const grouped=[...dir.options].sort(([a,n],[b,m])=>m-n || dir.labels.get(a).localeCompare(dir.labels.get(b)));
+  const data=[
+    ['same',models?cn('每行使用相同方法','Same method per row'):cn('每行使用相同底座','Same base model per row')],
+    ['any',models?cn('不限方法，取各模型最佳成绩','Any method · best per model'):cn('不限底座，取各方法最佳成绩','Any base · best per method')],
+    ...grouped.map(([key,count])=>[key,dir.labels.get(key),count]),
+  ];
+  if (dir.labels.has(dir.control) && !dir.options.has(dir.control)) data.push([dir.control,dir.labels.get(dir.control),0]);
+  return data.map(([value,text,count])=>({value,text,count,selected:dir.control===value}));
+}
+
 function bindPicker() {
-  const sheet = document.getElementById('scope-sheet');
-  const input = document.getElementById('scope-search');
-  const choices = document.getElementById('scope-choices');
-  let options = [];
+  const sheet=document.getElementById('scope-sheet');
+  const input=document.getElementById('scope-search');
+  const choices=document.getElementById('scope-choices');
+  let options=[], setup=false;
   function filterOptions() {
-    const q = input.value.toLowerCase().trim();
-    const matches = options.filter(o => !q || (o.text + ' ' + o.value).toLowerCase().includes(q));
-    if (q) matches.sort((a,b)=>Number(b.text.toLowerCase()===q)-Number(a.text.toLowerCase()===q));
-    choices.innerHTML = matches.map(o =>
-      `<button type="button" data-scope-id="${escHtml(o.value)}" aria-pressed="${o.selected}">${escHtml(o.text)}</button>`
-    ).join('') || `<p>${cn('当前领域没有匹配的基准','No matching benchmarks in this domain.')}</p>`;
-    choices.scrollTop = 0;
+    const q=input.value.toLowerCase().trim();
+    const matches=options.filter(o=>!q || (o.text+' '+o.value).toLowerCase().includes(q));
+    if(q) matches.sort((a,b)=>Number(b.text.toLowerCase()===q)-Number(a.text.toLowerCase()===q));
+    choices.innerHTML=matches.map(o=>`<button type="button" data-scope-id="${escHtml(o.value)}" aria-pressed="${o.selected}">
+      <span>${escHtml(o.text)}${o.count!=null?` <small>(${o.count})</small>`:''}</span></button>`).join('')
+      || `<p>${cn('没有匹配项','No matches')}</p>`;
+    choices.scrollTop=0;
   }
-  document.getElementById('index-controls').addEventListener('click', e => {
-    if (!e.target.closest('#scope-open')) return;
-    options = [...document.getElementById('index-benchmark').options];
-    sheet.querySelector('h2').textContent = state.overview.domain === 'all' ?
-      cn('选择基准','Choose a benchmark') : domainLabel(state.overview.domain,true) + cn('基准',' benchmarks');
-    input.value = '';
-    input.placeholder = cn('搜索基准名称…','Search benchmarks…');
+  document.getElementById('directory').addEventListener('click',e=>{
+    const button=e.target.closest('#scope-open,#setup-open');
+    if(!button) return;
+    const dir=currentDirectory();
+    const models=state.activeTab==='models';
+    setup=button.id==='setup-open';
+    options=setup ? setupChoices(dir,models) : [...document.getElementById('index-benchmark').options];
+    sheet.querySelector('h2').textContent=setup ? (models?cn('固定方法','Fix method'):cn('固定底座模型','Fix base model'))
+      : (state.overview.domain==='all'?cn('选择基准','Choose a benchmark'):domainLabel(state.overview.domain,true)+cn('基准',' benchmarks'));
+    input.value='';
+    input.autofocus=!compactView.matches;
+    input.placeholder=setup?(models?cn('搜索方法','Search methods'):cn('搜索底座模型','Search base models')):cn('搜索基准','Search benchmarks');
     input.setAttribute('aria-label',input.placeholder);
+    document.getElementById('setup-hint').hidden=!setup;
+    document.getElementById('setup-hint').textContent=cn('括号内为可对比的基准数','Counts show benchmarks with comparable scores.');
     filterOptions();
     sheet.showModal();
+    if(!compactView.matches) input.focus();
   });
   input.addEventListener('input',filterOptions);
-  choices.addEventListener('click', e => {
-    const item = e.target.closest('[data-scope-id]');
-    if (!item) return;
-    scopeId = item.dataset.scopeId;
+  choices.addEventListener('click',e=>{
+    const button=e.target.closest('[data-scope-id]');
+    if(!button) return;
+    const dir=currentDirectory();
+    if(setup) {
+      dir.control=button.dataset.scopeId;
+      dir.shared=dir.view==='compare';
+    } else scopeId=button.dataset.scopeId;
     sheet.close();
     renderDirectory();
-    document.getElementById('scope-open').focus({preventScroll:true});
+    document.getElementById(setup?'setup-open':'scope-open')?.focus({preventScroll:true});
   });
-  sheet.addEventListener('close', () => {
-    choices.replaceChildren();
-    options = [];
-  });
+  sheet.addEventListener('close',()=>choices.replaceChildren());
 }
 
 function bindTouchControls() {
@@ -1390,6 +1440,10 @@ function bindTouchControls() {
     if (!sheet.open) showFilters(false);
   });
   document.getElementById('reset-advanced').addEventListener('click', () => {
+    state.overview.domain='all';
+    state.overview.sort=defaults.sort;
+    state.latest.window='all';
+    state.latest.selectedMonth=null;
     resetAdvanced();
     renderOverviewTable();
   });
@@ -1412,6 +1466,7 @@ function bindTouchControls() {
     document.getElementById('scope-sheet').close();
     if (!directories.models) return;
     if (currentDirectory()) renderDirectory();
+    else if(state.activeTab==='overview') renderOverviewTable();
   });
 }
 
@@ -1462,6 +1517,11 @@ function renderAdvanced() {
     return `<label>${label}<select class="sort-select" data-facet="${key}">${Object.entries(options).map(([value,name])=>
       `<option value="${escHtml(value)}"${f[key]===value?' selected':''}>${escHtml(name)}</option>`).join('')}</select></label>`;
   }).join('');
+  if(compactView.matches) {
+    if(f.domain!=='all') active.unshift(['domain',domainLabel(f.domain,true)]);
+    if(state.latest.window!=='all') active.push(['window',document.querySelector('#window-select option:checked').textContent]);
+    if(f.sort!==defaults.sort) active.push(['sort',t('sortOptions.'+f.sort)]);
+  }
   const chips = document.getElementById('active-facets');
   chips.hidden=!active.length;
   chips.innerHTML=active.map(([key,label])=>`<button type="button" data-unset="${key}">${escHtml(label)} ×</button>`).join('');
@@ -1902,8 +1962,9 @@ function buildDirectories() {
       records.set(item.id, {id:item.id, name, family:item.family, open:item.open_weights, results,
         search:[name,item.id,item.family].join(' ').toLowerCase()});
     }
-    directories[tab] = { records, search:'', ids:[], view:'list', shared:false, open:false };
+    directories[tab] = { records, search:'', ids:[], view:'list', shared:false, open:false, control:'same', filtersOpen:false };
   }
+  buildComparisons(state.benchmarks,directories);
 }
 const currentDirectory = () => directories[state.activeTab];
 let scopeId = '';
@@ -1919,24 +1980,23 @@ function benchmarkLink(id) {
 function scoreContext(entry) {
   return state.activeTab === 'models' ? entry?.method_name : entry?.model_display;
 }
-function resultCell(item,id) {
-  const entry = item.results.get(id);
+function resultCell(item,id,entry=item.results.get(id),showContext=true) {
   if (!Number.isFinite(entry?.score)) return '—';
   const track = state.byId.get(id).eval?.primary_track;
   const unit=entry.unit || track?.unit || '';
   const score = escHtml(formatScore(entry.score,['score','0-1','0–1','0-100','0–100'].includes(unit)?'':unit));
   const source = safeUrl(entry.source);
-  const context = scoreContext(entry);
+  const context = showContext ? scoreContext(entry) : '';
   return `${source ? `<a href="${escHtml(source)}" target="_blank" rel="noopener noreferrer">${score} ↗</a>` : score}
     ${context ? `<small>${escHtml(context)}</small>` : ''}`;
 }
 function inScope(id) { return activeDomain(id) && (!scopeId || id === scopeId); }
 // Without a manual selection, take the six most widely scored items in the
 // current scope. Choosing columns freezes them across domain changes.
-function suggestedColumns(dir) {
+function suggestedColumns(dir,records) {
   const q=dir.search.trim().toLowerCase().split(/\s+/);
   const counts=[];
-  for(const m of dir.records.values()) {
+  for(const m of records) {
     if(dir.open && !m.open || !q.every(token=>m.search.includes(token))) continue;
     let n=0;
     for(const [id,entry] of m.results) if(inScope(id) && Number.isFinite(entry?.score)) n++;
@@ -1959,9 +2019,9 @@ function sharedIds(items) {
 }
 
 // Differences are in the native metric. Favor smaller values for error rates and costs.
-function matrixCells(items,id,compare) {
+function matrixCells(items,id,entries,matched,pair) {
   const track=state.byId.get(id).eval?.primary_track;
-  const values=items.map(m=>m.results.get(id)?.score);
+  const values=items.map(m=>entries.get(m.id)?.score);
   const scores=values.filter(Number.isFinite);
   const low=Math.min(...scores),high=Math.max(...scores);
   const lower=track?.direction==='lower';
@@ -1969,79 +2029,106 @@ function matrixCells(items,id,compare) {
     const s=values[i];
     if(!Number.isFinite(s)) return '<td class="no-result">—</td>';
     const strength=high===low?null:(lower ? high-s : s-low)/(high-low);
-    const color=strength===null?'':` style="--shade:var(--heat-${1+Math.round(4*strength)}-bg)"`;
+    const color=strength===null || (!matched && currentDirectory().view==='compare')?'':` style="--shade:var(--heat-${1+Math.round(4*strength)}-bg)"`;
     let delta='';
-    if(compare && items.length===2 && strength===1) {
+    if(pair && matched && strength===1) {
       const difference=formatScoreValue(high-low);
       const suffix=track?.unit==='%' ? ' pp' : '';
       const title=suffix?cn('分差（百分点）','Difference in percentage points'):cn('分差','Score difference');
       if(difference!=='0') delta=`<small class="score-delta" title="${title}">${lower?'−':'+'}${difference}${suffix}</small>`;
     }
-    return `<td><div class="matrix-value"${color}>${resultCell(m,id)}${delta}</div></td>`;
+    return `<td><div class="matrix-value"${color}>${resultCell(m,id,entries.get(m.id),!matched)}${delta}</div></td>`;
   }).join('');
 }
+
+function defaultControl(view) { return view==='matrix'?'any':'same'; }
 
 function renderViewSwitch(dir,models) {
   const view=document.getElementById('directory-views');
   const compare=['choose','compare'].includes(dir.view);
   const tab=(action,label,active)=>`<button type="button" data-index-action="${action}" aria-pressed="${active}">${label}</button>`;
+  const filters=cn('筛选','Filters');
+  const active=[state.overview.domain!=='all',!!scopeId,dir.open && ['list','choose','matrix'].includes(dir.view)].filter(Boolean).length;
   view.innerHTML=[
     tab('list',cn('列表','List'),dir.view==='list'||dir.view==='detail'),
     tab('compare',cn('对比','Compare')+(!compare && dir.ids.length?' ('+dir.ids.length+')':''),compare),
     tab('matrix',cn('矩阵','Matrix'),dir.view==='matrix'),
     models?`<button type="button" id="group-switch">${cn('模型组','Groups')}</button>`:'',
+    compactView.matches?`<button type="button" id="directory-filters" aria-controls="index-controls" aria-expanded="${dir.filtersOpen}">
+      ${document.querySelector('#expand-filters svg').outerHTML}${filters}${active?' ('+active+')':''}</button>`:'',
   ].join('');
 }
 
-function renderScores(results,dir,selected,empty) {
+function renderScores(results,dir,selected,empty,control,projection) {
   const auto=dir.view==='matrix';
   const compare=dir.view==='compare';
   const detail=dir.view==='detail';
   const models=state.activeTab==='models';
-  if(!selected.length) {
-    results.innerHTML=`<p class="empty-state">${empty}</p>`;
-    return;
-  }
-  const ids=[...new Set(selected.flatMap(item=>[...item.results.keys()]))].filter(inScope);
-  const filled=id=>selected.reduce((n,m)=>n+Number(Number.isFinite(m.results.get(id)?.score)),0);
-  const common=ids.filter(id=>filled(id)>=(auto?2:selected.length));
-  const pool=auto?ids.filter(id=>filled(id)>0):ids;
-  const onlyCommon=dir.shared && common.length>0 && selected.length>1;
-  const shown=(onlyCommon ? common : pool).sort((a,b)=>filled(b)-filled(a) || state.byId.get(a).name.localeCompare(state.byId.get(b).name));
-  const autoTitle=scopeId?cn(`得分前 ${selected.length}${models?' 个模型':' 种方法'}`,`Top ${selected.length} by score`)
-    :cn(`覆盖最广的 ${selected.length}${models?' 个模型':' 种方法'}`,`Top ${selected.length} by coverage`);
+  const matched=control!=='any';
+  const fixed=matched && control!=='same';
+  const setupName=models?cn('方法','Method'):cn('底座模型','Base model');
   const add=models?cn('添加模型','Add model'):cn('添加方法','Add method');
-  const subtitle=auto ? autoTitle : detail ? escHtml(selected[0].name) :
-    cn(`${common.length} 个共同基准`,`${common.length} shared benchmark${common.length===1?'':'s'}`);
-  const notice=compare&&ids.length&&!common.length ? cn('没有共同的主指标成绩，已显示各自的记录。','No shared primary scores. Showing individual records.'):'';
-  const edit=auto?'':`<button type="button" data-index-action="add">＋ ${add}</button>`;
-  const mode=auto?cn('至少两列有成绩','At least two scores'):cn('仅看共同基准','Shared only');
-  const heads=selected.map(m=>{
+  const anySetup=models?cn('不限方法','Any method'):cn('不限底座','Any base model');
+  const rows=matched ? projection.rows :
+    [...new Set(selected.flatMap(item=>[...item.results.keys()]))].filter(inScope).map(id=>{
+      const entries=new Map();
+      for(const item of selected) {
+        const entry=item.results.get(id);
+        if(Number.isFinite(entry?.score)) entries.set(item.id,entry);
+      }
+      return {id,entries,filled:entries.size};
+    });
+  const pool=auto?rows.filter(row=>row.filled):rows;
+  const common=pool.filter(row=>row.filled>=(auto?2:selected.length));
+  const commonCount=new Set(common.map(row=>row.id)).size;
+  const showCommon=dir.shared && selected.length>1;
+  const shown=(showCommon?common:pool).sort((a,b)=>b.filled-a.filled ||
+    state.byId.get(a.id).name.localeCompare(state.byId.get(b.id).name) ||
+    (a.label||'').localeCompare(b.label||''));
+  const pair=compare && selected.length===2;
+  const mode=auto ? cn('至少两列','2+ scores') : cn('共同基准','Shared');
+  const title=auto ? (scopeId?cn(`得分前 ${selected.length}`,`Top ${selected.length} by score`):cn(`覆盖前 ${selected.length}`,`Top ${selected.length} by coverage`))
+    : detail ? escHtml(selected[0]?.name||'') : '';
+  const headers=selected.map(m=>{
     const name=escHtml(m.name);
     const remove=compare ? `<button type="button" class="remove-column" data-select-item="${escHtml(m.id)}" aria-label="${cn('移除 ','Remove ')}${name}">×</button>`:'';
     return `<th scope="col"><div class="score-heading"><span>${name}</span>${remove}</div></th>`;
   }).join('');
-  const rows=shown.map(id=>{
+  const body=shown.map(({id,label,entries})=>{
     const track=state.byId.get(id).eval?.primary_track;
-    return `<tr><td>${benchmarkLink(id)}<small>${escHtml(track?.metric_label || '')} ${track?.direction==='lower'?'↓':track?.direction==='higher'?'↑':''}</small></td>
-      ${matrixCells(selected,id,compare)}</tr>`;
+    const metric=escHtml(track?.metric_label || '');
+    const setup=label && !fixed ? `<small class="row-setup">${escHtml(label)}</small>`:'';
+    return `<tr><td>${benchmarkLink(id)}${setup}<small>${metric} ${track?.direction==='lower'?'↓':track?.direction==='higher'?'↑':''}</small></td>
+      ${matrixCells(selected,id,entries,matched,pair)}</tr>`;
   }).join('');
-  const context=models ? cn('分数下方是所用方法','Method below each score') : cn('分数下方是底座模型','Base model below each score');
-  const legend=compare && selected.length===2
-    ? cn('分差标在较优一侧，pp 表示百分点。','Gap shown on the better score. pp = percentage points.')
-    : cn('同一行内颜色越深，表现越好。','Darker is better within a row.');
+  const mixed=models?cn('各列方法可能不同','Methods may differ'):cn('各列底座可能不同','Base models may differ');
+  const hint=detail?'':matched ? (fixed?'':cn('每行固定','Each row uses the same ')+setupName.toLowerCase())
+    : cn('各列取最佳成绩，','Best per column · ')+mixed;
+  const fallback=!matched ? empty : models
+    ? cn('没有在同一基准上使用相同方法的成绩。','No scores share a benchmark and method.')
+    : cn('没有在同一基准上使用相同底座的成绩。','No scores share a benchmark and base model.');
+  const noRows=`<div class="empty-state">${!pool.length && scopeId || !selected.length ? empty : fallback}
+    ${matched && selected.length?`<button type="button" data-index-action="any">${anySetup} →</button>`:''}</div>`;
+  const notes=[
+    auto ? hint : '',
+    shown.some(row=>row.filled<selected.length) ? cn('— 表示无记录','— No record') : '',
+    cn('点击分数查看来源','Select a score for its source'),
+    pair && matched && shown.some(row=>state.byId.get(row.id).eval.primary_track.unit==='%') ? cn('pp 表示百分点','pp = percentage points') : '',
+  ].filter(Boolean).join(' · ');
   results.innerHTML=`<div class="index-meta comparison-tools">
-    ${compare&&common.length?'':`<strong>${subtitle}</strong>`}
-    ${selected.length>1&&common.length?`<label><input type="checkbox" id="index-common" ${onlyCommon?'checked':''}> ${mode} (${common.length})</label>`:''}
-    ${edit}
+    ${title?`<strong>${title}</strong>`:''}
+    ${selected.length>1?`<label><input type="checkbox" id="index-common" ${showCommon?'checked':''}> ${mode} (${commonCount})</label>`:''}
+    ${auto?'':`<button type="button" data-index-action="add" aria-label="${add}">＋ ${compactView.matches?cn('添加','Add'):add}</button>`}
     ${compare?`<button type="button" data-index-action="clear">${cn('清空','Clear')}</button>`:''}
   </div>
-  ${shown.length?`<p class="index-note">${notice || (detail ? context : context+' · '+legend)}</p>
-    <div class="index-scroll ${selected.length>2?'wide':'pair'}"><table class="scores-grid" style="--n:${selected.length}"><thead><tr>
-      <th scope="col">${t('table.benchmark')}${selected.length>2&&compactView.matches?`<small>${cn('左右滑动 ↔','Swipe ↔')}</small>`:''}</th>${heads}</tr></thead>
-      <tbody>${rows}</tbody></table></div>
-    <p class="index-note">${cn('— 表示未收录该主指标成绩。实验设置可能不同，点击分数查看原始出处。','— No primary score recorded. Setups may differ. Select a score for its source.')}</p>`
-    :`<p class="empty-state">${empty}</p>`}`;
+  ${selected.length?`<div class="index-scroll ${selected.length>2?'wide':'pair'}"><table class="scores-grid" style="--n:${selected.length}"><thead><tr>
+      <th scope="col">${t('table.benchmark')}${matched&&!fixed?`<small>${setupName}</small>`:''}${selected.length>2&&compactView.matches?`<small>${cn('左右滑动 ↔','Swipe ↔')}</small>`:''}</th>${headers}</tr></thead>
+      <tbody>${body}</tbody></table></div>`:''}
+  ${shown.length?`<p class="index-note">${notes}</p>`:noRows}`;
+  if(compare) results.querySelector('.comparison-tools').prepend(controlButton(dir,control));
+  if(!matched && compare && shown.length) {
+    results.querySelector('.comparison-tools').insertAdjacentHTML('afterend',`<p class="index-note">${hint}</p>`);
+  }
 }
 
 function renderDirectory() {
@@ -2051,17 +2138,20 @@ function renderDirectory() {
   const models = tab === 'models';
   const target = document.getElementById('directory');
   const input = document.getElementById('directory-search');
-  input.placeholder = models ? cn('搜索模型或系列，如 GPT-4o','Search models or families, e.g. GPT-4o') : cn('搜索方法，如 Mem0','Search methods, e.g. Mem0');
-  if(compactView.matches) input.placeholder=models?cn('搜索模型…','Search models…'):cn('搜索方法…','Search methods…');
+  input.placeholder=models?cn('搜索模型','Search models'):cn('搜索方法','Search methods');
   input.setAttribute('aria-label',input.placeholder);
   if (input.value !== dir.search) input.value = dir.search;
   const auto=dir.view==='matrix';
   const choosing=dir.view==='choose';
   const listFilters=dir.view==='list'||choosing||auto;
-  target.querySelector('.index-search').hidden=!listFilters;
+  const queryBar=target.querySelector('.directory-query');
+  queryBar.hidden=!listFilters;
+  queryBar.querySelector('#setup-open')?.remove();
+  if(choosing || auto) queryBar.append(controlButton(dir,dir.control));
   target.classList.toggle('pick-mode',choosing);
   renderViewSwitch(dir,models);
   const controls = document.getElementById('index-controls');
+  controls.hidden=compactView.matches && !dir.filtersOpen;
   const domain = state.overview.domain;
   const domainButtons = ['all',...AREAS].map(d => `<button type="button" data-area="${d}" aria-pressed="${d===domain}">${escHtml(d==='all'?t('common.all'):domainLabel(d,true))}</button>`).join('');
   const bmOptions = state.benchmarks.filter(b=>activeDomain(b.id) && b.hasResults)
@@ -2075,21 +2165,30 @@ function renderDirectory() {
       ${domain!=='all'||scopeId||(listFilters && (dir.search||dir.open))?`<button data-index-action="reset">${t('common.resetFilters')}</button>`:''}
     </div>`;
   const selected=dir.ids.map(id=>dir.records.get(id)).filter(Boolean);
+  const control=choosing||auto||dir.view==='compare' ? dir.control : 'any';
+  const projection=choosing || auto || dir.view==='compare'
+    ? comparisonData(dir,auto?[]:selected,control,inScope,choosing) : null;
+  dir.options=projection?.options;
+  const records=control==='any' || dir.view==='compare' ? dir.records.values()
+    : [...projection.candidates].map(([id,c])=>({...dir.records.get(id),results:c.results,sharedMatches:c.shared}));
   const tools=document.getElementById('index-selection');
   tools.hidden=!choosing || !selected.length;
   tools.classList.toggle('picking',choosing);
   tools.innerHTML=tools.hidden?'':`<div class="chosen-list">${selected.map(m=>`<button type="button" class="chosen" data-select-item="${escHtml(m.id)}" aria-label="${escHtml(cn('移除 ','Remove ')+m.name)}">${escHtml(m.name)} ×</button>`).join('')}</div>
     ${selected.length>1?`<button type="button" class="index-go" data-index-action="scores">${cn('返回对比','View comparison')} →</button>`:`<span>${cn('再选一项','Select one more')}</span>`}`;
   const results=document.getElementById('index-results');
-  const empty=choosing ? cn('没有其他符合条件的成绩，请更换搜索词或基准。','No other scores match. Try another search or benchmark.')
+  const empty=choosing && control!=='any'
+    ? `${cn('当前筛选下没有可配对的结果。','No matching pairs for these filters.')}
+       <button type="button" data-index-action="any">${models?cn('不限方法','Any method'):cn('不限底座','Any base model')} →</button>`
     : cn('没有匹配的记录，请更换搜索词或清除筛选。','No matching records. Try another search or reset the filters.');
   if(auto || dir.view==='compare' || dir.view==='detail') {
-    const columns=auto?suggestedColumns(dir):dir.view==='detail'?[dir.records.get(dir.detail)]:selected;
-    renderScores(results,dir,columns,empty);
+    const columns=auto?suggestedColumns(dir,records):dir.view==='detail'?[dir.records.get(dir.detail)]:selected;
+    const scores=auto && control!=='any' ? comparisonData(dir,columns,control,inScope) : projection;
+    renderScores(results,dir,columns,empty,control,scores);
     syncUrlParams();
     return;
   }
-  if(choosing) {
+  if(choosing && !compactView.matches) {
     const hint = selected.length
       ? (scopeId ? cn('选择要加入对比的项目。','Select an item to add.') : cn('优先显示有更多共同基准的选项。','Sorted by number of benchmarks with scores in common.'))
       : (models ? cn('选择两个模型，逐行对比成绩。','Select two models to compare their scores.') : cn('选择两种方法，逐行对比成绩。','Select two methods to compare their scores.'));
@@ -2103,14 +2202,14 @@ function renderDirectory() {
   const rows=[];
   const overlap=choosing && selected.length>0 && !scoped;
   const shared=overlap ? sharedIds(selected) : [];
-  for (const m of dir.records.values()) {
+  for (const m of records) {
     if (dir.open && !m.open) continue;
     if (choosing && dir.ids.includes(m.id)) continue;
     if (query && !tokens.every(token=>m.search.includes(token))) continue;
     const ids=choosing ? scoredIds(m) : [...m.results.keys()].filter(inScope);
     const score=m.results.get(scopeId)?.score;
     const rank=scoped ? (Number.isFinite(score) ? (lower ? -score : score) : -Infinity) : ids.length;
-    const matches=shared.filter(id=>Number.isFinite(m.results.get(id)?.score));
+    const matches=m.sharedMatches ? [...m.sharedMatches] : shared.filter(id=>Number.isFinite(m.results.get(id)?.score));
     if (ids.length) rows.push({m,ids,matches,rank,exact:query===m.name.toLowerCase()||query===m.id});
   }
   rows.sort((a,b)=>Number(b.exact)-Number(a.exact) || b.matches.length-a.matches.length || b.rank-a.rank || a.m.name.localeCompare(b.m.name));
@@ -2128,7 +2227,7 @@ function renderDirectory() {
           <div>${directoryLink(m)}${models?`<small>${escHtml(m.family || '')}${m.open?' · '+cn('开放权重','Open weights'):''}</small>`:''}</div></div></td>
           <td class="examples">${scoped?escHtml(scoreContext(m.results.get(scopeId)) || '—'):(overlap?matches:ids).slice(0,3).map(benchmarkLink).join(' · ') || '—'}</td>
           <td>${scoped?resultCell(m,scopeId):`<button data-results="${escHtml(m.id)}">${overlap?matches.length:ids.length} ${choosing?"":"›"}</button>`}</td></tr>`;
-      }).join('')}</tbody></table></div>` : `<p class="empty-state">${empty}</p>`);
+      }).join('')}</tbody></table></div>` : `<div class="empty-state">${empty}</div>`);
   syncUrlParams();
 }
 
@@ -2788,7 +2887,12 @@ function bindDirectory() {
     const dir=currentDirectory();
     const {area,selectItem,results,indexAction}=button.dataset;
     let scrollTop=false;
-    if(area) {
+    if(button.id==='directory-filters') {
+      dir.filtersOpen=!dir.filtersOpen;
+      document.getElementById('index-controls').hidden=!dir.filtersOpen;
+      button.setAttribute('aria-expanded',String(dir.filtersOpen));
+      return;
+    } else if(area) {
       state.overview.domain=area;
       if(scopeId && !activeDomain(scopeId)) scopeId='';
     } else if(selectItem || (results && dir.view==='choose')) {
@@ -2798,13 +2902,16 @@ function bindDirectory() {
       // A second choice opens the common scores immediately. A third can be added in place.
       const comparing=next.length>1 && (dir.view==='compare' || !remove);
       if(dir.view!=='choose' || comparing) pushView();
+      if(dir.view==='list' && !dir.ids.length) dir.control='same';
       dir.ids=next;
+      dir.filtersOpen=false;
       dir.view=comparing?'compare':'choose';
       dir.search='';
       dir.shared=comparing && (!remove || dir.shared);
       scrollTop=true;
     } else if(results) {
       pushView();
+      dir.control='same';
       dir.detail=results;
       dir.view='detail';
       dir.ids=[];
@@ -2815,12 +2922,16 @@ function bindDirectory() {
       scopeId='';
       dir.search='';
       dir.open=false;
+    } else if(indexAction==='any') {
+      dir.control='any';
+      dir.shared=false;
     } else if(indexAction) {
       if(indexAction===dir.view || (indexAction==='compare' && dir.view==='choose' && dir.ids.length<2)) return;
       pushView();
       if(indexAction==='add' || indexAction==='compare' || indexAction==='clear') {
         if(dir.view==='detail') dir.ids=[dir.detail];
         if(indexAction==='clear') dir.ids=[];
+        if(indexAction==='clear' || dir.view==='detail' || (dir.view==='matrix' && dir.control==='any')) dir.control='same';
         if(dir.ids.length || indexAction==='clear') dir.search='';
         dir.view=indexAction==='compare' && dir.ids.length>1 ? 'compare' : 'choose';
       } else if(indexAction==='scores') {
@@ -2828,9 +2939,12 @@ function bindDirectory() {
       } else {
         // A filtered list and its automatic matrix share the same search.
         if(!['matrix','list','detail'].includes(dir.view)) dir.search='';
+        if(indexAction==='matrix' && !dir.labels.has(dir.control)) dir.control='any';
+        if(indexAction==='list' && !dir.ids.length) dir.control='same';
         dir.view=indexAction;
       }
       dir.shared=dir.view==='compare';
+      dir.filtersOpen=false;
       scrollTop=true;
     } else if(button.id==='group-switch') {
       state.matrix.weights=dir.open?'open':'all';
@@ -2857,7 +2971,7 @@ function bindDirectory() {
     if(!dest) return;
     scopeId=state.inspectorId;
     if(!activeDomain(scopeId)) state.overview.domain='all';
-    Object.assign(directories[dest],{view:'choose',ids:[],search:'',open:false,shared:false});
+    Object.assign(directories[dest],{view:'choose',ids:[],search:'',open:false,shared:false,control:'same',filtersOpen:false});
     // Keep the drawer in history so Back returns to this exact result.
     closeInspector(true, false);
     setActiveTab(dest);
@@ -2918,11 +3032,11 @@ function bindEvents() {
         const q=state.overview.search.trim().toLowerCase();
         const match=q && state.benchmarks.find(b=>b.hasResults && matchesOverviewFilters(b) && (b.name.toLowerCase()===q || b.id===q));
         scopeId=match?.id || '';
-        if(match) Object.assign(directories[btn.dataset.tab],{view:'list',search:'',open:false,ids:[],shared:false});
+        if(match) Object.assign(directories[btn.dataset.tab],{view:'list',search:'',open:false,ids:[],shared:false,control:'same',filtersOpen:false});
       }
       const dest=directories[btn.dataset.tab];
       if(dest && scopeId && dest.lastScope!==scopeId) {
-        Object.assign(dest,{view:'list',ids:[],shared:false,search:'',open:false});
+        Object.assign(dest,{view:'list',ids:[],shared:false,search:'',open:false,control:'same',filtersOpen:false});
       }
       setActiveTab(btn.dataset.tab);
       window.scrollTo(0, 0);
@@ -2984,7 +3098,10 @@ function bindEvents() {
       state.overview.domain = btn.dataset.filterDomain;
       renderOverviewTable();
     } else if (btn.dataset.unset) {
-      state.overview[btn.dataset.unset] = defaults[btn.dataset.unset];
+      if(btn.dataset.unset==='window') {
+        state.latest.window='all';
+        state.latest.selectedMonth=null;
+      } else state.overview[btn.dataset.unset] = defaults[btn.dataset.unset];
       renderOverviewTable();
     } else if (btn.dataset.filterToggle) {
       const k = btn.dataset.filterToggle;

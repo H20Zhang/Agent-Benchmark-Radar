@@ -18,7 +18,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=compare-2" />
+  <link rel="stylesheet" href="./style.css?v=matched-1" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -104,7 +104,7 @@
                 class="search-input"
                 autocomplete="off"
                 spellcheck="false"
-                placeholder="Search benchmark, capability, model, or method..."
+                placeholder="Search benchmarks"
                 data-i18n-placeholder="overview.searchPlaceholder"
                 aria-label="Search benchmarks"
               />
@@ -274,11 +274,13 @@
       </section>
       <section id="directory" class="tab-panel" role="tabpanel" hidden>
         <div id="directory-views"></div>
-        <div class="index-search">
-          <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <circle cx="7" cy="7" r="4.75"/><path d="m11 11 3 3"/>
-          </svg>
-          <input type="search" id="directory-search" autocomplete="off" spellcheck="false">
+        <div class="directory-query">
+          <div class="index-search">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.75"/><path d="m11 11 3 3"/>
+            </svg>
+            <input type="search" id="directory-search" autocomplete="off" spellcheck="false">
+          </div>
         </div>
         <div id="index-controls"></div>
         <div id="index-selection" hidden></div>
@@ -305,7 +307,8 @@
 
   <dialog class="phone-sheet" id="scope-sheet" aria-labelledby="scope-title">
     <header><h2 id="scope-title"></h2><form method="dialog"><button class="icon-btn">×</button></form></header>
-    <input type="search" id="scope-search" autocomplete="off" spellcheck="false" autofocus>
+    <input type="search" id="scope-search" autocomplete="off" spellcheck="false">
+    <p id="setup-hint" class="index-note" hidden></p>
     <div id="scope-choices"></div>
   </dialog>
 
@@ -336,6 +339,6 @@
   <!-- Floating Tooltip for Interactive SVG Charts -->
   <div class="chart-tooltip" id="chart-tooltip" hidden role="tooltip"></div>
 
-  <script type="module" src="./app.js?v=compare-2"></script>
+  <script type="module" src="./app.js?v=matched-1"></script>
 </body>
 </html>
