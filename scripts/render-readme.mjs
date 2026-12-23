@@ -351,8 +351,8 @@ function intro(lang) {
   ];
   const shortcuts=links.map(([label,url])=>`[${label}](${url})`).join(' · ');
   const description=zh
-    ? `收录 **${records.length} 个智能体基准**，可按任务查找，也可对比模型和方法在同一基准上的得分。`
-    : `A curated list of **${records.length} AI agent benchmarks** with side-by-side comparisons of models and methods.`;
+    ? `按任务查找**智能体评测基准**，对比不同模型和方法在同一基准上的得分。`
+    : `A curated list of **AI agent benchmarks** with side-by-side comparisons of models and methods.`;
   return `${anchor('top')}
 
 # Awesome Agent Benchmarks [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
@@ -413,7 +413,7 @@ function directory(lang) {
     const table=[header,'|:---|:---|---:|',...rows].join('\n');
     return `${anchor('benchmark-'+suffix[area])}${anchor('registry-'+suffix[area])}
 
-## ${label}
+## ${label} (${items.length})
 
 ${block('DIRECTORY:'+area,table)}
 
@@ -422,7 +422,7 @@ ${block('DIRECTORY:'+area,table)}
   return `${anchor('flagship-overview')}${anchor('release-timeline')}${anchor('timeline')}${anchor('latest')}${anchor('periods')}
 ${anchor('field-map')}${anchor('all-benchmarks')}
 
-## ${zh?'目录':'Contents'}
+## ${zh?'基准目录':'Benchmarks'} (${records.length})
 
 ${contents}
 - [${zh?'资源与数据':'Resources'}](#reading-paths) · [${zh?'参与贡献':'Contributing'}](#contribute)
@@ -496,7 +496,7 @@ ${zh?'**最佳得分**是当前收录的主指标最佳成绩，统一换算到 
 - **${zh?'下载数据':'Download'}** · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [llms.txt](llms.txt)
 - **${zh?'相关项目':'Related lists'}** · ${related}
 
-${zh?'上次检索新基准':'Last discovery scan'} [${period.asOf}](${timelineFile(lang)})${zh?'。':'.'}
+[![${zh?'上次检索新基准':'Last discovery scan'}](https://img.shields.io/badge/Discovery%20Scan-${period.asOf.replace(/-/g,'--')}-0D9488?style=flat-square&labelColor=1E293B)](${timelineFile(lang)})
 
 ${anchor('contribute')}
 

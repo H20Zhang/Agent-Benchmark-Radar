@@ -4,7 +4,7 @@
 
 # Awesome Agent Benchmarks [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> A curated list of **391 AI agent benchmarks** with side-by-side comparisons of models and methods.
+> A curated list of **AI agent benchmarks** with side-by-side comparisons of models and methods.
 
 **[Benchmarks](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en) · [Models](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&tab=models&scores=1) · [Methods](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&tab=methods&scores=1) · [简体中文](README.zh-CN.md)**
 
@@ -15,7 +15,7 @@ Give your agent a benchmark paper or repo link and ask it to open a PR using [ag
 <a id="flagship-overview"></a><a id="release-timeline"></a><a id="timeline"></a><a id="latest"></a><a id="periods"></a>
 <a id="field-map"></a><a id="all-benchmarks"></a>
 
-## Contents
+## Benchmarks (391)
 
 - [Agent Memory](#registry-memory) (83) — Recall past chats.
 - [Retrieval & RAG](#registry-rag) (79) — Find evidence.
@@ -29,7 +29,7 @@ Newest releases first. Select a benchmark for tasks, results and sources. [How t
 
 <a id="benchmark-memory"></a><a id="registry-memory"></a>
 
-## Agent Memory
+## Agent Memory (83)
 
 <!-- DIRECTORY:agent-memory:START -->
 
@@ -125,7 +125,7 @@ Newest releases first. Select a benchmark for tasks, results and sources. [How t
 
 <a id="benchmark-rag"></a><a id="registry-rag"></a>
 
-## Retrieval & RAG
+## Retrieval & RAG (79)
 
 <!-- DIRECTORY:rag:START -->
 
@@ -217,7 +217,7 @@ Newest releases first. Select a benchmark for tasks, results and sources. [How t
 
 <a id="benchmark-data"></a><a id="registry-data"></a>
 
-## Data Analysis
+## Data Analysis (70)
 
 <!-- DIRECTORY:data-agent:START -->
 
@@ -300,7 +300,7 @@ Newest releases first. Select a benchmark for tasks, results and sources. [How t
 
 <a id="benchmark-coding"></a><a id="registry-coding"></a>
 
-## Coding
+## Coding (52)
 
 <!-- DIRECTORY:coding-swe:START -->
 
@@ -365,7 +365,7 @@ Newest releases first. Select a benchmark for tasks, results and sources. [How t
 
 <a id="benchmark-gui"></a><a id="registry-gui"></a>
 
-## Computer Use
+## Computer Use (49)
 
 <!-- DIRECTORY:computer-use:START -->
 
@@ -427,7 +427,7 @@ Newest releases first. Select a benchmark for tasks, results and sources. [How t
 
 <a id="benchmark-tool"></a><a id="registry-tool"></a>
 
-## Tool Use
+## Tool Use (58)
 
 <!-- DIRECTORY:tool-workflow:START -->
 
@@ -512,7 +512,7 @@ Newest releases first. Select a benchmark for tasks, results and sources. [How t
 - **Download** · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [llms.txt](llms.txt)
 - **Related lists** · [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)
 
-Last discovery scan [2026-12-21](library/timeline.en.md).
+[![Last discovery scan](https://img.shields.io/badge/Discovery%20Scan-2026--12--21-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.en.md)
 
 <a id="contribute"></a>
 

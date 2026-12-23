@@ -162,19 +162,22 @@ class ReadmePrimary(unittest.TestCase):
         self.assertNotRegex(self.zh, r"\[📄 论(?:&#8288;)?文\]\(https://github.com/[^)]+(?<!\.pdf)\)")
         self.assertNotRegex(self.zh, r"\[📄\]\(https://github.com/[^)]+(?<!\.pdf)\)")
 
+    def test_awesome_directory_has_direct_comparison_and_contribution_links(self):
+        self.assertTrue((ROOT / "agent.md").is_file())
+        for lang, text in (("en", self.en), ("zh", self.zh)):
+            with self.subTest(lang=lang):
+                intro = table_block(text, "ONBOARDING")
+                self.assertIn("# Awesome Agent Benchmarks ", intro)
+                self.assertIn("[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)", intro)
+                self.assertIn("[agent.md](agent.md)", intro)
+                for tab in ("models", "methods"):
+                    self.assertIn(f"?lang={lang}&tab={tab}&scores=1)", intro)
+                for anchor in re.findall(r'<a id="(registry-[^"]+)"></a>', text):
+                    self.assertIn(f"](#{anchor})", text.split("<!-- DIRECTORY:", 1)[0])
+
     def test_dual_theme_bilingual_svg_assets_exist_and_are_valid(self):
         suites = (
             "hero",
-            "overview",
-            "latest-radar",
-            "landscape",
-            "taxonomy-matrix",
-            "model-matrix",
-            "progress-dumbbell",
-            "method-adoption",
-        )
-        root_suites = ("hero",)
-        hub_only_suites = (
             "overview",
             "latest-radar",
             "landscape",
@@ -227,10 +230,7 @@ class ReadmePrimary(unittest.TestCase):
                 f"Did not expect <picture> embedding {token}* in {page_name}",
             )
 
-        for kind in root_suites:
-            assert_picture_embed(self.zh, "README.zh-CN.md", kind, "zh")
-            assert_picture_embed(self.en, "README.md", kind, "en")
-        for kind in hub_only_suites:
+        for kind in suites:
             assert_no_picture_embed(self.zh, "README.zh-CN.md", kind, "zh")
             assert_no_picture_embed(self.en, "README.md", kind, "en")
         self.assertFalse(

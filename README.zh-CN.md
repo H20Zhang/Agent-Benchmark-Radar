@@ -4,7 +4,7 @@
 
 # Awesome Agent Benchmarks [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> 收录 **391 个智能体基准**，可按任务查找，也可对比模型和方法在同一基准上的得分。
+> 按任务查找**智能体评测基准**，对比不同模型和方法在同一基准上的得分。
 
 **[搜索基准](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [对比模型](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&tab=models&scores=1) · [对比方法](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&tab=methods&scores=1) · [English](README.md)**
 
@@ -15,7 +15,7 @@
 <a id="flagship-overview"></a><a id="release-timeline"></a><a id="timeline"></a><a id="latest"></a><a id="periods"></a>
 <a id="field-map"></a><a id="all-benchmarks"></a>
 
-## 目录
+## 基准目录 (391)
 
 - [智能体记忆](#registry-memory) (83) — 回忆过去的对话。
 - [检索与 RAG](#registry-rag) (79) — 查找证据并回答问题。
@@ -29,7 +29,7 @@
 
 <a id="benchmark-memory"></a><a id="registry-memory"></a>
 
-## 智能体记忆
+## 智能体记忆 (83)
 
 <!-- DIRECTORY:agent-memory:START -->
 
@@ -125,7 +125,7 @@
 
 <a id="benchmark-rag"></a><a id="registry-rag"></a>
 
-## 检索与 RAG
+## 检索与 RAG (79)
 
 <!-- DIRECTORY:rag:START -->
 
@@ -217,7 +217,7 @@
 
 <a id="benchmark-data"></a><a id="registry-data"></a>
 
-## 数据分析
+## 数据分析 (70)
 
 <!-- DIRECTORY:data-agent:START -->
 
@@ -300,7 +300,7 @@
 
 <a id="benchmark-coding"></a><a id="registry-coding"></a>
 
-## 编程与软件工程
+## 编程与软件工程 (52)
 
 <!-- DIRECTORY:coding-swe:START -->
 
@@ -365,7 +365,7 @@
 
 <a id="benchmark-gui"></a><a id="registry-gui"></a>
 
-## 界面操作
+## 界面操作 (49)
 
 <!-- DIRECTORY:computer-use:START -->
 
@@ -427,7 +427,7 @@
 
 <a id="benchmark-tool"></a><a id="registry-tool"></a>
 
-## 工具调用与工作流
+## 工具调用与工作流 (58)
 
 <!-- DIRECTORY:tool-workflow:START -->
 
@@ -512,7 +512,7 @@
 - **下载数据** · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [llms.txt](llms.txt)
 - **相关项目** · [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)
 
-上次检索新基准 [2026-12-21](library/timeline.md)。
+[![上次检索新基准](https://img.shields.io/badge/Discovery%20Scan-2026--12--21-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.md)
 
 <a id="contribute"></a>
 
