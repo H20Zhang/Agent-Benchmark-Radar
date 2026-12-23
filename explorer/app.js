@@ -25,16 +25,10 @@ const STAGES = ['foundation', 'transition', 'frontier', 'precursor'];
 const EVALUATORS = ['executable', 'deterministic', 'llm-judge', 'human'];
 const SATURATION_TIERS = ['frontier', 'climbing', 'saturated', 'unbounded'];
 const OVERVIEW_SORT_OPTIONS = [
-  'name-asc', 'name-desc',
-  'sat-asc',
-  'sat-desc',
-  'date-desc',
-  'date-asc',
-  'tested-asc',
-  'citations-asc',
-  'tested-desc',
-  'citations-desc',
+  'sat-asc', 'sat-desc', 'date-desc', 'date-asc', 'name-asc', 'name-desc',
+  'tested-desc', 'tested-asc', 'citations-desc', 'citations-asc',
 ];
+const DIRECTORY_SORTS = ['name-asc','name-desc','value-desc','value-asc'];
 
 const FAMILY_COLORS = {
   OpenAI: 'var(--fam-openai)',
@@ -112,7 +106,7 @@ const I18N = {
       stage: 'Stage',
       evaluator: 'Evaluator',
       quick: 'Quick',
-      sortBy: 'Sort',
+      sortBy: 'Sort benchmarks by',
       openCodeData: 'Open Code + Data',
       hasScores: 'Has Scores',
       flagshipOnly: 'Flagship Only',
@@ -145,10 +139,10 @@ const I18N = {
       'sat-desc': 'Highest score first',
       'date-desc': 'Newest first',
       'date-asc': 'Oldest first',
-      'tested-desc': 'Results ↓',
-      'tested-asc': 'Results ↑',
-      'citations-desc': 'Citations ↓',
-      'citations-asc': 'Citations ↑',
+      'tested-desc': 'Most results',
+      'tested-asc': 'Fewest results',
+      'citations-desc': 'Most cited',
+      'citations-asc': 'Least cited',
     },
     common: {
       resetFilters: 'Reset',
@@ -204,9 +198,9 @@ const I18N = {
       allModels: 'All Models',
       openWeights: 'Open-Weights Only',
       filterRows: 'Search benchmarks',
-      caveat: 'Compare models within a row. Select a score for the method and source.',
-      heatLow: 'Lower',
-      heatHigh: 'Higher (%)',
+      caveat: 'Best per group. Darker means better within a row. Methods may differ.',
+      heatLow: 'Weaker',
+      heatHigh: 'Stronger',
       summary: (rows, cols, filled) => `${rows} benchmarks × ${cols} model groups · ${filled} results`,
       emptyTitle: 'No matrix cells match the active filters',
       emptyBody: 'Switch from Flagship to All with Model Scores or broaden the domain filter.',
@@ -396,7 +390,7 @@ const I18N = {
       stage: '阶段',
       evaluator: '验证方式',
       quick: '快捷筛选',
-      sortBy: '排序',
+      sortBy: '基准排序',
       openCodeData: '仅开源代码+数据',
       hasScores: '仅含结构化成绩',
       flagshipOnly: '仅旗舰基准',
@@ -429,10 +423,10 @@ const I18N = {
       'sat-desc': '高分优先',
       'date-desc': '最新发布',
       'date-asc': '最早发布',
-      'tested-desc': '结果数 ↓',
-      'tested-asc': '结果数 ↑',
-      'citations-desc': '引用数 ↓',
-      'citations-asc': '引用数 ↑',
+      'tested-desc': '结果最多',
+      'tested-asc': '结果最少',
+      'citations-desc': '引用最多',
+      'citations-asc': '引用最少',
     },
     common: {
       resetFilters: '重置',
@@ -488,9 +482,9 @@ const I18N = {
       allModels: '全部模型组',
       openWeights: '仅开源权重',
       filterRows: '搜索基准名称…',
-      caveat: '同一行比较模型。点击分数查看方法和出处。',
-      heatLow: '较低',
-      heatHigh: '较高 (%)',
+      caveat: '各组取最佳成绩，方法可能不同。同一行颜色越深，成绩越好。',
+      heatLow: '本行较弱',
+      heatHigh: '较优',
       summary: (rows, cols, filled) => `${rows} 个基准 × ${cols} 个模型组 · ${filled} 条成绩`,
       emptyTitle: '当前筛选下无匹配矩阵记录',
       emptyBody: '可切换为「全部含模型成绩」或放宽领域筛选。',
@@ -750,13 +744,15 @@ function getNormalizedPct(item, track) {
   return null;
 }
 
-function heatLevel(pct) {
-  if (pct == null || !Number.isFinite(pct)) return 'heat-2';
-  if (pct >= 80) return 'heat-5';
-  if (pct >= 65) return 'heat-4';
-  if (pct >= 45) return 'heat-3';
-  if (pct >= 25) return 'heat-2';
-  return 'heat-1';
+// A stronger shade indicates a better score within this row, including error rates.
+function rowHeat(scores,lower) {
+  const low=Math.min(...scores), high=Math.max(...scores);
+  const best=lower?low:high;
+  return {best, gap:high-low, shade(score) {
+    if(low===high) return '';
+    const strength=(lower?high-score:score-low)/(high-low);
+    return 'heat-'+(1+Math.round(4*strength));
+  }};
 }
 
 function familyColor(family) {
@@ -1077,6 +1073,8 @@ async function loadAllData() {
       saturationTier,
       isFlagship,
       searchBlob: searchParts.filter(Boolean).join(' ').toLowerCase(),
+      nameKeys: [raw.id,raw.name,...entries.flatMap(e=>[e.method_name,e.model_display,e.model_id])]
+        .filter(Boolean).map(searchKey).join(' '),
     };
 
     enriched.push(record);
@@ -1175,7 +1173,7 @@ function toggleTheme() {
   }
 }
 
-const queryOptions = { domain: AREAS, saturation: SATURATION_TIERS, stage: STAGES, evaluator: EVALUATORS, sort: OVERVIEW_SORT_OPTIONS };
+const queryOptions = { domain: AREAS, saturation: SATURATION_TIERS, stage: STAGES, evaluator: EVALUATORS };
 const quickOptions = ['code','data','board','hasScores','flagshipOnly'];
 const facetKeys = ['objective','environment','capability','minModels','saturation','evaluator'];
 queryOptions.minModels=['2+','5+','10+','20+'];
@@ -1203,12 +1201,13 @@ function syncUrlParams() {
   const url = new URL(location.href);
   const params = url.searchParams;
   url.hash='';
-  for(const k of [...Object.keys(queryOptions),...quickOptions,'openCodeData','q','window','month','scope','weights','on','item','scores','shared','choose','benchmark','base','method']) params.delete(k);
+  for(const k of [...Object.keys(queryOptions),...quickOptions,'sort','openCodeData','q','window','month','scope','weights','on','item','scores','shared','choose','benchmark','base','method']) params.delete(k);
   params.set('lang',state.lang);
   params.set('tab',state.activeTab);
   if(state.inspectorId) params.set('benchmark',state.inspectorId);
   if(state.overview.domain!=='all') params.set('domain',state.overview.domain);
   if(state.activeTab==='overview') {
+    if(state.overview.sort!==defaults.sort) params.set('sort',state.overview.sort);
     for(const k of Object.keys(queryOptions)) if(state.overview[k]!==defaults[k]) params.set(k,state.overview[k]);
     for(const k of quickOptions) if(state.overview[k]) params.set(k,'1');
     if(state.overview.search) params.set('q',state.overview.search);
@@ -1223,6 +1222,7 @@ function syncUrlParams() {
     if(dir) {
       if (['list','choose','matrix'].includes(dir.view)) {
         if(dir.search) params.set('q',dir.search);
+        if(dir.view!=='matrix' && dir.order) params.set('sort',dir.order);
         if(dir.open) params.set('weights','open');
       }
       if(scopeId) params.set('on',scopeId);
@@ -1248,13 +1248,14 @@ function restoreView() {
   if(tab==='visualizer') tab='methods';
   if(tab==='latest') {
     tab='overview';
-    p.set('sort','date-desc');
+    if(!p.has('sort')) p.set('sort','date-desc');
     if(!p.has('window')) p.set('window','6m');
   }
   if(!['overview','models','methods','matrix'].includes(tab)) tab='overview';
   state.overview.domain=AREAS.includes(p.get('domain'))?p.get('domain'):'all';
   if(tab==='overview') {
     readFilters(p);
+    state.overview.sort=OVERVIEW_SORT_OPTIONS.includes(p.get('sort')) ? p.get('sort') : defaults.sort;
     state.latest.window=['30d','90d','6m'].includes(p.get('window'))?p.get('window'):'all';
     state.latest.selectedMonth=/^\d{4}-\d{2}$/.test(p.get('month'))?p.get('month'):null;
   } else if(tab==='matrix') {
@@ -1267,6 +1268,7 @@ function restoreView() {
     const ids=[...new Set(p.getAll('item'))].filter(id=>dir.records.has(id));
     const scores=p.get('scores')==='1' && (ids.length || !p.has('item'));
     dir.search=p.get('q') || '';
+    dir.order=DIRECTORY_SORTS.includes(p.get('sort')) ? p.get('sort') : '';
     dir.open=tab==='models' && p.get('weights')==='open';
     dir.view=scores ? (ids.length>1?'compare':ids.length?'detail':'matrix')
       : (p.get('choose')==='1'||ids.length?'choose':'list');
@@ -1305,6 +1307,15 @@ function renderTelemetry() {
 /* ==========================================================================
    TAB 1: Master Overview
    ========================================================================== */
+function searchKey(value) {
+  return value.toLowerCase().replace(/[\s._‐‑‒–—-]+/g,'');
+}
+function matchesTerm(text,term) {
+  if(text.includes(term)) return true;
+  const key=searchKey(term);
+  return !!key && searchKey(text).includes(key);
+}
+
 function matchesOverviewFilters(bm, { ignoreSaturation = false, ignoreDomain = false, ignoreMonth = false } = {}) {
   const f = state.overview;
   const q = f.search.trim().toLowerCase();
@@ -1323,7 +1334,10 @@ function matchesOverviewFilters(bm, { ignoreSaturation = false, ignoreDomain = f
   }
   if (f.hasScores && !bm.hasResults) return false;
   if (f.flagshipOnly && !bm.isFlagship) return false;
-  if (q && !q.split(/\s+/).every(token => bm.searchBlob.includes(token))) return false;
+  if (q && !q.split(/\s+/).every(token => {
+    const key=searchKey(token);
+    return bm.searchBlob.includes(token) || (key && bm.nameKeys.includes(key));
+  })) return false;
   return true;
 }
 
@@ -1385,8 +1399,8 @@ function bindPicker() {
   let options=[], setup=false;
   function filterOptions() {
     const q=input.value.toLowerCase().trim();
-    const matches=options.filter(o=>!q || (o.text+' '+o.value).toLowerCase().includes(q));
-    if(q) matches.sort((a,b)=>Number(b.text.toLowerCase()===q)-Number(a.text.toLowerCase()===q));
+    const matches=options.filter(o=>!q || matchesTerm((o.text+' '+o.value).toLowerCase(),q));
+    if(q) matches.sort((a,b)=>Number(searchKey(b.text)===searchKey(q))-Number(searchKey(a.text)===searchKey(q)));
     choices.innerHTML=matches.map(o=>`<button type="button" data-scope-id="${escHtml(o.value)}" aria-pressed="${o.selected}">
       <span>${escHtml(o.text)}${o.count!=null?` <small>(${o.count})</small>`:''}</span></button>`).join('')
       || `<p>${cn('没有匹配项','No matches')}</p>`;
@@ -1441,7 +1455,6 @@ function bindTouchControls() {
   });
   document.getElementById('reset-advanced').addEventListener('click', () => {
     state.overview.domain='all';
-    state.overview.sort=defaults.sort;
     state.latest.window='all';
     state.latest.selectedMonth=null;
     resetAdvanced();
@@ -1520,14 +1533,15 @@ function renderAdvanced() {
   if(compactView.matches) {
     if(f.domain!=='all') active.unshift(['domain',domainLabel(f.domain,true)]);
     if(state.latest.window!=='all') active.push(['window',document.querySelector('#window-select option:checked').textContent]);
-    if(f.sort!==defaults.sort) active.push(['sort',t('sortOptions.'+f.sort)]);
   }
   const chips = document.getElementById('active-facets');
   chips.hidden=!active.length;
   chips.innerHTML=active.map(([key,label])=>`<button type="button" data-unset="${key}">${escHtml(label)} ×</button>`).join('');
   const extra = document.getElementById('expand-filters');
   extra.classList.toggle('has-options',active.length>0);
-  extra.querySelector('span').textContent=cn('筛选','Filters')+(active.length?` (${active.length})`:'');
+  const label=cn('筛选','Filters')+(active.length?` (${active.length})`:'');
+  extra.querySelector('span').textContent=label;
+  extra.setAttribute('aria-label',label);
 }
 
 
@@ -1555,21 +1569,33 @@ function renderOverviewFilters() {
 
   renderAdvanced();
 
-  const sortEl = document.getElementById('overview-sort');
-  if (sortEl) {
-    const opts = OVERVIEW_SORT_OPTIONS.includes(state.overview.sort)
-      ? OVERVIEW_SORT_OPTIONS
-      : [state.overview.sort, ...OVERVIEW_SORT_OPTIONS];
-    sortEl.innerHTML = opts
-      .map((val) => `<option value="${escHtml(val)}">${escHtml(t(`sortOptions.${val}`))}</option>`)
-      .join('');
-    sortEl.value = state.overview.sort;
+}
+
+// The sort control stays outside the mobile filter sheet, including after resize.
+function renderOverviewOrder() {
+  const sortEl=document.getElementById('overview-sort');
+  const key=state.overview.sort;
+  document.getElementById('overview-search').placeholder=compactView.matches
+    ? cn('搜索基准','Search') : t('overview.searchPlaceholder');
+  if(sortEl.dataset.lang!==state.lang) {
+    sortEl.dataset.lang=state.lang;
+    document.getElementById('overview-search').setAttribute('aria-label',t('overview.searchPlaceholder'));
+    document.getElementById('overview-search-clear').setAttribute('aria-label',cn('清除搜索','Clear search'));
+    sortEl.setAttribute('aria-label',t('filters.sortBy'));
+    sortEl.innerHTML=OVERVIEW_SORT_OPTIONS.map(k=>
+      `<option value="${k}">${escHtml(t('sortOptions.'+k))}</option>`).join('');
   }
+  sortEl.value=key;
+  const [field,direction]=key.split('-');
+  const label=t('sortOptions.'+key);
+  const short={sat:'Score',date:'Date',name:'Name',tested:'Results',citations:'Citations'};
+  document.getElementById('order-caption').textContent=compactView.matches && state.lang==='en'
+    ? short[field]+(direction==='asc'?' ↑':' ↓') : label;
+  sortEl.title=t('filters.sortBy')+' · '+label;
 }
 
 function getFilteredOverview() {
   const sortKey = state.overview.sort;
-  const query = state.overview.search.trim().toLowerCase();
   const list = state.benchmarks.filter((bm) => matchesOverviewFilters(bm));
 
   const tieBreak = (a, b) => b.release.date.localeCompare(a.release.date) || a.name.localeCompare(b.name);
@@ -1584,10 +1610,6 @@ function getFilteredOverview() {
   };
 
   return [...list].sort((a, b) => {
-    if (query) {
-      const exact = x => x.id === query || x.name.toLowerCase() === query;
-      if (exact(a) !== exact(b)) return exact(a) ? -1 : 1;
-    }
     if (sortKey === 'name-asc') return a.name.localeCompare(b.name);
     if (sortKey === 'name-desc') return b.name.localeCompare(a.name);
     if (sortKey === 'sat-asc') {
@@ -1626,7 +1648,7 @@ function renderOverviewTable() {
   const guide = document.getElementById('score-guide');
   guide.title = t('table.scoreGuide');
   guide.setAttribute('aria-label', guide.title);
-  document.getElementById('overview-sort').setAttribute('aria-label', t('filters.sortBy'));
+  renderOverviewOrder();
 
   renderOverviewFilters();
   const rows = getFilteredOverview();
@@ -1642,7 +1664,7 @@ function renderOverviewTable() {
   const hasAnyFilter = state.latest.window!=='all' || !!state.latest.selectedMonth ||
     Boolean(state.overview.search.trim()) ||
     state.overview.domain !== 'all' ||
-    [...facetKeys,'stage'].some(k=>f[k]!=='all') || quickOptions.some(k=>f[k]) || f.sort !== defaults.sort;
+    [...facetKeys,'stage'].some(k=>f[k]!=='all') || quickOptions.some(k=>f[k]);
 
   const resetBtn = document.getElementById('overview-reset');
   if (resetBtn) resetBtn.hidden = !hasAnyFilter;
@@ -1807,7 +1829,7 @@ function renderMatrixView() {
     if (!hasAnyCol) return false;
     if (state.matrix.scope === 'flagship' && !bm.isFlagship) return false;
     if (exact && bm !== exact) return false;
-    if (q && !bm.name.toLowerCase().includes(q) && !bm.id.toLowerCase().includes(q)) return false;
+    if (q && !matchesTerm(bm.name.toLowerCase(),q) && !matchesTerm(bm.id,q)) return false;
     return true;
   });
 
@@ -1883,16 +1905,9 @@ function renderMatrixView() {
         const direction = track?.direction || 'higher';
         const sota = bm.eval?.sota_by_group || {};
 
-        // Find best score across visible columns for subtle highlight
-        let bestVal = null;
-        for (const g of cols) {
-          const cell = sota[g.id];
-          if (!cell || typeof cell.score !== 'number') continue;
-          if (bestVal === null) bestVal = cell.score;
-          else if (direction === 'lower' ? cell.score < bestVal : cell.score > bestVal) bestVal = cell.score;
-        }
-
-        const dirTag = direction === 'lower' ? ' ↓' : '';
+        const scores=cols.map(g=>sota[g.id]?.score).filter(Number.isFinite);
+        const heat=rowHeat(scores,direction==='lower');
+        const dirTag = direction === 'lower' ? ' ↓' : ' ↑';
         const metricHint = track?.metric_label ? `${track.metric_label}${dirTag}` : unit;
 
         const cellsHtml = cols
@@ -1901,9 +1916,8 @@ function renderMatrixView() {
             if (!cell || typeof cell.score !== 'number') {
               return `<td class="heat-empty">·</td>`;
             }
-            const pct = getNormalizedPct(cell, track);
-            const hCls = heatLevel(pct);
-            const isBest = bestVal !== null && cell.score === bestVal ? ' is-row-best' : '';
+            const hCls=heat.shade(cell.score);
+            const isBest=hCls && cell.score===heat.best ? ' is-row-best' : '';
             const methodShort = cell.method_name || cell.model_display || '';
             return `
               <td>
@@ -1962,7 +1976,7 @@ function buildDirectories() {
       records.set(item.id, {id:item.id, name, family:item.family, open:item.open_weights, results,
         search:[name,item.id,item.family].join(' ').toLowerCase()});
     }
-    directories[tab] = { records, search:'', ids:[], view:'list', shared:false, open:false, control:'same', filtersOpen:false };
+    directories[tab] = { records, search:'', order:'', ids:[], view:'list', shared:false, open:false, control:'same', filtersOpen:false };
   }
   buildComparisons(state.benchmarks,directories);
 }
@@ -1997,7 +2011,7 @@ function suggestedColumns(dir,records) {
   const q=dir.search.trim().toLowerCase().split(/\s+/);
   const counts=[];
   for(const m of records) {
-    if(dir.open && !m.open || !q.every(token=>m.search.includes(token))) continue;
+    if(dir.open && !m.open || !q.every(token=>matchesTerm(m.search,token))) continue;
     let n=0;
     for(const [id,entry] of m.results) if(inScope(id) && Number.isFinite(entry?.score)) n++;
     if(n) {
@@ -2023,16 +2037,16 @@ function matrixCells(items,id,entries,matched,pair) {
   const track=state.byId.get(id).eval?.primary_track;
   const values=items.map(m=>entries.get(m.id)?.score);
   const scores=values.filter(Number.isFinite);
-  const low=Math.min(...scores),high=Math.max(...scores);
   const lower=track?.direction==='lower';
+  const heat=rowHeat(scores,lower);
   return items.map((m,i)=>{
     const s=values[i];
     if(!Number.isFinite(s)) return '<td class="no-result">—</td>';
-    const strength=high===low?null:(lower ? high-s : s-low)/(high-low);
-    const color=strength===null || (!matched && currentDirectory().view==='compare')?'':` style="--shade:var(--heat-${1+Math.round(4*strength)}-bg)"`;
+    const shade=heat.shade(s);
+    const color=!shade || (!matched && currentDirectory().view==='compare')?'':` style="--shade:var(--${shade}-bg)"`;
     let delta='';
-    if(pair && matched && strength===1) {
-      const difference=formatScoreValue(high-low);
+    if(pair && matched && shade && s===heat.best) {
+      const difference=formatScoreValue(heat.gap);
       const suffix=track?.unit==='%' ? ' pp' : '';
       const title=suffix?cn('分差（百分点）','Difference in percentage points'):cn('分差','Score difference');
       if(difference!=='0') delta=`<small class="score-delta" title="${title}">${lower?'−':'+'}${difference}${suffix}</small>`;
@@ -2048,14 +2062,19 @@ function renderViewSwitch(dir,models) {
   const compare=['choose','compare'].includes(dir.view);
   const tab=(action,label,active)=>`<button type="button" data-index-action="${action}" aria-pressed="${active}">${label}</button>`;
   const filters=cn('筛选','Filters');
-  const active=[state.overview.domain!=='all',!!scopeId,dir.open && ['list','choose','matrix'].includes(dir.view)].filter(Boolean).length;
+  const applied=[
+    scopeId && state.byId.get(scopeId)?.name,
+    state.overview.domain!=='all' && domainLabel(state.overview.domain,true),
+    dir.open && ['list','choose','matrix'].includes(dir.view) && cn('开放权重','Open weights'),
+  ].filter(Boolean);
+  const caption=applied.length && !dir.filtersOpen ? applied[0]+(applied.length>1?' +'+(applied.length-1):'') : filters;
   view.innerHTML=[
     tab('list',cn('列表','List'),dir.view==='list'||dir.view==='detail'),
     tab('compare',cn('对比','Compare')+(!compare && dir.ids.length?' ('+dir.ids.length+')':''),compare),
     tab('matrix',cn('矩阵','Matrix'),dir.view==='matrix'),
     models?`<button type="button" id="group-switch">${cn('模型组','Groups')}</button>`:'',
-    compactView.matches?`<button type="button" id="directory-filters" aria-controls="index-controls" aria-expanded="${dir.filtersOpen}">
-      ${document.querySelector('#expand-filters svg').outerHTML}${filters}${active?' ('+active+')':''}</button>`:'',
+    compactView.matches?`<button type="button" id="directory-filters" aria-controls="index-controls" aria-expanded="${dir.filtersOpen}" aria-label="${escHtml([filters,...applied].join(' · '))}" class="${applied.length?'has-options':''}">
+      ${document.querySelector('#expand-filters svg').outerHTML}<span>${escHtml(caption)}</span></button>`:'',
   ].join('');
 }
 
@@ -2110,8 +2129,9 @@ function renderScores(results,dir,selected,empty,control,projection) {
   const noRows=`<div class="empty-state">${!pool.length && scopeId || !selected.length ? empty : fallback}
     ${matched && selected.length?`<button type="button" data-index-action="any">${anySetup} →</button>`:''}</div>`;
   const notes=[
-    auto ? hint : '',
+    auto && matched ? hint : '',
     shown.some(row=>row.filled<selected.length) ? cn('— 表示无记录','— No record') : '',
+    showCommon && compare && shown.length>commonCount ? cn(`${commonCount} 个基准，${shown.length} 组对比`,`${commonCount} benchmarks · ${shown.length} comparisons`) : '',
     cn('点击分数查看来源','Select a score for its source'),
     pair && matched && shown.some(row=>state.byId.get(row.id).eval.primary_track.unit==='%') ? cn('pp 表示百分点','pp = percentage points') : '',
   ].filter(Boolean).join(' · ');
@@ -2126,7 +2146,7 @@ function renderScores(results,dir,selected,empty,control,projection) {
       <tbody>${body}</tbody></table></div>`:''}
   ${shown.length?`<p class="index-note">${notes}</p>`:noRows}`;
   if(compare) results.querySelector('.comparison-tools').prepend(controlButton(dir,control));
-  if(!matched && compare && shown.length) {
+  if(!matched && (auto || compare) && shown.length) {
     results.querySelector('.comparison-tools').insertAdjacentHTML('afterend',`<p class="index-note">${hint}</p>`);
   }
 }
@@ -2190,7 +2210,7 @@ function renderDirectory() {
   }
   if(choosing && !compactView.matches) {
     const hint = selected.length
-      ? (scopeId ? cn('选择要加入对比的项目。','Select an item to add.') : cn('优先显示有更多共同基准的选项。','Sorted by number of benchmarks with scores in common.'))
+      ? (scopeId || dir.order ? cn('选择要加入对比的项目。','Select an item to add.') : cn('优先显示有更多共同基准的选项。','Sorted by number of benchmarks with scores in common.'))
       : (models ? cn('选择两个模型，逐行对比成绩。','Select two models to compare their scores.') : cn('选择两种方法，逐行对比成绩。','Select two methods to compare their scores.'));
     controls.insertAdjacentHTML('beforeend',`<span class="pick-help">${hint}</span>`);
   }
@@ -2205,21 +2225,38 @@ function renderDirectory() {
   for (const m of records) {
     if (dir.open && !m.open) continue;
     if (choosing && dir.ids.includes(m.id)) continue;
-    if (query && !tokens.every(token=>m.search.includes(token))) continue;
+    if (query && !tokens.every(token=>matchesTerm(m.search,token))) continue;
     const ids=choosing ? scoredIds(m) : [...m.results.keys()].filter(inScope);
     const score=m.results.get(scopeId)?.score;
-    const rank=scoped ? (Number.isFinite(score) ? (lower ? -score : score) : -Infinity) : ids.length;
     const matches=m.sharedMatches ? [...m.sharedMatches] : shared.filter(id=>Number.isFinite(m.results.get(id)?.score));
-    if (ids.length) rows.push({m,ids,matches,rank,exact:query===m.name.toLowerCase()||query===m.id});
+    const value=scoped ? score : overlap ? matches.length : ids.length;
+    if (ids.length) rows.push({m,ids,matches,value});
   }
-  rows.sort((a,b)=>Number(b.exact)-Number(a.exact) || b.matches.length-a.matches.length || b.rank-a.rank || a.m.name.localeCompare(b.m.name));
+  // The numeric header sorts the displayed value, not the total across other filters.
+  const order=dir.order || (scoped && lower ? 'value-asc' : 'value-desc');
+  const [field,direction]=order.split('-');
+  const sign=direction==='asc'?1:-1;
+  rows.sort((a,b)=>{
+    const names=a.m.name.localeCompare(b.m.name);
+    if(field==='name') return sign*names;
+    const missing=Number(!Number.isFinite(a.value))-Number(!Number.isFinite(b.value));
+    return missing || sign*(a.value-b.value) || names;
+  });
+  function header(key,label) {
+    const active=key===field;
+    const first=key==='name' || (scoped && lower) ? 'asc' : 'desc';
+    const next=active ? (direction==='asc'?'desc':'asc') : first;
+    const aria=active?` aria-sort="${direction==='asc'?'ascending':'descending'}"`:'';
+    const arrow=active?(direction==='asc'?'↑':'↓'):'↕';
+    return `<th scope="col"${aria}><button type="button" data-order="${key}-${next}">${label} <span aria-hidden="true">${arrow}</span></button></th>`;
+  }
   const head=models?cn('模型','Model'):cn('方法','Method');
   const description=scoped?`<div class="index-meta"><span>${benchmarkLink(scopeId)} · ${escHtml(metric?.metric_label || t('filters.saturation'))} ${lower?'↓':'↑'}</span>
-    ${rows.some(r=>r.rank===-Infinity)?`<span>${cn('— 未收录主指标成绩','— No primary score recorded')}</span>`:''}</div>`:'';
+    ${rows.some(r=>!Number.isFinite(r.value))?`<span>${cn('— 未收录主指标成绩','— No primary score recorded')}</span>`:''}</div>`:'';
   results.innerHTML = description + (rows.length ? `<div class="index-scroll"><table class="index-table${scoped?' scoped':''}"><thead><tr>
-      <th>${head} <span>(${formatNum(rows.length)})</span></th>
+      ${header('name',head+' ('+formatNum(rows.length)+')')}
       <th class="examples">${scoped?(models?cn('方法','Method'):cn('底座模型','Base model')):overlap?cn('共同基准示例','Shared benchmarks'):cn('评测基准示例','Example benchmarks')}</th>
-      <th>${scoped?cn('原始成绩','Score'):overlap?cn('共同基准','Shared'):cn('基准数','Benchmarks')}</th></tr></thead>
+      ${header('value',scoped?cn('原始成绩','Score'):overlap?cn('共同基准','Shared'):cn('基准数','Benchmarks'))}</tr></thead>
       <tbody>${rows.map(({m,ids,matches})=>{
         const on=dir.ids.includes(m.id);
         const label=escHtml((on?cn('移出对比','Remove from comparison'):cn('加入对比','Compare'))+' · '+m.name);
@@ -2887,10 +2924,17 @@ function bindDirectory() {
     const dir=currentDirectory();
     const {area,selectItem,results,indexAction}=button.dataset;
     let scrollTop=false;
+    if(button.dataset.order) {
+      dir.order=button.dataset.order;
+      renderDirectory();
+      root.querySelector('th[aria-sort] button[data-order]')?.focus({preventScroll:true});
+      return;
+    }
     if(button.id==='directory-filters') {
       dir.filtersOpen=!dir.filtersOpen;
       document.getElementById('index-controls').hidden=!dir.filtersOpen;
-      button.setAttribute('aria-expanded',String(dir.filtersOpen));
+      renderViewSwitch(dir,state.activeTab==='models');
+      document.getElementById('directory-filters').focus({preventScroll:true});
       return;
     } else if(area) {
       state.overview.domain=area;
@@ -2971,7 +3015,7 @@ function bindDirectory() {
     if(!dest) return;
     scopeId=state.inspectorId;
     if(!activeDomain(scopeId)) state.overview.domain='all';
-    Object.assign(directories[dest],{view:'choose',ids:[],search:'',open:false,shared:false,control:'same',filtersOpen:false});
+    Object.assign(directories[dest],{view:'choose',ids:[],search:'',open:false,shared:false,control:'same',order:'',filtersOpen:false});
     // Keep the drawer in history so Back returns to this exact result.
     closeInspector(true, false);
     setActiveTab(dest);
@@ -3030,13 +3074,14 @@ function bindEvents() {
     if (directories.models && btn?.dataset.tab && state.activeTab !== btn.dataset.tab) {
       if(state.activeTab==='overview' && directories[btn.dataset.tab]) {
         const q=state.overview.search.trim().toLowerCase();
-        const match=q && state.benchmarks.find(b=>b.hasResults && matchesOverviewFilters(b) && (b.name.toLowerCase()===q || b.id===q));
+        const match=searchKey(q) && state.benchmarks.find(b=>b.hasResults && matchesOverviewFilters(b) &&
+          (searchKey(b.name)===searchKey(q) || searchKey(b.id)===searchKey(q)));
         scopeId=match?.id || '';
-        if(match) Object.assign(directories[btn.dataset.tab],{view:'list',search:'',open:false,ids:[],shared:false,control:'same',filtersOpen:false});
+        if(match) Object.assign(directories[btn.dataset.tab],{view:'list',search:'',open:false,ids:[],shared:false,control:'same',order:'',filtersOpen:false});
       }
       const dest=directories[btn.dataset.tab];
       if(dest && scopeId && dest.lastScope!==scopeId) {
-        Object.assign(dest,{view:'list',ids:[],shared:false,search:'',open:false,control:'same',filtersOpen:false});
+        Object.assign(dest,{view:'list',ids:[],shared:false,search:'',open:false,control:'same',order:'',filtersOpen:false});
       }
       setActiveTab(btn.dataset.tab);
       window.scrollTo(0, 0);
@@ -3059,7 +3104,6 @@ function bindEvents() {
 
   document.getElementById('overview-reset')?.addEventListener('click', () => {
     state.overview.search = '';
-    state.overview.sort = defaults.sort;
     state.latest.window='all';
     state.latest.selectedMonth=null;
     showFilters(false);
@@ -3071,7 +3115,7 @@ function bindEvents() {
 
   document.getElementById('overview-sort')?.addEventListener('change', (e) => {
     const val = e.target.value;
-    if (val) {
+    if (OVERVIEW_SORT_OPTIONS.includes(val)) {
       state.overview.sort = val;
       renderOverviewTable();
     }
@@ -3152,7 +3196,6 @@ function bindEvents() {
   document.getElementById('window-select').addEventListener('change',e=>{
     state.latest.window=e.target.value;
     state.latest.selectedMonth=null;
-    if(state.latest.window!=='all') state.overview.sort='date-desc';
     renderOverviewTable();
   });
 

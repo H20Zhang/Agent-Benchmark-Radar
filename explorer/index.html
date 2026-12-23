@@ -18,7 +18,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=matched-1" />
+  <link rel="stylesheet" href="./style.css?v=ordering-1" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -112,6 +112,13 @@
               <button type="button" class="search-clear" id="overview-search-clear" hidden aria-label="Clear search">&times;</button>
             </div>
 
+            <label class="order-control">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+                <path d="M3 5h14M3 10h10M3 15h6"/>
+              </svg>
+              <span id="order-caption" aria-hidden="true"></span>
+              <select id="overview-sort" aria-label="Sort benchmarks"></select>
+            </label>
             <button id="expand-filters" type="button" aria-controls="overview-filters" aria-expanded="false" class="btn-ghost">
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M2 5h4m4 0h8M2 15h8m4 0h4"/><circle cx="8" cy="5" r="2"/><circle cx="12" cy="15" r="2"/></svg>
               <span></span>
@@ -142,7 +149,6 @@
               <option value="90d" data-i18n="latest.w90d"></option>
               <option value="6m" data-i18n="latest.w6m"></option>
             </select>
-            <select id="overview-sort" class="sort-select" aria-label="Sort benchmarks"></select>
           </div>
         </div>
         <div id="active-facets" hidden></div>
@@ -169,7 +175,7 @@
             <table class="data-table" id="overview-table">
               <thead>
                 <tr>
-                  <th class="col-name sticky-col"><button type="button" class="sort-btn" data-sort="name"><span data-i18n="table.benchmark">Benchmark</span><span class="sort-ind"></span></button></th>
+                  <th class="col-name sticky-col"><button type="button" class="sort-btn" data-sort="name"><span data-i18n="table.benchmark">Benchmark</span><span class="sort-ind" aria-hidden="true"></span></button></th>
                   <th class="col-summary" data-i18n="table.summary">What it measures</th>
                   <th class="col-date is-sortable" data-sort="date">
                     <button type="button" class="sort-btn" data-sort="date">
@@ -253,13 +259,13 @@
           <div class="matrix-header-bar">
             <div class="matrix-summary-text" id="matrix-summary-text"></div>
             <div class="heat-legend" aria-label="Heatmap scale">
-              <span data-i18n="matrix.heatLow">Lower</span>
+              <span data-i18n="matrix.heatLow">Weaker</span>
               <span class="heat-swatch h1"></span>
               <span class="heat-swatch h2"></span>
               <span class="heat-swatch h3"></span>
               <span class="heat-swatch h4"></span>
               <span class="heat-swatch h5"></span>
-              <span data-i18n="matrix.heatHigh">Higher (%)</span>
+              <span data-i18n="matrix.heatHigh">Stronger</span>
             </div>
           </div>
           <div class="table-scroll">
@@ -339,6 +345,6 @@
   <!-- Floating Tooltip for Interactive SVG Charts -->
   <div class="chart-tooltip" id="chart-tooltip" hidden role="tooltip"></div>
 
-  <script type="module" src="./app.js?v=matched-1"></script>
+  <script type="module" src="./app.js?v=ordering-1"></script>
 </body>
 </html>

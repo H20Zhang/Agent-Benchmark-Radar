@@ -36,13 +36,17 @@ No `npm install`, no bundler, and no external CDN scripts are required — works
 
 | View / 视图 | How to use it / 使用方式 |
 | --- | --- |
-| Benchmarks / 基准 | Search by task or name. On mobile, open Filters to change domain, date or sorting. 按任务或名称搜索，手机端点「筛选」切换领域、时间或排序。 |
+| Benchmarks / 基准 | Search by name or task. Use Filters for domain and date on mobile. Choose the order next to search or tap a column heading. 手机端点「筛选」选领域和时间。点搜索框右侧的排序项或表头调整顺序。 |
 | Methods / 方法 | [Compare Mem0 and A-Mem on LifeTrail](https://h20zhang.github.io/Agent-Benchmark-Radar/explorer/?tab=methods&on=lifetrail&item=mem0&item=a-mem&scores=1). Each row shares a base model. 点「同一底座」可固定整张表的底座模型。 |
 | Models / 模型 | [Compare GPT-4o and Gemini 2.5 Pro with the same method](https://h20zhang.github.io/Agent-Benchmark-Radar/explorer/?tab=models&method=multi-turn-tool-agent&item=gpt-4o&item=gemini-2-5-pro&scores=1). 点「同一方法」可固定整张表的方法。 |
 
-Select **Compare** and choose two or more items. Each row uses one benchmark’s primary metric. Multiple shared setups get separate rows. Counts refer to distinct benchmarks. **Matrix** starts with the best available score per column and supports the same setup picker. Select a score for its source.
+Resetting filters keeps the current order. In Models and Methods, tap the name or number column to sort. With a benchmark selected, the number column shows its score.
 
-在「对比」中选择两项或更多。每行使用同一基准的主指标，不同组合分行显示，基准数去重。「矩阵」默认显示各列最佳成绩，也可以固定条件。点击分数查看来源。
+重置筛选会保留排序。模型和方法列表可以点名称或数字列的表头排序。选定基准后，数字列显示该基准的成绩。
+
+Select **Compare** and choose two or more items. Each row uses one benchmark’s primary metric. Multiple shared setups get separate rows. Counts refer to distinct benchmarks. **Matrix** starts with the best available score per column and supports the same setup picker. Stronger shading marks better results within each row, including metrics where lower is better. Select a score for its source.
+
+在「对比」中选择两项或更多。每行使用同一基准的主指标，不同组合分行显示，基准数去重。「矩阵」默认显示各列最佳成绩，也可以固定条件。同一行内，底色越深成绩越好。点击分数查看来源。
 
 Matched names do not guarantee identical splits, budgets or tool access. Check the original sources. With an unrestricted selection, columns may use different setups.
 
@@ -52,6 +56,7 @@ Matched names do not guarantee identical splits, budgets or tool access. Check t
 
 Copy the current URL to share the selection. 复制当前网址即可分享对比结果。
 
+- `tab=overview&domain=agent-memory&window=6m&sort=date-desc` shows the last six months of memory benchmarks, newest first.
 - `tab=models` or `tab=methods` with repeated `item=<id>` and `scores=1` opens the score table.
 - `base=<model-id>` fixes a model in Methods. `method=<method-id>` fixes a method in Models. `same` matches within each row and `any` takes the best score per item.
 - `on=<benchmark-id>` limits the comparison to a benchmark. `shared=0` includes incomplete rows.
