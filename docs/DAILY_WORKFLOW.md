@@ -1,13 +1,13 @@
 # Daily Benchmark Adapter
 
 
-This file adapts [Radar Agent Protocol v2](RADAR_AGENT_PROTOCOL.md) to Agent Benchmark Radar. The shared protocol governs roles, private candidate states, timestamps, atomic publication, bilingual projection, and retries. This adapter governs what counts as a reusable evaluation object and where Benchmark Radar writes it.
+This file adapts [Radar Agent Protocol](RADAR_AGENT_PROTOCOL.md) to Agent Benchmark Radar. The shared protocol governs roles, private candidate states, timestamps, atomic publication, bilingual projection, and retries. This adapter governs what counts as a reusable evaluation object and where Benchmark Radar writes it.
+
+**New benchmarks enter through a pull request.** Follow [agent.md](../agent.md) for intake and periodic PR review. Submit the complete change on a branch and return the PR link. Never push additions directly to `main`. Authorized maintainers review pending benchmark PRs on the first maintenance pass each week, even if discovery found no new items.
 
 ## Repository role
 
-Agent Benchmark Radar is the Research Radar family's default entry and horizontal evaluation layer. It explains how measurement targets change across Agent Memory, Agentic RAG, and Data Agents, then routes readers to each domain repository's `#field-map`. It does not duplicate their method and system surveys.
-
-The public README is intentionally **timeline-first and table-first**: lead with the recent release chronology and complete per-area tables; keep interpretation in linked reading guides without requiring card-by-card opening. Agent-maintenance provenance and deep audit metadata support that surface; they do not dictate its visual form.
+Agent Benchmark Radar helps readers choose a benchmark and compare recorded scores for models and methods. Maintain all six domains in [agent.md](../agent.md). Use [the publication guide](README_PUBLICATION.md) for the GitHub directory and the web explorer.
 
 ## Source lanes
 
@@ -49,10 +49,10 @@ If any load-bearing condition differs, a leaderboard gap is system-level evidenc
 1. Update `data/benchmarks.json` first, preserving canonical identity, aliases/version lineage, source release precision, area, role, capabilities, environment, protocol, scale, measurement strength, coverage gap, confounders, artifacts, citation metadata, verification time, and v2 provenance. Citation counts use Semantic Scholar and may be refreshed mechanically without changing editorial role/importance.
 2. Add or update `benchmarks/<id>.md` and `benchmarks/<id>.en.md` when a row is insufficient for controls, decisive evidence, caveats, or genealogy.
 3. Update `library/README.md` and `library/README.en.md` so every accepted identity remains in the complete release chronology and exactly one area table; then update genealogy and measurement-coordinate routes when they change.
-4. Derive the **public timeline-first README pair** from canonical state: regenerate the rolling six-month timeline and all three complete area tables. Update linked editorial guides separately when their evidence changes.
+4. Regenerate both README directories, the release timeline and all six domain tables from canonical data. Update linked editorial guides separately when their evidence changes.
 5. Update the gated Field Map only when durable evaluation coordinates or defining chains change. Do not add per-item deep-read or rolling 7-day/30-day synthesis sections to the public README; audit detail belongs in canonical records, benchmark notes, and digests.
 6. Write an immutable closed-period digest when the shared protocol's boundary gate fires.
-7. Publish canonical data, both README languages, due digest, and gated map together in one atomic Git commit; never create a public operational or daily-run file.
+7. Commit canonical data, both README languages, any due digest and gated map together. For new benchmarks, open a PR with this commit. Keep operational logs private.
 
 Legacy records keep honest `released` precision. New v2 records keep `first_seen_at` and `radar_published_at` in strict UTC. `published_at` is strict UTC when known; a verified source-only day/month uses the explicit precision rule in [Benchmark Schema](../SCHEMA.md). Exact events remain ordered by event time with `time_provenance=native_v2` and a valid map delta. A later merge, verification date, or scheduler run is not evidence of the original Radar acceptance timestamp. These provenance fields do not change the source release date shown to readers.
 
@@ -77,12 +77,7 @@ For `reinforces`, name at least two independent accepted identities. For `revise
 
 ## Reader projection
 
-[README-first publication](README_PUBLICATION.md) is the active reader contract.
-The website is retired. The root README contains the rolling six-month timeline,
-month jumps, and every accepted benchmark in three complete area tables, newest
-first. One concise measurement description accompanies each entry. Names link to
-the authored language-matched note; original papers, code and datasets are directly
-accessible. Citation counts remain context, not a ranking or stage assignment.
+Keep the bilingual Awesome directory compact. Link each benchmark name to its language-specific explorer view. Preserve the six domain anchors, the model and method matrix links and the agent contribution link. Put plain task descriptions in `explorer/tasks.json`. Keep citations as context.
 
 Recipes, source-record indexes and editorial maps belong in linked Markdown guides
 after the complete tables. No score leaderboard, trend claim, or maintenance report

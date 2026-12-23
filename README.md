@@ -2,40 +2,38 @@
 
 <a id="top"></a>
 
-<div align="center">
+# Awesome Agent Benchmarks [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-**English** · [简体中文](README.zh-CN.md)
+> A curated list of **391 AI agent benchmarks** with side-by-side comparisons of models and methods.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-en-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-en-light.svg" />
-  <img alt="Agent Benchmark Radar · 391 benchmarks · 2026-12-21" src="assets/hero-en-light.svg" width="100%" />
-</picture>
+**[Benchmarks](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en) · [Models](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&tab=models&scores=1) · [Methods](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&tab=methods&scores=1) · [简体中文](README.zh-CN.md)**
 
-**[Search & compare](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en) · [New releases](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&sort=date-desc) · [Best score below 50%](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&saturation=frontier) · [Open code & data](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&openCodeData=1)**
-
-</div>
-
-Select a benchmark to see its tasks, scores, and sources. In the explorer, use **+** to select benchmarks, then choose **Compare**.
-
-[![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-2026--12--21-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.en.md) · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [Contribute](CONTRIBUTING.md)
+Give your agent a benchmark paper or repo link and ask it to open a PR using [agent.md](agent.md).
 
 <!-- ONBOARDING:END -->
 
 <a id="flagship-overview"></a><a id="release-timeline"></a><a id="timeline"></a><a id="latest"></a><a id="periods"></a>
 <a id="field-map"></a><a id="all-benchmarks"></a>
-## Benchmarks (391)
 
-[Memory](#registry-memory) · [RAG](#registry-rag) · [Data](#registry-data) · [Coding](#registry-coding) · [GUI](#registry-gui) · [Tools](#registry-tool)
+## Contents
 
-Newest first. Best score is the best recorded result on each benchmark’s primary metric, scaled to 0–100% so higher is better. For example, a 10% error rate appears as 90%. † marks a historical record date. — means no comparable score.
+- [Agent Memory](#registry-memory) (83) — Recall past chats.
+- [Retrieval & RAG](#registry-rag) (79) — Find evidence.
+- [Data Analysis](#registry-data) (70) — Query databases.
+- [Coding](#registry-coding) (52) — Write code and fix bugs.
+- [Computer Use](#registry-gui) (49) — Navigate apps.
+- [Tool Use](#registry-tool) (58) — Chain API calls.
+- [Resources](#reading-paths) · [Contributing](#contribute)
+
+Newest releases first. Select a benchmark for tasks, results and sources. [How to read scores](#score-guide)
 
 <a id="benchmark-memory"></a><a id="registry-memory"></a>
-### 🟣 Agent Memory (83)
+
+## Agent Memory
 
 <!-- DIRECTORY:agent-memory:START -->
 
-| Benchmark | Released | Best score |
+| Benchmark | Date | Best score |
 |:---|:---|---:|
 | [My Mom Is Not Your Mom](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=my-mom-is-not-your-mom) | 2026-12-16 | 90.8% |
 | [LME-Gov (SSGM)](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=lme-gov) | 2026-12-13 | 76.8% |
@@ -123,14 +121,15 @@ Newest first. Best score is the best recorded result on each benchmark’s prima
 
 <!-- DIRECTORY:agent-memory:END -->
 
-[↑ All domains](#all-benchmarks) · [Filter this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=agent-memory&sort=date-desc)
+[↑ Contents](#all-benchmarks) · [Compare benchmarks in this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=agent-memory&sort=date-desc)
 
 <a id="benchmark-rag"></a><a id="registry-rag"></a>
-### 🟢 RAG / Agentic Retrieval (79)
+
+## Retrieval & RAG
 
 <!-- DIRECTORY:rag:START -->
 
-| Benchmark | Released | Best score |
+| Benchmark | Date | Best score |
 |:---|:---|---:|
 | [LexBench-Web-Fetch](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=lexbench-web-fetch) | 2026-12-17 | 75.6% |
 | [WebSearchActions](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=websearchactions) | 2026-12-16 | 66.9% |
@@ -214,14 +213,15 @@ Newest first. Best score is the best recorded result on each benchmark’s prima
 
 <!-- DIRECTORY:rag:END -->
 
-[↑ All domains](#all-benchmarks) · [Filter this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=rag&sort=date-desc)
+[↑ Contents](#all-benchmarks) · [Compare benchmarks in this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=rag&sort=date-desc)
 
 <a id="benchmark-data"></a><a id="registry-data"></a>
-### 🟠 Data Agents (70)
+
+## Data Analysis
 
 <!-- DIRECTORY:data-agent:START -->
 
-| Benchmark | Released | Best score |
+| Benchmark | Date | Best score |
 |:---|:---|---:|
 | [StatValidBench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=statvalidbench) | 2026-12-16 | 97.2% |
 | [DataAmbigBench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=dataambigbench) | 2026-12-15 | 64.9% |
@@ -296,14 +296,15 @@ Newest first. Best score is the best recorded result on each benchmark’s prima
 
 <!-- DIRECTORY:data-agent:END -->
 
-[↑ All domains](#all-benchmarks) · [Filter this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=data-agent&sort=date-desc)
+[↑ Contents](#all-benchmarks) · [Compare benchmarks in this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=data-agent&sort=date-desc)
 
 <a id="benchmark-coding"></a><a id="registry-coding"></a>
-### 🔵 Coding & SWE Agents (52)
+
+## Coding
 
 <!-- DIRECTORY:coding-swe:START -->
 
-| Benchmark | Released | Best score |
+| Benchmark | Date | Best score |
 |:---|:---|---:|
 | [TwinEnv-Bench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=twinenv-bench) | 2026-12-17 | 67.4% |
 | [SWE-sweep-GUI](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=swe-sweep-gui) | 2026-12-15 | 13.1% |
@@ -360,14 +361,15 @@ Newest first. Best score is the best recorded result on each benchmark’s prima
 
 <!-- DIRECTORY:coding-swe:END -->
 
-[↑ All domains](#all-benchmarks) · [Filter this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=coding-swe&sort=date-desc)
+[↑ Contents](#all-benchmarks) · [Compare benchmarks in this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=coding-swe&sort=date-desc)
 
 <a id="benchmark-gui"></a><a id="registry-gui"></a>
-### 🩷 Computer-Use & GUI Agents (49)
+
+## Computer Use
 
 <!-- DIRECTORY:computer-use:START -->
 
-| Benchmark | Released | Best score |
+| Benchmark | Date | Best score |
 |:---|:---|---:|
 | [DuplexGUI](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=duplexgui) | 2026-12-16 | 54.3% |
 | [ProSeek-Bench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=proseek-bench) | 2026-12-16 | 42.6% |
@@ -421,14 +423,15 @@ Newest first. Best score is the best recorded result on each benchmark’s prima
 
 <!-- DIRECTORY:computer-use:END -->
 
-[↑ All domains](#all-benchmarks) · [Filter this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=computer-use&sort=date-desc)
+[↑ Contents](#all-benchmarks) · [Compare benchmarks in this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=computer-use&sort=date-desc)
 
 <a id="benchmark-tool"></a><a id="registry-tool"></a>
-### 🟡 Tool-Use & Enterprise Workflows (58)
+
+## Tool Use
 
 <!-- DIRECTORY:tool-workflow:START -->
 
-| Benchmark | Released | Best score |
+| Benchmark | Date | Best score |
 |:---|:---|---:|
 | [C-Bench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=c-bench) | 2026-12-16 | 18.6% |
 | [LifeArcBench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=lifearcbench) | 2026-12-16 | 78% |
@@ -491,22 +494,32 @@ Newest first. Best score is the best recorded result on each benchmark’s prima
 
 <!-- DIRECTORY:tool-workflow:END -->
 
-[↑ All domains](#all-benchmarks) · [Filter this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=tool-workflow&sort=date-desc)
+[↑ Contents](#all-benchmarks) · [Compare benchmarks in this domain](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&domain=tool-workflow&sort=date-desc)
 
 <a id="reading-paths"></a>
+
 ## Resources
 
 <a id="evaluation-recipes"></a><a id="recipe-memory"></a><a id="recipe-rag"></a><a id="recipe-data"></a><a id="recipe-coding"></a><a id="recipe-gui"></a><a id="recipe-tool"></a>
 <a id="frontier-signals"></a><a id="frontier"></a><a id="changes"></a><a id="evolution"></a><a id="evaluation-frontiers"></a>
-<a id="result-snapshots"></a>
-<a id="library"></a>
+<a id="result-snapshots"></a><a id="library"></a><a id="score-guide"></a>
 
-- Browse · [Timeline](library/timeline.en.md) · [Frontier](views/frontier.md) · [Executable](library/by-facet.en.md#open-executable-ready) · [Most tested](views/most-tested.md)
-- Analyze · [Models](matrix/model-x-benchmark.md) · [Methods](matrix/method-adoption.md) · [Research gaps](docs/opportunities.en.md#open-opportunities) · [Evaluation recipes](library/evaluation-recipes.en.md)
-- Export · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [llms.txt](llms.txt)
+**Best score** shows the best recorded result on the primary metric. Scores are scaled to 0–100%, where higher is better. A 10% error rate appears as 90%. Compare scores only within the same task and protocol. † marks a historical record date. — means no comparable score.
 
-**Sibling Research Radars (methods):** [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)
+- **Find benchmarks** · [New releases](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&sort=date-desc) · [Best score below 50%](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&saturation=frontier) · [Open code & data](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&openCodeData=1)
+- **Browse on GitHub** · [Timeline](library/timeline.en.md) · [Frontier](views/frontier.md) · [Executable](library/by-facet.en.md#open-executable-ready) · [Most tested](views/most-tested.md)
+- **Matrices & analysis** · [Model × benchmark](matrix/model-x-benchmark.md) · [Method adoption](matrix/method-adoption.md) · [Research gaps](docs/opportunities.en.md#open-opportunities) · [Evaluation recipes](library/evaluation-recipes.en.md)
+- **Download** · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [llms.txt](llms.txt)
+- **Related lists** · [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)
 
-[Curation](CURATION.md) · [Schema](SCHEMA.md) · [Contributing](CONTRIBUTING.md) · [Maintenance](docs/README_PUBLICATION.md)
+Last discovery scan [2026-12-21](library/timeline.en.md).
+
+<a id="contribute"></a>
+
+## Contributing
+
+[Nominate a benchmark](https://github.com/H20Zhang/Agent-Benchmark-Radar/issues/new?template=nominate-benchmark.yml) or [open a pull request](agent.md). Include the paper or official project link, the task and how it is scored.
+
+[Contributing guide](CONTRIBUTING.md) · [Curation](CURATION.md) · [Schema](SCHEMA.md) · [Maintenance](docs/README_PUBLICATION.md)
 
 [Back to top](#top)

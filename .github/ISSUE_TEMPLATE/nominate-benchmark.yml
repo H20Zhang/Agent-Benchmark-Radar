@@ -1,5 +1,5 @@
 name: Nominate a Benchmark · 提名新基准
-description: Suggest a reusable benchmark, environment, dataset, diagnostic, or evaluator for Agent Memory, RAG, or Data Agents.
+description: Suggest a reusable benchmark, environment, dataset, diagnostic, or evaluator in any of the six domains.
 title: "[Nomination]: "
 labels: ["nomination", "triage"]
 body:
@@ -29,6 +29,9 @@ body:
         - agent-memory
         - rag
         - data-agent
+        - coding-swe
+        - computer-use
+        - tool-workflow
     validations:
       required: true
 

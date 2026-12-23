@@ -342,63 +342,92 @@ function viewSwitcher(lang,active,prefix='',langSwitch='') {
 }
 function intro(lang) {
   const zh=lang==='zh';
-  const scanBadge=period.asOf.replace(/-/g,'--');
   const web=LIVE_EXPLORER_URL+'?lang='+lang;
-  const heroAlt=zh
-    ? `Agent Benchmark Radar · ${records.length} 个基准 · ${period.asOf}`
-    : `Agent Benchmark Radar · ${records.length} benchmarks · ${period.asOf}`;
   const links=[
-    [zh?'搜索与对比':'Search & compare',web],
-    [zh?'最新发布':'New releases',web+'&sort=date-desc'],
-    [zh?'最佳得分低于 50%':'Best score below 50%',web+'&saturation=frontier'],
-    [zh?'代码和数据公开':'Open code & data',web+'&openCodeData=1'],
+    [zh?'搜索基准':'Benchmarks',web],
+    [zh?'对比模型':'Models',web+'&tab=models&scores=1'],
+    [zh?'对比方法':'Methods',web+'&tab=methods&scores=1'],
+    [zh?'English':'简体中文',zh?'README.md':'README.zh-CN.md'],
   ];
   const shortcuts=links.map(([label,url])=>`[${label}](${url})`).join(' · ');
+  const description=zh
+    ? `收录 **${records.length} 个智能体基准**，可按任务查找，也可对比模型和方法在同一基准上的得分。`
+    : `A curated list of **${records.length} AI agent benchmarks** with side-by-side comparisons of models and methods.`;
   return `${anchor('top')}
 
-<div align="center">
+# Awesome Agent Benchmarks [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-${zh?'[English](README.md) · **简体中文**':'**English** · [简体中文](README.zh-CN.md)'}
-
-${pictureWithPrefix('hero',lang,heroAlt)}
+> ${description}
 
 **${shortcuts}**
 
-</div>
-
-${zh?'点击基准名称查看任务、成绩和出处。在网页用 **+** 选择多个基准，再点 **对比**。':'Select a benchmark to see its tasks, scores, and sources. In the explorer, use **+** to select benchmarks, then choose **Compare**.'}
-
-[![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-${scanBadge}-0D9488?style=flat-square&labelColor=1E293B)](${timelineFile(lang)}) · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [${zh?'贡献指南':'Contribute'}](CONTRIBUTING.md)`;
+${zh?'把基准的论文或仓库链接发给你的 Agent，让它按 [agent.md](agent.md) 提交 PR。':'Give your agent a benchmark paper or repo link and ask it to open a PR using [agent.md](agent.md).'}`;
 }
+
+const directoryTopics={
+  'agent-memory':{
+    en:['Agent Memory','Recall past chats.'],
+    zh:['智能体记忆','回忆过去的对话。'],
+  },
+  'rag':{
+    en:['Retrieval & RAG','Find evidence.'],
+    zh:['检索与 RAG','查找证据并回答问题。'],
+  },
+  'data-agent':{
+    en:['Data Analysis','Query databases.'],
+    zh:['数据分析','查询数据库，分析表格。'],
+  },
+  'coding-swe':{
+    en:['Coding','Write code and fix bugs.'],
+    zh:['编程与软件工程','编程与调试。'],
+  },
+  'computer-use':{
+    en:['Computer Use','Navigate apps.'],
+    zh:['界面操作','操作网页和应用。'],
+  },
+  'tool-workflow':{
+    en:['Tool Use','Chain API calls.'],
+    zh:['工具调用与工作流','调用多个 API。'],
+  },
+};
+
 function directory(lang) {
   const zh=lang==='zh';
-  const labels=['智能体记忆','检索增强生成','数据分析','编程与软件工程','计算机与界面操作','工具调用与企业工作流'];
   const base=LIVE_EXPLORER_URL+'?lang='+lang+'&benchmark=';
-  const sections=areas.map((area,i)=>{
-    const group=chronological(records.filter(x=>x.area===area));
-    const rows=group.map(x=>{
+  const groups=areas.map(area=>{
+    const [label,task]=directoryTopics[area][lang];
+    return {area,label,task,items:chronological(records.filter(x=>x.area===area))};
+  });
+  const contents=groups.map(({area,label,task,items})=>
+    `- [${label}](#registry-${suffix[area]}) (${items.length}) — ${task}`
+  ).join('\n');
+  const sections=groups.map(({area,label,items})=>{
+    const rows=items.map(x=>{
       const date=releaseDate(x);
       const pct=getSaturationPct(evalBenchmarks[x.id]);
       const value=pct===null?'—':Number(pct.toFixed(1))+'%';
       const url=base+encodeURIComponent(x.id);
       return `| [${clean(x.name)}](${url}) | ${date.date}${date.field==='legacy_recorded_at'?'†':''} | ${value} |`;
     });
-    const header=zh?'| 基准 | 发布日期 | 最佳得分 |':'| Benchmark | Released | Best score |';
+    const header=zh?'| 基准 | 日期 | 最佳得分 |':'| Benchmark | Date | Best score |';
     const table=[header,'|:---|:---|---:|',...rows].join('\n');
     return `${anchor('benchmark-'+suffix[area])}${anchor('registry-'+suffix[area])}
-### ${dot[area]} ${zh?labels[i]:names[area]} (${group.length})
+
+## ${label}
 
 ${block('DIRECTORY:'+area,table)}
 
-[${zh?'↑ 返回目录':'↑ All domains'}](#all-benchmarks) · [${zh?'在网页筛选本领域':'Filter this domain'}](${LIVE_EXPLORER_URL}?lang=${lang}&domain=${area}&sort=date-desc)`;
+[${zh?'↑ 返回目录':'↑ Contents'}](#all-benchmarks) · [${zh?'对比本领域基准':'Compare benchmarks in this domain'}](${LIVE_EXPLORER_URL}?lang=${lang}&domain=${area}&sort=date-desc)`;
   });
   return `${anchor('flagship-overview')}${anchor('release-timeline')}${anchor('timeline')}${anchor('latest')}${anchor('periods')}
 ${anchor('field-map')}${anchor('all-benchmarks')}
-## ${zh?'基准目录':'Benchmarks'} (${records.length})
 
-${domainLinks(lang)}
+## ${zh?'目录':'Contents'}
 
-${zh?'按发布时间倒序排列。最佳得分取各基准主指标的最佳记录，统一换算为 0–100%，越高越好。例如，错误率 10% 显示为 90%。† 表示历史记录日期，— 表示无可比数值。':'Newest first. Best score is the best recorded result on each benchmark’s primary metric, scaled to 0–100% so higher is better. For example, a 10% error rate appears as 90%. † marks a historical record date. — means no comparable score.'}
+${contents}
+- [${zh?'资源与数据':'Resources'}](#reading-paths) · [${zh?'参与贡献':'Contributing'}](#contribute)
+
+${zh?'按发布时间倒序排列，点击基准名查看任务、成绩和出处。[得分说明](#score-guide)':'Newest releases first. Select a benchmark for tasks, results and sources. [How to read scores](#score-guide)'}
 
 ${sections.join('\n\n')}`;
 }
@@ -445,32 +474,37 @@ ${back(lang)}
 function further(lang) {
   const zh=lang==='zh';
   const ext=zh?'':'.en';
-  const governanceLinks=[
-    `[${zh?'收录规则':'Curation'}](CURATION.md)`,
-    `[${zh?'日期与证据规范':'Schema'}](SCHEMA.md)`,
-    ...(has('CONTRIBUTING.md')?[`[${zh?'贡献指南':'Contributing'}](CONTRIBUTING.md)`]:[]),
-    `[${zh?'维护说明':'Maintenance'}](docs/README_PUBLICATION.md)`,
-  ].join(' · ');
-
-  const familyLine=zh
-    ? '**Research Radar 姊妹库（专题方法）：** [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)'
-    : '**Sibling Research Radars (methods):** [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)';
-
+  const web=LIVE_EXPLORER_URL+'?lang='+lang;
+  const related=[
+    ['Agent Memory','Agent-Memory-Radar'],
+    ['Agentic RAG','Agentic-RAG-Radar'],
+    ['Data Agent','Data-Agent-Radar'],
+  ].map(([name,repo])=>`[${name}](https://github.com/H20Zhang/${repo}#field-map)`).join(' · ');
   return `${anchor('reading-paths')}
-## ${zh?'资源':'Resources'}
+
+## ${zh?'资源与数据':'Resources'}
 
 ${anchor('evaluation-recipes')}${anchor('recipe-memory')}${anchor('recipe-rag')}${anchor('recipe-data')}${anchor('recipe-coding')}${anchor('recipe-gui')}${anchor('recipe-tool')}
 ${anchor('frontier-signals')}${anchor('frontier')}${anchor('changes')}${anchor('evolution')}${anchor('evaluation-frontiers')}
-${anchor('result-snapshots')}
-${anchor('library')}
+${anchor('result-snapshots')}${anchor('library')}${anchor('score-guide')}
 
-- ${zh?'浏览':'Browse'} · [${zh?'时间线':'Timeline'}](${timelineFile(lang)}) · [${zh?'前沿':'Frontier'}](${frontierFile(lang)}) · [${zh?'可执行':'Executable'}](${facetFile(lang)}#open-executable-ready) · [${zh?'评测热度':'Most tested'}](${mostTestedFile(lang)})
-- ${zh?'分析':'Analyze'} · [${zh?'模型':'Models'}](${modelMatrixFile(lang)}) · [${zh?'方法':'Methods'}](${adoptionFile(lang)}) · [${zh?'研究机会':'Research gaps'}](${oppFile(lang)}#open-opportunities) · [${zh?'评测组合':'Evaluation recipes'}](library/evaluation-recipes${ext}.md)
-- ${zh?'导出':'Export'} · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [llms.txt](llms.txt)
+${zh?'**最佳得分**是当前收录的主指标最佳成绩，统一换算到 0–100%，越高越好。例如，10% 的错误率显示为 90%。不同基准的分数不能直接排名。† 表示沿用历史记录日期，— 表示暂无可比成绩。':'**Best score** shows the best recorded result on the primary metric. Scores are scaled to 0–100%, where higher is better. A 10% error rate appears as 90%. Compare scores only within the same task and protocol. † marks a historical record date. — means no comparable score.'}
 
-${familyLine}
+- **${zh?'筛选基准':'Find benchmarks'}** · [${zh?'最新发布':'New releases'}](${web}&sort=date-desc) · [${zh?'最佳得分低于 50%':'Best score below 50%'}](${web}&saturation=frontier) · [${zh?'代码和数据公开':'Open code & data'}](${web}&openCodeData=1)
+- **${zh?'GitHub 目录':'Browse on GitHub'}** · [${zh?'时间线':'Timeline'}](${timelineFile(lang)}) · [${zh?'低分基准':'Frontier'}](${frontierFile(lang)}) · [${zh?'可运行':'Executable'}](${facetFile(lang)}#open-executable-ready) · [${zh?'评测热度':'Most tested'}](${mostTestedFile(lang)})
+- **${zh?'矩阵与分析':'Matrices & analysis'}** · [${zh?'模型 × 基准':'Model × benchmark'}](${modelMatrixFile(lang)}) · [${zh?'方法使用情况':'Method adoption'}](${adoptionFile(lang)}) · [${zh?'研究机会':'Research gaps'}](${oppFile(lang)}#open-opportunities) · [${zh?'评测组合':'Evaluation recipes'}](library/evaluation-recipes${ext}.md)
+- **${zh?'下载数据':'Download'}** · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [llms.txt](llms.txt)
+- **${zh?'相关项目':'Related lists'}** · ${related}
 
-${governanceLinks}
+${zh?'上次检索新基准':'Last discovery scan'} [${period.asOf}](${timelineFile(lang)})${zh?'。':'.'}
+
+${anchor('contribute')}
+
+## ${zh?'参与贡献':'Contributing'}
+
+${zh?'欢迎[提名基准](https://github.com/H20Zhang/Agent-Benchmark-Radar/issues/new?template=nominate-benchmark.yml)，或按 [agent.md](agent.md) 提交 PR。请附上原始论文或官方项目链接，说明任务和评分方式。':'[Nominate a benchmark](https://github.com/H20Zhang/Agent-Benchmark-Radar/issues/new?template=nominate-benchmark.yml) or [open a pull request](agent.md). Include the paper or official project link, the task and how it is scored.'}
+
+[${zh?'贡献指南':'Contributing guide'}](CONTRIBUTING.md) · [${zh?'收录规则':'Curation'}](CURATION.md) · [${zh?'数据格式':'Schema'}](SCHEMA.md) · [${zh?'维护说明':'Maintenance'}](docs/README_PUBLICATION.md)
 
 ${back(lang)}`;
 }

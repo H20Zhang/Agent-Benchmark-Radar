@@ -7,7 +7,7 @@
 <a id="english"></a>
 ## English
 
-Thank you for helping keep **Agent Benchmark Radar** accurate, evidence-first, and genuinely useful for researchers building and evaluating **Agent Memory**, **RAG / Agentic Retrieval**, and **Data Agents**.
+To add a benchmark in any of the six domains, follow [agent.md](agent.md) and open a pull request. Maintainers review submissions during the first maintenance pass each week.
 
 Every benchmark in this registry is documented as a **measurement instrument** — what it makes observable, under what protocol, with what confounders, and what it still fails to measure.
 
@@ -33,7 +33,7 @@ Every new benchmark must answer the five review questions from [CURATION.md](CUR
 ### 2. How to Nominate or Add a Benchmark
 
 #### Option A — Open a GitHub Issue (fastest)
-Use the **[Nominate a Benchmark](.github/ISSUE_TEMPLATE/nominate-benchmark.yml)** issue form and include the primary paper/repo URL, domain area (`agent-memory`, `rag`, or `data-agent`), what new evaluation object it introduces, and its strongest confounder / coverage gap.
+Use the **[Nominate a Benchmark](.github/ISSUE_TEMPLATE/nominate-benchmark.yml)** issue form and include the primary paper/repo URL, primary domain, what new evaluation object it introduces, and its strongest confounder / coverage gap.
 
 #### Option B — Submit a Pull Request using `scripts/intake.py`
 Use the zero-dependency intake CLI to generate a schema-compliant `native_v2` registry stub, Chinese locale stub, and paired bilingual reading-note templates:
@@ -112,7 +112,7 @@ Passing structural validators ensures format and parity consistency; it does not
 <a id="中文"></a>
 ## 中文
 
-感谢你参与维护 **Agent Benchmark Radar**，帮助社区在 **Agent Memory（智能体记忆）**、**RAG / Agentic Retrieval（检索增强与搜索智能体）** 与 **Data Agents（数据智能体）** 三个方向保持克制、可核验、证据优先的基准记录。
+六个领域都欢迎投稿。新增基准请按 [agent.md](agent.md) 提交 PR，维护者在每周首次维护时集中审查。
 
 本仓库将每个基准视为一件**测量仪器**——明确记录它让什么能力变得可观测、评测协议是什么、存在哪些混淆变量，以及它仍未覆盖什么缺口。
 
@@ -138,7 +138,7 @@ Passing structural validators ensures format and parity consistency; it does not
 ### 2. 如何提名或新增基准
 
 #### 方式 A — 提交 GitHub Issue（最快捷）
-使用 **[Nominate a Benchmark](.github/ISSUE_TEMPLATE/nominate-benchmark.yml)** 模板填写一手论文/代码链接、所属领域（`agent-memory`、`rag` 或 `data-agent`）、新增的测量维度，以及最强混淆变量与覆盖缺口。
+使用 **[Nominate a Benchmark](.github/ISSUE_TEMPLATE/nominate-benchmark.yml)** 模板填写一手论文/代码链接、所属领域、新增的测量维度，以及最强混淆变量与覆盖缺口。
 
 #### 方式 B — 使用 `scripts/intake.py` 提交 Pull Request
 仓库提供零外部依赖的脚手架脚本，可一键生成符合 `native_v2` 规范的注册表条目、中文摘要模板以及配对的双语笔记模板：

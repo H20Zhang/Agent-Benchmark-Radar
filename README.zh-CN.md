@@ -2,40 +2,38 @@
 
 <a id="top"></a>
 
-<div align="center">
+# Awesome Agent Benchmarks [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-[English](README.md) · **简体中文**
+> 收录 **391 个智能体基准**，可按任务查找，也可对比模型和方法在同一基准上的得分。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-zh-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-zh-light.svg" />
-  <img alt="Agent Benchmark Radar · 391 个基准 · 2026-12-21" src="assets/hero-zh-light.svg" width="100%" />
-</picture>
+**[搜索基准](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [对比模型](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&tab=models&scores=1) · [对比方法](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&tab=methods&scores=1) · [English](README.md)**
 
-**[搜索与对比](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [最新发布](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&sort=date-desc) · [最佳得分低于 50%](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&saturation=frontier) · [代码和数据公开](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&openCodeData=1)**
-
-</div>
-
-点击基准名称查看任务、成绩和出处。在网页用 **+** 选择多个基准，再点 **对比**。
-
-[![Discovery Scan](https://img.shields.io/badge/Discovery%20Scan-2026--12--21-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.md) · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [贡献指南](CONTRIBUTING.md)
+把基准的论文或仓库链接发给你的 Agent，让它按 [agent.md](agent.md) 提交 PR。
 
 <!-- ONBOARDING:END -->
 
 <a id="flagship-overview"></a><a id="release-timeline"></a><a id="timeline"></a><a id="latest"></a><a id="periods"></a>
 <a id="field-map"></a><a id="all-benchmarks"></a>
-## 基准目录 (391)
 
-[记忆](#registry-memory) · [检索](#registry-rag) · [数据](#registry-data) · [编程](#registry-coding) · [界面](#registry-gui) · [工具](#registry-tool)
+## 目录
 
-按发布时间倒序排列。最佳得分取各基准主指标的最佳记录，统一换算为 0–100%，越高越好。例如，错误率 10% 显示为 90%。† 表示历史记录日期，— 表示无可比数值。
+- [智能体记忆](#registry-memory) (83) — 回忆过去的对话。
+- [检索与 RAG](#registry-rag) (79) — 查找证据并回答问题。
+- [数据分析](#registry-data) (70) — 查询数据库，分析表格。
+- [编程与软件工程](#registry-coding) (52) — 编程与调试。
+- [界面操作](#registry-gui) (49) — 操作网页和应用。
+- [工具调用与工作流](#registry-tool) (58) — 调用多个 API。
+- [资源与数据](#reading-paths) · [参与贡献](#contribute)
+
+按发布时间倒序排列，点击基准名查看任务、成绩和出处。[得分说明](#score-guide)
 
 <a id="benchmark-memory"></a><a id="registry-memory"></a>
-### 🟣 智能体记忆 (83)
+
+## 智能体记忆
 
 <!-- DIRECTORY:agent-memory:START -->
 
-| 基准 | 发布日期 | 最佳得分 |
+| 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
 | [My Mom Is Not Your Mom](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=my-mom-is-not-your-mom) | 2026-12-16 | 90.8% |
 | [LME-Gov (SSGM)](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=lme-gov) | 2026-12-13 | 76.8% |
@@ -123,14 +121,15 @@
 
 <!-- DIRECTORY:agent-memory:END -->
 
-[↑ 返回目录](#all-benchmarks) · [在网页筛选本领域](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=agent-memory&sort=date-desc)
+[↑ 返回目录](#all-benchmarks) · [对比本领域基准](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=agent-memory&sort=date-desc)
 
 <a id="benchmark-rag"></a><a id="registry-rag"></a>
-### 🟢 检索增强生成 (79)
+
+## 检索与 RAG
 
 <!-- DIRECTORY:rag:START -->
 
-| 基准 | 发布日期 | 最佳得分 |
+| 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
 | [LexBench-Web-Fetch](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=lexbench-web-fetch) | 2026-12-17 | 75.6% |
 | [WebSearchActions](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=websearchactions) | 2026-12-16 | 66.9% |
@@ -214,14 +213,15 @@
 
 <!-- DIRECTORY:rag:END -->
 
-[↑ 返回目录](#all-benchmarks) · [在网页筛选本领域](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=rag&sort=date-desc)
+[↑ 返回目录](#all-benchmarks) · [对比本领域基准](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=rag&sort=date-desc)
 
 <a id="benchmark-data"></a><a id="registry-data"></a>
-### 🟠 数据分析 (70)
+
+## 数据分析
 
 <!-- DIRECTORY:data-agent:START -->
 
-| 基准 | 发布日期 | 最佳得分 |
+| 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
 | [StatValidBench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=statvalidbench) | 2026-12-16 | 97.2% |
 | [DataAmbigBench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=dataambigbench) | 2026-12-15 | 64.9% |
@@ -296,14 +296,15 @@
 
 <!-- DIRECTORY:data-agent:END -->
 
-[↑ 返回目录](#all-benchmarks) · [在网页筛选本领域](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=data-agent&sort=date-desc)
+[↑ 返回目录](#all-benchmarks) · [对比本领域基准](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=data-agent&sort=date-desc)
 
 <a id="benchmark-coding"></a><a id="registry-coding"></a>
-### 🔵 编程与软件工程 (52)
+
+## 编程与软件工程
 
 <!-- DIRECTORY:coding-swe:START -->
 
-| 基准 | 发布日期 | 最佳得分 |
+| 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
 | [TwinEnv-Bench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=twinenv-bench) | 2026-12-17 | 67.4% |
 | [SWE-sweep-GUI](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=swe-sweep-gui) | 2026-12-15 | 13.1% |
@@ -360,14 +361,15 @@
 
 <!-- DIRECTORY:coding-swe:END -->
 
-[↑ 返回目录](#all-benchmarks) · [在网页筛选本领域](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=coding-swe&sort=date-desc)
+[↑ 返回目录](#all-benchmarks) · [对比本领域基准](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=coding-swe&sort=date-desc)
 
 <a id="benchmark-gui"></a><a id="registry-gui"></a>
-### 🩷 计算机与界面操作 (49)
+
+## 界面操作
 
 <!-- DIRECTORY:computer-use:START -->
 
-| 基准 | 发布日期 | 最佳得分 |
+| 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
 | [DuplexGUI](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=duplexgui) | 2026-12-16 | 54.3% |
 | [ProSeek-Bench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=proseek-bench) | 2026-12-16 | 42.6% |
@@ -421,14 +423,15 @@
 
 <!-- DIRECTORY:computer-use:END -->
 
-[↑ 返回目录](#all-benchmarks) · [在网页筛选本领域](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=computer-use&sort=date-desc)
+[↑ 返回目录](#all-benchmarks) · [对比本领域基准](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=computer-use&sort=date-desc)
 
 <a id="benchmark-tool"></a><a id="registry-tool"></a>
-### 🟡 工具调用与企业工作流 (58)
+
+## 工具调用与工作流
 
 <!-- DIRECTORY:tool-workflow:START -->
 
-| 基准 | 发布日期 | 最佳得分 |
+| 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
 | [C-Bench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=c-bench) | 2026-12-16 | 18.6% |
 | [LifeArcBench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=lifearcbench) | 2026-12-16 | 78% |
@@ -491,22 +494,32 @@
 
 <!-- DIRECTORY:tool-workflow:END -->
 
-[↑ 返回目录](#all-benchmarks) · [在网页筛选本领域](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=tool-workflow&sort=date-desc)
+[↑ 返回目录](#all-benchmarks) · [对比本领域基准](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&domain=tool-workflow&sort=date-desc)
 
 <a id="reading-paths"></a>
-## 资源
+
+## 资源与数据
 
 <a id="evaluation-recipes"></a><a id="recipe-memory"></a><a id="recipe-rag"></a><a id="recipe-data"></a><a id="recipe-coding"></a><a id="recipe-gui"></a><a id="recipe-tool"></a>
 <a id="frontier-signals"></a><a id="frontier"></a><a id="changes"></a><a id="evolution"></a><a id="evaluation-frontiers"></a>
-<a id="result-snapshots"></a>
-<a id="library"></a>
+<a id="result-snapshots"></a><a id="library"></a><a id="score-guide"></a>
 
-- 浏览 · [时间线](library/timeline.md) · [前沿](views/frontier.zh-CN.md) · [可执行](library/by-facet.md#open-executable-ready) · [评测热度](views/most-tested.zh-CN.md)
-- 分析 · [模型](matrix/model-x-benchmark.zh-CN.md) · [方法](matrix/method-adoption.zh-CN.md) · [研究机会](docs/opportunities.md#open-opportunities) · [评测组合](library/evaluation-recipes.md)
-- 导出 · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [llms.txt](llms.txt)
+**最佳得分**是当前收录的主指标最佳成绩，统一换算到 0–100%，越高越好。例如，10% 的错误率显示为 90%。不同基准的分数不能直接排名。† 表示沿用历史记录日期，— 表示暂无可比成绩。
 
-**Research Radar 姊妹库（专题方法）：** [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)
+- **筛选基准** · [最新发布](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&sort=date-desc) · [最佳得分低于 50%](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&saturation=frontier) · [代码和数据公开](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&openCodeData=1)
+- **GitHub 目录** · [时间线](library/timeline.md) · [低分基准](views/frontier.zh-CN.md) · [可运行](library/by-facet.md#open-executable-ready) · [评测热度](views/most-tested.zh-CN.md)
+- **矩阵与分析** · [模型 × 基准](matrix/model-x-benchmark.zh-CN.md) · [方法使用情况](matrix/method-adoption.zh-CN.md) · [研究机会](docs/opportunities.md#open-opportunities) · [评测组合](library/evaluation-recipes.md)
+- **下载数据** · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [llms.txt](llms.txt)
+- **相关项目** · [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)
 
-[收录规则](CURATION.md) · [日期与证据规范](SCHEMA.md) · [贡献指南](CONTRIBUTING.md) · [维护说明](docs/README_PUBLICATION.md)
+上次检索新基准 [2026-12-21](library/timeline.md)。
+
+<a id="contribute"></a>
+
+## 参与贡献
+
+欢迎[提名基准](https://github.com/H20Zhang/Agent-Benchmark-Radar/issues/new?template=nominate-benchmark.yml)，或按 [agent.md](agent.md) 提交 PR。请附上原始论文或官方项目链接，说明任务和评分方式。
+
+[贡献指南](CONTRIBUTING.md) · [收录规则](CURATION.md) · [数据格式](SCHEMA.md) · [维护说明](docs/README_PUBLICATION.md)
 
 [回到顶部](#top)
