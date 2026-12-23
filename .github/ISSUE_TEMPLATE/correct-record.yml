@@ -7,9 +7,9 @@ body:
     attributes:
       value: |
         Help us keep the registry accurate and auditable! Please include a verifiable primary HTTPS source supporting the correction.
-        Corrections preserve original provenance where applicable (see [SCHEMA.md](https://github.com/H20Zhang/Agent-Benchmark-Radar/blob/main/SCHEMA.md)).
+        Corrections preserve original provenance where applicable (see [SCHEMA.md](https://github.com/H20Zhang/awesome-agent-benchmarks/blob/main/SCHEMA.md)).
 
-        欢迎帮助我们修正错误！请附上可核验的一手 HTTPS 来源链接，便于按 [SCHEMA.md](https://github.com/H20Zhang/Agent-Benchmark-Radar/blob/main/SCHEMA.md) 保留溯源并完成更正。
+        欢迎帮助我们修正错误！请附上可核验的一手 HTTPS 来源链接，便于按 [SCHEMA.md](https://github.com/H20Zhang/awesome-agent-benchmarks/blob/main/SCHEMA.md) 保留溯源并完成更正。
 
   - type: input
     id: benchmark_id

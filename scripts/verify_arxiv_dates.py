@@ -32,7 +32,7 @@ ARXIV_PATH_RE = re.compile(
     r"(?:^|/)(?:abs|pdf|html)/([a-z-]+/\d{7}|\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?(?:$|/)",
     re.IGNORECASE,
 )
-USER_AGENT = "Agent-Benchmark-Radar/1.0 (+https://github.com/H20Zhang/Agent-Benchmark-Radar)"
+USER_AGENT = "Agent-Benchmark-Radar/1.0 (+https://github.com/H20Zhang/awesome-agent-benchmarks)"
 
 
 def _clean_ws(value: str | None) -> str:

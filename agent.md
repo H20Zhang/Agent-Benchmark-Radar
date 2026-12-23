@@ -1,6 +1,6 @@
 # Agent Benchmark Radar
 
-**Add every new benchmark through a GitHub pull request to [H20Zhang/Agent-Benchmark-Radar](https://github.com/H20Zhang/Agent-Benchmark-Radar) on `main`.** This applies to community contributions and maintainer discovery runs. Never push a new benchmark directly to `main`. The submitting agent returns the PR link. Maintainers [review and merge periodically](#review-and-merge).
+**Add every new benchmark through a GitHub pull request to [H20Zhang/awesome-agent-benchmarks](https://github.com/H20Zhang/awesome-agent-benchmarks) on `main`.** This applies to community contributions and maintainer discovery runs. Never push a new benchmark directly to `main`. The submitting agent returns the PR link. Maintainers [review and merge periodically](#review-and-merge).
 
 Radar helps people find a benchmark, see what it tests and compare recorded model and method results. Keep the Awesome directory compact. Preserve the six domain links and matrix shortcuts in `scripts/render-readme.mjs`. Put the task, score conditions and sources in the explorer.
 
@@ -8,8 +8,8 @@ Radar helps people find a benchmark, see what it tests and compare recorded mode
 
 Start with a paper, official repository or evaluation protocol. Run commands from the repository root with Python 3.12 and Node.js 24.
 
-1. **Check for duplicates.** Search `data/benchmarks.json` and [open PRs](https://github.com/H20Zhang/Agent-Benchmark-Radar/pulls) by name, aliases, arXiv ID, DOI and repository. For a duplicate, return the existing link. A method paper that evaluates an existing benchmark belongs in [its results](#refresh-results).
-2. **Check the evidence.** Read the primary paper or equivalent official protocol. Identify the reusable task, scoring rule, nearest benchmark and main limitation. Check the release date and its precision. If evidence is incomplete, report the gap and offer a [nomination](https://github.com/H20Zhang/Agent-Benchmark-Radar/issues/new?template=nominate-benchmark.yml). Never fill gaps with guesses.
+1. **Check for duplicates.** Search `data/benchmarks.json` and [open PRs](https://github.com/H20Zhang/awesome-agent-benchmarks/pulls) by name, aliases, arXiv ID, DOI and repository. For a duplicate, return the existing link. A method paper that evaluates an existing benchmark belongs in [its results](#refresh-results).
+2. **Check the evidence.** Read the primary paper or equivalent official protocol. Identify the reusable task, scoring rule, nearest benchmark and main limitation. Check the release date and its precision. If evidence is incomplete, report the gap and offer a [nomination](https://github.com/H20Zhang/awesome-agent-benchmarks/issues/new?template=nominate-benchmark.yml). Never fill gaps with guesses.
 3. **Start a branch** from current upstream `main`, for example `add/<id>`. Fork first if you lack write access. Prefer one benchmark per PR. Keep unrelated changes out.
 4. **Preview the entry.** Choose a stable lowercase ID and one primary area from `agent-memory`, `rag`, `data-agent`, `coding-swe`, `computer-use` or `tool-workflow`. Replace the placeholders below. Use the first command for arXiv or the second for other official sources. Inspect the preview, then repeat with `--write` to create the draft.
 

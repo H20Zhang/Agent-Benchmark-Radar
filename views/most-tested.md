@@ -1,7 +1,7 @@
 <a id="top"></a>
 # 📈 Most Tested & Most Cited Benchmarks
 
-[Home](../README.md) · [Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](most-tested.zh-CN.md)
+[Home](../README.md) · [Live Explorer](https://h20zhang.github.io/awesome-agent-benchmarks/) · [简体中文](most-tested.zh-CN.md)
 
 **Browse** · [Frontier](../views/frontier.md) · [Timeline](../library/timeline.en.md) · **Most tested** · [Executable](../library/by-facet.en.md#open-executable-ready)<br>
 **Analyze** · [Models](../matrix/model-x-benchmark.md) · [Methods](../matrix/method-adoption.md) · [Research gaps](../docs/opportunities.en.md#open-opportunities)

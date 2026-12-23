@@ -41,7 +41,7 @@ SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}(?:-\d{2})?$")
 ARXIV_ID_RE = re.compile(r"([a-z-]+/\d{7}|\d{4}\.\d{4,5})(?:v\d+)?$", re.IGNORECASE)
 ATOM_NS = {"atom": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
-USER_AGENT = "Agent-Benchmark-Radar/1.0 (+https://github.com/H20Zhang/Agent-Benchmark-Radar)"
+USER_AGENT = "Agent-Benchmark-Radar/1.0 (+https://github.com/H20Zhang/awesome-agent-benchmarks)"
 
 
 def _clean_ws(value: str | None) -> str:
