@@ -18,7 +18,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=search-5" />
+  <link rel="stylesheet" href="./style.css?v=views-7" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -40,20 +40,16 @@
             <span class="tab-count" id="tab-count-overview">—</span>
           </button>
 
-          <button type="button" class="tab-btn" role="tab" id="tab-matrix" data-tab="matrix" aria-selected="false" aria-controls="panel-matrix">
+          <button type="button" class="tab-btn" role="tab" id="tab-models" data-tab="models" aria-selected="false" aria-controls="directory">
             <span data-i18n="tabs.matrix">Models</span>
-            <span class="tab-count" id="tab-count-matrix">—</span>
+            <span class="tab-count" id="tab-count-models">—</span>
           </button>
 
-          <button type="button" class="tab-btn" role="tab" id="tab-visualizer" data-tab="visualizer" aria-selected="false" aria-controls="panel-visualizer">
+          <button type="button" class="tab-btn" role="tab" id="tab-methods" data-tab="methods" aria-selected="false" aria-controls="directory">
             <span data-i18n="tabs.visualizer">Methods</span>
-            <span class="tab-count" id="tab-count-visualizer">—</span>
+            <span class="tab-count" id="tab-count-methods">—</span>
           </button>
 
-          <button type="button" class="tab-btn" role="tab" id="tab-latest" data-tab="latest" aria-selected="false" aria-controls="panel-latest">
-            <span data-i18n="tabs.latest">Latest</span>
-            <span class="tab-count" id="tab-count-latest">—</span>
-          </button>
         </nav>
       <div class="topbar-actions">
         <a class="nav-ext-link" id="readme-link" aria-label="GitHub" href="../README.md" target="_blank" rel="noopener noreferrer">
@@ -151,8 +147,31 @@
 
             <span class="result-counter" id="overview-count" role="status">…</span>
             <button type="button" id="overview-reset" hidden data-i18n="common.resetFilters">Reset</button>
+            <select id="window-select" class="sort-select" aria-label="Release date">
+              <option value="all" data-i18n="latest.wAll"></option>
+              <option value="30d" data-i18n="latest.w30d"></option>
+              <option value="90d" data-i18n="latest.w90d"></option>
+              <option value="6m" data-i18n="latest.w6m"></option>
+            </select>
             <select id="overview-sort" class="sort-select" aria-label="Sort benchmarks"></select>
           </div>
+        </div>
+        <div class="window-info" hidden><span id="latest-window-meta"></span><span class="active-month-chip" id="latest-month-chip" hidden></span>
+        <details class="release-chart">
+          <summary data-i18n="latest.momentumTitle"></summary>
+          <div class="momentum-head">
+            <div>
+              
+              <p class="section-sub" id="latest-momentum-sub"></p>
+            </div>
+            <div class="momentum-actions">
+
+              <div class="domain-inline-legend" id="latest-chart-legend"></div>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="latest-momentum-chart"></div>
+        </details>
+
         </div>
         <p id="score-explanation" data-i18n="table.scoreExplanation" hidden></p>
         <div class="table-card">
@@ -192,8 +211,9 @@
       </section>
 
       <!-- PANEL 2: Model x Benchmark SOTA Matrix -->
-      <section class="tab-panel" id="panel-matrix" role="tabpanel" aria-labelledby="tab-matrix" hidden>
+      <section class="tab-panel" id="panel-matrix" role="tabpanel" aria-labelledby="tab-models" hidden>
         <div class="control-surface">
+          <div class="index-meta"><button id="back-models"></button><strong id="matrix-heading"></strong></div>
           <div class="matrix-controls-row">
             <div class="filter-group">
               <span class="filter-label" data-i18n="filters.domain">Domain</span>
@@ -261,141 +281,18 @@
           <div id="matrix-empty" class="empty-state" hidden></div>
         </div>
 
-        <!-- Individual Model Coverage Leaderboard -->
-        <section class="sub-section" aria-labelledby="model-leaderboard-heading">
-          <div class="sub-section-head">
-            <div>
-              <h2 class="section-title" id="model-leaderboard-heading" data-i18n="matrix.modelLeaderboardTitle">Individual Model Coverage Leaderboard</h2>
-              <p class="section-sub" data-i18n="matrix.modelLeaderboardSub">Ranked by number of benchmarks with recorded evaluation entries.</p>
-            </div>
-            <div class="model-lb-controls">
-              <div class="search-field search-field-sm">
-                <input
-                  type="search"
-                  id="model-lb-search"
-                  class="search-input search-input-sm"
-                  autocomplete="off"
-                  spellcheck="false"
-                  placeholder="Search models or families..."
-                  data-i18n-placeholder="matrix.searchModels"
-                  aria-label="Search models"
-                />
-              </div>
-              <button type="button" class="pill-btn" id="model-lb-open-toggle" aria-pressed="false" data-i18n="matrix.openWeights">Open-Weights Only</button>
-            </div>
-          </div>
-
-          <div class="table-card">
-            <div class="table-scroll">
-              <table class="data-table model-lb-table">
-                <thead>
-                  <tr>
-                    <th class="col-rank">#</th>
-                    <th data-i18n="matrix.colModel">Model</th>
-                    <th data-i18n="matrix.colFamily">Family</th>
-                    <th data-i18n="matrix.colGroup">Matrix Group</th>
-                    <th data-i18n="matrix.colCoverage">Benchmark Coverage</th>
-                  </tr>
-                </thead>
-                <tbody id="model-lb-tbody"></tbody>
-              </table>
-            </div>
-            <div id="model-lb-empty" class="empty-state" hidden></div>
-          </div>
-        </section>
       </section>
-
-      <!-- PANEL 3: Method Adoption & Score Visualizer -->
-      <section class="tab-panel" id="panel-visualizer" role="tabpanel" aria-labelledby="tab-visualizer" hidden>
-        <div class="split-layout">
-          <aside class="split-sidebar" aria-label="Benchmark and method selector">
-            <div class="sidebar-top">
-              <div class="segmented segmented-full" id="viz-mode-seg" role="group">
-                <button type="button" class="seg-btn is-active" data-mode="benchmark" data-i18n="viz.byBenchmark">By Benchmark</button>
-                <button type="button" class="seg-btn" data-mode="method" data-i18n="viz.byMethod">By Method</button>
-              </div>
-
-              <div class="sidebar-search-row">
-                <input
-                  type="search"
-                  id="viz-search"
-                  class="search-input search-input-sm"
-                  autocomplete="off"
-                  spellcheck="false"
-                  placeholder="Filter list..."
-                  data-i18n-placeholder="viz.searchPlaceholder"
-                  aria-label="Filter visualizer items"
-                />
-              </div>
-
-              <div class="pill-row pill-row-compact" id="viz-domain-pills"></div>
-            </div>
-
-            <div class="sidebar-list-meta" id="viz-list-meta"></div>
-            <div class="sidebar-list" id="viz-list" role="listbox" aria-label="Selectable items"></div>
-          </aside>
-
-          <div class="split-canvas" id="viz-canvas" aria-live="polite"></div>
+      <section id="directory" class="tab-panel" role="tabpanel" hidden>
+        <div class="index-search">
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.75"/><path d="m11 11 3 3"/>
+          </svg>
+          <input type="search" id="directory-search" autocomplete="off" spellcheck="false">
+          <button id="group-switch" type="button" hidden></button>
         </div>
-      </section>
-
-      <!-- PANEL 4: Latest -->
-      <section class="tab-panel" id="panel-latest" role="tabpanel" aria-labelledby="tab-latest" hidden>
-        <div class="control-surface">
-          <div class="latest-controls-row">
-            <div class="filter-group">
-              <span class="filter-label" data-i18n="latest.window">Time Window</span>
-              <div class="segmented" id="latest-window-seg" role="group">
-                <button type="button" class="seg-btn" data-window="30d" data-i18n="latest.w30d">30 Days</button>
-                <button type="button" class="seg-btn" data-window="90d" data-i18n="latest.w90d">90 Days</button>
-                <button type="button" class="seg-btn is-active" data-window="6m" data-i18n="latest.w6m">6 Months</button>
-                <button type="button" class="seg-btn" data-window="all" data-i18n="latest.wAll">All</button>
-              </div>
-            </div>
-
-            <div class="filter-group">
-              <span class="filter-label" data-i18n="filters.domain">Domain</span>
-              <div class="pill-row" id="latest-domain-pills"></div>
-            </div>
-
-            <div class="latest-window-meta" id="latest-window-meta"></div>
-          </div>
-        </div>
-
-        <details class="release-chart">
-          <summary data-i18n="latest.momentumTitle"></summary>
-          <div class="momentum-head">
-            <div>
-              
-              <p class="section-sub" id="latest-momentum-sub"></p>
-            </div>
-            <div class="momentum-actions">
-
-              <div class="domain-inline-legend" id="latest-chart-legend"></div>
-            </div>
-          </div>
-          <div class="svg-chart-wrap" id="latest-momentum-chart"></div>
-        </details>
-
-        <div class="latest-cards-header">
-          <h2 class="section-title" id="latest-grid-heading"></h2><span class="active-month-chip" id="latest-month-chip" hidden></span>
-          <span class="date-legend-note" data-i18n="latest.dateLegend">† marks historical date not yet classified as first public release; month-only dates retain source precision.</span>
-        </div>
-
-        <div class="table-card">
-          <table class="data-table" id="latest-table">
-            <thead><tr>
-              <th class="col-name" data-i18n="table.benchmark"></th>
-              <th class="col-summary" data-i18n="table.summary"></th>
-              <th class="col-date" data-i18n="table.date"></th>
-              <th class="col-methods" data-i18n="table.tested"></th>
-              <th class="col-score" data-i18n="table.saturationScore"></th>
-              <th class="col-links" data-i18n="table.artifacts"></th>
-            </tr></thead>
-            <tbody id="latest-cards-grid"></tbody>
-          </table>
-        </div>
-        <div id="latest-empty" class="empty-state" hidden></div>
+        <div id="index-controls"></div>
+        <div id="index-selection" hidden></div>
+        <div id="index-results"></div>
       </section>
     </div>
   </main>
@@ -450,6 +347,6 @@
   <!-- Floating Tooltip for Interactive SVG Charts -->
   <div class="chart-tooltip" id="chart-tooltip" hidden role="tooltip"></div>
 
-  <script type="module" src="./app.js?v=search-5"></script>
+  <script type="module" src="./app.js?v=views-7"></script>
 </body>
 </html>

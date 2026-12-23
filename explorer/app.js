@@ -201,7 +201,7 @@ const I18N = {
       allScored: 'All with Model Scores',
       allModels: 'All Models',
       openWeights: 'Open-Weights Only',
-      filterRows: 'Filter rows...',
+      filterRows: 'Search benchmarks…',
       caveat: 'Compare models within a row. Select a score for the method and source.',
       heatLow: 'Lower',
       heatHigh: 'Higher (%)',
@@ -284,7 +284,7 @@ const I18N = {
       w30d: '30 Days',
       w90d: '90 Days',
       w6m: '6 Months',
-      wAll: 'All',
+      wAll: 'All dates',
       momentumTitle: 'Monthly releases',
       momentumSub: (count, peakMonth, peakCount) =>
         peakMonth
@@ -485,7 +485,7 @@ const I18N = {
       allScored: '全部含模型成绩',
       allModels: '全部模型组',
       openWeights: '仅开源权重',
-      filterRows: '筛选基准行…',
+      filterRows: '搜索基准名称…',
       caveat: '同一行比较模型。点击分数查看方法和出处。',
       heatLow: '较低',
       heatHigh: '较高 (%)',
@@ -642,28 +642,8 @@ const state = {
     sort: 'sat-asc',
   },
 
-  matrix: {
-    domain: 'all',
-    scope: 'flagship', // 'flagship' | 'all'
-    weights: 'all', // 'all' | 'open'
-    search: '',
-    modelSearch: '',
-    modelOpenOnly: false,
-  },
-
-  viz: {
-    mode: 'method', // 'benchmark' | 'method'
-    search: '',
-    domain: 'all',
-    selectedBenchmarkId: null,
-    selectedMethodId: null,
-  },
-
-  latest: {
-    window: '6m', // '30d' | '90d' | '6m' | 'all'
-    domain: 'all',
-    selectedMonth: null,
-  },
+  matrix: { scope: 'all', weights: 'all', search: '' },
+  latest: { window: 'all', selectedMonth: null },
 
   inspectorId: null,
   cellModalData: null,
@@ -1099,16 +1079,7 @@ async function loadAllData() {
 
   state.asOfDate = evalSummary?.generated_from_scan || (maxDate.length === 10 ? maxDate : '2026-11-17');
 
-  // Default visualizer selection
-  const scoredBms = getVisualizerBenchmarks();
-  if (scoredBms.length > 0) {
-    state.viz.selectedBenchmarkId = scoredBms[0].id;
-  }
-  const methods = getVisualizerMethods();
-  if (methods.length > 0) {
-    state.viz.selectedMethodId = methods[0].id;
-  }
-
+  buildDirectories();
   return true;
 }
 
@@ -1162,6 +1133,7 @@ function setLang(lang, updateUrl = true) {
 
   if (state.benchmarks.length > 0) {
     renderAll();
+    updateComparison();
     if (state.inspectorId) renderInspector(state.inspectorId);
     if (state.cellModalData) renderCellModal(state.cellModalData);
   }
@@ -1209,39 +1181,83 @@ function readFilters(params) {
   showFilters(false);
 }
 
+// Only the active view's controls belong in the address. Inactive views keep
+// their own searches in memory; domain is the one shared filter.
+function pushView() {
+  history.pushState(null, '', location.href);
+}
 function syncUrlParams() {
-  try {
-    const url = new URL(window.location.href);
-    url.searchParams.set('lang', state.lang);
-    url.searchParams.set('tab', state.activeTab);
-    if (state.inspectorId) {
-      url.searchParams.set('benchmark', state.inspectorId);
-    } else {
-      url.searchParams.delete('benchmark');
+  const url = new URL(location.href);
+  const params = url.searchParams;
+  url.hash='';
+  for(const k of [...Object.keys(queryOptions),...quickOptions,'q','window','month','scope','weights','on','item','scores','shared','benchmark']) params.delete(k);
+  params.set('lang',state.lang);
+  params.set('tab',state.activeTab);
+  if(state.inspectorId) params.set('benchmark',state.inspectorId);
+  if(state.overview.domain!=='all') params.set('domain',state.overview.domain);
+  if(state.activeTab==='overview') {
+    for(const k of Object.keys(queryOptions)) if(state.overview[k]!==defaults[k]) params.set(k,state.overview[k]);
+    for(const k of quickOptions) if(state.overview[k]) params.set(k,'1');
+    if(state.overview.search) params.set('q',state.overview.search);
+    if(state.latest.window!=='all') params.set('window',state.latest.window);
+    if(state.latest.selectedMonth) params.set('month',state.latest.selectedMonth);
+  } else if(state.activeTab==='matrix') {
+    if(state.matrix.search) params.set('q',state.matrix.search);
+    if(state.matrix.scope==='flagship') params.set('scope','flagship');
+    if(state.matrix.weights==='open') params.set('weights','open');
+  } else {
+    const dir=currentDirectory();
+    if(dir) {
+      if(dir.search && !dir.scores) params.set('q',dir.search);
+      if(dir.open && !dir.scores) params.set('weights','open');
+      if(scopeId) params.set('on',scopeId);
+      for(const id of dir.ids) params.append('item',id);
+      if(dir.scores) params.set('scores','1');
+      if(dir.scores && dir.shared) params.set('shared','1');
     }
-    for (const key of Object.keys(queryOptions)) {
-      const value = state.overview[key];
-      if (value === defaults[key]) url.searchParams.delete(key);
-      else url.searchParams.set(key, value);
-    }
-    for (const key of quickOptions) {
-      if (state.overview[key]) url.searchParams.set(key, '1');
-      else url.searchParams.delete(key);
-    }
-    if (state.overview.search) url.searchParams.set('q', state.overview.search);
-    else url.searchParams.delete('q');
-    if (location.href !== url.href) window.history.replaceState(history.state, '', url);
-  } catch {
-    // ignore
   }
+  if(url.href!==location.href) history.replaceState(history.state,'',url);
+}
+
+function restoreView() {
+  const p=new URLSearchParams(location.search);
+  let tab=p.get('tab') || location.hash.slice(1) || 'overview';
+  if(tab==='visualizer') tab='methods';
+  if(tab==='latest') {
+    tab='overview';
+    p.set('sort','date-desc');
+    if(!p.has('window')) p.set('window','6m');
+  }
+  if(!['overview','models','methods','matrix'].includes(tab)) tab='overview';
+  state.overview.domain=AREAS.includes(p.get('domain'))?p.get('domain'):'all';
+  if(tab==='overview') {
+    readFilters(p);
+    state.latest.window=['30d','90d','6m'].includes(p.get('window'))?p.get('window'):'all';
+    state.latest.selectedMonth=/^\d{4}-\d{2}$/.test(p.get('month'))?p.get('month'):null;
+  } else if(tab==='matrix') {
+    state.matrix.search=p.get('q') || '';
+    state.matrix.weights=p.get('weights')==='open'?'open':'all';
+    state.matrix.scope=p.get('scope')==='flagship'?'flagship':'all';
+  } else {
+    const dir=directories[tab];
+    scopeId=state.byId.has(p.get('on')) && activeDomain(p.get('on')) ? p.get('on') : '';
+    dir.ids=[...new Set(p.getAll('item'))].filter(id=>dir.records.has(id));
+    dir.search=p.get('q') || '';
+    dir.open=tab==='models' && p.get('weights')==='open';
+    dir.scores=dir.ids.length>0 && p.get('scores')==='1';
+    dir.shared=dir.scores && dir.ids.length>1 && p.get('shared')==='1';
+  }
+  const id=p.get('benchmark');
+  if(state.inspectorId) closeInspector(true,false);
+  if(state.cellModalData) closeCellModal();
+  setActiveTab(tab,false);
+  if(state.byId.has(id)) openInspector(id,false);
 }
 
 /* ==========================================================================
    KPI Telemetry Strip & Tab Counters
    ========================================================================== */
 function renderTelemetry() {
-  const totals = state.evalSummary?.totals || {};
-  const withResults = totals.benchmarks_with_results ?? state.benchmarks.filter((b) => b.hasResults).length;
   const stamp = document.getElementById('scan-date');
   if (stamp) stamp.textContent = t('kpi.scanDate') + ' · ' + state.asOfDate;
 
@@ -1251,22 +1267,18 @@ function renderTelemetry() {
     if (el) el.textContent = String(val);
   };
   setTabCount('tab-count-overview', state.benchmarks.length);
-  const scoredWithGroups = state.benchmarks.filter(
-    (b) => b.eval?.sota_by_group && Object.keys(b.eval.sota_by_group).length > 0
-  ).length;
-  setTabCount('tab-count-matrix', scoredWithGroups);
-  setTabCount('tab-count-visualizer', withResults);
-  const win6m = calendarWindow(state.asOfDate, 6);
-  const recentCount = state.benchmarks.filter((b) => inReleaseWindow(b, win6m)).length;
-  setTabCount('tab-count-latest', recentCount);
+  setTabCount('tab-count-models', directories.models?.records.size || 0);
+  setTabCount('tab-count-methods', directories.methods?.records.size || 0);
 }
 
 /* ==========================================================================
    TAB 1: Master Overview
    ========================================================================== */
-function matchesOverviewFilters(bm, { ignoreSaturation = false, ignoreDomain = false } = {}) {
+function matchesOverviewFilters(bm, { ignoreSaturation = false, ignoreDomain = false, ignoreMonth = false } = {}) {
   const f = state.overview;
   const q = f.search.trim().toLowerCase();
+  if (!inReleaseWindow(bm, getLatestWindow())) return false;
+  if (!ignoreMonth && state.latest.selectedMonth && monthKeyFromDate(bm.release.date)!==state.latest.selectedMonth) return false;
   if (!ignoreDomain && f.domain !== 'all' && bm.area !== f.domain) return false;
   if (!ignoreSaturation && f.saturation !== 'all' && bm.saturationTier !== f.saturation) return false;
   if (f.stage !== 'all' && bm.evolution_role !== f.stage) return false;
@@ -1439,7 +1451,7 @@ function pickAttributes(bm) {
 function updateComparison() {
   const btn = document.getElementById('compare-open');
   btn.hidden = picked.size === 0;
-  btn.textContent = (state.lang === 'zh' ? '对比' : 'Compare') + ' (' + picked.size + ')';
+  btn.textContent = cn('基准对比','Compare benchmarks') + ' (' + picked.size + ')';
   const inspector = document.getElementById('inspector-pick');
   const bm = state.byId.get(inspector.dataset.pick);
   if (bm) setPickButton(inspector, bm);
@@ -1509,6 +1521,7 @@ function renderComparison() {
 }
 
 function renderOverviewTable() {
+  renderTimeline();
   syncUrlParams();
   updateComparison();
   const extra = document.querySelector('#expand-filters span');
@@ -1530,7 +1543,7 @@ function renderOverviewTable() {
     countEl.hidden = rows.length === state.benchmarks.length;
   }
 
-  const hasAnyFilter =
+  const hasAnyFilter = state.latest.window!=='all' || !!state.latest.selectedMonth ||
     Boolean(state.overview.search.trim()) ||
     state.overview.domain !== 'all' ||
     state.overview.saturation !== 'all' ||
@@ -1623,16 +1636,16 @@ function benchmarkRows(rows) {
    TAB 2: Model x Benchmark SOTA Matrix + Model Coverage Leaderboard
    ========================================================================== */
 function renderMatrixView() {
+  document.getElementById('matrix-search').value=state.matrix.search;
+  document.getElementById('back-models').textContent=cn('← 单个模型','← Individual models');
+  document.getElementById('matrix-heading').textContent=cn('模型组矩阵','Group matrix');
+  syncUrlParams();
   // Domain pills
   const domainEl = document.getElementById('matrix-domain-pills');
   if (domainEl) {
-    filterSelect('domain-select', 'domain', {
-      all: state.lang === 'zh' ? '全部领域' : 'All domains',
-      ...Object.fromEntries(AREAS.map(a => [a, domainLabel(a, true)])),
-    });
     domainEl.innerHTML = ['all', ...AREAS]
       .map((d) => {
-        const active = state.matrix.domain === d ? ' is-active' : '';
+        const active = state.overview.domain === d ? ' is-active' : '';
         const label = d === 'all' ? t('common.all') : domainLabel(d, true);
         return `<button type="button" class="pill-btn domain-${d}${active}" data-matrix-domain="${d}">${escHtml(label)}</button>`;
       })
@@ -1648,20 +1661,24 @@ function renderMatrixView() {
   });
 
   // Visible columns (matrix_groups)
-  const cols = state.matrixGroups.filter((g) => (state.matrix.weights === 'open' ? Boolean(g.open_weights) : true));
+  const groups = state.matrixGroups.filter((g) => (state.matrix.weights === 'open' ? Boolean(g.open_weights) : true));
 
   // Candidate rows
   const q = state.matrix.search.trim().toLowerCase();
+  const exact = q && state.benchmarks.find(b=>[b.id,b.name.toLowerCase()].includes(q));
   const rows = state.benchmarks.filter((bm) => {
-    if (state.matrix.domain !== 'all' && bm.area !== state.matrix.domain) return false;
+    if (state.overview.domain !== 'all' && bm.area !== state.overview.domain) return false;
     const sota = bm.eval?.sota_by_group || {};
-    const hasAnyCol = cols.some((g) => sota[g.id] && typeof sota[g.id].score === 'number');
+    const hasAnyCol = groups.some((g) => sota[g.id] && typeof sota[g.id].score === 'number');
     if (!hasAnyCol) return false;
     if (state.matrix.scope === 'flagship' && !bm.isFlagship) return false;
+    if (exact && bm !== exact) return false;
     if (q && !bm.name.toLowerCase().includes(q) && !bm.id.toLowerCase().includes(q)) return false;
     return true;
   });
 
+  // Omit empty groups so a narrow screen starts with actual results.
+  const cols = groups.filter(g => rows.some(b => Number.isFinite(b.eval?.sota_by_group?.[g.id]?.score)));
   // Sort matrix rows by domain then number of populated columns desc then importance desc
   const areaOrder = Object.fromEntries(AREAS.map((a, idx) => [a, idx]));
   rows.sort((a, b) => {
@@ -1789,216 +1806,140 @@ function renderMatrixView() {
       .join('');
   }
 
-  renderModelLeaderboard();
 }
 
-function renderModelLeaderboard() {
-  const models = Array.isArray(state.evalSummary?.models) ? state.evalSummary.models : [];
-  const q = state.matrix.modelSearch.trim().toLowerCase();
-  const openOnly = state.matrix.modelOpenOnly;
-
-  const openToggle = document.getElementById('model-lb-open-toggle');
-  if (openToggle) {
-    openToggle.setAttribute('aria-pressed', String(openOnly));
-    openToggle.classList.toggle('is-active', openOnly);
-  }
-
-  const groupMap = new Map(state.matrixGroups.map((g) => [g.id, g.label]));
-
-  const filtered = models
-    .filter((m) => {
-      if (openOnly && !m.open_weights) return false;
-      if (q) {
-        const hay = `${m.display || ''} ${m.id || ''} ${m.family || ''} ${m.matrix_group || ''}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+// The two indexes use the same benchmark keys. Keep coverage separate from
+// primary scores: some models were only evaluated on secondary tracks.
+const directories = {};
+const cn = (zh, en) => state.lang === 'zh' ? zh : en;
+function buildDirectories() {
+  for (const tab of ['models','methods']) {
+    const models = tab === 'models';
+    const records = new Map();
+    for (const item of state.evalSummary?.[tab] || []) {
+      const results = new Map();
+      for (const entry of item.benchmarks) {
+        const id = models ? entry : entry.benchmark_id;
+        const bm = state.byId.get(id);
+        if (!bm) continue;
+        results.set(id, models ? bm.eval?.sota_by_model?.[item.id] ?? null : entry);
       }
-      return true;
-    })
-    .sort((a, b) => (b.benchmark_count || 0) - (a.benchmark_count || 0) || String(a.display || '').localeCompare(String(b.display || '')));
-
-  const tbody = document.getElementById('model-lb-tbody');
-  const emptyEl = document.getElementById('model-lb-empty');
-  if (!tbody || !emptyEl) return;
-
-  if (filtered.length === 0) {
-    tbody.innerHTML = '';
-    emptyEl.innerHTML = `<strong>${escHtml(t('matrix.modelEmptyTitle'))}</strong>${escHtml(t('matrix.modelEmptyBody'))}`;
-    emptyEl.hidden = false;
+      const name = item.display || item.name || item.id;
+      records.set(item.id, {id:item.id, name, family:item.family, open:item.open_weights, results,
+        search:[name,item.id,item.family].join(' ').toLowerCase()});
+    }
+    directories[tab] = { records, search:'', ids:[], scores:false, shared:false, open:false };
+  }
+}
+const currentDirectory = () => directories[state.activeTab];
+let scopeId = '';
+function activeDomain(id) {
+  return state.overview.domain === 'all' || state.byId.get(id)?.area === state.overview.domain;
+}
+function directoryLink(item) {
+  return `<button type="button" class="index-name" data-results="${escHtml(item.id)}">${escHtml(item.name)}</button>`;
+}
+function benchmarkLink(id) {
+  return `<button type="button" class="index-name" data-open-inspector="${escHtml(id)}">${escHtml(state.byId.get(id).name)}</button>`;
+}
+function scoreContext(entry) {
+  return state.activeTab === 'models' ? entry?.method_name : entry?.model_display;
+}
+function resultCell(item,id) {
+  const entry = item.results.get(id);
+  if (!Number.isFinite(entry?.score)) return '—';
+  const track = state.byId.get(id).eval?.primary_track;
+  const score = escHtml(formatScore(entry.score,entry.unit || track?.unit || ''));
+  const source = safeUrl(entry.source);
+  const context = scoreContext(entry);
+  return `${source ? `<a href="${escHtml(source)}" target="_blank" rel="noopener noreferrer">${score} ↗</a>` : score}
+    ${context ? `<small>${escHtml(context)}</small>` : ''}`;
+}
+function inScope(id) { return activeDomain(id) && (!scopeId || id === scopeId); }
+function renderDirectory() {
+  const tab = state.activeTab;
+  const dir = currentDirectory();
+  dir.lastScope = scopeId;
+  const models = tab === 'models';
+  const target = document.getElementById('directory');
+  const input = document.getElementById('directory-search');
+  input.placeholder = models ? cn('搜索模型或系列，如 GPT-4o','Search models or families, e.g. GPT-4o') : cn('搜索方法，如 Mem0','Search methods, e.g. Mem0');
+  if(models && window.matchMedia('(max-width:520px)').matches) input.placeholder=cn('搜索模型…','Search models…');
+  input.setAttribute('aria-label',input.placeholder);
+  if (input.value !== dir.search) input.value = dir.search;
+  target.querySelector('.index-search').hidden = dir.scores;
+  const controls = document.getElementById('index-controls');
+  const domain = state.overview.domain;
+  const domainButtons = ['all',...AREAS].map(d => `<button type="button" data-area="${d}" aria-pressed="${d===domain}">${escHtml(d==='all'?t('common.all'):domainLabel(d,true))}</button>`).join('');
+  const bmOptions = state.benchmarks.filter(b=>activeDomain(b.id) && b.hasResults)
+    .sort((a,b)=>a.name.localeCompare(b.name))
+    .map(b=>`<option value="${escHtml(b.id)}" ${scopeId===b.id?'selected':''}>${escHtml(b.name)}</option>`).join('');
+  controls.innerHTML = `<div class="index-domains">${domainButtons}</div>
+    <div class="scope-tools">
+      <select id="index-benchmark" class="sort-select" aria-label="${t('table.benchmark')}"><option value="">${cn('全部基准','All benchmarks')}</option>${bmOptions}</select>
+      ${models&&!dir.scores?`<label><input type="checkbox" id="index-open" ${dir.open?'checked':''}> ${cn('仅开放权重','Open weights')}</label>`:''}
+      ${domain!=='all'||scopeId||(!dir.scores && (dir.search||dir.open))?`<button data-index-action="reset">${t('common.resetFilters')}</button>`:''}
+    </div>`;
+  document.getElementById('group-switch').hidden = !models || dir.scores;
+  document.getElementById('group-switch').textContent = cn('模型组矩阵','Group matrix');
+  const selected = dir.ids.map(id=>dir.records.get(id)).filter(Boolean);
+  const tools = document.getElementById('index-selection');
+  tools.hidden = !selected.length;
+  tools.classList.toggle('picking',!dir.scores);
+  tools.innerHTML = `${dir.scores?`<button data-index-action="list">← ${models?cn('模型列表','Models'):cn('方法列表','Methods')}</button>`:''}
+    ${selected.map(m=>`<button class="chosen" data-select-item="${escHtml(m.id)}" aria-label="${escHtml(cn('移除 ','Remove ')+m.name)}">${escHtml(m.name)} ×</button>`).join('')}
+    ${dir.scores?`<button data-index-action="add">+ ${cn('添加对比','Add to compare')}</button>`:`<button class="index-go" data-index-action="scores">${selected.length>1?cn('对比','Compare'):cn('查看成绩','View scores')} →</button>`}`;
+  const results = document.getElementById('index-results');
+  const empty = cn('当前条件下没有记录，请更换基准或清除筛选。','No records. Change the benchmark or reset the filters.');
+  if (dir.scores && selected.length) {
+    const ids = [...new Set(selected.flatMap(item=>[...item.results.keys()]))].filter(inScope);
+    const shared = id=>selected.every(m=>Number.isFinite(m.results.get(id)?.score));
+    const common = ids.filter(shared);
+    const shown = (selected.length>1 && dir.shared ? common : ids).sort((a,b)=>Number(shared(b))-Number(shared(a)) || state.byId.get(a).name.localeCompare(state.byId.get(b).name));
+    results.innerHTML = `<div class="index-meta"><span>${cn('主指标最佳记录 · 点击分数查看来源','Best primary scores · Select a score for its source')}</span>
+      ${selected.length>1?`<label><input type="checkbox" id="index-common" ${dir.shared?'checked':''}> ${cn('只看共同成绩','Shared only')} (${common.length})</label>`:''}</div>
+      ${shown.length ? `<div class="index-scroll"><table class="scores-grid" style="--n:${selected.length}"><thead><tr>
+        <th>${t('table.benchmark')}</th>${selected.map(m=>`<th>${escHtml(m.name)}</th>`).join('')}</tr></thead>
+        <tbody>${shown.map(id=>{
+          const bm=state.byId.get(id),track=bm.eval?.primary_track;
+          return `<tr><td>${benchmarkLink(id)}<small>${escHtml(track?.metric_label || '')} ${track?.direction==='lower'?'↓':track?.direction==='higher'?'↑':''}</small></td>
+            ${selected.map(m=>`<td>${resultCell(m,id)}</td>`).join('')}</tr>`;
+        }).join('')}</tbody></table></div>
+        <p class="index-note">${cn('— 表示未收录该主指标成绩。不同方法和底座模型可能影响结果。','— No primary score recorded. Methods and base models may differ.')}</p>`:`<p class="empty-state">${ids.length?cn('没有共同成绩，取消勾选可查看全部。','No shared scores. Uncheck Shared only to see all.'):empty}</p>`}`;
+    syncUrlParams();
     return;
   }
-
-  emptyEl.hidden = true;
-
-
-  tbody.innerHTML = filtered
-    .map((m, idx) => {
-      const cov = m.benchmark_count || 0;
-
-      const groupLbl = groupMap.get(m.matrix_group) || m.matrix_group || '—';
-      const bmIds = Array.isArray(m.benchmarks) ? m.benchmarks : [];
-      const chips = bmIds
-        .map((id) => {
-          const bm = state.byId.get(id);
-          return `<button type="button" class="bm-mini-chip" data-open-inspector="${escHtml(id)}">${escHtml(bm ? bm.name : id)}</button>`;
-        })
-        .join('');
-      return `
-        <tr>
-          <td class="col-rank num-cell">${idx + 1}</td>
-          <td>
-            <strong>${escHtml(m.display || m.id)}</strong>
-            ${m.open_weights ? ` <span class="open-badge">${escHtml(t('common.openWeights'))}</span>` : ''}
-          </td>
-          <td>
-            <span class="family-pill">
-              <span class="family-dot" style="background:${familyColor(m.family)}"></span>
-              ${escHtml(m.family || 'Other')}
-            </span>
-          </td>
-          <td><span class="num-cell">${escHtml(groupLbl)}</span></td>
-          <td>
-            <details class="model-coverage">
-              <summary aria-label="${escHtml(t('common.benchmarksCount', cov))}">${cov}</summary>
-              <div class="bm-link-chips">${chips}</div>
-            </details>
-          </td>
-        </tr>
-      `;
-    })
-    .join('');
-}
-
-/* ==========================================================================
-   TAB 3: Paper / Method Adoption & Score Visualizer
-   ========================================================================== */
-function getVisualizerBenchmarks() {
-  const q = state.viz.search.trim().toLowerCase();
-  return state.benchmarks
-    .filter((bm) => {
-      if (!bm.hasResults) return false;
-      if (state.viz.domain !== 'all' && bm.area !== state.viz.domain) return false;
-      if (q && !bm.searchBlob.includes(q)) return false;
-      return true;
-    })
-    .sort((a, b) => (b.methodCount || 0) - (a.methodCount || 0) || (b.eval?.entry_count || 0) - (a.eval?.entry_count || 0) || a.name.localeCompare(b.name));
-}
-
-function getVisualizerMethods() {
-  const raw = Array.isArray(state.evalSummary?.methods) ? state.evalSummary.methods : [];
-  const q = state.viz.search.trim().toLowerCase();
-  return raw
-    .filter((m) => {
-      if (state.viz.domain !== 'all') {
-        const hasDomain = (m.benchmarks || []).some((entry) => state.byId.get(entry.benchmark_id)?.area === state.viz.domain);
-        if (!hasDomain) return false;
-      }
-      if (q) {
-        const hay = `${m.name || ''} ${m.id || ''} ${(m.benchmarks || []).map((x) => x.benchmark_id).join(' ')}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    })
-    .sort((a, b) => (b.benchmark_count || 0) - (a.benchmark_count || 0) || String(a.name || '').localeCompare(String(b.name || '')));
-}
-
-function renderVisualizerView() {
-  // Mode segmented control
-  document.querySelectorAll('#viz-mode-seg .seg-btn').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.mode === state.viz.mode);
-  });
-
-  // Domain pills
-  const domainEl = document.getElementById('viz-domain-pills');
-  if (domainEl) {
-    filterSelect('domain-select', 'domain', {
-      all: state.lang === 'zh' ? '全部领域' : 'All domains',
-      ...Object.fromEntries(AREAS.map(a => [a, domainLabel(a, true)])),
-    });
-    domainEl.innerHTML = ['all', ...AREAS]
-      .map((d) => {
-        const active = state.viz.domain === d ? ' is-active' : '';
-        const label = d === 'all' ? t('common.all') : domainLabel(d, true);
-        return `<button type="button" class="pill-btn domain-${d}${active}" data-viz-domain="${d}">${escHtml(label)}</button>`;
-      })
-      .join('');
+  const query=dir.search.trim().toLowerCase();
+  const tokens=query.split(/\s+/);
+  const scoped=state.byId.get(scopeId);
+  const metric=scoped?.eval?.primary_track;
+  const lower=metric?.direction==='lower';
+  const rows=[];
+  for (const m of dir.records.values()) {
+    if (dir.open && !m.open) continue;
+    if (query && !tokens.every(token=>m.search.includes(token))) continue;
+    const ids=[...m.results.keys()].filter(inScope);
+    const score=m.results.get(scopeId)?.score;
+    const rank=scoped ? (Number.isFinite(score) ? (lower ? -score : score) : -Infinity) : ids.length;
+    if (ids.length) rows.push({m,ids,rank,exact:query===m.name.toLowerCase()||query===m.id});
   }
-
-  const listEl = document.getElementById('viz-list');
-  const metaEl = document.getElementById('viz-list-meta');
-  const canvasEl = document.getElementById('viz-canvas');
-  if (!listEl || !metaEl || !canvasEl) return;
-
-  if (state.viz.mode === 'benchmark') {
-    const items = getVisualizerBenchmarks();
-    metaEl.textContent = t('viz.rankedByEntries', items.length);
-
-    if (items.length > 0 && !items.some((b) => b.id === state.viz.selectedBenchmarkId)) {
-      state.viz.selectedBenchmarkId = items[0].id;
-    }
-
-    listEl.innerHTML = items
-      .map((bm) => {
-        const selected = bm.id === state.viz.selectedBenchmarkId ? ' is-selected' : '';
-        const best = bm.eval?.best_recorded;
-        const unit = bm.eval?.primary_track?.unit || '%';
-        const sub = best && typeof best.score === 'number' ? formatScore(best.score, unit) : '—';
-        return `
-          <button type="button" class="selector-item${selected}" role="option" aria-selected="${bm.id === state.viz.selectedBenchmarkId}" data-viz-select-bm="${escHtml(bm.id)}">
-            <div class="selector-item-main">
-              <span class="domain-dot ${bm.area}"></span>
-              <div>
-                <div class="selector-item-name">${escHtml(bm.name)}</div>
-                <div class="selector-item-sub">${escHtml(domainLabel(bm.area, true))} · ${escHtml(sub)}</div>
-              </div>
-            </div>
-            <span class="selector-badge">${bm.eval?.entry_count ?? bm.methodCount}</span>
-          </button>
-        `;
-      })
-      .join('');
-
-    const current = items.find(b => b.id === state.viz.selectedBenchmarkId);
-    if (current) {
-      renderBenchmarkCanvas(canvasEl, current);
-    } else {
-      canvasEl.innerHTML = `<div class="canvas-card empty-state"><strong>${escHtml(t('viz.selectPromptTitle'))}</strong>${escHtml(t('viz.selectPromptBody'))}</div>`;
-    }
-  } else {
-    const methods = getVisualizerMethods();
-    metaEl.textContent = t('viz.rankedByAdoption', methods.length);
-
-    if (methods.length > 0 && !methods.some((m) => m.id === state.viz.selectedMethodId)) {
-      state.viz.selectedMethodId = methods[0].id;
-    }
-
-    listEl.innerHTML = methods
-      .map((m) => {
-        const selected = m.id === state.viz.selectedMethodId ? ' is-selected' : '';
-        const bmPreview = (m.benchmarks || [])
-          .slice(0, 2)
-          .map((x) => state.byId.get(x.benchmark_id)?.name || x.benchmark_id)
-          .join(', ');
-        return `
-          <button type="button" class="selector-item${selected}" role="option" aria-selected="${m.id === state.viz.selectedMethodId}" data-viz-select-method="${escHtml(m.id)}">
-            <div class="selector-item-main">
-              <div>
-                <div class="selector-item-name">${escHtml(m.name || m.id)}</div>
-                <div class="selector-item-sub">${escHtml(bmPreview)}</div>
-              </div>
-            </div>
-            <span class="selector-badge">${m.benchmark_count || 0}</span>
-          </button>
-        `;
-      })
-      .join('');
-
-    const currentMethod = methods.find((m) => m.id === state.viz.selectedMethodId);
-    if (currentMethod) {
-      renderMethodCanvas(canvasEl, currentMethod);
-    } else {
-      canvasEl.innerHTML = `<div class="canvas-card empty-state"><strong>${escHtml(t('viz.selectPromptTitle'))}</strong>${escHtml(t('viz.selectPromptBody'))}</div>`;
-    }
-  }
+  rows.sort((a,b)=>Number(b.exact)-Number(a.exact) || b.rank-a.rank || a.m.name.localeCompare(b.m.name));
+  const head=models?cn('模型','Model'):cn('方法','Method');
+  const description=scoped?`<div class="index-meta"><span>${benchmarkLink(scopeId)} · ${escHtml(metric?.metric_label || t('filters.saturation'))} ${lower?'↓':'↑'}</span>
+    ${rows.some(r=>r.rank===-Infinity)?`<span>${cn('— 未收录主指标成绩','— No primary score recorded')}</span>`:''}</div>`:'';
+  results.innerHTML = description + (rows.length ? `<div class="index-scroll"><table class="index-table${scoped?' scoped':''}"><thead><tr>
+      <th>${head} <span>(${formatNum(rows.length)})</span></th>
+      <th class="examples">${scoped?(models?cn('方法','Method'):cn('底座模型','Base model')):cn('评测基准示例','Example benchmarks')}</th>
+      <th>${scoped?cn('原始成绩','Score'):cn('基准数','Benchmarks')}</th></tr></thead>
+      <tbody>${rows.map(({m,ids})=>{
+        const on=dir.ids.includes(m.id);
+        const label=escHtml((on?cn('移出对比','Remove from comparison'):cn('加入对比','Compare'))+' · '+m.name);
+        return `<tr><td><div class="item-head"><button class="pick" type="button" data-select-item="${escHtml(m.id)}" aria-label="${label}" title="${label}" aria-pressed="${on}"></button>
+          <div>${directoryLink(m)}${models?`<small>${escHtml(m.family || '')}${m.open?' · '+cn('开放权重','Open weights'):''}</small>`:''}</div></div></td>
+          <td class="examples">${scoped?escHtml(scoreContext(m.results.get(scopeId)) || '—'):ids.slice(0,3).map(benchmarkLink).join(' · ')}</td>
+          <td>${scoped?resultCell(m,scopeId):`<button data-results="${escHtml(m.id)}">${ids.length} ›</button>`}</td></tr>`;
+      }).join('')}</tbody></table></div>` : `<p class="empty-state">${empty}</p>`);
+  syncUrlParams();
 }
 
 function renderScoreBarChartSvg(bm, compact = false) {
@@ -2151,216 +2092,6 @@ function renderScoreBarChartSvg(bm, compact = false) {
   `;
 }
 
-function renderBenchmarkCanvas(container, bm) {
-  const ev = bm.eval;
-  const track = ev?.primary_track;
-  const entries = Array.isArray(track?.entries) ? [...track.entries] : [];
-  const direction = track?.direction || 'higher';
-  entries.sort((a, b) => (direction === 'lower' ? (a.score ?? Infinity) - (b.score ?? Infinity) : (b.score ?? -Infinity) - (a.score ?? -Infinity)));
-
-  const trackLabel = track?.label?.[state.lang] || track?.label?.en || track?.track_id || '—';
-  const unit = track?.unit || '%';
-
-  const tableRows = entries
-    .map((e, idx) => {
-      const src = safeUrl(e.source);
-
-      return `
-        <tr>
-          <td class="col-rank num-cell">${idx + 1}</td>
-          <td><strong>${escHtml(e.method_name || e.id || '—')}</strong><small class="mobile-model">${escHtml(e.model_display || '')}</small></td>
-          <td>
-            ${escHtml(e.model_display || '—')}
-            ${e.open_weights ? ` <span class="open-badge">${escHtml(t('common.openWeights'))}</span>` : ''}
-          </td>
-          <td class="num-cell"><strong>${escHtml(formatScore(e.score, unit))}</strong></td>
-          <td class="num-cell">${escHtml(e.date || '—')}</td>
-
-          <td>
-            ${src ? `<a class="art-chip" href="${escHtml(src)}" target="_blank" rel="noopener noreferrer">${escHtml(t('common.source'))} ↗</a>` : '—'}
-          </td>
-        </tr>
-      `;
-    })
-    .join('');
-
-  container.innerHTML = `
-    <div class="canvas-card">
-      <div class="canvas-head">
-        <div>
-          <h2 class="canvas-title">${escHtml(bm.name)}</h2>
-          <p class="section-sub">${escHtml(state.lang === 'zh' ? bm.zhSummary || bm.summary : bm.summary)}</p>
-        </div>
-        <div class="canvas-actions">
-          <button type="button" class="btn-ghost btn-sm" data-open-inspector="${escHtml(bm.id)}">${escHtml(t('viz.inspectBtn'))}</button>
-          <a class="btn-ghost btn-sm" href="${escHtml(rawResultPath(bm.id))}" target="_blank" rel="noopener noreferrer">${escHtml(t('viz.rawJsonBtn'))} ↗</a>
-        </div>
-      </div>
-
-      ${track ? `<div class="metric-line">${escHtml(track.metric_label || trackLabel)} · ${escHtml(t(direction === 'lower' ? 'common.lowerBetter' : 'common.higherBetter'))}</div>` : ''}
-      <details class="score-chart"><summary>${state.lang === 'zh' ? '成绩图表' : 'Score chart'}</summary>
-        ${renderScoreBarChartSvg(bm, false)}
-      </details>
-    </div>
-
-    <div class="table-card">
-      <div class="matrix-header-bar">
-        <h3 class="section-title">${escHtml(t('viz.allEntriesTitle'))}</h3>
-        <span class="result-counter">${escHtml(t('common.entriesCount', entries.length))}</span>
-      </div>
-      <div class="table-scroll">
-        <table class="data-table by-benchmark">
-          <thead>
-            <tr>
-              <th class="col-rank">${escHtml(t('viz.colRank'))}</th>
-              <th>${escHtml(t('viz.colMethod'))}</th>
-              <th>${escHtml(t('viz.colModel'))}</th>
-
-              <th>${escHtml(t('viz.colScore'))}</th>
-              <th>${escHtml(t('viz.colDate'))}</th>
-
-              <th>${escHtml(t('viz.colSource'))}</th>
-            </tr>
-          </thead>
-          <tbody>${tableRows}</tbody>
-        </table>
-      </div>
-    </div>
-  `;
-}
-
-function renderMethodChartSvg(method) {
-  const rows = Array.isArray(method.benchmarks) ? method.benchmarks : [];
-  if (rows.length === 0) return '';
-
-  const width = 820;
-  const labelW = 240;
-  const rightPad = 120;
-  const plotW = width - labelW - rightPad;
-  const topPad = 14;
-  const rowH = 34;
-  const height = topPad + rows.length * rowH + 16;
-
-  const domainFill = (area) => AREA_COLOR_VAR[area] || 'var(--memory)';
-
-  const bars = rows
-    .map((item, idx) => {
-      const bm = state.byId.get(item.benchmark_id);
-      const area = bm?.area || 'agent-memory';
-      const name = bm?.name || item.benchmark_id;
-      const track = bm?.eval?.primary_track;
-      const pct = getNormalizedPct({ score: item.score }, track);
-      const barW = pct != null ? Math.max(6, (pct / 100) * plotW) : Math.max(16, plotW * 0.35);
-      const y = topPad + idx * rowH;
-      const scoreStr = formatScore(item.score, item.unit || track?.unit || '');
-      const src = safeUrl(item.source);
-      const trunc = name.length > 30 ? `${name.slice(0, 29)}…` : name;
-
-      const tipPayload = JSON.stringify({
-        title: name,
-        model: item.model_display || '—',
-        family: domainLabel(area),
-        score: scoreStr,
-        date: '',
-        kind: '',
-        hasSource: Boolean(src),
-      });
-
-      return `
-        <g class="svg-bar-row" data-bar-url="${escHtml(src)}" data-bar-bm="${escHtml(item.benchmark_id)}" data-tooltip="${escHtml(tipPayload)}" tabindex="0" role="button">
-          <rect class="bar-bg-hover" x="0" y="${y}" width="${width}" height="${rowH}" rx="5" />
-          <text x="${labelW - 10}" y="${y + rowH / 2 + 4}" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="11.5" font-weight="600" text-anchor="end">${escHtml(trunc)}</text>
-          <rect class="bar-rect" x="${labelW}" y="${y + 7}" width="${barW.toFixed(1)}" height="${rowH - 14}" rx="4" fill="${domainFill(area)}" fill-opacity="${pct != null ? '0.88' : '0.45'}" />
-          <text x="${(labelW + barW + 8).toFixed(1)}" y="${y + rowH / 2 + 4}" fill="var(--text)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">${escHtml(scoreStr)}</text>
-        </g>
-      `;
-    })
-    .join('');
-
-  return `
-    <div class="svg-chart-wrap" style="margin-top:12px;">
-      <svg class="svg-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escHtml(method.name)} cross-benchmark evaluations">
-        <line x1="${labelW}" y1="${topPad}" x2="${labelW}" y2="${height - 12}" stroke="var(--border)" stroke-width="1" />
-        ${bars}
-      </svg>
-    </div>
-  `;
-}
-
-function renderMethodCanvas(container, method) {
-  const evals = Array.isArray(method.benchmarks) ? method.benchmarks : [];
-  const rowsHtml = evals
-    .map((item) => {
-      const bm = state.byId.get(item.benchmark_id);
-      const area = bm?.area || 'agent-memory';
-      const src = safeUrl(item.source);
-      const unit = item.unit || bm?.eval?.primary_track?.unit || '';
-      return `
-        <tr>
-          <td>
-            <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(item.benchmark_id)}">${escHtml(bm ? bm.name : item.benchmark_id)}</button><small class="mobile-model">${escHtml(item.model_display || '')}</small>
-          </td>
-          <td><span class="domain-badge ${area}"><span class="domain-dot ${area}"></span>${escHtml(domainLabel(area, true))}</span></td>
-          <td class="num-cell"><strong>${escHtml(formatScore(item.score, unit))}</strong></td>
-          <td>${escHtml(item.model_display || '—')}</td>
-          <td>
-            <div class="artifact-chips">
-              ${src ? `<a class="art-chip" href="${escHtml(src)}" target="_blank" rel="noopener noreferrer">${escHtml(t('common.source'))} ↗</a>` : ''}
-              ${bm?.hasResults ? `<button type="button" class="art-chip" data-jump-viz-bm="${escHtml(item.benchmark_id)}">${escHtml(t('viz.byBenchmark'))}</button>` : ''}
-            </div>
-          </td>
-        </tr>
-      `;
-    })
-    .join('');
-
-  container.innerHTML = `
-    <div class="canvas-card">
-      <div class="canvas-head">
-        <div>
-
-          <h2 class="canvas-title">${escHtml(method.name || method.id)}</h2>
-          <p class="section-sub">${escHtml(t('viz.methodAcross', method.benchmark_count || evals.length))}</p>
-        </div>
-      </div>
-      <details class="score-chart"><summary>${state.lang === 'zh' ? '成绩图表' : 'Score chart'}</summary>
-      <div class="caveat-strip" style="margin-top:12px;">
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.35" />
-          <path d="M8 5v3.5M8 11h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-        </svg>
-        <span>${escHtml(t('viz.methodChartNote'))}</span>
-      </div>
-      ${renderMethodChartSvg(method)}
-      </details>
-    </div>
-
-    <div class="table-card">
-      <div class="matrix-header-bar">
-        <h3 class="section-title">${escHtml(t('viz.methodTableTitle'))}</h3>
-        <span class="result-counter">${escHtml(t('common.benchmarksCount', evals.length))}</span>
-      </div>
-      <div class="table-scroll">
-        <table class="data-table by-method">
-          <thead>
-            <tr>
-              <th>${escHtml(t('viz.colBenchmark'))}</th>
-              <th>${escHtml(t('viz.colDomain'))}</th>
-              <th>${escHtml(t('viz.colScore'))}</th>
-              <th>${escHtml(t('viz.colModel'))}</th>
-              <th>${escHtml(t('viz.colSource'))}</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-      </div>
-    </div>
-  `;
-}
-
-/* ==========================================================================
-   TAB 4: Latest Benchmarks Radar
-   ========================================================================== */
 function getLatestWindow() {
   if (state.latest.window === '30d') return dayWindow(state.asOfDate, 30);
   if (state.latest.window === '90d') return dayWindow(state.asOfDate, 90);
@@ -2368,34 +2099,14 @@ function getLatestWindow() {
   return null;
 }
 
-function renderLatestView() {
-  // Sync window segmented control
-  document.querySelectorAll('#latest-window-seg .seg-btn').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.window === state.latest.window);
-  });
-
-  // Domain pills
-  const domainEl = document.getElementById('latest-domain-pills');
-  if (domainEl) {
-    filterSelect('domain-select', 'domain', {
-      all: state.lang === 'zh' ? '全部领域' : 'All domains',
-      ...Object.fromEntries(AREAS.map(a => [a, domainLabel(a, true)])),
-    });
-    domainEl.innerHTML = ['all', ...AREAS]
-      .map((d) => {
-        const active = state.latest.domain === d ? ' is-active' : '';
-        const label = d === 'all' ? t('common.all') : domainLabel(d, true);
-        return `<button type="button" class="pill-btn domain-${d}${active}" data-latest-domain="${d}">${escHtml(label)}</button>`;
-      })
-      .join('');
-  }
-
-  const win = getLatestWindow();
-  const inWindow = state.benchmarks.filter((bm) => {
-    if (state.latest.domain !== 'all' && bm.area !== state.latest.domain) return false;
-    return inReleaseWindow(bm, win);
-  });
-
+function renderTimeline() {
+  const select=document.getElementById('window-select');
+  select.setAttribute('aria-label',t('latest.window'));
+  select.value=state.latest.window;
+  const win=getLatestWindow();
+  document.querySelector('.window-info').hidden=!win;
+  if(!win) { state.latest.selectedMonth=null; return; }
+  const inWindow=state.benchmarks.filter(bm=>matchesOverviewFilters(bm,{ignoreMonth:true}));
   // Window range caption
   const metaEl = document.getElementById('latest-window-meta');
   if (metaEl) {
@@ -2480,30 +2191,6 @@ function renderLatestView() {
 
   renderMomentumChart(monthsArr, peak?.month || null);
 
-  // Cards grid
-  const visibleCards = state.latest.selectedMonth
-    ? inWindow.filter((bm) => monthKeyFromDate(bm.release.date) === state.latest.selectedMonth)
-    : inWindow;
-
-  const headingEl = document.getElementById('latest-grid-heading');
-  if (headingEl) {
-    headingEl.textContent = t('latest.gridHeading', visibleCards.length, state.latest.selectedMonth);
-  }
-
-  const gridEl = document.getElementById('latest-cards-grid');
-  const emptyEl = document.getElementById('latest-empty');
-  if (!gridEl || !emptyEl) return;
-
-  gridEl.closest('table').hidden = !visibleCards.length;
-  if (visibleCards.length === 0) {
-    gridEl.innerHTML = '';
-    emptyEl.innerHTML = `<strong>${escHtml(t('latest.emptyTitle'))}</strong>${escHtml(t('latest.emptyBody'))}`;
-    emptyEl.hidden = false;
-    return;
-  }
-
-  emptyEl.hidden = true;
-  gridEl.innerHTML = benchmarkRows(visibleCards);
 }
 
 function renderMomentumChart(monthsArr, peakMonth) {
@@ -2606,12 +2293,13 @@ function renderMomentumChart(monthsArr, peakMonth) {
 /* ==========================================================================
    Slide-Over Benchmark Inspector Drawer
    ========================================================================== */
-let returnFocus;
+let returnFocus, openedFrom;
 function openInspector(id, push = true) {
   const bm = state.byId.get(id);
   if (!bm) return;
   if (!state.inspectorId) {
     returnFocus = document.activeElement;
+    openedFrom=push ? location.href : null;
     if (push) history.pushState({ inspector: true }, '', location.href);
   }
   state.inspectorId = id;
@@ -2627,7 +2315,7 @@ function openInspector(id, push = true) {
   document.getElementById('inspector-close')?.focus();
 }
 
-function closeInspector(fromHistory = false) {
+function closeInspector(fromHistory = false, sync = true) {
   if (fromHistory !== true && history.state?.inspector) {
     history.back();
     return;
@@ -2637,7 +2325,7 @@ function closeInspector(fromHistory = false) {
   if (backdrop) backdrop.hidden = true;
   if (!state.cellModalData) document.body.style.overflow = '';
   if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
-  syncUrlParams();
+  if(sync) syncUrlParams();
 }
 
 function renderInspector(id) {
@@ -2680,7 +2368,12 @@ function renderInspector(id) {
     </div>
     <p class="inspector-summary">${escHtml((zh && bm.zhSummary) || bm.summary || '')}</p>
     ${links ? '<div class="inspector-links">' + links + '</div>' : ''}
-    ${rows.length ? `<section class="source-results">
+    ${rows.length ? `<div class="related-links">
+      <button type="button" data-related="models">${cn('查看模型成绩','View models')} →</button>
+      <button type="button" data-related="methods">${cn('查看方法成绩','View methods')} →</button>
+    </div>
+    <details class="score-chart"><summary>${cn('成绩图表','Score chart')}</summary>${renderScoreBarChartSvg(bm)}</details>
+    <section class="source-results">
       <h3>${escHtml(metric || t('inspector.scoresSection'))} · ${escHtml(t(lower ? 'common.lowerBetter' : 'common.higherBetter'))}</h3>
       <table><thead><tr><th>${zh?'方法 / 模型':'Method / model'}</th><th>${zh?'日期':'Date'}</th><th>${zh?'分数':'Score'}</th></tr></thead>
       <tbody>${resultRows}</tbody></table></section>` :
@@ -2763,7 +2456,6 @@ function renderCellModal(data) {
     <div class="cell-modal-actions">
       ${src ? `<a class="btn-primary" href="${escHtml(src)}" target="_blank" rel="noopener noreferrer">${escHtml(t('matrix.cellSourceBtn'))} ↗</a>` : ''}
       <button type="button" class="btn-ghost btn-sm" id="cell-inspect-bm">${escHtml(t('matrix.cellInspectBtn'))}</button>
-      <button type="button" class="btn-ghost btn-sm" id="cell-viz-bm">${escHtml(t('matrix.cellVisualizeBtn'))}</button>
     </div>
   `;
 
@@ -2773,55 +2465,36 @@ function renderCellModal(data) {
     openInspector(id);
   });
 
-  document.getElementById('cell-viz-bm')?.addEventListener('click', () => {
-    const id = data.bmId;
-    closeCellModal();
-    jumpToVisualizerBenchmark(id);
-  });
 }
 
-/* ==========================================================================
-   Navigation & Cross-View Actions
-   ========================================================================== */
-function setActiveTab(tab, updateUrl = true) {
-  const valid = ['overview', 'matrix', 'visualizer', 'latest'];
-  state.activeTab = valid.includes(tab) ? tab : 'overview';
-
-  document.querySelectorAll('#primary-tabs .tab-btn').forEach((btn) => {
-    const isAct = btn.dataset.tab === state.activeTab;
-    btn.classList.toggle('is-active', isAct);
-    btn.setAttribute('aria-selected', String(isAct));
+function setActiveTab(tab, push = true) {
+  if (!directories.models) return;
+  if (push) pushView();
+  state.activeTab = tab;
+  const isIndex=!!currentDirectory();
+  const panelId=isIndex?'directory':'panel-'+tab;
+  document.querySelectorAll('#primary-tabs .tab-btn').forEach(btn=>{
+    const active=btn.dataset.tab===(tab==='matrix'?'models':tab);
+    btn.classList.toggle('is-active',active);
+    btn.setAttribute('aria-selected',String(active));
   });
-
-  document.querySelectorAll('.tab-panel').forEach((panel) => {
-    const isAct = panel.id === `panel-${state.activeTab}`;
-    panel.classList.toggle('is-active', isAct);
-    panel.hidden = !isAct;
+  document.querySelectorAll('.tab-panel').forEach(panel=>{
+    panel.classList.toggle('is-active',panel.id===panelId);
+    panel.hidden=panel.id!==panelId;
   });
-
-  if (updateUrl) syncUrlParams();
-  renderActiveTab();
-}
-
-function jumpToVisualizerBenchmark(bmId) {
-  if (state.inspectorId) {
-    history.replaceState(null, '', location.href);
-    closeInspector(true);
+  if(isIndex) {
+    document.getElementById('directory').setAttribute('aria-labelledby','tab-'+tab);
+    if(scopeId && !activeDomain(scopeId)) scopeId='';
   }
-  state.viz.mode = 'benchmark';
-  state.viz.domain = 'all';
-  state.viz.search = '';
-  const searchInput = document.getElementById('viz-search');
-  if (searchInput) searchInput.value = '';
-  state.viz.selectedBenchmarkId = bmId;
-  setActiveTab('visualizer');
+  renderActiveTab();
+  updateComparison();
+  if(push) window.scrollTo(0,0);
 }
 
 function renderActiveTab() {
-  if (state.activeTab === 'overview') renderOverviewTable();
-  else if (state.activeTab === 'matrix') renderMatrixView();
-  else if (state.activeTab === 'visualizer') renderVisualizerView();
-  else if (state.activeTab === 'latest') renderLatestView();
+  if (state.activeTab==='overview') renderOverviewTable();
+  else if (state.activeTab==='matrix') renderMatrixView();
+  else renderDirectory();
 }
 
 function renderAll() {
@@ -2894,6 +2567,78 @@ function hideTooltip() {
 /* ==========================================================================
    Event Wiring
    ========================================================================== */
+function bindDirectory() {
+  const root = document.getElementById('directory');
+  root.querySelector('input').addEventListener('input', e => {
+    currentDirectory().search = e.target.value;
+    renderDirectory();
+  });
+  root.addEventListener('change', e => {
+    const dir = currentDirectory();
+    if (e.target.id === 'index-benchmark') scopeId = e.target.value;
+    else if (e.target.id === 'index-open') dir.open = e.target.checked;
+    else if (e.target.id === 'index-common') dir.shared = e.target.checked;
+    else return;
+    renderDirectory();
+  });
+  root.addEventListener('click', e => {
+    const button=e.target.closest('button');
+    if(!button) return;
+    const dir=currentDirectory();
+    const {area,selectItem,results,indexAction}=button.dataset;
+    if (area) {
+      state.overview.domain=area;
+      if(scopeId && !activeDomain(scopeId)) scopeId='';
+    } else if(selectItem) {
+      dir.ids=dir.ids.includes(selectItem) ? dir.ids.filter(id=>id!==selectItem) : [...dir.ids,selectItem];
+      if(dir.ids.length<2) dir.shared=false;
+      if(!dir.ids.length) dir.scores=false;
+    } else if(results || indexAction==='scores') {
+      if(results && !dir.ids.includes(results)) dir.ids.push(results);
+      dir.scores=true;
+      dir.shared=false;
+      pushView();
+      window.scrollTo(0,0);
+    } else if(indexAction==='add' || indexAction==='list') {
+      dir.scores=false;
+      if(indexAction==='add') {
+        dir.search='';
+        dir.open=false;
+      } else dir.ids=[];
+      pushView();
+    } else if(indexAction==='reset') {
+      state.overview.domain='all';
+      scopeId='';
+      dir.search='';
+      dir.shared=false;
+      dir.open=false;
+    } else if(button.id==='group-switch') {
+      state.matrix.weights=dir.open?'open':'all';
+      state.matrix.search=scopeId ? state.byId.get(scopeId).name : '';
+      if(scopeId) state.matrix.scope='all';
+      setActiveTab('matrix');
+      return;
+    } else return;
+    renderDirectory();
+    if(indexAction==='add') root.querySelector('input').focus();
+    if(selectItem && button.classList.contains('pick')) {
+      const next = root.querySelector(`.pick[data-select-item="${CSS.escape(selectItem)}"]`);
+      next?.focus({preventScroll:true});
+    }
+  });
+  document.getElementById('back-models').addEventListener('click',()=>setActiveTab('models'));
+  document.getElementById('inspector-body').addEventListener('click',e=>{
+    const dest=e.target.closest('[data-related]')?.dataset.related;
+    if(!dest) return;
+    scopeId=state.inspectorId;
+    if(!activeDomain(scopeId)) state.overview.domain='all';
+    Object.assign(directories[dest],{ids:[],scores:false,search:'',open:false,shared:false});
+    // Keep the drawer in history so Back returns to this exact result.
+    closeInspector(true, false);
+    setActiveTab(dest);
+  });
+}
+
 function bindEvents() {
   const guide = document.getElementById('score-guide');
   guide.addEventListener('click', () => {
@@ -2907,11 +2652,14 @@ function bindEvents() {
     document.getElementById('comparison').showModal();
   });
   window.addEventListener('popstate', () => {
-    const params = new URLSearchParams(location.search);
-    const id = params.get('benchmark');
-    if (state.byId.has(id)) openInspector(id, false);
-    else if (state.inspectorId) closeInspector(true);
+    if (!state.benchmarks.length) return;
+    const previous=new URL(location.href);
+    const drawer=previous.searchParams.get('benchmark');
+    if (state.inspectorId && !drawer && openedFrom===previous.href) {
+      closeInspector(true);
+    } else restoreView();
   });
+  bindDirectory();
   // Language switcher
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => setLang(btn.dataset.lang));
@@ -2943,7 +2691,17 @@ function bindEvents() {
   // Tabs
   document.getElementById('primary-tabs')?.addEventListener('click', (e) => {
     const btn = e.target.closest('.tab-btn');
-    if (btn?.dataset.tab && state.activeTab !== btn.dataset.tab) {
+    if (directories.models && btn?.dataset.tab && state.activeTab !== btn.dataset.tab) {
+      if(state.activeTab==='overview' && directories[btn.dataset.tab]) {
+        const q=state.overview.search.trim().toLowerCase();
+        const match=q && state.benchmarks.find(b=>b.hasResults && matchesOverviewFilters(b) && (b.name.toLowerCase()===q || b.id===q));
+        scopeId=match?.id || '';
+        if(match) Object.assign(directories[btn.dataset.tab],{search:'',open:false,ids:[],scores:false,shared:false});
+      }
+      const dest=directories[btn.dataset.tab];
+      if(dest && scopeId && dest.lastScope!==scopeId) {
+        Object.assign(dest,{ids:[],scores:false,shared:false,search:'',open:false});
+      }
       setActiveTab(btn.dataset.tab);
       window.scrollTo(0, 0);
     }
@@ -2966,6 +2724,8 @@ function bindEvents() {
   document.getElementById('overview-reset')?.addEventListener('click', () => {
     state.overview.search = '';
     state.overview.sort = defaults.sort;
+    state.latest.window='all';
+    state.latest.selectedMonth=null;
     showFilters(false);
     state.overview.domain = 'all';
     state.overview.saturation = 'all';
@@ -3033,7 +2793,7 @@ function bindEvents() {
   document.getElementById('matrix-domain-pills')?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-matrix-domain]');
     if (!btn) return;
-    state.matrix.domain = btn.dataset.matrixDomain;
+    state.overview.domain = btn.dataset.matrixDomain;
     renderMatrixView();
   });
 
@@ -3056,74 +2816,21 @@ function bindEvents() {
     renderMatrixView();
   });
 
-  document.getElementById('model-lb-search')?.addEventListener('input', (e) => {
-    state.matrix.modelSearch = e.target.value;
-    renderModelLeaderboard();
-  });
-
-  document.getElementById('model-lb-open-toggle')?.addEventListener('click', () => {
-    state.matrix.modelOpenOnly = !state.matrix.modelOpenOnly;
-    renderModelLeaderboard();
-  });
-
-  // Tab 3: Visualizer controls
-  document.getElementById('viz-mode-seg')?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-mode]');
-    if (!btn) return;
-    state.viz.mode = btn.dataset.mode;
-    renderVisualizerView();
-  });
-
-  document.getElementById('viz-search')?.addEventListener('input', (e) => {
-    state.viz.search = e.target.value;
-    renderVisualizerView();
-  });
-
-  document.getElementById('viz-domain-pills')?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-viz-domain]');
-    if (!btn) return;
-    state.viz.domain = btn.dataset.vizDomain;
-    renderVisualizerView();
-  });
-
-  document.getElementById('viz-list')?.addEventListener('click', (e) => {
-    const bmBtn = e.target.closest('[data-viz-select-bm]');
-    if (bmBtn) {
-      state.viz.selectedBenchmarkId = bmBtn.dataset.vizSelectBm;
-      renderVisualizerView();
-      return;
-    }
-    const mBtn = e.target.closest('[data-viz-select-method]');
-    if (mBtn) {
-      state.viz.selectedMethodId = mBtn.dataset.vizSelectMethod;
-      renderVisualizerView();
-    }
-  });
-
-  // Tab 4: Latest controls
-  document.getElementById('latest-window-seg')?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-window]');
-    if (!btn) return;
-    state.latest.window = btn.dataset.window;
-    state.latest.selectedMonth = null;
-    renderLatestView();
-  });
-
-  document.getElementById('latest-domain-pills')?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-latest-domain]');
-    if (!btn) return;
-    state.latest.domain = btn.dataset.latestDomain;
-    renderLatestView();
+  document.getElementById('window-select').addEventListener('change',e=>{
+    state.latest.window=e.target.value;
+    state.latest.selectedMonth=null;
+    if(state.latest.window!=='all') state.overview.sort='date-desc';
+    renderOverviewTable();
   });
 
   document.getElementById('latest-month-chip')?.addEventListener('click', (e) => {
     if (e.target.closest('#clear-month-btn')) {
       state.latest.selectedMonth = null;
-      renderLatestView();
+      renderOverviewTable();
     }
   });
 
-  // Global delegated clicks: inspector opener, cell modal opener, jump to visualizer, SVG bars & month bars
+  // Delegate clicks on dynamic table rows and charts.
   document.addEventListener('click', (e) => {
     const pick = e.target.closest('[data-pick]');
     if (pick) {
@@ -3132,12 +2839,6 @@ function bindEvents() {
     }
     // External links inside clickable rows should NOT open inspector
     if (e.target.closest('[data-stop-row="true"]')) return;
-
-    const jumpBtn = e.target.closest('[data-jump-viz-bm]');
-    if (jumpBtn) {
-      jumpToVisualizerBenchmark(jumpBtn.dataset.jumpVizBm);
-      return;
-    }
 
     const cellBtn = e.target.closest('[data-cell-bm][data-cell-group]');
     if (cellBtn) {
@@ -3168,7 +2869,7 @@ function bindEvents() {
       const m = monthBar.dataset.selectMonth;
       state.latest.selectedMonth = state.latest.selectedMonth === m ? null : m;
       hideTooltip();
-      renderLatestView();
+      renderOverviewTable();
     }
   });
 
@@ -3243,7 +2944,7 @@ function bindEvents() {
         e.preventDefault();
         const m = mBar.dataset.selectMonth;
         state.latest.selectedMonth = state.latest.selectedMonth === m ? null : m;
-        renderLatestView();
+        renderOverviewTable();
         return;
       }
     }
@@ -3254,14 +2955,8 @@ function bindEvents() {
 
     if (e.key === '/') {
       e.preventDefault();
-      const inputId =
-        state.activeTab === 'overview'
-          ? 'overview-search'
-          : state.activeTab === 'matrix'
-            ? 'matrix-search'
-            : state.activeTab === 'visualizer'
-              ? 'viz-search'
-              : null;
+      if(state.inspectorId || state.cellModalData || document.getElementById('comparison').open) return;
+      const inputId = state.activeTab==='overview' ? 'overview-search' : state.activeTab==='matrix' ? 'matrix-search' : 'directory-search';
       if (inputId) document.getElementById(inputId)?.focus();
     }
   });
@@ -3276,22 +2971,12 @@ async function init() {
   const initialLang = getInitialLang();
   setLang(initialLang, false);
 
-  const params = new URLSearchParams(window.location.search);
-  const initialTab = params.get('tab') || (window.location.hash ? window.location.hash.slice(1) : 'overview');
-  const initialBm = params.get('benchmark');
-  readFilters(params);
-
   const ok = await loadAllData();
   if (!ok) return;
 
   renderTelemetry();
   restorePicks();
-  setActiveTab(initialTab, false);
-  syncUrlParams();
-
-  if (initialBm && state.byId.has(initialBm)) {
-    openInspector(initialBm, false);
-  }
+  restoreView();
 }
 
 init();
