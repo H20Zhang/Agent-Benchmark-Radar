@@ -3,7 +3,7 @@
  * Pure ES Modules · Zero external dependencies · Bilingual EN / 中文 · Light / Dark
  */
 
-import {buildComparisons, comparisonData} from './comparisons.js';
+import {buildComparisons, comparisonData} from './comparisons.js?v=examples-1';
 
 const DATA_PATHS = {
   evalSummary: '../data/eval-summary.json',
@@ -241,7 +241,6 @@ const I18N = {
       verifiedLabel: 'Verified',
       launchBaseline: 'Launch baseline',
       openWeightsOutline: 'Dashed border = Open-weights',
-      clickBarHint: 'Hover for details · Click any bar to open source',
       comparabilityTitle: 'Comparability & Scientific Boundaries',
       measurementStrength: 'Measurement Strength',
       coverageGap: 'Coverage Gap',
@@ -525,7 +524,6 @@ const I18N = {
       verifiedLabel: '核验日期',
       launchBaseline: '首发参考基线',
       openWeightsOutline: '虚线描边 = 开源权重模型',
-      clickBarHint: '悬停查看详情 · 点击任意柱条直达原始出处',
       comparabilityTitle: '可比性边界与混杂因素',
       measurementStrength: '测量优势',
       coverageGap: '覆盖局限',
@@ -1389,7 +1387,10 @@ function setupChoices(dir,models) {
     ...grouped.map(([key,count])=>[key,dir.labels.get(key),count]),
   ];
   if (dir.labels.has(dir.control) && !dir.options.has(dir.control)) data.push([dir.control,dir.labels.get(dir.control),0]);
-  return data.map(([value,text,count])=>({value,text,count,selected:dir.control===value}));
+  return data.map(([value,text,count])=>({
+    value,text,count,selected:dir.control===value,
+    example:count===1 && !scopeId ? state.byId.get(dir.examples.get(value))?.name : '',
+  }));
 }
 
 function bindPicker() {
@@ -1399,10 +1400,10 @@ function bindPicker() {
   let options=[], setup=false;
   function filterOptions() {
     const q=input.value.toLowerCase().trim();
-    const matches=options.filter(o=>!q || matchesTerm((o.text+' '+o.value).toLowerCase(),q));
+    const matches=options.filter(o=>!q || matchesTerm([o.text,o.value,o.example].join(' ').toLowerCase(),q));
     if(q) matches.sort((a,b)=>Number(searchKey(b.text)===searchKey(q))-Number(searchKey(a.text)===searchKey(q)));
     choices.innerHTML=matches.map(o=>`<button type="button" data-scope-id="${escHtml(o.value)}" aria-pressed="${o.selected}">
-      <span>${escHtml(o.text)}${o.count!=null?` <small>(${o.count})</small>`:''}</span></button>`).join('')
+      <span>${escHtml(o.text)}${o.count!=null?` <small>(${o.count})</small>`:''}${o.example?`<small class="setup-example">${escHtml(o.example)}</small>`:''}</span></button>`).join('')
       || `<p>${cn('没有匹配项','No matches')}</p>`;
     choices.scrollTop=0;
   }
@@ -1478,8 +1479,7 @@ function bindTouchControls() {
     showFilters(false);
     document.getElementById('scope-sheet').close();
     if (!directories.models) return;
-    if (currentDirectory()) renderDirectory();
-    else if(state.activeTab==='overview') renderOverviewTable();
+    renderActiveTab();
   });
 }
 
@@ -1761,15 +1761,15 @@ function benchmarkRows(rows) {
           <td class="col-name sticky-col">
             <div class="bm-cell-title">
               <div>
-                <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(bm.id)}">${escHtml(bm.name)}</button>
+                <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(bm.id)}">${breakableName(bm.name)}</button>
                 <div class="bm-sub-meta">
-                  <span>${escHtml(domainLabel(bm.area, true))}</span><span class="compact-date">· ${escHtml(dateDisplay)}</span>${moreButton(bm)}
+                  <span class="domain-tag"><i class="domain-dot ${bm.area}" aria-hidden="true"></i>${escHtml(domainLabel(bm.area, true))}</span><span class="compact-date">· ${escHtml(dateDisplay)}</span>${moreButton(bm)}
                 </div>
               </div>
             </div>
           </td>
           <td class="col-summary">
-            <div class="summary-text">${escHtml(sum)} ${moreButton(bm)}</div>
+            <div class="summary-text"><span>${escHtml(sum)}</span>${moreButton(bm)}</div>
           </td>
           <td class="col-date">
             <span class="num-cell">${escHtml(dateDisplay)}</span>
@@ -1791,10 +1791,78 @@ function benchmarkRows(rows) {
 /* ==========================================================================
    TAB 2: Model x Benchmark SOTA Matrix + Model Coverage Leaderboard
    ========================================================================== */
+// The first column stays visible. Fit full score columns, including three-way
+// comparisons on phones, and make off-screen columns reachable without a swipe.
+let releaseColumns;
+function fitColumns(table,compare=false) {
+  releaseColumns?.();
+  const scroller=table.parentElement;
+  const corner=table.tHead.rows[0]?.cells[0];
+  const count=table.tHead.rows[0]?.cells.length-1;
+  if(!corner || !count) return;
+  const nav=document.createElement('span');
+  nav.className='column-pager';
+  nav.innerHTML=`<button type="button" aria-label="${cn('上一列','Previous column')}">‹</button>
+    <span aria-live="polite" aria-atomic="true"></span>
+    <button type="button" aria-label="${cn('下一列','Next column')}">›</button>`;
+  corner.append(nav);
+  const [prev,range,next]=nav.children;
+  let step=0,visible=0;
+  function update() {
+    if(!step || nav.hidden) return;
+    const first=Math.max(0,Math.min(count-visible,Math.round(scroller.scrollLeft/step)));
+    const label=(visible===1?first+1:`${first+1}–${first+visible}`)+'/'+count;
+    if(range.textContent!==label) range.textContent=label;
+    prev.setAttribute('aria-disabled',String(first===0));
+    next.setAttribute('aria-disabled',String(first+visible===count));
+  }
+  function move(offset) {
+    const index=Math.round(scroller.scrollLeft/step)+offset;
+    scroller.scrollTo({left:index*step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }
+  prev.onclick=()=>move(-1);
+  next.onclick=()=>move(1);
+  function layout() {
+    const width=scroller.clientWidth;
+    if(!width) return;
+    const phone=compactView.matches;
+    const compactThree=phone && compare && count===3;
+    const single=count===1;
+    const small=(count<=3 && compare) || single;
+    const group=table.id==='matrix-table';
+    const phoneRatio=compactThree ? 0.345 : single ? 0.51 : 0.37;
+    const label=phone ? Math.min(192, Math.round(width*phoneRatio))
+      : small ? Math.round(width*(count===3 ? 0.39 : 0.48))
+      : Math.min(group?190:232,Math.round(width*0.26));
+    const minWidth=phone ? (width<350?78:98) : group?108:127;
+    visible=small ? count : Math.min(count,Math.max(1,Math.floor((width-label)/minWidth)));
+    const start=step?Math.round(scroller.scrollLeft/step):0;
+    step=(width-label)/visible;
+    nav.hidden=count===visible;
+    scroller.classList.toggle('paged',!nav.hidden);
+    table.classList.toggle('compact-three',compactThree);
+    scroller.style.setProperty('--label-width',label+'px');
+    table.style.width=(label+step*count)+'px';
+    scroller.scrollLeft=start*step;
+    update();
+  }
+  const observer=new ResizeObserver(layout);
+  observer.observe(scroller);
+  scroller.addEventListener('scroll',update,{passive:true});
+  releaseColumns=()=>{
+    observer.disconnect();
+    scroller.removeEventListener('scroll',update);
+    releaseColumns=null;
+  };
+  layout();
+}
+
 function renderMatrixView() {
   document.getElementById('matrix-search').value=state.matrix.search;
-  document.getElementById('back-models').textContent=cn('← 单个模型','← Individual models');
-  document.getElementById('matrix-heading').textContent=cn('模型组矩阵','Group matrix');
+  document.getElementById('matrix-search').placeholder=cn('搜索基准','Search benchmarks');
+  document.getElementById('matrix-search').setAttribute('aria-label',cn('搜索基准','Search benchmarks'));
+  renderViewSwitch(directories.models,true);
+  document.getElementById('matrix-filters').hidden=compactView.matches && !state.matrix.filtersOpen;
   syncUrlParams();
   // Domain pills
   const domainEl = document.getElementById('matrix-domain-pills');
@@ -1803,17 +1871,21 @@ function renderMatrixView() {
       .map((d) => {
         const active = state.overview.domain === d ? ' is-active' : '';
         const label = d === 'all' ? t('common.all') : domainLabel(d, true);
-        return `<button type="button" class="pill-btn domain-${d}${active}" data-matrix-domain="${d}">${escHtml(label)}</button>`;
+        return `<button type="button" class="pill-btn domain-${d}${active}" data-matrix-domain="${d}" aria-pressed="${!!active}">${escHtml(label)}</button>`;
       })
       .join('');
   }
 
   // Segmented controls sync
   document.querySelectorAll('#matrix-scope-seg .seg-btn').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.scope === state.matrix.scope);
+    const active=btn.dataset.scope===state.matrix.scope;
+    btn.classList.toggle('is-active',active);
+    btn.setAttribute('aria-pressed',String(active));
   });
   document.querySelectorAll('#matrix-weights-seg .seg-btn').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.weights === state.matrix.weights);
+    const active=btn.dataset.weights===state.matrix.weights;
+    btn.classList.toggle('is-active',active);
+    btn.setAttribute('aria-pressed',String(active));
   });
 
   // Visible columns (matrix_groups)
@@ -1854,6 +1926,10 @@ function renderMatrixView() {
 
   if (!thead || !tbody || !emptyEl) return;
 
+  const groupTable=thead.closest('table');
+  groupTable.hidden=!rows.length;
+  groupTable.parentElement.scrollLeft=0;
+  releaseColumns?.();
   // Count per column coverage across visible rows
   let totalFilled = 0;
   thead.closest('table').style.setProperty('--groups', Math.max(1, cols.length));
@@ -1914,7 +1990,7 @@ function renderMatrixView() {
           .map((g) => {
             const cell = sota[g.id];
             if (!cell || typeof cell.score !== 'number') {
-              return `<td class="heat-empty">·</td>`;
+              return `<td class="heat-empty">—</td>`;
             }
             const hCls=heat.shade(cell.score);
             const isBest=hCls && cell.score===heat.best ? ' is-row-best' : '';
@@ -1928,7 +2004,7 @@ function renderMatrixView() {
                   data-cell-group="${escHtml(g.id)}"
                   title="${escHtml(bm.name)} · ${escHtml(g.label)}: ${escHtml(formatScore(cell.score, unit))} (${escHtml(methodShort)})"
                 >
-                  <span class="heat-score">${escHtml(formatScore(cell.score, unit))}</span>
+                  <span class="heat-score">${escHtml(formatScore(cell.score, unit==='score'?'':unit))}</span>
                   <span class="heat-method">${escHtml(methodShort)}</span>
                 </button>
               </td>
@@ -1942,7 +2018,7 @@ function renderMatrixView() {
               <div class="matrix-row-bm">
                 <span class="domain-dot ${bm.area}"></span>
                 <div>
-                  <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(bm.id)}">${escHtml(bm.name)}</button>
+                  <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(bm.id)}">${breakableName(bm.name)}</button>
                   <div class="matrix-row-meta">${escHtml(metricHint)}</div>
                 </div>
               </div>
@@ -1952,8 +2028,8 @@ function renderMatrixView() {
         `;
       })
       .join('');
+    fitColumns(groupTable);
   }
-
 }
 
 // The two indexes use the same benchmark keys. Keep coverage separate from
@@ -1988,8 +2064,11 @@ function activeDomain(id) {
 function directoryLink(item) {
   return `<button type="button" class="index-name" data-results="${escHtml(item.id)}">${escHtml(item.name)}</button>`;
 }
+function breakableName(value) {
+  return escHtml(value).replace(/([a-z0-9])([A-Z])/g,'$1<wbr>$2');
+}
 function benchmarkLink(id) {
-  return `<button type="button" class="index-name" data-open-inspector="${escHtml(id)}">${escHtml(state.byId.get(id).name)}</button>`;
+  return `<button type="button" class="index-name" data-open-inspector="${escHtml(id)}">${breakableName(state.byId.get(id).name)}</button>`;
 }
 function scoreContext(entry) {
   return state.activeTab === 'models' ? entry?.method_name : entry?.model_display;
@@ -2051,31 +2130,53 @@ function matrixCells(items,id,entries,matched,pair) {
       const title=suffix?cn('分差（百分点）','Difference in percentage points'):cn('分差','Score difference');
       if(difference!=='0') delta=`<small class="score-delta" title="${title}">${lower?'−':'+'}${difference}${suffix}</small>`;
     }
-    return `<td><div class="matrix-value"${color}>${resultCell(m,id,entries.get(m.id),!matched)}${delta}</div></td>`;
+    const best=matched && shade && s===heat.best;
+    return `<td><div class="matrix-value${best?' row-winner':''}"${color}>${resultCell(m,id,entries.get(m.id),!matched)}${delta}</div></td>`;
   }).join('');
 }
 
 function defaultControl(view) { return view==='matrix'?'any':'same'; }
 
+// Keep all model views reachable from the same navigation, including group results.
 function renderViewSwitch(dir,models) {
-  const view=document.getElementById('directory-views');
+  const groups=state.activeTab==='matrix';
+  const view=document.getElementById(groups?'group-views':'directory-views');
   const compare=['choose','compare'].includes(dir.view);
-  const tab=(action,label,active)=>`<button type="button" data-index-action="${action}" aria-pressed="${active}">${label}</button>`;
+  const tab=(action,label,active)=>`<button type="button" data-index-action="${action}" aria-pressed="${!groups && active}">${label}</button>`;
   const filters=cn('筛选','Filters');
-  const applied=[
-    scopeId && state.byId.get(scopeId)?.name,
-    state.overview.domain!=='all' && domainLabel(state.overview.domain,true),
+  const domain=state.overview.domain!=='all' && domainLabel(state.overview.domain,true);
+  const applied=(groups ? [
+    domain, state.matrix.scope==='flagship' && t('matrix.flagship'),
+    state.matrix.weights==='open' && cn('开放权重','Open weights')
+  ] : [
+    scopeId && state.byId.get(scopeId)?.name,domain,
     dir.open && ['list','choose','matrix'].includes(dir.view) && cn('开放权重','Open weights'),
-  ].filter(Boolean);
-  const caption=applied.length && !dir.filtersOpen ? applied[0]+(applied.length>1?' +'+(applied.length-1):'') : filters;
+  ]).filter(Boolean);
+  const expanded=groups?state.matrix.filtersOpen:dir.filtersOpen;
+  const caption=applied.length && !expanded ? applied[0]+(applied.length>1?' +'+(applied.length-1):'') : filters;
+  const badge=dir.ids.length && (!compare || groups) ? ' ('+dir.ids.length+')' : '';
   view.innerHTML=[
     tab('list',cn('列表','List'),dir.view==='list'||dir.view==='detail'),
-    tab('compare',cn('对比','Compare')+(!compare && dir.ids.length?' ('+dir.ids.length+')':''),compare),
+    tab('compare',cn('对比','Compare')+badge,compare),
     tab('matrix',cn('矩阵','Matrix'),dir.view==='matrix'),
-    models?`<button type="button" id="group-switch">${cn('模型组','Groups')}</button>`:'',
-    compactView.matches?`<button type="button" id="directory-filters" aria-controls="index-controls" aria-expanded="${dir.filtersOpen}" aria-label="${escHtml([filters,...applied].join(' · '))}" class="${applied.length?'has-options':''}">
+    models?`<button type="button" ${groups?'':'id="group-switch"'} aria-pressed="${groups}">${cn('模型组','Groups')}</button>`:'',
+    compactView.matches?`<button type="button" id="${groups?'group':'directory'}-filters" aria-controls="${groups?'matrix-filters':'index-controls'}" aria-expanded="${!!expanded}" aria-label="${escHtml([filters,...applied].join(' · '))}" class="view-filter${applied.length?' has-options':''}">
       ${document.querySelector('#expand-filters svg').outerHTML}<span>${escHtml(caption)}</span></button>`:'',
   ].join('');
+}
+
+function leaveGroups(action) {
+  const dir=directories.models;
+  if(scopeId && !activeDomain(scopeId)) scopeId='';
+  dir.filtersOpen=false;
+  dir.open=state.matrix.weights==='open';
+  if(action==='compare' && dir.view==='matrix' && dir.control==='any') dir.control='same';
+  dir.view=action==='compare'?(dir.ids.length>=2?'compare':'choose'):action;
+  if(dir.view==='matrix' && !dir.labels.has(dir.control)) dir.control='any';
+  if(dir.view==='choose' && !dir.ids.length) dir.control='same';
+  dir.shared=dir.view==='compare';
+  setActiveTab('models');
+  document.querySelector('#directory-views [aria-pressed=true]')?.focus({preventScroll:true});
 }
 
 function renderScores(results,dir,selected,empty,control,projection) {
@@ -2113,11 +2214,12 @@ function renderScores(results,dir,selected,empty,control,projection) {
     const remove=compare ? `<button type="button" class="remove-column" data-select-item="${escHtml(m.id)}" aria-label="${cn('移除 ','Remove ')}${name}">×</button>`:'';
     return `<th scope="col"><div class="score-heading"><span>${name}</span>${remove}</div></th>`;
   }).join('');
-  const body=shown.map(({id,label,entries})=>{
+  const body=shown.map(({id,label,entries},index)=>{
     const track=state.byId.get(id).eval?.primary_track;
     const metric=escHtml(track?.metric_label || '');
     const setup=label && !fixed ? `<small class="row-setup">${escHtml(label)}</small>`:'';
-    return `<tr><td>${benchmarkLink(id)}${setup}<small>${metric} ${track?.direction==='lower'?'↓':track?.direction==='higher'?'↑':''}</small></td>
+    const continuation=setup && shown[index-1]?.id===id;
+    return `<tr${continuation?' class="continued"':''}><td><div class="score-identity">${benchmarkLink(id)}${setup}<small class="score-metric">${metric} ${track?.direction==='lower'?'↓':track?.direction==='higher'?'↑':''}</small></div></td>
       ${matrixCells(selected,id,entries,matched,pair)}</tr>`;
   }).join('');
   const mixed=models?cn('各列方法可能不同','Methods may differ'):cn('各列底座可能不同','Base models may differ');
@@ -2141,10 +2243,11 @@ function renderScores(results,dir,selected,empty,control,projection) {
     ${auto?'':`<button type="button" data-index-action="add" aria-label="${add}">＋ ${compactView.matches?cn('添加','Add'):add}</button>`}
     ${compare?`<button type="button" data-index-action="clear">${cn('清空','Clear')}</button>`:''}
   </div>
-  ${selected.length?`<div class="index-scroll ${selected.length>2?'wide':'pair'}"><table class="scores-grid" style="--n:${selected.length}"><thead><tr>
-      <th scope="col">${t('table.benchmark')}${matched&&!fixed?`<small>${setupName}</small>`:''}${selected.length>2&&compactView.matches?`<small>${cn('左右滑动 ↔','Swipe ↔')}</small>`:''}</th>${headers}</tr></thead>
+  ${selected.length?`<div class="index-scroll score-scroll"><table class="scores-grid${compare?' comparing':''}${detail?' single':''}"><thead><tr>
+      <th scope="col"><div class="score-identity"><span>${t('table.benchmark')}</span>${matched&&!fixed?`<small class="setup-title">${setupName}</small>`:''}</div></th>${headers}</tr></thead>
       <tbody>${body}</tbody></table></div>`:''}
   ${shown.length?`<p class="index-note">${notes}</p>`:noRows}`;
+  if(selected.length) fitColumns(results.querySelector('.scores-grid'),compare);
   if(compare) results.querySelector('.comparison-tools').prepend(controlButton(dir,control));
   if(!matched && (auto || compare) && shown.length) {
     results.querySelector('.comparison-tools').insertAdjacentHTML('afterend',`<p class="index-note">${hint}</p>`);
@@ -2152,6 +2255,7 @@ function renderScores(results,dir,selected,empty,control,projection) {
 }
 
 function renderDirectory() {
+  releaseColumns?.();
   const tab = state.activeTab;
   const dir = currentDirectory();
   dir.lastScope = scopeId;
@@ -2159,6 +2263,9 @@ function renderDirectory() {
   const target = document.getElementById('directory');
   const input = document.getElementById('directory-search');
   input.placeholder=models?cn('搜索模型','Search models'):cn('搜索方法','Search methods');
+  if(dir.view==='choose' && compactView.matches) {
+    input.placeholder=models?cn('搜索并选择模型','Find a model'):cn('搜索并选择方法','Find a method');
+  }
   input.setAttribute('aria-label',input.placeholder);
   if (input.value !== dir.search) input.value = dir.search;
   const auto=dir.view==='matrix';
@@ -2189,6 +2296,7 @@ function renderDirectory() {
   const projection=choosing || auto || dir.view==='compare'
     ? comparisonData(dir,auto?[]:selected,control,inScope,choosing) : null;
   dir.options=projection?.options;
+  dir.examples=projection?.examples;
   const records=control==='any' || dir.view==='compare' ? dir.records.values()
     : [...projection.candidates].map(([id,c])=>({...dir.records.get(id),results:c.results,sharedMatches:c.shared}));
   const tools=document.getElementById('index-selection');
@@ -2251,7 +2359,7 @@ function renderDirectory() {
     return `<th scope="col"${aria}><button type="button" data-order="${key}-${next}">${label} <span aria-hidden="true">${arrow}</span></button></th>`;
   }
   const head=models?cn('模型','Model'):cn('方法','Method');
-  const description=scoped?`<div class="index-meta"><span>${benchmarkLink(scopeId)} · ${escHtml(metric?.metric_label || t('filters.saturation'))} ${lower?'↓':'↑'}</span>
+  const description=scoped?`<div class="index-meta"><span>${escHtml(metric?.metric_label || t('filters.saturation'))} ${lower?'↓':'↑'}</span>
     ${rows.some(r=>!Number.isFinite(r.value))?`<span>${cn('— 未收录主指标成绩','— No primary score recorded')}</span>`:''}</div>`:'';
   results.innerHTML = description + (rows.length ? `<div class="index-scroll"><table class="index-table${scoped?' scoped':''}"><thead><tr>
       ${header('name',head+' ('+formatNum(rows.length)+')')}
@@ -2268,122 +2376,38 @@ function renderDirectory() {
   syncUrlParams();
 }
 
-function renderScoreBarChartSvg(bm, compact = false) {
-  const ev = bm.eval;
-  const track = ev?.primary_track;
-  const entries = Array.isArray(track?.entries) ? [...track.entries] : [];
-  if (entries.length === 0) {
-    return `<div class="empty-state">${escHtml(t('viz.noEntries'))}</div>`;
-  }
-
-  const direction = track.direction || 'higher';
-  entries.sort((a, b) => {
-    const as = typeof a.score === 'number' ? a.score : direction === 'lower' ? Infinity : -Infinity;
-    const bs = typeof b.score === 'number' ? b.score : direction === 'lower' ? Infinity : -Infinity;
-    return direction === 'lower' ? as - bs : bs - as;
-  });
-
-  const unit = track.unit || '%';
-  const range = Array.isArray(track.range) && track.range.length === 2 ? track.range : null;
-  const scores = entries.map((e) => e.score).filter((v) => typeof v === 'number' && Number.isFinite(v));
-  const launch = ev?.launch_baseline;
-  if (launch && typeof launch.score === 'number' && Number.isFinite(launch.score)) {
-    scores.push(launch.score);
-  }
-  const minDomain = range ? range[0] : Math.min(0, ...scores);
-  const maxDomain = range ? range[1] : Math.max(...scores, 1) * 1.08;
-  const span = Math.max(1e-9, maxDomain - minDomain);
-
-  const width = compact ? 680 : 860;
-  const labelW = compact ? 200 : 250;
-  const rightPad = unit.length > 2 ? 116 : 92;
-  const plotW = width - labelW - rightPad;
-  const topPad = launch && typeof launch.score === 'number' ? 38 : 26;
-  const rowH = compact ? 31 : 35;
-  const bottomPad = 24;
-  const height = topPad + entries.length * rowH + bottomPad;
-
-  const xScale = (val) => {
-    const frac = Math.max(0, Math.min(1, (val - minDomain) / span));
-    return labelW + frac * plotW;
-  };
-
-  // Grid ticks
-  const tickCount = 4;
-  const ticks = [];
-  for (let i = 0; i <= tickCount; i += 1) {
-    const v = minDomain + (span * i) / tickCount;
-    const x = xScale(v);
-    ticks.push({ v, x });
-  }
-
-  const gridSvg = ticks
-    .map(
-      (tk, idx) => `
-      <line x1="${tk.x.toFixed(1)}" y1="${topPad - 4}" x2="${tk.x.toFixed(1)}" y2="${height - bottomPad}" stroke="var(--border)" stroke-width="1" ${idx === 0 ? '' : 'stroke-dasharray="3 3"'} />
-      <text x="${tk.x.toFixed(1)}" y="${height - 7}" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="10" text-anchor="middle">${escHtml(formatScore(tk.v, unit))}</text>
-    `
-    )
-    .join('');
-
-  // Launch baseline vertical line
-  let launchSvg = '';
-  if (launch && typeof launch.score === 'number' && Number.isFinite(launch.score)) {
-    const lx = xScale(launch.score);
-    const launchText = `${t('viz.launchBaseline')}: ${formatScore(launch.score, unit)}`;
-    const anchor = lx > labelW + plotW * 0.65 ? 'end' : lx < labelW + 90 ? 'start' : 'middle';
-    const tx = anchor === 'end' ? lx - 4 : anchor === 'start' ? lx + 4 : lx;
-    launchSvg = `
-      <g class="launch-ref-line">
-        <line x1="${lx.toFixed(1)}" y1="${topPad - 10}" x2="${lx.toFixed(1)}" y2="${height - bottomPad}" stroke="var(--data)" stroke-width="1.8" stroke-dasharray="5 3" />
-        <circle cx="${lx.toFixed(1)}" cy="${topPad - 10}" r="3" fill="var(--data)" />
-        <text x="${tx.toFixed(1)}" y="${topPad - 17}" fill="var(--data-text)" font-family="var(--font-mono)" font-size="10" font-weight="700" text-anchor="${anchor}">${escHtml(launchText)}</text>
-      </g>
-    `;
-  }
-
-  // Bars
-  const maxChars = compact ? 27 : 34;
-  const rowsSvg = entries
-    .map((entry, idx) => {
-      const y = topPad + idx * rowH;
-      const barY = y + 6;
-      const barH = rowH - 13;
-      const xEnd = typeof entry.score === 'number' ? xScale(entry.score) : labelW;
-      const barW = Math.max(3, xEnd - labelW);
-      const fill = familyColor(entry.model_family);
-
-      const method = entry.method_name || entry.id || '—';
-      const model = entry.model_display || '';
-      const rawLabel = model && !method.toLowerCase().includes(model.toLowerCase()) ? `${method} · ${model}` : method;
-      const truncLabel = rawLabel.length > maxChars ? `${rawLabel.slice(0, maxChars - 1)}…` : rawLabel;
-
-      const src = safeUrl(entry.source);
-      const scoreStr = formatScore(entry.score, unit);
-      const openStroke = entry.open_weights ? ` stroke="var(--text)" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="3 2"` : '';
-
-      const tipPayload = JSON.stringify({
-        title: method,
-        model: model || '—',
-        family: entry.model_family || 'Other',
-        open: Boolean(entry.open_weights),
-        score: scoreStr,
-        date: entry.date || '—',
-        kind: entry.source_kind ? t(`viz.sourceKinds.${entry.source_kind}`) : '',
-        hasSource: Boolean(src),
-      });
-
-      return `
-        <g class="svg-bar-row" data-bar-url="${escHtml(src)}" data-tooltip="${escHtml(tipPayload)}" tabindex="0" role="button" aria-label="${escHtml(rawLabel)}: ${escHtml(scoreStr)}">
-          <rect class="bar-bg-hover" x="0" y="${y}" width="${width}" height="${rowH}" rx="5" />
-          <text x="8" y="${y + rowH / 2 + 3.5}" fill="var(--text-faint)" font-family="var(--font-mono)" font-size="10" font-weight="600">${idx + 1}</text>
-          <text x="${labelW - 10}" y="${y + rowH / 2 + 3.5}" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="11.5" font-weight="600" text-anchor="end">${escHtml(truncLabel)}</text>
-          <rect class="bar-rect" x="${labelW}" y="${barY}" width="${barW.toFixed(1)}" height="${barH}" rx="4" fill="${fill}" fill-opacity="0.88"${openStroke} />
-          <text x="${(xEnd + 7).toFixed(1)}" y="${y + rowH / 2 + 4}" fill="var(--text)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">${escHtml(scoreStr)}</text>
-        </g>
-      `;
-    })
-    .join('');
+// Reuse the table's ordering and labels. Text wraps independently of bar length.
+function renderScoreChart(bm, entries, names) {
+  const track = bm.eval.primary_track;
+  const unit = track.unit || '';
+  const baseline = bm.eval.launch_baseline?.score;
+  const scores = entries.map(e => e.score);
+  if (Number.isFinite(baseline)) scores.push(baseline);
+  const [min, max] = track.range?.length === 2 ? track.range
+    : [Math.min(0, ...scores), Math.max(1, ...scores) * 1.08];
+  const percent = score => Math.max(0, Math.min(100, 100 * (score - min) / Math.max(1e-9, max - min)));
+  const reference = Number.isFinite(baseline)
+    ? `<line x1="${percent(baseline)}%" x2="${percent(baseline)}%" y1="0" y2="14" stroke="var(--data)" stroke-width="2" stroke-dasharray="4 2"/>` : '';
+  const bars = entries.map((entry, i) => {
+    const src = safeUrl(entry.source);
+    const score = formatScore(entry.score, unit);
+    const tip = JSON.stringify({
+      title: entry.method_name || names[i], model: entry.model_display,
+      family: entry.model_family, open: entry.open_weights, score, date: entry.date,
+      kind: entry.source_kind ? t(`viz.sourceKinds.${entry.source_kind}`) : '',
+    });
+    const outline = entry.open_weights ? ' stroke="var(--text)" stroke-opacity=".6" stroke-dasharray="3 2"' : '';
+    const tag = src ? 'a' : 'div';
+    const link = src ? ` href="${escHtml(src)}" target="_blank" rel="noopener noreferrer"` : '';
+    return `<${tag}${link} class="score-bar" data-tooltip="${escHtml(tip)}">
+      <span>${escHtml(names[i] || '—')}</span><strong>${escHtml(score)}${src?' ↗':''}</strong>
+      <svg width="100%" height="14" aria-hidden="true">
+        <rect y="3" width="100%" height="8" rx="3" fill="var(--surface-subtle)"/>
+        <rect y="3" width="${percent(entry.score)}%" height="8" rx="3" fill="${familyColor(entry.model_family)}" fill-opacity=".88"${outline}/>
+        ${reference}
+      </svg>
+    </${tag}>`;
+  }).join('');
 
   // Used families legend
   const usedFamilies = [...new Set(entries.map((e) => e.model_family || 'Other'))];
@@ -2400,22 +2424,12 @@ function renderScoreBarChartSvg(bm, compact = false) {
         `
         )
         .join('')}
-      ${launch && typeof launch.score === 'number' ? `<span class="legend-item"><span class="legend-dash"></span>${escHtml(t('viz.launchBaseline'))}</span>` : ''}
+      ${reference ? `<span class="legend-item"><span class="legend-dash"></span>${escHtml(t('viz.launchBaseline'))} ${escHtml(formatScore(baseline, unit))}</span>` : ''}
       ${hasOpen ? `<span class="legend-item">${escHtml(t('viz.openWeightsOutline'))}</span>` : ''}
-      <span class="legend-item" style="margin-left:auto;font-weight:500;">${escHtml(t('viz.clickBarHint'))}</span>
     </div>
   `;
-
-  return `
-    ${legendHtml}
-    <div class="svg-chart-wrap">
-      <svg class="svg-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escHtml(bm.name)} primary track scores">
-        ${gridSvg}
-        ${rowsSvg}
-        ${launchSvg}
-      </svg>
-    </div>
-  `;
+  return `${legendHtml}${bars}
+    <div class="score-scale"><span>${escHtml(formatScore(min,unit))}</span><span>${escHtml(formatScore(max,unit))}</span></div>`;
 }
 
 function getLatestWindow() {
@@ -2663,7 +2677,6 @@ function renderInspector(id) {
   if (!headerMeta || !body) return;
 
   document.getElementById('inspector-close').setAttribute('aria-label',cn('关闭','Close'));
-  const zh = state.lang === 'zh';
   const track = bm.eval?.primary_track;
   const lower = track?.direction === 'lower';
   const rows = (track?.entries || []).filter(e => Number.isFinite(e.score))
@@ -2673,16 +2686,39 @@ function renderInspector(id) {
   ).join('');
   headerMeta.innerHTML = `<span class="domain-dot ${bm.area}"></span>
     <strong>${escHtml(domainLabel(bm.area,true))}</strong>`;
-  const resultRows = rows.map(e => {
-    const source = safeUrl(e.source);
-    const score = escHtml(formatScore(e.score, track.unit || ''));
-    const method = e.method_name || e.id || '—';
-    const model = e.model_display && !method.toLowerCase().includes(e.model_display.toLowerCase()) ? e.model_display : '';
-    return `<tr><td>${escHtml(method)}${model ? '<small>' + escHtml(model) + '</small>' : ''}</td>
-      <td>${escHtml(e.date || '—')}</td>
-      <td>${source ? `<a href="${escHtml(source)}" target="_blank" rel="noopener noreferrer">${score} ↗</a>` : score}</td></tr>`;
+  const models=rows.map(e=>e.model_display || e.model_id || '');
+  const methods=rows.map(e=>e.method_name || e.method || e.id || '');
+  const distinct=values=>new Set(values.filter(Boolean)).size;
+  // Give the varying field its own column. Print shared context once above the table.
+  const oneMethod=!!methods[0] && methods.every(m=>m===methods[0]);
+  const oneModel=!!models[0] && models.every(m=>m===models[0]);
+  const hasModels=models.some(Boolean);
+  const modelLabel=cn('模型','Model'), methodLabel=cn('方法','Method');
+  const modelColumn={label:modelLabel,values:models};
+  const methodColumn={label:methodLabel,values:methods};
+  const modelFirst=hasModels && (oneMethod || distinct(models)>distinct(methods));
+  const columns=!hasModels || (oneModel && !oneMethod) ? [methodColumn] :
+    oneMethod ? [modelColumn] : modelFirst ? [modelColumn,methodColumn] : [methodColumn,modelColumn];
+  const shared=columns.length===1 && hasModels ? (oneMethod?methodColumn:modelColumn) : null;
+  const metric=track?.label?.[state.lang] || track?.metric_label || t('inspector.scoresSection');
+  const info=[metric];
+  if(shared && shared.values[0]!=='Direct / Base' && !metric.toLowerCase().includes(shared.values[0].toLowerCase())) {
+    info.push(shared.label+' · '+shared.values[0]);
+  }
+  const date=bm.release.date;
+  const dateVaries=rows.some(e=>e.date!==rows[0]?.date);
+  const commonDate=!dateVaries && rows[0]?.date && rows[0].date!==bm.release.date
+    ? cn(' · 记录于 ',' · Recorded ')+escHtml(rows[0].date) : '';
+  const names=rows.map((entry,i)=>columns.map(c=>c.values[i]).filter(Boolean).join(' · '));
+  const resultRows=rows.map((entry,index)=>{
+    const source=safeUrl(entry.source);
+    const score=escHtml(formatScore(entry.score,track.unit || ''));
+    const name=names[index];
+    const label=escHtml([name,score,t('common.source')].join(' · '));
+    return `<tr>${columns.map(c=>`<td>${escHtml(c.values[index] || '—')}</td>`).join('')}
+      ${dateVaries?`<td class="record-date">${escHtml(entry.date || '—')}</td>`:''}
+      <td class="record-score">${source?`<a aria-label="${label}" href="${escHtml(source)}" target="_blank" rel="noopener noreferrer">${score} ↗</a>`:score}</td></tr>`;
   }).join('');
-  // A single observation can be inspected below, but cannot form a comparison.
   const related=['models','methods'].map(tab=>{
     let n=0;
     for(const item of directories[tab].records.values()) {
@@ -2692,36 +2728,50 @@ function renderInspector(id) {
     const label=tab==='models'?cn('对比模型','Compare models'):cn('对比方法','Compare methods');
     return `<button type="button" data-related="${tab}">${label} →</button>`;
   }).join('');
-  const metric = track?.metric_label;
-  const date = bm.release.date + (bm.release.isLegacy ? '†' : '');
-  body.innerHTML = `
+  const direction=t(lower?'common.lowerBetter':'common.higherBetter');
+  const recordCount=cn(`${rows.length} 条成绩`,`${rows.length} ${rows.length===1?'result':'results'}`);
+  body.innerHTML=`
     <div>
       <h2 class="inspector-title" id="inspector-title">${escHtml(bm.name)}</h2>
-      <div class="inspector-meta-line">${escHtml(date)} · ${escHtml(t('inspector.releaseProvenance.'+bm.release.field))}
-        ${Number.isFinite(bm.saturationPct) ? ' · ' + escHtml(t('filters.saturation')) + ' ' + formatSaturationPct(bm.saturationPct) : ''}
-      </div>
+      <div class="inspector-meta-line">${escHtml(date)} · ${escHtml(t('inspector.releaseProvenance.'+bm.release.field))}</div>
     </div>
     <p class="inspector-summary">${escHtml(taskText(bm))}</p>
-    ${links ? '<div class="inspector-links">' + links + '</div>' : ''}
-    ${related ? `<div class="related-links">${related}</div>` : ''}
-    ${rows.length ? `<details class="score-chart"><summary>${cn('成绩图表','Score chart')}</summary>${renderScoreBarChartSvg(bm)}</details>
-    <section class="source-results">
-      <h3>${escHtml(metric || t('inspector.scoresSection'))} · ${escHtml(t(lower ? 'common.lowerBetter' : 'common.higherBetter'))}</h3>
-      <table><thead><tr><th>${zh?'方法 / 模型':'Method / model'}</th><th>${zh?'日期':'Date'}</th><th>${zh?'分数':'Score'}</th></tr></thead>
-      <tbody>${resultRows}</tbody></table></section>` :
-      `<p class="section-sub">${escHtml(t('inspector.noScoresTitle'))}</p>`}
-  `;
+    ${links || related?`<div class="inspector-actions">
+      ${links?`<div class="inspector-links">${links}</div>`:''}
+      ${related?`<div class="related-links">${related}</div>`:''}
+    </div>`:''}
+    ${rows.length?`<section class="source-results">
+      <h3>${escHtml(info.join(' · '))}</h3>
+      <div class="result-caption"><span>${recordCount} · ${escHtml(direction)}${commonDate}</span>
+      ${rows.length>1?`<button type="button" id="chart-toggle" aria-expanded="false" aria-controls="result-chart">${cn('查看图表','Show chart')}</button>`:''}</div>
+      <div class="score-chart" id="result-chart" hidden></div>
+      <table aria-label="${escHtml(metric)}">
+        <thead><tr>${columns.map(c=>`<th scope="col">${c.label}</th>`).join('')}
+          ${dateVaries?`<th class="record-date" scope="col">${cn('日期','Date')}</th>`:''}
+          <th class="record-score" scope="col" aria-sort="${lower?'ascending':'descending'}">${cn('分数','Score')}</th>
+        </tr></thead><tbody>${resultRows}</tbody>
+      </table>
+    </section>`:`<p class="section-sub">${escHtml(t('inspector.noScoresTitle'))}</p>`}`;
+  body.querySelector('#chart-toggle')?.addEventListener('click',({currentTarget:button})=>{
+    const chart=body.querySelector('#result-chart');
+    if(!chart.hasChildNodes()) chart.innerHTML=renderScoreChart(bm,rows,names);
+    chart.hidden=!chart.hidden;
+    button.setAttribute('aria-expanded',String(!chart.hidden));
+    button.textContent=chart.hidden?cn('查看图表','Show chart'):cn('收起图表','Hide chart');
+  });
 }
 
 /* ==========================================================================
    Matrix Cell Evidence Modal
    ========================================================================== */
+let cellFocus;
 function openCellModal(bmId, groupId) {
   const bm = state.byId.get(bmId);
   const group = state.matrixGroups.find((g) => g.id === groupId);
   const cell = bm?.eval?.sota_by_group?.[groupId];
   if (!bm || !cell) return;
 
+  cellFocus=document.activeElement;
   state.cellModalData = { bmId, groupId, groupLabel: group?.label || groupId, openWeights: Boolean(group?.open_weights) };
   renderCellModal(state.cellModalData);
 
@@ -2738,6 +2788,8 @@ function closeCellModal() {
   const backdrop = document.getElementById('cell-modal-backdrop');
   if (backdrop) backdrop.hidden = true;
   if (!state.inspectorId) document.body.style.overflow = '';
+  if(cellFocus?.isConnected) cellFocus.focus({preventScroll:true});
+  cellFocus=null;
 }
 
 function renderCellModal(data) {
@@ -2802,6 +2854,8 @@ function renderCellModal(data) {
 function setActiveTab(tab, push = true) {
   if (!directories.models) return;
   if (push) pushView();
+  releaseColumns?.();
+  if(tab!=='matrix') document.getElementById('group-views').replaceChildren();
   state.activeTab = tab;
   const isIndex=!!currentDirectory();
   const panelId=isIndex?'directory':'panel-'+tab;
@@ -2809,6 +2863,7 @@ function setActiveTab(tab, push = true) {
     const active=btn.dataset.tab===(tab==='matrix'?'models':tab);
     btn.classList.toggle('is-active',active);
     btn.setAttribute('aria-selected',String(active));
+    btn.setAttribute('aria-controls',btn.dataset.tab==='overview'?'panel-overview':btn.dataset.tab==='models' && tab==='matrix'?'panel-matrix':'directory');
   });
   document.querySelectorAll('.tab-panel').forEach(panel=>{
     panel.classList.toggle('is-active',panel.id===panelId);
@@ -3009,13 +3064,23 @@ function bindDirectory() {
       }
     }
   });
-  document.getElementById('back-models').addEventListener('click',()=>setActiveTab('models'));
+  document.getElementById('group-views').addEventListener('click',e=>{
+    const button=e.target.closest('button');
+    if(!button) return;
+    if(button.id==='group-filters') {
+      state.matrix.filtersOpen=!state.matrix.filtersOpen;
+      document.getElementById('matrix-filters').hidden=!state.matrix.filtersOpen;
+      renderViewSwitch(directories.models,true);
+      document.getElementById('group-filters').focus({preventScroll:true});
+    } else if(button.dataset.indexAction) leaveGroups(button.dataset.indexAction);
+  });
   document.getElementById('inspector-body').addEventListener('click',e=>{
     const dest=e.target.closest('[data-related]')?.dataset.related;
     if(!dest) return;
     scopeId=state.inspectorId;
     if(!activeDomain(scopeId)) state.overview.domain='all';
-    Object.assign(directories[dest],{view:'choose',ids:[],search:'',open:false,shared:false,control:'same',order:'',filtersOpen:false});
+    const matched=directories[dest].setups.some(row=>row.id===scopeId && row.entries.size>=2);
+    Object.assign(directories[dest],{view:'choose',ids:[],search:'',open:false,shared:false,control:matched?'same':'any',order:'',filtersOpen:false});
     // Keep the drawer in history so Back returns to this exact result.
     closeInspector(true, false);
     setActiveTab(dest);
@@ -3042,6 +3107,18 @@ function bindEvents() {
   // Language switcher
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => setLang(btn.dataset.lang));
+  });
+
+  document.getElementById('primary-tabs').addEventListener('keydown',e=>{
+    const active=e.target.closest('[role=tab]');
+    const keys=['Home','End','ArrowRight','ArrowLeft'];
+    if(!active || !keys.includes(e.key)) return;
+    e.preventDefault();
+    const tabs=[...e.currentTarget.querySelectorAll('[role=tab]')];
+    const i=tabs.indexOf(active)+(e.key==='ArrowLeft'?-1:1);
+    const target=tabs[e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+tabs.length)%tabs.length];
+    target.focus();
+    target.click();
   });
 
   // Theme toggle
@@ -3229,17 +3306,6 @@ function bindEvents() {
       return;
     }
 
-    const barRow = e.target.closest('.svg-bar-row');
-    if (barRow) {
-      const url = safeUrl(barRow.dataset.barUrl || '');
-      if (url) {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      } else if (barRow.dataset.barBm) {
-        openInspector(barRow.dataset.barBm);
-      }
-      return;
-    }
-
     const monthBar = e.target.closest('.month-bar-group');
     if (monthBar?.dataset.selectMonth) {
       const m = monthBar.dataset.selectMonth;
@@ -3273,25 +3339,34 @@ function bindEvents() {
   });
 
   // Copy permalink inside Inspector
+  let copyTimer;
   document.getElementById('inspector-copy-link')?.addEventListener('click', async (e) => {
-    const btn = e.currentTarget;
+    const btn=e.currentTarget;
+    const link=new URL(location.origin + location.pathname);
+    link.searchParams.set('lang',state.lang);
+    link.searchParams.set('benchmark',state.inspectorId);
+    clearTimeout(copyTimer);
     try {
-      const link = new URL(location.origin + location.pathname);
-      link.searchParams.set('lang', state.lang);
-      link.searchParams.set('benchmark', state.inspectorId);
       await navigator.clipboard.writeText(link.href);
-      const orig = btn.textContent;
-      btn.textContent = t('common.copied');
-      setTimeout(() => {
-        btn.textContent = orig;
-      }, 1500);
+      btn.textContent=t('common.copied');
     } catch {
-      // fallback: ignore silently
+      window.prompt(cn('复制基准链接','Copy benchmark link'),link.href);
     }
+    copyTimer=setTimeout(()=>{btn.textContent=t('inspector.copyLink');},1500);
   });
 
   // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {
+    if(e.key==='Tab' && (state.inspectorId || state.cellModalData)) {
+      const panel=document.getElementById(state.cellModalData?'cell-modal':'inspector-drawer');
+      const items=[...panel.querySelectorAll('a[href],button:not(:disabled),[tabindex="0"]')].filter(el=>el.getClientRects().length);
+      const index=items.indexOf(document.activeElement);
+      if(items.length && (index<0 || index===(e.shiftKey?0:items.length-1))) {
+        e.preventDefault();
+        items[e.shiftKey?items.length-1:0].focus();
+      }
+      return;
+    }
     if (e.key === 'Escape') {
       if (state.cellModalData) {
         closeCellModal();
@@ -3301,19 +3376,8 @@ function bindEvents() {
       return;
     }
 
-    // Activate focused SVG bar / month bar with Enter or Space
+    // Activate focused month bar with Enter or Space
     if ((e.key === 'Enter' || e.key === ' ') && e.target?.closest) {
-      const bar = e.target.closest('.svg-bar-row');
-      if (bar) {
-        e.preventDefault();
-        const url = safeUrl(bar.dataset.barUrl || '');
-        if (url) {
-          window.open(url, '_blank', 'noopener,noreferrer');
-        } else if (bar.dataset.barBm) {
-          openInspector(bar.dataset.barBm);
-        }
-        return;
-      }
       const mBar = e.target.closest('.month-bar-group');
       if (mBar?.dataset.selectMonth) {
         e.preventDefault();
