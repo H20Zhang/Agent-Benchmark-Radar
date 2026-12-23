@@ -18,7 +18,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=touch-1" />
+  <link rel="stylesheet" href="./style.css?v=compare-2" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -37,7 +37,7 @@
 <nav class="tabs-bar" role="tablist" aria-label="Explorer views" id="primary-tabs">
           <button type="button" class="tab-btn is-active" role="tab" id="tab-overview" data-tab="overview" aria-selected="true" aria-controls="panel-overview">
             <span data-i18n="tabs.overview">Benchmarks</span>
-            <span class="tab-count" id="tab-count-overview">—</span><span id="picked-count" hidden></span>
+            <span class="tab-count" id="tab-count-overview">—</span>
           </button>
 
           <button type="button" class="tab-btn" role="tab" id="tab-models" data-tab="models" aria-selected="false" aria-controls="directory">
@@ -279,7 +279,6 @@
             <circle cx="7" cy="7" r="4.75"/><path d="m11 11 3 3"/>
           </svg>
           <input type="search" id="directory-search" autocomplete="off" spellcheck="false">
-          <button id="pick-mode" type="button"></button>
         </div>
         <div id="index-controls"></div>
         <div id="index-selection" hidden></div>
@@ -310,20 +309,11 @@
     <div id="scope-choices"></div>
   </dialog>
 
-  <div id="benchmark-tray" hidden>
-    <div class="chosen-list" id="chosen-benchmarks"></div>
-    <button type="button" class="pill-btn" id="compare-open" aria-haspopup="dialog" hidden></button>
-  </div>
-  <dialog id="comparison" aria-labelledby="comparison-title">
-    <header><h2 id="comparison-title"></h2><button type="button" id="clear-picks" class="btn-ghost btn-sm"></button><form method="dialog"><button class="icon-btn" id="compare-close" autofocus>×</button></form></header>
-    <div id="comparison-content"></div>
-  </dialog>
   <div class="modal-backdrop" id="inspector-backdrop" hidden>
     <div class="drawer" id="inspector-drawer" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
       <div class="drawer-header">
         <div class="drawer-header-meta" id="inspector-header-meta"></div>
         <div class="drawer-header-actions">
-          <button type="button" class="pick" id="inspector-pick"></button>
           <button type="button" class="btn-ghost btn-sm" id="inspector-copy-link" data-i18n="inspector.copyLink">Copy Link</button>
           <button type="button" class="icon-btn" id="inspector-close" aria-label="Close inspector">&times;</button>
         </div>
@@ -346,6 +336,6 @@
   <!-- Floating Tooltip for Interactive SVG Charts -->
   <div class="chart-tooltip" id="chart-tooltip" hidden role="tooltip"></div>
 
-  <script type="module" src="./app.js?v=touch-1"></script>
+  <script type="module" src="./app.js?v=compare-2"></script>
 </body>
 </html>
