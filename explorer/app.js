@@ -163,11 +163,11 @@ const I18N = {
       entriesCount: (n) => `${n} entr${n === 1 ? 'y' : 'ies'}`,
       methodsCount: (n) => `${n} method${n === 1 ? '' : 's'}`,
       modelsCount: (n) => `${n} model${n === 1 ? '' : 's'}`,
-      showingOf: (a, b) => `${a} / ${b}`,
+      showingOf: (a, b) => a === b ? `${b} benchmarks` : `${a} / ${b}`,
       copied: 'Copied!',
     },
     overview: {
-      searchPlaceholder: 'Search benchmarks, tasks, models…',
+      searchPlaceholder: 'Search benchmarks…',
       emptyTitle: 'No benchmarks match your filters',
       emptyBody: 'Try clearing a filter pill or broadening your search query.',
     },
@@ -447,11 +447,11 @@ const I18N = {
       entriesCount: (n) => `${n} 条记录`,
       methodsCount: (n) => `${n} 个方法`,
       modelsCount: (n) => `${n} 个模型`,
-      showingOf: (a, b) => `${a} / ${b}`,
+      showingOf: (a, b) => a === b ? `${b} 项基准` : `${a} / ${b}`,
       copied: '已复制链接',
     },
     overview: {
-      searchPlaceholder: '搜索基准、任务、模型或方法…',
+      searchPlaceholder: '搜索基准、任务或模型…',
       emptyTitle: '没有符合当前筛选条件的基准',
       emptyBody: '请尝试取消部分筛选标签或放宽搜索关键词。',
     },
@@ -1350,9 +1350,8 @@ function renderOverviewFilters() {
       .map((d) => {
         const isActive = state.overview.domain === d;
         const active = isActive ? ' is-active' : '';
-        const dot = d === 'all' ? '' : `<span class="domain-dot ${d}"></span>`;
         const label = d === 'all' ? t('common.all') : domainLabel(d, true);
-        return `<button type="button" class="pill-btn domain-${d}${active}" aria-pressed="${isActive}" data-filter-domain="${d}">${dot}${escHtml(label)} <span class="pill-count">${counts[d]}</span></button>`;
+        return `<button type="button" class="pill-btn domain-${d}${active}" aria-pressed="${isActive}" data-filter-domain="${d}">${escHtml(label)} <span class="pill-count">${counts[d]}</span></button>`;
       })
       .join('');
   }
@@ -1627,7 +1626,7 @@ function renderOverviewTable() {
               <div>
                 <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(bm.id)}">${escHtml(bm.name)}</button>
                 <div class="bm-sub-meta">
-                  <span class="domain-dot ${bm.area}"></span><span>${escHtml(domainLabel(bm.area, true))}</span>
+                  <span>${escHtml(domainLabel(bm.area, true))}</span>
                 </div>
               </div>
             </div>
@@ -1642,7 +1641,7 @@ function renderOverviewTable() {
             <span class="num-cell${bm.testedCount ? '' : ' num-muted'}"${testedTitle ? ` title="${escHtml(testedTitle)}"` : ''}>${bm.testedCount ? escHtml(formatNum(bm.testedCount)) : '—'}</span>
           </td>
           <td class="col-score">
-            <div class="sat-inline">${renderSaturationBar(bm)}
+            <div class="sat-inline">
             <span class="num-cell">${Number.isFinite(bm.saturationPct) ? escHtml(formatSaturationPct(bm.saturationPct)) : '—'}</span></div>
           </td>
           <td class="col-links">${links || '—'}</td>
@@ -1666,9 +1665,8 @@ function renderMatrixView() {
     domainEl.innerHTML = ['all', ...AREAS]
       .map((d) => {
         const active = state.matrix.domain === d ? ' is-active' : '';
-        const dot = d === 'all' ? '' : `<span class="domain-dot ${d}"></span>`;
         const label = d === 'all' ? t('common.all') : domainLabel(d, true);
-        return `<button type="button" class="pill-btn domain-${d}${active}" data-matrix-domain="${d}">${dot}${escHtml(label)}</button>`;
+        return `<button type="button" class="pill-btn domain-${d}${active}" data-matrix-domain="${d}">${escHtml(label)}</button>`;
       })
       .join('');
   }
@@ -1956,9 +1954,8 @@ function renderVisualizerView() {
     domainEl.innerHTML = ['all', ...AREAS]
       .map((d) => {
         const active = state.viz.domain === d ? ' is-active' : '';
-        const dot = d === 'all' ? '' : `<span class="domain-dot ${d}"></span>`;
         const label = d === 'all' ? t('common.all') : domainLabel(d, true);
-        return `<button type="button" class="pill-btn domain-${d}${active}" data-viz-domain="${d}">${dot}${escHtml(label)}</button>`;
+        return `<button type="button" class="pill-btn domain-${d}${active}" data-viz-domain="${d}">${escHtml(label)}</button>`;
       })
       .join('');
   }
@@ -2456,9 +2453,8 @@ function renderLatestView() {
     domainEl.innerHTML = ['all', ...AREAS]
       .map((d) => {
         const active = state.latest.domain === d ? ' is-active' : '';
-        const dot = d === 'all' ? '' : `<span class="domain-dot ${d}"></span>`;
         const label = d === 'all' ? t('common.all') : domainLabel(d, true);
-        return `<button type="button" class="pill-btn domain-${d}${active}" data-latest-domain="${d}">${dot}${escHtml(label)}</button>`;
+        return `<button type="button" class="pill-btn domain-${d}${active}" data-latest-domain="${d}">${escHtml(label)}</button>`;
       })
       .join('');
   }
